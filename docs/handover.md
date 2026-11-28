@@ -69,6 +69,10 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 28 November 2026, 20:10
+
+- Coach Milan 20:03 on the open question: the second way (a recipe on the Plate is opened into its foods, changeable for this meal, the recipe stays as it is), "let's see how it fits". Walked through in chat in words, nothing drawn. Two places where it rubs, put to him: (1) the Plate shows my portion but the cook makes the whole recipe, so a change on the Plate is a change for this cooking; (2) saving a meal made of a recipe plus a side as a recipe: proposed one new dish with all foods flat. Asked first: point 1.
+
 ## State, 28 November 2026, 15:25
 
 - Coach Milan 14:55: the DT312 prototype plays; he needs more time to check it. No word yet on the five open DT312 points.
