@@ -1,6 +1,6 @@
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/components/CookMode.tsx ../work/b312/src/components/CookMode.tsx
---- src/components/CookMode.tsx	2026-11-26 13:57:46.807533474 +0100
-+++ ../work/b312/src/components/CookMode.tsx	2026-11-27 16:22:12.234180402 +0100
+diff --git a/src/components/CookMode.tsx b/src/components/CookMode.tsx
+--- a/src/components/CookMode.tsx
++++ b/src/components/CookMode.tsx
 @@ -31,6 +31,7 @@
  // Chef, look on the kitchen screen: one photo with the step.
  export type CookLink = { remoteStep?: { k: number; rev: number } | null; onStep?: (k: number) => void; top?: ReactNode; pair?: ReactNode; look?: ((k: number) => Promise<string>) | null; closeLabel?: string; doneLabel?: string;
@@ -50,9 +50,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/compone
            </>) : (<>
              <button className="pill pill-wide pill-primary" onClick={close}>{link.doneLabel ?? w("cookmode.backToMake")}</button>
              <button className="link" onClick={back}>{w("cookmode.backToTheLastStep")}</button>
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/components/CookStrip.tsx ../work/b312/src/components/CookStrip.tsx
---- src/components/CookStrip.tsx	2026-11-26 13:57:46.807533474 +0100
-+++ ../work/b312/src/components/CookStrip.tsx	2026-11-27 19:01:41.519559631 +0100
+diff --git a/src/components/CookStrip.tsx b/src/components/CookStrip.tsx
+--- a/src/components/CookStrip.tsx
++++ b/src/components/CookStrip.tsx
 @@ -42,10 +42,10 @@
    );
    return (
@@ -66,9 +66,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/compone
        </button>
        <button type="button" className="cs-end" aria-label={cooking ? wd("strip.stopCooking", { title: c.title }) : wd("strip.endTheCook")} onClick={() => (cooking ? setAsk("choose") : p.endCook())}>✕</button>
      </div>
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/components/PastMeal.tsx ../work/b312/src/components/PastMeal.tsx
---- src/components/PastMeal.tsx	2026-11-26 13:57:46.807533474 +0100
-+++ ../work/b312/src/components/PastMeal.tsx	2026-11-27 19:18:22.942784191 +0100
+diff --git a/src/components/PastMeal.tsx b/src/components/PastMeal.tsx
+--- a/src/components/PastMeal.tsx
++++ b/src/components/PastMeal.tsx
 @@ -5,6 +5,8 @@
  import { aggregate, density, uid, type Feedback, type Meal } from "../pilot";
  import { w, wn, mealName, dateText } from "../words";
@@ -188,9 +188,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/compone
        <button type="button" className="pill pill-primary pill-wide pm-save-changes" disabled={busy} onClick={done}>{w("pastmeal.saveChanges")}</button>
        <button type="button" className="link pm-cancel" onClick={cancel}>{w("pastmeal.cancel")}</button>
      </div>
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/cooking.ts ../work/b312/src/cooking.ts
---- src/cooking.ts	2026-11-26 13:57:46.810487455 +0100
-+++ ../work/b312/src/cooking.ts	2026-11-27 18:43:33.845873380 +0100
+diff --git a/src/cooking.ts b/src/cooking.ts
+--- a/src/cooking.ts
++++ b/src/cooking.ts
 @@ -52,6 +52,8 @@
    inView?: boolean;
    // DT273 (0.3.123): when you last left this cook, and that a cook left open was asked about (once)
@@ -230,9 +230,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/cooking
    }
    if (c.stage === "carry" && c.eatenAt) {
      const m = carryIn(c, now) ?? 0;
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/i18n/en.json ../work/b312/src/i18n/en.json
---- src/i18n/en.json	2026-11-26 13:57:46.822487456 +0100
-+++ ../work/b312/src/i18n/en.json	2026-11-27 19:18:28.464435929 +0100
+diff --git a/src/i18n/en.json b/src/i18n/en.json
+--- a/src/i18n/en.json
++++ b/src/i18n/en.json
 @@ -70,6 +70,24 @@
    "plate.fit": "Fit to my target",
    "plate.fitAgain": "Fit again",
@@ -258,9 +258,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/i18n/en
    "plate.keepAsIs": "Keep it as it is",
    "plate.addOneFirst": "Add one food first. Chef Mealan builds the {meal} around it.",
    "plate.add": "Add",
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/index.css ../work/b312/src/index.css
---- src/index.css	2026-11-26 13:57:46.830487456 +0100
-+++ ../work/b312/src/index.css	2026-11-27 19:18:28.464435929 +0100
+diff --git a/src/index.css b/src/index.css
+--- a/src/index.css
++++ b/src/index.css
 @@ -3748,3 +3748,40 @@
  /* DT353 (0.3.195): the note on a member's recipe before its actions; Plan it's arrow, ⌄ closed and ⌃ open */
  .mb-decide { margin: 0; font-size: var(--fs-label); line-height: 1.45; color: var(--ink); }
@@ -302,9 +302,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/index.c
 +.pm-recipe { margin: 4px 0; }
 +.pm-form .pm-recipe .choice { min-height: 44px; }
 +.pm-makes input { width: 64px; }
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens/HomeScreen.tsx ../work/b312/src/screens/HomeScreen.tsx
---- src/screens/HomeScreen.tsx	2026-11-26 13:57:46.843671479 +0100
-+++ ../work/b312/src/screens/HomeScreen.tsx	2026-11-27 19:01:41.518679264 +0100
+diff --git a/src/screens/HomeScreen.tsx b/src/screens/HomeScreen.tsx
+--- a/src/screens/HomeScreen.tsx
++++ b/src/screens/HomeScreen.tsx
 @@ -3,6 +3,7 @@
  import { w, wn, mealV, mealName, dateText, dateV, enOnly, phoneLoc, numLocale } from "../words";
  import { locOf } from "../lang";
@@ -389,9 +389,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens
              </div>
              {(!r || p.profile.coachId) && (
                <div className="button-row log-actions">
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens/JourneyScreen.tsx ../work/b312/src/screens/JourneyScreen.tsx
---- src/screens/JourneyScreen.tsx	2026-11-26 13:57:46.846487457 +0100
-+++ ../work/b312/src/screens/JourneyScreen.tsx	2026-11-27 19:05:51.437950575 +0100
+diff --git a/src/screens/JourneyScreen.tsx b/src/screens/JourneyScreen.tsx
+--- a/src/screens/JourneyScreen.tsx
++++ b/src/screens/JourneyScreen.tsx
 @@ -115,6 +115,8 @@
  const readFile = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
  
@@ -672,9 +672,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens
              <button key={k} className={`choice ${ate === k ? "on" : ""}`} onClick={() => { setAte(k); setBigAsk(false); }}>{l}</button>
            ))}
          </div>
-diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens/PlateEnd.tsx ../work/b312/src/screens/PlateEnd.tsx
---- src/screens/PlateEnd.tsx	2026-11-26 13:57:46.846487457 +0100
-+++ ../work/b312/src/screens/PlateEnd.tsx	2026-11-27 16:02:20.290939676 +0100
+diff --git a/src/screens/PlateEnd.tsx b/src/screens/PlateEnd.tsx
+--- a/src/screens/PlateEnd.tsx
++++ b/src/screens/PlateEnd.tsx
 @@ -17,7 +17,7 @@
    // plan, so there is no question, no Plan it and no Ate it: Prepare it (null when the
    // plate has its own button to prepare it) and Save it to My recipes as the last step
