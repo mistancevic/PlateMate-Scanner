@@ -69,6 +69,10 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 28 November 2026, 20:18
+
+- Coach Milan 20:13, second yes: a meal of a recipe plus other foods, saved as a recipe, is one new dish with all foods in one list; no recipe inside a recipe. The model for DT346 is settled in words (see DT346's why); it is drawn after DT312. Back to DT312: he still checks the prototype; the five open points wait, the words first.
+
 ## State, 28 November 2026, 20:15
 
 - Coach Milan 20:13: yes, a change on the Plate is a change for the whole cooking, not only for my portion. Also checked for him in main: own recipe is updated or kept as a variation (or only this time); someone else's recipe is as written and edits touch only my saved copy. A gap for DT346: someone else's recipe changed on the Plate without a copy gets two answers only (save as my new recipe, only this time). All in DT346's why. Asked next: a meal of a recipe plus a side, saved as a recipe, is one new dish with all foods in one list.
