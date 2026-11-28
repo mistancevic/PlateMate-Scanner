@@ -69,6 +69,10 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 28 November 2026, 20:20
+
+- DT312, Coach Milan 20:15: yes to the words (Cooked, Ready to eat, I ate it; Save on the meal's page), to feel again after testing. Four points left; asked next: a dish with no steps, the cook's button on Get it ready says Step 1, proposed Done.
+
 ## State, 28 November 2026, 20:18
 
 - Coach Milan 20:13, second yes: a meal of a recipe plus other foods, saved as a recipe, is one new dish with all foods in one list; no recipe inside a recipe. The model for DT346 is settled in words (see DT346's why); it is drawn after DT312. Back to DT312: he still checks the prototype; the five open points wait, the words first.
