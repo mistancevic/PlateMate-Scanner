@@ -69,6 +69,10 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 28 November 2026, 20:15
+
+- Coach Milan 20:13: yes, a change on the Plate is a change for the whole cooking, not only for my portion. Also checked for him in main: own recipe is updated or kept as a variation (or only this time); someone else's recipe is as written and edits touch only my saved copy. A gap for DT346: someone else's recipe changed on the Plate without a copy gets two answers only (save as my new recipe, only this time). All in DT346's why. Asked next: a meal of a recipe plus a side, saved as a recipe, is one new dish with all foods in one list.
+
 ## State, 28 November 2026, 20:10
 
 - Coach Milan 20:03 on the open question: the second way (a recipe on the Plate is opened into its foods, changeable for this meal, the recipe stays as it is), "let's see how it fits". Walked through in chat in words, nothing drawn. Two places where it rubs, put to him: (1) the Plate shows my portion but the cook makes the whole recipe, so a change on the Plate is a change for this cooking; (2) saving a meal made of a recipe plus a side as a recipe: proposed one new dish with all foods flat. Asked first: point 1.
