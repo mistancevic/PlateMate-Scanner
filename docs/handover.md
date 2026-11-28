@@ -69,6 +69,12 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 28 November 2026, 21:20
+
+- DT312, Coach Milan 21:15: how a release is organized (one or two, the checks) is Claude's to decide; bring only what is his to decide. Decided: one release; checks Full, with the German sweep. All five open points are closed. Left before code: the agreement block on the board Stories302 (acceptance criteria, already works, checks, design details), his look at the prototype, his Go.
+- The scratch build b312 lived only in the session's workspace. It is now saved as design/boards/scratchDT312.patch (nine files under src, against main 0.3.200): apply with `git apply design/boards/scratchDT312.patch` on a branch. It is a sketch for the boards, not finished code: see the build notes in the 27 November states.
+- He asked if he should switch to Opus to build it. Answer given: no need; the model in use is the strongest one offered. What matters more is a fresh chat with the full starter prompt, since this one is long.
+
 ## State, 28 November 2026, 21:17
 
 - DT312, Coach Milan 21:13: agreed, the Plate's one main step is always pinned, the planning buttons too. Two points left: one release or two (asked now, one proposed), then the checks.

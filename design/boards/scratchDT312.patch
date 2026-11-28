@@ -1,0 +1,695 @@
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/components/CookMode.tsx ../work/b312/src/components/CookMode.tsx
+--- src/components/CookMode.tsx	2026-11-26 13:57:46.807533474 +0100
++++ ../work/b312/src/components/CookMode.tsx	2026-11-27 16:22:12.234180402 +0100
+@@ -31,6 +31,7 @@
+ // Chef, look on the kitchen screen: one photo with the step.
+ export type CookLink = { remoteStep?: { k: number; rev: number } | null; onStep?: (k: number) => void; top?: ReactNode; pair?: ReactNode; look?: ((k: number) => Promise<string>) | null; closeLabel?: string; doneLabel?: string;
+   // DT222 (0.3.60, board Stories165): done leads to Eat: the meal's photo, then Cooked. Next: Eat; since is when the cook began
++  cookedLabel?: string; cookedLine?: string; noMake?: boolean; went?: { ask: string; value: "as" | "not" | null | string; set: (v: any) => void; asLabel: string; notLabel: string; different: string; setDifferent: (v: string) => void; placeholder: string };
+   eat?: () => void; mealPhoto?: { src: string; take: (file: File) => void }; since?: string;
+   // DT223 (0.3.60): a photo of this step while cooking; kept says it goes with the recipe
+   stepPhoto?: { take: (k: number, file: File) => void; kept: boolean } };
+@@ -149,7 +150,8 @@
+     if (j === live.current.pAt) return putFood(j);
+     s.add(readyFoods[j].id); setPut(s); if (nextUnput(0, s) < 0) { setPAt(-1); sayAllReady(); }
+   };
+-  const toSteps = () => { setHeard(null); setPrep(false); };
++  // DT312: a dish with no steps written goes from Get it ready to Done
++  const toSteps = () => { setHeard(null); setPrep(false); if (steps.length === 0) setDone(true); };
+   // the timers count down; one that ends rings, buzzes and says which
+   useEffect(() => { if (!timers.length) return; const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, [timers.length]);
+   useEffect(() => {
+@@ -247,8 +249,8 @@
+   const choose = (v: "on" | "off") => { setVoiceChoice(v); setVoice(v); };
+ 
+   const mvs = done ? [] : movesOf(k), mvNow = mvs[Math.min(m, mvs.length - 1)] ?? steps[k];
+-  const sec = done ? null : secondsIn(mvs.length > 1 ? mvNow : steps[k]);
+-  const name = done ? "" : timerName(steps[k], k);
++  const sec = done || !steps[k] ? null : secondsIn(mvs.length > 1 ? mvNow : steps[k]);
++  const name = done || !steps[k] ? "" : timerName(steps[k], k);
+   const running = timers.some((t) => !t.rang && t.name === name);
+   if (voicePage) return (
+     <div className="cook-mode" role="dialog" aria-label={w("cookmode.voiceWhileCooking")}>
+@@ -297,8 +299,17 @@
+               ? <div className="cook-meal-shot"><img src={link.mealPhoto.src} alt={w("cookmode.yourMeal")} />
+                   <PhotoPick onFile={(f) => link.mealPhoto!.take(f)}>{({ toggle, open }) => <button type="button" className="pill pill-small pill-action cook-meal-again" aria-expanded={open} onClick={toggle}>{w("cookmode.takeItAgain")}</button>}</PhotoPick></div>
+               : <PhotoPick onFile={(f) => link.mealPhoto!.take(f)}>{({ toggle, open }) => <button type="button" className="pill pill-wide cook-meal-take" aria-expanded={open} onClick={toggle}><span aria-hidden="true">📷</span>{w("cookmode.photoOfYourMeal")}<small>{w("cookmode.itGoesOnTheMeal")}</small></button>}</PhotoPick>)}
+-            <button className="pill pill-wide pill-primary cook-to-eat" onClick={() => link.eat!()}>{w("cookmode.cookedNextEat")}</button>
+-            <div className="cook-done-links"><button className="link" onClick={back}>{w("cookmode.lastStepBack")}</button><button className="link" onClick={close}>{w("cookmode.makeStepPhotosAndNotes")}</button></div>
++            {link.went && <div className="cook-q cook-went">
++              <ChefLine text={link.went.ask} />
++              <div className="reasons">
++                <button className={`choice ${link.went.value === "as" ? "on" : ""}`} aria-pressed={link.went.value === "as"} onClick={() => link.went!.set("as")}>{link.went.asLabel}</button>
++                <button className={`choice ${link.went.value === "not" ? "on" : ""}`} aria-pressed={link.went.value === "not"} onClick={() => link.went!.set("not")}>{link.went.notLabel}</button>
++              </div>
++              {link.went.value === "not" && <textarea placeholder={link.went.placeholder} value={link.went.different} onChange={(e) => link.went!.setDifferent(e.target.value)} />}
++            </div>}
++            <button className="pill pill-wide pill-primary cook-to-eat" onClick={() => link.eat!()}>{link.cookedLabel ?? w("cookmode.cookedNextEat")}</button>
++            {link.cookedLine && <small className="muted cook-waits">{link.cookedLine}</small>}
++            <div className="cook-done-links"><button className="link" onClick={back}>{w("cookmode.lastStepBack")}</button>{!link.noMake && <button className="link" onClick={close}>{w("cookmode.makeStepPhotosAndNotes")}</button>}</div>
+           </>) : (<>
+             <button className="pill pill-wide pill-primary" onClick={close}>{link.doneLabel ?? w("cookmode.backToMake")}</button>
+             <button className="link" onClick={back}>{w("cookmode.backToTheLastStep")}</button>
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/components/CookStrip.tsx ../work/b312/src/components/CookStrip.tsx
+--- src/components/CookStrip.tsx	2026-11-26 13:57:46.807533474 +0100
++++ ../work/b312/src/components/CookStrip.tsx	2026-11-27 19:01:41.519559631 +0100
+@@ -42,10 +42,10 @@
+   );
+   return (
+     <div className="cook-strip">
+-      <button type="button" className="cs-main" onClick={() => p.goOnCook()} aria-label={wd("strip.goOnAria", { lead: w.lead, rest: w.rest })}>
++      <button type="button" className="cs-main" onClick={() => { if (c.stage === "eat") { try { sessionStorage.setItem("dt312-ate", "1"); } catch { /* no storage */ } } p.goOnCook(); }} aria-label={wd(c.stage === "eat" ? "strip.iAteItAria" : "strip.goOnAria", { lead: w.lead, rest: w.rest })}>
+         <Mark size={16} color="var(--brand)" />
+         <span className="cs-words"><b>{w.lead}</b> · {w.rest}</span>
+-        <b className="cs-go">{wd("strip.goOn")}</b>
++        <b className="cs-go">{wd(c.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</b>
+       </button>
+       <button type="button" className="cs-end" aria-label={cooking ? wd("strip.stopCooking", { title: c.title }) : wd("strip.endTheCook")} onClick={() => (cooking ? setAsk("choose") : p.endCook())}>✕</button>
+     </div>
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/components/PastMeal.tsx ../work/b312/src/components/PastMeal.tsx
+--- src/components/PastMeal.tsx	2026-11-26 13:57:46.807533474 +0100
++++ ../work/b312/src/components/PastMeal.tsx	2026-11-27 19:18:22.942784191 +0100
+@@ -5,6 +5,8 @@
+ import { aggregate, density, uid, type Feedback, type Meal } from "../pilot";
+ import { w, wn, mealName, dateText } from "../words";
+ import { amountChoices, type CardChange } from "../pastMeal";
++import { sameFoods, diffLine, newNameFor } from "../recipeDiff";
++import { ChefLine } from "./ChefLine";
+ import { resizeImageBase64 } from "../utils/image";
+ import { tasteWord } from "./YourCooks";
+ import { pdText } from "../ui";
+@@ -18,7 +20,7 @@
+ // DT282 (0.3.135, board Stories209; Coach Milan 11 November 21:40, Go): the same page opens a cook from the recipe's Your
+ // cooks. There it knows its recipe, says when and how it tasted, shows your words, and its buttons are the recipe page's
+ // (actions, given the photo shown large)
+-export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, actions, onChange, onDelete }: { p?: AppApi; f: Feedback; day: string; slot?: string; back: () => void;
++export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, actions, onChange, onDelete, start }: { p?: AppApi; f: Feedback; day: string; slot?: string; back: () => void; start?: "change";
+   recipe?: Meal; when?: string; words?: boolean; actions?: (shown: string | null) => ReactNode;
+   // DT284 (0.3.138, board Stories211): Change it and Delete this meal
+   onChange?: (ch: CardChange) => void; onDelete?: () => void }) {
+@@ -28,7 +30,7 @@
+   const [at, setAt] = useState(0);
+   const big = all[at] ?? cover;
+   const a = aggregate(f.meal.items);
+-  const [mode, setMode] = useState<"view" | "change" | "sure" | "replace">("view");
++  const [mode, setMode] = useState<"view" | "change" | "sure" | "replace">(start ?? "view");
+   // DT319 (0.3.183, board Stories283; Go 23 November 2026, 14:13): Put it on the Plate again is a copy, for a new meal. The copy
+   // takes the meal's name; it is bound to no meal (Meal and day stay to be set) and never to the plate that was there, so a
+   // change on the Plate does not touch the meal eaten. A plate that holds foods is asked first.
+@@ -53,7 +55,13 @@
+         <span><b>{Math.round(a.protein ?? 0)} g</b> {w("plan.protein")}</span>
+         <span><b>{pdText(density(a.protein ?? 0, a.calories ?? 0))}</b></span>
+       </div>
+-      {mode === "change" && onChange ? <ChangeMeal f={f} r={r} cancel={() => setMode("view")} save={(ch) => { onChange(ch); setMode("view"); back(); }} /> : <>
++      {mode === "change" && onChange ? <ChangeMeal f={f} r={r} taken={p ? p.state.meals.map((m) => m.title) : []} cancel={() => (start ? back() : setMode("view"))} save={(ch, after) => {
++          onChange(ch);
++          const eaten = ch.items ?? f.meal.items, wt = Math.round(eaten.reduce((a, i) => a + (i.grams || 0), 0));
++          if (p && r && after?.recipe?.choice === "update") p.setState((s0) => ({ ...s0, meals: s0.meals.map((m) => (m.id === r.id ? { ...m, items: structuredClone(eaten), portion: wt } : m)) }));
++          if (p && r && after?.recipe?.choice === "new") { const id = uid(); p.setState((s0) => ({ ...s0, meals: [{ ...structuredClone(r), id, title: after.recipe!.name, items: structuredClone(eaten), portion: wt, savedAt: new Date().toISOString(), basedOn: { id: r.id, title: r.title } }, ...s0.meals], feedback: s0.feedback.map((x) => (x.id === f.id ? { ...x, recipeId: id } : x)) })); }
++          if (p && after?.keep) { p.saveCardAsRecipe(f.id); const n = after.keep.makes; if (n) p.setState((s0) => { const rid = s0.feedback.find((x) => x.id === f.id)?.recipeId; return rid ? { ...s0, meals: s0.meals.map((m) => (m.id === rid ? { ...m, makes: { n, unit: "portions" as const } } : m)) } : s0; }); }
++          setMode("view"); back(); }} /> : <>
+       <div className="pm-foods">{f.meal.items.map((it) => <div key={it.id} className="pm-food"><span>{it.food.name}</span><b>{Math.round(it.grams)} g</b></div>)}</div>
+       {words && f.notes?.trim() && <p className="pm-words"><b>{w("yourcooks.yourWords")}</b> {f.notes.trim()}</p>}
+       {actions ? actions(all[at] ?? null) : <div className="button-row pm-actions">
+@@ -82,7 +90,19 @@
+ // DT284 v5 (0.3.140): after Save changes, back where you came from; no Change it again on the same screen
+ // DT284: Change this meal. How much, how it was, your words, the photo; saved into the same meal at its own time
+ const TASTES = ["DaaM good", "Good", "Not really"];
+-function ChangeMeal({ f, r, save, cancel }: { f: Feedback; r: Meal | null; save: (ch: CardChange) => void; cancel: () => void }) {
++// DT312.14 (Coach Milan 27 November 2026, 19:17): what the Eat page asked moves here as it was: how many portions of the batch,
++// the recipe question for a changed copy of a recipe for one plate, and Save in My recipes with It makes more than one
++export type MealAfter = { recipe?: { choice: "update" | "new" | "only"; name: string }; keep?: { makes: number | null } };
++function ChangeMeal({ f, r, save, cancel, taken = [] }: { f: Feedback; r: Meal | null; save: (ch: CardChange, after?: MealAfter) => void; cancel: () => void; taken?: string[] }) {
++  const batchN = r?.makes?.n && r.makes.n >= 2 ? r.makes.n : 0;
++  const wholeG = r ? r.items.reduce((a, i) => a + (i.grams || 0), 0) : 0, loggedG = f.meal.items.reduce((a, i) => a + (i.grams || 0), 0);
++  const [ateN, setAteN] = useState(() => (batchN && wholeG > 0 ? Math.max(1, Math.min(batchN, Math.round(loggedG / (wholeG / batchN)))) : 1));
++  const ateItems = batchN && r ? r.items.map((i) => ({ ...i, id: uid(), grams: Math.round(((i.grams * ateN) / batchN) * 10) / 10 })) : null;
++  const ateT = ateItems ? aggregate(ateItems) : null;
++  const changedFrom = r && !batchN && !f.recipeId && r.items.some((b) => f.meal.items.some((i) => i.food.id === b.food.id)) && !sameFoods(r.items, f.meal.items) ? r : null;
++  const [choice, setChoice] = useState<"update" | "new" | "only">("only");
++  const [newName, setNewName] = useState(() => (changedFrom ? newNameFor(changedFrom.title, changedFrom.items, f.meal.items, taken) : ""));
++  const [keepIt, setKeepIt] = useState(false), [makesOpen, setMakesOpen] = useState(false), [makesN, setMakesN] = useState("2");
+   const choices = amountChoices(f, r);
+   const [amount, setAmount] = useState<string>("logged");
+   const [taste, setTaste] = useState(f.taste || "");
+@@ -99,14 +119,23 @@
+   };
+   const done = () => {
+     const c = choices.find((x) => x.key === amount);
+-    save({ ...(c && c.key !== "logged" ? { items: c.items } : {}), taste, notes: notes.trim(), ...(photo !== f.photo && photo ? { photo } : {}) });
++    const amt = ateItems ? (Math.abs(ateItems.reduce((a, i) => a + i.grams, 0) - loggedG) >= 1 ? { items: ateItems } : {}) : c && c.key !== "logged" ? { items: c.items } : {};
++    save({ ...amt, taste, notes: notes.trim(), ...(photo !== f.photo && photo ? { photo } : {}) },
++      { ...(changedFrom ? { recipe: { choice, name: newName.trim() || `${changedFrom.title}, changed` } } : {}), ...(!r && keepIt ? { keep: { makes: makesOpen ? Math.max(2, Math.round(Number(makesN) || 2)) : null } } : {}) });
+   };
+   return (
+     <div className="pm-form">
+-      <b className="pm-form-title">{w("pastmeal.changeThisMeal")}</b>
++      <b className="pm-form-title">{f.taste ? w("pastmeal.changeThisMeal") : w("make.howWasIt")}</b>
+       <small className="muted">{w("pastmeal.sameMealSameTime")}</small>
+       <b>{w("pastmeal.howMuch")}</b>
+-      <div className="pm-chips">{choices.map((c) => <button key={c.key} type="button" className={`choice${amount === c.key ? " on" : ""}`} aria-pressed={amount === c.key} onClick={() => setAmount(c.key)}>{label(c)}</button>)}</div>
++      {batchN && r ? (<div className="pm-portions" role="group" aria-label={w("make.howManyDidYouEat")}>
++        <ChefLine text={w("make.youMadeNHowMany", { n: batchN, unit: w("plate.portionsWord") })} />
++        <div className="pm-count"><button type="button" className="pill pill-small" aria-label={w("make.onePortionLess")} disabled={ateN <= 1} onClick={() => setAteN((k) => Math.max(1, k - 1))}>−</button>
++          <b>{ateN}</b><span>{ateN === 1 ? w("plate.portionWord") : w("plate.portionsWord")}</span>
++          <button type="button" className="pill pill-small" aria-label={w("make.onePortionMore")} disabled={ateN >= batchN} onClick={() => setAteN((k) => Math.min(batchN, k + 1))}>+</button>
++          {ateT && <small>{w("today.kcalProtein", { kcal: Math.round(ateT.calories ?? 0), protein: Math.round(ateT.protein ?? 0) })} · {pdText(density(ateT.protein, ateT.calories))}</small>}</div>
++      </div>)
++      : <div className="pm-chips">{choices.map((c) => <button key={c.key} type="button" className={`choice${amount === c.key ? " on" : ""}`} aria-pressed={amount === c.key} onClick={() => setAmount(c.key)}>{label(c)}</button>)}</div>}
+       <b>{w("pastmeal.howWasIt")}</b>
+       <div className="pm-chips">{TASTES.map((t) => <button key={t} type="button" className={`choice${taste === t ? " on" : ""}`} aria-pressed={taste === t} onClick={() => setTaste(taste === t ? "" : t)}>{tasteWord(t)}</button>)}</div>
+       <label className="pm-notes"><b>{w("pastmeal.yourWords")}</b><textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
+@@ -116,6 +145,28 @@
+         <button type="button" className="pill pill-small" disabled={busy} onClick={() => file.current?.click()}>{photo ? w("pastmeal.changeThePhoto") : w("pastmeal.addAPhoto")}</button>
+         <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const x = e.target.files?.[0]; e.target.value = ""; void pick(x); }} />
+       </div>
++      {changedFrom && (<section className="card save-recipe changed-ask pm-recipe" aria-label={w("make.changedFromYourRecipe")}>
++        <div className="card-top"><span>{w("plate.changedFromRecipe", { title: changedFrom.title })}</span></div>
++        <small>{diffLine(changedFrom.items, f.meal.items)}.</small>
++        <div className="reasons">
++          <button type="button" className={`choice ${choice === "update" ? "on" : ""}`} aria-pressed={choice === "update"} onClick={() => setChoice("update")}>{w("make.updateMyRecipe")}</button>
++          <button type="button" className={`choice ${choice === "new" ? "on" : ""}`} aria-pressed={choice === "new"} onClick={() => setChoice("new")}>{w("make.saveAsANewRecipe")}</button>
++          <button type="button" className={`choice ${choice === "only" ? "on" : ""}`} aria-pressed={choice === "only"} onClick={() => setChoice("only")}>{w("make.onlyThisTime")}</button>
++        </div>
++        {choice === "new" && <label className="field"><span>{w("make.itsName")}</span><input value={newName} onChange={(e) => setNewName(e.target.value)} /></label>}
++        <small>{w(choice === "update" ? "make.changesDaysFollow" : choice === "new" ? "make.staysAsItWas" : "make.staysCardKeeps", { title: changedFrom.title })}</small>
++      </section>)}
++      {!r && (<section className="card save-recipe pm-recipe" aria-label={w("make.saveInMyRecipes")}>
++        <div className="card-top"><span>{w("make.saveInMyRecipes")}</span></div>
++        <small>{w("make.keepsTheFoodsTheGrams")}</small>
++        <div className="reasons">
++          <button type="button" className={`choice ${keepIt ? "on" : ""}`} aria-pressed={keepIt} onClick={() => setKeepIt(true)}>{w("make.yesSaveIt")}</button>
++          <button type="button" className={`choice ${!keepIt ? "on" : ""}`} aria-pressed={!keepIt} onClick={() => setKeepIt(false)}>{w("make.notThisOne")}</button>
++        </div>
++        {keepIt && (makesOpen
++          ? <label className="field pm-makes"><span>{w("make.itMakes")}</span><input inputMode="numeric" value={makesN} onChange={(e) => setMakesN(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))} /> <small>{w("plate.portionsWord")}</small></label>
++          : <button type="button" className="link" onClick={() => setMakesOpen(true)}>{w("make.itMakesMoreThanOne")}</button>)}
++      </section>)}
+       <button type="button" className="pill pill-primary pill-wide pm-save-changes" disabled={busy} onClick={done}>{w("pastmeal.saveChanges")}</button>
+       <button type="button" className="link pm-cancel" onClick={cancel}>{w("pastmeal.cancel")}</button>
+     </div>
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/cooking.ts ../work/b312/src/cooking.ts
+--- src/cooking.ts	2026-11-26 13:57:46.810487455 +0100
++++ ../work/b312/src/cooking.ts	2026-11-27 18:43:33.845873380 +0100
+@@ -52,6 +52,8 @@
+   inView?: boolean;
+   // DT273 (0.3.123): when you last left this cook, and that a cook left open was asked about (once)
+   leftAt?: string; staleAsked?: boolean;
++  // DT312 (Coach Milan 27 November 2026, 18:42): when Cooked was tapped, and the day Not yet was answered
++  cookedAt?: string; eatAsked?: string;
+   ui: CookUi;
+   steps?: number;
+   cardId?: string;
+@@ -162,6 +164,16 @@
+   return { k: Math.min(n, k + 1), n };
+ }
+ export const CARRY_AFTER_MIN = 30;
++// DT312: a cooked meal that waits is asked about once, this long after the later of its mealtime and Cooked; never logged by itself
++export const EAT_ASK_MIN = 30;
++export function eatAskDue(c: Cook, mealTime: string | null, now = new Date()): boolean {
++  if (c.stage !== "eat" || !c.cookedAt) return false;
++  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
++  if (c.eatAsked === day) return false;
++  let from = new Date(c.cookedAt).getTime();
++  if (mealTime && /^\d\d:\d\d$/.test(mealTime)) { const m = new Date(now); m.setHours(Number(mealTime.slice(0, 2)), Number(mealTime.slice(3)), 0, 0); const cooked = new Date(c.cookedAt); if (cooked.toDateString() === now.toDateString()) from = Math.max(from, m.getTime()); }
++  return now.getTime() - from >= EAT_ASK_MIN * 60000;
++}
+ export function carryIn(c: Cook, now = new Date()): number | null {
+   if (c.stage !== "carry" || !c.eatenAt) return null;
+   return Math.max(0, Math.ceil(CARRY_AFTER_MIN - (now.getTime() - Date.parse(c.eatenAt)) / 60000));
+@@ -169,9 +181,10 @@
+ const hhmm = (iso: string) => { const d = new Date(iso); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+ // the strip's words: Cooking now · Protein Pancake · step 3 of 5; after eating, when Chef Mealan asks
+ export function stripWords(c: Cook, now = new Date()): { lead: string; rest: string } | null {
+-  if (c.stage === "make" || c.stage === "eat") {
++  if (c.stage === "eat") return { lead: w("cook.readyToEat"), rest: c.title };
++  if (c.stage === "make") {
+     const at = stepAt(c);
+-    return { lead: w("cook.cookingNow"), rest: [c.title, c.stage === "eat" ? w("cook.stageEat") : at ? w("cook.stepOf", { k: at.k, n: at.n }) : ""].filter(Boolean).join(" · ") };
++    return { lead: w("cook.cookingNow"), rest: [c.title, at ? w("cook.stepOf", { k: at.k, n: at.n }) : ""].filter(Boolean).join(" · ") };
+   }
+   if (c.stage === "carry" && c.eatenAt) {
+     const m = carryIn(c, now) ?? 0;
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/i18n/en.json ../work/b312/src/i18n/en.json
+--- src/i18n/en.json	2026-11-26 13:57:46.822487456 +0100
++++ ../work/b312/src/i18n/en.json	2026-11-27 19:18:28.464435929 +0100
+@@ -70,6 +70,24 @@
+   "plate.fit": "Fit to my target",
+   "plate.fitAgain": "Fit again",
+   "plate.prepare": "Prepare it ›",
++  "plate.startCooking": "Start cooking ›",
++  "plate.eatIt": "Eat it ›",
++  "make.cookedDone": "Cooked ›",
++  "make.cookedWaits": "Enjoy it. It waits on every page: tap I ate it when you have eaten.",
++  "make.howWasIt": "How was it?",
++  "cook.readyToEat": "Ready to eat",
++  "strip.iAteIt": "I ate it ›",
++  "today.cookedReady": "Cooked, ready to eat",
++  "today.cookingStep": "Cooking now · step {k} of {n}",
++  "today.cookingNow": "Cooking now",
++  "today.howWasIt": "How was it? ›",
++  "make.youMadeNHowMany": "You made {n} {unit}. How many did you eat?",
++  "today.whichMealWasIt": "Which meal was your {title}?",
++  "today.didYouEat": "Did you eat your {title}?",
++  "today.cookedAtNothing": "Cooked at {time}. Nothing is logged until you say.",
++  "today.notYet": "Not yet",
++  "today.notAfterAll": "Not after all",
++  "strip.iAteItAria": "{lead}: {rest}. I ate it",
+   "plate.keepAsIs": "Keep it as it is",
+   "plate.addOneFirst": "Add one food first. Chef Mealan builds the {meal} around it.",
+   "plate.add": "Add",
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/index.css ../work/b312/src/index.css
+--- src/index.css	2026-11-26 13:57:46.830487456 +0100
++++ ../work/b312/src/index.css	2026-11-27 19:18:28.464435929 +0100
+@@ -3748,3 +3748,40 @@
+ /* DT353 (0.3.195): the note on a member's recipe before its actions; Plan it's arrow, ⌄ closed and ⌃ open */
+ .mb-decide { margin: 0; font-size: var(--fs-label); line-height: 1.45; color: var(--ink); }
+ .pi-go { font-weight: 900; }
++
++/* DT312: What you make sits on the Plate, and the steps are written there */
++.mk-on-plate { margin: 14px 0; }
++.own-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
++.own-steps textarea { width: 100%; min-height: 110px; }
++
++/* DT312: the Plate ends with its exits, after What you make and the steps */
++.plate-card > .plate-end, .plate-card > .ways-out-col { order: 9; margin-top: 14px; }
++
++/* DT312: the cook ends with the question and Cooked, in one place */
++.cook-went { margin: 14px 0; }
++.cook-waits { display: block; text-align: center; margin-top: 8px; }
++
++/* DT312: a cooked meal sits in the place of its meal on Today */
++.next-is-cook > .next-planned:not(.next-cook) { display: none; }
++.next-cook { margin-bottom: 12px; }
++section.next-meal .next-cook .button-row.next-planned-acts > .pill.pill-small { min-height: 44px; }
++
++/* DT312 (Coach Milan 27 November 2026, 17:06): the Plate's main step stays in view, pinned above the tab bar, beside Chef Mealan's button */
++.plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary { position: fixed; z-index: 29; left: max(16px, calc((100vw - 640px) / 2 + 16px)); right: calc(max(16px, calc((100vw - 640px) / 2 + 16px)) + 66px); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: auto; height: 48px; box-shadow: var(--shadow-float); }
++main:has(> .plate-card .prepare-it.pill-primary), main:has(> .plate-card > .ways-out-col > .pill-primary) { padding-bottom: 150px; }
++
++/* DT312.13: Chef Mealan's one question for a cooked meal that waits */
++.eat-ask { display: flex; flex-direction: column; gap: 10px; flex-basis: 100%; margin-top: 10px; }
++.eat-ask-card { margin: 12px 0; }
++.eat-ask-card .eat-ask { margin-top: 0; }
++section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.eat-ask-card .button-row.eat-ask-acts > .pill.pill-small { min-height: 44px; flex: 1 1 0; }
++
++/* DT312.14: the Eat page's questions on the meal's page */
++.pm-portions { display: flex; flex-direction: column; gap: 10px; }
++.pm-count { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
++.pm-count > b { font-size: 22px; font-weight: 900; min-width: 22px; text-align: center; }
++.pm-form .pm-count > .pill.pill-small { width: 44px; height: 44px; padding: 0; justify-content: center; }
++.pm-count small { margin-left: auto; color: var(--muted); }
++.pm-recipe { margin: 4px 0; }
++.pm-form .pm-recipe .choice { min-height: 44px; }
++.pm-makes input { width: 64px; }
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens/HomeScreen.tsx ../work/b312/src/screens/HomeScreen.tsx
+--- src/screens/HomeScreen.tsx	2026-11-26 13:57:46.843671479 +0100
++++ ../work/b312/src/screens/HomeScreen.tsx	2026-11-27 19:01:41.518679264 +0100
+@@ -3,6 +3,7 @@
+ import { w, wn, mealV, mealName, dateText, dateV, enOnly, phoneLoc, numLocale } from "../words";
+ import { locOf } from "../lang";
+ import { say } from "../chefScript";
++import { stepAt as stepAtCook, eatAskDue } from "../cooking";
+ import { CookStrip } from "../components/CookStrip";
+ import { travelOn, placeName as placeNameOf } from "../travel";
+ import { SetupRow } from "../components/SetupRow";
+@@ -50,6 +51,9 @@
+   const [justLogged, setJustLogged] = useState<string[]>([]);
+   const logged = (id: string | null | void) => { if (id) setJustLogged((xs) => [...xs, id]); };
+   const [mealOpen, setMealOpen] = useState<string | null>(null);
++  // DT312 (Coach Milan 27 November 2026, 19:00): I ate it logs at once, everywhere; How was it? is on the logged meal's card
++  const [howOpen, setHowOpen] = useState(false);
++  const ateIt = () => { try { sessionStorage.setItem("dt312-ate", "1"); } catch { /* no storage */ } p.goOnCook(); };
+   // the 30 minute check (Y1 column 13): the card shows once Today is open 30 minutes or more after the meal
+   const [now, setNow] = useState(Date.now());
+   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
+@@ -86,6 +90,22 @@
+   const nowMin = new Date(now).getHours() * 60 + new Date(now).getMinutes();
+   const openSlots = slots.filter((s) => !closedNow.has(s.id) && toMin(s.time) + WINDOW.after >= nowMin);
+   const next = openSlots[0] ?? null;
++  // DT312 (Coach Milan 27 November 2026, 16:42): a meal that is being cooked, or is cooked, for a meal of today sits in that
++  // meal's place on Today; without a meal set it stays on the strip
++  const ck = p.state.cook && !p.state.cook.inView && (p.state.cook.stage === "make" || p.state.cook.stage === "eat") ? p.state.cook : null;
++  const ckPick = (ck?.plate as { pick?: string } | undefined)?.pick;
++  const ckSlot = ck && ckPick?.startsWith("meal:") ? slots.find((x) => x.id === ckPick.slice(5)) ?? null : null;
++  // DT312.13: a cooked meal that waits is asked about once, 30 minutes after the later of its mealtime and Cooked
++  const ckAsk = !!ck && eatAskDue(ck, ckSlot?.time ?? null, new Date());
++  const eatAsk = ck && ckAsk ? (<div className="eat-ask" role="group" aria-label={w("today.didYouEat", { title: ck.title })}>
++    <ChefLine text={w("today.didYouEat", { title: ck.title })} />
++    <small className="muted">{w("today.cookedAtNothing", { time: new Date(ck.cookedAt!).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) })}</small>
++    <div className="button-row eat-ask-acts">
++      <button type="button" className="pill pill-small" onClick={() => p.endCook()}>{w("today.notAfterAll")}</button>
++      <button type="button" className="pill pill-small" onClick={() => p.setState((s) => (s.cook ? { ...s, cook: { ...s.cook, eatAsked: ymd(new Date()) } } : s))}>{w("today.notYet")}</button>
++      <button type="button" className="pill pill-small pill-primary" onClick={ateIt}>{w("strip.iAteIt")}</button>
++    </div>
++  </div>) : null;
+   const left = Math.round(kT - dayT.kcal), pLeft = Math.max(0, Math.round(pT - dayT.protein));
+   // which meal a meal was: its slot, the meal it was logged as (a snack, or the meal the plate was sized for), else the meal
+   // nearest its time within two hours, else a snack
+@@ -177,7 +197,7 @@
+   const todayLine = (d: PlanDay) => (minor ? schoolLine(d) : dayKindOf(d, ls) === "study" ? studyLine({ ...d, study: true }) : planLine(d));
+   const openedMeal = mealOpen ? p.state.feedback.find((f) => f.id === mealOpen) ?? null : null;
+   if (openedMeal) {
+-    return <PastMeal p={p} f={openedMeal} day={w("tab.today")} slot={openedMeal.slot?.name ? mealName(openedMeal.slot.name) : undefined} back={() => setMealOpen(null)}
++    return <PastMeal p={p} f={openedMeal} day={w("tab.today")} slot={openedMeal.slot?.name ? mealName(openedMeal.slot.name) : undefined} start={howOpen ? "change" : undefined} back={() => { setMealOpen(null); setHowOpen(false); }}
+       onChange={(ch) => p.changeCard(openedMeal.id, ch)} onDelete={() => { p.deleteCard(openedMeal.id); setMealOpen(null); }} />;
+   }
+   return (
+@@ -245,7 +265,7 @@
+       {/* DT260 (board Stories195; Coach Milan 09:16): new ways, below the title and below the goal */}
+       {!clientName && <HowToToday open={() => p.openMenu("howto")} />}
+       {/* DT214 v2 (0.3.53, board Stories162): while a cook runs, the strip under the My goal block */}
+-      <CookStrip p={p} />
++      {!ckSlot && (eatAsk ? <section className="card eat-ask-card">{eatAsk}</section> : <CookStrip p={p} />)}
+       {/* DT189 (0.3.31): the strip in words instead of a number on an icon; it opens Clients on the list */}
+       {p.isCoach && p.waiting.length > 0 && (
+         <button className="strip strip-button" onClick={() => setTab("clients")}>{waitingWords(p.waiting)}</button>
+@@ -281,7 +301,15 @@
+           DT130 (0.2.110): the tap opens the meal camera, with Your photos */}
+       {/* DT138 (0.2.122; Milan 28 October 16:02 and 16:09): Today is about the day and its reports, so the Photo of my meal card
+           is gone from here. Foods are added on the Plate (Photo of my meal is there) and on Foods. */}
+-      <section className="next-meal">
++      <section className={`next-meal${ckSlot && next?.id === ckSlot.id ? " next-is-cook" : ""}`}>
++        {ck && ckSlot && (() => { const at = stepAtCook(ck); return (
++          <div className="card next-planned next-cook">
++            <p className="label next-head">{mealName(ckSlot.name)}, {ckSlot.time}</p>
++            <div className="next-planned-text"><b>{ck.title}</b><small>{ck.stage === "eat" ? w("today.cookedReady") : at ? w("today.cookingStep", { k: at.k, n: at.n }) : w("today.cookingNow")}</small></div>
++            {eatAsk ?? <div className="button-row next-planned-acts">
++              <button type="button" className="pill pill-small pill-primary" onClick={() => (ck.stage === "eat" ? ateIt() : p.goOnCook())}>{w(ck.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</button>
++            </div>}
++          </div>); })()}
+         {next && nextHeld
+           ? <div className="card next-planned" role="button" tabIndex={0} aria-label={w("today.seeMeal", { title: nextHeld.title })}
+               onClick={(e) => { if ((e.target as HTMLElement).closest(".button-row")) return; openSlotMeal(key, next, nextHeld, makeNext); }}
+@@ -438,6 +466,7 @@
+               {/* DT308.11 (0.3.157, board Stories242, frame j): a plate logged with Ate it: Undo puts it back on the Plate */}
+               {!justLogged.includes(f.id) && p.ateBack?.cardId === f.id && <button type="button" className="pill pill-small meal-undo" onClick={() => p.undoAte()}>{w("today.undo")}</button>}
+               <button type="button" className="pill pill-small meal-change" onClick={() => setMealOpen(f.id)}>{w("today.changeOrDelete")}</button>
++              {f.status === "eaten" && !f.taste && <button type="button" className="pill pill-small pill-primary meal-how" onClick={() => { setHowOpen(true); setMealOpen(f.id); }}>{w("today.howWasIt")}</button>}
+             </div>
+             {(!r || p.profile.coachId) && (
+               <div className="button-row log-actions">
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens/JourneyScreen.tsx ../work/b312/src/screens/JourneyScreen.tsx
+--- src/screens/JourneyScreen.tsx	2026-11-26 13:57:46.846487457 +0100
++++ ../work/b312/src/screens/JourneyScreen.tsx	2026-11-27 19:05:51.437950575 +0100
+@@ -115,6 +115,8 @@
+ const readFile = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
+ 
+ const STEPS = ["in", "recipe", "make", "made", "after"] as const;
++// DT312: runs once when it is switched on (I ate it logs at once)
++function Once({ on, run }: { on: boolean; run: () => void }) { useEffect(() => { if (on) run(); }, [on]); /* eslint-disable-line react-hooks/exhaustive-deps */ return null; }
+ // DT94 (0.2.88, board Stories60; Milan 24 October 13:58): three phases in place of five steps. Craft is the Plate and the steps
+ // (in, recipe, make), Make is making it (made), Feedback is How was it (after).
+ // DT211 v8 (0.3.53, board Stories158): the third step is Eat, everywhere
+@@ -140,7 +142,7 @@
+     <div className="step-head">
+       {back}
+       {/* DT224 (0.3.60, board Stories165): an empty Plate is the start screen; Craft, Make, Eat once it holds something */}
+-      {!bare && <div className="phase-bar" aria-label={w("plate.phaseOf", { n: ph + 1, phase: phaseWord(PHASES[ph]) })}>{PHASES.map((x, i) => <span key={x} className={i <= ph ? "on" : ""}><i />{phaseWord(x)}</span>)}</div>}
++      {false && !bare && <div className="phase-bar" aria-label={w("plate.phaseOf", { n: ph + 1, phase: phaseWord(PHASES[ph]) })}>{PHASES.map((x, i) => <span key={x} className={i <= ph ? "on" : ""}><i />{phaseWord(x)}</span>)}</div>}
+       {/* DT308 (0.3.154, board Stories236): on an empty plate the title is a placeholder, Meal title, with a pencil that puts you in it */}
+       {nameField?.pen ? <div className="title-row"><input className="title-input" aria-label={w("make.nameOfTheMeal")} value={nameField.value} placeholder={nameField.placeholder} onChange={(e) => nameField.onChange(e.target.value)} onBlur={(e) => nameField.onCommit?.(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} enterKeyHint="done" /><button type="button" className="icon title-pen" aria-label={w("plate.editTitle")} onClick={(e) => (e.currentTarget.previousElementSibling as HTMLInputElement | null)?.focus()}><Pencil size={18} /></button></div>
+         : nameField ? <input className="title-input" aria-label={w("make.nameOfTheMeal")} value={nameField.value} placeholder={nameField.placeholder} onChange={(e) => nameField.onChange(e.target.value)} onBlur={(e) => nameField.onCommit?.(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} enterKeyHint="done" /> : <h2>{title}</h2>}
+@@ -195,6 +197,10 @@
+   const [plateSteps, setPlateSteps] = useState<{ steps: string[]; sig: string; foods?: string; its?: Ingredient[]; moves?: import("../pilot").StepMoves } | null>(() => (ui0.plateSteps as any) ?? null);
+   const [plateDraft, setPlateDraft] = useState<string>("");
+   const [ownSteps, setOwnSteps] = useState<string | null>(null);
++  // DT312 (board DT312, Coach Milan 27 November 2026, 14:33): the Plate is where the dish and its steps are made; it ends with
++  // Start cooking or Eat it. Cooked ends the cooking; the meal waits on every tab until I ate it, and only then How was it?
++  const [toTable, setToTable] = useState(false);
++  const [stepsAll, setStepsAll] = useState(false);
+   // When Mealan produces options, the first one becomes the recipe on screen.
+   useEffect(() => {
+     if (options.length && (step === "recipe" || step === "in")) {
+@@ -1264,13 +1270,13 @@
+     add(pick); notify(w("plate.gOnThePlate", { grams: fmt(startGrams(pick, mealX), 0), food: cookName(pick.name).short.toLowerCase() }));
+   };
+   const wayButton = (gw: GateWay, k: number) => {
+-    const primary = k === 0 ? " pill-primary" : "";
+-    if (gw === "protein") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => addBase("Protein base")}>{w("make.addAProteinBase")}</button>;
+-    if (gw === "carb") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => addBase("Carb base")}>{w("make.addACarbBase")}</button>;
+-    if (gw === "snack") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => p.setPick("snack")}>{w("make.makeItASnack")}</button>;
+-    if (gw === "nocook") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => p.openOut("plate")}>{w("plate.askNoCooking")}</button>;
++    const primary = k === 0 ? " pill-action gate-first" : ""; const hat = k === 0 ? <ChefHat size={16} /> : null;
++    if (gw === "protein") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => addBase("Protein base")}>{hat}{hat ? " " : ""}{w("make.addAProteinBase")}</button>;
++    if (gw === "carb") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => addBase("Carb base")}>{hat}{hat ? " " : ""}{w("make.addACarbBase")}</button>;
++    if (gw === "snack") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => p.setPick("snack")}>{hat}{hat ? " " : ""}{w("make.makeItASnack")}</button>;
++    if (gw === "nocook") return <button key={gw} className={`pill pill-small${primary}`} onClick={() => p.openOut("plate")}>{hat}{hat ? " " : ""}{w("plate.askNoCooking")}</button>;
+     if (gw === "window") return null;
+-    return <button key={gw} className="pill pill-small" onClick={() => setGateKept(dishSig)}>{w("make.keepItAsItIs")}</button>;
++    return <button key={gw} className="pill pill-small" onClick={() => setGateKept(dishSig)}>{hat}{hat ? " " : ""}{w("make.keepItAsItIs")}</button>;
+   };
+   const gateLine = (name: string, g: GateLine) => edgeOf(g) ? (
+     <div key={name} className="gate-line-row gate-edge">
+@@ -1377,8 +1383,8 @@
+   }, [p.cookNow, step, items.length, state.openRecipe]); // eslint-disable-line react-hooks/exhaustive-deps
+   function keepAsIs() { setChef(null); if (p.filling && plateWhen === "past") { addPast(); return; } if (p.filling?.mode !== "eat" && p.filling) putInSlot(items); else { setState((s) => ({ ...s, portion: null, title: s.title || "DaaM" })); setMethod(null);
+     // DT94: a plate whose steps are already on the Plate is locked here and goes straight to Make
+-    if (cooksPlate(items) && stepsHold(items)) { setStep("made"); return; }
+-    setStep("make"); startPlateSteps(); } }
++    if (readyNow()) { setToTable(true); setStep("after"); return; }
++    setStep("made"); } }
+   // DT89 (0.2.87, board Stories58): a plate you cook (Chef Mealan's dinner, or a food that goes in raw or dry) gets steps on How
+   // to make it, never the ways to eat a bowl. Chef Mealan drafts them once for these foods and amounts; a changed plate, again.
+   const plateSig = (its: Ingredient[]) => its.map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
+@@ -1427,6 +1433,9 @@
+   // ---- DT214 v2 (0.3.53, board Stories162): the cook. It starts when Make (or Eat) opens, keeps every tick, photo and answer
+   // as you go, and says where it stands on every tab. ----
+   const inCook = !!state.cook?.inView;
++  // DT312: a plate that needs no cooking: no recipe behind it, no steps, nothing raw or dry on it
++  const readyNow = () => !rec && !(cookRecipe?.steps?.length) && !cooksPlate(items) && !(plateSteps && plateSteps.steps.length > 0) && partsOf(items).length === 0;
++  useEffect(() => { if (!toTable || step !== "after") return; const c = state.cook; if (!c?.inView || c.stage !== "eat" || c.ui?.step !== "after") return; setToTable(false); setTab("home"); }, [toTable, step, state.cook]); // eslint-disable-line react-hooks/exhaustive-deps
+   const noMake = !!p.filling && plateWhen !== "now";
+   // the recipe being cooked: the one that came in, or the one the plate is (its name)
+   const cookRecipe = rec ?? ((m) => (m ? shownMeal(m, recLang) : m))(state.meals.find((m) => (p.filling?.mealId ? m.id === p.filling.mealId : !!state.title && m.title === state.title) && m.items.length > 0));
+@@ -1445,12 +1454,17 @@
+       const c = s.cook; if (!c?.inView) return s;
+       const stage = c.stage === "make" || c.stage === "eat" ? (step === "after" ? "eat" : "make") : c.stage;
+       const name = s.title && s.title !== "DaaM" ? s.title.slice(0, 60) : c.title, n = stepsOfCook || c.steps;
+-      if (stage === c.stage && n === c.steps && name === c.title && JSON.stringify(c.ui) === JSON.stringify(ui)) return s;
+-      return { ...s, cook: { ...c, ui, stage, title: name, ...(n ? { steps: n } : {}) } };
++      if (stage === c.stage && n === c.steps && name === c.title && JSON.stringify(c.ui) === JSON.stringify(ui) && !(stage === "eat" && !c.cookedAt)) return s;
++      return { ...s, cook: { ...c, ui, stage, title: name, ...(n ? { steps: n } : {}), ...(stage === "eat" && !c.cookedAt ? { cookedAt: new Date().toISOString() } : {}) } };
+     });
+   }, [inCook, step, ticks, stepPhotos, plate, went, different, ate, eatN, madeN, keepMade, good, note, title, method, pmode, makeAll, way, plateSteps, madeBy, tried, stepsOfCook]); // eslint-disable-line react-hooks/exhaustive-deps
+   // coming back to Make in the middle of a cook, Chef Mealan asks before anything else
+   const [resumeAsk, setResumeAsk] = useState(() => !!state.cook?.inView && cookStarted(state.cook) && step === "made");
++  // DT312, one cook (Coach Milan 27 November 2026, 16:16): every way in opens cook mode; the Make page is no screen of its own
++  useEffect(() => { if (step === "made" && !cooking && p.travel?.kitchen !== "hotel") { setResumeAsk(false); setCooking(true); } }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
++  // DT312: I ate it logs at once: the cook comes in, is saved with what is known (one portion of a recipe with servings, or the plate), and Today shows it
++  const [autoAte, setAutoAte] = useState(false);
++  useEffect(() => { if (step !== "after" || !inCook) return; let on = false; try { on = sessionStorage.getItem("dt312-ate") === "1"; if (on) sessionStorage.removeItem("dt312-ate"); } catch { /* no storage */ } if (on) setAutoAte(true); }, [step, inCook]); // eslint-disable-line react-hooks/exhaustive-deps
+   // DT212 v4 (board Stories159): Read the photo again asks first
+   const [readAgain, setReadAgain] = useState(false);
+   // DT223 (0.3.60): from cook mode the photo is the recipe's step picture, taken again or not (keep)
+@@ -1883,8 +1897,8 @@
+     else if (p.filling) { setState((s) => ({ ...s, plannedAt: undefined })); p.setFilling(null); }
+     setLiveAsk(null); setLineOpen(false);
+     setState((s) => ({ ...s, portion: null, title: s.title || "DaaM" })); setMethod(null);
+-    if (cooksPlate(items) && stepsHold(items)) { setStep("made"); return; }
+-    setStep("make"); startPlateSteps();
++    if (readyNow()) { setToTable(true); setStep("after"); return; }
++    setStep("made");
+   };
+   // Plan it: the plate into a meal of the plan. set: the meal is free; add: one more dish in it; replace: in its place.
+   // The plate is saved in My recipes as today (the same foods under the same name are that recipe, no copy).
+@@ -2008,7 +2022,7 @@
+   // B151: the end of a plate you build yourself has no question: Prepare it (or Prepare it again), and Save it to My recipes
+   const liveEndShown = liveOn && step === "in" && items.length > 0;
+   const liveEndEl = plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {},
+-    live: { prepare: madeBy && items.length > 0 ? null : livePrepare } });
++    live: { prepare: madeBy && items.length > 0 ? null : livePrepare, label: w(readyNow() ? "plate.eatIt" : "plate.startCooking") } });
+   // the photo's own card with Ate it and Ate half is for a plate whose meal is set, as in 0.3.156
+   const mpSay = !!state.photo && state.photo.who !== "idea" && items.length > 0 && !p.filling && !p.recordNow && !unset;
+   // with no meal set his card keeps his word, Add a food and Don't count it; Ate it is the end's, which asks for the meal first
+@@ -2039,6 +2053,10 @@
+   // DT307.3: + Add more opens the Plate with + Add more to your plate already open
+   const addMoreFromRead = () => { setState((s) => (s.photo ? { ...s, photo: { ...s.photo, view: undefined } } : s)); setQ(""); setMoreOpen(true); window.setTimeout(() => document.querySelector(".add-more-top")?.scrollIntoView({ block: "center" }), 60); };
+   const readCard = readView ? plateRead({ rvKeep, setRvKeep, cancelMeal, addMore: addMoreFromRead, backEl: backToPhoto("rv-back-end"), checksEl: plateChecks({ items, memberFoods: p.memberFoods, region: p.region, setState, state, uid, updateItem }), endEl, unset, autoTitle, bigN, clearPlate, dayLine, dayNums, dishNow, dishOfMeal, extrasText, items, mealDate, mealSlot, mealWord, notify, numbersOpen, nutri, p, photoMeal, photoTime, pickSlot, planNow, plateMeal, plateWhen, putInSlot, readoutEl, rvEat, rvEdit, rvGrams, rvPlan, setRvEat, setRvEdit, setRvGrams, setRvPlan, setShotAt, setState, setStep, setTab, shotAt, sizeRef, slotV, state, t, updateItem }) : null;
++  const OwnStepsBox = ownSteps === null ? null : (<div className="own-steps">
++    <textarea aria-label={w("make.yourStepsOnePerLine")} placeholder={w("make.oneStepPerLine")} value={ownSteps} rows={Math.max(4, ownSteps.split("\n").length + 1)} onChange={(e) => setOwnSteps(e.target.value)} />
++    <div className="button-row"><button className="pill pill-small pill-primary" disabled={!ownSteps.trim()} onClick={() => { const lines = ownSteps.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 12); setPlateSteps({ steps: lines, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) }); setOwnSteps(null); setPlateDraft(""); }}>{w("make.keepMySteps")}</button><button className="pill pill-small" onClick={() => setOwnSteps(null)}>{w("recipe.cancel")}</button></div>
++  </div>);
+   if (step === "in" && inQuestion) return (<>{ownHead ? null : inHead}{!p.cookOpenAsk && <CookStrip p={p} />}{inQuestion}</>);
+   if (step === "in")
+     return (
+@@ -2347,7 +2365,7 @@
+               </div>
+             ) : <button type="button" className="pill pill-wide pill-action add-more-open" onClick={() => { setQ(""); setMoreOpen(true); }}>+ {w("plate.addMore")}</button>)}
+             {/* DT308.7: Prepare it stands right under + Add more to your plate */}
+-            {!liveOn && plainWays && items.length > 0 && !partsMode && !(finishedDish && (!p.filling || p.filling.mode === "eat")) && <button className="pill pill-wide prepare-it" onClick={keepAsIs}>{p.filling && p.filling.mode !== "eat" ? (fit ? w("plate.putItIn", { slot: slotV(p.filling) }) : w("plate.keepAsIs")) : w("plate.prepare")}</button>}
++            {!liveOn && plainWays && items.length > 0 && !partsMode && !(finishedDish && (!p.filling || p.filling.mode === "eat")) && <button className={`pill pill-wide prepare-it${p.filling && p.filling.mode !== "eat" ? "" : " pill-primary"}`} onClick={keepAsIs}>{p.filling && p.filling.mode !== "eat" ? (fit ? w("plate.putItIn", { slot: slotV(p.filling) }) : w("plate.keepAsIs")) : w(readyNow() ? "plate.eatIt" : "plate.startCooking")}</button>}
+             {/* DT308.11 (0.3.157, board Stories242): the plate ends with What do you do with it? */}
+             {endShown && !partsMode && endEl}
+             {liveEndShown && !partsMode && liveEndEl}
+@@ -2376,11 +2394,13 @@
+               <ol className="rp-steps steps-old">{plateSteps.steps.slice(0, 3).map((x, k) => <li key={k}><span>{k + 1}</span><div className="rp-step-text">{stepParts(tempsIn(x), plateSteps.its!).map((pt, j) => ("text" in pt ? pt.text : <b key={j} className="st-amt">{pt.label}</b>))}</div></li>)}</ol>
+               <div className="button-row">{p.ai.on && <button className="pill pill-small pill-primary" onClick={() => startPlateSteps(true)}>{w("make.redraftForTheseFoods")}</button>}<button className="link" onClick={() => setPlateSteps({ ...plateSteps, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) })}>{w("make.keepThem")}</button></div>
+             </>) : stepsHold(items) && plateSteps ? (<>
+-              <ol className="rp-steps">{plateSteps.steps.slice(0, 3).map((x, k) => <li key={k}><span>{k + 1}</span><div className="rp-step-text">{stepParts(tempsIn(x), items).map((pt, j) => ("text" in pt ? pt.text : <b key={j} className="st-amt">{pt.label}</b>))}</div></li>)}</ol>
+-              <div className="button-row">{plateSteps.steps.length > 3 && <button className="link" onClick={() => setStep("make")}>{w("plate.showAllN", { n: plateSteps.steps.length })}</button>}<button className="pill pill-small pill-action" onClick={() => setStep("make")}>{w("make.changeTheSteps")}</button></div>
++              <ol className="rp-steps">{plateSteps.steps.slice(0, stepsAll ? 99 : 3).map((x, k) => <li key={k}><span>{k + 1}</span><div className="rp-step-text">{stepParts(tempsIn(x), items).map((pt, j) => ("text" in pt ? pt.text : <b key={j} className="st-amt">{pt.label}</b>))}</div></li>)}</ol>
++              <div className="button-row">{plateSteps.steps.length > 3 && !stepsAll && <button className="link" onClick={() => setStepsAll(true)}>{w("plate.showAllN", { n: plateSteps.steps.length })}</button>}{ownSteps === null && <button className="pill pill-small pill-action" onClick={() => setOwnSteps(plateSteps.steps.join("\n"))}>{w("make.changeTheSteps")}</button>}</div>
++              {ownSteps !== null && OwnStepsBox}
+             </>) : (<>
+               {plateDraft === "working" ? <ThinkingCard className="rq-drafting" title={w("make.writingSteps")} /> : plateDraft ? <small className="rq-drafting">{plateDraft}</small> : <small className="muted">{p.ai.on ? w("make.writesAtAmounts") : w("make.writeThemBeforeYouLock")}</small>}
+-              <div className="button-row">{p.ai.on && plateDraft !== "working" && <button className="pill pill-small pill-primary" onClick={() => startPlateSteps(true)}>{plateDraft ? w("make.tryAgain") : w("make.draftWithChef")}</button>}<button className="pill pill-small pill-action" onClick={() => { setStep("make"); }}>{w("make.writeMyOwn")}</button></div>
++              <div className="button-row">{p.ai.on && plateDraft !== "working" && <button className="pill pill-small pill-action" onClick={() => startPlateSteps(true)}><ChefHat size={16} /> {plateDraft ? w("make.tryAgain") : w("make.draftWithChef")}</button>}{ownSteps === null && <button className="pill pill-small pill-action" onClick={() => setOwnSteps("")}>{w("make.writeMyOwn")}</button>}</div>
++              {ownSteps !== null && OwnStepsBox}
+             </>)}
+           </section>
+         )}
+@@ -2529,7 +2549,7 @@
+           {imported && rec ? (<>
+             {/* PF A6 (0.2.35, Milan 23:11 and 23:21 on 17 October, back after the 0.2.27 revert): Make it as it is is not Chef
+                 Mealan's work, so no hat; the two ways are his, so both carry it. Wording and icons only: the ways work as before. */}
+-            <button className="pill pill-primary pill-wide" onClick={keepAsIs}>{!way && pd !== null && pdRef !== null && pd < pdRef - 0.05 ? w("make.prepareItAsItIs") : w("plate.prepare")}</button>
++            <button className="pill pill-primary pill-wide" onClick={keepAsIs}>{w("plate.startCooking")}</button>
+             {way && <button className="pill pill-wide" onClick={backToOriginal}>{w("make.backToTheOriginal")}</button>}
+             {!way && pd !== null && pdRef !== null && pd < pdRef - 0.05 && p.ai.on && (
+               <div className="in-ways">
+@@ -2544,7 +2564,7 @@
+             )}
+           </>) : madeBy && items.length > 0 ? (<>
+             {/* Chef Mealan's meal is on the plate (CH3): make it, or ask again from the plate as it was */}
+-            <button className="pill pill-primary pill-wide" onClick={keepAsIs}><ChefHat size={18} /> {p.filling && plateWhen === "plan" ? w("plate.putItIn", { slot: slotV(p.filling) }) : w("plate.prepare")}</button>
++            <button className="pill pill-primary pill-wide" onClick={keepAsIs}><ChefHat size={18} /> {p.filling && plateWhen === "plan" ? w("plate.putItIn", { slot: slotV(p.filling) }) : w("plate.startCooking")}</button>
+             <button className="pill pill-wide" onClick={() => { const m = madeBy; setMadeBy(null); setState((s) => ({ ...s, items: m.from, title: m.title0, portion: null, cooking: undefined, cookingFor: undefined })); void askChef(m.from, m.tried); }}>{w("make.otherIdeas")}</button>
+           </>) : state.photo?.who === "idea" && items.length > 0 ? null /* DT130: an idea's buttons are in Chef Mealan's card above */ : (<>
+           {/* DT149 (0.2.130): a meal of a day gone by is what you ate: no Fit, one button puts it in at the meal's time */}
+@@ -2563,6 +2583,20 @@
+         {otherDishes.length > 0 && !fillsNow && items.length > 0 && <small className="muted dish-fit-note">{w("dish.fitOne", { dish: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), other: otherDishes.map((f) => f.meal.title).join(", ") })}</small>}
+         {!imported && !madeBy && items.length === 0 && !!p.filling && <small className="ways-label ways-wait">{w("plate.addOneFirst", { meal: chefable && mealSlot ? mealV(mealSlot.name, true) : wordV("meal.meal") })}</small>}
+         {/* RP1 (0.2.25, Milan 17:42 and 19:43): the recipe's steps, to review on the Plate before you make it */}
++        {imported && rec?.makes && rec.makes.n >= 2 && (() => {
++          const wP = pmode === "whole" && !way, mW = wP || (makeAll ?? rec.makes!.n >= 4), sP = pmode === "sized" && !!mealNeed && !way;
++          const yrs = wP ? 1 : sP ? yourPortions(kcalOfItems(rec.items), kcalOfItems(items)) : rec.makes!.n, lK = yrs - 1, one = oneOf(rec), onePl = pmode === "recipe" && !way;
++          const tE = aggregate(items), pdE = density(tE.protein, tE.calories), tM = aggregate(mW ? rec.items : items);
++          return (<section className="card mk-card mk-on-plate" aria-label={w("make.whatYouMake")}>
++            <b>{w("make.whatYouMake")}</b>
++            {!wP && <div className="moments">
++              <button className={`choice ${mW ? "on" : ""}`} aria-pressed={mW} onClick={() => setMakeAll(true)}>{w("make.theWholeRecipe")}</button>
++              <button className={`choice ${!mW ? "on" : ""}`} aria-pressed={!mW} onClick={() => setMakeAll(false)}>{w("make.justYourPlate")}</button>
++            </div>}
++            <div className="mk-eat mk-make"><span><b>{w("make.youMake")}</b> {mW ? (sP ? w("make.wholeAbout", { yours: yrs, many: mealsW }) : w("make.wholeRecipeLow")) : onePl ? w("make.oneUnit", { one }) : w("make.yourPlate")}</span><span>{w("make.gKcal", { g: fmt(tM.weight, 0), kcal: fmt(tM.calories, 0) })}</span></div>
++            <div className="mk-eat"><span><b>{w("make.youEat")}</b> {wP ? w("make.wholeRecipeLow") : sP ? w("make.oneMeal", { meal: mealW }) : onePl ? w("make.oneUnit", { one }) : w("make.yourPlate")}</span><span>{w("make.gKcalPd", { g: fmt(tE.weight, 0), kcal: fmt(tE.calories, 0), pd: pdText(pdE) })}</span></div>
++            <small className="muted">{mW ? (lK < 1 ? w("make.stepsWholePlate", { plate: w("make.yourPlateIsTheWhole") }) : wn("make.stepsWholeLeft", lK, { left: sP ? nMeals(lK) : countUnit(lK, rec) })) : w("make.recipeMakesN", { n: rec.makes!.n })}</small>
++          </section>); })()}
+         {imported && rec && (rec.steps?.length || rec.source?.steps?.length) ? (
+           <section className="card in-steps in-steps-plate" aria-label={w("make.theRecipeSSteps")}>
+             <b>{w("make.steps")}</b>
+@@ -2884,7 +2918,7 @@
+     const tick = (k: number) => setTicks((tk) => { const n = new Set(tk); if (n.has(`s${k}`)) n.delete(`s${k}`); else n.add(`s${k}`); return n; });
+     return (
+       <>
+-        {Head({ back: "make", title: w("make.makeDish", { dish: dishName }), sub: madeSteps.length ? w("make.tickTheStepsAsYou") : w("make.aPhotoOrTwo") })}
++        {Head({ back: "in", title: w("make.makeDish", { dish: dishName }), sub: madeSteps.length ? w("make.tickTheStepsAsYou") : w("make.aPhotoOrTwo") })}
+         {/* DT214 v2 (0.3.53): a food scanned while cooking, used in the dish: what it replaces, or Add it */}
+         {p.useInCook && (() => { const f = p.useInCook!, short = f.name.split(",")[0].trim(); return (
+           <section className="chef-ask" aria-label={w("make.useInDish", { food: short, dish: dishName })}>
+@@ -2912,9 +2946,9 @@
+             <small className="muted">{w("make.oneBigStepAtA")}</small>
+           </div>
+         )}
+-        {cooking && madeSteps.length > 0 && <PairedCookMode notify={p.notify} title={(state.title && state.title !== "DaaM" ? state.title : autoTitle(items))} steps={madeSteps} moves={madeMoves} items={stepItems}
++        {cooking && <PairedCookMode notify={p.notify} title={(state.title && state.title !== "DaaM" ? state.title : autoTitle(items))} steps={madeSteps} moves={madeMoves} items={stepItems}
+           ticks={new Set(madeSteps.map((_, k) => k).filter((k) => ticks.has(`s${k}`)))}
+-          onTick={(k) => setTicks((tk) => { const n = new Set(tk); n.add(`s${k}`); return n; })} onClose={() => setCooking(false)}
++          onTick={(k) => setTicks((tk) => { const n = new Set(tk); n.add(`s${k}`); return n; })} onClose={() => { setCooking(false); setTab("home"); }}
+           ask={p.ai.on ? async (question, at, history) => {
+             // DT175 (0.3.17): the question goes with the recipe, this step, the amounts cooked, the kitchen and the tools
+             const r = await fetch("/api/cook-ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, step: at, steps: madeSteps.map((x) => stepText(x, stepItems)), title: state.title || autoTitle(items), items: stepItems.filter((i) => i.grams > 0).map((i) => ({ name: i.food.name, grams: i.grams, protein: i.food.protein, calories: i.food.calories })), equipment: equipmentOf(p.personal), kitchens: p.personal.kitchens ?? [], history }) });
+@@ -2928,7 +2962,9 @@
+             // DT222 (0.3.60, board Stories165): done leads to Eat: the meal's photo, then Cooked. Next: Eat
+             since: state.cook?.startedAt,
+             mealPhoto: { src: plate, take: (file) => { const r = new FileReader(); r.onload = () => thumbnailBase64(String(r.result), 480).then(setPlate).catch(() => {}); r.readAsDataURL(file); } },
+-            eat: () => { setCooking(false); log("made", { went, photos: Object.keys(stepPhotos).length + (plate ? 1 : 0), from: "cook" }); setStep("after"); },
++            eat: () => { setCooking(false); log("made", { went, photos: Object.keys(stepPhotos).length + (plate ? 1 : 0), from: "cook" }); setToTable(true); setStep("after"); },
++            cookedLabel: w("make.cookedDone"), cookedLine: w("make.cookedWaits"), noMake: true,
++            went: { ask: say("howCooking"), value: went, set: setWent, asLabel: rec ? w("make.allAsTheRecipeSays") : w("make.asTheStepsSay"), notLabel: rec ? w("make.notAsTheRecipeSays") : w("make.notAsTheStepsSay"), different, setDifferent, placeholder: w("make.whatWasDifferent") },
+             // DT223 (0.3.60): a photo of this step, kept with the recipe when there is one
+             stepPhoto: { take: (k, file) => stepPhotoFile(k, file, true), kept: !!(cookRecipe && cookRecipe.steps?.length) },
+           }} />}
+@@ -2989,8 +3025,8 @@
+           {went === "not" && <button className="pill pill-small pill-action" onClick={() => p.openOut()}>{w("make.helpMeWithMakingIt")}</button>}
+         </div>
+         <div className="next-step">
+-          <button className="pill pill-primary pill-wide" onClick={() => { log("made", { went, photos: Object.keys(stepPhotos).length + (plate ? 1 : 0) }); setStep("after"); }}>{w("make.cookedNextEat")}</button>
+-          <small className="muted">{w("make.howMuchYouAteAnd")}</small>
++          <button className="pill pill-primary pill-wide" onClick={() => { log("made", { went, photos: Object.keys(stepPhotos).length + (plate ? 1 : 0) }); setToTable(true); setStep("after"); }}>{w("make.cookedDone")}</button>
++          <small className="muted">{w("make.cookedWaits")}</small>
+         </div>
+       </>
+     );
+@@ -3109,7 +3145,7 @@
+         const placeCard = (c: Feedback, list: Feedback[]) => (into ? list.map((f) => (f.id === into.id ? updateWith(f, c) : f)) : [c, ...list]);
+         const coverNow = status === "eaten" && allPhotos.length ? allPhotos[allPhotos.length - 1] : null;
+         // a plate that is a recipe as it stands (0.2.3): the card points at that recipe, no second copy
+-        const keep = changedFrom ? recipeChoice === "new" && status === "eaten" : !origin && saveRecipe && status === "eaten";
++        const keep = changedFrom ? recipeChoice === "new" && status === "eaten" : !origin && saveRecipe && !autoAte && status === "eaten";
+         const updateBase = changedFrom && recipeChoice === "update" && status === "eaten" ? changedFrom : null;
+         if (triedNow) log("recipe_fit", { way: triedNow.kind, result: triedNow.result });
+         // B160 (0.3.187): Update my recipe after meals were logged from it today or yesterday: asked on the recipe's page, once
+@@ -3139,14 +3175,22 @@
+         setWay(null); setTried(null);
+         setMakeAll(null); setTicks(new Set()); setCooking(false); setMkDraft(""); setMkDrafted(false);
+         setMadeBy(null); setPlateSteps(null); setPlateDraft(""); setOwnSteps(null);
+-        if (landId) p.landOnRecipe(landId, landLine, keep ? w("make.savedInMine") : w("make.madeToday"));
++        if (landId && !autoAte) p.landOnRecipe(landId, landLine, keep ? w("make.savedInMine") : w("make.madeToday"));
+         else setTab("home");
++        setAutoAte(false);
+         setRecipeChoice(null); setNewRecipeName(null); eatSlot.current = null; setEndCal(null);
+         p.setKind("meal"); p.setPick(null); setGood(null); setNote(""); setTitle(""); setPlate(""); setStepPhotos({}); setTouched(new Set()); setSuggest(null); setSharing(false); setShareWhy(null); resetMade(); setStep("in");
+   };
++  // DT312: I ate it with no meal set: only the meal is asked, then it is logged
++  if (autoAte && eatCal) return (<>
++    <ChefLine text={w("today.whichMealWasIt", { title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items) })} />
++    <div className="eat-cal eat-cal-only">{eatCal}</div>
++    <button type="button" className="link" onClick={() => { setAutoAte(false); setEndCal(null); setTab("home"); }}>{w("today.notNow")}</button>
++  </>);
+   return (
+     <>
+-      {Head({ back: "made", title: w("make.eatHowWasIt"), sub: w("make.howMuchYouAteAnd2") })}
++      <Once on={autoAte} run={() => liveSave()} />
++      {Head({ back: readyNow() ? "in" : "made", title: w("make.howWasIt"), sub: w("make.howMuchYouAteAnd2") })}
+       {/* DT211 v8 (0.3.53, board Stories158): the final photo comes along from Make; Chef Mealan asks, in his lines */}
+       {plate && <div className="eat-final"><img src={plate} alt={w("make.yourMeal")} /><small className="muted">{w("make.yourMealFromMake")}</small></div>}
+       <div className="cook-q">
+@@ -3172,14 +3216,14 @@
+         {ate === "all" && wholeN - eatN > 0 && <small className="eat-left">{wn("make.leftToEat", wholeN - eatN, { count: countUnit(wholeN - eatN, rec) })}</small>}
+         <div className="reasons">
+           <button className={`choice ${ate === "all" && eatN === wholeN ? "on" : ""}`} onClick={() => { setAte("all"); setEatN(wholeN); setBigAsk(false); }}>{w("make.allN", { n: wholeN })}</button>
+-          {([["later", w("make.laterToday")], ["not", w("make.notAfterAll")]] as const).map(([k, l]) => (
++          {([["not", w("make.notAfterAll")]] as const).map(([k, l]) => (
+             <button key={k} className={`choice ${ate === k ? "on" : ""}`} onClick={() => { setAte(ate === k ? "all" : k); setBigAsk(false); }}>{l}</button>
+           ))}
+         </div>
+       </> : <>
+         <div className="reasons">
+           {/* B138 (0.3.140; Coach Milan 12 November 13:58, Go 14:00): A portion is a line, so it speaks the app's language */}
+-          {([["all", w("make.allOfIt")], ["portion", w("make.aPortion")], ["later", w("make.laterToday")], ["not", w("make.notAfterAll")]] as const).map(([k, l]) => (
++          {([["all", w("make.allOfIt")], ["portion", w("make.aPortion")], ["not", w("make.notAfterAll")]] as const).map(([k, l]) => (
+             <button key={k} className={`choice ${ate === k ? "on" : ""}`} onClick={() => { setAte(k); setBigAsk(false); }}>{l}</button>
+           ))}
+         </div>
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' src/screens/PlateEnd.tsx ../work/b312/src/screens/PlateEnd.tsx
+--- src/screens/PlateEnd.tsx	2026-11-26 13:57:46.846487457 +0100
++++ ../work/b312/src/screens/PlateEnd.tsx	2026-11-27 16:02:20.290939676 +0100
+@@ -17,7 +17,7 @@
+   // plan, so there is no question, no Plan it and no Ate it: Prepare it (null when the
+   // plate has its own button to prepare it) and Save it to My recipes as the last step
+   // B154 (0.3.172): Prepare it says the same on every plate; Prepare it again is gone
+-  live?: { prepare: (() => void) | null };
++  live?: { prepare: (() => void) | null; label?: string };
+ };
+ 
+ export function plateEnd(given: PlateEndIn) {
+@@ -25,7 +25,7 @@
+   const as = savedAs ? w("plate.savedAs", { title: "\u0001" }).split("\u0001") : null;
+   if (live) return (
+     <div className="plate-end plate-end-live">
+-      {live.prepare && <button type="button" className="pill pill-wide prepare-it" onClick={live.prepare}>{w("plate.prepare")}</button>}
++      {live.prepare && <button type="button" className="pill pill-wide pill-primary prepare-it" onClick={live.prepare}>{live.label ?? w("plate.prepare")}</button>}
+       <button type="button" className="pill pill-wide pe-save" disabled={saved} onClick={onSave}>{saved ? w("recipes.savedInMyRecipes") : w("plate.saveToMyRecipes")}</button>
+       {saved && as && <small className="plate-end-saved">{as[0]}<b>{savedAs}</b>{as[1] ?? ""}</small>}
+     </div>);
