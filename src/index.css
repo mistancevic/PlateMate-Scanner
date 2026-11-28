@@ -3748,3 +3748,45 @@ section.read-view .button-row.rv-go.rv-end > .rv-done { min-width: 150px; }
 /* DT353 (0.3.195): the note on a member's recipe before its actions; Plan it's arrow, ⌄ closed and ⌃ open */
 .mb-decide { margin: 0; font-size: var(--fs-label); line-height: 1.45; color: var(--ink); }
 .pi-go { font-weight: 900; }
+
+/* DT312: What you make sits on the Plate, and the steps are written there */
+.mk-on-plate { margin: 14px 0; }
+.own-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.own-steps textarea { width: 100%; min-height: 110px; }
+
+/* DT312: the Plate ends with its exits, after What you make and the steps */
+.plate-card > .plate-end, .plate-card > .ways-out-col { order: 9; margin-top: 14px; }
+
+/* DT312: the cook ends with the question and Cooked, in one place */
+.cook-went { margin: 14px 0; }
+.cook-waits { display: block; text-align: center; margin-top: 8px; }
+
+/* DT312: a cooked meal sits in the place of its meal on Today */
+.next-is-cook > .next-planned:not(.next-cook) { display: none; }
+.next-cook { margin-bottom: 12px; }
+section.next-meal .next-cook .button-row.next-planned-acts > .pill.pill-small { min-height: 44px; }
+
+/* DT312 (Coach Milan 27 November 2026, 17:06): the Plate's main step stays in view, pinned above the tab bar, beside Chef Mealan's button */
+.plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary { position: fixed; z-index: 29; left: max(16px, calc((100vw - 640px) / 2 + 16px)); right: calc(max(16px, calc((100vw - 640px) / 2 + 16px)) + 66px); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: auto; height: 48px; box-shadow: var(--shadow-float); }
+main:has(> .plate-card .prepare-it.pill-primary), main:has(> .plate-card > .ways-out-col > .pill-primary) { padding-bottom: 150px; }
+/* DT312: while I type (the keyboard is open) the pinned step goes back to its place in the page, so it never covers the field */
+main:has(textarea:focus, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):focus) .plate-card > .plate-end > .prepare-it.pill-primary,
+main:has(textarea:focus, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):focus) .plate-card > .ways-out-col > .pill-primary { position: static; width: 100%; box-shadow: none; }
+
+/* DT312.13: Chef Mealan's one question for a cooked meal that waits */
+.eat-ask { display: flex; flex-direction: column; gap: 10px; flex-basis: 100%; margin-top: 10px; }
+.eat-ask-card { margin: 12px 0; }
+.eat-ask-card .eat-ask { margin-top: 0; }
+section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.eat-ask-card .button-row.eat-ask-acts > .pill.pill-small { min-height: 44px; flex: 1 1 0; }
+
+/* DT312.14: the Eat page's questions on the meal's page */
+.pm-portions { display: flex; flex-direction: column; gap: 10px; }
+.pm-count { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pm-count > b { font-size: 22px; font-weight: 900; min-width: 22px; text-align: center; }
+.pm-form .pm-count > .pill.pill-small { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.pm-count small { margin-left: auto; color: var(--muted); }
+.pm-recipe { margin: 4px 0; }
+.pm-form .pm-recipe .choice { min-height: 44px; }
+.pm-makes input { width: 64px; }
+.pm-makes input + input { width: 120px; }
+.pm-made { margin-bottom: 4px; }

@@ -3,7 +3,7 @@
 import { w as wd, wn as wdn, dateText } from "../words";
 import { useEffect, useState } from "react";
 import type { AppApi } from "../screens/api";
-import { stripWords, staleCook, stepAt } from "../cooking";
+import { stripWords, staleCook, stepAt, giveEatAnswer } from "../cooking";
 import { Mark } from "./Mark";
 export function CookStrip({ p }: { p: AppApi }) {
   const c = p.state.cook;
@@ -42,10 +42,10 @@ export function CookStrip({ p }: { p: AppApi }) {
   );
   return (
     <div className="cook-strip">
-      <button type="button" className="cs-main" onClick={() => p.goOnCook()} aria-label={wd("strip.goOnAria", { lead: w.lead, rest: w.rest })}>
+      <button type="button" className="cs-main" onClick={() => { if (c.stage === "eat") giveEatAnswer("ate"); p.goOnCook(); }} aria-label={wd(c.stage === "eat" ? "strip.iAteItAria" : "strip.goOnAria", { lead: w.lead, rest: w.rest })}>
         <Mark size={16} color="var(--brand)" />
         <span className="cs-words"><b>{w.lead}</b> · {w.rest}</span>
-        <b className="cs-go">{wd("strip.goOn")}</b>
+        <b className="cs-go">{wd(c.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</b>
       </button>
       <button type="button" className="cs-end" aria-label={cooking ? wd("strip.stopCooking", { title: c.title }) : wd("strip.endTheCook")} onClick={() => (cooking ? setAsk("choose") : p.endCook())}>✕</button>
     </div>

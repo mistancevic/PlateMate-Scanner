@@ -2,6 +2,7 @@
 // cooked and never gets the bowl steps; a recipe that kept the bowl steps gets new ones, and Lock the recipe keeps them. Cook
 // mode keeps the whole step on top and reads it one move at a time under it: one food, or one action; Next and Back go move
 // by move, the last move ticks the step. The AI is off here: the steps are written by hand, the moves made in code.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the crêpes get their steps in the Plate's Steps card; Start cooking › keeps them with the recipe and opens the cook at once; the cook ends with How did the cooking go? and Cooked ›, which leads to Today; I ate it › logs the meal with its photo.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -43,21 +44,19 @@ const PORT = "3345", B = `http://127.0.0.1:${PORT}`;
     // ---- DT216: the crêpes, a recipe that kept the bowl steps ----
     let { ctx, page } = await open({ items: structuredClone(crepes), title: "Protein crepes", plateAt: "2026-11-02T11:50:00" });
     const main = () => page.locator("main").textContent();
-    ok(await page.getByRole("button", { name: "Prepare it ›", exact: true }).count() === 1 && await page.getByRole("button", { name: "Lock the recipe", exact: true }).count() === 0, "DT230: the Plate says Prepare it ›; Plate's white button says where it goes: How to make it ›");
-    await page.getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(900);
-    ok(/^How to make Protein crepes$/.test((await page.locator("h2").first().textContent()).trim()) && !/How do you want to eat it/.test(await main()), "flour and eggs: How to make it, never the bowl ways; the title says the dish (0.3.64)");
+    ok(await page.getByRole("button", { name: "Start cooking ›", exact: true }).count() === 1 && await page.getByRole("button", { name: /Prepare it|Lock the recipe/ }).count() === 0, "DT312: the Plate's main step says Start cooking ›; no Prepare it");
+    ok(await page.locator(".plate-steps").count() === 1 && !/How do you want to eat it/.test(await main()), "flour and eggs: the Steps card on the Plate, never the bowl ways (DT312: the steps are written on the Plate; the Prep page is gone)");
     if (process.env.DEBUG) console.log("DEBUG", (await main()).slice(0, 900));
     ok(!/stir until it's one colour/.test(await main()) && await page.getByRole("button", { name: "Write my own" }).count() === 1, "the bowl steps the recipe kept are not shown; Write my own is offered (the AI is off here)");
     await page.getByRole("button", { name: "Write my own" }).click(); await page.waitForTimeout(200);
     await page.getByLabel("Your steps, one per line").fill("Whisk 104 g eggs and 100 g milk and 35 g flour until smooth.\nHeat a pan and cook thin crêpes, 2 minutes a side.\nSpread 180 g quark and 81 g banana on top and roll them up.");
     await page.getByRole("button", { name: "Keep my steps" }).click(); await page.waitForTimeout(400);
-    ok(/Your recipe had the bowl steps from an earlier save\. Lock it and cook keeps these new steps with it\./.test(await main()), "the line says the recipe had the bowl steps, and Lock it and cook keeps the new ones (DT220)");
-    ok(await page.locator(".mk-steps-for").textContent() === "Make reads these steps aloud, one at a time, and you tick them as you go. Lock it and cook keeps them with the recipe." && await page.getByRole("button", { name: "Lock the recipe", exact: true }).count() === 0, "DT220: one line says what the steps are for; the button says what comes next");
-    await page.getByRole("button", { name: "Lock it and cook ›", exact: true }).click(); await page.waitForTimeout(900);
+    ok(/Whisk 104 g eggs/.test(await page.locator(".plate-steps").textContent()) && await page.locator(".plate-steps").getByRole("button", { name: "Change the steps" }).count() === 1, "DT312: the steps I kept show in the Plate's Steps card, with Change the steps (the two lines of the Prep page, DT220, went with it)");
+    await page.getByRole("button", { name: "Start cooking ›", exact: true }).click(); await page.waitForTimeout(1200);
     let r = (await store(page)).meals.find((m) => m.id === "m-cr");
-    ok(r.steps.length === 3 && /Whisk 104 g eggs/.test(r.steps[0]) && !r.way, "Lock it and cook keeps the new steps with the recipe; the bowl way is gone");
+    ok(r.steps.length === 3 && /Whisk 104 g eggs/.test(r.steps[0]) && !r.way, "Start cooking keeps the new steps with the recipe, as Lock it and cook did; the bowl way is gone");
     // ---- DT217 v2: the whole step on top, the moves under it ----
-    await page.getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(600);
+    // DT312: the cook is open already: no Make page and no second Start cooking
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
     ok(/Whisk 104 g eggs and 100 g milk and 35 g flour until smooth\./.test(await cm.locator(".cook-text").textContent()), "the whole step stays on top");
     ok(/READ ALOUD, ONE AT A TIME · 1 OF 4/.test(await cm.locator(".cook-moves-head").textContent()) && await cm.locator(".cook-move").count() === 4, "under it the moves: 1 of 4");
@@ -77,11 +76,14 @@ const PORT = "3345", B = `http://127.0.0.1:${PORT}`;
     await cm.getByRole("button", { name: "Done ✓" }).click(); await page.waitForTimeout(300);
     // DT222 (0.3.60, board Stories165): done leads to Eat: the meal's photo, big, then Cooked. Next: Eat; Make is a small link
     ok(/Done\. Enjoy your meal\./.test(await cm.locator(".cook-done").textContent()) && /^3 steps(, \d+ minutes?)?\. Now a photo of your plate, then eat\.$/.test(await cm.locator(".cook-done small").textContent()) && !/On Make: add photos/.test(await cm.textContent()), "DT222: done, the steps, and the next step; no paragraph: " + await cm.locator(".cook-done small").textContent());
-    ok(await cm.locator(".cook-meal-take").count() === 1 && await cm.getByRole("button", { name: "Cooked. Next: Eat ›" }).count() === 1 && await cm.getByRole("button", { name: "‹ Last step" }).count() === 1 && await cm.getByRole("button", { name: "Make: step photos and notes ›" }).count() === 1, "DT222: Photo of your meal, Cooked. Next: Eat, and two small links");
+    ok(await cm.locator(".cook-meal-take").count() === 1 && await cm.getByRole("button", { name: "Cooked ›" }).count() === 1 && await cm.getByRole("button", { name: "‹ Last step" }).count() === 1 && await cm.getByRole("button", { name: "Make: step photos and notes ›" }).count() === 0 && /How did the cooking go\?/.test(await cm.textContent()), "DT222, DT312: Photo of your meal, How did the cooking go?, Cooked ›, and ‹ Last step; the link to the Make page is gone");
     await cm.locator(".cook-meal-take").click(); await cm.locator(".pp-camera input").setInputFiles(path.resolve(__dirname, "plate.jpg")); await page.waitForTimeout(900);
     ok(await cm.locator(".cook-meal-shot img").count() === 1 && await cm.locator(".cook-meal-take").count() === 0 && /Take it again/.test(await cm.locator(".cook-meal-shot").textContent()), "DT222: the photo shows, Take it again under it");
-    await cm.getByRole("button", { name: "Cooked. Next: Eat ›" }).click(); await page.waitForTimeout(700);
-    ok(await page.locator(".cook-mode").count() === 0 && /Eat: how was it\?/.test(await page.locator("h2").first().textContent()) && await page.locator("main img[src^='data:image']").count() > 0, "DT222: Cooked. Next: Eat opens Eat, with the meal's photo");
+    await cm.getByRole("button", { name: "Cooked ›" }).click(); await page.waitForTimeout(1500);
+    ok(await page.locator(".cook-mode").count() === 0 && /Ready to eat/.test(await page.locator("body").innerText()) && /I ate it ›/.test(await page.locator("body").innerText()), "DT312: Cooked › leads to Today, where the meal waits: Ready to eat, I ate it ›");
+    await require("./cook-eat.cjs").ate(page);
+    { const f = (await store(page)).feedback.find((x) => x.status === "eaten");
+      ok(!!f && (f.hasPhoto || !!f.photo) && f.photoCount === 1, "DT222, DT312: I ate it › logs the meal with the photo taken in the cook"); }
     await ctx.close();
     // ---- a recipe's steps with food chips: the moves from the chips, the timer on its move ----
     ({ ctx, page } = await open());

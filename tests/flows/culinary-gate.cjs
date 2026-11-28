@@ -5,6 +5,7 @@
 // (the yeast stays at its portion, the blue line says what Fit did, Undo), the three ways when the foods top out, the phase
 // bar, Lock the recipe, the Make screen with the steps to tick, and Feedback without Name it.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the Plate ends with Eat it › for a mix of ready foods, which leads to Today; I ate it › logs it; the name comes from the Plate and the dish is saved from How was it? ›. The bar, the ways to eat a mix, the Make screen and the Eat page are gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -66,7 +67,7 @@ const U = "http://127.0.0.1:3262";
   ok(/These foods top out at PD 4\.7 within their portions/.test(await ways.textContent()) && await ways.getByRole("button", { name: "Add foods for a lunch" }).count() === 1 && await ways.getByRole("button", { name: "Swap a food" }).count() === 1 && await ways.getByRole("button", { name: "Ask Chef Mealan", exact: true }).count() === 1, "DT93: the foods top out: Add foods, Swap a food, Ask Chef Mealan");
   // changed by DT105 (0.2.92): the yeast on the plate gets its own line and buttons in the same card
   ok(/Active dry yeast is an ingredient, not a food/.test(await ways.textContent()) && await ways.getByRole("button", { name: "Ask Chef Mealan for a dish around it" }).count() === 1, "DT105: the yeast is named as an ingredient, with its own Ask");
-  ok(await page.getByRole("button", { name: "Fit again" }).count() === 1 && await page.getByRole("button", { name: /Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Prepare it again ›/ }).count() === 1, "DT94, DT230: Fit again and Prepare it › on the Plate; changed by B151 and B154: the lunch is set at a time past 13:45, so the plate is logged, and the button still says Prepare it ›");
+  ok(await page.getByRole("button", { name: "Fit again" }).count() === 1 && await page.getByRole("button", { name: /^(Start cooking|Eat it) ›$/ }).count() === 1, "DT94, DT312: Fit again and the Plate's main step on the Plate; changed by B151 and B154: the lunch is set at a time past 13:45, so the plate is logged, and the main step is still there");
   // Ask Chef Mealan opens the chat with the plate in the first question
   await ways.getByRole("button", { name: "Ask Chef Mealan", exact: true }).click(); await page.waitForTimeout(900);
   const talk = await text(".talk-overlay");
@@ -91,24 +92,20 @@ const U = "http://127.0.0.1:3262";
   ok(await page.locator(".pt-cook .pt-chip").count() === 2, "DT98: For cooking as two chips");
   await page.getByRole("button", { name: "Take out lemon zest" }).click(); await page.waitForTimeout(300);
   ok(JSON.stringify((await st()).cooking) === JSON.stringify(["ground cinnamon"]) && await page.locator(".pt-cook .pt-chip").count() === 1, "DT98: x takes the lemon zest out, the cinnamon stays");
-  await page.getByRole("button", { name: /Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Prepare it again ›/ }).click(); await page.waitForTimeout(900);
-  // a mix of ready foods: the ways, inside Craft, ending with Lock the recipe
-  ok(JSON.stringify(await page.locator(".phase-bar span").allTextContents()) === JSON.stringify(["Prep", "Make", "Eat"]) && await page.locator(".phase-bar span.on").count() === 1 && /How do you want to eat it\?/.test(await text()), "DT230: Prepare it starts Prep, Make, Eat: the ways to eat a mix are Prep");
-  await page.locator(".way").first().click(); await page.getByRole("button", { name: "Make it this way ›" }).click(); await page.waitForTimeout(900);
-  ok(await page.locator(".phase-bar span.on").count() === 2 && /^Make: Peanut banana toast/.test(await text("h2")), "DT94: Make, with the recipe's name");
-  const ticks = page.locator(".mk-check");
-  ok(await ticks.count() >= 2 && /Tick the steps as you go, add photos to them/.test(await text()), "DT94: the steps to tick on the Make screen: " + await ticks.count());
-  await ticks.first().click(); ok(await page.locator(".mk-check.on").count() === 1, "DT94: a step ticked");
-  ok(await page.getByRole("button", { name: /^Cooked\. Next: Eat/ }).count() === 1 && await page.getByRole("button", { name: /On to|Rate it/ }).count() === 0, "DT211 v8: the button on Make is Cooked. Next: Eat");
-  await page.getByRole("button", { name: /^Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(800);
-  ok(await page.locator(".phase-bar span.on").count() === 3 && /Eat: how was it\?/.test(await text("h2")) && /Peanut banana toast · named in Craft/.test(await text()) && await page.getByLabel("Name it").count() === 0, "DT94: Feedback, the name from Craft, no Name it");
-  await page.getByRole("button", { name: "DaaM good" }).click(); await page.getByRole("button", { name: "Save", exact: true }).click(); await page.waitForTimeout(1200);
-  // changed by B154 (0.3.172): the lunch was logged with the pencil, so the cook stays on it: Save asks nothing about the
-  // meal and writes into the lunch already logged, one record
-  ok(await page.locator(".eat-cal").count() === 0 && (await st()).feedback.filter((f) => f.status === "eaten").length === 1, "B154: Save asks nothing about the meal, and the lunch is logged once");
-  ok((await st()).meals[0]?.title === "Peanut banana toast", "DT94: saved under the name from Craft");
-  // 0.2.96 (Milan 02:11): the bowl way chosen at Lock is saved as the recipe's steps, with the way's name
-  ok(((await st()).meals[0]?.steps ?? []).length >= 2 && typeof (await st()).meals[0]?.way === "string", "0.2.96: the way's steps are saved with the recipe: " + JSON.stringify((await st()).meals[0]?.way));
+  // changed by DT312 (0.3.201, board DT312): a mix of ready foods has nothing to cook: the Plate's main step is Eat it ›, which
+  // leads to Today. No Prep, Make, Eat bar, no ways to eat a mix, no Make page with steps to tick, no Eat page.
+  ok((await require("./cook-eat.cjs").mainStep(page).innerText()).trim() === "Eat it ›", "DT312: a mix of ready foods: the Plate's main step says Eat it ›");
+  ok(await require("./cook-eat.cjs").start(page) === "today" && await page.locator(".phase-bar").count() === 0 && await page.locator(".way").count() === 0 && await page.locator(".mk-check").count() === 0 && !/How do you want to eat it\?|Eat: how was it\?/.test(await page.locator("body").innerText()), "DT312: Eat it › leads to Today: no bar, no ways, no Make page, no Eat page");
+  ok(/Ready to eat/.test(await page.locator("body").innerText()) && /Peanut banana toast/.test(await page.locator("body").innerText()), "DT312: Today says Ready to eat, with the name from the Plate");
+  // changed by B154 (0.3.172): the lunch was logged with the pencil, so I ate it › asks nothing about the meal and writes into
+  // the lunch already logged, one record
+  const asked = await require("./cook-eat.cjs").ate(page);
+  ok(asked === null && (await st()).feedback.filter((f) => f.status === "eaten").length === 1, "B154, DT312: I ate it › asks nothing about the meal, and the lunch is logged once");
+  ok((await st()).meals.length === 0, "DT312: nothing is saved in My recipes by itself");
+  await require("./cook-eat.cjs").how(page, { taste: "DaaM good", keep: true });
+  ok((await st()).meals[0]?.title === "Peanut banana toast", "DT94, DT312: How was it? ›, Save in My recipes: saved under the name from the Plate");
+  // 0.2.96 kept the bowl way chosen at Lock as the recipe's steps; the three ways are gone with DT312, so a mix of ready foods has no steps
+  ok(((await st()).meals[0]?.steps ?? []).length === 0 && !(await st()).meals[0]?.way, "DT312: a mix of ready foods is saved without steps and without a way");
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();
   console.log(fails.length ? `${fails.length} FAILED` : "all ok");

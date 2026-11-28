@@ -52,6 +52,10 @@ export type Cook = {
   inView?: boolean;
   // DT273 (0.3.123): when you last left this cook, and that a cook left open was asked about (once)
   leftAt?: string; staleAsked?: boolean;
+  // DT312 (Coach Milan 27 November 2026, 18:42): when Cooked was tapped, and the day Not yet was answered
+  cookedAt?: string; eatAsked?: string;
+  // DT312: a plate with nothing to cook (Eat it): it waits as Ready to eat, never as Cooked
+  ready?: boolean;
   ui: CookUi;
   steps?: number;
   cardId?: string;
@@ -113,7 +117,7 @@ export function startCook(s: PilotState, x: { title: string; recipeId?: string; 
   const s1 = s.cook ? putAway(withSnap(s, dish), now) : s;
   // a running cook in view had the dish as its plate: put it away first, then the dish is this cook's
   const s2 = withSnap(s1, dish);
-  return { ...s2, cook: { id: uid(), startedAt: now, title: x.title, ...(x.recipeId ? { recipeId: x.recipeId } : {}), stage: x.stage ?? "make", plate: {}, free: EMPTY_PLATE, inView: true, ui: {}, ...(x.steps ? { steps: x.steps } : {}) } };
+  return { ...s2, cook: { id: uid(), startedAt: now, title: x.title, ...(x.recipeId ? { recipeId: x.recipeId } : {}), stage: x.stage ?? "make", plate: {}, free: EMPTY_PLATE, inView: true, ui: {}, ...(x.steps ? { steps: x.steps } : {}), ...(x.stage === "eat" ? { ready: true } : {}) } };
 }
 
 export function closeCook(s: PilotState): PilotState {
@@ -162,6 +166,21 @@ export function stepAt(c: Cook): { k: number; n: number } | null {
   return { k: Math.min(n, k + 1), n };
 }
 export const CARRY_AFTER_MIN = 30;
+// DT312 (Coach Milan 27 November 2026, 19:00): I ate it and Not after all are answered where the meal waits (Today, the strip
+// on any page). The answer is carried to the cook's last step, which writes it at once; it is read once and is gone.
+const EAT_ANSWER = "cm-eat-answer";
+export function giveEatAnswer(how: "ate" | "not") { try { sessionStorage.setItem(EAT_ANSWER, how); } catch { /* no storage: the cook opens and leads back to Today */ } }
+export function takeEatAnswer(): "ate" | "not" | null { try { const v = sessionStorage.getItem(EAT_ANSWER); if (v) sessionStorage.removeItem(EAT_ANSWER); return v === "ate" || v === "not" ? v : null; } catch { return null; } }
+// DT312: a cooked meal that waits is asked about once, this long after the later of its mealtime and Cooked; never logged by itself
+export const EAT_ASK_MIN = 30;
+export function eatAskDue(c: Cook, mealTime: string | null, now = new Date()): boolean {
+  if (c.stage !== "eat" || !c.cookedAt) return false;
+  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  if (c.eatAsked === day) return false;
+  let from = new Date(c.cookedAt).getTime();
+  if (mealTime && /^\d\d:\d\d$/.test(mealTime)) { const m = new Date(now); m.setHours(Number(mealTime.slice(0, 2)), Number(mealTime.slice(3)), 0, 0); const cooked = new Date(c.cookedAt); if (cooked.toDateString() === now.toDateString()) from = Math.max(from, m.getTime()); }
+  return now.getTime() - from >= EAT_ASK_MIN * 60000;
+}
 export function carryIn(c: Cook, now = new Date()): number | null {
   if (c.stage !== "carry" || !c.eatenAt) return null;
   return Math.max(0, Math.ceil(CARRY_AFTER_MIN - (now.getTime() - Date.parse(c.eatenAt)) / 60000));
@@ -169,9 +188,10 @@ export function carryIn(c: Cook, now = new Date()): number | null {
 const hhmm = (iso: string) => { const d = new Date(iso); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 // the strip's words: Cooking now · Protein Pancake · step 3 of 5; after eating, when Chef Mealan asks
 export function stripWords(c: Cook, now = new Date()): { lead: string; rest: string } | null {
-  if (c.stage === "make" || c.stage === "eat") {
+  if (c.stage === "eat") return { lead: w("cook.readyToEat"), rest: c.title };
+  if (c.stage === "make") {
     const at = stepAt(c);
-    return { lead: w("cook.cookingNow"), rest: [c.title, c.stage === "eat" ? w("cook.stageEat") : at ? w("cook.stepOf", { k: at.k, n: at.n }) : ""].filter(Boolean).join(" · ") };
+    return { lead: w("cook.cookingNow"), rest: [c.title, at ? w("cook.stepOf", { k: at.k, n: at.n }) : ""].filter(Boolean).join(" · ") };
   }
   if (c.stage === "carry" && c.eatenAt) {
     const m = carryIn(c, now) ?? 0;

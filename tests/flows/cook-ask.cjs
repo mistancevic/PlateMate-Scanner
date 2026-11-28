@@ -5,6 +5,7 @@
 // Make and Change it first through the Plate; Start cooking on Make opens cook mode: one big step, read aloud, steered by voice
 // or by tap; timers from the step; how much from the amounts cooked; every finished step ticked on Make; voice asked once.
 // The browser's speech is stood in for: a stand-in recognition hears what the walkthrough says, a stand-in voice records.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the Make page under the cook is gone, so the amounts are read from the question the cook sends, not from the Make page's list.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -84,7 +85,7 @@ const PORT = "3195", B = `http://127.0.0.1:${PORT}`;
     const heard = await cm.locator(".cook-heard").textContent();
     ok(/YOU ASKED/.test(heard) && /CHEF MEALAN, ABOUT STEP 4/.test(heard) && /27 g protein instead of 36/.test(heard) && /Nothing on your plate changes/.test(heard), "the answer shows under the step, about step 4");
     ok((await page.evaluate(() => window.__spoken.at(-1))) === "Fry them the same way; thinner strips may need only five minutes, until no pink is left. Your bowl then has about 27 g protein instead of 36.", "and is read aloud");
-    ok(/4 of 6/.test(await cm.locator(".cook-count").textContent()) && /160 g chicken/.test(await page.locator(".mk-check").nth(1).textContent()), "the step and the amounts stay as they were");
+    ok(/4 of 6/.test(await cm.locator(".cook-count").textContent()) && await page.locator(".mk-check").count() === 0, "the step stays as it was (DT312: the Make page's list under the cook is gone; the amounts are in the question sent, checked above)");
     // typed, with voice off
     await cm.getByRole("button", { name: "Voice off" }).click(); await page.waitForTimeout(200);
     asked = null;

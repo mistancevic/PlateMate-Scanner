@@ -2366,7 +2366,9 @@ export default function App() {
       // after eating, the cook waits on Today for its last question
       // DT218 (0.3.58, board Stories164): Go on opens the question on the meal's card and scrolls to it
       if (c.stage === "carry" || c.stage === "later") { if (c.stage === "carry" && c.cardId) setCarryNow({ id: c.cardId, at: Date.now() }); setTab("home"); return; }
-      setState((s) => cooking.swapIn(s)); setPlateKey((k) => k + 1);
+      // DT312 AC17 (0.3.201): the meal set on the Plate comes back with the cook's plate. After the app was closed and opened
+      // the app's own pick was the free Plate's, so a cooked dish with lunch set asked Which meal was it?
+      setState((s) => cooking.swapIn(s)); setPlateKey((k) => k + 1); setPickState(c.plate.pick ?? null);
       setStep(c.ui.step ?? (c.stage === "eat" ? "after" : "made")); setTab("journey");
     },
     saveCookForLater: () => { setState((s) => cooking.saveCookForLater(s)); setPlateKey((k) => k + 1); setStep("in"); notify(w("app.savedForLaterTop")); },
@@ -2567,7 +2569,9 @@ export default function App() {
     saveCardAsRecipe: (id: string) => {
       setState((s) => {
         const f = s.feedback.find((x) => x.id === id); if (!f || f.recipeId) return s;
-        const meal: Meal = { ...structuredClone(f.meal), id: uid(), savedAt: new Date().toISOString(), from: undefined };
+        // DT312.14 (0.3.201): a dish saved from its meal's page is the recipe the Eat page kept: the foods that are in it, with
+        // their parts; a food marked optional stays in the recipe's optional list (the card's meal carries that list)
+        const meal: Meal = f.ask?.recipe ? { ...structuredClone(f.ask.recipe), id: uid(), savedAt: new Date().toISOString() } : { ...structuredClone(f.meal), items: structuredClone(f.meal.items.filter((i) => !i.optional)), id: uid(), savedAt: new Date().toISOString(), from: undefined };
         return { ...s, meals: [meal, ...s.meals], feedback: s.feedback.map((x) => (x.id === id ? { ...x, recipeId: meal.id } : x)) };
       });
       notify(w("app.savedInMyRecipes"));

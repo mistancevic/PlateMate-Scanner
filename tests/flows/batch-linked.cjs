@@ -7,6 +7,7 @@
 // Changed by story R16 (Milan 21:56 to 22:11, board RS15): the slices left are not followed, so no card waits for later; a slice
 // reaches a day through the plan, and I ate it on Today logs it, linked to the cheesecake.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026): the slice is cooked in the one cook and logged with I ate it › on Today, which asks for the meal when none is set; this walkthrough taps the marked one (cook-eat.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -52,11 +53,9 @@ const U = "http://127.0.0.1:3225";
     await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
     // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
     await page.locator(".in-portion").getByRole("button", { name: "One slice, as the recipe makes it" }).click(); await page.waitForTimeout(500);
-    await page.getByRole("button", { name: /^Prepare it( as it is)? ›$/ }).click(); await page.waitForTimeout(800);
-    await page.getByRole("button", { name: /^(I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await page.waitForTimeout(400);
-    await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(400);
-    await page.getByRole("button", { name: "DaaM good" }).click();
-    await require("./eat-save.cjs")(page); await page.waitForTimeout(700);
+    // changed by DT312 (0.3.201, board DT312): the Plate ends with Start cooking ›, the cook with Cooked ›, which leads to Today;
+    // I ate it › logs the slice at once, and How was it? › on its card takes the taste (cook-eat.cjs). No Prep page, no Eat page.
+    await require("./cook-eat.cjs").all(page, { taste: "DaaM good" }); await page.waitForTimeout(700);
     let st = await state(page);
     const recipe = st.meals.find((m) => m.title === "Protein cheesecake");
     ok(!!recipe && !st.feedback.some((f) => f.status === "prepared"), "R16: the cheesecake is in My recipes; no card waits for the 7 left");

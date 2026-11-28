@@ -5,6 +5,7 @@
 // Made today line only for a person with a coach. Never rewrite these lines to fit a change.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the meal's photo is taken on the cook's last screen and still becomes the cover of a recipe with none; the cook ends on Today, so the recipe's page is opened from Recipes and has no Made today card.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -28,14 +29,17 @@ seed.meals = [bowl("bowl", "Chicken rice bowl"), bowl("mine", "Rice bowl with a 
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(600);
     await page.getByText(title, { exact: true }).last().click(); await page.waitForTimeout(800);
     await page.getByRole("button", { name: /^(Make it|Put it on the Plate)$/ }).first().click(); await page.waitForTimeout(900);
-    await page.getByRole("button", { name: /^(Keep it as it is|Make it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).first().click(); await page.waitForTimeout(800);
-    await page.getByRole("button", { name: /^(I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await page.waitForTimeout(500);
-    await page.locator(".plate-photo").filter({ hasText: "Add a photo of the meal" }).click(); await page.locator(".pp-camera input").setInputFiles([{ name: "plate.jpg", mimeType: "image/jpeg", buffer: PHOTO }]); await page.waitForTimeout(900);
-    await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(500);
-    await page.getByRole("button", { name: "DaaM good" }).click();
-    await require("./eat-save.cjs")(page); await page.waitForTimeout(1200);
+    // changed by DT312 (0.3.201): the meal's photo is taken on the cook's last screen; Cooked › leads to Today, I ate it › logs it
+    const CE = require("./cook-eat.cjs");
+    await CE.start(page); await CE.toEnd(page);
+    await page.locator(".cook-meal-take").click(); await page.locator(".cook-mode .pp-camera input").setInputFiles([{ name: "plate.jpg", mimeType: "image/jpeg", buffer: PHOTO }]); await page.waitForTimeout(900);
+    await CE.cooked(page); await CE.ate(page);
     // DT285 (0.3.139): the same photo made twice in one day asks first; here it was made twice
     if (await page.locator(".same-ask").count()) { await page.locator(".same-ask").getByRole("button", { name: "Keep both" }).click(); await page.waitForTimeout(1200); }
+    await CE.how(page, { taste: "DaaM good" });
+    // changed by DT312: Save stays on Today; the recipe's page is opened from Recipes
+    await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(600);
+    await page.getByText(title, { exact: true }).last().click(); await page.waitForTimeout(800);
   };
   try {
     await require("./adult.cjs")(page);
@@ -46,9 +50,8 @@ seed.meals = [bowl("bowl", "Chicken rice bowl"), bowl("mine", "Rice bowl with a 
     ok(has(m) && card.coverAsk === "used", "the photo from making it is the cover of a recipe with none: " + JSON.stringify({ photo: !!m.photo, sigs: m.photoSigs, ask: card.coverAsk }));
     ok(await page.locator(".rq-hero img").count() === 1 && await page.locator(".rq-hero-empty").count() === 0, "the page shows it as the cover");
     ok(/Your photo from today is the cover\. When you share with members, you choose which photo they see\./.test(await page.locator("main").textContent()), "a line says so");
-    const order = await page.evaluate(() => { const h = document.querySelector(".rq-hero"), l = document.querySelector(".rq-landed"); return h && l ? Boolean(h.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING) : null; });
-    ok(order === true, "the Made today card sits under the photo, not between the title and the photo");
-    ok(/Made today/.test(await page.locator(".rq-landed").textContent()) && await page.locator(".rq-share-link").count() === 0, "no share without a coach");
+    // changed by DT312: the cook ends on Today, so the recipe's page has no Made today card; the line about today's photo shows all the same
+    ok(await page.locator(".rq-landed").count() === 0 && await page.locator(".rq-share-link").count() === 0, "DT312: no Made today card on the recipe's page; no share without a coach");
     await page.getByRole("button", { name: "Remove the cover" }).click(); await page.waitForTimeout(200);
     ok(has((await st()).meals.find((x) => x.id === "bowl")) && await page.locator(".rq-hero img").count() === 1, "Remove it waits for a second tap");
     await page.getByRole("button", { name: "Remove the cover" }).click(); await page.waitForTimeout(500);

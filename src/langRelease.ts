@@ -21,7 +21,7 @@ const CHEF_WHERE: Record<string, [string, string]> = {
   useInCook: ["Cooking", "Using a scanned food in the cook"], handsFree: ["Cooking", "Before the steps: hands free"],
   whoMadePhoto: ["Cooking", "A photo of a dish: who made it"], howCooking: ["Cooking", "After the last step"],
   resume: ["Cooking", "Opening the app in the middle of a cook"], howMuchAte: ["Eating", "After the cook: how much was eaten"],
-  howManyAte: ["Eating", "Pieces made: how many eaten"], howTaste: ["Eating", "How it tasted"],
+  howManyAte: ["Eating", "Pieces made: how many eaten"], didYouEat: ["Today", "A cooked meal that waits, asked once"], eatWhichMeal: ["Today", "I ate it with no meal set"], howTaste: ["Eating", "How it tasted"],
   didTryWork: ["Eating", "After a swap or a side. Two lines, split by |"], remember: ["Eating", "A note to keep"],
   carryLater: ["Eating", "About 30 minutes after eating"], carryNow: ["Eating", "Right after eating: answer now or later"],
   whichMeal: ["The day", "Which meal is it"], whatDay: ["The day", "What kind of day"], busyMeal: ["The day", "A meal inside a calendar block"],
@@ -42,7 +42,7 @@ function chefTemplate(k: string): string {
   const args: Record<string, any[]> = {
     photoWhose: ["{from}"], photoHere: ["{from}"], plateArrives: ["{what}"], plateOldAte: [D, plate], plateOldBeforeCook: [D, plate], plateSaveOrClear: [2, D, "{dish}"],
     plateAddPhoto: [2, "{title}", "{what}"], plateHolds: ["{list}"], plateRecipe: ["{title}", 2], plateRecipeFor: ["{title}", 2, "{makes}"], scanWhileCooking: ["{dish}", "{food}"], useInCook: ["{food}", "{dish}"], resume: ["{dish}", "{done}"],
-    howManyAte: ["{made}"], carryNow: [7], busyMeal: ["{meal}", "{time}", "{block}", "{day}"], busyLate: ["{until}", "{meal}", "{time}", 7, "{quick}"], busyLateAhead: ["{until}", "{meal}", "{time}", 7, "{quick}", "{day}"],
+    howManyAte: ["{made}"], didYouEat: ["{dish}"], carryNow: [7], busyMeal: ["{meal}", "{time}", "{block}", "{day}"], busyLate: ["{until}", "{meal}", "{time}", 7, "{quick}"], busyLateAhead: ["{until}", "{meal}", "{time}", 7, "{quick}", "{day}"],
     busyCarry: ["{block}", "{meal}"], busyTraining: ["{time}", "{block}", "{day}"],
     cookOpen: ["{cook}", "{dish}"], plateFills: ["{meal}", "{kcal}"], secondDish: ["{dish}", 7, "{prev}", "{meal}"], recipeOther: ["sr-Latn", "en"], cookOther: ["sr-Latn", "en"],
   };
