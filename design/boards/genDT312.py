@@ -2,10 +2,11 @@
 # redraw). Left band, as in main 0.3.200: DT312.1 a recipe's copy from the Plate, DT312.3 a new dish, DT312.5 a ready plate,
 # DT312.7 from a recipe's page. Right band, new (a scratch build of main with the change): DT312.8 the ways in, DT312.9 the
 # one cook, DT312.10 after Cooked. The first drawing's rows DT312.2, DT312.4 and DT312.6 are replaced by these. Three bands
-# keep the board under 8000 px (DT312.12 and DT312.13 are the third). No agreement block yet. Pictures from shotDT312.cjs.
+# keep the board under 8000 px (DT312.12 and DT312.13 are the third). The agreement block is at the bottom (28 November). Pictures from shotDT312.cjs.
 import json, os, base64
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(f"{HERE}/genDT308d.py").read(); exec(src[:src.index("\nstart(4)")])
+s13 = open(f"{HERE}/genDT313.py").read(); exec(s13[s13.index("def gwt"):s13.index("def parts")])
 SX = 400
 t = json.load(open(f"{HERE}/ticketDT312.json")); o = t["opportunity"]
 HT = json.load(open(f"{HERE}/heightsDT312.json")) if os.path.exists(f"{HERE}/heightsDT312.json") else {}
@@ -36,7 +37,7 @@ parts = [("Ticket", "DT312. This board is the ticket: everything about it is her
   ("Problem", t["problem"]), ("Story", t["story"]),
   ("In Coach Milan's words", "27 November 16:12, on the first drawing: cooking is starting with preparing ingredients first; which flow is here, why is there a difference from the other cooking flow? 16:16: it is important to have one logic. The mid process should be the same, only the inputs and what to do with the output should differ. That gives us a system that can be reused all over again, and users get used to the flows. 16:17: yes. 15:44: the three ways should go away. 15:50: Today is the place where we manage actions out of the Plate and from the Plan. 16:01: yes, filled. Before, 14:29: I think Prepare it is misleading. For me preparation sounds like go for it. While I am on the Plate I am crafting the recipe. I am redirected to a preparation page which is empty, no info from the Plate, but the steps to cook and lock it. Either we craft the cooking steps on the Plate page or we solve it differently. And especially three steps that are independent in the process. Cooking and later giving feedback on how it was is kind of a separate process: I am supposed to give feedback on the meal while I am about to start eating it, because that is the expected step after Make. 14:33: yes, definitely. Before: 18 November 10:05, the three ways were a chip solution with a fixed set, to get through the process quickly; the flow should be reconstructed to fit today's app."),
   ("2. The solution and the decision", ""), ("Now", t["now"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
-  ("Open, to decide on this board", t["open"]), ("Decision", t["decision"]), ("3. The agreement", "Empty until the Go: the criteria and the checks come with it.")]
+  ("Open, to decide on this board", t["open"]), ("Decision", t["decision"]), ("3. The agreement", "In the block at the bottom of this board. To tap through the new flow: the artboard ProtoDT312 under this board.")]
 n0 = len(B.html); storyCard(B, 30, "DT312", t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
 X0 = SX
 X = lambda i: X0 + i * (PW + G)
@@ -131,7 +132,10 @@ y = row(y, "DT312.14", "New: the meal's page, How was it?", NEW + ": what the Ea
   ("12-14b", "A changed recipe for one plate", "changed", "Update my recipe, Save as a new recipe, Only this time."),
   ("12-14c", "A new dish", "changed", "Save in My recipes; It makes N.")],
   [None, None], 4)
-y = max(y, yL, yM)
-Hc = max(y, 30 + HT.get("card", 2600) + 60)
+y = max(y, yL, yM, 30 + HT.get("card", 2600) + 60)
+acTable(B, y, 2600, {**t, "rel": "Written 28 November 2026, 21:30; not agreed until Coach Milan says Go"})
+Hc = y + HT.get("ac", 1200) + 40
 board("Stories302.dc.html", t["boardTitle"], "Drawn 27 November 2026, 15:10; redrawn 16:50 as one logic (Coach Milan 16:16 and 16:17). Ticket DT312, Kanban column Now; DT355 is merged into it. Left: four ways through as in main 0.3.200. Right, new: the ways in, the one cook, after Cooked. Pictures from the real app: main 0.3.200, and a scratch build of main with the change. Nothing in the app is changed yet. DT346 waits for this.", B, W, Hc, "Stories301.dc.html")
+inner = B.render(W, Hc)
+json.dump({"DT312": {"file": "Stories302.dc.html", "w": W, "h": Hc + 230, "inner": inner}}, open(os.environ.get("BOARDS_OUT", "/home/claude/boards/outDT312.json"), "w"))
 print("DT312", W, Hc + 230)
