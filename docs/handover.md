@@ -69,6 +69,10 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 28 November 2026, 21:17
+
+- DT312, Coach Milan 21:13: agreed, the Plate's one main step is always pinned, the planning buttons too. Two points left: one release or two (asked now, one proposed), then the checks.
+
 ## State, 28 November 2026, 21:15
 
 - DT312, Coach Milan 21:12: agreed, a dish with no steps: the cook's button on Get it ready says Done. Three points left: pinning the planning buttons (asked now), one release or two, the checks.
