@@ -268,6 +268,25 @@ export function isOrphan(key: string, state: any): boolean {
   const lists = copies.filter((f: any) => Array.isArray(f.photos));
   return lists.length > 0 && lists.every((f: any) => f.photos.length < Number(n));
 }
+// B179 (0.3.203, board B179): which photos may be deleted, in the account and in the phone's store. A photo whose record is
+// still on the phone follows isOrphan, as before: the person removed a cover or shortened a list. A photo whose record is
+// NOT on the phone goes only when the list of records holds that record's deleted note ("-"): the person deleted it. While
+// the list says the phone still has the record, or never knew it, the photo stays: on 29 November 2026 a phone that had lost
+// its recipes and foods deleted every one of their photos. `known` is the records list of a signed-in phone; a phone with no
+// account has no list (null), and isOrphan decides alone.
+const recordOf = (key: string): { kind: "recipes" | "cards" | "foods"; id: string } | null => {
+  const [kind, id] = key.split(":");
+  if (kind === "loose" || !id) return null;
+  return { kind: kind === "meal" || kind === "src" || kind === "step" ? "recipes" : kind === "fb" ? "cards" : "foods", id };
+};
+export function mayDropPhoto(key: string, state: any, known: Record<string, { sig: string }> | null): boolean {
+  if (!isOrphan(key, state)) return false;
+  const r = recordOf(key);
+  if (!r || !known) return true;
+  const list = r.kind === "recipes" ? state?.meals : r.kind === "cards" ? state?.feedback : state?.foods;
+  if ((list ?? []).some((x: any) => x?.id === r.id)) return true;
+  return known[`${r.kind}/${r.id}`]?.sig === "-";
+}
 // previews first: a key without a copy number
 export const isPreview = (key: string) => key.split(":").length === 2;
 

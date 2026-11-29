@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { changes, merge, sigOf, type Known, type Remote, type Up, type Del } from "./records";
+import { changes, merge, sigOf, forgetLost, lostOf, type Known, type Remote, type Up, type Del } from "./records";
+import { mayDropPhoto } from "./photos";
 
 // an account in memory: what saveRecords writes and loadRecords reads
 function account() {
@@ -166,4 +167,79 @@ test("R1 (0.2.29): a recipe in the account with the page's codes in its names re
   a.sync("2026-10-18T01:01:00Z");
   assert.equal(a.s.meals[0].source.name, "Sally McKenney, Sally's Baking");
   assert.equal(acc.read().recipes[0].data.source.name, "Sally McKenney, Sally's Baking", "the account holds the clean name");
+});
+
+// ---- B179 (0.3.203, board B179): a phone whose copy went wrong ----
+const recipe = (id: string) => ({ id, title: "R " + id, items: [], portion: 1, savedAt: "2026-11-01T10:00:00Z" });
+const card = (id: string) => ({ id, meal: recipe("m" + id), status: "eaten", taste: "", notes: "", createdAt: "2026-11-20T10:00:00Z" });
+const many = <T,>(n: number, f: (id: string) => T, p: string) => Array.from({ length: n }, (_, i) => f(p + i));
+// a phone with everything, synced; then its copy is lost the way 0.3.201 lost it: recipes and foods gone, cards still there
+function lostPhone(nFoods: number, nRecipes: number) {
+  const acc = account();
+  const a = phone(acc, st(many(nFoods, (id) => food(id, id), "f"), many(nRecipes, recipe, "r"), many(97, card, "c")));
+  a.sync("2026-11-20T10:00:00Z");
+  a.s = { ...a.s, foods: [], meals: [] };
+  return { acc, a };
+}
+test("B179 AC1: 97 meals, no recipes, no foods, a full list: the recipes and foods come from the account again, and nothing is deleted there", () => {
+  const { acc, a } = lostPhone(120, 40);
+  // as 0.3.202 does: the list says the phone has them, so they are skipped, and the safety valve sends no deleted notes
+  const before = merge(a.s, acc.read(), a.known, "2026-11-29T10:00:00Z");
+  assert.equal(before.state.meals.length, 0); assert.equal(before.state.foods.length, 0);
+  // B179: the lost entries leave the list first
+  const f = forgetLost(a.s, a.known);
+  assert.equal(f.lost, 160);
+  a.known = f.known;
+  const c = a.sync("2026-11-29T12:00:00Z");
+  assert.equal(a.s.meals.length, 40); assert.equal(a.s.foods.length, 120); assert.equal(a.s.feedback.length, 97);
+  assert.equal(c.dels.length, 0); assert.equal(c.ups.length, 0);
+  assert.equal(acc.read().recipes.filter((r) => r.data).length, 40); assert.equal(acc.read().foods.filter((r) => r.data).length, 120);
+});
+test("B179 AC2 and AC4: a phone that started from an empty copy starts with an empty list: every record comes in, also when there are only 3 recipes", () => {
+  const acc = account();
+  const a = phone(acc, st(many(4, (id) => food(id, id), "f"), many(3, recipe, "r")));
+  a.sync("2026-11-20T10:00:00Z");
+  // with the old list, 3 recipes gone is under the safety valve: the phone would send three deleted notes
+  const old = changes({ ...a.s, foods: [], meals: [] }, a.known, "2026-11-29T10:00:00Z", true);
+  assert.equal(old.dels.length, 7);
+  // B179: the state started from empty, so the list does too (src/App.tsx, startedEmpty)
+  const b = phone(acc, st([], []));
+  const c = b.sync("2026-11-29T12:00:00Z");
+  assert.equal(b.s.meals.length, 3); assert.equal(b.s.foods.length, 4); assert.equal(c.dels.length, 0);
+});
+test("B179 AC3: a real delete stays a delete: one recipe of 40 deleted is not taken back, and its deleted note is sent", () => {
+  const acc = account();
+  const a = phone(acc, st(many(20, (id) => food(id, id), "f"), many(40, recipe, "r")));
+  a.sync("2026-11-20T10:00:00Z");
+  a.edit("2026-11-29T10:00:00Z", (s) => ({ ...s, meals: s.meals.filter((m: any) => m.id !== "r7") }));
+  const f = forgetLost(a.s, a.known);
+  assert.equal(f.lost, 0); assert.deepEqual(lostOf(a.s, a.known, "recipes"), []);
+  a.known = f.known;
+  const c = a.sync("2026-11-29T12:00:00Z");
+  assert.equal(a.s.meals.length, 39); assert.deepEqual(c.dels.map((d) => d.id), ["r7"]);
+  // five deleted at once is still a person: under the measure
+  a.edit("2026-11-29T13:00:00Z", (s) => ({ ...s, meals: s.meals.slice(5) }));
+  assert.equal(forgetLost(a.s, a.known).lost, 0);
+});
+test("B179 AC6: photos of recipes and foods the phone lost are kept, in the account and on the phone", () => {
+  const { a } = lostPhone(120, 40);
+  for (const k of ["meal:r3", "meal:r3:2", "src:r3:1", "step:r3:1", "food:f9", "food:f9:1"]) assert.equal(mayDropPhoto(k, a.s, a.known), false, k);
+  // also while the list is not loaded yet, or after it started empty
+  assert.equal(mayDropPhoto("meal:r3", a.s, {}), false);
+  // a card's photo while the card is on the phone and has no second photo: as before
+  assert.equal(mayDropPhoto("fb:c1", a.s, a.known), false);
+});
+test("B179 AC7: a recipe I deleted loses its photos once its deleted note is on the list; a removed cover goes as before", () => {
+  const acc = account();
+  const a = phone(acc, st([food("f1", "Oats")], [recipe("r1"), { ...recipe("r2"), photos: [] }]));
+  a.sync("2026-11-20T10:00:00Z");
+  a.edit("2026-11-29T10:00:00Z", (s) => ({ ...s, meals: s.meals.filter((m: any) => m.id !== "r1") }));
+  assert.equal(mayDropPhoto("meal:r1", a.s, a.known), false, "not before the note");
+  a.sync("2026-11-29T10:01:00Z");
+  assert.equal(a.known["recipes/r1"].sig, "-");
+  assert.equal(mayDropPhoto("meal:r1", a.s, a.known), true);
+  assert.equal(mayDropPhoto("meal:r2", a.s, a.known), true, "the recipe is here and its cover was removed");
+  // a phone with no account has no list: the photo goes with its recipe, as before
+  assert.equal(mayDropPhoto("meal:r1", a.s, null), true);
+  assert.equal(mayDropPhoto("loose:abc", a.s, a.known), true);
 });
