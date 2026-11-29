@@ -56,9 +56,9 @@ elif ID == "B179":
     ttl = ["Recipes", "Menu, Foods"]; taps = [""]
     sub = "the phone after the red message of 0.3.201, signed in; the account holds everything"
     R1 = [("a", ttl[0], "draft", "Nothing here yet. The account has the recipes; the phone does not take them."), ("b", ttl[1], "draft", "0 in your foods, and the offer to add starter foods.")]
-    R2 = [("a", ttl[0], "changed", "<b>New:</b> at the next open the recipes come from the account again, by themselves."), ("b", ttl[1], "changed", "<b>New:</b> the foods too.")]
+    R2 = [("a", ttl[0], "changed", "<b>New:</b> at the next open the recipes come from the account again, by themselves. Their photos come back once the deleted files are restored in the Cloud console."), ("b", ttl[1], "changed", "<b>New:</b> the foods too. From now on no photo is deleted because a record went missing.")]
     how = "Two pages, no flow between them, so no arrow. A local run has no account: B179.1 is a phone with no recipes and no foods, B179.2 the same phone with them. What is new happens when the app opens, not on a screen."
-    words = "29 November 2026, 13:18: Recipes are gone :( 13:22, from an incognito tab: Yes. Recipes but without photos, and Foods in the Menu are there."
+    words = "29 November 2026, 13:18: Recipes are gone :( 13:22, from an incognito tab: Yes. Recipes but without photos, and Foods in the Menu are there. 13:26: Photos on the Recipes page in Incognito are still not there."
 elif ID == "B178":
     ttl = ["Today: the cooked meal", "Today, after I ate it", "The app opened again", "A few seconds later"]; taps = ["I tap<br>I ate it ›", "I close the<br>app and<br>open it", "I wait"]
     sub = "Lazy Burek cooked for lunch, logged, then the app closed and opened; a run with no account"
