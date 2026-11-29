@@ -13,7 +13,7 @@
  "now": "Both counters are always shown, the count of what it made first.",
  "proposed": "One counter on the page: Chef Mealan's question, then − 1 portion +, the kcal line and what is left. Under it a link: Not 4? Count what it made ›. A tap opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's question, as now. Always makes 6? shows as now once the number differs from the recipe's.",
  "looked_at": "Only fixing the row so it fits: two counters still read as one job. Removing the count of what it made: it is how a batch that came out as 5 is counted right (DT81).",
- "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.204.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.205.",
  "short": "How was it? shows one counter; what the recipe made opens on a tap and fits a phone 360 wide",
  "ac": [
   {

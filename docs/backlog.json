@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.204",
     "0.3.203",
     "0.3.202",
     "0.3.201",
@@ -5313,7 +5314,7 @@
       "story": "When I cook step by step, I want Back, Repeat and Next always at the same place, so that I tap without looking.",
       "proposed": "The row is pinned to the bottom of the cook, on a band in the page's colour with a thin line on top, as wide as the cook (at most 560 px), clear of the phone's home bar. Get it ready and every step have it at the same place. The page scrolls behind it and ends with room, so the last line is never under the row. The cook's last screen has no row, as now: Cooked › stays in its card, under the photo and the question.",
       "looked_at": "A step card with a fixed height, so the row stays where it is: long steps would scroll inside the card, short ones leave a hole. Pin Cooked › too: the last screen is read from the top (photo, How did the cooking go?), and a pinned Cooked › would invite the tap before the question; not chosen.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.204.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.205.",
       "checks": "Light, with B174 and B175 in one release: the unit tests, the build, a new walkthrough cook-pinned for AC1 to AC5, and the walkthroughs that pass the cook: one-cook, cook-mode, voice-commands, cook-eat users, design-rules, accessibility. About 20 walkthroughs.",
       "board": "Stories303",
       "where": "Page 6",
@@ -5374,7 +5375,7 @@
       "story": "When my cooked meal waits on Today, I want to see its picture, so that the card is the same meal I planned and will log.",
       "proposed": "The card gets the small square picture the planned meal's card has, 56 px, left of the name: the photo of my meal taken in the cook when there is one, else the recipe's photo, else the blank tile with the fork and knife. The same for a cook left in the middle (Cooking now, Go on ›) and for the question after 30 minutes.",
       "looked_at": "A picture only when there is one: the card would change shape from meal to meal; the blank tile is what planned meals with no picture show already.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.204.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.205.",
       "checks": "Light, with B173 and B175: the unit tests, the build, new checks in one-cook for AC1 to AC4, and today's walkthroughs (today-next, design-rules, accessibility).",
       "board": "Stories304",
       "where": "Page 6",
@@ -5427,7 +5428,7 @@
       "story": "When I follow a How to situation, I want each step to name the button I see, so that I get to the end.",
       "proposed": "New words, in English, Srpski and German (Beta). What should I eat now? 4: Tap Fit to my target, then Start cooking ›. I cooked a big batch 1: Open a recipe that makes several, and tap Put it on the Plate. 2: On the Plate, pick The whole recipe, then Start cooking ›. 3: At the end, tap Cooked ›. When you have eaten, tap I ate it › on Today. 4: Tap How was it? ›, set how many it made and how many you ate, and Save. Make a recipe fit my target 1: Open the recipe and tap Put it on the Plate. 4: Tap Start cooking ›. Cook hands free 5: At the end, tap Cooked ›. Under Put it on the Plate: Then Start cooking. On paper: Cook it once, tap I ate it, and it says From the kitchen. The meal line: It counts in your day when you tap I ate it.",
       "looked_at": "Rewriting all the situations: the other five were read against 0.3.201 and name buttons that are there.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B174, 0.3.204.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B174, 0.3.205.",
       "checks": "Light, with B173 and B174: the unit tests, the build, how-to, how-to-make, how-to-photo, how-to-watch, whole-recipe-count (it follows I cooked a big batch), cook-mode, voice-commands, and the German sweep, since on-screen words change.",
       "board": "Stories305",
       "where": "Page 6",
@@ -5490,7 +5491,7 @@
       "story": "When I say how much I ate, I want one counter and one question, so that I answer and go on.",
       "proposed": "One counter on the page: Chef Mealan's question, then − 1 portion +, the kcal line and what is left. Under it a link: Not 4? Count what it made ›. A tap opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's question, as now. Always makes 6? shows as now once the number differs from the recipe's.",
       "looked_at": "Only fixing the row so it fits: two counters still read as one job. Removing the count of what it made: it is how a batch that came out as 5 is counted right (DT81).",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.204.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.205.",
       "checks": "Light, with B173 to B175: the unit tests, the build, new checks in whole-recipe-count for AC1 to AC4 at 360 wide, one-cook, how-to (I cooked a big batch follows this page), and the German sweep.",
       "board": "Stories306",
       "where": "Page 6",
@@ -5689,7 +5690,7 @@
       "id": "DT358",
       "title": "Protection, release 1: nothing is destroyed because a phone's copy went wrong",
       "epic": "trust",
-      "state": "now",
+      "state": "done",
       "why": "Coach Milan 29 November 2026, 13:37, after B178 and B179: fix first, then a long term solution for such cases. Protection. This is not acceptable to have this situation ever again. 14:29: yes, 30 days sounds reasonable (how long what is deleted stays restorable; release 2, DT359).",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, 13:37, after B178 and B179: fix first, then a long term solution for such cases. Protection. This is not acceptable to have this situation ever again. 14:29: yes, 30 days sounds reasonable (how long what is deleted stays restorable; release 2, DT359).",
@@ -5701,7 +5702,7 @@
       "story": "When a release gets something wrong, I want the app to keep everything I have and tell me in plain words, so that I never lose data and never have to repair anything myself.",
       "proposed": "1. Record by record. At the open, each food, recipe and meal is checked on its own. A record that fails is set aside on the phone, under its own key, for 30 days; everything else loads. Only a copy that is no Chef Mealan data at all is set aside whole, and then the account's copy loads. 2. Deleted by hand only. The buttons that delete (a recipe, a food, a meal, and the app's own merging of two entries of the same food) write down what was deleted. A deleted note goes to the account only for a record written down there. A record that is merely missing is never deleted in the account; it is taken from the account again. The safety rule stays as a second line. 3. A plain card, DT358.2a on the board: what happened, that nothing was deleted, Save it as a file, OK. No red message for this. 4. A test that plays the exchange between a phone and an account in memory: a lost copy, a part set aside, two phones, a delete by hand, five records or fewer.",
       "looked_at": "Only widening the safety rule to small numbers: it still guesses. Stopping all exchange with the account while a part is set aside: the phone would fall behind for a reason the person cannot fix. Showing nothing: the person should know, once, in plain words.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Its own release, checks Full. Release 2 is DT359: a bin in the account for 30 days, a daily copy on the server, 30 days in Google's storage.",
+      "decision": "Go 29 November 2026, 15:25. Checks Full with the German sweep: 248 of 248 walkthroughs in 54 minutes (docs/qa/runs/0.3.204.json), 804 unit tests. Built in 0.3.204. Found while building, and different from what Claude told Coach Milan at 15:08: a record the app cannot read is not taken back from the account either, because the account's copy of it is as unreadable; it stays in the account untouched and aside on the phone, and comes in by itself once a release can read it.",
       "checks": "Full: it changes how the app opens and what it deletes. The unit tests with the exchange test (AC8) and tests for the check record by record; the build; new walkthroughs for AC1 to AC4 (a stored copy with one bad meal, with a bad recipe, with no data at all; close and open three times); recipe-delete, foods and the meal delete walkthroughs for AC6 on the phone; all 247 with the save check. The German sweep: the card is new words, in three languages.",
       "board": "Stories309",
       "where": "Page 6",
@@ -5760,7 +5761,9 @@
         "The pictures: DT358.1a is main with one stored meal given a status the app does not know. DT358.2a is drawn: the same phone on main with its day, and the card put into the page; the numbers of the day are not adjusted for the meal set aside.",
         "The card's words, to translate: One meal on this phone could not be read. Nothing was deleted. That meal is kept aside on this phone for 30 days, and everything else is here. Your account is untouched. Save it as a file. OK. With a count: {n} meals, {n} recipes, {n} foods."
       ],
-      "short": "A part the app cannot read is set aside and the rest loads; a phone deletes in the account only what was deleted by hand"
+      "short": "A part the app cannot read is set aside and the rest loads; a phone deletes in the account only what was deleted by hand",
+      "version": "0.3.204",
+      "rel": "Go 29 November 2026, 15:25; built in 0.3.204"
     },
     {
       "id": "DT359",
