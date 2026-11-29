@@ -46,7 +46,10 @@ export function sigOf(kind: Kind, x: any): string {
 // What to send: every record whose content changed since it was last sent or taken, and a deleted note for every record
 // this phone knew that is no longer there. Deleted notes are only sent once the account has been read in this session,
 // so a phone that opened on an old or empty copy can never delete what it simply doesn't have yet.
-export function changes(state: any, known: Known, now: string, mayDelete: boolean): { ups: Up[]; dels: Del[]; next: Known } {
+// DT358 (0.3.204, board DT358): byHand names the records a person deleted on this phone (kind/id). With it, a deleted note
+// goes out only for those: a record that is merely missing from the phone is never deleted in the account. Without it (null),
+// the rule of before applies: missing means deleted. The safety valve stays as a second line in both.
+export function changes(state: any, known: Known, now: string, mayDelete: boolean, byHand: ReadonlySet<string> | null = null): { ups: Up[]; dels: Del[]; next: Known } {
   const next: Known = { ...known };
   const ups: Up[] = [], dels: Del[] = [];
   for (const kind of KINDS) {
@@ -65,6 +68,7 @@ export function changes(state: any, known: Known, now: string, mayDelete: boolea
     // a safety valve: more than half of a kind gone at once, and more than five, is a copy that went wrong, not a person deleting
     if (gone.length > 5 && gone.length > alive / 2) continue;
     for (const k of gone) {
+      if (byHand && !byHand.has(k)) continue; // missing, not deleted by hand: merge takes it from the account again
       dels.push({ kind, id: k.slice(kind.length + 1), at: now });
       next[k] = { sig: "-", at: now };
     }
@@ -91,7 +95,12 @@ export function forgetLost(state: any, known: Known): { known: Known; lost: numb
 
 // Take the account's records into the phone's copy: for each record the newest wins. A record changed on this phone and
 // not sent yet counts as changed at `localAt` (the phone's last change). Photos stay with the phone's copy of a record.
-export function merge(state: any, remote: Remote, known: Known, localAt: string): { state: any; known: Known; changed: boolean } {
+// DT358: opts.byHand as in `changes`: a record the phone knew and no longer has is taken from the account again unless the
+// person deleted it by hand (then its deleted note is on its way). opts.take repairs and checks a record as the app's open
+// does; a record it refuses (null) is not taken into the phone's copy and is listed in `refused`; it stays in the account.
+export type MergeOpts = { byHand?: ReadonlySet<string> | null; take?: (kind: Kind, data: any) => any | null };
+export function merge(state: any, remote: Remote, known: Known, localAt: string, opts: MergeOpts = {}): { state: any; known: Known; changed: boolean; refused: { kind: Kind; id: string; data: any }[] } {
+  const refused: { kind: Kind; id: string; data: any }[] = [];
   let s = state, changed = false;
   const next: Known = { ...known };
   for (const kind of KINDS) {
@@ -110,14 +119,17 @@ export function merge(state: any, remote: Remote, known: Known, localAt: string)
         continue;
       }
       if (!r.data) continue;
-      const data = cleanNames(kind, r.data), rawSig = sigOf(kind, r.data);
+      const taken = opts.take ? opts.take(kind, r.data) : r.data;
+      if (taken === null || taken === undefined) { refused.push({ kind, id: r.id, data: r.data }); continue; }
+      const data = cleanNames(kind, taken), rawSig = sigOf(kind, r.data);
       const remoteSig = sigOf(kind, data);
       // when the names were cleaned, this phone knows the account's copy as it is, so the clean one is sent up
       const knownSig = rawSig;
       if (local && localSig === remoteSig) { next[k] = { sig: knownSig, at: r.at > localWhen ? r.at : localWhen }; continue; }
       if (!local) {
         if (kn?.sig === "-" && kn.at >= r.at) continue; // deleted here after the account's change
-        if (kn && kn.sig !== "-" && r.at <= kn.at) continue; // deleted here and not sent yet: the account still has the version this phone knew
+        // deleted here and not sent yet: the account still has the version this phone knew. DT358: only what was deleted by hand
+        if (opts.byHand ? opts.byHand.has(k) : kn && kn.sig !== "-" && r.at <= kn.at) continue;
         list.push(data); at.set(r.id, list.length - 1); next[k] = { sig: knownSig, at: r.at }; touched = true;
         continue;
       }
@@ -135,5 +147,5 @@ export function merge(state: any, remote: Remote, known: Known, localAt: string)
       s = withList(s, kind, out); changed = true;
     }
   }
-  return { state: s, known: next, changed };
+  return { state: s, known: next, changed, refused };
 }

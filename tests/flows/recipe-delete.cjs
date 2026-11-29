@@ -81,6 +81,10 @@ const U = "http://127.0.0.1:3214";
   await shot("im22c");
   const after = await stateOf();
   ok(!after.meals.some((m) => m.title === "Protein cheesecake"), "The recipe is gone");
+  // DT358 (0.3.204, board DT358, AC6): a recipe deleted with its button is written down as deleted by hand; only such a
+  // record gets a deleted note in the account
+  const byHand = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-by-hand") || "{}"));
+  ok(Object.keys(byHand).includes(`recipes/${meal.id}`) && !Object.keys(byHand).some((k) => k.startsWith("foods/")), `DT358 AC6: the deleted recipe is written down as deleted by hand, and no food is (${Object.keys(byHand).join(", ")})`);
   ok(after.foods.length === before.foods.length && meal.items.every((i) => after.foods.some((f) => f.id === i.food.id)), "The foods stay");
   const members = await page.evaluate(() => fetch("/api/members").then((r) => r.json()));
   ok(!members.recipes.some((r) => r.title === "Protein cheesecake"), "Members: taken back");

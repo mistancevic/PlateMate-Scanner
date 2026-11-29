@@ -243,3 +243,74 @@ test("B179 AC7: a recipe I deleted loses its photos once its deleted note is on 
   assert.equal(mayDropPhoto("meal:r1", a.s, null), true);
   assert.equal(mayDropPhoto("loose:abc", a.s, a.known), true);
 });
+
+// ---- DT358 (0.3.204, board DT358, AC5, AC6, AC8): the exchange, with deleted by hand only ----
+import { takeRecord } from "./pilot";
+import { addAside, asideCount, pruneAside, unseenAside } from "./aside";
+// a phone as 0.3.204 runs it: forgetLost, merge with byHand and take, changes with byHand; a hand delete is written down
+function phone204(acc: ReturnType<typeof account>, s: any) {
+  const p = { s, known: {} as Known, last: "", hand: new Set<string>(), refused: [] as string[] };
+  return Object.assign(p, {
+    sync(now: string) {
+      p.known = forgetLost(p.s, p.known).known;
+      const m = merge(p.s, acc.read(), p.known, p.last || now, { byHand: p.hand, take: takeRecord as any }); p.s = m.state; p.known = m.known; p.refused.push(...m.refused.map((r) => `${r.kind}/${r.id}`));
+      const c = changes(p.s, p.known, now, true, p.hand); acc.write(c.ups, c.dels); p.known = c.next; for (const d of c.dels) p.hand.delete(`${d.kind}/${d.id}`);
+      return c;
+    },
+    del(now: string, kind: "foods" | "recipes" | "cards", id: string) { const key = kind === "foods" ? "foods" : kind === "recipes" ? "meals" : "feedback"; p.s = { ...p.s, [key]: p.s[key].filter((x: any) => x.id !== id) }; p.hand.add(`${kind}/${id}`); p.last = now; },
+    lose(f: (s: any) => any) { p.s = f(p.s); }, // the copy changes with nobody deleting anything
+  });
+}
+const real = { food: (id: string) => ({ id, name: id, brand: "", basis: "100g", source: "test", notes: "", reviewedAt: "2026-09-21", readyToEat: true, calories: 100, protein: 10, fats: 1, carbs: 1, fiber: 0 }),
+  recipe: (id: string) => ({ id, title: "R " + id, savedAt: "2026-11-01T10:00:00Z", portion: 100, items: [{ id: "i" + id, food: { id: "f" + id, name: "x", brand: "", basis: "100g", source: "test", notes: "", reviewedAt: "2026-09-21", readyToEat: true, calories: 100, protein: 10, fats: 1, carbs: 1, fiber: 0 }, grams: 100, locked: false }] }) };
+const realCard = (id: string, extra: object = {}) => ({ id, meal: real.recipe("m" + id), status: "eaten", taste: "", notes: "", createdAt: "2026-11-20T10:00:00Z", ...extra });
+const full = (acc: ReturnType<typeof account>, nFoods: number, nRecipes: number, nCards: number) => { const a = phone204(acc, st(many(nFoods, real.food, "f"), many(nRecipes, real.recipe, "r"), many(nCards, (id) => realCard(id), "c"))); a.sync("2026-11-20T10:00:00Z"); return a; };
+const alive = (acc: ReturnType<typeof account>) => ({ foods: acc.read().foods.filter((r) => r.data).length, recipes: acc.read().recipes.filter((r) => r.data).length, cards: acc.read().cards.filter((r) => r.data && !r.deletedAt).length });
+test("DT358 AC5: a copy that lacks 3 recipes its list names: no deleted note, and the 3 are taken from the account again", () => {
+  const acc = account(), a = full(acc, 4, 3, 2);
+  // before DT358 (no byHand): three deleted notes, the hole of five records or fewer
+  assert.equal(changes({ ...a.s, meals: [] }, a.known, "2026-11-29T10:00:00Z", true).dels.length, 3);
+  a.lose((s) => ({ ...s, meals: [] }));
+  const c = a.sync("2026-11-29T10:00:00Z");
+  assert.equal(c.dels.length, 0); assert.equal(a.s.meals.length, 3); assert.deepEqual(alive(acc), { foods: 4, recipes: 3, cards: 2 });
+});
+test("DT358 AC6: a recipe deleted by hand is deleted in the account and on a second phone, and does not come back", () => {
+  const acc = account(), a = full(acc, 4, 3, 2), b = phone204(acc, st([], [], [])); b.sync("2026-11-21T10:00:00Z");
+  assert.equal(b.s.meals.length, 3);
+  a.del("2026-11-29T10:00:00Z", "recipes", "r1");
+  const c = a.sync("2026-11-29T10:01:00Z");
+  assert.deepEqual(c.dels.map((d) => d.id), ["r1"]); assert.equal(a.hand.size, 0); assert.equal(a.known["recipes/r1"].sig, "-");
+  b.sync("2026-11-29T10:02:00Z"); assert.deepEqual(b.s.meals.map((m: any) => m.id).sort(), ["r0", "r2"]);
+  a.sync("2026-11-29T10:03:00Z"); assert.equal(a.s.meals.length, 2, "it stays deleted on the phone that deleted it");
+  assert.deepEqual(alive(acc), { foods: 4, recipes: 2, cards: 2 });
+});
+test("DT358 AC8: every case ends with the account holding every record that was not deleted by hand", () => {
+  // a lost copy: everything gone from the phone, the list full
+  { const acc = account(), a = full(acc, 120, 40, 97); a.lose((s) => ({ ...s, foods: [], meals: [], feedback: [] })); const c = a.sync("2026-11-29T10:00:00Z");
+    assert.equal(c.dels.length, 0); assert.deepEqual(alive(acc), { foods: 120, recipes: 40, cards: 97 }); assert.equal(a.s.meals.length, 40); assert.equal(a.s.feedback.length, 97); }
+  // a part set aside: one meal the app cannot read left the phone at the open; the account's copy of it is as bad
+  { const acc = account(), a = full(acc, 4, 3, 5); acc.write([{ kind: "cards", id: "c2", data: realCard("c2", { status: "cooked" }), at: "2026-11-28T10:00:00Z" }], []);
+    a.lose((s) => ({ ...s, feedback: s.feedback.filter((x: any) => x.id !== "c2") })); const c = a.sync("2026-11-29T10:00:00Z");
+    assert.equal(c.dels.length, 0); assert.deepEqual(a.refused, ["cards/c2"]); assert.equal(a.s.feedback.length, 4, "the unreadable meal is not taken into the phone's copy");
+    assert.equal(acc.read().cards.find((r) => r.id === "c2")!.data.status, "cooked", "and it stays in the account, untouched");
+    // a later release can read it: it comes back by itself
+    acc.write([{ kind: "cards", id: "c2", data: realCard("c2"), at: "2026-11-30T10:00:00Z" }], []); a.sync("2026-11-30T10:01:00Z"); assert.equal(a.s.feedback.length, 5); }
+  // five records or fewer, all missing: nothing deleted
+  { const acc = account(), a = full(acc, 2, 1, 1); a.lose((s) => ({ ...s, foods: [], meals: [], feedback: [] })); const c = a.sync("2026-11-29T10:00:00Z");
+    assert.equal(c.dels.length, 0); assert.deepEqual(alive(acc), { foods: 2, recipes: 1, cards: 1 }); }
+  // two phones, one loses its copy while the other deletes one food by hand: only that food goes
+  { const acc = account(), a = full(acc, 10, 8, 6), b = phone204(acc, st([], [], [])); b.sync("2026-11-21T10:00:00Z");
+    b.del("2026-11-29T09:00:00Z", "foods", "f3"); b.sync("2026-11-29T09:01:00Z");
+    a.lose((s) => ({ ...s, foods: [], meals: [] })); const c = a.sync("2026-11-29T10:00:00Z");
+    assert.equal(c.dels.length, 0); assert.deepEqual(alive(acc), { foods: 9, recipes: 8, cards: 6 }); assert.equal(a.s.foods.length, 9); assert.equal(a.s.meals.length, 8); }
+});
+test("DT358 AC2 and AC3: what is set aside is kept once per record, counted for the card, and dropped after 30 days", () => {
+  let l = addAside([], [{ kind: "cards", id: "c1", data: { a: 1 } }], null, "2026-11-29T10:00:00Z");
+  l = addAside(l, [{ kind: "cards", id: "c1", data: { a: 1 } }, { kind: "recipes", id: "r1", data: {} }], null, "2026-11-29T11:00:00Z");
+  assert.deepEqual(l.map((e) => e.k), ["cards/c1", "recipes/r1"], "the same record is not kept twice");
+  assert.deepEqual(asideCount(l), { meals: 1, recipes: 1, foods: 0, whole: false, n: 2 });
+  const seen = l.map((e) => ({ ...e, seen: true })); assert.equal(unseenAside(seen).length, 0);
+  assert.equal(unseenAside(addAside(seen, [{ kind: "cards", id: "c1", data: {} }], null, "2026-11-30T10:00:00Z")).length, 0, "after OK the card does not come again for that part");
+  assert.equal(asideCount(addAside([], [], "{bad", "2026-11-29T10:00:00Z")).whole, true);
+  assert.equal(pruneAside(l, new Date("2026-12-28T12:00:00Z").getTime()).length, 2); assert.equal(pruneAside(l, new Date("2026-12-30T12:00:00Z").getTime()).length, 0);
+});

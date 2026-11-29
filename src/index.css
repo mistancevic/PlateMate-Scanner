@@ -3792,3 +3792,10 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .pm-makes input { width: 64px; }
 .pm-makes input + input { width: 120px; }
 .pm-made { margin-bottom: 4px; }
+
+/* DT358 (board DT358.2a): the card for what was set aside: plain, not red; its two buttons at the right, 44 px high */
+.aside-card { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+.aside-card > b { font-size: var(--fs-section); line-height: 1.25; }
+.aside-card > small { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.aside-card .aside-acts { justify-content: flex-end; }
+.aside-card .aside-acts > .pill.pill-small { min-height: 44px; }

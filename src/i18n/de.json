@@ -16901,10 +16901,6 @@
       "text": "{n} Einträge mit denselben Lebensmitteln zu einem zusammengefasst.",
       "checked": true
     },
-    "app.storedUnreadable": {
-      "text": "Die gespeicherten Pilotdaten konnten nicht gelesen werden. Sie wurden aufbewahrt. Exportiere die Wiederherstellungssicherung, bevor du eine gültige Sicherung importierst oder die Daten dieser Website löschst.",
-      "checked": true
-    },
     "app.browserCouldNotSave": {
       "text": "Dieser Browser konnte deine Änderungen nicht speichern. Exportiere eine Sicherung, bevor du gehst.",
       "checked": true
@@ -22991,6 +22987,74 @@
     },
     "strip.iAteItAria": {
       "text": "{lead}: {rest}. Gegessen",
+      "checked": true
+    },
+    "aside.label": {
+      "text": "Ein Teil der Kopie auf diesem Handy wurde beiseitegelegt",
+      "checked": true
+    },
+    "aside.oneMeal": {
+      "text": "Eine Mahlzeit auf diesem Handy konnte nicht gelesen werden",
+      "checked": true
+    },
+    "aside.oneRecipe": {
+      "text": "Ein Rezept auf diesem Handy konnte nicht gelesen werden",
+      "checked": true
+    },
+    "aside.oneFood": {
+      "text": "Ein Lebensmittel auf diesem Handy konnte nicht gelesen werden",
+      "checked": true
+    },
+    "aside.partTitle": {
+      "text": "Ein Teil der Kopie auf diesem Handy konnte nicht gelesen werden",
+      "checked": true
+    },
+    "aside.wholeTitle": {
+      "text": "Die Kopie auf diesem Handy konnte nicht gelesen werden",
+      "checked": true
+    },
+    "aside.textOneMeal": {
+      "text": "Nichts wurde gelöscht. Diese Mahlzeit bleibt 30 Tage auf diesem Handy beiseitegelegt, alles andere ist da. Dein Konto ist unberührt.",
+      "checked": true
+    },
+    "aside.textOneRecipe": {
+      "text": "Nichts wurde gelöscht. Dieses Rezept bleibt 30 Tage auf diesem Handy beiseitegelegt, alles andere ist da. Dein Konto ist unberührt.",
+      "checked": true
+    },
+    "aside.textOneFood": {
+      "text": "Nichts wurde gelöscht. Dieses Lebensmittel bleibt 30 Tage auf diesem Handy beiseitegelegt, alles andere ist da. Dein Konto ist unberührt.",
+      "checked": true
+    },
+    "aside.textPart": {
+      "text": "Nichts wurde gelöscht. Es bleibt 30 Tage auf diesem Handy beiseitegelegt ({what}), alles andere ist da. Dein Konto ist unberührt.",
+      "checked": true
+    },
+    "aside.wholeText": {
+      "text": "Nichts wurde gelöscht. Die Kopie bleibt 30 Tage auf diesem Handy beiseitegelegt.",
+      "checked": true
+    },
+    "aside.wholeAccount": {
+      "text": "Die Kopie aus deinem Konto ist geladen.",
+      "checked": true
+    },
+    "aside.countMeals": {
+      "text": "Mahlzeiten: {n}",
+      "checked": true
+    },
+    "aside.countRecipes": {
+      "text": "Rezepte: {n}",
+      "checked": true
+    },
+    "aside.countFoods": {
+      "text": "Lebensmittel: {n}",
+      "checked": true
+    },
+    "aside.save": {
+      "text": "Als Datei speichern",
+      "checked": true
+    },
+    "aside.ok": {
+      "text": "OK",
       "checked": true
     }
   }

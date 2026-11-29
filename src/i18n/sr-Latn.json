@@ -16901,10 +16901,6 @@
       "text": "{n} unosa istih namirnica spojeno je u jedan.",
       "checked": true
     },
-    "app.storedUnreadable": {
-      "text": "Sačuvani podaci pilota nisu mogli da se pročitaju. Sačuvani su. Izvezi rezervnu kopiju za oporavak pre nego što uvezeš ispravnu rezervnu kopiju ili obrišeš podatke ovog sajta.",
-      "checked": true
-    },
     "app.browserCouldNotSave": {
       "text": "Ovaj pregledač nije mogao da sačuva tvoje izmene. Izvezi rezervnu kopiju pre nego što odeš.",
       "checked": true
@@ -22991,6 +22987,74 @@
     },
     "strip.iAteItAria": {
       "text": "{lead}: {rest}. Pojeo sam|{lead}: {rest}. Pojela sam",
+      "checked": true
+    },
+    "aside.label": {
+      "text": "Deo kopije na ovom telefonu je sklonjen na stranu",
+      "checked": true
+    },
+    "aside.oneMeal": {
+      "text": "Jedan obrok na ovom telefonu nije mogao da se pročita",
+      "checked": true
+    },
+    "aside.oneRecipe": {
+      "text": "Jedan recept na ovom telefonu nije mogao da se pročita",
+      "checked": true
+    },
+    "aside.oneFood": {
+      "text": "Jedna namirnica na ovom telefonu nije mogla da se pročita",
+      "checked": true
+    },
+    "aside.partTitle": {
+      "text": "Deo kopije na ovom telefonu nije mogao da se pročita",
+      "checked": true
+    },
+    "aside.wholeTitle": {
+      "text": "Kopija na ovom telefonu nije mogla da se pročita",
+      "checked": true
+    },
+    "aside.textOneMeal": {
+      "text": "Ništa nije obrisano. Taj obrok se čuva sa strane na ovom telefonu 30 dana, a sve ostalo je tu. Tvoj nalog nije diran.",
+      "checked": true
+    },
+    "aside.textOneRecipe": {
+      "text": "Ništa nije obrisano. Taj recept se čuva sa strane na ovom telefonu 30 dana, a sve ostalo je tu. Tvoj nalog nije diran.",
+      "checked": true
+    },
+    "aside.textOneFood": {
+      "text": "Ništa nije obrisano. Ta namirnica se čuva sa strane na ovom telefonu 30 dana, a sve ostalo je tu. Tvoj nalog nije diran.",
+      "checked": true
+    },
+    "aside.textPart": {
+      "text": "Ništa nije obrisano. Čuva se sa strane na ovom telefonu 30 dana ({what}), a sve ostalo je tu. Tvoj nalog nije diran.",
+      "checked": true
+    },
+    "aside.wholeText": {
+      "text": "Ništa nije obrisano. Kopija se čuva sa strane na ovom telefonu 30 dana.",
+      "checked": true
+    },
+    "aside.wholeAccount": {
+      "text": "Učitana je kopija sa tvog naloga.",
+      "checked": true
+    },
+    "aside.countMeals": {
+      "text": "obroci: {n}",
+      "checked": true
+    },
+    "aside.countRecipes": {
+      "text": "recepti: {n}",
+      "checked": true
+    },
+    "aside.countFoods": {
+      "text": "namirnice: {n}",
+      "checked": true
+    },
+    "aside.save": {
+      "text": "Sačuvaj kao fajl",
+      "checked": true
+    },
+    "aside.ok": {
+      "text": "OK",
       "checked": true
     }
   }
