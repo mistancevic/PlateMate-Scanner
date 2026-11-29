@@ -1,0 +1,4681 @@
+{
+ "version": "0.3.206",
+ "commit": "28c5253",
+ "at": "2026-11-29T23:18:02.851Z",
+ "minutes": 5,
+ "flows": [
+  {
+   "file": "ai-label-and-try.cjs",
+   "about": "The AI label and the realistic photo test (0.2.13, Milan 16 October 2026, 18:43). A drawn cover published on chefmealan.com says Picture made with AI, on the page and in the list; a photo the cook marks as made with AI says so too; a page published before the label shows the label as a change to publish. The owner can try a realistic photo on the preview (here, with the test switch on); nothing is kept unless Use as cover. About sits at the bottom of the Menu.",
+   "pass": true,
+   "seconds": 20,
+   "checks": [
+    {
+     "ok": true,
+     "text": "About is the last item of the Menu: Me, How to, Foods, Settings, Owner, Support, Evals, About"
+    },
+    {
+     "ok": true,
+     "text": "a cook"
+    },
+    {
+     "ok": true,
+     "text": "the Publish sheet opens"
+    },
+    {
+     "ok": true,
+     "text": "a drawn cover is marked made with AI, and stays marked"
+    },
+    {
+     "ok": true,
+     "text": "the coach makes it live"
+    },
+    {
+     "ok": true,
+     "text": "the page knows its photo is made with AI"
+    },
+    {
+     "ok": true,
+     "text": "the page says Picture made with AI"
+    },
+    {
+     "ok": true,
+     "text": "the list says it too"
+    },
+    {
+     "ok": true,
+     "text": "the owner can try a realistic photo, with three models"
+    },
+    {
+     "ok": true,
+     "text": "a test asks for a realistic photo from the model picked"
+    },
+    {
+     "ok": true,
+     "text": "the test picture shows, and nothing is kept yet"
+    },
+    {
+     "ok": true,
+     "text": "Use as cover: the realistic picture leads, known as made with AI"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 26 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "beta-application.cjs",
+   "about": "DT279 (0.3.140, board Stories213; Coach Milan 11 November, 12 November 13:24 and 13:44, Go 13:49): a new beta tester application is the first thing in Waiting for you on Clients, as a full card, and counts in Waiting for you and the Clients badge. Invite sits on the right; Mark as handled sits on its own line below and needs a second tap. Handled, it leaves the top. Srpski and German. Changed by B155 (0.3.173, board B155; Coach Milan, Go 22 November 14:21): a request from a person already invited or already a client is not a new request: no card in Waiting for you, and the badge does not count it. Further down, under Access requests, it says what happened (Already a client, or Invited on that date and the code not used yet), and a request that came after the invite has one button that opens the mail app: Send how to sign in, or Send the code again. The server adds what the invites say to each request; here its answer is given in place of the server, and the rule itself has unit tests (src/applications.test.ts). New checks at the end, B155 AC1 to AC8.",
+   "pass": true,
+   "seconds": 52,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the application is the first thing in Waiting for you"
+    },
+    {
+     "ok": true,
+     "text": "it says New beta tester application"
+    },
+    {
+     "ok": true,
+     "text": "a full card: name, email, WhatsApp, their words"
+    },
+    {
+     "ok": true,
+     "text": "it counts in Waiting for you and the badge: 7, badge 7, 6 other rows"
+    },
+    {
+     "ok": true,
+     "text": "the handled one is not at the top"
+    },
+    {
+     "ok": true,
+     "text": "Invite is on the right"
+    },
+    {
+     "ok": true,
+     "text": "Mark as handled is on its own line, below and away from Invite"
+    },
+    {
+     "ok": true,
+     "text": "every button is 44 px or more"
+    },
+    {
+     "ok": true,
+     "text": "one tap: Sure? Tap again, nothing handled yet"
+    },
+    {
+     "ok": true,
+     "text": "Keep it: back, nothing handled"
+    },
+    {
+     "ok": true,
+     "text": "the second tap: handled, it leaves the top"
+    },
+    {
+     "ok": true,
+     "text": "Waiting for you and the badge drop by one"
+    },
+    {
+     "ok": true,
+     "text": "Invite: the invite is made and the request handled"
+    },
+    {
+     "ok": true,
+     "text": "after Invite the card leaves the top"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: Nova prijava za beta testiranje, fits 390 px"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: the second tap in the language: Sigurno? Dodirni ponovo da označiš kao rešeno Zadrži Nestaje iz liste Čeka te, bez pozivnice."
+    },
+    {
+     "ok": true,
+     "text": "de: Neue Bewerbung für den Betatest, fits 360 px"
+    },
+    {
+     "ok": true,
+     "text": "de: the second tap in the language: Sicher? Noch einmal tippen, um als erledigt zu markieren Behalten Sie verschwindet aus Wartet auf dich, ohne Einladung."
+    },
+    {
+     "ok": true,
+     "text": "B155 AC8: a first request waits as a card with Invite and Mark as handled"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC1: she joined with my invite and sent the form once more: no card in Waiting for you, and the badge does not count it"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC3: further down her request says 2 requests and Already a client: Nina · from the home page · 2 requests 11/21/2026 nina@example.com WhatsApp +490000000 “I want to help test it.” Already"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC3: it has no Invite and no Mark as handled"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC5: Send how to sign in opens a mail to her that says she already has access and how to sign in"
+    },
+    {
+     "ok": true,
+     "text": "B155: the button is 44 px high, and the request is not greyed out"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC2: she is invited, the code is not used, and she sent the form once more: no card, and the badge does not count it"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC3: further down: 2 requests, Invited on 20 Nov. The code is not used yet."
+    },
+    {
+     "ok": true,
+     "text": "B155 AC4: Send the code again opens a mail to her with the same code and the steps"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC4: no new code is made"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC7: a request that waited when the invite was made by hand left Waiting for you and says Invited on 20 Nov; no button, she did not ask again"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC6: two requests before I answered: one card, 2 requests"
+    },
+    {
+     "ok": true,
+     "text": "B155 AC6: Invite closes the card, and it does not come back"
+    },
+    {
+     "ok": true,
+     "text": "B155 de 360: Schon Klient, Senden, wie man sich anmeldet, fits"
+    },
+    {
+     "ok": true,
+     "text": "B155 de 360: the invited line and Code noch einmal senden, fits: st it.” Eingeladen am 20. Nov., der Code ist noch nicht eingelöst. Code noch einmal senden"
+    },
+    {
+     "ok": true,
+     "text": "B155 de 390: Schon Klient, Senden, wie man sich anmeldet, fits"
+    },
+    {
+     "ok": true,
+     "text": "B155 de 390: the invited line and Code noch einmal senden, fits: st it.” Eingeladen am 20. Nov., der Code ist noch nicht eingelöst. Code noch einmal senden"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 312 account writes from 13 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "coach-views.cjs",
+   "about": "DT189 (0.3.31, board Stories138): Waiting for you at the top of Clients, the badge as its count, the strip in words on My day; Answer and Good or Seen under a shared card; the answer on the client's Today quoting the meal. DT188 (0.3.30, board Stories137; Coach Milan 31 October 12:56 to 13:00, 16:08, 16:26 Go): roles and navigation. Explorer is the fifth tab for everyone and leaves the menu. The coach is one account with two views, My day and My clients, switched at the top of Today; in My clients the bar keeps its order and Plate becomes Clients; Today, Plan and Recipes show the chosen client's, read-only, under the title My clients with the name below. The coach suggests a planned snack or an Explorer page; the client gets a card on Today with Accept and Not now (a reason as a chip or a line). The superadmin has Admin on the Owner page (DT357, 0.3.206).",
+   "pass": true,
+   "seconds": 34,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the client's bar: Today, Plan, Plate, Recipes, Explorer: Today,Plan,Plate,Recipes,Explorer"
+    },
+    {
+     "ok": true,
+     "text": "five tabs, 44 px or more: 56,56,56,56,56"
+    },
+    {
+     "ok": true,
+     "text": "the menu: Foods and Me stay, Explorer left, no Admin for a client"
+    },
+    {
+     "ok": true,
+     "text": "a suggestion is a card on Today, newest first: Coach Milan suggests. Nothing changes until you tap.A page: The body: The gutOpe"
+    },
+    {
+     "ok": true,
+     "text": "the badge on Today counts the two suggestions"
+    },
+    {
+     "ok": true,
+     "text": "Not now: four reasons as chips, and a line"
+    },
+    {
+     "ok": true,
+     "text": "the answer is on the thread: not now, ask me at the check-in"
+    },
+    {
+     "ok": true,
+     "text": "the next suggestion: the snack"
+    },
+    {
+     "ok": true,
+     "text": "Accept: the snack is on Plan for seven days, source coach: 7"
+    },
+    {
+     "ok": true,
+     "text": "the time is on each date; the Lifestyle default is untouched"
+    },
+    {
+     "ok": true,
+     "text": "accepted: the card goes; the answer is on the thread"
+    },
+    {
+     "ok": true,
+     "text": "the answer on Today quotes the meal and its time, with Got it"
+    },
+    {
+     "ok": true,
+     "text": "the coach: no switch, six tabs, Clients the sixth: Today,Plan,Plate,Recipes,Explorer,Clients"
+    },
+    {
+     "ok": true,
+     "text": "six tabs, each 44 px or more wide: 61,61,61,61,61,61"
+    },
+    {
+     "ok": true,
+     "text": "Clients, its own tab"
+    },
+    {
+     "ok": true,
+     "text": "a client's page: Today, Week, Shared, Goal; it opens on Week"
+    },
+    {
+     "ok": true,
+     "text": "Today: Suggest, a planned snack, a page from Explorer"
+    },
+    {
+     "ok": true,
+     "text": "the suggestion is listed as waiting"
+    },
+    {
+     "ok": true,
+     "text": "Shared: the cards the client sent"
+    },
+    {
+     "ok": true,
+     "text": "Goal: the goal, the formula"
+    },
+    {
+     "ok": true,
+     "text": "Recipes is the coach's own"
+    },
+    {
+     "ok": true,
+     "text": "Today is the coach's own"
+    },
+    {
+     "ok": true,
+     "text": "Me for a coach: no My coach; Your summary after Where I shop and cook: Profile,Goal,Lifestyle,Training week,Google Calendar,Where I shop and cook,Your summary,Account"
+    },
+    {
+     "ok": true,
+     "text": "My day: the strip in words: 6 things wait on Clients: 4 cards shared, 2 check-ins today. Open Clients ›"
+    },
+    {
+     "ok": true,
+     "text": "Clients opens with Waiting for you, one row per thing: 6"
+    },
+    {
+     "ok": true,
+     "text": "the badge on Clients is the list's count: 6"
+    },
+    {
+     "ok": true,
+     "text": "the row opens the client's page with Answer under the shared cards"
+    },
+    {
+     "ok": true,
+     "text": "Send: the card shows the answer and Answer again; the field folds"
+    },
+    {
+     "ok": true,
+     "text": "Answer again opens the field with Cancel"
+    },
+    {
+     "ok": true,
+     "text": "Cancel folds it"
+    },
+    {
+     "ok": true,
+     "text": "0.3.32: the way back says what waits one level up: ‹ Clients · 5 waiting"
+    },
+    {
+     "ok": true,
+     "text": "Good: a reaction on the card only"
+    },
+    {
+     "ok": true,
+     "text": "answered rows left the list: 6 then 5 (opened: Nina · look at this Pizza, 3 slicesWedne)"
+    },
+    {
+     "ok": true,
+     "text": "Admin: people and roles, the privacy tracker, the walkthroughs"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "day-adds-up.cjs",
+   "about": "The day adds up (DT74, board DT74, Milan 22 October 2026: Anna's first run). A brand-new person, no recipes of her own, only Chef Mealan's starters: a woman of 63 kg who lifts three times a week and wants to build muscle. Tomorrow is planned slot by slot. Checked across the whole day, not one screen: each slot shows what is left once the others are planned; \"fits\" only where a meal fits, \"close\" where it lands around the target, its size named; a full day well off its kcal says so, and Fit the portions brings it within a tenth; Back to the usual portions undoes it; every target names its day, and the same day's target is the same number on Plan and in the top bar. Changed by story DT75 (Milan 22 October 23:54 to 23:58, board DT75, Anna's second run): the day's kcal is a range, a tenth either side (2,100: 1,900 to 2,300); off says how far from its edge; Fit the portions lands inside it in quarters and says so; protein shows the person's range, and above it a quiet line; the slot line gives the PD of what is left, and the picker judges against it, with no size mark. Changed by story DT76 (Milan 23 October 07:17, board DT76): a starter is its foods in grams; a fitted one opens with the grams to weigh at its portions, eggs counted, and the shopping list for the day has its foods.",
+   "pass": true,
+   "seconds": 14,
+   "checks": [
+    {
+     "ok": true,
+     "text": "today's target is one number, named today, on Plan and in the top bar: Plan 5.7, bar \"Build muscle · PD 5.7 today\""
+    },
+    {
+     "ok": true,
+     "text": "the day planned names its own target: Tuesday's"
+    },
+    {
+     "ok": true,
+     "text": "the day's kcal is a range, a tenth either side: 1650 to 2050 around 1851"
+    },
+    {
+     "ok": true,
+     "text": "no size mark in the picker"
+    },
+    {
+     "ok": true,
+     "text": "a meal under the target never says fits, and its number says PD: \"PD 5.41.1 under\""
+    },
+    {
+     "ok": true,
+     "text": "a starter that does fit still says fits"
+    },
+    {
+     "ok": true,
+     "text": "the next slot counts what is already planned: Tap a meal to put it in this slot. With the other meals planned, it has about 714 kcal and 39 g of protein left, PD 5.5."
+    },
+    {
+     "ok": true,
+     "text": "its PD is the PD of what is left, not the day's: 714, 39, 5.5"
+    },
+    {
+     "ok": true,
+     "text": "lunch has the day less breakfast, shared with dinner: 714 = (1851 − 422) ÷ 2"
+    },
+    {
+     "ok": true,
+     "text": "it moved: 617 before breakfast, 714 after"
+    },
+    {
+     "ok": true,
+     "text": "all slots set, 1361 kcal planned"
+    },
+    {
+     "ok": true,
+     "text": "the day says it is under its range, by how much: 289 kcal under Tuesday's range of 1,650 to 2,050 kcal. Add a snack, or make the portions b"
+    },
+    {
+     "ok": true,
+     "text": "Fit the portions: the day lands inside its range, 1868 in 1650 to 2050 kcal, and the warning goes"
+    },
+    {
+     "ok": true,
+     "text": "the message says where the day landed"
+    },
+    {
+     "ok": true,
+     "text": "each meal says how much of it, in quarters: 1½ portions, 1½ portions"
+    },
+    {
+     "ok": true,
+     "text": "a fitted starter opens with the foods to weigh: Tuesday, lunch, 13:45CloseTuna salad wrapChef Mealan's starter, 1½ portions. These are the foods to weigh.Tortilla, wheat105 gTuna, canned i"
+    },
+    {
+     "ok": true,
+     "text": "the shopping list has the starters' foods: Shopping listsCloseShopping list 1Which days is it for? It starts Tuesday 1 December, the first day with meals planned.1"
+    },
+    {
+     "ok": true,
+     "text": "protein above the range is said quietly: 162 g of protein, above your range of 100 to 140 g. That does no harm. To bring "
+    },
+    {
+     "ok": true,
+     "text": "Back to the usual portions: 1361 kcal again, the warning back"
+    },
+    {
+     "ok": true,
+     "text": "Me names the average day"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "day-levels.cjs",
+   "about": "DT340 (0.3.182, board Stories282; Go 23 November 2026, 13:15): the client's card shows activity. The example coach on Thursday 26 November, 13:30: four levels a day (AC1), today filling in (AC2), Last active (AC3), a client quiet for 3 days in Waiting for you (AC4, chefmealan-coach-demo-quiet). The client: a meal with nothing planned skipped on purpose on Plan (AC5), the privacy notice (AC7), and the phone marks the day opened, then active. AC6, the full-day rule: src/activity.test.ts.",
+   "pass": true,
+   "seconds": 16,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT340 AC1: Nina's week: full, full, active, today active, days to come dashed: full full active active* todo todo todo"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC1: Sara's days, the app not opened: empty empty empty empty* todo todo todo"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC2: Lena opened the app today and logged nothing: today grey, outlined: full full active full full opened* todo todo todo todo todo todo todo todo"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC1: the key line names only what shows: Green: full day · Amber: active · Grey: opened only · Outline: today · Dashed: still to come · Dot: weigh-in · Shaded: weekend / Empty: not opened · Outline: today · Dashed: still to come · Shaded: weekend"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC3: Last active: today 11:40 / Last active: yesterday 20:15 / Last active: 5 days ago, Saturday"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC4: Waiting for you, first: Sara · Quiet for 3 days, last opened the app Sunday 22 November"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC4: Nina and Lena opened the app: not quiet"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC4: a tap opens Sara"
+    },
+    {
+     "ok": true,
+     "text": "the example coach without Sara: two clients, nobody quiet"
+    },
+    {
+     "ok": true,
+     "text": "DT340: opening the app marks today opened: {\"days\":{\"2026-11-26\":\"opened\"},\"lastActiveAt\":null,\"lastOpenAt\":\"2026-11-26T12:30:00.000Z\",\"since\":\"2026-11-26\"}"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC5: a day gone by, nothing planned: each meal has I skipped it: 3"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC5: breakfast shows Skipped with Undo"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC5: kept as a skip on purpose: {\"breakfast\":{\"title\":\"\",\"kcal\":0,\"protein\":0,\"source\":\"mine\",\"skipped\":true}}"
+    },
+    {
+     "ok": true,
+     "text": "DT340: changing the plan marks today active"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC5: Undo removes the skip, nothing left planned"
+    },
+    {
+     "ok": true,
+     "text": "DT340 AC7: the privacy notice says so"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 72 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "deutsch.cjs",
+   "about": "DT238 (0.3.92, board Stories179; Coach Milan 5 November 11:36, Go): Deutsch (Beta). Settings, Language has three choices; Deutsch is kept on this phone, the page says lang=\"de\", the app's calls say de, and the screens are in German. German words are long, so the layout gets four fixes in German only: Today's buttons wrap into rows and stay on one line each, the Plate's Fit and Prepare go one under the other, a wide button takes two lines, and on a 360 px phone the goal line goes under a long title. No button's words are cut. English does not move.",
+   "pass": true,
+   "seconds": 15,
+   "checks": [
+    {
+     "ok": true,
+     "text": "in English the page says lang=en"
+    },
+    {
+     "ok": true,
+     "text": "Deutsch (Beta) is a choice"
+    },
+    {
+     "ok": true,
+     "text": "Deutsch is kept on this phone"
+    },
+    {
+     "ok": true,
+     "text": "the page says lang=de"
+    },
+    {
+     "ok": true,
+     "text": "the Language page is in German"
+    },
+    {
+     "ok": true,
+     "text": "the app's calls say de, so Chef Mealan answers in German"
+    },
+    {
+     "ok": true,
+     "text": "the bar is in German: Heute"
+    },
+    {
+     "ok": true,
+     "text": "each Today button stays on one line: Mahlzeit wählen: Mittagessen (1), Tag planen (1), Gegessenes eintragen (1)"
+    },
+    {
+     "ok": true,
+     "text": "the main button takes its own row, after the other two"
+    },
+    {
+     "ok": true,
+     "text": "the meal keeps its capital: Mahlzeit wählen: Mittagessen"
+    },
+    {
+     "ok": true,
+     "text": "no button is cut on Today"
+    },
+    {
+     "ok": true,
+     "text": "no button is cut on the Plate: "
+    },
+    {
+     "ok": true,
+     "text": "/foods at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/foods at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/foods at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "/plan at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/plan at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/plan at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "/today at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/today at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/today at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "/my-recipes at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/my-recipes at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/my-recipes at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "in English Today's three buttons stay on one row"
+    },
+    {
+     "ok": true,
+     "text": "save check: 72 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    }
+   ]
+  },
+  {
+   "file": "dev-deploy.cjs",
+   "about": "DT233 (0.3.74, board Stories173; Coach Milan 3 November 17:46 to 18:21, Go): Deploy, for the owner. DT357 (0.3.206, AC15): it left Dev data and is a page of its own under Owner; this walkthrough goes Menu, Owner, Deploy. Preview, Promote and Rollback open their pages on GitHub; each says the version it touches: main from GitHub, the preview and chefmealan.com from their own /api/version (here answered by stand-ins). The server's /api/version is checked too.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the server says its version, readable from the other address: 0.3.206"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC15: Dev data has no Deploy block"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC15: Owner, Deploy is a page with the Deploy block"
+    },
+    {
+     "ok": true,
+     "text": "three rows: Preview, Promote, Rollback"
+    },
+    {
+     "ok": true,
+     "text": "Preview opens GitHub's Preview page"
+    },
+    {
+     "ok": true,
+     "text": "Promote opens Promote"
+    },
+    {
+     "ok": true,
+     "text": "Rollback opens Rollback, its line in red"
+    },
+    {
+     "ok": true,
+     "text": "each row says the version it touches: DeployPreviewBuilds main, 9.9.3, and puts it on the preview link↗PromotePuts the preview, 9.9.2, live on chefmealan.com. Live now: 9.9.1↗RollbackEmergency only:"
+    },
+    {
+     "ok": true,
+     "text": "the line says the run starts on GitHub"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "evals-page.cjs",
+   "about": "The evals page: open it from the menu, run the code scenarios, see output and checks, label one.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "77 scenarios listed: ten numbers, nine chat (0.2.8), eight goal chats, ten Pro tips -> 77"
+    },
+    {
+     "ok": true,
+     "text": "eight goal chat cases, each against a goal -> 8"
+    },
+    {
+     "ok": true,
+     "text": "all ten numbers cases pass their checks -> [\"checks pass\",\"checks pass\",\"checks pass\"]"
+    },
+    {
+     "ok": true,
+     "text": "a numbers case shows what to look for, the numbers and the days -> \"Look for: Small surplus over maintenance, about 5 %. Protein in the trained range. Hard day clearly above the rest days.\""
+    },
+    {
+     "ok": true,
+     "text": "the coach's label and number are kept -> {\"label\":\"pass\",\"kcal\":2900}"
+    },
+    {
+     "ok": true,
+     "text": "all ten code scenarios pass their checks -> [\"checks pass\",\"checks pass\",\"checks pass\"]"
+    },
+    {
+     "ok": true,
+     "text": "output visible -> [\"Quark, low fat (Magerquark), 60 g\",\"Cottage cheese (Hüttenkäse), 76 g\",\"Greek yogurt 2%, 84 g\"]"
+    },
+    {
+     "ok": true,
+     "text": "label saved "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "explorer-carbs.cjs",
+   "about": "DT155 (0.2.136, canvas Page 2, board Stories107; Coach Milan 29 October 15:30 and 15:41 \"Go\"): Explorer, Carbs, the same template as Protein and Fats. Carbohydrate the family, its members starch, sugars and fibre; one portion against one meal (the meal's share of the day's carbs); fibre against the meal's share of 25 g a day, green when covered; sugars; the members in grams, fibre in bold; GI with its band from Atkinson 2008 Table 1 and its row; GL calculated by the paper's method; the USDA SR row on every card; the sources at the end. Sorts: Lowest GI, Most of the meal.",
+   "pass": true,
+   "seconds": 6,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT155: Carbs, carbohydrate the family"
+    },
+    {
+     "ok": true,
+     "text": "DT155, DT160 (for you): the lunch's share of the day's carbs: Your lunch: about 94 g of carbs, from your 282 g a day. for you"
+    },
+    {
+     "ok": true,
+     "text": "DT155: lowest GI first, lentils to potatoes: Lentils, boiled, Apple, Pasta, cooked, Banana, Oats, dry, White rice, boiled, Wholewheat bread, Potatoes, boiled"
+    },
+    {
+     "ok": true,
+     "text": "DT155: seven sections (DT156: What a label could say), each with its goal: One portion | Carbs for your lunch | Fibre and sugar | The family members | Quality | What a label could say | How to use it"
+    },
+    {
+     "ok": true,
+     "text": "DT156: the claims it could carry, and the regulation: Source of fibre, High fibre, Low sugars"
+    },
+    {
+     "ok": true,
+     "text": "DT155: carbs against the lunch, fibre against its share, sugars in grams"
+    },
+    {
+     "ok": true,
+     "text": "DT155: lentils cover the lunch's fibre, green"
+    },
+    {
+     "ok": true,
+     "text": "DT155: mostly starch; fibre in bold among the members"
+    },
+    {
+     "ok": true,
+     "text": "DT157: the two kinds, and lentils' share"
+    },
+    {
+     "ok": true,
+     "text": "DT157: soluble and insoluble under fibre: of it, soluble1.19 g | of it, insoluble14.61 g"
+    },
+    {
+     "ok": true,
+     "text": "DT157: where the split comes from"
+    },
+    {
+     "ok": true,
+     "text": "DT157: oats say they have no split we can use"
+    },
+    {
+     "ok": true,
+     "text": "DT157: the oat beta-glucan health claim, Not on our table, with its regulation"
+    },
+    {
+     "ok": true,
+     "text": "DT155: GI with its band and its row in the table, GL calculated: GI32, lowAtkinson 2008, Table 1: Lentils | GL8For this portion, calculated by the same paper's method"
+    },
+    {
+     "ok": true,
+     "text": "DT155: the SR row on the card"
+    },
+    {
+     "ok": true,
+     "text": "DT155: potatoes, high GI"
+    },
+    {
+     "ok": true,
+     "text": "DT156: the apple could say high fibre, per 100 kcal"
+    },
+    {
+     "ok": true,
+     "text": "DT155: the apple is mostly sugars, and fruit sugar isn't free sugar"
+    },
+    {
+     "ok": true,
+     "text": "DT155: no GL band named, the paper gives none"
+    },
+    {
+     "ok": true,
+     "text": "DT155: Most of the meal, pasta first: Pasta, cooked, White rice, boiled, Lentils, boiled, Potatoes, boiled, Oats, dry, Banana, Wholewheat bread, Apple"
+    },
+    {
+     "ok": true,
+     "text": "DT155: the sources at the end"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "explorer-fats.cjs",
+   "about": "DT154 (0.2.135, canvas Page 2, board Stories106; Coach Milan 29 October 14:47 to 15:04 \"Go\"): Explorer, Fats, the same template as Protein. The family chip Fats; fat the family, its members saturated, monounsaturated, polyunsaturated, omega-6 and omega-3; one portion against one meal (the meal's share of the day's fat and energy); saturated fat against the meal's share of 10 % of energy, red when a portion goes over; EPA and DHA against 250 mg a day; the members in grams, omega-3 in bold; two ratios; the USDA SR row on every card; the sources at the end.",
+   "pass": true,
+   "seconds": 7,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT154: Fats, fat the family"
+    },
+    {
+     "ok": true,
+     "text": "DT154, DT160 (for you): the lunch's share of the day's fat and energy: Your lunch: about 26 g of fat and 767 kcal, from your 77 g and 2,300 kcal a day. for you"
+    },
+    {
+     "ok": true,
+     "text": "DT154: by fat quality, almonds first, cheddar last: Almonds, Walnuts, Olive oil, Avocado, Salmon, Egg, Butter, Cheddar"
+    },
+    {
+     "ok": true,
+     "text": "DT154: seven sections (DT156: What a label could say), each with its goal: One portion | Fat for your lunch | Heart health | The family members | Quality | What a label could say | How to use it"
+    },
+    {
+     "ok": true,
+     "text": "DT156: the claims it could carry, and the regulation: High unsaturated fat"
+    },
+    {
+     "ok": true,
+     "text": "DT154: fat, saturated against the meal's share, EPA and DHA against the day; trans not reported for olive oil"
+    },
+    {
+     "ok": true,
+     "text": "DT154: mostly monounsaturated; omega-6 and omega-3 under polyunsaturated, omega-3 in bold"
+    },
+    {
+     "ok": true,
+     "text": "DT154: salmon covers the omega-3, and says the feed matters"
+    },
+    {
+     "ok": true,
+     "text": "DT154: almonds, almost no omega-3"
+    },
+    {
+     "ok": true,
+     "text": "DT154: cheddar mostly saturated, 0.5 to 1"
+    },
+    {
+     "ok": true,
+     "text": "DT154: the SR row on the card"
+    },
+    {
+     "ok": true,
+     "text": "DT156: cheddar could claim none of them"
+    },
+    {
+     "ok": true,
+     "text": "DT156: walnuts could say high omega-3"
+    },
+    {
+     "ok": true,
+     "text": "DT154, DT164 (salmon cooked, 18.5 g): Most of the meal, walnuts then salmon: Walnuts, Salmon, Almonds, Olive oil, Avocado, Cheddar, Egg, Butter"
+    },
+    {
+     "ok": true,
+     "text": "DT154: the sources at the end"
+    },
+    {
+     "ok": true,
+     "text": "DT154: back to Protein"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "explorer-micros.cjs",
+   "about": "DT158 and DT159 (0.3.2, canvas Page 2, boards Stories110 and Stories111; Coach Milan 29 October 18:22 \"Then deploy to preview DT158 and DT159\"): Explorer, Micros. By food: one portion against the day, every member against the EU reference intake on labels, the line at the whole day, green when covered; the members in three groups; vitamin D against EFSA too; what a label could say (7.5 % per 100 ml for a drink). By member: the twelve in three groups; Vitamin D and Vitamin C open their own page, the same sections, the EU health claims word for word, your day from EFSA by sex, the upper limit, foods against your day.",
+   "pass": true,
+   "seconds": 21,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT164, DT165: Foods, 30 foods, each once"
+    },
+    {
+     "ok": true,
+     "text": "DT164, DT165: A to Z, almonds to wholewheat bread, the new foods in place"
+    },
+    {
+     "ok": true,
+     "text": "DT164: By PD, whey first"
+    },
+    {
+     "ok": true,
+     "text": "DT164: a food on its own page, every lens, a way into Micros: One portion|For your goalfor you|Protein|Fats|Carbs|Vitamins and mineralsOpen in Micros ›|What a label could say"
+    },
+    {
+     "ok": true,
+     "text": "DT158, DT164: spinach's vitamin K for almost four days, vitamin A the EFSA way"
+    },
+    {
+     "ok": true,
+     "text": "DT164: what a label could say, every claim together; the goal line from the numbers"
+    },
+    {
+     "ok": true,
+     "text": "DT164: one row for every lens"
+    },
+    {
+     "ok": true,
+     "text": "DT158, DT164: milk, a drink's claims per 100 ml; amino acids not on its row, said"
+    },
+    {
+     "ok": true,
+     "text": "DT164: whey, the gaps said, muscle building first"
+    },
+    {
+     "ok": true,
+     "text": "DT164: Micros opens on its members, no By food"
+    },
+    {
+     "ok": true,
+     "text": "DT159, DT162, DT163, DT165: By member, the eighteen; every member opens a page"
+    },
+    {
+     "ok": true,
+     "text": "DT159, DT162 (both names): your day on each, from EFSA, a man's for this profile"
+    },
+    {
+     "ok": true,
+     "text": "DT159: the Vitamin D page, six sections"
+    },
+    {
+     "ok": true,
+     "text": "DT159: what it is, D3 and D2, and what the trials found"
+    },
+    {
+     "ok": true,
+     "text": "DT159: the seven EU claims, word for word"
+    },
+    {
+     "ok": true,
+     "text": "DT159, DT160: how much a day as a range from your day to the upper limit, for you; foods against your day with the form: Your range15 to 100 µgFrom 15 µg, EFSA's adequate intake for adults, up to 100 µg, EFSA's upper limit for adults, from food and supplements together."
+    },
+    {
+     "ok": true,
+     "text": "DT159: K2 said as not settled"
+    },
+    {
+     "ok": true,
+     "text": "DT159: back to the family members"
+    },
+    {
+     "ok": true,
+     "text": "DT159, DT160: Vitamin C, a man's day, no upper limit, the pepper the same row as on its card: Your rangefrom 110 mg, no upper limitFrom 110 mg, EFSA's population reference intake for men (95 mg for women), with no upper limit: EFSA found not enough data to derive one."
+    },
+    {
+     "ok": true,
+     "text": "DT159: the other claims in short, plant iron in the combine line"
+    },
+    {
+     "ok": true,
+     "text": "DT162: Vitamin A, both names, six EU claims, 750 to 3000 µg"
+    },
+    {
+     "ok": true,
+     "text": "DT162: liver over the upper limit, said plainly; spinach counted the EFSA way"
+    },
+    {
+     "ok": true,
+     "text": "DT162: Vitamin E, one claim, 13 to 300 mg, almonds 59 %, vitamin C renews it"
+    },
+    {
+     "ok": true,
+     "text": "DT162: Vitamin K, two claims, no upper limit; K2 named where USDA has it"
+    },
+    {
+     "ok": true,
+     "text": "DT163: the eight B vitamins in order, both names, B1 and B3 by today's energy: Vitamin B1thiamineyour day 1 mg› | Vitamin B2riboflavinyour day 1.6 mg› | Vitamin B3niacinyour day 15.4 mg NE›"
+    },
+    {
+     "ok": true,
+     "text": "DT163: B1 by today's energy, pork more than a day: Your rangefrom 1 mg, no upper limitFrom 1 mg, EFSA's population reference intake, 0.1 mg for every MJ you eat: for today's 2,300 kcal, 9.6 MJ, with no upper limit: EFSA found not enough data to derive one."
+    },
+    {
+     "ok": true,
+     "text": "DT163: B3 in niacin equivalents, with tryptophan"
+    },
+    {
+     "ok": true,
+     "text": "DT163: B9's limit is for added forms only, no food marked over it"
+    },
+    {
+     "ok": true,
+     "text": "DT163: biotin, the gap said instead of a guess"
+    },
+    {
+     "ok": true,
+     "text": "DT163, DT164: lentils' folate and iron in Foods"
+    },
+    {
+     "ok": true,
+     "text": "DT165: every member opens, none says next"
+    },
+    {
+     "ok": true,
+     "text": "DT165: the minerals with your day: Calciumyour day 950 mg›|Ironyour day 11 mg›|Magnesiumyour day 350 mg›|Potassiumyour day 3500 mg›|Zincyour day 9.4 mg›|Seleniumyour day 70 µg›|Iodineyour day 150 µg›"
+    },
+    {
+     "ok": true,
+     "text": "DT165: Calcium, eight claims, 950 to 2500 mg, tofu and sardines first: Tofu, firm, set with calcium100 g683 mg · 72 % | Sardines, canned in oil1 can, 90 g344 mg · 36 %"
+    },
+    {
+     "ok": true,
+     "text": "DT165: Iron, a safe level instead of a limit, women after menopause said"
+    },
+    {
+     "ok": true,
+     "text": "DT165: Magnesium, the limit for added forms only, not drawn on the range"
+    },
+    {
+     "ok": true,
+     "text": "DT165: Zinc, eighteen claims, the phytate range said"
+    },
+    {
+     "ok": true,
+     "text": "DT191: Selenium, six claims, ten foods, salmon then pasta: 6 10 Salmon150 g, cooked62 µg · 89 %; Pasta, cooked200 g cooked53 µg · 75 % true"
+    },
+    {
+     "ok": true,
+     "text": "DT191: Iodine, five claims, no counted foods, the gap said"
+    },
+    {
+     "ok": true,
+     "text": "DT165: Potassium, three claims"
+    },
+    {
+     "ok": true,
+     "text": "DT165: pumpkin seeds in Foods, magnesium first"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "explorer-situations.cjs",
+   "about": "0.3.35: Hormones' last three members, The cycle, Thyroid, Growth hormone (DT194): Explorer is complete. 0.3.34: A party or a dinner out (DT191) and A day away, no kitchen (DT192): all six situations have pages. 0.3.33: A late evening after work (DT190) and A day off training (DT193) open from Situations. 0.3.29: The gut, The liver, The brain (DT185 to DT187): all eight families have a page. 0.3.28: Muscle and Bone (DT183, DT184), read at the month. 0.3.27: Hormones' other four members, Hunger hormones, Cortisol, Testosterone, Oestrogen, each with Your case at its horizon. 0.3.26 (DT181 v2, DT183 to DT186): The body's first pages, Glucose and insulin, Glycogen, The fat store, and the situation Fat burning. DT180 to DT187 (0.3.25, boards Stories129 to Stories136; Coach Milan 31 October 13:12 \"Let's code Explorer\"): three parts, one search bar, The body's map, the Situations list, and the first situation page, A bad night's sleep, with Your case in five parts. (The head of this file follows explorer.cjs.) Earlier: DT151 Explorer, Not all proteins are equal, in the Menu below Foods. Each food is one portion against one meal: the meal's protein from the day (120 g a day, three meals: 40 g a lunch), Closes N %, muscle building and repair (about 10 g of essential amino acids, 2.5 g of them leucine), the family of nine in grams with leucine in bold and its lowest marked only when it is close, PDCAAS and DIAAS with their sources, How to use it, the source of the numbers; Worthy Numbers at the end, counted as Explorer.",
+   "pass": true,
+   "seconds": 41,
+   "checks": [
+    {
+     "ok": true,
+     "text": "three parts above the families"
+    },
+    {
+     "ok": true,
+     "text": "Nutrients first, as before"
+    },
+    {
+     "ok": true,
+     "text": "the bar and the chips 44 px or more: 47,44,44,44"
+    },
+    {
+     "ok": true,
+     "text": "search: leuc finds Leucine first"
+    },
+    {
+     "ok": true,
+     "text": "search: coffee finds the sleep page's line: Coffee after 14:00 | Coffee after 14:00 | Coffee after 14:00, a drink tonight | Is coffee after lunch a problem? | Caffeine"
+    },
+    {
+     "ok": true,
+     "text": "a hit opens its page, and the part follows"
+    },
+    {
+     "ok": true,
+     "text": "The body: the map of eight families: Muscle,The fat store,Glycogen,Bone,The gut,The liver,Hormones,The brain"
+    },
+    {
+     "ok": true,
+     "text": "a family opens its page (0.3.29: every family has one)"
+    },
+    {
+     "ok": true,
+     "text": "back to the map"
+    },
+    {
+     "ok": true,
+     "text": "Situations: the list, a bad night's sleep first: A bad night's sleep,A late evening after work,A party or a dinner out,A day away, no kitchen,A day off training,Fat burning: what is true when"
+    },
+    {
+     "ok": true,
+     "text": "theory first: what it does, with its paper"
+    },
+    {
+     "ok": true,
+     "text": "what causes it, and the mixed evidence on carbs at night said"
+    },
+    {
+     "ok": true,
+     "text": "when it helps, when it hurts: four rows"
+    },
+    {
+     "ok": true,
+     "text": "your case reads the settings and this week's record"
+    },
+    {
+     "ok": true,
+     "text": "the trend carried on against what the goal needs, and the one change"
+    },
+    {
+     "ok": true,
+     "text": "the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "three taps, 44 px or more: 96,75,57"
+    },
+    {
+     "ok": true,
+     "text": "the taps: Breakfast and lunch with more protein and fibre | A snack slot in the afternoon | Today's training easy, or a walk"
+    },
+    {
+     "ok": true,
+     "text": "training easy today only; the week stays hard"
+    },
+    {
+     "ok": true,
+     "text": "three chips on the page"
+    },
+    {
+     "ok": true,
+     "text": "a chip asks Chef Mealan the question"
+    },
+    {
+     "ok": true,
+     "text": "the map: all eight families have pages: ›,›,›,›,›,›,›,›"
+    },
+    {
+     "ok": true,
+     "text": "The gut: the page, its paper's number, the case, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "The gut: taps 44 px or more: 57,75"
+    },
+    {
+     "ok": true,
+     "text": "The liver: the page, its paper's number, the case, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "The liver: taps 44 px or more: 78,78"
+    },
+    {
+     "ok": true,
+     "text": "The brain: the page, its paper's number, the case, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "The brain names no condition"
+    },
+    {
+     "ok": true,
+     "text": "The brain: taps 44 px or more: 78,75"
+    },
+    {
+     "ok": true,
+     "text": "Muscle: the page with its papers"
+    },
+    {
+     "ok": true,
+     "text": "Muscle: your case reads the weight, the training week and the plates"
+    },
+    {
+     "ok": true,
+     "text": "Bone: the page, EFSA's day for calcium, the dark months' tap"
+    },
+    {
+     "ok": true,
+     "text": "the tap opens Micros under Nutrients"
+    },
+    {
+     "ok": true,
+     "text": "Hormones: eight members, glucose first (0.3.35): Glucose and insulin | Hunger hormones | Cortisol | Testosterone | Oestrogen | The cycle | Thyroid | Growth hormone"
+    },
+    {
+     "ok": true,
+     "text": "Hormones: all five members open a page: ›,›,›,›,›,›,›,›"
+    },
+    {
+     "ok": true,
+     "text": "Hunger hormones: the page, its paper's number, the case at its horizon, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "Hunger: the case reads this week's late snacks"
+    },
+    {
+     "ok": true,
+     "text": "Hunger hormones: taps 44 px or more: 75,75,78"
+    },
+    {
+     "ok": true,
+     "text": "Cortisol: the page, its paper's number, the case at its horizon, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "Cortisol: the case reads this week's coffee, and the tap"
+    },
+    {
+     "ok": true,
+     "text": "Cortisol: taps 44 px or more: 57,78"
+    },
+    {
+     "ok": true,
+     "text": "Testosterone: the page, its paper's number, the case at its horizon, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "Testosterone: the case reads the training week"
+    },
+    {
+     "ok": true,
+     "text": "Testosterone: taps 44 px or more: 57,78"
+    },
+    {
+     "ok": true,
+     "text": "Oestrogen: the page, its paper's number, the case at its horizon, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "Oestrogen: taps 44 px or more: 57,78"
+    },
+    {
+     "ok": true,
+     "text": "The cycle: the page, its paper's number, the case at its horizon, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "The cycle: the case reads weigh-ins and plates only"
+    },
+    {
+     "ok": true,
+     "text": "The cycle: taps 44 px or more: 57,57,78"
+    },
+    {
+     "ok": true,
+     "text": "Thyroid: the page, its paper's number, the case at its horizon, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "Thyroid: taps 44 px or more: 75,75,78"
+    },
+    {
+     "ok": true,
+     "text": "Growth hormone: the page, its paper's number, the case at its horizon, the wellness line"
+    },
+    {
+     "ok": true,
+     "text": "Growth hormone: taps 44 px or more: 57,57"
+    },
+    {
+     "ok": true,
+     "text": "Glucose and insulin: the page with its sources"
+    },
+    {
+     "ok": true,
+     "text": "your case reads the next meal from the clock and the plan"
+    },
+    {
+     "ok": true,
+     "text": "today's training was made easy above: the meal after the session is where carbs land"
+    },
+    {
+     "ok": true,
+     "text": "the taps 44 px or more: 57"
+    },
+    {
+     "ok": true,
+     "text": "back to the family"
+    },
+    {
+     "ok": true,
+     "text": "Glycogen: only what was used gets refilled; today is a training day"
+    },
+    {
+     "ok": true,
+     "text": "The fat store: your case reads the week by the plan"
+    },
+    {
+     "ok": true,
+     "text": "Situations: all six have pages: ›,›,›,›,›,›"
+    },
+    {
+     "ok": true,
+     "text": "A party: the page, the case against the week"
+    },
+    {
+     "ok": true,
+     "text": "the tap to log the evening as a photo of the plate"
+    },
+    {
+     "ok": true,
+     "text": "A day away: the page, the case says Travel mode off and no calendar"
+    },
+    {
+     "ok": true,
+     "text": "the travel tap opens Me, where Travel mode is"
+    },
+    {
+     "ok": true,
+     "text": "A day off training: the page, the case from the training week"
+    },
+    {
+     "ok": true,
+     "text": "A late evening: the page, the case from this week's dinners"
+    },
+    {
+     "ok": true,
+     "text": "without a calendar the case says so"
+    },
+    {
+     "ok": true,
+     "text": "the taps 44 px or more: 75,57"
+    },
+    {
+     "ok": true,
+     "text": "Fat burning: the session, the day, your case"
+    },
+    {
+     "ok": true,
+     "text": "a situation page opens a body page, and the part follows"
+    },
+    {
+     "ok": true,
+     "text": "search: insulin finds The body: Glucose and insulin | Hormones | After a meal, glucose rises, insulin answers"
+    },
+    {
+     "ok": true,
+     "text": "the hit opens Glucose and insulin"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 30 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "explorer.cjs",
+   "about": "DT151 (0.2.133, canvas Page 2, board Stories103 version 11; Coach Milan 29 October 09:41 to 12:04 \"Build it\"): Explorer, Not all proteins are equal, in the Menu below Foods. Each food is one portion against one meal: the meal's protein from the day (120 g a day, three meals: 40 g a lunch), Closes N %, muscle building and repair (about 10 g of essential amino acids, 2.5 g of them leucine), the family of nine in grams with leucine in bold and its lowest marked only when it is close, PDCAAS and DIAAS with their sources, How to use it, the source of the numbers; Worthy Numbers at the end, counted as Explorer.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT188: Foods in the menu, Explorer not: Me | How to0 of 9 done | Foods | SettingsVoice while cooking · Language | OwnerOnly you · Admin, Dev data, Deploy, Metrics | Support | Evals | About"
+    },
+    {
+     "ok": true,
+     "text": "DT188: the bar, Explorer fifth"
+    },
+    {
+     "ok": true,
+     "text": "DT151: the page, Not all proteins are equal"
+    },
+    {
+     "ok": true,
+     "text": "DT154, DT155, DT158: Protein, Fats, Carbs, Micros, Protein first: Protein,Fats,Carbs,Micros,Foods"
+    },
+    {
+     "ok": true,
+     "text": "DT151: protein the family, the amino acids its members"
+    },
+    {
+     "ok": true,
+     "text": "DT151: the person's meals, the next one picked: Breakfast,Lunch,Dinner"
+    },
+    {
+     "ok": true,
+     "text": "DT151, DT160 (for you): the lunch's protein is a third of the day: Your lunch: about 40 g of protein, from your 120 g a day. for you"
+    },
+    {
+     "ok": true,
+     "text": "DT151: eight foods by PD, whey first, oats last: Whey protein powder, Chicken breast, roasted, Greek yogurt, 0 %, Salmon, Soybeans, boiled, Egg, Lentils, boiled, Oats, dry"
+    },
+    {
+     "ok": true,
+     "text": "DT151: seven sections (DT156: What a label could say), each a heading: One portion | Protein for your lunch | Muscle building and repair | The family members: nine essential amino acids | Quality | What a label could say | How to use it"
+    },
+    {
+     "ok": true,
+     "text": "DT156: the claims it could carry, and the regulation: Source of protein, High protein"
+    },
+    {
+     "ok": true,
+     "text": "DT151, DT156: every section says its goal under the heading"
+    },
+    {
+     "ok": true,
+     "text": "DT151: the portion against the lunch, 68 %"
+    },
+    {
+     "ok": true,
+     "text": "DT151: protein, essential amino acids and leucine in grams against the meal"
+    },
+    {
+     "ok": true,
+     "text": "DT151: muscle protein synthesis, named once, explained"
+    },
+    {
+     "ok": true,
+     "text": "DT151: the nine in grams, leucine in bold"
+    },
+    {
+     "ok": true,
+     "text": "DT151: whey covers all nine with room to spare"
+    },
+    {
+     "ok": true,
+     "text": "DT151: PDCAAS and DIAAS, one below another, from the one paper read in full (Milan 12:36)"
+    },
+    {
+     "ok": true,
+     "text": "DT151: Quality says the scores vary by study"
+    },
+    {
+     "ok": true,
+     "text": "DT151: the source of the numbers on the card"
+    },
+    {
+     "ok": true,
+     "text": "DT156: oats can't say high protein: PD 3.5, the rule is PD 5"
+    },
+    {
+     "ok": true,
+     "text": "DT151: lentils, its lowest marked"
+    },
+    {
+     "ok": true,
+     "text": "DT154: on the SR row lentils fall just short, and the card says so"
+    },
+    {
+     "ok": true,
+     "text": "DT154: the egg from the SR row it names"
+    },
+    {
+     "ok": true,
+     "text": "DT151: salmon says it has no score yet"
+    },
+    {
+     "ok": true,
+     "text": "DT151: chicken too, until a paper we can read"
+    },
+    {
+     "ok": true,
+     "text": "DT151: Breakfast changes the meal on every card"
+    },
+    {
+     "ok": true,
+     "text": "DT151: Most of the meal, chicken first: Chicken breast, roasted, Salmon, Soybeans, boiled, Whey protein powder, Greek yogurt, 0 %, Lentils, boiled, Egg, Oats, dry"
+    },
+    {
+     "ok": true,
+     "text": "DT151: Worthy Numbers at the end, counted as Explorer"
+    },
+    {
+     "ok": true,
+     "text": "DT151: every source named at the end"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "first-goal.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 6 October 2026, approved on the canvas): the first screen has a way out, Not now, and saves nothing until Set my day. Two ways in: Calculate for me, My own numbers. Five goals. Life once, training per day. Every day the same, or each day its own as one table: kcal, protein, fat, carbs per day, How on each row, the week's average under it.",
+   "pass": true,
+   "seconds": 20,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the first screen has Not now"
+    },
+    {
+     "ok": true,
+     "text": "Not now saves nothing; Today says To set, the goal among them"
+    },
+    {
+     "ok": true,
+     "text": "Calculate for me, not Work it out"
+    },
+    {
+     "ok": true,
+     "text": "the six goals: Recomposition, Lose fat, Maintain, Gain healthy weight, Build muscle, Performance"
+    },
+    {
+     "ok": true,
+     "text": "each goal says what happens to your weight and food"
+    },
+    {
+     "ok": true,
+     "text": "a birth year under 18 is told, in place, that Chef Mealan is for adults, and why"
+    },
+    {
+     "ok": true,
+     "text": "a birth year under 18 is not saved"
+    },
+    {
+     "ok": true,
+     "text": "an adult picking Lose fat sees no age line"
+    },
+    {
+     "ok": true,
+     "text": "four days by how hard they are: Rest, Light, Moderate, Hard"
+    },
+    {
+     "ok": true,
+     "text": "the week's average under the table"
+    },
+    {
+     "ok": true,
+     "text": "How shows the arithmetic and the sources"
+    },
+    {
+     "ok": true,
+     "text": "the average is saved with all four: {\"calories\":1400,\"protein\":95,\"fats\":47,\"carbs\":149,\"fiber\":null}"
+    },
+    {
+     "ok": true,
+     "text": "a hard training day raises today's calories: 1,400 to 1,650"
+    },
+    {
+     "ok": true,
+     "text": "Me, Goal shows the same four-day table"
+    },
+    {
+     "ok": true,
+     "text": "opened from Me, the goal screen has a way back to Me"
+    },
+    {
+     "ok": true,
+     "text": "own numbers: a typed day says set by you, an empty one calculated"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "foundations.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 20 October 2026, 07:30 to 08:21, board DS3): the foundations. The app's font is Nunito, served from chefmealan.com, never from Google. Every colour on the app's screens is one of the 20 named colours (or black for the camera), every text size one of 8 (84, 24, 18, 16, 15, 13, 12.5, 11.5), every weight one of 4 (400, 600, 700, 900). Never rewrite these lines to fit a change.",
+   "pass": true,
+   "seconds": 13,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the font comes from the app's own address, never Google: 4 files"
+    },
+    {
+     "ok": true,
+     "text": "Nunito is loaded: 400, 600, 700, 900"
+    },
+    {
+     "ok": true,
+     "text": "Today: every colour is a named one"
+    },
+    {
+     "ok": true,
+     "text": "Today: every text size is one of 8"
+    },
+    {
+     "ok": true,
+     "text": "Today: every weight is 400, 600, 700 or 900"
+    },
+    {
+     "ok": true,
+     "text": "Plan: every colour is a named one"
+    },
+    {
+     "ok": true,
+     "text": "Plan: every text size is one of 8"
+    },
+    {
+     "ok": true,
+     "text": "Plan: every weight is 400, 600, 700 or 900"
+    },
+    {
+     "ok": true,
+     "text": "Plate: every colour is a named one"
+    },
+    {
+     "ok": true,
+     "text": "Plate: every text size is one of 8"
+    },
+    {
+     "ok": true,
+     "text": "Plate: every weight is 400, 600, 700 or 900"
+    },
+    {
+     "ok": true,
+     "text": "Recipes: every colour is a named one"
+    },
+    {
+     "ok": true,
+     "text": "Recipes: every text size is one of 8"
+    },
+    {
+     "ok": true,
+     "text": "Recipes: every weight is 400, 600, 700 or 900"
+    },
+    {
+     "ok": true,
+     "text": "the recipe page: every colour is a named one"
+    },
+    {
+     "ok": true,
+     "text": "the recipe page: every text size is one of 8"
+    },
+    {
+     "ok": true,
+     "text": "the recipe page: every weight is 400, 600, 700 or 900"
+    },
+    {
+     "ok": true,
+     "text": "Me: every colour is a named one"
+    },
+    {
+     "ok": true,
+     "text": "Me: every text size is one of 8"
+    },
+    {
+     "ok": true,
+     "text": "Me: every weight is 400, 600, 700 or 900"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 28 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "goal-fit.cjs",
+   "about": "JOURNEY INVARIANT (DT335, 0.3.184, board Stories284; Coach Milan, Go 23 November 2026, 14:13): Gain healthy weight is a goal, after Maintain. The list of goals stays whole; a goal that does not fit the body is greyed, Not for your body now, and a tap opens the reason in place, from her own numbers and never a BMI number; the goal is not picked. Too light from height and weight greys Recomposition and Lose fat; too much body fat, only when body fat is given, greys Gain healthy weight and Build muscle. Gain healthy weight and Lose fat take a target body weight, never a change: the line says the change, the pace and the time; a target outside the healthy weight for the height is not taken. Me › Goal shows the target, the weight now and how far she has come, and it moves with each weigh-in. No target with the eating situation.",
+   "pass": true,
+   "seconds": 25,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: Gain healthy weight is a goal, after Maintain: Recomposition, Lose fat, Maintain, Gain healthy weight, Build muscle, Performance"
+    },
+    {
+     "ok": true,
+     "text": "AC1: its card: Gain healthy weightA little more food than you burn, about 10 % more.Your weight goes up slowly, roughly 1 kg a month, to the weight you choose.Protein in your range. Training is welcome, not required."
+    },
+    {
+     "ok": true,
+     "text": "AC2: too light greys Recomposition and Lose fat: Recomposition, Lose fat"
+    },
+    {
+     "ok": true,
+     "text": "AC2: Not for your body now, tap to see why"
+    },
+    {
+     "ok": true,
+     "text": "AC2: the reason in place, her own numbers, no BMI number: Your weight is low for your height: 48 kg at 168 cm. Eating less than you burn is not safe here.This comes from your height and weight in Profile. If a number is wrong, correct it there. For a goal like this, ask a doctor or a nutrition professional."
+    },
+    {
+     "ok": true,
+     "text": "AC4: without a coach, where the numbers come from and who to ask"
+    },
+    {
+     "ok": true,
+     "text": "AC2: the greyed goal is not picked"
+    },
+    {
+     "ok": true,
+     "text": "AC5: Gain healthy weight asks for a target weight"
+    },
+    {
+     "ok": true,
+     "text": "AC5: 55 kg: 7 kg more, roughly 1 kg a month, about 7 months: 55 kg: 7 kg more. Roughly 1 kg a month, about 7 months."
+    },
+    {
+     "ok": true,
+     "text": "AC5: above the healthy weight for her height is not taken: Above the healthy weight for your height: up to 70 kg."
+    },
+    {
+     "ok": true,
+     "text": "AC5: 55 kg is kept, 71 is not: 55"
+    },
+    {
+     "ok": true,
+     "text": "the goal is Gain healthy weight: healthy"
+    },
+    {
+     "ok": true,
+     "text": "AC7: the goal sheet shows the target, her weight now and how far: Set by you on 30 NovemberFoodabout 10 % more than you burnWeight to expectup roughly 1 kg a monthCounted asyour 7-day average, not one morningProgress meansweight up slowly, towards your target weightTarget weight55 kg. 48 kg now, 0 kg of 7 kg so farNext check"
+    },
+    {
+     "ok": true,
+     "text": "AC7: it moves with a weigh-in: Target weight55 kg. 49.5 kg now, 1.5 kg of 7 kg so far"
+    },
+    {
+     "ok": true,
+     "text": "its own goal page"
+    },
+    {
+     "ok": true,
+     "text": "AC3: no body fat given, nothing greyed on the heavy side"
+    },
+    {
+     "ok": true,
+     "text": "AC6: 72 kg: 10 kg less, 0.5 to 1 % a week, about 3 to 6 months: 72 kg: 10 kg less. 0.5 to 1 % of your weight a week, about 3 to 6 months."
+    },
+    {
+     "ok": true,
+     "text": "AC6: under the healthy weight for her height is not taken: Below the healthy weight for your height: down to 53 kg."
+    },
+    {
+     "ok": true,
+     "text": "AC6: no top limit: 79 kg: 3 kg less. 0.5 to 1 % of your weight a week, about 1 to 2 months."
+    },
+    {
+     "ok": true,
+     "text": "AC3: body fat 38 % greys Gain healthy weight and Build muscle: Gain healthy weight, Build muscle"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the reason: Your body fat, 38 %, is above the healthy range for a woman of 36. Eating more than you burn is not the way here.This comes from your body fat in Profile. If the number is wrong, correct it there. For a goal like this, ask a doctor or a nutrition professional."
+    },
+    {
+     "ok": true,
+     "text": "AC8: with the eating situation, Gain healthy weight has no target weight"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 32 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "goal-pace.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 7 October 2026, canvas boards K1 to K3): Build muscle has a pace. Picking it shows Your pace, Steady or Faster, and How long have you trained regularly?, which sets the starting pace (under 1 year Faster, longer Steady). Maintain says you can still get stronger. Me › Goal shows the goal with its pace, the goal sheet (food, weight to expect in your kilos, counted as the 7-day average, progress, next check-in) and About your goal.",
+   "pass": true,
+   "seconds": 12,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Maintain says you can still get stronger"
+    },
+    {
+     "ok": true,
+     "text": "no pace until Build muscle is picked"
+    },
+    {
+     "ok": true,
+     "text": "Build muscle shows the pace, Steady to start"
+    },
+    {
+     "ok": true,
+     "text": "under 1 year starts on Faster"
+    },
+    {
+     "ok": true,
+     "text": "over 3 years starts on Steady"
+    },
+    {
+     "ok": true,
+     "text": "the goal is kept with its pace: gainsteady"
+    },
+    {
+     "ok": true,
+     "text": "Me › Goal names the goal with its pace"
+    },
+    {
+     "ok": true,
+     "text": "the goal sheet: Set by you on 30 NovemberFoodabout 5 % more than you burnWeight to expectup 0.25–0.5 kg a monthCounted asyour 7-day average, not one morningProgress meansheavier lifts, waist about the sameNext check-"
+    },
+    {
+     "ok": true,
+     "text": "About your goal: the six parts"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "google-calendar.cjs",
+   "about": "DT178 (0.3.21, board Stories126; Coach Milan 31 October 00:08 Go): Chef Mealan's own calendar in Google. Me > Google Calendar, off at first: what goes in (Weigh in and Check-in off), what an event says, Connect. On: the calendar Chef Mealan is made and the next 14 days go in, names and times and a link, no numbers. A change goes across within seconds; Plan says so once; a shopping list gets Shop on; without a token one tap updates; a calendar link opens that day on Plan; Turn off removes the calendar or keeps it. Google is a stand-in here: an in-memory calendar answering the same API.",
+   "pass": true,
+   "seconds": 57,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Me: Google Calendar, off"
+    },
+    {
+     "ok": true,
+     "text": "under Training week: Profile, Goal, Lifestyle, Training week, Google Calendar, Where I shop and cook, Your summary, My coach, Account"
+    },
+    {
+     "ok": true,
+     "text": "its own address, /me/calendar"
+    },
+    {
+     "ok": true,
+     "text": "what goes in: meals, cooking, training, shopping on; weigh in and check-in off; the dish's name on"
+    },
+    {
+     "ok": true,
+     "text": "what an event says"
+    },
+    {
+     "ok": true,
+     "text": "every control 44 px or more: 55,74,56,74,76,76,55,52"
+    },
+    {
+     "ok": true,
+     "text": "while writing, the page says how far: 📅Writing to Google Calendar: 20 of 45."
+    },
+    {
+     "ok": true,
+     "text": "the calendar is noted as soon as Google makes it"
+    },
+    {
+     "ok": true,
+     "text": "events are written a few at a time: 4"
+    },
+    {
+     "ok": true,
+     "text": "on, with the calendar's id kept"
+    },
+    {
+     "ok": true,
+     "text": "a calendar of its own, called Chef Mealan"
+    },
+    {
+     "ok": true,
+     "text": "every call carries the token"
+    },
+    {
+     "ok": true,
+     "text": "tonight's dinner is in: 2026-10-30T06:30:00 Breakfast | 2026-10-30T13:15:00 Lunch | 2026-10-30T20:00:00 Dinner"
+    },
+    {
+     "ok": true,
+     "text": "Monday's training at 17:30"
+    },
+    {
+     "ok": true,
+     "text": "Monday: dinner with its dish, and cooking before it"
+    },
+    {
+     "ok": true,
+     "text": "no weigh in, no check-in"
+    },
+    {
+     "ok": true,
+     "text": "each event: a link to the day, no numbers"
+    },
+    {
+     "ok": true,
+     "text": "the next 14 days: 14"
+    },
+    {
+     "ok": true,
+     "text": "the page says on, 14 days"
+    },
+    {
+     "ok": true,
+     "text": "the dish's name off: Dinner and Cook dinner, within seconds"
+    },
+    {
+     "ok": true,
+     "text": "weigh in on: one a day, before breakfast"
+    },
+    {
+     "ok": true,
+     "text": "weigh in off again: taken out"
+    },
+    {
+     "ok": true,
+     "text": "Plan: also in your Google Calendar"
+    },
+    {
+     "ok": true,
+     "text": "the list has Shop on"
+    },
+    {
+     "ok": true,
+     "text": "Shopping list 1, Saturday 10:00, in the calendar"
+    },
+    {
+     "ok": true,
+     "text": "the calendar's link opens Monday on Plan"
+    },
+    {
+     "ok": true,
+     "text": "without a token nothing goes across by itself"
+    },
+    {
+     "ok": true,
+     "text": "Plan: Update Google Calendar"
+    },
+    {
+     "ok": true,
+     "text": "the button is 44 px or more"
+    },
+    {
+     "ok": true,
+     "text": "one tap: training taken out, the line is back"
+    },
+    {
+     "ok": true,
+     "text": "never reached Google: said in plain words"
+    },
+    {
+     "ok": true,
+     "text": "back in front: it goes again by itself and is done"
+    },
+    {
+     "ok": true,
+     "text": "Turn off asks: remove, or keep"
+    },
+    {
+     "ok": true,
+     "text": "removed from Google; off"
+    },
+    {
+     "ok": true,
+     "text": "the kinds you chose are kept for next time"
+    },
+    {
+     "ok": true,
+     "text": "Me says off again"
+    },
+    {
+     "ok": true,
+     "text": "the privacy notice says it"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 25 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "how-to-photo.cjs",
+   "about": "Story DT315 (0.3.161, board DT315; Coach Milan, Go 18 November 19:13): How to, I ate something: log it with a photo. Its steps say what the app does since 0.3.157: step 4 is Check the foods he read, tap Ate it and the meal; step 5, new, is Did you eat it? with All of it, Half or Part of it, then Done. Followed here on a photo with no meal set: each step names a button that is on the screen at that step. Words only; in English, Serbian and German. The check names the acceptance criterion of the board (DT315 AC1).",
+   "pass": true,
+   "seconds": 16,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the page opens with five steps: 5"
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1: step 4 says: Check the foods he read. Tap Ate it and the meal. Got: 4 Check the foods he read. Tap Ate it and the meal."
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1: step 5 says: Under Did you eat it? choose All of it, Half or Part of it, then Done. Got: 5 Under Did you eat it? choose All of it, Half or Part of it, then Done."
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1, step 1: Photo or scan is on the Plate"
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1, step 2: Use this photo is on the camera after the photo is taken"
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1, step 3: Read the plate is on the photo screen"
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1, step 4: Ate it is on the read, and Did you eat it? is not there yet"
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1, step 4: Ate it shows the meals"
+    },
+    {
+     "ok": true,
+     "text": "DT315 AC1, step 5: Did you eat it? with All of it, Half, Part of it, and Done"
+    },
+    {
+     "ok": true,
+     "text": "steps 4 and 5 are in Serbian"
+    },
+    {
+     "ok": true,
+     "text": "steps 4 and 5 are in German"
+    },
+    {
+     "ok": true,
+     "text": "save check: 25 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "how-to-waiting.cjs",
+   "about": "Story DT330 (0.3.167, board DT330; Coach Milan 19 November 20:26 to 20:30, Go 20:41): How to feedback that needs Coach Milan waits in Waiting for you at the top of Clients, after the beta applications, and counts in its title and the Clients badge. Every Didn't work, and every I did it with face 1 or 2 or with words. A tap opens that tester's How to on its own, ‹ Clients goes back, and the row is gone. Only the owner's account reads the feedback. Made-up testers: Ana and Bo. The checks name the acceptance criteria of the board (DT330 AC1 to AC8).",
+   "pass": true,
+   "seconds": 19,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT330 AC2: three rows: Ana's Didn't work, Bo's 4 of 5 with words, Ana's 2 of 5; not Ana's plain 5, not Bo's plain 4: 3"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC1: the newest row first: first name, situation, Didn't work, the line, How to and the day: Ana · Scan a pack from any screen Didn't work “Holding Plate opened the menu, but Barcode showed a black camera.” How to · 19 Nov ›"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC1: after the beta application, before what clients sent: app,howto,howto,howto,client"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC3: the face, 4 of 5 and the line: Bo · A recipe in another language 4 of 5 “German worked, the voice too.” How to · 19 Nov ›"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC3: Ana · I ate something: log it with a photo 2 of 5 “The read missed the rice.” How to · 19 Nov ›"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC4: Waiting for you 11 and the badge 11 count the application, the three rows and 7 from clients"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC5: Ana's How to on its own, every situation, her line"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC5: ‹ Clients"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC6: the row is gone and the counts are one less: 10, badge 10"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC7: not the owner: the feedback answers 403, no row waits, and nothing more counts"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC8: sr-Latn: ra.” Kako da · 19. nov › · ‹ Klijenti"
+    },
+    {
+     "ok": true,
+     "text": "DT330 AC8: de: ” So geht's · 19. Nov. › · ‹ Klienten"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 96 account writes from 4 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "how-to-watch.cjs",
+   "about": "Story DT329 (0.3.166, board DT329; Coach Milan 19 November 17:31 to 18:51, Go 18:55): How to. Line icons from the bar's set, Watch it with the home page's videos, a ninth situation Scan a pack from any screen (the long press on Plate, its own video), New at the top right of the card, the words of doing, and I did it asks How did it go? with five faces, filled like an emoji, and a line of your own; Coach Milan's list keeps both. The checks name the acceptance criteria of the board (DT329 AC1 to AC15).",
+   "pass": true,
+   "seconds": 26,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT329 AC1: each of the nine has a line icon on a tint, no emoji"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC8 and AC11: Beta: 0 of 9 done"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC2: Video on the rows that have one: scanAnywhere, photoLog, handsFree, otherLang"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC10: New at the top right of the card (15 px from the right, 15 from the top)"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC3: photoLog, nothing of the video before Watch it"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC3 and AC5: photoLog plays the home page's way-meal.mp4, with its controls"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC4: The video shows steps 1 to 3."
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC3: handsFree, nothing of the video before Watch it"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC3 and AC5: handsFree plays the home page's way-cook.mp4, with its controls"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC3: otherLang, nothing of the video before Watch it"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC3 and AC5: otherLang plays the home page's way-languages.mp4, with its controls"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC6: Scan a pack from any screen, four steps"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC6: Watch it plays the long press"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC11: Do it now, I did it"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC12: How did it go?, five faces with their names: 1 of 5, hard, 2 of 5, 3 of 5, 4 of 5, 5 of 5, easy"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC15: each face filled with its own colour: rgb(244, 138, 120) rgb(246, 185, 74) rgb(120, 169, 240) rgb(53, 207, 158) rgb(47, 163, 124)"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC12: Send waits for a face"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC15: the chosen face has a border in its colour: rgb(18, 153, 108)"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC12: the face and the line go to Coach Milan: {\"id\":\"scanAnywhere\",\"s\":\"tried\",\"note\":\"Held Plate in the shop, the code read at once.\",\"r\":4,\"v\":\"0.3.206\"}"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC13: I did it on, the face, You said 4 of 5 and the line"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC14: the coach's list holds the face and the line: {\"s\":\"tried\",\"at\":\"2026-11-29T23:14:49.535Z\",\"note\":\"Held Plate in the shop, the code read at once.\",\"r\":4,\"v\":\"0.3.206\"}"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC10 and AC11: Done under New, Beta: 1 of 9 done"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC13: a tap on I did it takes the mark off"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC6: Do it now opens the small menu of the camera's modes"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC7: the long press video was recorded under the rules and is not on the home page"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC9: sr-Latn: Skeniraj pakovanje sa bilo kog ekrana, Pogledaj"
+    },
+    {
+     "ok": true,
+     "text": "DT329 AC9: de: Eine Packung von jedem Bildschirm aus scannen, Ansehen"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 80 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "how-to.cjs",
+   "about": "DT260 (0.3.114, board Stories195; Coach Milan 8 November 08:53 to 09:22, Go): How to. The Menu's first row with the count; the list by part of the day with New; one situation with its steps, Try it, Tried it and Didn't work with a line that goes to Coach Milan; the card on Today below the title and the goal, Not now until the next release. Changed by story DT329 (0.3.166, board DT329; Coach Milan, Go 19 November 18:55): nine situations, the words of doing (Do it now, I did it, Done, 1 of 9 done), and I did it asks How did it go? before it counts",
+   "pass": true,
+   "seconds": 21,
+   "checks": [
+    {
+     "ok": true,
+     "text": "a card on Today after a release with new ways"
+    },
+    {
+     "ok": true,
+     "text": "the card sits below the goal"
+    },
+    {
+     "ok": true,
+     "text": "it names how many: 2 new ways to use Chef Mealan"
+    },
+    {
+     "ok": true,
+     "text": "and which: Cook hands free. A recipe in another language."
+    },
+    {
+     "ok": true,
+     "text": "See how opens How to"
+    },
+    {
+     "ok": true,
+     "text": "the beta count"
+    },
+    {
+     "ok": true,
+     "text": "it says Coach Milan sees what you did"
+    },
+    {
+     "ok": true,
+     "text": "three parts of the day: Every day|Recipes and cooking|Your week"
+    },
+    {
+     "ok": true,
+     "text": "nine situations"
+    },
+    {
+     "ok": true,
+     "text": "New on the new ones only"
+    },
+    {
+     "ok": true,
+     "text": "the situation opens"
+    },
+    {
+     "ok": true,
+     "text": "four steps"
+    },
+    {
+     "ok": true,
+     "text": "step 1 names the button, by its words since DT301 (0.3.149): 1 Open Recipes. Under Add a recipe, tap Use a screenshot."
+    },
+    {
+     "ok": true,
+     "text": "every button at least 44 px: "
+    },
+    {
+     "ok": true,
+     "text": "I did it is on"
+    },
+    {
+     "ok": true,
+     "text": "it goes to Coach Milan: [{\"id\":\"screenshot\",\"s\":\"tried\",\"r\":4,\"v\":\"0.3.206\"}]"
+    },
+    {
+     "ok": true,
+     "text": "the list counts it"
+    },
+    {
+     "ok": true,
+     "text": "Didn't work asks what happened"
+    },
+    {
+     "ok": true,
+     "text": "Send waits for a line"
+    },
+    {
+     "ok": true,
+     "text": "the note goes to Coach Milan"
+    },
+    {
+     "ok": true,
+     "text": "the note stays under the situation"
+    },
+    {
+     "ok": true,
+     "text": "the coach's list holds both: {\"screenshot\":{\"s\":\"tried\",\"at\":\"2026-11-29T23:14:54.974Z\",\"r\":4,\"v\":\"0.3.206\"},\"busyDay\":{\"s\":\"didnt\",\"at\":\"2026-11-29T23:14:56.436Z\",\"note\":\"Step 1: I have no Google account.\",\"v\":\"0.3.206\"}}"
+    },
+    {
+     "ok": true,
+     "text": "Try it for A busy day opens Google Calendar: http://127.0.0.1:3402/me/calendar"
+    },
+    {
+     "ok": true,
+     "text": "the Menu's second row, under Me (0.3.116): How to 1 of 9 done · 2 new"
+    },
+    {
+     "ok": true,
+     "text": "Try it for What should I eat now? opens the Plate: http://127.0.0.1:3402/plate"
+    },
+    {
+     "ok": true,
+     "text": "Not now closes the card"
+    },
+    {
+     "ok": true,
+     "text": "and it stays closed in this release"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: How to fits the width"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: How to in the language"
+    },
+    {
+     "ok": true,
+     "text": "de: How to fits the width"
+    },
+    {
+     "ok": true,
+     "text": "de: How to in the language"
+    },
+    {
+     "ok": true,
+     "text": "on 5 December nothing is new: no card on Today"
+    },
+    {
+     "ok": true,
+     "text": "the Menu's row has no new count: How to 1 of 9 done"
+    },
+    {
+     "ok": true,
+     "text": "no New badge in the list; the nine ways stay"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "how-you-eat.cjs",
+   "about": "DT160 and DT161 (0.3.3, canvas Page 2, boards Stories112 version 2 and Stories113; Coach Milan 29 October 19:30 \"Both DT160 and 161 can go. Double check the impact from profile setup. Makes no sense that it is there set but no influence. Also, take into account selected kitchen dishes\"). The goal setup has 3. Carbs and fat: Balanced by default, More fat moves fat to 35 % and the day table with it, Very low carb takes typed carbs and fat the rest; the Explorer says Calculated for you, names the pick, and opens each family with Your day; What you eat has Paleo, Meat only and Other; the kitchens' dishes follow the diet; every request that asks Chef Mealan for food carries how the person eats.",
+   "pass": true,
+   "seconds": 25,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT161: 3. Carbs and fat, four chips"
+    },
+    {
+     "ok": true,
+     "text": "DT161: Balanced by default, 83 g of fat, as before"
+    },
+    {
+     "ok": true,
+     "text": "DT161: the range, the carbs' span, the days below 45 %"
+    },
+    {
+     "ok": true,
+     "text": "DT161: More fat, 97 g, every day but Monday below 45 %"
+    },
+    {
+     "ok": true,
+     "text": "DT161: the day table follows the chip: Monday MondayStrength, hard · eveningPD 5.6 2,850 160 97 334"
+    },
+    {
+     "ok": true,
+     "text": "DT161: Very low carb waits for the carbs to be typed"
+    },
+    {
+     "ok": true,
+     "text": "DT161: Very low carb, fat the rest of each day, said against both ranges: Your carbs a day, g162 to 223 gof fat a dayYour carbs stay a"
+    },
+    {
+     "ok": true,
+     "text": "DT160: Calculated for you names the goal, the pick and today: Calculated for you. Ranges and meal amounts here come from your goal and setup: Maintain, More fat, 85 kg, three meals. Today: strength, moderate, 2,600 kcal. Numbers marked for you change when they change. Change them ›"
+    },
+    {
+     "ok": true,
+     "text": "DT160: protein, one range every day, yours in it"
+    },
+    {
+     "ok": true,
+     "text": "DT160: fat on the week's average, saturated fat under 10 %"
+    },
+    {
+     "ok": true,
+     "text": "DT160: carbs today, and the week from the lightest day to the hardest: Your week197 to 334 g · today 272 gCarbs"
+    },
+    {
+     "ok": true,
+     "text": "DT160: the days below 45 % named, and why"
+    },
+    {
+     "ok": true,
+     "text": "DT160: fibre at least 25 g, free sugars under 10 % of today"
+    },
+    {
+     "ok": true,
+     "text": "DT161: Meat only says what it means for the numbers, with a way to Goal"
+    },
+    {
+     "ok": true,
+     "text": "DT161: Other, in your words; Chef Mealan reads it"
+    },
+    {
+     "ok": true,
+     "text": "audit: the alcohol line says what Chef Mealan does with it"
+    },
+    {
+     "ok": true,
+     "text": "DT161: a request to Chef Mealan carries how they eat: {\"what_they_eat\":\"Other\",\"in_their_words\":\"Mediterranean, no gluten\",\"carbs_and_fat\":\"More fat\"}"
+    },
+    {
+     "ok": true,
+     "text": "DT161: a request that doesn't ask for food carries nothing more"
+    },
+    {
+     "ok": true,
+     "text": "DT161: Balkan, no dish we list fits Vegan, said plainly"
+    },
+    {
+     "ok": true,
+     "text": "DT161: Italian and Indian show only Vegan dishes"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "label-names.cjs",
+   "about": "DT339 (0.3.180, board Stories280; Go 23 November 2026, 11:53, option A): a nutrition table printed in several languages shows the app's own names. A pack printed in Czech, Croatian, Bulgarian and Greek: each line the app knows says its own name with the printed name small under it (AC1), each line once (AC2), Review the label the same (AC3), in Srpski and Deutsch (AC4), a line it does not know keeps its printed name (AC5), a pack saved before reads the same (AC6).",
+   "pass": true,
+   "seconds": 19,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT339 AC1: the app's own names: Energy, Fat, of which saturates, Carbohydrate, of which sugars, Fibre, Protein, Salt, Calcium, Taurin"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC1: Tuky/Masti/Мазнини/Λιπαρά small under Fat"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC1: every known line shows its printed name under it"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC2: Fat shows once"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC2: Carbohydrate shows once"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC2: Protein shows once"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC2: the printed amounts 28 g, 58 g and 7 g: 520, 28, 9.5, 58, 35, 3, 7, 0.3, 120, 0.4"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC5: a line it does not know keeps its printed name, nothing under it"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC1: the printed name is smaller than the app's name"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC3: Review the label shows the same names, once: Energy, Fat, of which saturates, Carbohydrate, of which sugars, Fibre, Protein, Salt, Calcium, Taurin"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC3: and the printed name under each"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC3: the field is named Fat and holds 28"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC3: the value changes as before"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC6: a pack saved before shows the new names, each once: Energy, Fat, of which saturates, Carbohydrate, of which sugars, Fibre, Protein, Salt, Calcium, Taurin"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC4: in Srpski: Energija, Masti, od kojih zasićene masne kiseline, Ugljeni hidrati, od kojih šećeri, Vlakna, Proteini, So, Kalcijum, Taurin"
+    },
+    {
+     "ok": true,
+     "text": "DT339 AC4: in Deutsch: Energie, Fett, davon gesättigte Fettsäuren, Kohlenhydrate, davon Zucker, Ballaststoffe, Eiweiß, Salz, Calcium, Taurin"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 104 account writes from 4 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "language.cjs",
+   "about": "DT203 (0.3.76, board Stories175 v2; Coach Milan 3 November 19:22 to 19:39, Go both): Settings, Language opens. English, Srpski (latinica), Deutsch coming soon (Deutsch (Beta) since 0.3.92, tests/flows/deutsch.cjs). Choosing Srpski is kept on this phone, the Settings line says what is in Serbian, and the app's own calls to the server say the language (x-chef-lang), so Chef Mealan's AI answers come in Serbian. English again takes it back. Which of his fixed lines show in Serbian is Coach Milan's tick (src/srLines.test.ts).",
+   "pass": true,
+   "seconds": 13,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Language is a row that opens, no longer Coming soon"
+    },
+    {
+     "ok": true,
+     "text": "in English the app's calls carry no language"
+    },
+    {
+     "ok": true,
+     "text": "three choices"
+    },
+    {
+     "ok": true,
+     "text": "English, Srpski (latinica), Deutsch (Beta) (0.3.92)"
+    },
+    {
+     "ok": true,
+     "text": "English is chosen at first"
+    },
+    {
+     "ok": true,
+     "text": "each choice is at least 44 px: 75, 93, 92"
+    },
+    {
+     "ok": true,
+     "text": "Srpski is chosen, ticked"
+    },
+    {
+     "ok": true,
+     "text": "kept on this phone"
+    },
+    {
+     "ok": true,
+     "text": "the app's calls now say the language, so his AI answers come in Serbian"
+    },
+    {
+     "ok": true,
+     "text": "the Settings line says what is in Serbian so far"
+    },
+    {
+     "ok": true,
+     "text": "still Srpski after opening again"
+    },
+    {
+     "ok": true,
+     "text": "in Srpski the header's PD has a decimal comma: TanjirOdržavanje · PD 4,8 danas"
+    },
+    {
+     "ok": true,
+     "text": "the header and the bar say the same: Danas"
+    },
+    {
+     "ok": true,
+     "text": "a ticked line shows in Srpski: Na tvom tanjiru"
+    },
+    {
+     "ok": true,
+     "text": "English again: a decimal point"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "me-pages.cjs",
+   "about": "Me pages (fix pass, 11 October 2026, canvas S M4 to M8, T5): every page in Me has its own address, Back goes one page back and a reload stays; the top bar says Me and no tab is lit; Chef Mealan, never Mealan alone; the meal times set the eating window; Today shows its numbers whole from the first moment.",
+   "pass": true,
+   "seconds": 20,
+   "checks": [
+    {
+     "ok": true,
+     "text": "T5: the day card is whole at its first paint: {\"row\":\"0of PD 6.30of 2,300 kcal today0of 145 g protein\",\"macros\":true}"
+    },
+    {
+     "ok": true,
+     "text": "M6, M4: Me at /me, the top bar says Me, no tab lit (/me, Me, 0)"
+    },
+    {
+     "ok": true,
+     "text": "the Me card's PD is its own protein in its own kcal: 6.3, 2300, 145"
+    },
+    {
+     "ok": true,
+     "text": "M6: Profile at /me/profile"
+    },
+    {
+     "ok": true,
+     "text": "M5: Chef Mealan is an AI chef"
+    },
+    {
+     "ok": true,
+     "text": "M6: Back from Profile goes to Me: /me"
+    },
+    {
+     "ok": true,
+     "text": "M6: Back from Me goes to the Menu it was opened from: /menu"
+    },
+    {
+     "ok": true,
+     "text": "M6: Back from the Menu goes to Today: /today"
+    },
+    {
+     "ok": true,
+     "text": "M6: Lifestyle at /me/lifestyle"
+    },
+    {
+     "ok": true,
+     "text": "M6: a reload stays on Lifestyle: /me/lifestyle"
+    },
+    {
+     "ok": true,
+     "text": "M8: no Set my window"
+    },
+    {
+     "ok": true,
+     "text": "M8: the window from the meal times: Eating window: 08:00 to 19:00. From your first and last meal."
+    },
+    {
+     "ok": true,
+     "text": "M8: a later dinner moves the window: Eating window: 08:00 to 20:30. From your first and last meal."
+    },
+    {
+     "ok": true,
+     "text": "M6: Back after the reload goes to Me: /me"
+    },
+    {
+     "ok": true,
+     "text": "M6: and then to Today: /today"
+    },
+    {
+     "ok": true,
+     "text": "M6: the goal from Today at /me/goal: /me/goal"
+    },
+    {
+     "ok": true,
+     "text": "M6: the link up goes to Me: /me"
+    },
+    {
+     "ok": true,
+     "text": "M6: Back from there to Today: /today"
+    },
+    {
+     "ok": true,
+     "text": "M6: Close from Training week goes to Today: /today"
+    },
+    {
+     "ok": true,
+     "text": "M6: Plan tapped from Profile opens Plan: /plan"
+    },
+    {
+     "ok": true,
+     "text": "M6: Back from there goes to Today: /today"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "me-plate-fixes.cjs",
+   "about": "DT205 to DT207 (0.3.48; Coach Milan 1 November 19:42 findings, 19:54 Go). Profile keeps every answer as you go: no Save in the middle, Next: Goal the main button; Your summary, Plan your week, then Back comes back to Your summary; Shopping lists shows the earlier lists first, New shopping list its own button; a food added to a plate started hours ago asks Add or Start a new plate (DT206); a plate of only a drink gets no meal built around it. Changed by story DT313 (0.3.159, board Stories250; Coach Milan, Go 18 November 15:56): a food onto a plate from hours ago asks on the same screen as a photo; the check DT206 reads the new words. Nothing else changed.",
+   "pass": true,
+   "seconds": 22,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT206: a food for a plate from hours ago asks first: It already has Chicken and rice, from Sunday 18:15. A new food cannot land on it by itself: you decide where it goes."
+    },
+    {
+     "ok": true,
+     "text": "Start a new plate: only the skyr: Skyr"
+    },
+    {
+     "ok": true,
+     "text": "a plate started now takes the next food without a question"
+    },
+    {
+     "ok": true,
+     "text": "DT206: a plate of only a drink offers no meal around it"
+    },
+    {
+     "ok": true,
+     "text": "DT205: no Save button in the middle of Profile"
+    },
+    {
+     "ok": true,
+     "text": "DT205: the weight is kept a moment after typing: 93"
+    },
+    {
+     "ok": true,
+     "text": "DT205: a birth year of two digits waits, and says so"
+    },
+    {
+     "ok": true,
+     "text": "DT205: Next: Goal is the main button at the end"
+    },
+    {
+     "ok": true,
+     "text": "Next: Goal opens Goal: /me/goal"
+    },
+    {
+     "ok": true,
+     "text": "Plan your week opens Plan: /plan"
+    },
+    {
+     "ok": true,
+     "text": "DT207e: Back from Plan comes back to Your summary: /me/summary"
+    },
+    {
+     "ok": true,
+     "text": "DT207b: with an earlier list kept, the button says Shopping lists"
+    },
+    {
+     "ok": true,
+     "text": "DT207b: the earlier list first, then New shopping list, no form yet"
+    },
+    {
+     "ok": true,
+     "text": "New shopping list opens the form for list 2"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 28 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "menu-version.cjs",
+   "about": "DT331 (0.3.168, redrawn and built in 0.3.169, board DT331): the app's version moves from About to the bottom of the Menu, between the links line and Sign out. AC1 the line is in the Menu under the links; AC2 it stands between the links and Sign out (a local run has no sign-in, so the order against Sign out is read from the Menu's code); AC3 it is this release's number and commit; AC4 About has it no more. Unchanged: About's other lines, the links and every Menu row stay.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "phone: DT331 AC1, the Menu has one version line"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC1, the version line comes right under the links line"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC1, the line sits below the links and inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331, the line is the links' size (12.5px)"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC3, the line reads Version 0.3.206 and the commit: Version 0.3.206 · preview"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 unchanged, the Menu rows are there (8)"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC4, About has no version line: Who's behind it · Impressum · Privacy notice · Disclaimer"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 unchanged, About keeps the email and the links"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC1, the Menu has one version line"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC1, the version line comes right under the links line"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC1, the line sits below the links and inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331, the line is the links' size (12.5px)"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC3, the line reads Version 0.3.206 and the commit: Version 0.3.206 · preview"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 unchanged, the Menu rows are there (8)"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC4, About has no version line: Who's behind it · Impressum · Privacy notice · Disclaimer"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 unchanged, About keeps the email and the links"
+    },
+    {
+     "ok": true,
+     "text": "DT331 AC2, signed in, the line stands between the links and Sign out"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 48 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "metrics.cjs",
+   "about": "The counter and the Metrics page (0.2.5+r17, canvas board M, M1 to M4, Milan 13 October 2026). Today opened sends app_open once a day; the days before today are closed against the plan (planned, by the plan, swapped, lived by the plan) and reach the server stripped; home page counts are one number per day; Metrics shows in the menu for the account the server names (here, without accounts, the local one) with the North Star, the KPIs and the way in; the privacy notice carries the two lines.",
+   "pass": true,
+   "seconds": 29,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Today opened: app_open once a day"
+    },
+    {
+     "ok": true,
+     "text": "the days since Today was first opened are closed, each once: 2026-11-27, 2026-11-28, 2026-11-29"
+    },
+    {
+     "ok": true,
+     "text": "yesterday: 2 planned, 2 by the plan, 1 swapped ({\"t\":\"2026-11-29T23:15:39.649Z\",\"hour\":0,\"event\":\"day_closed\",\"date\":\"2026-11-29\",\"planned\":2,\"byPlan\":2,\"extras\":0,\"swapped\":1,\"lived\":false,\"proteinPct\":51,\"energyPct\":35})"
+    },
+    {
+     "ok": true,
+     "text": "lived by the plan follows the rule: protein 51 %, energy 35 %, lived false"
+    },
+    {
+     "ok": true,
+     "text": "sent within seconds: the outbox is empty (0)"
+    },
+    {
+     "ok": true,
+     "text": "no cookie is set by the counts"
+    },
+    {
+     "ok": true,
+     "text": "the way in counts visits 2, calculator 1, Try 1: {\"visits\":2,\"qr\":1,\"ig\":1,\"books\":[{\"name\":\"Worthy Numbers\",\"n\":1,\"by\":[{\"name\":\"QR\",\"n\":1}]}],\"calc\":1,\"tried\":1,\"asked\":0,\"joined\":0,\"active\":1}"
+    },
+    {
+     "ok": true,
+     "text": "one active member this week"
+    },
+    {
+     "ok": true,
+     "text": "meals by the plan in yesterday's week: 100 %"
+    },
+    {
+     "ok": true,
+     "text": "an event the counter doesn't take is refused (400)"
+    },
+    {
+     "ok": true,
+     "text": "M1: Metrics on the Owner page for the account the server names"
+    },
+    {
+     "ok": true,
+     "text": "MT71: the whole page shows from the first day of counting: Today, and since the first day TODAY SINCE 27 NOV Home page visits 2 2 Members w"
+    },
+    {
+     "ok": true,
+     "text": "MT71: the time frame on top, and since when it counts"
+    },
+    {
+     "ok": true,
+     "text": "MT71: each card says which days it counts"
+    },
+    {
+     "ok": true,
+     "text": "MT71: the way in shows this week's visits so far, 2"
+    },
+    {
+     "ok": true,
+     "text": "SH73, 0.2.115: a visit from the QR code counts as QR, one from Instagram as Instagram, under Home page visits"
+    },
+    {
+     "ok": true,
+     "text": "MT71: the book's visit and its QR code show this week, before a full week is counted"
+    },
+    {
+     "ok": true,
+     "text": "M5: next to today, the count since the first day"
+    },
+    {
+     "ok": true,
+     "text": "DT207a (0.3.48): today and since the first day on top"
+    },
+    {
+     "ok": true,
+     "text": "DT207a: on top in Last week too"
+    },
+    {
+     "ok": true,
+     "text": "MT71: Last week names its own days"
+    },
+    {
+     "ok": true,
+     "text": "MT71: 4 weeks says its days, and a week before the first day says not counted yet"
+    },
+    {
+     "ok": true,
+     "text": "M6: Metrics holds product measures only, no costs"
+    },
+    {
+     "ok": true,
+     "text": "M6b: Running costs on the Owner page, next to Metrics"
+    },
+    {
+     "ok": true,
+     "text": "M6b: AI use, cost per active member and fixed cost"
+    },
+    {
+     "ok": true,
+     "text": "M6b: the prices are kept; the cost per member counts itself"
+    },
+    {
+     "ok": true,
+     "text": "M6b: Saved shows once"
+    },
+    {
+     "ok": true,
+     "text": "M6b: the bills as one fixed total, not divided, with the check against the count: ge them only when Google does.Fixed cost, NovemberThe two bills from Google, typed once a month. A total, not divided: most of it is there with 0 members or 50.AI bill, €Cloud bill, €Save€1.24this monthThe AI bill is €0.41; the count at your prices is €0.00. The bill also covers the preview, your tests and the days b"
+    },
+    {
+     "ok": true,
+     "text": "M6b: Saved still once, under the row saved"
+    },
+    {
+     "ok": true,
+     "text": "M2: a full week: the North Star, the five KPIs, the way in, this week in the app; no cost"
+    },
+    {
+     "ok": true,
+     "text": "M2: 4 weeks shows the North Star week by week"
+    },
+    {
+     "ok": true,
+     "text": "M4: the privacy notice says how visits are counted and how the pilot log is kept"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 29 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "owner-page.cjs",
+   "about": "DT357, release 1 (0.3.206, board DT357.2; Coach Milan 29 November 2026, Go 23:55): the owner's tools in one place. AC1: one row Owner in the Menu, and Admin, Share Chef Mealan, Metrics and Running costs are not rows of the Menu. AC2: the Owner page lists Admin, Dev data, Deploy, Metrics, Running costs, Share Chef Mealan and Support tools; each opens its page, and Back says Owner and leads there. AC3: Settings has no Dev data. AC4: nobody else has the row or the pages. AC15: Deploy is a page of its own; Dev data has no Deploy block. Health (AC5 to AC14) comes with release 2. Here, without accounts, the local phone is the owner; the coach demo flag gives the superadmin's Admin.",
+   "pass": true,
+   "seconds": 33,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT357 AC1: one row Owner in the Menu: Me, How to, Foods, Settings, Owner, Support, Evals, About"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC1: Admin, Share Chef Mealan, Metrics and Running costs are not rows of the Menu"
+    },
+    {
+     "ok": true,
+     "text": "the row sits after Settings, and Support stays in the Menu"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: the Owner page lists Admin, Dev data, Deploy, Metrics, Running costs, Share Chef Mealan, Support tools"
+    },
+    {
+     "ok": true,
+     "text": "its title is Owner, Back says Menu"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: Admin opens from Owner as it is, Back says Owner"
+    },
+    {
+     "ok": true,
+     "text": "and Back from Admin leads to Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: Dev data opens from Owner as it is, Back says Owner"
+    },
+    {
+     "ok": true,
+     "text": "and Back from Dev data leads to Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: Deploy opens from Owner as it is, Back says Owner"
+    },
+    {
+     "ok": true,
+     "text": "and Back from Deploy leads to Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: Metrics opens from Owner as it is, Back says Owner"
+    },
+    {
+     "ok": true,
+     "text": "and Back from Metrics leads to Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: Running costs opens from Owner as it is, Back says Owner"
+    },
+    {
+     "ok": true,
+     "text": "and Back from Running costs leads to Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: Share Chef Mealan opens from Owner as it is, Back says Owner"
+    },
+    {
+     "ok": true,
+     "text": "and Back from Share Chef Mealan leads to Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC2: Support opens from Owner as it is, Back says Owner"
+    },
+    {
+     "ok": true,
+     "text": "and Back from Support leads to Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC15: Dev data has no Deploy block, and keeps View the app as"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC15: the Deploy page has Preview, Promote and Rollback"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC3: Settings has no Dev data: Voice while cooking, Language"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC4: viewed as User, no row Owner"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC4: a tester has no row Owner and none of its pages in the Menu: Me, How to, Foods, Settings, Support, Evals, About"
+    },
+    {
+     "ok": true,
+     "text": "DT357 AC4: a coach who is not the owner has no row Owner"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: the row says Vlasnik"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: the Owner page fits a phone 360 wide (360) with its seven rows"
+    },
+    {
+     "ok": true,
+     "text": "de: the row says Betreiber"
+    },
+    {
+     "ok": true,
+     "text": "de: the Owner page fits a phone 360 wide (360) with its seven rows"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 120 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "photo-store.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 7 October 2026, approved on the canvas, boards P0 to P2): photos are files. The phone keeps photos in its own photo store, never inside the saved data, so a library full of photos still saves. On the first open after the release the photos in the saved data move into the store; on the next open every preview shows. Menu, About said how long the app took to open, how big the saved data is, and how many photos the store holds; since DT231 (0.3.70) that is Settings, Dev data, for the admin only.",
+   "pass": true,
+   "seconds": 13,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the saved data no longer carries the photos: 2556 KB before, 30 KB after"
+    },
+    {
+     "ok": true,
+     "text": "the photos are in the phone's photo store: 201"
+    },
+    {
+     "ok": true,
+     "text": "every food remembers it has photos: 60"
+    },
+    {
+     "ok": true,
+     "text": "previews show from the photo store: 60 on screen"
+    },
+    {
+     "ok": true,
+     "text": "a food that is gone takes its photos out of the store"
+    },
+    {
+     "ok": true,
+     "text": "About: no version (it is at the bottom of the Menu, DT331) and no measured numbers (they are in Dev data, for the admin)"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 83 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "plan-slots.cjs",
+   "about": "Plan, 0.2.1 (canvas S \"Plan purpose one\" and H): the day's slots from Lifestyle, the training row from the Training week, the day's numbers, and the slot times changed in Lifestyle.",
+   "pass": true,
+   "seconds": 16,
+   "checks": [
+    {
+     "ok": true,
+     "text": "a strip of two weeks, today marked"
+    },
+    {
+     "ok": true,
+     "text": "the card names today"
+    },
+    {
+     "ok": true,
+     "text": "four slots spread over the eating window: 07:30 11:40 15:50 20:00"
+    },
+    {
+     "ok": true,
+     "text": "named Breakfast, Lunch, Snack, Dinner"
+    },
+    {
+     "ok": true,
+     "text": "every slot says Pick a meal, the box counts them open"
+    },
+    {
+     "ok": true,
+     "text": "Monday: no clock time made up, the evening sits before Dinner: 07:30 11:40 15:50 Evening 20:00"
+    },
+    {
+     "ok": true,
+     "text": "the training row reads the Training week"
+    },
+    {
+     "ok": true,
+     "text": "the day's line: training in the evening · 4 slots open"
+    },
+    {
+     "ok": true,
+     "text": "Starts at 18:15: the row and the line say 18:15"
+    },
+    {
+     "ok": true,
+     "text": "a week ahead has slots to fill, and This week"
+    },
+    {
+     "ok": true,
+     "text": "This week comes back to today"
+    },
+    {
+     "ok": true,
+     "text": "Tuesday: a rest day, no training row"
+    },
+    {
+     "ok": true,
+     "text": "and fewer calories than the training day"
+    },
+    {
+     "ok": true,
+     "text": "Lifestyle shows the four slot times"
+    },
+    {
+     "ok": true,
+     "text": "Lunch moved to 12:30 in Plan"
+    },
+    {
+     "ok": true,
+     "text": "three meals a day gives three slots"
+    },
+    {
+     "ok": true,
+     "text": "Plan shows Breakfast, Lunch, Dinner, 3 open"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "plate-what-is-it.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 19 October 2026, 22:27 to 23:15, story R22 on canvas board RS21): What is it? on the Plate, in place of Meal or Dessert: Savoury, Sweet, a DaaM (Dessert as a Meal) or Both. Each is a full meal; a small thing is a Snack. Picked, the line says it, and what is offered follows it on a plate of your own too: Savoury holds sweet foods back, a DaaM savoury ones, Both nothing, and Both puts a main and a sweet finish on the plate as two parts. Nothing picked, everything is offered. Sweet or DaaM in a craving sets it. On Me, the taste is chips (Vanilla and Chocolate among them) and your own words; Chef Mealan gets the chips in their fixed words. Never rewrite these lines to fit a change. 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: the meal line is the new one (DT308.1): what the plate is (Savoury; Sweet, a DaaM; Savoury and sweet) stands under No meal selected or under the meal, no longer after a dot on one line. What R22 says still holds: picked, the line says it. Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.",
+   "pass": true,
+   "seconds": 23,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Lifestyle: I like has Vanilla and Chocolate"
+    },
+    {
+     "ok": true,
+     "text": "the chips are kept; Spicy rather not clears Spicy liked: {\"like\":[\"Vanilla\",\"Chocolate\"],\"not\":[\"Sour\",\"Spicy\"],\"how\":[\"Quick to make\"]}"
+    },
+    {
+     "ok": true,
+     "text": "What is it?: Savoury, Sweet, a DaaM, Both"
+    },
+    {
+     "ok": true,
+     "text": "Meal or Dessert is gone; a small thing is a Snack"
+    },
+    {
+     "ok": true,
+     "text": "nothing picked: everything is offered"
+    },
+    {
+     "ok": true,
+     "text": "nothing picked: Nutella is offered"
+    },
+    {
+     "ok": true,
+     "text": "the line says Savoury"
+    },
+    {
+     "ok": true,
+     "text": "Savoury holds Nutella back on a plate of your own, and says so"
+    },
+    {
+     "ok": true,
+     "text": "Sweet, a DaaM: the line and the hint"
+    },
+    {
+     "ok": true,
+     "text": "a DaaM holds chicken back and offers Nutella"
+    },
+    {
+     "ok": true,
+     "text": "a tap on the one picked clears it: everything offered again"
+    },
+    {
+     "ok": true,
+     "text": "Both: the line says Savoury and sweet"
+    },
+    {
+     "ok": true,
+     "text": "Both: the chicken in Main, the ice cream in Sweet finish: Chicken breast, cooked:Main, Vanilla ice cream:Sweet finish"
+    },
+    {
+     "ok": true,
+     "text": "chocolate daam, his idea taken: the plate is a DaaM"
+    },
+    {
+     "ok": true,
+     "text": "Chef Mealan is asked with the chips and your words: {\"likes\":[\"Vanilla\",\"Chocolate\"],\"rather_not\":[\"Sour\",\"Spicy\"],\"how_they_eat\":[\"Quick to make\"],\"own_words\":\"keep the chocolate flavour\"}"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 25 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "recently-deleted.cjs",
+   "about": "DT359 (0.3.205, board DT359; Coach Milan, Go 29 November 2026): the Bin. A recipe, a food or a meal deleted with its button stays 30 days, with its photos and screenshots, and Restore puts it back where it was. Delete for good and Empty the bin remove it at once; after 30 days it goes by itself. A phone with no account, as here, keeps the list on the phone (AC9). After every step the app is closed and opened again: what was written must read back (learned from B178). AC1 to AC3, AC5, AC6, AC9, AC11 here; the exchange with the account (AC4, AC7, AC8) is in src/records.test.ts.",
+   "pass": true,
+   "seconds": 79,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: with nothing deleted the Menu has no row Bin"
+    },
+    {
+     "ok": true,
+     "text": "the photo store holds the recipe's screenshot and the meal's photo (__probe, fb:c1, food:f-almonds, food:f-apple, food:f-banana, food:f-bread, food:f-chicken, food:f-cottage, food:f-egg, food:f-greek, food:f-honey, food:f-icecream, food:f-keks, food:f-milk, food:f-nutella, food:f-oats, food:f-pb, food:f-quark, food:f-rice, food:f-salmon, food:f-skyr, food:f-whey, meal:m-s, src:m-b:1)"
+    },
+    {
+     "ok": true,
+     "text": "DT359.2b: the card says it can be brought back for 30 days"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Recipes says it is deleted and in the bin for 30 days (Lazy Burek is deleted. OK It is in the bin for 30 days. Open the bin ›)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the recipe left Recipes"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the bin's list on the phone holds the recipe with its foods and steps"
+    },
+    {
+     "ok": true,
+     "text": "AC1: its screenshot stays in the photo store"
+    },
+    {
+     "ok": true,
+     "text": "DT359.2e: Open the bin › opens the page Bin"
+    },
+    {
+     "ok": true,
+     "text": "AC1: listed with Deleted today, 30 days left and what it holds (Lazy Burek Deleted today · 30 days left · 4 foods, 3 steps, 1 screenshot Delete for good Restore)"
+    },
+    {
+     "ok": true,
+     "text": "each item has Restore and Delete for good; Empty the bin is under the list"
+    },
+    {
+     "ok": true,
+     "text": "the buttons are 44 px or more (44, 44, 48)"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "after closing and opening: still deleted, still in the bin, the screenshot still stored"
+    },
+    {
+     "ok": true,
+     "text": "DT359.2d: the Menu row Bin with its count (Bin 1 recipe · kept 30 days)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: Recipes says it is back (Lazy Burek is back, with its screenshot. OK)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: in Recipes again with its foods and steps, and gone from the bin"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes/m-b: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC2: after closing and opening the recipe opens, and its screenshot is in the photo store"
+    },
+    {
+     "ok": true,
+     "text": "AC2: the recipe shows its screenshot again (1)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: the Menu has no row Bin any more"
+    },
+    {
+     "ok": true,
+     "text": "AC3: a food I removed is in the bin"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes/m-s: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC3: a meal I deleted is in the bin"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the meal's photo stays in the photo store"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC3: both are listed under Meals and foods (Egg sandwiches Deleted today · 30 days left · Meal, 28 November, 1 photo Delete for good Restore | Nutella Deleted today · 30 days left · Food, 1 photo Delete for good Restore)"
+    },
+    {
+     "ok": true,
+     "text": "the Recipes part says nothing was deleted"
+    },
+    {
+     "ok": true,
+     "text": "AC3: Restore puts the food back in Foods"
+    },
+    {
+     "ok": true,
+     "text": "AC3: Restore puts the meal back on its day, as it was"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes/m-s: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC3: after closing and opening the meal is on its recipe again, with its photo stored"
+    },
+    {
+     "ok": true,
+     "text": "the stored copy holds the meal"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC6: Delete for good asks first"
+    },
+    {
+     "ok": true,
+     "text": "AC6: its content and its screenshot are removed from the phone at once (__probe, fb:c1, food:f-almonds, food:f-apple, food:f-banana, food:f-bread, food:f-chicken, food:f-cottage, food:f-egg, food:f-greek, food:f-honey, food:f-icecream, food:f-keks, food:f-milk, food:f-nutella, food:f-oats, food:f-pb, food:f-quark, food:f-rice, food:f-salmon, food:f-skyr, food:f-whey, meal:m-s)"
+    },
+    {
+     "ok": true,
+     "text": "the page shows nothing to restore, and no Empty the bin"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC6: after closing and opening it is gone for good"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "the Menu row counts by kind (Bin 1 meal, 1 food · kept 30 days)"
+    },
+    {
+     "ok": true,
+     "text": "DT359.2e: the line under Empty the bin"
+    },
+    {
+     "ok": true,
+     "text": "AC11: Empty the bin asks once"
+    },
+    {
+     "ok": true,
+     "text": "AC11: everything in it is removed for good, with the meal's photo"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the Menu row Bin is gone"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "29 days later: the day it was deleted and the days left (Egg sandwiches Deleted 29 November · 2 days left · 2 foods, 1 step, 1 photo Delete for good Restore)"
+    },
+    {
+     "ok": true,
+     "text": "closed and opened at /my-recipes: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "AC5: 31 days later the app opens and the bin is empty"
+    },
+    {
+     "ok": true,
+     "text": "AC5: no row Bin"
+    },
+    {
+     "ok": true,
+     "text": "AC10: the privacy page says deleted items stay up to 30 days unless Delete for good is tapped"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: the Bin in the language (Kanta 1 recept, 1 namirnica · čuva se 30 dana)"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: fits 360 px, buttons 44 px"
+    },
+    {
+     "ok": true,
+     "text": "de: the Bin in the language (Mülleimer 1 Rezept, 1 Lebensmittel · 30 Tage aufbewahrt)"
+    },
+    {
+     "ok": true,
+     "text": "de: fits 360 px, buttons 44 px"
+    },
+    {
+     "ok": true,
+     "text": "No page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 73 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "safety.cjs",
+   "about": "JOURNEY INVARIANT (safety, 4 October 2026): consent before body data; the door asks the situations; a ticked eating situation switches Mealan's chat off and the plate keeps working; a declared allergy never shows up as a partner and the label check says what a pack contains; Export my data gives one file with everything. Never rewrite these lines to fit a change.",
+   "pass": true,
+   "seconds": 57,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the consent screen comes before the body fields"
+    },
+    {
+     "ok": true,
+     "text": "the body fields are shut until consent"
+    },
+    {
+     "ok": true,
+     "text": "I agree opens the fields and records consent"
+    },
+    {
+     "ok": true,
+     "text": "the door says tick one, or none, until something is ticked"
+    },
+    {
+     "ok": true,
+     "text": "the chat waits for the door's answer"
+    },
+    {
+     "ok": true,
+     "text": "none applies is recorded with its date"
+    },
+    {
+     "ok": true,
+     "text": "and it shows in the history"
+    },
+    {
+     "ok": true,
+     "text": "ticking a situation clears none"
+    },
+    {
+     "ok": true,
+     "text": "the allergy chips stay folded until the tick"
+    },
+    {
+     "ok": true,
+     "text": "the fourteen EU allergens as chips, under the tick"
+    },
+    {
+     "ok": true,
+     "text": "the door is recorded: eating,allergies"
+    },
+    {
+     "ok": true,
+     "text": "the consent is visible with its date"
+    },
+    {
+     "ok": true,
+     "text": "the door says Mealan is an AI chef and can be wrong"
+    },
+    {
+     "ok": true,
+     "text": "the door keeps a dated, visible history: November 30, 2026, current: A difficult relationship with ea"
+    },
+    {
+     "ok": true,
+     "text": "the flag carries its source and date"
+    },
+    {
+     "ok": true,
+     "text": "the person is told the chat is off until the coach confirms"
+    },
+    {
+     "ok": true,
+     "text": "the chat shows Mealan, chef only here, and that it is off"
+    },
+    {
+     "ok": true,
+     "text": "a question gets the fixed line, not the model"
+    },
+    {
+     "ok": true,
+     "text": "no dairy partner for someone avoiding milk: no mix offered"
+    },
+    {
+     "ok": true,
+     "text": "the label check says the pack contains what they avoid"
+    },
+    {
+     "ok": true,
+     "text": "the export holds profile, safety, foods, cards and goal"
+    },
+    {
+     "ok": true,
+     "text": "and the declarations are in it"
+    },
+    {
+     "ok": true,
+     "text": "Profile: no Save button, kept as you go"
+    },
+    {
+     "ok": true,
+     "text": "Goal opens at the top: scrollY 0"
+    },
+    {
+     "ok": true,
+     "text": "Goal leads to Lifestyle"
+    },
+    {
+     "ok": true,
+     "text": "Lifestyle leads to the Training week"
+    },
+    {
+     "ok": true,
+     "text": "the Training week leads to Where I shop and cook"
+    },
+    {
+     "ok": true,
+     "text": "DT209: Where I shop leads to Your summary"
+    },
+    {
+     "ok": true,
+     "text": "a public page at /impressum"
+    },
+    {
+     "ok": true,
+     "text": "a public page at /privacy"
+    },
+    {
+     "ok": true,
+     "text": "a public page at /disclaimer"
+    },
+    {
+     "ok": true,
+     "text": "a public page at /about"
+    },
+    {
+     "ok": true,
+     "text": "the privacy notice names the legal basis for health data"
+    },
+    {
+     "ok": true,
+     "text": "Back to the app leaves the legal pages"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "setup-row.cjs",
+   "about": "DT208 (0.3.49, board Stories155 version 6; Coach Milan 1 November 21:49 Go): one row under the goal on Today and Me: To set: and what is missing by name, or Profile and plan fully set. Target today:; the PD number says of PD; Me says To do on a step still to set; Profile says a needed field is missing when you leave it, and under Next what is still needed, as a link.",
+   "pass": true,
+   "seconds": 13,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Today: To set: height, goal, training week: To set: height, goal, training week"
+    },
+    {
+     "ok": true,
+     "text": "no strip Set your goal, no Today so far line"
+    },
+    {
+     "ok": true,
+     "text": "the PD number says of PD"
+    },
+    {
+     "ok": true,
+     "text": "a tap opens Profile on the height: /me/profile"
+    },
+    {
+     "ok": true,
+     "text": "Height: needed for your numbers."
+    },
+    {
+     "ok": true,
+     "text": "Next: Goal goes on; under it, Still needed for your numbers: height"
+    },
+    {
+     "ok": true,
+     "text": "typed, the line goes"
+    },
+    {
+     "ok": true,
+     "text": "Me: To do on Goal and Training week: Goal,Training week"
+    },
+    {
+     "ok": true,
+     "text": "Me's goal card says it too"
+    },
+    {
+     "ok": true,
+     "text": "all set: Profile and plan fully set. Target today:"
+    },
+    {
+     "ok": true,
+     "text": "Me: no To do, Profile and plan fully set"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 48 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "share.cjs",
+   "about": "Share Chef Mealan (SH73, canvas board SH73, Milan 21 October 2026, 21:10 to 23:42). From the menu, for Milan only for now (here, without accounts, the local one): Show the link draws a QR code for chefmealan.com or the book, both counted as QR; Invite now makes a personal code for one Google email and shows it as a QR code to chefmealan.com/?code=, and says the beta spots left; a code that arrives in the address is kept for the tab and leaves the address.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "a code in the address is kept, cleaned, and leaves the address: http://127.0.0.1:3407/today"
+    },
+    {
+     "ok": true,
+     "text": "Share Chef Mealan on the Owner page for the account the server names"
+    },
+    {
+     "ok": true,
+     "text": "Show the link: a QR code for chefmealan.com, counted as QR, with Share and Copy"
+    },
+    {
+     "ok": true,
+     "text": "the book chip turns it into the book page's QR code"
+    },
+    {
+     "ok": true,
+     "text": "no code without an email"
+    },
+    {
+     "ok": true,
+     "text": "Make a code sends the email and the name: {\"name\":\"Anna\",\"email\":\"anna@example.com\"}"
+    },
+    {
+     "ok": true,
+     "text": "the code shows as a QR code to chefmealan.com/?code=, with the code and who it is for"
+    },
+    {
+     "ok": true,
+     "text": "it says the beta spots left after this code"
+    },
+    {
+     "ok": true,
+     "text": "Make another starts empty"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "shopping-list.cjs",
+   "about": "JOURNEY (0.2.60, boards SL1 and SL2; Milan 15:48 to 16:11; changed by story SL3 in 0.2.61, SL4 in 0.2.62, SL5 in 0.2.63 and SL6 in 0.2.64): Plan says the day once, in one head card, with one main step. Shopping list, the next 7 days adds up the planned meals' foods, names a meal without foods, keeps ticks, copies what is left.",
+   "pass": true,
+   "seconds": 16,
+   "checks": [
+    {
+     "ok": true,
+     "text": "SL7: today's day reads Today 20 and is marked"
+    },
+    {
+     "ok": true,
+     "text": "SL7: no Today link while today is picked"
+    },
+    {
+     "ok": true,
+     "text": "SL7: Wednesday picked, today stays marked"
+    },
+    {
+     "ok": true,
+     "text": "SL7: the Today link brings today back"
+    },
+    {
+     "ok": true,
+     "text": "SL2: one head card, the day and its numbers; The day as planned is gone: Today, Tuesday, 20 Octoberrest day · 1 slot open11.8of PD 6.4, today's target684of 2,800 kcal todaya planned day fits from 2,500 to 3,10081of 115 to 180 g protein"
+    },
+    {
+     "ok": true,
+     "text": "SL2: one filled button, Fill the open slots"
+    },
+    {
+     "ok": true,
+     "text": "SL2: Slots and times and Training week are links in the day card"
+    },
+    {
+     "ok": true,
+     "text": "SL3: Make a shopping list, outlined"
+    },
+    {
+     "ok": true,
+     "text": "SL3: list 1 starts today; 7 days: 15 meals, 8 foods: Shopping listsCloseShopping list 1Which days is it for? It starts today.1 day3 days7 daysTuesday 20 to Monday 26 October: 15 planned meals, 8 foods.Make shopping list 1"
+    },
+    {
+     "ok": true,
+     "text": "SL3: named and dated: Shopping listsCloseShopping list 1Made Tuesday 20 October, for Tuesday 20 to Monday 26 October: 15 planned meals.Not on the list, no foods saved: Lentil soup (W"
+    },
+    {
+     "ok": true,
+     "text": "SL1: the starter without foods is named"
+    },
+    {
+     "ok": true,
+     "text": "SL1, SL4: eight foods added up by name; quark 1,000 g says the four lunches it is for: Quark, low fat (Magerquark)Chocolate quark pudding: Tue, Thu, Sat, Mon lunch1,000 g"
+    },
+    {
+     "ok": true,
+     "text": "a tap ticks a food"
+    },
+    {
+     "ok": true,
+     "text": "SL3: Plan's button names the open list"
+    },
+    {
+     "ok": true,
+     "text": "SL3: a later change to the plan doesn't touch the list; the tick stays"
+    },
+    {
+     "ok": true,
+     "text": "SL7: the open list says the plan changed: Thursday dinner, new"
+    },
+    {
+     "ok": true,
+     "text": "SL4: a second tap marks rice Not this time"
+    },
+    {
+     "ok": true,
+     "text": "SL4: the list says which meals are short: Not this time: Rice, white, raw. Short now: Wednesday lunch, Sarma; Friday lunch, Sarma; Sunday lunch, Sarma."
+    },
+    {
+     "ok": true,
+     "text": "SL4: By meal, day by day, meals in their order, Wednesday's lunch short of rice"
+    },
+    {
+     "ok": true,
+     "text": "SL4: the meal with no foods says so in its day"
+    },
+    {
+     "ok": true,
+     "text": "SL4: Sarma needs three foods, in its own grams"
+    },
+    {
+     "ok": true,
+     "text": "Copy the list: what is left, one food per line; rice not bought last time"
+    },
+    {
+     "ok": true,
+     "text": "SL5: one card per short meal, with Ask Chef Mealan"
+    },
+    {
+     "ok": true,
+     "text": "SL5: Chef Mealan is asked about Sarma, short of rice"
+    },
+    {
+     "ok": true,
+     "text": "SL5: the stand in and the other meal; the meal that still needs rice is dropped"
+    },
+    {
+     "ok": true,
+     "text": "SL5: Wednesday's lunch in the plan is Sarma with bulgur"
+    },
+    {
+     "ok": true,
+     "text": "SL5: bulgur on the list, marked Added; Wednesday is no longer short, Friday and Sunday still are"
+    },
+    {
+     "ok": true,
+     "text": "SL5: rice stays for Friday and Sunday"
+    },
+    {
+     "ok": true,
+     "text": "SL3: Finish asks about the 8 foods not ticked"
+    },
+    {
+     "ok": true,
+     "text": "SL3, changed by story SL7: list 2 starts with Thursday's dinner, the one meal no list counted, and brings list 1's 8 foods: Shopping listsCloseShopping list 2Which days is it for? It starts Thursday 22 October, with the planned meals no list has counted yet.1 day3 days7 daysThursday 22 to Wednesday 28 October: 1 planned meal, 4 foods, plus 8 "
+    },
+    {
+     "ok": true,
+     "text": "SL3: list 1 under Earlier lists"
+    },
+    {
+     "ok": true,
+     "text": "SL3: list 2 opens with the 8 foods from list 1 (and SL7: Thursday dinner's 4)"
+    },
+    {
+     "ok": true,
+     "text": "SL3: an earlier list reads, nothing to tick"
+    },
+    {
+     "ok": true,
+     "text": "SL6: rice comes from list 1, for Friday's and Sunday's lunch"
+    },
+    {
+     "ok": true,
+     "text": "SL6: the carried rice leaves Friday and Sunday short"
+    },
+    {
+     "ok": true,
+     "text": "SL6: Friday is no longer short; the carried rice stays only for Sunday"
+    },
+    {
+     "ok": true,
+     "text": "SL6: the list says what changed, why, and who picked it: Changed from this listFriday lunch is now Sarma with bulgur, in place of Sarma, because you marked rice, white, raw Not this time. You picked it from Chef Mealan's ideas. This day only.See it in Plan ›"
+    },
+    {
+     "ok": true,
+     "text": "SL6: See it in Plan opens Friday"
+    },
+    {
+     "ok": true,
+     "text": "SL6: Plan opens the meal: how it came to be, its foods, its numbers: Friday, lunch, 13:45CloseSarma with bulgurYou swapped rice, cooked for bulgur, cooked because you marked rice, white, raw Not this time on shopping list 2. From Chef Mealan's ideas. This day only; Sar"
+    },
+    {
+     "ok": true,
+     "text": "SL6: Swap, Save in My recipes, Make it on the Plate"
+    },
+    {
+     "ok": true,
+     "text": "SL6: Save in My recipes keeps it as a recipe, and the plan points at it"
+    },
+    {
+     "ok": true,
+     "text": "save check: 28 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "travel-mode.cjs",
+   "about": "DT176 (0.3.19, board Stories124; Coach Milan 30 October 20:51 Go): Travel mode, a manual switch on Me. On asks where and what kitchen; a banner on every tab with Turn off; weigh-in pauses; the Plate says where it serves you; a hotel hides Start cooking; Chef Mealan is told the kitchen and the place with every food request; Your summary says so; days away are marked; off keeps the trip and says welcome back once. Nothing in the profile changes. Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): in a hotel with no kitchen, Start cooking on a recipe opens the one cook as anywhere; the Make page that kept the steps to tick is gone.",
+   "pass": true,
+   "seconds": 23,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Me: Travel mode, off, with Turn on"
+    },
+    {
+     "ok": true,
+     "text": "weigh-in as usual"
+    },
+    {
+     "ok": true,
+     "text": "where: every place but home"
+    },
+    {
+     "ok": true,
+     "text": "Turn on waits for what you have there"
+    },
+    {
+     "ok": true,
+     "text": "Where do you stay? and the three choices fit the phone"
+    },
+    {
+     "ok": true,
+     "text": "every button 44 px or more: 44,44,44,44,44,44,44,44,44,44,88,55,73,44,48"
+    },
+    {
+     "ok": true,
+     "text": "on: Belgrade, hotel, weigh-in paused; the profile unchanged"
+    },
+    {
+     "ok": true,
+     "text": "Me says it is on, since today"
+    },
+    {
+     "ok": true,
+     "text": "weigh-in paused"
+    },
+    {
+     "ok": true,
+     "text": "home stays Munich"
+    },
+    {
+     "ok": true,
+     "text": "Today: the travel banner"
+    },
+    {
+     "ok": true,
+     "text": "Plan: the travel banner"
+    },
+    {
+     "ok": true,
+     "text": "Plate: the travel banner"
+    },
+    {
+     "ok": true,
+     "text": "Recipes: the travel banner"
+    },
+    {
+     "ok": true,
+     "text": "the Plate says where it serves you and what the kitchen allows"
+    },
+    {
+     "ok": true,
+     "text": "Chef Mealan is told: a hotel with no kitchen, in Belgrade"
+    },
+    {
+     "ok": true,
+     "text": "a hotel, DT312: Start cooking opens the cook; there is no Make page with steps to tick"
+    },
+    {
+     "ok": true,
+     "text": "the banner says since Tuesday"
+    },
+    {
+     "ok": true,
+     "text": "an earlier day says Travelling · Belgrade"
+    },
+    {
+     "ok": true,
+     "text": "Your summary shows Travel mode"
+    },
+    {
+     "ok": true,
+     "text": "Turn off: the banner goes"
+    },
+    {
+     "ok": true,
+     "text": "the trip is kept: Belgrade, 27 to 30 October, 4 days"
+    },
+    {
+     "ok": true,
+     "text": "Me: welcome back, 4 days, Belgrade"
+    },
+    {
+     "ok": true,
+     "text": "weigh-in is back"
+    },
+    {
+     "ok": true,
+     "text": "OK: the card is back to Turn on"
+    },
+    {
+     "ok": true,
+     "text": "the trip's days stay marked"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 26 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "view-as.cjs",
+   "about": "DT232 (0.3.72, board Stories171; Coach Milan 3 November 15:56 to 16:32, Go): View the app as Me, Coach or User, first in Dev data, for the owner. Only what this phone shows changes; the header says As User · Back to me and leads back from any page. Runs on the local server, which names this phone the owner (no owner list), with the coach demo for Clients.",
+   "pass": true,
+   "seconds": 11,
+   "checks": [
+    {
+     "ok": true,
+     "text": "as Me: Owner in the Menu, Clients in the bar"
+    },
+    {
+     "ok": true,
+     "text": "as Me: Metrics and Admin on the Owner page"
+    },
+    {
+     "ok": true,
+     "text": "Dev data starts with View the app as, Me on"
+    },
+    {
+     "ok": true,
+     "text": "the header says As User · Back to me"
+    },
+    {
+     "ok": true,
+     "text": "as User: no Clients in the bar"
+    },
+    {
+     "ok": true,
+     "text": "as User: no Owner (DT357 AC4), no Metrics, Running costs, Share or Admin"
+    },
+    {
+     "ok": true,
+     "text": "as User: no Dev data in Settings"
+    },
+    {
+     "ok": true,
+     "text": "the view stays on this phone after a reload"
+    },
+    {
+     "ok": true,
+     "text": "Back to me: the header is as before, Clients is back"
+    },
+    {
+     "ok": true,
+     "text": "and Owner is back"
+    },
+    {
+     "ok": true,
+     "text": "as Coach: Clients stays; the header says As Coach"
+    },
+    {
+     "ok": true,
+     "text": "as Coach: no Owner, no owner pages, no Admin"
+    },
+    {
+     "ok": true,
+     "text": "kept on this phone only: coach"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "voice-settings.cjs",
+   "about": "DT215 v3 (0.3.66, board Stories162b; Coach Milan 2 November 23:22 to 23:37, Go): Settings in the Menu, a list like Me: Voice while cooking (its line says what is set), Language and Units Coming soon. Voice while cooking: Read aloud, the phone's voices with ▶ Sample, Speed, Cut in. Cook mode reads with the voice and speed chosen, and its Voice › opens the same page; Back to cooking returns to the step. The phone's voices are stand-ins here.",
+   "pass": true,
+   "seconds": 10,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the Menu has Settings under Foods, its line says what is in it"
+    },
+    {
+     "ok": true,
+     "text": "Settings: Voice while cooking with its line; Language and Units Coming soon"
+    },
+    {
+     "ok": true,
+     "text": "the phone's voices, English first, five then Show all: Daniel, Karen, Moira, Samantha, Serena"
+    },
+    {
+     "ok": true,
+     "text": "▶ Sample reads one step with that voice"
+    },
+    {
+     "ok": true,
+     "text": "the choice is kept on this phone: Serena, faster, cut in off"
+    },
+    {
+     "ok": true,
+     "text": "back on Settings, the line says what is set"
+    },
+    {
+     "ok": true,
+     "text": "cook mode reads with Serena, faster: {\"text\":\"Step 2. Fry 160 grams chicken 6 minutes.\",\"rate\":1.15,\"voice\":\"Serena\"}"
+    },
+    {
+     "ok": true,
+     "text": "Voice › opens Voice while cooking over the cook"
+    },
+    {
+     "ok": true,
+     "text": "Back to cooking: the same step"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 26 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "wake-meals.cjs",
+   "about": "DT166 (0.3.8, board Stories118 version 2; Coach Milan 30 October 08:09 to 08:47): wake-up and bedtime set the first and last meal; Lifestyle runs in the order a day runs (Work and study, Recovery, Meals, Nutrition); a time you set stays, with one tap back; Plan's Slots and times opens Lifestyle at Meals.",
+   "pass": true,
+   "seconds": 11,
+   "checks": [
+    {
+     "ok": true,
+     "text": "no wake-up or bedtime yet: the usual 07:30 to 20:00"
+    },
+    {
+     "ok": true,
+     "text": "Lifestyle in the order a day runs: Work and study,Recovery,Meals,Nutrition"
+    },
+    {
+     "ok": true,
+     "text": "Recovery: wake-up before bedtime"
+    },
+    {
+     "ok": true,
+     "text": "from Plan, Slots and times opens at Meals: 0"
+    },
+    {
+     "ok": true,
+     "text": "wake-up before 6:00 and bed before 22:00: 06:30, 12:45, 19:00"
+    },
+    {
+     "ok": true,
+     "text": "Meal times says where its times come from"
+    },
+    {
+     "ok": true,
+     "text": "after 8:00 and after midnight: 09:30, 15:45, 22:00"
+    },
+    {
+     "ok": true,
+     "text": "your own time stays, with a way back"
+    },
+    {
+     "ok": true,
+     "text": "a later answer doesn't overwrite it; Back to shows the new time"
+    },
+    {
+     "ok": true,
+     "text": "Back to: breakfast follows wake-up again"
+    },
+    {
+     "ok": true,
+     "text": "Plan follows"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "week-rows.cjs",
+   "about": "DT277 (0.3.128, board Stories206; Coach Milan 10 November 21:54 to 22:53, Go): Me, Training week. A day shows it can be opened: a pencil on a day with training, a plus on a day with none. The whole row is the button, at least 44 px high. The small line under the card is gone. German at 360 px fits.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "en: seven days"
+    },
+    {
+     "ok": true,
+     "text": "en: a pencil on a training day, a plus on a day with none: pencil,plus,pencil,plus,pencil,plus,plus"
+    },
+    {
+     "ok": true,
+     "text": "en: every row is at least 44 px high: 46,46,46,46,46,46,46"
+    },
+    {
+     "ok": true,
+     "text": "en: no line is cut"
+    },
+    {
+     "ok": true,
+     "text": "en: the line under the card is gone"
+    },
+    {
+     "ok": true,
+     "text": "en: fits the width"
+    },
+    {
+     "ok": true,
+     "text": "a tap on the row opens the day"
+    },
+    {
+     "ok": true,
+     "text": "a second tap closes it"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: seven days"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: a pencil on a training day, a plus on a day with none: pencil,plus,pencil,plus,pencil,plus,plus"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: every row is at least 44 px high: 46,46,46,46,46,46,46"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: no line is cut"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: the line under the card is gone"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: fits the width"
+    },
+    {
+     "ok": true,
+     "text": "de: seven days"
+    },
+    {
+     "ok": true,
+     "text": "de: a pencil on a training day, a plus on a day with none: pencil,plus,pencil,plus,pencil,plus,plus"
+    },
+    {
+     "ok": true,
+     "text": "de: every row is at least 44 px high: 46,46,46,46,46,46,46"
+    },
+    {
+     "ok": true,
+     "text": "de: no line is cut"
+    },
+    {
+     "ok": true,
+     "text": "de: the line under the card is gone"
+    },
+    {
+     "ok": true,
+     "text": "de: fits the width"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 72 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "weigh-ins.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 7 October 2026, canvas boards W0 to W2; moved to Me on 10 October 2026, Y1 column 17): a quiet Weigh in line on Me; tap, type, save; the answer is the 7-day average, never a judgement on one morning. Me › Goal shows the last 4 weeks: the chart, the 7-day average then and now, the change against what the goal expects, and the verdict in plain words. A weigh-in can be removed. Someone who declared a difficult relationship with eating sees no weigh-ins and no trend.",
+   "pass": true,
+   "seconds": 11,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Today has no weigh-in line any more (it lives on Me)"
+    },
+    {
+     "ok": true,
+     "text": "Me has a quiet Weigh in line with the 7-day average: Weigh inlast: 96.3 kg, Sunday · 7-day average 96.3 kg"
+    },
+    {
+     "ok": true,
+     "text": "saving answers with the 7-day average, not a judgement"
+    },
+    {
+     "ok": true,
+     "text": "today's weigh-in is kept"
+    },
+    {
+     "ok": true,
+     "text": "the last 4 weeks: chart, averages, change and what Steady expects"
+    },
+    {
+     "ok": true,
+     "text": "a verdict in plain words: On track"
+    },
+    {
+     "ok": true,
+     "text": "a weigh-in can be removed"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "with an eating situation, Me has no weigh-in line"
+    },
+    {
+     "ok": true,
+     "text": "and Me › Goal shows no trend"
+    },
+    {
+     "ok": true,
+     "text": "save check: 48 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "your-summary.cjs",
+   "about": "DT167 (0.3.9, board Stories119 versions 1 and 2; Coach Milan 30 October 08:47 to 09:59): Your summary, the last row of Me and where the steps end; Taste in Lifestyle; Plan your week and Craft your first meal; what the coach sees, part by part, health data off until switched on; on the coach's side, the shared profile with what changed since the coach last looked.",
+   "pass": true,
+   "seconds": 22,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT209: the steps, Your summary, My coach, then Account: Profile,Goal,Lifestyle,Training week,Google Calendar,Where I shop and cook,Your summary,My coach,Account"
+    },
+    {
+     "ok": true,
+     "text": "Taste no longer sits alone at the bottom of Me"
+    },
+    {
+     "ok": true,
+     "text": "Taste in Lifestyle, under Nutrition, after What you eat: Where you eat,What you eat,Taste,Alcohol"
+    },
+    {
+     "ok": true,
+     "text": "DT209: Where I shop and cook's Next leads to Your summary"
+    },
+    {
+     "ok": true,
+     "text": "every part, by step: You,Goal and numbers,Your day,How you eat,Training week,Where you shop and cook,Health questions"
+    },
+    {
+     "ok": true,
+     "text": "You: body data, health data, numbers only: Bodyhealth data Male, born 1981, 182 cm, 85 kg Your resting burn, about 1,770 kcal, and your protein range. Numbers only"
+    },
+    {
+     "ok": true,
+     "text": "Your day: wake-up and bedtime with the meal times they set"
+    },
+    {
+     "ok": true,
+     "text": "Where you eat and Work travel: Chef Mealan reads them now"
+    },
+    {
+     "ok": true,
+     "text": "taste in your own words, in the summary"
+    },
+    {
+     "ok": true,
+     "text": "Plan your week, Craft your first meal, Save as PDF"
+    },
+    {
+     "ok": true,
+     "text": "without a coach, nothing to choose for one"
+    },
+    {
+     "ok": true,
+     "text": "Craft your first meal opens Plate: http://127.0.0.1:3405/plate"
+    },
+    {
+     "ok": true,
+     "text": "Plan your week opens Plan"
+    },
+    {
+     "ok": true,
+     "text": "by default: the everyday parts on; diet, alcohol, own words, allergies and body data off"
+    },
+    {
+     "ok": true,
+     "text": "the health questions stay as today: which and when"
+    },
+    {
+     "ok": true,
+     "text": "saved: body data switched on with its date, your consent: {\"on\":{\"goal\":\"2026-11-29T23:17:56.678Z\",\"day\":\"2026-11-29T23:17:56.678Z\",\"eat\":\"2026-11-29T23:17:56.678Z\",\"week\":\"2026-11-29T23:17:56.678Z\",\"shop\":\"2026-11-29T"
+    },
+    {
+     "ok": true,
+     "text": "the summary says how much the coach sees"
+    },
+    {
+     "ok": true,
+     "text": "Clients marks a client whose shared profile changed"
+    },
+    {
+     "ok": true,
+     "text": "the client's page starts with what changed: What changed since you last looked 28 Nov Wake-up and bedtime: 6:00 to 8:00 · 22:00 to midnight → Before 6:00 · 22:00 to midnight. 28 Nov Meals: 3 a day, 07:30, 13:45 and 20:00 → 3 a day, 06:30, 13:15"
+    },
+    {
+     "ok": true,
+     "text": "the shared parts below, what wasn't shared said, no private row: ne of these, answered 13 November Chef Mealan helps with everything. Asked again once a year. ✓ Chef reads Not shared What you eat, alcohol, in your own words, allergies and intolerances, your body data. Nina keeps these to themselves. Save as PDF, as of today"
+    },
+    {
+     "ok": true,
+     "text": "DT237: the card in the coach's language, one button for Nina's, 44 px: Goal and numbers,Your day,How you eat,Where you shop and coo"
+    },
+    {
+     "ok": true,
+     "text": "DT237: a tap shows her rows in Srpski, the rest stays English: Cilj i brojevi,Tvoj dan,Kako jedeš,Gde kupuješ i kuvaš,Zdrav"
+    },
+    {
+     "ok": true,
+     "text": "DT237: Back to English puts it back"
+    },
+    {
+     "ok": true,
+     "text": "looked at: the mark goes"
+    },
+    {
+     "ok": true,
+     "text": "DT172: without body data, weigh-ins in percent and days weighed, no kilogram: Weigh-ins 1 this week 1 morning weighed Not enough weigh-ins yet for a trend."
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  }
+ ],
+ "reduced": "Middle: DT357 release 1, the Menu, the Owner page and the pages under it"
+}
