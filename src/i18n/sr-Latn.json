@@ -5237,14 +5237,6 @@
       "text": "Jezik",
       "checked": true
     },
-    "voice.devData": {
-      "text": "Podaci za razvoj",
-      "checked": true
-    },
-    "voice.onlyYouSeeThisOpening": {
-      "text": "Samo ti ovo vidiš. Otvaranje, skladište, čuvanja naloga, verzija",
-      "checked": true
-    },
     "voice.fewerVoices": {
       "text": "Manje glasova",
       "checked": true
@@ -23175,6 +23167,38 @@
     },
     "bin.mealBack": {
       "text": "{title} je ponovo na svom danu.",
+      "checked": true
+    },
+    "menu.owner": {
+      "text": "Vlasnik",
+      "checked": true
+    },
+    "menu.ownerHint": {
+      "text": "Samo ti · Admin, Podaci za razvoj, Objava, Metrike",
+      "checked": true
+    },
+    "menu.ownerWhy": {
+      "text": "Samo ti vidiš ovu stranicu. Tvoji alati na jednom mestu.",
+      "checked": true
+    },
+    "menu.devDataHint": {
+      "text": "Gledaj aplikaciju kao, ovaj telefon, čuvanja, fotografije",
+      "checked": true
+    },
+    "menu.deployHint": {
+      "text": "Preview, Promote, Rollback: svako otvara GitHub",
+      "checked": true
+    },
+    "menu.deployWhy": {
+      "text": "Samo ti ovo vidiš. Svaki red otvara svoju stranicu na GitHubu, gde ga Run workflow pokreće.",
+      "checked": true
+    },
+    "menu.supportTools": {
+      "text": "Alati podrške",
+      "checked": true
+    },
+    "menu.supportToolsHint": {
+      "text": "Rezervna kopija, Vrati iz kopije, dnevnik: otvara Podršku",
       "checked": true
     }
   }

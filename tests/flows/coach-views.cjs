@@ -4,7 +4,7 @@
 // the fifth tab for everyone and leaves the menu. The coach is one account with two views, My day and My clients, switched at
 // the top of Today; in My clients the bar keeps its order and Plate becomes Clients; Today, Plan and Recipes show the chosen
 // client's, read-only, under the title My clients with the name below. The coach suggests a planned snack or an Explorer page;
-// the client gets a card on Today with Accept and Not now (a reason as a chip or a line). The superadmin has Admin in the menu.
+// the client gets a card on Today with Accept and Not now (a reason as a chip or a line). The superadmin has Admin on the Owner page (DT357, 0.3.206).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -129,7 +129,9 @@ const PORT = "3340", U = `http://127.0.0.1:${PORT}`;
   ok(nAfter < nWait, `answered rows left the list: ${nWait} then ${nAfter} (opened: ${rowText.slice(0, 40)})`);
   // 5. the superadmin: Admin in the menu (the example coach is one)
   await page.getByRole("button", { name: "Menu" }).first().click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: /^Admin/ }).click(); await page.waitForTimeout(400);
+  // DT357 (0.3.206): Admin opens from the Owner page
+  await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(400);
+  await page.locator(".menu-row.owner-admin").click(); await page.waitForTimeout(400);
   ok(/People and roles/.test(await text(page.locator("main"))) && /The privacy tracker/.test(await text(page.locator("main"))), "Admin: people and roles, the privacy tracker, the walkthroughs");
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   await b.close(); server.kill();

@@ -26,8 +26,10 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   await page.goto("http://127.0.0.1:3198/today?code=k7q2-mx"); await page.waitForTimeout(1500);
   ok(!/code=/.test(page.url()) && (await page.evaluate(() => sessionStorage.getItem("chefmealan-code"))) === "K7Q2MX", "a code in the address is kept, cleaned, and leaves the address: " + page.url());
   await page.getByRole("button", { name: "Menu" }).click(); await page.waitForTimeout(700);
-  const row = page.locator(".menu-row", { hasText: "Share Chef Mealan" });
-  ok(await row.count() === 1, "Share Chef Mealan in the menu for the account the server names");
+  // DT357 (0.3.206): Share Chef Mealan opens from the Owner page
+  await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(500);
+  const row = page.locator(".menu-row.owner-share");
+  ok(await row.count() === 1, "Share Chef Mealan on the Owner page for the account the server names");
   await row.click(); await page.waitForTimeout(700);
   const qr = () => page.locator("svg.qr").getAttribute("data-text");
   ok((await qr()) === "https://chefmealan.com/?from=qr" && await page.getByRole("button", { name: "Share the link" }).count() === 1 && await page.getByRole("button", { name: "Copy" }).count() === 1, "Show the link: a QR code for chefmealan.com, counted as QR, with Share and Copy");

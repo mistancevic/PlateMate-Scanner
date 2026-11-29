@@ -1,4 +1,5 @@
-// DT233 (0.3.74, board Stories173; Coach Milan 3 November 17:46 to 18:21, Go): Deploy, last in Dev data, for the owner. Preview,
+// DT233 (0.3.74, board Stories173; Coach Milan 3 November 17:46 to 18:21, Go): Deploy, for the owner. DT357 (0.3.206, AC15): it left
+// Dev data and is a page of its own under Owner; this walkthrough goes Menu, Owner, Deploy. Preview,
 // Promote and Rollback open their pages on GitHub; each says the version it touches: main from GitHub, the preview and
 // chefmealan.com from their own /api/version (here answered by stand-ins). The server's /api/version is checked too.
 const { chromium } = require("playwright");
@@ -27,12 +28,13 @@ const PORT = "3397", U = `http://127.0.0.1:${PORT}`;
     await require("./adult.cjs")(page);
     await page.goto(U + "/today"); await page.waitForTimeout(1000);
     await page.locator("header .menu-button").click(); await page.waitForTimeout(400);
-    await page.locator(".menu-row").filter({ hasText: "Settings" }).first().click(); await page.waitForTimeout(300);
-    await page.locator(".menu-row").filter({ hasText: "Dev data" }).first().click(); await page.waitForTimeout(1200);
+    await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(300);
+    await page.locator(".menu-row.owner-dev").click(); await page.waitForTimeout(1200);
+    ok(await page.locator(".dev-block").count() > 2 && await page.locator('section[aria-label="Deploy"]').count() === 0, "DT357 AC15: Dev data has no Deploy block");
+    await page.locator(".menu-head .link").first().click(); await page.waitForTimeout(300);
+    await page.locator(".menu-row.owner-deploy").click(); await page.waitForTimeout(1200);
     const box = page.locator('section[aria-label="Deploy"]');
-    ok(await box.count() === 1, "Dev data ends with Deploy");
-    const blocks = await page.locator(".dev-block").count();
-    ok(await page.locator(".dev-block").nth(blocks - 1).getAttribute("aria-label") === "Deploy", "Deploy is the last block");
+    ok(await box.count() === 1 && (await page.locator(".menu-title").textContent()).trim() === "Deploy", "DT357 AC15: Owner, Deploy is a page with the Deploy block");
     const rows = box.locator("a.deploy-row");
     ok(await rows.count() === 3, "three rows: Preview, Promote, Rollback");
     const hrefs = await rows.evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href"), a.getAttribute("target")]));

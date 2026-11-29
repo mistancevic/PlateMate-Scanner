@@ -47,7 +47,7 @@ import { EvalsScreen } from "./EvalsScreen";
 import { MetricsScreen } from "./MetricsScreen";
 import { ShareScreen } from "./ShareScreen";
 import { CostsScreen } from "./CostsScreen";
-import { LineChart, Receipt, Microscope, ShieldCheck, Settings } from "lucide-react";
+import { LineChart, Receipt, Microscope, ShieldCheck, ShieldAlert, ArrowUpFromLine, Settings } from "lucide-react";
 import { dayLog } from "../today";
 import { aggregate, uid } from "../pilot";
 import { MeScreen, TasteSetting } from "./MeScreen";
@@ -83,26 +83,43 @@ const ITEMS: { id: MenuSection; name: string; icon: ReactNode }[] = [
   { id: "settings", get name() { return w("menu.settings"); }, icon: <Settings size={20} /> },
   { id: "voice", get name() { return w("menu.voiceWhileCooking"); }, icon: <Settings size={20} /> },
   { id: "dev", get name() { return w("menu.devData"); }, icon: <Settings size={20} /> },
+  // DT357 (0.3.206, board DT357.2): the owner's tools in one place, and Deploy as a page of its own
+  { id: "owner", get name() { return w("menu.owner"); }, icon: <ShieldAlert size={20} /> },
+  { id: "deploy", get name() { return w("menu.deploy"); }, icon: <ArrowUpFromLine size={20} /> },
   // DT203 (0.3.76, board Stories175 v2): the language Chef Mealan speaks
   { id: "language", get name() { return w("voice.language"); }, icon: <Settings size={20} /> },
 ];
 // Metrics in the menu only for the account the server names (0.2.5+r17, board M, M1); kept so the row shows at once
 const OWNER = "chefmealan-metrics-owner";
 // (a component of its own: the menu list itself keeps no hooks)
-function MetricsRow({ open }: { open: () => void }) {
+// DT357 (0.3.206, board DT357.2a, AC1 and AC4): one row for the owner, in the place of Admin, Share Chef Mealan, Metrics and
+// Running costs. The owner is the account the server names for Metrics, as before.
+function OwnerRow({ open }: { open: () => void }) {
   const owner = useMetricsOwner(true);
-  return owner ? <button className="menu-row" onClick={open}><span className="menu-icon"><LineChart size={20} /></span><b>{w("menu.metrics")}</b><ChevronRight size={18} /></button> : null;
+  return owner ? <button className="menu-row owner-row" onClick={open}><span className="menu-icon"><ShieldAlert size={20} /></span><span className="menu-row-text"><b>{w("menu.owner")}</b><small>{w("menu.ownerHint")}</small></span><ChevronRight size={18} /></button> : null;
 }
-// SH73 (Milan 23:42): Share Chef Mealan, only for Milan for now, like Metrics
-function ShareRow({ open }: { open: () => void }) {
-  const owner = useMetricsOwner(true);
-  return owner ? <button className="menu-row" onClick={open}><span className="menu-icon"><QrCode size={20} /></span><b>{w("menu.shareChefMealan")}</b><ChevronRight size={18} /></button> : null;
+// DT357 (board DT357.2b, AC2): the Owner page. Each row opens its page as it was; Back leads here. Admin keeps its own rule,
+// the superadmin role. Support stays in the Menu too; the last row opens it.
+function OwnerPanel({ p, open }: { p: AppApi; open: (s: MenuSection) => void }) {
+  if (!useMetricsOwner(true)) return null;
+  const row = (id: MenuSection, icon: ReactNode, name: string, hint?: string) => (
+    <button key={id} type="button" className={`menu-row owner-${id}`} onClick={() => open(id)}><span className="menu-icon">{icon}</span><span className="menu-row-text"><b>{name}</b>{hint && <small>{hint}</small>}</span><ChevronRight size={18} /></button>
+  );
+  return (<>
+    <p className="small">{w("menu.ownerWhy")}</p>
+    <div className="menu-list owner-list">
+      {p.profile.admin && row("admin", <ShieldCheck size={20} />, w("menu.admin"), w("menu.superadminOnly"))}
+      {row("dev", <Settings size={20} />, w("menu.devData"), w("menu.devDataHint"))}
+      {row("deploy", <ArrowUpFromLine size={20} />, w("menu.deploy"), w("menu.deployHint"))}
+      {row("metrics", <LineChart size={20} />, w("menu.metrics"))}
+      {row("costs", <Receipt size={20} />, w("menu.runningCosts"))}
+      {row("share", <QrCode size={20} />, w("menu.shareChefMealan"))}
+      {row("support", <LifeBuoy size={20} />, w("menu.supportTools"), w("menu.supportToolsHint"))}
+    </div>
+  </>);
 }
-// Running costs, next to Metrics, for the same account only (0.2.7+r1, board M, M6b)
-function CostsRow({ open }: { open: () => void }) {
-  const owner = useMetricsOwner(true);
-  return owner ? <button className="menu-row" onClick={open}><span className="menu-icon"><Receipt size={20} /></span><b>{w("menu.runningCosts")}</b><ChevronRight size={18} /></button> : null;
-}
+// the owner's pages do not open for anyone else, whatever leads to them (AC4)
+function OwnerOnly({ children }: { children: ReactNode }) { return useMetricsOwner(true) ? <>{children}</> : null; }
 function ShareGuard(p: AppApi) { return useMetricsOwner(true) ? <ShareScreen {...p} /> : null; }
 // SH73: one question to the server per menu open for every owner-only row (Metrics, Running costs, Share), and a busy or
 // failed answer changes nothing: before, a 429 from the per-minute limit hid Metrics until the next open.
@@ -143,16 +160,14 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
           <button className="menu-row" onClick={() => setSection("settings")}><span className="menu-icon"><Settings size={20} /></span><span className="menu-row-text"><b>{w("menu.settings")}</b><small>{w("menu.settingsHint")}</small></span><ChevronRight size={18} /></button>
           {/* DT151 Explorer lived here; DT188 (0.3.30) put it on the bar as the fifth tab */}
           {/* DT188: Admin for the superadmin only: people and roles, coach links, the privacy tracker, the walkthroughs */}
-          {p.profile.admin && <button className="menu-row" onClick={() => setSection("admin")}><span className="menu-icon"><ShieldCheck size={20} /></span><span className="menu-row-text"><b>{w("menu.admin")}</b><small>{w("menu.superadminOnly")}</small></span><ChevronRight size={18} /></button>}
+          {/* DT357 (0.3.206): Admin, Share Chef Mealan, Metrics and Running costs left this list for the Owner page */}
+          <OwnerRow open={() => setSection("owner")} />
           {/* SH73 (Milan 21 October 21:10): a QR code to share chefmealan.com or the book, and for a coach a code to join, shown as a QR code */}
-          <ShareRow open={() => setSection("share")} />
           {[{ id: "support" as MenuSection, name: w("menu.support"), icon: <LifeBuoy size={20} /> }, ...(p.profile.role === "coach" || !p.cloudEnabled ? [{ id: "evals" as MenuSection, name: "Evals", icon: <FlaskConical size={20} /> }] : [])].map((it) => (
             <button key={it.id} className="menu-row" onClick={() => setSection(it.id)}>
               <span className="menu-icon">{it.icon}</span><b>{it.name}</b><ChevronRight size={18} />
             </button>
           ))}
-          <MetricsRow open={() => setSection("metrics")} />
-          <CostsRow open={() => setSection("costs")} />
           {/* About at the bottom of the list (Milan, 16 October 2026, 18:43) */}
           <button className="menu-row" onClick={() => setSection("about")}><span className="menu-icon"><Info size={20} /></span><b>{w("menu.about")}</b><ChevronRight size={18} /></button>
         </div>
@@ -185,11 +200,13 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
       {section === "bin" && <BinPanel p={p} />}
       {section === "about" && <AboutPanel />}
       {section === "evals" && <EvalsScreen {...p} />}
-      {section === "metrics" && <MetricsScreen />}
-      {section === "costs" && <CostsScreen />}
+      {section === "metrics" && <OwnerOnly><MetricsScreen /></OwnerOnly>}
+      {section === "costs" && <OwnerOnly><CostsScreen /></OwnerOnly>}
+      {section === "owner" && <OwnerPanel p={p} open={(s) => setSection(s)} />}
+      {section === "deploy" && <OwnerOnly><p className="small">{w("menu.deployWhy")}</p><DeployBlock /></OwnerOnly>}
       {section === "share" && <ShareGuard {...p} />}
       {section === "explorer" && <ExplorerScreen {...p} />}
-      {section === "admin" && <AdminPanel {...p} />}
+      {section === "admin" && p.profile.admin && <AdminPanel {...p} />}
       {section === "settings" && <><p className="small">{w("menu.howTheAppWorksFor")}</p><DevSettings p={p} open={(id) => setSection(id)} /></>}
       {section === "dev" && <DevGuard p={p} />}
       {section === "language" && <LanguagePanel hasCoach={!!p.profile.coachId} />}
@@ -911,7 +928,8 @@ function SupportPanel(p: AppApi) {
 }
 
 // 0.3.71 (Coach Milan 3 November 15:49 to 15:59, Go): Dev data for the account Metrics shows for (the owner), not the superadmin role
-function DevSettings({ p, open }: { p: AppApi; open: (id: "voice" | "dev" | "language") => void }) { return <SettingsList open={open} dev={useMetricsOwner(true)} />; }
+// DT357 (0.3.206, AC3): Dev data left Settings for the Owner page
+function DevSettings({ open }: { p: AppApi; open: (id: "voice" | "language") => void }) { return <SettingsList open={open} />; }
 function DevGuard({ p }: { p: AppApi }) { return useMetricsOwner(true) ? <DevData missing={looseWanted(p.state).length} where={looseMissing(p.state)} /> : null; }
 // DT231 (0.3.70, board Stories170): what this phone measured and wrote to the account, for the owner only; About keeps the version
 const PHOTO_WHERE: Record<string, string> = { photo: "The Plate", cook: "The cook", later: "Saved for later", served: "Served", servedMenus: "A menu photo" };
@@ -943,7 +961,7 @@ function DevData({ missing, where }: { missing: number; where: MissingPhoto[] })
       {log.length ? <ul>{log.slice(0, 12).map((x, i) => <li key={i}>{devTime(x.at)} · {LOGWORD[x.what]}{x.why ? ` (${x.why})` : ""} · {x.key.slice(0, 5) === "loose" ? x.key.slice(6, 14) : x.key}</li>)}</ul>
         : <small className="muted">Nothing went wrong since 0.3.133.</small>}</section>; })()}
     {block("The app", [["Version", (import.meta.env.VITE_VERSION as string | undefined) || "0"], ["Commit", (import.meta.env.VITE_COMMIT as string | undefined) || "preview"]])}
-    <DeployBlock />
+    {/* DT357 (0.3.206, AC15): Deploy is a page of its own under Owner */}
   </>);
 }
 // DT233 (0.3.74, board Stories173; Coach Milan 3 November 17:46 to 18:21, Go): Deploy, last in Dev data. Each row opens its page on

@@ -1278,8 +1278,6 @@
     "screen.voice.laterAnAiVoiceThat": {"en":"Later: an AI voice that talks both ways. Not yet.","area":"Menu and settings","where":"Settings"},
     "screen.voice.voiceWhileCooking": {"en":"Voice while cooking","area":"Menu and settings","where":"Settings"},
     "screen.voice.language": {"en":"Language","area":"Menu and settings","where":"Settings"},
-    "screen.voice.devData": {"en":"Dev data","area":"Menu and settings","where":"Settings"},
-    "screen.voice.onlyYouSeeThisOpening": {"en":"Only you see this. Opening, storage, account saves, version","area":"Menu and settings","where":"Settings"},
     "screen.voice.fewerVoices": {"en":"Fewer voices","area":"Menu and settings","where":"Settings"},
     "screen.daytable.day": {"en":"Day","area":"Plan","where":"The day's table"},
     "screen.daytable.kcal": {"en":"kcal","area":"Plan","where":"The day's table"},
@@ -5793,6 +5791,14 @@
     "screen.bin.isBackPhoto": {"en":"{title} is back, with its photo.","area":"Words used across the app","where":"Across the app","release":"0.3.205"},
     "screen.bin.isBackPics": {"en":"{title} is back, with its photos and screenshots.","area":"Words used across the app","where":"Across the app","release":"0.3.205"},
     "screen.bin.foodBack": {"en":"{title} is back in Foods.","area":"Words used across the app","where":"Across the app","release":"0.3.205"},
-    "screen.bin.mealBack": {"en":"{title} is back on its day.","area":"Words used across the app","where":"Across the app","release":"0.3.205"}
+    "screen.bin.mealBack": {"en":"{title} is back on its day.","area":"Words used across the app","where":"Across the app","release":"0.3.205"},
+    "screen.menu.owner": {"en":"Owner","area":"Menu and settings","where":"Settings","release":"0.3.206"},
+    "screen.menu.ownerHint": {"en":"Only you · Admin, Dev data, Deploy, Metrics","area":"Menu and settings","where":"Settings","release":"0.3.206"},
+    "screen.menu.ownerWhy": {"en":"Only you see this page. Your tools in one place.","area":"Menu and settings","where":"Settings","release":"0.3.206"},
+    "screen.menu.devDataHint": {"en":"View the app as, this phone, saves, photos","area":"Menu and settings","where":"Settings","release":"0.3.206"},
+    "screen.menu.deployHint": {"en":"Preview, Promote, Rollback: each opens GitHub","area":"Menu and settings","where":"Settings","release":"0.3.206"},
+    "screen.menu.deployWhy": {"en":"Only you see this. Each row opens its page on GitHub, where Run workflow starts it.","area":"Menu and settings","where":"Settings","release":"0.3.206"},
+    "screen.menu.supportTools": {"en":"Support tools","area":"Menu and settings","where":"Settings","release":"0.3.206"},
+    "screen.menu.supportToolsHint": {"en":"Backup, Restore, the log: opens Support","area":"Menu and settings","where":"Settings","release":"0.3.206"}
   }
 }
