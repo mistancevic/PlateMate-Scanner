@@ -1,0 +1,74 @@
+{
+ "id": "DT358",
+ "title": "Protection, release 1: nothing is destroyed because a phone's copy went wrong",
+ "boardTitle": "DT358: a part the app cannot read is set aside, never the whole copy; a phone deletes only what I deleted by hand",
+ "opportunity": {
+  "from": "Coach Milan 29 November 2026, 13:37, after B178 and B179: fix first, then a long term solution for such cases. Protection. This is not acceptable to have this situation ever again. 14:29: yes, 30 days sounds reasonable (how long what is deleted stays restorable; release 2, DT359).",
+  "job": "Trust that what I put into the app stays there, whatever a release gets wrong.",
+  "kind": "Could not do it, a bug, with loss: one missing field in one meal emptied the phone's copy, hid 44 recipes and the foods, and deleted photos in the account.",
+  "why_now": "It happened on 29 November 2026, on Coach Milan's phone on Preview. On a tester's phone it would have been their data."
+ },
+ "problem": "Three weak points made one small mistake into a loss. 1. All or nothing: when one record fails the check at the open, the app refuses the whole stored copy and starts from empty; the unreadable copy is kept only until the tab is closed. 2. Deleting by inference: a phone tells the account that a record is deleted because the record is on its list and not in its copy, not because a person deleted it. A safety rule catches the big cases (more than half of a kind and more than five); five records or fewer pass it. 3. The message: a red line for 4 seconds, in technical words, with three instructions a person cannot follow.",
+ "story": "When a release gets something wrong, I want the app to keep everything I have and tell me in plain words, so that I never lose data and never have to repair anything myself.",
+ "now": "src/pilot.ts, parseState: one check for the whole copy. src/App.tsx, load: on failure, freshState and the red message. src/records.ts, changes: a deleted note for every record on the list that is not in the copy, unless the safety rule stops the whole kind. B179 (0.3.203) already added: a phone that started from empty forgets its list, a lost copy is taken from the account again, and photos go only with a deleted note.",
+ "proposed": "1. Record by record. At the open, each food, recipe and meal is checked on its own. A record that fails is set aside on the phone, under its own key, for 30 days; everything else loads. Only a copy that is no Chef Mealan data at all is set aside whole, and then the account's copy loads. 2. Deleted by hand only. The buttons that delete (a recipe, a food, a meal, and the app's own merging of two entries of the same food) write down what was deleted. A deleted note goes to the account only for a record written down there. A record that is merely missing is never deleted in the account; it is taken from the account again. The safety rule stays as a second line. 3. A plain card, DT358.2a on the board: what happened, that nothing was deleted, Save it as a file, OK. No red message for this. 4. A test that plays the exchange between a phone and an account in memory: a lost copy, a part set aside, two phones, a delete by hand, five records or fewer.",
+ "looked_at": "Only widening the safety rule to small numbers: it still guesses. Stopping all exchange with the account while a part is set aside: the phone would fall behind for a reason the person cannot fix. Showing nothing: the person should know, once, in plain words.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Its own release, checks Full. Release 2 is DT359: a bin in the account for 30 days, a daily copy on the server, 30 days in Google's storage.",
+ "short": "A part the app cannot read is set aside and the rest loads; a phone deletes in the account only what was deleted by hand",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "One record fails",
+   "text": "Given a stored copy with 97 meals of which one has a status the app does not know, when the app opens, then 96 meals, all recipes and all foods load, the one meal is kept aside on the phone, and no red message shows"
+  },
+  {
+   "id": "AC2",
+   "title": "The card",
+   "text": "Given a part was set aside, when Today opens, then one card says One meal on this phone could not be read, that nothing was deleted and that it is kept for 30 days, with Save it as a file and OK"
+  },
+  {
+   "id": "AC3",
+   "title": "Kept across closing",
+   "text": "Given a part set aside, when I close and open the app three times, then the part is still kept, Save it as a file gives it, and after OK the card does not come again for that part"
+  },
+  {
+   "id": "AC4",
+   "title": "No Chef Mealan data at all",
+   "text": "Given a stored copy that is not Chef Mealan data, when the app opens signed in, then the whole copy is kept aside, the account's records load, and the card says so"
+  },
+  {
+   "id": "AC5",
+   "title": "Missing is not deleted",
+   "text": "Given a phone whose copy lacks 3 recipes that its list names, when it exchanges with the account, then no deleted note is sent and the 3 recipes are taken from the account again"
+  },
+  {
+   "id": "AC6",
+   "title": "Deleted by hand is deleted",
+   "text": "Given I delete a recipe with its Delete button, when the phone exchanges with the account, then its deleted note is sent, a second phone loses the recipe, and its photos go"
+  },
+  {
+   "id": "AC7",
+   "title": "The plate's block",
+   "text": "Given a phone that started from empty or set a part aside, when it saves, then it does not put an empty plate, settings or meals over the account's block"
+  },
+  {
+   "id": "AC8",
+   "title": "The exchange is tested",
+   "text": "Given the test with an account in memory, when it plays a lost copy, a part set aside, two phones, a delete by hand and five records or fewer, then in every case the account ends with every record that was not deleted by hand"
+  }
+ ],
+ "unchanged": [
+  "Two phones: the newest of each record wins; a delete by hand on one phone deletes on the other.",
+  "B178 and B179: the healed taste, the list that starts empty, the lost copy taken back, photos only with a deleted note.",
+  "Backup and Restore under Support, and the red message for a file that is no backup when I restore one.",
+  "What the account stores, and the privacy page (release 2 changes it: 30 days)."
+ ],
+ "checks": "Full: it changes how the app opens and what it deletes. The unit tests with the exchange test (AC8) and tests for the check record by record; the build; new walkthroughs for AC1 to AC4 (a stored copy with one bad meal, with a bad recipe, with no data at all; close and open three times); recipe-delete, foods and the meal delete walkthroughs for AC6 on the phone; all 247 with the save check. The German sweep: the card is new words, in three languages.",
+ "details": [
+  "src/pilot.ts: parseState gives the readable state and the list of what it set aside; the checks per record are the ones of today. A key on the phone, chefmealan-aside, holds what was set aside with its date; older than 30 days is removed.",
+  "src/records.ts: changes takes the set of records deleted by hand and sends deleted notes only for those. The delete buttons and the folding of twin foods write into that set (today a list exists for foods only, chefmealan-gone-foods).",
+  "src/App.tsx: load, the card on Today, Save it as a file; the block is not saved from a phone that started from empty until the account was read (to verify: isEmptyState already guards part of this).",
+  "The pictures: DT358.1a is main with one stored meal given a status the app does not know. DT358.2a is drawn: the same phone on main with its day, and the card put into the page; the numbers of the day are not adjusted for the meal set aside.",
+  "The card's words, to translate: One meal on this phone could not be read. Nothing was deleted. That meal is kept aside on this phone for 30 days, and everything else is here. Your account is untouched. Save it as a file. OK. With a count: {n} meals, {n} recipes, {n} foods."
+ ]
+}

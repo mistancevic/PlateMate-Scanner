@@ -5,13 +5,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(f"{HERE}/genDT308d.py").read(); exec(src[:src.index("\nstart(4)")])
 s13 = open(f"{HERE}/genDT313.py").read(); exec(s13[s13.index("def gwt"):s13.index("def parts")])
 SX = 400; PW = 270 if os.environ.get("BOARD") == "B174" else 390; G = 90
-ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76", "B178": "78", "B179": "79"}[ID]
-FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html", "B178": "Stories307.dc.html", "B179": "Stories308.dc.html"}[ID]
-AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html", "B178": "Stories306.dc.html", "B179": "Stories307.dc.html"}[ID]
+ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76", "B178": "78", "B179": "79", "DT358": "58"}[ID]
+FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html", "B178": "Stories307.dc.html", "B179": "Stories308.dc.html", "DT358": "Stories309.dc.html"}[ID]
+AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html", "B178": "Stories306.dc.html", "B179": "Stories307.dc.html", "DT358": "Stories308.dc.html"}[ID]
 t = json.load(open(f"{HERE}/ticket{ID}.json")); o = t["opportunity"]
 HT = json.load(open(f"{HERE}/heights202.json")).get(ID, {}) if os.path.exists(f"{HERE}/heights202.json") else {}
 ASSETS = json.load(open(f"{HERE}/assets202.json")) if os.path.exists(f"{HERE}/assets202.json") else {}
-CHIP = {**CHIP, "draft": (CHIP["draft"][0], CHIP["draft"][1], "In main, 0.3.201")}
+CHIP = {**CHIP, "draft": (CHIP["draft"][0], CHIP["draft"][1], "In main, 0.3.203" if ID == "DT358" else "In main, 0.3.202" if ID == "B179" else "In main, 0.3.201")}
 def pic(name, w, border):
     im = Image.open(f"{R}/{name}.png").convert("RGB"); h = round(im.size[1] * w / im.size[0])
     os.makedirs(f"{R}/web", exist_ok=True); im.save(f"{R}/web/{name}.webp", "WEBP", quality=72)
@@ -52,6 +52,13 @@ elif ID == "B174":
     R1 = [(c, ttl[i], "draft", old[i]) for i, c in enumerate("abcde")]; R2 = [(c, ttl[i], "changed" if c == "d" else "same", new[i]) for i, c in enumerate("abcde")]
     how = "Lazy Burek with a photo, put on the Plate for today's lunch, cooked, eaten. Tall pictures of whole screens; d shows Today's block for the next meal. The recipe's photo here is a test picture of a plate."
     words = "29 November 2026, on Preview: On Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe. Then: Yes (draw the three parts)."
+elif ID == "DT358":
+    ttl = ["The app opens on a copy with one meal it cannot read"]; taps = []
+    sub = "one stored meal fails the check when the app opens"
+    R1 = [("a", ttl[0], "draft", "The whole copy is refused: a red message for 4 seconds, and the app starts from empty. Shown with no account; with one, part of the data comes back (B178, B179).")]
+    R2 = [("a", ttl[0], "changed", "<b>New, drawn:</b> only that meal is set aside. Everything else is here. One card says so in plain words. No red message.")]
+    how = "One screen: Today, right after the app opens. DT358.1a is the real app on main with one stored meal changed so the check fails. DT358.2a is drawn into the real page. Most of this ticket is not on a screen: read the agreement block."
+    words = "29 November 2026, 13:37: Fix first. Then long term solution for such cases. Protection. This is not acceptable to have this situation ever again. 14:29: Yes. 30 days sounds reasonable."
 elif ID == "B179":
     ttl = ["Recipes", "Menu, Foods"]; taps = [""]
     sub = "the phone after the red message of 0.3.201, signed in; the account holds everything"
@@ -82,14 +89,15 @@ else:
     how = "Not one flow: six places where words changed, each a screen of its own, so no arrows between them. a to d open from Menu, How to; e and f are on the page of a recipe not cooked yet. The blue outline marks the lines that change. Drawn in English; Srpski and German come with the build."
     words = "29 November 2026: Also test scenarios for Beta testers visible on the profile. Then: Yes (draw the three parts)."
 n = max(len(R1), len(R2)); W = SX + n * PW + (n - 1) * G + 40
+if ID == "DT358": W = 1700
 parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
-  ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {ID}.1 as in main, 0.3.201; {ID}.2 new, the whole flow again. {how}"),
+  ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {ID}.1 as in main; {ID}.2 new, the whole flow again. {how}"),
   ("1. The request", ""), ("Opportunity, why we act", f'<b>Where it comes from:</b> {o["from"]}<br><b>The job:</b> {o["job"]}<br><b>What stood in the way:</b> {o["kind"]}<br><b>Why now:</b> {o["why_now"]}'),
   ("Problem", t["problem"]), ("Story", t["story"]), ("In Coach Milan's words", words),
   ("2. The solution and the decision", ""), ("Now", t["now"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
   ("Decision", t["decision"]), ("3. The agreement", "In the wide block at the bottom of this board.")]
 n0 = len(B.html); storyCard(B, 30, ID, t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
-y = 30; label(y, f"{ID}.1 In main, 0.3.201", sub, n); y += 60
+y = 30; label(y, f"{ID}.1 In main, " + ("0.3.203" if ID == "DT358" else "0.3.202" if ID == "B179" else "0.3.201"), sub, n); y += 60
 y = row(y, 1, R1, taps[:len(R1) - 1]) + 70
 label(y, f"{ID}.2 New", "the same flow, with the change", n); y += 60
 y = row(y, 2, R2, taps[:len(R2) - 1]) + 30
@@ -97,6 +105,6 @@ y = max(y, 30 + HT.get("card", 1700)) + 80
 BUILT = {"B178": ("Go 29 November 2026, 11:58; built in 0.3.202", "Go 11:58, built in 0.3.202. Ticket B178, Kanban column Done."), "B179": ("Go 29 November 2026, 13:37; built in 0.3.203", "Go 13:37, built in 0.3.203. Ticket B179, Kanban column Done.")}
 acTable(B, y, W - 40, {**t, "rel": BUILT[ID][0] if ID in BUILT else "Proposed; not agreed until Coach Milan says Go"})
 Hc = y + HT.get("ac", 900) + 40
-board(FILE, t["boardTitle"], (f"Drawn 29 November 2026; {BUILT[ID][1]}" if ID in BUILT else f"Drawn 29 November 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now.") + f" Pictures from the real app: before on main, 0.3.201; new on a scratch build of main with the change. " + ("" if ID in BUILT else "Nothing in the app is changed yet."), B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], (f"Drawn 29 November 2026; {BUILT[ID][1]}" if ID in BUILT else f"Drawn 29 November 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now.") + f" Pictures from the real app: before on main; new on a scratch build of main with the change. " + ("" if ID in BUILT else "Nothing in the app is changed yet."), B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/out202.json"); d = json.load(open(out)) if os.path.exists(out) else {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230)

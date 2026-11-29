@@ -80,6 +80,14 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 29 November 2026, 14:35
+
+- B179 confirmed on Coach Milan's phone (14:05): 44 recipes are back, some photos with them.
+- The photos: in the Cloud console the bucket project-fb3c5fab-00d1-4d11-ac7.firebasestorage.app has soft delete on. His folder is users/7Cz464ILQtfWdZnZmLYTC45KrSh2/photos: soft-deleted files of 29 November, names fb~ (meal photos, so those were deleted too) and food~, meal~. He started a restore job at 14:27: soft-deleted after 29 November 00:00 CET, glob users/7Cz464ILQtfWdZnZmLYTC45KrSh2/photos/**, Overwrite live objects off. Running. After it: close and open the normal tab; the phone fetches the photos. Not confirmed yet that they show. He keeps chefmealan.com and other devices closed until then.
+- DT358 is drawn (board Stories309, Page 6), waits for his Go: protection, release 1. Record by record at the open (a record that fails is set aside for 30 days, the rest loads); a deleted note only for what was deleted by hand; a plain card in place of the red message; a test of the exchange with an account in memory. Its own release, checks Full, German sweep (new words).
+- DT359 (Next): protection, release 2: a bin in the account for 30 days (his yes, 14:29), a daily copy on the server, 30 days in Google's storage; the privacy page says so.
+- Tools: shot202.cjs ONLY=58, gen202.py BOARD=DT358 (drawn into the page, no scratch build).
+
 ## State, 29 November 2026, 14:00
 
 B179 is merged into main as 0.3.203 (merge commit b660e05029, tag v0.3.203 local, branch pm203 pushed). Checks Middle: 27 of 27 walkthroughs (docs/qa/runs/0.3.203.json), 796 unit tests, the build. No words changed.

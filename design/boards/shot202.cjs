@@ -131,6 +131,23 @@ const M = {};
       if (lost) { await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.meals = []; s.foods = []; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); }
       await p.goto(`http://127.0.0.1:${PORT}/my-recipes`); await sleep(1800); if (!(await p.locator("main").innerText()).trim()) { await p.goto(`http://127.0.0.1:${PORT}/recipes`); await sleep(1500); }
       await p.screenshot({ path: `${R}/79-${n}a.png` }); await p.goto(`http://127.0.0.1:${PORT}/foods`); await sleep(1800); await p.screenshot({ path: `${R}/79-${n}b.png` }); console.log("79", n, p.url()); await p.context().close(); }
+    // ---- DT358: what a person sees when the phone's copy has a part the app cannot read (ONLY=58). 58-1: main as it was in
+    // 0.3.201 is shown on board B178; here the red message is made the same way: a stored meal with a status the app does not
+    // know. 58-2 is drawn: the same phone on main with its day, and the new card put into the page in the browser. ----
+    if (process.env.ONLY === "58") { const p = await open("/my-recipes/m-burek", true); await p.setViewportSize({ width: 390, height: 1100 }); await tap(p, "Put it on the Plate"); await setMeal(p, "Lunch"); await tap(p, "Start cooking ›");
+      await p.getByRole("button", { name: "Buttons only" }).click(); await sleep(400);
+      for (let i = 0; i < 25 && !(await p.locator(".cook-to-eat").count()); i++) { const s1 = p.getByRole("button", { name: /Step 1 ›/ }).first(); if (await s1.count()) await s1.click(); else await p.locator(".cook-mode").getByRole("button", { name: /^Next ›|^Done/ }).first().click(); await sleep(350); }
+      await p.locator(".cook-to-eat").click(); await sleep(1500); await p.locator(".next-cook").getByRole("button", { name: "I ate it ›" }).click(); await sleep(1800);
+      // new, drawn: the day as it is, and the card
+      await p.reload(); await sleep(1800);
+      await p.evaluate(() => { const goal = document.querySelector("main section, main .card"); const c = document.createElement("section"); c.className = "card"; c.style.cssText = "outline:3px solid #2a72d9;outline-offset:3px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px";
+        c.innerHTML = '<b style="font-size:17px">One meal on this phone could not be read</b><small style="color:var(--muted);font-size:14px;line-height:1.45">Nothing was deleted. That meal is kept aside on this phone for 30 days, and everything else is here. Your account is untouched.</small><div class="button-row" style="justify-content:flex-end"><button class="pill pill-small">Save it as a file</button><button class="pill pill-small pill-primary">OK</button></div>';
+        goal.parentElement.insertBefore(c, goal); });
+      await p.screenshot({ path: `${R}/58-2a.png` });
+      // before: one meal the app does not know how to read
+      await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.feedback[0].status = "cooked"; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
+      await p.reload(); await sleep(1500); await p.screenshot({ path: `${R}/58-1a.png` }); console.log("58", (await p.locator("body").innerText()).includes("could not be read"));
+      await p.context().close(); }
   } catch (e) { console.log("ERR", e.message); }
   await b.close(); s.kill();
 })();
