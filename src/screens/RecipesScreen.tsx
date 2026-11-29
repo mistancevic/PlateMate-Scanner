@@ -288,6 +288,10 @@ export function RecipesScreen(p: AppApi) {
     }
     // the record that a picture was drawn for it (the day's count stays)
     if (m.cover?.state === "drawn" || m.coverSig) void fetch(`/api/cover/${encodeURIComponent(m.id)}`, { method: "DELETE" }).catch(() => {});
+    // DT359 (0.3.205, board DT359): the recipe goes to the bin for 30 days, as it is, with its photos and screenshots. What was
+    // taken back from Members or taken down is not in the copy: Restore does not share it again.
+    { const took = Boolean(pub?.slug && (pageTick ? c.page : true)); const { members: _mb, publish: _pb, ...rest } = m;
+      p.binIt("recipes", { ...rest, ...(did.members ? {} : m.members ? { members: m.members } : {}), ...(took ? {} : m.publish ? { publish: m.publish } : {}) }); }
     setOpenId(null);
     setPublished((x) => { const y = { ...x }; delete y[m.id]; return y; });
     setState((s) => forgetRecipe(s, m));
@@ -316,7 +320,7 @@ export function RecipesScreen(p: AppApi) {
   // R8 to R11: the recipe's page; publishing opens the Publish sheet over it
   if (opened) return (
     <>
-      <LangRecipePage onSaveNew={(x) => { const m = { ...x, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} plannedCount={plannedCountOf(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
+      <LangRecipePage onSaveNew={(x) => { const m = { ...x, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id, true)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} plannedCount={plannedCountOf(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
         pub={published[opened.id] ?? null} approver={approver} direct={cook.direct} unpublished={isCoach ? unpublishedOf(opened, published[opened.id] ?? null, state.feedback) : []}
         onPatch={(patch) => patchMeal(opened.id, patch)} onRename={(t) => p.renameMeal(opened.id, t)}
         landing={landed && landed.id === opened.id ? (() => {
@@ -369,8 +373,12 @@ export function RecipesScreen(p: AppApi) {
       {deleted && (
         <section className="card dl-done" role="status">
           <div className="card-top"><b>{w("recipes.isDeleted", { title: deleted.title })}</b><button className="link" onClick={() => setDeleted(null)}>{w("recipes.ok")}</button></div>
-          {deleted.line && <small className="muted">{deleted.line}</small>}
+          <small className="muted">{deleted.line ? `${deleted.line} ` : ""}{w("bin.inTheBin")} <button className="link bin-open" onClick={() => { setDeleted(null); p.openMenu("bin"); }}>{w("bin.openTheBin")}</button></small>
         </section>
+      )}
+      {/* DT359.2f: after Restore in the bin, Recipes says it is back */}
+      {p.binBack && (
+        <p className="small bin-back" role="status">{w(p.binBack.shots === 1 && !p.binBack.photos ? "bin.isBackShot" : p.binBack.photos === 1 && !p.binBack.shots ? "bin.isBackPhoto" : p.binBack.shots + p.binBack.photos > 0 ? "bin.isBackPics" : "bin.isBack", { title: p.binBack.title })} <button className="link" onClick={p.clearBinBack}>{w("recipes.ok")}</button></p>
       )}
       {recipeIn.inFlow
         ? <RecipeInFlow flow={recipeIn} put={(f) => void saveRead(f)} putLabel={w("recipes.saveInMyRecipes")} />

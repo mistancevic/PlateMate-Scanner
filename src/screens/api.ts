@@ -13,7 +13,7 @@ export type PlateAsk = { kind: "photo" | "recipe" | "slot" | "food" | "chat" | "
   // 0.3.159 (DT313, board Stories250): every kind asks on the photo's screen. backTo: where Back leads, for its words
   // (without it Back stays on the Plate); when: the day and time of a plate from earlier, for a food that would join it
   backTo?: "recipe" | "plan" | "chat"; when?: string };
-export type MenuSection = "list" | "me" | "profile" | "goal" | "life" | "week" | "shop" | "coach" | "summary" | "account" | "support" | "about" | "evals" | "metrics" | "costs" | "share" | "explorer" | "calendar" | "admin" | "settings" | "voice" | "dev" | "language" | "delete" | "howto";
+export type MenuSection = "list" | "me" | "profile" | "goal" | "life" | "week" | "shop" | "coach" | "summary" | "account" | "support" | "about" | "evals" | "metrics" | "costs" | "share" | "explorer" | "calendar" | "admin" | "settings" | "voice" | "dev" | "language" | "delete" | "howto" | "bin";
 // the slot a plate is made for (0.2.2): the date, the slot and its name and time, for the line on the Plate
 // mode: "plan" fills the slot on Put it in; "eat" (from Today) records the meal for the slot on Save
 // by "line" (0.3.157): the meal was set with the Plate's pencil, not opened from Plan; the plate then ends with What do you do with it?
@@ -117,6 +117,14 @@ export interface AppApi {
   lookup: (code?: string) => Promise<void>;
   exportData: () => void;
   // DT358: what the app could not read and keeps aside on the phone; null when there is nothing to say
+  // DT359 (0.3.205): the bin: what was deleted in the last 30 days, kind/id with the record
+  bin: { k: string; at: string; data: any }[];
+  binIt: (kind: "foods" | "recipes" | "cards", x: unknown) => void;
+  binRestore: (k: string) => void;
+  binPurge: (k: string) => void;
+  binEmpty: () => void;
+  binBack: { title: string; shots: number; photos: number } | null;
+  clearBinBack: () => void;
   aside: { meals: number; recipes: number; foods: number; whole: boolean; n: number; account: boolean } | null;
   exportAside: () => void;
   okAside: () => void;
@@ -336,7 +344,7 @@ export interface AppApi {
   saveCardAsRecipe: (id: string) => void;
   // DT284 (0.3.138): a past meal changed in place, or deleted
   changeCard: (id: string, ch: import("../pastMeal").CardChange) => void;
-  deleteCard: (id: string) => void;
+  deleteCard: (id: string, toBin?: boolean) => void;
   sameAsk: SameAsk | null;
   askSamePhoto: (x: SameAsk) => void;
   answerSameAsk: (how: "update" | "both" | null) => void;

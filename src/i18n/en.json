@@ -1060,10 +1060,6 @@
   "delrecipe.doneMembersWithdrawn": "Taken back from Members and withdrawn from {who}.",
   "delrecipe.doneDown": "Taken down on chefmealan.com.",
   "delrecipe.doneWithdrawn": "Withdrawn from {who}.",
-  "delrecipe.leavesShot": "Its screenshot leaves your account with the next save.",
-  "delrecipe.leavesShots": "Its screenshots leave your account with the next save.",
-  "delrecipe.leavesPicture": "Its picture leaves your account with the next save.",
-  "delrecipe.leavesPictures": "Its pictures leave your account with the next save.",
   "recipein.aRecipeFromScreenshots": "A recipe from screenshots",
   "recipein.cancel": "Cancel",
   "recipein.aRecipeFromALink": "A recipe from a link",
@@ -6388,5 +6384,60 @@
   "aside.countRecipes": "recipes: {n}",
   "aside.countFoods": "foods: {n}",
   "aside.save": "Save it as a file",
-  "aside.ok": "OK"
+  "aside.ok": "OK",
+  "menu.bin": "Bin",
+  "bin.kept30": "kept 30 days",
+  "bin.nRecipes": {
+    "one": "{n} recipe",
+    "other": "{n} recipes"
+  },
+  "bin.nFoods": {
+    "one": "{n} food",
+    "other": "{n} foods"
+  },
+  "bin.nMeals": {
+    "one": "{n} meal",
+    "other": "{n} meals"
+  },
+  "bin.nSteps": {
+    "one": "{n} step",
+    "other": "{n} steps"
+  },
+  "bin.nShots": {
+    "one": "{n} screenshot",
+    "other": "{n} screenshots"
+  },
+  "bin.nPhotos": {
+    "one": "{n} photo",
+    "other": "{n} photos"
+  },
+  "bin.intro": "What you delete stays in the bin for 30 days, with its photos and screenshots. Then it is removed from this phone and from your account.",
+  "bin.introPhone": "What you delete stays in the bin for 30 days, with its photos and screenshots. Then it is removed from this phone.",
+  "bin.recipes": "Recipes",
+  "bin.mealsAndFoods": "Meals and foods",
+  "bin.nothing": "Nothing deleted in the last 30 days.",
+  "bin.deletedToday": "Deleted today",
+  "bin.deletedOn": "Deleted {date}",
+  "bin.daysLeft": {
+    "one": "{n} day left",
+    "other": "{n} days left"
+  },
+  "bin.aFood": "Food",
+  "bin.aMeal": "Meal, {date}",
+  "bin.restore": "Restore",
+  "bin.deleteForGood": "Delete for good",
+  "bin.tapAgainForGood": "Tap again: gone for good",
+  "bin.empty": "Empty the bin",
+  "bin.emptyAsk": "Tap again to empty the bin",
+  "bin.emptyHint": "Empty the bin deletes everything in it for good, now. It asks once.",
+  "bin.inTheBin": "It is in the bin for 30 days.",
+  "bin.openTheBin": "Open the bin ›",
+  "bin.for30Days": "For 30 days you can bring it back",
+  "bin.for30DaysRest": ", with its photos and screenshots: Menu, Bin. After that it is removed from this phone and from your account.",
+  "bin.isBack": "{title} is back.",
+  "bin.isBackShot": "{title} is back, with its screenshot.",
+  "bin.isBackPhoto": "{title} is back, with its photo.",
+  "bin.isBackPics": "{title} is back, with its photos and screenshots.",
+  "bin.foodBack": "{title} is back in Foods.",
+  "bin.mealBack": "{title} is back on its day."
 }

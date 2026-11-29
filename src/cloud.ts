@@ -346,10 +346,12 @@ const cardOf = (x: any) => { const { shared, reason, sharedAt, at: _at, deletedA
 export async function loadRecords(uid: string): Promise<import("./records").Remote> {
   const read = async (sub: string) => (await getDocs(collection(db(), "users", uid, sub))).docs.map((d) => ({ id: d.id, x: d.data() as any }));
   const [foods, recipes, cards] = await Promise.all([read("foods"), read("recipes"), read("cards")]);
-  const plain = (r: { id: string; x: any }) => ({ id: r.id, data: r.x.deletedAt ? null : r.x.data ?? null, at: String(r.x.at ?? ""), deletedAt: r.x.deletedAt ?? null });
+  // DT359: a deleted note carries the content it keeps for 30 days (bin), or that it was removed for good (purged)
+  const kept = (x: any) => (x.deletedAt ? { bin: x.bin ?? null, purged: x.purged === true } : {});
+  const plain = (r: { id: string; x: any }) => ({ id: r.id, data: r.x.deletedAt ? null : r.x.data ?? null, at: String(r.x.at ?? ""), deletedAt: r.x.deletedAt ?? null, ...kept(r.x) });
   return {
     foods: foods.map(plain), recipes: recipes.map(plain),
-    cards: cards.map((r) => ({ id: r.id, data: r.x.deletedAt ? null : cardOf(r.x), at: String(r.x.at ?? r.x.createdAt ?? ""), deletedAt: r.x.deletedAt ?? null })),
+    cards: cards.map((r) => ({ id: r.id, data: r.x.deletedAt ? null : cardOf(r.x), at: String(r.x.at ?? r.x.createdAt ?? ""), deletedAt: r.x.deletedAt ?? null, ...kept(r.x) })),
   };
 }
 export async function saveRecords(uid: string, ups: import("./records").Up[], dels: import("./records").Del[]) {
@@ -363,8 +365,13 @@ export async function saveRecords(uid: string, ups: import("./records").Up[], de
         if (kind === "cards") b.set(doc(db(), "users", uid, "cards", id), { ...data, shared: data.shared ? true : false, reason: data.shared?.reason ?? null, sharedAt: data.shared?.at ?? null, at, deletedAt: null });
         else b.set(doc(db(), "users", uid, kind, id), { data, at });
       } else if ("d" in w && w.d) {
+        // DT359 (0.3.205): the note of a record in the bin keeps its content for 30 days, under `bin`, with the day it was
+        // deleted; a record deleted for good, or past its 30 days, is written without content and marked purged. A card's
+        // note is never shared: its content sits under `bin`, not in the fields a coach reads.
         const { kind, id, at } = w.d;
-        b.set(doc(db(), "users", uid, kind, id), kind === "cards" ? { deletedAt: at, at, shared: false } : { data: null, at, deletedAt: at });
+        const keep = w.d.bin !== undefined && w.d.bin !== null && !w.d.purged ? { bin: w.d.bin } : w.d.purged ? { purged: true } : {};
+        const when = w.d.deletedAt ?? at;
+        b.set(doc(db(), "users", uid, kind, id), kind === "cards" ? { deletedAt: when, at, shared: false, ...keep } : { data: null, at, deletedAt: when, ...keep });
       }
     }
     await b.commit();

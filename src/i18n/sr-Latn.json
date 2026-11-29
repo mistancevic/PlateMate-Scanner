@@ -15341,22 +15341,6 @@
       "text": "Povučeno od: {who}.",
       "checked": true
     },
-    "delrecipe.leavesShot": {
-      "text": "Njegov snimak ekrana nestaje sa tvog naloga pri sledećem čuvanju.",
-      "checked": true
-    },
-    "delrecipe.leavesShots": {
-      "text": "Njegovi snimci ekrana nestaju sa tvog naloga pri sledećem čuvanju.",
-      "checked": true
-    },
-    "delrecipe.leavesPicture": {
-      "text": "Njegova slika nestaje sa tvog naloga pri sledećem čuvanju.",
-      "checked": true
-    },
-    "delrecipe.leavesPictures": {
-      "text": "Njegove slike nestaju sa tvog naloga pri sledećem čuvanju.",
-      "checked": true
-    },
     "recipein.screenshotN": {
       "text": "Snimak ekrana {n}",
       "checked": true
@@ -23055,6 +23039,142 @@
     },
     "aside.ok": {
       "text": "OK",
+      "checked": true
+    },
+    "menu.bin": {
+      "text": "Kanta",
+      "checked": true
+    },
+    "bin.kept30": {
+      "text": "čuva se 30 dana",
+      "checked": true
+    },
+    "bin.nRecipes": {
+      "text": "{n} recept|{n} recepta|{n} recepata",
+      "checked": true
+    },
+    "bin.nFoods": {
+      "text": "{n} namirnica|{n} namirnice|{n} namirnica",
+      "checked": true
+    },
+    "bin.nMeals": {
+      "text": "{n} obrok|{n} obroka|{n} obroka",
+      "checked": true
+    },
+    "bin.nSteps": {
+      "text": "{n} korak|{n} koraka|{n} koraka",
+      "checked": true
+    },
+    "bin.nShots": {
+      "text": "{n} snimak ekrana|{n} snimka ekrana|{n} snimaka ekrana",
+      "checked": true
+    },
+    "bin.nPhotos": {
+      "text": "{n} slika|{n} slike|{n} slika",
+      "checked": true
+    },
+    "bin.intro": {
+      "text": "Ono što obrišeš ostaje u kanti 30 dana, sa slikama i snimcima ekrana. Posle toga se uklanja sa ovog telefona i iz tvog naloga.",
+      "checked": true
+    },
+    "bin.introPhone": {
+      "text": "Ono što obrišeš ostaje u kanti 30 dana, sa slikama i snimcima ekrana. Posle toga se uklanja sa ovog telefona.",
+      "checked": true
+    },
+    "bin.recipes": {
+      "text": "Recepti",
+      "checked": true
+    },
+    "bin.mealsAndFoods": {
+      "text": "Obroci i namirnice",
+      "checked": true
+    },
+    "bin.nothing": {
+      "text": "Ništa nije obrisano u poslednjih 30 dana.",
+      "checked": true
+    },
+    "bin.deletedToday": {
+      "text": "Obrisano danas",
+      "checked": true
+    },
+    "bin.deletedOn": {
+      "text": "Obrisano {date}",
+      "checked": true
+    },
+    "bin.daysLeft": {
+      "text": "još {n} dan|još {n} dana|još {n} dana",
+      "checked": true
+    },
+    "bin.aFood": {
+      "text": "Namirnica",
+      "checked": true
+    },
+    "bin.aMeal": {
+      "text": "Obrok, {date}",
+      "checked": true
+    },
+    "bin.restore": {
+      "text": "Vrati",
+      "checked": true
+    },
+    "bin.deleteForGood": {
+      "text": "Obriši zauvek",
+      "checked": true
+    },
+    "bin.tapAgainForGood": {
+      "text": "Dodirni ponovo: briše se zauvek",
+      "checked": true
+    },
+    "bin.empty": {
+      "text": "Isprazni kantu",
+      "checked": true
+    },
+    "bin.emptyAsk": {
+      "text": "Dodirni ponovo da isprazniš kantu",
+      "checked": true
+    },
+    "bin.emptyHint": {
+      "text": "Isprazni kantu briše zauvek sve što je u njoj, odmah. Pita jednom.",
+      "checked": true
+    },
+    "bin.inTheBin": {
+      "text": "U kanti je 30 dana.",
+      "checked": true
+    },
+    "bin.openTheBin": {
+      "text": "Otvori kantu ›",
+      "checked": true
+    },
+    "bin.for30Days": {
+      "text": "30 dana možeš da ga vratiš",
+      "checked": true
+    },
+    "bin.for30DaysRest": {
+      "text": ", sa slikama i snimcima ekrana: Meni, Kanta. Posle toga se uklanja sa ovog telefona i iz tvog naloga.",
+      "checked": true
+    },
+    "bin.isBack": {
+      "text": "{title} je ponovo tu.",
+      "checked": true
+    },
+    "bin.isBackShot": {
+      "text": "{title} je ponovo tu, sa snimkom ekrana.",
+      "checked": true
+    },
+    "bin.isBackPhoto": {
+      "text": "{title} je ponovo tu, sa slikom.",
+      "checked": true
+    },
+    "bin.isBackPics": {
+      "text": "{title} je ponovo tu, sa slikama i snimcima ekrana.",
+      "checked": true
+    },
+    "bin.foodBack": {
+      "text": "{title} je ponovo u Namirnicama.",
+      "checked": true
+    },
+    "bin.mealBack": {
+      "text": "{title} je ponovo na svom danu.",
       "checked": true
     }
   }

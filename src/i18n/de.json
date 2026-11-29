@@ -15341,22 +15341,6 @@
       "text": "Bei {who} zurückgezogen.",
       "checked": true
     },
-    "delrecipe.leavesShot": {
-      "text": "Sein Screenshot wird beim nächsten Speichern aus deinem Konto entfernt.",
-      "checked": true
-    },
-    "delrecipe.leavesShots": {
-      "text": "Seine Screenshots werden beim nächsten Speichern aus deinem Konto entfernt.",
-      "checked": true
-    },
-    "delrecipe.leavesPicture": {
-      "text": "Sein Bild wird beim nächsten Speichern aus deinem Konto entfernt.",
-      "checked": true
-    },
-    "delrecipe.leavesPictures": {
-      "text": "Seine Bilder werden beim nächsten Speichern aus deinem Konto entfernt.",
-      "checked": true
-    },
     "recipein.screenshotN": {
       "text": "Screenshot {n}",
       "checked": true
@@ -23055,6 +23039,142 @@
     },
     "aside.ok": {
       "text": "OK",
+      "checked": true
+    },
+    "menu.bin": {
+      "text": "Mülleimer",
+      "checked": true
+    },
+    "bin.kept30": {
+      "text": "30 Tage aufbewahrt",
+      "checked": true
+    },
+    "bin.nRecipes": {
+      "text": "{n} Rezept|{n} Rezepte",
+      "checked": true
+    },
+    "bin.nFoods": {
+      "text": "{n} Lebensmittel|{n} Lebensmittel",
+      "checked": true
+    },
+    "bin.nMeals": {
+      "text": "{n} Mahlzeit|{n} Mahlzeiten",
+      "checked": true
+    },
+    "bin.nSteps": {
+      "text": "{n} Schritt|{n} Schritte",
+      "checked": true
+    },
+    "bin.nShots": {
+      "text": "{n} Screenshot|{n} Screenshots",
+      "checked": true
+    },
+    "bin.nPhotos": {
+      "text": "{n} Foto|{n} Fotos",
+      "checked": true
+    },
+    "bin.intro": {
+      "text": "Was du löschst, bleibt 30 Tage im Mülleimer, mit Fotos und Screenshots. Danach wird es von diesem Handy und aus deinem Konto entfernt.",
+      "checked": true
+    },
+    "bin.introPhone": {
+      "text": "Was du löschst, bleibt 30 Tage im Mülleimer, mit Fotos und Screenshots. Danach wird es von diesem Handy entfernt.",
+      "checked": true
+    },
+    "bin.recipes": {
+      "text": "Rezepte",
+      "checked": true
+    },
+    "bin.mealsAndFoods": {
+      "text": "Mahlzeiten und Lebensmittel",
+      "checked": true
+    },
+    "bin.nothing": {
+      "text": "In den letzten 30 Tagen wurde nichts gelöscht.",
+      "checked": true
+    },
+    "bin.deletedToday": {
+      "text": "Heute gelöscht",
+      "checked": true
+    },
+    "bin.deletedOn": {
+      "text": "Gelöscht am {date}",
+      "checked": true
+    },
+    "bin.daysLeft": {
+      "text": "noch {n} Tag|noch {n} Tage",
+      "checked": true
+    },
+    "bin.aFood": {
+      "text": "Lebensmittel",
+      "checked": true
+    },
+    "bin.aMeal": {
+      "text": "Mahlzeit, {date}",
+      "checked": true
+    },
+    "bin.restore": {
+      "text": "Wiederherstellen",
+      "checked": true
+    },
+    "bin.deleteForGood": {
+      "text": "Endgültig löschen",
+      "checked": true
+    },
+    "bin.tapAgainForGood": {
+      "text": "Noch einmal tippen: endgültig weg",
+      "checked": true
+    },
+    "bin.empty": {
+      "text": "Mülleimer leeren",
+      "checked": true
+    },
+    "bin.emptyAsk": {
+      "text": "Noch einmal tippen, um den Mülleimer zu leeren",
+      "checked": true
+    },
+    "bin.emptyHint": {
+      "text": "Mülleimer leeren löscht alles darin endgültig, sofort. Es fragt einmal nach.",
+      "checked": true
+    },
+    "bin.inTheBin": {
+      "text": "Es liegt 30 Tage im Mülleimer.",
+      "checked": true
+    },
+    "bin.openTheBin": {
+      "text": "Mülleimer öffnen ›",
+      "checked": true
+    },
+    "bin.for30Days": {
+      "text": "30 Tage lang kannst du es zurückholen",
+      "checked": true
+    },
+    "bin.for30DaysRest": {
+      "text": ", mit Fotos und Screenshots: Menü, Mülleimer. Danach wird es von diesem Handy und aus deinem Konto entfernt.",
+      "checked": true
+    },
+    "bin.isBack": {
+      "text": "{title} ist wieder da.",
+      "checked": true
+    },
+    "bin.isBackShot": {
+      "text": "{title} ist wieder da, mit dem Screenshot.",
+      "checked": true
+    },
+    "bin.isBackPhoto": {
+      "text": "{title} ist wieder da, mit dem Foto.",
+      "checked": true
+    },
+    "bin.isBackPics": {
+      "text": "{title} ist wieder da, mit Fotos und Screenshots.",
+      "checked": true
+    },
+    "bin.foodBack": {
+      "text": "{title} ist wieder in Lebensmittel.",
+      "checked": true
+    },
+    "bin.mealBack": {
+      "text": "{title} ist wieder an seinem Tag.",
       "checked": true
     }
   }

@@ -52,6 +52,7 @@ const PORT = "3501", U = `http://127.0.0.1:${PORT}`;
     ok(await pm.getByRole("button", { name: "Delete this meal" }).count() === 1 && (await cards(page)).length === 2, "Keep it: nothing deleted");
     await pm.getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
     await pm.getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(800);
+    { const bin = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-bin") || "[]")); ok(bin.length === 1 && /^cards\//.test(bin[0].k), `DT359: the meal deleted from the recipe is in the bin (${bin.map((e) => e.k).join(", ")})`); }
     let cs = await cards(page);
     ok(cs.length === 1 && cs[0].id === "c1" && await page.locator(".past-meal").count() === 0 && await rows.count() === 1, "Sure: the double is gone; back on the recipe, one row");
     await rows.nth(0).click(); await page.waitForTimeout(600);
@@ -101,6 +102,8 @@ const PORT = "3501", U = `http://127.0.0.1:${PORT}`;
     await page.locator(".past-meal").getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
     await page.locator(".past-meal").getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(800);
     ok(await page.locator(".past-meal").count() === 0 && await eaten.count() === 1 && (await cards(page)).length === 1, "deleted from Plan: the day keeps one meal");
+    // DT359 (0.3.205, board DT359, AC3): a meal deleted with its button goes to the bin for 30 days
+    { const bin = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-bin") || "[]")); ok(bin.length === 1 && /^cards\//.test(bin[0].k) && bin[0].data.status === "eaten", `DT359: the meal deleted from Plan is in the bin (${bin.map((e) => e.k).join(", ")})`); }
     await ctx.close();
     // ---- Srpski and German ----
     for (const [lang, width] of [["sr-Latn", 390], ["de", 360]]) {

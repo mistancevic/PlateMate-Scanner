@@ -35,6 +35,8 @@ export function DeleteRecipe({ plan, slug, approver, run }: { plan: DeletePlan; 
       {plan.shots > 0 && <Li>{plan.shots === 1 ? w("delrecipe.yourScreenshot") : wn("delrecipe.yourScreenshots", plan.shots)}, {w("delrecipe.fromThisPhone")}</Li>}
       {plan.photos > 0 && <Li>{plan.photos === 1 ? w("delrecipe.itsPhoto") : wn("delrecipe.itsPhotos", plan.photos)}, {w("delrecipe.fromThisPhone")}</Li>}
       {plan.drawn && <Li>{w("delrecipe.thePictureChefDrew")}</Li>}
+      {/* DT359.2b: for 30 days it can be brought back */}
+      <small className="dl-bin"><b>{w("bin.for30Days")}</b>{w("bin.for30DaysRest")}</small>
       {others && <div className="dl-h">{w("delrecipe.seenByOthers")}</div>}
       {plan.members && <Check on={members} set={setMembers} label={w("delrecipe.takeItBackFromMembers")} sub={w("delrecipe.membersWhoKeptACopy")} />}
       {pageTick && (plan.page === "waiting"

@@ -11,10 +11,11 @@ export type Kind = "foods" | "recipes" | "cards";
 export const KINDS: Kind[] = ["foods", "recipes", "cards"];
 // what this phone last sent or took, per record: the fingerprint of its content and its "changed at"; "-" is a deleted note
 export type Known = Record<string, { sig: string; at: string }>;
-export type RemoteRec = { id: string; data: any | null; at: string; deletedAt?: string | null };
+// DT359: a deleted note may keep the record's content for 30 days (`bin`); `purged` says it was removed for good
+export type RemoteRec = { id: string; data: any | null; at: string; deletedAt?: string | null; bin?: any; purged?: boolean };
 export type Remote = Record<Kind, RemoteRec[]>;
 export type Up = { kind: Kind; id: string; data: any; at: string };
-export type Del = { kind: Kind; id: string; at: string };
+export type Del = { kind: Kind; id: string; at: string; bin?: any; deletedAt?: string; purged?: boolean };
 
 const keyOf = (kind: Kind, id: string) => `${kind}/${id}`;
 const listOf = (s: any, kind: Kind): any[] => (kind === "foods" ? s.foods : kind === "recipes" ? s.meals : s.feedback) ?? [];

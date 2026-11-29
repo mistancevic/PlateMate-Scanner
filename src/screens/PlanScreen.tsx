@@ -154,7 +154,7 @@ export function PlanScreen(p: AppApi) {
       {isPast ? <PastDay p={p} date={date} dayKey={key} line={line} slots={slots} numbers={numbers} /> : ateOpened ? (
         <PastMeal p={p} f={ateOpened} day={w("plan.todayDate", { date: (l) => (l === "en" ? `${WEEKDAY_OF(date)}, ${date.getDate()} ${MONTH(date)}` : date.toLocaleDateString(locOf(l), { weekday: "long", day: "numeric", month: "long" })) })}
           slot={slots.find((x) => x.id === ateOpened.slot?.slotId)?.name} back={() => setAteId(null)}
-          onChange={(ch) => p.changeCard(ateOpened.id, ch)} onDelete={() => { p.deleteCard(ateOpened.id); setAteId(null); }} />) : (<>
+          onChange={(ch) => p.changeCard(ateOpened.id, ch)} onDelete={() => { p.deleteCard(ateOpened.id, true); setAteId(null); }} />) : (<>
       {/* SL2 (Milan 16:03): the day's head and the day as planned are one card at the top: the date, the kind of day and the
           open slots, then the plan against the target. The target is said once, in the numbers. */}
       <section className="plan plan-head">
@@ -300,7 +300,7 @@ function PastDay({ p, date, dayKey, line, slots, numbers }: { p: AppApi; date: D
   const opened = openId ? log.logged.find((f) => f.id === openId) ?? null : null;
   useEffect(() => { setOpenId(null); }, [dayKey]);
   if (opened) return <PastMeal p={p} f={opened} day={w("plan.date", { date: (l) => (l === "en" ? `${WEEKDAY_OF(date)}, ${date.getDate()} ${MONTH(date)}` : date.toLocaleDateString(locOf(l), { weekday: "long", day: "numeric", month: "long" })) })} slot={slotName(opened.slot?.slotId)} back={() => setOpenId(null)}
-    onChange={(ch) => p.changeCard(opened.id, ch)} onDelete={() => { p.deleteCard(opened.id); setOpenId(null); }} />;
+    onChange={(ch) => p.changeCard(opened.id, ch)} onDelete={() => { p.deleteCard(opened.id, true); setOpenId(null); }} />;
   return (
     <section className="card plan-day plan-past">
       <div className="plan-day-head">
