@@ -69,7 +69,7 @@ export function VoiceSettingsPanel({ onChange }: { onChange?: (on: boolean, s: V
 }
 
 // Settings: how the app works for you, on this phone. A list like Me; the parts not built yet show, marked Coming soon.
-export function SettingsList({ open, dev }: { open: (id: "voice" | "dev" | "language") => void; dev?: boolean }) {
+export function SettingsList({ open }: { open: (id: "voice" | "language") => void }) {
   const voices = usePhoneVoices();
   const on = voiceChoice() !== "off";
   const lang = useLang();
@@ -82,10 +82,7 @@ export function SettingsList({ open, dev }: { open: (id: "voice" | "dev" | "lang
       <button type="button" className="menu-row" onClick={() => open("language")}>
         <span className="menu-icon" aria-hidden="true">🌐</span><span className="menu-row-text"><b>{w("voice.language")}</b><small>{lang === "sr-Latn" ? w("langpanel.lineSr") : lang === "de" ? w("langpanel.lineDe") : langLine(lang)}</small></span><span aria-hidden="true">›</span>
       </button>
-      {/* DT231 (0.3.70, board Stories170; Coach Milan 3 November 10:32 to 14:38): Dev data, last, only for the admin */}
-      {dev && <button type="button" className="menu-row" onClick={() => open("dev")}>
-        <span className="menu-icon" aria-hidden="true">🛠️</span><span className="menu-row-text"><b>{w("voice.devData")}</b><small>{w("voice.onlyYouSeeThisOpening")}</small></span><span aria-hidden="true">›</span>
-      </button>}
+      {/* DT357 (0.3.206): Dev data is on the Owner page */}
     </div>
   );
 }

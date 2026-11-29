@@ -8941,14 +8941,6 @@
       "text": "Sprache",
       "checked": true
     },
-    "voice.devData": {
-      "text": "Dev-Daten",
-      "checked": true
-    },
-    "voice.onlyYouSeeThisOpening": {
-      "text": "Nur du siehst das. Öffnen, Speicher, Speichervorgänge im Konto, Version",
-      "checked": true
-    },
     "voice.fewerVoices": {
       "text": "Weniger Stimmen",
       "checked": true
@@ -23175,6 +23167,38 @@
     },
     "bin.mealBack": {
       "text": "{title} ist wieder an seinem Tag.",
+      "checked": true
+    },
+    "menu.owner": {
+      "text": "Betreiber",
+      "checked": true
+    },
+    "menu.ownerHint": {
+      "text": "Nur du · Admin, Dev-Daten, Deploy, Kennzahlen",
+      "checked": true
+    },
+    "menu.ownerWhy": {
+      "text": "Nur du siehst diese Seite. Deine Werkzeuge an einem Ort.",
+      "checked": true
+    },
+    "menu.devDataHint": {
+      "text": "App ansehen als, dieses Handy, Speicherungen, Fotos",
+      "checked": true
+    },
+    "menu.deployHint": {
+      "text": "Preview, Promote, Rollback: jeder Eintrag öffnet GitHub",
+      "checked": true
+    },
+    "menu.deployWhy": {
+      "text": "Nur du siehst das. Jede Zeile öffnet ihre Seite auf GitHub, wo Run workflow sie startet.",
+      "checked": true
+    },
+    "menu.supportTools": {
+      "text": "Support-Werkzeuge",
+      "checked": true
+    },
+    "menu.supportToolsHint": {
+      "text": "Sicherung, Wiederherstellen, das Log: öffnet Support",
       "checked": true
     }
   }

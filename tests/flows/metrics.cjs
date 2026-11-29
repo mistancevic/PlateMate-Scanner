@@ -68,8 +68,10 @@ const monday = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDa
   // M1, M2/M3: Metrics in the menu, and the page
   await page.goto("http://127.0.0.1:3197/today"); await page.waitForTimeout(1200);
   await page.getByRole("button", { name: "Menu" }).click(); await page.waitForTimeout(800);
-  ok(await page.locator(".menu-row", { hasText: "Metrics" }).count() === 1, "M1: Metrics in the menu for the account the server names");
-  await page.locator(".menu-row", { hasText: "Metrics" }).click(); await page.waitForTimeout(1200);
+  // DT357 (0.3.206): Metrics and Running costs open from the Owner page
+  await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(500);
+  ok(await page.locator(".menu-row.owner-metrics").count() === 1, "M1: Metrics on the Owner page for the account the server names");
+  await page.locator(".menu-row.owner-metrics").click(); await page.waitForTimeout(1200);
   if (!(await page.locator(".mt").count())) { await page.screenshot({ path: "/tmp/claude-0/-home-claude/eb1a4d76-58dd-5eb0-821a-03f8b6297cd5/scratchpad/shots/_mt.png" }); console.log("DEBUG " + errs.join(" | ") + " :: " + (await page.locator("body").textContent()).slice(0, 300)); }
   const txt = await page.locator(".mt").textContent();
   if (process.env.SHOTS) await page.locator(".mt").screenshot({ path: `${process.env.SHOTS}/mt-m3.png` });
@@ -94,8 +96,9 @@ const monday = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDa
   ok(!/AI use|Cost to serve|Cost per active member/.test(txt), "M6: Metrics holds product measures only, no costs");
   // M6b: Running costs, its own page next to Metrics: AI use, cost per active member from the count, the bills as fixed cost
   await page.goto("http://127.0.0.1:3197/today"); await page.waitForTimeout(1000); await page.getByRole("button", { name: "Menu" }).click(); await page.waitForTimeout(600);
-  ok(await page.locator(".menu-row", { hasText: "Running costs" }).count() === 1, "M6b: Running costs in the menu, next to Metrics");
-  await page.locator(".menu-row", { hasText: "Running costs" }).click(); await page.waitForTimeout(1200);
+  if (!(await page.locator(".menu-row.owner-costs").count())) { await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(500); }
+  ok(await page.locator(".menu-row.owner-costs").count() === 1, "M6b: Running costs on the Owner page, next to Metrics");
+  await page.locator(".menu-row.owner-costs").click(); await page.waitForTimeout(1200);
   const ct = (await page.locator(".mt").textContent()).replace(/\s+/g, " ");
   ok(/AI use, \w+/.test(ct) && /Tokens in/.test(ct) && /Cost per active member, \w+/.test(ct) && /Fixed cost, \w+/.test(ct) && /target under €1/.test(ct), "M6b: AI use, cost per active member and fixed cost");
   await page.getByLabel("Price in, € per million tokens").fill("0.3"); await page.getByLabel("Price out, € per million").fill("2.5");
@@ -113,7 +116,8 @@ const monday = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDa
   if (m2.since && m2.since <= m2.last.week.from) {
     await page.goto("http://127.0.0.1:3197/today"); await page.waitForTimeout(1000);
     await page.getByRole("button", { name: "Menu" }).click(); await page.waitForTimeout(600);
-    await page.locator(".menu-row", { hasText: "Metrics" }).click(); await page.waitForTimeout(1200);
+    await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(500);
+    await page.locator(".menu-row.owner-metrics").click(); await page.waitForTimeout(1200);
     if (process.env.SHOTS) await page.locator(".menu, .mt").last().screenshot({ path: `${process.env.SHOTS}/mt-m2.png` });
     const t2 = (await page.locator(".mt").innerText()).replace(/\s+/g, " ");
     ok(/Days lived by the plan/.test(t2) && /The five KPIs/.test(t2) && /The way in/.test(t2) && /This week in the app/.test(t2) && !/Cost per active member/.test(t2), "M2: a full week: the North Star, the five KPIs, the way in, this week in the app; no cost");
