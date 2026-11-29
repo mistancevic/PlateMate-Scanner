@@ -46,17 +46,18 @@ R1 = [("a", "The Menu", "draft", "Four rows are the owner's: Admin, Share Chef M
   ("h", "Support", "draft", "From the Menu, a tap on Support. Backup and Restore are under Tools, for a coach or a phone with no account.")]
 T1 = ["I tap<br>Admin", "", "I tap<br>Dev data", "", "", "", ""]
 R2 = [("a", "The Menu", "changed", "<b>New:</b> one row, Owner, only for me, with the number of open alarms. Admin, Share Chef Mealan, Metrics and Running costs are not rows here any more."),
-  ("b", "Owner", "changed", "<b>New page.</b> Health first: red while an alarm is open. Then my tools, each a row. Support tools opens Support."),
+  ("b", "Owner", "changed", "<b>New page.</b> Health first: red while an alarm is open, its number on the right. Then my tools, each a row, Deploy too. Support tools opens Support."),
   ("c", "Health", "changed", "<b>New page.</b> Open alarms, each with Close alarm. Under them the critical log. The two cases of 29 November as examples."),
   ("d", "Health, all closed", "changed", "<b>New:</b> no open alarms. The log keeps both lines, with when I closed them. The Menu's row then shows no number."),
   ("e", "Admin", "same", "No change to the page. From Owner, a tap on Admin; Back says Owner."),
-  ("f", "Dev data", "same", "No change to the page. From Owner, a tap on Dev data; Back says Owner."),
+  ("f", "Dev data", "changed", "<b>Moved:</b> Deploy is gone from Dev data. The rest is as it is. Back says Owner. The yellow note is on the board only."),
   ("g", "Metrics", "same", "No change to the page. From Owner; Back says Owner."),
   ("h", "Running costs", "same", "No change to the page. From Owner; Back says Owner."),
   ("i", "Share Chef Mealan", "same", "No change to the page. From Owner; Back says Owner."),
   ("j", "Support", "same", "No change. From Owner, Support tools, or from the Menu as now."),
-  ("k", "Settings", "changed", "<b>Moved:</b> Dev data is gone from Settings. The yellow note is on the board only.")]
-T2 = ["I tap<br>Owner", "I tap<br>Open<br>Health ›", "I tap Close<br>alarm on<br>both", "", "", "", "", "", "", ""]
+  ("k", "Settings", "changed", "<b>Moved:</b> Dev data is gone from Settings. The yellow note is on the board only."),
+  ("l", "Deploy", "changed", "<b>New page</b>, from Owner, a tap on Deploy: the block that was last in Dev data, with the same three rows. Back says Owner.")]
+T2 = ["I tap<br>Owner", "I tap<br>Open<br>Health ›", "I tap Close<br>alarm on<br>both", "", "", "", "", "", "", "", ""]
 R3 = [("a", "Today, on my phone", "draft", "DT358's card: one meal was set aside. The owner sees what a tester sees, and nothing reaches Health, which does not exist.")]
 R4 = [("a", "Today, on my phone", "changed", "<b>New:</b> the link Open the log ›, on the owner's own phone only."),
   ("b", "Health, at that entry", "changed", "<b>New:</b> Health opens with the alarm this phone reported; its line in the log is marked. Back leads to Today."),
