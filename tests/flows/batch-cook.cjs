@@ -3,6 +3,7 @@
 // the shopping list buys for that batch; on the Plate the batch is counted after cooking (it made one more), and the plan's
 // sarmas are that batch's share from then on.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs). no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the batch is cooked in the one cook and logged with I ate it › on Today; how many it made, how many you ate, what a dish from scratch makes and A portion are on the meal's page (How was it? ›). The Plate's guess of how many meals a big plate is, asked on the Eat page, is gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -59,16 +60,17 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   await page.getByRole("button", { name: "Put it on the Plate" }).first().click(); await page.waitForTimeout(900);
   const plateG = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.reduce((s, i) => s + i.grams, 0));
   ok(Math.abs(plateG - 1060 * planned / 8) <= 2, `the Plate holds the batch for ${planned}: ${Math.round(plateG)} g`);
-  await page.getByRole("button", { name: /^Make it( as it is)?$|^Keep it as it is$|^(?:Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).first().click(); await page.waitForTimeout(900);
-  await page.getByRole("button", { name: /^I'm making it|^(?:Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)/ }).first().click(); await page.waitForTimeout(700);
-  // DT211 v8 (0.3.53): how many it made and how many you ate are asked on Eat
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(500);
+  // changed by DT312 (0.3.201, board DT312): the one cook, Cooked ›, I ate it › on Today, which logs one sarma; how many it made
+  // and how many you ate are asked on the meal's page (How was it? ›), where the Eat page had them
+  const CE = require("./cook-eat.cjs");
+  await CE.all(page);
+  await CE.how(page, { open: true });
   const made = page.getByRole("group", { name: "How many it made" });
   ok(new RegExp(`It made\\s*−\\s*${planned}\\s*sarmas`).test(((await made.textContent()) ?? "").replace(/\s+/g, " ")), `It made ${planned}, as cooked`);
   await made.getByRole("button", { name: "It made one more" }).click(); await page.waitForTimeout(300);
   ok(new RegExp(`You made ${planned + 1} sarmas\\. How many did you eat\\?`).test(await txt("main")), `counted: You made ${planned + 1} sarmas`);
-  await page.getByRole("button", { name: "DaaM good" }).click();
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(900);
+  await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
+  await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1000);
   const m = await store();
   ok(m.batch?.cooked === planned && m.batch?.made === planned + 1 && !m.cook && m.makes.n === 8, `the batch is kept: cooked for ${planned}, made ${planned + 1}; the recipe still makes 8`);
   // the plan's sarmas are now that batch's share
@@ -84,19 +86,17 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   await (await require("./more.cjs")(page)).fill("Rice"); await page.waitForTimeout(300);
   await page.locator(".add-more .row-food").first().getByRole("button", { name: "Add", exact: true }).click(); await page.waitForTimeout(300);
   await page.getByRole("button", { name: /^(Fit to my target|Make it an? \w+)$/ }).first().click(); await page.waitForTimeout(900);
-  // 0.2.88 (DT93, DT94): Fit works in place; Lock the recipe goes on
-  await page.getByRole("button", { name: /^(?:Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).first().click(); await page.waitForTimeout(600);
-  await page.locator(".way").first().click(); await page.waitForTimeout(200);
-  await page.getByRole("button", { name: /I'm making it this way|Make it this way ›/ }).click(); await page.waitForTimeout(600);
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: "DaaM good" }).click();
+  // changed by DT312: the Plate's main step, I ate it › on Today; what it makes is asked on the meal's page, with Save in My recipes
+  await CE.all(page, { meal: "Snack" }); await CE.how(page, { open: true });
+  await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
+  await page.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click(); await page.waitForTimeout(200);
   // about one meal: the save says nothing about it, one plate unless you say more (DT81, Milan 15:53 and 15:55)
   ok(await page.getByRole("group", { name: "What it makes" }).count() === 0 && await page.getByRole("button", { name: "It makes more than one" }).count() === 1, "about one meal: no question, only It makes more than one");
   await page.getByRole("button", { name: "It makes more than one" }).click(); await page.waitForTimeout(200);
   const ask = page.getByRole("group", { name: "What it makes" });
   ok(await ask.count() === 1, "a tap asks what it makes");
   await ask.getByLabel("How many it makes").fill("10"); await ask.getByLabel("Of what").fill("sarma");
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(900);
+  await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1000);
   const fresh = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id !== "sarma"));
   ok(fresh && fresh.makes?.n === 10 && fresh.makes.unit === "sarmas", "the new recipe makes 10 sarmas: " + JSON.stringify(fresh && fresh.makes));
   // clearly more than one meal: the save asks, with the Plate's guess in it
@@ -109,20 +109,16 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   for (const inp of await page.locator('input[aria-label^="Grams of"]').all()) { await inp.fill("900"); }
   await page.waitForTimeout(300);
   await require("./set-meal.cjs")(page);
-  // changed by DT110 (0.2.94): a plate this big gets Chef Mealan's two-lunches card with its own Keep it as it is; the step on is Lock the recipe
-  await page.getByRole("button", { name: /Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›/ }).first().click(); await page.waitForTimeout(800);
-  if (await page.locator(".way").count()) { await page.locator(".way").first().click(); await page.waitForTimeout(200); }
-  await page.getByRole("button", { name: /I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it this way ›|Make it ›/ }).first().click(); await page.waitForTimeout(600);
-  // a big plate eaten all at once is asked about (R25); you ate a portion of it
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: "A portion" }).click(); await page.waitForTimeout(200);
-  await page.getByRole("button", { name: "DaaM good" }).click();
-  const big = page.getByRole("group", { name: "What it makes" });
-  const bigText = ((await big.textContent()) ?? "").replace(/\s+/g, " ");
-  const guess = await big.getByLabel("How many it makes").inputValue();
-  ok(/You ate a portion of it, and it is about \d+ of your meals\. How many does it make\?/.test(bigText) && Number(guess) >= 2, `you ate a portion of a big plate: the save asks, ${guess} filled in (${bigText.slice(0, 90)})`);
-  ok(await big.getByRole("button", { name: "One plate" }).count() === 1, "and One plate");
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(900);
+  // changed by DT312: a big plate eaten is logged by I ate it ›; on the meal's page you say what it makes, and that you ate a
+  // portion of it. The Plate's guess of how many meals it is (DT81) was on the Eat page and is not asked any more.
+  await CE.all(page); await CE.how(page, { open: true });
+  await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
+  await page.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click(); await page.getByRole("button", { name: "It makes more than one" }).click(); await page.waitForTimeout(200);
+  const big = page.getByRole("group", { name: "What it makes" }), guess = "3";
+  await big.getByLabel("How many it makes").fill(guess);
+  ok(await big.getByRole("button", { name: "A portion", exact: true }).count() === 1 && await big.locator("button.choice").first().innerText() === "All of it", "a dish that makes several: All of it, or A portion");
+  await big.getByRole("button", { name: "A portion", exact: true }).click();
+  await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1000);
   const st = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); return { m: s.meals[0], f: s.feedback.filter((x) => x.status === "eaten")[0] }; });
   const kc = (items) => items.reduce((a, i) => a + i.food.calories * i.grams / 100, 0);
   ok(st.m.makes?.n === Number(guess) && Math.abs(kc(st.f.meal.items) - kc(st.m.items) / Number(guess)) < 2, `saved as ${guess} portions, and today counts one of them`);

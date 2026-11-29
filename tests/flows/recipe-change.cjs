@@ -3,6 +3,7 @@
 // Update: one recipe, the plate's foods, Plan's slot as the recipe is now. Before, a second recipe with the same name.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the question for a changed recipe (Update my recipe, Save as a new recipe, Only this time) is asked on the meal's page, How was it? ›, after I ate it › on Today; it was on the Eat page.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -40,19 +41,18 @@ const PORT = "3306", U = `http://127.0.0.1:${PORT}`;
   await page.getByRole("button", { name: /^(Make it|Put it on the Plate)$/ }).click(); await page.waitForTimeout(1000);
   const oats = page.getByLabel("Grams of Oats").first();
   await oats.fill("60"); await oats.press("Enter"); await page.waitForTimeout(500);
-  await page.getByRole("button", { name: /Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›/ }).click(); await page.waitForTimeout(800);
-  await page.locator(".way").first().click(); await page.waitForTimeout(200);
-  await page.getByRole("button", { name: /I'm making it this way|Make it this way ›/ }).click(); await page.waitForTimeout(600);
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(600);
-  await page.getByRole("button", { name: "DaaM good" }).click(); await page.waitForTimeout(300);
+  // changed by DT312 (0.3.201): the Plate's main step, I ate it › on Today, then the recipe question on the meal's page (How was it? ›)
+  const CE = require("./cook-eat.cjs");
+  await CE.all(page); await CE.how(page, { open: true });
+  await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click(); await page.waitForTimeout(300);
   const ask = page.locator(".changed-ask");
   const t = ((await ask.innerText().catch(() => "")) || "").replace(/\s+/g, " ");
-  ok(/Changed from your recipe Skyr breakfast/.test(t) && /Oats 20 to 60 g/.test(t), "DT137: Save asks, and says what changed: " + t.slice(0, 140));
+  ok(/Changed from your recipe Skyr breakfast/.test(t) && /Oats 20 to 60 g/.test(t), "DT137, DT312: the meal's page asks, and says what changed: " + t.slice(0, 140));
   ok(await ask.getByRole("button", { name: "Update my recipe" }).count() === 1 && await ask.getByRole("button", { name: "Save as a new recipe" }).count() === 1 && await ask.getByRole("button", { name: "Only this time" }).count() === 1, "DT137: three ways");
   await ask.getByRole("button", { name: "Save as a new recipe" }).click(); await page.waitForTimeout(200);
   ok(await ask.getByLabel("Its name").inputValue() === "Skyr breakfast, changed", "DT137: a new recipe's name is never the old one: " + await ask.getByLabel("Its name").inputValue());
   await ask.getByRole("button", { name: "Update my recipe" }).click(); await page.waitForTimeout(200);
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(1200);
+  await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1200);
   const s = await st(), meals = s.meals.filter((m) => /Skyr breakfast/.test(m.title));
   ok(meals.length === 1 && meals[0].id === "r1" && meals[0].items.find((i) => i.food.id === "oats2").grams === 60, "DT137: Update my recipe: one Skyr breakfast, now with 60 g oats: " + meals.map((m) => m.title).join(", "));
   const day = Object.values(await plan())[0] || {};

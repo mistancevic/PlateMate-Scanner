@@ -3,6 +3,7 @@
 // whole recipe and for just your plate, the dusting step says what the plate lists for dusting, never the dough's flour.
 // Never rewrite these lines to fit a change.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): each step names its own food with its own amount in the Plate's Steps card, for the whole recipe and for just your plate; How to make it is no page of its own.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -50,11 +51,11 @@ const U = "http://127.0.0.1:3228";
     await page.locator(".in-portion").getByRole("button", { name: "Sized for your lunch" }).click(); await page.waitForTimeout(500);
     const onPlate = await page.locator(".plate-card .row").filter({ hasText: "All-purpose flour" }).locator("input[type=number]").evaluateAll((xs) => xs.map((x) => Number(x.value)));
     ok(onPlate.length === 2 && onPlate[0] > onPlate[1], "the plate lists both flours, the dough's and the dusting's: " + JSON.stringify(onPlate));
-    await page.getByRole("button", { name: /^Prepare it( as it is)? ›$/ }).first().click(); await page.waitForTimeout(900);
+    // changed by DT312 (0.3.201): What you make and the steps are on the Plate; How to make it is no page of its own
     await page.getByRole("button", { name: "Chef Mealan's way" }).click(); await page.waitForTimeout(1200);
-    await page.locator(".mk-card").getByRole("button", { name: "The whole recipe" }).click(); await page.waitForTimeout(300);
+    await page.locator(".mk-on-plate").getByRole("button", { name: "The whole recipe" }).click(); await page.waitForTimeout(300);
     ok(await flourIn(/Mix /) === "563 g all-purpose flour" && await flourIn(/Dust with/) === "31 g all-purpose flour", "the whole recipe: 563 g in the dough, 31 g for dusting");
-    await page.locator(".mk-card").getByRole("button", { name: "Just your plate" }).click(); await page.waitForTimeout(300);
+    await page.locator(".mk-on-plate").getByRole("button", { name: "Just your plate" }).click(); await page.waitForTimeout(300);
     ok(await flourIn(/Mix /) === `${onPlate[0]} g all-purpose flour` && await flourIn(/Dust with/) === `${onPlate[1]} g all-purpose flour`, `just your plate: each flour as the plate lists it (${await flourIn(/Mix /)}; ${await flourIn(/Dust with/)})`);
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));

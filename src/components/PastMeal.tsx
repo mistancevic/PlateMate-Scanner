@@ -8,6 +8,7 @@ import { amountChoices, type CardChange } from "../pastMeal";
 import { sameFoods, diffLine, newNameFor } from "../recipeDiff";
 import { ChefLine } from "./ChefLine";
 import { wx } from "../wx";
+import { mealsOf, foodsChanged, setRecipeAsk } from "../recipeChange";
 import { countOf } from "../recipeDelete";
 import { say } from "../chefScript";
 import { resizeImageBase64 } from "../utils/image";
@@ -49,6 +50,8 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
   const afterSave = (ch: CardChange, after?: MealAfter) => {
     if (!p) return;
     const eaten = ch.items ?? f.meal.items, wt = Math.round(eaten.reduce((a, i) => a + (i.grams || 0), 0)), now = new Date().toISOString();
+    // B160 (0.3.187): Update my recipe after meals were logged from it today or yesterday: asked on the recipe's page, once
+    if (r && after?.recipe?.choice === "update" && foodsChanged(r.items, eaten)) { const { recent } = mealsOf(r, p.state.feedback, new Date(), f.id); if (recent.length) setRecipeAsk({ recipeId: r.id, before: structuredClone(r.items), ids: recent.map((x) => x.id) }); }
     if (r && after?.recipe?.choice === "update") p.setState((s0) => ({ ...s0, meals: s0.meals.map((m) => (m.id === r.id ? { ...m, items: structuredClone(eaten), portion: wt } : m)) }));
     if (r && after?.recipe?.choice === "new") { const id = uid(); p.setState((s0) => ({ ...s0, meals: [{ ...structuredClone(r), id, title: after.recipe!.name, items: structuredClone(eaten), portion: wt, savedAt: now, basedOn: { id: r.id, title: r.title } }, ...s0.meals], feedback: s0.feedback.map((x) => (x.id === f.id ? { ...x, recipeId: id } : x)) })); }
     if (after?.keep) {
@@ -88,7 +91,7 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
         <span><b>{Math.round(a.protein ?? 0)} g</b> {w("plan.protein")}</span>
         <span><b>{pdText(density(a.protein ?? 0, a.calories ?? 0))}</b></span>
       </div>
-      {mode === "change" && onChange ? <ChangeMeal f={f} r={r} taken={p ? p.state.meals.map((m) => m.title) : []} cancel={() => (start ? back() : setMode("view"))} save={(ch, after) => {
+      {mode === "change" && onChange ? <ChangeMeal f={f} r={f.ask?.recipe && !f.recipeId ? null /* a dish that is no recipe yet, whatever recipe shares its name */ : r} dayKcal={p ? p.todayKcal ?? p.state.goals.calories ?? null : null} taken={p ? p.state.meals.map((m) => m.title) : []} cancel={() => (start ? back() : setMode("view"))} save={(ch, after) => {
           onChange(ch); afterSave(ch, after);
           setMode("view"); back(); }} /> : <>
       <div className="pm-foods">{f.meal.items.map((it) => <div key={it.id} className="pm-food"><span>{it.food.name}</span><b>{Math.round(it.grams)} g</b></div>)}</div>
@@ -122,7 +125,8 @@ const TASTES = ["DaaM good", "Good", "Not really"];
 // DT312.14 (Coach Milan 27 November 2026, 19:17): what the Eat page asked moves here as it was: how many portions of the batch,
 // the recipe question for a changed copy of a recipe for one plate, and Save in My recipes with It makes more than one
 export type MealAfter = { recipe?: { choice: "update" | "new" | "only"; name: string }; keep?: { makes: number | null; unit: string; drinkIn: boolean }; tried?: "yes" | "ok" | "no"; made?: { recipeId: string; cooked: number; n: number; always: boolean } };
-function ChangeMeal({ f, r, save, cancel, taken = [] }: { f: Feedback; r: Meal | null; save: (ch: CardChange, after?: MealAfter) => void; cancel: () => void; taken?: string[] }) {
+const BIG_MEAL = 2000;
+function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Feedback; r: Meal | null; save: (ch: CardChange, after?: MealAfter) => void; cancel: () => void; taken?: string[]; dayKcal?: number | null }) {
   // the batch this meal came from, when the cooking made the whole recipe (R25): cooked for 6 of the recipe's 8 makes 6, and
   // counting them can say 7 (DT81). Otherwise the recipe's own number. One piece is then its share of the recipe's foods.
   const mk = f.ask?.made && r?.makes && r.id === f.ask.made.recipeId ? f.ask.made : null;
@@ -134,13 +138,17 @@ function ChangeMeal({ f, r, save, cancel, taken = [] }: { f: Feedback; r: Meal |
   const ownUnit = r?.makes?.unit && r.makes.unit !== "portions" ? r.makes.unit : null;
   const wholeG = r ? r.items.reduce((a, i) => a + (i.grams || 0), 0) : 0, loggedG = f.meal.items.reduce((a, i) => a + (i.grams || 0), 0);
   const [ateN, setAteN] = useState(() => (batchN && wholeG > 0 ? Math.max(1, Math.min(batchN, Math.round(loggedG / (wholeG * onePiece)))) : 1));
-  const ateItems = batchN && r ? r.items.map((i) => ({ ...i, id: uid(), grams: Math.round(i.grams * ateN * onePiece * 10) / 10 })) : null;
+  const ateItems = batchN && r ? r.items.map((i) => ({ ...i, id: uid(), grams: i.grams * ateN * onePiece })) : null;
   const ateT = ateItems ? aggregate(ateItems) : null;
   const changedFrom = r && !batchN && !f.recipeId && r.items.some((b) => f.meal.items.some((i) => i.food.id === b.food.id)) && !sameFoods(r.items, f.meal.items) ? r : null;
   const [choice, setChoice] = useState<"update" | "new" | "only">("only");
   const [newName, setNewName] = useState(() => (changedFrom ? newNameFor(changedFrom.title, changedFrom.items, f.meal.items, taken) : ""));
   const [keepIt, setKeepIt] = useState(false), [makesOpen, setMakesOpen] = useState(false), [makesN, setMakesN] = useState("2"), [makesUnit, setMakesUnit] = useState(""), [drinkIn, setDrinkIn] = useState(false);
   const [tried, setTried] = useState<"yes" | "ok" | "no" | null>(null);
+  // DT81: a dish from scratch that makes several: you ate all of it, or one of what it makes
+  const [ateOne, setAteOne] = useState(false);
+  // R25: several pieces of a batch that come to over 2,000 kcal, or over the whole day, are asked about once; nothing is blocked
+  const [bigAsk, setBigAsk] = useState(false);
   // Save in My recipes: a dish that is no recipe yet. A dish Chef Mealan changed is kept as the whole recipe it is now.
   const keepAsk = f.ask?.recipe && !f.recipeId ? f.ask.recipe : null, changedDish = keepAsk && f.ask?.changed ? keepAsk : null;
   const canKeep = !!keepAsk || !r;
@@ -158,9 +166,13 @@ function ChangeMeal({ f, r, save, cancel, taken = [] }: { f: Feedback; r: Meal |
     try { const raw = await new Promise<string>((res, rej) => { const rd = new FileReader(); rd.onload = () => res(String(rd.result)); rd.onerror = () => rej(rd.error); rd.readAsDataURL(x); });
       setPhoto(await resizeImageBase64(raw, 1080, 1080).catch(() => raw)); } finally { setBusy(false); }
   };
-  const done = () => {
+  const pieceWord = (n: number) => (ownUnit ? `${n} ${n === 1 ? ownUnit.replace(/s$/, "") : ownUnit}` : wn("plate.portionsN", n));
+  const done = (bigOk = false) => {
     const c = choices.find((x) => x.key === amount);
-    const amt = ateItems ? (Math.abs(ateItems.reduce((a, i) => a + i.grams, 0) - loggedG) >= 1 ? { items: ateItems } : {}) : c && c.key !== "logged" ? { items: c.items } : {};
+    const ateKcal = ateT?.calories ?? 0;
+    if (!bigOk && ateItems && ateN > 1 && (ateKcal > BIG_MEAL || (dayKcal !== null && ateKcal > dayKcal))) { setBigAsk(true); return; }
+    const nMakes = canKeep && keepIt && makesOpen && !changedDish ? Math.max(2, Math.min(100, Math.round(Number(makesN) || 2))) : 0;
+    const amt = nMakes && ateOne && keepAsk ? { items: keepAsk.items.map((i) => ({ ...i, id: uid(), grams: i.grams / nMakes })) } : ateItems ? (Math.abs(ateItems.reduce((a, i) => a + i.grams, 0) - loggedG) >= 1 ? { items: ateItems } : {}) : c && c.key !== "logged" ? { items: c.items } : {};
     save({ ...amt, taste, notes: notes.trim(), ...(photo !== f.photo && photo ? { photo } : {}) },
       { ...(changedFrom ? { recipe: { choice, name: newName.trim() || `${changedFrom.title}, changed` } } : {}),
         ...(canKeep && keepIt ? { keep: { makes: makesOpen && !changedDish ? Math.max(2, Math.min(100, Math.round(Number(makesN) || 2))) : null, unit: makesUnit, drinkIn } } : {}),
@@ -181,10 +193,20 @@ function ChangeMeal({ f, r, save, cancel, taken = [] }: { f: Feedback; r: Meal |
         </div>}
         {mk && madeN !== mk.cooked && mk.cooked === recipeN && <button type="button" className={`choice ${always ? "on" : ""}`} aria-pressed={always} onClick={() => setAlways(!always)}>{w("make.alwaysMakes", { n: madeN })}</button>}
         <ChefLine text={say("howManyAte", ownUnit ? `${batchN} ${ownUnit}` : wn("plate.portionsN", batchN))} />
-        <div className="pm-count"><button type="button" className="pill pill-small" aria-label={w("make.onePortionLess")} disabled={ateN <= 1} onClick={() => setAteN((k) => Math.max(1, k - 1))}>−</button>
+        <div className="pm-count"><button type="button" className="pill pill-small" aria-label={w("make.oneLess")} disabled={ateN <= 1} onClick={() => { setAteN((k) => Math.max(1, k - 1)); setBigAsk(false); }}>−</button>
           <b>{ateN}</b><span>{ownUnit ? (ateN === 1 ? ownUnit.replace(/s$/, "") : ownUnit) : ateN === 1 ? w("plate.portionWord") : w("plate.portionsWord")}</span>
-          <button type="button" className="pill pill-small" aria-label={w("make.onePortionMore")} disabled={ateN >= batchN} onClick={() => setAteN((k) => Math.min(batchN, k + 1))}>+</button>
+          <button type="button" className="pill pill-small" aria-label={w("make.oneMore")} disabled={ateN >= batchN} onClick={() => { setAteN((k) => Math.min(batchN, k + 1)); setBigAsk(false); }}>+</button>
           {ateT && <small>{w("today.kcalProtein", { kcal: fmt(ateT.calories ?? 0, 0), protein: fmt(ateT.protein ?? 0, 0) })} · {pdText(density(ateT.protein, ateT.calories))}</small>}</div>
+        {batchN - ateN > 0 && <small className="eat-left">{wn("make.leftToEat", batchN - ateN, { count: pieceWord(batchN - ateN) })}</small>}
+        {bigAsk && ateT && (
+          <section className="card big-ask" role="alertdialog" aria-label={w("make.aBigMeal")}>
+            <b>{w("make.kcalInOneMeal", { kcal: fmt(ateT.calories ?? 0, 0) })}</b>
+            <small>{dayKcal && (ateT.calories ?? 0) > dayKcal ? w("make.moreThanDay", { kcal: fmt(dayKcal, 0) }) : w("make.thatIsALotFor")} {w("make.ifYouAteN", { what: ateN === batchN ? w("make.allNLow", { n: batchN }) : pieceWord(ateN) })}</small>
+            <div className="button-row">
+              <button type="button" className="pill pill-small" onClick={() => { setBigAsk(false); done(true); }}>{ateN === batchN ? w("make.yesAllN", { n: batchN }) : w("make.yesIAteIt")}</button>
+              <button type="button" className="pill pill-small pill-primary" onClick={() => setBigAsk(false)}>{w("make.howManyIAte")}</button>
+            </div>
+          </section>)}
       </div>)
       : <div className="pm-chips">{choices.map((c) => <button key={c.key} type="button" className={`choice${amount === c.key ? " on" : ""}`} aria-pressed={amount === c.key} onClick={() => setAmount(c.key)}>{label(c)}</button>)}</div>}
       <b>{w("pastmeal.howWasIt")}</b>
@@ -238,10 +260,14 @@ function ChangeMeal({ f, r, save, cancel, taken = [] }: { f: Feedback; r: Meal |
               <small>{w("make.itMakes")}</small>
               <input inputMode="numeric" aria-label={w("make.howManyItMakes")} value={makesN} onChange={(e) => setMakesN(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))} />
               <input aria-label={w("make.ofWhat")} placeholder={w("plate.portionsWord")} value={makesUnit} maxLength={24} onChange={(e) => setMakesUnit(e.target.value)} />
+              {keepAsk && <div className="reasons">
+                <button type="button" className={`choice ${!ateOne ? "on" : ""}`} aria-pressed={!ateOne} onClick={() => setAteOne(false)}>{w("make.allOfIt")}</button>
+                <button type="button" className={`choice ${ateOne ? "on" : ""}`} aria-pressed={ateOne} onClick={() => setAteOne(true)}>{w("make.aPortion")}</button>
+              </div>}
             </div>
           : <button type="button" className="link" onClick={() => setMakesOpen(true)}>{w("make.itMakesMoreThanOne")}</button>)}
       </section>)}
-      <button type="button" className="pill pill-primary pill-wide pm-save-changes" disabled={busy} onClick={done}>{f.taste ? w("pastmeal.saveChanges") : w("make.save")}</button>
+      <button type="button" className="pill pill-primary pill-wide pm-save-changes" disabled={busy} onClick={() => done()}>{f.taste ? w("pastmeal.saveChanges") : w("make.save")}</button>
       <button type="button" className="link pm-cancel" onClick={cancel}>{w("pastmeal.cancel")}</button>
     </div>
   );

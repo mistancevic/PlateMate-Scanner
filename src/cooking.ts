@@ -56,6 +56,12 @@ export type Cook = {
   cookedAt?: string; eatAsked?: string;
   // DT312: a plate with nothing to cook (Eat it): it waits as Ready to eat, never as Cooked
   ready?: boolean;
+  // DT312: the planned meal this cook is eaten for (a meal opened from the plan to eat). Leaving the Plate lets go of it, and
+  // the cook now leaves the Plate before the meal is logged, so the cook keeps it and brings it back with Go on and I ate it
+  // the recipe the cook's plate came from (the plate's own link to it, which an empty Plate lets go of): a changed copy is
+  // told from a new dish by it when the meal is logged
+  plateRecipeId?: string;
+  filling?: { date: string; slotId: string; name: string; time: string; dayName: string; mealId?: string; mode?: "plan" | "eat"; by?: "line" };
   ui: CookUi;
   steps?: number;
   cardId?: string;

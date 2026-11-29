@@ -2368,7 +2368,7 @@ export default function App() {
       if (c.stage === "carry" || c.stage === "later") { if (c.stage === "carry" && c.cardId) setCarryNow({ id: c.cardId, at: Date.now() }); setTab("home"); return; }
       // DT312 AC17 (0.3.201): the meal set on the Plate comes back with the cook's plate. After the app was closed and opened
       // the app's own pick was the free Plate's, so a cooked dish with lunch set asked Which meal was it?
-      setState((s) => cooking.swapIn(s)); setPlateKey((k) => k + 1); setPickState(c.plate.pick ?? null);
+      setState((s) => cooking.swapIn(s)); setPlateKey((k) => k + 1); setPickState(c.plate.pick ?? null); if (c.filling) setFilling(c.filling); if (c.plateRecipeId) setPlateRecipeId(c.plateRecipeId);
       setStep(c.ui.step ?? (c.stage === "eat" ? "after" : "made")); setTab("journey");
     },
     saveCookForLater: () => { setState((s) => cooking.saveCookForLater(s)); setPlateKey((k) => k + 1); setStep("in"); notify(w("app.savedForLaterTop")); },

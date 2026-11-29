@@ -9,6 +9,7 @@
 // Everything else is unchanged.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs). no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters. Changed by DT311 too: Empty plate stands in the row above the foods, not at the top of the card.
 // changed by DT349 (0.3.193, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, whole grams
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the pizza is cooked in the one cook and logged with I ate it › on Today; Did the side work? is asked on the meal's page (How was it? ›); the cook ends on Today, so the recipe's page is opened from Recipes.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -131,21 +132,23 @@ const U = "http://127.0.0.1:3209";
   ok(/fits your plan/.test(await page.locator(".plate-card .readout").textContent()) && /The pizza is not changed/.test(await page.locator(".step-head").textContent()), "IM5b: at the target, the pizza as the recipe makes it");
 
   // Make it, then Did it work?
-  await page.getByRole("button", { name: /^Prepare it( as it is)? ›$/ }).click(); await page.waitForTimeout(600);
-  if (await page.locator(".way").count()) await page.locator(".way").first().click();
-  await page.getByRole("button", { name: /I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it this way ›|Make it ›|Continue/ }).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(400);
+  // changed by DT312 (0.3.201): the one cook, Cooked ›, I ate it › on Today; Did the side work? is asked on the meal's page
+  const CE = require("./cook-eat.cjs");
+  await CE.all(page); await CE.how(page, { open: true });
   t = await page.locator("main").textContent().then((x) => x.replace(/\s+/g, " "));
-  ok(/Did the side work\?/.test(t) && /Greek yogurt on the side/.test(t) && /Margherita pizza is in My recipes already/.test(t), "After: Did the side work?, and the card points at the recipe, no second copy");
+  ok(/Did the side work\?/.test(t) && /Greek yogurt on the side/.test(t) && await page.locator(".pm-keep").count() === 0, "After: Did the side work?, on the meal's page; the meal points at the recipe, so no Save in My recipes, no second copy");
   await page.getByRole("button", { name: "It worked" }).click();
-  await page.getByRole("button", { name: "DaaM good" }).click();
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(600);
+  await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
+  await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1200);
   s = await st();
   ok(s.feedback[0].tried && s.feedback[0].tried.result === "yes" && s.feedback[0].recipeId === m.id, "After: the card keeps that the side worked, and points at the recipe");
   ok(s.meals.filter((x) => x.title === "Margherita pizza").length === 1 && s.meals[0].tried?.[0]?.what === "Greek yogurt on the side" && !s.fromRecipe, "After: the recipe remembers it, once");
 
   // IM23c (0.2.23): made for the first time, the recipe from the screenshots opens after How was it
-  ok(/Made today/.test(await page.locator(".rq-landed").textContent().catch(() => "")) && /Margherita pizza/.test(await page.locator(".rq").textContent()), "RP4: a recipe made ends on its page, Made today");
+  // changed by DT312: the cook ends on Today; the recipe's page is opened from Recipes
+  ok(await page.locator(".rq-landed").count() === 0 && await page.locator(".rq").count() === 0, "RP4, DT312: a recipe made ends on Today, not on its page");
+  await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(600);
+  await page.getByText("Margherita pizza", { exact: true }).last().click(); await page.waitForTimeout(800);
   // IM6: the recipe page says where it came from
   t = await page.locator(".rq-source").textContent().then((x) => x.replace(/\s+/g, " "));
   ok(/Where it came from/.test(t) && /Adapted from @account_name on Instagram/.test(t) && /\+ Add the link/.test(t) && /Makes 2 pizzas, as the recipe says/.test(t), "IM6: Where it came from, Adapted from, Add the link, makes 2");

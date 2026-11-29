@@ -8,6 +8,7 @@
 // recipe gets now, on the photo's screen: the question is the line under Chef Mealan's, and the two buttons are as before.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the cook is the whole of making it: the ticks and step photos are made in the cook, closing it leads to Today, Go on › opens it again with no question, it ends with Cooked ›, and the meal is logged by I ate it › on Today with the taste and the words given on its page (How was it? ›). The bar, the Make page and the Eat page are gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -66,22 +67,23 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     await toRecipe(page);
     await steps.getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1200);
     ok(await page.locator(".cook-mode").count() === 1, "Start cooking opens cook mode, the steps read aloud");
-    await page.locator(".cook-mode button").filter({ hasText: "Close" }).first().click(); await page.waitForTimeout(400);
     const main = () => page.locator("main").textContent();
-    ok(/Prep.*Make.*Eat/.test(await page.locator(".phase-bar").textContent()), "the steps are Prep, Make, Eat (DT230)");
-    ok(/Tick each step when it is done/.test(await main()), "the steps block says what the ticks are for");
-    ok(await page.locator(".mk-photo").count() === 4, "each step has + Photo beside its tick");
-    await page.locator(".mk-check").nth(0).click(); await page.locator(".mk-check").nth(1).click();
-    await page.locator(".mk-photo").nth(1).click(); await page.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: PNG }); await page.waitForTimeout(700);
-    ok(await page.locator(".mk-pic img").count() === 1, "the photo shows on its step");
-    ok(/The meal, the final look/.test(await main()) && /How did the cooking go\?/.test(await page.locator(".chef-line").first().textContent()), "the final photo, then Chef Mealan asks how the cooking went");
-    ok(await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).count() === 1 && await page.getByRole("button", { name: "Rate it" }).count() === 0, "Make ends on Cooked. Next: Eat");
+    // changed by DT312 (0.3.201, board DT312): the cook is the whole of it. No Prep, Make, Eat bar and no Make page under the
+    // cook: the ticks and the step photos are made in the cook itself
+    const CE = require("./cook-eat.cjs"), cm = page.locator(".cook-mode");
+    ok(await page.locator(".phase-bar").count() === 0 && await page.locator(".mk-check").count() === 0, "DT312: no Prep, Make, Eat bar, and no Make page with ticks under the cook");
+    { const only = cm.getByRole("button", { name: "Buttons only" }); if (await only.count()) { await only.first().click(); await page.waitForTimeout(300); } }
+    await cm.locator(".cook-ready").getByRole("button", { name: "Step 1 ›" }).first().click(); await page.waitForTimeout(400);
+    await cm.getByRole("button", { name: /^Next ›$/ }).click(); await page.waitForTimeout(400);
+    await cm.locator(".cook-add-pic").click(); await cm.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: PNG }); await page.waitForTimeout(800);
+    ok(await cm.locator("img.cook-pic").count() === 1, "the photo shows on its step, in the cook");
+    await cm.getByRole("button", { name: /^Next ›$/ }).click(); await page.waitForTimeout(400);
     let st = await store(page);
     ok(st.cook && st.cook.inView && st.cook.ui.ticks.length === 2 && Object.keys(st.cook.ui.stepPhotos).length === 1 && st.cook.recipeId === "m-bowl", "the cook keeps the ticks and the photo from the first tap");
     ok(st.meals.find((m) => m.id === "m-bowl").stepPicMeta?.[1]?.by === "me", "the step photo is the recipe's step photo, the step had none");
     // ---- 3. leave: the Plate is free, the strip says where it stands ----
-    await nav(page, "Today"); await page.waitForTimeout(700);
-    ok(/Cooking now · Chicken rice bowl · step 3 of 4/.test(await page.locator(".cook-strip").textContent()), "Today: Cooking now, the dish, the step");
+    await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1200);
+    ok(/Cooking now · Chicken rice bowl · step 3 of 4/.test(await page.locator(".cook-strip").textContent()), "DT312: closing the cook leads to Today: Cooking now, the dish, the step");
     const goal = await page.locator("section.plan").boundingBox(), strip = await page.locator(".cook-strip").boundingBox();
     ok(strip.y > goal.y + goal.height - 1, "the strip sits under the My goal block, never above the title");
     await nav(page, "Plate"); await page.waitForTimeout(700);
@@ -93,37 +95,32 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     await page.locator(".rows .row-food").filter({ hasText: "Skyr, natural" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     ok(/You are cooking Chicken rice bowl\. Shall I use this skyr in it, put it on the Plate, or keep it in your foods\?/.test(await main()), "Chef Mealan asks: use it in the dish, put it on the Plate, or keep it in your foods");
     await page.getByRole("button", { name: "Use it in Chicken rice bowl" }).click(); await page.waitForTimeout(900);
-    ok(/what does it replace in Chicken rice bowl, or does it add to it\?/.test(await main()), "Use it: what it replaces, or Add it");
-    await page.getByRole("button", { name: "In place of spinach" }).click(); await page.waitForTimeout(500);
-    ok(/120 g skyr/i.test(await page.locator(".mk-card").textContent()), "the steps follow: the skyr in the spinach's place"); // B163: the seed's skyr is a pack, its capital stays
-    // ---- 5. coming back: Chef Mealan asks to go on ----
+    ok(/what does it replace in Chicken rice bowl, or does it add to it\?/.test(await main()) && await page.locator(".cook-mode").count() === 0, "Use it: what it replaces, or Add it");
+    await page.getByRole("button", { name: "In place of spinach" }).click(); await page.waitForTimeout(900);
+    { let all = ""; for (const b1 of await cm.locator(".cook-step-btn").all()) { await b1.click(); await page.waitForTimeout(200); all += " " + await cm.innerText(); }
+      ok(await cm.count() === 1 && /120 g skyr/i.test(all), "DT312: the cook goes on, and its steps follow: the skyr in the spinach's place"); } // B163: the seed's skyr is a pack, its capital stays
+    await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1200);
+    // ---- 5. coming back: Go on opens the cook where it was left ----
     await nav(page, "Recipes"); await page.waitForTimeout(500);
     ok(await page.locator(".cook-strip").count() === 0, "no strip on Recipes (Coach Milan 19:00: Today and the Plate only)");
     await nav(page, "Plan"); await page.waitForTimeout(500);
     ok(await page.locator(".cook-strip").count() === 0, "no strip on Plan either");
     await nav(page, "Today"); await page.waitForTimeout(500);
-    await page.locator(".cook-strip").click(); await page.waitForTimeout(900);
-    ok(/You were cooking Chicken rice bowl: 2 of 4 steps ticked, 1 photo\. Go on where you left off\?/.test(await main()), "Go on: Chef Mealan picks up where you left off");
-    ok(await page.locator(".mk-check.on").count() === 2 && await page.locator(".mk-pic img").count() === 1, "the ticks and the photo are all there");
-    await page.getByRole("button", { name: "Go on cooking" }).click(); await page.waitForTimeout(500);
-    await page.locator(".cook-mode button").filter({ hasText: "Close" }).first().click(); await page.waitForTimeout(300);
+    await page.locator(".cook-strip .cs-main").click(); await page.waitForTimeout(1200);
+    st = await store(page);
+    ok(await cm.count() === 1 && st.cook.ui.ticks.length === 2 && Object.keys(st.cook.ui.stepPhotos).length === 1, "DT312: Go on › opens the cook again, with no question between; the ticks and the photo are all there");
+    await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1000);
     await page.reload(); await page.waitForTimeout(1200);
-    if (process.env.DEBUG) { const x = await store(page); console.log("DEBUG", page.url(), JSON.stringify(x.cook && { inView: x.cook.inView, step: x.cook.ui.step, ticks: x.cook.ui.ticks }), (await main()).slice(0, 300)); }
-    await page.locator(".cook-strip").first().click().catch(() => {}); await page.waitForTimeout(800);
-    if (process.env.DEBUG) console.log("DEBUG2", (await main()).slice(0, 300));
-    ok(await page.locator(".mk-check.on").count() === 2, "the app closed and opened again: nothing lost");
-    await page.getByRole("button", { name: "Go on cooking" }).click().catch(() => {}); await page.waitForTimeout(400);
-    await page.locator(".cook-mode button").filter({ hasText: "Close" }).first().click().catch(() => {}); await page.waitForTimeout(300);
-    // ---- 6. Eat ----
-    await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(700);
-    ok(/Eat: how was it\?/.test(await main()) && /Back to making it/.test(await main()), "Eat: how was it?, Back to making it");
-    const lines = await page.locator(".chef-line").allTextContents();
-    ok(lines.some((x) => /Enjoy it\. How much did you eat\?/.test(x)) && lines.some((x) => /And how did it taste\?/.test(x)), "Chef Mealan asks how much, then how it tasted");
-    await page.getByRole("button", { name: "DaaM good" }).click();
-    // DT225 v2 (0.3.61, board Stories166): Chef Mealan asks for your words; they go on the recipe, only for you
-    ok(lines.length >= 2 && (await page.locator(".eat-words .chef-line").textContent()).includes("Anything you want to remember about it?") && /Kept on the recipe, only for you\. Your coach sees it when you share the meal\./.test(await page.locator(".eat-words").textContent()), "DT225: Eat asks for your words, kept on the recipe, only for you");
-    await page.getByLabel("Anything you want to remember about it?").fill("I felt so energized.");
-    await require("./eat-save.cjs")(page); await page.waitForTimeout(1000);
+    await page.locator(".cook-strip .cs-main").first().click(); await page.waitForTimeout(1200);
+    ok(await cm.count() === 1 && (await store(page)).cook.ui.ticks.length === 2, "the app closed and opened again: nothing lost");
+    // ---- 6. Cooked, then I ate it on Today, then How was it? ----
+    await CE.toEnd(page);
+    ok(/How did the cooking go\?/.test(await cm.innerText()) && (await cm.locator(".cook-to-eat").innerText()).trim() === "Cooked ›", "DT312: the cook ends with How did the cooking go? and Cooked ›");
+    await CE.cooked(page);
+    ok(/Ready to eat|Cooked, ready to eat/.test(await page.locator("body").innerText()) && (await store(page)).feedback.length === 0, "DT312: Cooked › leads to Today, where the meal waits; nothing is logged yet");
+    await CE.ate(page);
+    // DT225 v2 (0.3.61, board Stories166): your words go on the recipe, only for you; changed by DT312: asked on the meal's page
+    await CE.how(page, { taste: "DaaM good", note: "I felt so energized." });
     st = await store(page);
     ok(st.cook && st.cook.stage === "carry" && st.cook.cardId === st.feedback[0].id && st.feedback[0].photoSteps?.[0] === 1, "eaten: the cook waits for the last question; the card keeps the step's photo with its step");
     await nav(page, "Today"); await page.waitForTimeout(600);

@@ -3,6 +3,7 @@
 // from Recipes and from Plan. A change stays the same meal at its own time; a delete asks Sure? first and takes the meal out
 // of the recipe's lists and its day. Srpski and German fit 360 px.
 // DT284 v5 (0.3.140): after Save changes, back on the recipe with the row marked ✓ Changed; no Change it again.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a meal with no taste given yet opens its form as How was it?, with Save; with a taste it is Change this meal and Save changes, as before.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -67,7 +68,9 @@ const PORT = "3501", U = `http://127.0.0.1:${PORT}`;
     await form.getByRole("button", { name: "DaaM good" }).click();
     await form.locator("textarea").fill("Half a portion, changed on the call.");
     await form.locator('input[type="file"]').setInputFiles(path.join(ROOT, "tests/flows/front.jpg")); await page.waitForTimeout(1200);
-    await form.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(800);
+    // changed by DT312 (0.3.201, AC14): a meal with no taste given yet is asked How was it?, and its button says Save
+    ok((await form.locator(".pm-form-title").innerText()).trim() === "How was it?" && (await form.locator(".pm-save-changes").innerText()).trim() === "Save", "DT312: no taste given yet: the form's title is How was it?, its button Save");
+    await form.locator(".pm-save-changes").click(); await page.waitForTimeout(800);
     cs = await cards(page);
     ok(cs.length === 1 && cs[0].id === "c1" && cs[0].createdAt === "2026-11-11T09:08:00.000Z", "Save changes: still one meal, at its own time");
     ok(cs[0].meal.portion === 162 && cs[0].meal.items.map((x) => x.grams).join() === "50,92,20" && cs[0].taste === "DaaM good" && cs[0].notes === "Half a portion, changed on the call." && cs[0].photo !== PIC, "the amount, the taste, the words and the photo changed");

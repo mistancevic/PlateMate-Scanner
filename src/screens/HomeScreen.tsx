@@ -96,7 +96,9 @@ export function HomeScreen(p: AppApi) {
   // meal's place on Today; without a meal set it stays on the strip
   const ck = p.state.cook && !p.state.cook.inView && (p.state.cook.stage === "make" || p.state.cook.stage === "eat") ? p.state.cook : null;
   const ckPick = (ck?.plate as { pick?: string } | undefined)?.pick;
-  const ckSlot = ck && ckPick?.startsWith("meal:") ? slots.find((x) => x.id === ckPick.slice(5)) ?? null : null;
+  // a planned meal of today being eaten keeps its place too
+  const ckFill = ck?.filling?.mode === "eat" && ck.filling.date === ymd(new Date()) ? ck.filling.slotId : null;
+  const ckSlot = ck && (ckFill || ckPick?.startsWith("meal:")) ? slots.find((x) => x.id === (ckFill ?? ckPick!.slice(5))) ?? null : null;
   // DT312.13: a cooked meal that waits is asked about once, 30 minutes after the later of its mealtime and Cooked
   const ckAsk = !!ck && eatAskDue(ck, ckSlot?.time ?? null, new Date());
   const eatAsk = ck && ckAsk ? (<div className="eat-ask" role="group" aria-label={say("didYouEat", ck.title)}>

@@ -1452,10 +1452,11 @@ export function JourneyScreen(p: AppApi) {
       const c = s.cook; if (!c?.inView) return s;
       const stage = c.stage === "make" || c.stage === "eat" ? (step === "after" ? "eat" : "make") : c.stage;
       const name = s.title && s.title !== "DaaM" ? s.title.slice(0, 60) : c.title, n = stepsOfCook || c.steps;
-      if (stage === c.stage && n === c.steps && name === c.title && JSON.stringify(c.ui) === JSON.stringify(ui) && !(stage === "eat" && !c.cookedAt)) return s;
-      return { ...s, cook: { ...c, ui, stage, title: name, ...(n ? { steps: n } : {}), ...(stage === "eat" && !c.cookedAt ? { cookedAt: new Date().toISOString() } : {}) } };
+      const fl = p.filling?.mode === "eat" ? p.filling : undefined, pr = p.plateRecipeId ?? undefined;
+      if (stage === c.stage && n === c.steps && name === c.title && JSON.stringify(c.ui) === JSON.stringify(ui) && !(stage === "eat" && !c.cookedAt) && JSON.stringify(c.filling) === JSON.stringify(fl) && c.plateRecipeId === pr) return s;
+      return { ...s, cook: { ...c, ui, stage, title: name, filling: fl, plateRecipeId: pr, ...(n ? { steps: n } : {}), ...(stage === "eat" && !c.cookedAt ? { cookedAt: new Date().toISOString() } : {}) } };
     });
-  }, [inCook, step, ticks, stepPhotos, plate, went, different, ate, eatN, madeN, keepMade, good, note, title, method, pmode, makeAll, way, plateSteps, madeBy, tried, stepsOfCook]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [inCook, step, ticks, stepPhotos, plate, went, different, ate, eatN, madeN, keepMade, good, note, title, method, pmode, makeAll, way, plateSteps, madeBy, tried, stepsOfCook, p.filling, p.plateRecipeId]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT312: I ate it logs at once: the cook comes in, is saved with what is known (one portion of a recipe with servings, or
   // the plate), and Today shows it. Not after all ends the cook the same way and logs nothing. With no answer waiting, this
   // step has no screen: the cook goes to Today, where it waits as Ready to eat.

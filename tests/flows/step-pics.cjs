@@ -2,6 +2,7 @@
 // every place shows it: the recipe page, cook mode and Make's tick list. Step 2 (0.3.129): a step can have two or more
 // pictures. A new photo is added next to the others, nothing is replaced, nothing is asked; the first is the one the recipe
 // page shows; a picture can be made the first or taken off the step; the step pictures show among the recipe's photos.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Make's tick list is gone with the Make page: a step's photo is taken in the cook, on the step, and a picture is made the first or taken off a step on the recipe's page.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -51,45 +52,15 @@ seed.meals = [{ id: "m-b", title: "Skyr bowl", items: [{ id: "b1", food: F(/^Sky
     const second = await cm.locator("img.cook-pic").getAttribute("src");
     ok(second !== inCook && /2 of 2/.test(await cm.locator(".cook-pic-next").textContent()), "a tap shows the second, 2 of 2");
     ok(await cm.getByRole("button", { name: "Add another photo" }).count() === 1 && await cm.getByRole("button", { name: "Take it again" }).count() === 0, "the link says Add another photo, not Take it again");
-    await cm.getByRole("button", { name: /Close/ }).click(); await page.waitForTimeout(600);
-    // ---- Make's tick list ----
-    const rows = page.locator(".mk-step");
-    ok(await rows.count() === 3, "Make lists the three steps");
-    ok(await rows.nth(0).locator(".mk-pic").count() === 2 && await rows.nth(0).locator(".mk-pic img").first().getAttribute("src") === inCook, "Make's tick list shows both pictures of step 1, the same first one");
-    ok(await rows.nth(0).locator(".mk-photo.empty").count() === 1, "step 1 still has + Photo for one more");
-    // DT281 (0.3.131): in Make the photos and + Photo sit above the words, on every step; the tick at the top left
-    const mk = await rows.evaluateAll((a) => a.map((st) => { const pics = st.querySelector(".mk-pics").getBoundingClientRect(), add = st.querySelector(".mk-photo.empty").getBoundingClientRect(), words = st.querySelector(".mk-check > span:last-child").getBoundingClientRect(), box = st.querySelector(".mk-box").getBoundingClientRect();
-      return add.bottom <= words.top && pics.bottom <= words.top + 1 && box.right <= pics.left && box.top >= pics.top && box.bottom <= pics.top + 48 && add.height >= 44 && Math.abs(words.left - pics.left) < 4; }));
-    ok(mk.every(Boolean), "DT281: on every step the photos and + Photo sit above the words, aligned with them; the tick at the top left beside the photos: " + mk.join());
-    ok(await rows.nth(1).locator(".mk-photo.empty").count() === 1 && await rows.nth(1).locator(".mk-pic").count() === 0 && await rows.nth(2).locator(".mk-pic").count() === 0, "steps 2 and 3 have no picture and say + Photo");
-    // a third photo on step 1: added, nothing replaced, nothing asked
-    const before = await picsOf(0);
-    await rows.nth(0).locator(".mk-photo.empty").click(); await page.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: PNG }); await page.waitForTimeout(900);
-    let now = await picsOf(0);
-    ok(now.length === 3 && now[0] === before[0] && now[1] === before[1] && await rows.nth(0).locator(".mk-pic").count() === 3, "a new photo on a pictured step is the third; the two stay");
-    ok(await page.locator(".plate-ask, .pic-ask, [role=dialog]").count() === 0, "nothing is asked");
-    // a photo on step 2, which had none: its first, at its own place
-    await rows.nth(1).locator(".mk-photo.empty").click(); await page.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: PNG }); await page.waitForTimeout(900);
-    const m2 = (await st()).meals[0];
-    ok(!!(await slots())[1] && m2.stepPicMeta[1].step === STEPS[1] && await rows.nth(1).locator(".mk-pic").count() === 1, "the first photo of step 2 sits at step 2's place");
-    // a tap shows it large: make it first
-    await rows.nth(0).locator(".mk-pic").nth(2).click(); await page.waitForTimeout(300);
-    const open = rows.nth(0).locator(".mk-pic-open");
-    ok(await open.count() === 1 && await open.getByRole("button", { name: "Make it first" }).count() === 1 && /The first photo is the one the recipe page and Watch the steps show\./.test(await open.textContent()), "a tap on the third shows it large, with Make it first and why");
-    ok(await open.locator("button").evaluateAll((a) => a.every((b) => b.getBoundingClientRect().height >= 44)), "its buttons are 44 px or more");
-    await open.getByRole("button", { name: "Make it first" }).click(); await page.waitForTimeout(400);
-    const firsted = await picsOf(0);
-    ok(firsted.length === 3 && firsted[0] === now[2] && firsted.includes(now[0]) && await page.locator(".mk-pic-open").count() === 0, "it is the first now; the old first is still on the step");
-    // the first has no Make it first; Remove from this step takes it off, the next is the first
-    await rows.nth(0).locator(".mk-pic").first().click(); await page.waitForTimeout(300);
-    ok(await page.locator(".mk-pic-open").getByRole("button", { name: "Make it first" }).count() === 0, "the first picture has no Make it first");
-    await page.locator(".mk-pic-open").getByRole("button", { name: "Remove from this step" }).click(); await page.waitForTimeout(400);
-    now = await picsOf(0);
-    ok(now.length === 2 && !now.includes(firsted[0]) && (await slots())[0] === now[0] && await rows.nth(0).locator(".mk-pic").count() === 2, "removed: two left, and the next one took the first place");
-    await rows.nth(0).locator(".mk-pic").first().click(); await page.waitForTimeout(300);
-    await page.setViewportSize({ width: 360, height: 1400 }); await page.waitForTimeout(300);
-    ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Make's list with a picture open fits 360 px");
-    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+    // ---- changed by DT312 (0.3.201): Make's tick list is gone with the Make page. A step's photos are taken in the cook, on
+    // the step; making one the first, or taking one off a step, is done on the recipe's page (its gallery, below) ----
+    ok(await page.locator(".mk-step").count() === 0, "DT312: no Make page with a tick list under the cook");
+    await cm.getByRole("button", { name: /^Next ›$/ }).click(); await page.waitForTimeout(400);
+    ok(await cm.locator("img.cook-pic").count() === 0 && await cm.locator(".cook-add-pic").count() === 1, "step 2 has no picture and offers a photo of this step");
+    await cm.locator(".cook-add-pic").click(); await cm.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: PNG }); await page.waitForTimeout(900);
+    { const m2 = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "m-b"));
+      ok(await cm.locator("img.cook-pic").count() === 1 && m2.stepPicMeta?.[1]?.step === STEPS[1], "the first photo of step 2, taken in the cook, sits at step 2's place in the recipe"); }
+    await cm.getByRole("button", { name: /Close/ }).click(); await page.waitForTimeout(900);
     await page.setViewportSize({ width: 390, height: 1400 });
     // ---- the recipe page again: one gallery (DT280, 0.3.132) ----
     await page.goto(U + "/my-recipes/m-b"); await page.waitForTimeout(1500);

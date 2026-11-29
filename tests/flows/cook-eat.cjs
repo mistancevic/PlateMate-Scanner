@@ -41,7 +41,7 @@ async function ate(page, meal) {
 async function how(page, o = {}) {
   await page.locator(".meal-how").first().click(); await wait(page, 900);
   if (o.open) return;
-  for (let i = 0; i < (o.more || 0); i++) { await page.getByRole("button", { name: "One portion more" }).click(); await wait(page, 200); }
+  for (let i = 0; i < (o.more || 0); i++) { await page.getByRole("button", { name: "One more", exact: true }).click(); await wait(page, 200); }
   if (o.taste) await page.locator(".pm-form").getByRole("button", { name: o.taste, exact: true }).click();
   if (o.note) await page.locator(".pm-notes textarea").fill(o.note);
   if (o.recipe) await page.locator(".pm-recipe").getByRole("button", { name: o.recipe, exact: true }).click();

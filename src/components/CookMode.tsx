@@ -53,14 +53,13 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   // DT276 step 2: which of the step's pictures shows; a new step starts at its first
   const [picN, setPicN] = useState(0);
   useEffect(() => { setPicN(0); }, [k]);
-  const [done, setDone] = useState(false);
+  // DT312: a dish with no steps and nothing to get ready opens on the cook's end
+  const [done, setDone] = useState(steps.length === 0 && !(ticks.size === 0 && items.some((i) => i.grams > 0)));
   // DT251 (0.3.104, board Stories186; Coach Milan 7 November 08:07 to 12:28, Go): Get it ready. A cook that starts at the
   // beginning opens on the foods first: each with its amount, read aloud one at a time; next ticks it and goes on, repeat says
   // it again, a tap ticks one too. All ticked: All ready, then step 1. Step 1 › skips it at any time.
   const readyFoods = items.filter((i) => i.grams > 0);
   const [prep, setPrep] = useState(ticks.size === 0 && readyFoods.length > 0);
-  // DT312: a dish with no steps and nothing to get ready opens on the cook's end
-  useEffect(() => { if (steps.length === 0 && !(ticks.size === 0 && readyFoods.length > 0)) setDone(true); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [put, setPut] = useState<Set<string>>(() => new Set());
   const [pAt, setPAt] = useState(0);
   // DT217 v2 (0.3.56, board Stories163): the move in this step being read; the whole step stays on screen above the moves

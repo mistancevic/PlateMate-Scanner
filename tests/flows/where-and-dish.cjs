@@ -7,6 +7,7 @@
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the dish is cooked in the one cook and logged with I ate it › on Today; the meal's page offers no Save in My recipes for a dish that is a recipe already.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -48,11 +49,10 @@ seed.items = [];
   ok(/2 of 8/.test(await page.locator(".dish-portions").textContent()) && kcal2 > kcal1 * 1.8, `two portions double the plate: ${kcal1} to ${kcal2} kcal`);
   await page.getByRole("button", { name: "One portion less" }).click(); await page.waitForTimeout(300);
   // eaten as it stands: the card points at the recipe, no copy
-  await click(/^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/);
-  if (await page.locator(".way").count()) { await page.locator(".way").first().click(); await page.waitForTimeout(200); await click(/I'm making it this way|Make it this way ›/i); } else await click(/^Continue$/);
-  await click(/Cooked\. Next: Eat/);
-  ok(/Sarma is in My recipes already/.test(await page.locator("main").textContent()), "the after step says the recipe exists");
-  await click(/DaaM good/i); await click(/^Save$/); await page.waitForTimeout(600);
+  // changed by DT312 (0.3.201): the one cook, I ate it › on Today, How was it? › on the meal's card
+  await require("./cook-eat.cjs").all(page); await require("./cook-eat.cjs").how(page, { open: true });
+  ok(await page.locator(".pm-keep").count() === 0, "the meal's page offers no Save in My recipes: the recipe exists (it was the line Sarma is in My recipes already)");
+  await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click(); await page.locator(".pm-save-changes").click(); await page.waitForTimeout(900);
   const meals = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.map((m) => m.title));
   ok(meals.length === 1, "no second Sarma: " + meals.join(", "));
   // from Recipes, Make it (0.2.5+r11, R10): the dish again, a side next to it; Fit moves the side, never the recipe
