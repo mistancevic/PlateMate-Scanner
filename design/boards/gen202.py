@@ -94,7 +94,7 @@ y = row(y, 1, R1, taps[:len(R1) - 1]) + 70
 label(y, f"{ID}.2 New", "the same flow, with the change", n); y += 60
 y = row(y, 2, R2, taps[:len(R2) - 1]) + 30
 y = max(y, 30 + HT.get("card", 1700)) + 80
-BUILT = {"B178": ("Go 29 November 2026, 11:58; built in 0.3.202", "Go 11:58, built in 0.3.202. Ticket B178, Kanban column Done.")}
+BUILT = {"B178": ("Go 29 November 2026, 11:58; built in 0.3.202", "Go 11:58, built in 0.3.202. Ticket B178, Kanban column Done."), "B179": ("Go 29 November 2026, 13:37; built in 0.3.203", "Go 13:37, built in 0.3.203. Ticket B179, Kanban column Done.")}
 acTable(B, y, W - 40, {**t, "rel": BUILT[ID][0] if ID in BUILT else "Proposed; not agreed until Coach Milan says Go"})
 Hc = y + HT.get("ac", 900) + 40
 board(FILE, t["boardTitle"], (f"Drawn 29 November 2026; {BUILT[ID][1]}" if ID in BUILT else f"Drawn 29 November 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now.") + f" Pictures from the real app: before on main, 0.3.201; new on a scratch build of main with the change. " + ("" if ID in BUILT else "Nothing in the app is changed yet."), B, W, Hc, AFTER)

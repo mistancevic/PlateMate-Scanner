@@ -42,9 +42,11 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - When this chat gets long, give me this full starter prompt again, updated, never a short one.
 
-Next: 0.3.193 to 0.3.202 are merged into main; I start Preview and Promote. A serving is the recipe's equal share, the same for everyone; a portion is mine, calculated for a meal and my day (nutrition rule N17). Every PD card is PdCard (design rule D14). Now is the Recipes batch with design rules D10 (44 px), D15 (even space) and D16 (14 px corners on buttons, round is a chip) applied; type weights are 400, 600, 700 or 900.
+Next: 0.3.193 to 0.3.203 are merged into main; I start Preview and Promote. A serving is the recipe's equal share, the same for everyone; a portion is mine, calculated for a meal and my day (nutrition rule N17). Every PD card is PdCard (design rule D14). Now is the Recipes batch with design rules D10 (44 px), D15 (even space) and D16 (14 px corners on buttons, round is a chip) applied; type weights are 400, 600, 700 or 900.
 
-B178 is built and merged as 0.3.202 (29 November, Go 11:58): in 0.3.201 I ate it stored a meal with no taste and the app refused its whole stored copy at the next open; fixed, phones already hit are healed at the open, and the save check at the end of every walkthrough now reads each stored copy. Drawn and waiting for my Go, for 0.3.203: B173 (the cook's buttons pinned), B174 (photo on the cooked meal's card), B175 (How to's words), B176 (one counter on How was it?). B177 (a cooked dish with no meal set) is Next, no board yet. DT357 (Dev data, Admin and Support under one umbrella) is Later.
+B179 is built and merged as 0.3.203 (29 November, Go 13:37): after B178's red message my phone had lost its recipes and foods (the account kept them) and had deleted their photos in the account; the phone now takes the records from the account again, and a photo of a recipe or food is deleted only with the record's deleted note. I restore the deleted photo files in the Google Cloud console (soft delete, 7 days, until about 6 December). DT358 is Next and comes before everything else: protection, so that no phone can delete or lose what the account holds because its own copy went wrong. B173 to B176 are drawn for 0.3.204.
+
+B178 is built and merged as 0.3.202 (29 November, Go 11:58): in 0.3.201 I ate it stored a meal with no taste and the app refused its whole stored copy at the next open; fixed, phones already hit are healed at the open, and the save check at the end of every walkthrough now reads each stored copy. Drawn and waiting for my Go, for 0.3.204: B173 (the cook's buttons pinned), B174 (photo on the cooked meal's card), B175 (How to's words), B176 (one counter on How was it?). B177 (a cooked dish with no meal set) is Next, no board yet. DT357 (Dev data, Admin and Support under one umbrella) is Later.
 
 DT312 (one cook for every way in) is built and merged as 0.3.201 (29 November, Go 28 November 22:19): the Plate ends with one filled, pinned main step (Start cooking, Eat it, or Put it in ... from the Plan); no Prep page, no Make page, no bar, no three ways, no Eat page; every way in opens the same cook; Cooked leads to Today; I ate it logs at once; How was it? is on the logged meal's card and opens the meal's page. I have not looked at it on Preview yet. Two lists wait for my look, both in DT312's why in docs/backlog.json: what moved with the pages beyond the board's pictures (onto the Plate's Steps card, onto the meal's page), and what went with the pages. The board DT312 on Page 6 still shows the agreement as drawn; it is not marked built, and the Kanban on the canvas is not published for 0.3.201 yet (see the handover's state). The 30 minutes for the waiting question is one number to tune after the first testers.
 
@@ -77,6 +79,17 @@ Commit trailer:
 ```
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
+
+## State, 29 November 2026, 14:00
+
+B179 is merged into main as 0.3.203 (merge commit b660e05029, tag v0.3.203 local, branch pm203 pushed). Checks Middle: 27 of 27 walkthroughs (docs/qa/runs/0.3.203.json), 796 unit tests, the build. No words changed.
+
+- Code: src/records.ts (lostOf, forgetLost, called before merge in syncRecords); src/App.tsx (startedEmpty: the list of records starts empty when the state started from freshState; syncFiles and syncPhotoStore ask mayDropPhoto); src/photos.ts (mayDropPhoto: a photo whose record is not on the phone goes only with the record's deleted note; a phone with no account has no list and isOrphan decides alone).
+- Not covered by a walkthrough: the account does not run locally. The proof is src/records.test.ts (B179 AC1 to AC4, AC6, AC7) and Coach Milan's phone after Preview.
+- Known limit, accepted: a photo of a record the list never knew stays as a leftover file.
+- Coach Milan after Preview: open the normal tab; Recipes and Foods should be back, without photos. Then the restore in the Google Cloud console: Cloud Storage, the project's bucket, users/<uid>/photos, soft-deleted objects of 29 November, Restore. Then the phones fetch them (pullFiles; a fresh tab lists the files). Not confirmed: that soft delete is on for the bucket. He was asked not to open chefmealan.com or other devices until then: a copy there may still hold the photos.
+- DT358 (Next, first): protection. Proposal to bring him: (1) never start from empty over a copy that cannot be read: keep the copy, repair field by field, and stop syncing until it is read or the person decides; (2) no destructive action from a phone in doubt: deleted notes and photo deletes only for what the person deleted by hand in this session, recorded as such; (3) deleted records and photos kept in the account for 30 days (a bin), restorable from the app; (4) a daily copy of each account's records on the server; (5) the save check and a close-and-open step in every walkthrough (done in 0.3.202), plus a test that runs the sync against an account in memory with a phone that lost its copy; (6) the bucket's soft delete set to 30 days.
+- Still open: B177; B173 to B176 (0.3.204); scenarios D to H; the eight proposals; the canvas for 0.3.201; DT346.
 
 ## State, 29 November 2026, 13:30
 

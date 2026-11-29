@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.203",
     "0.3.202",
     "0.3.201",
     "0.3.200",
@@ -5614,7 +5615,7 @@
       "id": "B179",
       "title": "After the red message, the phone shows no recipes and no foods, and it deleted their photos in the account",
       "epic": "trust",
-      "state": "now",
+      "state": "done",
       "why": "Coach Milan 29 November 2026, 13:18, on Preview, after 0.3.202: Recipes are gone. 13:22, in an incognito tab with his account: the recipes and the foods are there. His backup of 11:49 already held 97 meals, 0 recipes and 0 foods. 13:26: the photos on the Recipes page in incognito are still not there.",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, 13:18, on Preview, after 0.3.202: Recipes are gone. 13:22, in an incognito tab with his account: the recipes and the foods are there. His backup of 11:49 already held 97 meals, 0 recipes and 0 foods. 13:26: the photos on the Recipes page in incognito are still not there.",
@@ -5626,7 +5627,7 @@
       "story": "When my phone's copy went wrong, I want my recipes and foods back from my account by themselves, so that I lose nothing and do nothing.",
       "proposed": "1. A phone that starts from an empty copy (the stored copy missing or unreadable) starts with an empty list, so the account's records all come in, as on a new phone. 2. For a phone already in this state: when more than half of a kind, and more than five, are on the list but not on the phone, the copy went wrong: those entries are forgotten and the records are taken from the account again, their photos fetched as for any record that comes from the account. 3. Nothing is deleted in the account by a phone in that state, as now. 4. A photo of a recipe or a food is deleted only when its record was deleted by the person: the list holds its deleted note. While the list still says the phone has the record, its photos stay, in the account and on the phone. 5. Outside the app: Coach Milan restores the deleted photo files in the Google Cloud console (soft-deleted objects under users/<his account>/photos), after this release is on his phone; the phones then fetch them.",
       "looked_at": "Asking the person to clear the site's data and sign in again: it works, but nobody should have to know that. Always taking a record the phone no longer has: then a recipe deleted on the phone while offline would come back.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Alone as 0.3.203, checks Middle. B173 to B176 move to 0.3.204.",
+      "decision": "Go 29 November 2026, 13:37 (Coach Milan: fix first). Checks Middle: 27 of 27 walkthroughs on photos, recipes, foods and stored data (docs/qa/runs/0.3.203.json), 796 unit tests with five new ones for AC1 to AC4, AC6 and AC7. Built in 0.3.203. The real check is Coach Milan's own phone. The photo files are restored by him in the Google Cloud console.",
       "checks": "Middle. The account does not run in a local walkthrough, so the proof is in the unit tests, on the app's own functions: AC1 to AC4 as tests in src/records.test.ts, AC6 and AC7 as tests on the rule that decides which photos may go (a pure function, used by both the account and the phone's store), with Coach Milan's case rebuilt (97 meals, no recipes, no foods, a full list). The build; the walkthroughs that touch stored data and opening: stored-heal, one-cook, backup and restore, the sign-in and first-run ones; about 25. Then the real check: Coach Milan's own phone after Preview.",
       "board": "Stories308",
       "where": "Page 6",
@@ -5680,7 +5681,16 @@
         "src/photos.ts: a new function, photosToDrop(keys, state, known): the orphans whose record the list marks as deleted, or that the list never knew; loose photos as now. src/App.tsx: syncFiles and syncPhotoStore use it.",
         "The restore is done by Coach Milan in the Google Cloud console; Claude has no access to the account's files. Soft delete keeps a deleted file 7 days unless the bucket's setting was changed."
       ],
-      "short": "A phone that started from an empty copy takes its recipes and foods back and never deletes their photos"
+      "short": "A phone that started from an empty copy takes its recipes and foods back and never deletes their photos",
+      "version": "0.3.203",
+      "rel": "Go 29 November 2026, 13:37; built in 0.3.203"
+    },
+    {
+      "id": "DT358",
+      "title": "Protection: no phone may delete or lose what the account holds because its own copy went wrong",
+      "epic": "trust",
+      "state": "next",
+      "why": "Coach Milan 29 November 2026, 13:37, after B178 and B179: fix first, then a long term solution for such cases. Protection. This is not acceptable to have this situation ever again. What happened: one missing field made a phone's stored copy unreadable; the app started from empty; the phone then hid its recipes and foods and deleted their photos in the account. To brainstorm next, before any other ticket."
     }
   ]
 }
