@@ -148,6 +148,34 @@ const M = {};
       await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.feedback[0].status = "cooked"; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
       await p.reload(); await sleep(1500); await p.screenshot({ path: `${R}/58-1a.png` }); console.log("58", (await p.locator("body").innerText()).includes("could not be read"));
       await p.context().close(); }
+    // ---- DT359: deleting a recipe, and Recently deleted (ONLY=59). 59-1: main. 59-2 is drawn: the same pages on main with
+    // the change put into the page in the browser. ----
+    if (process.env.ONLY === "59") for (const n of ["1", "2"]) { const NEWD = n === "2"; const p = await open("/my-recipes/m-burek", true); await p.setViewportSize({ width: 390, height: 900 });
+      const OUT = "outline:3px solid #2a72d9;outline-offset:3px;border-radius:12px";
+      const del = p.getByRole("button", { name: "Delete recipe" }); await del.scrollIntoViewIfNeeded(); await sleep(300); await p.screenshot({ path: `${R}/59-${n}a.png` });
+      await del.click(); await sleep(500);
+      if (NEWD) await p.evaluate((OUT) => { const c = document.querySelector(".dl-card"); const all = [...c.querySelectorAll("*")].filter((e) => /Your screenshot, from this phone/.test(e.textContent)); const t = all[all.length - 1]; const row = t && (t.closest("li") || t.parentElement); if (row) { const x = document.createElement("div"); x.style.cssText = OUT + ";background:#fff8d6;padding:8px 10px;margin:8px 0;font-size:14px;line-height:1.4"; x.innerHTML = "<b>For 30 days you can bring it back</b>, with its screenshot: Menu, Recently deleted. After that it is removed from this phone and from your account."; row.parentElement.insertBefore(x, row.nextSibling); } }, OUT);
+      await p.locator(".dl-card").evaluate((e) => e.scrollIntoView({ block: "end" })); await sleep(300); await p.screenshot({ path: `${R}/59-${n}b.png` }); console.log("card", (await p.locator(".dl-card").innerText()).replace(/\s+/g, " ").slice(0, 400));
+      await p.locator(".dl-card .dl-go").click(); await sleep(1300);
+      if (NEWD) await p.evaluate((OUT) => { const d = document.querySelector(".dl-done"); if (d) { d.style.cssText += ";" + OUT; d.innerHTML = "Lazy Burek is deleted. You can bring it back for 30 days. <button class=\"link\" style=\"font-weight:700\">Recently deleted ›</button>"; } }, OUT);
+      await p.evaluate(() => scrollTo(0, 0)); await sleep(300); await p.screenshot({ path: `${R}/59-${n}c.png` }); console.log("done", await p.locator(".dl-done").innerText().catch(() => "none"));
+      if (NEWD) {
+        await p.locator("header .menu-button").click(); await sleep(700);
+        await p.evaluate((OUT) => { const rows = [...document.querySelectorAll(".menu-row")]; const foods = rows.find((r) => /Foods/.test(r.innerText)) || rows[0]; const x = foods.cloneNode(true); x.style.cssText = OUT; const b = x.querySelector("b"); if (b) b.textContent = "Recently deleted"; const sm = x.querySelector("small"); if (sm) sm.textContent = "1 recipe · kept 30 days"; else if (b) b.insertAdjacentHTML("afterend", "<small style=\"display:block;font-weight:400;color:var(--muted)\">1 recipe · kept 30 days</small>"); foods.parentElement.insertBefore(x, foods.nextSibling); x.scrollIntoView({ block: "center" }); }, OUT);
+        await sleep(300); await p.screenshot({ path: `${R}/59-2d.png` });
+        // the page Recently deleted, drawn with the app's own classes
+        await p.evaluate((OUT) => { const main = document.querySelector("main"); const img = (document.querySelector("img.log-photo, img.meal-thumb, img") || {}).src || "";
+          main.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><button class="link">‹ Menu</button><button class="link">Close</button></div><h2 style="font-size:26px;font-weight:900;margin:0 0 6px">Recently deleted</h2><p class="small" style="color:var(--muted);margin:0 0 14px;line-height:1.45">What you delete stays here for 30 days, with its photos and screenshots. Then it is removed from this phone and from your account.</p>
+            <p class="label">Recipes</p>
+            <section class="card" style="${OUT};display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:12px;align-items:center"><div class="meal-thumb recipe-tile-blank" style="width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--tile, #dbe6fb)">🍽</div><div style="flex:1;min-width:0"><b>Lazy Burek</b><small style="display:block;color:var(--muted)">Deleted today · 30 days left · 4 foods, 3 steps, 1 screenshot</small></div></div>
+              <div class="button-row" style="justify-content:flex-end"><button class="pill pill-small" style="min-height:44px">Delete for good</button><button class="pill pill-small pill-primary" style="min-height:44px">Restore</button></div></section>
+            <p class="label" style="margin-top:16px">Meals and foods</p><section class="card"><small style="color:var(--muted)">Nothing deleted in the last 30 days.</small></section>`; scrollTo(0, 0); }, OUT);
+        await sleep(300); await p.screenshot({ path: `${R}/59-2e.png` }); }
+      await p.context().close(); }
+    // 59-2f: after Restore, Recipes has it again (main with the recipe, and the line drawn)
+    if (process.env.ONLY === "59") { const p = await open("/my-recipes", true); await p.setViewportSize({ width: 390, height: 760 }); await sleep(600);
+      await p.evaluate((OUT) => { const main = document.querySelector("main"); const x = document.createElement("p"); x.className = "small"; x.style.cssText = OUT + ";background:#e6f4ea;color:#0b5c2a;padding:10px 12px;margin:0 0 12px;font-weight:700"; x.textContent = "Lazy Burek is back, with its screenshot."; main.insertBefore(x, main.firstChild); }, "outline:3px solid #2a72d9;outline-offset:3px;border-radius:12px");
+      await p.screenshot({ path: `${R}/59-2f.png` }); await p.context().close(); }
   } catch (e) { console.log("ERR", e.message); }
   await b.close(); s.kill();
 })();

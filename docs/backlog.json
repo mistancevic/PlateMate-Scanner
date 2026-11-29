@@ -5767,10 +5767,92 @@
     },
     {
       "id": "DT359",
-      "title": "Protection, release 2: everything deleted can be brought back for 30 days",
+      "title": "Protection, release 2: what I delete can be brought back for 30 days",
       "epic": "trust",
-      "state": "next",
-      "why": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. Three measures: a bin in the account (a deleted recipe, food, meal or photo is kept 30 days and can be restored from the app); a daily copy of each account's records on the server; deleted files kept 30 days in Google's storage instead of 7 (the bucket's soft delete; on 29 November the 7 days saved his photos). The privacy page says that deleted data stays up to 30 days. To draw after DT358. Added 15:17: the records live in Firestore; to check in the console whether point-in-time recovery (7 days) and scheduled daily backups can be switched on for the project, by Coach Milan, before any code. 29 November 20:54, from his screenshot of the Google Cloud console: the app's database (ai-studio-nutritionxpscann-e2bc94a3-85ab-4026-96b5-9e206a8fe661, europe-west1) already has scheduled daily backups kept 30 days, 29 of them, the newest of 28 November 22:35; point-in-time recovery is disabled. So the daily copy on the server exists; Claude had told him there was none. A backup restores the whole database into a new one, not one account, so the bin and a restore per account remain this ticket's work."
+      "state": "now",
+      "why": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. Three measures: a bin in the account (a deleted recipe, food, meal or photo is kept 30 days and can be restored from the app); a daily copy of each account's records on the server; deleted files kept 30 days in Google's storage instead of 7 (the bucket's soft delete; on 29 November the 7 days saved his photos). The privacy page says that deleted data stays up to 30 days. To draw after DT358. Added 15:17: the records live in Firestore; to check in the console whether point-in-time recovery (7 days) and scheduled daily backups can be switched on for the project, by Coach Milan, before any code. 29 November 20:54, from his screenshot of the Google Cloud console: the app's database (ai-studio-nutritionxpscann-e2bc94a3-85ab-4026-96b5-9e206a8fe661, europe-west1) already has scheduled daily backups kept 30 days, 29 of them, the newest of 28 November 22:35; point-in-time recovery is disabled. So the daily copy on the server exists; Claude had told him there was none. A backup restores the whole database into a new one, not one account, so the bin and a restore per account remain this ticket's work.",
+      "opportunity": {
+        "from": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. 20:58: yes, draw it, with the bin and the 30 days for photo files. From his Google Cloud console the same evening: the database already has a backup every evening kept 30 days, and he switched point-in-time recovery on at 20:57.",
+        "job": "Undo a delete I did not mean, days later, without asking anyone.",
+        "kind": "Could not do it, the feature is missing: Delete recipe, Remove on a food and deleting a meal are for good the moment they are tapped.",
+        "why_now": "DT358 made sure a phone's mistake deletes nothing. A person's own mistake still does. And on 29 November the 7 days Google keeps deleted files were the only reason his photos came back."
+      },
+      "problem": "A delete by hand is final. In the account the record's content is wiped at once (the deleted note replaces it), and its photo files are deleted. The whole database can be restored from a backup, and since 29 November any minute of 7 days can be read back, but both are work for the owner in the Google Cloud console, for the whole database, not a button for the person who deleted one recipe. Deleted photo files are kept by Google for 7 days only.",
+      "story": "When I delete something by mistake, I want to bring it back myself within 30 days, with its photos, so that a wrong tap is never a loss.",
+      "proposed": "1. Recently deleted, a page in the Menu: every recipe, food and meal deleted in the last 30 days, with the day it was deleted and how many days are left, and two buttons: Restore and Delete for good. 2. Restore puts the record back as it was, with its photos and screenshots, on every phone of the account. 3. The deleted note keeps the record's content in the account for 30 days; the photo files stay for the same 30 days. After 30 days, or on Delete for good, content and photos are removed from the phone and from the account. 4. The card before Delete recipe and the line after it say so, with a link to the page. 5. A phone with no account keeps the same list on the phone. 6. Delete my account removes this list too; the privacy page says that deleted items stay up to 30 days unless Delete for good is tapped. 7. Outside the app, by Coach Milan: Google's storage keeps deleted files 30 days instead of 7 (a bucket setting; steps come with the build), as a second line under the app's own 30 days. Already done by him: point-in-time recovery; already there: the daily backup, 30 days.",
+      "looked_at": "An Undo line for a few seconds only: it does not help the next day. Keeping deleted items for good: a person who deletes must be able to trust that it goes. A restore from the daily backup per account, by the owner: slow, by hand, and it needs the owner for every wrong tap.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Its own release, checks Full, with the German sweep.",
+      "checks": "Full: it changes what a delete does, in the account and for photos. The unit tests with the exchange against an account in memory (AC4, AC5, AC7, AC8); the build; a new walkthrough recently-deleted for AC1 to AC3, AC5, AC6 and AC9 with a close and open after each step; recipe-delete, foods and past-meal for the three delete buttons; account delete for AC10; all walkthroughs with the save check. The German sweep: new words in three languages. What the checks cannot show: the real account and the bucket; Coach Milan's phone after Preview.",
+      "board": "Stories310",
+      "where": "Page 6",
+      "ac": [
+        {
+          "id": "AC1",
+          "title": "A deleted recipe is listed",
+          "text": "Given Lazy Burek with 4 foods, 3 steps and a screenshot, when I delete it, then Recipes says it is deleted and can be brought back for 30 days, and Recently deleted lists it with Deleted today and 30 days left"
+        },
+        {
+          "id": "AC2",
+          "title": "Restore",
+          "text": "Given Lazy Burek in Recently deleted, when I tap Restore, then it is in Recipes again with its foods, steps and screenshot, and it is gone from Recently deleted"
+        },
+        {
+          "id": "AC3",
+          "title": "A food and a meal too",
+          "text": "Given a food I removed and a meal I deleted, when I open Recently deleted, then both are listed, and Restore puts each back where it was: the food in Foods, the meal on its day with its photo"
+        },
+        {
+          "id": "AC4",
+          "title": "On another phone",
+          "text": "Given a recipe deleted on one phone, when I open Recently deleted on a second phone of the same account, then it is listed there, and Restore there brings it back on both"
+        },
+        {
+          "id": "AC5",
+          "title": "After 30 days",
+          "text": "Given a recipe deleted 31 days ago, when the app opens, then it is not in Recently deleted, and its content and its photo files are removed from the phone and from the account"
+        },
+        {
+          "id": "AC6",
+          "title": "Delete for good",
+          "text": "Given a recipe in Recently deleted, when I tap Delete for good and confirm, then its content and photo files are removed from the phone and the account at once"
+        },
+        {
+          "id": "AC7",
+          "title": "The content stays in the account",
+          "text": "Given a recipe deleted by hand, when its deleted note is sent, then the account's record keeps the content next to the note, and a phone that signs in fresh can restore it"
+        },
+        {
+          "id": "AC8",
+          "title": "A restore wins over an old phone",
+          "text": "Given a recipe restored on one phone, when a second phone that still holds the old deleted note exchanges, then the recipe stays restored on both"
+        },
+        {
+          "id": "AC9",
+          "title": "No account",
+          "text": "Given a phone with no account, when I delete and restore a recipe, then it works the same, kept on the phone"
+        },
+        {
+          "id": "AC10",
+          "title": "Privacy",
+          "text": "Given Delete my account, when it runs, then everything in Recently deleted goes too; and the privacy page says that deleted items stay up to 30 days unless Delete for good is tapped"
+        }
+      ],
+      "unchanged": [
+        "The card before Delete recipe: what goes, what others see, what stays, and its two ticks. A shared recipe is taken back from Members and its live page is taken down at once, as now; Restore does not share it again.",
+        "DT358: a phone deletes in the account only what was deleted by hand; what the app cannot read is set aside.",
+        "B179: no photo goes because a record is missing.",
+        "Two entries of one food folded into one are not listed: nothing was lost.",
+        "The daily backup and point-in-time recovery in the Google Cloud console."
+      ],
+      "details": [
+        "src/cloud.ts saveRecords: a deleted note keeps data (and for a meal its fields) with deletedAt; a purge writes the empty note. src/records.ts: merge and changes know a restored record (the note cleared with a newer time) and the purge after 30 days.",
+        "src/photos.ts mayDropPhoto: a photo of a deleted record goes when the note is older than 30 days or was deleted for good.",
+        "A list on the phone, chefmealan-bin, holds what was deleted here with its photos' keys, for a phone with no account and for the time before the exchange.",
+        "The Menu row Recently deleted shows only when the list has something, with its count.",
+        "The pictures: DT359.1 is main, 0.3.204. DT359.2 is drawn into the real pages; the new page is drawn with the app's own cards and buttons. The recipe in the pictures has a screenshot and no photo, so its tile is blank.",
+        "Console steps for Coach Milan at the build: Cloud Storage, the bucket project-fb3c5fab-00d1-4d11-ac7.firebasestorage.app, Protection, soft delete policy, 30 days."
+      ],
+      "short": "Recently deleted: 30 days to restore a recipe, food or meal with its photos; then, or on Delete for good, it is removed"
     }
   ]
 }

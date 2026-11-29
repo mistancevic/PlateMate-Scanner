@@ -5,13 +5,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(f"{HERE}/genDT308d.py").read(); exec(src[:src.index("\nstart(4)")])
 s13 = open(f"{HERE}/genDT313.py").read(); exec(s13[s13.index("def gwt"):s13.index("def parts")])
 SX = 400; PW = 270 if os.environ.get("BOARD") == "B174" else 390; G = 90
-ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76", "B178": "78", "B179": "79", "DT358": "58"}[ID]
-FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html", "B178": "Stories307.dc.html", "B179": "Stories308.dc.html", "DT358": "Stories309.dc.html"}[ID]
-AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html", "B178": "Stories306.dc.html", "B179": "Stories307.dc.html", "DT358": "Stories308.dc.html"}[ID]
+ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76", "B178": "78", "B179": "79", "DT358": "58", "DT359": "59"}[ID]
+FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html", "B178": "Stories307.dc.html", "B179": "Stories308.dc.html", "DT358": "Stories309.dc.html", "DT359": "Stories310.dc.html"}[ID]
+AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html", "B178": "Stories306.dc.html", "B179": "Stories307.dc.html", "DT358": "Stories308.dc.html", "DT359": "Stories309.dc.html"}[ID]
 t = json.load(open(f"{HERE}/ticket{ID}.json")); o = t["opportunity"]
 HT = json.load(open(f"{HERE}/heights202.json")).get(ID, {}) if os.path.exists(f"{HERE}/heights202.json") else {}
 ASSETS = json.load(open(f"{HERE}/assets202.json")) if os.path.exists(f"{HERE}/assets202.json") else {}
-CHIP = {**CHIP, "draft": (CHIP["draft"][0], CHIP["draft"][1], "In main, 0.3.203" if ID == "DT358" else "In main, 0.3.202" if ID == "B179" else "In main, 0.3.201")}
+CHIP = {**CHIP, "draft": (CHIP["draft"][0], CHIP["draft"][1], "In main, 0.3.204" if ID == "DT359" else "In main, 0.3.203" if ID == "DT358" else "In main, 0.3.202" if ID == "B179" else "In main, 0.3.201")}
 def pic(name, w, border):
     im = Image.open(f"{R}/{name}.png").convert("RGB"); h = round(im.size[1] * w / im.size[0])
     os.makedirs(f"{R}/web", exist_ok=True); im.save(f"{R}/web/{name}.webp", "WEBP", quality=72)
@@ -52,6 +52,14 @@ elif ID == "B174":
     R1 = [(c, ttl[i], "draft", old[i]) for i, c in enumerate("abcde")]; R2 = [(c, ttl[i], "changed" if c == "d" else "same", new[i]) for i, c in enumerate("abcde")]
     how = "Lazy Burek with a photo, put on the Plate for today's lunch, cooked, eaten. Tall pictures of whole screens; d shows Today's block for the next meal. The recipe's photo here is a test picture of a plate."
     words = "29 November 2026, on Preview: On Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe. Then: Yes (draw the three parts)."
+elif ID == "DT359":
+    ttl = ["Lazy Burek's page", "The card before the delete", "Recipes, after the delete", "The Menu", "Recently deleted", "Recipes, after Restore"]
+    taps = ["I tap<br>Delete<br>recipe", "I tap<br>Delete<br>recipe", "I tap Recently<br>deleted ›, or<br>open the Menu", "I tap<br>Recently<br>deleted", "I tap<br>Restore"]
+    sub = "a recipe deleted by hand"
+    R1 = [("a", ttl[0], "draft", "Delete recipe, at the end of the recipe's page."), ("b", ttl[1], "draft", "What goes with it and what stays. Its buttons, Delete recipe and Cancel, are below."), ("c", ttl[2], "draft", "Lazy Burek is deleted. From here there is no way back.")]
+    R2 = [("a", ttl[0], "same", "No change."), ("b", ttl[1], "changed", "<b>New:</b> one more line: for 30 days it can be brought back."), ("c", ttl[2], "changed", "<b>New:</b> the line says it can be brought back, with a link to the page."), ("d", ttl[3], "changed", "<b>New:</b> a row Recently deleted, with its count. It shows only when something is in it."), ("e", ttl[4], "changed", "<b>New page:</b> what was deleted in the last 30 days, with Restore and Delete for good. Foods and meals are listed the same way."), ("f", ttl[5], "changed", "<b>New:</b> the recipe is back as it was, on every phone of the account.")]
+    how = "DT359.1 as in main, 0.3.204: the delete, which ends there. DT359.2 new: the same delete, then the way back. The new screens are drawn into the real pages. The phone's screen, 390 by 900 and 390 by 760."
+    words = "29 November 2026, 13:37: Then long term solution for such cases. Protection. 14:29: Yes. 30 days sounds reasonable. 20:57: I already switched it on (point-in-time recovery). 20:58: Yes (draw DT359)."
 elif ID == "DT358":
     ttl = ["The app opens on a copy with one meal it cannot read"]; taps = []
     sub = "one stored meal fails the check when the app opens"
@@ -97,7 +105,7 @@ parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is her
   ("2. The solution and the decision", ""), ("Now", t["now"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
   ("Decision", t["decision"]), ("3. The agreement", "In the wide block at the bottom of this board.")]
 n0 = len(B.html); storyCard(B, 30, ID, t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
-y = 30; label(y, f"{ID}.1 In main, " + ("0.3.203" if ID == "DT358" else "0.3.202" if ID == "B179" else "0.3.201"), sub, n); y += 60
+y = 30; label(y, f"{ID}.1 In main, " + ("0.3.204" if ID == "DT359" else "0.3.203" if ID == "DT358" else "0.3.202" if ID == "B179" else "0.3.201"), sub, n); y += 60
 y = row(y, 1, R1, taps[:len(R1) - 1]) + 70
 label(y, f"{ID}.2 New", "the same flow, with the change", n); y += 60
 y = row(y, 2, R2, taps[:len(R2) - 1]) + 30
