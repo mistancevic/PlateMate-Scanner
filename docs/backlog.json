@@ -5713,6 +5713,7 @@
       "details": [
         "Who is the owner: the account the server names for Metrics (useMetricsOwner), as Dev data today. Admin keeps its own rule inside: the superadmin role.",
         "Badges with a number or a state (2 alarms, Open, Closed) sit at the right end of their line, so the title always starts at the same place (Coach Milan 23:43).",
+        "Health on the Owner page has an icon left of its title, a pulse line, in the style of the rows' icons (Coach Milan 23:47).",
         "The signal rides on what the phone already sends once a day for Metrics: plus counts of recipes, foods and meals, deletes by hand since the last one, and what was set aside. One line per account and day on the server.",
         "Records missing uses the rule of B179: more than five and more than half of a kind gone, with fewer deletes by hand than that.",
         "An alarm shows the account's e-mail (Coach Milan 23:35). The signal carries the account's id; the server looks the e-mail up when Health is opened, for the owner only. The log's lines and Promote's lines carry no e-mail. The pictures show name@example.com.",

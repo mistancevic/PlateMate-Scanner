@@ -83,6 +83,10 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 29 November 2026, 23:55
+
+DT357, Coach Milan 23:47, on DT357.2b: should we add an icon for Health as well? Yes, drawn: a pulse line left of the title Health, in the style of the rows' icons; the badge stays on the right. A design detail says so. The board is now h 7183; the next board on Page 6 goes at x 0, y 178140. DT357 waits for his Go.
+
 ## State, 29 November 2026, 23:50
 
 DT357, Coach Milan 23:43, on DT357.2f, 2b and 2c: Deploy should be directly listed under the Owner, no need to sit under Dev data; red badges such as the number of warnings should be on the right side so they do not move the title around. Redrawn:
@@ -492,8 +496,8 @@ ps -eo pid,etime,args | grep "dist/server.cjs" | grep -v grep
 - Stories302 DT312 at x 0, y 129750, w 4890, h 7497 (with the agreement block).
 - ProtoDT312 (the DT312 prototype, plays) at x 0, y 137367, w 390, h 844.
 - Stories303 B173 at y 138331, Stories304 B174 at y 141461, Stories305 B175 at y 147354, Stories306 B176 at y 150423, Stories307 B178 at y 154507, Stories308 B179 at y 158352, Stories309 DT358 at y 162522, Stories310 DT359 at y 166869, h 3848.
-- Stories311 DT357 at x 0, y 170837, w 7610, h 7160.
-- The next board on Page 6 goes at x 0, y 178117.
+- Stories311 DT357 at x 0, y 170837, w 7610, h 7183.
+- The next board on Page 6 goes at x 0, y 178140.
 - A sheet that scrolls is drawn as one tall picture: shotDT339.cjs unroll() opens its scroll boxes at their real width.
 - Board tools: design/boards/genDT336.py, shotDT336.cjs, ticketDT336.json; the generator writes the board to /home/claude/canvas/project/. DT336 is built, so its board pictures can now come from main itself.
 - The Srpski table (0dce7ed4-62b8-4680-a346-bf82e221710a) has app-sr.json and release-pack.json of 0.3.193; the Deutsch table (b6e9715c-288c-4a19-bd6c-f8ac5a396aec) has release-pack.json of 0.3.193. 19 new or changed lines in 0.3.193, Srpski confirmed by Claude, German in Beta.
