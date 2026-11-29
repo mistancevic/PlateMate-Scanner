@@ -1,0 +1,57 @@
+{
+ "id": "B179",
+ "title": "After the red message, the phone shows no recipes and no foods; the account still has them",
+ "boardTitle": "B179: a phone whose copy went wrong takes its recipes and foods from the account again",
+ "opportunity": {
+  "from": "Coach Milan 29 November 2026, 13:18, on Preview, after 0.3.202: Recipes are gone. 13:22, in an incognito tab with his account: the recipes and the foods are there. His backup of 11:49 already held 97 meals, 0 recipes and 0 foods.",
+  "job": "Open Recipes and cook one of my recipes.",
+  "kind": "Could not do it, a bug: the phone shows Nothing here yet for recipes and 0 in your foods, while the account holds them.",
+  "why_now": "It is the second half of B178: 0.3.202 stopped the red message, but a phone that started from an empty copy stays empty for recipes and foods."
+ },
+ "problem": "The phone keeps a list of every record it sent or took (foods, recipes, meals). When the stored copy could not be read (B178), the app started from an empty copy, but the list stayed. A record on the list that is not on the phone is read as deleted here, not sent yet, so the phone does not take it from the account. Meals came back because they also travel with the plate's block; recipes and foods do not. A safety rule kept the account whole: when more than half of a kind, and more than five, are gone at once, no deleted note is sent. With five recipes or fewer that rule would not have held.",
+ "story": "When my phone's copy went wrong, I want my recipes and foods back from my account by themselves, so that I lose nothing and do nothing.",
+ "now": "src/App.tsx loads the list (chefmealan-records-<account>) whatever the state started from. src/records.ts, merge: a record this phone knew and no longer has is skipped. changes: the safety rule skips the deleted notes, and nothing restores.",
+ "proposed": "1. A phone that starts from an empty copy (the stored copy missing or unreadable) starts with an empty list, so the account's records all come in, as on a new phone. 2. For a phone already in this state: when more than half of a kind, and more than five, are on the list but not on the phone, the copy went wrong: those entries are forgotten and the records are taken from the account again, their photos fetched as for any record that comes from the account. 3. Nothing is deleted in the account by a phone in that state, as now.",
+ "looked_at": "Asking the person to clear the site's data and sign in again: it works, but nobody should have to know that. Always taking a record the phone no longer has: then a recipe deleted on the phone while offline would come back.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Alone as 0.3.203, checks Middle. B173 to B176 move to 0.3.204.",
+ "short": "A phone that started from an empty copy takes its recipes and foods from the account again",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "A phone already in this state",
+   "text": "Given a phone with 97 meals, no recipes and no foods, whose list names 40 recipes and 120 foods, when the app opens and reads the account, then the 40 recipes and the 120 foods are on the phone again and no deleted note is sent"
+  },
+  {
+   "id": "AC2",
+   "title": "A copy that cannot be read",
+   "text": "Given a stored copy the app cannot read and a list that names the account's records, when the app opens, then the list starts empty and every record of the account comes in"
+  },
+  {
+   "id": "AC3",
+   "title": "A real delete stays a delete",
+   "text": "Given 40 recipes on the phone and on the list, when I delete one recipe and the app reads the account, then that recipe stays deleted and its deleted note is sent"
+  },
+  {
+   "id": "AC4",
+   "title": "Few records",
+   "text": "Given a phone with 3 recipes on the list and none on the phone after a copy that could not be read, when the app opens, then the 3 recipes come in from the account and no deleted note is sent"
+  },
+  {
+   "id": "AC5",
+   "title": "Photos",
+   "text": "Given recipes taken from the account again, when they are on the phone, then their photos are fetched as for any record that comes from the account"
+  }
+ ],
+ "unchanged": [
+  "Two phones: the newest of each record wins; a delete on one phone deletes on the other.",
+  "The safety rule: more than half of a kind and more than five gone at once sends no deleted notes.",
+  "Meals, the plate and settings: as now.",
+  "The red message for a copy that really cannot be read, and the recovery backup."
+ ],
+ "checks": "Middle. The account does not run in a local walkthrough, so the proof is in the unit tests, on the app's own functions: AC1 to AC4 as tests in src/records.test.ts, with Coach Milan's case rebuilt (97 meals, no recipes, no foods, a full list). The build; the walkthroughs that touch stored data and opening: stored-heal, one-cook, backup and restore, the sign-in and first-run ones; about 25. Then the real check: Coach Milan's own phone after Preview.",
+ "details": [
+  "src/records.ts: a new function, forgetLost(state, known): per kind, the entries that are known, not deleted and not on the phone; when they are more than five and more than half, they leave the list. Called before merge at every read of the account.",
+  "src/App.tsx: the list starts empty when the state started from freshState (no stored copy, or unreadable).",
+  "The pictures: a local run has no account, so B179.1 is a phone with no recipes and no foods and B179.2 the same phone with them. The fix itself cannot be shown in a local run."
+ ]
+}

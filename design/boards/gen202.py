@@ -5,9 +5,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(f"{HERE}/genDT308d.py").read(); exec(src[:src.index("\nstart(4)")])
 s13 = open(f"{HERE}/genDT313.py").read(); exec(s13[s13.index("def gwt"):s13.index("def parts")])
 SX = 400; PW = 270 if os.environ.get("BOARD") == "B174" else 390; G = 90
-ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76", "B178": "78"}[ID]
-FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html", "B178": "Stories307.dc.html"}[ID]
-AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html", "B178": "Stories306.dc.html"}[ID]
+ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76", "B178": "78", "B179": "79"}[ID]
+FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html", "B178": "Stories307.dc.html", "B179": "Stories308.dc.html"}[ID]
+AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html", "B178": "Stories306.dc.html", "B179": "Stories307.dc.html"}[ID]
 t = json.load(open(f"{HERE}/ticket{ID}.json")); o = t["opportunity"]
 HT = json.load(open(f"{HERE}/heights202.json")).get(ID, {}) if os.path.exists(f"{HERE}/heights202.json") else {}
 ASSETS = json.load(open(f"{HERE}/assets202.json")) if os.path.exists(f"{HERE}/assets202.json") else {}
@@ -52,6 +52,13 @@ elif ID == "B174":
     R1 = [(c, ttl[i], "draft", old[i]) for i, c in enumerate("abcde")]; R2 = [(c, ttl[i], "changed" if c == "d" else "same", new[i]) for i, c in enumerate("abcde")]
     how = "Lazy Burek with a photo, put on the Plate for today's lunch, cooked, eaten. Tall pictures of whole screens; d shows Today's block for the next meal. The recipe's photo here is a test picture of a plate."
     words = "29 November 2026, on Preview: On Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe. Then: Yes (draw the three parts)."
+elif ID == "B179":
+    ttl = ["Recipes", "Menu, Foods"]; taps = [""]
+    sub = "the phone after the red message of 0.3.201, signed in; the account holds everything"
+    R1 = [("a", ttl[0], "draft", "Nothing here yet. The account has the recipes; the phone does not take them."), ("b", ttl[1], "draft", "0 in your foods, and the offer to add starter foods.")]
+    R2 = [("a", ttl[0], "changed", "<b>New:</b> at the next open the recipes come from the account again, by themselves."), ("b", ttl[1], "changed", "<b>New:</b> the foods too.")]
+    how = "Two pages, no flow between them, so no arrow. A local run has no account: B179.1 is a phone with no recipes and no foods, B179.2 the same phone with them. What is new happens when the app opens, not on a screen."
+    words = "29 November 2026, 13:18: Recipes are gone :( 13:22, from an incognito tab: Yes. Recipes but without photos, and Foods in the Menu are there."
 elif ID == "B178":
     ttl = ["Today: the cooked meal", "Today, after I ate it", "The app opened again", "A few seconds later"]; taps = ["I tap<br>I ate it ›", "I close the<br>app and<br>open it", "I wait"]
     sub = "Lazy Burek cooked for lunch, logged, then the app closed and opened; a run with no account"

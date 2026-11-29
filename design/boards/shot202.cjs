@@ -125,6 +125,12 @@ const M = {};
       await p.reload(); await sleep(1500); console.log("78 after open:", (await p.locator("body").innerText()).includes("could not be read") ? "RED MESSAGE" : "no message", "cards", await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.length));
       await p.screenshot({ path: `${R}/78-${N}c.png` }); await sleep(4500); await p.evaluate(() => { const h = document.querySelector(".meal-how"); if (h) h.scrollIntoView({ block: "center" }); }); await sleep(300); await p.screenshot({ path: `${R}/78-${N}d.png` });
       await p.context().close(); }
+    // ---- B179: the phone's Recipes and Foods, lost from the phone and back (ONLY=79; the account does not run locally, so
+    // "lost" is a phone with no recipes and no foods, and "back" is the same phone with them) ----
+    if (process.env.ONLY === "79") for (const [n, lost] of [["1", true], ["2", false]]) { const p = await open("/today", true);
+      if (lost) { await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.meals = []; s.foods = []; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); }
+      await p.goto(`http://127.0.0.1:${PORT}/my-recipes`); await sleep(1800); if (!(await p.locator("main").innerText()).trim()) { await p.goto(`http://127.0.0.1:${PORT}/recipes`); await sleep(1500); }
+      await p.screenshot({ path: `${R}/79-${n}a.png` }); await p.goto(`http://127.0.0.1:${PORT}/foods`); await sleep(1800); await p.screenshot({ path: `${R}/79-${n}b.png` }); console.log("79", n, p.url()); await p.context().close(); }
   } catch (e) { console.log("ERR", e.message); }
   await b.close(); s.kill();
 })();

@@ -13,7 +13,7 @@
  "now": "Back, Repeat and Next are a row in the page, right under the step's card. Everything else (Ask Chef Mealan, voice, Use another screen, What's in it?) comes below them.",
  "proposed": "The row is pinned to the bottom of the cook, on a band in the page's colour with a thin line on top, as wide as the cook (at most 560 px), clear of the phone's home bar. Get it ready and every step have it at the same place. The page scrolls behind it and ends with room, so the last line is never under the row. The cook's last screen has no row, as now: Cooked › stays in its card, under the photo and the question.",
  "looked_at": "A step card with a fixed height, so the row stays where it is: long steps would scroll inside the card, short ones leave a hole. Pin Cooked › too: the last screen is read from the top (photo, How did the cooking go?), and a pinned Cooked › would invite the tap before the question; not chosen.",
- "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.203.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.204.",
  "short": "The cook's Back, Repeat and Next are pinned at the bottom, the same place on every step",
  "ac": [
   {

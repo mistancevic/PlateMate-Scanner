@@ -78,6 +78,14 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 29 November 2026, 13:30
+
+B179 is drawn (board Stories308, Page 6) and waits for Coach Milan's Go: alone as 0.3.203, checks Middle. B173 to B176 move to 0.3.204.
+
+- What happened on his phone: the red message of 0.3.201 made the app start from freshState; the list of known records (chefmealan-records-<uid>) stayed; merge in src/records.ts skips a record the phone knew and no longer has (deleted here, not sent yet); the safety rule in changes kept the account whole. Meals came back with the plate's block. His phone: 97 meals, 0 recipes, 0 foods. In an incognito tab the account shows the recipes and foods (13:22). Recipes there showed without photos at first; not confirmed yet whether they came after a minute.
+- The fix as drawn: the list starts empty when the state started from freshState; a new function forgetLost(state, known) in src/records.ts, called before merge: per kind, entries known, not deleted and not on the phone, more than five and more than half, leave the list. Proof in unit tests (the account does not run locally), then his own phone, which he keeps as it is for that.
+- He was asked not to add or delete recipes or foods and not to clear the site's data on his normal tab.
+
 ## State, 29 November 2026, 13:05
 
 B178 is merged into main as 0.3.202 (merge commit 4d8e1d744f, tag v0.3.202 local, branch pm202 pushed). Checks Full: 247 of 247 walkthroughs (docs/qa/runs/0.3.202.json, 54 minutes), 791 unit tests, the build. No words changed.
