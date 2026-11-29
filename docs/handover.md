@@ -41,7 +41,7 @@ How you talk to me:
 - Talk by ticket id. Short plain replies, read on a phone. One question at a time. Ask, don't report.
 - I may share my screen: no tester names or contact details in replies, say "a tester". Testers are never named in the public repo.
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
-- When this chat gets long, give me this full starter prompt again, updated, never a short one.
+- When this chat gets long, we switch. You bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
 Next: 0.3.193 to 0.3.205 are merged into main; I start Preview and Promote. A serving is the recipe's equal share, the same for everyone; a portion is mine, calculated for a meal and my day (nutrition rule N17). Every PD card is PdCard (design rule D14). Now is the Recipes batch with design rules D10 (44 px), D15 (even space) and D16 (14 px corners on buttons, round is a chip) applied; type weights are 400, 600, 700 or 900.
 
@@ -71,6 +71,7 @@ After protection: DT346, to be redrawn on the model we agreed on 28 November (al
 - Long runs: a message at 50% and at 90%.
 - How a release is organized (one release or more, the level of checks) is Claude's to decide and to tell; ask Coach Milan only what is his to decide (28 November 21:15).
 - A new chat always gets the full starter prompt above, updated, never a short one (23 November 23:34).
+- Switching chats (Coach Milan 29 November 22:46, after Claude gave the prompt and then kept working and asked what to draw next): once it is time to switch, Claude updates the handover and the Project note, gives the full starter prompt and stops. No question, no suggestion, no further work in the old chat.
 - Writing: plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 
 ## Release steps (short)
@@ -82,6 +83,10 @@ Commit trailer:
 ```
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
+
+## State, 29 November 2026, 22:50
+
+Coach Milan switches to a new chat now. The new chat starts with DT357: brainstorm, then draw. Nothing else is in progress.
 
 ## State, 29 November 2026, 22:45
 
