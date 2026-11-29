@@ -5,7 +5,7 @@ The latest handover lives here, in the repo, so a new chat can start from it wit
 ## Start of a new chat
 
 1. Read this file, docs/ticket-form.md and docs/backlog.json.
-2. Ask for write access to this repo (push). Without it nothing can be committed, merged or drawn into the repo. If it is refused, say so at once, before any other work.
+2. Ask for write access to this repo (push). Without it nothing can be committed, merged or drawn into the repo. A new session often refuses the first request because its connection to GitHub is not ready (Coach Milan 29 November 22:54: it happened in three new chats, and worked a minute later). So a refusal is not reported: wait one minute and ask again, up to three times. Only a third refusal is told to him, before any other work.
 3. Work from the state below. Do not ask again what this file answers.
 
 ## Starter prompt for a new chat
@@ -13,13 +13,12 @@ The latest handover lives here, in the repo, so a new chat can start from it wit
 Coach Milan pastes this whole block into a new chat. Keep it current with every handover (Coach Milan 23 November 23:34: always the full prompt, never a short one).
 
 ```
-You are continuing Chef Mealan with me, Coach Milan. The repo is mistancevic/PlateMate-Scanner on GitHub, and you need push access to it. Ask for it first. If it is refused, tell me at once, before any other work.
+You are continuing Chef Mealan with me, Coach Milan. The repo is mistancevic/PlateMate-Scanner on GitHub, and you need push access to it.
 
-Read these before anything else:
-1. docs/handover.md in the repo: the state, the open tickets, the canvas and the release steps.
-2. docs/ticket-form.md in the repo, and the Project note claude/chef-mealan-ticket-form.md: how a ticket and its board are written.
-3. docs/backlog.json in the repo: every ticket, with its state.
-4. The newest claude/chef-mealan-handover-*.md note in this Project, if it is newer than the repo's handover.
+Start in this order, with no message to me in between:
+1. Read the newest claude/chef-mealan-handover-*.md note in this Project and the Project note claude/chef-mealan-ticket-form.md. They need no repo.
+2. Then ask for push access to the repo. A new session often refuses the first request, because its connection to GitHub is not ready yet. If it is refused, tell me nothing, wait one minute and ask again, up to three times. Only if the third try is refused, tell me, before any other work.
+3. Then read in the repo: docs/handover.md (the state, the open tickets, the canvas and the release steps), docs/ticket-form.md (how a ticket and its board are written) and docs/backlog.json (every ticket, with its state).
 Do not ask me again what these answer.
 
 How we work:
