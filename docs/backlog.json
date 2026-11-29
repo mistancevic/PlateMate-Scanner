@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.201",
     "0.3.200",
     "0.3.199",
     "0.3.198",
@@ -1513,16 +1514,117 @@
       "id": "DT312",
       "title": "One cook: every way in starts the same cooking, and How was it? comes after I ate",
       "epic": "cook",
-      "state": "now",
-      "why": "Coach Milan 18 November 10:05, on DT308.11o: the three ways (All in one, Topped, Protein first) were a chip solution with a fixed set, to get through the process quickly. The flow should be reconstructed to fit today's app. Not part of 0.3.157; the meal question at Save on Eat does not depend on it. With Opus 5.5, together with Prepare it. 27 November 2026, 14:29 (Coach Milan, on the DT346 board): Prepare it is misleading, it sounds like go for it; the Prep page has nothing of the Plate, only the steps and Lock it; the three steps are independent; feedback on the meal is asked while I am about to start eating. 14:33: yes, definitely: into Now, widened, drawn before DT346's Go. Drawn 15:10: the Plate ends with Start cooking or Eat it, no Prep page, What you make and the steps on the Plate, Cooked ends Make, Ready to eat and I ate it on every page, then How was it? 15:44 (Coach Milan): the three ways of How do you want to eat it? should go away; that was the initial mocked step of the whole flow, now the recipe and meal builder is much more complex. 15:50 (Coach Milan): Today is the place where actions out of the Plate and from the Plan are managed, so Eat it and Cooked leading there seems correct. The three ways limited the choices; parts of a meal and a food on the side cover them now. Claude: agreed; the one thing parts do not hold is Protein first, an eating order, which could be a line from Chef Mealan later, its own ticket if wanted. 16:01 (Coach Milan): yes, Start cooking and Eat it filled on every plate, the one filled button; Chef Mealan's first way outlined with his hat. Also 16:01: we need to distinguish between the meal and the portion in the warning messages; on a plate I am creating, or with a recipe from another place, the message may be misleading. Found: the warnings (src/gates.ts) are off while the plate is a recipe as opened, and otherwise judge the plate as one meal and say this meal with its grams, also for a whole recipe I changed or a new dish that makes several servings; the shares (fat, supplement, carbs) do not depend on the size, the size check and the words do. Not in DT312; a ticket of its own proposed, not added yet. 16:12 (Coach Milan, on DT312.4c): cooking starts with preparing the ingredients first; which flow is here, why is there a difference from the other cooking flow? Found: two cooking flows in main, cook mode (Get it ready, one step at a time) straight from a recipe's page, and the Make page (a checklist, a second Start cooking) from the Plate. 16:16: one logic; the mid process the same, only the inputs and what to do with the output differ. 16:17: yes, merge DT355 into DT312 and redraw. Redrawn 16:50: DT312.8 the ways in, DT312.9 the one cook, DT312.10 after Cooked; the Make page goes as a screen of its own. 16:42 (Coach Milan): if the meal was cooked and it had the meal and timing defined, it should be sitting in that slot on the Today screen; what was the idea of the blue box with I ate it? 16:49: yes. Drawn as DT312.11: with a meal set on the Plate, the meal sits in that meal's place on Today while it is cooked (Cooking now, Go on) and after Cooked (Cooked, ready to eat, I ate it); the strip is for a plate without a meal set and for the other pages. 16:49 (Coach Milan): did we improve the flow and the overall experience? Claude: on the board yes (one tap to Get it ready in place of three, one cooking flow, the questions after eating); risks: 1. a meal counts only after I ate it, 2. the Plate is a longer page, 3. a big change. 17:04: what about point 2? 17:06: yes, pin the main button. Drawn as DT312.12: Start cooking or Eat it pinned above the tab bar, beside Chef Mealan's button, 48 px. For point 1, proposed: one question from Chef Mealan when a cooked meal waits past its mealtime, never logged by itself; not drawn, no answer yet. 17:27 (Coach Milan): yes, Chef Mealan asks once about a cooked meal that waits past its mealtime, and never logs it by himself. To draw as DT312.13; the timing is asked. 18:41 (Coach Milan): we need to test it; the question 30 minutes after the meal exists, so the missed action point may also be 30 minutes. 18:42: yes, 30 minutes. Drawn as DT312.13: 30 minutes after the later of the mealtime and Cooked, Did you eat your Lazy Burek? with I ate it, Not yet and Not after all; never logged by itself. 18:55 (Coach Milan): we need the same experience for the same outcome; if there is a difference, then the options have to be different. Found: I ate it is in seven places in main and logs at once in each; the drawn I ate it on a cooked meal opened How was it? and logged only at Save. 19:00: yes, the same outcome everywhere. Redrawn 19:25 (DT312.10, DT312.11, DT312.13): I ate it logs at once (one portion of a recipe with servings, or the plate); with no meal set it first asks which meal; the logged meal's card on Today carries How was it?, which opens the meal's own page (the one Change or delete opens), for a cooked and a planned meal alike. The Eat page of main goes. 19:13 (Coach Milan): what is your suggestion? Claude: DT312 moves what the Eat page already does; anything new stays in DT346 and DT356. 19:17: OK, draw. Drawn as DT312.14: on the meal's page, How many of the 4 portions did you eat? for a recipe with servings; the recipe question for a changed recipe for one plate; Save in My recipes with It makes N for a new dish. 19:27 (Coach Milan): one portion can be the default at I ate it for a recipe with servings, yes. 20:20 (Coach Milan): the screens are hard to follow for a change this big, make a prototype. 20:35: made, the artboard ProtoDT312 on Page 6 under the board, three paths to tap through (A a recipe with lunch set, B a new dish with no meal set, C a plate that is ready to eat). 28 November, 20:15 (Coach Milan): the words are right (Cooked, Ready to eat, I ate it; Save on the meal's page); he will feel them better after testing, in the flow. 21:12 (Coach Milan): agreed, on a dish with no steps the cook's button on Get it ready says Done, not Step 1. 21:13 (Coach Milan): agreed, the Plate's one main step is always pinned, whatever it says, so the planning buttons (Put it in ...) are pinned too. 21:15 (Coach Milan): how the release is organized is Claude's to decide, no need to ask. Decided: one release (the Eat page goes and the meal's page takes its questions, so the parts only work together); checks Full with the German sweep. 21:17 (Coach Milan): yes, write the agreement. 21:35: the agreement block is on the board, AC1 to AC18, checks Full. Waits for his look at the prototype and his Go.",
+      "state": "done",
+      "why": "Coach Milan 18 November 10:05, on DT308.11o: the three ways (All in one, Topped, Protein first) were a chip solution with a fixed set, to get through the process quickly. The flow should be reconstructed to fit today's app. Not part of 0.3.157; the meal question at Save on Eat does not depend on it. With Opus 5.5, together with Prepare it. 27 November 2026, 14:29 (Coach Milan, on the DT346 board): Prepare it is misleading, it sounds like go for it; the Prep page has nothing of the Plate, only the steps and Lock it; the three steps are independent; feedback on the meal is asked while I am about to start eating. 14:33: yes, definitely: into Now, widened, drawn before DT346's Go. Drawn 15:10: the Plate ends with Start cooking or Eat it, no Prep page, What you make and the steps on the Plate, Cooked ends Make, Ready to eat and I ate it on every page, then How was it? 15:44 (Coach Milan): the three ways of How do you want to eat it? should go away; that was the initial mocked step of the whole flow, now the recipe and meal builder is much more complex. 15:50 (Coach Milan): Today is the place where actions out of the Plate and from the Plan are managed, so Eat it and Cooked leading there seems correct. The three ways limited the choices; parts of a meal and a food on the side cover them now. Claude: agreed; the one thing parts do not hold is Protein first, an eating order, which could be a line from Chef Mealan later, its own ticket if wanted. 16:01 (Coach Milan): yes, Start cooking and Eat it filled on every plate, the one filled button; Chef Mealan's first way outlined with his hat. Also 16:01: we need to distinguish between the meal and the portion in the warning messages; on a plate I am creating, or with a recipe from another place, the message may be misleading. Found: the warnings (src/gates.ts) are off while the plate is a recipe as opened, and otherwise judge the plate as one meal and say this meal with its grams, also for a whole recipe I changed or a new dish that makes several servings; the shares (fat, supplement, carbs) do not depend on the size, the size check and the words do. Not in DT312; a ticket of its own proposed, not added yet. 16:12 (Coach Milan, on DT312.4c): cooking starts with preparing the ingredients first; which flow is here, why is there a difference from the other cooking flow? Found: two cooking flows in main, cook mode (Get it ready, one step at a time) straight from a recipe's page, and the Make page (a checklist, a second Start cooking) from the Plate. 16:16: one logic; the mid process the same, only the inputs and what to do with the output differ. 16:17: yes, merge DT355 into DT312 and redraw. Redrawn 16:50: DT312.8 the ways in, DT312.9 the one cook, DT312.10 after Cooked; the Make page goes as a screen of its own. 16:42 (Coach Milan): if the meal was cooked and it had the meal and timing defined, it should be sitting in that slot on the Today screen; what was the idea of the blue box with I ate it? 16:49: yes. Drawn as DT312.11: with a meal set on the Plate, the meal sits in that meal's place on Today while it is cooked (Cooking now, Go on) and after Cooked (Cooked, ready to eat, I ate it); the strip is for a plate without a meal set and for the other pages. 16:49 (Coach Milan): did we improve the flow and the overall experience? Claude: on the board yes (one tap to Get it ready in place of three, one cooking flow, the questions after eating); risks: 1. a meal counts only after I ate it, 2. the Plate is a longer page, 3. a big change. 17:04: what about point 2? 17:06: yes, pin the main button. Drawn as DT312.12: Start cooking or Eat it pinned above the tab bar, beside Chef Mealan's button, 48 px. For point 1, proposed: one question from Chef Mealan when a cooked meal waits past its mealtime, never logged by itself; not drawn, no answer yet. 17:27 (Coach Milan): yes, Chef Mealan asks once about a cooked meal that waits past its mealtime, and never logs it by himself. To draw as DT312.13; the timing is asked. 18:41 (Coach Milan): we need to test it; the question 30 minutes after the meal exists, so the missed action point may also be 30 minutes. 18:42: yes, 30 minutes. Drawn as DT312.13: 30 minutes after the later of the mealtime and Cooked, Did you eat your Lazy Burek? with I ate it, Not yet and Not after all; never logged by itself. 18:55 (Coach Milan): we need the same experience for the same outcome; if there is a difference, then the options have to be different. Found: I ate it is in seven places in main and logs at once in each; the drawn I ate it on a cooked meal opened How was it? and logged only at Save. 19:00: yes, the same outcome everywhere. Redrawn 19:25 (DT312.10, DT312.11, DT312.13): I ate it logs at once (one portion of a recipe with servings, or the plate); with no meal set it first asks which meal; the logged meal's card on Today carries How was it?, which opens the meal's own page (the one Change or delete opens), for a cooked and a planned meal alike. The Eat page of main goes. 19:13 (Coach Milan): what is your suggestion? Claude: DT312 moves what the Eat page already does; anything new stays in DT346 and DT356. 19:17: OK, draw. Drawn as DT312.14: on the meal's page, How many of the 4 portions did you eat? for a recipe with servings; the recipe question for a changed recipe for one plate; Save in My recipes with It makes N for a new dish. 19:27 (Coach Milan): one portion can be the default at I ate it for a recipe with servings, yes. 20:20 (Coach Milan): the screens are hard to follow for a change this big, make a prototype. 20:35: made, the artboard ProtoDT312 on Page 6 under the board, three paths to tap through (A a recipe with lunch set, B a new dish with no meal set, C a plate that is ready to eat). 28 November, 20:15 (Coach Milan): the words are right (Cooked, Ready to eat, I ate it; Save on the meal's page); he will feel them better after testing, in the flow. 21:12 (Coach Milan): agreed, on a dish with no steps the cook's button on Get it ready says Done, not Step 1. 21:13 (Coach Milan): agreed, the Plate's one main step is always pinned, whatever it says, so the planning buttons (Put it in ...) are pinned too. 21:15 (Coach Milan): how the release is organized is Claude's to decide, no need to ask. Decided: one release (the Eat page goes and the meal's page takes its questions, so the parts only work together); checks Full with the German sweep. 21:17 (Coach Milan): yes, write the agreement. 21:35: the agreement block is on the board, AC1 to AC18, checks Full. Waits for his look at the prototype and his Go. 28 November, 22:19 (Coach Milan): Go. Built 29 November as 0.3.201, one release, checks Full with the German sweep: 246 of 246 walkthroughs, the new one-cook (AC1 to AC18), 39 moved to the new flow. Moved with their pages, as they were in main (not on the board's pictures): onto the Plate's Steps card what the Prep page did for a recipe's steps (the original one tap away, Chef Mealan's steps asked for there, the amounts for the whole recipe or just the plate); onto the meal's page what else the Eat page asked (counting a batch, what is left, the question for a big meal, Did the swap work?, Save your changed dish, the drink in the recipe, what a dish makes and A portion). Gone with the pages: the landing on the recipe's page after a cook (every cook ends on Today), the Prep page's explaining lines, the checklist of parts (the cook's Get it ready takes its place), Name it on Eat, the Plate's guess of how many meals a big plate is, Later today (a meal not eaten yet waits on Today), Start over when coming back to a cook, and Start cooking being off in a hotel (the cook opens there too). Decided in the build: a plate that was not cooked waits as Ready to eat in its meal's place too, never as Cooked; Keep it as it is under Chef Mealan's ideas closes the ideas and stays on the Plate; the cook keeps the planned meal and the recipe its plate came from, so both survive leaving the Plate.",
       "problem": "The Plate is where I make the dish, yet it ends with Prepare it, which opens Prep: a page without the Plate's numbers, with the steps once more and Lock it and cook. Then comes a Make page with a checklist and a second Start cooking, while a recipe's page opens cook mode at once, on Get it ready: two cooking flows for the same job. Prep, Make and Eat are tied into one chain, so Eat asks how much I ate and how it tasted while the meal is still uneaten. A plate with nothing to cook goes through the same pages.",
       "story": "When I cook, I want the same cooking wherever I start it, and to be asked how it was only after I have eaten, so I learn one flow and each part of the meal happens when it really happens.",
       "board": "Stories302",
       "where": "Page 6",
       "open": [
-        "The Go. The agreement is on the board (AC1 to AC18, checks Full); Coach Milan is still checking the prototype.",
-        "The 30 minutes of DT312.13: one number, to tune after the first testers.",
-        "Found while making the prototype: after the app is closed and opened, a cooked dish forgets the meal set on the Plate and asks Which meal was it?. To mend in the build."
+        "The 30 minutes of DT312.13: one number (EAT_ASK_MIN in src/cooking.ts), to tune after the first testers.",
+        "For Coach Milan's look on Preview: what moved onto the Plate's Steps card and onto the meal's page beyond the board's pictures, and what went with the pages (both listed in the why)."
+      ],
+      "version": "0.3.201",
+      "rel": "Built in 0.3.201; Go 28 November 2026, 22:19",
+      "short": "One cook for every way in; the Plate ends with Start cooking or Eat it, pinned; I ate it on Today logs at once; How was it? on the meal's page. One release",
+      "ac": [
+        {
+          "id": "AC1",
+          "title": "Start cooking on the Plate",
+          "text": "Given a plate with something to cook (Lazy Burek from My recipes, or eggs and salmon with a step written), when I read the Plate, then its one filled button says Start cooking ›, and there is no Prepare it"
+        },
+        {
+          "id": "AC2",
+          "title": "Eat it on the Plate",
+          "text": "Given a plate with nothing to cook and no steps (skyr and a banana), when I read the Plate, then its one filled button says Eat it ›"
+        },
+        {
+          "id": "AC3",
+          "title": "The main step is pinned",
+          "text": "Given a Plate longer than the screen, when I scroll it, then the main step stays above the tab bar, 48 px high with 14 px corners; the same for Put it in ... when I come from the Plan"
+        },
+        {
+          "id": "AC4",
+          "title": "The old pages are gone",
+          "text": "Given any plate, when I tap its main step, then there is no Prep page, no Make page, no Prep, Make, Eat bar and no How do you want to eat it?"
+        },
+        {
+          "id": "AC5",
+          "title": "Steps on the Plate",
+          "text": "Given a new dish on the Plate, when I tap Write my own in the Steps card and keep a step, then the step shows in the card, with Change the steps and Show all"
+        },
+        {
+          "id": "AC6",
+          "title": "One cook from every way in",
+          "text": "Given Lazy Burek, when I tap Start cooking on its page in My recipes, or on the Plate, then the same cook opens on Get it ready; the same for a new dish"
+        },
+        {
+          "id": "AC7",
+          "title": "A dish with no steps",
+          "text": "Given a dish to cook with no steps written, when the cook opens on Get it ready, then its button says Done › and leads to the cook's end"
+        },
+        {
+          "id": "AC8",
+          "title": "The cook ends with Cooked",
+          "text": "Given the last step, when I finish it, then I read How did the cooking go? and Cooked ›, and Cooked › takes me to Today"
+        },
+        {
+          "id": "AC9",
+          "title": "Leaving the cook",
+          "text": "Given I am on step 1 of 3, when I close the cook, then I am on Today, it says Cooking now with Go on ›, and Go on › opens step 1 again"
+        },
+        {
+          "id": "AC10",
+          "title": "Cooked, with a meal set",
+          "text": "Given lunch was set on the Plate, when I tap Cooked ›, then Today shows Lazy Burek in lunch's place as Cooked, ready to eat, with I ate it ›"
+        },
+        {
+          "id": "AC11",
+          "title": "Cooked, no meal set",
+          "text": "Given no meal was set, when I tap Cooked ›, then Today shows Ready to eat with I ate it ›, and I ate it › asks Which meal was it? before it logs"
+        },
+        {
+          "id": "AC12",
+          "title": "Eat it leads to Today",
+          "text": "Given a ready plate, when I tap Eat it ›, then I am on Today with the same Ready to eat and I ate it ›, with no cook between"
+        },
+        {
+          "id": "AC13",
+          "title": "I ate it logs at once",
+          "text": "Given a cooked meal on Today, when I tap I ate it ›, then the meal is logged in its meal's place with no page between; a recipe that makes 4 is logged as one portion"
+        },
+        {
+          "id": "AC14",
+          "title": "How was it? after I ate",
+          "text": "Given a logged meal with no taste given, when I read its card, then it has How was it? ›, which opens the meal's page with the title How was it? and Save"
+        },
+        {
+          "id": "AC15",
+          "title": "The meal's page asks what the Eat page asked",
+          "text": "Given a logged meal, when I open How was it? ›, then a recipe that makes 4 asks how many of the 4 portions I ate; a changed recipe for one plate asks Update my recipe, Save as a new recipe or Only this time; a new dish offers Save in My recipes with It makes N"
+        },
+        {
+          "id": "AC16",
+          "title": "A cooked meal that waits",
+          "text": "Given lunch at 13:00 and Cooked at 12:10, when it is 13:30 and I open Today, then it asks once Did you eat your Lazy Burek? with Not after all, Not yet and I ate it ›; Not yet asks no more that day; nothing is logged by itself"
+        },
+        {
+          "id": "AC17",
+          "title": "The meal survives closing the app",
+          "text": "Given a cooked dish with lunch set, when I close and open the app, then Today still shows it in lunch's place and does not ask Which meal was it?"
+        },
+        {
+          "id": "AC18",
+          "title": "Three languages",
+          "text": "Given Srpski or German, when I walk AC1 to AC17, then every new word is in that language"
+        }
+      ],
+      "unchanged": [
+        "The cook's own screens: Get it ready, the steps, the timers, the amounts.",
+        "The Plate above its last button: the result, the foods, the parts, Fit to my target.",
+        "Plan and Put it in ...: where a planned meal goes and what Plan shows.",
+        "Every other way to log a meal on Today, and the meal's page for a meal that already has a taste (Change).",
+        "What a recipe keeps: no change to My recipes or to Edit recipe (that is DT346). The warnings stay as they are (DT356)."
       ]
     },
     {
@@ -4705,10 +4807,12 @@
       "id": "DT355",
       "title": "Merged into DT312: cooking with voice, every way in, then one way",
       "epic": "cook",
-      "state": "now",
+      "state": "done",
       "why": "Coach Milan 26 November 2026, 08:46: when I want to cook by the recipe and use the voice assistant, getting there is complex and I am lost on the way; I can imagine how hard it is for other users; it needs a general approach. 10:28: I started from the recipe, because that was the path that would for sure have cooking with voice; draw all the possible scenarios related to cooking with voice, then we analyse the process and the possibilities; a ticket for Next. Found 08:50 in main 0.3.197, from a recipe: Recipes, the recipe, Start cooking (at the bottom of the Steps card, under Add photos to the steps; the page's actions are Plan it and Put it on the Plate), then cook mode on the Plate (Back to making it) asks Turn voice on or Buttons only. Other ways in to draw: the Plate (Prep, Make), a planned meal on Today and in Plan, a member's recipe, an idea from Chef Mealan, Voice settings in the Menu. Near: DT252 (voice through the kitchen flow, later), VO1 (AI voices, later). Not drawn. 27 November 2026, 16:17 (Coach Milan: yes): merged into DT312, whose board draws the ways in side by side (DT312.8) and the one cook (DT312.9). Still to look at when DT312 is built: voice itself (Turn voice on or Buttons only is asked on the cook's first screen).",
       "board": "Stories302",
-      "where": "Page 6"
+      "where": "Page 6",
+      "version": "0.3.201",
+      "rel": "Built in 0.3.201 as part of DT312"
     },
     {
       "id": "DT356",
