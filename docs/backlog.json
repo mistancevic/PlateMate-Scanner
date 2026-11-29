@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.205",
     "0.3.204",
     "0.3.203",
     "0.3.202",
@@ -5769,7 +5770,7 @@
       "id": "DT359",
       "title": "Protection, release 2: what I delete can be brought back for 30 days",
       "epic": "trust",
-      "state": "now",
+      "state": "done",
       "why": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. Three measures: a bin in the account (a deleted recipe, food, meal or photo is kept 30 days and can be restored from the app); a daily copy of each account's records on the server; deleted files kept 30 days in Google's storage instead of 7 (the bucket's soft delete; on 29 November the 7 days saved his photos). The privacy page says that deleted data stays up to 30 days. To draw after DT358. Added 15:17: the records live in Firestore; to check in the console whether point-in-time recovery (7 days) and scheduled daily backups can be switched on for the project, by Coach Milan, before any code. 29 November 20:54, from his screenshot of the Google Cloud console: the app's database (ai-studio-nutritionxpscann-e2bc94a3-85ab-4026-96b5-9e206a8fe661, europe-west1) already has scheduled daily backups kept 30 days, 29 of them, the newest of 28 November 22:35; point-in-time recovery is disabled. So the daily copy on the server exists; Claude had told him there was none. A backup restores the whole database into a new one, not one account, so the bin and a restore per account remain this ticket's work. 21:06: so it is like a Bin / Trash folder that is not emptied and waits 30 days. 21:07: what is more appropriate for the kitchen? And yes, we need Delete all, or say Empty. Redrawn: the page is called Bin, with Empty the bin.",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. 20:58: yes, draw it, with the bin and the 30 days for photo files. From his Google Cloud console the same evening: the database already has a backup every evening kept 30 days, and he switched point-in-time recovery on at 20:57.",
@@ -5781,7 +5782,7 @@
       "story": "When I delete something by mistake, I want to bring it back myself within 30 days, with its photos, so that a wrong tap is never a loss.",
       "proposed": "1. The bin, a page in the Menu (Coach Milan 21:06 and 21:07: like a trash folder; a name that fits the kitchen; and Empty): every recipe, food and meal deleted in the last 30 days, with the day it was deleted and how many days are left, two buttons on each: Restore and Delete for good; and one button under the list, Empty the bin, which deletes everything in it for good after one question. 2. Restore puts the record back as it was, with its photos and screenshots, on every phone of the account. 3. The deleted note keeps the record's content in the account for 30 days; the photo files stay for the same 30 days. After 30 days, or on Delete for good, content and photos are removed from the phone and from the account. 4. The card before Delete recipe and the line after it say so, with a link to the page. 5. A phone with no account keeps the same list on the phone. 6. Delete my account removes this list too; the privacy page says that deleted items stay up to 30 days unless Delete for good is tapped. 7. Outside the app, by Coach Milan: Google's storage keeps deleted files 30 days instead of 7 (a bucket setting; steps come with the build), as a second line under the app's own 30 days. Already done by him: point-in-time recovery; already there: the daily backup, 30 days.",
       "looked_at": "An Undo line for a few seconds only: it does not help the next day. Keeping deleted items for good: a person who deletes must be able to trust that it goes. A restore from the daily backup per account, by the owner: slow, by hand, and it needs the owner for every wrong tap. The name: Recently deleted, as photo apps say; Trash. Chosen: Bin, the word for the one in a kitchen, short in the Menu; Srpski Kanta, German Mülleimer.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Its own release, checks Full, with the German sweep.",
+      "decision": "Go from Coach Milan 29 November 2026, as redrawn (the Bin, with Empty the bin). Built as 0.3.205, its own release, checks Full with the German sweep: 810 unit tests with six for the exchange against an account in memory, the build, the new walkthrough recently-deleted (57 checks, a close and open after every step), 249 of 249 walkthroughs. As built: the deleted note in the account keeps the content under bin with the day it was deleted; a purge writes the note again without content, marked purged. A meal goes to the bin from its page's Delete this meal; an Undo right after logging and a replaced meal do not. A recipe taken back from Members or taken down is restored unshared. The line that screenshots leave the account with the next save is gone. Open for Coach Milan: the bucket's soft delete to 30 days in the Google Cloud console.",
       "checks": "Full: it changes what a delete does, in the account and for photos. The unit tests with the exchange against an account in memory (AC4, AC5, AC7, AC8); the build; a new walkthrough recently-deleted for AC1 to AC3, AC5, AC6 and AC9 with a close and open after each step; recipe-delete, foods and past-meal for the three delete buttons; account delete for AC10; all walkthroughs with the save check. The German sweep: new words in three languages. What the checks cannot show: the real account and the bucket; Coach Milan's phone after Preview.",
       "board": "Stories310",
       "where": "Page 6",
@@ -5858,7 +5859,9 @@
         "Console steps for Coach Milan at the build: Cloud Storage, the bucket project-fb3c5fab-00d1-4d11-ac7.firebasestorage.app, Protection, soft delete policy, 30 days.",
         "Words: Bin; Open the bin ›; It is in the bin for 30 days; Restore; Delete for good; Empty the bin. Srpski: Kanta, Isprazni kantu. German: Mülleimer, Mülleimer leeren."
       ],
-      "short": "The bin: 30 days to restore a recipe, food or meal with its photos; then, or on Delete for good, it is removed"
+      "short": "The bin: 30 days to restore a recipe, food or meal with its photos; then, or on Delete for good, it is removed",
+      "version": "0.3.205",
+      "rel": "Go 29 November 2026, evening; built in 0.3.205"
     }
   ]
 }
