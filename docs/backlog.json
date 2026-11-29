@@ -5311,7 +5311,7 @@
       "story": "When I cook step by step, I want Back, Repeat and Next always at the same place, so that I tap without looking.",
       "proposed": "The row is pinned to the bottom of the cook, on a band in the page's colour with a thin line on top, as wide as the cook (at most 560 px), clear of the phone's home bar. Get it ready and every step have it at the same place. The page scrolls behind it and ends with room, so the last line is never under the row. The cook's last screen has no row, as now: Cooked › stays in its card, under the photo and the question.",
       "looked_at": "A step card with a fixed height, so the row stays where it is: long steps would scroll inside the card, short ones leave a hole. Pin Cooked › too: the last screen is read from the top (photo, How did the cooking go?), and a pinned Cooked › would invite the tap before the question; not chosen.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.202.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.203.",
       "checks": "Light, with B174 and B175 in one release: the unit tests, the build, a new walkthrough cook-pinned for AC1 to AC5, and the walkthroughs that pass the cook: one-cook, cook-mode, voice-commands, cook-eat users, design-rules, accessibility. About 20 walkthroughs.",
       "board": "Stories303",
       "where": "Page 6",
@@ -5372,7 +5372,7 @@
       "story": "When my cooked meal waits on Today, I want to see its picture, so that the card is the same meal I planned and will log.",
       "proposed": "The card gets the small square picture the planned meal's card has, 56 px, left of the name: the photo of my meal taken in the cook when there is one, else the recipe's photo, else the blank tile with the fork and knife. The same for a cook left in the middle (Cooking now, Go on ›) and for the question after 30 minutes.",
       "looked_at": "A picture only when there is one: the card would change shape from meal to meal; the blank tile is what planned meals with no picture show already.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.202.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.203.",
       "checks": "Light, with B173 and B175: the unit tests, the build, new checks in one-cook for AC1 to AC4, and today's walkthroughs (today-next, design-rules, accessibility).",
       "board": "Stories304",
       "where": "Page 6",
@@ -5425,7 +5425,7 @@
       "story": "When I follow a How to situation, I want each step to name the button I see, so that I get to the end.",
       "proposed": "New words, in English, Srpski and German (Beta). What should I eat now? 4: Tap Fit to my target, then Start cooking ›. I cooked a big batch 1: Open a recipe that makes several, and tap Put it on the Plate. 2: On the Plate, pick The whole recipe, then Start cooking ›. 3: At the end, tap Cooked ›. When you have eaten, tap I ate it › on Today. 4: Tap How was it? ›, set how many it made and how many you ate, and Save. Make a recipe fit my target 1: Open the recipe and tap Put it on the Plate. 4: Tap Start cooking ›. Cook hands free 5: At the end, tap Cooked ›. Under Put it on the Plate: Then Start cooking. On paper: Cook it once, tap I ate it, and it says From the kitchen. The meal line: It counts in your day when you tap I ate it.",
       "looked_at": "Rewriting all the situations: the other five were read against 0.3.201 and name buttons that are there.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B174, 0.3.202.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B174, 0.3.203.",
       "checks": "Light, with B173 and B174: the unit tests, the build, how-to, how-to-make, how-to-photo, how-to-watch, whole-recipe-count (it follows I cooked a big batch), cook-mode, voice-commands, and the German sweep, since on-screen words change.",
       "board": "Stories305",
       "where": "Page 6",
@@ -5488,7 +5488,7 @@
       "story": "When I say how much I ate, I want one counter and one question, so that I answer and go on.",
       "proposed": "One counter on the page: Chef Mealan's question, then − 1 portion +, the kcal line and what is left. Under it a link: Not 4? Count what it made ›. A tap opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's question, as now. Always makes 6? shows as now once the number differs from the recipe's.",
       "looked_at": "Only fixing the row so it fits: two counters still read as one job. Removing the count of what it made: it is how a batch that came out as 5 is counted right (DT81).",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.202.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.203.",
       "checks": "Light, with B173 to B175: the unit tests, the build, new checks in whole-recipe-count for AC1 to AC4 at 360 wide, one-cook, how-to (I cooked a big batch follows this page), and the German sweep.",
       "board": "Stories306",
       "where": "Page 6",
@@ -5531,6 +5531,81 @@
         "The pictures: a phone 360 wide, as Coach Milan's; before from main, 0.3.201; new from a scratch build, not committed."
       ],
       "short": "How was it? shows one counter; what the recipe made opens on a tap and fits a phone 360 wide"
+    },
+    {
+      "id": "B178",
+      "title": "After I ate it, the next time the app opens the phone's data cannot be read",
+      "epic": "trust",
+      "state": "now",
+      "why": "Coach Milan 29 November 2026, 11:34, on Preview, scenario C: there was also an error message when I opened Chrome; it showed up as well when I closed and opened the page. 11:49: his backup file, checked with the app's own rules: three meals of today without the field for how it tasted, all logged with I ate it ›.",
+      "opportunity": {
+        "from": "Coach Milan 29 November 2026, 11:34, on Preview, scenario C: there was also an error message when I opened Chrome; it showed up as well when I closed and opened the page. 11:49: his backup file, checked with the app's own rules: three meals of today without the field for how it tasted, all logged with I ate it ›.",
+        "job": "Open the app and find my day as I left it.",
+        "kind": "Could not do it, a bug: a red message at every open, and on a phone with no account the day is empty.",
+        "why_now": "New in 0.3.201 (DT312). It hits everyone who taps I ate it › and does not rate the meal before closing the app. It comes before any other ticket."
+      },
+      "problem": "I ate it › logs the meal without a value for how it tasted, because that is asked later on How was it?. When the app opens it checks the stored data, and the check demands that field on every meal. One such meal makes the whole stored copy unreadable: the red message Stored pilot data could not be read shows, and the app starts from empty. With an account the data comes back from the account, and the message returns at every open. In a run with no account the day stays empty.",
+      "story": "When I tap I ate it › and close the app, I want my day to be there when I open it again, so that I can trust what I logged.",
+      "proposed": "1. I ate it › writes the empty text, as every other way of logging does. 2. When the app opens, a meal without the field gets the empty text before the check, so a phone already hit reads its data again, with nothing lost. 3. New checks: I ate it ›, close, open: no red message and the meal is there; a stored copy with such a meal opens.",
+      "looked_at": "Loosening the check so the field may be missing: other code reads it as text; filling it once at the door is safer. Rolling 0.3.201 back: phones already hit would still hold the unreadable meal.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Alone as 0.3.202, a hotfix, checks Middle. B173 to B176 move to 0.3.203.",
+      "checks": "Middle: the unit tests with new ones for the door (AC2) and the written card; the build; one-cook with a close and open after every I ate it › (AC1, AC5) and after How was it?; a new walkthrough stored-heal for AC2 and AC3; cook-eat's users of I ate it; the backup and restore walkthroughs; design-rules. No words change, so no German sweep. About 30 walkthroughs.",
+      "board": "Stories307",
+      "where": "Page 6",
+      "ac": [
+        {
+          "id": "AC1",
+          "title": "Close and open after I ate it",
+          "text": "Given Lazy Burek cooked for lunch and logged with I ate it ›, when I close the app and open it again, then no red message shows and Today has the meal with How was it? ›"
+        },
+        {
+          "id": "AC2",
+          "title": "A phone already hit",
+          "text": "Given a stored copy with three meals that have no taste field, as in Coach Milan's backup of 29 November, when the app opens, then no red message shows, all meals are there and each of the three has an empty taste"
+        },
+        {
+          "id": "AC3",
+          "title": "The phone saves again",
+          "text": "Given that phone, when I log one more meal and open the app again, then the new meal is there"
+        },
+        {
+          "id": "AC4",
+          "title": "How was it? unchanged",
+          "text": "Given a meal logged with I ate it ›, when I open its card, then it still offers How was it? › and the page's button says Save"
+        },
+        {
+          "id": "AC5",
+          "title": "The strip too",
+          "text": "Given a cooked dish with no meal set, logged with I ate it › on the strip and Which meal was it?, when I close and open the app, then no red message shows"
+        }
+      ],
+      "unchanged": [
+        "What I ate it › does on screen: logged at once, no page between.",
+        "How was it? and Change this meal.",
+        "The check itself for everything else: a file that is not a Chef Mealan backup is still refused.",
+        "The red message for data that really cannot be read."
+      ],
+      "details": [
+        "src/screens/JourneyScreen.tsx, saveEat: taste is the empty text.",
+        "src/pilot.ts, repairState: a card with no taste gets the empty text (it runs before the check, for the phone's copy and for a backup file).",
+        "Checked on Coach Milan's backup: before, the check fails on 3 of 97 meals; with the fix all 97 read. The file is not in the repo.",
+        "The pictures: a local run with no account, so after the red message the day is empty; with an account the data comes back from the account, as on Coach Milan's phone."
+      ],
+      "short": "I ate it writes a complete meal; meals logged in 0.3.201 are healed when the app opens"
+    },
+    {
+      "id": "B177",
+      "title": "A cooked dish with no meal set: no card on Today, and Plan plans it a second time",
+      "epic": "home",
+      "state": "next",
+      "why": "Coach Milan 29 November 2026, 11:16 to 11:34, on Preview, scenario C: he cooked with no meal set, looked on Today for the card with I ate it, did not find one (only the strip Ready to eat has it), and went to Plan to give the dish a meal. Plan made a second, planned meal; the cooked dish kept waiting. Also seen: once the cook has started, the Plate tab shows an empty new plate, so the pencil cannot give the cooked dish its meal; and a meal picked with the pencil whose time has passed is logged at once, before Start cooking (the rule of DT308), which collides with DT312, where nothing is logged until I ate it. Not explained yet: his snack was logged at 11:13 with no tap he remembers. To brainstorm after B178."
+    },
+    {
+      "id": "DT357",
+      "title": "Dev data, Admin and Support under one umbrella",
+      "epic": "ops",
+      "state": "later",
+      "why": "Coach Milan 29 November 2026, 11:49, looking for Backup: there is no Menu, Dev data, there is Settings in between; and Backup is under Support, Tools. We should consolidate Dev tools and Admin tools and Support under one umbrella. To brainstorm."
     }
   ]
 }

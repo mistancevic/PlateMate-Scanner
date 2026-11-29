@@ -5,9 +5,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(f"{HERE}/genDT308d.py").read(); exec(src[:src.index("\nstart(4)")])
 s13 = open(f"{HERE}/genDT313.py").read(); exec(s13[s13.index("def gwt"):s13.index("def parts")])
 SX = 400; PW = 270 if os.environ.get("BOARD") == "B174" else 390; G = 90
-ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76"}[ID]
-FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html"}[ID]
-AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html"}[ID]
+ID = os.environ.get("BOARD", "B173"); NUM = {"B173": "73", "B174": "74", "B175": "75", "B176": "76", "B178": "78"}[ID]
+FILE = {"B173": "Stories303.dc.html", "B174": "Stories304.dc.html", "B175": "Stories305.dc.html", "B176": "Stories306.dc.html", "B178": "Stories307.dc.html"}[ID]
+AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "Stories304.dc.html", "B176": "Stories305.dc.html", "B178": "Stories306.dc.html"}[ID]
 t = json.load(open(f"{HERE}/ticket{ID}.json")); o = t["opportunity"]
 HT = json.load(open(f"{HERE}/heights202.json")).get(ID, {}) if os.path.exists(f"{HERE}/heights202.json") else {}
 ASSETS = json.load(open(f"{HERE}/assets202.json")) if os.path.exists(f"{HERE}/assets202.json") else {}
@@ -52,6 +52,13 @@ elif ID == "B174":
     R1 = [(c, ttl[i], "draft", old[i]) for i, c in enumerate("abcde")]; R2 = [(c, ttl[i], "changed" if c == "d" else "same", new[i]) for i, c in enumerate("abcde")]
     how = "Lazy Burek with a photo, put on the Plate for today's lunch, cooked, eaten. Tall pictures of whole screens; d shows Today's block for the next meal. The recipe's photo here is a test picture of a plate."
     words = "29 November 2026, on Preview: On Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe. Then: Yes (draw the three parts)."
+elif ID == "B178":
+    ttl = ["Today: the cooked meal", "Today, after I ate it", "The app opened again", "A few seconds later"]; taps = ["I tap<br>I ate it ›", "I close the<br>app and<br>open it", "I wait"]
+    sub = "Lazy Burek cooked for lunch, logged, then the app closed and opened; a run with no account"
+    R1 = [("a", ttl[0], "draft", "Cooked, ready to eat, I ate it ›."), ("b", ttl[1], "draft", "Logged in lunch, with How was it? ›. The meal is stored without the field for how it tasted."), ("c", ttl[2], "draft", "The red message: Stored pilot data could not be read. The day is empty."), ("d", ttl[3], "draft", "The message is gone, the day stays empty. With an account the data comes back, and the message returns at the next open.")]
+    R2 = [("a", ttl[0], "same", "No change."), ("b", ttl[1], "same", "No change on screen. The meal is stored complete."), ("c", ttl[2], "changed", "<b>New:</b> no red message. The day counts the lunch: 549 kcal."), ("d", ttl[3], "changed", "<b>New:</b> the meal is there, with How was it? ›.")]
+    how = "The phone's screen, 390 by 1100. No blue outline in the new row: what is new is that the red message and the empty day do not come."
+    words = "29 November 2026, 11:16: C. Bug. 11:34: There was also an error message when I opened Chrome. That showed up as well when I closed and opened the page. 11:49: check the file and let me know how to fix the bug."
 elif ID == "B176":
     ttl = ["Today: the cooked meal", "Today: the logged meal", "How was it?", "The count, opened"]; taps = ["I tap<br>I ate it ›", "I tap How<br>was it? ›", "I tap<br>the link"]
     sub = "the whole Lazy Burek, 4 portions, cooked for lunch; a phone 360 wide"

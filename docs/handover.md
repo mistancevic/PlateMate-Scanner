@@ -75,6 +75,17 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 29 November 2026, 11:55
+
+B178 comes first: a hotfix, alone as 0.3.202, checks Middle. Drawn (board Stories307, Page 6), waits for Coach Milan's Go. B173 to B176 move to 0.3.203. Advice given: no Promote of 0.3.201 before B178.
+
+- The bug: in 0.3.201, I ate it › (JourneyScreen.tsx, saveEat) writes a card with taste undefined. parseState in src/pilot.ts demands a text, so at the next open the phone's whole stored copy is refused: the red message app.storedUnreadable, the app starts from empty; with an account the data comes back and the message returns at every open. Found in Coach Milan's backup (3 of 97 cards without taste, all of 29 November; the file is not in the repo).
+- The fix, tried in a scratch build (/home/claude/work/b178, not committed): taste is the empty text in saveEat; repairState fills a missing taste with the empty text. His file then reads, 97 cards.
+- Why the checks missed it: no walkthrough closes and opens the app between I ate it › and How was it?. The new checks are B178 AC1 to AC5.
+- B177 (state next, no board): a cooked dish with no meal set has no card on Today, only the strip; Plan plans it a second time; the Plate tab is an empty plate during a cook; a meal picked in the past with the pencil is logged before Start cooking. Not explained: his snack logged at 11:13 with no tap he remembers.
+- DT357 (later): Dev data, Admin and Support under one umbrella (he looked for Backup: it is Menu, Support, Tools).
+- Tools: shot202.cjs ONLY=78 (BOARD_ROOT=/home/claude/work/b178 with ROWS=new), gen202.py BOARD=B178.
+
 ## State, 29 November 2026, 11:00
 
 Coach Milan is testing 0.3.201 scenario by scenario (A to H) and reports findings. Four tickets are drawn from them, state Now, waiting for his Go; nothing in the app is changed. Plan (Claude's to decide, told to him): one small release, 0.3.202, checks Light plus the German sweep (words change).

@@ -1,0 +1,58 @@
+{
+ "id": "B178",
+ "title": "After I ate it, the next time the app opens the phone's data cannot be read",
+ "boardTitle": "B178: I ate it writes a complete meal; a meal already hit is healed when the app opens",
+ "opportunity": {
+  "from": "Coach Milan 29 November 2026, 11:34, on Preview, scenario C: there was also an error message when I opened Chrome; it showed up as well when I closed and opened the page. 11:49: his backup file, checked with the app's own rules: three meals of today without the field for how it tasted, all logged with I ate it ›.",
+  "job": "Open the app and find my day as I left it.",
+  "kind": "Could not do it, a bug: a red message at every open, and on a phone with no account the day is empty.",
+  "why_now": "New in 0.3.201 (DT312). It hits everyone who taps I ate it › and does not rate the meal before closing the app. It comes before any other ticket."
+ },
+ "problem": "I ate it › logs the meal without a value for how it tasted, because that is asked later on How was it?. When the app opens it checks the stored data, and the check demands that field on every meal. One such meal makes the whole stored copy unreadable: the red message Stored pilot data could not be read shows, and the app starts from empty. With an account the data comes back from the account, and the message returns at every open. In a run with no account the day stays empty.",
+ "story": "When I tap I ate it › and close the app, I want my day to be there when I open it again, so that I can trust what I logged.",
+ "now": "src/screens/JourneyScreen.tsx writes taste as nothing for a meal logged by I ate it ›. Every other way of logging writes an empty text. No walkthrough closes and opens the app between I ate it › and How was it?.",
+ "proposed": "1. I ate it › writes the empty text, as every other way of logging does. 2. When the app opens, a meal without the field gets the empty text before the check, so a phone already hit reads its data again, with nothing lost. 3. New checks: I ate it ›, close, open: no red message and the meal is there; a stored copy with such a meal opens.",
+ "looked_at": "Loosening the check so the field may be missing: other code reads it as text; filling it once at the door is safer. Rolling 0.3.201 back: phones already hit would still hold the unreadable meal.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Alone as 0.3.202, a hotfix, checks Middle. B173 to B176 move to 0.3.203.",
+ "short": "I ate it writes a complete meal; meals logged in 0.3.201 are healed when the app opens",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Close and open after I ate it",
+   "text": "Given Lazy Burek cooked for lunch and logged with I ate it ›, when I close the app and open it again, then no red message shows and Today has the meal with How was it? ›"
+  },
+  {
+   "id": "AC2",
+   "title": "A phone already hit",
+   "text": "Given a stored copy with three meals that have no taste field, as in Coach Milan's backup of 29 November, when the app opens, then no red message shows, all meals are there and each of the three has an empty taste"
+  },
+  {
+   "id": "AC3",
+   "title": "The phone saves again",
+   "text": "Given that phone, when I log one more meal and open the app again, then the new meal is there"
+  },
+  {
+   "id": "AC4",
+   "title": "How was it? unchanged",
+   "text": "Given a meal logged with I ate it ›, when I open its card, then it still offers How was it? › and the page's button says Save"
+  },
+  {
+   "id": "AC5",
+   "title": "The strip too",
+   "text": "Given a cooked dish with no meal set, logged with I ate it › on the strip and Which meal was it?, when I close and open the app, then no red message shows"
+  }
+ ],
+ "unchanged": [
+  "What I ate it › does on screen: logged at once, no page between.",
+  "How was it? and Change this meal.",
+  "The check itself for everything else: a file that is not a Chef Mealan backup is still refused.",
+  "The red message for data that really cannot be read."
+ ],
+ "checks": "Middle: the unit tests with new ones for the door (AC2) and the written card; the build; one-cook with a close and open after every I ate it › (AC1, AC5) and after How was it?; a new walkthrough stored-heal for AC2 and AC3; cook-eat's users of I ate it; the backup and restore walkthroughs; design-rules. No words change, so no German sweep. About 30 walkthroughs.",
+ "details": [
+  "src/screens/JourneyScreen.tsx, saveEat: taste is the empty text.",
+  "src/pilot.ts, repairState: a card with no taste gets the empty text (it runs before the check, for the phone's copy and for a backup file).",
+  "Checked on Coach Milan's backup: before, the check fails on 3 of 97 meals; with the fix all 97 read. The file is not in the repo.",
+  "The pictures: a local run with no account, so after the red message the day is empty; with an account the data comes back from the account, as on Coach Milan's phone."
+ ]
+}

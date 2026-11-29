@@ -13,7 +13,7 @@
  "now": "The card in the meal's place: the meal and its time, the name, Cooked, ready to eat (or Cooking now, step 2 of 3), one button.",
  "proposed": "The card gets the small square picture the planned meal's card has, 56 px, left of the name: the photo of my meal taken in the cook when there is one, else the recipe's photo, else the blank tile with the fork and knife. The same for a cook left in the middle (Cooking now, Go on ›) and for the question after 30 minutes.",
  "looked_at": "A picture only when there is one: the card would change shape from meal to meal; the blank tile is what planned meals with no picture show already.",
- "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.202.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.203.",
  "short": "The cooked meal's card on Today shows the meal's or the recipe's photo",
  "ac": [
   {

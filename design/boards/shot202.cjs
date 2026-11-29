@@ -68,7 +68,7 @@ const M = {};
   const setMeal = async (p, meal) => { await p.locator(".plan-line-pen").click(); await sleep(400); await p.locator(".meal-line-open .pcal-row").filter({ hasText: new RegExp("^\\s*(✓\\s*)?" + meal) }).first().click(); await sleep(600); };
   const mark = (p, sels) => p.evaluate(([Q_, sels, MARK]) => { eval(Q_ + "globalThis.__q = q"); for (const m of sels) globalThis.__q(m).forEach((e) => { e.dataset.bm = "1"; e.style.cssText += ";" + MARK; }); }, [Q_, sels, MARK]);
   try {
-    if (process.env.ONLY !== "76") {
+    if (!process.env.ONLY) {
     // ---- B174: the cooked meal's card on Today ----
     let p = await open("/my-recipes/m-burek");
     await shot(p, `74-${N}a`, ".rq-actions", ".rq-actions"); await tap(p, "Put it on the Plate"); await setMeal(p, "Lunch");
@@ -102,6 +102,7 @@ const M = {};
     p = await open("/my-recipes/m-om"); await mark(p, [".rq-mark small"]); await shot(p, `75-${N}e`, ".rq-mark", ".rq-mark"); await clean(p);
     await mark(p, [".rq-under"]); await shot(p, `75-${N}f`, ".rq-actions", ".rq-actions"); await p.context().close();
     }
+    if (process.env.ONLY === "76")
     // ---- B176: How was it? for a whole recipe: one counter (a phone 360 wide, as Coach Milan's) ----
     { const p = await open("/my-recipes/m-burek"); await p.setViewportSize({ width: 360, height: 900 }); await tap(p, "Put it on the Plate");
       await p.getByRole("button", { name: /The whole recipe/ }).first().click(); await sleep(700); await setMeal(p, "Lunch"); await tap(p, "Start cooking ›");
@@ -115,6 +116,15 @@ const M = {};
       await mark(p, NEW ? [".pm-made-open"] : [".pm-made"]); await p.locator(".pm-form").screenshot({ path: `${R}/76-${N}c.png` }); await clean(p);
       if (NEW) { await p.locator(".pm-made-open").click(); await sleep(400); await mark(p, [".pm-made"]); await p.locator(".pm-form").screenshot({ path: `${R}/76-${N}d.png` }); }
       console.log("76 done"); await p.context().close(); }
+    // ---- B178: I ate it, then the app closed and opened (BOARD_ROOT=/home/claude/work/b178 for the new row) ----
+    if (process.env.ONLY === "78") { const p = await open("/my-recipes/m-burek", true); await p.setViewportSize({ width: 390, height: 1100 }); await tap(p, "Put it on the Plate"); await setMeal(p, "Lunch"); await tap(p, "Start cooking ›");
+      await p.getByRole("button", { name: "Buttons only" }).click(); await sleep(400);
+      for (let i = 0; i < 25 && !(await p.locator(".cook-to-eat").count()); i++) { const s1 = p.getByRole("button", { name: /Step 1 ›/ }).first(); if (await s1.count()) await s1.click(); else await p.locator(".cook-mode").getByRole("button", { name: /^Next ›|^Done/ }).first().click(); await sleep(350); }
+      await p.locator(".cook-to-eat").click(); await sleep(1500); await p.evaluate(() => document.querySelector(".next-meal").scrollIntoView({ block: "center" })); await mark(p, [".next-cook .pill-primary"]); await sleep(300); await p.screenshot({ path: `${R}/78-${N}a.png` }); await clean(p);
+      await p.locator(".next-cook").getByRole("button", { name: "I ate it ›" }).click(); await sleep(1800); await p.evaluate(() => document.querySelector(".meal-how").scrollIntoView({ block: "center" })); await sleep(300); await p.screenshot({ path: `${R}/78-${N}b.png` });
+      await p.reload(); await sleep(1500); console.log("78 after open:", (await p.locator("body").innerText()).includes("could not be read") ? "RED MESSAGE" : "no message", "cards", await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.length));
+      await p.screenshot({ path: `${R}/78-${N}c.png` }); await sleep(4500); await p.evaluate(() => { const h = document.querySelector(".meal-how"); if (h) h.scrollIntoView({ block: "center" }); }); await sleep(300); await p.screenshot({ path: `${R}/78-${N}d.png` });
+      await p.context().close(); }
   } catch (e) { console.log("ERR", e.message); }
   await b.close(); s.kill();
 })();
