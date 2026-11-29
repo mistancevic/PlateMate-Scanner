@@ -9,6 +9,8 @@ import {
   Ingredient,
   numberInput,
   parseState,
+  openState,
+  takeRecord,
   freshState,
   repairState,
   portionTotals,
@@ -160,4 +162,39 @@ test("B178: a taste that is not a text is still refused, and a file that is no b
   const meal = { id: "m1", title: "x", savedAt: "2026-11-29T09:48:36.138Z", portion: 100, items: [{ id: "i1", food: food("f1", {}), grams: 100, locked: false }] };
   assert.throws(() => parseState(JSON.stringify({ ...st, feedback: [{ id: "a", meal, status: "eaten", taste: 3, notes: "", createdAt: "2026-11-29T09:48:36.138Z" }] })));
   assert.throws(() => parseState(JSON.stringify({ hello: 1 })));
+});
+
+// ---- DT358 (0.3.204, board DT358): the app opens record by record ----
+const okMeal = (id: string) => ({ id, title: "R " + id, savedAt: "2026-11-29T09:00:00.000Z", portion: 100, items: [{ id: "i" + id, food: food("f" + id, { calories: 100, protein: 10 }), grams: 100, locked: false }] });
+const okCard = (id: string, extra: object = {}) => ({ id, meal: okMeal("m" + id), status: "eaten", taste: "", notes: "", createdAt: "2026-11-29T09:48:36.138Z", ...extra });
+test("DT358 AC1: 97 meals of which one has a status the app does not know: 96 load with every recipe and food, the one is set aside", () => {
+  const st = { ...freshState(), foods: [food("a", { calories: 100, protein: 10 }), food("b", { calories: 50, protein: 5 })], meals: [okMeal("r1"), okMeal("r2")], feedback: Array.from({ length: 97 }, (_, i) => okCard("c" + i, i === 40 ? { status: "cooked" } : {})) };
+  const raw = JSON.stringify(st);
+  assert.throws(() => parseState(raw), "the strict check still refuses the whole copy");
+  const o = openState(raw);
+  assert.equal(o.state!.feedback.length, 96); assert.equal(o.state!.meals.length, 2); assert.equal(o.state!.foods.length, 2);
+  assert.deepEqual(o.aside.map((a) => [a.kind, a.id]), [["cards", "c40"]]);
+  assert.equal((o.aside[0].data as any).status, "cooked", "the record is kept as it was stored");
+  assert.doesNotThrow(() => parseState(JSON.stringify(o.state)), "what loads passes the strict check, so the next save is a readable copy");
+});
+test("DT358: a bad recipe, a bad food and a bad food on the plate are each set aside alone; small fields take their empty value", () => {
+  const st: any = { ...freshState(), foods: [food("a", { calories: 100, protein: 10 }), { id: "x", name: 3 }], meals: [okMeal("r1"), { ...okMeal("r2"), portion: 0 }], feedback: [okCard("c1")], items: [{ id: "p1", food: food("a", { calories: 100, protein: 10 }), grams: 50, locked: false }, { id: "p2", food: null, grams: 5, locked: false }], title: 5, preferences: null, portion: -1 };
+  const o = openState(JSON.stringify(st));
+  assert.deepEqual(o.aside.map((a) => `${a.kind}/${a.id}`).sort(), ["foods/x", "plate/p2", "recipes/r2"]);
+  assert.equal(o.state!.foods.length, 1); assert.equal(o.state!.meals.length, 1); assert.equal(o.state!.items.length, 1); assert.equal(o.state!.feedback.length, 1);
+  assert.equal(o.state!.title, ""); assert.equal(o.state!.preferences, ""); assert.equal(o.state!.portion, null);
+  assert.doesNotThrow(() => parseState(JSON.stringify(o.state)));
+});
+test("DT358 AC4: a stored copy that is no Chef Mealan data gives no state: the caller keeps it aside whole", () => {
+  for (const raw of ["not json at all", JSON.stringify({ hello: 1 }), JSON.stringify({ ...freshState(), version: 7 }), JSON.stringify({ ...freshState(), foods: "none" }), "null"]) assert.equal(openState(raw).state, null, raw.slice(0, 20));
+  assert.equal(openState(JSON.stringify(freshState())).aside.length, 0);
+});
+test("DT358: a record from the account is repaired and checked as at the open; one the app cannot read is refused", () => {
+  const noTaste: any = okCard("c1"); delete noTaste.taste;
+  assert.equal((takeRecord("cards", noTaste) as any).taste, "", "B178's repair applies to the account's copy too");
+  assert.equal(takeRecord("cards", okCard("c2", { status: "cooked" })), null);
+  assert.equal(takeRecord("recipes", { ...okMeal("r1"), portion: 0 }), null);
+  assert.equal((takeRecord("recipes", okMeal("r1")) as any).id, "r1");
+  assert.equal((takeRecord("foods", food("a", { calories: 100, protein: 10 })) as any).id, "a");
+  assert.equal(takeRecord("foods", { id: "x" }), null); assert.equal(takeRecord("foods", null), null);
 });

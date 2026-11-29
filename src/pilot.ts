@@ -708,6 +708,45 @@ export function parseState(raw: string): PilotState {
     );
   return v;
 }
+// DT358 (0.3.204, board DT358; Coach Milan, Go 29 November 2026, 15:25): protection. One record the app cannot read must
+// never take the rest with it. On 29 November 2026 one meal stored without a taste made parseState refuse the whole stored
+// copy; the app started from empty, the phone hid 44 recipes and the foods and deleted their photos in the account.
+// parseState stays the strict check (a backup file to restore, the save check of the walkthroughs: everything the app writes
+// must pass it). openState is what the app opens with: each food, recipe and meal is checked on its own; one that fails is
+// set aside (kept on the phone for 30 days, see aside.ts) and everything else loads. Only a copy that is no Chef Mealan data
+// at all is set aside whole.
+export type AsideKind = "foods" | "recipes" | "cards" | "plate";
+export type AsidePart = { kind: AsideKind; id: string; data: unknown };
+const isCard = (f: any) => !!f && typeof f.id === "string" && isMeal(f.meal) && ["prepared", "eaten", "not-used"].includes(f.status) && typeof f.taste === "string" && typeof f.notes === "string" && typeof f.createdAt === "string";
+const idOf = (x: any, i: number) => (x && typeof x.id === "string" && x.id ? x.id : `no-id-${i}`);
+export function openState(raw: string): { state: PilotState | null; aside: AsidePart[] } {
+  let v: any;
+  try { v = repairState(JSON.parse(raw)); } catch { return { state: null, aside: [] }; }
+  if (!v || typeof v !== "object" || v.version !== 1 || !v.goals || typeof v.goals !== "object" || !Array.isArray(v.foods) || !Array.isArray(v.items) || !Array.isArray(v.meals) || !Array.isArray(v.feedback))
+    return { state: null, aside: [] };
+  const aside: AsidePart[] = [];
+  const keep = <T,>(list: any[], ok: (x: any) => boolean, kind: AsideKind): T[] => list.filter((x, i) => { if (ok(x)) return true; aside.push({ kind, id: idOf(x, i), data: x }); return false; });
+  v.foods = keep(v.foods, isFood, "foods");
+  v.meals = keep(v.meals, isMeal, "recipes");
+  v.feedback = keep(v.feedback, isCard, "cards");
+  v.items = keep(v.items, isItem, "plate");
+  // small fields that are not records: a wrong one takes its empty value, never the copy with it
+  for (const k of KEYS) if (!(v.goals[k] === null || (typeof v.goals[k] === "number" && Number.isFinite(v.goals[k]) && v.goals[k] >= 0))) v.goals[k] = null;
+  if (typeof v.preferences !== "string") v.preferences = "";
+  if (typeof v.title !== "string") v.title = "";
+  if (!(v.portion === null || (typeof v.portion === "number" && Number.isFinite(v.portion) && v.portion > 0))) v.portion = null;
+  return { state: v as PilotState, aside };
+}
+// One record as it comes from the account: repaired as at the open, then checked. null: the app cannot read it, so it is not
+// taken into the phone's copy (it stays in the account, untouched).
+export function takeRecord(kind: "foods" | "recipes" | "cards", data: unknown): unknown | null {
+  let x: any;
+  try { x = JSON.parse(JSON.stringify(data ?? null)); } catch { return null; }
+  if (!x || typeof x !== "object") return null;
+  const v = repairState({ foods: kind === "foods" ? [x] : [], meals: kind === "recipes" ? [x] : [], feedback: kind === "cards" ? [x] : [], items: [], title: "" });
+  const y = kind === "foods" ? v.foods[0] : kind === "recipes" ? v.meals[0] : v.feedback[0];
+  return (kind === "foods" ? isFood(y) : kind === "recipes" ? isMeal(y) : isCard(y)) ? y : null;
+}
 // A serving as the label read returns it: grams between 5 and 500 and a short unit name, or nothing
 export function servingOf(x: any): { grams: number; name: string } | undefined {
   if (!x || typeof x !== "object") return undefined;

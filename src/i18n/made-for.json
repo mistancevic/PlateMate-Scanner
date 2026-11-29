@@ -4216,7 +4216,6 @@
     "screen.app.savedPhotosWhy": {"en":"Saved to your account. Photos: {why}","area":"Words used across the app","where":"Across the app","release":"0.3.103"},
     "screen.app.foldedIntoOne": {"en":"folded into one.","area":"Words used across the app","where":"Across the app","release":"0.3.103"},
     "screen.app.entriesFolded": {"en":"{n} entries of the same foods folded into one.","area":"Words used across the app","where":"Across the app","release":"0.3.103"},
-    "screen.app.storedUnreadable": {"en":"Stored pilot data could not be read. It has been preserved. Export the recovery backup before importing a valid backup or clearing this site's data.","area":"Words used across the app","where":"Across the app","release":"0.3.103"},
     "screen.app.browserCouldNotSave": {"en":"This browser could not save your changes. Export a backup before leaving.","area":"Words used across the app","where":"Across the app","release":"0.3.103"},
     "screen.app.notSavedYetWhy": {"en":"Not saved yet: {why}","area":"Words used across the app","where":"Across the app","release":"0.3.103"},
     "screen.app.tooSlow": {"en":"the connection is too slow right now","area":"Words used across the app","where":"Across the app","release":"0.3.103"},
@@ -5747,6 +5746,23 @@
     "screen.today.readySinceNothing": {"en":"Ready since {time}. Nothing is logged until you say.","area":"Today","where":"Today","release":"0.3.201"},
     "screen.today.notYet": {"en":"Not yet","area":"Today","where":"Today","release":"0.3.201"},
     "screen.today.notAfterAll": {"en":"Not after all","area":"Today","where":"Today","release":"0.3.201"},
-    "screen.strip.iAteItAria": {"en":"{lead}: {rest}. I ate it","area":"Cooking","where":"Cooking","release":"0.3.201"}
+    "screen.strip.iAteItAria": {"en":"{lead}: {rest}. I ate it","area":"Cooking","where":"Cooking","release":"0.3.201"},
+    "screen.aside.label": {"en":"A part of this phone's copy was set aside","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.oneMeal": {"en":"One meal on this phone could not be read","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.oneRecipe": {"en":"One recipe on this phone could not be read","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.oneFood": {"en":"One food on this phone could not be read","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.partTitle": {"en":"A part of this phone's copy could not be read","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.wholeTitle": {"en":"This phone's copy could not be read","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.textOneMeal": {"en":"Nothing was deleted. That meal is kept aside on this phone for 30 days, and everything else is here. Your account is untouched.","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.textOneRecipe": {"en":"Nothing was deleted. That recipe is kept aside on this phone for 30 days, and everything else is here. Your account is untouched.","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.textOneFood": {"en":"Nothing was deleted. That food is kept aside on this phone for 30 days, and everything else is here. Your account is untouched.","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.textPart": {"en":"Nothing was deleted. It is kept aside on this phone for 30 days ({what}), and everything else is here. Your account is untouched.","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.wholeText": {"en":"Nothing was deleted. The copy is kept aside on this phone for 30 days.","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.wholeAccount": {"en":"Your account's copy is loaded.","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.countMeals": {"en":"meals: {n}","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.countRecipes": {"en":"recipes: {n}","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.countFoods": {"en":"foods: {n}","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.save": {"en":"Save it as a file","area":"Words used across the app","where":"Across the app","release":"0.3.204"},
+    "screen.aside.ok": {"en":"OK","area":"Words used across the app","where":"Across the app","release":"0.3.204"}
   }
 }

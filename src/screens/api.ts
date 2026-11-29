@@ -116,6 +116,10 @@ export interface AppApi {
   personalize: () => Promise<void>;
   lookup: (code?: string) => Promise<void>;
   exportData: () => void;
+  // DT358: what the app could not read and keeps aside on the phone; null when there is nothing to say
+  aside: { meals: number; recipes: number; foods: number; whole: boolean; n: number; account: boolean } | null;
+  exportAside: () => void;
+  okAside: () => void;
   notify: (s: string) => void;
   setError: (s: string) => void;
   setBusy: (s: string) => void;

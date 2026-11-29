@@ -79,6 +79,7 @@ import { Starting } from "./components/Starting";
 import { Welcome, AdultOnly } from "./components/Welcome";
 import { openStats } from "./openStats";
 import { merge as mergeRecords, changes as recordChanges, forgetLost, type Known } from "./records";
+import { addAside, asideCount, currentAside, saveAside, unseenAside, type AsideEntry } from "./aside";
 import { recipeSig } from "./carry";
 import { bothPartOf, dishTaste, presetOf } from "./dishTaste";
 import { installBack, pushTab, startTab, tabOfPath, useBack, pathOfTab, MENU_PATH, menuTrailOf, recipeIdOfPath } from "./back";
@@ -159,6 +160,8 @@ import {
   numberInput,
 
   parseState,
+  openState,
+  takeRecord,
   PilotState,
   portionTotals,
   solveIngredient,
@@ -169,7 +172,6 @@ import {
 } from "./pilot";
 const STORE = "platemate-pilot-v1";
 
-let unreadableBackup: string | null = null;
 // B179 (0.3.203): the state started from empty (no stored copy, or one that could not be read): this phone's list of
 // records is not about this copy, so it starts empty too and the account's records all come in, as on a new phone
 let startedEmpty = false;
@@ -188,16 +190,22 @@ const loadKnown = (uid: string): Known => { try { const v = JSON.parse(localStor
 const saveKnown = (uid: string, k: Known) => { try { localStorage.setItem(recKey(uid), JSON.stringify(k)); } catch {} };
 const getGone = (): string[] => { try { const v = JSON.parse(localStorage.getItem(GONE) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
 const setGone = (ids: string[]) => { try { localStorage.setItem(GONE, JSON.stringify([...new Set(ids)].slice(-500))); } catch {} };
+// DT358 (0.3.204, board DT358): the app opens record by record (openState). What it cannot read is set aside on the phone
+// for 30 days (aside.ts) and everything else loads; a copy that is no Chef Mealan data at all is set aside whole.
+// B179: when the state started from empty, this phone's list of records is not about this copy and starts empty too.
+const idsOf = (st: PilotState) => ({ foods: st.foods.map((x) => x.id), recipes: st.meals.map((x) => x.id), cards: st.feedback.map((x) => x.id) });
+const leftByHand = (prev: ReturnType<typeof idsOf>, st: PilotState): string[] => { const now = idsOf(st); return (["foods", "recipes", "cards"] as const).flatMap((k) => { const have = new Set(now[k]); return prev[k].filter((id) => !have.has(id)).map((id) => `${k}/${id}`); }); };
+const BY_HAND = "chefmealan-by-hand";
+const getByHand = (): Record<string, string> => { try { const v = JSON.parse(localStorage.getItem(BY_HAND) || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } };
+const setByHand = (v: Record<string, string>) => { try { localStorage.setItem(BY_HAND, JSON.stringify(v)); } catch {} };
 const load = () => {
   try {
     const raw = localStorage.getItem(STORE);
     if (!raw) { startedEmpty = true; return freshState(); }
-    try {
-      return parseState(raw);
-    } catch {
-      unreadableBackup = raw; startedEmpty = true;
-      return freshState();
-    }
+    const o = openState(raw);
+    if (!o.state) { saveAside(addAside(currentAside(), [], raw, new Date().toISOString())); startedEmpty = true; return freshState(); }
+    if (o.aside.length) saveAside(addAside(currentAside(), o.aside, null, new Date().toISOString()));
+    return o.state;
   } catch {
     startedEmpty = true;
     return freshState();
@@ -351,6 +359,8 @@ export default function App() {
     [busy, setBusy] = useState(""),
     [message, setMessage] = useState(""),
     [error, setError] = useState(""),
+    // DT358: what was set aside at the open or at a read of the account; the card on Today shows what is not seen yet
+    [asideList, setAsideState] = useState<AsideEntry[]>(currentAside),
     [edit, setEdit] = useState<Food | null>(null),
     [image, setImage] = useState(""),
     [imageSet, setImageSet] = useState<string[]>([]),
@@ -413,7 +423,8 @@ export default function App() {
     // opened with the phone's copy while the account was still loading (slow network): edits made then count as newer
     localMode = useRef(false),
     idleRef = useRef(false),
-    prevFoodIds = useRef<string[]>(state.foods.map((f) => f.id));
+    prevFoodIds = useRef<string[]>(state.foods.map((f) => f.id)),
+    prevIds = useRef(idsOf(state));
   // ---- photos as files (storage release 1, canvas P0 to P2) ----
   // The phone keeps photos in its own photo store; the saved data carries none once they are safely there.
   // The account keeps them as image files. Keys: food:<id>, food:<id>:<n>, fb:<cardId>.
@@ -444,8 +455,10 @@ export default function App() {
         if (recRef.current.uid !== uid) return;
         // B179: a phone whose copy went wrong takes its records from the account again
         r.known = forgetLost(stateRef.current, r.known).known;
-        const m = mergeRecords(stateRef.current, remote, r.known, localStorage.getItem(STATE_AT) || new Date().toISOString());
+        // DT358: only what was deleted by hand stays away; what the app cannot read is not taken, and is kept aside
+        const m = mergeRecords(stateRef.current, remote, r.known, localStorage.getItem(STATE_AT) || new Date().toISOString(), { byHand: new Set(Object.keys(getByHand())), take: takeRecord });
         r.known = m.known;
+        if (m.refused.length) setAside(addAside(currentAside(), m.refused.map((x) => ({ kind: x.kind, id: x.id, data: x.data })), null, new Date().toISOString()));
         if (m.changed) {
           cur = m.state; fromCloud.current = true; setState(m.state);
           // photos of foods that came from the account: from the photo store, and from the account's files
@@ -454,9 +467,14 @@ export default function App() {
         }
         r.pulled = true;
       }
-      const c = recordChanges(cur, r.known, new Date().toISOString(), r.pulled);
+      const hand = getByHand();
+      const c = recordChanges(cur, r.known, new Date().toISOString(), r.pulled, new Set(Object.keys(hand)));
       if (c.ups.length || c.dels.length) await saveRecords(uid, c.ups, c.dels);
       r.known = c.next; saveKnown(uid, r.known);
+      // DT358: a deleted note that went out is done; an entry older than 60 days is dropped
+      { const sent = new Set(c.dels.map((d) => `${d.kind}/${d.id}`)), old = Date.now() - 60 * 86400000, h = getByHand(); let ch = false;
+        for (const k of Object.keys(h)) if (sent.has(k) || new Date(h[k]).getTime() < old) { delete h[k]; ch = true; }
+        if (ch) setByHand(h); }
       if (r.pulled && !remoteMeta.current.recordsMovedAt) { await markRecordsMoved(uid); remoteMeta.current = { ...remoteMeta.current, recordsMovedAt: new Date().toISOString() }; }
     } catch (e) {
       setCloudStatus({ ok: true, text: w("app.savedRecords", { why: explainCloudError(e) }), at: new Date().toISOString() });
@@ -639,12 +657,6 @@ export default function App() {
   }, [message, error]);
   useEffect(() => {
     try {
-      if (unreadableBackup !== null) {
-        setError(
-          w("app.storedUnreadable"),
-        );
-        return;
-      }
       writeLocal();
       syncPhotoStore();
       // a change made here, not one that came down from the account: stamp it, and remember any food that left the library
@@ -656,8 +668,16 @@ export default function App() {
         const now = new Set(state.foods.map((f) => f.id));
         const left = prevFoodIds.current.filter((id) => !now.has(id));
         if (left.length) setGone([...getGone(), ...left]);
+        // DT358: a record that left the copy in a change made here was deleted by hand (a Delete or Remove button, two
+        // entries of one food folded into one, a backup restored). Only these get a deleted note in the account; a record
+        // that is missing for any other reason is taken from the account again (records.ts).
+        const gone = leftByHand(prevIds.current, state);
+        if (gone.length) { const at = new Date().toISOString(), h = getByHand(); for (const k of gone) h[k] = at; setByHand(h); }
+        // a record that is here again (an undo, a backup restored) is no longer deleted
+        else { const h = getByHand(), ks = Object.keys(h); if (ks.length) { const now2 = idsOf(state), have = new Set((["foods", "recipes", "cards"] as const).flatMap((k) => now2[k].map((id) => `${k}/${id}`))); const back = ks.filter((k) => have.has(k)); if (back.length) { for (const k of back) delete h[k]; setByHand(h); } } }
       }
       prevFoodIds.current = state.foods.map((f) => f.id);
+      prevIds.current = idsOf(state);
     } catch {
       setError(
         w("app.browserCouldNotSave"),
@@ -722,7 +742,8 @@ export default function App() {
         setGone([...gone]);
         // the newer copy wins: a change made on this phone after the account's last save is kept and sent up, not overwritten
         const localAt = localStorage.getItem(STATE_AT) ?? "";
-        const phoneIsNewer = Boolean(remote) && !isEmptyState(state) && localAt > String(remote!.updatedAt ?? "");
+        // DT358 AC7: a phone that started from empty is never the newer one
+        const phoneIsNewer = Boolean(remote) && !startedEmpty && !isEmptyState(state) && localAt > String(remote!.updatedAt ?? "");
         if (phoneIsNewer) {
           const kept = { ...state, foods: state.foods.filter((f) => !gone.has(f.id)) };
           if (kept.foods.length !== state.foods.length) setState(kept);
@@ -737,7 +758,11 @@ export default function App() {
           // (0.3.68) a block that holds only the plate and settings (recordsOnly) is a real account copy, never an empty one
           // a real account copy replaces the phone; photos are merged back from the phone by id
           try {
-            const incoming = parseState(JSON.stringify(remote.state));
+            // DT358: the account's block is opened record by record too; what cannot be read is kept aside, the rest is taken
+            const ob = openState(JSON.stringify(remote.state));
+            if (!ob.state) throw new Error();
+            if (ob.aside.length) setAside(addAside(currentAside(), ob.aside, null, new Date().toISOString()));
+            const incoming = ob.state;
             if (remote.recordsOnly) { incoming.foods = state.foods; incoming.meals = state.meals; }
             incoming.foods = incoming.foods.filter((f) => !gone.has(f.id));
             const localPhoto = new Map(state.foods.map((f) => [f.id, f.photo]));
@@ -1691,9 +1716,16 @@ export default function App() {
       setBusy("");
     }
   }
+  // DT358 (board DT358.2a): what was set aside, as one file; OK marks it seen, so the card does not come again for it
+  const setAside = (l: AsideEntry[]) => { saveAside(l); setAsideState(l); };
+  function exportAside() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ app: "chefmealan", kind: "set-aside", version: String(import.meta.env.VITE_VERSION ?? ""), at: new Date().toISOString(), parts: currentAside() }, null, 2)], { type: "application/json" }));
+    const a = document.createElement("a"); a.href = url; a.download = `chefmealan-set-aside-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+  }
+  const okAside = () => setAside(currentAside().map((e) => ({ ...e, seen: true })));
   function exportData() {
     const url = URL.createObjectURL(
-      new Blob([unreadableBackup ?? JSON.stringify(state, null, 2)], {
+      new Blob([JSON.stringify(state, null, 2)], {
         type: "application/json",
       }),
     );
@@ -1829,6 +1861,7 @@ export default function App() {
   const screenProps: AppApi = {
     state, setState, setCamera, setMode, blank, add, updateItem,
     saveMeal, mix, personalize, lookup, exportData, notify, setError, setBusy,
+    aside: unseenAside(asideList).length ? { ...asideCount(asideList), account: Boolean(user) } : null, exportAside, okAside,
     api, setImage, setEdit, setGoalsOpen, setAccessOpen, setReviewMeal,
     setFeedback, setAdjustId, adjustId, limits, setLimits, options, pending,
     setPending, barcode, setBarcode, query, setQuery, busy, services, totals,
@@ -2876,7 +2909,6 @@ export default function App() {
             try {
               if (f.size > 5_000_000) throw new Error(w("app.backupTooLarge"));
               const data = parseState(await f.text());
-              unreadableBackup = null;
               setState(data);
               notify(w("app.backupImported"));
             } catch (err: any) {

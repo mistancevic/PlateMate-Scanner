@@ -208,6 +208,18 @@ export function HomeScreen(p: AppApi) {
     <>
       {/* R24 (0.2.51, board RS24): the day stays in sight while you scroll: Today, Tomorrow, Earlier */}
       <DayBand day={w("today.headToday")} date={longDate(new Date(now))} />
+      {/* DT358 (0.3.204, board DT358.2a): what the app could not read is set aside, never the whole copy; said once, in plain words */}
+      {p.aside && (() => { const a = p.aside, one = !a.whole && a.n === 1, kind = a.meals ? "Meal" : a.recipes ? "Recipe" : "Food";
+        const what = [a.meals ? w("aside.countMeals", { n: a.meals }) : "", a.recipes ? w("aside.countRecipes", { n: a.recipes }) : "", a.foods ? w("aside.countFoods", { n: a.foods }) : ""].filter(Boolean).join(", ");
+        return (
+          <section className="card aside-card" role="status" aria-label={w("aside.label")}>
+            <b>{a.whole ? w("aside.wholeTitle") : one ? w(`aside.one${kind}` as "aside.oneMeal") : w("aside.partTitle")}</b>
+            <small>{a.whole ? `${w("aside.wholeText")}${a.account ? ` ${w("aside.wholeAccount")}` : ""}` : one ? w(`aside.textOne${kind}` as "aside.textOneMeal") : w("aside.textPart", { what })}</small>
+            <div className="button-row aside-acts">
+              <button type="button" className="pill pill-small" onClick={p.exportAside}>{w("aside.save")}</button>
+              <button type="button" className="pill pill-small pill-primary" onClick={p.okAside}>{w("aside.ok")}</button>
+            </div>
+          </section>); })()}
       <section className="plan">
         {/* the goal is the headline and the way in; whose and who set it is one small line above it */}
         <div className="plan-goal">
