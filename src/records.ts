@@ -72,6 +72,23 @@ export function changes(state: any, known: Known, now: string, mayDelete: boolea
   return { ups, dels, next };
 }
 
+// B179 (0.3.203, board B179; Coach Milan, Go 29 November 2026, 13:37): a phone whose copy went wrong. When more than half of
+// a kind, and more than five, are on the list and not on the phone, a person did not delete them: the phone's copy was lost
+// (in 0.3.201 a stored copy that could not be read made the app start from empty, and the list stayed). `changes` already
+// sends no deleted notes then; here those entries leave the list, so `merge` takes the records from the account again
+// instead of reading them as "deleted here, not sent yet". The same measure as the safety valve, so the two never disagree.
+export const lostOf = (state: any, known: Known, kind: Kind): string[] => {
+  const ids = new Set(listOf(state, kind).map((x: any) => x?.id));
+  const mine = Object.keys(known).filter((k) => k.startsWith(`${kind}/`) && known[k].sig !== "-");
+  const gone = mine.filter((k) => !ids.has(k.slice(kind.length + 1)));
+  return gone.length > 5 && gone.length > mine.length / 2 ? gone : [];
+};
+export function forgetLost(state: any, known: Known): { known: Known; lost: number } {
+  const next: Known = { ...known }; let lost = 0;
+  for (const kind of KINDS) for (const k of lostOf(state, known, kind)) { delete next[k]; lost++; }
+  return { known: lost ? next : known, lost };
+}
+
 // Take the account's records into the phone's copy: for each record the newest wins. A record changed on this phone and
 // not sent yet counts as changed at `localAt` (the phone's last change). Photos stay with the phone's copy of a record.
 export function merge(state: any, remote: Remote, known: Known, localAt: string): { state: any; known: Known; changed: boolean } {

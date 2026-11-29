@@ -78,7 +78,7 @@ import { LandingScreen } from "./screens/LandingScreen";
 import { Starting } from "./components/Starting";
 import { Welcome, AdultOnly } from "./components/Welcome";
 import { openStats } from "./openStats";
-import { merge as mergeRecords, changes as recordChanges, type Known } from "./records";
+import { merge as mergeRecords, changes as recordChanges, forgetLost, type Known } from "./records";
 import { recipeSig } from "./carry";
 import { bothPartOf, dishTaste, presetOf } from "./dishTaste";
 import { installBack, pushTab, startTab, tabOfPath, useBack, pathOfTab, MENU_PATH, menuTrailOf, recipeIdOfPath } from "./back";
@@ -86,7 +86,7 @@ import { clearKept } from "./kept";
 // DT168: which account this phone's data belongs to
 const PHONE_OWNER = "chefmealan-phone-owner";
 import { RecipePage, RecipesPage, type MemberTools } from "./screens/RecipePages";
-import { logPhoto, photosOf, withPhotos, withoutStored, looseIn, loosePhotosOf, sig, fileOf, keyOf, isPreview, isOrphan, storeOk, storeAll, storePut, storeDel, storeClear, photosWanted, realPhotosOf, isDrawn, recipePhotosOf, withRecipePhotos, recipeHasPhotos } from "./photos";
+import { logPhoto, photosOf, withPhotos, withoutStored, looseIn, loosePhotosOf, sig, fileOf, keyOf, isPreview, isOrphan, mayDropPhoto, storeOk, storeAll, storePut, storeDel, storeClear, photosWanted, realPhotosOf, isDrawn, recipePhotosOf, withRecipePhotos, recipeHasPhotos } from "./photos";
 import { coversFromCooks, needsCover, cardHasPhoto } from "./covers";
 import { itemsOf as itemsOfShared, foodMatcher, type SharedRecipe } from "./members";
 import { LegalScreen, legalPageFromPath } from "./screens/LegalScreen";
@@ -170,6 +170,9 @@ import {
 const STORE = "platemate-pilot-v1";
 
 let unreadableBackup: string | null = null;
+// B179 (0.3.203): the state started from empty (no stored copy, or one that could not be read): this phone's list of
+// records is not about this copy, so it starts empty too and the account's records all come in, as on a new phone
+let startedEmpty = false;
 // a request that does not answer in time ends with "timeout" instead of waiting forever
 // 0.3.62: a meal of the plan by its day: today's lunch, Sunday's dinner
 const fillingName = (f: { dayName: string; name: string }) => `${f.dayName === "today" ? "today's" : `${f.dayName}'s`} ${f.name.toLowerCase()}`;
@@ -188,14 +191,15 @@ const setGone = (ids: string[]) => { try { localStorage.setItem(GONE, JSON.strin
 const load = () => {
   try {
     const raw = localStorage.getItem(STORE);
-    if (!raw) return freshState();
+    if (!raw) { startedEmpty = true; return freshState(); }
     try {
       return parseState(raw);
     } catch {
-      unreadableBackup = raw;
+      unreadableBackup = raw; startedEmpty = true;
       return freshState();
     }
   } catch {
+    startedEmpty = true;
     return freshState();
   }
 };
@@ -438,6 +442,8 @@ export default function App() {
       if (pull) {
         const remote = await loadRecords(uid);
         if (recRef.current.uid !== uid) return;
+        // B179: a phone whose copy went wrong takes its records from the account again
+        r.known = forgetLost(stateRef.current, r.known).known;
         const m = mergeRecords(stateRef.current, remote, r.known, localStorage.getItem(STATE_AT) || new Date().toISOString());
         r.known = m.known;
         if (m.changed) {
@@ -489,7 +495,7 @@ export default function App() {
           if (k.startsWith("loose:")) looseSent++;
         }
         for (const k of [...fr.up.keys()]) {
-          if (now.has(k) || !isOrphan(k, st)) continue;
+          if (now.has(k) || !mayDropPhoto(k, st, recRef.current.uid === fr.uid ? recRef.current.known : {})) continue; // B179: until the list is loaded, no photo of a missing record goes
           await deletePhotoFile(fr.uid, fileOf(k)); fr.up.delete(k); saveUp();
           if (k.startsWith("loose:")) logPhoto({ key: k, what: "account-deleted" });
         }
@@ -502,13 +508,15 @@ export default function App() {
       setCloudStatus({ ok: true, text: w("app.savedPhotosWhy", { why: explainCloudError(e) }), at: new Date().toISOString() });
     } finally { fr.running = false; }
   };
+  // B179: who is signed in, for the photo store (a phone with no account has no list of records)
+  const userRef179 = useRef<string | null>(null); userRef179.current = user?.uid ?? null;
   const syncPhotoStore = () => {
     const ph = photoRef.current;
     if (!ph.ok || !ph.ready) return;
     const st = stateRef.current, now = photosOf(st);
     const put: [string, string][] = [];
     for (const [k, v] of now) if (ph.known.get(k) !== sig(v)) { put.push([k, v]); ph.known.set(k, sig(v)); ph.stored.delete(k); }
-    const del = [...ph.known.keys()].filter((k) => !now.has(k) && isOrphan(k, st));
+    const del = [...ph.known.keys()].filter((k) => !now.has(k) && mayDropPhoto(k, st, cloudEnabled && userRef179.current ? (recRef.current.uid === userRef179.current ? recRef.current.known : {}) : null)); // B179
     del.forEach((k) => { ph.known.delete(k); ph.stored.delete(k); if (k.startsWith("loose:")) logPhoto({ key: k, what: "phone-deleted" }); });
     if (put.length || del.length) {
       ph.busy = ph.busy.then(async () => {
@@ -786,7 +794,7 @@ export default function App() {
       cloudLoaded.current = true;
       setProfileReady(true);
       setFilesFor(user.uid);
-      recRef.current = { uid: user.uid, known: loadKnown(user.uid), pulled: false, running: false, again: false, againPull: false };
+      recRef.current = { uid: user.uid, known: startedEmpty ? {} : loadKnown(user.uid), pulled: false, running: false, again: false, againPull: false };
       void syncRecords(true);
     })();
     return () => { stale = true; };
