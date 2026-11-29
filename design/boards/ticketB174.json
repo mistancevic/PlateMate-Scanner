@@ -1,0 +1,50 @@
+{
+ "id": "B174",
+ "title": "The cooked meal's card on Today has no photo",
+ "boardTitle": "B174: the cooked meal's card on Today shows the recipe's photo",
+ "opportunity": {
+  "from": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: on Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe.",
+  "job": "See on Today what waits to be eaten, at a glance.",
+  "kind": "Looks broken: the planned meal's card has a picture, the same meal cooked has none, and gets it back once eaten.",
+  "why_now": "The card is new in 0.3.201 (DT312): missed there."
+ },
+ "problem": "After Cooked ›, the meal's place on Today shows the name, Cooked, ready to eat and I ate it ›, with no picture. Before cooking the planned meal's card has one, and after I ate it the logged meal has one.",
+ "story": "When my cooked meal waits on Today, I want to see its picture, so that the card is the same meal I planned and will log.",
+ "now": "The card in the meal's place: the meal and its time, the name, Cooked, ready to eat (or Cooking now, step 2 of 3), one button.",
+ "proposed": "The card gets the small square picture the planned meal's card has, 56 px, left of the name: the photo of my meal taken in the cook when there is one, else the recipe's photo, else the blank tile with the fork and knife. The same for a cook left in the middle (Cooking now, Go on ›) and for the question after 30 minutes.",
+ "looked_at": "A picture only when there is one: the card would change shape from meal to meal; the blank tile is what planned meals with no picture show already.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.202.",
+ "short": "The cooked meal's card on Today shows the meal's or the recipe's photo",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The recipe's photo",
+   "text": "Given Lazy Burek with a photo, on the Plate for today's lunch, when I cook it and tap Cooked ›, then lunch's card on Today shows the recipe's photo left of the name"
+  },
+  {
+   "id": "AC2",
+   "title": "My own photo first",
+   "text": "Given a photo of my meal taken on the cook's last screen, when I tap Cooked ›, then the card shows my photo, not the recipe's"
+  },
+  {
+   "id": "AC3",
+   "title": "No photo at all",
+   "text": "Given a new dish with no photo, set for lunch, when I tap Cooked ›, then the card shows the blank tile, as a planned meal with no picture does"
+  },
+  {
+   "id": "AC4",
+   "title": "Left in the middle",
+   "text": "Given the cook of Lazy Burek closed on step 2, when I open Today, then the card Cooking now, step 2 of 3 shows the recipe's photo too"
+  }
+ ],
+ "unchanged": [
+  "The card's words and buttons: Cooked, ready to eat, I ate it ›; Go on ›; the question after 30 minutes.",
+  "The strip Ready to eat on other pages, and on Today when no meal was set: no picture, as now.",
+  "The planned meal's card and the logged meal's card."
+ ],
+ "checks": "Light, with B173 and B175: the unit tests, the build, new checks in one-cook for AC1 to AC4, and today's walkthroughs (today-next, design-rules, accessibility).",
+ "details": [
+  "src/screens/HomeScreen.tsx, .next-cook: Picture with the cook's own photo (cook.ui.final), else pictureOfRecipe of the cook's recipe (recipeId or plateRecipeId).",
+  "The pictures: before from main, 0.3.201; new from a scratch build, not committed. The recipe's photo here is a test picture of a plate."
+ ]
+}

@@ -5294,6 +5294,243 @@
       "short": "Plan shows a meal eaten today; Save asks when the meal is already eaten; delete ends the cook",
       "rel": "Built in 0.3.191; Go 23 November 2026, 22:57",
       "version": "0.3.191"
+    },
+    {
+      "id": "B173",
+      "title": "The cook's Back, Repeat and Next jump from step to step",
+      "epic": "cook",
+      "state": "now",
+      "why": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: transition to Step 3 from Step 2, we have a jump of the button due to block design.",
+      "opportunity": {
+        "from": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: transition to Step 3 from Step 2, we have a jump of the button due to block design.",
+        "job": "Cook a recipe step by step with wet or busy hands, tapping Next without looking for it.",
+        "kind": "A risk of a wrong tap: the row moves, so a second tap lands on Repeat, on Ask or on nothing.",
+        "why_now": "DT312 made the cook the one way to make every plate, so every cooked meal passes these buttons."
+      },
+      "problem": "The three buttons sit under the step's card, so their place depends on how long the step is. In the pictures, on a phone 390 by 760: Get it ready 474 px from the top, step 1 at 522, steps 2 and 3 at 388. Each tap on Next can move the button I just tapped.",
+      "story": "When I cook step by step, I want Back, Repeat and Next always at the same place, so that I tap without looking.",
+      "proposed": "The row is pinned to the bottom of the cook, on a band in the page's colour with a thin line on top, as wide as the cook (at most 560 px), clear of the phone's home bar. Get it ready and every step have it at the same place. The page scrolls behind it and ends with room, so the last line is never under the row. The cook's last screen has no row, as now: Cooked › stays in its card, under the photo and the question.",
+      "looked_at": "A step card with a fixed height, so the row stays where it is: long steps would scroll inside the card, short ones leave a hole. Pin Cooked › too: the last screen is read from the top (photo, How did the cooking go?), and a pinned Cooked › would invite the tap before the question; not chosen.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.202.",
+      "checks": "Light, with B174 and B175 in one release: the unit tests, the build, a new walkthrough cook-pinned for AC1 to AC5, and the walkthroughs that pass the cook: one-cook, cook-mode, voice-commands, cook-eat users, design-rules, accessibility. About 20 walkthroughs.",
+      "board": "Stories303",
+      "where": "Page 6",
+      "ac": [
+        {
+          "id": "AC1",
+          "title": "The same place on every step",
+          "text": "Given the cook of Lazy Burek on a phone 390 by 760, when I go from Get it ready to step 1, step 2 and step 3, then Back, Repeat and Next are each time at the same place, at the bottom of the screen"
+        },
+        {
+          "id": "AC2",
+          "title": "The page scrolls behind",
+          "text": "Given a step with the page longer than the screen, when I scroll to the end, then the row stays where it is and the last line of the page is above it"
+        },
+        {
+          "id": "AC3",
+          "title": "Typing a question",
+          "text": "Given the field Ask Chef Mealan about this step, when I tap into it, then the field is in view above the row"
+        },
+        {
+          "id": "AC4",
+          "title": "The last screen",
+          "text": "Given step 3, when I tap Done, then the cook's last screen has no pinned row and Cooked › is in its card as before"
+        },
+        {
+          "id": "AC5",
+          "title": "Sizes kept",
+          "text": "Given the pinned row, when it is measured, then each button is 58 px high and Next is the filled one on the right, as before"
+        }
+      ],
+      "unchanged": [
+        "The words, order and sizes of Back, Repeat and Next; Done on the last step.",
+        "Voice: next, back, repeat, timers; the page Voice while cooking.",
+        "The cook's last screen: the photo of the meal, How did the cooking go?, Cooked ›.",
+        "The Plate's own pinned step, Start cooking › or Eat it › (DT312).",
+        "Use another screen and What's in it? stay in the page, reached by scrolling."
+      ],
+      "details": [
+        "src/index.css only: .cook-buttons fixed at the bottom of .cook-mode, z above the page; .cook-mode gets room at the bottom while the row is there; fields get a scroll margin.",
+        "The pictures: the phone's screen as it is, 390 by 760, nothing restyled; before from main, 0.3.201; new from a scratch build, not committed.",
+        "Measured: before 474, 522, 388, 388 px from the top; new 679 on all four."
+      ],
+      "short": "The cook's Back, Repeat and Next are pinned at the bottom, the same place on every step"
+    },
+    {
+      "id": "B174",
+      "title": "The cooked meal's card on Today has no photo",
+      "epic": "home",
+      "state": "now",
+      "why": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: on Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe.",
+      "opportunity": {
+        "from": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: on Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe.",
+        "job": "See on Today what waits to be eaten, at a glance.",
+        "kind": "Looks broken: the planned meal's card has a picture, the same meal cooked has none, and gets it back once eaten.",
+        "why_now": "The card is new in 0.3.201 (DT312): missed there."
+      },
+      "problem": "After Cooked ›, the meal's place on Today shows the name, Cooked, ready to eat and I ate it ›, with no picture. Before cooking the planned meal's card has one, and after I ate it the logged meal has one.",
+      "story": "When my cooked meal waits on Today, I want to see its picture, so that the card is the same meal I planned and will log.",
+      "proposed": "The card gets the small square picture the planned meal's card has, 56 px, left of the name: the photo of my meal taken in the cook when there is one, else the recipe's photo, else the blank tile with the fork and knife. The same for a cook left in the middle (Cooking now, Go on ›) and for the question after 30 minutes.",
+      "looked_at": "A picture only when there is one: the card would change shape from meal to meal; the blank tile is what planned meals with no picture show already.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.202.",
+      "checks": "Light, with B173 and B175: the unit tests, the build, new checks in one-cook for AC1 to AC4, and today's walkthroughs (today-next, design-rules, accessibility).",
+      "board": "Stories304",
+      "where": "Page 6",
+      "ac": [
+        {
+          "id": "AC1",
+          "title": "The recipe's photo",
+          "text": "Given Lazy Burek with a photo, on the Plate for today's lunch, when I cook it and tap Cooked ›, then lunch's card on Today shows the recipe's photo left of the name"
+        },
+        {
+          "id": "AC2",
+          "title": "My own photo first",
+          "text": "Given a photo of my meal taken on the cook's last screen, when I tap Cooked ›, then the card shows my photo, not the recipe's"
+        },
+        {
+          "id": "AC3",
+          "title": "No photo at all",
+          "text": "Given a new dish with no photo, set for lunch, when I tap Cooked ›, then the card shows the blank tile, as a planned meal with no picture does"
+        },
+        {
+          "id": "AC4",
+          "title": "Left in the middle",
+          "text": "Given the cook of Lazy Burek closed on step 2, when I open Today, then the card Cooking now, step 2 of 3 shows the recipe's photo too"
+        }
+      ],
+      "unchanged": [
+        "The card's words and buttons: Cooked, ready to eat, I ate it ›; Go on ›; the question after 30 minutes.",
+        "The strip Ready to eat on other pages, and on Today when no meal was set: no picture, as now.",
+        "The planned meal's card and the logged meal's card."
+      ],
+      "details": [
+        "src/screens/HomeScreen.tsx, .next-cook: Picture with the cook's own photo (cook.ui.final), else pictureOfRecipe of the cook's recipe (recipeId or plateRecipeId).",
+        "The pictures: before from main, 0.3.201; new from a scratch build, not committed. The recipe's photo here is a test picture of a plate."
+      ],
+      "short": "The cooked meal's card on Today shows the meal's or the recipe's photo"
+    },
+    {
+      "id": "B175",
+      "title": "How to and three lines still name Prepare it, Eat and Change it first",
+      "epic": "setup",
+      "state": "now",
+      "why": "Found 29 November 2026 while checking the testers' How to list against 0.3.201, at Coach Milan's request: also test scenarios for Beta testers visible on the profile.",
+      "opportunity": {
+        "from": "Found 29 November 2026 while checking the testers' How to list against 0.3.201, at Coach Milan's request: also test scenarios for Beta testers visible on the profile.",
+        "job": "A tester follows a How to situation step by step and marks I did it or Didn't work.",
+        "kind": "Says something not true: a step names a button that is gone, so the tester stops and marks Didn't work.",
+        "why_now": "DT312 (0.3.201) removed Prepare it ›, Cooked. Next: Eat › and the Eat page; DT349 renamed Change it first to Put it on the Plate."
+      },
+      "problem": "Four How to situations name buttons that are gone: What should I eat now? (step 4), I cooked a big batch (steps 1 to 4), Make a recipe fit my target (steps 1 and 4), Cook hands free (step 5). Three lines elsewhere do the same: under Put it on the Plate (Then Make), the mark On paper (to the end of Eat), and the meal line's help (when you tap Eat or Ate it).",
+      "story": "When I follow a How to situation, I want each step to name the button I see, so that I get to the end.",
+      "proposed": "New words, in English, Srpski and German (Beta). What should I eat now? 4: Tap Fit to my target, then Start cooking ›. I cooked a big batch 1: Open a recipe that makes several, and tap Put it on the Plate. 2: On the Plate, pick The whole recipe, then Start cooking ›. 3: At the end, tap Cooked ›. When you have eaten, tap I ate it › on Today. 4: Tap How was it? ›, set how many it made and how many you ate, and Save. Make a recipe fit my target 1: Open the recipe and tap Put it on the Plate. 4: Tap Start cooking ›. Cook hands free 5: At the end, tap Cooked ›. Under Put it on the Plate: Then Start cooking. On paper: Cook it once, tap I ate it, and it says From the kitchen. The meal line: It counts in your day when you tap I ate it.",
+      "looked_at": "Rewriting all the situations: the other five were read against 0.3.201 and name buttons that are there.",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B174, 0.3.202.",
+      "checks": "Light, with B173 and B174: the unit tests, the build, how-to, how-to-make, how-to-photo, how-to-watch, whole-recipe-count (it follows I cooked a big batch), cook-mode, voice-commands, and the German sweep, since on-screen words change.",
+      "board": "Stories305",
+      "where": "Page 6",
+      "ac": [
+        {
+          "id": "AC1",
+          "title": "What should I eat now?",
+          "text": "Given How to, when I open What should I eat now?, then step 4 reads Tap Fit to my target, then Start cooking ›"
+        },
+        {
+          "id": "AC2",
+          "title": "I cooked a big batch",
+          "text": "Given How to, when I open I cooked a big batch, then steps 1 to 4 read as on B175.2b, and following them with the apple fritters logs 1 of 12 and the page How was it? asks how many I ate"
+        },
+        {
+          "id": "AC3",
+          "title": "Make a recipe fit my target",
+          "text": "Given How to, when I open Make a recipe fit my target, then step 1 says Put it on the Plate and step 4 says Tap Start cooking ›"
+        },
+        {
+          "id": "AC4",
+          "title": "Cook hands free",
+          "text": "Given How to, when I open Cook hands free, then step 5 reads At the end, tap Cooked ›"
+        },
+        {
+          "id": "AC5",
+          "title": "No button that is gone",
+          "text": "Given every line on screen in English, Srpski and German, when it is searched, then none says Prepare it, Next: Eat, to the end of Eat or Change it first"
+        },
+        {
+          "id": "AC6",
+          "title": "The three lines",
+          "text": "Given a recipe not cooked yet, when I open its page, then the mark says Cook it once, tap I ate it, and the line under Put it on the Plate says Then Start cooking"
+        }
+      ],
+      "unchanged": [
+        "The other five situations, their order, New, I did it and Didn't work, the marks testers already gave.",
+        "The video on Cook hands free (it shows the old last button until it is filmed again; a ticket of its own after this release)."
+      ],
+      "details": [
+        "src/i18n/en.json: howto.eatNow.s4, howto.bigBatch.s1 to s4, howto.fitTarget.s1 and s4, howto.handsFree.s5, recipe.onThePlateChangeFoods, recipe.markLinePaper, make.forMeal; Srpski and German through the language release.",
+        "The meal line's help shows only when no live line is there; it has no picture here.",
+        "cookmode.cookedNextEat stays as a label no screen reaches; removing it is a clean-up, not on screen."
+      ],
+      "short": "How to's four stale situations and three lines name today's buttons, in three languages"
+    },
+    {
+      "id": "B176",
+      "title": "How was it? shows two portion counters, and the first one is broken",
+      "epic": "plate",
+      "state": "now",
+      "why": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken.",
+      "opportunity": {
+        "from": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken.",
+        "job": "Say how much of a whole recipe I ate, right after eating.",
+        "kind": "Looks broken, and did not understand it: two counters with portions one above the other, and the + of the first on a line of its own.",
+        "why_now": "DT312 (0.3.201) moved these questions from the Eat page onto How was it?, where they are now the first thing on the page."
+      },
+      "problem": "For a whole recipe the page opens with two counters: Counted them? It made − 4 portions +, then Chef Mealan's You made 4 portions. How many did you eat? with − 1 portion +. They read as the same question asked twice. On a phone 360 wide the first row does not fit: the number, the word portions and the + fall onto a second line.",
+      "story": "When I say how much I ate, I want one counter and one question, so that I answer and go on.",
+      "proposed": "One counter on the page: Chef Mealan's question, then − 1 portion +, the kcal line and what is left. Under it a link: Not 4? Count what it made ›. A tap opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's question, as now. Always makes 6? shows as now once the number differs from the recipe's.",
+      "looked_at": "Only fixing the row so it fits: two counters still read as one job. Removing the count of what it made: it is how a batch that came out as 5 is counted right (DT81).",
+      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.202.",
+      "checks": "Light, with B173 to B175: the unit tests, the build, new checks in whole-recipe-count for AC1 to AC4 at 360 wide, one-cook, how-to (I cooked a big batch follows this page), and the German sweep.",
+      "board": "Stories306",
+      "where": "Page 6",
+      "ac": [
+        {
+          "id": "AC1",
+          "title": "One counter",
+          "text": "Given the whole Lazy Burek (4 portions) cooked and logged, when I tap How was it? ›, then the page shows one counter, 1 portion, under Chef Mealan's question, and the link Not 4? Count what it made ›"
+        },
+        {
+          "id": "AC2",
+          "title": "The count opens",
+          "text": "Given that page, when I tap the link, then It made − 4 portions + opens in the link's place"
+        },
+        {
+          "id": "AC3",
+          "title": "It fits",
+          "text": "Given a phone 360 wide, when the count is open, then −, the number, the word and + are on one line"
+        },
+        {
+          "id": "AC4",
+          "title": "The count still counts",
+          "text": "Given the count set to 5, when I look at the page, then Chef Mealan asks You made 5 portions. How many did you eat?, 4 portions are left, and Save keeps one fifth of the recipe as eaten"
+        },
+        {
+          "id": "AC5",
+          "title": "Three languages",
+          "text": "Given Srpski or German, when the page opens, then the link and It made are in that language"
+        }
+      ],
+      "unchanged": [
+        "How many did you eat?, its counter, the kcal line, what is left, the question for a big meal.",
+        "Always makes N? once the count differs from the recipe's.",
+        "A meal that is not a whole recipe: no counters, as now.",
+        "The rest of the page: How was it?, Your words, Photo, Save."
+      ],
+      "details": [
+        "src/components/PastMeal.tsx: the count of what it made moves under what is left, behind the link; src/index.css: its label takes the whole line.",
+        "Two new lines of words: Not {n}? Count what it made › and It made; make.countedThemItMade goes.",
+        "The pictures: a phone 360 wide, as Coach Milan's; before from main, 0.3.201; new from a scratch build, not committed."
+      ],
+      "short": "How was it? shows one counter; what the recipe made opens on a tap and fits a phone 360 wide"
     }
   ]
 }

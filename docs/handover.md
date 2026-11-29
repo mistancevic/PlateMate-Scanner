@@ -75,6 +75,21 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 29 November 2026, 11:00
+
+Coach Milan is testing 0.3.201 scenario by scenario (A to H) and reports findings. Four tickets are drawn from them, state Now, waiting for his Go; nothing in the app is changed. Plan (Claude's to decide, told to him): one small release, 0.3.202, checks Light plus the German sweep (words change).
+
+- B173, board Stories303, Page 6: the cook's Back, Repeat and Next pinned at the bottom (his scenario A: the row jumps between steps; measured 474, 522, 388 px, new 679).
+- B174, board Stories304: the cooked meal's card on Today shows the meal's own photo, else the recipe's, else the blank tile (scenario A).
+- B175, board Stories305: How to's four stale situations (eatNow, bigBatch, fitTarget, handsFree) and three lines (recipe.onThePlateChangeFoods, recipe.markLinePaper, make.forMeal) name today's buttons. Found while checking How to against 0.3.201.
+- B176, board Stories306: How was it? for a whole recipe has one counter; what it made opens behind a link (scenario B, 10:50: two counters for the same job, and the first row breaks on a phone 360 wide).
+
+Tools: design/boards/shot202.cjs (ROWS=new for the scratch build in /home/claude/work/b202, not committed; ONLY=76 for B176 alone), gen202.py (BOARD=B173 to B176), measure202.cjs, assets202.json, ticketB173 to B176.json. The scratch build holds a sketch of all four changes: index.css (cook buttons fixed; the count's label), HomeScreen.tsx (Picture on .next-cook), PastMeal.tsx (the count behind a link, two words hard-coded in English), en.json (the new words).
+
+Open with Coach Milan: his Go on the four boards; his answers to the eight proposals of 29 November (hotel question: leave as built; draw DT312's moved items as two more rows on its board; accept the items that went; the big plate guess noted in DT356; 30 minutes unchanged; the Happy paths card's words and one-cook listed; the System page: one step now, a full refresh as a Later ticket; videos: Cook hands free after 0.3.202, home clips after DT346); scenarios C to H.
+
+Still to do on the canvas for 0.3.201: mark board DT312 as built, the Srpski and Deutsch tables (release-pack.json, app-sr.json), the Happy paths card and the System page step. The Kanban is published with B173 to B176 (KANBAN_H 17330; the frame on the canvas is 8000).
+
 ## State, 29 November 2026, 02:25
 
 - 0.3.201 (DT312, with DT355 inside it) is merged into main as 00b435b107 (merge of pm201) and tagged v0.3.201 (local tag); Go 28 November 22:19, one release, checks Full with the German sweep: 246 of 246 walkthroughs in 53 minutes (docs/qa/runs/0.3.201.json), 789 unit tests, the build. New walkthrough one-cook: DT312 AC1 to AC18 (AC3's planning button is checked in plan-fill). 39 walkthroughs went through Prepare it, the bar or the Eat page and are moved to the new flow, each with a note in its opening comment; they share tests/flows/cook-eat.cjs (start, toEnd, cooked, ate, how, all); eat-save.cjs is gone. tests/flows/README.md has the changed journey (a craving at home) and the new one.

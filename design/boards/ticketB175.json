@@ -1,0 +1,60 @@
+{
+ "id": "B175",
+ "title": "How to and three lines still name Prepare it, Eat and Change it first",
+ "boardTitle": "B175: How to and three lines say what the buttons say now",
+ "opportunity": {
+  "from": "Found 29 November 2026 while checking the testers' How to list against 0.3.201, at Coach Milan's request: also test scenarios for Beta testers visible on the profile.",
+  "job": "A tester follows a How to situation step by step and marks I did it or Didn't work.",
+  "kind": "Says something not true: a step names a button that is gone, so the tester stops and marks Didn't work.",
+  "why_now": "DT312 (0.3.201) removed Prepare it ›, Cooked. Next: Eat › and the Eat page; DT349 renamed Change it first to Put it on the Plate."
+ },
+ "problem": "Four How to situations name buttons that are gone: What should I eat now? (step 4), I cooked a big batch (steps 1 to 4), Make a recipe fit my target (steps 1 and 4), Cook hands free (step 5). Three lines elsewhere do the same: under Put it on the Plate (Then Make), the mark On paper (to the end of Eat), and the meal line's help (when you tap Eat or Ate it).",
+ "story": "When I follow a How to situation, I want each step to name the button I see, so that I get to the end.",
+ "now": "The steps as written for 0.3.80 to 0.3.110.",
+ "proposed": "New words, in English, Srpski and German (Beta). What should I eat now? 4: Tap Fit to my target, then Start cooking ›. I cooked a big batch 1: Open a recipe that makes several, and tap Put it on the Plate. 2: On the Plate, pick The whole recipe, then Start cooking ›. 3: At the end, tap Cooked ›. When you have eaten, tap I ate it › on Today. 4: Tap How was it? ›, set how many it made and how many you ate, and Save. Make a recipe fit my target 1: Open the recipe and tap Put it on the Plate. 4: Tap Start cooking ›. Cook hands free 5: At the end, tap Cooked ›. Under Put it on the Plate: Then Start cooking. On paper: Cook it once, tap I ate it, and it says From the kitchen. The meal line: It counts in your day when you tap I ate it.",
+ "looked_at": "Rewriting all the situations: the other five were read against 0.3.201 and name buttons that are there.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B174, 0.3.202.",
+ "short": "How to's four stale situations and three lines name today's buttons, in three languages",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "What should I eat now?",
+   "text": "Given How to, when I open What should I eat now?, then step 4 reads Tap Fit to my target, then Start cooking ›"
+  },
+  {
+   "id": "AC2",
+   "title": "I cooked a big batch",
+   "text": "Given How to, when I open I cooked a big batch, then steps 1 to 4 read as on B175.2b, and following them with the apple fritters logs 1 of 12 and the page How was it? asks how many I ate"
+  },
+  {
+   "id": "AC3",
+   "title": "Make a recipe fit my target",
+   "text": "Given How to, when I open Make a recipe fit my target, then step 1 says Put it on the Plate and step 4 says Tap Start cooking ›"
+  },
+  {
+   "id": "AC4",
+   "title": "Cook hands free",
+   "text": "Given How to, when I open Cook hands free, then step 5 reads At the end, tap Cooked ›"
+  },
+  {
+   "id": "AC5",
+   "title": "No button that is gone",
+   "text": "Given every line on screen in English, Srpski and German, when it is searched, then none says Prepare it, Next: Eat, to the end of Eat or Change it first"
+  },
+  {
+   "id": "AC6",
+   "title": "The three lines",
+   "text": "Given a recipe not cooked yet, when I open its page, then the mark says Cook it once, tap I ate it, and the line under Put it on the Plate says Then Start cooking"
+  }
+ ],
+ "unchanged": [
+  "The other five situations, their order, New, I did it and Didn't work, the marks testers already gave.",
+  "The video on Cook hands free (it shows the old last button until it is filmed again; a ticket of its own after this release)."
+ ],
+ "checks": "Light, with B173 and B174: the unit tests, the build, how-to, how-to-make, how-to-photo, how-to-watch, whole-recipe-count (it follows I cooked a big batch), cook-mode, voice-commands, and the German sweep, since on-screen words change.",
+ "details": [
+  "src/i18n/en.json: howto.eatNow.s4, howto.bigBatch.s1 to s4, howto.fitTarget.s1 and s4, howto.handsFree.s5, recipe.onThePlateChangeFoods, recipe.markLinePaper, make.forMeal; Srpski and German through the language release.",
+  "The meal line's help shows only when no live line is there; it has no picture here.",
+  "cookmode.cookedNextEat stays as a label no screen reaches; removing it is a clean-up, not on screen."
+ ]
+}

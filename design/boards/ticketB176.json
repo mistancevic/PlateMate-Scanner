@@ -1,0 +1,57 @@
+{
+ "id": "B176",
+ "title": "How was it? shows two portion counters, and the first one is broken",
+ "boardTitle": "B176: How was it? has one counter, how many I ate; what it made opens on a tap",
+ "opportunity": {
+  "from": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken.",
+  "job": "Say how much of a whole recipe I ate, right after eating.",
+  "kind": "Looks broken, and did not understand it: two counters with portions one above the other, and the + of the first on a line of its own.",
+  "why_now": "DT312 (0.3.201) moved these questions from the Eat page onto How was it?, where they are now the first thing on the page."
+ },
+ "problem": "For a whole recipe the page opens with two counters: Counted them? It made − 4 portions +, then Chef Mealan's You made 4 portions. How many did you eat? with − 1 portion +. They read as the same question asked twice. On a phone 360 wide the first row does not fit: the number, the word portions and the + fall onto a second line.",
+ "story": "When I say how much I ate, I want one counter and one question, so that I answer and go on.",
+ "now": "Both counters are always shown, the count of what it made first.",
+ "proposed": "One counter on the page: Chef Mealan's question, then − 1 portion +, the kcal line and what is left. Under it a link: Not 4? Count what it made ›. A tap opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's question, as now. Always makes 6? shows as now once the number differs from the recipe's.",
+ "looked_at": "Only fixing the row so it fits: two counters still read as one job. Removing the count of what it made: it is how a batch that came out as 5 is counted right (DT81).",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.202.",
+ "short": "How was it? shows one counter; what the recipe made opens on a tap and fits a phone 360 wide",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "One counter",
+   "text": "Given the whole Lazy Burek (4 portions) cooked and logged, when I tap How was it? ›, then the page shows one counter, 1 portion, under Chef Mealan's question, and the link Not 4? Count what it made ›"
+  },
+  {
+   "id": "AC2",
+   "title": "The count opens",
+   "text": "Given that page, when I tap the link, then It made − 4 portions + opens in the link's place"
+  },
+  {
+   "id": "AC3",
+   "title": "It fits",
+   "text": "Given a phone 360 wide, when the count is open, then −, the number, the word and + are on one line"
+  },
+  {
+   "id": "AC4",
+   "title": "The count still counts",
+   "text": "Given the count set to 5, when I look at the page, then Chef Mealan asks You made 5 portions. How many did you eat?, 4 portions are left, and Save keeps one fifth of the recipe as eaten"
+  },
+  {
+   "id": "AC5",
+   "title": "Three languages",
+   "text": "Given Srpski or German, when the page opens, then the link and It made are in that language"
+  }
+ ],
+ "unchanged": [
+  "How many did you eat?, its counter, the kcal line, what is left, the question for a big meal.",
+  "Always makes N? once the count differs from the recipe's.",
+  "A meal that is not a whole recipe: no counters, as now.",
+  "The rest of the page: How was it?, Your words, Photo, Save."
+ ],
+ "checks": "Light, with B173 to B175: the unit tests, the build, new checks in whole-recipe-count for AC1 to AC4 at 360 wide, one-cook, how-to (I cooked a big batch follows this page), and the German sweep.",
+ "details": [
+  "src/components/PastMeal.tsx: the count of what it made moves under what is left, behind the link; src/index.css: its label takes the whole line.",
+  "Two new lines of words: Not {n}? Count what it made › and It made; make.countedThemItMade goes.",
+  "The pictures: a phone 360 wide, as Coach Milan's; before from main, 0.3.201; new from a scratch build, not committed."
+ ]
+}

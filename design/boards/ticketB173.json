@@ -1,0 +1,58 @@
+{
+ "id": "B173",
+ "title": "The cook's Back, Repeat and Next jump from step to step",
+ "boardTitle": "B173: the cook's Back, Repeat and Next stay in one place, pinned at the bottom",
+ "opportunity": {
+  "from": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: transition to Step 3 from Step 2, we have a jump of the button due to block design.",
+  "job": "Cook a recipe step by step with wet or busy hands, tapping Next without looking for it.",
+  "kind": "A risk of a wrong tap: the row moves, so a second tap lands on Repeat, on Ask or on nothing.",
+  "why_now": "DT312 made the cook the one way to make every plate, so every cooked meal passes these buttons."
+ },
+ "problem": "The three buttons sit under the step's card, so their place depends on how long the step is. In the pictures, on a phone 390 by 760: Get it ready 474 px from the top, step 1 at 522, steps 2 and 3 at 388. Each tap on Next can move the button I just tapped.",
+ "story": "When I cook step by step, I want Back, Repeat and Next always at the same place, so that I tap without looking.",
+ "now": "Back, Repeat and Next are a row in the page, right under the step's card. Everything else (Ask Chef Mealan, voice, Use another screen, What's in it?) comes below them.",
+ "proposed": "The row is pinned to the bottom of the cook, on a band in the page's colour with a thin line on top, as wide as the cook (at most 560 px), clear of the phone's home bar. Get it ready and every step have it at the same place. The page scrolls behind it and ends with room, so the last line is never under the row. The cook's last screen has no row, as now: Cooked › stays in its card, under the photo and the question.",
+ "looked_at": "A step card with a fixed height, so the row stays where it is: long steps would scroll inside the card, short ones leave a hole. Pin Cooked › too: the last screen is read from the top (photo, How did the cooking go?), and a pinned Cooked › would invite the tap before the question; not chosen.",
+ "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.202.",
+ "short": "The cook's Back, Repeat and Next are pinned at the bottom, the same place on every step",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The same place on every step",
+   "text": "Given the cook of Lazy Burek on a phone 390 by 760, when I go from Get it ready to step 1, step 2 and step 3, then Back, Repeat and Next are each time at the same place, at the bottom of the screen"
+  },
+  {
+   "id": "AC2",
+   "title": "The page scrolls behind",
+   "text": "Given a step with the page longer than the screen, when I scroll to the end, then the row stays where it is and the last line of the page is above it"
+  },
+  {
+   "id": "AC3",
+   "title": "Typing a question",
+   "text": "Given the field Ask Chef Mealan about this step, when I tap into it, then the field is in view above the row"
+  },
+  {
+   "id": "AC4",
+   "title": "The last screen",
+   "text": "Given step 3, when I tap Done, then the cook's last screen has no pinned row and Cooked › is in its card as before"
+  },
+  {
+   "id": "AC5",
+   "title": "Sizes kept",
+   "text": "Given the pinned row, when it is measured, then each button is 58 px high and Next is the filled one on the right, as before"
+  }
+ ],
+ "unchanged": [
+  "The words, order and sizes of Back, Repeat and Next; Done on the last step.",
+  "Voice: next, back, repeat, timers; the page Voice while cooking.",
+  "The cook's last screen: the photo of the meal, How did the cooking go?, Cooked ›.",
+  "The Plate's own pinned step, Start cooking › or Eat it › (DT312).",
+  "Use another screen and What's in it? stay in the page, reached by scrolling."
+ ],
+ "checks": "Light, with B174 and B175 in one release: the unit tests, the build, a new walkthrough cook-pinned for AC1 to AC5, and the walkthroughs that pass the cook: one-cook, cook-mode, voice-commands, cook-eat users, design-rules, accessibility. About 20 walkthroughs.",
+ "details": [
+  "src/index.css only: .cook-buttons fixed at the bottom of .cook-mode, z above the page; .cook-mode gets room at the bottom while the row is there; fields get a scroll margin.",
+  "The pictures: the phone's screen as it is, 390 by 760, nothing restyled; before from main, 0.3.201; new from a scratch build, not committed.",
+  "Measured: before 474, 522, 388, 388 px from the top; new 679 on all four."
+ ]
+}
