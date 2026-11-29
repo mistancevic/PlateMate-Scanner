@@ -80,6 +80,12 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 29 November 2026, 15:25
+
+- The photo restore is complete and confirmed by Coach Milan: Recipes, Today, Plan and Foods have their photos (14:52 to 15:02). Other devices and chefmealan.com may be opened again. One open point: the recipe copy CHOC CHIP COOKIE BAKED OATS, 26 November, 20:01, has no photo, says made once and On paper; its twin of 14:12 has the photo; neither he nor Claude can confirm it ever had its own.
+- The cut header and menu on his screenshots were his own pinch-zoom (15:08). No ticket. Six pages checked at 360 wide: none wider than the screen.
+- Protection in three releases: DT358 (drawn, waits for his Go; he asked what it changes and got today's case replayed with it), DT359 (bin 30 days, daily copy, 30 days for files, and the Firestore switches to check), and early warning, which he placed inside DT357 (15:22): no waiting day before Promote; an alarm that stays, on one owner page with Admin, Dev data, Support tools and the critical log.
+
 ## State, 29 November 2026, 14:35
 
 - B179 confirmed on Coach Milan's phone (14:05): 44 recipes are back, some photos with them.

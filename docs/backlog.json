@@ -5606,10 +5606,10 @@
     },
     {
       "id": "DT357",
-      "title": "Dev data, Admin and Support under one umbrella",
+      "title": "One place for the owner's tools: Admin, Dev data, Support tools, and a health page with alarms that stay and the critical log",
       "epic": "ops",
-      "state": "later",
-      "why": "Coach Milan 29 November 2026, 11:49, looking for Backup: there is no Menu, Dev data, there is Settings in between; and Backup is under Support, Tools. We should consolidate Dev tools and Admin tools and Support under one umbrella. To brainstorm."
+      "state": "next",
+      "why": "Coach Milan 29 November 2026, 11:49, looking for Backup: there is no Menu, Dev data, there is Settings in between; and Backup is under Support, Tools. We should consolidate Dev tools and Admin tools and Support under one umbrella. To brainstorm. 29 November 15:22, on early warning (protection, release 3): one day of waiting before Promote is too much to ask. The red alarm should stay, and be present in the tooling that we need to get together, so it creates proper admin and dev tools in one place with some logs that are critical for the system. So this ticket carries the early warning: a phone that sets a record aside or finds records missing sends one small signal (version, kind, count, no content); the server compares each account's counts day by day; an alarm stays on the owner's page until he closes it; the critical log lists them; the alarm also shows where Promote is started, with no waiting period. To draw after DT358 and DT359."
     },
     {
       "id": "B179",
@@ -5767,7 +5767,7 @@
       "title": "Protection, release 2: everything deleted can be brought back for 30 days",
       "epic": "trust",
       "state": "next",
-      "why": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. Three measures: a bin in the account (a deleted recipe, food, meal or photo is kept 30 days and can be restored from the app); a daily copy of each account's records on the server; deleted files kept 30 days in Google's storage instead of 7 (the bucket's soft delete; on 29 November the 7 days saved his photos). The privacy page says that deleted data stays up to 30 days. To draw after DT358."
+      "why": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. Three measures: a bin in the account (a deleted recipe, food, meal or photo is kept 30 days and can be restored from the app); a daily copy of each account's records on the server; deleted files kept 30 days in Google's storage instead of 7 (the bucket's soft delete; on 29 November the 7 days saved his photos). The privacy page says that deleted data stays up to 30 days. To draw after DT358. Added 15:17: the records live in Firestore; to check in the console whether point-in-time recovery (7 days) and scheduled daily backups can be switched on for the project, by Coach Milan, before any code."
     }
   ]
 }
