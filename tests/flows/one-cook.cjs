@@ -200,6 +200,34 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(s.feedback.some((x) => x.status === "not-used" && /Lazy Burek/.test(x.meal.title)), "DT312 AC16: the dish is kept as not used, as a meal not used was kept before");
     await p.context().close();
 
+    // ---- AC18: Srpski and German: the new words, on the way from the Plate to the logged meal ----
+    const L = { "sr-Latn": { start: "Počni da kuvaš ›", cooked: "Skuvano ›", ready: "Skuvano, spremno za jelo", ate: /^Poje(o|la) sam ›$/, how: "Kakav je bio? ›", eat: "Jedi ›", done: "Gotovo ›" },
+      de: { start: "Kochen starten ›", cooked: "Gekocht ›", ready: "Gekocht, bereit zum Essen", ate: /^Gegessen ›$/, how: "Wie war es? ›", eat: "Jetzt essen ›", done: "Fertig ›" } };
+    const EN = /Start cooking ›|Eat it ›|Cooked ›|Ready to eat|I ate it|How was it\?|Not yet|Not after all|Did you eat|Which meal was it|Nothing is logged/;
+    for (const [lang, x] of Object.entries(L)) {
+      p = await open("/my-recipes/m-burek"); await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.reload(); await p.waitForTimeout(1800);
+      await p.locator(".rq").getByRole("button").filter({ hasText: /Plate|tanjir|Teller/i }).first().click(); await p.waitForTimeout(1200); await setMeal(p, lang === "de" ? "Mittag" : "Ru");
+      const seen = [];
+      ms = mainStep(p); seen.push((await ms.innerText()).trim()); const okStart = seen[0] === x.start;
+      await ms.click(); await p.waitForTimeout(1300);
+      { const only = p.locator(".cook-ask button").last(); if (await only.count()) { await only.click(); await p.waitForTimeout(400); } }
+      for (let i = 0; i < 30 && !(await p.locator(".cook-to-eat").count()); i++) { const r1 = p.locator(".cook-ready .pill-primary, .cook-ready .cook-ready-skip").first(); if (await r1.count()) await r1.click(); else await p.locator(".cook-mode .pill-primary").first().click(); await p.waitForTimeout(350); }
+      const cookedT = (await p.locator(".cook-to-eat").innerText()).trim(), endT = await p.locator(".cook-mode").innerText();
+      await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
+      const cardT = await p.locator(".next-cook").innerText(), ateB = p.locator(".next-cook button").first(), ateT = (await ateB.innerText()).trim();
+      await p.clock.setSystemTime(new Date("2026-11-26T14:30:00+01:00")); await p.locator("nav button").nth(1).click(); await p.waitForTimeout(700); await p.locator("nav button").first().click(); await p.waitForTimeout(900);
+      const askT = await p.locator(".eat-ask").innerText().catch(() => "");
+      await p.locator(".eat-ask button").last().click(); await p.waitForTimeout(1800);
+      const howT = (await p.locator(".meal-how").first().innerText()).trim();
+      await p.locator(".meal-how").first().click(); await p.waitForTimeout(900);
+      const pageT = await p.locator(".pm-form").innerText();
+      ok(okStart && cookedT === x.cooked && cardT.includes(x.ready) && x.ate.test(ateT) && howT === x.how, `DT312 AC18, ${lang}: Start cooking, Cooked, Cooked ready to eat, I ate it and How was it? are in the language: ${[seen[0], cookedT, ateT, howT].join(" | ")}`);
+      ok(!EN.test(endT) && !EN.test(cardT) && askT.length > 20 && !EN.test(askT) && !EN.test(pageT), `DT312 AC18, ${lang}: no new English line on the cook's end, Today's card, the waiting question or the meal's page: ` + askT.replace(/\s+/g, " ").slice(0, 90));
+      await p.context().close();
+      p = await open("/plate"); await p.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const st0 = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const sk = st0.foods.find((f) => /Skyr/.test(f.name)); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...st0, items: [{ id: "sk1", food: sk, grams: 200, locked: false }], title: "" })); }, lang); await p.reload(); await p.waitForTimeout(1800);
+      ok((await mainStep(p).innerText()).trim() === x.eat, `DT312 AC18, ${lang}: Eat it › is in the language: ` + (await mainStep(p).innerText()).trim());
+      await p.context().close();
+    }
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); }
   finally { await b.close(); server.kill(); process.exit(fails.length ? 1 : 0); }
