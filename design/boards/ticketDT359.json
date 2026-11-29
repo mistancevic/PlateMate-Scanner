@@ -1,7 +1,7 @@
 {
  "id": "DT359",
  "title": "Protection, release 2: what I delete can be brought back for 30 days",
- "boardTitle": "DT359: Recently deleted: a recipe, a food or a meal I delete stays 30 days, with its photos, and can be restored",
+ "boardTitle": "DT359: The bin: a recipe, a food or a meal I delete stays 30 days, with its photos, and can be restored",
  "opportunity": {
   "from": "Coach Milan 29 November 2026, 13:37: a long term solution, protection. 14:29: yes, 30 days sounds reasonable. 20:58: yes, draw it, with the bin and the 30 days for photo files. From his Google Cloud console the same evening: the database already has a backup every evening kept 30 days, and he switched point-in-time recovery on at 20:57.",
   "job": "Undo a delete I did not mean, days later, without asking anyone.",
@@ -11,40 +11,40 @@
  "problem": "A delete by hand is final. In the account the record's content is wiped at once (the deleted note replaces it), and its photo files are deleted. The whole database can be restored from a backup, and since 29 November any minute of 7 days can be read back, but both are work for the owner in the Google Cloud console, for the whole database, not a button for the person who deleted one recipe. Deleted photo files are kept by Google for 7 days only.",
  "story": "When I delete something by mistake, I want to bring it back myself within 30 days, with its photos, so that a wrong tap is never a loss.",
  "now": "Delete recipe shows a card of what goes and what stays, then Recipes says Lazy Burek is deleted. Remove on a food and Change or delete on a meal delete at once. src/cloud.ts saveRecords writes the deleted note with no content. src/photos.ts lets the record's photos go once the note is there (B179).",
- "proposed": "1. Recently deleted, a page in the Menu: every recipe, food and meal deleted in the last 30 days, with the day it was deleted and how many days are left, and two buttons: Restore and Delete for good. 2. Restore puts the record back as it was, with its photos and screenshots, on every phone of the account. 3. The deleted note keeps the record's content in the account for 30 days; the photo files stay for the same 30 days. After 30 days, or on Delete for good, content and photos are removed from the phone and from the account. 4. The card before Delete recipe and the line after it say so, with a link to the page. 5. A phone with no account keeps the same list on the phone. 6. Delete my account removes this list too; the privacy page says that deleted items stay up to 30 days unless Delete for good is tapped. 7. Outside the app, by Coach Milan: Google's storage keeps deleted files 30 days instead of 7 (a bucket setting; steps come with the build), as a second line under the app's own 30 days. Already done by him: point-in-time recovery; already there: the daily backup, 30 days.",
- "looked_at": "An Undo line for a few seconds only: it does not help the next day. Keeping deleted items for good: a person who deletes must be able to trust that it goes. A restore from the daily backup per account, by the owner: slow, by hand, and it needs the owner for every wrong tap.",
+ "proposed": "1. The bin, a page in the Menu (Coach Milan 21:06 and 21:07: like a trash folder; a name that fits the kitchen; and Empty): every recipe, food and meal deleted in the last 30 days, with the day it was deleted and how many days are left, two buttons on each: Restore and Delete for good; and one button under the list, Empty the bin, which deletes everything in it for good after one question. 2. Restore puts the record back as it was, with its photos and screenshots, on every phone of the account. 3. The deleted note keeps the record's content in the account for 30 days; the photo files stay for the same 30 days. After 30 days, or on Delete for good, content and photos are removed from the phone and from the account. 4. The card before Delete recipe and the line after it say so, with a link to the page. 5. A phone with no account keeps the same list on the phone. 6. Delete my account removes this list too; the privacy page says that deleted items stay up to 30 days unless Delete for good is tapped. 7. Outside the app, by Coach Milan: Google's storage keeps deleted files 30 days instead of 7 (a bucket setting; steps come with the build), as a second line under the app's own 30 days. Already done by him: point-in-time recovery; already there: the daily backup, 30 days.",
+ "looked_at": "An Undo line for a few seconds only: it does not help the next day. Keeping deleted items for good: a person who deletes must be able to trust that it goes. A restore from the daily backup per account, by the owner: slow, by hand, and it needs the owner for every wrong tap. The name: Recently deleted, as photo apps say; Trash. Chosen: Bin, the word for the one in a kitchen, short in the Menu; Srpski Kanta, German Mülleimer.",
  "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Its own release, checks Full, with the German sweep.",
- "short": "Recently deleted: 30 days to restore a recipe, food or meal with its photos; then, or on Delete for good, it is removed",
+ "short": "The bin: 30 days to restore a recipe, food or meal with its photos; then, or on Delete for good, it is removed",
  "ac": [
   {
    "id": "AC1",
    "title": "A deleted recipe is listed",
-   "text": "Given Lazy Burek with 4 foods, 3 steps and a screenshot, when I delete it, then Recipes says it is deleted and can be brought back for 30 days, and Recently deleted lists it with Deleted today and 30 days left"
+   "text": "Given Lazy Burek with 4 foods, 3 steps and a screenshot, when I delete it, then Recipes says it is deleted and can be brought back for 30 days, and the bin lists it with Deleted today and 30 days left"
   },
   {
    "id": "AC2",
    "title": "Restore",
-   "text": "Given Lazy Burek in Recently deleted, when I tap Restore, then it is in Recipes again with its foods, steps and screenshot, and it is gone from Recently deleted"
+   "text": "Given Lazy Burek in the bin, when I tap Restore, then it is in Recipes again with its foods, steps and screenshot, and it is gone from the bin"
   },
   {
    "id": "AC3",
    "title": "A food and a meal too",
-   "text": "Given a food I removed and a meal I deleted, when I open Recently deleted, then both are listed, and Restore puts each back where it was: the food in Foods, the meal on its day with its photo"
+   "text": "Given a food I removed and a meal I deleted, when I open the bin, then both are listed, and Restore puts each back where it was: the food in Foods, the meal on its day with its photo"
   },
   {
    "id": "AC4",
    "title": "On another phone",
-   "text": "Given a recipe deleted on one phone, when I open Recently deleted on a second phone of the same account, then it is listed there, and Restore there brings it back on both"
+   "text": "Given a recipe deleted on one phone, when I open the bin on a second phone of the same account, then it is listed there, and Restore there brings it back on both"
   },
   {
    "id": "AC5",
    "title": "After 30 days",
-   "text": "Given a recipe deleted 31 days ago, when the app opens, then it is not in Recently deleted, and its content and its photo files are removed from the phone and from the account"
+   "text": "Given a recipe deleted 31 days ago, when the app opens, then it is not in the bin, and its content and its photo files are removed from the phone and from the account"
   },
   {
    "id": "AC6",
    "title": "Delete for good",
-   "text": "Given a recipe in Recently deleted, when I tap Delete for good and confirm, then its content and photo files are removed from the phone and the account at once"
+   "text": "Given a recipe in the bin, when I tap Delete for good and confirm, then its content and photo files are removed from the phone and the account at once"
   },
   {
    "id": "AC7",
@@ -64,7 +64,12 @@
   {
    "id": "AC10",
    "title": "Privacy",
-   "text": "Given Delete my account, when it runs, then everything in Recently deleted goes too; and the privacy page says that deleted items stay up to 30 days unless Delete for good is tapped"
+   "text": "Given Delete my account, when it runs, then everything in the bin goes too; and the privacy page says that deleted items stay up to 30 days unless Delete for good is tapped"
+  },
+  {
+   "id": "AC11",
+   "title": "Empty the bin",
+   "text": "Given a recipe, a food and a meal in the bin, when I tap Empty the bin and confirm, then all three are removed for good from the phone and the account with their photo files, and the Menu row Bin is gone"
   }
  ],
  "unchanged": [
@@ -79,8 +84,9 @@
   "src/cloud.ts saveRecords: a deleted note keeps data (and for a meal its fields) with deletedAt; a purge writes the empty note. src/records.ts: merge and changes know a restored record (the note cleared with a newer time) and the purge after 30 days.",
   "src/photos.ts mayDropPhoto: a photo of a deleted record goes when the note is older than 30 days or was deleted for good.",
   "A list on the phone, chefmealan-bin, holds what was deleted here with its photos' keys, for a phone with no account and for the time before the exchange.",
-  "The Menu row Recently deleted shows only when the list has something, with its count.",
+  "The Menu row Bin shows only when the list has something, with its count.",
   "The pictures: DT359.1 is main, 0.3.204. DT359.2 is drawn into the real pages; the new page is drawn with the app's own cards and buttons. The recipe in the pictures has a screenshot and no photo, so its tile is blank.",
-  "Console steps for Coach Milan at the build: Cloud Storage, the bucket project-fb3c5fab-00d1-4d11-ac7.firebasestorage.app, Protection, soft delete policy, 30 days."
+  "Console steps for Coach Milan at the build: Cloud Storage, the bucket project-fb3c5fab-00d1-4d11-ac7.firebasestorage.app, Protection, soft delete policy, 30 days.",
+  "Words: Bin; Open the bin ›; It is in the bin for 30 days; Restore; Delete for good; Empty the bin. Srpski: Kanta, Isprazni kantu. German: Mülleimer, Mülleimer leeren."
  ]
 }
