@@ -13,7 +13,7 @@
  "now": "src/screens/JourneyScreen.tsx writes taste as nothing for a meal logged by I ate it ›. Every other way of logging writes an empty text. No walkthrough closes and opens the app between I ate it › and How was it?.",
  "proposed": "1. I ate it › writes the empty text, as every other way of logging does. 2. When the app opens, a meal without the field gets the empty text before the check, so a phone already hit reads its data again, with nothing lost. 3. New checks: I ate it ›, close, open: no red message and the meal is there; a stored copy with such a meal opens.",
  "looked_at": "Loosening the check so the field may be missing: other code reads it as text; filling it once at the door is safer. Rolling 0.3.201 back: phones already hit would still hold the unreadable meal.",
- "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Alone as 0.3.202, a hotfix, checks Middle. B173 to B176 move to 0.3.203.",
+ "decision": "Go 29 November 2026, 11:58. Checks Full, not Middle as drawn: the new check at the end of every walkthrough reads each stored copy, so the whole run was needed; 247 of 247 (docs/qa/runs/0.3.202.json), 791 unit tests. Built in 0.3.202.",
  "short": "I ate it writes a complete meal; meals logged in 0.3.201 are healed when the app opens",
  "ac": [
   {
@@ -48,7 +48,7 @@
   "The check itself for everything else: a file that is not a Chef Mealan backup is still refused.",
   "The red message for data that really cannot be read."
  ],
- "checks": "Middle: the unit tests with new ones for the door (AC2) and the written card; the build; one-cook with a close and open after every I ate it › (AC1, AC5) and after How was it?; a new walkthrough stored-heal for AC2 and AC3; cook-eat's users of I ate it; the backup and restore walkthroughs; design-rules. No words change, so no German sweep. About 30 walkthroughs.",
+ "checks": "Full: the unit tests with two new ones (791); the build; one-cook with a close and open after every I ate it ›; the new walkthrough stored-heal (AC2, AC3); and, new, the save check at the end of every walkthrough reads each stored copy with the app's own check. 247 of 247 walkthroughs, 54 minutes. No words change, so no German sweep.",
  "details": [
   "src/screens/JourneyScreen.tsx, saveEat: taste is the empty text.",
   "src/pilot.ts, repairState: a card with no taste gets the empty text (it runs before the check, for the phone's copy and for a backup file).",

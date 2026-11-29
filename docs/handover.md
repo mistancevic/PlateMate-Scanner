@@ -28,6 +28,7 @@ How we work:
 - A board is a prototype: the flow as it is now, from its first screen to its end, then the new flow whole below it. Unchanged screens are drawn again and marked No change. A blue outline for what is new, yellow notes, a screen id on every screen (B165.1a). Every arrow is a tap. A scrolled screen is one tall picture. The flow before is labelled by version, "Before, 0.3.191" or "In main, 0.3.x, not on Preview yet", never "Today".
 - A ticket keeps its scope. Nothing drawn goes away unless I say. Move means move.
 - Checks are set before code: Light, Middle or Full. Always the unit tests, the build and a new walkthrough for the ticket's criteria; the German sweep when on-screen words change. Long runs: a message at 50% and at 90%.
+- When a ticket changes what is stored, a walkthrough closes and opens the app after the new write (learned from B178, 29 November).
 - How a release is organized is yours to decide and to tell me: one release or more, the level of checks. Ask me only what is mine to decide (28 November 21:15).
 - Every release ships in English, Srpski and German. You translate Srpski and confirm it yourself (gender-neutral where a line counts things); German goes in as Beta.
 - You never start a workflow. I start Preview and Promote. Never say what is on Preview or live.
@@ -41,7 +42,9 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - When this chat gets long, give me this full starter prompt again, updated, never a short one.
 
-Next: 0.3.193 to 0.3.201 are merged into main; I start Preview and Promote. A serving is the recipe's equal share, the same for everyone; a portion is mine, calculated for a meal and my day (nutrition rule N17). Every PD card is PdCard (design rule D14). Now is the Recipes batch with design rules D10 (44 px), D15 (even space) and D16 (14 px corners on buttons, round is a chip) applied; type weights are 400, 600, 700 or 900.
+Next: 0.3.193 to 0.3.202 are merged into main; I start Preview and Promote. A serving is the recipe's equal share, the same for everyone; a portion is mine, calculated for a meal and my day (nutrition rule N17). Every PD card is PdCard (design rule D14). Now is the Recipes batch with design rules D10 (44 px), D15 (even space) and D16 (14 px corners on buttons, round is a chip) applied; type weights are 400, 600, 700 or 900.
+
+B178 is built and merged as 0.3.202 (29 November, Go 11:58): in 0.3.201 I ate it stored a meal with no taste and the app refused its whole stored copy at the next open; fixed, phones already hit are healed at the open, and the save check at the end of every walkthrough now reads each stored copy. Drawn and waiting for my Go, for 0.3.203: B173 (the cook's buttons pinned), B174 (photo on the cooked meal's card), B175 (How to's words), B176 (one counter on How was it?). B177 (a cooked dish with no meal set) is Next, no board yet. DT357 (Dev data, Admin and Support under one umbrella) is Later.
 
 DT312 (one cook for every way in) is built and merged as 0.3.201 (29 November, Go 28 November 22:19): the Plate ends with one filled, pinned main step (Start cooking, Eat it, or Put it in ... from the Plan); no Prep page, no Make page, no bar, no three ways, no Eat page; every way in opens the same cook; Cooked leads to Today; I ate it logs at once; How was it? is on the logged meal's card and opens the meal's page. I have not looked at it on Preview yet. Two lists wait for my look, both in DT312's why in docs/backlog.json: what moved with the pages beyond the board's pictures (onto the Plate's Steps card, onto the meal's page), and what went with the pages. The board DT312 on Page 6 still shows the agreement as drawn; it is not marked built, and the Kanban on the canvas is not published for 0.3.201 yet (see the handover's state). The 30 minutes for the waiting question is one number to tune after the first testers.
 
@@ -74,6 +77,16 @@ Commit trailer:
 ```
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
+
+## State, 29 November 2026, 13:05
+
+B178 is merged into main as 0.3.202 (merge commit 4d8e1d744f, tag v0.3.202 local, branch pm202 pushed). Checks Full: 247 of 247 walkthroughs (docs/qa/runs/0.3.202.json, 54 minutes), 791 unit tests, the build. No words changed.
+
+- Code: src/screens/JourneyScreen.tsx (saveEat: taste is the empty text), src/pilot.ts (repairState fills a missing taste).
+- Checks added: scripts/save-check.cjs reads every stored copy with parseState at the end of every walkthrough (SAVE_CHECK_UNREADABLE_OK=1 switches it off for a walkthrough that stores a broken copy on purpose; none does today); tests/flows/one-cook.cjs closes and opens after I ate it › (B178 AC1, AC4, AC5); tests/flows/stored-heal.cjs (AC2, AC3); two unit tests in src/pilot.test.ts.
+- Canvas: board B178 (Stories307) marked built; the Kanban published.
+- Coach Milan starts Preview. Then he repeats scenario C, and the red message must not come: his phone's three meals of 29 November get the empty taste at the open.
+- Next: his Go on B173 to B176 (0.3.203); B177 to brainstorm, with the open question of his snack logged at 11:13 with no tap he remembers; scenarios D to H; his answers to the eight proposals; the canvas for 0.3.201 (board DT312 marked built, the language tables, the Happy paths card, the System page step); then DT346.
 
 ## State, 29 November 2026, 11:55
 

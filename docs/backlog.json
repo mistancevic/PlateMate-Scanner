@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.202",
     "0.3.201",
     "0.3.200",
     "0.3.199",
@@ -5536,7 +5537,7 @@
       "id": "B178",
       "title": "After I ate it, the next time the app opens the phone's data cannot be read",
       "epic": "trust",
-      "state": "now",
+      "state": "done",
       "why": "Coach Milan 29 November 2026, 11:34, on Preview, scenario C: there was also an error message when I opened Chrome; it showed up as well when I closed and opened the page. 11:49: his backup file, checked with the app's own rules: three meals of today without the field for how it tasted, all logged with I ate it ›.",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, 11:34, on Preview, scenario C: there was also an error message when I opened Chrome; it showed up as well when I closed and opened the page. 11:49: his backup file, checked with the app's own rules: three meals of today without the field for how it tasted, all logged with I ate it ›.",
@@ -5548,7 +5549,7 @@
       "story": "When I tap I ate it › and close the app, I want my day to be there when I open it again, so that I can trust what I logged.",
       "proposed": "1. I ate it › writes the empty text, as every other way of logging does. 2. When the app opens, a meal without the field gets the empty text before the check, so a phone already hit reads its data again, with nothing lost. 3. New checks: I ate it ›, close, open: no red message and the meal is there; a stored copy with such a meal opens.",
       "looked_at": "Loosening the check so the field may be missing: other code reads it as text; filling it once at the door is safer. Rolling 0.3.201 back: phones already hit would still hold the unreadable meal.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. Alone as 0.3.202, a hotfix, checks Middle. B173 to B176 move to 0.3.203.",
+      "decision": "Go 29 November 2026, 11:58. Checks Full, not Middle as drawn: the new check at the end of every walkthrough reads each stored copy, so the whole run was needed; 247 of 247 (docs/qa/runs/0.3.202.json), 791 unit tests. Built in 0.3.202.",
       "checks": "Middle: the unit tests with new ones for the door (AC2) and the written card; the build; one-cook with a close and open after every I ate it › (AC1, AC5) and after How was it?; a new walkthrough stored-heal for AC2 and AC3; cook-eat's users of I ate it; the backup and restore walkthroughs; design-rules. No words change, so no German sweep. About 30 walkthroughs.",
       "board": "Stories307",
       "where": "Page 6",
@@ -5591,7 +5592,9 @@
         "Checked on Coach Milan's backup: before, the check fails on 3 of 97 meals; with the fix all 97 read. The file is not in the repo.",
         "The pictures: a local run with no account, so after the red message the day is empty; with an account the data comes back from the account, as on Coach Milan's phone."
       ],
-      "short": "I ate it writes a complete meal; meals logged in 0.3.201 are healed when the app opens"
+      "short": "I ate it writes a complete meal; meals logged in 0.3.201 are healed when the app opens",
+      "version": "0.3.202",
+      "rel": "Go 29 November 2026, 11:58; built in 0.3.202"
     },
     {
       "id": "B177",
