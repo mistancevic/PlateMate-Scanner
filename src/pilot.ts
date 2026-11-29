@@ -653,6 +653,10 @@ export function repairState(v: any): any {
   // day, logged under a meal of today) is moved to that meal of its own day. A dinner logged after midnight for the evening
   // before has its meal on the earlier day, and stays as it is.
   if (Array.isArray(v.feedback)) v.feedback = v.feedback.map(mealOnItsDay);
+  // B178 (0.3.202, board B178; Coach Milan, Go 29 November 2026, 11:58): in 0.3.201 I ate it wrote a card with no taste, and
+  // the check below refused the whole stored copy at the next open. No taste is the empty answer, as every other way of
+  // logging writes it; How was it? fills it later.
+  if (Array.isArray(v.feedback)) for (const f of v.feedback) if (f && typeof f === "object" && (f.taste === undefined || f.taste === null)) f.taste = "";
   return v;
 }
 const localDay = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? null : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };

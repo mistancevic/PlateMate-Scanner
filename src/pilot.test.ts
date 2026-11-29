@@ -145,3 +145,19 @@ test("R1 (0.2.29): a recipe saved with the page's codes in its names reads as le
   assert.equal(v.meals[0].source.name, "Sally McKenney, Sally's Baking");
   assert.equal(v.meals[0].title, "Sally's bars");
 });
+
+test("B178 (0.3.202): a card stored without a taste (I ate it in 0.3.201) is read when the app opens, with the empty taste", () => {
+  const st = freshState();
+  const meal = { id: "m1", title: "Lazy Burek", savedAt: "2026-11-29T09:48:36.138Z", portion: 100, items: [{ id: "i1", food: food("f1", { calories: 100, protein: 10 }), grams: 100, locked: false }] };
+  const card = (id: string, extra: object) => ({ id, meal, status: "eaten", notes: "", createdAt: "2026-11-29T09:48:36.138Z", ...extra });
+  const raw = JSON.stringify({ ...st, feedback: [card("a", {}), card("b", { taste: null }), card("c", { taste: "Good" }), card("d", { taste: "" })] });
+  const back = parseState(raw);
+  assert.deepEqual(back.feedback.map((f) => f.taste), ["", "", "Good", ""]);
+  assert.equal(back.feedback.length, 4);
+});
+test("B178: a taste that is not a text is still refused, and a file that is no backup too", () => {
+  const st = freshState();
+  const meal = { id: "m1", title: "x", savedAt: "2026-11-29T09:48:36.138Z", portion: 100, items: [{ id: "i1", food: food("f1", {}), grams: 100, locked: false }] };
+  assert.throws(() => parseState(JSON.stringify({ ...st, feedback: [{ id: "a", meal, status: "eaten", taste: 3, notes: "", createdAt: "2026-11-29T09:48:36.138Z" }] })));
+  assert.throws(() => parseState(JSON.stringify({ hello: 1 })));
+});

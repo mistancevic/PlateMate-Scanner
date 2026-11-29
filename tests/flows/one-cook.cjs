@@ -7,6 +7,7 @@
 // How was it?, which opens the meal's page with what the Eat page asked. A cooked meal that waits is asked about once, 30
 // minutes after the later of its mealtime and Cooked, and is never logged by itself. The meal set on the Plate survives
 // closing the app. The checks name the acceptance criteria of the board's agreement block: DT312 AC1 to AC17.
+// B178 (0.3.202, board B178): after I ate it › the app is closed and opened: no red message, the meal is there (AC1, AC4, AC5).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -88,6 +89,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(/Today/.test(await p.locator("nav button.on, nav [aria-current]").first().innerText().catch(() => "Today")) && await p.locator(".cook-mode").count() === 0 && await gone(p) && !s.cook?.inView, "DT312 AC13: with no page between: I am on Today");
     const how = p.locator(".meal-how").first();
     ok(await how.count() === 1 && (await how.innerText()).trim() === "How was it? ›" && (await box(p, how)).h >= 44, "DT312 AC14: the logged meal's card, with no taste given, has How was it? › (at least 44 px high)");
+    // B178 (0.3.202, board B178; Coach Milan, Go 29 November 2026, 11:58): the app closed and opened after I ate it ›
+    await p.reload(); await p.waitForTimeout(1800); s = await st(p);
+    ok(!/could not be read/.test(await body(p)) && s.feedback.filter((x) => x.status === "eaten").length === 1 && s.feedback[0].taste === "", "B178 AC1: I ate it ›, the app closed and opened: no red message, the lunch is there, stored with the empty taste");
+    ok(await p.locator(".meal-how").count() === 1 && (await p.locator(".meal-how").first().innerText()).trim() === "How was it? ›", "B178 AC4: its card still offers How was it? ›");
     await how.click(); await p.waitForTimeout(900);
     ok((await p.locator(".pm-form-title").innerText()).trim() === "How was it?" && (await p.locator(".pm-save-changes").innerText()).trim() === "Save", "DT312 AC14: it opens the meal's page with the title How was it? and Save");
     ok(/You made 4 portions\. How many did you eat\?/.test(await main(p)) && (await p.locator(".pm-count:not(.pm-made) > b").innerText()).trim() === "1", "DT312 AC15: a recipe that makes 4 asks how many of the 4 portions I ate, starting on 1");
@@ -147,6 +152,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.locator(".eat-cal-only .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(1800);
     s = await st(p); f = s.feedback.find((x) => x.status === "eaten");
     ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && !f.recipeId && s.meals.length === 2, "DT312 AC11: a tap on Lunch logs it as lunch; nothing is saved in My recipes by itself");
+    await p.reload(); await p.waitForTimeout(1800); s = await st(p);
+    ok(!/could not be read/.test(await body(p)) && s.feedback.filter((x) => x.status === "eaten").length === 1 && s.feedback[0].taste === "" && await p.locator(".meal-how").count() === 1, "B178 AC5: logged from the strip with Which meal was it?, the app closed and opened: no red message, the meal is there");
     await p.locator(".meal-how").first().click(); await p.waitForTimeout(900);
     ok(/Save in My recipes/.test(await main(p)) && await p.getByRole("button", { name: "Yes, save it" }).count() === 1, "DT312 AC15: a new dish: the meal's page offers Save in My recipes");
     await p.getByRole("button", { name: "Yes, save it" }).click(); await p.waitForTimeout(300); await p.getByRole("button", { name: /It makes more than one/ }).click(); await p.waitForTimeout(300);

@@ -2964,7 +2964,8 @@ export function JourneyScreen(p: AppApi) {
         const triedNow = tryCtx && tried ? { kind: tryCtx.kind, what: tryCtx.what, result: tried } : undefined;
         // DT312: I ate it logs the meal as eaten; how it tasted is asked after, on the meal's page (How was it?)
         const status = "eaten" as const;
-        const taste = undefined;
+        // B178 (0.3.202): the empty text, never nothing: a card without a taste is refused when the app opens (parseState)
+        const taste = "";
         log("feedback", { status, taste, shared: sharing ? shareWhy : null });
         setFeedback({ status, taste, notes: note });
         const shared = sharing && shareWhy ? { reason: shareWhy, at: new Date().toISOString() } : undefined;

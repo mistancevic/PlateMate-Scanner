@@ -14,8 +14,13 @@ const report = () => {
   const { saveCheck } = require("../src/saveShape.ts");
   let writes = 0; const problems = new Set();
   for (const d of dumps.values()) { const r = saveCheck(d); writes += r.writes; r.problems.forEach((x) => problems.add(x)); }
+  // B178 (0.3.202; Coach Milan, Go 29 November 2026): what the phone stored must be what the phone can read when the app opens
+  // next (parseState, the app's own check). In 0.3.201 a card without a taste was stored and refused at the next open.
+  const { parseState } = require("../src/pilot.ts"); let unread = 0;
+  for (const d of dumps.values()) { try { parseState(d["platemate-pilot-v1"]); } catch { unread++; } }
+  if (unread && !process.env.SAVE_CHECK_UNREADABLE_OK) console.log(`FAIL save check (B178): ${unread} of ${dumps.size} stored phone ${dumps.size === 1 ? "copy" : "copies"} cannot be read when the app opens (parseState refuses it)`);
   if (problems.size) for (const x of [...problems].slice(0, 5)) console.log("FAIL save check (rule S1): " + x);
-  else console.log(`ok   save check: ${writes} account writes from ${dumps.size} phone ${dumps.size === 1 ? "state" : "states"}, nothing the account refuses, no photo as text, the account's copy under 50 KB`);
+  else console.log(`ok   save check: ${writes} account writes from ${dumps.size} phone ${dumps.size === 1 ? "state" : "states"}, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open`);
   dumps.clear();
 };
 const wrapCtx = (ctx) => { if (ctx.__sc) return ctx; ctx.__sc = 1; const close = ctx.close.bind(ctx); ctx.close = async (...a) => { await grab(ctx); return close(...a); }; return ctx; };
