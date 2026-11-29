@@ -120,7 +120,7 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(150);
   ok((await meal("m-oats")) !== undefined && /Its photo, from this phone and from your account\./.test(await page.locator(".dl-card").textContent()), "IM22: Delete recipe says what goes first: its photo");
   await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(300);
-  ok((await meal("m-oats")) === undefined && await page.locator(".rq").count() === 0 && /Its picture leaves your account with the next save\./.test(await page.locator(".dl-done").textContent()), "IM22: Delete recipe deletes the recipe and goes back to Recipes, saying what was done");
+  ok((await meal("m-oats")) === undefined && await page.locator(".rq").count() === 0 && /It is in the bin for 30 days\./.test(await page.locator(".dl-done").textContent()), "IM22: Delete recipe deletes the recipe and goes back to Recipes, saying what was done");
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();
   console.log(fail ? `\n${fail} FAILED` : "\nall passed");

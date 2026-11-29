@@ -79,7 +79,6 @@ export function deletedLine(p: DeletePlan, did: { members: boolean; page: boolea
   const down = did.page && (p.page === "live" || p.page === "live+waiting"), off = did.page && p.page === "waiting";
   const done = did.members ? (down ? w("delrecipe.doneMembersDown") : off ? w("delrecipe.doneMembersWithdrawn", { who: approver }) : w("delrecipe.doneMembers"))
     : down ? w("delrecipe.doneDown") : off ? w("delrecipe.doneWithdrawn", { who: approver }) : "";
-  const pics = p.photos + (p.drawn ? 1 : 0);
-  const files = p.shots ? (p.shots === 1 ? w("delrecipe.leavesShot") : w("delrecipe.leavesShots")) : pics ? (pics === 1 ? w("delrecipe.leavesPicture") : w("delrecipe.leavesPictures")) : "";
-  return [done, files].filter(Boolean).join(" ");
+  // DT359 (0.3.205): the screenshots and pictures no longer leave with the next save: they stay with the recipe in the bin
+  return done;
 }

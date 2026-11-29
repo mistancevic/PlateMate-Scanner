@@ -279,9 +279,11 @@ const recordOf = (key: string): { kind: "recipes" | "cards" | "foods"; id: strin
   if (kind === "loose" || !id) return null;
   return { kind: kind === "meal" || kind === "src" || kind === "step" ? "recipes" : kind === "fb" ? "cards" : "foods", id };
 };
-export function mayDropPhoto(key: string, state: any, known: Record<string, { sig: string }> | null): boolean {
+// DT359 (0.3.205): `kept` names the records in the bin (kind/id): their photos stay for the bin's 30 days.
+export function mayDropPhoto(key: string, state: any, known: Record<string, { sig: string }> | null, kept: ReadonlySet<string> | null = null): boolean {
   if (!isOrphan(key, state)) return false;
   const r = recordOf(key);
+  if (r && kept?.has(`${r.kind}/${r.id}`)) return false;
   if (!r || !known) return true;
   const list = r.kind === "recipes" ? state?.meals : r.kind === "cards" ? state?.feedback : state?.foods;
   if ((list ?? []).some((x: any) => x?.id === r.id)) return true;

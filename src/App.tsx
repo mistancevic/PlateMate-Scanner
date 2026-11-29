@@ -80,6 +80,7 @@ import { Welcome, AdultOnly } from "./components/Welcome";
 import { openStats } from "./openStats";
 import { merge as mergeRecords, changes as recordChanges, forgetLost, type Known } from "./records";
 import { addAside, asideCount, currentAside, saveAside, unseenAside, type AsideEntry } from "./aside";
+import { addBin, binDels, binFromRemote, binKeys, currentBin, getPurge, idOf as binId, kindOf as binKind, photoRecord, pruneBin, restoreIn, saveBin, setPurge, type BinEntry } from "./bin";
 import { recipeSig } from "./carry";
 import { bothPartOf, dishTaste, presetOf } from "./dishTaste";
 import { installBack, pushTab, startTab, tabOfPath, useBack, pathOfTab, MENU_PATH, menuTrailOf, recipeIdOfPath } from "./back";
@@ -361,6 +362,7 @@ export default function App() {
     [error, setError] = useState(""),
     // DT358: what was set aside at the open or at a read of the account; the card on Today shows what is not seen yet
     [asideList, setAsideState] = useState<AsideEntry[]>(currentAside),
+    [binList, setBinState] = useState<BinEntry[]>(currentBin), [binBack, setBinBack] = useState<{ title: string; shots: number; photos: number } | null>(null),
     [edit, setEdit] = useState<Food | null>(null),
     [image, setImage] = useState(""),
     [imageSet, setImageSet] = useState<string[]>([]),
@@ -459,6 +461,10 @@ export default function App() {
         const m = mergeRecords(stateRef.current, remote, r.known, localStorage.getItem(STATE_AT) || new Date().toISOString(), { byHand: new Set(Object.keys(getByHand())), take: takeRecord });
         r.known = m.known;
         if (m.refused.length) setAside(addAside(currentAside(), m.refused.map((x) => ({ kind: x.kind, id: x.id, data: x.data })), null, new Date().toISOString()));
+        // DT359: the bin follows the account: what another phone deleted is listed here, what it restored or deleted for good is not
+        { const b = binFromRemote(currentBin(), remote, m.state, new Set(getPurge()), new Date().toISOString());
+          if (b.list !== currentBin()) setBin(b.list);
+          if (b.expired.length) setPurge([...getPurge(), ...b.expired]); }
         if (m.changed) {
           cur = m.state; fromCloud.current = true; setState(m.state);
           // photos of foods that came from the account: from the photo store, and from the account's files
@@ -469,8 +475,20 @@ export default function App() {
       }
       const hand = getByHand();
       const c = recordChanges(cur, r.known, new Date().toISOString(), r.pulled, new Set(Object.keys(hand)));
-      if (c.ups.length || c.dels.length) await saveRecords(uid, c.ups, c.dels);
+      // DT359: a deleted note for a record in the bin keeps its content for 30 days; one deleted for good, or past its 30
+      // days, is written without content. A record that is on the phone is never purged.
+      const here = new Set((["foods", "recipes", "cards"] as const).flatMap((k) => idsOf(cur)[k].map((id) => `${k}/${id}`)));
+      const purge = getPurge().filter((k) => !here.has(k));
+      const dels = binDels(c.dels, currentBin(), purge, new Date().toISOString());
+      if (c.ups.length || dels.length) await saveRecords(uid, c.ups, dels);
+      for (const d of dels) if (d.purged) c.next[`${d.kind}/${d.id}`] = { sig: "-", at: d.at };
       r.known = c.next; saveKnown(uid, r.known);
+      if (purge.length) {
+        const sent = new Set(purge); setPurge(getPurge().filter((k) => !sent.has(k)));
+        // their photo files leave the account now, also from a phone that never fetched them
+        try { if (remoteMeta.current.photosMovedAt) { const fr = filesRef.current; for (const n of await listPhotoFiles(uid)) { const k = keyOf(n), rk = photoRecord(k); if (!rk || !sent.has(rk) || binKeys().has(rk) || !isOrphan(k, stateRef.current)) continue; await deletePhotoFile(uid, n); fr.up.delete(k); } saveUp(); } } catch { /* the phone that holds them removes them at its next save */ }
+        syncPhotoStore();
+      }
       // DT358: a deleted note that went out is done; an entry older than 60 days is dropped
       { const sent = new Set(c.dels.map((d) => `${d.kind}/${d.id}`)), old = Date.now() - 60 * 86400000, h = getByHand(); let ch = false;
         for (const k of Object.keys(h)) if (sent.has(k) || new Date(h[k]).getTime() < old) { delete h[k]; ch = true; }
@@ -513,7 +531,7 @@ export default function App() {
           if (k.startsWith("loose:")) looseSent++;
         }
         for (const k of [...fr.up.keys()]) {
-          if (now.has(k) || !mayDropPhoto(k, st, recRef.current.uid === fr.uid ? recRef.current.known : {})) continue; // B179: until the list is loaded, no photo of a missing record goes
+          if (now.has(k) || !mayDropPhoto(k, st, recRef.current.uid === fr.uid ? recRef.current.known : {}, binKeys())) continue; // B179: until the list is loaded, no photo of a missing record goes
           await deletePhotoFile(fr.uid, fileOf(k)); fr.up.delete(k); saveUp();
           if (k.startsWith("loose:")) logPhoto({ key: k, what: "account-deleted" });
         }
@@ -534,7 +552,7 @@ export default function App() {
     const st = stateRef.current, now = photosOf(st);
     const put: [string, string][] = [];
     for (const [k, v] of now) if (ph.known.get(k) !== sig(v)) { put.push([k, v]); ph.known.set(k, sig(v)); ph.stored.delete(k); }
-    const del = [...ph.known.keys()].filter((k) => !now.has(k) && mayDropPhoto(k, st, cloudEnabled && userRef179.current ? (recRef.current.uid === userRef179.current ? recRef.current.known : {}) : null)); // B179
+    const del = [...ph.known.keys()].filter((k) => !now.has(k) && mayDropPhoto(k, st, cloudEnabled && userRef179.current ? (recRef.current.uid === userRef179.current ? recRef.current.known : {}) : null, binKeys())); // B179; DT359: not while its record is in the bin
     del.forEach((k) => { ph.known.delete(k); ph.stored.delete(k); if (k.startsWith("loose:")) logPhoto({ key: k, what: "phone-deleted" }); });
     if (put.length || del.length) {
       ph.busy = ph.busy.then(async () => {
@@ -1723,6 +1741,34 @@ export default function App() {
     const a = document.createElement("a"); a.href = url; a.download = `chefmealan-set-aside-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
   }
   const okAside = () => setAside(currentAside().map((e) => ({ ...e, seen: true })));
+  // DT359 (0.3.205, board DT359): the bin. A recipe, a food or a meal deleted with its button goes in before it leaves the
+  // copy; Restore puts it back; Delete for good, Empty the bin and the 30 days remove it, here and in the account.
+  const setBin = (l: BinEntry[]) => { saveBin(l); setBinState(l); };
+  const binIt = (kind: "foods" | "recipes" | "cards", x: unknown) => {
+    const ph = photoRef.current, at = new Date().toISOString();
+    // with no photo store on this phone the photos stay inside the entry; if that does not fit, the entry goes in without them
+    if (!saveBin(addBin(currentBin(), kind, x, at, !(ph.ok && ph.ready)))) saveBin(addBin(currentBin(), kind, x, at));
+    setBinState(currentBin());
+  };
+  const binGone = (ks: string[]) => {
+    const gone = new Set(ks);
+    setBin(currentBin().filter((e) => !gone.has(e.k)));
+    if (cloudEnabled && user) { setPurge([...getPurge(), ...ks]); void syncRecords(false); }
+    syncPhotoStore();
+  };
+  const binRestore = (k: string) => {
+    const e = currentBin().find((x) => x.k === k); if (!e) return;
+    setPurge(getPurge().filter((x) => x !== k));
+    setBin(currentBin().filter((x) => x.k !== k));
+    setState((s) => restoreIn(s, e));
+    // its photos: from the photo store, and from the account's files
+    void photoRef.current.busy.then(() => storeAll()).then((m) => mergePhotos(m)).catch(() => {});
+    void pullFiles();
+    const d = e.data ?? {}, shots = Array.isArray(d.shots) ? d.shots.length : d.source?.shotSigs?.length ?? 0, photos = Array.isArray(d.photoSigs) ? d.photoSigs.filter(Boolean).length : 0;
+    if (binKind(k) === "recipes") { setBinBack({ title: String(d.title ?? ""), shots, photos }); setMenuSection(null); setTab("recipes"); }
+  };
+  // what is past its 30 days leaves when the app opens
+  useEffect(() => { const p = pruneBin(currentBin(), new Date().toISOString()); if (p.expired.length) binGone(p.expired); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [user?.uid]);
   function exportData() {
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(state, null, 2)], {
@@ -1862,6 +1908,9 @@ export default function App() {
     state, setState, setCamera, setMode, blank, add, updateItem,
     saveMeal, mix, personalize, lookup, exportData, notify, setError, setBusy,
     aside: unseenAside(asideList).length ? { ...asideCount(asideList), account: Boolean(user) } : null, exportAside, okAside,
+    // DT359: the bin
+    bin: binList, binIt, binRestore, binPurge: (k: string) => { binGone([k]); }, binEmpty: () => { binGone(currentBin().map((e) => e.k)); },
+    binBack, clearBinBack: () => setBinBack(null),
     api, setImage, setEdit, setGoalsOpen, setAccessOpen, setReviewMeal,
     setFeedback, setAdjustId, adjustId, limits, setLimits, options, pending,
     setPending, barcode, setBarcode, query, setQuery, busy, services, totals,
@@ -2568,7 +2617,8 @@ export default function App() {
     changeCard: (id: string, ch: CardChange) => { setState((s) => changeCardIn(s, id, ch)); log("past_meal", { did: "change" }); },
     sameAsk, askSamePhoto: (x: import("./screens/api").SameAsk) => setSameAsk(x),
     answerSameAsk: (how: "update" | "both" | null) => { const x = sameAsk; setSameAsk(null); if (!x || !how) return; log("same_photo", { how }); (how === "update" ? x.update : x.both)(); },
-    deleteCard: (id: string) => { setState((s) => deleteCardIn(s, id)); log("past_meal", { did: "delete" }); },
+    deleteCard: (id: string, toBin = false) => { const fb = stateRef.current.feedback.find((f) => f.id === id); if (fb && toBin) binIt("cards", fb); // DT359: only the meal page's Delete goes to the bin; an undo or a replace does not
+      setState((s) => deleteCardIn(s, id)); log("past_meal", { did: "delete" }); },
     setCardPhoto: (id: string, data: string) => {
       setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...f, photo: data, photos: [...(f.photos ?? []), data] } : f)) }));
     },

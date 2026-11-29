@@ -52,7 +52,8 @@ import { dayLog } from "../today";
 import { aggregate, uid } from "../pilot";
 import { MeScreen, TasteSetting } from "./MeScreen";
 import { SummaryPanel } from "./SummaryPanel";
-import { ClipboardList, CalendarClock, Pencil, Plus } from "lucide-react";
+import { ClipboardList, CalendarClock, Pencil, Plus, Trash2 } from "lucide-react";
+import { BinPanel, binCounts } from "../components/BinPanel";
 import { CalendarPage } from "../components/Calendar";
 import { ExplorerScreen } from "./ExplorerScreen";
 import { AdminPanel } from "./AdminPanel";
@@ -136,6 +137,8 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
           <HowToRow open={() => setSection("howto")} />
           {/* Foods lives here from 0.2.0 (X0): the library, reached day to day from the Plate's search and Quick picks */}
           <button className="menu-row" onClick={() => p.setTab("foods")}><span className="menu-icon"><BookOpen size={20} /></span><b>{w("menu.foods")}</b><ChevronRight size={18} /></button>
+          {/* DT359 (0.3.205, board DT359.2d): the Bin, shown only when something is in it, with its count */}
+          {p.bin.length > 0 && <button className="menu-row bin-row" onClick={() => setSection("bin")}><span className="menu-icon"><Trash2 size={20} /></span><span className="menu-row-text"><b>{w("menu.bin")}</b><small>{binCounts(p.bin)} · {w("bin.kept30")}</small></span><ChevronRight size={18} /></button>}
           {/* DT215 v3 (0.3.66, board Stories162b; Coach Milan 23:22 to 23:37): Settings, how the app works, not who you are */}
           <button className="menu-row" onClick={() => setSection("settings")}><span className="menu-icon"><Settings size={20} /></span><span className="menu-row-text"><b>{w("menu.settings")}</b><small>{w("menu.settingsHint")}</small></span><ChevronRight size={18} /></button>
           {/* DT151 Explorer lived here; DT188 (0.3.30) put it on the bar as the fifth tab */}
@@ -159,7 +162,7 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
         {p.user && <SignOut p={p} />}
       </>
     );
-  const title = section === "howto" ? w("howto.title") : ITEMS.find((i) => i.id === section)?.name ?? "";
+  const title = section === "howto" ? w("howto.title") : section === "bin" ? w("menu.bin") : ITEMS.find((i) => i.id === section)?.name ?? "";
   // a section opens at its top, whatever the scroll of the one before
   useEffect(() => { try { window.scrollTo({ top: 0 }); document.querySelector("main")?.scrollTo?.({ top: 0 }); } catch {} }, [section]);
   return (
@@ -179,6 +182,7 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
       {section === "howto" && <HowToScreen {...p} closeMenu={close} />}
       {section === "delete" && p.user && <DeleteCheck email={p.user.email} run={p.deleteAccount} exportData={p.exportMyData} cancel={() => setSection("account")} />}
       {section === "support" && <SupportPanel {...p} />}
+      {section === "bin" && <BinPanel p={p} />}
       {section === "about" && <AboutPanel />}
       {section === "evals" && <EvalsScreen {...p} />}
       {section === "metrics" && <MetricsScreen />}

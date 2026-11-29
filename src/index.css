@@ -3799,3 +3799,15 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .aside-card > small { color: var(--muted); font-size: 14px; line-height: 1.45; }
 .aside-card .aside-acts { justify-content: flex-end; }
 .aside-card .aside-acts > .pill.pill-small { min-height: 44px; }
+
+/* DT359 (0.3.205): the Bin */
+.bin-item { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.bin-top { display: flex; gap: 12px; align-items: center; }
+.bin-tile { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; background: var(--surface-2, #eef2f7); color: var(--muted); }
+.bin-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; } .bin-text b { overflow-wrap: anywhere; } .bin-text small { color: var(--muted); line-height: 1.4; }
+.bin-buttons { justify-content: flex-end; } section.bin-item .button-row.bin-buttons > .pill.pill-small { height: auto; min-height: 44px; }
+.bin-empty { margin-top: 18px; min-height: 48px; color: var(--danger, #a8322a); border-color: var(--danger, #a8322a); } .bin-empty.armed { color: #fff; }
+.bin-empty-hint { display: block; margin-top: 8px; line-height: 1.4; }
+.bin-intro { line-height: 1.45; margin: 0 0 14px; }
+.bin-back { background: #e6f4ea; color: #0b5c2a; padding: 10px 12px; border-radius: 12px; font-weight: 700; margin: 0 0 12px; }
+.dl-bin { display: block; margin: 8px 0 2px; line-height: 1.4; color: var(--ink, inherit); background: #fff8d6; padding: 8px 10px; border-radius: 10px; }

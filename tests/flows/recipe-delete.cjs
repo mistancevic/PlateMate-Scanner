@@ -68,6 +68,8 @@ const U = "http://127.0.0.1:3214";
   ok(/Delete Protein cheesecake\?/.test(card) && /GOES WITH IT/.test(card) && /SEEN BY OTHERS/.test(card) && /STAYS/.test(card), "IM22: the card says what goes, what others see, and what stays");
   ok(/The recipe: its foods and grams, parts and the original steps\./.test(card), `IM22: what the recipe takes with it (${card.slice(0, 160)})`);
   ok(/Your screenshot, from this phone and from your account\./.test(card), "IM22: exact count: one screenshot");
+  // DT359 (0.3.205, board DT359.2b): one more line on the card
+  ok(/For 30 days you can bring it back, with its photos and screenshots: Menu, Bin\. After that it is removed from this phone and from your account\./.test(card), "DT359: the card says it can be brought back for 30 days");
   ok(new RegExp(`The ${used} foods it uses, in your Foods\\. A food holds nothing personal\\.`).test(card), `IM22: exact count: ${used} foods stay`);
   ok(await page.getByRole("checkbox", { name: /Take it back from Members/ }).isChecked() && await page.getByRole("checkbox", { name: /Take the live page down/ }).isChecked(), "IM22: both ticks are on by default");
   ok(new RegExp(`chefmealan.com/r/${slug} stops showing it`).test(card), "IM22: the tick names the page");
@@ -77,7 +79,7 @@ const U = "http://127.0.0.1:3214";
   await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
   await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(1200);
   const done = await text(".dl-done");
-  ok(/Protein cheesecake is deleted\./.test(done) && /Taken back from Members and down on chefmealan\.com\. Its screenshot leaves your account with the next save\./.test(done), `IM22c: the line on Recipes says what was done (${done})`);
+  ok(/Protein cheesecake is deleted\./.test(done) && /Taken back from Members and down on chefmealan\.com\. It is in the bin for 30 days\. Open the bin ›/.test(done) && !/leaves your account/.test(done), `IM22c: the line on Recipes says what was done (${done})`);
   await shot("im22c");
   const after = await stateOf();
   ok(!after.meals.some((m) => m.title === "Protein cheesecake"), "The recipe is gone");

@@ -1,5 +1,6 @@
 {
  "src/App.tsx": 16,
+ "src/components/BinPanel.tsx": 0,
  "src/components/BusyAsk.tsx": 1,
  "src/components/Calendar.tsx": 0,
  "src/components/CameraView.tsx": 1,
@@ -95,7 +96,7 @@
  "src/screens/JourneyScreen.tsx": 30,
  "src/screens/KitchenScreen.tsx": 1,
  "src/screens/LandingScreen.tsx": 6,
- "src/screens/LegalScreen.tsx": 93,
+ "src/screens/LegalScreen.tsx": 95,
  "src/screens/MeScreen.tsx": 0,
  "src/screens/MealScreen.tsx": 0,
  "src/screens/MenuScreen.tsx": 24,

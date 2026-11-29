@@ -52,10 +52,10 @@ test("IM22: the recipe goes with its own content; the meals eaten, the portions 
 
 test("IM22c: the line after says what was done, with exact words", () => {
   const p = deletePlan(cake, state, { status: "live" });
-  assert.equal(deletedLine(p, { members: true, page: true }, "Milan"), "Taken back from Members and down on chefmealan.com. Its screenshots leave your account with the next save.");
-  assert.equal(deletedLine(p, { members: false, page: true }, "Milan"), "Taken down on chefmealan.com. Its screenshots leave your account with the next save.");
-  assert.equal(deletedLine(deletePlan(cake, state, { status: "waiting" }), { members: false, page: true }, "Milan"), "Withdrawn from Milan. Its screenshots leave your account with the next save.");
-  assert.equal(deletedLine({ ...p, shots: 1 }, { members: false, page: false }, "Milan"), "Its screenshot leaves your account with the next save.");
-  assert.equal(deletedLine({ ...p, shots: 0, photos: 0, drawn: true }, { members: false, page: false }, "Milan"), "Its picture leaves your account with the next save.");
+  // DT359 (0.3.205): the screenshots and pictures stay with the recipe in the bin; the line no longer says they leave
+  assert.equal(deletedLine(p, { members: true, page: true }, "Milan"), "Taken back from Members and down on chefmealan.com.");
+  assert.equal(deletedLine(p, { members: false, page: true }, "Milan"), "Taken down on chefmealan.com.");
+  assert.equal(deletedLine(deletePlan(cake, state, { status: "waiting" }), { members: false, page: true }, "Milan"), "Withdrawn from Milan.");
+  assert.equal(deletedLine({ ...p, shots: 1 }, { members: false, page: false }, "Milan"), "");
   assert.equal(deletedLine({ ...p, shots: 0, photos: 0, drawn: false }, { members: false, page: false }, "Milan"), "");
 });

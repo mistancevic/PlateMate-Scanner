@@ -7,7 +7,7 @@ import { mayDropPhoto } from "./photos";
 function account() {
   const db: Record<string, Map<string, any>> = { foods: new Map(), recipes: new Map(), cards: new Map() };
   return {
-    write(ups: Up[], dels: Del[]) { for (const u of ups) db[u.kind].set(u.id, { id: u.id, data: u.data, at: u.at }); for (const d of dels) db[d.kind].set(d.id, { id: d.id, data: null, at: d.at, deletedAt: d.at }); },
+    write(ups: Up[], dels: Del[]) { for (const u of ups) db[u.kind].set(u.id, { id: u.id, data: u.data, at: u.at }); for (const d of dels) db[d.kind].set(d.id, { id: d.id, data: null, at: d.at, deletedAt: d.deletedAt ?? d.at, ...(d.bin != null && !d.purged ? { bin: d.bin } : d.purged ? { purged: true } : {}) }); },
     read(): Remote { return { foods: [...db.foods.values()], recipes: [...db.recipes.values()], cards: [...db.cards.values()] }; },
   };
 }
@@ -313,4 +313,116 @@ test("DT358 AC2 and AC3: what is set aside is kept once per record, counted for 
   assert.equal(unseenAside(addAside(seen, [{ kind: "cards", id: "c1", data: {} }], null, "2026-11-30T10:00:00Z")).length, 0, "after OK the card does not come again for that part");
   assert.equal(asideCount(addAside([], [], "{bad", "2026-11-29T10:00:00Z")).whole, true);
   assert.equal(pruneAside(l, new Date("2026-12-28T12:00:00Z").getTime()).length, 2); assert.equal(pruneAside(l, new Date("2026-12-30T12:00:00Z").getTime()).length, 0);
+});
+
+// ---- DT359 (0.3.205, board DT359, AC4, AC5, AC7, AC8): the bin, with the exchange against an account in memory ----
+import { addBin, binAlive, binDels, binFromRemote, daysLeft, pruneBin, restoreIn, type BinEntry } from "./bin";
+// a phone as 0.3.205 runs it: the bin follows the account after the merge; the notes carry the bin's content; a purge goes without
+function phone205(acc: ReturnType<typeof account>, s: any) {
+  const p = { s, known: {} as Known, last: "", hand: new Set<string>(), bin: [] as BinEntry[], purge: [] as string[] };
+  const key = (kind: string) => (kind === "foods" ? "foods" : kind === "recipes" ? "meals" : "feedback");
+  const has = (k: string) => p.s[key(k.split("/")[0])].some((x: any) => x.id === k.split("/")[1]);
+  return Object.assign(p, {
+    sync(now: string) {
+      p.known = forgetLost(p.s, p.known).known;
+      const remote = acc.read();
+      const m = merge(p.s, remote, p.known, p.last || now, { byHand: p.hand, take: takeRecord as any }); p.s = m.state; p.known = m.known;
+      const b = binFromRemote(p.bin, remote, p.s, new Set(p.purge), now); p.bin = b.list; p.purge.push(...b.expired);
+      const c = changes(p.s, p.known, now, true, p.hand);
+      const purge = p.purge.filter((k) => !has(k));
+      const dels = binDels(c.dels, p.bin, purge, now); acc.write(c.ups, dels);
+      for (const d of dels) if (d.purged) c.next[`${d.kind}/${d.id}`] = { sig: "-", at: d.at };
+      p.known = c.next; for (const d of c.dels) p.hand.delete(`${d.kind}/${d.id}`); p.purge = [];
+      return { ...c, dels };
+    },
+    del(now: string, kind: "foods" | "recipes" | "cards", id: string) { const x = p.s[key(kind)].find((y: any) => y.id === id); p.bin = addBin(p.bin, kind, x, now); p.s = { ...p.s, [key(kind)]: p.s[key(kind)].filter((y: any) => y.id !== id) }; p.hand.add(`${kind}/${id}`); p.last = now; },
+    restore(now: string, k: string) { const e = p.bin.find((x) => x.k === k)!; p.bin = p.bin.filter((x) => x.k !== k); p.s = restoreIn(p.s, e); p.hand.delete(k); p.last = now; },
+    purgeNow(k: string) { p.bin = p.bin.filter((x) => x.k !== k); p.purge.push(k); },
+    open(now: string) { const x = pruneBin(p.bin, now); p.bin = x.list; p.purge.push(...x.expired); },
+    keys() { return new Set(p.bin.map((e) => e.k)); },
+  });
+}
+const full205 = (acc: ReturnType<typeof account>) => { const a = phone205(acc, st(many(3, real.food, "f"), [{ ...real.recipe("r1"), photos: ["data:image/jpeg;base64,AAAA"], steps: ["a", "b", "c"] }, real.recipe("r2")], [realCard("c1"), realCard("c2")])); a.sync("2026-11-20T10:00:00Z"); return a; };
+const rec = (acc: ReturnType<typeof account>, kind: "foods" | "recipes" | "cards", id: string) => acc.read()[kind].find((r) => r.id === id)!;
+test("DT359 AC7: a deleted note keeps the record's content for the bin, without its photos, and a fresh phone can restore it", () => {
+  const acc = account(), a = full205(acc);
+  a.del("2026-11-29T10:00:00Z", "recipes", "r1"); a.sync("2026-11-29T10:01:00Z");
+  const r = rec(acc, "recipes", "r1");
+  assert.equal(r.data, null); assert.equal(r.deletedAt, "2026-11-29T10:00:00Z"); assert.equal(r.bin.title, "R r1"); assert.equal(r.bin.steps.length, 3);
+  assert.equal(r.bin.photos, undefined, "photos are files, never inside the note"); assert.ok(r.bin.photoSigs.length >= 1);
+  // a phone that signs in fresh: the recipe is not in its Recipes, it is in its bin, and Restore brings it back for both
+  const b = phone205(acc, st([], [], [])); b.sync("2026-11-30T09:00:00Z");
+  assert.equal(b.s.meals.some((m: any) => m.id === "r1"), false); assert.deepEqual([...b.keys()], ["recipes/r1"]);
+  b.restore("2026-11-30T09:05:00Z", "recipes/r1"); b.sync("2026-11-30T09:06:00Z");
+  assert.equal(rec(acc, "recipes", "r1").data.title, "R r1"); assert.equal(rec(acc, "recipes", "r1").deletedAt ?? null, null); assert.equal(rec(acc, "recipes", "r1").bin, undefined);
+});
+test("DT359 AC4, AC8: deleted on one phone, listed on the second; restored there, it is back on both, also on a phone that held the old note", () => {
+  const acc = account(), a = full205(acc), b = phone205(acc, st([], [], [])); b.sync("2026-11-21T10:00:00Z");
+  a.del("2026-11-29T10:00:00Z", "recipes", "r1"); a.del("2026-11-29T10:00:30Z", "foods", "f2"); a.del("2026-11-29T10:00:40Z", "cards", "c1"); a.sync("2026-11-29T10:01:00Z");
+  b.sync("2026-11-29T11:00:00Z");
+  assert.equal(b.s.meals.length, 1); assert.equal(b.s.foods.length, 2); assert.equal(b.s.feedback.length, 1);
+  assert.deepEqual([...b.keys()].sort(), ["cards/c1", "foods/f2", "recipes/r1"]);
+  assert.equal(b.known["recipes/r1"].sig, "-");
+  b.restore("2026-11-29T12:00:00Z", "recipes/r1"); b.restore("2026-11-29T12:00:10Z", "cards/c1"); b.sync("2026-11-29T12:01:00Z");
+  assert.equal(b.s.meals.length, 2);
+  // phone A still holds the old deleted notes and the bin entries
+  assert.equal(a.known["recipes/r1"].sig, "-"); assert.equal(a.keys().has("recipes/r1"), true);
+  const c = a.sync("2026-11-29T13:00:00Z");
+  assert.equal(c.dels.length, 0, "no deleted note goes out again");
+  assert.equal(a.s.meals.some((m: any) => m.id === "r1"), true); assert.equal(a.s.feedback.some((f: any) => f.id === "c1"), true);
+  assert.deepEqual([...a.keys()], ["foods/f2"], "what was restored on the other phone left this bin; the food is still in it");
+  assert.equal(rec(acc, "recipes", "r1").data.title, "R r1");
+  b.sync("2026-11-29T14:00:00Z"); assert.equal(b.s.meals.length, 2); assert.equal(rec(acc, "recipes", "r1").deletedAt ?? null, null);
+});
+test("DT359 AC5: 31 days later the bin is empty, the account's note has no content, and the photos may go", () => {
+  const acc = account(), a = full205(acc), b = phone205(acc, st([], [], [])); b.sync("2026-11-21T10:00:00Z");
+  a.del("2026-11-29T10:00:00Z", "recipes", "r1"); a.sync("2026-11-29T10:01:00Z"); b.sync("2026-11-29T11:00:00Z");
+  assert.equal(mayDropPhoto("meal:r1", a.s, a.known, a.keys()), false, "in the bin: its photo stays");
+  assert.equal(mayDropPhoto("meal:r1", a.s, a.known, new Set()), true);
+  assert.equal(binAlive("2026-11-29T10:00:00Z", "2026-12-29T09:59:00Z"), true); assert.equal(daysLeft("2026-11-29T10:00:00Z", "2026-11-29T18:00:00Z"), 30); assert.equal(daysLeft("2026-11-29T10:00:00Z", "2026-12-28T18:00:00Z"), 1);
+  // the second phone opens first, 31 days later: it removes the content from the account
+  b.open("2026-12-30T10:00:00Z"); assert.equal(b.bin.length, 0); b.sync("2026-12-30T10:01:00Z");
+  const r = rec(acc, "recipes", "r1"); assert.equal(r.bin, undefined); assert.equal(r.purged, true); assert.equal(r.data, null); assert.ok(r.deletedAt);
+  // the first phone has not opened since: its entry goes with the next exchange, and its photo may go
+  a.sync("2026-12-30T12:00:00Z"); assert.equal(a.bin.length, 0); assert.equal(mayDropPhoto("meal:r1", a.s, a.known, a.keys()), true);
+  // and a phone that reads a note with content past its 30 days removes it, with nobody's bin naming it
+  const acc2 = account(), x = full205(acc2); x.del("2026-11-29T10:00:00Z", "foods", "f1"); x.sync("2026-11-29T10:01:00Z");
+  const y = phone205(acc2, st([], [], [])); y.sync("2026-12-31T10:00:00Z"); assert.equal(y.bin.length, 0); assert.equal(rec(acc2, "foods", "f1").bin, undefined); assert.equal(rec(acc2, "foods", "f1").purged, true);
+});
+test("DT359 AC6, AC11: Delete for good and Empty the bin remove the content at once, on every phone; a delete not sent yet goes out without content", () => {
+  const acc = account(), a = full205(acc), b = phone205(acc, st([], [], [])); b.sync("2026-11-21T10:00:00Z");
+  a.del("2026-11-29T10:00:00Z", "recipes", "r1"); a.del("2026-11-29T10:00:10Z", "cards", "c1"); a.sync("2026-11-29T10:01:00Z"); b.sync("2026-11-29T11:00:00Z"); assert.equal(b.bin.length, 2);
+  a.purgeNow("recipes/r1"); a.sync("2026-11-29T12:00:00Z");
+  assert.equal(rec(acc, "recipes", "r1").bin, undefined); assert.equal(rec(acc, "recipes", "r1").purged, true); assert.equal(rec(acc, "cards", "c1").bin.id, "c1");
+  b.sync("2026-11-29T13:00:00Z"); assert.deepEqual([...b.keys()], ["cards/c1"]); assert.equal(b.s.meals.some((m: any) => m.id === "r1"), false);
+  // Empty the bin on the second phone
+  for (const k of [...b.keys()]) b.purgeNow(k); b.sync("2026-11-29T14:00:00Z"); a.sync("2026-11-29T15:00:00Z");
+  assert.equal(a.bin.length, 0); assert.equal(rec(acc, "cards", "c1").bin, undefined); assert.equal(a.s.feedback.some((f: any) => f.id === "c1"), false);
+  // deleted and deleted for good before the exchange: one note, no content
+  a.del("2026-11-29T16:00:00Z", "foods", "f1"); a.purgeNow("foods/f1"); const c = a.sync("2026-11-29T16:01:00Z");
+  assert.equal(c.dels.length, 1); assert.equal(rec(acc, "foods", "f1").bin, undefined); assert.equal(rec(acc, "foods", "f1").purged, true);
+  // a record that is on the phone is never purged, whatever the list says
+  assert.equal(binDels([], [], [], "x").length, 0);
+});
+test("DT359 AC2, AC3, AC9: Restore puts each back where it was, with no account too; a restore before the exchange sends nothing", () => {
+  const acc = account(), a = full205(acc);
+  a.del("2026-11-29T10:00:00Z", "cards", "c2"); a.del("2026-11-29T10:00:05Z", "foods", "f2"); a.del("2026-11-29T10:00:09Z", "recipes", "r1");
+  a.restore("2026-11-29T10:05:00Z", "cards/c2"); a.restore("2026-11-29T10:05:01Z", "foods/f2"); a.restore("2026-11-29T10:05:02Z", "recipes/r1");
+  assert.equal(a.bin.length, 0); assert.equal(a.s.foods.length, 3); assert.equal(a.s.meals.length, 2); assert.equal(a.s.feedback.length, 2);
+  const c = a.sync("2026-11-29T10:06:00Z"); assert.equal(c.dels.length, 0);
+  assert.equal(rec(acc, "recipes", "r1").data.title, "R r1"); assert.equal(rec(acc, "cards", "c2").deletedAt ?? null, null);
+  // the pure pieces, as a phone with no account uses them
+  let bin: BinEntry[] = addBin([], "recipes", { id: "x1", title: "Lazy Burek", items: [1, 2, 3, 4], steps: ["a", "b", "c"], photos: ["data:image/png;base64,AA"] }, "2026-11-29T10:00:00Z", true);
+  assert.equal(bin[0].data.photos.length, 1, "with no photo store the photos stay inside the entry");
+  const s2: any = restoreIn(st([], [], []), bin[0]); assert.equal(s2.meals[0].title, "Lazy Burek"); assert.equal(s2.meals[0].photos.length, 1);
+  assert.equal(restoreIn(s2, bin[0]), s2, "never twice");
+  bin = addBin(bin, "recipes", { id: "x1", title: "Lazy Burek 2", items: [] }, "2026-11-30T10:00:00Z"); assert.equal(bin.length, 1); assert.equal(bin[0].data.title, "Lazy Burek 2");
+  assert.equal(pruneBin(bin, "2026-12-29T10:00:00Z").list.length, 1); assert.deepEqual(pruneBin(bin, "2026-12-30T10:00:01Z").expired, ["recipes/x1"]);
+});
+test("DT359: a change on another phone after my delete, before my note went out: my delete stands and its content is in the bin", () => {
+  const acc = account(), a = full205(acc), b = phone205(acc, st([], [], [])); b.sync("2026-11-21T10:00:00Z");
+  a.del("2026-11-29T10:00:00Z", "recipes", "r2");
+  b.s = { ...b.s, meals: b.s.meals.map((m: any) => (m.id === "r2" ? { ...m, title: "R r2 changed" } : m)) }; b.last = "2026-11-29T10:30:00Z"; b.sync("2026-11-29T10:31:00Z");
+  a.sync("2026-11-29T11:00:00Z");
+  assert.equal(a.s.meals.some((m: any) => m.id === "r2"), false); assert.equal(rec(acc, "recipes", "r2").bin.title, "R r2"); assert.equal(a.keys().has("recipes/r2"), true);
 });

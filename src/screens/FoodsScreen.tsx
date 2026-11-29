@@ -108,7 +108,7 @@ export function FoodsScreen(p: AppApi) {
                 <button className="pill pill-small pill-action" onClick={() => add(f)}>{w("foods.addToMeal")}</button>
                 <button className="link" onClick={() => p.toggleFavorite(f.id)}>{f.favorite ? "★ Favourite" : "☆ Favourite"}</button>
                 <button className="pill pill-small pill-action" onClick={() => { setImage(""); setEdit(f); }}>{w("foods.review")}</button>
-                <ConfirmButton label={w("foods.remove")} confirmLabel={w("foods.tapAgainToRemove")} onConfirm={() => setState((s) => ({ ...s, foods: s.foods.filter((x) => x.id !== f.id) }))} />
+                <ConfirmButton label={w("foods.remove")} confirmLabel={w("foods.tapAgainToRemove")} onConfirm={() => { p.binIt("foods", f); /* DT359: 30 days in the bin */ setState((s) => ({ ...s, foods: s.foods.filter((x) => x.id !== f.id) })); }} />
               </span>
             </div>
             <span className={`pdpill pdpill-${b}`}>{pdVal(pd)}<small>{pdTag()}</small></span>
