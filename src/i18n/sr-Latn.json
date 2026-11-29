@@ -160,6 +160,14 @@
     "plateArrives": {
       "text": "{what}",
       "checked": true
+    },
+    "didYouEat": {
+      "text": "Jesi li pojeo {dish}?|Jesi li pojela {dish}?",
+      "checked": true
+    },
+    "eatWhichMeal": {
+      "text": "Koji je to obrok bio?",
+      "checked": true
     }
   },
   "safety": {
@@ -415,10 +423,6 @@
     },
     "plate.fitAgain": {
       "text": "Uklopi ponovo",
-      "checked": true
-    },
-    "plate.prepare": {
-      "text": "Pripremi ›",
       "checked": true
     },
     "plate.keepAsIs": {
@@ -3065,10 +3069,6 @@
       "text": "Ovaj tanjir",
       "checked": true
     },
-    "make.makeIt": {
-      "text": "Napravi ga",
-      "checked": true
-    },
     "make.keepForLaterToday": {
       "text": "Sačuvaj za kasnije danas",
       "checked": true
@@ -3113,22 +3113,6 @@
       "text": "Zadrži moje korake",
       "checked": true
     },
-    "make.yourRecipeHadTheBowl": {
-      "text": "Tvoj recept je imao korake za činiju iz ranijeg čuvanja. Zaključaj i kuvaj čuva ove nove korake uz njega.",
-      "checked": true
-    },
-    "make.makeReadsTheseStepsAloud": {
-      "text": "Pravljenje čita ove korake naglas, jedan po jedan, a ti ih štikliraš dok ideš. Zaključaj i kuvaj ih čuva uz recept.",
-      "checked": true
-    },
-    "make.lockItAndCook": {
-      "text": "Zaključaj i kuvaj ›",
-      "checked": true
-    },
-    "make.toEatTheRestOn": {
-      "text": "Da ostatak pojedeš drugih dana, stavi recept u Plan.",
-      "checked": true
-    },
     "make.addIt": {
       "text": "Dodaj ga",
       "checked": true
@@ -3137,72 +3121,8 @@
       "text": "Umesto namirnice: uzima njenu količinu i njeno mesto u koracima. Dodaj ga: ulazi u jelo.",
       "checked": true
     },
-    "make.goOnCooking": {
-      "text": "Nastavi da kuvaš",
-      "checked": true
-    },
-    "make.saveForLater": {
-      "text": "Sačuvaj za kasnije",
-      "checked": true
-    },
-    "make.startOver": {
-      "text": "Počni ispočetka",
-      "checked": true
-    },
-    "make.travelModeHotelWithNo": {
-      "text": "Putovanje, hotel bez kuhinje: Počni da kuvaš je isključeno. Štikliraj korake ovde ako ga ipak praviš.",
-      "checked": true
-    },
-    "make.oneBigStepAtA": {
-      "text": "Jedan veliki korak u isto vreme, naglas. Reci dalje, nazad ili ponovi, ili dodirni. Svaki završen korak se ovde štiklira.",
-      "checked": true
-    },
-    "make.tickEachStepWhenIt": {
-      "text": "Štikliraj svaki korak kad je gotov",
-      "checked": true
-    },
-    "make.photo": {
-      "text": "Slika",
-      "checked": true
-    },
-    "make.theMealTheFinalLook": {
-      "text": "Obrok, konačan izgled",
-      "checked": true
-    },
-    "make.onePhotoWhenItIs": {
-      "text": "Jedna slika kad je na tanjiru. Jelo je takođe pokazuje.",
-      "checked": true
-    },
-    "make.addAPhotoOfThe": {
-      "text": "Dodaj sliku obroka",
-      "checked": true
-    },
-    "make.helpMeWithMakingIt": {
-      "text": "Pomozi mi da ga napravim",
-      "checked": true
-    },
-    "make.cookedNextEat": {
-      "text": "Skuvano. Sledeće: Jelo ›",
-      "checked": true
-    },
-    "make.howMuchYouAteAnd": {
-      "text": "Koliko si pojeo, i kakav je bio ukus.|Koliko si pojela, i kakav je bio ukus.",
-      "checked": true
-    },
-    "make.yourMealFromMake": {
-      "text": "Tvoj obrok, iz Pravljenja.",
-      "checked": true
-    },
     "make.countedThemItMade": {
       "text": "Prebrojao si? Napravljeno je|Prebrojala si? Napravljeno je",
-      "checked": true
-    },
-    "make.nameIt": {
-      "text": "Daj mu ime",
-      "checked": true
-    },
-    "make.keptOnTheRecipeOnly": {
-      "text": "Čuva se uz recept, samo za tebe. Tvoj trener ga vidi kad podeliš obrok.",
       "checked": true
     },
     "make.onlyThisTime": {
@@ -3229,20 +3149,8 @@
       "text": "Daje",
       "checked": true
     },
-    "make.onePlate": {
-      "text": "Jedan tanjir",
-      "checked": true
-    },
-    "make.planThenCountsItIn": {
-      "text": "Plan ga onda računa u ovim komadima, a ti sada jedeš jedan od njih. Prazno: jedan tanjir.",
-      "checked": true
-    },
     "make.itMakesMoreThanOne": {
       "text": "Daje više od jednog",
-      "checked": true
-    },
-    "make.keepItPrivate": {
-      "text": "Neka ostane privatno",
       "checked": true
     },
     "make.remove": {
@@ -3361,18 +3269,6 @@
       "text": "Jedan korak po redu",
       "checked": true
     },
-    "make.checklist": {
-      "text": "Spisak za štikliranje",
-      "checked": true
-    },
-    "make.goOnWhereYouLeft": {
-      "text": "Nastavi gde si stao|Nastavi gde si stala",
-      "checked": true
-    },
-    "make.theSteps": {
-      "text": "Koraci",
-      "checked": true
-    },
     "make.whatWasDifferent": {
       "text": "Šta je bilo drugačije",
       "checked": true
@@ -3403,10 +3299,6 @@
     },
     "make.aBigMeal": {
       "text": "Veliki obrok",
-      "checked": true
-    },
-    "make.anythingYouWantToRemember": {
-      "text": "Nešto što želiš da zapamtiš o ovome?",
       "checked": true
     },
     "make.theDrinkAndTheRecipe": {
@@ -3517,10 +3409,6 @@
       "text": "Uklopi ponovo",
       "checked": true
     },
-    "make.prepareItAsItIs": {
-      "text": "Pripremi kako jeste ›",
-      "checked": true
-    },
     "make.changeTheRecipe": {
       "text": "Promeni recept",
       "checked": true
@@ -3553,24 +3441,8 @@
       "text": "Kao u originalu",
       "checked": true
     },
-    "make.stepsForYourAmounts": {
-      "text": "Koraci za tvoje količine.",
-      "checked": true
-    },
     "make.noStepsYetForYour": {
       "text": "Još nema koraka za tvoje promenjeno jelo.",
-      "checked": true
-    },
-    "make.theRecipeSOwnSteps": {
-      "text": "Koraci samog recepta.",
-      "checked": true
-    },
-    "make.noStepsYetForThis": {
-      "text": "Još nema koraka za ovaj recept.",
-      "checked": true
-    },
-    "make.yourDishPartByPart": {
-      "text": "Tvoje jelo, deo po deo. Štikliraj svaki dok ideš.",
       "checked": true
     },
     "make.yourPlateIsTheWhole": {
@@ -3579,34 +3451,6 @@
     },
     "make.theOriginalForTheOriginal": {
       "text": "Original, za originalne namirnice:",
-      "checked": true
-    },
-    "make.putItTogether": {
-      "text": "Složi ga",
-      "checked": true
-    },
-    "make.howDoYouWantTo": {
-      "text": "Kako želiš da ga jedeš?",
-      "checked": true
-    },
-    "make.oneFoodNothingToCombine": {
-      "text": "Jedna namirnica, ništa za kombinovanje. Uživaj u njoj kakva jeste.",
-      "checked": true
-    },
-    "make.makeItThisWay": {
-      "text": "Napravi ga ovako ›",
-      "checked": true
-    },
-    "make.makeIt2": {
-      "text": "Napravi ga ›",
-      "checked": true
-    },
-    "make.tickTheStepsAsYou": {
-      "text": "Štikliraj korake dok ideš, dodaj im slike, i reci Chef Mealanu kako je prošlo kuvanje.",
-      "checked": true
-    },
-    "make.startCooking": {
-      "text": "Počni da kuvaš",
       "checked": true
     },
     "make.chefMealanCouldNotAnswer": {
@@ -3629,22 +3473,6 @@
       "text": "Ne kako koraci kažu",
       "checked": true
     },
-    "make.eatHowWasIt": {
-      "text": "Jelo: kako je bilo?",
-      "checked": true
-    },
-    "make.howMuchYouAteAnd2": {
-      "text": "Koliko si pojeo i kakav je bio ukus. Ostaje tvoje osim ako ne podeliš.|Koliko si pojela i kakav je bio ukus. Ostaje tvoje osim ako ne podeliš.",
-      "checked": true
-    },
-    "make.laterToday": {
-      "text": "Kasnije danas",
-      "checked": true
-    },
-    "make.notAfterAll": {
-      "text": "Ipak ne",
-      "checked": true
-    },
     "make.allOfIt": {
       "text": "Sve",
       "checked": true
@@ -3653,20 +3481,12 @@
       "text": "To je mnogo za jedan obrok.",
       "checked": true
     },
-    "make.ifYouAteAllOf": {
-      "text": "Ako si sve pojeo, zapiši; ako nisi, promeni količine.|Ako si sve pojela, zapiši; ako nisi, promeni količine.",
-      "checked": true
-    },
     "make.yesIAteIt": {
       "text": "Da, pojeo sam|Da, pojela sam",
       "checked": true
     },
     "make.howManyIAte": {
       "text": "Koliko sam pojeo|Koliko sam pojela",
-      "checked": true
-    },
-    "make.changeTheAmounts": {
-      "text": "Promeni količine",
       "checked": true
     },
     "make.itWorked": {
@@ -3687,18 +3507,6 @@
     },
     "make.saveInMyRecipes": {
       "text": "Sačuvaj u Moje recepte",
-      "checked": true
-    },
-    "make.lookAtThis": {
-      "text": "Pogledaj ovo",
-      "checked": true
-    },
-    "make.wasThisOk": {
-      "text": "Da li je ovo bilo u redu?",
-      "checked": true
-    },
-    "make.helpMeNextTime": {
-      "text": "Pomozi mi sledeći put",
       "checked": true
     },
     "foods.new": {
@@ -10453,10 +10261,6 @@
       "text": "Kuvanje u toku",
       "checked": true
     },
-    "cook.stageEat": {
-      "text": "Jelo",
-      "checked": true
-    },
     "cook.stepOf": {
       "text": "korak {k} od {n}",
       "checked": true
@@ -13449,22 +13253,6 @@
       "text": "Dan za kupovinu, lista za kupovinu {n}",
       "checked": true
     },
-    "plate.phasePrep": {
-      "text": "Priprema",
-      "checked": true
-    },
-    "plate.phaseMake": {
-      "text": "Pravljenje",
-      "checked": true
-    },
-    "plate.phaseEat": {
-      "text": "Jelo",
-      "checked": true
-    },
-    "plate.phaseOf": {
-      "text": "Faza {n} od 3, {phase}",
-      "checked": true
-    },
     "plate.gSugars": {
       "text": "{n} g šećera",
       "checked": true
@@ -13809,10 +13597,6 @@
       "text": "Nazad na količine",
       "checked": true
     },
-    "plate.backToMaking": {
-      "text": "Nazad na pravljenje",
-      "checked": true
-    },
     "plate.backToLast": {
       "text": "Nazad na poslednji korak",
       "checked": true
@@ -13871,10 +13655,6 @@
     },
     "plate.onThePlateList": {
       "text": "Na tanjiru: {foods}.",
-      "checked": true
-    },
-    "plate.kcalPd": {
-      "text": "{kcal} kcal · {pd}",
       "checked": true
     },
     "plate.forCookingLine": {
@@ -14697,28 +14477,8 @@
       "text": "Nacrt Chef Mealana nije prošao provere ({why}). Pokušaj ponovo, ili ga napravi po originalu.",
       "checked": true
     },
-    "make.howToMake": {
-      "text": "Kako da napraviš: {dish}",
-      "checked": true
-    },
-    "make.stepsForMeal": {
-      "text": "Koraci Chef Mealana za tvoj obrok ({meal}), za tvoje količine. Idu uz recept kad sačuvaš.",
-      "checked": true
-    },
-    "make.writingForAmounts": {
-      "text": "Chef Mealan piše korake za tvoje količine.",
-      "checked": true
-    },
     "make.stepsChanged": {
       "text": "Koraci Chef Mealana za tvoje promenjeno jelo, po originalu.",
-      "checked": true
-    },
-    "make.stepsWhatYouMake": {
-      "text": "Koraci Chef Mealana za ono što praviš.",
-      "checked": true
-    },
-    "make.stepsWhatYouMakeParts": {
-      "text": "Koraci Chef Mealana, deo po deo, za ono što praviš.",
       "checked": true
     },
     "make.wholeAbout": {
@@ -14743,10 +14503,6 @@
     },
     "make.oneMeal": {
       "text": "jedan obrok ({meal})",
-      "checked": true
-    },
-    "make.yourPlateOne": {
-      "text": "tvoj tanjir, 1 {one}",
       "checked": true
     },
     "make.gKcalPd": {
@@ -14785,14 +14541,6 @@
       "text": "Deo: {part}",
       "checked": true
     },
-    "make.wholeAsOriginal": {
-      "text": "Za ceo recept, kako ga original piše.",
-      "checked": true
-    },
-    "make.wholeAsOriginalN": {
-      "text": "Za ceo recept, kako ga original piše: {n} {unit}.",
-      "checked": true
-    },
     "make.chefsWay": {
       "text": "Na način Chef Mealana",
       "checked": true
@@ -14801,24 +14549,8 @@
       "text": "Chef Mealan ih piše po originalu, za tvoje količine i tvoju kuhinju, ovde, pre nego što počneš.",
       "checked": true
     },
-    "make.inABowl": {
-      "text": "u činiji ili na tanjiru",
-      "checked": true
-    },
-    "make.writingStepsDot": {
-      "text": "Chef Mealan piše korake.",
-      "checked": true
-    },
-    "make.sameAmountsWays": {
-      "text": "Iste količine, {n} način. Izaberi koji ti prija.|Iste količine, {n} načina. Izaberi koji ti prija.|Iste količine, {n} načina. Izaberi koji ti prija.",
-      "checked": true
-    },
     "make.makeDish": {
       "text": "Pravljenje: {dish}",
-      "checked": true
-    },
-    "make.aPhotoOrTwo": {
-      "text": "Slika ili dve dok je na pultu, pa jedan dodir.",
       "checked": true
     },
     "make.useInDish": {
@@ -14827,14 +14559,6 @@
     },
     "make.inPlaceOf": {
       "text": "Umesto: {food}",
-      "checked": true
-    },
-    "make.addStepPhoto": {
-      "text": "Dodaj sliku koraku {n}",
-      "checked": true
-    },
-    "make.yourMeal": {
-      "text": "tvoj obrok",
       "checked": true
     },
     "make.youAte": {
@@ -14853,20 +14577,8 @@
       "text": "Original, {title}, ostaje bez promene.",
       "checked": true
     },
-    "make.savedInMine": {
-      "text": "✓ Sačuvano u Mojim",
-      "checked": true
-    },
-    "make.madeToday": {
-      "text": "✓ Napravljeno danas",
-      "checked": true
-    },
     "make.alwaysMakes": {
       "text": "Uvek daje {n}: neka {n} bude broj recepta",
-      "checked": true
-    },
-    "make.allN": {
-      "text": "Svih {n}",
       "checked": true
     },
     "make.kcalInOneMeal": {
@@ -14885,28 +14597,8 @@
       "text": "Da, svih {n}",
       "checked": true
     },
-    "make.tasteDaam": {
-      "text": "DaaM dobro",
-      "checked": true
-    },
-    "make.tasteGood": {
-      "text": "Dobro",
-      "checked": true
-    },
-    "make.tasteNo": {
-      "text": "Baš i ne",
-      "checked": true
-    },
     "make.tryWhat": {
       "text": "{what}. Tvoj odgovor ostaje uz recept, pa sledeći put pokazuje kako je prošlo.",
-      "checked": true
-    },
-    "make.namedInCraft": {
-      "text": "{title} · nazvano u Craftu",
-      "checked": true
-    },
-    "make.notePlaceholder": {
-      "text": "Puno energije posle ovoga",
       "checked": true
     },
     "make.changesDaysFollow": {
@@ -14919,10 +14611,6 @@
     },
     "make.staysCardKeeps": {
       "text": "{title} ostaje bez promene; ova kartica čuva ono što je pojedeno.",
-      "checked": true
-    },
-    "make.inMyRecipesAlready": {
-      "text": "{title} je već u Mojim receptima. Ova kartica upućuje na taj recept.",
       "checked": true
     },
     "make.changedSave": {
@@ -14953,32 +14641,8 @@
       "text": "{drink} je piće. Računa se u obrok koji je pojeden. U receptu?",
       "checked": true
     },
-    "make.atePortion": {
-      "text": "Pojedena je jedna porcija od toga.",
-      "checked": true
-    },
-    "make.atePortionMeals": {
-      "text": "Pojedena je jedna porcija od toga, a to je oko {n} tvojih obroka.",
-      "checked": true
-    },
-    "make.aboutMeals": {
-      "text": "Ovo je oko {n} tvojih obroka.",
-      "checked": true
-    },
-    "make.howManyMakes": {
-      "text": "Koliko daje?",
-      "checked": true
-    },
-    "make.saveShare": {
-      "text": "Sačuvaj i podeli sa: {coach}",
-      "checked": true
-    },
     "make.save": {
       "text": "Sačuvaj",
-      "checked": true
-    },
-    "make.shareWith": {
-      "text": "Podeli sa: {coach}",
       "checked": true
     },
     "make.cookingWhen": {
@@ -19765,74 +19429,6 @@
       "text": "Slano i slatko",
       "checked": true
     },
-    "make.method.and": {
-      "text": "{a} i {b}",
-      "checked": true
-    },
-    "make.method.mixed": {
-      "text": "Sve u jednom",
-      "checked": true
-    },
-    "make.method.mixedWhy": {
-      "text": "Jedna činija, jedna kašika. Ukus je isti od prvog do poslednjeg zalogaja.",
-      "checked": true
-    },
-    "make.method.putInBowl": {
-      "text": "Stavi {food} u činiju.",
-      "checked": true
-    },
-    "make.method.addAndStir": {
-      "text": "Dodaj {foods} i mešaj dok sve ne bude jedne boje.",
-      "checked": true
-    },
-    "make.method.crumble": {
-      "text": "Izmrvi {food} odozgo, ili umešaj ako voliš mekše.",
-      "checked": true
-    },
-    "make.method.topped": {
-      "text": "Odozgo",
-      "checked": true
-    },
-    "make.method.toppedCrunchWhy": {
-      "text": "Hrskavo ostaje hrskavo, a ukus je tamo gde ga najviše osećaš.",
-      "checked": true
-    },
-    "make.method.spreadOn": {
-      "text": "Namaži {foods} na {food}.",
-      "checked": true
-    },
-    "make.method.putInSmallBowl": {
-      "text": "Stavi {food} u malu činiju pored.",
-      "checked": true
-    },
-    "make.method.eatTogether": {
-      "text": "Jedi ih zajedno, zalogaj od svakog.",
-      "checked": true
-    },
-    "make.method.toppedWhy": {
-      "text": "Ukus ostaje odozgo, pa svaka kašika počinje njime.",
-      "checked": true
-    },
-    "make.method.dropOnTop": {
-      "text": "Stavi {foods} odozgo. Ne mešaj.",
-      "checked": true
-    },
-    "make.method.baseFirst": {
-      "text": "Prvo proteini",
-      "checked": true
-    },
-    "make.method.baseFirstWhy": {
-      "text": "Osnova te zasiti pre poslastice, pa poslastica ostaje iste veličine.",
-      "checked": true
-    },
-    "make.method.eatFirst": {
-      "text": "Prvo pojedi {food}, samo ili sa prstohvatom cimeta.",
-      "checked": true
-    },
-    "make.method.thenSlowly": {
-      "text": "Onda {foods}, polako.",
-      "checked": true
-    },
     "recipe.markCooked": {
       "text": "Iz kuhinje",
       "checked": true
@@ -21483,26 +21079,6 @@
     },
     "cookmode.nextPhoto": {
       "text": "Sledeća slika ovog koraka",
-      "checked": true
-    },
-    "make.stepPhotoN": {
-      "text": "Slika {k} koraka {n}",
-      "checked": true
-    },
-    "make.makeItFirst": {
-      "text": "Stavi je prvu",
-      "checked": true
-    },
-    "make.removeFromStep": {
-      "text": "Ukloni sa ovog koraka",
-      "checked": true
-    },
-    "make.closePhoto": {
-      "text": "Zatvori",
-      "checked": true
-    },
-    "make.firstPhotoWhy": {
-      "text": "Prva slika je ona koju pokazuju stranica recepta i Pogledaj korake.",
       "checked": true
     },
     "steppics.photosOnTheSteps": {
@@ -23347,6 +22923,74 @@
     },
     "recipebar.showN": {
       "text": "Prikaži {n} recept|Prikaži {n} recepta|Prikaži {n} recepata",
+      "checked": true
+    },
+    "plate.startCooking": {
+      "text": "Počni da kuvaš ›",
+      "checked": true
+    },
+    "plate.eatIt": {
+      "text": "Jedi ›",
+      "checked": true
+    },
+    "make.cookedDone": {
+      "text": "Skuvano ›",
+      "checked": true
+    },
+    "make.cookedWaits": {
+      "text": "Prijatno. Čeka te na svakoj stranici: dodirni Pojeo sam kad završiš sa jelom.|Prijatno. Čeka te na svakoj stranici: dodirni Pojela sam kad završiš sa jelom.",
+      "checked": true
+    },
+    "make.howWasIt": {
+      "text": "Kakav je bio?",
+      "checked": true
+    },
+    "cook.readyToEat": {
+      "text": "Spremno za jelo",
+      "checked": true
+    },
+    "strip.iAteIt": {
+      "text": "Pojeo sam ›|Pojela sam ›",
+      "checked": true
+    },
+    "today.cookedReady": {
+      "text": "Skuvano, spremno za jelo",
+      "checked": true
+    },
+    "today.cookingStep": {
+      "text": "Kuvanje u toku · korak {k} od {n}",
+      "checked": true
+    },
+    "today.cookingNow": {
+      "text": "Kuvanje u toku",
+      "checked": true
+    },
+    "today.howWasIt": {
+      "text": "Kakav je bio? ›",
+      "checked": true
+    },
+    "cookmode.toDone": {
+      "text": "Gotovo ›",
+      "checked": true
+    },
+    "today.cookedAtNothing": {
+      "text": "Skuvano u {time}. Ništa se ne upisuje dok ne kažeš.",
+      "checked": true
+    },
+    "today.readySinceNothing": {
+      "text": "Spremno od {time}. Ništa se ne upisuje dok ne kažeš.",
+      "checked": true
+    },
+    "today.notYet": {
+      "text": "Još ne",
+      "checked": true
+    },
+    "today.notAfterAll": {
+      "text": "Ipak ne",
+      "checked": true
+    },
+    "strip.iAteItAria": {
+      "text": "{lead}: {rest}. Pojeo sam|{lead}: {rest}. Pojela sam",
       "checked": true
     }
   }

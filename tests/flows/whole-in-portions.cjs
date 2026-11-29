@@ -6,6 +6,7 @@
 // Changed by story R16 (Milan 21:56 to 22:11, board RS15): who eats the rest is not followed. The rest is counted in lunches
 // and goes on Plan for other days, not to Keep for later; no card waits on Today.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): What you make is on the Plate and says the whole recipe in your lunches and what is left for Plan; the dish is cooked in the one cook and logged with I ate it › on Today. The Prep page's last line and the landing line on the recipe's page are gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -58,18 +59,15 @@ const U = "http://127.0.0.1:3226";
     const N = Math.round(whole / plate);
     ok(N >= 3, `the whole recipe is about ${N} of your lunches (${Math.round(whole)} kcal, a lunch ${Math.round(plate)} kcal)`);
     // How to make it: the whole recipe, in your lunches
-    await page.getByRole("button", { name: /^Prepare it( as it is)? ›$/ }).click(); await page.waitForTimeout(800);
-    await page.locator(".mk-card").getByRole("button", { name: "The whole recipe" }).click(); await page.waitForTimeout(300);
-    const mk = await text(".mk-card");
+    // changed by DT312 (0.3.201): What you make is on the Plate; How to make it is no page of its own
+    await page.locator(".mk-on-plate").getByRole("button", { name: "The whole recipe" }).click(); await page.waitForTimeout(300);
+    const mk = await text(".mk-on-plate");
     ok(new RegExp(`You make the whole recipe, about ${N} of your lunches`).test(mk) && /You eat one lunch/.test(mk) && !/3 bowls/.test(mk), "You make the whole recipe, about N of your lunches; you eat one lunch: " + mk.slice(0, 160));
     // R16 (Milan 21:56 to 22:11, board RS15): the rest is counted in lunches and goes on Plan, not to Keep for later
     ok(new RegExp(`${N - 1} lunches are left\\. To eat them on other days, put the recipe on Plan\\.`).test(mk), "the rest is counted in lunches; to eat them on other days, Plan");
-    ok(/To eat the rest on other days, put the recipe on Plan\./.test(await text("main")) && !/Keep for later when you save/.test(await text("main")), "the bottom line points to Plan");
-    await page.getByRole("button", { name: /^(I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await page.waitForTimeout(400);
-    await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(400);
-    await page.getByRole("button", { name: "DaaM good" }).click();
-    await page.getByRole("button", { name: "Save", exact: true }).click(); await page.waitForTimeout(800);
-    ok(new RegExp(`${N - 1} lunches left: to eat them on other days, put the recipe on Plan\\.`).test(await text("main")), "the landing line: N lunches left, put the recipe on Plan");
+    // changed by DT312: the one cook, Cooked ›, I ate it › on Today. The line at the end of the Prep page and the landing line on
+    // the recipe's page are gone with those pages; What you make says what is left, and that it goes on Plan
+    await require("./cook-eat.cjs").all(page, { taste: "DaaM good" });
     st = await state();
     ok(!st.feedback.some((f) => f.status === "prepared"), "R16: no card waits for the lunches left");
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);

@@ -268,6 +268,11 @@ export type Feedback = {
   photos?: string[];
   prep?: { went: "as" | "not"; different?: string };
   ate?: "all" | "portion";
+  // DT312.14 (0.3.201, board DT312; Coach Milan 27 November 2026, 19:17: DT312 moves what the Eat page already does): what the
+  // Eat page asked is asked on the meal's page, after I ate it. Until How was it? is answered the meal keeps what those
+  // questions need: the recipe Save in My recipes would keep (for a dish Chef Mealan changed: the whole recipe with its
+  // steps, changed says so), the drinks on the plate, the swap or side to say whether it worked, and the batch to count.
+  ask?: { recipe?: Meal; changed?: boolean; drinks?: string[]; tried?: { kind: "change" | "side"; what: string; recipeId: string }; made?: { recipeId: string; cooked: number; n: number } };
   // DT211 (0.3.53): which step each of the photos was taken on in Make (null: the final photo), by the step's place
   photoSteps?: (number | null)[];
   // how the meal carried the person, asked on Today 30 minutes after (M1 activity 8, 10 October 2026)

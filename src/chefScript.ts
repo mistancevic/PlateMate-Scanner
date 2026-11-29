@@ -39,6 +39,9 @@ export const CHEF = {
   // ---- eating ----
   howMuchAte: () => "Enjoy it. How much did you eat?",
   howManyAte: (made: string) => `You made ${made}. How many did you eat?`,
+  // DT312 (0.3.201, board DT312): a cooked meal that waits is asked about once; I ate it with no meal set asks which meal
+  didYouEat: (dish: string) => `Did you eat your ${dish}?`,
+  eatWhichMeal: () => "Which meal was it?",
   howTaste: () => "And how did it taste?",
   didTryWork: (kind: "change" | "side") => (kind === "change" ? "Did the swap work?" : "Did the side work?"),
   remember: () => "Anything you want to remember about it?",
@@ -107,6 +110,7 @@ export const SR_SLOTS: Partial<Record<ChefLineName, SrSlots>> = {
   busyTraining: (time: string, block: string, day: string) => ({ time, block, day: dayIn(local(), day) }),
   resume: (dish: string, done: string) => ({ dish, done: done ? `: ${done}` : "" }),
   howManyAte: (made: string) => ({ made }),
+  didYouEat: (dish: string) => ({ dish }),
   scanWhileCooking: (dish: string, food: string) => ({ dish, food }),
   useInCook: (food: string, dish: string) => ({ food, dish }),
   carryNow: (min: number) => ({ minutes: getLang() === "de" ? `${min} ${min === 1 ? "Minute" : "Minuten"}` : srCount(min, "minut", "minuta", "minuta") }),
@@ -126,7 +130,7 @@ export const SR_SLOTS: Partial<Record<ChefLineName, SrSlots>> = {
 export const SR_ALLOWED: Partial<Record<ChefLineName, string[]>> = {
   photoWhose: ["from"], photoHere: ["from"], plateArrives: ["what"], plateOldAte: ["when", "plate"], plateOldBeforeCook: ["when", "plate"], plateSaveOrClear: ["foods", "ago", "dish"],
   plateAddPhoto: ["foods", "title", "what"], plateHolds: ["list"], plateRecipe: ["title", "foods"], plateRecipeFor: ["title", "foods", "makes"], scanWhileCooking: ["dish", "food"], useInCook: ["food", "dish"], resume: ["dish", "done"],
-  howManyAte: ["made"], carryNow: ["minutes"], busyMeal: ["meal", "time", "block", "day"], busyLate: ["until", "meal", "time", "free", "quick"], busyLateAhead: ["until", "meal", "time", "free", "quick", "day"],
+  howManyAte: ["made"], didYouEat: ["dish"], carryNow: ["minutes"], busyMeal: ["meal", "time", "block", "day"], busyLate: ["until", "meal", "time", "free", "quick"], busyLateAhead: ["until", "meal", "time", "free", "quick", "day"],
   busyCarry: ["block", "meal"], busyTraining: ["time", "block", "day"],
   cookOpen: ["cook", "dish"], plateFills: ["meal", "kcal"], secondDish: ["dish", "minutes", "prev", "meal"], recipeOther: ["from", "to"], cookOther: ["from", "to"],
 };

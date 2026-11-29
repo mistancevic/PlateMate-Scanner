@@ -9,6 +9,7 @@
 // herbs come as For cooking, not counted, and the cooked chicken says about how much that is raw.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters. no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by B167 (0.3.191): the third step names the chicken as on its pack since B163 (0.3.189), Chicken breast; the check reads it in any case.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it (the Prep page) is gone: Chef Mealan's steps are asked for in the Plate's Steps card; the dinner is cooked in the one cook, logged with I ate it › on Today, and saved in My recipes from How was it? › on its card; Save stays on Today.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -88,23 +89,27 @@ const STEPS = { steps: [
   ok(/Chef Mealan's Italian dinner, around your chicken breast\. Change any amount you like\./.test(await text(page, ".step-head")) && !/sets the energy/.test(await text(page)), "DT88: the line on the plate: around your chicken breast");
   ok(/Penne/.test(await text(page, ".plate-card")) && /weigh it dry/.test(await text(page, ".plate-card")), "DT88: Penne, weigh it dry");
   ok(/For cooking, not counted: ?dried oregano ✕salt and pepper ✕/.test(await text(page, ".plate-card")), "DT91, DT98: under the foods, for cooking, not counted, as chips");
-  // DT89: How to make it, with Chef Mealan's steps at the plate's amounts
-  await page.getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1300);
+  // DT89: Chef Mealan's steps at the plate's amounts
+  // changed by DT312 (0.3.201): no Prep page: the steps are asked for in the Plate's Steps card (Draft with Chef Mealan), the
+  // dinner is cooked in the one cook, logged with I ate it › on Today, and saved from How was it? › on its card
+  const CE = require("./cook-eat.cjs");
+  await page.locator(".plate-steps").getByRole("button", { name: /Draft the steps with Chef Mealan/ }).click(); await page.waitForTimeout(1300);
   let t = await text(page);
-  ok(/How to make (?!it ›)/.test(t) && !/How do you want to eat it/.test(t), "DT89: a dinner you cook gets How to make it, not the bowl ways");
+  ok(await page.getByRole("button", { name: "Start cooking ›" }).count() === 1 && !/How do you want to eat it|Prepare it/.test(t), "DT89, DT312: a dinner you cook ends with Start cooking ›, not the bowl ways");
   ok(asked && asked.items.length === 5 && asked.items[4].name === "Penne, dry" && JSON.stringify(asked.cooking) === JSON.stringify(["dried oregano", "salt and pepper"]), "DT89, DT91: Chef Mealan was asked for the steps of the five foods, with the herbs");
-  const steps = await page.locator(".rp-steps li").allTextContents();
+  await page.locator(".plate-steps").getByRole("button", { name: /Show all 4/ }).click(); await page.waitForTimeout(300);
+  const steps = await page.locator(".plate-steps .rp-steps li").allTextContents();
   ok(steps.length === 4 && /cook \d+ g penne for 11 minutes/.test(steps[0]) && /150 g chicken breast/i.test(steps[2]), "DT89: four steps, at the plate's amounts: " + steps[0] + " / " + steps[2]);
-  ok(/Chef Mealan's steps for your dinner, at your amounts\./.test(await text(page, ".step-head")), "DT89: the head says whose steps and for what");
-  await page.getByRole("button", { name: /^(I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await page.waitForTimeout(700);
+  await CE.start(page); await CE.toEnd(page);
   // DT90: As the steps say; Save keeps the steps, the kitchen and who made it
-  ok(await page.getByRole("button", { name: /^\W*As the steps say$/ }).count() === 1 && !/as the recipe says/i.test(await text(page)), "DT90: How did it go? says As the steps say");
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(700);
-  await page.getByRole("button", { name: "DaaM good" }).click();
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(1300);
+  ok(await page.locator(".cook-went").getByRole("button", { name: /^\W*As the steps say$/ }).count() === 1 && !/as the recipe says/i.test(await text(page, ".cook-mode")), "DT90, DT312: How did the cooking go?, on the cook's last screen, says As the steps say");
+  await CE.cooked(page); await CE.ate(page); await CE.how(page, { taste: "DaaM good", keep: true });
   let s = await st(page);
   const m = s.meals[0];
   ok(m && m.title === "Pollo alla pizzaiola with penne" && m.steps?.length === 4 && m.kitchen === "Italian" && m.byChef?.around === "chicken breast" && m.cooking?.length === 2, "DT90, DT91: the recipe keeps the steps, its kitchen, who made it, the herbs");
+  // changed by DT312: Save stays on Today; the recipe's page is opened from Recipes
+  await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(600);
+  await page.getByText("Pollo alla pizzaiola with penne", { exact: true }).last().click(); await page.waitForTimeout(800);
   t = await text(page);
   ok(/Chef Mealan's Italian dinner, around your chicken breast\. Made on 24 October\./.test(t) && !/No steps yet/.test(t) && /cook \d+ g penne/.test(t), "DT90: the recipe page says who made it and shows the steps");
   ok(/Penne · weigh it dry/.test(await text(page, ".rq-foods")) && /For cooking, not counted: dried oregano, salt and pepper\./.test(await text(page, ".rq-foods")), "DT88, DT91: the recipe page's foods in a cook's words, and the herbs");
@@ -118,17 +123,15 @@ const STEPS = { steps: [
   await p2.goto(U + "/plate"); await p2.waitForTimeout(1300);
   // DT94 (0.2.88): the name is set in Craft, on the Plate
   await p2.locator(".title-input").fill("Yeast fritters"); await p2.locator(".title-input").blur(); await p2.waitForTimeout(300);
-  await p2.getByRole("button", { name: /^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await p2.waitForTimeout(900);
-  for (const name of ["Continue", "Make it this way ›", "Lock the recipe", "How to make it ›", "How to eat it ›", "Lock it and cook ›", "Prepare it ›", "Make it ›", "I'm making it this way", "I'm making it"]) { const bt = p2.getByRole("button", { name, exact: true }); if (await bt.count() && await bt.first().isEnabled()) { await bt.first().click(); await p2.waitForTimeout(600); break; } }
-  if (await p2.locator(".way").count()) { await p2.locator(".way").first().click(); await p2.getByRole("button", { name: /I'm making it this way|Make it this way ›/ }).click(); await p2.waitForTimeout(600); }
-  await p2.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await p2.waitForTimeout(600);
-  await p2.getByRole("button", { name: "Good", exact: true }).click();
-  ok(/Yeast fritters · named in Craft/.test(await text(p2)), "DT94: Feedback shows the name set in Craft, no Name it field");
-  ok(await p2.getByRole("button", { name: "Yes, save it" }).count() === 1, "DT90: a name you typed: Save in My recipes is offered, not This card points at it");
-  await require("./eat-save.cjs")(p2); await p2.waitForTimeout(1300);
+  // changed by DT312 (0.3.201): the one cook, I ate it › on Today, then How was it? › on the meal's card
+  await CE.all(p2); await CE.how(p2, { open: true });
+  ok(/Yeast fritters/.test(await text(p2, ".past-meal h3")), "DT94, DT312: the meal's page shows the name set on the Plate");
+  ok(await p2.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).count() === 1, "DT90: a name you typed: Save in My recipes is offered, not This card points at it");
+  await p2.locator(".pm-form").getByRole("button", { name: "Good", exact: true }).click(); await p2.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click();
+  await p2.locator(".pm-save-changes").click(); await p2.waitForTimeout(1300);
   s = await st(p2);
   ok(s.meals.length === 2 && s.meals[0].title === "Yeast fritters" && s.meals[0].basedOn?.id === "fritters" && s.meals[1].title === "Fritters", "DT90: Yeast fritters saved as its own recipe, adapted from Fritters; Fritters as it was");
-  ok(/Yeast fritters/.test(await text(p2, ".rq-name")), "DT90: Save lands on Yeast fritters, not on Fritters");
+  ok(s.feedback.find((f) => f.status === "eaten")?.recipeId === s.meals[0].id, "DT90, DT312: the meal on Today points at Yeast fritters, not at Fritters");
   await p2.close();
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();

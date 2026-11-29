@@ -10,6 +10,7 @@
 // under the whole section in one row. Guarded on the read of a photo, in photo-read.cjs.
 // Added by story DT349 (Coach Milan 24 November 2026, 07:42; 25 November 13:16 and 14:26; written down as D14): I, every PD
 // card is PdCard, PD and its words on the left, the title and its rows on the right, its numbers under the card.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): rule E is checked on the Plate itself: the step pages with the bar (Prep, Make, Eat) are gone, so there is no step bar for Back to sit above.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -99,11 +100,10 @@ const U = "http://127.0.0.1:3242";
     const pc = page.locator("main .readout.pd-card").first();
     ok(await pc.count() === 1, "I: the Plate's PD card is PdCard");
     if (await pc.count()) { await pdCardOk(pc, "the Plate"); ok(await pc.locator(".nt").count() === 0, "I: no numbers inside the Plate's card"); }
-    // changed by DT337 (0.3.176, AC6): Fit with no meal set asks which meal first: the walkthrough picks the meal the clock is in
-    for (let i = 0; i < 3 && !(await page.locator(".step-head .back-top").count()); i++) { if (await page.locator(".meal-line-open").count()) { await require("./set-meal.cjs")(page); await page.waitForTimeout(2500); continue; } const go = page.getByRole("button", { name: /^(Make it as it is|Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Fit to my target)$/ }).first(); if (await go.count()) { await go.click(); await page.waitForTimeout(1000); } }
-    const bk = page.locator(".step-head .back-top").first();
-    const bt = await bk.boundingBox(), sb = await page.locator(".step-head .phase-bar").first().boundingBox();
-    ok(bt && sb && bt.y < sb.y && bt.x < 60 && /^Back to /.test((await bk.textContent()).trim()), "E: Back sits top left, above the step bar: " + (await bk.textContent()).trim());
+    // changed by DT312 (0.3.201, board DT312): the step pages with the Prep, Make, Eat bar are gone, so rule E has no step bar
+    // to sit above. The Plate's main step opens the cook or Today, never a step page; where a Back still stands it is top left.
+    ok(await page.locator(".step-head .phase-bar").count() === 0 && await page.getByRole("button", { name: /^(Start cooking|Eat it) ›$/ }).count() === 1, "E, DT312: the Plate has no step bar; it ends with its one main step");
+    { const bks = await page.locator("main .back-top").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x))); ok(bks.every((x) => x < 60), "E: a Back on the Plate sits top left: " + JSON.stringify(bks)); }
     ok(await page.locator("main .back:not(.back-top)").count() === 0, "E: no Back at the bottom of the step");
     // ---- D: Today has no wide button; a next meal with nothing planned is a card ----
     const p2 = await open("2026-10-19T19:40:00Z");

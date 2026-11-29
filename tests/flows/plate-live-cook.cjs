@@ -4,39 +4,39 @@
 // asks nothing about the meal and writes into the Lunch already logged: one record at 13:45, counted once. A portion makes
 // Lunch the portion eaten. Later today and Not after all take the plate out of Lunch again, and the cook is kept as any
 // cook is. The same foods another time start from the eaten meal, as a new plate. The checks name AC1 to AC9.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the eaten plate ends with its main step (Eat it › for a plate that is ready), which leads to Today; there is no Prep, Make or Eat page. I ate it › writes into the Lunch already logged. A portion is Half of it on the meal's page; Later today is gone (a meal not eaten yet waits on Today); Not after all is an answer to Chef Mealan's one question, 30 minutes on.
 const start = require("./plate157.cjs");
 const PORT = "3572";
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const eaten = async (p) => (await h.st(p)).feedback.filter((f) => f.status === "eaten");
   const grams = (f) => Math.round(f.meal.items.reduce((n, i) => n + i.grams, 0));
   const hhmm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
-  // the plate logged in Lunch with the pencil, then Prepare it, through Prep and Make, to Eat
-  const toEat = async (check) => {
+  // changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026): the plate logged in Lunch with the pencil ends
+  // with its main step (skyr, oats and a banana: nothing to cook, so Eat it ›), which leads to Today. There is no Prep, no
+  // Make and no Eat page. I ate it › writes into the Lunch already logged; How was it? › on its card takes the rest.
+  const CE = require("./cook-eat.cjs");
+  const toToday = async (check) => {
     const p = await h.open({ time: "2026-11-15T13:50:00+01:00" });
     await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400);
     await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
     if (check) {
       const e = await eaten(p);
       ok(e.length === 1 && e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45", "Given: it is 13:50 and the pencil logged the plate in today's Lunch at 13:45");
-      ok(/^Prepare it › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC1: the end of the eaten plate says Prepare it, with Save it to My recipes under it");
-      ok(!/Prepare it again/.test(await h.body(p)), "AC1: nothing says Prepare it again");
+      ok(/^Eat it › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC1, DT312: the end of the eaten plate says Eat it › (it was Prepare it), with Save it to My recipes under it");
+      ok(!/Prepare it/.test(await h.body(p)), "AC1: nothing says Prepare it, or Prepare it again");
     }
-    await p.locator(".plate-end .prepare-it").click(); await p.waitForTimeout(1200);
-    if (check) ok(/How do you want to eat it\?/.test(await h.main(p)) && (await eaten(p)).length === 1 && (await h.st(p)).recorded?.live === true && (await h.st(p)).pick === "meal:lunch", "AC2: Prepare it opens Prep, and the plate is still today's Lunch");
-    await p.locator(".way").first().click(); await p.getByRole("button", { name: "Make it this way ›" }).click(); await p.waitForTimeout(900);
-    if (check) ok(/^Make:/.test((await p.locator("h2").first().innerText()).trim()) && (await eaten(p)).length === 1 && (await eaten(p))[0].slot?.slotId === "lunch", "AC2: on Make nothing is taken out of the meal");
-    await p.getByRole("button", { name: /^Cooked\. Next: Eat/ }).click(); await p.waitForTimeout(800);
+    await p.locator(".plate-end .prepare-it").click(); await p.waitForTimeout(1500);
+    if (check) ok(!/How do you want to eat it\?/.test(await h.body(p)) && await p.locator(".phase-bar").count() === 0 && (await eaten(p)).length === 1 && (await eaten(p))[0].slot?.slotId === "lunch" && (await h.st(p)).cook?.plate?.pick === "meal:lunch", "AC2, DT312: Eat it › leads to Today with no page between; nothing is taken out of the meal, and the plate that waits is still today's Lunch");
     return p;
   };
-  // ---- AC1 to AC4, AC8: All of it
-  let p = await toEat(true);
-  await p.getByRole("button", { name: "DaaM good" }).click(); await p.waitForTimeout(300);
-  await p.locator(".eat-save").click(); await p.waitForTimeout(1200);
-  ok(await p.locator(".eat-cal").count() === 0 && !/Which meal\?/.test(await h.body(p)), "AC3: Save asks nothing about the meal: no Which meal?");
+  // ---- AC1 to AC4, AC8: all of it
+  let p = await toToday(true);
+  ok(await CE.ate(p) === null && !/Which meal/.test(await h.body(p)), "AC3: I ate it › asks nothing about the meal: no Which meal?");
+  await CE.how(p, { taste: "DaaM good", keep: true });
   let e = await eaten(p), s = await h.st(p);
   ok(e.length === 1 && s.feedback.length === 1, "AC3: no second meal is logged");
-  ok(e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && e[0].taste === "DaaM good" && grams(e[0]) === 448, "AC4: Lunch holds the plate once, at 13:45, with the taste of the cook");
-  ok(s.meals.length === 1 && (s.meals[0].steps ?? []).length >= 2, "AC8: Yes, save it: the recipe is in My recipes with its steps, as for any cook");
+  ok(e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && e[0].taste === "DaaM good" && grams(e[0]) === 448, "AC4: Lunch holds the plate once, at 13:45, with the taste given on its page");
+  ok(s.meals.length === 1 && e[0].recipeId === s.meals[0].id, "AC8: Yes, save it: the recipe is in My recipes, as for any meal (DT312: a mix of ready foods has no steps; the ways are gone)");
   await h.tab(p, "Today");
   let body = await h.body(p);
   ok(/1 of 1 by the plan so far · 563 of 2,200 kcal/.test(body), "AC4: Today counts 563 kcal, one meal by the plan");
@@ -48,47 +48,45 @@ const PORT = "3572";
   s = await h.st(p);
   ok(s.items.length === 3 && !s.recorded && (await eaten(p)).length === 1 && /No meal selected/.test(await h.line(p)), "AC9: the foods are on the Plate as a new plate with no meal set, and Lunch stays as logged");
   await p.context().close();
-  // ---- AC5: A portion
-  p = await toEat(false);
-  await p.getByRole("button", { name: "A portion", exact: true }).click(); await p.waitForTimeout(400);
-  await p.getByRole("button", { name: "DaaM good" }).click(); await p.locator(".rq-makes input").first().fill("2"); await p.waitForTimeout(300);
-  await p.locator(".eat-save").click(); await p.waitForTimeout(1200);
+  // ---- AC5: a portion. changed by DT312: A portion was a chip on the Eat page; on the meal's page it is Half of it, and It makes 2
+  p = await toToday(false);
+  await CE.ate(p); await CE.how(p, { open: true });
+  await p.locator(".pm-form").getByRole("button", { name: /^Half of it, 224 g$/ }).click();
+  await p.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
+  await p.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click(); await p.getByRole("button", { name: /It makes more than one/ }).click(); await p.locator(".pm-makes input").first().fill("2");
+  await p.locator(".pm-save-changes").click(); await p.waitForTimeout(1200);
   e = await eaten(p); s = await h.st(p);
-  ok(await p.locator(".eat-cal").count() === 0 && e.length === 1 && s.feedback.length === 1 && e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && grams(e[0]) === 224, "AC5: A portion of 2: Lunch holds the one portion I ate, 224 g, at 13:45");
-  ok(s.meals[0]?.makes?.n === 2, "AC5: the recipe says it makes 2, as for any cook");
+  ok(e.length === 1 && s.feedback.length === 1 && e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && grams(e[0]) === 224, "AC5: half of it, of a dish that makes 2: Lunch holds the one portion I ate, 224 g, at 13:45");
+  ok(s.meals[0]?.makes?.n === 2 && Math.round(s.meals[0].items.reduce((n, i) => n + i.grams, 0)) === 448, "AC5: the recipe says it makes 2, and keeps the whole of it, as for any cook");
   await p.context().close();
-  // ---- AC6: Later today
-  p = await toEat(false);
-  await p.getByRole("button", { name: "Later today", exact: true }).click(); await p.waitForTimeout(400);
-  await p.locator(".eat-save").click(); await p.waitForTimeout(1200);
-  s = await h.st(p);
-  ok((await eaten(p)).length === 0 && s.feedback.length === 1 && s.feedback[0].status === "prepared" && !s.recorded, "AC6: Later today: the plate is out of Lunch again, and the cooked meal is kept for later");
-  await h.tab(p, "Today");
-  ok(/Nothing logged yet today/.test(await h.body(p)) && await p.getByRole("button", { name: "I ate it" }).count() >= 1, "AC6: Today has nothing logged, and the cooked meal waits with I ate it");
+  // ---- AC6: not eaten yet. changed by DT312: Later today was a chip on the Eat page, which is gone. A meal that is not eaten
+  // yet simply waits on Today with I ate it ›; nothing is asked and nothing changes until then
+  p = await toToday(false);
+  e = await eaten(p); s = await h.st(p);
+  ok(e.length === 1 && s.feedback.length === 1 && /I ate it ›/.test(await h.body(p)) && s.cook?.stage === "eat", "AC6, DT312: not eaten yet: the plate waits on Today with I ate it ›, and Lunch stays as the pencil logged it");
   await p.context().close();
-  // ---- AC7: Not after all
-  p = await toEat(false);
-  await p.getByRole("button", { name: "Not after all", exact: true }).click(); await p.waitForTimeout(400);
-  await p.locator(".eat-save").click(); await p.waitForTimeout(1200);
+  // ---- AC7: Not after all. changed by DT312: it is an answer to Chef Mealan's one question, 30 minutes after the meal's time
+  p = await toToday(false);
+  await p.clock.setSystemTime(new Date("2026-11-15T14:25:00+01:00")); await h.tab(p, "Plan"); await h.tab(p, "Today");
+  ok(await p.locator(".eat-ask").count() === 1, "AC7, DT312: 30 minutes on, Today asks once whether I ate it");
+  await p.locator(".eat-ask").getByRole("button", { name: "Not after all" }).click(); await p.waitForTimeout(1800);
   s = await h.st(p);
   ok((await eaten(p)).length === 0 && s.feedback.every((f) => f.status === "not-used") && !s.recorded, "AC7: Not after all: the plate is out of Lunch again, and nothing is logged");
-  await h.tab(p, "Today");
-  ok(/Nothing planned or eaten yet today/.test(await h.body(p)) && await p.getByRole("button", { name: "I ate it" }).count() === 0, "AC7: Today has nothing logged, and nothing waits");
+  ok(/Nothing planned or eaten yet today/.test(await h.body(p)) && await p.getByRole("button", { name: /^I ate it/ }).count() === 0, "AC7: Today has nothing logged, and nothing waits");
   await p.context().close();
-  // ---- unchanged: a plate with no meal is still asked Which meal? at Save
+  // ---- unchanged in what it asks: a plate with no meal set is asked which meal, now by I ate it › (it was under Save on Eat)
   p = await h.open({ time: "2026-11-15T13:50:00+01:00" });
-  await p.locator(".plate-end .prepare-it").click(); await p.waitForTimeout(1200);
-  await p.locator(".way").first().click(); await p.getByRole("button", { name: "Make it this way ›" }).click(); await p.waitForTimeout(900);
-  await p.getByRole("button", { name: /^Cooked\. Next: Eat/ }).click(); await p.waitForTimeout(800);
-  await p.getByRole("button", { name: "DaaM good" }).click(); await p.locator(".eat-save").click(); await p.waitForTimeout(900);
-  ok(await p.locator(".eat-cal").count() === 1 && (await h.st(p)).feedback.length === 0, "unchanged: a plate with no meal set is asked Which meal? under Save");
+  await CE.start(p);
+  await p.locator(".cook-strip .cs-main").click(); await p.waitForTimeout(1500);
+  ok(await p.locator(".eat-cal-only").count() === 1 && /Which meal was it\?/.test(await h.body(p)) && (await h.st(p)).feedback.length === 0, "a plate with no meal set is asked Which meal was it? by I ate it ›, before anything is logged");
+  await p.context().close();
   // ---- a plate logged on a past day: its cook today is a cook of its own
   p = await h.open({ time: "2026-11-15T13:50:00+01:00" });
   await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400);
   await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Sat 14" }).click(); await p.waitForTimeout(400);
   await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700); await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
-  ok(/^Prepare it › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "a plate logged on Saturday says Prepare it too");
-  await p.locator(".plate-end .prepare-it").click(); await p.waitForTimeout(1200);
+  ok(/^Eat it › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "a plate logged on Saturday ends with Eat it › too");
+  await p.locator(".plate-end .prepare-it").click(); await p.waitForTimeout(1500);
   e = await eaten(p);
-  ok(e.length === 1 && e[0].slot?.date === "2026-11-14" && !(await h.st(p)).recorded && /How do you want to eat it\?/.test(await h.main(p)), "its cook today is a cook of its own: Saturday's Dinner stays as logged");
+  ok(e.length === 1 && e[0].slot?.date === "2026-11-14" && !(await h.st(p)).recorded && /Ready to eat/.test(await h.body(p)), "its plate today is a meal of its own: Saturday's Dinner stays as logged, and today's waits as Ready to eat");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

@@ -50,15 +50,26 @@ seed.items = [];
   await step("moment afterwork", async () => { await require("./line.cjs")(page); await click(/Afterwork event/i); });
   await step("ask", () => click(/^(Fit to my target|Make it an? \w+)$/i));
   await shot("2-recipe");
-  // 0.2.88 (DT93, DT94): Fit works in place on the Plate; Lock the recipe goes on
-  await step("lock it", () => click(/^(?:Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/i));
-  await step("pick way", async () => { await page.locator(".way").first().click(); await page.waitForTimeout(200); });
-  await step("making", () => click(/I'm making it this way|Make it this way ›/i));
-  // JOURNEY INVARIANT (M1 activity 6, 10 October 2026): after the steps, How did making it go? asks for photos, how it went and how much was eaten, then on to How was it?
-  await step("how did making it go", async () => { if (!(await page.locator("h2", { hasText: /^Make: |How did making it go\?/ }).count())) throw new Error("the made step is missing"); });
-  await step("on to how was it", () => click(/Cooked\. Next: Eat/));
-  await step("rate", () => click(/DaaM good/i));
-  await step("save", () => click(/^Save$/i));
+  // 0.2.88 (DT93, DT94): Fit works in place on the Plate
+  // JOURNEY INVARIANT, changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19; the three ways go, 27
+  // November 15:44): after Fit the Plate ends with its one main step, Start cooking › or Eat it ›. There is no way to pick, no
+  // Make page and no Eat page. A plate to cook goes through the one cook, which asks for the meal's photo and how the cooking
+  // went and ends with Cooked ›. On Today the meal waits; I ate it › logs it at once (which meal, when none was set); then
+  // How was it? › on its card asks how much was eaten and how it tasted, with Save in My recipes, saved.
+  const CE = require("./cook-eat.cjs");
+  await step("the Plate's main step", async () => {
+    if (await page.getByRole("button", { name: /Prepare it|Lock the recipe/ }).count()) throw new Error("Prepare it is still on the Plate");
+    const where = await CE.start(page);
+    if (await page.locator(".way").count() || /How do you want to eat it/.test(await page.locator("body").innerText())) throw new Error("the ways to eat it are still asked");
+    if (await page.locator(".phase-bar").count()) throw new Error("the Prep, Make, Eat bar is still there");
+    if (where === "cook") { await CE.toEnd(page); if (!/How did the cooking go\?/.test(await page.locator(".cook-mode").innerText())) throw new Error("How did the cooking go? is missing on the cook's last screen"); await CE.cooked(page); }
+  });
+  await step("the meal waits on Today", async () => { if (!/Ready to eat|Cooked, ready to eat/.test(await page.locator("body").innerText())) throw new Error("Today does not say the meal is ready to eat"); if ((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.length)) !== 0) throw new Error("it was logged before I ate it"); });
+  await step("I ate it", async () => { await CE.ate(page); if ((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.filter((f) => f.status === "eaten").length)) !== 1) throw new Error("the meal is not logged"); });
+  await step("How was it?", async () => { await CE.how(page, { open: true }); if ((await page.locator(".pm-form-title").innerText()).trim() !== "How was it?") throw new Error("the meal's page does not ask How was it?"); if (!/How much did you eat\?/.test(await page.locator(".pm-form").innerText()) || !/Save in My recipes/.test(await page.locator(".pm-form").innerText())) throw new Error("how much, or Save in My recipes, is missing"); });
+  await step("rate", () => page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click());
+  await step("save in My recipes", () => page.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click());
+  await step("save", async () => { await page.locator(".pm-save-changes").click(); await page.waitForTimeout(900); const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); if (st.meals.length !== 1 || !st.feedback[0].taste || st.feedback[0].recipeId !== st.meals[0].id) throw new Error("not saved: " + st.meals.length + " recipes"); });
   console.log("feedback:", JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.map((f) => [f.meal.title, f.moment, f.dayType, f.meal.items.length]))));
   console.log(errs.join("\n") || "no page errors");
   await b.close(); server.kill();

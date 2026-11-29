@@ -6,6 +6,7 @@
 // Changed by story R16 (Milan 21:56 to 22:11, board RS15): the slices left are not followed: no card for later, nothing on
 // Today; to eat them on other days, the recipe goes on Plan.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it is no page of its own. For a recipe, What you make, the original steps, Chef Mealan's way and the amounts for the whole recipe or just your plate are on the Plate; the slice is cooked in the one cook and logged with I ate it › on Today. Your own bowl in parts opens the cook on Get it ready in place of the checklist of parts. A mix of ready foods ends with Eat it ›; the three ways to eat it are gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -63,23 +64,21 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   await page.route("**/api/steps", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
     steps: ["Crush {1} and mix with {2}, melted; press into a tin.", "Heat the oven to 160 °C.", "Beat {3}, {4}, {5}, {6} and {7} until smooth; pour over the base and bake 45 minutes.", "Chill 4 hours, then top with {8}."],
     marks: [{ kind: "same", why: "" }, { kind: "adapted", why: "320 °F in the original" }, { kind: "same", why: "" }, { kind: "added", why: "how long to chill it" }], parts: ["Base", "Filling", "Filling", "Topping"] }) }));
-  await page.getByRole("button", { name: /^Prepare it( as it is)? ›$/ }).click(); await page.waitForTimeout(800);
+  // changed by DT312 (0.3.201): How to make it is no page of its own: What you make and the steps are on the Plate
   let t = await text(page, "main");
-  ok(/How to make (?!it ›)/.test(t) && !/How do you want to eat it/.test(t), "IM19: after Make it, a recipe gets How to make it");
+  ok(await page.getByRole("button", { name: "Start cooking ›" }).count() === 1 && !/How do you want to eat it|Prepare it/.test(t), "IM19, DT312: a recipe on the Plate ends with Start cooking ›; What you make and the steps are on the Plate");
   ok(await page.locator('[aria-label="What you make"] .choice.on').textContent() === "The whole recipe" && /You eat 1 slice/.test(t) && /7 slices are left\. To eat them on other days, put the recipe on Plan\./.test(t), "IM19: it makes 8, so the whole cake is made; you eat 1 slice; R16: the other 7 go on Plan, not Today");
-  ok(/The recipe's own steps/.test(t) && await page.locator(".mk-card .rp-orig li").count() > 0 && /Preheat|Crush the biscuits/.test(await text(page, ".mk-card .rp-orig")) && /The original works with your foods as they are/.test(t), "RP1 (was IM19b): the original is the steps, and a line says it works; no steps yet: the original open below, for you only");
-  ok(await page.getByRole("button", { name: "Chef Mealan's way" }).count() === 1 && await page.getByRole("button", { name: /^(I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).count() === 1, "RP1: Chef Mealan's way on a tap; I'm making it");
+  ok(await page.locator(".in-steps-plate .rp-orig li").count() > 0 && /Preheat|Crush the biscuits/.test(await text(page, ".in-steps-plate .rp-orig")) && /The original works with your foods as they are/.test(t), "RP1 (was IM19b): the original is the steps, and a line says it works; no steps yet: the original open below, for you only");
+  ok(await page.getByRole("button", { name: "Chef Mealan's way" }).count() === 1 && await page.getByRole("button", { name: "Start cooking ›" }).count() === 1, "RP1: Chef Mealan's way on a tap; Start cooking ›");
   await page.getByRole("button", { name: "Chef Mealan's way" }).click(); await page.waitForTimeout(900);
   t = await text(page, "main");
-  ok(JSON.stringify(await page.locator(".mk-card .rp-step-part").allTextContents()) === JSON.stringify(["The base", "The filling", "The topping"]) && /120 g digestive biscuits/.test(t) && /200 g cream cheese/.test(t) && /Adapted: 320 °F in the original/.test(t), "IM19: the steps drafted here, part by part, at the whole cake's grams, with the marks");
+  ok(JSON.stringify(await page.locator(".in-steps-plate .rp-step-part").allTextContents()) === JSON.stringify(["The base", "The filling", "The topping"]) && /120 g digestive biscuits/.test(t) && /200 g cream cheese/.test(t) && /Adapted: 320 °F in the original/.test(t), "IM19: the steps drafted here, part by part, at the whole cake's grams, with the marks");
   ok((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")))).meals[0].steps.length === 4, "IM19b: the steps are kept with the recipe");
-  await page.getByRole("button", { name: "Just your plate" }).click(); await page.waitForTimeout(300);
+  await page.locator('[aria-label="What you make"]').getByRole("button", { name: "Just your plate" }).click(); await page.waitForTimeout(300);
   ok(/15 g digestive biscuits/.test(await text(page, "main")) && /every amount at your portion/.test(await text(page, "main")), "IM20: just your slice: the steps at your plate's grams");
-  await page.getByRole("button", { name: "The whole recipe" }).click(); await page.waitForTimeout(300);
-  await page.getByRole("button", { name: /^(I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: "DaaM good" }).click();
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(600);
+  await page.locator('[aria-label="What you make"]').getByRole("button", { name: "The whole recipe" }).click(); await page.waitForTimeout(300);
+  // changed by DT312: the one cook, Cooked ›, I ate it › on Today (the marked meal), How was it? › for the taste
+  await require("./cook-eat.cjs").all(page, { taste: "DaaM good" }); await page.waitForTimeout(600);
   let st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   // R16 (0.2.44, Milan 21:56, board RS15): the rest of the cake is not followed: no card for later, nothing on Today
   ok(!st.feedback.some((f) => f.status === "prepared") && st.feedback.filter((f) => f.status === "eaten" && f.meal.title === "Protein cheesecake").length === 1, "R16: one slice logged; no card for the 7 left");
@@ -96,9 +95,8 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   // ---- the cookie: makes 2, so just yours first ----
   const p4 = await open(seed);
   await readIn(p4, cookie, "One cookie, as the recipe makes it");
-  await p4.getByRole("button", { name: /^Prepare it( as it is)? ›$/ }).click(); await p4.waitForTimeout(800);
   ok(await p4.locator('[aria-label="What you make"] .choice.on').textContent() === "Just your plate" && /The recipe makes 2/.test(await text(p4, "main")), "IM20: a recipe that makes 2 starts with just your cookie");
-  await p4.getByRole("button", { name: "The whole recipe" }).click(); await p4.waitForTimeout(200);
+  await p4.locator('[aria-label="What you make"]').getByRole("button", { name: "The whole recipe" }).click(); await p4.waitForTimeout(200);
   // R16 (Milan 21:56 to 22:11, board RS15): the other cookie goes on Plan, not to Keep for later
   ok(/1 cookie is left\. To eat it on other days, put the recipe on Plan\./.test(await text(p4, "main")), "IM20: All 2 cookies, an exact count: the other one is left, for Plan");
   await p4.close();
@@ -107,17 +105,20 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   const bowl = [[0, 180, "Rice"], [1, 150, "Chicken"], [2, 80, "Chicken"], [3, 20, "Toppings"]].map(([k, g, pt]) => ({ id: `w${k}`, grams: g, locked: false, food: BOWL[k], part: pt }));
   const p5 = await open({ ...seed, foods: [...seed.foods, ...BOWL], items: bowl, title: "Burrito bowl" });
   await p5.goto(U + "/plate"); await p5.waitForTimeout(1300);
-  await p5.getByRole("button", { name: /^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await p5.waitForTimeout(800);
-  const checks = await p5.locator(".mk-check").allTextContents();
-  ok(/How to make (?!it ›)/.test(await text(p5, "main")) && checks.length === 4 && /Rice: 180 g Basmati rice, cooked/.test(checks[0]) && /Put it together/.test(checks[3]), `IM19c: your bowl in parts as a checklist (${checks.join(" | ")})`);
-  await p5.locator(".mk-check").first().click(); await p5.waitForTimeout(150);
-  ok(await p5.locator(".mk-check.on").count() === 1, "IM19c: tick a part as you go");
+  // changed by DT312 (0.3.201): the checklist of parts was on the Prep page, which is gone. The cook opens on Get it ready:
+  // every food of the bowl with its amount, ticked as it is put out; with no steps written its button says Done ›
+  await require("./cook-eat.cjs").start(p5);
+  const only = p5.getByRole("button", { name: "Buttons only" }); if (await only.count()) { await only.first().click(); await p5.waitForTimeout(300); }
+  const checks = await p5.locator(".cook-ready-food").allInnerTexts();
+  ok(await p5.locator(".cook-ready").count() === 1 && checks.length === 4 && /180 g/.test(checks.join(" ")) && /rice/i.test(checks.join(" ")), `IM19c, DT312: your bowl opens the cook on Get it ready, each food with its amount (${checks.map((c) => c.replace(/\s+/g, " ").trim()).join(" | ")})`);
+  await p5.locator(".cook-ready-food").first().click(); await p5.waitForTimeout(250);
+  ok(await p5.locator(".cook-ready-food.put").count() === 1 && await p5.locator(".cook-ready").getByRole("button", { name: "Done ›" }).count() >= 1, "IM19c, DT312: tick a food as you put it out; no steps written, so the button says Done ›");
   await p5.close();
   const yog = seed.foods.find((f) => /Skyr/.test(f.name)), nut = seed.foods.find((f) => /Nutella/.test(f.name));
   const p6 = await open({ ...seed, items: [{ id: "y", grams: 200, locked: false, food: yog }, { id: "n", grams: 15, locked: false, food: nut }], title: "" });
   await p6.goto(U + "/plate"); await p6.waitForTimeout(1300);
-  await p6.getByRole("button", { name: /^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await p6.waitForTimeout(800);
-  ok(/How do you want to eat it\?/.test(await text(p6, "main")), "A mix of ready foods keeps How do you want to eat it?");
+  // changed by DT312 (0.3.201; Coach Milan 27 November 15:44: the three ways go away): a mix of ready foods ends with Eat it ›
+  ok((await require("./cook-eat.cjs").mainStep(p6).innerText()).trim() === "Eat it ›" && await require("./cook-eat.cjs").start(p6) === "today" && !/How do you want to eat it\?/.test(await text(p6, "body")) && /Ready to eat/.test(await text(p6, "body")), "DT312: a mix of ready foods ends with Eat it ›, which leads to Today: Ready to eat; no How do you want to eat it?");
   await p6.close();
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();

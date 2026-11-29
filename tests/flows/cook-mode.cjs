@@ -4,6 +4,7 @@
 // or by tap; timers from the step; how much from the amounts cooked; every finished step ticked on Make; voice asked once.
 // The browser's speech is stood in for: a stand-in recognition hears what the walkthrough says, a stand-in voice records.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Start cooking opens the cook with no Make page under it. Stop leads to Today, where Go on › opens the cook again at the step left; the cook's last screen asks How did the cooking go? and ends with Cooked ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -73,9 +74,7 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     // the plate still holds the foods from Change it first: Chef Mealan asks first; Start cooking never adds to a plate (DT212 v4)
     ok(await page.getByRole("button", { name: "Clear my plate" }).count() === 1, "a plate with foods on it asks first");
     await page.getByRole("button", { name: "Clear my plate" }).click(); await page.waitForTimeout(1200);
-    ok(/Make: Chicken rice bowl/.test(await page.locator("h2").first().textContent().catch(() => "")), "Start cooking goes straight to Make");
-    ok(await page.locator(".mk-check").count() === 6, "Make lists the recipe's 6 steps to tick");
-    ok(/160 g chicken/.test(await page.locator(".mk-check").nth(1).textContent()), "with the recipe's amounts");
+    ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0 && !/Make: /.test(await page.locator("h2").first().textContent().catch(() => "")), "DT312: Start cooking goes straight to the cook; there is no Make page with steps to tick");
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
     ok(await cm.count() === 1 && /1 of 6/.test(await cm.locator(".cook-count").textContent()), "Start cooking opens cook mode on step 1 of 6");
     ok(await page.evaluate(() => window.__locks) >= 1, "cook mode asks the phone to keep the screen on");
@@ -120,20 +119,19 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     await say("next"); await say("next");
     ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()), "two steps on");
     await say("stop"); await page.waitForTimeout(300);
-    ok(await page.locator(".cook-mode").count() === 0 && await page.locator(".mk-check.on").count() === 2, "stop closes cook mode; the two finished steps are ticked on Make");
-    ok(await page.getByRole("button", { name: "Go on cooking", exact: true }).count() === 1, "Make says Go on cooking");
-    await page.getByRole("button", { name: "Go on cooking", exact: true }).click(); await page.waitForTimeout(400);
+    await page.waitForTimeout(900);
+    ok(await page.locator(".cook-mode").count() === 0 && /Cooking now/.test(await page.locator(".cook-strip").innerText()) && /step 3 of 6/.test(await page.locator(".cook-strip").innerText()), "DT312: stop closes the cook and leads to Today: Cooking now, step 3 of 6 (the two finished steps are kept)");
+    ok(/Go on ›/.test(await page.locator(".cook-strip").innerText()), "Today says Go on ›");
+    await page.locator(".cook-strip .cs-main").click(); await page.waitForTimeout(1200);
     ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()) && await cm.locator(".cook-ask").count() === 0, "it goes on at step 3, and voice is not asked again");
     for (let i = 0; i < 4; i++) { await cm.getByRole("button", { name: /^(Next ›|Done ✓)$/ }).click(); await page.waitForTimeout(200); }
     ok(/Done\. Enjoy your meal\./.test(await cm.textContent()), "the last step's Done: done");
-    await cm.getByRole("button", { name: "Make: step photos and notes ›" }).click(); await page.waitForTimeout(400);
-    ok(await page.locator(".cook-mode").count() === 0 && await page.locator(".mk-check.on").count() === 6, "DT222: Make: step photos and notes, a small link: every step ticked");
-    ok(await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).count() > 0, "the rest of Make is as before: Cooked. Next: Eat");
+    ok(await cm.getByRole("button", { name: "Make: step photos and notes ›" }).count() === 0 && /How did the cooking go\?/.test(await cm.textContent()), "DT312: the link to the Make page is gone; How did the cooking go? is asked here");
+    ok(await cm.getByRole("button", { name: "Cooked ›", exact: true }).count() === 1, "DT312: the cook ends with Cooked ›");
     // a recipe that makes 4: as written means the whole pot, so the steps say the whole recipe's amounts
     await page.goto(B + "/"); await page.waitForTimeout(900); await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: "Lentil soup" }).click(); await page.waitForTimeout(500);
     await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1200); await require("./ready.cjs")(page);
-    ok(/Make: Lentil soup/.test(await page.locator("h2").first().textContent().catch(() => "")) && /300 g lentils/.test(await page.locator(".mk-check").first().textContent()), "a recipe that makes 4, as written: the whole pot's amounts on Make");
-    ok(/300 g lentils/.test(await cm.locator(".cook-text").textContent()), "and in cook mode");
+    ok(/300 g lentils/.test(await cm.locator(".cook-text").textContent()), "a recipe that makes 4, as written: the whole pot's amounts in the cook");
     await say("stop");
     // a browser that can't listen: buttons steer, the voice can still read
     const two = await open(false); const p2 = two.page;

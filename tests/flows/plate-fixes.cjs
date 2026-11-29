@@ -12,6 +12,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
 // Changed by DT318 (0.3.160, board DT318; Coach Milan 19 November 01:00, Go): the link Wrong foods? Help Chef Mealan read it is gone; the form opens with one more photo of the same plate, behind ＋ Photo (one-more-photo.cjs).
 // Changed by story DT307 (0.3.163, board DT307; Coach Milan, Go 19 November 11:36): + Add more stands left of Continue on the Plate, so Continue on the Plate is tapped by its own name (.rv-continue)
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Go on with it opens the cook itself, and closing it leads back to Today; a finished dish from a photo still has no main step to cook.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -119,7 +120,9 @@ const PHOTO = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "
     await p.locator(".cook-stale").getByRole("button", { name: "Go on with it" }).click(); await p.waitForTimeout(1000);
     let c273 = (await saved(p)).cook;
     ok(c273 && c273.staleAsked === true && c273.inView === true, "Go on with it opens the cook, and it is marked as asked");
-    await p.locator("nav button").filter({ hasText: "Today" }).click(); await p.waitForTimeout(900);
+    // changed by DT312 (0.3.201): Go on with it opens the cook itself (no Make page); ✕ Close leads back to Today
+    ok(await p.locator(".cook-mode").count() === 1, "DT312: Go on with it opens the cook");
+    await p.getByRole("button", { name: "✕ Close" }).click(); await p.waitForTimeout(1200);
     ok(await p.locator(".cook-stale").count() === 0 && await p.locator(".cook-strip").count() === 1 && !!(await saved(p)).cook.leftAt, "back on Today the strip is there again, not the question");
     await p.context().close();
     p = await open({ ...seed, cook: { ...stale, staleAsked: true } });

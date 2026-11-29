@@ -1,11 +1,11 @@
 {
-  "version": "0.3.200",
+  "version": "0.3.201",
   "liveSince": "2026-09-30",
   "numberedSince": "2026-10-02",
-  "walkthroughs": 245,
+  "walkthroughs": 246,
   "evalCases": 105,
   "evalSets": 9,
   "unitTests": 789,
-  "releases": 433,
-  "perDay": 8
+  "releases": 434,
+  "perDay": 7
 }

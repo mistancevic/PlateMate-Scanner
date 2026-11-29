@@ -90,6 +90,9 @@ seed.items = [];
   await (await require("./more.cjs")(page)).fill(""); await page.waitForTimeout(300);
   // changed by DT149 (0.2.130): planning Monday's lunch, Put it in is the main way out, Fit the other
   ok(await page.getByRole("button", { name: /^Put it in Monday's lunch$/ }).count() === 1 && await page.getByRole("button", { name: /^(Fit to my target|Make it an? \w+)$/ }).count() === 1, "two ways out: Put it in Monday's lunch and Fit to my target");
+  // DT312 AC3 (0.3.201, board DT312; Coach Milan 28 November 21:13): the Plate's one main step is always pinned, the planning button too
+  { const b3 = await page.getByRole("button", { name: /^Put it in Monday's lunch$/ }).evaluate((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e), nav = document.querySelector("nav").getBoundingClientRect(); return { pos: cs.position, h: Math.round(r.height), radius: parseFloat(cs.borderTopLeftRadius), above: Math.round(nav.top - r.bottom), filled: e.classList.contains("pill-primary") }; });
+    ok(b3.pos === "fixed" && b3.h === 48 && b3.radius === 14 && b3.above >= 0 && b3.above <= 16 && b3.filled, "DT312 AC3: Put it in Monday's lunch is pinned above the tab bar, 48 px high with 14 px corners, filled: " + JSON.stringify(b3)); }
   // the tip (canvas S, 11 October 2026): the plate is under, three foods from My foods that lift it, with the score each would reach
   const tip = page.locator(".chef-tip");
   ok(await tip.count() === 1 && /Your plate is [\d.]+ under/.test(await tip.textContent()), "the tip says how far under the plate is");

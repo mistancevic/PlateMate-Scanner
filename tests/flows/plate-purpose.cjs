@@ -5,6 +5,7 @@
 // it. The old When is this for reads What kind of moment. Never rewrite these lines to fit a change.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: DT308.1 and DT308.9 replace R11's line and section. No meal is guessed: the line says No meal selected. The whole line still opens the section, which is now your calendar (today's meals, a snack and Just looking as its rows, in place of the chips of What is it for); the pencil closes it; a meal tapped is set, with an X. What still holds from R11: a meal picked sizes the plate for it and counts as that meal by the plan on Today, and the moment's question reads What kind of moment.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; Just looking and the X that took the meal off are gone (the row No meal selected does it); a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a plate kept as it is goes by the Plate's main step to Today, where I ate it › logs it as the meal set; the Prep, Make and Eat pages are gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -50,9 +51,8 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     // a plate for dinner, kept as it is, counts as dinner on Today
     await page.locator(".row-food").filter({ hasText: "Skyr, natural" }).getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(500);
     ok(await page.getByRole("button", { name: "Fit to my target" }).count() === 1 && /Dinner is about/.test(await page.locator(".plate-card").textContent()), "the plate is sized for dinner: Dinner is about, Fit to my target");
-    await page.getByRole("button", { name: /^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await page.waitForTimeout(800);
-    for (const name of ["Continue", "Lock the recipe", "How to make it ›", "How to eat it ›", "Lock it and cook ›", "Prepare it ›", "Make it ›", "I'm making it", "Cooked. Next: Eat ›"]) { const bt = page.getByRole("button", { name, exact: true }); if (await bt.count()) { await bt.first().click(); await page.waitForTimeout(600); } }
-    await page.getByRole("button", { name: "Good", exact: true }).click(); await page.getByRole("button", { name: /^Save/ }).first().click(); await page.waitForTimeout(1200);
+    // changed by DT312 (0.3.201): the Plate's main step, then I ate it › on Today, then How was it? › for the taste (cook-eat.cjs)
+    await require("./cook-eat.cjs").all(page, { taste: "Good" }); await page.waitForTimeout(600);
     if (!/today/.test(page.url())) { await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(600); }
     // R5 (Milan 17:23 to 19:00, board RS13): which meal it was is its own line; By the plan is its mark
     const nums = (await page.locator(".log-card .meal-which").first().textContent()).trim() + " · " + (await page.locator(".log-card .plan-mark").first().textContent()).trim();

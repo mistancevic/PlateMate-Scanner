@@ -6,6 +6,7 @@
 // Changed by story R16 (Milan 21:56 to 22:11, board RS15): the slices left are not kept as a card for later; the landing line
 // says they go on Plan, not on Today.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the Prep page is gone: the steps for the changed dish are drafted in the Plate's Steps card; the dish is cooked in the one cook and logged with I ate it › on Today; Save your changed dish and Did the swap work? are asked on the meal's page (How was it? ›); after Save I stay on Today, so the recipe is opened from Recipes.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -68,8 +69,8 @@ const U = "http://127.0.0.1:3215";
   // IM23: Change the dish, then How to make it drafts the steps for the changed foods
   await page.getByRole("button", { name: "Change the recipe" }).click(); await page.waitForTimeout(1200);
   ok(sent[0].items.find((i) => i.name === "Cream cheese").part === "Filling", "IM23: the change is asked with the recipe's parts");
-  await page.getByRole("button", { name: /^(Prepare it( as it is)? ›|Put it on the Plate)$/ }).click(); await page.waitForTimeout(800);
-  ok(/No steps yet for your changed dish/.test(await text("main")), "IM23: How to make it is for the changed dish");
+  // changed by DT312 (0.3.201): no Prep page: the steps for the changed dish are asked for in the Plate's Steps card
+  ok(/No steps yet for your changed dish/.test(await text(".in-steps-plate")) && await page.getByRole("button", { name: /Prepare it/ }).count() === 0, "IM23, DT312: the Plate's Steps card is for the changed dish; no Prepare it");
   await page.getByRole("button", { name: "Write the steps for my dish" }).first().click(); await page.waitForTimeout(900);
   const ask = sent.find((x) => Array.isArray(x.original));
   ok(ask && ask.items.some((i) => i.name === "Light cream cheese" && i.grams === 678 && i.part === "Filling") && ask.items.some((i) => i.name === "Vanilla whey protein powder" && i.grams === 60) && !ask.items.some((i) => i.name === "Cream cheese"), "IM23: the draft is asked for the changed foods, at the whole recipe's grams, with their parts");
@@ -81,14 +82,19 @@ const U = "http://127.0.0.1:3215";
   ok(!(await st()).meals.find((m) => m.id === orig.id).steps?.length, "IM23: the original recipe is not touched by the draft");
 
   // IM23b: Save keeps the changed dish as a whole recipe
-  await page.getByRole("button", { name: /^(I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await page.waitForTimeout(500);
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(500);
+  // changed by DT312 (0.3.201): the dish is cooked in the one cook and logged with I ate it › on Today; Save your changed dish
+  // and Did the swap work? are asked on the meal's page (How was it? ›), as the Eat page asked them
+  const CE = require("./cook-eat.cjs");
+  await CE.start(page); await CE.toEnd(page); await CE.cooked(page); await CE.ate(page);
+  ok((await st()).meals.length === 1, "DT312: I ate it › saves nothing in My recipes by itself");
+  await CE.how(page, { open: true });
   t = await text("main");
   ok(/Save your changed dish/.test(t) && /No-bake cheesecake, more protein: the whole recipe, 10 slices, with the steps for your change\. Adapted from No-bake cheesecake, Sally's Baking Addiction; its original steps come along, for you only\./.test(t), "IM23b: Save your changed dish says what is kept");
   await shot("im23b", '.save-recipe:has-text("Save your changed dish")');
-  await page.getByRole("button", { name: "DaaM good" }).first().click();
+  await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
   await page.getByRole("button", { name: "It worked" }).click();
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(1200);
+  await page.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click();
+  await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1200);
   const s = await st();
   const nw = s.meals.find((m) => m.title === "No-bake cheesecake, more protein");
   ok(s.meals.length === 2 && nw && nw.makes?.n === 10 && nw.items.find((i) => i.food.name === "Light cream cheese").grams === 678 && nw.items.find((i) => i.food.name === "Vanilla whey protein powder").part === "Filling", "IM23b: the changed dish is a whole recipe, 10 slices, 678 g light cream cheese, in its parts");
@@ -99,9 +105,11 @@ const U = "http://127.0.0.1:3215";
   ok(!later, "R16: no card waits for the 9 slices left; they go on Plan");
   ok(s.feedback.find((f) => f.status === "eaten").recipeId === nw.id, "IM23b: the meal points at the changed recipe");
 
-  // IM23c: you land on the changed recipe, with one line for today
-  t = await text("main");
-  ok(/Saved in Mine/.test(t) && /You ate your plate\. 9 slices left: to eat them on other days, put the recipe on Plan\. The original, No-bake cheesecake, stays as it was\./.test(t) && /No-bake cheesecake, more protein/.test(await text(".rq")), `IM23c: you land on the changed recipe with a line for today (${t.slice(0, 160)})`);
+  // IM23c: the changed recipe's page
+  // changed by DT312 (0.3.201): Save on the meal's page stays on Today; the recipe is opened from Recipes (no landing line)
+  ok(/Your day|Today/.test(await text("body")) && await page.locator(".rq-landed").count() === 0, "DT312: after Save I am on Today, not on the recipe's page");
+  await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
+  await page.getByText("No-bake cheesecake, more protein", { exact: true }).last().click(); await page.waitForTimeout(700);
   await shot("im23c", ".rq");
   ok(/Beat 678 g light cream cheese and 100 g granulated sugar until smooth/.test(await text(".rq-steps")) && await page.locator(".rq-steps .st-amt.gone").count() === 0, "IM23c: the kept steps show the changed foods with their amounts");
   ok(/Adapted from No-bake cheesecake, Sally's Baking Addiction/.test(await text(".rq-source")), "IM23c: Where it came from says it is adapted from the original");
@@ -112,13 +120,11 @@ const U = "http://127.0.0.1:3215";
   // a recipe you have made before ends on its page too (0.2.25, RP4, Milan 17:42)
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
   await page.getByText("No-bake cheesecake, more protein", { exact: true }).last().click(); await page.waitForTimeout(700);
-  await page.getByRole("button", { name: /^(Prepare it( as it is)? ›|Put it on the Plate)$/ }).click(); await page.waitForTimeout(1200);
-  await page.getByRole("button", { name: /^(Prepare it( as it is)? ›|Put it on the Plate)$/ }).click(); await page.waitForTimeout(800);
-  const mk = page.getByRole("button", { name: /Make it from the original|I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›/ }); if (await mk.count()) { await mk.first().click(); await page.waitForTimeout(500); }
-  await page.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await page.waitForTimeout(500);
-  await page.getByRole("button", { name: "Good", exact: true }).first().click();
-  await require("./eat-save.cjs")(page); await page.waitForTimeout(900);
-  ok(/Made today/.test(await text(".rq-landed")) && /No-bake cheesecake, more protein/.test(await text(".rq")), "RP4: a recipe made before ends on its page too");
+  await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1200);
+  // changed by DT312 (0.3.201): a recipe made before ends on Today too, as every cook does; its meal points at the recipe
+  await CE.all(page, { taste: "Good" });
+  { const s2 = await st(), last = s2.feedback.filter((f) => f.status === "eaten")[0];
+    ok(await page.locator(".rq-landed").count() === 0 && last && last.recipeId === s2.meals.find((m) => m.title === "No-bake cheesecake, more protein").id && s2.meals.length === 2, "RP4, DT312: a recipe made before ends on Today, logged with its recipe; no second copy"); }
   await page.reload(); await page.waitForTimeout(1300);
   ok(!/could not be read/.test(await text("main")), "The stored data reads back");
   ok(errs.length === 0, `No page errors${errs.length ? `: ${errs.join(" | ")}` : ""}`);

@@ -31,6 +31,7 @@ const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in win
 // Chef, look on the kitchen screen: one photo with the step.
 export type CookLink = { remoteStep?: { k: number; rev: number } | null; onStep?: (k: number) => void; top?: ReactNode; pair?: ReactNode; look?: ((k: number) => Promise<string>) | null; closeLabel?: string; doneLabel?: string;
   // DT222 (0.3.60, board Stories165): done leads to Eat: the meal's photo, then Cooked. Next: Eat; since is when the cook began
+  cookedLabel?: string; cookedLine?: string; noMake?: boolean; went?: { value: "as" | "not" | null | string; set: (v: any) => void; asLabel: string; notLabel: string; different: string; setDifferent: (v: string) => void; placeholder: string };
   eat?: () => void; mealPhoto?: { src: string; take: (file: File) => void }; since?: string;
   // DT223 (0.3.60): a photo of this step while cooking; kept says it goes with the recipe
   stepPhoto?: { take: (k: number, file: File) => void; kept: boolean } };
@@ -52,7 +53,8 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   // DT276 step 2: which of the step's pictures shows; a new step starts at its first
   const [picN, setPicN] = useState(0);
   useEffect(() => { setPicN(0); }, [k]);
-  const [done, setDone] = useState(false);
+  // DT312: a dish with no steps and nothing to get ready opens on the cook's end
+  const [done, setDone] = useState(steps.length === 0 && !(ticks.size === 0 && items.some((i) => i.grams > 0)));
   // DT251 (0.3.104, board Stories186; Coach Milan 7 November 08:07 to 12:28, Go): Get it ready. A cook that starts at the
   // beginning opens on the foods first: each with its amount, read aloud one at a time; next ticks it and goes on, repeat says
   // it again, a tap ticks one too. All ticked: All ready, then step 1. Step 1 › skips it at any time.
@@ -136,7 +138,9 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   const stepName = new Map<string, string>(); for (const s of steps) for (const mt of s.matchAll(TOKEN)) if (!stepName.has(mt[1])) stepName.set(mt[1], mt[2]);
   // DT255: a step's word in another case (na ulju) is the same food: its own name is shown (ulje)
   const readyToken = (i: Ingredient) => (stepName.has(i.id) ? `[[i:${i.id}|${shownName(i, stepName.get(i.id))}]]` : tokenOf(i));
-  const sayAllReady = () => say(`${w("cookmode.allReady")} ${w("cookmode.step1Next")}`);
+  // DT312 (Coach Milan 28 November 2026, 21:12): a dish with no steps written says Done, not Step 1
+  const noSteps = steps.length === 0;
+  const sayAllReady = () => say(noSteps ? w("cookmode.allReady") : `${w("cookmode.allReady")} ${w("cookmode.step1Next")}`);
   useEffect(() => { if (prep && pAt >= 0) sayFood(pAt, pAt === 0 && put.size === 0); }, [pAt, prep, voice]); // eslint-disable-line react-hooks/exhaustive-deps
   const nextUnput = (from: number, s: Set<string>) => { for (let j = 0; j < readyFoods.length; j++) { const x = (from + j) % readyFoods.length; if (!s.has(readyFoods[x].id)) return x; } return -1; };
   const putFood = (j: number) => {
@@ -149,7 +153,8 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
     if (j === live.current.pAt) return putFood(j);
     s.add(readyFoods[j].id); setPut(s); if (nextUnput(0, s) < 0) { setPAt(-1); sayAllReady(); }
   };
-  const toSteps = () => { setHeard(null); setPrep(false); };
+  // DT312: a dish with no steps written goes from Get it ready to Done
+  const toSteps = () => { setHeard(null); setPrep(false); if (steps.length === 0) setDone(true); };
   // the timers count down; one that ends rings, buzzes and says which
   useEffect(() => { if (!timers.length) return; const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, [timers.length]);
   useEffect(() => {
@@ -247,8 +252,8 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   const choose = (v: "on" | "off") => { setVoiceChoice(v); setVoice(v); };
 
   const mvs = done ? [] : movesOf(k), mvNow = mvs[Math.min(m, mvs.length - 1)] ?? steps[k];
-  const sec = done ? null : secondsIn(mvs.length > 1 ? mvNow : steps[k]);
-  const name = done ? "" : timerName(steps[k], k);
+  const sec = done || !steps[k] ? null : secondsIn(mvs.length > 1 ? mvNow : steps[k]);
+  const name = done || !steps[k] ? "" : timerName(steps[k], k);
   const running = timers.some((t) => !t.rang && t.name === name);
   if (voicePage) return (
     <div className="cook-mode" role="dialog" aria-label={w("cookmode.voiceWhileCooking")}>
@@ -297,8 +302,17 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
               ? <div className="cook-meal-shot"><img src={link.mealPhoto.src} alt={w("cookmode.yourMeal")} />
                   <PhotoPick onFile={(f) => link.mealPhoto!.take(f)}>{({ toggle, open }) => <button type="button" className="pill pill-small pill-action cook-meal-again" aria-expanded={open} onClick={toggle}>{w("cookmode.takeItAgain")}</button>}</PhotoPick></div>
               : <PhotoPick onFile={(f) => link.mealPhoto!.take(f)}>{({ toggle, open }) => <button type="button" className="pill pill-wide cook-meal-take" aria-expanded={open} onClick={toggle}><span aria-hidden="true">📷</span>{w("cookmode.photoOfYourMeal")}<small>{w("cookmode.itGoesOnTheMeal")}</small></button>}</PhotoPick>)}
-            <button className="pill pill-wide pill-primary cook-to-eat" onClick={() => link.eat!()}>{w("cookmode.cookedNextEat")}</button>
-            <div className="cook-done-links"><button className="link" onClick={back}>{w("cookmode.lastStepBack")}</button><button className="link" onClick={close}>{w("cookmode.makeStepPhotosAndNotes")}</button></div>
+            {link.went && <div className="cook-q cook-went">
+              <ChefLine text={chefSay("howCooking")} />
+              <div className="reasons">
+                <button className={`choice ${link.went.value === "as" ? "on" : ""}`} aria-pressed={link.went.value === "as"} onClick={() => link.went!.set("as")}>{link.went.asLabel}</button>
+                <button className={`choice ${link.went.value === "not" ? "on" : ""}`} aria-pressed={link.went.value === "not"} onClick={() => link.went!.set("not")}>{link.went.notLabel}</button>
+              </div>
+              {link.went.value === "not" && <textarea placeholder={link.went.placeholder} value={link.went.different} onChange={(e) => link.went!.setDifferent(e.target.value)} />}
+            </div>}
+            <button className="pill pill-wide pill-primary cook-to-eat" onClick={() => link.eat!()}>{link.cookedLabel ?? w("cookmode.cookedNextEat")}</button>
+            {link.cookedLine && <small className="muted cook-waits">{link.cookedLine}</small>}
+            <div className="cook-done-links"><button className="link" onClick={back}>{w("cookmode.lastStepBack")}</button>{!link.noMake && <button className="link" onClick={close}>{w("cookmode.makeStepPhotosAndNotes")}</button>}</div>
           </>) : (<>
             <button className="pill pill-wide pill-primary" onClick={close}>{link.doneLabel ?? w("cookmode.backToMake")}</button>
             <button className="link" onClick={back}>{w("cookmode.backToTheLastStep")}</button>
@@ -309,7 +323,7 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
           {prep ? (
           <section className="cook-card cook-ready" aria-live="polite">
             <div className="cook-ready-top"><small>{w("cookmode.readyHead", { k: Math.min(put.size + 1, readyFoods.length), n: readyFoods.length })}</small>
-              {pAt >= 0 && <button type="button" className="pill pill-small cook-ready-skip" onClick={toSteps}>{w("cookmode.toStep1")}</button>}</div>
+              {pAt >= 0 && <button type="button" className="pill pill-small cook-ready-skip" onClick={toSteps}>{w(noSteps ? "cookmode.toDone" : "cookmode.toStep1")}</button>}</div>
             <b className="cook-ready-title">{w("cookmode.readyTitle")}</b>
             <div className="cook-ready-list" role="group" aria-label={w("cookmode.readyTitle")}>
               {readyFoods.map((i, j) => { const isPut = put.has(i.id), cur = j === pAt; return (
@@ -319,8 +333,8 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
                   {cur && on && <span className="cook-ready-say" aria-hidden="true">🔊</span>}
                 </button>); })}
             </div>
-            {pAt < 0 && <><p className="cook-ready-done"><b>{w("cookmode.allReady")}</b> {w("cookmode.step1Next")}</p>
-              <button type="button" className="pill pill-primary pill-wide" onClick={toSteps}>{w("cookmode.toStep1")}</button></>}
+            {pAt < 0 && <><p className="cook-ready-done"><b>{w("cookmode.allReady")}</b>{noSteps ? "" : ` ${w("cookmode.step1Next")}`}</p>
+              <button type="button" className="pill pill-primary pill-wide" onClick={toSteps}>{w(noSteps ? "cookmode.toDone" : "cookmode.toStep1")}</button></>}
           </section>
           ) : (
           <section className={`cook-card cook-step${pics[k] ? " has-pic" : ""}`} aria-live="polite">

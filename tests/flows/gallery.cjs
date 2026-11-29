@@ -4,6 +4,7 @@
 // steps included: when 12 are in, Add goes and the line says the gallery is full; a photo taken while cooking then stays
 // with the cook. Srpski and German fit 360 px. DT283 (0.3.137): a picked photo asks Who made it?; Drawn by AI shows as an
 // AI tag in the gallery, AI · Beta on the cover and on its step.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a step's photo is taken in the cook, on the step; the Make page with its step list is gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path"), zlib = require("node:zlib");
@@ -93,10 +94,11 @@ const me = (k) => ({ by: "me", step: STEPS[k] });
     await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1300);
     const cm = page.locator(".cook-mode"); await cm.waitFor({ timeout: 8000 });
     for (const n of ["Buttons only", "Step 1 ›"]) { const x = cm.getByRole("button", { name: n, exact: true }); if (await x.count()) { await x.click(); await page.waitForTimeout(300); } }
-    await cm.getByRole("button", { name: /Close/ }).click(); await page.waitForTimeout(600);
-    await page.locator(".mk-step").nth(2).locator(".mk-photo.empty").click(); await page.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: png(90) }); await page.waitForTimeout(900);
+    // changed by DT312 (0.3.201): the Make page is gone; a step's photo is taken in the cook, on the step
+    for (let i = 0; i < 2; i++) { await cm.getByRole("button", { name: /^Next ›$/ }).click(); await page.waitForTimeout(300); }
+    await cm.locator(".cook-add-pic").click(); await cm.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: png(90) }); await page.waitForTimeout(900);
     const x = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals[0]);
-    ok(!(x.stepPicMeta || []).some((y) => y && y.step === "Serve.") && await page.locator(".mk-step").nth(2).locator(".mk-pic").count() === 1, "a full gallery: a photo taken while cooking shows on its step in Make, and stays with the cook");
+    ok(!(x.stepPicMeta || []).some((y) => y && y.step === "Serve.") && await cm.locator(".cook-pic").count() === 1, "a full gallery: a photo taken while cooking shows on its step in the cook, and stays with the cook");
     await ctx.close();
     // ---- DT283 (0.3.137, board Stories210): Who made it?, chosen in the gallery ----
     ({ ctx, page } = await open(base({ photo: D(1), photos: [D(2)], stepPics: [D(3), null, null], stepPicMeta: [me(0), null, null] })));

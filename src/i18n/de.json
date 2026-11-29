@@ -160,6 +160,14 @@
     "plateArrives": {
       "text": "{what}",
       "checked": true
+    },
+    "didYouEat": {
+      "text": "Hast du {dish} gegessen?",
+      "checked": true
+    },
+    "eatWhichMeal": {
+      "text": "Welche Mahlzeit war es?",
+      "checked": true
     }
   },
   "safety": {
@@ -311,10 +319,6 @@
     },
     "plate.fitAgain": {
       "text": "Nochmal anpassen",
-      "checked": true
-    },
-    "plate.prepare": {
-      "text": "Zubereiten ›",
       "checked": true
     },
     "plate.keepAsIs": {
@@ -677,10 +681,6 @@
       "text": "Dieser Teller",
       "checked": true
     },
-    "make.makeIt": {
-      "text": "Zubereiten",
-      "checked": true
-    },
     "make.keepForLaterToday": {
       "text": "Für später heute aufheben",
       "checked": true
@@ -725,22 +725,6 @@
       "text": "Meine Schritte behalten",
       "checked": true
     },
-    "make.yourRecipeHadTheBowl": {
-      "text": "Dein Rezept hatte die Schritte für die Schüssel aus einem früheren Speichern. Festlegen und kochen behält diese neuen Schritte beim Rezept.",
-      "checked": true
-    },
-    "make.makeReadsTheseStepsAloud": {
-      "text": "Zubereiten liest diese Schritte laut vor, einen nach dem anderen, und du hakst sie beim Kochen ab. Festlegen und kochen behält sie beim Rezept.",
-      "checked": true
-    },
-    "make.lockItAndCook": {
-      "text": "Festlegen und kochen ›",
-      "checked": true
-    },
-    "make.toEatTheRestOn": {
-      "text": "Um den Rest an anderen Tagen zu essen, leg das Rezept in den Plan.",
-      "checked": true
-    },
     "make.addIt": {
       "text": "Hinzufügen",
       "checked": true
@@ -749,72 +733,8 @@
       "text": "Statt eines Lebensmittels: Es übernimmt dessen Menge und seinen Platz in den Schritten. Hinzufügen: Es kommt zum Gericht dazu.",
       "checked": true
     },
-    "make.goOnCooking": {
-      "text": "Weiterkochen",
-      "checked": true
-    },
-    "make.saveForLater": {
-      "text": "Für später speichern",
-      "checked": true
-    },
-    "make.startOver": {
-      "text": "Neu anfangen",
-      "checked": true
-    },
-    "make.travelModeHotelWithNo": {
-      "text": "Reisemodus, Hotel ohne Küche: Kochen starten ist aus. Hake die Schritte hier ab, wenn du es trotzdem kochst.",
-      "checked": true
-    },
-    "make.oneBigStepAtA": {
-      "text": "Ein großer Schritt nach dem anderen, laut vorgelesen. Sag weiter, zurück oder nochmal, oder tippe. Jeder fertige Schritt wird hier abgehakt.",
-      "checked": true
-    },
-    "make.tickEachStepWhenIt": {
-      "text": "Hake jeden Schritt ab, wenn er fertig ist",
-      "checked": true
-    },
-    "make.photo": {
-      "text": "Foto",
-      "checked": true
-    },
-    "make.theMealTheFinalLook": {
-      "text": "Die Mahlzeit, so wie sie am Ende aussieht",
-      "checked": true
-    },
-    "make.onePhotoWhenItIs": {
-      "text": "Ein Foto, wenn es auf dem Teller ist. Essen zeigt es auch.",
-      "checked": true
-    },
-    "make.addAPhotoOfThe": {
-      "text": "Foto der Mahlzeit hinzufügen",
-      "checked": true
-    },
-    "make.helpMeWithMakingIt": {
-      "text": "Hilf mir bei der Zubereitung",
-      "checked": true
-    },
-    "make.cookedNextEat": {
-      "text": "Gekocht. Weiter: Essen ›",
-      "checked": true
-    },
-    "make.howMuchYouAteAnd": {
-      "text": "Wie viel du gegessen hast und wie es geschmeckt hat.",
-      "checked": true
-    },
-    "make.yourMealFromMake": {
-      "text": "Deine Mahlzeit, aus Zubereiten.",
-      "checked": true
-    },
     "make.countedThemItMade": {
       "text": "Nachgezählt? Es wurden",
-      "checked": true
-    },
-    "make.nameIt": {
-      "text": "Benennen",
-      "checked": true
-    },
-    "make.keptOnTheRecipeOnly": {
-      "text": "Wird beim Rezept gespeichert, nur für dich. Dein Coach sieht es, wenn du die Mahlzeit teilst.",
       "checked": true
     },
     "make.onlyThisTime": {
@@ -841,20 +761,8 @@
       "text": "Ergibt",
       "checked": true
     },
-    "make.onePlate": {
-      "text": "Ein Teller",
-      "checked": true
-    },
-    "make.planThenCountsItIn": {
-      "text": "Der Plan rechnet es dann in diesen Einheiten, und du isst jetzt eine davon. Leer: ein Teller.",
-      "checked": true
-    },
     "make.itMakesMoreThanOne": {
       "text": "Ergibt mehr als eins",
-      "checked": true
-    },
-    "make.keepItPrivate": {
-      "text": "Privat lassen",
       "checked": true
     },
     "make.remove": {
@@ -973,18 +881,6 @@
       "text": "Ein Schritt pro Zeile",
       "checked": true
     },
-    "make.checklist": {
-      "text": "Checkliste",
-      "checked": true
-    },
-    "make.goOnWhereYouLeft": {
-      "text": "Da weitermachen, wo du aufgehört hast",
-      "checked": true
-    },
-    "make.theSteps": {
-      "text": "Die Schritte",
-      "checked": true
-    },
     "make.whatWasDifferent": {
       "text": "Was anders war",
       "checked": true
@@ -1015,10 +911,6 @@
     },
     "make.aBigMeal": {
       "text": "Eine große Mahlzeit",
-      "checked": true
-    },
-    "make.anythingYouWantToRemember": {
-      "text": "Möchtest du dir etwas dazu merken?",
       "checked": true
     },
     "make.theDrinkAndTheRecipe": {
@@ -1129,10 +1021,6 @@
       "text": "Nochmal anpassen",
       "checked": true
     },
-    "make.prepareItAsItIs": {
-      "text": "Unverändert zubereiten ›",
-      "checked": true
-    },
     "make.changeTheRecipe": {
       "text": "Rezept ändern",
       "checked": true
@@ -1165,24 +1053,8 @@
       "text": "Wie im Original",
       "checked": true
     },
-    "make.stepsForYourAmounts": {
-      "text": "Schritte für deine Mengen.",
-      "checked": true
-    },
     "make.noStepsYetForYour": {
       "text": "Noch keine Schritte für dein geändertes Gericht.",
-      "checked": true
-    },
-    "make.theRecipeSOwnSteps": {
-      "text": "Die eigenen Schritte des Rezepts.",
-      "checked": true
-    },
-    "make.noStepsYetForThis": {
-      "text": "Noch keine Schritte für dieses Rezept.",
-      "checked": true
-    },
-    "make.yourDishPartByPart": {
-      "text": "Dein Gericht, Teil für Teil. Hake jeden ab, sobald er fertig ist.",
       "checked": true
     },
     "make.yourPlateIsTheWhole": {
@@ -1191,34 +1063,6 @@
     },
     "make.theOriginalForTheOriginal": {
       "text": "Das Original, für die Original-Lebensmittel:",
-      "checked": true
-    },
-    "make.putItTogether": {
-      "text": "Zusammenstellen",
-      "checked": true
-    },
-    "make.howDoYouWantTo": {
-      "text": "Wie möchtest du es essen?",
-      "checked": true
-    },
-    "make.oneFoodNothingToCombine": {
-      "text": "Ein Lebensmittel, nichts zu kombinieren. Genieß es, wie es ist.",
-      "checked": true
-    },
-    "make.makeItThisWay": {
-      "text": "So zubereiten ›",
-      "checked": true
-    },
-    "make.makeIt2": {
-      "text": "Zubereiten ›",
-      "checked": true
-    },
-    "make.tickTheStepsAsYou": {
-      "text": "Hake die Schritte beim Kochen ab, füge Fotos hinzu und erzähl Chef Mealan, wie das Kochen gelaufen ist.",
-      "checked": true
-    },
-    "make.startCooking": {
-      "text": "Kochen starten",
       "checked": true
     },
     "make.chefMealanCouldNotAnswer": {
@@ -1241,22 +1085,6 @@
       "text": "Nicht wie in den Schritten",
       "checked": true
     },
-    "make.eatHowWasIt": {
-      "text": "Essen: Wie war es?",
-      "checked": true
-    },
-    "make.howMuchYouAteAnd2": {
-      "text": "Wie viel du gegessen hast und wie es geschmeckt hat. Es bleibt bei dir, außer du teilst es.",
-      "checked": true
-    },
-    "make.laterToday": {
-      "text": "Später heute",
-      "checked": true
-    },
-    "make.notAfterAll": {
-      "text": "Doch nicht",
-      "checked": true
-    },
     "make.allOfIt": {
       "text": "Alles",
       "checked": true
@@ -1265,20 +1093,12 @@
       "text": "Das ist viel für eine Mahlzeit.",
       "checked": true
     },
-    "make.ifYouAteAllOf": {
-      "text": "Wenn du alles gegessen hast, trag es ein; wenn nicht, ändere die Mengen.",
-      "checked": true
-    },
     "make.yesIAteIt": {
       "text": "Ja, gegessen",
       "checked": true
     },
     "make.howManyIAte": {
       "text": "Wie viele ich gegessen habe",
-      "checked": true
-    },
-    "make.changeTheAmounts": {
-      "text": "Mengen ändern",
       "checked": true
     },
     "make.itWorked": {
@@ -1299,18 +1119,6 @@
     },
     "make.saveInMyRecipes": {
       "text": "Unter Meine Rezepte speichern",
-      "checked": true
-    },
-    "make.lookAtThis": {
-      "text": "Schau dir das an",
-      "checked": true
-    },
-    "make.wasThisOk": {
-      "text": "War das okay?",
-      "checked": true
-    },
-    "make.helpMeNextTime": {
-      "text": "Hilf mir beim nächsten Mal",
       "checked": true
     },
     "camera.chooseFromYourPhotos": {
@@ -5987,10 +5795,6 @@
     },
     "cook.cookingNow": {
       "text": "Jetzt am Kochen",
-      "checked": true
-    },
-    "cook.stageEat": {
-      "text": "Essen",
       "checked": true
     },
     "cook.stepOf": {
@@ -13449,22 +13253,6 @@
       "text": "Einkaufstag, Einkaufsliste {n}",
       "checked": true
     },
-    "plate.phasePrep": {
-      "text": "Vorbereiten",
-      "checked": true
-    },
-    "plate.phaseMake": {
-      "text": "Zubereiten",
-      "checked": true
-    },
-    "plate.phaseEat": {
-      "text": "Essen",
-      "checked": true
-    },
-    "plate.phaseOf": {
-      "text": "Phase {n} von 3, {phase}",
-      "checked": true
-    },
     "plate.gSugars": {
       "text": "{n} g Zucker",
       "checked": true
@@ -13809,10 +13597,6 @@
       "text": "Zurück zu den Mengen",
       "checked": true
     },
-    "plate.backToMaking": {
-      "text": "Zurück zur Zubereitung",
-      "checked": true
-    },
     "plate.backToLast": {
       "text": "Zurück zum letzten Schritt",
       "checked": true
@@ -13871,10 +13655,6 @@
     },
     "plate.onThePlateList": {
       "text": "Auf dem Teller: {foods}.",
-      "checked": true
-    },
-    "plate.kcalPd": {
-      "text": "{kcal} kcal · {pd}",
       "checked": true
     },
     "plate.forCookingLine": {
@@ -14697,28 +14477,8 @@
       "text": "Der Entwurf von Chef Mealan hat die Prüfungen nicht bestanden ({why}). Versuch es nochmal oder koch es nach dem Original.",
       "checked": true
     },
-    "make.howToMake": {
-      "text": "Zubereitung: {dish}",
-      "checked": true
-    },
-    "make.stepsForMeal": {
-      "text": "Die Schritte von Chef Mealan für {meal}, für deine Mengen. Sie kommen beim Speichern mit dem Rezept mit.",
-      "checked": true
-    },
-    "make.writingForAmounts": {
-      "text": "Chef Mealan schreibt die Schritte für deine Mengen.",
-      "checked": true
-    },
     "make.stepsChanged": {
       "text": "Die Schritte von Chef Mealan für dein geändertes Gericht, nach dem Original.",
-      "checked": true
-    },
-    "make.stepsWhatYouMake": {
-      "text": "Die Schritte von Chef Mealan für das, was du zubereitest.",
-      "checked": true
-    },
-    "make.stepsWhatYouMakeParts": {
-      "text": "Die Schritte von Chef Mealan, Teil für Teil, für das, was du zubereitest.",
       "checked": true
     },
     "make.wholeAbout": {
@@ -14743,10 +14503,6 @@
     },
     "make.oneMeal": {
       "text": "eine Mahlzeit ({meal})",
-      "checked": true
-    },
-    "make.yourPlateOne": {
-      "text": "dein Teller, 1 {one}",
       "checked": true
     },
     "make.gKcalPd": {
@@ -14785,14 +14541,6 @@
       "text": "Teil: {part}",
       "checked": true
     },
-    "make.wholeAsOriginal": {
-      "text": "Für das ganze Rezept, so wie es im Original steht.",
-      "checked": true
-    },
-    "make.wholeAsOriginalN": {
-      "text": "Für das ganze Rezept, so wie es im Original steht: {n} {unit}.",
-      "checked": true
-    },
     "make.chefsWay": {
       "text": "Nach Art von Chef Mealan",
       "checked": true
@@ -14801,24 +14549,8 @@
       "text": "Chef Mealan schreibt sie nach dem Original, für deine Mengen und deine Küche, hier, bevor du anfängst.",
       "checked": true
     },
-    "make.inABowl": {
-      "text": "in einer Schüssel oder auf einem Teller",
-      "checked": true
-    },
-    "make.writingStepsDot": {
-      "text": "Chef Mealan schreibt die Schritte.",
-      "checked": true
-    },
-    "make.sameAmountsWays": {
-      "text": "Gleiche Mengen, {n} Variante. Wähl die, auf die du Lust hast.|Gleiche Mengen, {n} Varianten. Wähl die, auf die du Lust hast.",
-      "checked": true
-    },
     "make.makeDish": {
       "text": "Zubereiten: {dish}",
-      "checked": true
-    },
-    "make.aPhotoOrTwo": {
-      "text": "Ein, zwei Fotos, solange es auf der Arbeitsfläche steht, dann ein Tippen.",
       "checked": true
     },
     "make.useInDish": {
@@ -14827,14 +14559,6 @@
     },
     "make.inPlaceOf": {
       "text": "Statt {food}",
-      "checked": true
-    },
-    "make.addStepPhoto": {
-      "text": "Foto zu Schritt {n} hinzufügen",
-      "checked": true
-    },
-    "make.yourMeal": {
-      "text": "deine Mahlzeit",
       "checked": true
     },
     "make.youAte": {
@@ -14853,20 +14577,8 @@
       "text": "Das Original, {title}, bleibt, wie es war.",
       "checked": true
     },
-    "make.savedInMine": {
-      "text": "✓ Unter Meine gespeichert",
-      "checked": true
-    },
-    "make.madeToday": {
-      "text": "✓ Heute zubereitet",
-      "checked": true
-    },
     "make.alwaysMakes": {
       "text": "Es ergibt immer {n}: {n} als Zahl des Rezepts festlegen",
-      "checked": true
-    },
-    "make.allN": {
-      "text": "Alle {n}",
       "checked": true
     },
     "make.kcalInOneMeal": {
@@ -14885,28 +14597,8 @@
       "text": "Ja, alle {n}",
       "checked": true
     },
-    "make.tasteDaam": {
-      "text": "DaaM good",
-      "checked": true
-    },
-    "make.tasteGood": {
-      "text": "Gut",
-      "checked": true
-    },
-    "make.tasteNo": {
-      "text": "Nicht so",
-      "checked": true
-    },
     "make.tryWhat": {
       "text": "{what}. Deine Antwort bleibt beim Rezept, so zeigt es beim nächsten Mal, wie es gelaufen ist.",
-      "checked": true
-    },
-    "make.namedInCraft": {
-      "text": "{title} · benannt in Craft",
-      "checked": true
-    },
-    "make.notePlaceholder": {
-      "text": "Ich hatte so viel Energie",
       "checked": true
     },
     "make.changesDaysFollow": {
@@ -14919,10 +14611,6 @@
     },
     "make.staysCardKeeps": {
       "text": "{title} bleibt, wie es war; diese Karte behält, was du gegessen hast.",
-      "checked": true
-    },
-    "make.inMyRecipesAlready": {
-      "text": "{title} ist schon unter Meine Rezepte. Diese Karte verweist darauf.",
       "checked": true
     },
     "make.changedSave": {
@@ -14953,32 +14641,8 @@
       "text": "{drink} ist ein Getränk. Es zählt zu der Mahlzeit, die du gegessen hast. Ins Rezept?",
       "checked": true
     },
-    "make.atePortion": {
-      "text": "Du hast eine Portion davon gegessen.",
-      "checked": true
-    },
-    "make.atePortionMeals": {
-      "text": "Du hast eine Portion davon gegessen, und es sind etwa {n} deiner Mahlzeiten.",
-      "checked": true
-    },
-    "make.aboutMeals": {
-      "text": "Das sind etwa {n} deiner Mahlzeiten.",
-      "checked": true
-    },
-    "make.howManyMakes": {
-      "text": "Wie viele ergibt es?",
-      "checked": true
-    },
-    "make.saveShare": {
-      "text": "Speichern und teilen: {coach}",
-      "checked": true
-    },
     "make.save": {
       "text": "Speichern",
-      "checked": true
-    },
-    "make.shareWith": {
-      "text": "Teilen: {coach}",
       "checked": true
     },
     "make.cookingWhen": {
@@ -19765,74 +19429,6 @@
       "text": "Herzhaft und süß",
       "checked": true
     },
-    "make.method.and": {
-      "text": "{a} und {b}",
-      "checked": true
-    },
-    "make.method.mixed": {
-      "text": "Alles in einem",
-      "checked": true
-    },
-    "make.method.mixedWhy": {
-      "text": "Eine Schüssel, ein Löffel. Der Geschmack ist vom ersten bis zum letzten Bissen gleich.",
-      "checked": true
-    },
-    "make.method.putInBowl": {
-      "text": "Gib {food} in eine Schüssel.",
-      "checked": true
-    },
-    "make.method.addAndStir": {
-      "text": "Gib {foods} dazu und rühre, bis alles eine Farbe hat.",
-      "checked": true
-    },
-    "make.method.crumble": {
-      "text": "Zerbrösle {food} darüber, oder heb es unter, wenn du es weich magst.",
-      "checked": true
-    },
-    "make.method.topped": {
-      "text": "Obendrauf",
-      "checked": true
-    },
-    "make.method.toppedCrunchWhy": {
-      "text": "Das Knusprige bleibt knusprig, und der Geschmack sitzt da, wo du ihn am meisten schmeckst.",
-      "checked": true
-    },
-    "make.method.spreadOn": {
-      "text": "Streich {foods} auf {food}.",
-      "checked": true
-    },
-    "make.method.putInSmallBowl": {
-      "text": "Gib {food} in eine kleine Schüssel daneben.",
-      "checked": true
-    },
-    "make.method.eatTogether": {
-      "text": "Iss sie zusammen, von jedem einen Bissen.",
-      "checked": true
-    },
-    "make.method.toppedWhy": {
-      "text": "Der Geschmack bleibt oben, so beginnt jeder Löffel damit.",
-      "checked": true
-    },
-    "make.method.dropOnTop": {
-      "text": "Gib {foods} obendrauf. Nicht umrühren.",
-      "checked": true
-    },
-    "make.method.baseFirst": {
-      "text": "Zuerst Protein",
-      "checked": true
-    },
-    "make.method.baseFirstWhy": {
-      "text": "Die Basis macht dich vor der Leckerei satt, so bleibt die Leckerei so groß, wie sie ist.",
-      "checked": true
-    },
-    "make.method.eatFirst": {
-      "text": "Iss zuerst {food}, pur oder mit einer Prise Zimt.",
-      "checked": true
-    },
-    "make.method.thenSlowly": {
-      "text": "Dann {foods}, langsam.",
-      "checked": true
-    },
     "recipe.markCooked": {
       "text": "Aus der Küche",
       "checked": true
@@ -21483,26 +21079,6 @@
     },
     "cookmode.nextPhoto": {
       "text": "Das nächste Foto dieses Schritts",
-      "checked": true
-    },
-    "make.stepPhotoN": {
-      "text": "Foto {k} von Schritt {n}",
-      "checked": true
-    },
-    "make.makeItFirst": {
-      "text": "Als erstes setzen",
-      "checked": true
-    },
-    "make.removeFromStep": {
-      "text": "Von diesem Schritt entfernen",
-      "checked": true
-    },
-    "make.closePhoto": {
-      "text": "Schließen",
-      "checked": true
-    },
-    "make.firstPhotoWhy": {
-      "text": "Das erste Foto ist das, das die Rezeptseite und Schritte ansehen zeigen.",
       "checked": true
     },
     "steppics.photosOnTheSteps": {
@@ -23347,6 +22923,74 @@
     },
     "recipebar.showN": {
       "text": "{n} Rezept zeigen|{n} Rezepte zeigen",
+      "checked": true
+    },
+    "plate.startCooking": {
+      "text": "Kochen starten ›",
+      "checked": true
+    },
+    "plate.eatIt": {
+      "text": "Jetzt essen ›",
+      "checked": true
+    },
+    "make.cookedDone": {
+      "text": "Gekocht ›",
+      "checked": true
+    },
+    "make.cookedWaits": {
+      "text": "Guten Appetit. Es wartet auf jeder Seite: Tippe auf Gegessen, wenn du gegessen hast.",
+      "checked": true
+    },
+    "make.howWasIt": {
+      "text": "Wie war es?",
+      "checked": true
+    },
+    "cook.readyToEat": {
+      "text": "Bereit zum Essen",
+      "checked": true
+    },
+    "strip.iAteIt": {
+      "text": "Gegessen ›",
+      "checked": true
+    },
+    "today.cookedReady": {
+      "text": "Gekocht, bereit zum Essen",
+      "checked": true
+    },
+    "today.cookingStep": {
+      "text": "Jetzt am Kochen · Schritt {k} von {n}",
+      "checked": true
+    },
+    "today.cookingNow": {
+      "text": "Jetzt am Kochen",
+      "checked": true
+    },
+    "today.howWasIt": {
+      "text": "Wie war es? ›",
+      "checked": true
+    },
+    "cookmode.toDone": {
+      "text": "Fertig ›",
+      "checked": true
+    },
+    "today.cookedAtNothing": {
+      "text": "Gekocht um {time}. Nichts wird eingetragen, bis du es sagst.",
+      "checked": true
+    },
+    "today.readySinceNothing": {
+      "text": "Bereit seit {time}. Nichts wird eingetragen, bis du es sagst.",
+      "checked": true
+    },
+    "today.notYet": {
+      "text": "Noch nicht",
+      "checked": true
+    },
+    "today.notAfterAll": {
+      "text": "Doch nicht",
+      "checked": true
+    },
+    "strip.iAteItAria": {
+      "text": "{lead}: {rest}. Gegessen",
       "checked": true
     }
   }

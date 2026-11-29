@@ -3,6 +3,7 @@
 // the recipe writes it, for the whole recipe and for just your plate (enough to fry, as the recipe says); Chef Mealan drafts
 // from the pot; the recipe page's steps say the same. What you make and eat still counts what the food takes up, an estimate.
 // Never rewrite these lines to fit a change.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it (the Prep page) is gone. What you make, the steps and Chef Mealan's way are on the Plate, with the same rule: the whole recipe heats the pot as the recipe writes it, just your plate keeps the pot, and what you make counts what is taken up.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -49,7 +50,8 @@ const U = "http://127.0.0.1:3227";
     // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
     await page.locator(".in-portion").getByRole("button", { name: "One fritter, as the recipe makes it" }).click(); await page.waitForTimeout(500);
     ok(/An estimate: taken up in frying/.test(await text(".plate-card .row:has-text('Vegetable oil')")), "the plate counts what is taken up, an estimate");
-    await page.getByRole("button", { name: /^Prepare it( as it is)? ›$/ }).first().click(); await page.waitForTimeout(900);
+    // changed by DT312 (0.3.201): no Prep page: What you make and the recipe's steps are on the Plate, and Chef Mealan's way is asked for there
+    ok(await page.getByRole("button", { name: /Prepare it/ }).count() === 0 && await page.getByRole("button", { name: "Start cooking ›" }).count() === 1, "DT312: the Plate ends with Start cooking ›; no Prepare it");
     const whole = page.locator(".mk-card").getByRole("button", { name: "The whole recipe" }); if (!(await whole.getAttribute("aria-pressed") === "true")) { await whole.click(); await page.waitForTimeout(300); }
     await page.getByRole("button", { name: "Chef Mealan's way" }).click(); await page.waitForTimeout(1200);
     const oilAsked = (asked?.items ?? []).find((i) => /oil/i.test(i.name));

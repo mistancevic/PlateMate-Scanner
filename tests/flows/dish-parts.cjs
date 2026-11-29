@@ -7,6 +7,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the bowl is made in the one cook, logged with I ate it › on Today (the marked meal), and saved in My recipes from How was it? › on its card (cook-eat.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -118,12 +119,8 @@ const U = "http://127.0.0.1:3211";
   await p2.getByRole("button", { name: "Done" }).click(); await p2.waitForTimeout(400);
   ok(JSON.stringify(await heads(p2)) === JSON.stringify(["Rice", "Chicken", "Toppings"]) && /1 food, 1 optional/.test(await text(p2, '.plate-card [aria-label="Part: Toppings"]')) && await p2.getByRole("button", { name: "Add Sour cream" }).count() === 1, `IM18b: your bowl in its parts, the sour cream optional in Toppings (${await heads(p2)})`);
   // Keep it as it is, made, saved in My recipes with its parts
-  await p2.getByRole("button", { name: /^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/ }).click(); await p2.waitForTimeout(600);
-  if (await p2.locator(".way").count()) await p2.locator(".way").first().click();
-  await p2.getByRole("button", { name: /I'm making it|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it this way ›|Make it ›|Continue/ }).click(); await p2.waitForTimeout(400);
-  await p2.getByRole("button", { name: /Cooked\. Next: Eat/ }).click(); await p2.waitForTimeout(400);
-  await p2.getByRole("button", { name: "DaaM good" }).click();
-  await require("./eat-save.cjs")(p2); await p2.waitForTimeout(600);
+  // changed by DT312 (0.3.201): the Plate's main step, the cook, Cooked ›, I ate it › on Today, then How was it? › with Save in My recipes
+  await require("./cook-eat.cjs").all(p2, { taste: "DaaM good", keep: true }); await p2.waitForTimeout(600);
   const s2 = await p2.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const kept = s2.meals[0];
   ok(kept && JSON.stringify(kept.items.map((i) => i.part)) === JSON.stringify(["Rice", "Chicken", "Chicken", "Toppings"]) && kept.optional?.[0]?.name === "Sour cream" && kept.optional[0].part === "Toppings" && !s2.optional, "IM18b: the recipe keeps its parts and the optional sour cream; the plate is clear");

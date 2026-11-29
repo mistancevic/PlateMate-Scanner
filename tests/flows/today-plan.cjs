@@ -8,6 +8,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: the meal line is the new one (a planned meal: the meal, its day and time, with an X; the Plate on its own: No meal selected). The meal from outside has no meal set, so Save on Eat asks; this walkthrough taps Snack, which is off the plan, and it counts as the extra as before.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a plate goes by its main step to Today, where I ate it › logs it (as a snack here) and How was it? › takes the taste; there is no way to pick and no Eat page.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -29,14 +30,11 @@ seed.items = [];
   let fail = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fail++; };
   const click = async (re) => { await page.getByRole("button", { name: re }).first().click({ timeout: 5000 }); await page.waitForTimeout(400); };
   // through the Plate's steps after Make it as it is: a way when there are several foods, Continue for one, then photos, rating, Save
-  const cook = async () => {
-    await click(/^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/);
-    if (await page.locator(".way").count()) { await page.locator(".way").first().click(); await page.waitForTimeout(200); await click(/I'm making it this way|Make it this way ›/i); }
-    else await click(/^(Continue|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Make it ›)$/);
-    await click(/Cooked\. Next: Eat/);
-    await click(/DaaM good/i);
-    // changed by DT308.11 (0.3.157): a plate with no meal set is asked for its meal at Save; the meal from outside is a snack, off the plan
-    await require("./eat-save.cjs")(page, "Snack");
+  const cook = async (keep) => {
+    // changed by DT312 (0.3.201): the Plate's main step, the cook when there is something to cook, I ate it › on Today, How was it? ›
+    // changed by DT308.11 (0.3.157): a plate with no meal set is asked for its meal; the meal from outside is a snack, off the plan
+    // a plate that is no recipe is saved in My recipes from its meal's page, when asked (keep); nothing is saved by itself
+    await require("./cook-eat.cjs").all(page, { meal: "Snack", taste: "DaaM good", ...(keep ? { keep: true } : {}) });
     await page.waitForTimeout(600);
   };
   const key = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
@@ -80,7 +78,7 @@ seed.items = [];
   await page.getByRole("button", { name: /^Plate$/ }).first().click(); await page.waitForTimeout(500);
   ok(/^No meal selected$/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "changed by DT308.1: the Plate on its own has no meal set");
   await page.getByRole("button", { name: /^Add$/ }).first().click(); await page.waitForTimeout(300);
-  await cook();
+  await cook(true);
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(500);
   ok(/1 of 2 by the plan so far, 1 extra/.test(await page.locator(".logged-line").textContent()), "the line counts the extra: " + (await page.locator(".logged-line").textContent()));
   const marks = await page.locator(".log-card .plan-mark").allTextContents();

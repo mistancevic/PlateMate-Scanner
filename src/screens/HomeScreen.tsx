@@ -3,6 +3,7 @@ import { HowToToday } from "../components/HowTo";
 import { w, wn, mealV, mealName, dateText, dateV, enOnly, phoneLoc, numLocale } from "../words";
 import { locOf } from "../lang";
 import { say } from "../chefScript";
+import { stepAt as stepAtCook, eatAskDue, giveEatAnswer } from "../cooking";
 import { CookStrip } from "../components/CookStrip";
 import { travelOn, placeName as placeNameOf } from "../travel";
 import { SetupRow } from "../components/SetupRow";
@@ -50,6 +51,11 @@ export function HomeScreen(p: AppApi) {
   const [justLogged, setJustLogged] = useState<string[]>([]);
   const logged = (id: string | null | void) => { if (id) setJustLogged((xs) => [...xs, id]); };
   const [mealOpen, setMealOpen] = useState<string | null>(null);
+  // DT312 (Coach Milan 27 November 2026, 19:00): I ate it logs at once, everywhere; How was it? is on the logged meal's card
+  const [howOpen, setHowOpen] = useState(false);
+  const ateIt = () => { giveEatAnswer("ate"); p.goOnCook(); };
+  // Not after all: the cook ends, nothing is logged, and the dish is kept as not used, as the Eat page's Not after all kept it
+  const notAfterAll = () => { giveEatAnswer("not"); p.goOnCook(); };
   // the 30 minute check (Y1 column 13): the card shows once Today is open 30 minutes or more after the meal
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
@@ -86,6 +92,24 @@ export function HomeScreen(p: AppApi) {
   const nowMin = new Date(now).getHours() * 60 + new Date(now).getMinutes();
   const openSlots = slots.filter((s) => !closedNow.has(s.id) && toMin(s.time) + WINDOW.after >= nowMin);
   const next = openSlots[0] ?? null;
+  // DT312 (Coach Milan 27 November 2026, 16:42): a meal that is being cooked, or is cooked, for a meal of today sits in that
+  // meal's place on Today; without a meal set it stays on the strip
+  const ck = p.state.cook && !p.state.cook.inView && (p.state.cook.stage === "make" || p.state.cook.stage === "eat") ? p.state.cook : null;
+  const ckPick = (ck?.plate as { pick?: string } | undefined)?.pick;
+  // a planned meal of today being eaten keeps its place too
+  const ckFill = ck?.filling?.mode === "eat" && ck.filling.date === ymd(new Date()) ? ck.filling.slotId : null;
+  const ckSlot = ck && (ckFill || ckPick?.startsWith("meal:")) ? slots.find((x) => x.id === (ckFill ?? ckPick!.slice(5))) ?? null : null;
+  // DT312.13: a cooked meal that waits is asked about once, 30 minutes after the later of its mealtime and Cooked
+  const ckAsk = !!ck && eatAskDue(ck, ckSlot?.time ?? null, new Date());
+  const eatAsk = ck && ckAsk ? (<div className="eat-ask" role="group" aria-label={say("didYouEat", ck.title)}>
+    <ChefLine text={say("didYouEat", ck.title)} />
+    <small className="muted">{w(ck.ready ? "today.readySinceNothing" : "today.cookedAtNothing", { time: new Date(ck.cookedAt!).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) })}</small>
+    <div className="button-row eat-ask-acts">
+      <button type="button" className="pill pill-small" onClick={notAfterAll}>{w("today.notAfterAll")}</button>
+      <button type="button" className="pill pill-small" onClick={() => p.setState((s) => (s.cook ? { ...s, cook: { ...s.cook, eatAsked: ymd(new Date()) } } : s))}>{w("today.notYet")}</button>
+      <button type="button" className="pill pill-small pill-primary" onClick={ateIt}>{w("strip.iAteIt")}</button>
+    </div>
+  </div>) : null;
   const left = Math.round(kT - dayT.kcal), pLeft = Math.max(0, Math.round(pT - dayT.protein));
   // which meal a meal was: its slot, the meal it was logged as (a snack, or the meal the plate was sized for), else the meal
   // nearest its time within two hours, else a snack
@@ -177,7 +201,7 @@ export function HomeScreen(p: AppApi) {
   const todayLine = (d: PlanDay) => (minor ? schoolLine(d) : dayKindOf(d, ls) === "study" ? studyLine({ ...d, study: true }) : planLine(d));
   const openedMeal = mealOpen ? p.state.feedback.find((f) => f.id === mealOpen) ?? null : null;
   if (openedMeal) {
-    return <PastMeal p={p} f={openedMeal} day={w("tab.today")} slot={openedMeal.slot?.name ? mealName(openedMeal.slot.name) : undefined} back={() => setMealOpen(null)}
+    return <PastMeal p={p} f={openedMeal} day={w("tab.today")} slot={openedMeal.slot?.name ? mealName(openedMeal.slot.name) : undefined} start={howOpen ? "change" : undefined} back={() => { setMealOpen(null); setHowOpen(false); }}
       onChange={(ch) => p.changeCard(openedMeal.id, ch)} onDelete={() => { p.deleteCard(openedMeal.id); setMealOpen(null); }} />;
   }
   return (
@@ -245,7 +269,7 @@ export function HomeScreen(p: AppApi) {
       {/* DT260 (board Stories195; Coach Milan 09:16): new ways, below the title and below the goal */}
       {!clientName && <HowToToday open={() => p.openMenu("howto")} />}
       {/* DT214 v2 (0.3.53, board Stories162): while a cook runs, the strip under the My goal block */}
-      <CookStrip p={p} />
+      {!ckSlot && (eatAsk ? <section className="card eat-ask-card">{eatAsk}</section> : <CookStrip p={p} />)}
       {/* DT189 (0.3.31): the strip in words instead of a number on an icon; it opens Clients on the list */}
       {p.isCoach && p.waiting.length > 0 && (
         <button className="strip strip-button" onClick={() => setTab("clients")}>{waitingWords(p.waiting)}</button>
@@ -281,7 +305,15 @@ export function HomeScreen(p: AppApi) {
           DT130 (0.2.110): the tap opens the meal camera, with Your photos */}
       {/* DT138 (0.2.122; Milan 28 October 16:02 and 16:09): Today is about the day and its reports, so the Photo of my meal card
           is gone from here. Foods are added on the Plate (Photo of my meal is there) and on Foods. */}
-      <section className="next-meal">
+      <section className={`next-meal${ckSlot && next?.id === ckSlot.id ? " next-is-cook" : ""}`}>
+        {ck && ckSlot && (() => { const at = stepAtCook(ck); return (
+          <div className="card next-planned next-cook">
+            <p className="label next-head">{mealName(ckSlot.name)}, {ckSlot.time}</p>
+            <div className="next-planned-text"><b>{ck.title}</b><small>{ck.stage === "eat" ? w(ck.ready ? "cook.readyToEat" : "today.cookedReady") : at ? w("today.cookingStep", { k: at.k, n: at.n }) : w("today.cookingNow")}</small></div>
+            {eatAsk ?? <div className="button-row next-planned-acts">
+              <button type="button" className="pill pill-small pill-primary" onClick={() => (ck.stage === "eat" ? ateIt() : p.goOnCook())}>{w(ck.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</button>
+            </div>}
+          </div>); })()}
         {next && nextHeld
           ? <div className="card next-planned" role="button" tabIndex={0} aria-label={w("today.seeMeal", { title: nextHeld.title })}
               onClick={(e) => { if ((e.target as HTMLElement).closest(".button-row")) return; openSlotMeal(key, next, nextHeld, makeNext); }}
@@ -438,6 +470,7 @@ export function HomeScreen(p: AppApi) {
               {/* DT308.11 (0.3.157, board Stories242, frame j): a plate logged with Ate it: Undo puts it back on the Plate */}
               {!justLogged.includes(f.id) && p.ateBack?.cardId === f.id && <button type="button" className="pill pill-small meal-undo" onClick={() => p.undoAte()}>{w("today.undo")}</button>}
               <button type="button" className="pill pill-small meal-change" onClick={() => setMealOpen(f.id)}>{w("today.changeOrDelete")}</button>
+              {f.status === "eaten" && !f.taste && <button type="button" className="pill pill-small pill-primary meal-how" onClick={() => { setHowOpen(true); setMealOpen(f.id); }}>{w("today.howWasIt")}</button>}
             </div>
             {(!r || p.profile.coachId) && (
               <div className="button-row log-actions">

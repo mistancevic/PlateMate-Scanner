@@ -7,6 +7,7 @@
 // blue border and a tick. Not in this release: the meal line No meal selected, the calendar, What do you do with it?
 // 0.3.157 (DT308, the meal model, and DT311; Coach Milan, Go 18 November 11:14), changed by the stories: Empty plate stands in the row above the foods, and the card's top says only On your plate (DT311). The read ends with What do you do with it?, three white choices; Ate it and the marked meal bring Did you eat it? back, whose chips this walkthrough looks at (DT308.4).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it under + Add more to your plate is the Plate's main step now: Eat it › or Start cooking ›, filled and pinned above the tab bar.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -57,8 +58,8 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     // from the list onto the landing
     await find("Skyr");
     ok((await card.locator(".card-top span").first().textContent()) === "On your plate" && !/Empty plate/.test(await card.locator(".card-top").textContent()) && /Empty plate/.test(await card.locator(".plate-acts").textContent()), "DT308.7, changed by DT311 (0.3.157): the card's top says only On your plate; Empty plate stands in the row above the foods");
-    const order = [await top(".plate-card .readout"), await top(".plate-card .fit-top"), await top(".plate-card .rows .row-food, .plate-card .rows .swipe-fg"), await top(".plate-card .swipe-line"), await top(".plate-card .add-more-open"), await top(".plate-card .prepare-it")];
-    ok(order.every((y, i) => i === 0 || y > order[i - 1]), "DT308.7: the order: the result, Fit to my target, the foods, the swipe line, + Add more to your plate, Prepare it: " + order.map(Math.round).join(", "));
+    const order = [await top(".plate-card .readout"), await top(".plate-card .fit-top"), await top(".plate-card .rows .row-food, .plate-card .rows .swipe-fg"), await top(".plate-card .swipe-line"), await top(".plate-card .add-more-open")];
+    ok(order.every((y, i) => i === 0 || y > order[i - 1]), "DT308.7: the order: the result, Fit to my target, the foods, the swipe line, + Add more to your plate (changed by DT312: the main step is pinned at the bottom of the screen, so it has no place in the order): " + order.map(Math.round).join(", "));
     const fitBtn = card.locator(".fit-top");
     const cw = (await card.boundingBox()).width, fb = await fitBtn.boundingBox(), rb = await card.locator(".readout").boundingBox();
     ok((await fitBtn.textContent()).trim() === "Fit to my target" && fb.height >= 44 && Math.abs(fb.width - rb.width) < 2 && fb.y - (rb.y + rb.height) < 30 && fb.width > cw * 0.8, "DT308.7: Fit to my target stands directly under the result, as wide as it");
@@ -66,7 +67,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     const m1 = await mainText();
     ok(await page.getByRole("button", { name: /^(Manual|Scan|Photo of my meal|Say what you have|\+ Add a food)$/ }).count() === 0 && !/Quick picks|From all your foods/.test(m1) && await page.locator(".plate-search").count() === 0, "DT308.7: gone from the plate with foods: Manual, Scan, Photo of my meal, Say what you have, + Add a food, Quick picks");
     const prep = card.locator(".prepare-it"), ab = await card.locator(".add-more-open").boundingBox(), pb = await prep.boundingBox();
-    ok((await card.locator(".add-more-open").textContent()).trim() === "+ Add more to your plate" && ab.height >= 44 && (await prep.textContent()).trim() === "Prepare it ›" && pb.height >= 44 && Math.abs(pb.width - ab.width) < 2 && !/pill-primary/.test(await prep.getAttribute("class")), "DT308.7: + Add more to your plate, and Prepare it under it, both as wide as the card, neither filled");
+    ok((await card.locator(".add-more-open").textContent()).trim() === "+ Add more to your plate" && ab.height >= 44 && (await prep.textContent()).trim() === "Eat it ›" && pb.height === 48 && /pill-primary/.test(await prep.getAttribute("class")) && await prep.evaluate((x) => getComputedStyle(x).position) === "fixed", "DT308.7, changed by DT312 (AC2, AC3): + Add more to your plate as wide as the card; the main step, Eat it › for skyr, is the one filled button, 48 px, pinned above the tab bar");
     // + Add more to your plate opens the tiles and the list in place
     await card.locator(".add-more-open").click(); await page.waitForTimeout(400);
     const more = card.locator(".add-more");

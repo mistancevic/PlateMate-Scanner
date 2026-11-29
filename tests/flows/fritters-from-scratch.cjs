@@ -2,6 +2,7 @@
 // rice, an egg and an apple locked as the Apple fritters, with the fritters' fourteen steps). Checked: a recipe opened on the
 // Plate keeps its link while at least half of its foods are there, a swap keeps it, and the link goes with a toast when the
 // foods go; Lock the recipe then gives the plate's own way, not the original's steps; Save makes a recipe of its own.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the plate's own steps are on the Plate and in the cook; there is no Lock the recipe and no Prep page to show another recipe's steps.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -64,8 +65,10 @@ const U = "http://127.0.0.1:3265";
   await page.locator(".rows .row-food", { hasText: "Rice, cooked" }).first().getByRole("button", { name: "Add" }).click(); await page.waitForTimeout(800);
   await (await require("./more.cjs")(page)).fill("");
   ok(await page.getByRole("button", { name: "Just your plate" }).count() === 0 && await page.locator("h2", { hasText: /^How to make / }).count() === 0, "DT109: no whole-recipe choice on a plate that is no recipe (DT220: the button How to make it › may name the page it opens)");
-  await page.getByRole("button", { name: /Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›/ }).click(); await page.waitForTimeout(1000);
-  ok(!/Whisk the warm milk/.test(await text()) && !/12 fritters|fritters are left/.test(await text()), "DT109: Lock the recipe never shows the fritters' steps: " + (await text()).slice(0, 120));
+  // changed by DT312 (0.3.201): the steps are on the Plate (no Prep page), and the cook reads the same ones
+  ok(!/Whisk the warm milk/.test(await text()) && !/12 fritters|fritters are left/.test(await text()) && await page.locator(".in-steps-plate").count() === 0, "DT109, DT312: the Plate never shows the fritters' steps for a plate that is no recipe");
+  await require("./cook-eat.cjs").start(page);
+  ok(!/Whisk the warm milk/.test(await page.locator("body").innerText()), "DT109, DT312: the Plate's main step never brings the fritters' steps: " + (await page.locator(".cook-mode").count() ? "the cook" : "Today"));
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();
   console.log(fails.length ? `${fails.length} FAILED` : "all ok");

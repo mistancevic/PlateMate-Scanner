@@ -335,7 +335,7 @@ export function RecipesScreen(p: AppApi) {
               </div>
             )}
           </section>); })() : null}
-        coverToday={Boolean(landed && landed.id === opened.id && landed.title === "✓ Made today" && (() => { const c = state.feedback.find((f) => f.status === "eaten" && (f.recipeId === opened.id || f.meal?.id === opened.id)); return c?.coverAsk === "used" && c.photo && recipePhotosOf(opened)[0] === c.photo; })())}
+        coverToday={Boolean((() => { /* DT312 (0.3.201): a cook ends on Today, not on this page, so the line shows for the day the meal was eaten, however the page is opened */ const c = state.feedback.find((f) => f.status === "eaten" && (f.recipeId === opened.id || f.meal?.id === opened.id)); return c?.coverAsk === "used" && c.photo && recipePhotosOf(opened)[0] === c.photo && new Date(c.createdAt).toDateString() === new Date().toDateString(); })())}
         top={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot ? <SlotBar p={p} from={cameFrom.from} back={() => { const tab = cameFrom.from.tab; setCameFrom(null); setOpenId(null); p.setTab(tab); }} /> : null}
         backLabel={cameFrom && cameFrom.id === opened.id ? (cameFrom.from.tab === "home" ? w("recipes.today") : cameFrom.from.tab === "journey" ? w("tab.plate") : w("recipes.plan")) : undefined}
         openOriginal={opened.basedOn && state.meals.some((m) => m.id === opened.basedOn!.id) ? () => { setLanded(null); setOpenId(opened.basedOn!.id); } : null}
