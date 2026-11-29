@@ -83,6 +83,10 @@ Commit trailer:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
+## State, 29 November 2026, 20:55
+
+From Coach Milan's screenshots of the Google Cloud console: three Firestore databases; the app's is the third, ai-studio-nutritionxpscann-e2bc94a3-85ab-4026-96b5-9e206a8fe661, europe-west1 (believed from the region and the rules' name in his logs; the id is set at deploy time and is not in the repo). Its Disaster Recovery page: scheduled daily backups, kept 30 days, 29 backups, the newest of 28 November 22:35; point-in-time recovery Disabled. Claude had said no copy of yesterday existed: wrong, corrected to him. Proposed to him: switch point-in-time recovery on (Edit, tick, Save). DT359 keeps the bin and a restore per account; the daily copy is there already.
+
 ## State, 29 November 2026, 16:45
 
 DT358 is merged into main as 0.3.204 (merge commit 51d78be379, tag v0.3.204 local, branch pm204 pushed). Checks Full with the German sweep: 248 of 248 walkthroughs in 54 minutes (docs/qa/runs/0.3.204.json), 804 unit tests, the build. 17 new lines in three languages (the card), 1 gone (app.storedUnreadable).
