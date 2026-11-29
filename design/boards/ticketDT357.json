@@ -11,25 +11,81 @@
  "problem": "The owner's pages sit in six places: Admin, Share Chef Mealan, Metrics and Running costs are four rows of the Menu, Dev data is inside Settings, and Backup is inside Support under Tools. When a phone sets a record aside (DT358), the person sees a card, and the owner hears nothing. When an account loses records, nobody hears anything. Promote can be started with a problem open and nothing says so.",
  "story": "As the owner I want one place that tells me when stored data went wrong on any phone and that holds my tools, so that I see a problem before a tester tells me and before I promote.",
  "now": "Menu rows for the owner: Admin (the superadmin role), Share Chef Mealan, Metrics, Running costs (the account the server names). Settings holds Dev data for the same account. Support holds Tools with Backup and Restore, for a coach or a phone with no account. DT358's card on Today is the same for everyone. Promote is started on GitHub and checks nothing about stored data.",
- "proposed": "1. One row Owner in the Menu, for the owner only, with the number of open alarms. Admin, Share Chef Mealan, Metrics and Running costs leave the Menu; Dev data leaves Settings; all five open from the Owner page, as they are. Support stays as it is, and the Owner page has a row that opens it. 2. Health, first on the Owner page: open alarms, each with its kind, version, first and last time and the account, and Close alarm. An alarm stays until the owner closes it. 3. Two kinds of alarm: Records set aside (a phone reports that DT358 set something aside) and Records missing (the server compares an account's counts of recipes, foods and meals with the day before). A signal holds the version, the kind, the counts and the account. No content. 4. The critical log under the alarms: every signal, newest first, kept 90 days, with open or closed. 5. On the owner's own phone DT358's card has a link Open the log ›, which opens Health at that entry. A tester's card has no link. 6. Promote prints the open alarms in its first step and goes on. No waiting period.",
+ "proposed": "1. One row Owner in the Menu, for the owner only, with the number of open alarms. Admin, Share Chef Mealan, Metrics and Running costs leave the Menu; Dev data leaves Settings; all five open from the Owner page, as they are. Support stays as it is, and the Owner page has a row that opens it. 2. Health, first on the Owner page: open alarms, each with its kind, version, first and last time and the account's e-mail, and Close alarm. An alarm stays until the owner closes it. 3. Two kinds of alarm: Records set aside (a phone reports that DT358 set something aside) and Records missing (the server compares an account's counts of recipes, foods and meals with the day before). A signal holds the version, the kind, the counts and the account. No content. 4. The critical log under the alarms: every signal, newest first, kept 90 days, with open or closed. 5. On the owner's own phone DT358's card has a link Open the log ›, which opens Health at that entry. A tester's card has no link. 6. Promote prints the open alarms in its first step and goes on. No waiting period.",
  "looked_at": "A waiting day before Promote: too much to ask (Coach Milan 15:22). An e-mail per alarm: the app sends no mail yet (OP9); it can follow. Moving Backup out of Support: a coach uses it there, so it stays and Owner links to it. An alarm that closes by itself when the next day looks fine: then it could be missed, and he asked for one that stays. Putting Evals under Owner: every coach has Evals, so it stays in the Menu.",
- "decision": "Drawn 29 November 2026 for Coach Milan's Go (his word 22:58: draw it, on the proposed set: Health, Admin, Dev data, Metrics, Running costs, Share Chef Mealan, with Backup staying in Support). Not agreed until he says Go. Open for him: whether an alarm names the account by the end of its id, as drawn, or by its e-mail.",
+ "decision": "Drawn 29 November 2026 for Coach Milan's Go (his word 22:58: draw it, on the proposed set: Health, Admin, Dev data, Metrics, Running costs, Share Chef Mealan, with Backup staying in Support). 23:35: an alarm names the account by its e-mail, that is more user friendly. Not agreed until he says Go.",
  "short": "The Owner page with Health: alarms that stay until closed, the critical log, Open the log on the owner's card, and a Health line at Promote",
  "ac": [
-  {"id": "AC1", "title": "One row for the owner", "text": "Given I am the owner, when I open the Menu, then there is one row Owner, and Admin, Share Chef Mealan, Metrics and Running costs are not rows of the Menu"},
-  {"id": "AC2", "title": "The Owner page", "text": "Given the Owner page, when I look at it, then Health is first, then Admin, Dev data, Metrics, Running costs, Share Chef Mealan and Support tools, and each opens its page as it is in 0.3.205, with Back to Owner"},
-  {"id": "AC3", "title": "Dev data moved", "text": "Given I am the owner, when I open Settings, then Dev data is not there"},
-  {"id": "AC4", "title": "Nobody else", "text": "Given a tester, or a coach who is not the owner, or the owner with View the app as Coach or User, when the Menu opens, then there is no row Owner, and the pages under it do not open"},
-  {"id": "AC5", "title": "A phone reports what it set aside", "text": "Given a phone on which 1 meal cannot be read, when the app opens and is online, then the server gets one signal with the version, the kind, meals: 1 and the account, and no content, and the same event is not sent twice"},
-  {"id": "AC6", "title": "The server notices missing records", "text": "Given an account that had 44 recipes yesterday, when today it has 0 and its phones deleted none by hand, then an alarm Records missing opens; a drop of five or fewer, or of half or less, opens none"},
-  {"id": "AC7", "title": "An alarm stays", "text": "Given an open alarm, when the app is closed and opened, a day passes, or a new release goes out, then it is still open on Health and counted on the Menu's row and on the Owner page"},
-  {"id": "AC8", "title": "Close alarm", "text": "Given an open alarm, when I tap Close alarm, then it is closed with the time, the count goes down, and its line stays in the log as closed"},
-  {"id": "AC9", "title": "The same problem is one alarm", "text": "Given an open alarm Records set aside for 0.3.205, when a second phone reports the same kind on the same version, then no second alarm opens: Last seen and the number of phones change"},
-  {"id": "AC10", "title": "The critical log", "text": "Given two signals of the last 90 days, when I open Health, then the log lists both, the newest first, each with its time, version, kind, counts and open or closed"},
-  {"id": "AC11", "title": "Open the log, on my phone", "text": "Given DT358's card on Today on the owner's own phone, when I tap Open the log ›, then Health opens at that entry, and Back leads to Today"},
-  {"id": "AC12", "title": "A tester's card", "text": "Given DT358's card on a tester's phone, when they look at it, then it is as in 0.3.205: no link"},
-  {"id": "AC13", "title": "Promote says it", "text": "Given two open alarms, when I start Promote, then its first step prints both with kind, version and time, and Promote goes on; with none open it prints Health: no open alarms"},
-  {"id": "AC14", "title": "Privacy", "text": "Given the privacy page, when I read it, then it says that the app reports the version, the kind and the counts when it cannot read a record or records are missing, never the content"}
+  {
+   "id": "AC1",
+   "title": "One row for the owner",
+   "text": "Given I am the owner, when I open the Menu, then there is one row Owner, and Admin, Share Chef Mealan, Metrics and Running costs are not rows of the Menu"
+  },
+  {
+   "id": "AC2",
+   "title": "The Owner page",
+   "text": "Given the Owner page, when I look at it, then Health is first, then Admin, Dev data, Metrics, Running costs, Share Chef Mealan and Support tools, and each opens its page as it is in 0.3.205, with Back to Owner"
+  },
+  {
+   "id": "AC3",
+   "title": "Dev data moved",
+   "text": "Given I am the owner, when I open Settings, then Dev data is not there"
+  },
+  {
+   "id": "AC4",
+   "title": "Nobody else",
+   "text": "Given a tester, or a coach who is not the owner, or the owner with View the app as Coach or User, when the Menu opens, then there is no row Owner, and the pages under it do not open"
+  },
+  {
+   "id": "AC5",
+   "title": "A phone reports what it set aside",
+   "text": "Given a phone on which 1 meal cannot be read, when the app opens and is online, then the server gets one signal with the version, the kind, meals: 1 and the account, and no content, and the same event is not sent twice"
+  },
+  {
+   "id": "AC6",
+   "title": "The server notices missing records",
+   "text": "Given an account that had 44 recipes yesterday, when today it has 0 and its phones deleted none by hand, then an alarm Records missing opens; a drop of five or fewer, or of half or less, opens none"
+  },
+  {
+   "id": "AC7",
+   "title": "An alarm stays",
+   "text": "Given an open alarm, when the app is closed and opened, a day passes, or a new release goes out, then it is still open on Health and counted on the Menu's row and on the Owner page"
+  },
+  {
+   "id": "AC8",
+   "title": "Close alarm",
+   "text": "Given an open alarm, when I tap Close alarm, then it is closed with the time, the count goes down, and its line stays in the log as closed"
+  },
+  {
+   "id": "AC9",
+   "title": "The same problem is one alarm",
+   "text": "Given an open alarm Records set aside for 0.3.205, when a second phone reports the same kind on the same version, then no second alarm opens: Last seen and the number of phones change"
+  },
+  {
+   "id": "AC10",
+   "title": "The critical log",
+   "text": "Given two signals of the last 90 days, when I open Health, then the log lists both, the newest first, each with its time, version, kind, counts and open or closed, and each alarm shows the e-mail of its account"
+  },
+  {
+   "id": "AC11",
+   "title": "Open the log, on my phone",
+   "text": "Given DT358's card on Today on the owner's own phone, when I tap Open the log ›, then Health opens at that entry, and Back leads to Today"
+  },
+  {
+   "id": "AC12",
+   "title": "A tester's card",
+   "text": "Given DT358's card on a tester's phone, when they look at it, then it is as in 0.3.205: no link"
+  },
+  {
+   "id": "AC13",
+   "title": "Promote says it",
+   "text": "Given two open alarms, when I start Promote, then its first step prints both with kind, version and time, and Promote goes on; with none open it prints Health: no open alarms"
+  },
+  {
+   "id": "AC14",
+   "title": "Privacy",
+   "text": "Given the privacy page, when I read it, then it says that the app reports the version, the kind and the counts when it cannot read a record or records are missing, never the content, and that the owner sees which account it was"
+  }
  ],
  "unchanged": [
   "Admin, Dev data with View the app as and Deploy, Metrics, Running costs and Share Chef Mealan: each page as it is in 0.3.205. Only the way in and the Back link change.",
@@ -43,6 +99,7 @@
   "Who is the owner: the account the server names for Metrics (useMetricsOwner), as Dev data today. Admin keeps its own rule inside: the superadmin role.",
   "The signal rides on what the phone already sends once a day for Metrics: plus counts of recipes, foods and meals, deletes by hand since the last one, and what was set aside. One line per account and day on the server.",
   "Records missing uses the rule of B179: more than five and more than half of a kind gone, with fewer deletes by hand than that.",
+  "An alarm shows the account's e-mail (Coach Milan 23:35). The signal carries the account's id; the server looks the e-mail up when Health is opened, for the owner only. The log's lines and Promote's lines carry no e-mail. The pictures show name@example.com.",
   "The log and the alarms live on the server, kept 90 days; closed alarms stay in the log. Delete my account removes that account's lines.",
   "Promote: a first step in the workflow asks the server for open alarms and prints them. It never fails the run.",
   "The pictures: DT357.1 and DT357.3 are main, 0.3.205, a local run as the owner; a local run has no account, so Sign out is not on the Menu. DT357.2, DT357.4 and DT357.5 are drawn into the real pages. DT357.5 is the text the step would print, not a picture of GitHub. The alarms shown are the two real cases of 29 November as examples.",
