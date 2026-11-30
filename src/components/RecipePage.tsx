@@ -4,7 +4,7 @@ import { StepPicWide, StepPicSheet, StepPhotosPlace, StepPlayer, CoverVideo } fr
 import { w, wn, dec, wIn, wordV, dateText, mealV, mealName, type Val, type WordKey } from "../words";
 import { fromMeal, getPlanned } from "../planned";
 import { suitsOf, MEAL_KINDS, type MealKind } from "../mealFit";
-import { kitchenMark, markWord, markLine } from "../recipeMark";
+import { hasSteps, kindWord, kitchenMark, markWord, markLine } from "../recipeMark";
 import { YourCooks, EatLog, cookPhotosFor } from "./YourCooks";
 import { mealsOf, followed as followMeal, foodsChanged, whenAll, getRecipeAsk, setRecipeAsk } from "../recipeChange";
 import { stepPicOf, stepPicsOf, setStepPic, addStepPic, removeStepPic, firstStepPic, alignStepPics, allStepPics, galleryOf, placePhoto, makeCover, deletePhoto, setPhotoBy, MAX_GALLERY } from "../photos";
@@ -12,7 +12,7 @@ import { ThinkingCard } from "./ThinkingCard";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cookName, weighLine, aroundV } from "../cookWords";
 import { tempsIn } from "../units";
-import { Camera, ChevronLeft, Plus, X } from "lucide-react";
+import { ArrowLeftRight, Camera, ChevronLeft, Plus, X } from "lucide-react";
 import type { Feedback, Food, Ingredient, Meal, StepMark } from "../pilot";
 import { aggregate, density, sizedFor } from "../pilot";
 import { findReference, referenceFood } from "../reference";
@@ -117,6 +117,8 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
     return { patch: null, meals: ms, before: a.before, after: meal.items };
   });
   const [savedLine, setSavedLine] = useState<string | null>(null);
+  // DT346.7c (0.3.210): a meal saved with its first steps is a recipe now, and the page says so once
+  const [became, setBecame] = useState(false);
   // DT284: the cook as it is now, so a change shows at once; gone when deleted
   const cookAt = cookAtId ? cards.find((c) => c.id === cookAtId.id) ?? null : null;
   useEffect(() => { if (cookAtId) try { window.scrollTo(0, 0); } catch { /* nothing to scroll */ } }, [cookAtId?.id]);
@@ -179,7 +181,7 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
   const allWord = meal.makes ? unitWord(meal.makes.unit, 2) : w("recipe.portions");
   const pd = density(sum.protein, sum.calories);
   const resetSwap = () => { setSwapAt(null); setPick(null); setRemoved(null); setUndo([]); setFresh([]); setNeed(null); setFollowed(null); };
-  const startEdit = () => { resetSwap(); setEdit({ items: meal.items.map((i) => ({ ...i })), steps: [...(meal.steps ?? [])], optional: [...(meal.optional ?? [])], makesN: meal.makes ? String(meal.makes.n) : "", makesUnit: meal.makes?.unit ?? "" }); setFind(null); setExtraParts([]); };
+  const startEdit = () => { setBecame(false); resetSwap(); setEdit({ items: meal.items.map((i) => ({ ...i })), steps: [...(meal.steps ?? [])], optional: [...(meal.optional ?? [])], makesN: meal.makes ? String(meal.makes.n) : "", makesUnit: meal.makes?.unit ?? "" }); setFind(null); setExtraParts([]); };
   // parts in Edit recipe (0.2.19, IM18): each food's part, a new part, optional on and off
   const editParts = edit ? [...new Set([...partsOf(edit.items, edit.optional), ...extraParts])] : [];
   const PartPick = ({ value, onPick }: { value: string; onPick: (v: string) => void }) => <select className="pt-chip pt-select" aria-label={w("recipe.part")} value={value} onChange={(e) => onPick(e.target.value)}><option value="">{w("recipe.noPart")}</option>{[...new Set([...editParts, ...(value ? [value] : [])])].map((x) => <option key={x} value={x}>{partName(x)}</option>)}</select>;
@@ -223,7 +225,7 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
     const n = Math.round(Number(edit.makesN) || 0), typed = edit.makesUnit.trim().toLowerCase() || "portions", unit = /s$/.test(typed) ? typed : `${typed}s`;
     const makes = n >= 2 && n <= 100 ? { n, unit } : undefined;
     const patch = { items: kept, makes, portion: makes ? Math.round(total / makes.n) : total, steps, optional: edit.optional.length ? edit.optional : undefined, ...(same ? {} : { stepMarks: undefined, stepsKitchen: undefined, stepParts: undefined, moves: undefined, ...alignStepPics(meal, steps) }) };
-    setSavedLine(null);
+    setSavedLine(null); setBecame(!hasSteps(meal) && steps.length > 0);
     if (foodsChanged(meal.items, kept)) {
       const { recent, older } = mealsOf(meal, cards);
       if (recent.length) { setAsk({ patch, meals: recent, before: meal.items, after: kept }); return; }
@@ -303,6 +305,8 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
     try { const d = await draft(); if (d.ok) { setDrafted({ steps: d.steps, marks: d.marks, kitchen: d.kitchen, parts: d.parts, moves: d.moves }); setDrafting(""); } else if ((d as { cannot?: boolean }).cannot) setDrafting((d as { why: string }).why); else setDrafting(w("recipe.draftFailedChecks", { why: (d as { why: string }).why })); }
     catch (e: any) { setDrafting(e?.message || w("recipe.chefMealanCouldNotAnswer")); }
   };
+  // DT346.7b: steps written into a meal that had none: the save makes it a recipe
+  const becomes = Boolean(edit && !hasSteps(meal) && edit.steps.some((x) => x.trim().length > 0));
   // DT282 (0.3.135, board Stories209; Coach Milan 11 November 21:40, Go): a cook opened from Your cooks, in place of the page
   if (cookAt) {
     const at = new Date(cookAt.createdAt), cookWhen = `${dateText(at, { weekday: "long", day: "numeric", month: "long" })}, ${at.toTimeString().slice(0, 5)}${cookAt.taste ? ` · ${tasteWord(cookAt.taste)}` : ""}`;
@@ -332,7 +336,9 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
         ? <input className="title-input rq-name-input" aria-label={w("recipe.nameOfTheRecipe")} autoFocus value={naming} onChange={(e) => setNaming(e.target.value)} onBlur={saveName} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} enterKeyHint="done" maxLength={80} />
         : <button type="button" className="rq-name" aria-label={w("recipe.rename", { title: meal.title })} onClick={() => setNaming(meal.title)}>{meal.title}</button>}
       {/* DT202 (0.3.75, board Stories174): From the kitchen, or On paper, and what it means */}
-      {(() => { const k = kitchenMark(meal, cards); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="tile-mark-chip">{markWord(k)}</span><small>{markLine(k)}</small></div>; })()}
+      {/* DT346 (0.3.210): Meal or Recipe, then the kitchen's mark */}
+      {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
+      {!edit && became && <p className="insight rq-became" role="status">{w("recipe.becameRecipe", { title: meal.title })}</p>}
       {/* DT90 (0.2.87, board Stories58): Chef Mealan's dinner says who made it, around which food, and when */}
       {meal.byChef && <small className="rq-label rq-bychef">{w("recipe.byChef", { kitchen: meal.byChef.kitchen, meal: mealV(meal.byChef.meal, true), around: aroundV(meal.byChef.around), date: dateText(new Date(meal.byChef.at), { day: "numeric", month: "long" }) })}</small>}
       {/* DT81 (Milan 23 October 12:48 to 15:11): what the whole recipe makes is its label, under the name */}
@@ -482,11 +488,13 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
           const head = !edit && (k === 0 || (arr[k - 1].part ?? "") !== (it.part ?? "")) && (it.part || partsOf(arr).length > 0) ? <div className="rq-part" key={`h${k}`}>{it.part ? partName(it.part) : w("recipe.otherPart")}</div> : null;
           return [head, (
           <div className="sheet-row rq-food" key={it.id}>
-            {edit ? <span className="rq-food-edit"><small>{it.food.name}</small><button type="button" className="pill pill-small pill-action rq-swap-link" aria-label={w("recipe.swapFood", { food: it.food.name })} onClick={() => { setSwapAt(it.id); setPick(null); setFind(""); }}>{w("recipe.swap")}</button>{partsShown && <span className="pt-chips"><PartPick value={it.part ?? ""} onPick={(v) => setEdit({ ...edit, items: edit.items.map((x, j) => (j === k ? { ...x, part: v || undefined } : x)) })} /> <button type="button" className="pt-chip off" onClick={() => setEdit({ ...edit, items: edit.items.filter((_, j) => j !== k), optional: [...edit.optional, { name: it.food.name, written: "", grams: it.grams, food: leanFood(it.food), ...(it.part ? { part: it.part } : {}) }] })}>{w("recipe.optional")}</button></span>}</span> : <small>{cookName(it.food.name).short}{weighLine(it.food.name) && <span className="rq-weigh"> · {weighLine(it.food.name)}</span>}{it.fry && <span className="rq-fry">{it.fry.written ? w("recipe.writtenForFrying", { written: it.fry.written }) : w("recipe.forFrying")}. {countedLine(`${fmt(it.grams, 0)} g`)}.</span>}</small>}            {edit
+            {/* DT346 (0.3.210; Coach Milan 17:06: Swap was off from the block): Swap is a round button beside the X */}
+            {edit ? <span className="rq-food-edit"><small>{it.food.name}</small>{partsShown && <span className="pt-chips"><PartPick value={it.part ?? ""} onPick={(v) => setEdit({ ...edit, items: edit.items.map((x, j) => (j === k ? { ...x, part: v || undefined } : x)) })} /> <button type="button" className="pt-chip off" onClick={() => setEdit({ ...edit, items: edit.items.filter((_, j) => j !== k), optional: [...edit.optional, { name: it.food.name, written: "", grams: it.grams, food: leanFood(it.food), ...(it.part ? { part: it.part } : {}) }] })}>{w("recipe.optional")}</button></span>}</span> : <small>{cookName(it.food.name).short}{weighLine(it.food.name) && <span className="rq-weigh"> · {weighLine(it.food.name)}</span>}{it.fry && <span className="rq-fry">{it.fry.written ? w("recipe.writtenForFrying", { written: it.fry.written }) : w("recipe.forFrying")}. {countedLine(`${fmt(it.grams, 0)} g`)}.</span>}</small>}            {edit
               ? <span className="rq-grams">
                   {/* 0.3.134 (Coach Milan 11 November 20:49): in Edit, eggs and other counted foods are counted, as on the Plate */}
                   {isCounted(it) && !fresh.includes(it.id) ? <CountAmount item={it} editable onGrams={(g, c) => { setNeed(null); setEdit({ ...edit, items: edit.items.map((x, j) => (j === k ? { ...x, grams: g, ...(c ? { count: c } : {}) } : x)) }); }} /> : <>
                   <input inputMode="numeric" aria-label={w("recipe.gramsOf", { food: it.food.name })} className={fresh.includes(it.id) && !(it.grams > 0) ? "rq-g-need" : undefined} placeholder={fresh.includes(it.id) ? "?" : undefined} autoFocus={fresh.includes(it.id) && !(it.grams > 0)} value={String(it.grams || "")} onChange={(e) => { const g = Math.min(5000, Number(e.target.value.replace(/[^\d]/g, "")) || 0); setNeed(null); setEdit({ ...edit, items: edit.items.map((x, j) => (j === k ? { ...x, grams: g } : x)) }); }} /> g </>}
+                  <button type="button" className="rq-x rq-swap" aria-label={w("recipe.swapFood", { food: it.food.name })} onClick={() => { setSwapAt(it.id); setPick(null); setFind(""); }}><ArrowLeftRight size={14} /></button>
                   <button className="rq-x" aria-label={w("recipe.removeFood", { food: it.food.name })} onClick={() => { setRemoved({ item: it, at: k }); setPick(null); setFresh((f) => f.filter((x) => x !== it.id)); change(edit.items.filter((_, j) => j !== k)); }}><X size={14} /></button>
                 </span>
               : isCounted(it) ? <CountAmount item={it} editable={false} whole onGrams={() => {}} /> : <b>{fmt(it.fry ? it.fry.pot : it.grams, 0)} g</b>}
@@ -616,10 +624,16 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
                 <small className="muted">{w("recipe.chefWritesTheSteps")}</small></>}
             </>);
             return draft ? (<>
-              <small className="muted">{w("recipe.noStepsYet")}</small>
+              <small className="muted">{w("recipe.noStepsYetMeal")}</small>
               {status}
               <div className="button-row"><button className="pill pill-small" disabled={drafting === "working"} onClick={askDraft}>{w("recipe.draftTheStepsWithChef")}</button><button className="pill pill-small" onClick={startEdit}>{w("recipe.writeMyOwn")}</button></div>
-            </>) : <small className="muted">{w("recipe.noStepsYetEditRecipe")}</small>;
+              <small className="muted rq-both-builder">{w("recipe.bothOpenBuilder")}</small>
+            </>) : (<>
+              {/* DT346 (0.3.210): with no Chef Mealan to draft, Write my own is the one door into Recipe builder */}
+              <small className="muted">{w("recipe.noStepsYetMeal")}</small>
+              <div className="button-row"><button className="pill pill-small" onClick={startEdit}>{w("recipe.writeMyOwn")}</button></div>
+              <small className="muted rq-both-builder">{w("recipe.opensBuilder")}</small>
+            </>);
           })()}
         {/* DT211 v8 (0.3.53, board Stories158): one Start cooking, at the end of the Steps block, after you have read them; grey,
             with why, while there are no steps */}
@@ -638,6 +652,8 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
       {edit ? (
         <>
           {ask ? askBlock : (<>
+          {/* DT346.7b (0.3.210): the point where a meal becomes a recipe is the save, and the page says it before */}
+          {becomes && <small className="muted rq-becomes-line">{w("recipe.becomesRecipe")}</small>}
           <button className="pill pill-wide pill-primary" disabled={!edit.items.some((i) => i.grams > 0)} onClick={save}>{w("recipe.saveChanges")}</button>
           {onSaveNew && <button className="pill pill-wide recipe-save-new" disabled={!edit.items.some((i) => i.grams > 0)} onClick={saveNew}>{w("make.saveAsANewRecipe")}</button>}
           </>)}

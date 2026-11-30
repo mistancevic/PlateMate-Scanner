@@ -42,7 +42,7 @@ const MOST = ["/today", "/plan", "/plate", "/foods", "/me"];
       const page = await app(lang), tag = lang || "en";
       for (const r of routes) { await page.goto(B + r); await page.waitForTimeout(1100); await check(page, `${tag} ${r}`); }
       await page.goto(B + "/my-recipes/m-sa"); await page.waitForTimeout(1100); await check(page, `${tag} the recipe page`);
-      const go = page.locator(".rq-start button, .rq-steps button").filter({ hasText: /Start cooking|Kochen starten|Počni da kuvaš/ }).first();
+      const go = page.locator(".rq-start button, .rq-steps button").filter({ hasText: /Prepare it|Zubereiten|Pripremi/ }).first();
       if (await go.count()) { await go.click(); await page.waitForTimeout(1000); const ask = page.locator(".rq-lang-cook"); if (await ask.count()) { await ask.locator(".ca-go button").nth(1).click(); await page.waitForTimeout(1000); } await check(page, `${tag} cook mode`); }
       await page.context().close();
     }

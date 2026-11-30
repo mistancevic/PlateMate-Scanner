@@ -6,7 +6,7 @@
 // has no question, no Plan it and no Ate it: Prepare it and Save it to My recipes.
 // Changed by B154 (0.3.172, board B154): Prepare it again is gone; the cook of a logged plate is plate-live-cook.cjs.
 // The phone's clock: Sunday 15 November 2026, 18:00. Lunch was at 13:45, Dinner is at 20:00. The checks name AC1 to AC10.
-// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the end of the plate says Eat it › or Start cooking › where it said Prepare it ›.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the end of the plate says Eat it › or Prepare it › where it said Prepare it ›.
 const start = require("./plate157.cjs");
 const PORT = "3571";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -18,7 +18,7 @@ const PORT = "3571";
   // ---- AC10 first: a plate with no meal
   let p = await h.open();
   let end = p.locator(".plate-end");
-  ok(await end.count() === 1 && /^(Eat it|Start cooking) › Save it to My recipes$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "AC10, changed by DT312: no meal set: the end is the main step (Eat it › or Start cooking ›) and Save it to My recipes");
+  ok(await end.count() === 1 && /^(Eat it|Prepare it) › Save it to My recipes$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "AC10, changed by DT312: no meal set: the end is the main step (Eat it › or Prepare it ›) and Save it to My recipes");
   ok(!/What do you do with it|Plan it|Ate it/.test(await h.main(p)), "AC10: no question, no Plan it and no Ate it");
   ok(await p.locator(".prepare-it").count() === 1, "AC10, DT312: the main step is there once");
   await pen(p);
@@ -36,7 +36,7 @@ const PORT = "3571";
   ok(/Lunch Sunday, 15 November, 13:45 Eaten\. Changes to this plate change this meal\./.test(await h.line(p)), "AC7: the top line says Eaten. Changes to this plate change this meal.");
   ok(await p.locator(".recorded-line").count() === 0, "AC7: there is no second line under it");
   end = p.locator(".plate-end");
-  ok(/^(Eat it|Start cooking) › Save it to My recipes$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "AC10, changed by B154 (0.3.172): an eaten plate has the main step too (DT312: Eat it › or Start cooking ›), and Save it to My recipes");
+  ok(/^(Eat it|Prepare it) › Save it to My recipes$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "AC10, changed by B154 (0.3.172): an eaten plate has the main step too (DT312: Eat it › or Prepare it ›), and Save it to My recipes");
   await h.addFood(p, "Egg"); await h.closeMore(p); await p.waitForTimeout(600);
   e = await eaten(p);
   ok(e.length === 1 && e[0].meal.items.length === 4 && /Egg/.test(e[0].meal.items.map((i) => i.food.name).join()), "AC7: a food added on the Plate is in Lunch too, still one record");
@@ -56,7 +56,7 @@ const PORT = "3571";
   ok((await h.st(p)).meals.length === 0, "AC2: nothing was saved to My recipes on the way");
   await p.locator(".plan-line-close").click(); await p.waitForTimeout(400);
   ok(/Dinner Sunday, 15 November, 20:00 Planned/.test(await h.line(p)), "AC2: the top line says Planned");
-  ok(/^(Eat it|Start cooking) › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC10, DT312: a planned plate: the main step");
+  ok(/^(Eat it|Prepare it) › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC10, DT312: a planned plate: the main step");
   // a change on the Plate is in the plan as it stands
   await h.addFood(p, "Apple"); await h.closeMore(p); await p.waitForTimeout(600);
   plan = await h.plan(p);

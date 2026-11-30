@@ -178,7 +178,7 @@ const READS = [
     ok(await sh.locator("button").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "its buttons are at least 44 px");
     await sh.locator(".sv-back").click(); await page.waitForTimeout(300);
     ok(await page.locator(".sv-one").count() === 1, "Back returns to the plate");
-    ok(await one.getByRole("button", { name: /Start cooking|Cook again/ }).count() === 0 && await one.getByRole("button", { name: "I ate this" }).count() === 1 && await one.getByRole("button", { name: "Put it on the Plate" }).count() === 1, "no cooking; I ate this and Put it on the Plate");
+    ok(await one.getByRole("button", { name: /Prepare it|Cook again/ }).count() === 0 && await one.getByRole("button", { name: "I ate this" }).count() === 1 && await one.getByRole("button", { name: "Put it on the Plate" }).count() === 1, "no cooking; I ate this and Put it on the Plate");
     const low2 = await one.locator("button").evaluateAll((xs) => xs.filter((x) => x.getBoundingClientRect().height < 44).map((x) => x.className));
     ok(low2.length === 0, "every button at least 44 px: " + low2.join(", "));
     const tight = rg(nums[0]);

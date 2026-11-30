@@ -2,7 +2,7 @@
 // the step and the amounts cooked, answered under the step and read aloud; typed when voice is off; Say what you have on the
 // Plate lands the foods named as estimates. Chef Mealan's answers are stubbed; what the app sends is checked.
 // Earlier lines: DT174 (0.3.16, board Stories121; Coach Milan 30 October 16:39 Go): two doors on a recipe, Cook it as written straight to
-// Make and Change it first through the Plate; Start cooking on Make opens cook mode: one big step, read aloud, steered by voice
+// Make and Change it first through the Plate; Prepare it on Make opens cook mode: one big step, read aloud, steered by voice
 // or by tap; timers from the step; how much from the amounts cooked; every finished step ticked on Make; voice asked once.
 // The browser's speech is stood in for: a stand-in recognition hears what the walkthrough says, a stand-in voice records.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the Make page under the cook is gone, so the amounts are read from the question the cook sends, not from the Make page's list.
@@ -68,8 +68,8 @@ const PORT = "3195", B = `http://127.0.0.1:${PORT}`;
     const say = async (t) => { const r = await page.evaluate((t) => window.__say(t), t); await page.waitForTimeout(300); return r; };
     const toRecipe = async () => { await page.goto(B + "/"); await page.waitForTimeout(900); await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: "Chicken rice bowl" }).click(); await page.waitForTimeout(500); };
     await toRecipe();
-    // DT211 v8 (0.3.53): Start cooking in the recipe's Steps block opens cook mode
-    await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1200);
+    // DT211 v8 (0.3.53): Prepare it in the recipe's Steps block opens cook mode
+    await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
     await cm.getByRole("button", { name: "Turn voice on" }).click(); await page.waitForTimeout(300);
     await say("next"); await say("next"); await say("next");

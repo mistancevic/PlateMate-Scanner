@@ -58,18 +58,17 @@ const R = {
   // the list is kept for a minute; the Recipes tab tapped again (a few seconds after the page opened) asks fresh
   await page.waitForTimeout(3200);
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(900);
-  await page.getByRole("button", { name: /^Made by/ }).click(); await page.waitForTimeout(300);
-  const cooks = (await page.locator(".rb-line").allTextContents()).map((x) => x.replace(/\s+/g, " ").trim());
-  ok(cooks.join(",") === "All7,Me2,Your coach1,All members4,Tester32,Nina1,A member without a name1", "MB: Made by: all, me, the cooks with their counts, the unnamed: " + cooks.join(","));
-  await page.locator(".rb-line").filter({ hasText: "Tester3" }).click(); await page.waitForTimeout(500);
-  ok(/\/my-recipes\?made=Tester3$/.test(page.url()) && /2 of 7 recipes · Made by: Tester3/.test(await page.locator(".rb-count").textContent()) && await page.locator(".recipe-tile").count() === 2, "MB: Tester3's recipes, his two, in the address, and the line says 2 of 7: " + page.url());
-  await page.reload(); await page.waitForTimeout(1500);
-  ok(await page.locator(".recipe-tile").count() === 2 && /Made by: Tester3/.test(await page.locator(".rb-count").textContent()), "MB: a reload keeps Tester3's recipes");
-  await page.getByRole("button", { name: /^Made by: Tester3/ }).click(); await page.locator(".rb-line").filter({ hasText: "All" }).first().click(); await page.waitForTimeout(300);
+  // Changed by story DT346 (0.3.210, board Stories313): Made by gave way to two lists, My recipes and Others; a member's recipes
+  // open from their page (All of Tester3's recipes ›) and keep made= in the address
+  const ls = (await page.locator(".rc-lists .rc-list").allTextContents()).map((x) => x.trim());
+  ok(ls.join(",") === "My recipes · 2,Others · 5", "DT346: My recipes holds my two, Others the coach's one and the members' four: " + ls.join(","));
+  await page.locator(".rc-lists .rc-list").nth(1).click(); await page.waitForTimeout(400);
   await page.getByRole("button", { name: /^Show all \d+ from members$/ }).click(); /* B164 (0.3.198): the line is a button */ await page.waitForTimeout(300);
   await page.getByRole("button", { name: `Open ${R.koupepia.title}` }).click(); await page.waitForTimeout(700);
   await page.getByRole("button", { name: "All of Tester3's recipes ›" }).click(); await page.waitForTimeout(600);
-  ok(await page.locator(".recipe-tile").count() === 2 && /made=Tester3/.test(page.url()), "MB: All of Tester3's recipes › opens his recipes: " + page.url());
+  ok(await page.locator(".recipe-tile").count() === 2 && /made=Tester3/.test(page.url()) && /2 of 5 recipes · Made by: Tester3/.test(await page.locator(".rb-count").textContent()) && /Others/.test(await page.locator(".rc-lists .rc-list.on").textContent()), "MB: All of Tester3's recipes › opens his two, in Others, and the line says 2 of 5: " + page.url());
+  await page.reload(); await page.waitForTimeout(1500);
+  ok(await page.locator(".recipe-tile").count() === 2 && /Made by: Tester3/.test(await page.locator(".rb-count").textContent()), "MB: a reload keeps Tester3's recipes");
   // sharing with my name: asked once, checked
   await page.goto(U + "/my-recipes?made=me"); await page.waitForTimeout(1200);
   await page.locator(".recipe-tile").first().click(); await page.waitForTimeout(900);

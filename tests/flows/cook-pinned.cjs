@@ -24,7 +24,7 @@ seed.meals = [{ id: "m-pin", title: "Pinned stew", kitchen: "Balkan", items: [it
       localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" })); }, seed);
     await require("./adult.cjs")(page);
     await page.goto(U + "/my-recipes/m-pin"); await page.waitForTimeout(1500);
-    await page.locator(".rq-steps button").filter({ hasText: /^Start cooking$/ }).first().click(); await page.waitForTimeout(1200);
+    await page.locator(".rq-steps button").filter({ hasText: /^Prepare it ›$/ }).first().click(); await page.waitForTimeout(1200);
     const only = page.getByRole("button", { name: "Buttons only" }); if (await only.count()) { await only.click(); await page.waitForTimeout(400); }
     const row = () => page.evaluate(() => { const r = document.querySelector(".cook-buttons").getBoundingClientRect(), bs = [...document.querySelectorAll(".cook-buttons button")].map((x) => { const q = x.getBoundingClientRect(); return { h: Math.round(q.height), left: Math.round(q.left), primary: x.classList.contains("pill-primary"), text: x.innerText.trim() }; });
       const m = document.querySelector(".cook-mode"); return { top: Math.round(r.top), bottom: Math.round(r.bottom), bs, scroll: m.scrollHeight - m.clientHeight }; });

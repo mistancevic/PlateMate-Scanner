@@ -1,9 +1,9 @@
 // DT211 v9, DT212 v4 and DT214 v2 (0.3.53, boards Stories158, Stories159 and Stories162; Coach Milan 2 November 12:52 to
-// 12:54, all as proposed, Go): one cook, from Start cooking to how it carried you. Start cooking sits in the recipe's Steps
+// 12:54, all as proposed, Go): one cook, from Prepare it to how it carried you. Prepare it sits in the recipe's Steps
 // block and opens cook mode; Make has + Photo on each step, the final photo and How did the cooking go?, Chef Mealan's line;
 // leaving keeps everything and a strip says where it stands; coming back, Chef Mealan asks to go on; Eat asks how much and
 // how it tasted; 30 minutes on, the last answer closes the cook. A plate from earlier asks Did you eat it?, alone; Save for
-// later waits at the top of the Plate with Continue; Start cooking never adds to a plate; a food while cooking asks where it goes.
+// later waits at the top of the Plate with Continue; Prepare it never adds to a plate; a food while cooking asks where it goes.
 // Changed by story DT313 (0.3.159, board Stories250; Coach Milan, Go 18 November 15:56): check 10 reads the question a
 // recipe gets now, on the photo's screen: the question is the line under Chef Mealan's, and the two buttons are as before.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
@@ -50,23 +50,23 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
   const store = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const toRecipe = async (page, t = "Chicken rice bowl") => { await nav(page, "Recipes"); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: t }).first().click(); await page.waitForTimeout(600); };
   try {
-    // ---- 1. the recipe: one Start cooking, in the Steps block; grey with why when there are no steps ----
+    // ---- 1. the recipe: one Prepare it, in the Steps block; grey with why when there are no steps ----
     let { ctx, page } = await open();
     await toRecipe(page);
     const steps = page.locator(".rq-steps");
-    ok(await steps.getByRole("button", { name: "Start cooking", exact: true }).count() === 1, "Start cooking sits at the end of the Steps block");
+    ok(await steps.getByRole("button", { name: "Prepare it ›", exact: true }).count() === 1, "Prepare it sits at the end of the Steps block");
     ok(/4 steps, read aloud\. Say next, back or repeat\. A second phone can show them\./.test(await steps.textContent()), "its line says what it does");
     ok(await page.getByRole("button", { name: "Cook it as written" }).count() === 0, "Cook it as written is gone; Put it on the Plate stays");
     ok(await page.getByRole("button", { name: "Put it on the Plate" }).count() === 1, "Put it on the Plate is there");
     ok(/Photos for the steps come from cooking/.test(await steps.textContent()) && await steps.locator(".rq-step-pic").count() === 0, "no + slots on the recipe; photos come from cooking");
     ok(!/No picture yet|Draw a picture|\+ Picture/.test(await page.locator("main").textContent()), "Photo is the one word: no Picture on the recipe");
     await toRecipe(page, "Skyr bowl");
-    const grey = page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true });
-    ok(await grey.isDisabled() && /It opens once the steps are here/.test(await page.locator(".rq-steps").textContent()), "no steps: Start cooking is grey, with why");
-    // ---- 2. Start cooking opens cook mode; Make keeps every tick and photo ----
+    const grey = page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true });
+    ok(await grey.isDisabled() && /It opens once the steps are here/.test(await page.locator(".rq-steps").textContent()), "no steps: Prepare it is grey, with why");
+    // ---- 2. Prepare it opens cook mode; Make keeps every tick and photo ----
     await toRecipe(page);
-    await steps.getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1200);
-    ok(await page.locator(".cook-mode").count() === 1, "Start cooking opens cook mode, the steps read aloud");
+    await steps.getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
+    ok(await page.locator(".cook-mode").count() === 1, "Prepare it opens cook mode, the steps read aloud");
     const main = () => page.locator("main").textContent();
     // changed by DT312 (0.3.201, board DT312): the cook is the whole of it. No Prep, Make, Eat bar and no Make page under the
     // cook: the ticks and the step photos are made in the cook itself
@@ -172,10 +172,10 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     ok(await page.locator(".plate-card").count() === 1 && !/Did you eat it\?/.test(await main()), "Keep working on it opens it as it is");
     await nav(page, "Today"); await page.waitForTimeout(400); await nav(page, "Plate"); await page.waitForTimeout(600);
     ok(!/Your plate from yesterday/.test(await main()), "and that plate is not asked about again");
-    // ---- 9. Start cooking never adds to a plate ----
+    // ---- 9. Prepare it never adds to a plate ----
     await toRecipe(page);
-    await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(900);
-    ok(/Chicken rice bowl starts on its own plate\. Shall I save yours for later, or clear it\?/.test(await main()), "Start cooking with foods on the Plate: save yours for later, or clear it");
+    await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(900);
+    ok(/Chicken rice bowl starts on its own plate\. Shall I save yours for later, or clear it\?/.test(await main()), "Prepare it with foods on the Plate: save yours for later, or clear it");
     await page.getByRole("button", { name: "Save my plate for later" }).click(); await page.waitForTimeout(1200);
     st = await store(page);
     ok(st.cook && st.cook.inView && st.items.length === 4 && st.later?.length === 1 && await page.locator(".cook-mode").count() === 1, "the recipe on its own plate, cooking; your plate waits for later");

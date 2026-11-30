@@ -1,5 +1,5 @@
 // Story DT312, one cook for every way in (0.3.201, board DT312 on canvas Page 6; Coach Milan, Go 28 November 2026, 22:19).
-// The Plate ends with one filled, pinned main step: Start cooking for a plate to cook, Eat it for a plate that is ready. There
+// The Plate ends with one filled, pinned main step: Prepare it for a plate to cook, Eat it for a plate that is ready. There
 // is no Prep page, no Make page, no Prep, Make, Eat bar and no How do you want to eat it?. Every way in opens the same cook on
 // Get it ready; a dish with no steps says Done there. The cook ends with How did the cooking go? and Cooked, which leads to
 // Today. There the meal waits: in its meal's place when a meal was set on the Plate, on the strip when not. I ate it logs at
@@ -54,7 +54,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // the Plate's main step: the one filled, pinned button
   const mainStep = (p) => p.locator(".plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary").first();
   const box = (p, loc) => loc.evaluate((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e), nav = document.querySelector("nav").getBoundingClientRect(); return { h: Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom), radius: parseFloat(cs.borderTopLeftRadius), pos: cs.position, weight: cs.fontWeight, left: Math.round(r.left), navTop: Math.round(nav.top), filled: e.classList.contains("pill-primary") }; });
-  const gone = async (p) => { const t = await body(p); return await p.locator(".phase-bar").count() === 0 && !/How do you want to eat it|Lock it and cook|Prepare it|Make it this way|Cooked\. Next: Eat|Eat: how was it/.test(t); };
+  const gone = async (p) => { const t = await body(p); return await p.locator(".phase-bar").count() === 0 && !/How do you want to eat it|Lock it and cook|Prepare it(?! ›)|Make it this way|Cooked\. Next: Eat|Eat: how was it/.test(t); }; // DT346 (0.3.210): Prepare it › is the main step again
   const buttonsOnly = async (p) => { const x = p.getByRole("button", { name: "Buttons only" }); if (await x.count()) { await x.first().click(); await p.waitForTimeout(400); } };
   const toEnd = async (p) => { for (let i = 0; i < 25 && !(await p.locator(".cook-to-eat").count()); i++) { const s1 = p.getByRole("button", { name: /Step 1 ›/ }).first(); if (await s1.count()) await s1.click(); else await p.locator(".cook-mode").getByRole("button", { name: /^Next ›|^Done/ }).first().click(); await p.waitForTimeout(350); } };
   const grams = (f) => Math.round(f.meal.items.reduce((n, i) => n + i.grams, 0));
@@ -62,14 +62,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     // ---- AC1, AC3, AC4, AC6, AC8, AC10, AC13, AC14, AC15, AC17: Lazy Burek from My recipes, lunch set on the Plate ----
     let p = await open("/my-recipes/m-burek"); await tap(p, "Put it on the Plate"); await setMeal(p, "Lunch");
     let ms = mainStep(p);
-    ok((await ms.innerText()).trim() === "Start cooking ›" && (await box(p, ms)).filled && !/Prepare it/.test(await body(p)), "DT312 AC1: Lazy Burek from My recipes: the Plate's one filled button says Start cooking ›, and there is no Prepare it");
+    ok((await ms.innerText()).trim() === "Prepare it ›" && (await box(p, ms)).filled && !/Prepare it(?! ›)/.test(await body(p)), "DT312 AC1: Lazy Burek from My recipes: the Plate's one filled button says Prepare it ›, and there is no Prepare it");
     ok(await p.locator(".mk-on-plate").count() === 1 && /What you make/.test(await main(p)) && await p.locator(".in-steps-plate").count() === 1, "DT312 AC1: What you make and the recipe's steps are on the Plate");
     const b0 = await box(p, ms); await p.mouse.wheel(0, 900); await p.waitForTimeout(400); const b1 = await box(p, ms); await p.mouse.wheel(0, 2500); await p.waitForTimeout(400); const b2 = await box(p, ms);
     ok(await p.evaluate(() => document.documentElement.scrollHeight > innerHeight + 300) && b0.pos === "fixed" && b0.top === b1.top && b1.top === b2.top && b0.bottom <= b0.navTop && b0.navTop - b0.bottom <= 16, `DT312 AC3: the Plate is longer than the screen, and the main step stays above the tab bar while I scroll (${b0.navTop - b0.bottom} px above it)`);
     ok(b0.h === 48 && b0.radius === 14 && b0.weight === "700" && b0.left === 16, `DT312 AC3: it is 48 px high with 14 px corners, weight 700, 16 px from the side (${b0.h}, ${b0.radius}, ${b0.weight}, ${b0.left})`);
     await ms.click(); await p.waitForTimeout(1300);
     ok(await gone(p), "DT312 AC4: its main step opens no Prep page, no Make page, no Prep, Make, Eat bar and no How do you want to eat it?");
-    ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && /Get it ready/i.test(await body(p)), "DT312 AC6: Start cooking on the Plate opens the cook on Get it ready");
+    ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && /Get it ready/i.test(await body(p)), "DT312 AC6: Prepare it on the Plate opens the cook on Get it ready");
     await buttonsOnly(p); await toEnd(p);
     ok(/How did the cooking go\?/.test(await body(p)) && (await p.locator(".cook-to-eat").innerText()).trim() === "Cooked ›" && await p.locator(".cook-went").count() === 1, "DT312 AC8: after the last step: How did the cooking go? and Cooked ›");
     await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
@@ -105,8 +105,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // ---- AC6: the same cook from the recipe's page ----
     p = await open("/my-recipes/m-burek");
-    await p.locator(".rq-steps").getByRole("button", { name: "Start cooking" }).click(); await p.waitForTimeout(1600);
-    ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && await gone(p), "DT312 AC6: Start cooking on Lazy Burek's page in My recipes opens the same cook on Get it ready");
+    await p.locator(".rq-steps").getByRole("button", { name: "Prepare it" }).click(); await p.waitForTimeout(1600);
+    ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && await gone(p), "DT312 AC6: Prepare it on Lazy Burek's page in My recipes opens the same cook on Get it ready");
     // ---- AC9: leaving the cook on step 1 of 3 ----
     await buttonsOnly(p); await p.getByRole("button", { name: /Step 1 ›/ }).first().click(); await p.waitForTimeout(600);
     ok(/STEP 1|Step 1/.test(await p.locator(".cook-mode").innerText()), "DT312 AC9, given: I am on step 1 of 3");
@@ -122,7 +122,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     // ---- AC1, AC5, AC6, AC7, AC11, AC15: a new dish, eggs and salmon, no meal set ----
     p = await open("/plate"); await addFood(p, "Eggs"); await addFood(p, "Salmon"); await closeMore(p);
     ms = mainStep(p);
-    ok((await ms.innerText()).trim() === "Start cooking ›", "DT312 AC1: a new dish to cook (eggs and salmon): Start cooking ›");
+    ok((await ms.innerText()).trim() === "Prepare it ›", "DT312 AC1: a new dish to cook (eggs and salmon): Prepare it ›");
     // AC7 first: no steps written
     await ms.click(); await p.waitForTimeout(1300); await buttonsOnly(p);
     const done = p.locator(".cook-ready").getByRole("button", { name: "Done ›" });
@@ -208,9 +208,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.context().close();
 
     // ---- AC18: Srpski and German: the new words, on the way from the Plate to the logged meal ----
-    const L = { "sr-Latn": { start: "Počni da kuvaš ›", cooked: "Skuvano ›", ready: "Skuvano, spremno za jelo", ate: /^Poje(o|la) sam ›$/, how: "Kakav je bio? ›", eat: "Jedi ›", done: "Gotovo ›" },
-      de: { start: "Kochen starten ›", cooked: "Gekocht ›", ready: "Gekocht, bereit zum Essen", ate: /^Gegessen ›$/, how: "Wie war es? ›", eat: "Jetzt essen ›", done: "Fertig ›" } };
-    const EN = /Start cooking ›|Eat it ›|Cooked ›|Ready to eat|I ate it|How was it\?|Not yet|Not after all|Did you eat|Which meal was it|Nothing is logged/;
+    const L = { "sr-Latn": { start: "Pripremi ›", cooked: "Skuvano ›", ready: "Skuvano, spremno za jelo", ate: /^Poje(o|la) sam ›$/, how: "Kakav je bio? ›", eat: "Jedi ›", done: "Gotovo ›" },
+      de: { start: "Zubereiten ›", cooked: "Gekocht ›", ready: "Gekocht, bereit zum Essen", ate: /^Gegessen ›$/, how: "Wie war es? ›", eat: "Jetzt essen ›", done: "Fertig ›" } };
+    const EN = /Prepare it ›|Eat it ›|Cooked ›|Ready to eat|I ate it|How was it\?|Not yet|Not after all|Did you eat|Which meal was it|Nothing is logged/;
     for (const [lang, x] of Object.entries(L)) {
       p = await open("/my-recipes/m-burek"); await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.reload(); await p.waitForTimeout(1800);
       await p.locator(".rq").getByRole("button").filter({ hasText: /Plate|tanjir|Teller/i }).first().click(); await p.waitForTimeout(1200); await setMeal(p, lang === "de" ? "Mittag" : "Ru");
@@ -228,7 +228,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const howT = (await p.locator(".meal-how").first().innerText()).trim();
       await p.locator(".meal-how").first().click(); await p.waitForTimeout(900);
       const pageT = await p.locator(".pm-form").innerText();
-      ok(okStart && cookedT === x.cooked && cardT.includes(x.ready) && x.ate.test(ateT) && howT === x.how, `DT312 AC18, ${lang}: Start cooking, Cooked, Cooked ready to eat, I ate it and How was it? are in the language: ${[seen[0], cookedT, ateT, howT].join(" | ")}`);
+      ok(okStart && cookedT === x.cooked && cardT.includes(x.ready) && x.ate.test(ateT) && howT === x.how, `DT312 AC18, ${lang}: Prepare it, Cooked, Cooked ready to eat, I ate it and How was it? are in the language: ${[seen[0], cookedT, ateT, howT].join(" | ")}`);
       ok(!EN.test(endT) && !EN.test(cardT) && askT.length > 20 && !EN.test(askT) && !EN.test(pageT), `DT312 AC18, ${lang}: no new English line on the cook's end, Today's card, the waiting question or the meal's page: ` + askT.replace(/\s+/g, " ").slice(0, 90));
       await p.context().close();
       p = await open("/plate"); await p.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const st0 = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const sk = st0.foods.find((f) => /Skyr/.test(f.name)); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...st0, items: [{ id: "sk1", food: sk, grams: 200, locked: false }], title: "" })); }, lang); await p.reload(); await p.waitForTimeout(1800);

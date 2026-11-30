@@ -1,4 +1,5 @@
 import { NutritionCard } from "./NutritionCard";
+import { kindWord } from "../recipeMark";
 import { PlanIt, planFor } from "./PlanIt";
 // Members on the Recipes tab (0.2.11, canvas board CO, CO2 to CO4b; Milan 16 October 2026, 15:37 to 16:24).
 import { w, wn, wIn, wordV, mealV, dateText, type Val, type WordKey } from "../words";
@@ -82,6 +83,8 @@ export function MemberTile({ r, ahead, open }: { r: SharedRecipe; ahead: Ahead |
       <div className="recipe-tile-body">
         <div className="card-top"><b className="tile-name">{r.title}</b></div>
         <small>{byLine(r)}</small>
+        {/* DT346 (0.3.210): Recipe when it has steps, Meal when not */}
+        <span className="tile-marks"><small className={`tile-kind ${r.steps.length ? "recipe" : "meal"}`}>{kindWord(r.steps.length > 0)}</small></span>
         <small className={`tile-state ${ok ? "live" : "under"}`}>{ahead && !ahead.full ? w("members.yourMealPortion", { meal: mealV(ahead.name, true), grams: fmt(x.grams, 0), kcal: fmt(x.kcal, 0), pd: pdText(x.pd) }) : ahead?.full ? w("members.wholeRecipePortion", { grams: fmt(x.grams, 0), kcal: fmt(x.kcal, 0), pd: pdText(x.pd) }) : `${fmt(x.grams, 0)} g · ${fmt(x.kcal, 0)} kcal · ${pdText(x.pd)}`}{ok ? "" : w("members.underYour", { pd: pdVal(ahead!.target) })}</small>
       </div>
     </button>

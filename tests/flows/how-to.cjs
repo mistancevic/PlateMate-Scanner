@@ -93,7 +93,7 @@ const PORT = "3488", U = `http://127.0.0.1:${PORT}`;
       await page.locator("header .menu-button").click(); await page.waitForTimeout(400);
       await page.locator(".howto-row").click(); await page.waitForTimeout(400);
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${l}: How to fits the width`);
-      ok(!/Every day|Do it now/.test(await text(".howto")), `${l}: How to in the language`);
+      ok(!/Every day|Do it now|Open Recipes/.test(await text(".howto")), `${l}: How to in the language`);
     }
     await page.evaluate(() => localStorage.removeItem("chefmealan-lang"));
     // DT272: fifteen days after they came nothing is New, whatever the version: no card, no badge, no count

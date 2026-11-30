@@ -67,7 +67,7 @@ const U = "http://127.0.0.1:3262";
   ok(/These foods top out at PD 4\.7 within their portions/.test(await ways.textContent()) && await ways.getByRole("button", { name: "Add foods for a lunch" }).count() === 1 && await ways.getByRole("button", { name: "Swap a food" }).count() === 1 && await ways.getByRole("button", { name: "Ask Chef Mealan", exact: true }).count() === 1, "DT93: the foods top out: Add foods, Swap a food, Ask Chef Mealan");
   // changed by DT105 (0.2.92): the yeast on the plate gets its own line and buttons in the same card
   ok(/Active dry yeast is an ingredient, not a food/.test(await ways.textContent()) && await ways.getByRole("button", { name: "Ask Chef Mealan for a dish around it" }).count() === 1, "DT105: the yeast is named as an ingredient, with its own Ask");
-  ok(await page.getByRole("button", { name: "Fit again" }).count() === 1 && await page.getByRole("button", { name: /^(Start cooking|Eat it) ›$/ }).count() === 1, "DT94, DT312: Fit again and the Plate's main step on the Plate; changed by B151 and B154: the lunch is set at a time past 13:45, so the plate is logged, and the main step is still there");
+  ok(await page.getByRole("button", { name: "Fit again" }).count() === 1 && await page.getByRole("button", { name: /^(Prepare it|Eat it) ›$/ }).count() === 1, "DT94, DT312: Fit again and the Plate's main step on the Plate; changed by B151 and B154: the lunch is set at a time past 13:45, so the plate is logged, and the main step is still there");
   // Ask Chef Mealan opens the chat with the plate in the first question
   await ways.getByRole("button", { name: "Ask Chef Mealan", exact: true }).click(); await page.waitForTimeout(900);
   const talk = await text(".talk-overlay");

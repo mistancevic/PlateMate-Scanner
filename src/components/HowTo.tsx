@@ -97,7 +97,8 @@ export function HowToScreen(p: AppApi & { closeMenu: () => void }) {
         {open.video && (watch
           ? <figure className="ht-video"><video src={`/landing/way-${open.video.id}.mp4`} poster={`/landing/way-${open.video.id}.webp`} controls autoPlay muted playsInline preload="none" />{open.video.to && <figcaption>{w("howto.videoSteps", { to: open.video.to })}</figcaption>}</figure>
           : <button className="pill ht-watch" onClick={() => setWatch(true)}><Play size={16} />{w("howto.watch")}</button>)}
-        <button className="pill pill-primary pill-wide ht-try" onClick={() => go(open)}>{w("howto.tryIt")}</button>
+        {/* DT346.10b (0.3.210; Coach Milan 17:06: Do it now was off from our words): the button names the place it opens */}
+        <button className="pill pill-primary pill-wide ht-try" onClick={() => go(open)}>{w(open.go.hold ? "howto.openScanner" : open.go.menu ? "howto.openCalendar" : open.go.tab === "recipes" ? "howto.openRecipes" : "howto.openPlate")}</button>
         <div className="button-row">
           <button className={`pill pill-small ht-tried ${m?.s === "tried" ? "on" : ""}`} aria-pressed={m?.s === "tried"} onClick={() => { if (m?.s === "tried") mark(open, null); else { setRating(null); setNote(""); setRate(true); } }}>{w("howto.triedIt")}</button>
           <button className={`pill pill-small ht-didnt ${m?.s === "didnt" ? "on" : ""}`} aria-pressed={m?.s === "didnt"} onClick={() => { setNote(m?.note ?? ""); setAsking(true); }}>{w("howto.didnt")}</button>

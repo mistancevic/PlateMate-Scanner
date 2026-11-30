@@ -53,7 +53,7 @@ const U = "http://127.0.0.1:3225";
     await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
     // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
     await page.locator(".in-portion").getByRole("button", { name: "One slice, as the recipe makes it" }).click(); await page.waitForTimeout(500);
-    // changed by DT312 (0.3.201, board DT312): the Plate ends with Start cooking ›, the cook with Cooked ›, which leads to Today;
+    // changed by DT312 (0.3.201, board DT312): the Plate ends with Prepare it ›, the cook with Cooked ›, which leads to Today;
     // I ate it › logs the slice at once, and How was it? › on its card takes the taste (cook-eat.cjs). No Prep page, no Eat page.
     await require("./cook-eat.cjs").all(page, { taste: "DaaM good" }); await page.waitForTimeout(700);
     let st = await state(page);

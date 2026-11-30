@@ -1,4 +1,5 @@
 import { dec, numLocale, w, wn, wIn, mealV, mealName, dateV, dateText, dateIn, type Val, type WordKey } from "../words";
+import { hasSteps } from "../recipeMark";
 import { getLang, locOf } from "../lang";
 import { shelfName } from "../reference";
 import { atMeal } from "../plateMode";
@@ -328,7 +329,7 @@ function PastDay({ p, date, dayKey, line, slots, numbers }: { p: AppApi; date: D
                 onClick={(e) => { if ((e.target as HTMLElement).closest("button")) return; setOpenId(f.id); }} onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) setOpenId(f.id); }}>
                 <Picture src={f.photo ?? pictureOfRecipe(r)} />
                 <span><b>{f.meal.title}</b><small>{name ? `${mealName(name)}, ` : ""}{new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · {w("plan.kcalProteinG", { kcal: Math.round(a.calories ?? 0), protein: Math.round(a.protein ?? 0) })}</small></span>
-                {r ? <button type="button" className="pill pill-small" onClick={again}>{w("plan.cookAgain")}</button>
+                {r ? <button type="button" className="pill pill-small" onClick={again}>{hasSteps(r) ? w("plan.cookAgain") : w("plan.onThePlateAgain")}</button>
                   : <button type="button" className="pill pill-small past-open" onClick={() => setOpenId(f.id)}>{w("plan.openIt")}</button>}
               </div>
             );

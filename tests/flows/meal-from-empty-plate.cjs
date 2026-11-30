@@ -52,13 +52,13 @@ seed.items = [];
   await shot("2-recipe");
   // 0.2.88 (DT93, DT94): Fit works in place on the Plate
   // JOURNEY INVARIANT, changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19; the three ways go, 27
-  // November 15:44): after Fit the Plate ends with its one main step, Start cooking › or Eat it ›. There is no way to pick, no
+  // November 15:44): after Fit the Plate ends with its one main step, Prepare it › or Eat it ›. There is no way to pick, no
   // Make page and no Eat page. A plate to cook goes through the one cook, which asks for the meal's photo and how the cooking
   // went and ends with Cooked ›. On Today the meal waits; I ate it › logs it at once (which meal, when none was set); then
   // How was it? › on its card asks how much was eaten and how it tasted, with Save in My recipes, saved.
   const CE = require("./cook-eat.cjs");
   await step("the Plate's main step", async () => {
-    if (await page.getByRole("button", { name: /Prepare it|Lock the recipe/ }).count()) throw new Error("Prepare it is still on the Plate");
+    if (await page.getByRole("button", { name: /^Prepare it$|Lock the recipe/ }).count()) throw new Error("the old Prepare it is still on the Plate"); // DT346: Prepare it › is the main step
     const where = await CE.start(page);
     if (await page.locator(".way").count() || /How do you want to eat it/.test(await page.locator("body").innerText())) throw new Error("the ways to eat it are still asked");
     if (await page.locator(".phase-bar").count()) throw new Error("the Prep, Make, Eat bar is still there");

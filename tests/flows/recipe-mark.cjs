@@ -31,7 +31,7 @@ const PORT = "3398", U = `http://127.0.0.1:${PORT}`;
     ok(await tile("Protein crepes").locator(".tile-mark.cooked").textContent() === "From the kitchen", "a recipe eaten from once: From the kitchen on its tile");
     ok(await tile("Salmon and rice").locator(".tile-mark.paper").textContent() === "On paper", "a recipe never cooked: On paper");
     await tile("Salmon and rice").click(); await page.waitForTimeout(500);
-    ok(/^On paper/.test(await page.locator(".rq-mark").textContent()) && /not cooked yet\. Cook it once, tap I ate it, and it says From the kitchen\./.test(await page.locator(".rq-mark").textContent()), "its page: On paper, and what makes it From the kitchen");
+    ok((await page.locator(".rq-mark .tile-mark-chip").textContent()) === "On paper" /* DT346: Meal or Recipe stands first */ && /not cooked yet\. Cook it once, tap I ate it, and it says From the kitchen\./.test(await page.locator(".rq-mark").textContent()), "its page: On paper, and what makes it From the kitchen");
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(400);
     await tile("Protein crepes").click(); await page.waitForTimeout(500);
     ok(/From the kitchen/.test(await page.locator(".rq-mark").textContent()) && /Cooked first on 8 October/.test(await page.locator(".rq-mark").textContent()), "the cooked one says when it was first cooked");

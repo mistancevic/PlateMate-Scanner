@@ -1,4 +1,5 @@
 import { PdCard } from "../components/PdCard";
+import { hasSteps } from "../recipeMark";
 import { w, wn, wIn, dec, mealV, mealName, wordV, dateV, dateText, type Val, type WordKey } from "../words";
 import { samePhotoMeal, updateWith, deleteCard as deleteCardIn } from "../pastMeal";
 import { eatenIn } from "../planEaten";
@@ -2016,10 +2017,13 @@ export function JourneyScreen(p: AppApi) {
   };
   const savedAsName = plateSaved && !(state.title && state.title !== "DaaM" && state.title.trim()) ? state.meals.find((m) => m.id === savedId)?.title ?? null : null;
   lateCal.el = endCalendar;
-  const endEl = plateEnd({ calendar: endCal?.old ? null : endCalendar, open: endCal?.old ? null : endCal?.kind ?? null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => endOpen("plan"), onAte: () => endOpen("ate") });
+  // DT346.9 (0.3.210): the saved plate is a meal while it has no steps; Open it in My recipes leads there
+  const savedMeal = plateSaved ? state.meals.find((m) => m.id === savedId) ?? null : null;
+  const savedLink = { asMeal: Boolean(savedMeal && !hasSteps(savedMeal)), openSaved: savedMeal ? () => p.openRecipePage(savedMeal.id) : undefined };
+  const endEl = plateEnd({ calendar: endCal?.old ? null : endCalendar, open: endCal?.old ? null : endCal?.kind ?? null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => endOpen("plan"), onAte: () => endOpen("ate"), ...savedLink });
   // B151: the end of a plate you build yourself has no question: Prepare it (or Prepare it again), and Save it to My recipes
   const liveEndShown = liveOn && step === "in" && items.length > 0;
-  const liveEndEl = plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {},
+  const liveEndEl = plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {}, ...savedLink,
     live: { prepare: madeBy && items.length > 0 ? null : livePrepare, label: w(readyNow() ? "plate.eatIt" : "plate.startCooking") } });
   // the photo's own card with Ate it and Ate half is for a plate whose meal is set, as in 0.3.156
   const mpSay = !!state.photo && state.photo.who !== "idea" && items.length > 0 && !p.filling && !p.recordNow && !unset;

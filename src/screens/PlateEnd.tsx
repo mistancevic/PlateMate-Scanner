@@ -18,25 +18,34 @@ export type PlateEndIn = {
   // plate has its own button to prepare it) and Save it to My recipes as the last step
   // B154 (0.3.172): Prepare it says the same on every plate; Prepare it again is gone
   live?: { prepare: (() => void) | null; label: string };
+  // DT346.9 (0.3.210, board Stories313; Coach Milan 17:06: not clear where I am after the save): I stay on the Plate; the line
+  // says it was saved as a meal when it has no steps, and a link opens it in My recipes
+  asMeal?: boolean; openSaved?: () => void;
 };
 
 export function plateEnd(given: PlateEndIn) {
-  const { calendar, open, saved, savedAs, onSave, onPlan, onAte, live } = given;
+  const { calendar, open, saved, savedAs, onSave, onPlan, onAte, live, asMeal, openSaved } = given;
+  const savedWord = asMeal ? w("plate.savedAsMeal") : w("recipes.savedInMyRecipes");
+  const after = saved && openSaved ? <>
+    <button type="button" className="link plate-end-open" onClick={openSaved}>{w("plate.openInMyRecipes")}</button>
+    <small className="muted plate-end-stay">{asMeal ? w("plate.youStayMeal") : w("plate.youStay")}</small></> : null;
   const as = savedAs ? w("plate.savedAs", { title: "\u0001" }).split("\u0001") : null;
   if (live) return (
     <div className="plate-end plate-end-live">
       {live.prepare && <button type="button" className="pill pill-wide pill-primary prepare-it" onClick={live.prepare}>{live.label}</button>}
-      <button type="button" className="pill pill-wide pe-save" disabled={saved} onClick={onSave}>{saved ? w("recipes.savedInMyRecipes") : w("plate.saveToMyRecipes")}</button>
+      <button type="button" className="pill pill-wide pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveToMyRecipes")}</button>
+      {after}
       {saved && as && <small className="plate-end-saved">{as[0]}<b>{savedAs}</b>{as[1] ?? ""}</small>}
     </div>);
   return (
     <div className="pa-row rv-q plate-end">
       <small className="pa-row-q">{w("plate.whatDoYouDo")}</small>
       <div className={`plate-end-btns${saved ? " has-saved" : ""}`} role="group" aria-label={w("plate.whatDoYouDo")}>
-        <button type="button" className="pill pill-small pe-save" disabled={saved} onClick={onSave}>{saved ? w("recipes.savedInMyRecipes") : w("plate.saveIt")}</button>
+        <button type="button" className="pill pill-small pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveIt")}</button>
         <button type="button" className={`pill pill-small pe-plan${open === "plan" ? " on" : ""}`} aria-expanded={open === "plan"} onClick={onPlan}>{w("plate.planIt")}</button>
         <button type="button" className={`pill pill-small pe-ate${open === "ate" ? " on" : ""}`} aria-expanded={open === "ate"} onClick={onAte}>{w("plate.ateIt")}</button>
       </div>
+      {after}
       {saved && as && <small className="plate-end-saved">{as[0]}<b>{savedAs}</b>{as[1] ?? ""}</small>}
       {calendar}
     </div>

@@ -1,6 +1,6 @@
 // DT256 and DT257 (0.3.111, boards Stories191 and Stories192; Coach Milan 8 November 00:06 and 00:09, Go). A recipe from a
-// screenshot whose original steps work with your foods as they are: Start cooking cooks them as written, and the first cook
-// makes them the recipe's own (one list, no Yours or Original). Foods that differ: Start cooking waits, as before. A step's
+// screenshot whose original steps work with your foods as they are: Prepare it cooks them as written, and the first cook
+// makes them the recipe's own (one list, no Yours or Original). Foods that differ: Prepare it waits, as before. A step's
 // photo asks Camera or Gallery; the gallery opens the phone's photos (no camera only), Cancel closes the choice.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -32,7 +32,7 @@ const meal = (foods) => ({ id: "m-b", title: "Chicken rice bowl", items, portion
   try {
     let page = await open(meal(items.map((i) => i.food.name)));
     const start = page.locator(".rq-start button");
-    ok(await start.isEnabled() && /pill-primary/.test(await start.getAttribute("class")), "the original works with your foods: Start cooking opens");
+    ok(await start.isEnabled() && /pill-primary/.test(await start.getAttribute("class")), "the original works with your foods: Prepare it opens");
     ok(/3 steps, as the original writes them, read aloud/.test(await page.locator(".rq-start small").textContent()), "3 steps, as the original writes them");
     await start.click(); await page.waitForTimeout(1500);
     await require("./ready.cjs")(page);
@@ -53,9 +53,9 @@ const meal = (foods) => ({ id: "m-b", title: "Chicken rice bowl", items, portion
     ok(await page.locator(".rq-steps-seg").count() === 0 && /As the original writes them/.test(await page.locator(".rq-steps").textContent()), "one list, the original's line, no Yours or Original");
     await page.context().close();
 
-    // the foods differ from the original's: Start cooking waits
+    // the foods differ from the original's: Prepare it waits
     page = await open(meal(["Chicken thigh", "Basmati rice", "Spinach"]));
-    ok(await page.locator(".rq-start button").isDisabled(), "foods that differ from the original's: Start cooking waits, as before");
+    ok(await page.locator(".rq-start button").isDisabled(), "foods that differ from the original's: Prepare it waits, as before");
     await page.context().close();
   } finally { await b.close(); server.kill(); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));

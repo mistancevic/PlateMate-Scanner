@@ -110,7 +110,8 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     await toRead(page);
     await page.locator(".pe-save").click(); await page.waitForTimeout(500);
     st = await store(page);
-    ok((await page.locator(".pe-save").textContent()).trim() === "✓ Saved in My recipes" && await page.locator(".pe-save").isDisabled() && st.meals.length === 1 && st.meals[0].title === "Pancakes with raspberries" && st.meals[0].items.length === 2 && st.meals[0].idea?.from === "photo" && !!(st.meals[0].photo || st.meals[0].photoSigs?.length) && st.items.length === 2, "Save it (Save in My recipes until 0.3.157) keeps it as a recipe from your photo, with its foods and photo; the button says Saved; the read stays");
+    // changed by DT346 (0.3.210): a plate with no steps is saved as a meal, and the button says so
+    ok((await page.locator(".pe-save").textContent()).trim() === "✓ Saved in My recipes, as a meal" && await page.locator(".pe-save").isDisabled() && st.meals.length === 1 && st.meals[0].title === "Pancakes with raspberries" && st.meals[0].items.length === 2 && st.meals[0].idea?.from === "photo" && !!(st.meals[0].photo || st.meals[0].photoSigs?.length) && st.items.length === 2, "Save it (Save in My recipes until 0.3.157) keeps it as a recipe from your photo, with its foods and photo; the button says Saved; the read stays");
     await ateIt(page);
     await page.locator(".rv-done").click(); await page.waitForTimeout(900);
     st = await store(page);

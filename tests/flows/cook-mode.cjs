@@ -1,10 +1,10 @@
-// DT211 v8 (0.3.53): Start cooking in the recipe's Steps block opens cook mode. Earlier: DT174 (0.3.16, board Stories121; Coach Milan 30 October 16:39 Go): two doors on a recipe, Cook it as written straight to
+// DT211 v8 (0.3.53): Prepare it in the recipe's Steps block opens cook mode. Earlier: DT174 (0.3.16, board Stories121; Coach Milan 30 October 16:39 Go): two doors on a recipe, Cook it as written straight to
 // HOWTO: fitTarget (DT260): this walkthrough follows How to's situation fitTarget; when it fails after a screen changed, update that situation's steps in src/i18n/en.json
-// Make and Change it first through the Plate; Start cooking on Make opens cook mode: one big step, read aloud, steered by voice
+// Make and Change it first through the Plate; Prepare it on Make opens cook mode: one big step, read aloud, steered by voice
 // or by tap; timers from the step; how much from the amounts cooked; every finished step ticked on Make; voice asked once.
 // The browser's speech is stood in for: a stand-in recognition hears what the walkthrough says, a stand-in voice records.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
-// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Start cooking opens the cook with no Make page under it. Stop leads to Today, where Go on › opens the cook again at the step left; the cook's last screen asks How did the cooking go? and ends with Cooked ›.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it opens the cook with no Make page under it. Stop leads to Today, where Go on › opens the cook again at the step left; the cook's last screen asks How did the cooking go? and ends with Cooked ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -62,21 +62,21 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     const say = async (t) => { const r = await page.evaluate((t) => window.__say(t), t); await page.waitForTimeout(250); return r; };
     const toRecipe = async () => { await page.goto(B + "/"); await page.waitForTimeout(900); await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: "Chicken rice bowl" }).click(); await page.waitForTimeout(500); };
     await toRecipe();
-    // DT211 v8 (0.3.53): Cook it as written gave way to Start cooking, at the end of the Steps block; it opens cook mode
-    ok(await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).count() === 1 && await page.getByRole("button", { name: "Put it on the Plate", exact: true }).count() === 1 && await page.getByRole("button", { name: "Cook it as written" }).count() === 0, "the recipe has Start cooking in its Steps block, and Put it on the Plate (changed by DT349, 0.3.193: it was Put it on the Plate)");
+    // DT211 v8 (0.3.53): Cook it as written gave way to Prepare it, at the end of the Steps block; it opens cook mode
+    ok(await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).count() === 1 && await page.getByRole("button", { name: "Put it on the Plate", exact: true }).count() === 1 && await page.getByRole("button", { name: "Cook it as written" }).count() === 0, "the recipe has Prepare it in its Steps block, and Put it on the Plate (changed by DT349, 0.3.193: it was Put it on the Plate)");
     ok(await page.getByRole("button", { name: "Make it", exact: true }).count() === 0, "Make it is now Put it on the Plate");
     // Change it first: the Plate, to edit
     await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1000);
     ok(await page.getByRole("button", { name: "Fit to my target" }).count() > 0 && !/Make: /.test(await page.locator("h2").first().textContent().catch(() => "")), "Put it on the Plate opens the Plate to edit");
-    // Start cooking: straight to Make, cook mode open
+    // Prepare it: straight to Make, cook mode open
     await toRecipe();
-    await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1000);
-    // the plate still holds the foods from Change it first: Chef Mealan asks first; Start cooking never adds to a plate (DT212 v4)
+    await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1000);
+    // the plate still holds the foods from Change it first: Chef Mealan asks first; Prepare it never adds to a plate (DT212 v4)
     ok(await page.getByRole("button", { name: "Clear my plate" }).count() === 1, "a plate with foods on it asks first");
     await page.getByRole("button", { name: "Clear my plate" }).click(); await page.waitForTimeout(1200);
-    ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0 && !/Make: /.test(await page.locator("h2").first().textContent().catch(() => "")), "DT312: Start cooking goes straight to the cook; there is no Make page with steps to tick");
+    ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0 && !/Make: /.test(await page.locator("h2").first().textContent().catch(() => "")), "DT312: Prepare it goes straight to the cook; there is no Make page with steps to tick");
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
-    ok(await cm.count() === 1 && /1 of 6/.test(await cm.locator(".cook-count").textContent()), "Start cooking opens cook mode on step 1 of 6");
+    ok(await cm.count() === 1 && /1 of 6/.test(await cm.locator(".cook-count").textContent()), "Prepare it opens cook mode on step 1 of 6");
     ok(await page.evaluate(() => window.__locks) >= 1, "cook mode asks the phone to keep the screen on");
     ok(/Cook hands free\?/.test(await cm.textContent()) && /Google does it in Chrome, Apple in Safari/.test(await cm.textContent()), "the first time, voice is asked for, with where the voice goes");
     ok((await page.evaluate(() => window.__spoken.length)) === 0, "nothing is read aloud before voice is on");
@@ -130,13 +130,13 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     ok(await cm.getByRole("button", { name: "Cooked ›", exact: true }).count() === 1, "DT312: the cook ends with Cooked ›");
     // a recipe that makes 4: as written means the whole pot, so the steps say the whole recipe's amounts
     await page.goto(B + "/"); await page.waitForTimeout(900); await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: "Lentil soup" }).click(); await page.waitForTimeout(500);
-    await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1200); await require("./ready.cjs")(page);
+    await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200); await require("./ready.cjs")(page);
     ok(/300 g lentils/.test(await cm.locator(".cook-text").textContent()), "a recipe that makes 4, as written: the whole pot's amounts in the cook");
     await say("stop");
     // a browser that can't listen: buttons steer, the voice can still read
     const two = await open(false); const p2 = two.page;
     await p2.goto(B + "/"); await p2.waitForTimeout(900); await p2.locator("nav button").filter({ hasText: "Recipes" }).click(); await p2.waitForTimeout(500); await p2.locator(".recipe-tile").filter({ hasText: "Chicken rice bowl" }).click(); await p2.waitForTimeout(500);
-    await p2.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await p2.waitForTimeout(1200);
+    await p2.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await p2.waitForTimeout(1200);
     const c2 = p2.locator(".cook-mode"); await require("./ready.cjs")(p2);
     ok(await c2.locator(".cook-ask").count() === 0 && /This browser can't listen/.test(await c2.textContent()), "no speech recognition: no ask, the buttons steer");
     await c2.getByRole("button", { name: "Next ›" }).click(); await p2.waitForTimeout(200);

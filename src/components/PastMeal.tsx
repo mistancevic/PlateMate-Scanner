@@ -1,6 +1,7 @@
 // DT267 (0.3.117, board Stories200; Coach Milan 9 November 21:31 to 21:51, Go; from a tester: "I can't find the picture, the
 // sandwich's values stayed"): a meal eaten on a past day, opened from Plan. The photo large, the meal's other photos under it,
 // the numbers, the foods with their grams as they were logged. Put it on the Plate again, or Save in My recipes.
+import { hasSteps } from "../recipeMark";
 import { useRef, useState, type ReactNode } from "react";
 import { aggregate, density, uid, type Feedback, type Meal } from "../pilot";
 import { w, wn, mealName, dateText } from "../words";
@@ -97,7 +98,7 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
       <div className="pm-foods">{f.meal.items.map((it) => <div key={it.id} className="pm-food"><span>{it.food.name}</span><b>{Math.round(it.grams)} g</b></div>)}</div>
       {words && f.notes?.trim() && <p className="pm-words"><b>{w("yourcooks.yourWords")}</b> {f.notes.trim()}</p>}
       {actions ? actions(all[at] ?? null) : <div className="button-row pm-actions">
-        <button type="button" className="pill pill-small pill-primary pm-again" onClick={again}>{r ? w("plan.cookAgain") : w("plan.onThePlateAgain")}</button>
+        <button type="button" className="pill pill-small pill-primary pm-again" onClick={again}>{/* DT346.8 (0.3.210; Coach Milan 14:58): Prepare it when the recipe has steps, else the Plate again */}{r && hasSteps(r) ? w("plan.cookAgain") : w("plan.onThePlateAgain")}</button>
         {!r && <button type="button" className="pill pill-small pm-save" onClick={() => { p?.saveCardAsRecipe(f.id); }}>{w("today.saveInMyRecipes")}</button>}
       </div>}
       {!actions && !r && mode !== "replace" && <small className="muted pm-copy-line">{w("pastmeal.copyLine")}</small>}

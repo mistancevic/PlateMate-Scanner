@@ -3126,7 +3126,7 @@
       "checked": true
     },
     "plan.cookAgain": {
-      "text": "Nochmal kochen",
+      "text": "Zubereiten",
       "checked": true
     },
     "plan.nothingWasLoggedOnThis": {
@@ -4570,7 +4570,7 @@
       "checked": true
     },
     "recipe.editingTheRecipe": {
-      "text": "Rezept wird bearbeitet",
+      "text": "Rezeptbaukasten",
       "checked": true
     },
     "recipe.cover": {
@@ -4709,16 +4709,8 @@
       "text": "Das Original funktioniert mit deinen Lebensmitteln, so wie sie sind.",
       "checked": true
     },
-    "recipe.noStepsYet": {
-      "text": "Noch keine Schritte.",
-      "checked": true
-    },
-    "recipe.noStepsYetEditRecipe": {
-      "text": "Noch keine Schritte. Rezept bearbeiten fügt sie hinzu.",
-      "checked": true
-    },
     "recipe.startCooking": {
-      "text": "Kochen starten",
+      "text": "Zubereiten ›",
       "checked": true
     },
     "recipe.saveChanges": {
@@ -4730,7 +4722,7 @@
       "checked": true
     },
     "recipe.onThePlateChangeFoods": {
-      "text": "Auf dem Teller: Ändere Lebensmittel, oder An mein Ziel anpassen legt die heutigen Mengen fest. Dann Kochen starten. Das Rezept bleibt, wie es ist.",
+      "text": "Auf dem Teller: Ändere Lebensmittel, oder An mein Ziel anpassen legt die heutigen Mengen fest. Dann Zubereiten. Das Rezept bleibt, wie es ist.",
       "checked": true
     },
     "recipe.editRecipe": {
@@ -4738,7 +4730,7 @@
       "checked": true
     },
     "recipe.changeTheRecipeItselfThe": {
-      "text": "Ändere das Rezept selbst: die Lebensmittel, die Gramm, die Schritte.",
+      "text": "Öffnet den Rezeptbaukasten: die Lebensmittel, die Gramm, die Schritte.",
       "checked": true
     },
     "recipe.onChefmealanCom": {
@@ -5270,7 +5262,7 @@
       "checked": true
     },
     "steppics.startCooking": {
-      "text": "Kochen starten",
+      "text": "Zubereiten",
       "checked": true
     },
     "steppics.madeOnYourPhoneFrom": {
@@ -14938,7 +14930,7 @@
       "checked": true
     },
     "recipe.startCookingReadsThe": {
-      "text": "Kochen starten liest die Schritte vor, einen nach dem anderen. Es öffnet sich, sobald die Schritte da sind: von Chef Mealan entworfen oder von dir geschrieben.",
+      "text": "Zubereiten liest die Schritte vor, einen nach dem anderen. Es öffnet sich, sobald die Schritte da sind: von Chef Mealan entworfen oder von dir geschrieben.",
       "checked": true
     },
     "recipe.aRecipeNeedsAtLeast": {
@@ -20185,10 +20177,6 @@
       "text": "Neu",
       "checked": true
     },
-    "howto.tryIt": {
-      "text": "Jetzt machen ›",
-      "checked": true
-    },
     "howto.triedIt": {
       "text": "✓ Hab ich gemacht",
       "checked": true
@@ -20302,7 +20290,7 @@
       "checked": true
     },
     "howto.eatNow.s4": {
-      "text": "Tipp auf An mein Ziel anpassen, dann Kochen starten ›.",
+      "text": "Tipp auf An mein Ziel anpassen, dann Zubereiten ›.",
       "checked": true
     },
     "howto.photoLog.title": {
@@ -20350,7 +20338,7 @@
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Wähl auf dem Teller Das ganze Rezept, dann Kochen starten ›.",
+      "text": "Wähl auf dem Teller Das ganze Rezept, dann Zubereiten ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
@@ -20418,7 +20406,7 @@
       "checked": true
     },
     "howto.fitTarget.s4": {
-      "text": "Tipp auf Kochen starten ›.",
+      "text": "Tipp auf Zubereiten ›.",
       "checked": true
     },
     "howto.handsFree.title": {
@@ -20434,7 +20422,7 @@
       "checked": true
     },
     "howto.handsFree.s1": {
-      "text": "Öffne ein Rezept mit Schritten und tipp auf Kochen starten.",
+      "text": "Öffne ein Rezept mit Schritten und tipp auf Zubereiten.",
       "checked": true
     },
     "howto.handsFree.s2": {
@@ -20478,7 +20466,7 @@
       "checked": true
     },
     "howto.otherLang.s4": {
-      "text": "Noch nicht in deiner Sprache? Kochen starten bietet an, es in deiner Sprache zu kochen.",
+      "text": "Noch nicht in deiner Sprache? Zubereiten bietet es in deiner Sprache an.",
       "checked": true
     },
     "howto.busyDay.title": {
@@ -22894,7 +22882,7 @@
       "checked": true
     },
     "plate.startCooking": {
-      "text": "Kochen starten ›",
+      "text": "Zubereiten ›",
       "checked": true
     },
     "plate.eatIt": {
@@ -23395,6 +23383,78 @@
     },
     "pastmeal.recipeMade": {
       "text": "Das Rezept ergab",
+      "checked": true
+    },
+    "recipe.kindMeal": {
+      "text": "Mahlzeit",
+      "checked": true
+    },
+    "recipe.kindRecipe": {
+      "text": "Rezept",
+      "checked": true
+    },
+    "recipes.lists": {
+      "text": "Listen",
+      "checked": true
+    },
+    "recipes.listMine": {
+      "text": "Meine Rezepte",
+      "checked": true
+    },
+    "recipes.listOthers": {
+      "text": "Andere",
+      "checked": true
+    },
+    "recipes.listMineLine": {
+      "text": "Was ich behalte: meine Rezepte und die Mahlzeiten, die ich gespeichert habe.",
+      "checked": true
+    },
+    "recipe.becameRecipe": {
+      "text": "Gespeichert. {title} ist jetzt ein Rezept: Es hat Schritte, also kannst du es zubereiten.",
+      "checked": true
+    },
+    "recipe.becomesRecipe": {
+      "text": "Jetzt hat es Schritte. Wenn du speicherst, wird diese Mahlzeit ein Rezept.",
+      "checked": true
+    },
+    "recipe.noStepsYetMeal": {
+      "text": "Noch keine Schritte. Mit Schritten wird diese Mahlzeit ein Rezept: Du kannst sie Schritt für Schritt zubereiten und teilen.",
+      "checked": true
+    },
+    "recipe.bothOpenBuilder": {
+      "text": "Beide öffnen den Rezeptbaukasten.",
+      "checked": true
+    },
+    "howto.openScanner": {
+      "text": "Scanner öffnen ›",
+      "checked": true
+    },
+    "howto.openPlate": {
+      "text": "Teller öffnen ›",
+      "checked": true
+    },
+    "howto.openRecipes": {
+      "text": "Rezepte öffnen ›",
+      "checked": true
+    },
+    "howto.openCalendar": {
+      "text": "Kalender öffnen ›",
+      "checked": true
+    },
+    "plate.savedAsMeal": {
+      "text": "✓ In Meine Rezepte gespeichert, als Mahlzeit",
+      "checked": true
+    },
+    "plate.youStayMeal": {
+      "text": "Du bleibst auf dem Teller. Mit Schritten wird es ein Rezept.",
+      "checked": true
+    },
+    "plate.youStay": {
+      "text": "Du bleibst auf dem Teller.",
+      "checked": true
+    },
+    "recipe.opensBuilder": {
+      "text": "Öffnet den Rezeptbaukasten.",
       "checked": true
     }
   }

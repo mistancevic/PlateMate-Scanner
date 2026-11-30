@@ -1,4 +1,4 @@
-// DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026): one cook for every way in. The Plate ends with Start cooking ›
+// DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026): one cook for every way in. The Plate ends with Prepare it ›
 // or Eat it ›; the cook ends with Cooked ›, which leads to Today; I ate it › logs at once; How was it? › is on the logged
 // meal's card. A walkthrough that is about something else goes this way with these helpers, as a person does. They replace
 // the taps on Prepare it, Lock it and cook, Cooked. Next: Eat and Save on the Eat page (eat-save.cjs), which are gone.
@@ -13,7 +13,7 @@
 //                       ("It worked", "It was OK", "It didn't work"), and Save. o.open: stop on the open page
 //   all(page, o)        start, toEnd, cooked, ate (o.meal), and how when o.taste or another answer is given
 const wait = (page, ms) => page.waitForTimeout(ms);
-const mainStep = (page) => page.locator("main").getByRole("button", { name: /^(Start cooking|Eat it) ›$/ }).last();
+const mainStep = (page) => page.locator("main").getByRole("button", { name: /^(Prepare it|Eat it) ›$/ }).last();
 async function start(page) {
   await mainStep(page).click(); await wait(page, 1300);
   return (await page.locator(".cook-mode").count()) ? "cook" : "today";

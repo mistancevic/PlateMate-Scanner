@@ -63,7 +63,8 @@ const PORT = "3585", U = `http://127.0.0.1:${PORT}`;
     ok(await page.locator(".howto-one video").getAttribute("src") === "/landing/way-hold.mp4", "DT329 AC6: Watch it plays the long press");
     // AC12: I did it asks How did it go?
     const posted = []; page.on("request", (r) => { if (r.url().endsWith("/api/howto") && r.method() === "POST") posted.push(JSON.parse(r.postData() || "{}")); });
-    ok(await text(".ht-tried") === "✓ I did it" && await text(".ht-try") === "Do it now ›", "DT329 AC11: Do it now, I did it");
+    // Changed by story DT346 (0.3.210, board Stories313; Coach Milan 30 November 17:06): the button names where it goes
+    ok(await text(".ht-tried") === "✓ I did it" && await text(".ht-try") === "Open the scanner ›", "DT346 AC13: Open the scanner ›, and I did it");
     await page.locator(".ht-tried").click(); await page.waitForTimeout(400);
     const faces = await page.locator(".ht-r").evaluateAll((xs) => xs.map((x) => ({ label: x.getAttribute("aria-label"), fill: getComputedStyle(x.querySelector("svg circle")).fill })));
     ok(await text(".howto-ask h3") === "How did it go?" && faces.length === 5 && faces[0].label === "1 of 5, hard" && faces[4].label === "5 of 5, easy", "DT329 AC12: How did it go?, five faces with their names: " + faces.map((f) => f.label).join(", "));
@@ -87,9 +88,9 @@ const PORT = "3585", U = `http://127.0.0.1:${PORT}`;
     // AC13: a tap on I did it takes the mark off
     await page.locator(".ht-scanAnywhere").click(); await page.waitForTimeout(400); await page.locator(".ht-tried").click(); await page.waitForTimeout(400);
     ok(await page.locator(".ht-tried").getAttribute("aria-pressed") === "false" && posted.length === 2 && posted[1].s === null, "DT329 AC13: a tap on I did it takes the mark off");
-    // AC6: Do it now opens the camera's modes, as holding Plate does
+    // AC6: Open the scanner opens the camera's modes, as holding Plate does
     await page.locator(".ht-try").click(); await page.waitForTimeout(800);
-    ok(await page.locator(".plate-cam-menu").isVisible(), "DT329 AC6: Do it now opens the small menu of the camera's modes");
+    ok(await page.locator(".plate-cam-menu").isVisible(), "DT329 AC6: Open the scanner opens the small menu of the camera's modes");
     // AC7: its video under the rules, not on the home page
     const clips = JSON.parse(fs.readFileSync(path.join(ROOT, "public/landing/clips.json"), "utf8"));
     const home = await (await b.newPage()).goto(U + "/?home").then(async (r) => (await r.text()));

@@ -3,7 +3,7 @@
 // step has one, playing them with words under the picture, numbers to jump, Cook it as written; in cook mode the picture
 // on top of the step with its label under it; six step buttons to jump (only Next ticks), and go to step N by voice.
 // Pictures are files: they survive a reload and leave the saved data. Nothing goes to members.
-// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Start cooking opens the cook itself; there is no Make page under it.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it opens the cook itself; there is no Make page under it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -94,9 +94,9 @@ const PORT = "3196", B = `http://127.0.0.1:${PORT}`;
     ok(/STEP 5 OF 6/.test(await pl.textContent()), "a number jumps to its step");
     await pl.getByRole("button", { name: /Pause/ }).click(); await page.clock.runFor(8000); await page.waitForTimeout(200);
     ok(/STEP 5 OF 6/.test(await pl.textContent()), "Pause holds the step");
-    await pl.getByRole("button", { name: "Start cooking" }).click(); await page.waitForTimeout(1200);
+    await pl.getByRole("button", { name: "Prepare it" }).click(); await page.waitForTimeout(1200);
     if (await page.getByRole("button", { name: "Clear my plate" }).count()) { await page.getByRole("button", { name: "Clear my plate" }).click(); await page.waitForTimeout(1200); }
-    ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0, "Start cooking from the player goes straight to the cook (changed by DT312, 0.3.201: no Make page under it)");
+    ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0, "Prepare it from the player goes straight to the cook (changed by DT312, 0.3.201: no Make page under it)");
     // cook mode: the picture on top, step buttons
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
     await cm.getByRole("button", { name: "Turn voice on" }).click(); await page.waitForTimeout(200);
