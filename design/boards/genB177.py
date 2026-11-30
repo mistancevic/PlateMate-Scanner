@@ -1,0 +1,101 @@
+# Board B177, drawn 1 December 2026 on the product model, R9 (Coach Milan 00:04: draw it and I can judge).
+# Pictures from shotB177.cjs. Top: main, 0.3.211. Below: the new flow whole.
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+src = open(f"{HERE}/genDT308d.py").read(); exec(src[:src.index("\nstart(4)")])
+s13 = open(f"{HERE}/genDT313.py").read(); exec(s13[s13.index("def gwt"):s13.index("def parts")])
+from PIL import ImageDraw, ImageFont
+R = os.environ.get("BOARDS_SHOTS", "/home/claude/boards/rs177")
+SX = 400; PW = 260; G = 90
+ID = "B177"; FILE = "Stories314.dc.html"; AFTER = "Stories313.dc.html"; MAIN = "0.3.211"
+t = json.load(open(f"{HERE}/ticket{ID}.json")); o = t["opportunity"]
+HT = json.load(open(f"{HERE}/heightsB177.json")).get(ID, {}) if os.path.exists(f"{HERE}/heightsB177.json") else {}
+ASSETS = json.load(open(f"{HERE}/assetsB177.json")) if os.path.exists(f"{HERE}/assetsB177.json") else {}
+CHIP = {**CHIP, "draft": (CHIP["draft"][0], CHIP["draft"][1], f"In main, {MAIN}"), "same": (CHIP["same"][0], CHIP["same"][1], "No change")}
+def joined(name):
+    if not os.path.exists(f"{R}/{name}-t.png"): return Image.open(f"{R}/{name}.png").convert("RGB")
+    a, b = Image.open(f"{R}/{name}-t.png").convert("RGB"), Image.open(f"{R}/{name}-b.png").convert("RGB")
+    im = Image.new("RGB", (a.size[0], a.size[1] + 84 + b.size[1]), "#fff8d6"); im.paste(a, (0, 0)); im.paste(b, (0, a.size[1] + 84))
+    d = ImageDraw.Draw(im)
+    try: f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)
+    except Exception: f = ImageFont.load_default()
+    txt = "·  ·  ·   further down the page   ·  ·  ·"; wd = d.textlength(txt, font=f); d.text(((a.size[0] - wd) / 2, a.size[1] + 24), txt, fill="#7a5a00", font=f)
+    return im
+def pic(name, w, border):
+    im = joined(name); h = round(im.size[1] * w / im.size[0])
+    os.makedirs(f"{R}/web", exist_ok=True); im.resize((w * 2, h * 2), Image.LANCZOS).save(f"{R}/web/{name}.webp", "WEBP", quality=74)
+    srcu = ASSETS.get(name) or "data:image/webp;base64," + base64.b64encode(open(f"{R}/web/{name}.webp", "rb").read()).decode()
+    return h, f'<img src="{srcu}" style="width:{w}px;height:{h}px;border-radius:12px;border:2px solid {border};display:block">'
+B = Board(); X = lambda i: SX + i * (PW + G)
+def shot(x, y, name, title, status, note):
+    bg, fg, label = CHIP[status]; h, im = pic(name, PW, "#2a72d9" if status == "changed" else "#d1dcf0")
+    B.html.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{PW}px">'
+      f'<div style="font-size:16.5px;font-weight:900;color:#123a7a;line-height:1.25;height:42px;overflow:hidden">{title}</div>'
+      f'<div style="display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:{bg};color:{fg};font-size:12.5px;font-weight:800">{label}</div>'
+      f'<div style="margin-top:6px;font-size:13px;line-height:1.4;color:#3d4a63;background:#fff8d6;border-radius:8px;padding:6px 8px;height:116px;box-sizing:border-box;overflow:hidden">{note}</div>'
+      f'<div style="margin-top:8px">{im}</div></div>')
+    return y + 208 + h
+def label(i, y, text, sub, n):
+    wd = n * PW + (n - 1) * G
+    B.html.append(f'<div style="position:absolute;left:{X(i)}px;top:{y}px;width:{wd}px;border-bottom:3px solid #123a7a;padding-bottom:6px;height:58px;box-sizing:border-box;overflow:hidden"><span style="font-size:22px;font-weight:900;color:#123a7a">{text}</span><span style="font-size:14px;color:#3d4a63;margin-left:10px">{sub}</span></div>')
+def arrow(i, y, tap):
+    x = X(i) + PW
+    B.html.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{G}px;text-align:center;font-size:38px;font-weight:900;color:#2a72d9">→</div>')
+    B.html.append(f'<div style="position:absolute;left:{x}px;top:{y + 44}px;width:{G}px;text-align:center;font-size:12.5px;font-weight:800;color:#2a72d9;line-height:1.3">{tap}</div>')
+def row(i0, y, rid, text, sub, screens, taps, lead=None, pre=None):
+    label(i0, y, f"{ID}.{rid} {text}", sub, len(screens)); y += 72
+    ends = [shot(X(i0 + k), y, f"77-{pre or rid}{c}", f"{ID}.{rid}{c} {ti}", st, no) for k, (c, ti, st, no) in enumerate(screens)]
+    for k, tp in enumerate(taps):
+        if tp: arrow(i0 + k, y + 300, tp)
+    if lead: arrow(i0 - 1, y + 300, lead)
+    return max(ends)
+N = "<b>New:</b> "
+M1 = [("a", "The Plate, the pencil open", "draft", "A plate I build: eggs and skyr. No meal selected. It says: Nothing counts. You are just looking."),
+  ("b", "I tap Lunch, 13:45", "draft", "It is 14:00, so lunch has passed. The line says Eaten, and under the rows: This counts in today's Lunch. I confirmed nothing."),
+  ("c", "Today, Today's meals", "draft", "The meal is there, Eaten, by the plan. The day's numbers moved."),
+  ("d", "Or I tap Dinner, 20:00", "draft", "A meal ahead: the line says Planned, and the meal is in my plan at the tap.")]
+M2 = [("a", "The step by step mode, the end", "draft", "Lazy Burek, cooked with no meal set."),
+  ("b", "Today", "draft", "Only the strip Ready to eat has I ate it ›. No card. Today says nothing is planned or eaten."),
+  ("c", "The Plate tab", "draft", "A new empty plate. The pencil here cannot give the cooked dish its meal."),
+  ("d", "Plan, Lunch", "draft", "Lunch is open, and Lazy Burek is offered again."),
+  ("e", "Plan, after", "draft", "A second Lazy Burek, planned for lunch. The cooked one keeps waiting in the strip.")]
+N3 = [("a", "The Plate, the pencil open", "same", "No change."),
+  ("b", "I tap Lunch, 13:45", "changed", N + "the line says Draft. Not counted yet. Under the rows: nothing counts until I confirm it below. At the bottom the buttons confirm: Prepare it › as now, and Put it in Lunch, eaten for a meal I already had."),
+  ("c", "Today, while it is a draft", "changed", N + "the numbers have not moved. A card shows the draft, its meal and Go on ›, which opens the Plate as I left it."),
+  ("d", "Today's meals, after I confirm", "changed", "The same card as in main. " + N + "it comes here at the confirm, not at the pencil.")]
+N4 = [("a", "I tap Dinner, 20:00", "changed", N + "Draft. Not in your plan yet. The main button is Put it in Dinner; Prepare it › is second."),
+  ("b", "The Plate, after", "same", "No change in words: Planned, and Today will ask if I ate it. " + N + "it comes at the button.")]
+N5 = [("a", "The step by step mode, the end", "same", "No change."),
+  ("b", "Today", "changed", N + "the cooked dish has its card, the same as a dish with a meal. The head says no meal yet. The strip stays."),
+  ("c", "I ate it asks which meal", "changed", N + "Which meal was it? The same four rows as the pencil. My tap logs it there, once."),
+  ("d", "Today's meals", "changed", N + "the dish is logged in the meal I named.")]
+N6 = [("a", "Plan, Lunch, I tap Lazy Burek", "changed", N + "Plan knows I cooked it today and it has no meal. It asks once: is this that lunch?"),
+  ("b", "Plan, after Yes", "changed", N + "the cooked dish is the lunch: Cooked at 14:00, ready to eat, with I ate it ›. Nothing is planned a second time. No plans it again, as now.")]
+how = ("Top line, in main, 0.3.211: B177.1 the pencil on a plate I build, B177.2 a dish cooked with no meal. Below, the new flow whole: B177.3 a draft for a meal that passed, B177.4 a draft for a meal ahead, B177.5 cooked with no meal, B177.6 Plan asks. A blue outline marks what is new. A sand strip in a picture means the page goes on further down. The clock in every picture is Tuesday 1 December, 14:00.")
+words = ("29 November 2026, 11:16 to 11:34, on Preview: cooked with no meal set, no card on Today, Plan planned it a second time; a snack logged with no tap he remembers. 30 November, 09:56: yes, Plan asks once. 30 November, late: I would say until it is saved that is a draft. So we should let user know about that status. Once it is confirmed should go to every place where was the intention to be. 1 December, 00:04: Draw it and I can judge. So ctas should make that confirmation. Once we know what is the action point with that draft we can log it in other places. Until then, it is like we have on today, a draft. Something has started, but didnt finish.")
+parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
+  ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {how}"),
+  ("Builds on the product model", "docs/product-model.md, version 1.4: R9, a plate is a draft until I confirm it; setting meal, day or time writes nothing and the Plate says so; once confirmed it goes to every place it was meant for. And R1: a meal in its day never changes."),
+  ("1. The request", ""), ("Opportunity, why we act", f'<b>Where it comes from:</b> {o["from"]}<br><b>The job:</b> {o["job"]}<br><b>What stood in the way:</b> {o["kind"]}<br><b>Why now:</b> {o["why_now"]}'),
+  ("Problem", t["problem"]), ("Story", t["story"]), ("In Coach Milan's words", words),
+  ("2. The solution and the decision", ""), ("Now", t["now"]), ("Found while drawing", t["found"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
+  ("Decision", t["decision"]), ("3. The agreement", "In the wide block at the bottom of this board.")]
+n0 = len(B.html); storyCard(B, 30, ID, t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
+def band(y, text):
+    B.html.append(f'<div style="position:absolute;left:{X(0)}px;top:{y}px;width:{9 * PW + 8 * G}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">{text}</div>')
+y = 30; band(y, f"In main, {MAIN}: the flow as it is"); y += 64
+yA = max(row(0, y, 1, "The pencil on a plate I build", "it logs or plans at the tap", M1, ["I tap<br>Lunch", "I open<br>Today", ""]),
+  row(4, y, 2, "Cooked with no meal", "no card, and Plan plans it again", M2, ["I tap<br>Cooked ›", "I tap<br>Plate", "I open<br>Plan, tap<br>Lunch", "I tap<br>Lazy<br>Burek"]))
+y = yA + 70; band(y, "New: the flow whole, on the product model, R9"); y += 64
+yB = max(row(0, y, 3, "A draft, a meal that passed", "the pencil sets, the button confirms", N3, ["I tap<br>Lunch", "I open<br>Today", "Go on ›,<br>then I<br>confirm"]),
+  row(5, y, 4, "A draft, a meal ahead", "Put it in Dinner confirms", N4, ["I tap<br>Put it in<br>Dinner"]))
+y = yB + 70
+yC = max(row(0, y, 5, "Cooked with no meal", "its card, and its meal at I ate it", N5, ["I tap<br>Cooked ›", "I tap<br>I ate it ›", "I tap<br>Lunch"]),
+  row(5, y, 6, "Plan asks once", "the cooked dish gets its meal", N6, ["I tap<br>Yes,<br>this is it"]))
+W = X(9) - G + 40
+y = max(yC, 30 + HT.get("card", 3000)) + 80
+acTable(B, y, W - 40, {**t, "rel": "Not built. Drawn 1 December 2026 for Coach Milan's judgment"})
+Hc = y + HT.get("ac", 1500) + 40
+board(FILE, t["boardTitle"], f"Drawn 1 December 2026 on the product model, version 1.4, R9, for Coach Milan's judgment. Ticket {ID}, Kanban column Next. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outB177.json"); d = {}
+d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "lines", yA, yB, yC)

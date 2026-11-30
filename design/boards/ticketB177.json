@@ -1,0 +1,87 @@
+{
+ "id": "B177",
+ "title": "A plate is a draft until I confirm it: the pencil sets the meal and writes nothing, the buttons confirm, and a cooked dish with no meal gets its card and its meal",
+ "boardTitle": "B177: a plate is a draft until I confirm it. The pencil only sets the meal; the Plate says Draft; the buttons at the bottom confirm. A cooked dish with no meal gets its card on Today, I ate it asks which meal, and Plan asks before it plans the dish a second time",
+ "short": "The pencil sets a draft and writes nothing; the buttons confirm. A cooked dish with no meal gets a card on Today, I ate it asks which meal, and Plan asks once",
+ "opportunity": {
+  "from": "Coach Milan, 29 November 2026, on Preview, scenario C: he cooked with no meal set, found no card on Today, and Plan planned the dish a second time. A snack was logged with no tap he remembers.",
+  "job": "Know at every moment whether what is on my plate counts, and have it land in every place I meant once I say so.",
+  "kind": "A rule from DT308 that came before DT312: setting the meal already writes.",
+  "why_now": "DT312 made I ate it the point where a cooked meal is logged. The pencil still logs or plans at the tap, so the two rules collide in the same flow."
+ },
+ "problem": "In main, 0.3.211, on a plate I build, the pencil is not only a setting. A meal whose time has passed, and Snack, is logged at the tap; a meal ahead goes into the plan at the tap. Nothing was confirmed. And a dish cooked with no meal has no card on Today, the Plate tab shows a new empty plate, and Plan offers the same recipe again and plans a second meal.",
+ "story": "As someone who builds a plate and sets its meal, I want it to stay a draft until I confirm it, so that nothing counts or lands in my plan before I say so, and after I say so it is in every place I meant.",
+ "now": "B177.1: pencil, Lunch (13:45, passed at 14:00): the line says Eaten, the day is calculated again, Today's meals holds it. Pencil, Dinner: the line says Planned and the meal is in the plan. B177.2: cooked with no meal: Cooked › lands on Today with only the strip Ready to eat; the Plate tab is empty; Plan shows Lunch open, offers Lazy Burek, and plans it.",
+ "found": "Proved in the code: HomeScreen shows the card only for a cook with a meal. JourneyScreen (B151) logs or plans at the pencil tap, and Make it a snack from Chef Mealan sets Snack and so logs at once: that is the snack with no tap he remembers. A recipe put on the Plate as written is already left out of that rule, so the rule holds only for a plate I build. PlanScreen never looks at what was cooked.",
+ "proposed": "1. The pencil only sets meal, day and time. The line says Draft, and the line under the rows says nothing counts until I confirm below. 2. The buttons at the bottom confirm. A meal at or past its time: Prepare it › (or Eat it ›) as now, and Put it in Lunch, eaten for a meal I already had. A meal ahead: Put it in Dinner is the main button. 3. Today shows the draft as a card with Go on ›. 4. A cooked dish with no meal gets the same card as one with a meal; I ate it asks which meal. 5. Plan asks once when I pick a recipe I cooked today that has no meal: is this that lunch. 6. Make it a snack only sets Snack.",
+ "looked_at": "Keep logging at the pencil and add an undo: no, it still counts before I decide. Ask at the pencil whether to log: no, a question at a setting. Give a cooked dish with no meal the slot Snack by itself: no, that is a guess stored as a fact.",
+ "decision": "Drawn 1 December 2026 for Coach Milan's judgment. Not built. No Go yet.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The pencil writes nothing",
+   "text": "Given a plate I build with food on it, when I set a meal with the pencil, whatever its time, then no meal is logged, nothing goes into the plan, and Today's numbers stay as they were"
+  },
+  {
+   "id": "AC2",
+   "title": "The Plate says Draft",
+   "text": "Given a plate with a meal set and not confirmed, when I look at the line Meal and day, then it says Draft, and the line under the rows says nothing counts until I confirm it below"
+  },
+  {
+   "id": "AC3",
+   "title": "A meal at or past its time",
+   "text": "Given a draft for a meal at or past its time, or Snack, when I tap Eat it ›, or finish Prepare it and tap I ate it, or tap Put it in Lunch, eaten, then the meal is logged in that slot once, with every food on the plate"
+  },
+  {
+   "id": "AC4",
+   "title": "A meal ahead",
+   "text": "Given a draft for a meal ahead, when I tap Put it in Dinner, then it goes into that slot of the plan and the line says Planned; Prepare it › stays, as the second button"
+  },
+  {
+   "id": "AC5",
+   "title": "Today shows the draft",
+   "text": "Given a draft on the Plate, when I open Today, then a card shows its name, its meal and that it is not counted yet, and Go on › opens the Plate as I left it"
+  },
+  {
+   "id": "AC6",
+   "title": "Cooked with no meal: the card",
+   "text": "Given a dish I cooked with no meal set, when I open Today, then it has the card Cooked, ready to eat with I ate it ›, the same as a dish with a meal, and the head says no meal yet"
+  },
+  {
+   "id": "AC7",
+   "title": "I ate it asks which meal",
+   "text": "Given that card, when I tap I ate it ›, then it asks Which meal was it? with Breakfast, Lunch, Dinner and Snack, and my tap logs the dish there once"
+  },
+  {
+   "id": "AC8",
+   "title": "Plan asks once",
+   "text": "Given a dish cooked today with no meal, when I pick the same recipe for a slot of today in Plan, then Plan asks whether this is that meal; Yes gives the cooked dish the slot and plans nothing new, No plans it a second time"
+  },
+  {
+   "id": "AC9",
+   "title": "Make it a snack",
+   "text": "Given Chef Mealan's Make it a snack on a plate I build, when I tap it, then the meal is set to Snack as a draft and nothing is logged"
+  },
+  {
+   "id": "AC10",
+   "title": "What is stored stays",
+   "text": "Given meals logged or planned before this release, when I open the app after it, then every one is there as it was; a plate logged by the pencil before stays logged"
+  }
+ ],
+ "unchanged": [
+  "A recipe put on the Plate as written: it already logs only at I ate it (DT312).",
+  "The rows of the pencil, their words and the time field.",
+  "Cook mode, its end page and the strip Ready to eat.",
+  "A plate opened from Plan to fill a slot, and a meal opened from its day to change it: they keep their buttons.",
+  "The card on Today for a cooked dish with a meal."
+ ],
+ "checks": "Full: it changes when a meal is written. The unit tests, the build, every walkthrough, a new walkthrough plate-draft for AC1 to AC10 that closes and opens the app after every confirm, and a test against an account in memory. The German sweep, since words on screen change.",
+ "details": [
+  "A draft lives in what is stored on this phone as the plate already does (its foods and its pick); no new kind of record.",
+  "Changing a confirmed plate still changes its meal, as the line says today.",
+  "Taking the meal out again (No meal selected) on a draft only clears the setting. On a confirmed plate it takes the meal out, as today.",
+  "The card of the draft on Today goes away when the plate is emptied or confirmed.",
+  "Plan's question is asked once per cooked dish; after No it does not come back.",
+  "Words new on screen: Draft. Not counted yet. / Draft. Not in your plan yet. / the two lines under the rows / a draft in the card's head / no meal yet / Which meal was it? / Plan's question and its two buttons. English, Srpski and German (Beta)."
+ ]
+}

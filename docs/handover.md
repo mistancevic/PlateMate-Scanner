@@ -87,7 +87,19 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 30 November 2026, 23:45
+## State, 1 December 2026, 00:25
+
+B177 is drawn and waits for Coach Milan's judgment. No Go, no code. Main is 0.3.211, unchanged. The chat is on Fable 5.2.
+
+- Board B177 on Page 6 (Stories314, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories314), built on product model 1.4, R9: a plate is a draft until I confirm it.
+- Top line, main 0.3.211: B177.1 the pencil on a plate I build logs (Lunch, passed) or plans (Dinner) at the tap; B177.2 a dish cooked with no meal has no card on Today, the Plate tab is empty, Plan plans it a second time.
+- New flow: B177.3 a draft for a meal that passed (line Draft. Not counted yet; buttons confirm: Prepare it ›, Put it in Lunch, eaten; a card on Today with Go on ›), B177.4 a draft for a meal ahead (Put it in Dinner is the main button), B177.5 cooked with no meal gets its card and I ate it asks Which meal was it?, B177.6 Plan asks once: is this that lunch. AC1 to AC10; Make it a snack only sets Snack (AC9).
+- Proposed checks: Full (it changes when a meal is written), new walkthrough plate-draft, a test against an account in memory, the German sweep.
+- Files: design/boards/shotB177.cjs, genB177.py, ticketB177.json, heightsB177.json, assetsB177.json. Pictures in /home/claude/boards/rs177 (not in the repo). Canvas version 1796080851-efe0.
+- Open with him: his judgment on the board. The words on the board are proposals (Draft. Not counted yet., a draft in the card's head, Which meal was it?, Yes, this is it / No, plan it again).
+- After B177: DT356, DT354, B171, EV1, CR1a, DT344.
+
+## Before that, 30 November 2026, 23:45, still true
 
 DT346 is built and done. Release 2 is merged into main as 0.3.211 (merge commit 82226051a2, tag v0.3.211 local, branch pm211 pushed); Coach Milan's Go for it: 22:44. Release 1 is 0.3.210 (merge commit 08ab1bc33e), below. Built on Opus 5.5. Board DT346 on Page 6 (Stories313) says built in both; Kanban column Done. Checks Full: 830 unit tests (src/myMeals.test.ts, 5, against an account in memory; one more in src/records.test.ts: a recipe from My meals keeps fromMeal through the account and a second phone, the meals I ate unchanged), the build, 255 of 255 walkthroughs in 37 minutes (docs/qa/runs/0.3.211.json), with the new walkthrough my-meals (AC1 with three lists, AC4, AC5, AC6, AC7, AC9 after every write with the app closed and opened, AC11, the lists and My meals at 360 px in Srpski and German). 17 new lines in three languages. Srpski confirmed by Claude: Moji obroci, Koraci pripreme, Ima recept. German in Beta: Meine Mahlzeiten, Zubereitungsschritte, Hat ein Rezept.
 
@@ -176,7 +188,8 @@ DT357, release 2, is merged into main as 0.3.207 (merge commit ab70b2147e, tag v
 - Stories311 DT357 at x 0, y 170837, w 7610, h 7183.
 - Stories312 DT360 at x 0, y 178140, w 2660, h 3910.
 - Stories313 DT346 (redrawn on the product model) at x 0, y 182170, w 4900, h 5220. Stories301, the DT346 board of 26 November, keeps its place; its title says it is replaced.
-- The next board on Page 6 goes at x 0, y 187510.
+- Stories314 B177 at x 0, y 187510, w 3500, h 6002.
+- The next board on Page 6 goes at x 0, y 193632.
 - A sheet that scrolls is drawn as one tall picture: shotDT339.cjs unroll() opens its scroll boxes at their real width.
 - Board tools: design/boards/genDT336.py, shotDT336.cjs, ticketDT336.json; the generator writes the board to /home/claude/canvas/project/. DT336 is built, so its board pictures can now come from main itself.
 - The Srpski table (0dce7ed4-62b8-4680-a346-bf82e221710a) has app-sr.json and release-pack.json of 0.3.193; the Deutsch table (b6e9715c-288c-4a19-bd6c-f8ac5a396aec) has release-pack.json of 0.3.193. 19 new or changed lines in 0.3.193, Srpski confirmed by Claude, German in Beta.
