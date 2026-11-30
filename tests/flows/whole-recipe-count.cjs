@@ -55,13 +55,14 @@ const U = "http://127.0.0.1:3241";
     await toMade();
     const one = Math.round(whole / 12);
     ok((await cards()).length === 1 && Math.abs((await cards())[0] - whole / 12) <= 2, `DT312: I ate it › logged one fritter, ${one} kcal, never the whole recipe by accident`);
-    ok(/You made 12 fritters\. How many did you eat\?/.test(await text("main")) && await page.getByRole("button", { name: "All of it" }).count() === 0, "the whole recipe: You made 12 fritters. How many did you eat?; no All of it");
+    // B176 (0.3.209): the page asks once; the counter is labelled I ate, and what it made is the line of 12 fritters made
+    ok(/of 12 fritters made/.test(await text("main")) && !/You made 12 fritters/.test(await text("main")) && await page.getByRole("button", { name: "All of it" }).count() === 0, "the whole recipe: I ate, of 12 fritters made; the question is not asked twice; no All of it");
     const count = page.getByRole("group", { name: "How many did you eat?" }), row = count.locator(".pm-count:not(.pm-made)");
-    ok((await row.locator("b").textContent()) === "1" && (await row.textContent()).includes(`${one} kcal`), `starts on 1 fritter, ${one} kcal: ` + (await row.textContent()));
+    ok((await row.locator("b").textContent()) === "1" && (await page.locator(".pm-ate-kcal").textContent()).includes(`${one} kcal`), `starts on 1 fritter, ${one} kcal: ` + (await page.locator(".pm-ate-kcal").textContent()));
     ok(/11 fritters left: to eat them on other days, put the recipe on Plan\./.test(await text("main")), "11 left, said");
     await row.getByRole("button", { name: "One more", exact: true }).click(); await page.waitForTimeout(200);
     const two = Math.round((whole * 2) / 12).toLocaleString("en");
-    ok((await row.locator("b").textContent()) === "2" && (await row.textContent()).includes(`${two} kcal`), `+ makes it 2, with their kcal: ${two}`);
+    ok((await row.locator("b").textContent()) === "2" && (await page.locator(".pm-ate-kcal").textContent()).includes(`${two} kcal`), `+ makes it 2, with their kcal: ${two}`);
     await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
     await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1000);
     const c1 = await cards();

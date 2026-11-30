@@ -330,6 +330,8 @@ export function HomeScreen(p: AppApi) {
         {ck && ckSlot && (() => { const at = stepAtCook(ck); return (
           <div className="card next-planned next-cook">
             <p className="label next-head">{mealName(ckSlot.name)}, {ckSlot.time}</p>
+            {/* B174 (0.3.209, board B174.2d): the photo of the meal taken in the cook, else the recipe's picture (rule R16), else the blank tile */}
+            <Picture src={ck.ui?.final || pictureOfRecipe(state.meals.find((m) => m.id === (ck.recipeId ?? ck.plateRecipeId)) ?? null)} />
             <div className="next-planned-text"><b>{ck.title}</b><small>{ck.stage === "eat" ? w(ck.ready ? "cook.readyToEat" : "today.cookedReady") : at ? w("today.cookingStep", { k: at.k, n: at.n }) : w("today.cookingNow")}</small></div>
             {eatAsk ?? <div className="button-row next-planned-acts">
               <button type="button" className="pill pill-small pill-primary" onClick={() => (ck.stage === "eat" ? ateIt() : p.goOnCook())}>{w(ck.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</button>

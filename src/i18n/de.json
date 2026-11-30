@@ -733,10 +733,6 @@
       "text": "Statt eines Lebensmittels: Es übernimmt dessen Menge und seinen Platz in den Schritten. Hinzufügen: Es kommt zum Gericht dazu.",
       "checked": true
     },
-    "make.countedThemItMade": {
-      "text": "Nachgezählt? Es wurden",
-      "checked": true
-    },
     "make.onlyThisTime": {
       "text": "Nur dieses Mal",
       "checked": true
@@ -23174,7 +23170,7 @@
       "checked": true
     },
     "menu.ownerHint": {
-      "text": "Nur du · Zustand, Admin, Dev-Daten, Kennzahlen",
+      "text": "Nur du · Zustand, Admin, Dev-Daten, Links",
       "checked": true
     },
     "menu.ownerWhy": {
@@ -23311,6 +23307,94 @@
     },
     "aside.openLog": {
       "text": "Log öffnen ›",
+      "checked": true
+    },
+    "owner.links": {
+      "text": "Links",
+      "checked": true
+    },
+    "owner.linksNote": {
+      "text": "↗ öffnet sich in einem neuen Tab.",
+      "checked": true
+    },
+    "owner.backups": {
+      "text": "Datenbank-Sicherungen",
+      "checked": true
+    },
+    "owner.backupsHint": {
+      "text": "Google Cloud: jeden Abend, 30 Tage aufbewahrt, und jede Minute der letzten 7 Tage",
+      "checked": true
+    },
+    "owner.deletedFiles": {
+      "text": "Gelöschte Fotodateien",
+      "checked": true
+    },
+    "owner.deletedFilesHint": {
+      "text": "Google Cloud: der Speicher bewahrt sie 30 Tage auf",
+      "checked": true
+    },
+    "owner.translations": {
+      "text": "Übersetzungen",
+      "checked": true
+    },
+    "owner.translationsHint": {
+      "text": "English, Srpski, Deutsch",
+      "checked": true
+    },
+    "owner.boards": {
+      "text": "Boards und Kanban",
+      "checked": true
+    },
+    "owner.boardsHint": {
+      "text": "Die Design-Leinwand",
+      "checked": true
+    },
+    "owner.releases": {
+      "text": "Versionen",
+      "checked": true
+    },
+    "owner.releasesHint": {
+      "text": "Jede Version mit ihrem Commit, auf GitHub",
+      "checked": true
+    },
+    "owner.translationsWhy": {
+      "text": "Jede Zeile der App, nach Sprache. Eine Tabelle öffnet sich in einem neuen Tab.",
+      "checked": true
+    },
+    "owner.langEn": {
+      "text": "Die Quelle. {lines} Zeilen in den Sprachdateien und {words} Wörter, die noch im Code stehen. Sie hat keine Tabelle.",
+      "checked": true
+    },
+    "owner.langSrAll": {
+      "text": "{lines} Zeilen, alle bestätigt",
+      "checked": true
+    },
+    "owner.langSrSome": {
+      "text": "{lines} Zeilen, {confirmed} bestätigt",
+      "checked": true
+    },
+    "owner.langDe": {
+      "text": "{lines} Zeilen, Beta",
+      "checked": true
+    },
+    "owner.langNew": {
+      "text": "Eine neue Sprache bekommt hier ihre Zeile.",
+      "checked": true
+    },
+    "pastmeal.iAte": {
+      "text": "Gegessen",
+      "checked": true
+    },
+    "pastmeal.ofMade": {
+      "text": "von {count} insgesamt",
+      "checked": true
+    },
+    "pastmeal.changeMade": {
+      "text": "Ändern",
+      "checked": true
+    },
+    "pastmeal.recipeMade": {
+      "text": "Das Rezept ergab",
       "checked": true
     }
   }

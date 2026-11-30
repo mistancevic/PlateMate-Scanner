@@ -28,7 +28,8 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   await page.getByRole("button", { name: "Menu" }).click(); await page.waitForTimeout(700);
   // DT357 (0.3.206): Share Chef Mealan opens from the Owner page
   await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(500);
-  const row = page.locator(".menu-row.owner-share");
+  // DT360 (0.3.209): Share Chef Mealan is the QR button beside the Owner page's title
+  const row = page.locator(".owner-title .owner-share");
   ok(await row.count() === 1, "Share Chef Mealan on the Owner page for the account the server names");
   await row.click(); await page.waitForTimeout(700);
   const qr = () => page.locator("svg.qr").getAttribute("data-text");
