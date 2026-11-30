@@ -13,7 +13,7 @@
  "now": "The card in the meal's place: the meal and its time, the name, Cooked, ready to eat (or Cooking now, step 2 of 3), one button.",
  "proposed": "The card gets the small square picture the planned meal's card has, 56 px, left of the name: the photo of my meal taken in the cook when there is one, else the recipe's photo, else the blank tile with the fork and knife. The same for a cook left in the middle (Cooking now, Go on ›) and for the question after 30 minutes.",
  "looked_at": "A picture only when there is one: the card would change shape from meal to meal; the blank tile is what planned meals with no picture show already.",
- "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.205.",
+ "decision": "Drawn 29 November 2026. Redrawn 30 November on Coach Milan's question of 08:12 (how did the photo show up on 2d when no screen before showed it or added it, especially 2c): the recipe in the pictures now has a photo of its own, and its page is drawn whole, so the photo is seen where it comes from; 2c says that no photo of the meal is taken. Nothing in the agreement changes. Waits for his Go.",
  "short": "The cooked meal's card on Today shows the meal's or the recipe's photo",
  "ac": [
   {
@@ -45,6 +45,6 @@
  "checks": "Light, with B173 and B175: the unit tests, the build, new checks in one-cook for AC1 to AC4, and today's walkthroughs (today-next, design-rules, accessibility).",
  "details": [
   "src/screens/HomeScreen.tsx, .next-cook: Picture with the cook's own photo (cook.ui.final), else pictureOfRecipe of the cook's recipe (recipeId or plateRecipeId).",
-  "The pictures: before from main, 0.3.201; new from a scratch build, not committed. The recipe's photo here is a test picture of a plate."
+  "The pictures: both rows from main, 0.3.208; the new card is drawn into the real page. Lazy Burek has a photo of its own here, its cover. Which picture a card shows is rule R16: the photo of the meal, else the recipe's cover or photo, else the screenshot or page picture the recipe came from, else the blank tile."
  ]
 }

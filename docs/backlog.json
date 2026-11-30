@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.208",
     "0.3.207",
     "0.3.206",
     "0.3.205",
@@ -5305,7 +5306,7 @@
       "id": "B173",
       "title": "The cook's Back, Repeat and Next jump from step to step",
       "epic": "cook",
-      "state": "now",
+      "state": "done",
       "why": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: transition to Step 3 from Step 2, we have a jump of the button due to block design.",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: transition to Step 3 from Step 2, we have a jump of the button due to block design.",
@@ -5317,7 +5318,7 @@
       "story": "When I cook step by step, I want Back, Repeat and Next always at the same place, so that I tap without looking.",
       "proposed": "The row is pinned to the bottom of the cook, on a band in the page's colour with a thin line on top, as wide as the cook (at most 560 px), clear of the phone's home bar. Get it ready and every step have it at the same place. The page scrolls behind it and ends with room, so the last line is never under the row. The cook's last screen has no row, as now: Cooked › stays in its card, under the photo and the question.",
       "looked_at": "A step card with a fixed height, so the row stays where it is: long steps would scroll inside the card, short ones leave a hole. Pin Cooked › too: the last screen is read from the top (photo, How did the cooking go?), and a pinned Cooked › would invite the tap before the question; not chosen.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B174 and B175, 0.3.205.",
+      "decision": "Go from Coach Milan 30 November 2026, 08:12. Built with B175 as 0.3.208: checks Light, 822 unit tests, the build, 69 of 69 walkthroughs. New walkthrough cook-pinned (AC1 to AC5): the row's buttons start 679 px from the top of a 760 px screen on Get it ready and on every step.",
       "checks": "Light, with B174 and B175 in one release: the unit tests, the build, a new walkthrough cook-pinned for AC1 to AC5, and the walkthroughs that pass the cook: one-cook, cook-mode, voice-commands, cook-eat users, design-rules, accessibility. About 20 walkthroughs.",
       "board": "Stories303",
       "where": "Page 6",
@@ -5360,14 +5361,15 @@
         "The pictures: the phone's screen as it is, 390 by 760, nothing restyled; before from main, 0.3.201; new from a scratch build, not committed.",
         "Measured: before 474, 522, 388, 388 px from the top; new 679 on all four."
       ],
-      "short": "The cook's Back, Repeat and Next are pinned at the bottom, the same place on every step"
+      "short": "The cook's Back, Repeat and Next are pinned at the bottom, the same place on every step",
+      "version": "0.3.208"
     },
     {
       "id": "B174",
       "title": "The cooked meal's card on Today has no photo",
       "epic": "home",
       "state": "now",
-      "why": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: on Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe.",
+      "why": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: on Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe. 30 November 08:12: how did the photo show up on 2d when no screen before showed or added it, especially 2c? Redrawn with the recipe's page and its own photo.",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, on Preview, scenario A, with screenshots: on Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe.",
         "job": "See on Today what waits to be eaten, at a glance.",
@@ -5378,7 +5380,7 @@
       "story": "When my cooked meal waits on Today, I want to see its picture, so that the card is the same meal I planned and will log.",
       "proposed": "The card gets the small square picture the planned meal's card has, 56 px, left of the name: the photo of my meal taken in the cook when there is one, else the recipe's photo, else the blank tile with the fork and knife. The same for a cook left in the middle (Cooking now, Go on ›) and for the question after 30 minutes.",
       "looked_at": "A picture only when there is one: the card would change shape from meal to meal; the blank tile is what planned meals with no picture show already.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B175, 0.3.205.",
+      "decision": "Drawn 29 November 2026. Redrawn 30 November on Coach Milan's question of 08:12 (how did the photo show up on 2d when no screen before showed it or added it, especially 2c): the recipe in the pictures now has a photo of its own, and its page is drawn whole, so the photo is seen where it comes from; 2c says that no photo of the meal is taken. Nothing in the agreement changes. Waits for his Go.",
       "checks": "Light, with B173 and B175: the unit tests, the build, new checks in one-cook for AC1 to AC4, and today's walkthroughs (today-next, design-rules, accessibility).",
       "board": "Stories304",
       "where": "Page 6",
@@ -5411,7 +5413,7 @@
       ],
       "details": [
         "src/screens/HomeScreen.tsx, .next-cook: Picture with the cook's own photo (cook.ui.final), else pictureOfRecipe of the cook's recipe (recipeId or plateRecipeId).",
-        "The pictures: before from main, 0.3.201; new from a scratch build, not committed. The recipe's photo here is a test picture of a plate."
+        "The pictures: both rows from main, 0.3.208; the new card is drawn into the real page. Lazy Burek has a photo of its own here, its cover. Which picture a card shows is rule R16: the photo of the meal, else the recipe's cover or photo, else the screenshot or page picture the recipe came from, else the blank tile."
       ],
       "short": "The cooked meal's card on Today shows the meal's or the recipe's photo"
     },
@@ -5419,7 +5421,7 @@
       "id": "B175",
       "title": "How to and three lines still name Prepare it, Eat and Change it first",
       "epic": "setup",
-      "state": "now",
+      "state": "done",
       "why": "Found 29 November 2026 while checking the testers' How to list against 0.3.201, at Coach Milan's request: also test scenarios for Beta testers visible on the profile.",
       "opportunity": {
         "from": "Found 29 November 2026 while checking the testers' How to list against 0.3.201, at Coach Milan's request: also test scenarios for Beta testers visible on the profile.",
@@ -5431,7 +5433,7 @@
       "story": "When I follow a How to situation, I want each step to name the button I see, so that I get to the end.",
       "proposed": "New words, in English, Srpski and German (Beta). What should I eat now? 4: Tap Fit to my target, then Start cooking ›. I cooked a big batch 1: Open a recipe that makes several, and tap Put it on the Plate. 2: On the Plate, pick The whole recipe, then Start cooking ›. 3: At the end, tap Cooked ›. When you have eaten, tap I ate it › on Today. 4: Tap How was it? ›, set how many it made and how many you ate, and Save. Make a recipe fit my target 1: Open the recipe and tap Put it on the Plate. 4: Tap Start cooking ›. Cook hands free 5: At the end, tap Cooked ›. Under Put it on the Plate: Then Start cooking. On paper: Cook it once, tap I ate it, and it says From the kitchen. The meal line: It counts in your day when you tap I ate it.",
       "looked_at": "Rewriting all the situations: the other five were read against 0.3.201 and name buttons that are there.",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173 and B174, 0.3.205.",
+      "decision": "Go from Coach Milan 30 November 2026, 08:12. Built with B173 as 0.3.208: checks Light, 822 unit tests, the build, 69 of 69 walkthroughs. Eleven lines changed in English, Srpski and German; recipe-mark and served check the new words. As built: step 4 of I cooked a big batch reads Tap How was it? ›, set how many it made and how many you ate, and Save, so it holds before and after B176.",
       "checks": "Light, with B173 and B174: the unit tests, the build, how-to, how-to-make, how-to-photo, how-to-watch, whole-recipe-count (it follows I cooked a big batch), cook-mode, voice-commands, and the German sweep, since on-screen words change.",
       "board": "Stories305",
       "where": "Page 6",
@@ -5476,14 +5478,15 @@
         "The meal line's help shows only when no live line is there; it has no picture here.",
         "cookmode.cookedNextEat stays as a label no screen reaches; removing it is a clean-up, not on screen."
       ],
-      "short": "How to's four stale situations and three lines name today's buttons, in three languages"
+      "short": "How to's four stale situations and three lines name today's buttons, in three languages",
+      "version": "0.3.208"
     },
     {
       "id": "B176",
       "title": "How was it? shows two portion counters, and the first one is broken",
       "epic": "plate",
       "state": "now",
-      "why": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken.",
+      "why": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken. 30 November 08:12: is Not 4? Count what it made related to Chef Mealan's sentence? It is off from the context at that position. Redrawn: the link right under his sentence.",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken.",
         "job": "Say how much of a whole recipe I ate, right after eating.",
@@ -5492,9 +5495,9 @@
       },
       "problem": "For a whole recipe the page opens with two counters: Counted them? It made − 4 portions +, then Chef Mealan's You made 4 portions. How many did you eat? with − 1 portion +. They read as the same question asked twice. On a phone 360 wide the first row does not fit: the number, the word portions and the + fall onto a second line.",
       "story": "When I say how much I ate, I want one counter and one question, so that I answer and go on.",
-      "proposed": "One counter on the page: Chef Mealan's question, then − 1 portion +, the kcal line and what is left. Under it a link: Not 4? Count what it made ›. A tap opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's question, as now. Always makes 6? shows as now once the number differs from the recipe's.",
+      "proposed": "One counter on the page. Chef Mealan's sentence stays first: You made 4 portions. How many did you eat? Right under it, the link Not 4? Count what it made ›, because it answers that sentence (Coach Milan 30 November 08:12: under what is left it is off from the context). Then − 1 portion +, the kcal line and what is left. A tap on the link opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's sentence, as now. Always makes 6? shows as now once the number differs from the recipe's.",
       "looked_at": "Only fixing the row so it fits: two counters still read as one job. Removing the count of what it made: it is how a batch that came out as 5 is counted right (DT81).",
-      "decision": "Drawn 29 November 2026; waits for Coach Milan's Go. One release with B173, B174 and B175, 0.3.205.",
+      "decision": "Drawn 29 November 2026. Redrawn 30 November on Coach Milan's words of 08:12: the link sits right under Chef Mealan's sentence, not under what is left. Waits for his Go.",
       "checks": "Light, with B173 to B175: the unit tests, the build, new checks in whole-recipe-count for AC1 to AC4 at 360 wide, one-cook, how-to (I cooked a big batch follows this page), and the German sweep.",
       "board": "Stories306",
       "where": "Page 6",
@@ -5502,12 +5505,12 @@
         {
           "id": "AC1",
           "title": "One counter",
-          "text": "Given the whole Lazy Burek (4 portions) cooked and logged, when I tap How was it? ›, then the page shows one counter, 1 portion, under Chef Mealan's question, and the link Not 4? Count what it made ›"
+          "text": "Given the whole Lazy Burek (4 portions) cooked and logged, when I tap How was it? ›, then the page shows Chef Mealan's sentence, right under it the link Not 4? Count what it made ›, and then one counter, 1 portion"
         },
         {
           "id": "AC2",
           "title": "The count opens",
-          "text": "Given that page, when I tap the link, then It made − 4 portions + opens in the link's place"
+          "text": "Given that page, when I tap the link, then It made − 4 portions + opens in the link's place, between Chef Mealan's sentence and the counter of what I ate"
         },
         {
           "id": "AC3",
@@ -5532,9 +5535,9 @@
         "The rest of the page: How was it?, Your words, Photo, Save."
       ],
       "details": [
-        "src/components/PastMeal.tsx: the count of what it made moves under what is left, behind the link; src/index.css: its label takes the whole line.",
+        "src/components/PastMeal.tsx: the count of what it made moves under Chef Mealan's sentence, behind the link; src/index.css: its label takes the whole line.",
         "Two new lines of words: Not {n}? Count what it made › and It made; make.countedThemItMade goes.",
-        "The pictures: a phone 360 wide, as Coach Milan's; before from main, 0.3.201; new from a scratch build, not committed."
+        "The pictures: a phone 360 wide, as Coach Milan's; both rows from main, 0.3.208; the new page is drawn into the real page."
       ],
       "short": "How was it? shows one counter; what the recipe made opens on a tap and fits a phone 360 wide"
     },
@@ -5732,7 +5735,7 @@
       "title": "The Owner page: Health as a plain row, Share as an icon, and links to the tools outside the app",
       "epic": "ops",
       "state": "now",
-      "why": "Coach Milan 30 November 2026, 07:39, looking at 0.3.207: we could add translation services to the owner's menu; is there anything else we have as a tool that could be valuable as a shortcut? The Health block is the only one with an additional button: would a simple arrow like on the other cards serve the same? 07:41: draw all new ones so I can see. Drawn the same morning; waits for his Go. 07:56: the page grew a lot, ok for now, it will need grouping; Share as the QR icon at the top right in line with the title; Translations as one line, then one row per language, today two, soon more. Redrawn.",
+      "why": "Coach Milan 30 November 2026, 07:39, looking at 0.3.207: we could add translation services to the owner's menu; is there anything else we have as a tool that could be valuable as a shortcut? The Health block is the only one with an additional button: would a simple arrow like on the other cards serve the same? 07:41: draw all new ones so I can see. Drawn the same morning; waits for his Go. 07:56: the page grew a lot, ok for now, it will need grouping; Share as the QR icon at the top right in line with the title; Translations as one line, then one row per language, today two, soon more. Redrawn. 08:12: the English row also says how many words are still in the code.",
       "opportunity": {
         "from": "Coach Milan's own look at 0.3.207, 30 November 2026. 07:39: we could add translation services too; is there anything else we have as a tool that could be valuable as a shortcut? The Health block is the only one with an additional button: do we need it, or would a simple > like on the other cards serve the same? 07:41: draw all new ones so I can see.",
         "job": "Reach every tool I use for Chef Mealan from one page, with one tap each.",
@@ -5743,7 +5746,7 @@
       "story": "As the owner I want one page that leads to every tool I use, in the app or outside it, so that I do not search when something is wrong.",
       "proposed": "1. Health becomes the first row, built like the others: the pulse icon, the title, a small line (what is open, or No open alarms), the red number on the right while an alarm is open, then the arrow. The whole row is the tap; the button goes. The row keeps a red outline while an alarm is open. 2. Share Chef Mealan leaves the rows: a QR icon at the right of the title Owner opens it (Coach Milan 07:56: as major apps solve it). 3. Under the six rows, a group Links: Database backups, Deleted photo files, Translations, Boards and Kanban, Releases. Translations is one row that opens a page in the app with one row per language (07:56: today two, soon more): English, the source, with no table; Srpski and Deutsch, each opening its table in a new tab. The other four open in a new tab.",
       "looked_at": "Keeping the button on Health: it repeats the tap on the card, and it is the only one on the page. Putting the two recovery links right under Health, as Claude first said: one group is easier to scan; they come first in it. The links inside Admin: Admin is for the superadmin role and already holds the walkthroughs and the privacy tracker; those two stay there. Showing the tables inside the app: they are pages of their own and work as they are. A row per language table on the Owner page, as first drawn: the page grows with every language. Grouping the whole page: Coach Milan 07:56, the page grew a lot, it is ok for now, it will need grouping later; not in this ticket.",
-      "decision": "Drawn 30 November 2026 for Coach Milan's Go (07:41: draw all new ones so I can see). Redrawn 08:05 on his words of 07:56: Share as the QR icon at the top right in line with the title; Translations as one row, then one row per language. Not agreed until he says Go.",
+      "decision": "Drawn 30 November 2026 for Coach Milan's Go (07:41: draw all new ones so I can see). Redrawn 08:05 on his words of 07:56: Share as the QR icon at the top right in line with the title; Translations as one row, then one row per language. 08:12: the English row also says how many words are still in the code. Not agreed until he says Go.",
       "checks": "Light: one page and one new page of links, nothing changes in what the app does or stores. The unit tests, the build, the walkthroughs owner-page, health and share with new checks for AC1 to AC6, view-as and dev-deploy, which open the page. New words in three languages, checked at 360 px in owner-page. One release, 0.3.208.",
       "board": "Stories312",
       "where": "Page 6",
@@ -5776,7 +5779,7 @@
         {
           "id": "AC6",
           "title": "Translations",
-          "text": "Given the group Links, when I tap Translations, then a page lists English as the source with no table, and Srpski and Deutsch, each with how many lines it holds and its state, and a tap on Srpski opens its table in a new tab"
+          "text": "Given the group Links, when I tap Translations, then a page lists English as the source with no table, with how many lines the language files hold and how many words are still written in the code, and Srpski and Deutsch, each with how many lines it holds and its state, and a tap on Srpski opens its table in a new tab"
         }
       ],
       "unchanged": [
@@ -5791,7 +5794,7 @@
         "The database's id is not in the repo; Coach Milan gives the address of its Disaster Recovery page, or the link opens the list of databases.",
         "The pictures: DT360.1 is main, 0.3.207, a local run as the owner, with one meal the app cannot read so that an alarm is open, and with none. DT360.2 is drawn into the real page.",
         "Words: Links; Database backups; Deleted photo files; Srpski table; Deutsch table; Boards and Kanban; Releases; each with its small line; Each opens in a new tab.",
-        "The page Translations reads its numbers from the language files at build time: the lines in English, the lines confirmed in Srpski, the lines in German and their Beta mark. On 30 November: 5,827 lines in each."
+        "The page Translations reads its numbers at build time: the lines in English, the words still written in the code (docs/rules/words-baseline.json, the count scripts/words-baseline.cjs keeps), the lines confirmed in Srpski, the lines in German and their Beta mark. On 30 November: 5,827 lines in each, and 976 words in the code (Coach Milan 08:12: add how many English words are in the code)."
       ],
       "short": "Health as the first row of the Owner page, Share as an icon beside the title, and a group Links with a page Translations"
     },

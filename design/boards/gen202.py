@@ -11,7 +11,7 @@ AFTER = {"B173": "ProtoDT312.dc.html", "B174": "Stories303.dc.html", "B175": "St
 t = json.load(open(f"{HERE}/ticket{ID}.json")); o = t["opportunity"]
 HT = json.load(open(f"{HERE}/heights202.json")).get(ID, {}) if os.path.exists(f"{HERE}/heights202.json") else {}
 ASSETS = json.load(open(f"{HERE}/assets202.json")) if os.path.exists(f"{HERE}/assets202.json") else {}
-CHIP = {**CHIP, "draft": (CHIP["draft"][0], CHIP["draft"][1], "In main, 0.3.204" if ID == "DT359" else "In main, 0.3.203" if ID == "DT358" else "In main, 0.3.202" if ID == "B179" else "In main, 0.3.201")}
+CHIP = {**CHIP, "draft": (CHIP["draft"][0], CHIP["draft"][1], "In main, 0.3.208" if ID in ("B174", "B176") else "In main, 0.3.204" if ID == "DT359" else "In main, 0.3.203" if ID == "DT358" else "In main, 0.3.202" if ID == "B179" else "In main, 0.3.201")}
 def pic(name, w, border):
     im = Image.open(f"{R}/{name}.png").convert("RGB"); h = round(im.size[1] * w / im.size[0])
     os.makedirs(f"{R}/web", exist_ok=True); im.save(f"{R}/web/{name}.webp", "WEBP", quality=72)
@@ -47,11 +47,11 @@ if ID == "B173":
 elif ID == "B174":
     ttl = ["Lazy Burek's page", "The Plate, for lunch", "The cook's last screen", "Today: lunch's card", "Today, after I ate it"]; taps = ["I tap Put it<br>on the Plate,<br>pick Lunch", "I tap Start<br>cooking ›,<br>cook", "I tap<br>Cooked ›", "I tap<br>I ate it ›"]
     sub = "a recipe with a photo, cooked for today's lunch"
-    old = ["The recipe has a photo.", "Meal and day: Lunch, today. Start cooking › at the end.", "Cooked ›, outlined.", "The card has no picture: the name, Cooked, ready to eat, I ate it ›.", "Logged: the meal's card has the recipe's photo again."]
-    new = ["No change.", "No change.", "No change.", "<b>New:</b> the recipe's photo, 56 px, left of the name, as on a planned meal's card. My own photo of the meal comes first when I took one.", "No change."]
+    old = ["The recipe's page, down to its photos. Lazy Burek has a photo of its own: the cover.", "Meal and day: Lunch, today. Start cooking › at the end.", "The cook's last screen. Photo of your meal is where my own photo would go; I take none. Cooked ›, outlined.", "The card has no picture: the name, Cooked, ready to eat, I ate it ›.", "Logged: the meal's card has the recipe's cover photo."]
+    new = ["No change. This cover photo is the one that shows on B174.2d.", "No change.", "No change. I take no photo of my meal, so the card falls back to the recipe's.", "<b>New:</b> the recipe's cover photo, 56 px, left of the name, as on a planned meal's card. My own photo of the meal comes first when I took one.", "No change."]
     R1 = [(c, ttl[i], "draft", old[i]) for i, c in enumerate("abcde")]; R2 = [(c, ttl[i], "changed" if c == "d" else "same", new[i]) for i, c in enumerate("abcde")]
-    how = "Lazy Burek with a photo, put on the Plate for today's lunch, cooked, eaten. Tall pictures of whole screens; d shows Today's block for the next meal. The recipe's photo here is a test picture of a plate."
-    words = "29 November 2026, on Preview: On Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe. Then: Yes (draw the three parts)."
+    how = "Lazy Burek with a photo of its own, put on the Plate for today's lunch, cooked, eaten. Tall pictures of whole screens; the recipe's page is drawn down to its photos, so the photo is seen where it comes from; d shows Today's block for the next meal. The photo is a test picture of a plate."
+    words = "29 November 2026, on Preview: On Today, there is no photo on the card Lunch I just cooked for. I know, I didn't add my photo but there was the one from the recipe. Then: Yes (draw the three parts). 30 November 08:12: How did the photo show up on 2d but was not somewhere in the previous screens and steps displayed or added? Especially on 2c."
 elif ID == "DT359":
     ttl = ["Lazy Burek's page", "The card before the delete", "Recipes, after the delete", "The Menu", "The bin", "Recipes, after Restore"]
     taps = ["I tap<br>Delete<br>recipe", "I tap<br>Delete<br>recipe", "I tap Open<br>the bin ›, or<br>open the Menu", "I tap<br>Bin", "I tap<br>Restore"]
@@ -85,9 +85,9 @@ elif ID == "B176":
     ttl = ["Today: the cooked meal", "Today: the logged meal", "How was it?", "The count, opened"]; taps = ["I tap<br>I ate it ›", "I tap How<br>was it? ›", "I tap<br>the link"]
     sub = "the whole Lazy Burek, 4 portions, cooked for lunch; a phone 360 wide"
     R1 = [("a", ttl[0], "draft", "Cooked, ready to eat. I ate it › logs one portion at once."), ("b", ttl[1], "draft", "The logged meal's card, with How was it? ›."), ("c", ttl[2], "draft", "Two counters. The first is broken: 4, portions and + fall onto a second line.")]
-    R2 = [("a", ttl[0], "same", "No change in this ticket. The photo on the card is B174."), ("b", ttl[1], "same", "No change."), ("c", ttl[2], "changed", "<b>New:</b> one counter, how many I ate. Under what is left, the link Not 4? Count what it made ›."), ("d", ttl[3], "changed", "<b>New:</b> the count opens in the link's place, It made on its own line: one row, also on a narrow phone.")]
+    R2 = [("a", ttl[0], "same", "No change in this ticket. The photo on the card is B174."), ("b", ttl[1], "same", "No change."), ("c", ttl[2], "changed", "<b>New:</b> one counter, how many I ate. Right under Chef Mealan's sentence You made 4 portions: the link Not 4? Count what it made ›."), ("d", ttl[3], "changed", "<b>New:</b> the count opens in the link's place, under his sentence, It made on its own line: one row, also on a narrow phone.")]
     how = "The whole Lazy Burek on the Plate for today's lunch, cooked, eaten, then How was it? ›. Pictures of the card or the page's block, on a phone 360 wide."
-    words = "29 November 2026, 10:50, on Preview, scenario B: Number of portions are two for the same job. And design is broken."
+    words = "29 November 2026, 10:50, on Preview, scenario B: Number of portions are two for the same job. And design is broken. 30 November 08:12: Not 4? Count what it made. Is this related to Chef Mealan's conclusion and statement? It is kind of off from the context with such position."
 else:
     ttl = ["What should I eat now?", "I cooked a big batch", "Make a recipe fit my target", "Cook hands free", "A recipe's mark, On paper", "Under Put it on the Plate"]; taps = ["", "", "", "", "", ""]
     sub = "Menu, How to, each situation's page; then two lines on a recipe's page"
@@ -105,7 +105,7 @@ parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is her
   ("2. The solution and the decision", ""), ("Now", t["now"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
   ("Decision", t["decision"]), ("3. The agreement", "In the wide block at the bottom of this board.")]
 n0 = len(B.html); storyCard(B, 30, ID, t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
-y = 30; label(y, f"{ID}.1 In main, " + ("0.3.204" if ID == "DT359" else "0.3.203" if ID == "DT358" else "0.3.202" if ID == "B179" else "0.3.201"), sub, n); y += 60
+y = 30; label(y, f"{ID}.1 In main, " + ("0.3.208" if ID in ("B174", "B176") else "0.3.204" if ID == "DT359" else "0.3.203" if ID == "DT358" else "0.3.202" if ID == "B179" else "0.3.201"), sub, n); y += 60
 y = row(y, 1, R1, taps[:len(R1) - 1]) + 70
 label(y, f"{ID}.2 New", "the same flow, with the change", n); y += 60
 y = row(y, 2, R2, taps[:len(R2) - 1]) + 30
@@ -113,6 +113,6 @@ y = max(y, 30 + HT.get("card", 1700)) + 80
 BUILT = {"B178": ("Go 29 November 2026, 11:58; built in 0.3.202", "Go 11:58, built in 0.3.202. Ticket B178, Kanban column Done."), "B179": ("Go 29 November 2026, 13:37; built in 0.3.203", "Go 13:37, built in 0.3.203. Ticket B179, Kanban column Done."), "DT358": ("Go 29 November 2026, 15:25; built in 0.3.204", "Go 15:25, built in 0.3.204. Ticket DT358, Kanban column Done."), "DT359": ("Go 29 November 2026, evening; built in 0.3.205", "Go the same evening, built in 0.3.205. Ticket DT359, Kanban column Done.")}
 acTable(B, y, W - 40, {**t, "rel": BUILT[ID][0] if ID in BUILT else "Proposed; not agreed until Coach Milan says Go"})
 Hc = y + HT.get("ac", 900) + 40
-board(FILE, t["boardTitle"], (f"Drawn 29 November 2026; {BUILT[ID][1]}" if ID in BUILT else f"Drawn 29 November 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now.") + f" Pictures from the real app: before on main; new on a scratch build of main with the change. " + ("" if ID in BUILT else "Nothing in the app is changed yet."), B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], (f"Drawn 29 November 2026; {BUILT[ID][1]}" if ID in BUILT else (f"Drawn 29 November 2026, redrawn 30 November, for Coach Milan's Go. Ticket {ID}, Kanban column Now." if ID in ("B174", "B176") else f"Drawn 29 November 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now.")) + f" Pictures from the real app: before on main; new on a scratch build of main with the change" + (", here drawn into the real page" if ID in ("B174", "B176") else "") + ". " + ("" if ID in BUILT else "Nothing in the app is changed yet."), B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/out202.json"); d = json.load(open(out)) if os.path.exists(out) else {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230)

@@ -59,7 +59,7 @@ const OUT = "outline:3px solid #2a72d9;outline-offset:3px;border-radius:12px";
     await p.evaluate((OUT) => { const m = document.querySelector(".menu-head").parentElement; const head = m.querySelector(".menu-head"); head.querySelector(".link").lastChild.textContent = " Owner";
       const row = (name, small, out) => `<${out ? 'a href="#"' : "div"} class="menu-row"${out ? "" : ' style="cursor:default"'}><span class="menu-row-text"><b>${name}</b><small>${small}</small></span>${out ? '<span aria-hidden="true">↗</span>' : ""}</${out ? "a" : "div"}>`;
       m.innerHTML = head.outerHTML + `<h2 class="menu-title">Translations</h2><p class="small">Every line of the app, by language. A table opens in a new tab.</p><div class="menu-list" style="${OUT}">`
-        + row("English", "The source. 5,827 lines, written in the app. It has no table.", false) + row("Srpski", "5,827 lines, all confirmed", true) + row("Deutsch", "5,827 lines, Beta", true)
+        + row("English", "The source. 5,827 lines in the language files, and 976 words still written in the code. It has no table.", false) + row("Srpski", "5,827 lines, all confirmed", true) + row("Deutsch", "5,827 lines, Beta", true)
         + `</div><small style="display:block;color:var(--muted);margin-top:8px;line-height:1.4">A new language gets its row here.</small>`; scrollTo(0, 0); }, OUT);
     await shot(p, "60-2d"); await p.context().close();
   } catch (e) { console.log("ERR", e.message); }
