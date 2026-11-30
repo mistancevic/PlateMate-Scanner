@@ -5863,6 +5863,23 @@
     "screen.plate.savedAsMeal": {"en":"✓ Saved in My recipes, as a meal","area":"The Plate","where":"The Plate","release":"0.3.210"},
     "screen.plate.youStayMeal": {"en":"You stay on the Plate. With steps it becomes a recipe.","area":"The Plate","where":"The Plate","release":"0.3.210"},
     "screen.plate.youStay": {"en":"You stay on the Plate.","area":"The Plate","where":"The Plate","release":"0.3.210"},
-    "screen.recipe.opensBuilder": {"en":"Opens Recipe builder.","area":"Recipes","where":"Recipes","release":"0.3.210"}
+    "screen.recipe.opensBuilder": {"en":"Opens Recipe builder.","area":"Recipes","where":"Recipes","release":"0.3.210"},
+    "screen.recipes.listMeals": {"en":"My meals","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.listMealsLine": {"en":"What I ate, one line per dish, the most eaten first. It fills by itself.","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.dishesN": {"en":"{n} dish|{n} dishes","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.dishesOf": {"en":"{n} of {all} dishes","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.noMealsYet": {"en":"No meals yet. What you eat comes here by itself, one line per dish.","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.dishEaten": {"en":"Eaten once · {day}|Eaten {n} times · last {day}","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.dishEatenLine": {"en":"Eaten once, {day}|Eaten {n} times, the last {day}","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.prepSteps": {"en":"Prep steps ›","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.prepStepsLine": {"en":"Opens Recipe builder, with these foods filled in. There I write the steps and how many portions it makes. The recipe goes to My recipes. My meals stay as they are.","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.builderFromMeal": {"en":"From my meal, eaten once. The foods are filled in. Write the steps and how many portions it makes.|From my meal, eaten {n} times. The foods are filled in. Write the steps and how many portions it makes.","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.builderFromMealOnce": {"en":"From my meal. The foods are filled in. Write the steps and how many portions it makes.","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.saveToMyRecipes": {"en":"Save to My recipes","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipe.fromMyMeal": {"en":"Mine. From my meal {title}, eaten once ›|Mine. From my meal {title}, eaten {n} times ›","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.hasRecipe": {"en":"Has a recipe ›","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.recipes.savedInMyRecipesLink": {"en":"Saved in My recipes ›","area":"Recipes","where":"Recipes","release":"0.3.211"},
+    "screen.pastmeal.hasRecipe": {"en":"Has a recipe: {title} ›","area":"Words used across the app","where":"Across the app","release":"0.3.211"},
+    "screen.pastmeal.savedAsMeal": {"en":"Saved in My recipes, as a meal ›","area":"Words used across the app","where":"Across the app","release":"0.3.211"}
   }
 }

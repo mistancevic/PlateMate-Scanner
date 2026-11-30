@@ -25,8 +25,10 @@ const isPic = (x: unknown): x is string => typeof x === "string" && /^(data:imag
 // DT282 (0.3.135, board Stories209; Coach Milan 11 November 21:40, Go): the same page opens a cook from the recipe's Your
 // cooks. There it knows its recipe, says when and how it tasted, shows your words, and its buttons are the recipe page's
 // (actions, given the photo shown large)
-export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, actions, onChange, onDelete, start }: { p?: AppApi; f: Feedback; day: string; slot?: string; back: () => void; start?: "change";
+export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, actions, onChange, onDelete, start, extra }: { p?: AppApi; f: Feedback; day: string; slot?: string; back: () => void; start?: "change";
   recipe?: Meal; when?: string; words?: boolean; actions?: (shown: string | null) => ReactNode;
+  // DT346 release 2 (0.3.211): a dish of My meals adds Prep steps under the buttons
+  extra?: ReactNode;
   // DT284 (0.3.138, board Stories211): Change it and Delete this meal
   onChange?: (ch: CardChange) => void; onDelete?: () => void }) {
   const r = recipe ?? (p ? recipeOfEaten(f, p.state.meals) : null);
@@ -83,6 +85,8 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
       <button type="button" className="link pm-back" onClick={back}>‹ {day}</button>
       <h3>{f.meal.title}</h3>
       <small className="pm-when">{when ?? <>{slot ? `${mealName(slot)}, ` : ""}{new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</>}</small>
+      {/* DT346.8b and DT346.8c (0.3.211): a meal in its day points at its recipe, or at the meal I saved; the meal is untouched */}
+      {!recipe && p && r && <button type="button" className="link pm-recipe-link" onClick={() => p.openRecipePage(r.id)}>{hasSteps(r) ? w("pastmeal.hasRecipe", { title: r.title }) : w("pastmeal.savedAsMeal")}</button>}
       {big ? <img className="pm-photo" src={big} alt={w("plan.photoOf", { title: f.meal.title })} /> : <div className="pm-nophoto"><Picture src={null} /><small>{w("plan.noPhoto")}</small></div>}
       {all.length > 1 && <div className="pm-more">{all.map((src, i) => (
         <button type="button" key={i} className={`pm-thumb${i === at ? " on" : ""}`} aria-label={w("plan.photoN", { n: i + 1 })} aria-pressed={i === at} onClick={() => setAt(i)}><img src={src} alt="" /></button>
@@ -102,6 +106,7 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
         {!r && <button type="button" className="pill pill-small pm-save" onClick={() => { p?.saveCardAsRecipe(f.id); }}>{w("today.saveInMyRecipes")}</button>}
       </div>}
       {!actions && !r && mode !== "replace" && <small className="muted pm-copy-line">{w("pastmeal.copyLine")}</small>}
+      {extra}
       {!actions && mode === "replace" && <div className="warn-box pm-replace" role="alertdialog" aria-label={w("plan.onThePlateAgain")}>
         <b>{wn("pastmeal.replaceAsk", held.length, { foods: held.map((i) => i.food.name).join(", "), title: f.meal.title })}</b>
         <div className="button-row"><button type="button" className="pill pill-small pm-replace-no" onClick={() => setMode("view")}>{w("pastmeal.keepMyPlate")}</button>

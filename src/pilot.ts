@@ -210,6 +210,9 @@ export type Meal = {
   stepParts?: string[];
   // a dish changed on the plate and kept as its own recipe (0.2.23, IM23b): the recipe it was adapted from
   basedOn?: { id: string; title: string };
+  // DT346 release 2 (0.3.211, board Stories313): a recipe written in Recipe builder from a dish of My meals keeps that dish's
+  // key and name, so the dish leads to the recipe and the recipe's line of origin leads back (src/myMeals.ts)
+  fromMeal?: { key: string; title: string };
   // DT90 (0.2.87, board Stories58): Chef Mealan's dinner, made around your food: the recipe page says so
   byChef?: { kitchen: string; meal: string; around: string; at: string };
   // DT91 (0.2.88, board Stories59): for cooking, not counted: dried oregano, salt and pepper

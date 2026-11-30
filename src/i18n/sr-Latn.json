@@ -23456,6 +23456,74 @@
     "recipe.opensBuilder": {
       "text": "Otvara Kreator recepta.",
       "checked": true
+    },
+    "recipes.listMeals": {
+      "text": "Moji obroci",
+      "checked": true
+    },
+    "recipes.listMealsLine": {
+      "text": "Šta jedem, jedan red po jelu, najčešće prvo. Lista se puni sama.",
+      "checked": true
+    },
+    "recipes.dishesN": {
+      "text": "{n} jelo|{n} jela|{n} jela",
+      "checked": true
+    },
+    "recipes.dishesOf": {
+      "text": "{n} od {all} jela",
+      "checked": true
+    },
+    "recipes.noMealsYet": {
+      "text": "Još nema obroka. Ono što jedeš dolazi ovde samo, jedan red po jelu.",
+      "checked": true
+    },
+    "recipes.dishEaten": {
+      "text": "Pojedeno {n} put · poslednji put: {day}|Pojedeno {n} puta · poslednji put: {day}|Pojedeno {n} puta · poslednji put: {day}",
+      "checked": true
+    },
+    "recipes.dishEatenLine": {
+      "text": "Pojedeno {n} put, poslednji put: {day}|Pojedeno {n} puta, poslednji put: {day}|Pojedeno {n} puta, poslednji put: {day}",
+      "checked": true
+    },
+    "recipes.prepSteps": {
+      "text": "Koraci pripreme ›",
+      "checked": true
+    },
+    "recipes.prepStepsLine": {
+      "text": "Otvara Kreator recepta, sa ovim namirnicama. Tu pišeš korake i koliko porcija daje. Recept ide u Moje recepte. Moji obroci ostaju kakvi jesu.",
+      "checked": true
+    },
+    "recipes.builderFromMeal": {
+      "text": "Iz mog obroka, pojedenog {n} put. Namirnice su upisane. Napiši korake i koliko porcija daje.|Iz mog obroka, pojedenog {n} puta. Namirnice su upisane. Napiši korake i koliko porcija daje.|Iz mog obroka, pojedenog {n} puta. Namirnice su upisane. Napiši korake i koliko porcija daje.",
+      "checked": true
+    },
+    "recipes.builderFromMealOnce": {
+      "text": "Iz mog obroka. Namirnice su upisane. Napiši korake i koliko porcija daje.",
+      "checked": true
+    },
+    "recipes.saveToMyRecipes": {
+      "text": "Sačuvaj u Moje recepte",
+      "checked": true
+    },
+    "recipe.fromMyMeal": {
+      "text": "Moj. Iz mog obroka {title}, pojedenog {n} put ›|Moj. Iz mog obroka {title}, pojedenog {n} puta ›|Moj. Iz mog obroka {title}, pojedenog {n} puta ›",
+      "checked": true
+    },
+    "recipes.hasRecipe": {
+      "text": "Ima recept ›",
+      "checked": true
+    },
+    "recipes.savedInMyRecipesLink": {
+      "text": "Sačuvano u Mojim receptima ›",
+      "checked": true
+    },
+    "pastmeal.hasRecipe": {
+      "text": "Ima recept: {title} ›",
+      "checked": true
+    },
+    "pastmeal.savedAsMeal": {
+      "text": "Sačuvano u Mojim receptima, kao obrok ›",
+      "checked": true
     }
   }
 }

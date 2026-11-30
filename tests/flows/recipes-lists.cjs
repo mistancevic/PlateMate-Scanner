@@ -40,11 +40,12 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     // ---- AC1 and AC2: the lists and the marks ----
     let { ctx, p } = await open("/my-recipes");
     const chips = await p.locator(".rc-lists .rc-list").allInnerTexts();
-    ok(JSON.stringify(chips.map((x) => x.trim())) === JSON.stringify(["My recipes · 2", "Others · 1"]), `DT346 AC1: two lists on top, each with its number (${chips.join(" | ")})`);
+    // changed by DT346 release 2 (0.3.211): My meals is the third list
+    ok(JSON.stringify(chips.map((x) => x.trim())) === JSON.stringify(["My recipes · 2", "Others · 1", "My meals · 2"]), `DT346 AC1: three lists on top, each with its number (${chips.join(" | ")})`);
     ok(await p.locator(".rc-lists .rc-list.on").innerText() === "My recipes · 2", "DT346 AC1: My recipes is open");
     ok(await p.getByRole("button", { name: /^Made by/ }).count() === 0, "DT346 AC1: no filter Made by");
     const hs = await p.locator(".rc-lists .rc-list").evaluateAll((bs) => bs.map((x) => Math.round(x.getBoundingClientRect().height)));
-    ok(hs.every((h) => h >= 44), `the lists are chips 44 px high (${hs.join(", ")})`);
+    ok(hs.every((h) => h >= 44), `the lists are chips 44 px high or more (${hs.join(", ")})`);
     ok(await p.locator(".rc-group-title").count() === 0 && /What I kept/.test(await text(p, ".rc-list-line")), "My recipes has no heading of its own, one line says what it holds");
     ok(await p.locator(".recipe-add").count() === 1, "Add a recipe stays in My recipes");
     const kind = (name) => p.locator(".recipe-tile").filter({ hasText: name }).locator(".tile-kind").innerText();
@@ -127,7 +128,7 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     for (const [lang, a, b2] of [["sr-Latn", "Moji recepti · 2", "Od drugih · 1"], ["de", "Meine Rezepte · 2", "Andere · 1"]]) {
       ({ ctx, p } = await open("/my-recipes", { lang, width: 360 }));
       const r = await p.locator(".rc-lists").evaluate((g) => { const bs = [...g.querySelectorAll(".rc-list")]; return { t: bs.map((x) => x.innerText.trim()), one: bs.every((x) => Math.abs(x.getBoundingClientRect().top - bs[0].getBoundingClientRect().top) < 1), fits: bs.every((x) => x.getBoundingClientRect().right <= innerWidth) && g.scrollWidth <= g.clientWidth + 1 }; });
-      ok(r.t[0] === a && r.t[1] === b2 && r.one && r.fits, `${lang}: the lists on one line at 360 px (${r.t.join(" | ")})`);
+      ok(r.t[0] === a && r.t[1] === b2 && r.t.length === 3 && r.one && r.fits, `${lang}: the lists on one line at 360 px (${r.t.join(" | ")})`);
       await ctx.close();
     }
   } catch (e) { ok(false, "walkthrough crashed: " + e.message.slice(0, 300)); }

@@ -44,7 +44,7 @@ function batchLine(m: Meal, planned: Planned): string | null {
 import type { AppApi, MealFrom } from "./api";
 import { showPlanOn } from "./PlanScreen";
 import { ymd } from "../plan";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useKept } from "../kept";
 import { PublishSheet, unpublishedOf, type Published } from "../components/PublishSheet";
 import { localAs, isPreviewHost } from "../recipes";
@@ -64,7 +64,10 @@ import { foodNames, originalFoodsOf, diffFoods } from "../stepsState";
 import { useRecipeIn, RecipeInFlow, StartWays, mealFromRead } from "../components/RecipeInBlock";
 import { log } from "../log";
 import type { InFlow } from "../components/RecipeIn";
-import { whenWords, stepsTicked } from "../cooking";
+import { whenWords, stepsTicked, dayIn, dayWord } from "../cooking";
+import { dishesOf, draftOfDish, type MealDish } from "../myMeals";
+import { DishPage } from "../components/DishPage";
+import { RecipePage } from "../components/RecipePage";
 
 export function RecipesScreen(p: AppApi) {
   const { state, setState, setTab } = p;
@@ -140,8 +143,10 @@ export function RecipesScreen(p: AppApi) {
   // DT346 (0.3.210, board Stories313; Coach Milan 30 November 2026, 17:06 and the Go at 17:59): two lists on top, My recipes and
   // Others (the coach's and the members'), in place of Made by. Made by stays inside, for a member's name from their page. The
   // address keeps the list: ?list=others, or a made= that names someone else.
-  const listFromUrl = (): "mine" | "others" => { const u = q(); if (u.get("list") === "others") return "others"; const m = madeFromUrl(); return m && m !== ME ? "others" : "mine"; };
-  const toUrl = (made: string | null, lst: "mine" | "others" = "mine") => { try { if (/^\/my-recipes\/?$/.test(location.pathname)) { const qs = made ? `?made=${encodeURIComponent(made)}` : lst === "others" ? "?list=others" : ""; history.replaceState(history.state, "", `${location.pathname}${qs}`); } } catch { /* the address stays */ } };
+  // DT346 release 2 (0.3.211): a third list, My meals, ?list=meals
+  type List = "mine" | "others" | "meals";
+  const listFromUrl = (): List => { const u = q(); if (u.get("list") === "others") return "others"; if (u.get("list") === "meals") return "meals"; const m = madeFromUrl(); return m && m !== ME ? "others" : "mine"; };
+  const toUrl = (made: string | null, lst: List = "mine") => { try { if (/^\/my-recipes\/?$/.test(location.pathname)) { const qs = made ? `?made=${encodeURIComponent(made)}` : lst !== "mine" ? `?list=${lst}` : ""; history.replaceState(history.state, "", `${location.pathname}${qs}`); } } catch { /* the address stays */ } };
   const [memberList, setMemberList] = useState<SharedRecipe[] | null>(null);
   const [owner, setOwner] = useState(false), [loadingMembers, setLoadingMembers] = useState(false), [membersErr, setMembersErr] = useState("");
   const [memberOpen, setMemberOpen] = useState<string | null>(null);
@@ -204,10 +209,16 @@ export function RecipesScreen(p: AppApi) {
   const lastRating = (m: Meal) => state.feedback.find((f) => (f.meal.id === m.id || f.meal.title === m.title) && f.taste)?.taste ?? "";
   // DT126 and DT126c: the one filter set, the rows of every source, the groups
   const [bar, setBarState] = useState<Filters>(() => ({ ...EMPTY, madeBy: madeFromUrl() }));
-  const [list, setListState] = useState<"mine" | "others">(listFromUrl);
+  const [list, setListState] = useState<List>(listFromUrl);
+  // DT346 release 2: the dishes of My meals, made from the meals in my days each time; nothing of it is stored
+  const dishes = useMemo(() => { return dishesOf(state.feedback, state.meals); }, [state.feedback, state.meals]);
+  const [dishOpen, setDishOpen] = useState<string | null>(null);
+  const [dishQ, setDishQ] = useState("");
+  // Recipe builder for a dish: a draft that lives here until Save; Cancel leaves it and nothing is written
+  const [builder, setBuilder] = useState<Meal | null>(null);
   const othersOf = (made: string | null) => Boolean(made && made !== ME);
   const setBar = (f: Filters) => { setBarState(f); const lst = f.madeBy === ME ? "mine" : othersOf(f.madeBy) ? "others" : list; if (lst !== list) setListState(lst); if (f.madeBy !== bar.madeBy || lst !== list) toUrl(f.madeBy, lst); };
-  const setList = (lst: "mine" | "others") => { setListState(lst); setBarState((f) => ({ ...f, madeBy: null })); toUrl(null, lst); };
+  const setList = (lst: List) => { setDishOpen(null); setListState(lst); setBarState((f) => ({ ...f, madeBy: null })); toUrl(null, lst); };
   const [sort, setSort] = useState<Sort>("new"); // DT347 (0.3.199, Coach Milan 26 November 10:43): Newest is the default; For your day keeps each source's own order
   const rowOfMeal = (m: Meal): RecipeRow => { const o = portionOf(m); return { id: m.id, title: m.title, foods: m.items.map((i) => i.food.name), steps: m.steps ?? [], kitchen: m.kitchen ?? null, source: m.from === "coach" ? "coach" : "me", cook: "", unnamed: Boolean(m.members && !m.members.named), at: m.savedAt, made: madeTimes(m), kcal: o ? Math.round(o.kcal) : null, pd: o?.pd ?? null }; };
   // the members' rows: the allergy filter and the rank for your day first (membersFor); a recipe of yours shared with members is one row, under me
@@ -327,12 +338,26 @@ export function RecipesScreen(p: AppApi) {
     takeDown={() => { fetch(`/api/members/${encodeURIComponent(member.id)}`, { method: "DELETE" }).then(() => { setMemberOpen(null); loadMembers(true); p.notify(w("recipes.takenDownForEveryMember")); }).catch(() => {}); }} />;
   if (servedOpen && !opened) return <ServedOne p={p} id={servedOpen} back={() => setServedOpen(null)} />;
   if (menuOpen && !opened && (p.state.servedMenus ?? []).some((m) => m.visit === menuOpen)) return <ServedMenu p={p} visit={menuOpen} back={() => setMenuOpen(null)} />;
+  // DT346.6b (0.3.211): Recipe builder for a dish of My meals. Save to My recipes writes one recipe, with the dish's key; the
+  // meals I ate are not touched. Cancel goes back to the dish.
+  if (builder) {
+    const d = dishes.find((x) => { return x.key === builder.fromMeal?.key; });
+    return <RecipePage key={builder.id} meal={builder} cards={[]} foods={state.foods} cook={false} state={null} pub={null} approver={approver} direct={cook.direct}
+      builder={{ line: d ? wn("recipes.builderFromMeal", d.n) : w("recipes.builderFromMealOnce"), save: w("recipes.saveToMyRecipes") }}
+      onPatch={(patch) => { const m = { ...builder, ...patch, id: builder.id, savedAt: new Date().toISOString() } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setBuilder(null); setDishOpen(null); setOpenId(m.id); }}
+      onRename={(t) => setBuilder((b) => (b ? { ...b, title: t } : b))} onMakeIt={() => {}} onPublish={() => {}} onDelete={null} close={() => setBuilder(null)} />;
+  }
+  const dishShown = dishOpen && !opened ? dishes.find((x) => { return x.key === dishOpen; }) ?? null : null;
+  if (dishShown) return <DishPage p={p} d={dishShown} back={() => setDishOpen(null)} prep={() => setBuilder(draftOfDish(dishShown, uid(), new Date().toISOString()))} />;
+  // DT346.6c: a recipe made from a dish of My meals says so, and leads back to the dish
+  const fromDishOf = (m: Meal) => { const k = m.fromMeal?.key; const d = k ? dishes.find((x) => x.key === k) : null;
+    return d ? { label: wn("recipe.fromMyMeal", d.n, { title: d.title }), open: () => { setOpenId(null); setListState("meals"); toUrl(null, "meals"); setDishOpen(d.key); } } : null; };
   // R8 to R11: the recipe's page; publishing opens the Publish sheet over it
   if (opened) return (
     <>
       <LangRecipePage onSaveNew={(x) => { const m = { ...x, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id, true)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} plannedCount={plannedCountOf(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
         pub={published[opened.id] ?? null} approver={approver} direct={cook.direct} unpublished={isCoach ? unpublishedOf(opened, published[opened.id] ?? null, state.feedback) : []}
-        onPatch={(patch) => patchMeal(opened.id, patch)} onRename={(t) => p.renameMeal(opened.id, t)}
+        onPatch={(patch) => patchMeal(opened.id, patch)} onRename={(t) => p.renameMeal(opened.id, t)} fromDish={fromDishOf(opened)}
         landing={landed && landed.id === opened.id ? (() => {
           const card = landed.title === "✓ Made today" ? state.feedback.find((f) => f.status === "eaten" && (f.recipeId === opened.id || f.meal?.id === opened.id)) : undefined;
           const canShare = Boolean(card && p.profile.coachId);
@@ -394,10 +419,11 @@ export function RecipesScreen(p: AppApi) {
         ? <RecipeInFlow flow={recipeIn} put={(f) => void saveRead(f)} putLabel={w("recipes.saveInMyRecipes")} />
         : (<>
           {/* DT346.5a (0.3.210): the lists, each with its number; the open one is lit */}
-          {rows.length > 0 && <div className="rb-chips rc-lists" role="group" aria-label={w("recipes.lists")}>
-            {([["mine", "recipes.listMine", nMine], ["others", "recipes.listOthers", nOthers]] as const).map(([k, key, n]) =>
+          {(rows.length > 0 || dishes.length > 0) && <div className="rb-chips rc-lists" role="group" aria-label={w("recipes.lists")}>
+            {([["mine", "recipes.listMine", nMine], ["others", "recipes.listOthers", nOthers], ["meals", "recipes.listMeals", dishes.length]] as const).map(([k, key, n]) =>
               <button type="button" key={k} className={`choice rc-list ${list === k ? "on" : ""}`} aria-pressed={list === k} onClick={() => setList(k)}>{w(key)} · {n}</button>)}
           </div>}
+          {list === "meals" ? <MyMeals dishes={dishes} q={dishQ} setQ={setDishQ} open={(d) => { if (d.recipe) setOpenId(d.recipe.id); else setDishOpen(d.key); }} /> : (<>
           {(rows.length > 0 || bar.madeBy) && <RecipeBar f={bar} set={setBar} sort={sort} setSort={setSort} kitchens={kitchenLines(applyFilters(listRows, { ...bar, kitchen: null }, ctx))} madeBy={madeByLines(applyFilters(listRows, { ...bar, madeBy: null }, ctx), p.coachLabel)} shown={kept.length} total={listRows.length} coachLabel={p.coachLabel} target={ctx.target} served={{ n: servedN, on: servedOn, toggle: () => setServedOn((x) => !x) }} />}
           {list === "mine" && <section className="card plate-card recipe-add" aria-label={w("recipes.addARecipe")}>
             <div className="card-top"><span>{w("recipes.addARecipe")}</span></div>
@@ -429,6 +455,7 @@ export function RecipesScreen(p: AppApi) {
             );
           })}
           {loadingMembers && !memberList && <small className="muted">{w("recipes.loadingWhatMembersShared")}</small>}
+          </>)}
         </>)}
       {sheet}
     </>
@@ -473,4 +500,33 @@ function SlotBar({ p, from, back }: { p: AppApi; from: MealFrom; back: () => voi
       </div>
     </section>
   );
+}
+
+// DT346.5c (0.3.211, board Stories313): My meals. One line per dish, the most eaten first, with how often and when last. A dish
+// with a recipe says so and opens it; one without opens its own page, with Prep steps. A search over the name and the foods.
+function MyMeals({ dishes, q, setQ, open }: { dishes: MealDish[]; q: string; setQ: (q: string) => void; open: (d: MealDish) => void }) {
+  const f = (x: string) => x.toLowerCase();
+  const shown = q.trim() ? dishes.filter((d) => f(d.title).includes(f(q.trim())) || d.last.meal.items.some((i) => f(i.food.name).includes(f(q.trim())))) : dishes;
+  return (<>
+    <section className="card rb" aria-label={w("recipebar.findARecipe")}>
+      <input className="search rb-search" aria-label={w("recipebar.searchRecipes")} placeholder={w("recipebar.searchRecipesTheFoodsIn")} value={q} onChange={(e) => setQ(e.target.value)} />
+      <small className="muted rb-count">{q.trim() ? w("recipes.dishesOf", { n: shown.length, all: dishes.length }) : wn("recipes.dishesN", dishes.length)}</small>
+    </section>
+    {dishes.length > 0 ? <small className="muted rc-lead rc-list-line">{w("recipes.listMealsLine")}</small>
+      : <section className="card recipes-empty"><small>{w("recipes.noMealsYet")}</small></section>}
+    <section className="rc-group my-meals" aria-label={w("recipes.listMeals")}>
+      {shown.map((d) => { const o = portionOf(d.last.meal), at = new Date(d.last.createdAt), photo = d.cards.find((c) => { return Boolean(c.photo); })?.photo;
+        return (
+          <button type="button" className="card recipe-tile dish-tile" key={d.key} onClick={() => open(d)} aria-label={w("recipes.open", { title: d.title })}>
+            {photo ? <img src={photo} alt="" /> : <div className="recipe-tile-blank"><span><Utensils size={28} /></span></div>}
+            <div className="recipe-tile-body">
+              <div className="card-top"><b className="tile-name">{d.title}</b><ChevronRight size={20} className="tile-go" /></div>
+              <small className="dish-eaten"><b>{wn("recipes.dishEaten", d.n, { day: (l) => dayIn(l, at) ?? dayWord(at) })}</b></small>
+              {o && <small>{w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n })}</small>}
+              {d.recipe && <span className="tile-marks"><small className="tile-mark cooked dish-has">{d.hasRecipe ? w("recipes.hasRecipe") : w("recipes.savedInMyRecipesLink")}</small></span>}
+            </div>
+          </button>);
+      })}
+    </section>
+  </>);
 }

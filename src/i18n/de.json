@@ -23456,6 +23456,74 @@
     "recipe.opensBuilder": {
       "text": "Öffnet den Rezeptbaukasten.",
       "checked": true
+    },
+    "recipes.listMeals": {
+      "text": "Meine Mahlzeiten",
+      "checked": true
+    },
+    "recipes.listMealsLine": {
+      "text": "Was ich gegessen habe, eine Zeile pro Gericht, das häufigste zuerst. Die Liste füllt sich von selbst.",
+      "checked": true
+    },
+    "recipes.dishesN": {
+      "text": "{n} Gericht|{n} Gerichte",
+      "checked": true
+    },
+    "recipes.dishesOf": {
+      "text": "{n} von {all} Gerichten",
+      "checked": true
+    },
+    "recipes.noMealsYet": {
+      "text": "Noch keine Mahlzeiten. Was du isst, kommt von selbst hierher, eine Zeile pro Gericht.",
+      "checked": true
+    },
+    "recipes.dishEaten": {
+      "text": "{n}-mal gegessen · {day}|{n}-mal gegessen · zuletzt {day}",
+      "checked": true
+    },
+    "recipes.dishEatenLine": {
+      "text": "{n}-mal gegessen, {day}|{n}-mal gegessen, zuletzt {day}",
+      "checked": true
+    },
+    "recipes.prepSteps": {
+      "text": "Zubereitungsschritte ›",
+      "checked": true
+    },
+    "recipes.prepStepsLine": {
+      "text": "Öffnet den Rezeptbaukasten, mit diesen Lebensmitteln. Dort schreibe ich die Schritte und wie viele Portionen es ergibt. Das Rezept kommt in Meine Rezepte. Meine Mahlzeiten bleiben, wie sie sind.",
+      "checked": true
+    },
+    "recipes.builderFromMeal": {
+      "text": "Aus meiner Mahlzeit, {n}-mal gegessen. Die Lebensmittel sind eingetragen. Schreib die Schritte und wie viele Portionen es ergibt.|Aus meiner Mahlzeit, {n}-mal gegessen. Die Lebensmittel sind eingetragen. Schreib die Schritte und wie viele Portionen es ergibt.",
+      "checked": true
+    },
+    "recipes.builderFromMealOnce": {
+      "text": "Aus meiner Mahlzeit. Die Lebensmittel sind eingetragen. Schreib die Schritte und wie viele Portionen es ergibt.",
+      "checked": true
+    },
+    "recipes.saveToMyRecipes": {
+      "text": "In Meine Rezepte speichern",
+      "checked": true
+    },
+    "recipe.fromMyMeal": {
+      "text": "Meins. Aus meiner Mahlzeit {title}, {n}-mal gegessen ›|Meins. Aus meiner Mahlzeit {title}, {n}-mal gegessen ›",
+      "checked": true
+    },
+    "recipes.hasRecipe": {
+      "text": "Hat ein Rezept ›",
+      "checked": true
+    },
+    "recipes.savedInMyRecipesLink": {
+      "text": "In Meine Rezepte gespeichert ›",
+      "checked": true
+    },
+    "pastmeal.hasRecipe": {
+      "text": "Hat ein Rezept: {title} ›",
+      "checked": true
+    },
+    "pastmeal.savedAsMeal": {
+      "text": "In Meine Rezepte gespeichert, als Mahlzeit ›",
+      "checked": true
     }
   }
 }

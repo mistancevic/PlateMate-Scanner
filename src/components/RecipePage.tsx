@@ -58,7 +58,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 const lineV = (k: WordKey, v?: Record<string, Val>): Val => (l) => wIn(l, k, v);
 
-export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null }: {
+export function RecipePage({ builder = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT227 (0.3.61, board Stories167): a draft of this recipe saved for later on the Plate
   saved?: { sub: string; go: () => void } | null;
@@ -94,6 +94,11 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
   originalFoods?: string[] | null;
   // RP2 (0.2.25): the readout above the Nutrition table, against your target
   pdRef?: number | null; fitPd?: (pd: number | null) => string; rates?: import("../letters").Rates | null;
+  // DT346 release 2 (0.3.211, board Stories313, DT346.6b): Recipe builder for a dish of My meals. The page opens in edit with
+  // the dish's foods, says where they came from, and saves with its own words; Cancel leaves it, and nothing is written.
+  builder?: { line: string; save: string } | null;
+  // DT346.6c: the line of origin of a recipe made from a dish of My meals; a tap opens the dish
+  fromDish?: { label: string; open: () => void } | null;
 }) {
   // R8 (0.2.31): the page has its own address while it is open; Back goes to the list
   useBack(true, close, recipePath(meal.id));
@@ -148,7 +153,7 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
   const saveName = () => { if (naming !== null) { const t = naming.trim(); if (t && t !== meal.title) onRename(t); setNaming(null); } };
   // ---- edit mode (R11): a draft of the foods, the grams and the steps; nothing changes until Save changes ----
   // DT80: Edit also says what the recipe makes, 8 sarmas; empty or 1, and the Plate divides it by weight as before
-  const [edit, setEdit] = useState<{ items: Ingredient[]; steps: string[]; optional: NonNullable<Meal["optional"]>; makesN: string; makesUnit: string } | null>(null);
+  const [edit, setEdit] = useState<{ items: Ingredient[]; steps: string[]; optional: NonNullable<Meal["optional"]>; makesN: string; makesUnit: string } | null>(() => (builder ? { items: meal.items.map((i) => ({ ...i })), steps: [...(meal.steps ?? [])], optional: [], makesN: "", makesUnit: "" } : null));
   const [newPart, setNewPart] = useState<string | null>(null);
   // DT81: parts and optional foods in Edit only when the recipe has them, or on a tap
   const [partsOpen, setPartsOpen] = useState(false);
@@ -331,6 +336,7 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
       <button className="link rq-back" onClick={close}><ChevronLeft size={18} /> {backLabel ?? w("recipe.recipes")}</button>
       {/* 0.2.56 (board DS4, G, Milan 08:49): the page's title comes first, under Back; then the photo */}
       {edit && <span className="rq-editing">{w("recipe.editingTheRecipe")}</span>}
+      {builder && <small className="muted rq-builder-line">{builder.line}</small>}
       {/* the name: tap to rename (the dashed field, as on the Plate) */}
       {naming !== null
         ? <input className="title-input rq-name-input" aria-label={w("recipe.nameOfTheRecipe")} autoFocus value={naming} onChange={(e) => setNaming(e.target.value)} onBlur={saveName} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} enterKeyHint="done" maxLength={80} />
@@ -339,13 +345,15 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
       {/* DT346 (0.3.210): Meal or Recipe, then the kitchen's mark */}
       {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
       {!edit && became && <p className="insight rq-became" role="status">{w("recipe.becameRecipe", { title: meal.title })}</p>}
+      {!edit && fromDish && <button type="button" className="link rq-from-meal" onClick={fromDish.open}>{fromDish.label}</button>}
       {/* DT90 (0.2.87, board Stories58): Chef Mealan's dinner says who made it, around which food, and when */}
       {meal.byChef && <small className="rq-label rq-bychef">{w("recipe.byChef", { kitchen: meal.byChef.kitchen, meal: mealV(meal.byChef.meal, true), around: aroundV(meal.byChef.around), date: dateText(new Date(meal.byChef.at), { day: "numeric", month: "long" }) })}</small>}
       {/* DT81 (Milan 23 October 12:48 to 15:11): what the whole recipe makes is its label, under the name */}
       {makesN ? <small className="rq-label">{w("recipe.wholeMakes", { n: makesN, unit: unitV(meal.makes!.unit, makesN), one: unitV(meal.makes!.unit, 1, ONE.ies), kcal: fmt((aggregate(meal.items).calories ?? 0) / makesN, 0) })}</small>
         : serves > 1 ? <small className="rq-label muted">{w("recipe.wholeByWeight", { n: serves })}</small> : null}
       {top}
-      {/* R8: the photos first */}
+      {/* R8: the photos first; Recipe builder for a dish of My meals has none yet (DT346.6b) */}
+      {!builder && (<>
       {/* DT254 (0.3.105, board Stories187): a recipe whose every step has a picture: the cover is its video */}
       {video && (drawn || !pk || pk === list[0] || list.length === 0)
         ? <CoverVideo title={meal.title} pics={video} cover={list[0] ?? video[video.length - 1].src} coverAlt={w("recipe.coverOf", { title: meal.title })} onWords={() => setWatching(true)}
@@ -421,6 +429,7 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
       {!coverToday && !drawn && !(picture && list.length === 0) && <small className="muted rq-hint">{gal.length === 0 ? w("recipe.aPhotoMakesItEasy") : full ? w("recipe.galleryFull", { max: MAX_GALLERY }) : w("recipe.galleryCount", { n: gal.length, max: MAX_GALLERY })}</small>}
       {/* DT282 (0.3.135): the row of photos offered from the cooks went; a cook opened from Your cooks adds its photo */}
       {tryPhoto && <TryPhoto meal={meal} tryPhoto={tryPhoto} use={(img) => { const list = recipePhotosOf(meal).filter((x) => x !== img); onPatch({ ...withRecipePhotos([img, ...list].slice(0, MAX_RECIPE_PHOTOS)), coverSig: sig(img) }); }} />}
+      </>)}
       {landing}
       {/* DT175a (0.3.18, board Stories123 v2): Watch the steps, when every step has its picture */}
       {/* DT254: the cover is the video now; the card stays only where the cover cannot be (a photo other than the cover shown) */}
@@ -654,11 +663,11 @@ export function RecipePage({ onSaveNew, onCardChange, onCardDelete, meal, cards,
           {ask ? askBlock : (<>
           {/* DT346.7b (0.3.210): the point where a meal becomes a recipe is the save, and the page says it before */}
           {becomes && <small className="muted rq-becomes-line">{w("recipe.becomesRecipe")}</small>}
-          <button className="pill pill-wide pill-primary" disabled={!edit.items.some((i) => i.grams > 0)} onClick={save}>{w("recipe.saveChanges")}</button>
+          <button className="pill pill-wide pill-primary" disabled={!edit.items.some((i) => i.grams > 0)} onClick={save}>{builder ? builder.save : w("recipe.saveChanges")}</button>
           {onSaveNew && <button className="pill pill-wide recipe-save-new" disabled={!edit.items.some((i) => i.grams > 0)} onClick={saveNew}>{w("make.saveAsANewRecipe")}</button>}
           </>)}
           <small className="muted rq-under">{edit.items.some((i) => i.grams > 0) ? w("recipe.theNumbersAboveFollowAs") : w("recipe.aRecipeNeedsAtLeast")}</small>
-          <button className="pill pill-wide" onClick={() => { setEdit(null); setFind(null); resetSwap(); }}>{w("recipe.cancel")}</button>
+          <button className="pill pill-wide" onClick={() => { if (builder) { close(); return; } setEdit(null); setFind(null); resetSwap(); }}>{w("recipe.cancel")}</button>
           {live && <small className="muted rq-under">{w("recipe.liveOnChefmealanComThe")}</small>}
         </>
       ) : (

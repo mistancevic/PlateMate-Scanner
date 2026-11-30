@@ -6506,5 +6506,22 @@
   "plate.savedAsMeal": "✓ Saved in My recipes, as a meal",
   "plate.youStayMeal": "You stay on the Plate. With steps it becomes a recipe.",
   "plate.youStay": "You stay on the Plate.",
-  "recipe.opensBuilder": "Opens Recipe builder."
+  "recipe.opensBuilder": "Opens Recipe builder.",
+  "recipes.listMeals": "My meals",
+  "recipes.listMealsLine": "What I ate, one line per dish, the most eaten first. It fills by itself.",
+  "recipes.dishesN": {"one": "{n} dish", "other": "{n} dishes"},
+  "recipes.dishesOf": "{n} of {all} dishes",
+  "recipes.noMealsYet": "No meals yet. What you eat comes here by itself, one line per dish.",
+  "recipes.dishEaten": {"one": "Eaten once · {day}", "other": "Eaten {n} times · last {day}"},
+  "recipes.dishEatenLine": {"one": "Eaten once, {day}", "other": "Eaten {n} times, the last {day}"},
+  "recipes.prepSteps": "Prep steps ›",
+  "recipes.prepStepsLine": "Opens Recipe builder, with these foods filled in. There I write the steps and how many portions it makes. The recipe goes to My recipes. My meals stay as they are.",
+  "recipes.builderFromMeal": {"one": "From my meal, eaten once. The foods are filled in. Write the steps and how many portions it makes.", "other": "From my meal, eaten {n} times. The foods are filled in. Write the steps and how many portions it makes."},
+  "recipes.builderFromMealOnce": "From my meal. The foods are filled in. Write the steps and how many portions it makes.",
+  "recipes.saveToMyRecipes": "Save to My recipes",
+  "recipe.fromMyMeal": {"one": "Mine. From my meal {title}, eaten once ›", "other": "Mine. From my meal {title}, eaten {n} times ›"},
+  "recipes.hasRecipe": "Has a recipe ›",
+  "recipes.savedInMyRecipesLink": "Saved in My recipes ›",
+  "pastmeal.hasRecipe": "Has a recipe: {title} ›",
+  "pastmeal.savedAsMeal": "Saved in My recipes, as a meal ›"
 }
