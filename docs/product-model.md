@@ -1,0 +1,92 @@
+# Chef Mealan product model
+
+What the product is made of: the things, their names and the rules between them. Screens and tickets change. This stays until Coach Milan changes it.
+
+- Boards are the truth for screens. This page is the truth for meaning.
+- Every ticket says which line here it builds on. If a ticket needs a change here, this page changes first, by Coach Milan's word, and then the board.
+- One page. If it grows past what reads on a phone, it gets cut, not continued.
+
+Version 1, 30 November 2026. Agreed in the brainstorm of DT346.
+
+## 1. The idea
+
+Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and eating on the go count for the day and the goals, and they are inspiration for what I make myself.
+
+## 2. The words
+
+| Word | What it means |
+|---|---|
+| Meal | What I eat: a food list with scores and macros. At home, in a restaurant, as a guest, on the go. It needs no steps. |
+| Recipe | How a dish is made: a meal expanded with steps and other info (name, portions, photo). It can be prepared and shared. |
+| Steps | What makes a dish ready to prepare. With no steps it is not ready for cooking or meal prepping. |
+| Prepare | The wide word. Cooking is one kind of preparing. Some foods are eaten as they are or combined with no cooking. |
+| The Plate | Where I build and calculate a meal for a day. |
+| Recipes | The one place for what is kept. Three lists: My recipes, From others, From my meals. |
+| Saved | Kept for the future. Saved means it is in My recipes. Nothing in between. |
+| Recipe builder | The page of a recipe in My recipes, where it gets its name, portions and steps and is shared. |
+
+## 3. The rules
+
+- R1. A meal and its recipe are two things. A restaurant meal is different from the recipe for that same meal. A meal never turns into a recipe. A recipe made from it is a second thing, and the meal stays as it was.
+- R2. Both can be planned and eaten. What I log is always a meal: my portion, that day.
+- R3. Steps decide. With steps: Prepare. With no steps: eat and log, and the button is Prep steps.
+- R4. The Plate never changes what is saved unless I say so. A changed recipe of mine asks: Update my recipe, or Save as a new one.
+- R5. A recipe from others stays as written. Save to mine makes my copy, and my edits touch only my copy.
+- R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays.
+- R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
+- R8. There is no New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish.
+
+## 4. The ways to a meal
+
+Each ends in one of three: for later, to eat now, eaten.
+
+| Way | Door |
+|---|---|
+| I build it from foods | The Plate |
+| I take a photo of it | The Plate |
+| I eat out: restaurant, guest, on the go | The Plate |
+| I have a past meal again | The Plate |
+| I prepare a recipe of mine and eat a portion | Recipes |
+| I take a recipe from others: coach, members, a link, a screenshot | Recipes |
+| Chef Mealan suggests one | Plan |
+
+The Plate is the door for what I eat. Recipes is the door for what I make. A meal I ate is the bridge from the first to the second.
+
+## 5. The three lists in Recipes
+
+- **My recipes.** What I decided to keep: my recipes, and meals I saved on purpose.
+- **From others.** Coach and members.
+- **From my meals.** What I ate. It fills by itself from the meals in my days. One item per dish, most eaten first, eating out included. Its button is Prepare it, which opens Recipe builder with the foods filled in.
+  - A meal never leaves this list. Once it has a recipe it carries the label Has a recipe and opens that recipe. The recipe links back to the meal.
+
+## 6. Who handles what
+
+| | Meal, on the Plate | Recipe |
+|---|---|---|
+| Dish | The foods and amounts for one eating | The same dish, kept, with name and portions |
+| Table | My portion, my numbers | How many portions it makes |
+| Preparation steps | None | All of them |
+| Kitchen and cooking | None | Step by step, opened from the dish |
+| Grocery store | Its foods go on the shopping list | Its ingredients go on the list, times portions |
+| Other table, on the go | Yes, a meal with no preparing | None |
+| Planned day and whole plan | Yes | Yes, as the dish of that meal |
+| Goals | Scores and macros for me, that day | Scores and macros for one portion |
+
+## 7. Still open
+
+- When and where the app asks "Save this as a recipe?" after eating. Agreed on 28 November: once, on the meal's page. To be checked against From my meals.
+- The exact words on the buttons. The board of DT346 decides them.
+- What a coach sees of a client's meals and recipes.
+- Recipe builder as a pitch for the app, and maybe a tier.
+
+## 8. Log
+
+| When | What | Who |
+|---|---|---|
+| 28 Nov 2026 | Two tools, one logic: Recipe builder makes one dish, the Plate makes my meal for a day. R4, R5, R6. | Coach Milan |
+| 30 Nov 2026, 10:05 | A meal is a food list with scores and macros. A recipe is expanded with steps and other info. | Coach Milan |
+| 30 Nov 2026, 10:22 | Steps decide, and cooking is one kind of preparing. R3. | Coach Milan |
+| 30 Nov 2026, 10:24 | A meal and its recipe are two things. R1, R2. | Coach Milan |
+| 30 Nov 2026, 10:31 | The idea is cooking and meal prep. Meals eaten out are inspiration. | Coach Milan |
+| 30 Nov 2026, 10:41 | From my meals. A meal does not leave it, it is labelled and linked. | Coach Milan |
+| 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |

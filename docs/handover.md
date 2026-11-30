@@ -4,7 +4,7 @@ The latest handover lives here, in the repo, so a new chat can start from it wit
 
 ## Start of a new chat
 
-1. Read this file, docs/ticket-form.md and docs/backlog.json.
+1. Read this file, docs/product-model.md, docs/ticket-form.md and docs/backlog.json.
 2. Ask for write access to this repo (push). Without it nothing can be committed, merged or drawn into the repo. A new session often refuses the first request because its connection to GitHub is not ready (Coach Milan 29 November 22:54: it happened in three new chats, and worked a minute later). So a refusal is not reported: wait one minute and ask again, up to three times. Only a third refusal is told to him, before any other work.
 3. Work from the state below. Do not ask again what this file answers.
 
@@ -16,9 +16,9 @@ Coach Milan pastes this whole block into a new chat. Keep it current with every 
 You are continuing Chef Mealan with me, Coach Milan. The repo is mistancevic/PlateMate-Scanner on GitHub, and you need push access to it.
 
 Start in this order, with no message to me in between:
-1. Read the newest claude/chef-mealan-handover-*.md note in this Project and the Project note claude/chef-mealan-ticket-form.md. They need no repo.
+1. Read the newest claude/chef-mealan-handover-*.md note in this Project and the Project notes claude/chef-mealan-ticket-form.md and claude/chef-mealan-product-model.md. They need no repo.
 2. Then ask for push access to the repo. A new session often refuses the first request, because its connection to GitHub is not ready yet. If it is refused, tell me nothing, wait one minute and ask again, up to three times. Only if the third try is refused, tell me, before any other work.
-3. Then read in the repo: docs/handover.md (the state, the open tickets, the canvas and the release steps), docs/ticket-form.md (how a ticket and its board are written) and docs/backlog.json (every ticket, with its state).
+3. Then read in the repo: docs/handover.md (the state, the open tickets, the canvas and the release steps), docs/ticket-form.md (how a ticket and its board are written), docs/product-model.md (what the product is made of: the words and the rules; read it before any ticket) and docs/backlog.json (every ticket, with its state).
 Do not ask me again what these answer.
 
 How we work:
@@ -38,6 +38,7 @@ How we work:
 
 How you talk to me:
 - Talk by ticket id. Short plain replies, read on a phone. One question at a time. Ask, don't report.
+- The product model (docs/product-model.md, and claude/chef-mealan-product-model.md in this Project) is the truth for meaning; boards are the truth for screens. Every ticket says which line of the model it builds on. If a ticket needs to change the model, the model changes first, by my word, and then the board (30 November 10:45).
 - I may share my screen: no tester names or contact details in replies, say "a tester". Testers are never named in the public repo.
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
@@ -59,6 +60,7 @@ After protection: DT346, to be redrawn on the model we agreed on 28 November (al
 
 - Boards are the truth. A Go needs a board Coach Milan has seen. Draw before code, bugs too.
 - Talk by ticket id. Short plain replies, read on a phone. One question at a time. Ask, don't report.
+- The product model (docs/product-model.md, and claude/chef-mealan-product-model.md in this Project) is the truth for meaning; boards are the truth for screens. Every ticket says which line of the model it builds on. If a ticket needs to change the model, the model changes first, by my word, and then the board (30 November 10:45).
 - Flow per ticket: Brainstorm, Draw (board on the canvas), Go, build, checks, merge into main, merge report.
 - Checks are agreed before code: Light, Middle or Full (Middle was called Area until 23 November, Coach Milan 08:37).
 - You never start a workflow. Coach Milan starts Preview and Promote.
@@ -94,7 +96,7 @@ B174, B176 and DT360 are merged into main as 0.3.209 (merge commit 58f79faecd, t
 - DT360: src/screens/MenuScreen.tsx: OwnerPanel (Health as the row .owner-health in .owner-health-list, red with .alarmed), OwnerTitle (the QR button .owner-share beside the title), OWNER_LINKS, TranslationsPanel (section translations). Database backups opens the list of the project's Firestore databases, because the app's database id is not in the repo. The numbers on Translations come from src/builtFacts.json (langLines, wordsInCode, srLines, srConfirmed, deLines), counted by scripts/built-counts.cjs and checked by src/builtFacts.test.ts; node scripts/built-facts.cjs writes them at every release.
 - Walkthroughs moved: health, share, owner-page (Owner page), whole-recipe-count, batch-cook, one-cook (How was it?).
 - Canvas: the boards B174, B176 and DT360 are marked built (their pictures are the drawing). Kanban published. Both language tables have release-pack.json of 0.3.209, the Srpski one app-sr.json too.
-- Nothing drawn waits for a Go now. B177 and DT346 are in brainstorm since 09:53 (on Fable); what was said and agreed is in each ticket's why in docs/backlog.json. B177: his yes at 09:56 to the question in Plan. On his switch question, told him: DT346 and B177 are the ones worth Fable.
+- Nothing drawn waits for a Go now. B177 and DT346 are in brainstorm since 09:53 (on Fable); what was said and agreed is in each ticket's why in docs/backlog.json. B177: his yes at 09:56 to the question in Plan. DT346: its model is agreed and written as docs/product-model.md, version 1 (his yes 10:47); he reads it, then DT346 is drawn. On his switch question, told him: DT346 and B177 are the ones worth Fable.
 
 What follows is the state after 0.3.207, still true.
 
