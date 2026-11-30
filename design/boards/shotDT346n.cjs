@@ -109,11 +109,19 @@ const FIX = "*:has(> .cook-mode) > *:not(.cook-mode), body:has(.cook-mode) heade
     p = await open("/my-recipes/m-bowl", { ...S.state, meals: S.state.meals.map((m) => (m.id === "m-bowl" ? withSteps : m)) }); await rqMark(p, "Recipe"); await prep(p);
     await two(p, "46-6b", ".rq-back", ".rq-mark", ".rq-steps", ".rq-actions"); await p.context().close(); });
   await run("46-7", async () => { let p = await open("/today"); await p.locator("text=Skyr oats with blueberries").first().click(); await sleep(1200); await shot(p, "46-7a"); await p.context().close();
-    p = await open("/my-recipes/m-burek"); await p.locator(".re-open").first().click(); await sleep(1300); await fix(p);
-    console.log("meal with recipe", await p.evaluate(() => (document.querySelector(".past-meal") || document.body).innerText.replace(/\n+/g, " / ").slice(0, 600)));
-    await shot(p, "46-7b-main");
-    await p.evaluate((OUT) => { const w = document.querySelector(".pm-when"); if (!w) return; w.insertAdjacentHTML("afterend", `<button type="button" class="link" style="display:block;margin:8px 0 4px;text-align:left;${OUT};padding:2px 6px">Has a recipe: Lazy Burek ›</button>`); }, OUT);
-    await shot(p, "46-7b"); await p.context().close(); });
+    // 46-7b: a meal whose recipe has steps. Coach Milan 30 November 14:58: Cook again becomes Prepare it.
+    const done = { ...S.oats, id: "m-oats", savedAt: "2026-11-30T11:00:00Z", makes: { n: 1, unit: "bowl" }, steps: ["Stir 60 g oats into 200 g skyr.", "Top with 100 g blueberries. Leave it 5 minutes."] };
+    const fb = S.state.feedback.map((f) => (f.meal.title === S.oats.title ? { ...f, recipeId: "m-oats" } : f));
+    p = await open("/today", { ...S.state, meals: [done, ...S.state.meals], feedback: fb }); await p.locator("text=Skyr oats with blueberries").first().click(); await sleep(1200);
+    console.log("7b main", await p.evaluate(() => [...document.querySelectorAll(".past-meal button")].map((b) => b.innerText.trim()).join(" | ")));
+    await p.evaluate((OUT) => { const w = document.querySelector(".pm-when"); w.insertAdjacentHTML("afterend", `<button type="button" class="link" style="display:block;margin:8px 0 4px;text-align:left;${OUT};padding:2px 6px">Has a recipe: Skyr oats with blueberries ›</button>`);
+      const a = document.querySelector(".pm-again"); a.textContent = "Prepare it"; a.style.cssText += ";" + OUT; }, OUT);
+    await shot(p, "46-7b"); await p.context().close();
+    // 46-7c: a meal I saved, with no steps yet
+    p = await open("/today"); await p.locator("text=Skyr oats with blueberries").first().click(); await sleep(1200); await p.locator(".pm-save").click(); await sleep(1500); await fix(p);
+    await p.evaluate((OUT) => { const w = document.querySelector(".pm-when"); w.insertAdjacentHTML("afterend", `<button type="button" class="link" style="display:block;margin:8px 0 4px;text-align:left;${OUT};padding:2px 6px">Saved in My recipes, as a meal ›</button>`);
+      const a = document.querySelector(".pm-again"); a.textContent = "Put it on the Plate again"; a.style.cssText += ";" + OUT; }, OUT);
+    await shot(p, "46-7c"); await p.context().close(); });
   await run("46-8", async () => { const p = await open("/plate"); await p.getByRole("button", { name: /^\+? ?Add$/ }).nth(7).click(); await sleep(700);
     await p.getByRole("button", { name: "+ Add more to your plate" }).click(); await sleep(700); await p.getByPlaceholder("Search all foods").fill("Skyr"); await sleep(900);
     await p.getByRole("button", { name: /^\+? ?Add$/ }).first().click(); await sleep(800); await p.getByRole("button", { name: "Close" }).first().click().catch(() => {}); await sleep(600); await fix(p);
