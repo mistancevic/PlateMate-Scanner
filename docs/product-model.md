@@ -6,7 +6,7 @@ What the product is made of: the things, their names and the rules between them.
 - Every ticket says which line here it builds on. If a ticket needs a change here, this page changes first, by Coach Milan's word, and then the board.
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 1.2, 30 November 2026. Agreed in the brainstorm of DT346.
+Version 1.3, 30 November 2026. Agreed in the brainstorm of DT346.
 
 ## 1. The idea
 
@@ -22,9 +22,9 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 | Prepare | The wide word: doing the steps. Cooking is one kind of preparing. Some foods are eaten as they are or combined with no cooking. The button of the step by step mode says Prepare it. |
 | Prep steps | Writing the steps. The button on a meal with no steps says Prep steps, and it opens Recipe builder. |
 | The Plate | Where I build and calculate a meal for a day. |
-| Recipes | The one place for what is kept. Three lists: My recipes, From others, From my meals. |
+| Recipes | The one place for what is kept. Three lists: My recipes, Others, My meals. |
 | Saved | Kept for the future. Saved means it is in My recipes. Nothing in between. |
-| Recipe builder | The page of a recipe in My recipes, where it gets its name, portions and steps and is shared. |
+| Recipe builder | The page of a recipe in My recipes in edit, where it gets its name, portions and steps. It has four doors and one name: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe. |
 
 ## 3. The rules
 
@@ -56,8 +56,8 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 ## 5. The three lists in Recipes
 
 - **My recipes.** What I decided to keep: my recipes, and meals I saved on purpose.
-- **From others.** Coach and members.
-- **From my meals.** What I ate. It fills by itself from the meals in my days. One item per dish, most eaten first, eating out included. Its button is Prep steps, which opens Recipe builder with the foods filled in.
+- **Others.** Coach and members.
+- **My meals.** What I ate. It fills by itself from the meals in my days. One item per dish, most eaten first, eating out included. Its button is Prep steps, which opens Recipe builder with the foods filled in.
   - A meal never leaves this list. Once it has a recipe it carries the label Has a recipe and opens that recipe. The recipe links back to the meal.
 
 ## 6. Who handles what
@@ -75,7 +75,7 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 
 ## 7. Still open
 
-- When and where the app asks "Save this as a recipe?" after eating. Agreed on 28 November: once, on the meal's page. To be checked against From my meals.
+- When and where the app asks "Save this as a recipe?" after eating. Agreed on 28 November: once, on the meal's page. To be checked against My meals.
 - The other places where the app says cook: about 320 lines. DT346 changes the button Start cooking and the lines that name it. The rest is for a ticket of its own.
 - What a coach sees of a client's meals and recipes.
 - Recipe builder as a pitch for the app, and maybe a tier.
@@ -89,7 +89,8 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 30 Nov 2026, 10:22 | Steps decide, and cooking is one kind of preparing. R3. | Coach Milan |
 | 30 Nov 2026, 10:24 | A meal and its recipe are two things. R1, R2. | Coach Milan |
 | 30 Nov 2026, 10:31 | The idea is cooking and meal prep. Meals eaten out are inspiration. | Coach Milan |
-| 30 Nov 2026, 10:41 | From my meals. A meal does not leave it, it is labelled and linked. | Coach Milan |
+| 30 Nov 2026, 10:41 | My meals. A meal does not leave it, it is labelled and linked. | Coach Milan |
 | 30 Nov 2026, 10:58 | A recipe is an upgrade of the meal. The saved copy grows, the meal in the day stays. R1. | Coach Milan |
 | 30 Nov 2026, 14:51 | Prep steps is writing the steps, Prepare it is doing them. Start cooking becomes Prepare it. R3, part 5. Found on the first board of DT346, which used Prepare it for both. | Coach Milan |
+| 30 Nov 2026, 17:06 | The lists have short names: My recipes, Others, My meals. Recipe builder says its name at every door. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |
