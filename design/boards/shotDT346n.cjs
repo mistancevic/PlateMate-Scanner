@@ -8,7 +8,7 @@ const R = process.env.BOARDS_SHOTS || "/home/claude/boards/rs346n"; fs.mkdirSync
 const S = require("./seedDT346n.cjs"); const ONLY = (process.env.ONLY || "").split(",").filter(Boolean);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const PORT = process.env.PORT || "3782";
 const OUT = "outline:3px solid #2a72d9;outline-offset:3px;border-radius:12px";
-const FIX = "header, .topbar, .bottom-nav, nav { position: static !important; } .bottom-nav, .chat-fab { display: none !important; } .toast, .snack { display: none !important; } .plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary { position: static !important; box-shadow: none !important; width: 100% !important; } main { padding-bottom: 24px !important; }";
+const FIX = "*:has(> .cook-mode) > *:not(.cook-mode), body:has(.cook-mode) header, body:has(.cook-mode) .topbar { display: none !important; } .cook-mode { position: static !important; overflow: visible !important; } .cook-mode .cook-buttons { position: static !important; } .cook-mode:has(.cook-buttons) { padding-bottom: 16px !important; } header, .topbar, .bottom-nav, nav { position: static !important; } .bottom-nav, .chat-fab { display: none !important; } .toast, .snack { display: none !important; } .plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary { position: static !important; box-shadow: none !important; width: 100% !important; } main { padding-bottom: 24px !important; }";
 (async () => {
   const s = spawn(process.execPath, ["dist/server.cjs"], { cwd: ROOT, env: { ...process.env, NODE_ENV: "production", PORT, GEMINI_API_KEY: "" }, stdio: "ignore" });
   for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${PORT}/`); break; } catch { await sleep(500); } }
@@ -50,6 +50,10 @@ const FIX = "header, .topbar, .bottom-nav, nav { position: static !important; } 
       if (mk) t.querySelector(".recipe-tile-body").insertAdjacentHTML("beforeend", `<small class="tile-mark cooked" style="${mk[1] ? "outline:2px solid #2a72d9;outline-offset:2px" : ""}">${mk[0]}</small>`); t.style.cssText += ";" + OUT + ";margin-bottom:18px"; grp.append(t); } }, [oatsHas, OUT]);
   const rqMark = (p, kind, line) => p.evaluate(([h, line, OUT]) => { const m = document.querySelector(".rq-mark"); const chip = m.firstElementChild; const row = document.createElement("div"); row.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:3px"; chip.before(row); row.innerHTML = h.replace("margin:6px 6px 0 0", "margin:0"); row.append(chip); chip.style.cssText += ";width:auto;margin:0";
     if (line) { const l = [...m.children].pop(); l.innerHTML = line; l.style.cssText += ";" + OUT + ";padding:4px 6px;display:block;margin-top:8px"; } }, [MARK(kind), line, OUT]);
+  // Coach Milan 30 November 14:51: Prep steps is writing the steps, Prepare it is doing them. Start cooking becomes Prepare it.
+  const prep = (p) => p.evaluate((OUT) => { [...document.querySelectorAll("button")].filter((b) => /^Start cooking/.test(b.innerText.trim())).forEach((b) => { b.textContent = "Prepare it ›"; b.style.cssText += ";" + OUT; });
+    const wk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), ns = []; while (wk.nextNode()) ns.push(wk.currentNode);
+    ns.forEach((n) => { if (/Start cooking/.test(n.nodeValue)) { n.nodeValue = n.nodeValue.replace(/Start cooking ›/g, "Prepare it ›").replace(/Start cooking/g, "Prepare it"); const e = n.parentElement; if (e && e.tagName !== "BUTTON") { e.dataset.pw = "1"; } } }); }, OUT);
   const run = async (name, f) => { if (ONLY.length && !ONLY.some((o) => name.startsWith(o))) return; try { await f(); } catch (e) { console.log("ERR", name, e.message.slice(0, 300)); } };
   // ================= In main, 0.3.209 =================
   await run("46-1", async () => { let p = await open("/my-recipes"); await shot(p, "46-1a"); await p.context().close();
@@ -77,7 +81,7 @@ const FIX = "header, .topbar, .bottom-nav, nav { position: static !important; } 
     await p.evaluate((OUT) => { document.querySelectorAll("header *").forEach((e) => { if (e.childElementCount === 0 && e.textContent.trim() === "Today") e.textContent = "Recipes"; });
       document.querySelector(".pm-back").textContent = "‹ From my meals"; document.querySelector(".pm-when").textContent = "Eaten 9 times, the last today";
       document.querySelector(".pm-again").classList.remove("pill-primary");
-      document.querySelector(".pm-edit").innerHTML = `<button type="button" class="pill pill-primary pill-wide" style="${OUT}">Prepare it ›</button><small class="muted" style="display:block;line-height:1.4">Opens Recipe builder with these foods. Add the steps and how many portions it makes. The recipe goes to My recipes. Your meals stay as they are.</small>`;
+      document.querySelector(".pm-edit").innerHTML = `<button type="button" class="pill pill-primary pill-wide" style="${OUT}">Prep steps ›</button><small class="muted" style="display:block;line-height:1.4">Opens Recipe builder with these foods. Write the steps and how many portions it makes. The recipe goes to My recipes. Your meals stay as they are.</small>`;
       const rows = [["Today, 07:40 · logged"], ["Yesterday, 07:40 · logged"], ["Saturday 28 November, 07:40 · logged"]].map(([t]) => `<button type="button" class="re-row re-open"><span class="re-none" aria-hidden="true">🍽️</span><span class="re-words"><b>${t}</b><span>1 portion, 360 g · DaaM good</span></span><span class="re-go" aria-hidden="true">›</span></button>`).join("");
       document.querySelector(".past-meal").insertAdjacentHTML("afterend", `<section class="card rq-eats" style="margin-top:16px;${OUT}"><b>Every time you ate it</b><small class="muted">Only you see this.</small>${rows}<button type="button" class="link" style="margin-top:8px">6 more ›</button></section>`); }, OUT);
     await shot(p, "46-5a"); await p.context().close();
@@ -96,13 +100,13 @@ const FIX = "header, .topbar, .bottom-nav, nav { position: static !important; } 
     const done = { ...oatsRec, makes: { n: 1, unit: "portion" }, steps: ["Stir 60 g oats into 200 g skyr.", "Top with 100 g blueberries. Leave it 5 minutes."] };
     const fb = S.state.feedback.map((f) => (f.meal.title === S.oats.title ? { ...f, recipeId: "m-oats" } : f));
     p = await open("/my-recipes/m-oats", { ...S.state, meals: [done, ...S.state.meals], feedback: fb });
-    await rqMark(p, "Recipe", "Mine. From my meal Skyr oats with blueberries, eaten 9 times ›"); await two(p, "46-5c", ".rq-back", ".rq-mark", ".rq-steps", ".rq-steps"); await p.context().close();
+    await rqMark(p, "Recipe", "Mine. From my meal Skyr oats with blueberries, eaten 9 times ›"); await prep(p); await two(p, "46-5c", ".rq-back", ".rq-mark", ".rq-steps", ".rq-steps"); await p.context().close();
     p = await open("/my-recipes"); await mine(p, 1); await lists(p, 2, [4, 1, 4]); await myMeals(p, true); await title(p, "From my meals · 4", "What I ate, one line per dish, the most eaten first. It fills by itself."); await shot(p, "46-5d", "JS:document.querySelector('.rb-chips')", ".recipe-tile:nth-of-type(2), .recipe-tile"); await p.context().close(); });
   await run("46-6", async () => { let p = await open("/my-recipes/m-bowl"); await rqMark(p, "Meal");
-    await p.evaluate((OUT) => { const c = document.querySelector(".rq-steps"); c.querySelector("small").textContent = "No steps yet. With steps this meal becomes a recipe: you can prepare it step by step and share it."; c.style.cssText += ";" + OUT; }, OUT);
+    await p.evaluate((OUT) => { const c = document.querySelector(".rq-steps"); c.querySelector("small").textContent = "No steps yet. With steps this meal becomes a recipe: you can prepare it step by step and share it."; c.style.cssText += ";" + OUT; }, OUT); await prep(p);
     await two(p, "46-6a", ".rq-back", ".rq-mark", ".rq-steps", ".rq-actions"); await p.context().close();
     const withSteps = { ...S.bowl, steps: ["Cook 200 g rice.", "Fry 180 g chicken breast for 8 minutes.", "Steam 150 g broccoli for 4 minutes and put it all in a bowl."] };
-    p = await open("/my-recipes/m-bowl", { ...S.state, meals: S.state.meals.map((m) => (m.id === "m-bowl" ? withSteps : m)) }); await rqMark(p, "Recipe");
+    p = await open("/my-recipes/m-bowl", { ...S.state, meals: S.state.meals.map((m) => (m.id === "m-bowl" ? withSteps : m)) }); await rqMark(p, "Recipe"); await prep(p);
     await two(p, "46-6b", ".rq-back", ".rq-mark", ".rq-steps", ".rq-actions"); await p.context().close(); });
   await run("46-7", async () => { let p = await open("/today"); await p.locator("text=Skyr oats with blueberries").first().click(); await sleep(1200); await shot(p, "46-7a"); await p.context().close();
     p = await open("/my-recipes/m-burek"); await p.locator(".re-open").first().click(); await sleep(1300); await fix(p);
@@ -117,5 +121,14 @@ const FIX = "header, .topbar, .bottom-nav, nav { position: static !important; } 
     console.log(await p.evaluate((OUT) => { const e = [...document.querySelectorAll("button, small, p, span, div")].filter((x) => x.childElementCount === 0 && /Saved in My recipes/.test(x.innerText || "")).pop(); if (!e) return "no saved line"; e.textContent = "✓ Saved in My recipes, as a meal"; e.style.cssText += ";" + OUT;
       e.insertAdjacentHTML("afterend", `<small class="muted" style="display:block;margin-top:10px;line-height:1.4;text-align:center">Add the steps there and it becomes a recipe.</small>`); return "ok " + e.tagName + "." + e.className; }, OUT));
     await shot(p, "46-8b"); await p.context().close(); });
+  // ---- the word: Start cooking in main (46-m4*), Prepare it new (46-9*) ----
+  await run("46-9", async () => { const more = btn("+ Add more to your plate"), side = btn("Add on the side");
+    let p = await open("/my-recipes/m-burek"); await p.getByRole("button", { name: "Put it on the Plate" }).click(); await sleep(1500); await fix(p);
+    await shot(p, "46-m4a", more, side); await prep(p); await shot(p, "46-9a", more, side); await p.context().close();
+    p = await open("/my-recipes/m-burek"); await p.getByRole("button", { name: "Put it on the Plate" }).click(); await sleep(1500); await p.getByRole("button", { name: /Start cooking/ }).first().click(); await sleep(1500); await fix(p);
+    await shot(p, "46-m4c"); fs.copyFileSync(`${R}/46-m4c.png`, `${R}/46-9c.png`); await p.context().close();
+    p = await open("/today"); await p.locator("header .menu-button, header .icon").last().click(); await sleep(800); await p.locator(".menu-row", { hasText: "How to" }).first().click(); await sleep(900);
+    await p.locator(".card", { hasText: "Cook hands free" }).first().click(); await sleep(900); await fix(p); await shot(p, "46-m4b");
+    await prep(p); await p.evaluate((OUT) => document.querySelectorAll("[data-pw]").forEach((e) => { e.style.cssText += ";" + OUT + ";padding:2px 4px"; }), OUT); await shot(p, "46-9b"); await p.context().close(); });
   await b.close(); s.kill();
 })();

@@ -43,9 +43,9 @@ def arrow(i, y, tap):
     x = X(i) + PW
     B.html.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{G}px;text-align:center;font-size:38px;font-weight:900;color:#2a72d9">→</div>')
     B.html.append(f'<div style="position:absolute;left:{x}px;top:{y + 44}px;width:{G}px;text-align:center;font-size:12.5px;font-weight:800;color:#2a72d9;line-height:1.3">{tap}</div>')
-def row(i0, y, rid, text, sub, screens, taps, lead=None):
+def row(i0, y, rid, text, sub, screens, taps, lead=None, pre=None):
     label(i0, y, f"{ID}.{rid} {text}", sub, len(screens)); y += 72
-    ends = [shot(X(i0 + k), y, f"46-{rid}{c}", f"{ID}.{rid}{c} {ti}", st, no) for k, (c, ti, st, no) in enumerate(screens)]
+    ends = [shot(X(i0 + k), y, f"46-{pre or rid}{c}", f"{ID}.{rid}{c} {ti}", st, no) for k, (c, ti, st, no) in enumerate(screens)]
     for k, tp in enumerate(taps):
         if tp: arrow(i0 + k, y + 300, tp)
     if lead: arrow(i0 - 1, y + 300, lead)
@@ -59,47 +59,54 @@ M2 = [("a", "Today, Today's meals", "draft", "A meal I ate, with Save in My reci
   ("b", "The meal's page", "draft", "Its foods and numbers. Save in My recipes, Put it on the Plate again."),
   ("c", "The meal's page, saved", "draft", "The two buttons become Cook again. No line says it was saved, or where the recipe is."),
   ("d", "Recipes", "draft", "It stands in Made by me, first, and looks like every recipe.")]
+M4 = [("a", "The Plate, with a recipe on it", "draft", "Further down the Plate: the steps, then Start cooking ›."),
+  ("b", "How to, Cook hands free", "draft", "Step 1 says: tap Start cooking."),
+  ("c", "The step by step mode", "draft", "It opens with Get it ready. Its own words: Cook hands free?, and Cooked › at the end.")]
+N9 = [("a", "The Plate, with a recipe on it", "changed", N + "Prepare it › where it said Start cooking ›. It opens the same mode."),
+  ("b", "How to, Cook hands free", "changed", N + "step 1 says: tap Prepare it. Four more lines of How to change the same way."),
+  ("c", "The step by step mode", "same", "No change. The mode keeps its own words in this ticket.")]
 M3 = [("a", "The Plate, a new dish", "draft", "Eat it ›, and under it Save it to My recipes."),
   ("b", "The Plate, saved", "draft", "✓ Saved in My recipes, and the name it was saved under.")]
 N4 = [("a", "My recipes", "changed", N + "three lists at the top; Made by moved into them. Every item has its mark: Meal has no steps, Recipe has steps."),
   ("b", "From others", "changed", N + "the coach's and the members' recipes in one list, as written. Add a recipe stays in My recipes."),
   ("c", "From my meals", "changed", N + "what I ate, one line per dish, the most eaten first. It fills by itself; I save nothing to get here.")]
-N5 = [("a", "The dish, from the list", "changed", N + "the meal's page, for the dish and not for one day. One main button, Prepare it ›. Under it, every time I ate it."),
-  ("b", "Recipe builder", "changed", "The recipe's page in edit, as in DT346.1d, opened with the foods filled in. " + N + "its name, the line under it, and Save to My recipes."),
-  ("c", "The recipe", "changed", N + "the mark Recipe, and one line that says whose it is and where it came from. A tap on the line opens the dish."),
+N5 = [("a", "The dish, from the list", "changed", N + "the meal's page, for the dish and not for one day. One main button, Prep steps ›: writing the steps. Under it, every time I ate it."),
+  ("b", "Recipe builder", "changed", "The recipe's page in edit, as in DT346.1d, opened by Prep steps with the foods filled in. " + N + "its name, the line under it, and Save to My recipes."),
+  ("c", "The recipe", "changed", N + "the mark Recipe, the line that says whose it is and where it came from, and Prepare it › where it said Start cooking."),
   ("d", "From my meals, after", "changed", N + "the dish stays in the list. It says Has a recipe ›, and a tap opens the recipe.")]
-N6 = [("a", "A meal I saved", "changed", N + "the mark Meal, and the Steps card says what steps do. Start cooking stays grey, as in main."),
-  ("b", "The same item, with steps", "changed", N + "its mark is Recipe, and Start cooking is open. One item, not two. The meals I ate stay as they were.")]
+N6 = [("a", "A meal I saved", "changed", N + "the mark Meal, and the Steps card says what steps do. Its two buttons are the prep steps. Prepare it › is grey until the steps are here."),
+  ("b", "The same item, with steps", "changed", N + "its mark is Recipe, and Prepare it › is open. One item, not two. The meals I ate stay as they were.")]
 N7 = [("a", "A meal in its day, no recipe", "same", "No change. Save in My recipes saves it as a meal."),
   ("b", "A meal in its day, with a recipe", "changed", N + "Has a recipe, with its name. A tap opens the recipe. The meal is untouched.")]
 N8 = [("a", "The Plate, a new dish", "same", "No change."),
   ("b", "The Plate, saved", "changed", N + "the line says it was saved as a meal, and what makes it a recipe.")]
-how = ("Top line, in main, 0.3.209: DT346.1 Recipes and what I kept, DT346.2 a meal I ate, DT346.3 the Plate. Below, the new flow whole: DT346.4 the three lists, DT346.5 from a meal to a recipe, DT346.6 a saved meal grows, DT346.7 a meal in its day, DT346.8 the Plate. A blue outline marks what is new. A sand strip in a picture means the page goes on further down.")
-words = ("30 November 2026. 10:05: meal is a food list with scores and macros. Recipe is expanded with steps and other info. 10:22: Meal by itself doesn't always require cooking but require steps to prepare. If there are no steps, it is not ready for cooking or meal prepping. 10:24: Restaurant meal is different from the Recipe for that same meal that can be prepared. Both can be planned and eaten. 10:31: Meals to be in My Recipes as an inspiration and cta to cook/prepare. 10:37: we should have some list for that as well. 10:41: Dont make it leave. Because it may feel lost. Rather label it or link it. 10:58: Meal is one thing, Recipe is an upgrade from the meal itself. Before: 23 November 19:03, confusing when the recipe is in edit mode and when the Plate is making a new recipe.")
+how = ("Top line, in main, 0.3.209: DT346.1 Recipes and what I kept, DT346.2 a meal I ate, DT346.3 the Plate, DT346.4 where it says Start cooking. Below, the new flow whole: DT346.5 the three lists, DT346.6 from a meal to a recipe, DT346.7 a saved meal grows, DT346.8 a meal in its day, DT346.9 the Plate, DT346.10 Prepare it. A blue outline marks what is new. A sand strip in a picture means the page goes on further down.")
+words = ("30 November 2026. 10:05: meal is a food list with scores and macros. Recipe is expanded with steps and other info. 10:22: Meal by itself doesn't always require cooking but require steps to prepare. If there are no steps, it is not ready for cooking or meal prepping. 10:24: Restaurant meal is different from the Recipe for that same meal that can be prepared. Both can be planned and eaten. 10:31: Meals to be in My Recipes as an inspiration and cta to cook/prepare. 10:37: we should have some list for that as well. 10:41: Dont make it leave. Because it may feel lost. Rather label it or link it. 10:58: Meal is one thing, Recipe is an upgrade from the meal itself. 14:19: If you take a second look on the board and your question, what would you say? 14:51: Yes (Prep steps is writing the steps, Prepare it is doing them). Before: 23 November 19:03, confusing when the recipe is in edit mode and when the Plate is making a new recipe.")
 parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. It replaces the board of 26 November (Stories301), which was drawn on the Eat page that is gone since DT312. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
   ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {how}"),
-  ("Builds on the product model", "docs/product-model.md, version 1.1: R1 (a meal and its recipe), R2, R3 (steps decide), R7 (the line of origin), R8, and part 5, the three lists."),
+  ("Builds on the product model", "docs/product-model.md, version 1.2: R1 (a meal and its recipe), R2, R3 (steps decide), R7 (the line of origin), R8, and part 5, the three lists."),
   ("1. The request", ""), ("Opportunity, why we act", f'<b>Where it comes from:</b> {o["from"]}<br><b>The job:</b> {o["job"]}<br><b>What stood in the way:</b> {o["kind"]}<br><b>Why now:</b> {o["why_now"]}'),
   ("Problem", t["problem"]), ("Story", t["story"]), ("In Coach Milan's words", words),
   ("2. The solution and the decision", ""), ("Now", t["now"]), ("Found while drawing", t["found"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
   ("Decision", t["decision"]), ("3. The agreement", "In the wide block at the bottom of this board.")]
 n0 = len(B.html); storyCard(B, 30, ID, t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
 def band(y, text):
-    B.html.append(f'<div style="position:absolute;left:{X(0)}px;top:{y}px;width:{10 * PW + 9 * G}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">{text}</div>')
+    B.html.append(f'<div style="position:absolute;left:{X(0)}px;top:{y}px;width:{13 * PW + 12 * G}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">{text}</div>')
 y = 30; band(y, f"In main, {MAIN}: the flow as it is"); y += 64
 yA = max(row(0, y, 1, "Recipes: what I kept", "a saved plate and a recipe", M1, ["I tap<br>Chicken<br>rice bowl", "Back.<br>I tap<br>Lazy Burek", "I tap<br>Edit<br>recipe"]),
   row(4, y, 2, "A meal I ate", "from its day into My recipes", M2, ["I tap<br>the meal", "I tap<br>Save in<br>My recipes", "I open<br>Recipes"]),
-  row(8, y, 3, "The Plate", "saving a new dish", M3, ["I tap<br>Save it<br>to My<br>recipes"]))
+  row(8, y, 3, "The Plate", "saving a new dish", M3, ["I tap<br>Save it<br>to My<br>recipes"]),
+  row(10, y, 4, "Start cooking", "where the button stands", M4, ["", ""], pre="m4"))
 y = yA + 70; band(y, "New: the flow whole, on the product model"); y += 64
-yB = max(row(0, y, 4, "Recipes: three lists", "My recipes, From others, From my meals", N4, ["I tap<br>From<br>others", "I tap<br>From my<br>meals"]),
-  row(3, y, 5, "From a meal to a recipe", "Prepare it", N5, ["I tap<br>Prepare<br>it ›", "I add the<br>steps, tap<br>Save", "I open<br>From my<br>meals"], lead="I tap<br>Skyr oats"),
-  row(7, y, 6, "A saved meal grows", "one item, its mark changes", N6, ["I write<br>the steps"]))
+yB = max(row(0, y, 5, "Recipes: three lists", "My recipes, From others, From my meals", N4, ["I tap<br>From<br>others", "I tap<br>From my<br>meals"], pre=4),
+  row(3, y, 6, "From a meal to a recipe", "Prep steps", N5, ["I tap<br>Prep<br>steps ›", "I write the<br>steps, tap<br>Save", "I open<br>From my<br>meals"], lead="I tap<br>Skyr oats", pre=5),
+  row(7, y, 7, "A saved meal grows", "one item, its mark changes", N6, ["I write<br>the steps"], pre=6))
 y = yB + 70
-yC = max(row(0, y, 7, "A meal in its day", "it points at its recipe", N7, [""]), row(3, y, 8, "The Plate", "it saves a meal", N8, ["I tap<br>Save it<br>to My<br>recipes"]))
-W = X(10) - G + 40
+yC = max(row(0, y, 8, "A meal in its day", "it points at its recipe", N7, [""], pre=7), row(3, y, 9, "The Plate", "it saves a meal", N8, ["I tap<br>Save it<br>to My<br>recipes"], pre=8), row(6, y, 10, "Prepare it", "where it said Start cooking", N9, ["", ""], pre=9))
+W = X(13) - G + 40
 y = max(yC, 30 + HT.get("card", 3000)) + 80
 acTable(B, y, W - 40, {**t, "rel": "Proposed; not agreed until Coach Milan says Go"})
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 30 November 2026 for Coach Milan's Go, on the product model, version 1.1. Ticket {ID}, Kanban column Now. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Drawn 30 November 2026 for Coach Milan's Go, on the product model, version 1.2. Redrawn 14:55 with Prep steps and Prepare it. Ticket {ID}, Kanban column Now. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/out346n.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "lines", yA, yB, yC)
