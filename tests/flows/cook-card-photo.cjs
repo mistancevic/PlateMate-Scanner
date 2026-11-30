@@ -30,7 +30,7 @@ seed.meals = [
     await p.getByRole("button", { name: "Put it on the Plate" }).first().click(); await sleep(900);
     await p.locator(".plan-line-pen").click(); await sleep(400);
     await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*(✓\s*)?Lunch/ }).first().click(); await sleep(600);
-    await p.getByRole("button", { name: "Start cooking ›" }).first().click(); await sleep(1000);
+    await p.getByRole("button", { name: "Prepare it ›" }).first().click(); await sleep(1000);
     const only = p.getByRole("button", { name: "Buttons only" }); if (await only.count()) { await only.click(); await sleep(300); }
     return { ctx, p };
   };

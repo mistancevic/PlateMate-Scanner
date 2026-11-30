@@ -7,7 +7,7 @@
 // blue border and a tick. Not in this release: the meal line No meal selected, the calendar, What do you do with it?
 // 0.3.157 (DT308, the meal model, and DT311; Coach Milan, Go 18 November 11:14), changed by the stories: Empty plate stands in the row above the foods, and the card's top says only On your plate (DT311). The read ends with What do you do with it?, three white choices; Ate it and the marked meal bring Did you eat it? back, whose chips this walkthrough looks at (DT308.4).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
-// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it under + Add more to your plate is the Plate's main step now: Eat it › or Start cooking ›, filled and pinned above the tab bar.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it under + Add more to your plate is the Plate's main step now: Eat it › or Prepare it ›, filled and pinned above the tab bar.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");

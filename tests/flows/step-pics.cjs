@@ -43,7 +43,7 @@ seed.meals = [{ id: "m-b", title: "Skyr bowl", items: [{ id: "b1", food: F(/^Sky
     ok(/2 of 2/.test(await page.locator(".rq-step-wide-next").textContent()), "DT281: 1 of 2 shows the second");
     ok(await page.locator(".rq-thumbs .rq-thumb").count() === 2 && (await page.locator(".rq-step-tag").allTextContents()).join() === "1,1", "DT280: the two step pictures are in the recipe's one gallery, each with its step number");
     // ---- cook mode: one after another ----
-    await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1300);
+    await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1300);
     const cm = page.locator(".cook-mode"); await cm.waitFor({ timeout: 8000 });
     for (const n of ["Buttons only", "Step 1 ›"]) { const x = cm.getByRole("button", { name: n, exact: true }); if (await x.count()) { await x.click(); await page.waitForTimeout(300); } }
     const inCook = await cm.locator("img.cook-pic").getAttribute("src").catch(() => null);

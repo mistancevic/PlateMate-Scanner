@@ -66,10 +66,10 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
     marks: [{ kind: "same", why: "" }, { kind: "adapted", why: "320 °F in the original" }, { kind: "same", why: "" }, { kind: "added", why: "how long to chill it" }], parts: ["Base", "Filling", "Filling", "Topping"] }) }));
   // changed by DT312 (0.3.201): How to make it is no page of its own: What you make and the steps are on the Plate
   let t = await text(page, "main");
-  ok(await page.getByRole("button", { name: "Start cooking ›" }).count() === 1 && !/How do you want to eat it|Prepare it/.test(t), "IM19, DT312: a recipe on the Plate ends with Start cooking ›; What you make and the steps are on the Plate");
+  ok(await page.getByRole("button", { name: "Prepare it ›" }).count() === 1 && !/How do you want to eat it/.test(t), "IM19, DT312: a recipe on the Plate ends with Prepare it ›; What you make and the steps are on the Plate");
   ok(await page.locator('[aria-label="What you make"] .choice.on').textContent() === "The whole recipe" && /You eat 1 slice/.test(t) && /7 slices are left\. To eat them on other days, put the recipe on Plan\./.test(t), "IM19: it makes 8, so the whole cake is made; you eat 1 slice; R16: the other 7 go on Plan, not Today");
   ok(await page.locator(".in-steps-plate .rp-orig li").count() > 0 && /Preheat|Crush the biscuits/.test(await text(page, ".in-steps-plate .rp-orig")) && /The original works with your foods as they are/.test(t), "RP1 (was IM19b): the original is the steps, and a line says it works; no steps yet: the original open below, for you only");
-  ok(await page.getByRole("button", { name: "Chef Mealan's way" }).count() === 1 && await page.getByRole("button", { name: "Start cooking ›" }).count() === 1, "RP1: Chef Mealan's way on a tap; Start cooking ›");
+  ok(await page.getByRole("button", { name: "Chef Mealan's way" }).count() === 1 && await page.getByRole("button", { name: "Prepare it ›" }).count() === 1, "RP1: Chef Mealan's way on a tap; Prepare it ›");
   await page.getByRole("button", { name: "Chef Mealan's way" }).click(); await page.waitForTimeout(900);
   t = await text(page, "main");
   ok(JSON.stringify(await page.locator(".in-steps-plate .rp-step-part").allTextContents()) === JSON.stringify(["The base", "The filling", "The topping"]) && /120 g digestive biscuits/.test(t) && /200 g cream cheese/.test(t) && /Adapted: 320 °F in the original/.test(t), "IM19: the steps drafted here, part by part, at the whole cake's grams, with the marks");

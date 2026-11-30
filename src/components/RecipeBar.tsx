@@ -42,7 +42,7 @@ export function RecipeBar({ f, set, sort, setSort, kitchens, madeBy, shown, tota
           choice, then Filters, the one place to pick several: it opens a panel downwards with every filter, Show N recipes at the end */}
       <div className="rb-chips" role="group" aria-label={w("recipebar.filters")}>
         <button type="button" className="choice rb-drop rb-sort-chip on" aria-expanded={open === "sort"} aria-controls="rb-sort" aria-label={w("recipebar.sortIs", { sort: SORTS.find((x) => x.id === sort)!.label })} onClick={() => toggle("sort")}>{SORTS.find((x) => x.id === sort)!.label} ▾</button>
-        <button type="button" className="choice rb-drop on" aria-expanded={open === "madeBy"} aria-controls="rb-madeBy" onClick={() => toggle("madeBy")} disabled={!madeBy.length && !f.madeBy}>{w("recipebar.madeBy")}: {f.madeBy ? madeByLabel(f.madeBy, coachLabel) : w("rb.all")} ▾</button>
+        {/* DT346 (0.3.210): Made by gave way to the lists above the bar, My recipes and Others */}
         <button type="button" className={`choice rb-drop rb-filters-chip ${nSet ? "on" : ""}`} aria-expanded={open === "filters"} aria-controls="rb-filters" onClick={() => toggle("filters")}>{nSet ? w("recipebar.filtersN", { n: nSet }) : w("recipebar.filters")} ▾</button>
       </div>
       {open === "sort" && (
@@ -51,7 +51,6 @@ export function RecipeBar({ f, set, sort, setSort, kitchens, madeBy, shown, tota
           <div className="rb-chips">{SORTS.map((s) => <button type="button" key={s.id} className={`choice ${sort === s.id ? "on" : ""}`} aria-pressed={sort === s.id} onClick={() => { setSort(s.id); setOpen(null); }}>{s.label}</button>)}</div>
         </div>
       )}
-      {sheet("madeBy", w("recipebar.madeBy"), madeBy, f.madeBy, (k) => set({ ...f, madeBy: k }), w("rb.all"), String(total))}
       {open === "filters" && (
         <div className="rb-sheet rb-panel" id="rb-filters" role="group" aria-label={w("recipebar.filters")}>
           <small className="rb-sheet-title">{w("rb.kitchen")}</small>

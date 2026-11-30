@@ -59,7 +59,7 @@ const U = "http://127.0.0.1:3229";
     await page.locator(".in-portion").getByRole("button", { name: "The whole recipe" }).click(); await page.waitForTimeout(500);
     // changed by DT312 (0.3.201): What you make is on the Plate; there is no How to make it page
     const mk = await text(".mk-on-plate");
-    ok(await page.getByRole("button", { name: /Prepare it/ }).count() === 0 && await page.locator(".mk-on-plate").getByRole("button", { name: "Just your plate" }).count() === 0 && /You make the whole recipe/.test(mk) && /You eat the whole recipe/.test(mk) && /nothing is left/.test(mk), "the whole recipe on the plate: How to make it makes all of it and asks nothing: " + mk.slice(0, 200));
+    ok(await page.getByRole("button", { name: "Prepare it", exact: true }).count() === 0 && await page.locator(".mk-on-plate").getByRole("button", { name: "Just your plate" }).count() === 0 && /You make the whole recipe/.test(mk) && /You eat the whole recipe/.test(mk) && /nothing is left/.test(mk), "the whole recipe on the plate: How to make it makes all of it and asks nothing: " + mk.slice(0, 200));
     // Make it from Recipes starts whole too
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(600);
     await page.locator(".recipe-tile").filter({ hasText: "Homemade apple fritters" }).click(); await page.waitForTimeout(800);

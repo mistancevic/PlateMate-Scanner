@@ -70,7 +70,7 @@ const U = "http://127.0.0.1:3215";
   await page.getByRole("button", { name: "Change the recipe" }).click(); await page.waitForTimeout(1200);
   ok(sent[0].items.find((i) => i.name === "Cream cheese").part === "Filling", "IM23: the change is asked with the recipe's parts");
   // changed by DT312 (0.3.201): no Prep page: the steps for the changed dish are asked for in the Plate's Steps card
-  ok(/No steps yet for your changed dish/.test(await text(".in-steps-plate")) && await page.getByRole("button", { name: /Prepare it/ }).count() === 0, "IM23, DT312: the Plate's Steps card is for the changed dish; no Prepare it");
+  ok(/No steps yet for your changed dish/.test(await text(".in-steps-plate")) && await page.getByRole("button", { name: "Prepare it", exact: true }).count() === 0, "IM23, DT312: the Plate's Steps card is for the changed dish; no Prepare it");
   await page.getByRole("button", { name: "Write the steps for my dish" }).first().click(); await page.waitForTimeout(900);
   const ask = sent.find((x) => Array.isArray(x.original));
   ok(ask && ask.items.some((i) => i.name === "Light cream cheese" && i.grams === 678 && i.part === "Filling") && ask.items.some((i) => i.name === "Vanilla whey protein powder" && i.grams === 60) && !ask.items.some((i) => i.name === "Cream cheese"), "IM23: the draft is asked for the changed foods, at the whole recipe's grams, with their parts");

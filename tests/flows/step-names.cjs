@@ -1,7 +1,7 @@
 // B163 (0.3.189, board Stories290; Coach Milan, Go 23 November 2026, 20:57): a food's name in a step is cut only at a comma
 // with a space after it, so Körniger Frischkäse Tworog 2,5% Fett stays whole; a pack's name (a barcode, or read from a
 // label) stays as printed, with its capitals; a basic food is in small letters (2 eggs); the name comes from the food each
-// time, so steps written before read right, on the recipe, in Edit recipe and in Start cooking.
+// time, so steps written before read right, on the recipe, in Edit recipe and in Prepare it.
 // B169 (0.3.194, board B169, canvas Page 6; Coach Milan, Go 25 November 2026, 16:04): the app's first starter foods (typical
 // values, check your pack) were saved as read from a label; they are basic foods, so a step names them in small letters.
 const { chromium } = require("playwright");

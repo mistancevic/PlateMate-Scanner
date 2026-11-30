@@ -95,7 +95,7 @@ const U = "http://127.0.0.1:3217";
   await shot("rp1c", ".rq-steps");
 
   // RP3, RP1b: Make it, Change the dish, How to make it
-  await page.getByRole("button", { name: /^(Prepare it( as it is)? ›|Put it on the Plate)$/ }).click(); await page.waitForTimeout(1200);
+  await page.getByRole("button", { name: /^(Prepare it as it is ›|Put it on the Plate)$/ } /* DT346: the recipe page says Prepare it › too */).click(); await page.waitForTimeout(1200);
   await page.getByRole("button", { name: "Change the recipe" }).click(); await page.waitForTimeout(1200);
   // changed by DT312 (0.3.201): How to make it is no page: the line about your dish, the original and What you make are on the Plate
   t = await text("main");

@@ -2,7 +2,7 @@
 // what kitchen; a banner on every tab with Turn off; weigh-in pauses; the Plate says where it serves you; a hotel hides Start
 // cooking; Chef Mealan is told the kitchen and the place with every food request; Your summary says so; days away are marked;
 // off keeps the trip and says welcome back once. Nothing in the profile changes.
-// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): in a hotel with no kitchen, Start cooking on a recipe opens the one cook as anywhere; the Make page that kept the steps to tick is gone.
+// Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): in a hotel with no kitchen, Prepare it on a recipe opens the one cook as anywhere; the Make page that kept the steps to tick is gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -84,12 +84,12 @@ const PORT = "3197", B = `http://127.0.0.1:${PORT}`;
     await page.evaluate(() => fetch("/api/swap", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ask: "x" }) }));
     await page.waitForTimeout(300);
     ok(sent && sent.eats && sent.eats.away === "a hotel with no kitchen, in Belgrade", "Chef Mealan is told: a hotel with no kitchen, in Belgrade");
-    // a hotel. changed by DT312 (0.3.201): the Make page, which kept the steps to tick with Start cooking off, is gone; Start
+    // a hotel. changed by DT312 (0.3.201): the Make page, which kept the steps to tick with Prepare it off, is gone; Start
     // cooking on a recipe opens the one cook in a hotel too. The Plate still says what the kitchen allows.
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: "Chicken rice bowl" }).click(); await page.waitForTimeout(500);
-    await page.locator(".rq-steps").getByRole("button", { name: "Start cooking", exact: true }).click(); await page.waitForTimeout(1200);
+    await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
     if (await page.getByRole("button", { name: "Clear my plate" }).count()) { await page.getByRole("button", { name: "Clear my plate" }).click(); await page.waitForTimeout(1200); }
-    ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0, "a hotel, DT312: Start cooking opens the cook; there is no Make page with steps to tick");
+    ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0, "a hotel, DT312: Prepare it opens the cook; there is no Make page with steps to tick");
     await page.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1000);
     // three days on: since Wednesday, yesterday marked travelling
     await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("chefmealan-personal")); p.travel.since = "2026-10-27T08:00:00.000Z"; localStorage.setItem("chefmealan-personal", JSON.stringify(p)); });

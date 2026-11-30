@@ -1,6 +1,7 @@
 // DT267 (0.3.117, board Stories200; Coach Milan 9 November, Go; from a tester): a meal eaten on a past day keeps its picture on
 // Plan. The row shows the picture, the whole row opens the meal: the photo large, its other photos, the numbers, the foods
-// with grams. Cook again only for a meal from a recipe; any other says Open, and inside Put it on the Plate again.
+// with grams. Prepare it only for a meal from a recipe with steps; any other says Open, and inside Put it on the Plate again.
+// Changed by story DT346 (0.3.210, board Stories313; Coach Milan 30 November 2026, 14:58): Cook again became Prepare it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -9,7 +10,7 @@ const seed = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/flows/seed.json")
 const food = (id, name, calories, protein, carbs, fats) => ({ ...seed.foods[0], id, name, brand: "", source: "label", calories, protein, carbs, fats, fiber: 0, photo: undefined, photos: undefined, icon: "🍽️" });
 const items = [[120, food("b", "Sourdough bread", 250, 9, 48, 1.5)], [60, food("h", "Cooked ham", 115, 20, 1, 3.5)], [55, food("e", "Fried egg", 196, 13.6, 0.8, 15)]].map(([g, f]) => ({ id: f.id, grams: g, locked: false, food: f }));
 const PIC = "/landing/hero/curry-m.webp", PIC2 = "/landing/hero/curry-l.webp";
-const recipe = { id: "m-r", title: "Ham and egg toast", items: structuredClone(items), portion: 235, savedAt: "2026-11-01T10:00:00.000Z" };
+const recipe = { id: "m-r", title: "Ham and egg toast", items: structuredClone(items), portion: 235, savedAt: "2026-11-01T10:00:00.000Z", steps: ["Toast the bread.", "Fry the egg."] };
 seed.meals = [recipe];
 seed.feedback = [
   { id: "f1", meal: { id: "m-out", title: "Croque madame with salad", items, portion: 235, savedAt: "2026-11-07T11:05:00.000Z" }, status: "eaten", taste: "", notes: "", createdAt: "2026-11-07T11:05:00.000Z", photo: PIC, photos: [PIC, PIC2] },
@@ -39,8 +40,8 @@ const PORT = "3489", U = `http://127.0.0.1:${PORT}`;
     ok(await rows.count() === 2, "two eaten meals on Saturday");
     const out = rows.filter({ hasText: "Croque madame" }), rec = rows.filter({ hasText: "Ham and egg toast" });
     ok((await out.locator("img.log-photo").getAttribute("src")) === PIC, "the meal read from a photo shows its picture");
-    ok(await out.getByRole("button", { name: "Open ›" }).count() === 1 && await out.getByRole("button", { name: "Cook again" }).count() === 0, "a meal with no recipe says Open, not Cook again");
-    ok(await rec.getByRole("button", { name: "Cook again" }).count() === 1, "a meal from a recipe keeps Cook again");
+    ok(await out.getByRole("button", { name: "Open ›" }).count() === 1 && await out.getByRole("button", { name: "Prepare it" }).count() === 0, "a meal with no recipe says Open, not Prepare it");
+    ok(await rec.getByRole("button", { name: "Prepare it" }).count() === 1, "a meal from a recipe with steps says Prepare it");
     const small = await rows.locator("button").evaluateAll((xs) => xs.filter((x) => x.getBoundingClientRect().height < 44).length);
     ok(small === 0, "the row's buttons are at least 44 px");
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "the day fits the width");
@@ -66,10 +67,10 @@ const PORT = "3489", U = `http://127.0.0.1:${PORT}`;
     await page.locator(".past-meal").getByRole("button", { name: "Put it on the Plate again" }).click(); await page.waitForTimeout(900);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
     ok(/\/plate$/.test(page.url()) && st.items.length === 3 && st.feedback.length === 2, "the Plate holds its three foods; nothing new is logged");
-    // the recipe's meal opened: Cook again inside, no Save
+    // the recipe's meal opened: Prepare it inside, no Save
     await toSat();
     await rows.filter({ hasText: "Ham and egg toast" }).locator("b").first().click(); await page.waitForTimeout(400);
-    ok(await page.locator(".past-meal").getByRole("button", { name: "Cook again" }).count() === 1 && await page.locator(".past-meal .pm-save").count() === 0, "a recipe's meal: Cook again, no Save in My recipes");
+    ok(await page.locator(".past-meal").getByRole("button", { name: "Prepare it" }).count() === 1 && await page.locator(".past-meal .pm-save").count() === 0, "a recipe's meal: Prepare it, no Save in My recipes");
     ok(await page.locator(".past-meal .pm-thumb").count() === 0, "one photo or none: no row of small photos");
     // Srpski and German
     for (const l of ["sr-Latn", "de"]) {

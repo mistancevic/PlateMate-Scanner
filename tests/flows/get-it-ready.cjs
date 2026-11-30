@@ -35,7 +35,7 @@ const recipe = { id: "m-sa", title: "Salmon and rice", items, portion: 460, step
     await require("./adult.cjs")(page);
     await page.goto(B + "/my-recipes"); await page.waitForTimeout(1000);
     await page.getByText("Salmon and rice").first().click(); await page.waitForTimeout(800);
-    await page.locator(".rq-steps button, .rq-start button").filter({ hasText: /Start cooking|Kochen starten|Počni da kuvaš/ }).first().click(); await page.waitForTimeout(1200);
+    await page.locator(".rq-steps button, .rq-start button").filter({ hasText: /Prepare it|Zubereiten|Pripremi/ }).first().click(); await page.waitForTimeout(1200);
     const ask = page.locator(".rq-lang-cook"); if (await ask.count()) { await ask.locator(".ca-go button").nth(1).click(); await page.waitForTimeout(1200); }
     return page;
   };

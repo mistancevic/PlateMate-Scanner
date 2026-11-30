@@ -95,7 +95,7 @@ const STEPS = { steps: [
   const CE = require("./cook-eat.cjs");
   await page.locator(".plate-steps").getByRole("button", { name: /Draft the steps with Chef Mealan/ }).click(); await page.waitForTimeout(1300);
   let t = await text(page);
-  ok(await page.getByRole("button", { name: "Start cooking ›" }).count() === 1 && !/How do you want to eat it|Prepare it/.test(t), "DT89, DT312: a dinner you cook ends with Start cooking ›, not the bowl ways");
+  ok(await page.getByRole("button", { name: "Prepare it ›" }).count() === 1 && !/How do you want to eat it/.test(t), "DT89, DT312: a dinner you cook ends with Prepare it ›, not the bowl ways");
   ok(asked && asked.items.length === 5 && asked.items[4].name === "Penne, dry" && JSON.stringify(asked.cooking) === JSON.stringify(["dried oregano", "salt and pepper"]), "DT89, DT91: Chef Mealan was asked for the steps of the five foods, with the herbs");
   await page.locator(".plate-steps").getByRole("button", { name: /Show all 4/ }).click(); await page.waitForTimeout(300);
   const steps = await page.locator(".plate-steps .rp-steps li").allTextContents();

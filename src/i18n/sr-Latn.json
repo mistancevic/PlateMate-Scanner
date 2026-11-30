@@ -1150,7 +1150,7 @@
       "checked": true
     },
     "plan.cookAgain": {
-      "text": "Skuvaj ponovo",
+      "text": "Pripremi",
       "checked": true
     },
     "plan.nothingWasLoggedOnThis": {
@@ -1702,7 +1702,7 @@
       "checked": true
     },
     "recipe.editingTheRecipe": {
-      "text": "Uređivanje recepta",
+      "text": "Kreator recepta",
       "checked": true
     },
     "recipe.cover": {
@@ -1841,16 +1841,8 @@
       "text": "Original radi s tvojim namirnicama kakve jesu.",
       "checked": true
     },
-    "recipe.noStepsYet": {
-      "text": "Još nema koraka.",
-      "checked": true
-    },
-    "recipe.noStepsYetEditRecipe": {
-      "text": "Još nema koraka. Uredi recept ih dodaje.",
-      "checked": true
-    },
     "recipe.startCooking": {
-      "text": "Počni da kuvaš",
+      "text": "Pripremi ›",
       "checked": true
     },
     "recipe.saveChanges": {
@@ -1862,7 +1854,7 @@
       "checked": true
     },
     "recipe.onThePlateChangeFoods": {
-      "text": "Na Tanjiru: promeni namirnice, ili Uklopi u moj cilj postavlja današnje količine. Onda Počni da kuvaš. Recept ostaje kakav jeste.",
+      "text": "Na Tanjiru: promeni namirnice, ili Uklopi u moj cilj postavlja današnje količine. Onda Pripremi. Recept ostaje kakav jeste.",
       "checked": true
     },
     "recipe.editRecipe": {
@@ -1870,7 +1862,7 @@
       "checked": true
     },
     "recipe.changeTheRecipeItselfThe": {
-      "text": "Promeni sam recept: namirnice, grame, korake.",
+      "text": "Otvara Kreator recepta: namirnice, grame, korake.",
       "checked": true
     },
     "recipe.onChefmealanCom": {
@@ -2402,7 +2394,7 @@
       "checked": true
     },
     "steppics.startCooking": {
-      "text": "Počni da kuvaš",
+      "text": "Pripremi",
       "checked": true
     },
     "steppics.madeOnYourPhoneFrom": {
@@ -14938,7 +14930,7 @@
       "checked": true
     },
     "recipe.startCookingReadsThe": {
-      "text": "Počni da kuvaš čita korake naglas, jedan po jedan. Otvara se kad koraci postoje: koje je napisao Chef Mealan ili ti.",
+      "text": "Pripremi čita korake naglas, jedan po jedan. Otvara se kad koraci postoje: koje je napisao Chef Mealan ili ti.",
       "checked": true
     },
     "recipe.aRecipeNeedsAtLeast": {
@@ -20185,10 +20177,6 @@
       "text": "Novo",
       "checked": true
     },
-    "howto.tryIt": {
-      "text": "Uradi sada ›",
-      "checked": true
-    },
     "howto.triedIt": {
       "text": "✓ Uradio sam",
       "checked": true
@@ -20302,7 +20290,7 @@
       "checked": true
     },
     "howto.eatNow.s4": {
-      "text": "Dodirni Uklopi u moj cilj, pa Počni da kuvaš ›.",
+      "text": "Dodirni Uklopi u moj cilj, pa Pripremi ›.",
       "checked": true
     },
     "howto.photoLog.title": {
@@ -20350,7 +20338,7 @@
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Na Tanjiru izaberi Ceo recept, pa Počni da kuvaš ›.",
+      "text": "Na Tanjiru izaberi Ceo recept, pa Pripremi ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
@@ -20418,7 +20406,7 @@
       "checked": true
     },
     "howto.fitTarget.s4": {
-      "text": "Dodirni Počni da kuvaš ›.",
+      "text": "Dodirni Pripremi ›.",
       "checked": true
     },
     "howto.handsFree.title": {
@@ -20434,7 +20422,7 @@
       "checked": true
     },
     "howto.handsFree.s1": {
-      "text": "Otvori recept sa koracima i dodirni Počni da kuvaš.",
+      "text": "Otvori recept sa koracima i dodirni Pripremi.",
       "checked": true
     },
     "howto.handsFree.s2": {
@@ -20478,7 +20466,7 @@
       "checked": true
     },
     "howto.otherLang.s4": {
-      "text": "Još nije na tvom jeziku? Počni da kuvaš nudi da ga kuvaš na tvom jeziku.",
+      "text": "Još nije na tvom jeziku? Pripremi ga nudi na tvom jeziku.",
       "checked": true
     },
     "howto.busyDay.title": {
@@ -22894,7 +22882,7 @@
       "checked": true
     },
     "plate.startCooking": {
-      "text": "Počni da kuvaš ›",
+      "text": "Pripremi ›",
       "checked": true
     },
     "plate.eatIt": {
@@ -23395,6 +23383,78 @@
     },
     "pastmeal.recipeMade": {
       "text": "Recept je dao",
+      "checked": true
+    },
+    "recipe.kindMeal": {
+      "text": "Obrok",
+      "checked": true
+    },
+    "recipe.kindRecipe": {
+      "text": "Recept",
+      "checked": true
+    },
+    "recipes.lists": {
+      "text": "Liste",
+      "checked": true
+    },
+    "recipes.listMine": {
+      "text": "Moji recepti",
+      "checked": true
+    },
+    "recipes.listOthers": {
+      "text": "Od drugih",
+      "checked": true
+    },
+    "recipes.listMineLine": {
+      "text": "Šta čuvam: moji recepti i obroci koje čuvam.",
+      "checked": true
+    },
+    "recipe.becameRecipe": {
+      "text": "Sačuvano. {title} je sada recept: ima korake, pa možeš da ga pripremiš.",
+      "checked": true
+    },
+    "recipe.becomesRecipe": {
+      "text": "Sada ima korake. Kad sačuvaš, ovaj obrok postaje recept.",
+      "checked": true
+    },
+    "recipe.noStepsYetMeal": {
+      "text": "Još nema koraka. Sa koracima ovaj obrok postaje recept: možeš da ga pripremiš korak po korak i podeliš.",
+      "checked": true
+    },
+    "recipe.bothOpenBuilder": {
+      "text": "Oba otvaraju Kreator recepta.",
+      "checked": true
+    },
+    "howto.openScanner": {
+      "text": "Otvori skener ›",
+      "checked": true
+    },
+    "howto.openPlate": {
+      "text": "Otvori Tanjir ›",
+      "checked": true
+    },
+    "howto.openRecipes": {
+      "text": "Otvori Recepte ›",
+      "checked": true
+    },
+    "howto.openCalendar": {
+      "text": "Otvori Kalendar ›",
+      "checked": true
+    },
+    "plate.savedAsMeal": {
+      "text": "✓ Sačuvano u Mojim receptima, kao obrok",
+      "checked": true
+    },
+    "plate.youStayMeal": {
+      "text": "Ostaješ na Tanjiru. Sa koracima postaje recept.",
+      "checked": true
+    },
+    "plate.youStay": {
+      "text": "Ostaješ na Tanjiru.",
+      "checked": true
+    },
+    "recipe.opensBuilder": {
+      "text": "Otvara Kreator recepta.",
       "checked": true
     }
   }

@@ -2994,6 +2994,20 @@ html:has(.l-photo) { overflow-x: hidden; }
 .tile-mark, .tile-mark-chip { display: inline-block; align-self: flex-start; padding: 2px 9px; border-radius: 999px; font-size: var(--fs-small); font-weight: 700; background: var(--quiet); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 .tile-mark.cooked, .rq-mark.cooked .tile-mark-chip, .rp-mark.cooked { background: var(--good-soft); color: var(--good-text); box-shadow: none; }
 .rq-mark { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
+/* DT346 (0.3.210, board Stories313): Meal or Recipe, the app's own chip (Coach Milan 30 November 17:06: the same size), first in
+   the row of marks. Meal: no steps yet, white with a line. Recipe: it has steps, filled. */
+.tile-marks, .rq-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.rq-marks { margin-top: 0; }
+.tile-kind { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: var(--fs-small); font-weight: 700; line-height: inherit; }
+.tile-kind.meal { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.tile-kind.recipe { background: var(--ink); color: var(--surface); }
+.rc-lists { flex-wrap: nowrap; margin: 0 0 12px; }
+.rc-lists .rc-list { white-space: nowrap; }
+.rc-list-line { display: block; margin: 4px 0 12px; line-height: 1.4; }
+.rq-became { margin: 4px 0 10px; }
+.rq-swap { color: var(--brand-text); }
+.rq-becomes-line { display: block; margin: 0 0 10px; line-height: 1.4; }
+.plate-end-open { display: block; margin: 8px auto 0; }
 .rp-mark { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: var(--fs-small); font-weight: 700; background: var(--quiet); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); margin-top: 4px; }
 .pub-cooked { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; min-height: 44px; cursor: pointer; }
 .pub-cooked input { width: 22px; height: 22px; margin-top: 2px; flex: none; }

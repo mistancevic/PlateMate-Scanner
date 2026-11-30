@@ -1,4 +1,4 @@
-// Story DT317 (0.3.161, board DT317; Coach Milan, Go 18 November 19:13): Start cooking with a plate from earlier on the
+// Story DT317 (0.3.161, board DT317; Coach Milan, Go 18 November 19:13): Prepare it with a plate from earlier on the
 // Plate. Chef Mealan asks about the old plate first: Ate it, Save for later, Clear it, Cancel. Ate it now asks the meal, as
 // it does on the Plate since DT314: the calendar opens under the buttons on the day the plate was started, the nearest meal
 // marked, and nothing is logged yet. A tap on a meal logs the plate there, at the time it was started, and the recipe
@@ -11,10 +11,10 @@ const oldSeed = (sd) => { sd.items = [{ id: "o1", food: F(sd, "Skyr"), grams: 25
   sd.meals = [{ id: "r1", title: "Chicken and rice bowl", items: [{ id: "r1a", food: F(sd, "Rice"), grams: 200, locked: false }, { id: "r1b", food: F(sd, "Chicken"), grams: 190, locked: false }], portion: 390, savedAt: "2026-11-10T10:00:00Z", steps: ["Cook the rice.", "Grill the chicken.", "Put both in a bowl."] }]; };
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const toAsk = async () => { const p = await h.open({ foods: [], seed: oldSeed }); await h.tab(p, "Recipes"); await p.locator(".recipe-tile").first().click(); await p.waitForTimeout(800);
-    await p.getByRole("button", { name: "Start cooking" }).click(); await p.waitForTimeout(1200); return p; };
+    await p.getByRole("button", { name: "Prepare it" }).click(); await p.waitForTimeout(1200); return p; };
   const btn = (p, name) => p.locator(".chef-ask").getByRole("button", { name, exact: true });
   let p = await toAsk();
-  ok((await btn(p, "Ate it").count()) === 1 && (await btn(p, "Save for later").count()) === 1 && (await btn(p, "Clear it").count()) === 1 && (await btn(p, "Cancel").count()) === 1, "Start cooking with Saturday's plate on the Plate: Chef Mealan asks, with Ate it, Save for later, Clear it, Cancel");
+  ok((await btn(p, "Ate it").count()) === 1 && (await btn(p, "Save for later").count()) === 1 && (await btn(p, "Clear it").count()) === 1 && (await btn(p, "Cancel").count()) === 1, "Prepare it with Saturday's plate on the Plate: Chef Mealan asks, with Ate it, Save for later, Clear it, Cancel");
   ok(!(await p.locator(".old-ate-cal").count()), "no calendar before Ate it");
   // AC1
   await btn(p, "Ate it").click(); await p.waitForTimeout(600);
@@ -36,7 +36,7 @@ const oldSeed = (sd) => { sd.items = [{ id: "o1", food: F(sd, "Skyr"), grams: 25
   // the rest as before: Cancel goes back to the recipe with nothing changed, also after the calendar was opened
   p = await toAsk(); await btn(p, "Ate it").click(); await p.waitForTimeout(400); await btn(p, "Cancel").click(); await p.waitForTimeout(800);
   s = await h.st(p);
-  ok(s.items.length === 2 && !s.cook && s.feedback.filter((f) => f.status === "eaten").length === 0 && /Start cooking/.test(await h.main(p)), "Cancel: back on the recipe, the plate as it was, nothing logged");
+  ok(s.items.length === 2 && !s.cook && s.feedback.filter((f) => f.status === "eaten").length === 0 && /Prepare it/.test(await h.main(p)), "Cancel: back on the recipe, the plate as it was, nothing logged");
   await p.context().close();
   p = await toAsk(); await btn(p, "Save for later").click(); await p.waitForTimeout(1200); s = await h.st(p);
   ok((s.later || []).length === 1 && !!s.cook && s.feedback.filter((f) => f.status === "eaten").length === 0, "Save for later: the plate waits under Saved for later and the cooking starts, as before");

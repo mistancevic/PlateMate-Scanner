@@ -13,6 +13,10 @@ export function kitchenMark(m: Pick<Meal, "id" | "title" | "cookedAt">, cards: F
 // DT243 part two: the words live in src/i18n/en.json (recipe.mark*)
 export const MARK_WORDS = { get cooked() { return w("recipe.markCooked"); }, get paper() { return w("recipe.markPaper"); } };
 export const markWord = (k: { cooked: boolean }) => (k.cooked ? MARK_WORDS.cooked : MARK_WORDS.paper);
+// DT346 (0.3.210, board Stories313; product model R3, docs/product-model.md): a dish with steps is a Recipe, one with no steps a
+// Meal. Its own steps, or the original's steps read from a screenshot or a link, count.
+export const hasSteps = (m: { steps?: string[]; source?: { steps?: string[] } }) => (m.steps?.length ?? 0) > 0 || (m.source?.steps?.length ?? 0) > 0;
+export const kindWord = (recipe: boolean) => (recipe ? w("recipe.kindRecipe") : w("recipe.kindMeal"));
 export const markLine = (k: KitchenMark) =>
   k.cooked ? (k.at ? w("recipe.markLineCookedOn", { date: dateV(new Date(k.at), { day: "numeric", month: "long" }) }) : w("recipe.markLineCooked"))
   : w("recipe.markLinePaper");

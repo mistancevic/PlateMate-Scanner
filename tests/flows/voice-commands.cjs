@@ -29,7 +29,7 @@ const DE = ["Schneide die [[i:i1|Zwiebel]] in dünne Halbringe und brate sie 10 
       [{ ...seed, meals: [{ id: "m-pr", title: "Prebranac", items, portion: 385, steps, savedAt: "2026-11-06T18:00:00Z" }] }, lang]);
     await require("./adult.cjs")(page);
     await page.goto(B + "/my-recipes/m-pr"); await page.waitForTimeout(1200);
-    await page.locator(".rq-start button, .rq-steps button").filter({ hasText: /Počni da kuvaš|Kochen starten/ }).first().click(); await page.waitForTimeout(1200);
+    await page.locator(".rq-start button, .rq-steps button").filter({ hasText: /Pripremi|Zubereiten/ }).first().click(); await page.waitForTimeout(1200);
     page.ready = await page.locator(".cook-ready-food").allTextContents();
     await require("./ready.cjs")(page);
     return page;

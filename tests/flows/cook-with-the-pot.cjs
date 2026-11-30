@@ -51,7 +51,7 @@ const U = "http://127.0.0.1:3227";
     await page.locator(".in-portion").getByRole("button", { name: "One fritter, as the recipe makes it" }).click(); await page.waitForTimeout(500);
     ok(/An estimate: taken up in frying/.test(await text(".plate-card .row:has-text('Vegetable oil')")), "the plate counts what is taken up, an estimate");
     // changed by DT312 (0.3.201): no Prep page: What you make and the recipe's steps are on the Plate, and Chef Mealan's way is asked for there
-    ok(await page.getByRole("button", { name: /Prepare it/ }).count() === 0 && await page.getByRole("button", { name: "Start cooking ›" }).count() === 1, "DT312: the Plate ends with Start cooking ›; no Prepare it");
+    ok(await page.getByRole("button", { name: "Prepare it", exact: true }).count() === 0 && await page.getByRole("button", { name: "Prepare it ›" }).count() === 1, "DT312: the Plate ends with Prepare it ›; no Prepare it");
     const whole = page.locator(".mk-card").getByRole("button", { name: "The whole recipe" }); if (!(await whole.getAttribute("aria-pressed") === "true")) { await whole.click(); await page.waitForTimeout(300); }
     await page.getByRole("button", { name: "Chef Mealan's way" }).click(); await page.waitForTimeout(1200);
     const oilAsked = (asked?.items ?? []).find((i) => /oil/i.test(i.name));
