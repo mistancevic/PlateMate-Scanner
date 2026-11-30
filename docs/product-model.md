@@ -6,7 +6,7 @@ What the product is made of: the things, their names and the rules between them.
 - Every ticket says which line here it builds on. If a ticket needs a change here, this page changes first, by Coach Milan's word, and then the board.
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 1, 30 November 2026. Agreed in the brainstorm of DT346.
+Version 1.1, 30 November 2026. Agreed in the brainstorm of DT346.
 
 ## 1. The idea
 
@@ -27,7 +27,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 
 ## 3. The rules
 
-- R1. A meal and its recipe are two things. A restaurant meal is different from the recipe for that same meal. A meal never turns into a recipe. A recipe made from it is a second thing, and the meal stays as it was.
+- R1. A meal and its recipe are two things. A restaurant meal is different from the recipe for that same meal. The meal in its day never changes. A recipe is an upgrade of the meal: it needs steps, the food list and the rest. In My recipes a meal I saved grows into the recipe when it gets steps: one item, its mark goes from Meal to Recipe.
 - R2. Both can be planned and eaten. What I log is always a meal: my portion, that day.
 - R3. Steps decide. With steps: Prepare. With no steps: eat and log, and the button is Prep steps.
 - R4. The Plate never changes what is saved unless I say so. A changed recipe of mine asks: Update my recipe, or Save as a new one.
@@ -89,4 +89,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 30 Nov 2026, 10:24 | A meal and its recipe are two things. R1, R2. | Coach Milan |
 | 30 Nov 2026, 10:31 | The idea is cooking and meal prep. Meals eaten out are inspiration. | Coach Milan |
 | 30 Nov 2026, 10:41 | From my meals. A meal does not leave it, it is labelled and linked. | Coach Milan |
+| 30 Nov 2026, 10:58 | A recipe is an upgrade of the meal. The saved copy grows, the meal in the day stays. R1. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |
