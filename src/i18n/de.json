@@ -23174,7 +23174,7 @@
       "checked": true
     },
     "menu.ownerHint": {
-      "text": "Nur du · Admin, Dev-Daten, Deploy, Kennzahlen",
+      "text": "Nur du · Zustand, Admin, Dev-Daten, Kennzahlen",
       "checked": true
     },
     "menu.ownerWhy": {
@@ -23199,6 +23199,118 @@
     },
     "menu.supportToolsHint": {
       "text": "Sicherung, Wiederherstellen, das Log: öffnet Support",
+      "checked": true
+    },
+    "menu.health": {
+      "text": "Zustand",
+      "checked": true
+    },
+    "health.why": {
+      "text": "Nur du siehst das. Was Handys gemeldet haben und was der Server bemerkt hat. Ein Alarm bleibt, bis du ihn schließt.",
+      "checked": true
+    },
+    "health.alarms": {
+      "text": "Alarme",
+      "checked": true
+    },
+    "health.aside": {
+      "text": "Einträge beiseitegelegt",
+      "checked": true
+    },
+    "health.missing": {
+      "text": "Einträge fehlen",
+      "checked": true
+    },
+    "health.asideText": {
+      "text": "Ein Handy konnte gespeicherte Einträge nicht lesen und hat sie beiseitegelegt. Nichts wurde gelöscht.",
+      "checked": true
+    },
+    "health.missingText": {
+      "text": "Ein Konto hat viel weniger Einträge als bei seiner letzten Meldung, und von Hand wurden weniger gelöscht.",
+      "checked": true
+    },
+    "health.what": {
+      "text": "Was",
+      "checked": true
+    },
+    "health.version": {
+      "text": "Version",
+      "checked": true
+    },
+    "health.first": {
+      "text": "Zuerst gesehen",
+      "checked": true
+    },
+    "health.last": {
+      "text": "Zuletzt gesehen",
+      "checked": true
+    },
+    "health.phones": {
+      "text": "Handys",
+      "checked": true
+    },
+    "health.email": {
+      "text": "E-Mail",
+      "checked": true
+    },
+    "health.noEmail": {
+      "text": "Kein Konto auf diesem Handy",
+      "checked": true
+    },
+    "health.you": {
+      "text": "(du)",
+      "checked": true
+    },
+    "health.close": {
+      "text": "Alarm schließen",
+      "checked": true
+    },
+    "health.open": {
+      "text": "Offen",
+      "checked": true
+    },
+    "health.closed": {
+      "text": "Geschlossen",
+      "checked": true
+    },
+    "health.closedBy": {
+      "text": "Von dir geschlossen, {when}",
+      "checked": true
+    },
+    "health.none": {
+      "text": "Keine offenen Alarme",
+      "checked": true
+    },
+    "health.notRead": {
+      "text": "Der Zustand konnte nicht gelesen werden. Öffne die Seite noch einmal.",
+      "checked": true
+    },
+    "health.log": {
+      "text": "Das kritische Log",
+      "checked": true
+    },
+    "health.logEmpty": {
+      "text": "In den letzten 90 Tagen wurde nichts gemeldet.",
+      "checked": true
+    },
+    "health.logNote": {
+      "text": "90 Tage aufbewahrt. Eine Zeile enthält die Version, die Art und die Zahlen. Nur du siehst die E-Mail. Kein Lebensmittel, kein Rezept, kein Foto.",
+      "checked": true
+    },
+    "health.openHealth": {
+      "text": "Zustand öffnen ›",
+      "checked": true
+    },
+    "health.alarmsN": {
+      "text": "{n} Alarm|{n} Alarme",
+      "checked": true
+    },
+    "health.openAlarmsN": {
+      "text": "{n} offener Alarm|{n} offene Alarme",
+      "checked": true
+    },
+    "aside.openLog": {
+      "text": "Log öffnen ›",
       "checked": true
     }
   }

@@ -13,7 +13,7 @@ export type PlateAsk = { kind: "photo" | "recipe" | "slot" | "food" | "chat" | "
   // 0.3.159 (DT313, board Stories250): every kind asks on the photo's screen. backTo: where Back leads, for its words
   // (without it Back stays on the Plate); when: the day and time of a plate from earlier, for a food that would join it
   backTo?: "recipe" | "plan" | "chat"; when?: string };
-export type MenuSection = "list" | "me" | "profile" | "goal" | "life" | "week" | "shop" | "coach" | "summary" | "account" | "support" | "about" | "evals" | "metrics" | "costs" | "share" | "explorer" | "calendar" | "admin" | "settings" | "voice" | "dev" | "language" | "delete" | "howto" | "bin" | "owner" | "deploy";
+export type MenuSection = "list" | "me" | "profile" | "goal" | "life" | "week" | "shop" | "coach" | "summary" | "account" | "support" | "about" | "evals" | "metrics" | "costs" | "share" | "explorer" | "calendar" | "admin" | "settings" | "voice" | "dev" | "language" | "delete" | "howto" | "bin" | "owner" | "deploy" | "health";
 // the slot a plate is made for (0.2.2): the date, the slot and its name and time, for the line on the Plate
 // mode: "plan" fills the slot on Put it in; "eat" (from Today) records the meal for the slot on Save
 // by "line" (0.3.157): the meal was set with the Plate's pencil, not opened from Plan; the plate then ends with What do you do with it?

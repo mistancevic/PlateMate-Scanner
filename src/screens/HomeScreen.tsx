@@ -1,4 +1,6 @@
 import { ChefLine } from "../components/ChefLine";
+import { useMetricsOwner } from "./MenuScreen";
+import { healthFromToday } from "../health";
 import { HowToToday } from "../components/HowTo";
 import { w, wn, mealV, mealName, dateText, dateV, enOnly, phoneLoc, numLocale } from "../words";
 import { locOf } from "../lang";
@@ -42,6 +44,11 @@ import { NotCountedRow } from "../components/Served";
 import { CARRY_WORDS, momentOf } from "../carry";
 import { resizeImageBase64 } from "../utils/image";
 import type { Feedback, Meal } from "../pilot";
+
+// DT357 (0.3.207): the link shows for the account the server names as the owner, and for nobody else
+function AsideLogLink({ open }: { open: () => void }) {
+  return useMetricsOwner(true) ? <button type="button" className="link aside-log" onClick={open}>{w("aside.openLog")}</button> : null;
+}
 
 export function HomeScreen(p: AppApi) {
   // to the measured burn's card on Me, Goal (FT3, FT4)
@@ -215,6 +222,8 @@ export function HomeScreen(p: AppApi) {
           <section className="card aside-card" role="status" aria-label={w("aside.label")}>
             <b>{a.whole ? w("aside.wholeTitle") : one ? w(`aside.one${kind}` as "aside.oneMeal") : w("aside.partTitle")}</b>
             <small>{a.whole ? `${w("aside.wholeText")}${a.account ? ` ${w("aside.wholeAccount")}` : ""}` : one ? w(`aside.textOne${kind}` as "aside.textOneMeal") : w("aside.textPart", { what })}</small>
+            {/* DT357, release 2 (board DT357.4a, AC11 and AC12): on the owner's own phone, a link to Health at this report */}
+            <AsideLogLink open={() => { healthFromToday(true); p.openMenu("health"); }} />
             <div className="button-row aside-acts">
               <button type="button" className="pill pill-small" onClick={p.exportAside}>{w("aside.save")}</button>
               <button type="button" className="pill pill-small pill-primary" onClick={p.okAside}>{w("aside.ok")}</button>

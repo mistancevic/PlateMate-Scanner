@@ -58,7 +58,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const ct = (await c.innerText().catch(() => "")).replace(/\s+/g, " ");
     ok(await c.count() === 1 && /^One meal on this phone could not be read/.test(ct) && /Nothing was deleted\. That meal is kept aside on this phone for 30 days, and everything else is here\. Your account is untouched\./.test(ct), `DT358 AC2: the card says it in plain words (${ct.slice(0, 90)})`);
     const btns = await c.getByRole("button").allInnerTexts();
-    ok(btns.join("|") === "Save it as a file|OK" && (await c.getByRole("button").evaluateAll((bs) => bs.every((x) => x.getBoundingClientRect().height >= 44))), `DT358 AC2: its buttons are Save it as a file and OK, each at least 44 px high (${btns.join(", ")})`);
+    // DT357 (0.3.207): here, without accounts, the phone is the owner's, so the card also has Open the log › (health.cjs checks it, and that a tester has none)
+    ok(btns.join("|") === "Open the log ›|Save it as a file|OK" && (await c.getByRole("button").evaluateAll((bs) => bs.every((x) => x.getBoundingClientRect().height >= 44))), `DT358 AC2: its buttons are Save it as a file and OK, with the owner's Open the log ›, each at least 44 px high (${btns.join(", ")})`);
     for (let i = 0; i < 3; i++) { await p.reload(); await p.waitForTimeout(1500); }
     a = await aside(p); s = await st(p);
     ok(a.length === 1 && a[0].k === "cards/k2" && s.feedback.length === 2 && await p.locator(".aside-card").count() === 1 && !RED.test(await body(p)), "DT358 AC3: closed and opened three times: the part is still kept, the card is still there, nothing else changed");

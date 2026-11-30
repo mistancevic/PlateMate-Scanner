@@ -32,6 +32,7 @@ import { spotsAfterInvite } from "./src/share";
 import { tidy } from "./src/labeltable";
 import { normalizePhone } from "./src/phone";
 import { weekStats, mondayOf, addDays, type Ev } from "./src/metricsCalc";
+import { cleanSignal, takeSignal, closeAlarm, forgetAccount, healthLines, HEALTH_DAYS, type Alarm, type CountsDoc, type LogLine } from "./src/healthCore";
 import { forVisitor, isPreviewHost, slugOf, type PublicRecipe } from "./src/recipes";
 import { coverPrompt, coverVerdict, photoPrompt, COVER_MODELS, TEST_MODELS, PICTURE_PRICE, COVER_DAILY } from "./src/covers";
 import { cleanShared } from "./src/members";
@@ -207,6 +208,9 @@ app.use("/api", (req, res, next) => {
   // DT177 (0.3.20): a cooking session's two screens read and move it every 2 seconds, often from one home address; those
   // reads carry the session's code and token or the owner's sign-in, and are not counted here (joining still is)
   if (req.path === "/cook/state" || req.path === "/cook/update") return next();
+  // DT357 (0.3.207): a phone's report to Health and the owner's look at it are not counted here either: a report is at most
+  // two a day per phone and needs a sign-in, the look is the owner's alone. What Promote reads (/health/open) is counted.
+  if (req.path === "/health/signal" || req.path === "/health") return next();
   const now = Date.now();
   for (const [key, bucket] of requests)
     if (bucket.until < now) requests.delete(key);
@@ -501,6 +505,9 @@ app.post("/api/export", requireUser, async (req, res) => {
     // requests stored before 0.3.11 kept the email as typed
     if (email) out.accessRequests = [...(out.accessRequests as any[]), ...(await d.collection("accessRequests").limit(2000).get()).docs.filter((x) => String(x.get("email") || "").toLowerCase() === email && x.get("email") !== email).map((x) => ({ id: x.id, ...(x.data() as any), ipHash: undefined, ua: undefined }))];
     for (const col of ["metrics_events", "metrics_events_preview"]) out[col] = await docs(d.collection(col).where("m", "in", membersOf(uid)));
+    // DT357 (0.3.207): what this account's phones reported to Health
+    for (const col of ["health_log", "health_log_preview"]) out[col] = await docs(d.collection(col).where("uid", "==", uid));
+    for (const col of ["health_counts", "health_counts_preview"]) out[col] = (await d.collection(col).doc(uid).get()).data() ?? null;
     // the photo files by name; the phone downloads them itself (the person reads their own files), so this answer stays small
     out.photo_files = BUCKET ? (await adminStorage().bucket(BUCKET).getFiles({ prefix: `users/${uid}/` }))[0].map((f) => f.name) : [];
     res.json({ server: out });
@@ -539,6 +546,8 @@ async function deleteAccountOf(uid: string, emailIn: string) {
         const ev = await d.collection(col).where("m", "in", membersOf(uid)).get();
         for (let i = 0; i < ev.docs.length; i += 400) { const b = d.batch(); ev.docs.slice(i, i + 400).forEach((x) => b.delete(x.ref)); await b.commit(); }
       }
+      // DT357 (0.3.207): what this account's phones reported to Health goes too
+      for (const sp of ["live", "preview"] as const) await healthStore(sp).forget(uid);
       // DT169 (0.3.11): the recipes they published on chefmealan.com and the cook switch go with the account too
       for (const col of ["public_recipes", "public_recipes_preview"]) {
         const mine = await d.collection(col).where("authorUid", "==", uid).get();
@@ -841,6 +850,90 @@ const metricsOwner = (req: express.Request) => {
   return Boolean(email) && allowed.includes(email);
 };
 app.get("/api/metrics/access", requireUser, (req, res) => res.json({ owner: metricsOwner(req) }));
+// ---- Health (DT357, release 2, 0.3.207, board DT357.2c; the rules are in src/healthCore.ts) ----
+// A phone reports what it set aside (DT358) and, once a day, how many recipes, foods and meals it holds. The server keeps the
+// last counts per account, opens an alarm when records were set aside or went missing, and writes a log line for it. Kept
+// with the account's id, so the owner can help that person; never a food, a recipe or a photo. The preview keeps its own.
+type HealthStore = {
+  counts: (uid: string) => Promise<CountsDoc | null>; setCounts: (c: CountsDoc) => Promise<void>;
+  alarms: (onlyOpen: boolean) => Promise<Alarm[]>; alarm: (id: string) => Promise<Alarm | null>; putAlarm: (a: Alarm) => Promise<void>;
+  addLog: (l: LogLine) => Promise<void>; log: (since: string) => Promise<LogLine[]>; forget: (uid: string) => Promise<void>;
+};
+const memHealth: Record<"live" | "preview", { counts: Map<string, CountsDoc>; alarms: Map<string, Alarm>; log: LogLine[] }> = { live: { counts: new Map(), alarms: new Map(), log: [] }, preview: { counts: new Map(), alarms: new Map(), log: [] } };
+const healthStore = (space: "live" | "preview"): HealthStore => {
+  if (!FB_PROJECT) {
+    const m = memHealth[space];
+    return {
+      counts: async (uid) => m.counts.get(uid) ?? null, setCounts: async (c) => { m.counts.set(c.uid, c); },
+      alarms: async (onlyOpen) => [...m.alarms.values()].filter((a) => !onlyOpen || a.state === "open"), alarm: async (id) => m.alarms.get(id) ?? null, putAlarm: async (a) => { m.alarms.set(a.id, a); },
+      addLog: async (l) => { m.log.push(l); }, log: async (since) => m.log.filter((l) => l.at >= since),
+      forget: async (uid) => { m.counts.delete(uid); m.log = m.log.filter((l) => l.uid !== uid); for (const a of m.alarms.values()) m.alarms.set(a.id, forgetAccount(a, uid)); },
+    };
+  }
+  const name = (n: string) => (space === "preview" ? `${n}_preview` : n), d = db();
+  const C = d.collection(name("health_counts")), A = d.collection(name("health_alarms")), L = d.collection(name("health_log"));
+  return {
+    counts: async (uid) => ((await C.doc(uid).get()).data() as CountsDoc | undefined) ?? null, setCounts: async (c) => { await C.doc(c.uid).set(c); },
+    alarms: async (onlyOpen) => (await (onlyOpen ? A.where("state", "==", "open") : A.orderBy("last", "desc").limit(100)).get()).docs.map((x) => x.data() as Alarm),
+    alarm: async (id) => ((await A.doc(id).get()).data() as Alarm | undefined) ?? null, putAlarm: async (a) => { await A.doc(a.id).set(a); },
+    addLog: async (l) => { await L.doc(l.id).set(l); }, log: async (since) => (await L.where("at", ">=", since).orderBy("at", "desc").limit(300).get()).docs.map((x) => x.data() as LogLine),
+    forget: async (uid) => {
+      await C.doc(uid).delete();
+      const mine = await L.where("uid", "==", uid).get();
+      for (let i = 0; i < mine.docs.length; i += 400) { const b = d.batch(); mine.docs.slice(i, i + 400).forEach((x) => b.delete(x.ref)); await b.commit(); }
+      const al = await A.where("uids", "array-contains", uid).get();
+      for (const x of al.docs) await x.ref.set(forgetAccount(x.data() as Alarm, uid));
+    },
+  };
+};
+const healthSince = () => new Date(Date.now() - HEALTH_DAYS * 86400000).toISOString();
+app.post("/api/health/signal", requireUser, requireMember, async (req, res) => {
+  const sig = cleanSignal(req.body, String((req as any).uid ?? "local"), new Date().toISOString());
+  if (!sig) return res.status(400).json({ error: "Nothing to report." });
+  try {
+    const st = healthStore(spaceOf(req));
+    const r = takeSignal(sig, sig.kind === "counts" ? await st.counts(sig.uid) : null, await st.alarms(true), () => randomBytes(9).toString("hex"));
+    if (r.counts) await st.setCounts(r.counts);
+    if (r.alarm) await st.putAlarm(r.alarm);
+    if (r.log) await st.addLog(r.log);
+    res.json({ ok: true, ...(r.log ? { id: r.log.id } : {}) });
+  } catch (e) { fail(res, e); }
+});
+// the owner's page: the alarms (open first) with the e-mail of each account, and the log of the last 90 days
+const healthEmail = async (uid: string) => { if (!FB_PROJECT) return ""; try { return String((await adminAuth().getUser(uid)).email || ""); } catch { return ""; } };
+app.get("/api/health", requireUser, async (req, res) => {
+  if (!metricsOwner(req)) return res.status(403).json({ error: "For Milan's account only." });
+  try {
+    const st = healthStore(spaceOf(req)), since = healthSince(), me = String((req as any).uid ?? "local");
+    const all = (await st.alarms(false)).filter((a) => a.state === "open" || a.last >= since).sort((a, b) => (a.state === b.state ? (a.last < b.last ? 1 : -1) : a.state === "open" ? -1 : 1));
+    const mail = new Map<string, string>();
+    for (const u of new Set(all.filter((a) => a.state === "open").flatMap((a) => a.uids))) mail.set(u, await healthEmail(u));
+    const log = (await st.log(since)).sort((a, b) => (a.at < b.at ? 1 : -1));
+    const state = new Map(all.map((a) => [a.id, a]));
+    res.json({
+      open: all.filter((a) => a.state === "open").length,
+      alarms: all.map(({ uids, ...a }) => ({ ...a, phones: a.devs.length, accounts: a.state === "open" ? uids.map((u) => ({ email: mail.get(u) || "", you: u === me })) : [], devs: undefined })),
+      log: log.map(({ uid, dev, ...l }) => ({ ...l, mine: uid === me, state: state.get(l.alarm)?.state ?? "closed", closedAt: state.get(l.alarm)?.closedAt })),
+    });
+  } catch (e) { fail(res, e); }
+});
+app.post("/api/health/alarms/:id/close", requireUser, async (req, res) => {
+  if (!metricsOwner(req)) return res.status(403).json({ error: "For Milan's account only." });
+  try {
+    const st = healthStore(spaceOf(req)); const a = await st.alarm(String(req.params.id).replace(/[^\w]/g, "").slice(0, 40));
+    if (!a) return res.status(404).json({ error: "No such alarm." });
+    const c = closeAlarm(a, new Date().toISOString()); await st.putAlarm(c);
+    res.json({ ok: true, closedAt: c.closedAt });
+  } catch (e) { fail(res, e); }
+});
+// what Promote prints (AC13): how many alarms are open, each with its kind, how many, the version and the time. No account,
+// no content, so it needs no sign-in; the workflow reads it before it promotes and goes on whatever it says.
+app.get("/api/health/open", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  try { const open = await healthStore(spaceOf(req)).alarms(true); res.json({ open: open.length, lines: healthLines(open) }); }
+  catch { res.json({ open: null, lines: ["Health: could not be read."] }); }
+});
+
 // DT169 (0.3.11): join requests and book sign-ups hold names, emails and phone numbers: the owner's account only, not every
 // coach. Without METRICS_EMAILS set, any coach as before, so the owner never loses them on a deploy that lacks the setting.
 const ownerOnly = (req: express.Request) => metricsOwner(req) || !String(process.env.METRICS_EMAILS || "").trim();

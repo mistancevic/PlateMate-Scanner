@@ -3811,3 +3811,24 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .bin-intro { line-height: 1.45; margin: 0 0 14px; }
 .bin-back { background: #e6f4ea; color: #0b5c2a; padding: 10px 12px; border-radius: 12px; font-weight: 700; margin: 0 0 12px; }
 .dl-bin { display: block; margin: 8px 0 2px; line-height: 1.4; color: var(--ink, inherit); background: #fff8d6; padding: 8px 10px; border-radius: 10px; }
+
+/* DT357, release 2 (0.3.207, board DT357.2b to 2d and 4a): Health. A badge sits at the right end of its line, so the title
+   starts at the same place with or without it (Coach Milan 29 November 23:43). */
+.alarm-badge { background: var(--danger, #a8322a); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap; flex: none; }
+.menu-row .alarm-badge { margin-right: 6px; }
+.health-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.health-head b { font-size: var(--fs-section); line-height: 1.25; }
+.health-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.owner-health, .health-alarm { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+.owner-health.alarmed, .health-alarm { border: 2px solid var(--danger, #a8322a); }
+.owner-health > small, .health-alarm > small { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.health-acts { justify-content: flex-end; } .health-acts .pill { min-height: 44px; }
+.health-mail b { overflow-wrap: anywhere; }
+.health-none b { color: var(--ok, #0b5c2a); }
+.health-log-label { margin-top: 18px; }
+.health-log ul { list-style: none; margin: 0; padding: 0; }
+.health-log li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.health-log li.mine { background: #fff8d6; padding: 8px; border-radius: 8px; outline: 2px solid var(--blue, #2a72d9); }
+.health-log .open { color: var(--danger, #a8322a); font-weight: 700; } .health-log .closed { color: var(--ok, #0b5c2a); font-weight: 700; }
+.health-log-note { display: block; margin-top: 10px; line-height: 1.4; }
+.aside-card .aside-log { align-self: flex-start; font-weight: 700; min-height: 44px; padding: 0 4px; }

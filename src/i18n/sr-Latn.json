@@ -23174,7 +23174,7 @@
       "checked": true
     },
     "menu.ownerHint": {
-      "text": "Samo ti · Admin, Podaci za razvoj, Objava, Metrike",
+      "text": "Samo ti · Zdravlje, Admin, Podaci za razvoj, Metrike",
       "checked": true
     },
     "menu.ownerWhy": {
@@ -23199,6 +23199,118 @@
     },
     "menu.supportToolsHint": {
       "text": "Rezervna kopija, Vrati iz kopije, dnevnik: otvara Podršku",
+      "checked": true
+    },
+    "menu.health": {
+      "text": "Zdravlje",
+      "checked": true
+    },
+    "health.why": {
+      "text": "Samo ti ovo vidiš. Šta su telefoni prijavili i šta je server primetio. Alarm ostaje dok ga ne zatvoriš.",
+      "checked": true
+    },
+    "health.alarms": {
+      "text": "Alarmi",
+      "checked": true
+    },
+    "health.aside": {
+      "text": "Zapisi stavljeni na stranu",
+      "checked": true
+    },
+    "health.missing": {
+      "text": "Zapisi nedostaju",
+      "checked": true
+    },
+    "health.asideText": {
+      "text": "Telefon nije mogao da pročita sačuvane zapise i stavio ih je na stranu. Ništa nije obrisano.",
+      "checked": true
+    },
+    "health.missingText": {
+      "text": "Nalog ima mnogo manje zapisa nego u poslednjoj prijavi, a ručno ih je obrisano manje.",
+      "checked": true
+    },
+    "health.what": {
+      "text": "Šta",
+      "checked": true
+    },
+    "health.version": {
+      "text": "Verzija",
+      "checked": true
+    },
+    "health.first": {
+      "text": "Prvi put viđeno",
+      "checked": true
+    },
+    "health.last": {
+      "text": "Poslednji put viđeno",
+      "checked": true
+    },
+    "health.phones": {
+      "text": "Telefoni",
+      "checked": true
+    },
+    "health.email": {
+      "text": "E-pošta",
+      "checked": true
+    },
+    "health.noEmail": {
+      "text": "Na ovom telefonu nema naloga",
+      "checked": true
+    },
+    "health.you": {
+      "text": "(ti)",
+      "checked": true
+    },
+    "health.close": {
+      "text": "Zatvori alarm",
+      "checked": true
+    },
+    "health.open": {
+      "text": "Otvoren",
+      "checked": true
+    },
+    "health.closed": {
+      "text": "Zatvoren",
+      "checked": true
+    },
+    "health.closedBy": {
+      "text": "Zatvoreno s tvoje strane, {when}",
+      "checked": true
+    },
+    "health.none": {
+      "text": "Nema otvorenih alarma",
+      "checked": true
+    },
+    "health.notRead": {
+      "text": "Zdravlje nije moglo da se pročita. Otvori stranicu ponovo.",
+      "checked": true
+    },
+    "health.log": {
+      "text": "Kritični dnevnik",
+      "checked": true
+    },
+    "health.logEmpty": {
+      "text": "U poslednjih 90 dana ništa nije prijavljeno.",
+      "checked": true
+    },
+    "health.logNote": {
+      "text": "Čuva se 90 dana. Red sadrži verziju, vrstu i brojeve. Samo ti vidiš e-poštu. Bez namirnica, bez recepata, bez fotografija.",
+      "checked": true
+    },
+    "health.openHealth": {
+      "text": "Otvori Zdravlje ›",
+      "checked": true
+    },
+    "health.alarmsN": {
+      "text": "{n} alarm|{n} alarma|{n} alarma",
+      "checked": true
+    },
+    "health.openAlarmsN": {
+      "text": "{n} otvoren alarm|{n} otvorena alarma|{n} otvorenih alarma",
+      "checked": true
+    },
+    "aside.openLog": {
+      "text": "Otvori dnevnik ›",
       "checked": true
     }
   }
