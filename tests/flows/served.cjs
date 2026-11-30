@@ -258,7 +258,7 @@ const READS = [
     ok(s.photo?.who === "idea" && !!s.photo?.served && await page.locator(".sv-plate").count() === 1, "a plate kept as Served");
     await page.locator(".plan-line-pen").click(); await page.waitForTimeout(300);
     const say = await text(".for-say");
-    ok(/No meal selected: nothing is logged until you select a meal\. With Don't count it a photo's plate is kept in Recipes, under Served\./.test(say) && /A meal \(Breakfast, Lunch, Dinner\): your meal\. It counts in your day when you tap Eat or Ate it\. If it was under Served, it leaves Served\./.test(say) && await page.locator(".for-hint").count() === 0, "the pencil's sheet says what each choice does (changed by B150: No meal selected, and Don't count it keeps a photo's plate)");
+    ok(/No meal selected: nothing is logged until you select a meal\. With Don't count it a photo's plate is kept in Recipes, under Served\./.test(say) && /A meal \(Breakfast, Lunch, Dinner\): your meal\. It counts in your day when you tap Eat it or I ate it\. If it was under Served, it leaves Served\./.test(say) && await page.locator(".for-hint").count() === 0, "the pencil's sheet says what each choice does (changed by B150: No meal selected, and Don't count it keeps a photo's plate)");
     // back to a meal: your meal again, out of Served
     await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(600);
     await page.locator(".meal-line .plan-line-close").click(); await page.waitForTimeout(300); // changed by B150: the X closes edit mode
