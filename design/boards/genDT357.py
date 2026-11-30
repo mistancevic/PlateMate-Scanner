@@ -90,8 +90,8 @@ label(XR, yr, f"{ID}.5 New", "where Promote is started", span(3)); yr += 60
 yr = shot(XR, yr, "57-5a", 780, f"{ID}.5a Promote on GitHub, its first step", "changed", "<b>New, drawn:</b> the lines the step prints. Not a picture of GitHub. Promote goes on either way; there is no waiting period.") + 30
 W = XR + span(3) + 40
 y = max(yL, yr, 30 + HT.get("card", 2600)) + 80
-acTable(B, y, 2600, {**t, "rel": "Proposed; not agreed until Coach Milan says Go"})
+acTable(B, y, 2600, {**t, "rel": "Go 29 November 2026, 23:55; built in 0.3.206 (the Owner page) and 0.3.207 (Health)"})
 Hc = y + HT.get("ac", 1300) + 40
-board(FILE, t["boardTitle"], f"Drawn 29 November 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now. Pictures from the real app: before on main, {MAIN}; new drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Drawn 29 November 2026; Go 23:55, built in 0.3.206 and 0.3.207. Ticket {ID}, Kanban column Done. Pictures from the real app: before on main, {MAIN}; the new pictures are still the drawing.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/out357.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230)
