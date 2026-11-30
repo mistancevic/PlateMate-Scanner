@@ -5486,7 +5486,7 @@
       "title": "How was it? shows two portion counters, and the first one is broken",
       "epic": "plate",
       "state": "now",
-      "why": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken. 30 November 08:12: is Not 4? Count what it made related to Chef Mealan's sentence? It is off from the context at that position. Redrawn: the link right under his sentence.",
+      "why": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken. 30 November 08:12: is Not 4? Count what it made related to Chef Mealan's sentence? It is off from the context at that position. Redrawn: the link right under his sentence. 09:01, on that redraw: it is a mess now, the question is doubled and it is not clear which counter is made and which is eaten. 09:03: yes to one question, I ate, of 4 portions made, Change. Redrawn.",
       "opportunity": {
         "from": "Coach Milan 29 November 2026, 10:50, on Preview, scenario B, with a screenshot from his phone: Number of portions are two for the same job. And design is broken.",
         "job": "Say how much of a whole recipe I ate, right after eating.",
@@ -5495,37 +5495,37 @@
       },
       "problem": "For a whole recipe the page opens with two counters: Counted them? It made − 4 portions +, then Chef Mealan's You made 4 portions. How many did you eat? with − 1 portion +. They read as the same question asked twice. On a phone 360 wide the first row does not fit: the number, the word portions and the + fall onto a second line.",
       "story": "When I say how much I ate, I want one counter and one question, so that I answer and go on.",
-      "proposed": "One counter on the page. Chef Mealan's sentence stays first: You made 4 portions. How many did you eat? Right under it, the link Not 4? Count what it made ›, because it answers that sentence (Coach Milan 30 November 08:12: under what is left it is off from the context). Then − 1 portion +, the kcal line and what is left. A tap on the link opens the second counter in its place, with its label It made on a line of its own, so the row fits a phone 360 wide. Changing it changes the 4 in Chef Mealan's sentence, as now. Always makes 6? shows as now once the number differs from the recipe's.",
+      "proposed": "One question on the page: the heading How much did you eat? Chef Mealan's sentence You made 4 portions. How many did you eat? goes, because it asks the same again. One counter with its label: I ate − 1 portion +. Right under it one line: of 4 portions made · Change, so the two read as one sentence. A tap on Change opens the second counter in that line's place, with its own label on a line of its own: The recipe made − 4 portions +. Then the kcal line and what is left, as now. Always makes 6? shows as now once the number differs from the recipe's.",
       "looked_at": "Only fixing the row so it fits: two counters still read as one job. Removing the count of what it made: it is how a batch that came out as 5 is counted right (DT81).",
-      "decision": "Drawn 29 November 2026. Redrawn 30 November on Coach Milan's words of 08:12: the link sits right under Chef Mealan's sentence, not under what is left. Waits for his Go.",
+      "decision": "Drawn 29 November 2026. Redrawn twice on 30 November. 08:12: the link under what is left is off from the context. 09:01, on the redraw with the link under Chef Mealan's sentence: it is a mess, the question is doubled and it is not clear which counter is which. 09:03: yes to one question, a counter labelled I ate, the line of 4 portions made · Change, and a labelled second counter. Waits for his Go.",
       "checks": "Light, with B173 to B175: the unit tests, the build, new checks in whole-recipe-count for AC1 to AC4 at 360 wide, one-cook, how-to (I cooked a big batch follows this page), and the German sweep.",
       "board": "Stories306",
       "where": "Page 6",
       "ac": [
         {
           "id": "AC1",
-          "title": "One counter",
-          "text": "Given the whole Lazy Burek (4 portions) cooked and logged, when I tap How was it? ›, then the page shows Chef Mealan's sentence, right under it the link Not 4? Count what it made ›, and then one counter, 1 portion"
+          "title": "One question, one counter",
+          "text": "Given the whole Lazy Burek (4 portions) cooked and logged, when I tap How was it? ›, then the page asks once, How much did you eat?, shows one counter labelled I ate with 1 portion, and under it the line of 4 portions made · Change; Chef Mealan's sentence is not there"
         },
         {
           "id": "AC2",
-          "title": "The count opens",
-          "text": "Given that page, when I tap the link, then It made − 4 portions + opens in the link's place, between Chef Mealan's sentence and the counter of what I ate"
+          "title": "Change opens the count",
+          "text": "Given that page, when I tap Change, then The recipe made − 4 portions + opens in the line's place, its label on a line of its own"
         },
         {
           "id": "AC3",
           "title": "It fits",
-          "text": "Given a phone 360 wide, when the count is open, then −, the number, the word and + are on one line"
+          "text": "Given a phone 360 wide, when the count is open, then −, the number, the word and + are on one line, for both counters"
         },
         {
           "id": "AC4",
           "title": "The count still counts",
-          "text": "Given the count set to 5, when I look at the page, then Chef Mealan asks You made 5 portions. How many did you eat?, 4 portions are left, and Save keeps one fifth of the recipe as eaten"
+          "text": "Given The recipe made set to 5, when I look at the page, then 4 portions are left, the line would read of 5 portions made, and Save keeps one fifth of the recipe as eaten"
         },
         {
           "id": "AC5",
           "title": "Three languages",
-          "text": "Given Srpski or German, when the page opens, then the link and It made are in that language"
+          "text": "Given Srpski or German, when the page opens, then I ate, of 4 portions made, Change and The recipe made are in that language"
         }
       ],
       "unchanged": [
@@ -5535,11 +5535,11 @@
         "The rest of the page: How was it?, Your words, Photo, Save."
       ],
       "details": [
-        "src/components/PastMeal.tsx: the count of what it made moves under Chef Mealan's sentence, behind the link; src/index.css: its label takes the whole line.",
-        "Two new lines of words: Not {n}? Count what it made › and It made; make.countedThemItMade goes.",
+        "src/components/PastMeal.tsx: Chef Mealan's sentence leaves the form for a whole recipe; the counter of what I ate gets the label I ate; the count of what it made is a line with Change, and opens as a labelled counter; src/index.css: the labels.",
+        "Words: I ate; of {n} portions made (counted, with the recipe's unit); Change; The recipe made. make.countedThemItMade goes; Chef Mealan's line for this page is no longer shown there.",
         "The pictures: a phone 360 wide, as Coach Milan's; both rows from main, 0.3.208; the new page is drawn into the real page."
       ],
-      "short": "How was it? shows one counter; what the recipe made opens on a tap and fits a phone 360 wide"
+      "short": "How was it? asks once: I ate, a line that says what the recipe made, and Change"
     },
     {
       "id": "B178",

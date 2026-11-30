@@ -94,11 +94,14 @@ const M = {};
       await p.locator(".meal-how").first().click(); await sleep(900);
       if (!D) { await mark(p, [".pm-made"]); await p.locator(".pm-form").screenshot({ path: `${R}/76-1c.png` }); }
       else {
-        // 2c: one counter; the link right under Chef Mealan's sentence. 2d: the count opens in the link's place.
-        await p.evaluate((OUTL) => { const made = document.querySelector(".pm-made"), chef = document.querySelector(".pm-portions .chef-line"); globalThis.__made = made; made.remove();
-          chef.insertAdjacentHTML("afterend", `<button type="button" class="link pm-made-open" style="${OUTL};align-self:flex-start;min-height:44px;padding:0 4px;font-weight:700">Not 4? Count what it made ›</button>`); }, OUTL);
+        // 2c (Coach Milan 30 November 09:01 and 09:03): one question, the heading. One counter with its label, I ate. What the
+        // recipe made is a line under it, with Change. 2d: Change opens the second counter in that line's place, labelled.
+        await p.evaluate((OUTL) => { const box = document.querySelector(".pm-portions"), made = box.querySelector(".pm-made"), chef = box.querySelector(".chef-line"); globalThis.__made = made; made.remove(); chef.remove();
+          const ate = box.querySelector(".pm-count"); ate.insertAdjacentHTML("afterbegin", `<span style="font-weight:700;margin-right:6px;${OUTL}">I ate</span>`);
+          const line = `<div class="pm-made-line" style="${OUTL};flex-basis:100%;display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--muted)"><span>of 4 portions made ·</span><button type="button" class="link" style="font-weight:700;min-height:44px">Change</button></div>`;
+          const kcal = [...ate.children].find((e) => /kcal/.test(e.textContent) && !e.querySelector("button")); if (kcal) kcal.insertAdjacentHTML("beforebegin", line); else ate.insertAdjacentHTML("afterend", line); }, OUTL);
         await p.locator(".pm-form").screenshot({ path: `${R}/76-2c.png` });
-        await p.evaluate((OUTL) => { const l = document.querySelector(".pm-made-open"), made = globalThis.__made; made.style.cssText += ";" + OUTL + ";flex-wrap:wrap"; const lab = made.querySelector("small"); if (lab) { lab.textContent = "It made"; lab.style.cssText = "flex-basis:100%"; } l.replaceWith(made); }, OUTL);
+        await p.evaluate((OUTL) => { const l = document.querySelector(".pm-made-line"), made = globalThis.__made; made.style.cssText += ";" + OUTL + ";flex-basis:100%;flex-wrap:wrap;margin:6px 0"; const lab = made.querySelector("small"); if (lab) lab.outerHTML = '<span style="font-weight:700;flex-basis:100%">The recipe made</span>'; l.replaceWith(made); }, OUTL);
         await p.locator(".pm-form").screenshot({ path: `${R}/76-2d.png` }); }
       console.log("76", n, "done"); await p.context().close(); }
   } catch (e) { console.log("ERR", e.message); }
