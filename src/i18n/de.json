@@ -4734,7 +4734,7 @@
       "checked": true
     },
     "recipe.onThePlateChangeFoods": {
-      "text": "Auf dem Teller: Ändere Lebensmittel, oder An mein Ziel anpassen legt die heutigen Mengen fest. Dann Zubereiten. Das Rezept bleibt, wie es ist.",
+      "text": "Auf dem Teller: Ändere Lebensmittel, oder An mein Ziel anpassen legt die heutigen Mengen fest. Dann Kochen starten. Das Rezept bleibt, wie es ist.",
       "checked": true
     },
     "recipe.editRecipe": {
@@ -19418,7 +19418,7 @@
       "checked": true
     },
     "recipe.markLinePaper": {
-      "text": "Berechnet aus Etiketten und Nährwerttabellen, noch nicht gekocht. Koch es einmal bis zum Ende von Essen, dann steht dort Aus der Küche.",
+      "text": "Berechnet aus Etiketten und Nährwerttabellen, noch nicht gekocht. Koch es einmal, tipp auf Gegessen, dann steht dort Aus der Küche.",
       "checked": true
     },
     "recipe.unit.portions": {
@@ -20306,7 +20306,7 @@
       "checked": true
     },
     "howto.eatNow.s4": {
-      "text": "Tipp auf An mein Ziel anpassen, dann Zubereiten ›.",
+      "text": "Tipp auf An mein Ziel anpassen, dann Kochen starten ›.",
       "checked": true
     },
     "howto.photoLog.title": {
@@ -20350,19 +20350,19 @@
       "checked": true
     },
     "howto.bigBatch.s1": {
-      "text": "Öffne ein Rezept mit mehreren Stücken und tipp auf Erst ändern.",
+      "text": "Öffne ein Rezept mit mehreren Stücken und tipp auf Auf den Teller legen.",
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Wähl auf dem Teller Das ganze Rezept, dann Zubereiten ›.",
+      "text": "Wähl auf dem Teller Das ganze Rezept, dann Kochen starten ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
-      "text": "Nach dem Kochen tipp auf Gekocht. Weiter: Essen ›.",
+      "text": "Nach dem Kochen tipp auf Gekocht ›. Auf Heute tipp auf Gegessen.",
       "checked": true
     },
     "howto.bigBatch.s4": {
-      "text": "Stell ein, wie viele es wurden und wie viele du gegessen hast, und Speichern.",
+      "text": "Tipp auf Wie war es? ›, stell ein, wie viele es wurden und wie viele du gegessen hast, und Speichern.",
       "checked": true
     },
     "howto.bigBatch.s5": {
@@ -20410,7 +20410,7 @@
       "checked": true
     },
     "howto.fitTarget.s1": {
-      "text": "Öffne das Rezept und tipp auf Erst ändern.",
+      "text": "Öffne das Rezept und tipp auf Auf den Teller legen.",
       "checked": true
     },
     "howto.fitTarget.s2": {
@@ -20422,7 +20422,7 @@
       "checked": true
     },
     "howto.fitTarget.s4": {
-      "text": "Tipp auf Zubereiten ›.",
+      "text": "Tipp auf Kochen starten ›.",
       "checked": true
     },
     "howto.handsFree.title": {
@@ -20454,7 +20454,7 @@
       "checked": true
     },
     "howto.handsFree.s5": {
-      "text": "Am Ende tipp auf Gekocht. Weiter: Essen ›.",
+      "text": "Am Ende tipp auf Gekocht ›.",
       "checked": true
     },
     "howto.otherLang.title": {
@@ -20970,7 +20970,7 @@
       "checked": true
     },
     "make.forMeal": {
-      "text": "deine Mahlzeit. Sie zählt in deinem Tag, wenn du Essen oder Gegessen tippst. War sie unter Serviert, verlässt sie Serviert.",
+      "text": "deine Mahlzeit. Sie zählt in deinem Tag, wenn du Jetzt essen oder Gegessen tippst. War sie unter Serviert, verlässt sie Serviert.",
       "checked": true
     },
     "strip.goOnWithIt": {

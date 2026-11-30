@@ -1862,7 +1862,7 @@
       "checked": true
     },
     "recipe.onThePlateChangeFoods": {
-      "text": "Na Tanjiru: promeni namirnice, ili Uklopi u moj cilj postavlja današnje količine. Onda Napravi. Recept ostaje kakav jeste.",
+      "text": "Na Tanjiru: promeni namirnice, ili Uklopi u moj cilj postavlja današnje količine. Onda Počni da kuvaš. Recept ostaje kakav jeste.",
       "checked": true
     },
     "recipe.editRecipe": {
@@ -19418,7 +19418,7 @@
       "checked": true
     },
     "recipe.markLinePaper": {
-      "text": "Izračunato sa deklaracija i iz tablica namirnica, još nije skuvano. Skuvaj ga jednom, do kraja koraka Jelo, i pisaće Iz kuhinje.",
+      "text": "Izračunato sa deklaracija i iz tablica namirnica, još nije skuvano. Skuvaj ga jednom, potvrdi da je pojedeno, i pisaće Iz kuhinje.",
       "checked": true
     },
     "recipe.unit.portions": {
@@ -20306,7 +20306,7 @@
       "checked": true
     },
     "howto.eatNow.s4": {
-      "text": "Dodirni Uklopi u moj cilj, pa Pripremi ›.",
+      "text": "Dodirni Uklopi u moj cilj, pa Počni da kuvaš ›.",
       "checked": true
     },
     "howto.photoLog.title": {
@@ -20350,19 +20350,19 @@
       "checked": true
     },
     "howto.bigBatch.s1": {
-      "text": "Otvori recept od više komada i dodirni Prvo ga promeni.",
+      "text": "Otvori recept od više komada i dodirni Stavi na Tanjir.",
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Na Tanjiru izaberi Ceo recept, pa Pripremi ›.",
+      "text": "Na Tanjiru izaberi Ceo recept, pa Počni da kuvaš ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
-      "text": "Posle kuvanja dodirni Skuvano. Sledeće: Jelo ›.",
+      "text": "Posle kuvanja dodirni Skuvano ›. Na strani Danas potvrdi da je pojedeno.",
       "checked": true
     },
     "howto.bigBatch.s4": {
-      "text": "Postavi koliko je ispalo, pa koliko je pojedeno, i Sačuvaj.",
+      "text": "Dodirni Kakav je bio? ›, postavi koliko je ispalo i koliko je pojedeno, i Sačuvaj.",
       "checked": true
     },
     "howto.bigBatch.s5": {
@@ -20410,7 +20410,7 @@
       "checked": true
     },
     "howto.fitTarget.s1": {
-      "text": "Otvori recept i dodirni Prvo ga promeni.",
+      "text": "Otvori recept i dodirni Stavi na Tanjir.",
       "checked": true
     },
     "howto.fitTarget.s2": {
@@ -20422,7 +20422,7 @@
       "checked": true
     },
     "howto.fitTarget.s4": {
-      "text": "Dodirni Pripremi ›.",
+      "text": "Dodirni Počni da kuvaš ›.",
       "checked": true
     },
     "howto.handsFree.title": {
@@ -20454,7 +20454,7 @@
       "checked": true
     },
     "howto.handsFree.s5": {
-      "text": "Na kraju dodirni Skuvano. Sledeće: Jelo ›.",
+      "text": "Na kraju dodirni Skuvano ›.",
       "checked": true
     },
     "howto.otherLang.title": {
@@ -20970,7 +20970,7 @@
       "checked": true
     },
     "make.forMeal": {
-      "text": "tvoj obrok. Računa se u tvoj dan kada dodirneš Jelo ili potvrdiš da je pojedeno. Ako je bio pod Posluženo, odatle izlazi.",
+      "text": "tvoj obrok. Računa se u tvoj dan kada dodirneš Jedi ili potvrdiš da je pojedeno. Ako je bio pod Posluženo, odatle izlazi.",
       "checked": true
     },
     "strip.goOnWithIt": {
