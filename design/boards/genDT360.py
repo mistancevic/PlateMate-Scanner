@@ -39,12 +39,13 @@ R1 = [("a", "The Owner page, an alarm open", "draft", "Health is a card with its
   ("b", "Health", "draft", "The alarm, Close alarm, and the critical log under it."),
   ("c", "The Owner page, nothing open", "draft", "The same card, calm: No open alarms, and still the button.")]
 T1 = ["I tap<br>Open<br>Health ›", ""]
-R2 = [("a", "The Owner page, an alarm open", "changed", "<b>New:</b> Health is the first row: icon, title, what is open, the red number on the right, the arrow. No button. Under the rows: Links, six rows that open outside the app."),
+R2 = [("a", "The Owner page, an alarm open", "changed", "<b>New:</b> Health is the first row, no button. Share is the QR icon beside the title; its row is gone. Under the rows: Links, with one row Translations."),
   ("b", "Health", "same", "No change. It opens with a tap anywhere on the row."),
-  ("c", "The Owner page, nothing open", "changed", "<b>New:</b> the row is calm: no red, no number, No open alarms. Links as in DT360.2a.")]
-T2 = ["I tap<br>the row<br>Health", ""]
-how = ("DT360.1: the Owner page as in main, 0.3.207, with an alarm open and with none. DT360.2 new: the same page with Health as a row and the group Links. One page, so the flow is short: the page, a tap on Health, and the page again when nothing is open.")
-words = ("30 November 2026, 07:39: We could add in Menu Admin also translation services. Is there anything else we have as the tool that could be valuable to have shortcut? Regarding Health block. That is the only block with additional cta. Do we need it or simple > like on other cards would serve the same experience? 07:41: Draw all new ones so I can see.")
+  ("c", "The Owner page, nothing open", "changed", "<b>New:</b> the row is calm: no red, no number, No open alarms. The icon and Links as in DT360.2a."),
+  ("d", "Translations", "changed", "<b>New page:</b> one row per language. English is the source and has no table. Srpski and Deutsch open their tables in a new tab.")]
+T2 = ["I tap<br>the row<br>Health", "", "I tap<br>Trans-<br>lations"]
+how = ("DT360.1: the Owner page as in main, 0.3.207, with an alarm open and with none. DT360.2 new: the same page with Health as a row, Share as an icon and the group Links, then the new page Translations.")
+words = ("30 November 2026, 07:39: We could add in Menu Admin also translation services. Is there anything else we have as the tool that could be valuable to have shortcut? Regarding Health block. That is the only block with additional cta. Do we need it or simple > like on other cards would serve the same experience? 07:41: Draw all new ones so I can see. 07:56: A page grew a lot. It is ok for now but that will also require some grouping. Share: I would use the qr code icon as the cta, on top right side in line with title Owner. Translations: that can be one line and then from there single language bar. Today two languages but soon more.")
 parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
   ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {how}"),
   ("1. The request", ""), ("Opportunity, why we act", f'<b>Where it comes from:</b> {o["from"]}<br><b>The job:</b> {o["job"]}<br><b>What stood in the way:</b> {o["kind"]}<br><b>Why now:</b> {o["why_now"]}'),
@@ -54,9 +55,9 @@ parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is her
 n0 = len(B.html); storyCard(B, 30, ID, t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
 y = 30; label(X(0), y, f"{ID}.1 In main, {MAIN}", "the Owner page", span(3)); y += 60
 y = row(X(0), y, 1, R1, T1) + 70
-label(X(0), y, f"{ID}.2 New", "Health as a row; Links under the rows", span(3)); y += 60
+label(X(0), y, f"{ID}.2 New", "Health as a row; Links under the rows", span(4)); y += 60
 yL = row(X(0), y, 2, R2, T2) + 30; yr = 0
-W = max(X(3) + 20, 2660)
+W = max(X(4) + 20, 2660)
 
 y = max(yL, yr, 30 + HT.get("card", 2600)) + 80
 acTable(B, y, W - 40, {**t, "rel": "Proposed; not agreed until Coach Milan says Go"})

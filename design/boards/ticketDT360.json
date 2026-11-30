@@ -1,7 +1,7 @@
 {
  "id": "DT360",
- "title": "The Owner page: Health as a plain row, and links to the tools outside the app",
- "boardTitle": "DT360: On the Owner page, Health is a row like the others, and a group Links opens the backups, the deleted photo files, the two language tables, the boards and the releases",
+ "title": "The Owner page: Health as a plain row, Share as an icon, and links to the tools outside the app",
+ "boardTitle": "DT360: On the Owner page, Health is a row like the others, Share Chef Mealan is an icon beside the title, and a group Links opens the backups, the deleted photo files, the translations, the boards and the releases",
  "opportunity": {
   "from": "Coach Milan's own look at 0.3.207, 30 November 2026. 07:39: we could add translation services too; is there anything else we have as a tool that could be valuable as a shortcut? The Health block is the only one with an additional button: do we need it, or would a simple > like on the other cards serve the same? 07:41: draw all new ones so I can see.",
   "job": "Reach every tool I use for Chef Mealan from one page, with one tap each.",
@@ -11,29 +11,55 @@
  "problem": "The Owner page holds the pages inside the app. The tools outside it have no place: the Srpski and the Deutsch table, the design canvas with the boards and the Kanban, the Google Cloud pages for the database's backups and for the bucket's deleted files, and the list of releases. On 29 November the two Google Cloud pages had to be found by hand, in a hurry. Health is a card with its own button, Open Health, while every other entry is a row with an arrow.",
  "story": "As the owner I want one page that leads to every tool I use, in the app or outside it, so that I do not search when something is wrong.",
  "now": "The Owner page, 0.3.207: a card Health with a line and the button Open Health, then seven rows: Admin, Dev data, Deploy, Metrics, Running costs, Share Chef Mealan, Support tools.",
- "proposed": "1. Health becomes the first row, built like the others: the pulse icon, the title, a small line (what is open, or No open alarms), the red number on the right while an alarm is open, then the arrow. The whole row is the tap; the button goes. The row keeps a red outline while an alarm is open. 2. Under the seven rows, a group Links with six rows that open in a new tab, each marked with the arrow that points out: Database backups, Deleted photo files, Srpski table, Deutsch table, Boards and Kanban, Releases.",
- "looked_at": "Keeping the button on Health: it repeats the tap on the card, and it is the only one on the page. Putting the two recovery links right under Health, as Claude first said: one group is easier to scan; they come first in it. The links inside Admin: Admin is for the superadmin role and already holds the walkthroughs and the privacy tracker; those two stay there. Showing the tables inside the app: they are pages of their own and work as they are.",
- "decision": "Drawn 30 November 2026 for Coach Milan's Go (07:41: draw all new ones so I can see). Not agreed until he says Go.",
- "short": "Health as the first row of the Owner page, and a group Links with six rows to the tools outside the app",
+ "proposed": "1. Health becomes the first row, built like the others: the pulse icon, the title, a small line (what is open, or No open alarms), the red number on the right while an alarm is open, then the arrow. The whole row is the tap; the button goes. The row keeps a red outline while an alarm is open. 2. Share Chef Mealan leaves the rows: a QR icon at the right of the title Owner opens it (Coach Milan 07:56: as major apps solve it). 3. Under the six rows, a group Links: Database backups, Deleted photo files, Translations, Boards and Kanban, Releases. Translations is one row that opens a page in the app with one row per language (07:56: today two, soon more): English, the source, with no table; Srpski and Deutsch, each opening its table in a new tab. The other four open in a new tab.",
+ "looked_at": "Keeping the button on Health: it repeats the tap on the card, and it is the only one on the page. Putting the two recovery links right under Health, as Claude first said: one group is easier to scan; they come first in it. The links inside Admin: Admin is for the superadmin role and already holds the walkthroughs and the privacy tracker; those two stay there. Showing the tables inside the app: they are pages of their own and work as they are. A row per language table on the Owner page, as first drawn: the page grows with every language. Grouping the whole page: Coach Milan 07:56, the page grew a lot, it is ok for now, it will need grouping later; not in this ticket.",
+ "decision": "Drawn 30 November 2026 for Coach Milan's Go (07:41: draw all new ones so I can see). Redrawn 08:05 on his words of 07:56: Share as the QR icon at the top right in line with the title; Translations as one row, then one row per language. Not agreed until he says Go.",
+ "short": "Health as the first row of the Owner page, Share as an icon beside the title, and a group Links with a page Translations",
  "ac": [
-  {"id": "AC1", "title": "Health is a row", "text": "Given the Owner page, when I look at it, then Health is the first row, with its icon, its title, a small line and an arrow, and there is no button Open Health; a tap on the row opens Health"},
-  {"id": "AC2", "title": "An open alarm", "text": "Given one open alarm, when I open the Owner page, then the row Health has a red outline, its small line names what is open, and 1 alarm stands at the right before the arrow"},
-  {"id": "AC3", "title": "Nothing open", "text": "Given no open alarm, when I open the Owner page, then the row Health has no red and no number, and its small line says No open alarms"},
-  {"id": "AC4", "title": "Links", "text": "Given the Owner page, when I scroll under the seven rows, then a group Links has six rows: Database backups, Deleted photo files, Srpski table, Deutsch table, Boards and Kanban, Releases, each with the arrow that points out"},
-  {"id": "AC5", "title": "A link opens its page", "text": "Given the group Links, when I tap Srpski table, then the table opens in a new tab and the app stays where it was"}
+  {
+   "id": "AC1",
+   "title": "Health is a row",
+   "text": "Given the Owner page, when I look at it, then Health is the first row, with its icon, its title, a small line and an arrow, and there is no button Open Health; a tap on the row opens Health"
+  },
+  {
+   "id": "AC2",
+   "title": "An open alarm",
+   "text": "Given one open alarm, when I open the Owner page, then the row Health has a red outline, its small line names what is open, and 1 alarm stands at the right before the arrow"
+  },
+  {
+   "id": "AC3",
+   "title": "Nothing open",
+   "text": "Given no open alarm, when I open the Owner page, then the row Health has no red and no number, and its small line says No open alarms"
+  },
+  {
+   "id": "AC4",
+   "title": "Share is an icon",
+   "text": "Given the Owner page, when I look at its title, then a QR icon stands at the right in line with Owner, a tap on it opens Share Chef Mealan with Back to Owner, and the rows have no Share Chef Mealan"
+  },
+  {
+   "id": "AC5",
+   "title": "Links",
+   "text": "Given the Owner page, when I scroll under the six rows, then a group Links has five rows: Database backups, Deleted photo files, Translations, Boards and Kanban, Releases; four carry the arrow that points out and open in a new tab"
+  },
+  {
+   "id": "AC6",
+   "title": "Translations",
+   "text": "Given the group Links, when I tap Translations, then a page lists English as the source with no table, and Srpski and Deutsch, each with how many lines it holds and its state, and a tap on Srpski opens its table in a new tab"
+  }
  ],
  "unchanged": [
-  "The seven rows and their pages: Admin, Dev data, Deploy, Metrics, Running costs, Share Chef Mealan, Support tools.",
+  "The six rows and their pages: Admin, Dev data, Deploy, Metrics, Running costs, Support tools. Share Chef Mealan's page is as it is; only the way in changes.",
   "Health's own page, the number on the Menu's row Owner, Open the log on the card of DT358.",
   "Only the owner sees the Owner page.",
   "The walkthroughs page and the privacy tracker stay inside Admin."
  ],
- "checks": "Light: one page, nothing changes in what the app does or stores. The unit tests, the build, the walkthroughs owner-page and health with new checks for AC1 to AC5, view-as and dev-deploy, which open the page. New words in three languages, checked at 360 px in owner-page. One release, 0.3.208.",
+ "checks": "Light: one page and one new page of links, nothing changes in what the app does or stores. The unit tests, the build, the walkthroughs owner-page, health and share with new checks for AC1 to AC6, view-as and dev-deploy, which open the page. New words in three languages, checked at 360 px in owner-page. One release, 0.3.208.",
  "details": [
-  "The row Health uses the classes of the other rows; .alarm-badge sits before the arrow, as on the Menu's row.",
+  "The row Health uses the classes of the other rows; .alarm-badge sits before the arrow, as on the Menu's row. The QR icon is a button 44 px square with the label Share Chef Mealan for screen readers.",
   "Links, each with target _blank and rel noopener: Database backups, the database's Disaster Recovery page in the Google Cloud console; Deleted photo files, the bucket project-fb3c5fab-00d1-4d11-ac7.firebasestorage.app in the Cloud Storage browser; Srpski table, claude.ai/artifact/2htHaGqeriJjoEJ4fjEr3B; Deutsch table, claude.ai/artifact/Pb2nuwf2zAQZ6ReatRzkSo; Boards and Kanban, claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe; Releases, docs/versions.md on GitHub.",
   "The database's id is not in the repo; Coach Milan gives the address of its Disaster Recovery page, or the link opens the list of databases.",
   "The pictures: DT360.1 is main, 0.3.207, a local run as the owner, with one meal the app cannot read so that an alarm is open, and with none. DT360.2 is drawn into the real page.",
-  "Words: Links; Database backups; Deleted photo files; Srpski table; Deutsch table; Boards and Kanban; Releases; each with its small line; Each opens in a new tab."
+  "Words: Links; Database backups; Deleted photo files; Srpski table; Deutsch table; Boards and Kanban; Releases; each with its small line; Each opens in a new tab.",
+  "The page Translations reads its numbers from the language files at build time: the lines in English, the lines confirmed in Srpski, the lines in German and their Beta mark. On 30 November: 5,827 lines in each."
  ]
 }
