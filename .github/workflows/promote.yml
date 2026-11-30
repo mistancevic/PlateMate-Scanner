@@ -16,6 +16,16 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+      # DT357 (0.3.207, AC13): Health, before anything is promoted. It prints the open alarms of the preview and of
+      # chefmealan.com (kind, how many, version, time; no account) and goes on whatever they say. It never fails the run.
+      - name: Health
+        continue-on-error: true
+        run: |
+          for where in "the preview|https://preview---chefmealan-eovxlu2pqq-ew.a.run.app" "chefmealan.com|https://chefmealan.com"; do
+            echo "Health, asked of ${where%%|*} before Promote"
+            curl -fsS --max-time 15 2>/dev/null "${where##*|}/api/health/open" | python3 -c "import json,sys; d=json.load(sys.stdin); print('\n'.join(d.get('lines') or ['Health: no answer.'])); o=d.get('open') or 0; print('::warning title=Health::%d open alarm%s on ${where%%|*}. Close them on the Owner page, Health.' % (o, '' if o == 1 else 's')) if o else None" 2>/dev/null || echo "Health: could not be asked."
+          done
+          echo "Promote goes on. Nothing waits."
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: projects/384791096823/locations/global/workloadIdentityPools/github/providers/github

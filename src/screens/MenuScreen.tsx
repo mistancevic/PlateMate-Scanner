@@ -47,7 +47,8 @@ import { EvalsScreen } from "./EvalsScreen";
 import { MetricsScreen } from "./MetricsScreen";
 import { ShareScreen } from "./ShareScreen";
 import { CostsScreen } from "./CostsScreen";
-import { LineChart, Receipt, Microscope, ShieldCheck, ShieldAlert, ArrowUpFromLine, Settings } from "lucide-react";
+import { LineChart, Receipt, Microscope, ShieldCheck, ShieldAlert, ArrowUpFromLine, Activity, Settings } from "lucide-react";
+import { loadHealth, closeHealthAlarm, lastReported, healthFromToday, type HealthData, type HealthAlarm } from "../health";
 import { dayLog } from "../today";
 import { aggregate, uid } from "../pilot";
 import { MeScreen, TasteSetting } from "./MeScreen";
@@ -86,6 +87,8 @@ const ITEMS: { id: MenuSection; name: string; icon: ReactNode }[] = [
   // DT357 (0.3.206, board DT357.2): the owner's tools in one place, and Deploy as a page of its own
   { id: "owner", get name() { return w("menu.owner"); }, icon: <ShieldAlert size={20} /> },
   { id: "deploy", get name() { return w("menu.deploy"); }, icon: <ArrowUpFromLine size={20} /> },
+  // DT357, release 2 (0.3.207, board DT357.2c): Health, the alarms and the critical log
+  { id: "health", get name() { return w("menu.health"); }, icon: <Activity size={20} /> },
   // DT203 (0.3.76, board Stories175 v2): the language Chef Mealan speaks
   { id: "language", get name() { return w("voice.language"); }, icon: <Settings size={20} /> },
 ];
@@ -95,18 +98,75 @@ const OWNER = "chefmealan-metrics-owner";
 // DT357 (0.3.206, board DT357.2a, AC1 and AC4): one row for the owner, in the place of Admin, Share Chef Mealan, Metrics and
 // Running costs. The owner is the account the server names for Metrics, as before.
 function OwnerRow({ open }: { open: () => void }) {
+  const owner = useMetricsOwner(true), h = useHealth(owner);
+  // DT357, release 2 (AC7): the number of open alarms, at the right end of the row so the title stays where it is
+  return owner ? <button className="menu-row owner-row" onClick={open}><span className="menu-icon"><ShieldAlert size={20} /></span><span className="menu-row-text"><b>{w("menu.owner")}</b><small>{w("menu.ownerHint")}</small></span>{h && h.open > 0 && <span className="alarm-badge">{wn("health.alarmsN", h.open)}</span>}<ChevronRight size={18} /></button> : null;
+}
+// Health for the owner's pages: one question to the server per look (the Menu's row, the Owner page and Health share it)
+let healthAsk: { at: number; p: Promise<HealthData | null> } | null = null;
+const askHealth = (fresh = false) => { const now = Date.now(); if (fresh || !healthAsk || now - healthAsk.at > 5000) healthAsk = { at: now, p: loadHealth() }; return healthAsk.p; };
+function useHealth(on: boolean): HealthData | null {
+  const [h, setH] = useState<HealthData | null>(null);
+  useEffect(() => { let live = true; if (on) void askHealth().then((x) => { if (live && x) setH(x); }); return () => { live = false; }; }, [on]);
+  return h;
+}
+const healthWhen = (at: string) => { const d = new Date(at); return isNaN(+d) ? at : d.toLocaleString(phoneLoc(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+const alarmName = (k: "aside" | "missing") => w(k === "aside" ? "health.aside" : "health.missing");
+// DT357 (board DT357.2c and 2d, AC7 to AC11): the open alarms, each until Close alarm, and under them the critical log.
+// Opened from the card on Today, the line of this phone's own report is marked and brought into view.
+function HealthPanel() {
   const owner = useMetricsOwner(true);
-  return owner ? <button className="menu-row owner-row" onClick={open}><span className="menu-icon"><ShieldAlert size={20} /></span><span className="menu-row-text"><b>{w("menu.owner")}</b><small>{w("menu.ownerHint")}</small></span><ChevronRight size={18} /></button> : null;
+  const [h, setH] = useState<HealthData | null | undefined>(undefined);
+  const mine = lastReported(), from = healthFromToday();
+  useEffect(() => { if (owner) void askHealth(true).then((x) => setH(x)); }, [owner]);
+  useEffect(() => { if (h && from) document.querySelector(".health-log .mine")?.scrollIntoView({ block: "center" }); }, [h, from]);
+  if (!owner) return null;
+  const close = async (a: HealthAlarm) => { if (await closeHealthAlarm(a.id)) setH(await askHealth(true)); };
+  const open = (h?.alarms ?? []).filter((a) => a.state === "open");
+  return (<>
+    <p className="small">{w("health.why")}</p>
+    <p className="label">{w("health.alarms")}</p>
+    {h === undefined ? null : h === null ? <section className="card"><small className="muted">{w("health.notRead")}</small></section>
+      : open.length === 0 ? <section className="card health-none"><b>{w("health.none")}</b></section>
+      : open.map((a) => (
+        <section key={a.id} className="card health-alarm" data-kind={a.kind}>
+          <div className="health-head"><b>{alarmName(a.kind)}</b><span className="alarm-badge">{w("health.open")}</span></div>
+          <small>{w(a.kind === "aside" ? "health.asideText" : "health.missingText")}</small>
+          <div className="dev-row"><span>{w("health.what")}</span><b>{a.what}</b></div>
+          <div className="dev-row"><span>{w("health.version")}</span><b>{a.v || "–"}</b></div>
+          <div className="dev-row"><span>{w("health.first")}</span><b>{healthWhen(a.first)}</b></div>
+          <div className="dev-row"><span>{w("health.last")}</span><b>{healthWhen(a.last)}</b></div>
+          <div className="dev-row"><span>{w("health.phones")}</span><b>{a.phones}</b></div>
+          {(a.accounts.length ? a.accounts : [{ email: "", you: false }]).map((x, i) => <div key={i} className="dev-row health-mail"><span>{w("health.email")}</span><b>{x.email || w("health.noEmail")}{x.you ? ` ${w("health.you")}` : ""}</b></div>)}
+          <div className="button-row health-acts"><button type="button" className="pill pill-small pill-primary" onClick={() => void close(a)}>{w("health.close")}</button></div>
+        </section>))}
+    <p className="label health-log-label">{w("health.log")}</p>
+    <section className="card health-log">
+      {h && h.log.length > 0 ? <ul>{h.log.map((l) => (
+        <li key={l.id} className={mine && l.id === mine ? "mine" : ""}><b>{healthWhen(l.at)}</b> · {l.v || "–"}<br />{alarmName(l.kind)} · {l.what}<br />
+          <span className={l.state === "open" ? "open" : "closed"}>{l.state === "open" ? w("health.open") : l.closedAt ? w("health.closedBy", { when: healthWhen(l.closedAt) }) : w("health.closed")}</span></li>))}</ul>
+        : h ? <small className="muted">{w("health.logEmpty")}</small> : null}
+      <small className="muted health-log-note">{w("health.logNote")}</small>
+    </section>
+  </>);
 }
 // DT357 (board DT357.2b, AC2): the Owner page. Each row opens its page as it was; Back leads here. Admin keeps its own rule,
 // the superadmin role. Support stays in the Menu too; the last row opens it.
 function OwnerPanel({ p, open }: { p: AppApi; open: (s: MenuSection) => void }) {
-  if (!useMetricsOwner(true)) return null;
+  const owner = useMetricsOwner(true), h = useHealth(owner);
+  if (!owner) return null;
+  const openAlarms = (h?.alarms ?? []).filter((a) => a.state === "open");
   const row = (id: MenuSection, icon: ReactNode, name: string, hint?: string) => (
     <button key={id} type="button" className={`menu-row owner-${id}`} onClick={() => open(id)}><span className="menu-icon">{icon}</span><span className="menu-row-text"><b>{name}</b>{hint && <small>{hint}</small>}</span><ChevronRight size={18} /></button>
   );
   return (<>
     <p className="small">{w("menu.ownerWhy")}</p>
+    {/* DT357, release 2 (board DT357.2b): Health first, red while an alarm is open; the number on the right */}
+    <section className={`card owner-health ${openAlarms.length ? "alarmed" : ""}`}>
+      <div className="health-head"><span className="health-name"><span className="menu-icon"><Activity size={20} /></span><b>{w("menu.health")}</b></span>{openAlarms.length > 0 && <span className="alarm-badge">{wn("health.openAlarmsN", openAlarms.length)}</span>}</div>
+      <small>{h === null ? "" : openAlarms.length ? openAlarms.map((a) => `${alarmName(a.kind)}, ${a.v || "–"}, ${healthWhen(a.last)}`).join(". ") + "." : w("health.none")}</small>
+      <div className="button-row health-acts"><button type="button" className="pill pill-small pill-primary owner-health-open" onClick={() => open("health")}>{w("health.openHealth")}</button></div>
+    </section>
     <div className="menu-list owner-list">
       {p.profile.admin && row("admin", <ShieldCheck size={20} />, w("menu.admin"), w("menu.superadminOnly"))}
       {row("dev", <Settings size={20} />, w("menu.devData"), w("menu.devDataHint"))}
@@ -182,7 +242,9 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
   useEffect(() => { try { window.scrollTo({ top: 0 }); document.querySelector("main")?.scrollTo?.({ top: 0 }); } catch {} }, [section]);
   return (
     <>
-      <div className="menu-head"><button className="link" onClick={() => ((from as string) === "me" || ME_SECTIONS.includes(section) && !from ? setSection("me", true) : setSection(from ?? "list", true))}><ChevronLeft size={16} /> {(from as string) === "me" ? w("menu.me") : from ? (ITEMS.find((i) => i.id === from)?.name ?? w("menu.menu")) : ME_SECTIONS.includes(section) ? w("menu.me") : w("menu.menu")}</button><button className="link" onClick={close}>{w("menu.close")}</button></div>
+      <div className="menu-head">{section === "health" && healthFromToday()
+        ? <button className="link" onClick={() => { healthFromToday(false); close(); }}><ChevronLeft size={16} /> {w("tab.today")}</button>
+        : <button className="link" onClick={() => ((from as string) === "me" || ME_SECTIONS.includes(section) && !from ? setSection("me", true) : setSection(from ?? "list", true))}><ChevronLeft size={16} /> {(from as string) === "me" ? w("menu.me") : from ? (ITEMS.find((i) => i.id === from)?.name ?? w("menu.menu")) : ME_SECTIONS.includes(section) ? w("menu.me") : w("menu.menu")}</button>}<button className="link" onClick={() => { healthFromToday(false); close(); }}>{w("menu.close")}</button></div>
       {(section === "me" || title) && <h2 className="menu-title">{section === "me" ? w("menu.me") : title}</h2>}
       {section === "me" && <MeScreen {...p} />}
       {section === "profile" && <ProfilePanel {...p} />}
@@ -203,6 +265,7 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
       {section === "metrics" && <OwnerOnly><MetricsScreen /></OwnerOnly>}
       {section === "costs" && <OwnerOnly><CostsScreen /></OwnerOnly>}
       {section === "owner" && <OwnerPanel p={p} open={(s) => setSection(s)} />}
+      {section === "health" && <HealthPanel />}
       {section === "deploy" && <OwnerOnly><p className="small">{w("menu.deployWhy")}</p><DeployBlock /></OwnerOnly>}
       {section === "share" && <ShareGuard {...p} />}
       {section === "explorer" && <ExplorerScreen {...p} />}

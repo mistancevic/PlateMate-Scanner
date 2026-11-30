@@ -80,6 +80,7 @@ import { Welcome, AdultOnly } from "./components/Welcome";
 import { openStats } from "./openStats";
 import { merge as mergeRecords, changes as recordChanges, forgetLost, type Known } from "./records";
 import { addAside, asideCount, currentAside, saveAside, unseenAside, type AsideEntry } from "./aside";
+import { reportAside, reportCounts, noteDeleted } from "./health";
 import { addBin, binDels, binFromRemote, binKeys, currentBin, getPurge, idOf as binId, kindOf as binKind, photoRecord, pruneBin, restoreIn, saveBin, setPurge, type BinEntry } from "./bin";
 import { recipeSig } from "./carry";
 import { bothPartOf, dishTaste, presetOf } from "./dishTaste";
@@ -445,6 +446,14 @@ export default function App() {
   };
   // Storage release 2: read the account's records, take the newest of each, then send what changed here.
   const recRef = useRef({ uid: "", known: {} as Known, pulled: false, running: false, again: false, againPull: false });
+  // DT357, release 2 (0.3.207): this phone's report to Health: what it set aside, each record once, and once a day how many
+  // recipes, foods and meals it holds. With an account only after the account was read, so a phone that is still filling
+  // up never reports an empty copy as a loss.
+  const healthTick = () => {
+    const st = stateRef.current;
+    void reportAside(currentAside()).then(() => reportCounts({ recipes: st.meals.length, foods: st.foods.length, meals: st.feedback.length }, ymd(new Date())));
+  };
+  useEffect(() => { if (!cloudEnabled) healthTick(); }, []);
   const syncRecords = async (pull: boolean) => {
     const r = recRef.current, uid = r.uid;
     if (!uid || !cloudEnabled) return;
@@ -494,6 +503,7 @@ export default function App() {
         for (const k of Object.keys(h)) if (sent.has(k) || new Date(h[k]).getTime() < old) { delete h[k]; ch = true; }
         if (ch) setByHand(h); }
       if (r.pulled && !remoteMeta.current.recordsMovedAt) { await markRecordsMoved(uid); remoteMeta.current = { ...remoteMeta.current, recordsMovedAt: new Date().toISOString() }; }
+      if (r.pulled) healthTick();
     } catch (e) {
       setCloudStatus({ ok: true, text: w("app.savedRecords", { why: explainCloudError(e) }), at: new Date().toISOString() });
     } finally {
@@ -690,7 +700,7 @@ export default function App() {
         // entries of one food folded into one, a backup restored). Only these get a deleted note in the account; a record
         // that is missing for any other reason is taken from the account again (records.ts).
         const gone = leftByHand(prevIds.current, state);
-        if (gone.length) { const at = new Date().toISOString(), h = getByHand(); for (const k of gone) h[k] = at; setByHand(h); }
+        if (gone.length) { const at = new Date().toISOString(), h = getByHand(); for (const k of gone) h[k] = at; setByHand(h); noteDeleted(gone); /* DT357: counted for Health's daily report */ }
         // a record that is here again (an undo, a backup restored) is no longer deleted
         else { const h = getByHand(), ks = Object.keys(h); if (ks.length) { const now2 = idsOf(state), have = new Set((["foods", "recipes", "cards"] as const).flatMap((k) => now2[k].map((id) => `${k}/${id}`))); const back = ks.filter((k) => have.has(k)); if (back.length) { for (const k of back) delete h[k]; setByHand(h); } } }
       }
