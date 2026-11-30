@@ -109,9 +109,9 @@ yC = max(row(0, y, 8, "A meal in its day", "it points at its recipe", N7, ["", "
 W = X(13) - G + 40
 y = max(yC, 30 + HT.get("card", 3000)) + 80
 # Go 30 November 2026, 17:59; release 1 built in 0.3.210 (the lists, the marks, the words, Swap, the Plate's line)
-REL = "Go 30 November 2026, 17:59. Release 1 built in 0.3.210: AC1 with two lists, AC2, AC3, AC8, AC10, AC12, AC13 and the buttons of AC7 and AC11. Release 2 to come: My meals, Prep steps, the links (AC4, AC5, AC6, AC7, AC9, AC11)"
+REL = "Go 30 November 2026, 17:59. Built in two releases: 0.3.210 (AC1 with two lists, AC2, AC3, AC8, AC10, AC12, AC13, the buttons of AC7 and AC11) and 0.3.211 (My meals, Prep steps, the links: AC1 with three lists, AC4, AC5, AC6, AC7, AC9, AC11)"
 acTable(B, y, W - 40, {**t, "rel": REL})
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 30 November 2026 on the product model, version 1.3; Go 17:59; release 1 built in 0.3.210, release 2 to come. Before that: drawn for Coach Milan's Go, Redrawn 14:55 with Prep steps and Prepare it, and 17:30 on his seven points of 17:06. Ticket {ID}, Kanban column Now. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Drawn 30 November 2026 on the product model, version 1.3; Go 17:59; built in 0.3.210 and 0.3.211. Before that: drawn for Coach Milan's Go, Redrawn 14:55 with Prep steps and Prepare it, and 17:30 on his seven points of 17:06. Ticket {ID}, Kanban column Done. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/out346n.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "lines", yA, yB, yC)
