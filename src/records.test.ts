@@ -426,3 +426,19 @@ test("DT359: a change on another phone after my delete, before my note went out:
   a.sync("2026-11-29T11:00:00Z");
   assert.equal(a.s.meals.some((m: any) => m.id === "r2"), false); assert.equal(rec(acc, "recipes", "r2").bin.title, "R r2"); assert.equal(a.keys().has("recipes/r2"), true);
 });
+
+// DT346 release 2 (0.3.211, board Stories313, AC9): a recipe made in Recipe builder from a dish of My meals travels to the
+// account with its line of origin, and a second phone gets it; the meals I ate go and come back as they were.
+test("DT346 AC9: a recipe from My meals keeps fromMeal through the account; the meals I ate stay as they were", () => {
+  const acc = account();
+  const oats = { id: "x", title: "Skyr oats", items: [{ id: "i1", food: food("f1", "Oats"), grams: 60 }], portion: 60, savedAt: "10:00" };
+  const cards = [1, 2, 3].map((n) => ({ id: `c${n}`, meal: structuredClone(oats), status: "eaten", createdAt: `2026-11-2${n}T07:40:00Z` }));
+  const a = phone(acc, st([food("f1", "Oats")], [], cards)); a.sync("10:00");
+  const before = JSON.stringify(a.s.feedback);
+  const recipe = { ...structuredClone(oats), id: "r1", steps: ["Stir."], fromMeal: { key: "skyr oats|oats", title: "Skyr oats" } };
+  a.edit("10:01", (s) => ({ ...s, meals: [recipe, ...s.meals] })); a.sync("10:01");
+  const b = phone(acc, st([])); b.sync("10:02");
+  assert.deepEqual(b.s.meals.find((m: any) => m.id === "r1")?.fromMeal, { key: "skyr oats|oats", title: "Skyr oats" }, "the other phone has the line of origin");
+  assert.equal(b.s.feedback.length, 3, "the other phone has the three meals");
+  assert.equal(JSON.stringify(a.s.feedback), before, "the meals I ate are as they were");
+});

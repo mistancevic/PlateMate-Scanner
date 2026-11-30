@@ -61,7 +61,7 @@ const R = {
   // Changed by story DT346 (0.3.210, board Stories313): Made by gave way to two lists, My recipes and Others; a member's recipes
   // open from their page (All of Tester3's recipes ›) and keep made= in the address
   const ls = (await page.locator(".rc-lists .rc-list").allTextContents()).map((x) => x.trim());
-  ok(ls.join(",") === "My recipes · 2,Others · 5", "DT346: My recipes holds my two, Others the coach's one and the members' four: " + ls.join(","));
+  ok(ls.slice(0, 2).join(",") === "My recipes · 2,Others · 5" && /^My meals · \d+$/.test(ls[2]), "DT346: My recipes holds my two, Others the coach's one and the members' four: " + ls.join(","));
   await page.locator(".rc-lists .rc-list").nth(1).click(); await page.waitForTimeout(400);
   await page.getByRole("button", { name: /^Show all \d+ from members$/ }).click(); /* B164 (0.3.198): the line is a button */ await page.waitForTimeout(300);
   await page.getByRole("button", { name: `Open ${R.koupepia.title}` }).click(); await page.waitForTimeout(700);

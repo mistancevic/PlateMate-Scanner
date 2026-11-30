@@ -3002,7 +3002,8 @@ html:has(.l-photo) { overflow-x: hidden; }
 .tile-kind.meal { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .tile-kind.recipe { background: var(--ink); color: var(--surface); }
 .rc-lists { flex-wrap: nowrap; margin: 0 0 12px; }
-.rc-lists .rc-list { white-space: nowrap; }
+/* 0.3.211: three lists stay on one row at 360 px; a long name (Srpski, German) shrinks its chip and goes onto two lines */
+.rc-lists .rc-list { flex: 1 1 auto; min-width: 0; height: auto; min-height: 44px; padding: 4px 10px; white-space: normal; line-height: 1.2; text-align: center; }
 .rc-list-line { display: block; margin: 4px 0 12px; line-height: 1.4; }
 .rq-became { margin: 4px 0 10px; }
 .rq-swap { color: var(--brand-text); }
@@ -3869,3 +3870,10 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .owner-share { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--line); color: var(--blue, #2a72d9); }
 .owner-links-label { margin-top: 18px; }
 .owner-links-note { display: block; margin-top: 8px; line-height: 1.4; }
+/* DT346 release 2 (0.3.211, board Stories313): My meals, a dish's page, Recipe builder from a dish, the links */
+.dish-tile .dish-eaten { color: var(--ink); }
+.dish-prep { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.dish-page .rq-eats { margin-top: 16px; }
+.pm-recipe-link, .rq-from-meal { display: block; margin: 8px 0 4px; text-align: left; }
+.rq-builder-line { display: block; margin: 10px 0; line-height: 1.4; }
+

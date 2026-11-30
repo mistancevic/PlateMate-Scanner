@@ -63,8 +63,9 @@ export function eatRow(meal: Meal, f: Feedback, now = new Date()) {
   return { when: `${date}, ${hm} · ${how}`, amount, taste: f.taste || "", carry: f.carry ? CARRY_WORDS[f.carry.how].toLowerCase() : "", words: (f.notes || "").trim(), photo: f.photo ?? f.photos?.[f.photos.length - 1] ?? null };
 }
 // DT284 (0.3.138, board Stories211): each row opens its meal
-export function EatLog({ meal, cards, onOpen, changedId = null }: { meal: Meal; cards: Feedback[]; onOpen?: (f: Feedback) => void; changedId?: string | null }) {
-  const all = cooksOf(meal, cards);
+// DT346 release 2 (0.3.211): a dish of My meals gives its own meals (list), which need not share the recipe's name
+export function EatLog({ meal, cards, onOpen, changedId = null, list }: { meal: Meal; cards: Feedback[]; onOpen?: (f: Feedback) => void; changedId?: string | null; list?: Feedback[] }) {
+  const all = list ?? cooksOf(meal, cards);
   const [open, setOpen] = useState(false);
   // DT284 v5 (0.3.140): after Save changes, the changed row is shown, marked, and scrolled to
   const mark = useRef<HTMLDivElement | null>(null);

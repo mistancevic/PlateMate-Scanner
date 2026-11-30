@@ -65,7 +65,7 @@ const PORT = 3268, U = `http://127.0.0.1:${PORT}`;
   // idle: no tabs, one bar, the lists
   let page = await open(SHARED);
   ok(await page.getByRole("tab").count() === 0 && await page.locator(".rb").count() === 1, "DT126c: no tabs; one bar on top of Recipes");
-  ok((await lists(page)).join(" | ") === "My recipes · 4 | Others · 6", "DT346 AC1: two lists with their numbers: " + (await lists(page)).join(" | "));
+  ok((await lists(page)).join(" | ") === "My recipes · 4 | Others · 6 | My meals · 0", "DT346 AC1: three lists with their numbers: " + (await lists(page)).join(" | "));
   ok((await groupTitles(page)).length === 0 && (await titles(page)).length === 4 && /^4 recipes/.test(await count(page)) && await page.locator(".rc-more").count() === 0, "DT346: My recipes, idle: all four, no heading, no button for the rest");
   await toList(page, 1);
   ok((await groupTitles(page)).join(" | ") === "Made by your coach · 1 | Made by members · 5", "DT126c and DT346: Others, idle, two groups with counts: " + (await groupTitles(page)).join(" | "));
@@ -131,7 +131,7 @@ const PORT = 3268, U = `http://127.0.0.1:${PORT}`;
   // as the cook sees it: his own shared recipes are not repeated under members
   const MINE = SHARED.map((r) => (r.id === "s1" || r.id === "s2" ? { ...r, mine: true } : r));
   page = await open(MINE);
-  ok((await lists(page)).join(" | ") === "My recipes · 4 | Others · 4", "DT126c: a recipe of yours shared with members is one row, in My recipes: " + (await lists(page)).join(" | "));
+  ok((await lists(page)).join(" | ") === "My recipes · 4 | Others · 4 | My meals · 0", "DT126c: a recipe of yours shared with members is one row, in My recipes: " + (await lists(page)).join(" | "));
   await toList(page, 1);
   ok((await groupTitles(page)).join(" | ") === "Made by your coach · 1 | Made by members · 3", "DT126c: Others holds the members' other three: " + (await groupTitles(page)).join(" | "));
   await page.close();
@@ -168,7 +168,7 @@ const PORT = 3268, U = `http://127.0.0.1:${PORT}`;
     await q.locator("#rb-filters .rb-panel-actions .pill-primary").click(); await q.waitForTimeout(300);
     ok(/PD 4 to 6/.test(await count(q)) && (await q.locator(".recipe-tile").count()) >= 1, "DT347 AC6: PD 4 to 6 filters the list and the line says so: " + await count(q));
     await q.close(); }
-  for (const [lang, chipsWant] of [["sr-Latn", "Moji recepti · 4 | Od drugih · 6"], ["de", "Meine Rezepte · 4 | Andere · 6"]]) {
+  for (const [lang, chipsWant] of [["sr-Latn", "Moji recepti · 4 | Od drugih · 6 | Moji obroci · 0"], ["de", "Meine Rezepte · 4 | Andere · 6 | Meine Mahlzeiten · 0"]]) {
     const q = await open(SHARED); await q.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await q.reload(); await q.waitForTimeout(1500);
     const row = (await q.locator(".rb .rb-chips").first().getByRole("button").allTextContents()).map((x) => x.trim());
     const ls = (await lists(q)).join(" | ");
