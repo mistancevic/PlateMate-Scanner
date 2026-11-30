@@ -1,18 +1,84 @@
 {
-  "id": "DT346",
-  "title": "Editing a recipe and making a new one look different",
-  "boardTitle": "DT346: editing a recipe, a recipe's copy on the Plate and a new dish look different",
-  "opportunity": {
-    "from": "Coach Milan's own look, 23 November 2026, 19:03, after making a recipe of his own, Lazy Burek.",
-    "job": "Change a recipe, or cook a changed version of it once, and know which of the two he is doing.",
-    "kind": "Did not find it or did not understand it: the three states look alike, so it is not clear where a change goes.",
-    "why_now": "In Now with the Recipes batch (Coach Milan 26 November 10:32), with the design rules D10, D15 and D16 applied to what it touches."
+ "id": "DT346",
+ "title": "Meals and recipes: three lists in Recipes, and a way from a meal I ate to a recipe I prepare",
+ "boardTitle": "DT346: Recipes has three lists, My recipes, From others and From my meals. A meal and a recipe each carry their mark, and a meal I ate leads to a recipe with one button, Prepare it",
+ "short": "Three lists in Recipes, the marks Meal and Recipe, From my meals with Prepare it, and the links between a meal and its recipe",
+ "opportunity": {
+  "from": "Coach Milan, 23 November 2026, after making Lazy Burek: it is not clear when I edit the recipe and when the Plate makes a new one. The brainstorm of 28 and 30 November turned that into the product model (docs/product-model.md, version 1.1), which this board draws.",
+  "job": "Keep what I want to make again, and get from a meal I ate to a recipe I can prepare.",
+  "kind": "Was not clear: a plate I saved and a full recipe look the same, and nothing leads from the meals I ate to a recipe.",
+  "why_now": "It is the core of the product. DT356 and the tickets after it build on these words and rules."
+ },
+ "problem": "In main, 0.3.209, My recipes holds one kind of thing. A plate I saved has no steps and a grey Start cooking, a recipe has steps, and both look alike in the list. The meals I ate, the best source of what I would make again, live only in their days: to make one again I must find the day, open the meal and save it. A meal and the recipe made from it do not point at each other.",
+ "story": "As someone who cooks and preps, I want to see what I kept, what others gave me and what I ate in one place, each thing marked as a meal or a recipe, so that I know what I can prepare now and what needs steps first.",
+ "now": "Recipes is one list, grouped by who made it (Made by me, Made by your coach), with the filter Made by. A recipe's page has Steps, Start cooking (grey with no steps), Put it on the Plate, Plan it and Edit recipe. A meal's page has Save in My recipes; after it the button is Cook again. The Plate has Save it to My recipes.",
+ "found": "Found while drawing: the app already keeps a meal and its recipe apart (the meal holds its own copy of the foods and a link to the recipe), steps are already optional, and Start cooking already waits for steps. So nothing stored has to change shape. Also found: the app does not store where a meal was eaten, so a mark Eaten out cannot be shown without a new question on the Plate. It is left out of this ticket.",
+ "proposed": "1. Three lists at the top of Recipes: My recipes, From others, From my meals, each with its number. The filter Made by moves into them. 2. A mark on every item and on its page: Meal (no steps) or Recipe (steps). 3. A meal I saved grows into the recipe when it gets steps: one item, its mark changes. 4. From my meals fills by itself from the meals in my days: one line per dish, the most eaten first, with how often and when last. 5. A dish there opens its page with one main button, Prepare it, which opens Recipe builder (the recipe's page in edit) with the foods filled in. 6. The dish never leaves the list: with a recipe it says Has a recipe and opens it, and the recipe's line of origin opens the dish. 7. A meal in its day that has a recipe says so, with a link. 8. The Plate's save says it saved a meal.",
+ "looked_at": "A separate place Saved, between the Plate and Recipes: no, saved means My recipes (Coach Milan, 30 November). Every eaten meal in My recipes: no, three or four a day would drown the recipes. A meal leaving From my meals once it has a recipe: no, it may feel lost (Coach Milan, 10:41). A New recipe button and a Kitchen item in the bottom menu: no, preparing starts from a dish.",
+ "decision": "Drawn for Coach Milan's Go. Proposed as two releases: first the lists, the marks and the Plate's line (a view, nothing new is stored); then From my meals, Prepare it and the links (a recipe gets its line of origin, and the meals of that dish get their link to it).",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Three lists",
+   "text": "Given Recipes, when I open it, then My recipes, From others and From my meals stand at the top, each with its number, My recipes is open, and there is no filter Made by"
   },
-  "problem": "Changing the recipe itself, changing a copy of it on the Plate, and making a new dish on the Plate look almost the same. Nothing says where a change goes: to the recipe, to this meal only, or to a new recipe. On the Plate the answer comes at the end, at Eat, and for a recipe that says how many servings it makes it never comes.",
-  "story": "When I change the foods of a recipe, I want to see at once whether I am changing the recipe or only what I cook now, so I never change it by mistake and never lose a change I meant to keep.",
-  "now": "In main, 0.3.200, four rows below. <b>DT346.1</b> Edit recipe changes the recipe in place; the only sign is the small tag Editing the recipe. <b>DT346.2</b> Put it on the Plate, a recipe that makes 4 servings: the Plate says From your screenshot, and Eat says the recipe is in My recipes already; the change stays on that meal and the recipe keeps 375 g. <b>DT346.3</b> Put it on the Plate, a recipe for one plate: From My recipes, and Eat asks Update my recipe, Save as a new recipe or Only this time. <b>DT346.4</b> a new dish: Name it, or keep the foods' name, and Save in My recipes at Eat. 3b and 4b are the same screen but for one line.",
-  "found": "Found while drawing, all in main 0.3.200: 1. the second state is two: a recipe with servings and one without behave differently (DT346.2, DT346.3). 2. A recipe made by hand that says how many servings it makes is called From your screenshot on the Plate (DT346.2b). 3. A change on the Plate to such a recipe never reaches it, and nothing asks (DT346.2e, 2f). 4. Save it to My recipes shows on the Plate for a recipe that is in My recipes already (DT346.3b). 5. The design rules: Cancel in Edit recipe has 12 px corners, not 14 (D16, DT346.1b); Eat's choices, Update my recipe and Yes, save it, are 34 px high, under 44 (D10, DT346.3e, 4e); the main buttons sit 6 px apart on the Plate (Prepare it, Save it to My recipes), 22 px apart in Edit recipe.",
-  "proposed": "Drawn 27 November 10:50 as DT346.5 and DT346.6, under DT346.2 and DT346.3. One rule for every recipe of mine on the Plate, servings or not: 1. the Plate holds a copy; the recipe stays as it is until I choose. 2. At the first change a line under the title says so: Changed from Lazy Burek: Frischer Blätterteig 375 to 300 g. The recipe stays as it is; Eat asks whether the change goes back to it. 3. Eat asks once, only when something changed: Update my recipe, Save as a new recipe, Only this time (the default); with one portion on the plate, Update my recipe scales the change back to the whole recipe. 4. A recipe I made says From My recipes, never From your screenshot. Also: after a change the main step is Prepare it, not Prepare it as it is; the ask's chips are 44 px (D10). Edit recipe (DT346.1) and a new dish (DT346.4): their look is chosen next.",
-  "looked_at": "The recipe always stays as it is for a recipe with servings (DT346.2 as in main): not chosen, because whether a recipe has servings is about portions, not about where my change goes, and a change I meant to keep is lost without a word.",
-  "decision": "Scope, Coach Milan 26 November 14:25: draw the states as they are in main first; make them look clearly different, with the design rules (D10, D15, D16, type weights 400, 600, 700, 900) applied to what it touches. Out: cook mode, a member's recipe page, Plan. 27 November 10:45: yes, draw the new flow (one rule for every recipe, the line at the first change, the question at Eat, From My recipes). No Go yet."
+  {
+   "id": "AC2",
+   "title": "The marks",
+   "text": "Given a saved plate with no steps and a recipe with steps, when I open My recipes, then the first says Meal and the second says Recipe, in the list and on its page"
+  },
+  {
+   "id": "AC3",
+   "title": "A saved meal grows",
+   "text": "Given a saved meal, when I write its steps and save, then the same item says Recipe and Start cooking is open, and every meal I ate of it is as it was"
+  },
+  {
+   "id": "AC4",
+   "title": "From my meals fills by itself",
+   "text": "Given meals eaten on several days, when I open From my meals, then each dish is one line with how often I ate it and when last, the most eaten first, and I saved nothing to get it"
+  },
+  {
+   "id": "AC5",
+   "title": "Prepare it",
+   "text": "Given a dish in From my meals with no recipe, when I tap it and then Prepare it, then Recipe builder opens with its foods and amounts filled in; Save to My recipes makes one recipe, and Cancel makes nothing"
+  },
+  {
+   "id": "AC6",
+   "title": "The dish stays, and both link",
+   "text": "Given the recipe of AC5, when I open From my meals, then the dish is still there and says Has a recipe, a tap opens the recipe, and the recipe's line From my meal opens the dish"
+  },
+  {
+   "id": "AC7",
+   "title": "A meal in its day",
+   "text": "Given a meal I ate that has a recipe, when I open the meal from its day, then it says Has a recipe with the recipe's name, and a tap opens the recipe"
+  },
+  {
+   "id": "AC8",
+   "title": "The Plate saves a meal",
+   "text": "Given a plate with foods and no steps, when I tap Save it to My recipes, then the line says Saved in My recipes, as a meal, and it is in My recipes with the mark Meal"
+  },
+  {
+   "id": "AC9",
+   "title": "Nothing stored is lost",
+   "text": "Given an account with recipes, meals and photos from 0.3.209, when I open the new version, close it and open it again, then every recipe, meal and photo is there as before"
+  }
+ ],
+ "unchanged": [
+  "Add a recipe from a link or screenshots, in My recipes.",
+  "Edit recipe, Put it on the Plate, Plan it, Good for, Share with members, Delete recipe.",
+  "After a change on the Plate: Update my recipe, Save as a new recipe, Only this time (board DT312). Not drawn again here.",
+  "From others: a coach's or a member's recipe as written, and Save in Mine.",
+  "Search, Newest and Filters work inside the open list.",
+  "Every time you ate it, on a recipe's page.",
+  "A meal's page: Put it on the Plate again, Change it, Delete this meal."
+ ],
+ "checks": "Full: the second release writes to what is stored (a recipe's line of origin, a meal's link to its recipe). The unit tests, the build, every walkthrough, a new walkthrough recipes-lists for AC1 to AC9 that closes and opens the app after every write, and a test against an account in memory. The German sweep, because on-screen words change. The checks cannot show: how From my meals behaves with a real account of hundreds of meals, and how well real dish names group into one line.",
+ "details": [
+  "One dish in From my meals: the same recipe, or the same name with the same foods. Names differing only in capitals or spaces are one dish.",
+  "Counted are meals I ate, not meals planned or prepared and not eaten.",
+  "The marks use the app's chip. Meal: white with a dark line. Recipe: dark, filled.",
+  "Start cooking keeps its words in this ticket. Whether the step by step mode is called preparing is Coach Milan's to decide.",
+  "The three lists stay on one line at 360 px, in Srpski and German too.",
+  "The mark Eaten out is not in this ticket: the app does not store where a meal was eaten."
+ ]
 }

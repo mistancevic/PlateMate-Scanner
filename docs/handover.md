@@ -87,7 +87,12 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 30 November 2026, 09:50
+## State, 30 November 2026, 12:05
+
+DT346 is drawn and waits for Coach Milan's Go: board DT346 on Page 6 (Stories313), drawn on the product model, docs/product-model.md, version 1.1, which was agreed in the brainstorm of this morning (10:05 to 10:58) and is the reference for the product's logic from now on. The top line of the board is main, 0.3.209 (Recipes and what I kept, a meal I ate, the Plate); below it the new flow whole: three lists in Recipes (My recipes, From others, From my meals), the marks Meal and Recipe, a saved meal that grows into the recipe when it gets steps, From my meals with Prepare it into Recipe builder, the two links between a meal and its recipe, and the Plate's save line. Nine criteria, checks Full, two releases proposed (first the lists, the marks and the Plate's line; then From my meals, Prepare it and the links). The board of 26 November (Stories301) stays on Page 6 with a title that says it is replaced; he has not said it may go. Open with him: whether the step by step mode is called preparing where it says cooking today. Found while drawing: the app stores no place where a meal was eaten, so no mark Eaten out. Board tools: design/boards/shotDT346n.cjs, seedDT346n.cjs, genDT346n.py, ticketDT346.json, heightsDT346n.json, assetsDT346n.json; shots in /home/claude/boards/rs346n. B177 is still to be drawn, after the proof in the code.
+
+The last release:
+
 
 B174, B176 and DT360 are merged into main as 0.3.209 (merge commit 58f79faecd, tag v0.3.209 local, branch pm209 pushed). Go from Coach Milan 09:10; built on Opus 5.5 (his switch at 80% of his Fable usage). Checks Middle: 822 unit tests, the build, 81 of 81 walkthroughs in 14 minutes (docs/qa/runs/0.3.209.json), with the new walkthrough cook-card-photo. 22 new lines in three languages, 1 changed, 1 gone (make.countedThemItMade).
 
@@ -96,7 +101,7 @@ B174, B176 and DT360 are merged into main as 0.3.209 (merge commit 58f79faecd, t
 - DT360: src/screens/MenuScreen.tsx: OwnerPanel (Health as the row .owner-health in .owner-health-list, red with .alarmed), OwnerTitle (the QR button .owner-share beside the title), OWNER_LINKS, TranslationsPanel (section translations). Database backups opens the list of the project's Firestore databases, because the app's database id is not in the repo. The numbers on Translations come from src/builtFacts.json (langLines, wordsInCode, srLines, srConfirmed, deLines), counted by scripts/built-counts.cjs and checked by src/builtFacts.test.ts; node scripts/built-facts.cjs writes them at every release.
 - Walkthroughs moved: health, share, owner-page (Owner page), whole-recipe-count, batch-cook, one-cook (How was it?).
 - Canvas: the boards B174, B176 and DT360 are marked built (their pictures are the drawing). Kanban published. Both language tables have release-pack.json of 0.3.209, the Srpski one app-sr.json too.
-- Nothing drawn waits for a Go now. B177 and DT346 are in brainstorm since 09:53 (on Fable); what was said and agreed is in each ticket's why in docs/backlog.json. B177: his yes at 09:56 to the question in Plan. DT346: its model is agreed and written as docs/product-model.md, version 1 (his yes 10:47); he reads it, then DT346 is drawn. On his switch question, told him: DT346 and B177 are the ones worth Fable.
+- B177 is in brainstorm since 09:53 (on Fable); what was said and agreed is in its why in docs/backlog.json; his yes at 09:56 to the question in Plan. DT346: see the top of this State. On his switch question, told him: DT346 and B177 are the ones worth Fable.
 
 What follows is the state after 0.3.207, still true.
 
@@ -153,7 +158,8 @@ DT357, release 2, is merged into main as 0.3.207 (merge commit ab70b2147e, tag v
 - Stories303 B173 at y 138331, Stories304 B174 at y 141461, Stories305 B175 at y 147354, Stories306 B176 at y 150423, Stories307 B178 at y 154507, Stories308 B179 at y 158352, Stories309 DT358 at y 162522, Stories310 DT359 at y 166869, h 3848.
 - Stories311 DT357 at x 0, y 170837, w 7610, h 7183.
 - Stories312 DT360 at x 0, y 178140, w 2660, h 3910.
-- The next board on Page 6 goes at x 0, y 182170.
+- Stories313 DT346 (redrawn on the product model) at x 0, y 182170, w 3850, h 4955. Stories301, the DT346 board of 26 November, keeps its place; its title says it is replaced.
+- The next board on Page 6 goes at x 0, y 187245.
 - A sheet that scrolls is drawn as one tall picture: shotDT339.cjs unroll() opens its scroll boxes at their real width.
 - Board tools: design/boards/genDT336.py, shotDT336.cjs, ticketDT336.json; the generator writes the board to /home/claude/canvas/project/. DT336 is built, so its board pictures can now come from main itself.
 - The Srpski table (0dce7ed4-62b8-4680-a346-bf82e221710a) has app-sr.json and release-pack.json of 0.3.193; the Deutsch table (b6e9715c-288c-4a19-bd6c-f8ac5a396aec) has release-pack.json of 0.3.193. 19 new or changed lines in 0.3.193, Srpski confirmed by Claude, German in Beta.
