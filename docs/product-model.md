@@ -34,7 +34,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 - R5. A recipe from others stays as written. Save to mine makes my copy, and my edits touch only my copy.
 - R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays.
 - R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
-- R8. There is no New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish.
+- R8. There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.
 
 ## 4. The ways to a meal
 
