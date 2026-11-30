@@ -94,7 +94,7 @@ B174, B176 and DT360 are merged into main as 0.3.209 (merge commit 58f79faecd, t
 - DT360: src/screens/MenuScreen.tsx: OwnerPanel (Health as the row .owner-health in .owner-health-list, red with .alarmed), OwnerTitle (the QR button .owner-share beside the title), OWNER_LINKS, TranslationsPanel (section translations). Database backups opens the list of the project's Firestore databases, because the app's database id is not in the repo. The numbers on Translations come from src/builtFacts.json (langLines, wordsInCode, srLines, srConfirmed, deLines), counted by scripts/built-counts.cjs and checked by src/builtFacts.test.ts; node scripts/built-facts.cjs writes them at every release.
 - Walkthroughs moved: health, share, owner-page (Owner page), whole-recipe-count, batch-cook, one-cook (How was it?).
 - Canvas: the boards B174, B176 and DT360 are marked built (their pictures are the drawing). Kanban published. Both language tables have release-pack.json of 0.3.209, the Srpski one app-sr.json too.
-- Nothing drawn waits for a Go now. Next: B177 to brainstorm, then DT346 to redraw. On his switch question, told him: DT346 and B177 are the ones worth Fable.
+- Nothing drawn waits for a Go now. B177 and DT346 are in brainstorm since 09:53 (on Fable); what was said and agreed is in each ticket's why in docs/backlog.json. B177: his yes at 09:56 to the question in Plan. On his switch question, told him: DT346 and B177 are the ones worth Fable.
 
 What follows is the state after 0.3.207, still true.
 
