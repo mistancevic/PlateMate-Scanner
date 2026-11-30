@@ -68,7 +68,7 @@ seed.feedback = [{ id: "c-bad", meal: { ...seed.meals[0], title: "Secret Burek" 
     ok((await page.locator(".menu-row.owner-row .alarm-badge").textContent()).trim() === "1 alarm", "DT357 AC7: the Menu's row Owner says 1 alarm");
     await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(900);
     const oh = page.locator(".owner-health");
-    ok(await oh.count() === 1 && (await oh.locator(".alarm-badge").textContent()).trim() === "1 open alarm" && await oh.locator("svg").count() === 1 && /Records set aside/.test(await oh.innerText()), "DT357 AC7: Health is first on the Owner page, with its icon, 1 open alarm and what it is");
+    ok(await oh.count() === 1 && (await oh.locator(".alarm-badge").textContent()).trim() === "1 alarm" && await oh.locator(".menu-icon svg").count() === 1 && (await page.locator(".owner-health-list").getAttribute("class")).includes("alarmed") && /Records set aside/.test(await oh.innerText()), "DT357 AC7, as DT360 AC2 draws it: Health is the first row of the Owner page, red, with its icon, 1 alarm and what it is");
     ok(await page.evaluate(() => { const o = document.querySelector(".owner-health"), l = document.querySelector(".owner-list"); return o.getBoundingClientRect().bottom <= l.getBoundingClientRect().top; }), "Health sits above the rows");
     // ---- AC12 and AC9: a tester's phone with the same problem ----
     const t = await phone({ owner: false });
@@ -102,7 +102,7 @@ seed.feedback = [{ id: "c-bad", meal: { ...seed.meals[0], title: "Secret Burek" 
     await reopen(page); await menu(page);
     ok((await page.locator(".menu-row.owner-row .alarm-badge").textContent()).trim() === "2 alarms", "the Menu's row says 2 alarms");
     await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(800);
-    await page.locator(".owner-health-open").click(); await page.waitForTimeout(1200);
+    await page.locator(".menu-row.owner-health").click(); await page.waitForTimeout(1200);
     ok(/Owner/.test(await page.locator(".menu-head .link").first().textContent()), "from the Owner page, Health's Back says Owner");
     const lines = (await page.locator(".health-log li").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
     ok(lines.length === 3 && lines[0].endsWith(`Records missing · ${lost} Open`) && lines[0].includes("0.3.201") && /Records set aside · meals: 1 Open$/.test(lines[2]) && lines[2].includes(pkg.version), "DT357 AC10: the log lists every report, the newest first, with time, version, kind, counts and Open: " + lines[0]);
@@ -113,7 +113,7 @@ seed.feedback = [{ id: "c-bad", meal: { ...seed.meals[0], title: "Secret Burek" 
     ok(after.length === 3 && after.filter((x) => /Closed by you, /.test(x)).length === 2 && /Open$/.test(after[0]), "DT357 AC8: its lines stay in the log, as Closed by you with the time");
     await reopen(page); await menu(page);
     ok((await page.locator(".menu-row.owner-row .alarm-badge").textContent()).trim() === "1 alarm", "DT357 AC8: after a close and open, the row counts 1 alarm");
-    await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(700); await page.locator(".owner-health-open").click(); await page.waitForTimeout(1000);
+    await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(700); await page.locator(".menu-row.owner-health").click(); await page.waitForTimeout(1000);
     await page.locator(".health-alarm .health-acts button").click(); await page.waitForTimeout(1200);
     ok(await page.locator(".health-alarm").count() === 0 && (await page.locator(".health-none").innerText()).trim() === "No open alarms", "DT357 AC8: both closed: No open alarms");
     pr = await api("/api/health/open");
@@ -121,7 +121,7 @@ seed.feedback = [{ id: "c-bad", meal: { ...seed.meals[0], title: "Secret Burek" 
     await reopen(page); await menu(page);
     ok(await page.locator(".menu-row.owner-row .alarm-badge").count() === 0, "the Menu's row has no number when nothing is open");
     await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(800);
-    ok(await page.locator(".owner-health .alarm-badge").count() === 0 && /No open alarms/.test(await page.locator(".owner-health").innerText()) && !(await page.locator(".owner-health").getAttribute("class")).includes("alarmed"), "the Owner page's Health is calm: no badge, no red");
+    ok(await page.locator(".owner-health .alarm-badge").count() === 0 && /No open alarms/.test(await page.locator(".owner-health").innerText()) && !(await page.locator(".owner-health-list").getAttribute("class")).includes("alarmed"), "the Owner page's Health is calm: no badge, no red");
     await ctx.close();
     // ---- a phone with nothing wrong reports its counts and opens nothing ----
     const calm = await phone({ bad: false });
@@ -136,7 +136,7 @@ seed.feedback = [{ id: "c-bad", meal: { ...seed.meals[0], title: "Secret Burek" 
       const l = await phone({ width: 360, lang });
       await menu(l.page);
       ok((await l.page.locator(".menu-row.owner-row .alarm-badge").textContent()).trim() === word, `${lang}: the row says ${word}`);
-      await l.page.locator(".menu-row.owner-row").click(); await l.page.waitForTimeout(700); await l.page.locator(".owner-health-open").click(); await l.page.waitForTimeout(1100);
+      await l.page.locator(".menu-row.owner-row").click(); await l.page.waitForTimeout(700); await l.page.locator(".menu-row.owner-health").click(); await l.page.waitForTimeout(1100);
       const wide = await l.page.evaluate(() => document.documentElement.scrollWidth);
       ok((await l.page.locator(".menu-title").textContent()).trim() === title && wide <= 360 && await l.page.locator(".health-alarm").count() === 1, `${lang}: ${title} fits a phone 360 wide (${wide})`);
       await l.page.locator(".health-alarm .health-acts button").click(); await l.page.waitForTimeout(900);

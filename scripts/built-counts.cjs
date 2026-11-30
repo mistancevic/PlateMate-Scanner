@@ -23,7 +23,17 @@ function releases(root) {
   v.add(JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version);
   return v.size;
 }
-function fromFiles(root) {
-  return { version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version, liveSince: LIVE_SINCE, numberedSince: NUMBERED_SINCE, walkthroughs: walkthroughs(root), ...evals(root) };
+// DT360 (0.3.209): the numbers on the Owner page's Translations: every line of the app (English is the source), the words
+// still written in the code (docs/rules/words-baseline.json), the lines confirmed in Srpski, the lines in German
+function languages(root) {
+  const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
+  const lines = Object.keys(read("src/i18n/made-for.json").lines).length;
+  const wordsInCode = Object.values(read("docs/rules/words-baseline.json")).reduce((a, n) => a + (Number(n) || 0), 0);
+  const all = (f) => ["screens", "chef", "safety"].flatMap((k) => Object.values(f[k] || {}));
+  const sr = all(read("src/i18n/sr-Latn.json")), de = all(read("src/i18n/de.json"));
+  return { langLines: lines, wordsInCode, srLines: sr.length, srConfirmed: sr.filter((x) => x && x.checked).length, deLines: de.length };
 }
-module.exports = { fromFiles, releases, walkthroughs, evals };
+function fromFiles(root) {
+  return { version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version, liveSince: LIVE_SINCE, numberedSince: NUMBERED_SINCE, walkthroughs: walkthroughs(root), ...evals(root), ...languages(root) };
+}
+module.exports = { fromFiles, releases, walkthroughs, evals, languages };

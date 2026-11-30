@@ -3121,10 +3121,6 @@
       "text": "Umesto namirnice: uzima njenu količinu i njeno mesto u koracima. Dodaj ga: ulazi u jelo.",
       "checked": true
     },
-    "make.countedThemItMade": {
-      "text": "Prebrojao si? Napravljeno je|Prebrojala si? Napravljeno je",
-      "checked": true
-    },
     "make.onlyThisTime": {
       "text": "Samo ovaj put",
       "checked": true
@@ -23174,7 +23170,7 @@
       "checked": true
     },
     "menu.ownerHint": {
-      "text": "Samo ti · Zdravlje, Admin, Podaci za razvoj, Metrike",
+      "text": "Samo ti · Zdravlje, Admin, Podaci za razvoj, Linkovi",
       "checked": true
     },
     "menu.ownerWhy": {
@@ -23311,6 +23307,94 @@
     },
     "aside.openLog": {
       "text": "Otvori dnevnik ›",
+      "checked": true
+    },
+    "owner.links": {
+      "text": "Linkovi",
+      "checked": true
+    },
+    "owner.linksNote": {
+      "text": "↗ se otvara u novoj kartici.",
+      "checked": true
+    },
+    "owner.backups": {
+      "text": "Rezervne kopije baze",
+      "checked": true
+    },
+    "owner.backupsHint": {
+      "text": "Google Cloud: svako veče, čuvaju se 30 dana, i svaki minut poslednjih 7 dana",
+      "checked": true
+    },
+    "owner.deletedFiles": {
+      "text": "Obrisane fotografije",
+      "checked": true
+    },
+    "owner.deletedFilesHint": {
+      "text": "Google Cloud: skladište ih čuva 30 dana",
+      "checked": true
+    },
+    "owner.translations": {
+      "text": "Prevodi",
+      "checked": true
+    },
+    "owner.translationsHint": {
+      "text": "English, Srpski, Deutsch",
+      "checked": true
+    },
+    "owner.boards": {
+      "text": "Table i Kanban",
+      "checked": true
+    },
+    "owner.boardsHint": {
+      "text": "Dizajnersko platno",
+      "checked": true
+    },
+    "owner.releases": {
+      "text": "Izdanja",
+      "checked": true
+    },
+    "owner.releasesHint": {
+      "text": "Svaka verzija sa svojim commitom, na GitHubu",
+      "checked": true
+    },
+    "owner.translationsWhy": {
+      "text": "Svaki red aplikacije, po jeziku. Tabela se otvara u novoj kartici.",
+      "checked": true
+    },
+    "owner.langEn": {
+      "text": "Izvor. {lines} redova u jezičkim datotekama i {words} reči još napisanih u kodu. Nema tabelu.",
+      "checked": true
+    },
+    "owner.langSrAll": {
+      "text": "{lines} redova, svi potvrđeni",
+      "checked": true
+    },
+    "owner.langSrSome": {
+      "text": "{lines} redova, {confirmed} potvrđeno",
+      "checked": true
+    },
+    "owner.langDe": {
+      "text": "{lines} redova, Beta",
+      "checked": true
+    },
+    "owner.langNew": {
+      "text": "Novi jezik dobija svoj red ovde.",
+      "checked": true
+    },
+    "pastmeal.iAte": {
+      "text": "Pojedeno",
+      "checked": true
+    },
+    "pastmeal.ofMade": {
+      "text": "od ukupno {count}",
+      "checked": true
+    },
+    "pastmeal.changeMade": {
+      "text": "Promeni",
+      "checked": true
+    },
+    "pastmeal.recipeMade": {
+      "text": "Recept je dao",
       "checked": true
     }
   }

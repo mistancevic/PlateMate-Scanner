@@ -149,6 +149,8 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
   const [ateOne, setAteOne] = useState(false);
   // R25: several pieces of a batch that come to over 2,000 kcal, or over the whole day, are asked about once; nothing is blocked
   const [bigAsk, setBigAsk] = useState(false);
+  // B176: the count of what the recipe made opens on Change
+  const [madeOpen, setMadeOpen] = useState(false);
   // Save in My recipes: a dish that is no recipe yet. A dish Chef Mealan changed is kept as the whole recipe it is now.
   const keepAsk = f.ask?.recipe && !f.recipeId ? f.ask.recipe : null, changedDish = keepAsk && f.ask?.changed ? keepAsk : null;
   const canKeep = !!keepAsk || !r;
@@ -184,19 +186,23 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
       <small className="muted">{w("pastmeal.sameMealSameTime")}</small>
       <b>{w("pastmeal.howMuch")}</b>
       {batchN && r ? (<div className="pm-portions" role="group" aria-label={w("make.howManyDidYouEat")}>
-        {/* DT81: count what the batch really made; one of them is then that share of what was cooked */}
-        {mk && <div className="pm-count pm-made" role="group" aria-label={w("make.howManyItMade")}>
-          <small className="muted">{w("make.countedThemItMade")}</small>
-          <button type="button" className="pill pill-small" aria-label={w("make.itMadeOneLess")} disabled={madeN <= 2} onClick={() => { setMadeN(madeN - 1); setAteN((k) => Math.min(k, madeN - 1)); }}>−</button>
-          <b aria-live="polite">{madeN}</b><span>{ownUnit ?? w("plate.portionsWord")}</span>
-          <button type="button" className="pill pill-small" aria-label={w("make.itMadeOneMore")} onClick={() => setMadeN(madeN + 1)}>+</button>
-        </div>}
-        {mk && madeN !== mk.cooked && mk.cooked === recipeN && <button type="button" className={`choice ${always ? "on" : ""}`} aria-pressed={always} onClick={() => setAlways(!always)}>{w("make.alwaysMakes", { n: madeN })}</button>}
-        <ChefLine text={say("howManyAte", ownUnit ? `${batchN} ${ownUnit}` : wn("plate.portionsN", batchN))} />
-        <div className="pm-count"><button type="button" className="pill pill-small" aria-label={w("make.oneLess")} disabled={ateN <= 1} onClick={() => { setAteN((k) => Math.max(1, k - 1)); setBigAsk(false); }}>−</button>
+        {/* B176 (0.3.209, board B176.2c and 2d; Coach Milan 30 November 09:01 and 09:03): the page asks once, in its heading.
+            One counter, labelled I ate; under it what the recipe made, as a line with Change. Change opens the second counter
+            in that line's place, labelled The recipe made. Chef Mealan's sentence, which asked again, is not on this page. */}
+        <div className="pm-count pm-ate"><span className="pm-count-label">{w("pastmeal.iAte")}</span><button type="button" className="pill pill-small" aria-label={w("make.oneLess")} disabled={ateN <= 1} onClick={() => { setAteN((k) => Math.max(1, k - 1)); setBigAsk(false); }}>−</button>
           <b>{ateN}</b><span>{ownUnit ? (ateN === 1 ? ownUnit.replace(/s$/, "") : ownUnit) : ateN === 1 ? w("plate.portionWord") : w("plate.portionsWord")}</span>
           <button type="button" className="pill pill-small" aria-label={w("make.oneMore")} disabled={ateN >= batchN} onClick={() => { setAteN((k) => Math.min(batchN, k + 1)); setBigAsk(false); }}>+</button>
-          {ateT && <small>{w("today.kcalProtein", { kcal: fmt(ateT.calories ?? 0, 0), protein: fmt(ateT.protein ?? 0, 0) })} · {pdText(density(ateT.protein, ateT.calories))}</small>}</div>
+          </div>
+        {mk && madeOpen
+          ? <div className="pm-count pm-made" role="group" aria-label={w("make.howManyItMade")}>
+              <span className="pm-count-label pm-made-label">{w("pastmeal.recipeMade")}</span>
+              <button type="button" className="pill pill-small" aria-label={w("make.itMadeOneLess")} disabled={madeN <= 2} onClick={() => { setMadeN(madeN - 1); setAteN((k) => Math.min(k, madeN - 1)); }}>−</button>
+              <b aria-live="polite">{madeN}</b><span>{ownUnit ?? w("plate.portionsWord")}</span>
+              <button type="button" className="pill pill-small" aria-label={w("make.itMadeOneMore")} onClick={() => setMadeN(madeN + 1)}>+</button>
+            </div>
+          : <div className="pm-made-line"><span>{w("pastmeal.ofMade", { count: pieceWord(batchN) })}</span>{mk && <>{" · "}<button type="button" className="link pm-made-open" onClick={() => setMadeOpen(true)}>{w("pastmeal.changeMade")}</button></>}</div>}
+        {mk && madeN !== mk.cooked && mk.cooked === recipeN && <button type="button" className={`choice ${always ? "on" : ""}`} aria-pressed={always} onClick={() => setAlways(!always)}>{w("make.alwaysMakes", { n: madeN })}</button>}
+        {ateT && <small className="pm-ate-kcal">{w("today.kcalProtein", { kcal: fmt(ateT.calories ?? 0, 0), protein: fmt(ateT.protein ?? 0, 0) })} · {pdText(density(ateT.protein, ateT.calories))}</small>}
         {batchN - ateN > 0 && <small className="eat-left">{wn("make.leftToEat", batchN - ateN, { count: pieceWord(batchN - ateN) })}</small>}
         {bigAsk && ateT && (
           <section className="card big-ask" role="alertdialog" aria-label={w("make.aBigMeal")}>

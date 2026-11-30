@@ -9,7 +9,7 @@ const counts = require("../scripts/built-counts.cjs");
 
 test("the /built facts match the repo: version, walkthroughs, evals", () => {
   const now = counts.fromFiles(process.cwd());
-  for (const k of ["version", "walkthroughs", "evalCases", "evalSets", "liveSince", "numberedSince"] as const) assert.equal((facts as any)[k], now[k], `${k}: run node scripts/built-facts.cjs`);
+  for (const k of ["version", "walkthroughs", "evalCases", "evalSets", "liveSince", "numberedSince", "langLines", "wordsInCode", "srLines", "srConfirmed", "deLines"] as const) assert.equal((facts as any)[k], now[k], `${k}: run node scripts/built-facts.cjs`);
 });
 // G1 (0.3.157): the releases are the versions in the change log and docs/versions.md together, each once, with the version
 // being built; no git is read, so a fresh shallow clone with no tags counts the same

@@ -36,17 +36,33 @@ const PORT = "3411", U = `http://127.0.0.1:${PORT}`;
     ok(menu.indexOf("Owner") === menu.indexOf("Settings") + 1 && menu.includes("Support"), "the row sits after Settings, and Support stays in the Menu");
     // ---- AC2: the Owner page ----
     await page.locator(".menu-row.owner-row").click(); await page.waitForTimeout(500);
-    const rows = await names();
-    ok(JSON.stringify(rows) === JSON.stringify(["Admin", "Dev data", "Deploy", "Metrics", "Running costs", "Share Chef Mealan", "Support tools"]), "DT357 AC2: the Owner page lists " + rows.join(", "));
+    // DT360 (0.3.209): Health is the first row, Share Chef Mealan is the QR button beside the title, Links come under the rows
+    const rows = (await page.locator(".owner-list .menu-row b").allTextContents()).map((x) => x.trim());
+    ok(JSON.stringify(rows) === JSON.stringify(["Admin", "Dev data", "Deploy", "Metrics", "Running costs", "Support tools"]), "DT357 AC2, as DT360 has it: the Owner page's tools are " + rows.join(", "));
+    const first = await page.evaluate(() => document.querySelector("main .menu-list .menu-row b")?.textContent?.trim());
+    ok(first === "Health" && await page.locator(".owner-health .health-acts, .owner-health-open").count() === 0, "DT360 AC1: Health is the first row, with no button of its own");
+    ok(/No open alarms/.test(await page.locator(".owner-health").innerText()) && await page.locator(".owner-health .alarm-badge").count() === 0 && !(await page.locator(".owner-health-list").getAttribute("class")).includes("alarmed"), "DT360 AC3: nothing open: no red, no number, No open alarms");
+    const qr = await page.evaluate(() => { const t = document.querySelector(".owner-title .menu-title").getBoundingClientRect(), b = document.querySelector(".owner-title .owner-share").getBoundingClientRect(); return { h: Math.round(b.height), w: Math.round(b.width), same: Math.abs((t.top + t.bottom) / 2 - (b.top + b.bottom) / 2) < 8, right: b.left > t.right }; });
+    ok(qr.h >= 44 && qr.w >= 44 && qr.same && qr.right && (await page.locator(".owner-title .owner-share").getAttribute("aria-label")) === "Share Chef Mealan", `DT360 AC4: a QR button ${qr.w} by ${qr.h} px at the right of the title, in line with it, named Share Chef Mealan`);
+    const links = await page.locator(".owner-links .menu-row").evaluateAll((as) => as.map((a) => [a.querySelector("b").textContent.trim(), a.getAttribute("target"), a.getAttribute("href") || ""]));
+    ok(JSON.stringify(links.map((x) => x[0])) === JSON.stringify(["Database backups", "Deleted photo files", "Translations", "Boards and Kanban", "Releases"]), "DT360 AC5: Links lists " + links.map((x) => x[0]).join(", "));
+    ok(links.filter((x) => x[1] === "_blank" && /^https:\/\//.test(x[2])).length === 4 && links[2][1] === null && /console\.cloud\.google\.com\/firestore/.test(links[0][2]) && /storage\/browser/.test(links[1][2]) && /versions\.md$/.test(links[4][2]), "DT360 AC5: four open outside the app in a new tab; Translations stays in the app");
     ok((await page.locator(".menu-title").textContent()).trim() === "Owner" && /Menu/.test(await page.locator(".menu-head .link").first().textContent()), "its title is Owner, Back says Menu");
-    const pages = [["admin", "Admin", /People and roles/], ["dev", "Dev data", /View the app as/], ["deploy", "Deploy", /Promote/], ["metrics", "Metrics", /Home page visits|Today, and since/], ["costs", "Running costs", /AI use/], ["share", "Share Chef Mealan", /Show the link/], ["support", "Support", /hello@chefmealan\.com/]];
+    const pages = [["admin", "Admin", /People and roles/], ["dev", "Dev data", /View the app as/], ["deploy", "Deploy", /Promote/], ["metrics", "Metrics", /Home page visits|Today, and since/], ["costs", "Running costs", /AI use/], ["share", "Share Chef Mealan", /Show the link/], ["translations", "Translations", /English.*Srpski.*Deutsch/], ["health", "Health", /Alarms/], ["support", "Support", /hello@chefmealan\.com/]];
     for (const [id, title, has] of pages) {
-      await page.locator(`.menu-row.owner-${id}`).click(); await page.waitForTimeout(900);
+      await page.locator(id === "share" ? ".owner-title .owner-share" : `.menu-row.owner-${id}`).click(); await page.waitForTimeout(900);
       const t = (await page.locator("main").innerText()).replace(/\s+/g, " "); const back = (await page.locator(".menu-head .link").first().textContent()).trim();
       ok((await page.locator(".menu-title").textContent()).trim() === title && has.test(t) && /Owner/.test(back), `DT357 AC2: ${title} opens from Owner as it is, Back says ${back}`);
       await page.locator(".menu-head .link").first().click(); await page.waitForTimeout(500);
       ok((await page.locator(".menu-title").textContent()).trim() === "Owner", `and Back from ${title} leads to Owner`);
     }
+    // ---- DT360 AC6: Translations ----
+    await page.locator(".menu-row.owner-translations").click(); await page.waitForTimeout(700);
+    const L = await page.locator(".owner-langs .menu-row").evaluateAll((rs) => rs.map((r) => [r.querySelector("b").textContent.trim(), r.querySelector("small").textContent.trim(), r.getAttribute("href"), r.getAttribute("target")]));
+    const facts = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../src/builtFacts.json"), "utf8")), n = (x) => x.toLocaleString("en-GB");
+    ok(L.length === 3 && L[0][0] === "English" && L[0][2] === null && L[0][1] === `The source. ${n(facts.langLines)} lines in the language files, and ${n(facts.wordsInCode)} words still written in the code. It has no table.`, "DT360 AC6: English is the source with no table, its lines and the words still in the code: " + L[0][1]);
+    ok(L[1][0] === "Srpski" && L[1][1] === `${n(facts.srLines)} lines, all confirmed` && /2htHaGqeriJjoEJ4fjEr3B/.test(L[1][2]) && L[1][3] === "_blank" && L[2][0] === "Deutsch" && L[2][1] === `${n(facts.deLines)} lines, Beta` && /Pb2nuwf2zAQZ6ReatRzkSo/.test(L[2][2]), `DT360 AC6: Srpski (${L[1][1]}) and Deutsch (${L[2][1]}) open their tables in a new tab`);
+    await page.locator(".menu-head .link").first().click(); await page.waitForTimeout(400);
     // ---- AC15: Deploy moved ----
     await page.locator(".menu-row.owner-dev").click(); await page.waitForTimeout(700);
     ok(await page.locator('section[aria-label="Deploy"]').count() === 0 && await page.locator('section[aria-label="View the app as"]').count() === 1, "DT357 AC15: Dev data has no Deploy block, and keeps View the app as");
@@ -82,7 +98,7 @@ const PORT = "3411", U = `http://127.0.0.1:${PORT}`;
       ok(await row.count() === 1 && (await row.locator("b").textContent()).trim() === word, `${lang}: the row says ${word}`);
       await row.click(); await page.waitForTimeout(500);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth);
-      ok(wide <= 360 && await page.locator(".owner-list .menu-row").count() === 7, `${lang}: the Owner page fits a phone 360 wide (${wide}) with its seven rows`);
+      ok(wide <= 360 && await page.locator(".owner-list .menu-row").count() === 6 && await page.locator(".owner-links .menu-row").count() === 5, `${lang}: the Owner page fits a phone 360 wide (${wide}) with its six rows and five links`);
       await ctx.close();
     }
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.slice(0, 2).join(" | ") : ""}`);

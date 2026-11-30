@@ -65,10 +65,13 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   const CE = require("./cook-eat.cjs");
   await CE.all(page);
   await CE.how(page, { open: true });
+  // B176 (0.3.209): what it made is a line, of 6 sarmas made · Change; Change opens the count, labelled The recipe made
+  ok(new RegExp(`of ${planned} sarmas made`).test(await txt("main")), `of ${planned} sarmas made, as cooked`);
+  await page.locator(".pm-made-open").click(); await page.waitForTimeout(300);
   const made = page.getByRole("group", { name: "How many it made" });
-  ok(new RegExp(`It made\\s*−\\s*${planned}\\s*sarmas`).test(((await made.textContent()) ?? "").replace(/\s+/g, " ")), `It made ${planned}, as cooked`);
+  ok(new RegExp(`The recipe made\\s*−\\s*${planned}\\s*sarmas`).test(((await made.textContent()) ?? "").replace(/\s+/g, " ")), `The recipe made ${planned}, as cooked`);
   await made.getByRole("button", { name: "It made one more" }).click(); await page.waitForTimeout(300);
-  ok(new RegExp(`You made ${planned + 1} sarmas\\. How many did you eat\\?`).test(await txt("main")), `counted: You made ${planned + 1} sarmas`);
+  ok((await made.locator("b").textContent()).trim() === String(planned + 1) && new RegExp(`${planned + 1 - 1} sarmas left`).test(await txt("main")), `counted: the recipe made ${planned + 1}, ${planned} left`);
   await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
   await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1000);
   const m = await store();

@@ -47,7 +47,9 @@ import { EvalsScreen } from "./EvalsScreen";
 import { MetricsScreen } from "./MetricsScreen";
 import { ShareScreen } from "./ShareScreen";
 import { CostsScreen } from "./CostsScreen";
-import { LineChart, Receipt, Microscope, ShieldCheck, ShieldAlert, ArrowUpFromLine, Activity, Settings } from "lucide-react";
+import { LineChart, Receipt, Microscope, ShieldCheck, ShieldAlert, ArrowUpFromLine, Activity, Settings, Globe, Database, Image as ImageIcon, LayoutDashboard, Tag, ArrowUpRight } from "lucide-react";
+import BUILT from "../builtFacts.json";
+import { langChip } from "../lang";
 import { loadHealth, closeHealthAlarm, lastReported, healthFromToday, type HealthData, type HealthAlarm } from "../health";
 import { dayLog } from "../today";
 import { aggregate, uid } from "../pilot";
@@ -89,6 +91,8 @@ const ITEMS: { id: MenuSection; name: string; icon: ReactNode }[] = [
   { id: "deploy", get name() { return w("menu.deploy"); }, icon: <ArrowUpFromLine size={20} /> },
   // DT357, release 2 (0.3.207, board DT357.2c): Health, the alarms and the critical log
   { id: "health", get name() { return w("menu.health"); }, icon: <Activity size={20} /> },
+  // DT360 (0.3.209, board DT360.2d): the languages, one row each
+  { id: "translations", get name() { return w("owner.translations"); }, icon: <Globe size={20} /> },
   // DT203 (0.3.76, board Stories175 v2): the language Chef Mealan speaks
   { id: "language", get name() { return w("voice.language"); }, icon: <Settings size={20} /> },
 ];
@@ -159,24 +163,67 @@ function OwnerPanel({ p, open }: { p: AppApi; open: (s: MenuSection) => void }) 
   const row = (id: MenuSection, icon: ReactNode, name: string, hint?: string) => (
     <button key={id} type="button" className={`menu-row owner-${id}`} onClick={() => open(id)}><span className="menu-icon">{icon}</span><span className="menu-row-text"><b>{name}</b>{hint && <small>{hint}</small>}</span><ChevronRight size={18} /></button>
   );
+  // DT360 (0.3.209, board DT360.2a and 2c): Health is the first row, like the others; red outline and the number while an alarm
+  // is open. Share Chef Mealan is the QR button beside the title (OwnerTitle). Under the rows, Links to the tools outside the app.
+  const healthLine = h === null ? w("health.notRead") : openAlarms.length ? openAlarms.map((a) => `${alarmName(a.kind)}, ${a.v || "–"}, ${healthWhen(a.last)}`).join(". ") : w("health.none");
+  const link = (id: string, icon: ReactNode, name: string, hint: string, href: string) => (
+    <a key={id} className={`menu-row owner-link owner-${id}`} href={href} target="_blank" rel="noopener noreferrer"><span className="menu-icon">{icon}</span><span className="menu-row-text"><b>{name}</b><small>{hint}</small></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+  );
   return (<>
     <p className="small">{w("menu.ownerWhy")}</p>
-    {/* DT357, release 2 (board DT357.2b): Health first, red while an alarm is open; the number on the right */}
-    <section className={`card owner-health ${openAlarms.length ? "alarmed" : ""}`}>
-      <div className="health-head"><span className="health-name"><span className="menu-icon"><Activity size={20} /></span><b>{w("menu.health")}</b></span>{openAlarms.length > 0 && <span className="alarm-badge">{wn("health.openAlarmsN", openAlarms.length)}</span>}</div>
-      <small>{h === null ? "" : openAlarms.length ? openAlarms.map((a) => `${alarmName(a.kind)}, ${a.v || "–"}, ${healthWhen(a.last)}`).join(". ") + "." : w("health.none")}</small>
-      <div className="button-row health-acts"><button type="button" className="pill pill-small pill-primary owner-health-open" onClick={() => open("health")}>{w("health.openHealth")}</button></div>
-    </section>
+    <div className={`menu-list owner-health-list${openAlarms.length ? " alarmed" : ""}`}>
+      <button type="button" className="menu-row owner-health" onClick={() => open("health")}><span className="menu-icon"><Activity size={20} /></span><span className="menu-row-text"><b>{w("menu.health")}</b><small>{healthLine}</small></span>{openAlarms.length > 0 && <span className="alarm-badge">{wn("health.alarmsN", openAlarms.length)}</span>}<ChevronRight size={18} /></button>
+    </div>
     <div className="menu-list owner-list">
       {p.profile.admin && row("admin", <ShieldCheck size={20} />, w("menu.admin"), w("menu.superadminOnly"))}
       {row("dev", <Settings size={20} />, w("menu.devData"), w("menu.devDataHint"))}
       {row("deploy", <ArrowUpFromLine size={20} />, w("menu.deploy"), w("menu.deployHint"))}
       {row("metrics", <LineChart size={20} />, w("menu.metrics"))}
       {row("costs", <Receipt size={20} />, w("menu.runningCosts"))}
-      {row("share", <QrCode size={20} />, w("menu.shareChefMealan"))}
       {row("support", <LifeBuoy size={20} />, w("menu.supportTools"), w("menu.supportToolsHint"))}
     </div>
+    <p className="label owner-links-label">{w("owner.links")}</p>
+    <div className="menu-list owner-links">
+      {link("backups", <Database size={20} />, w("owner.backups"), w("owner.backupsHint"), OWNER_LINKS.backups)}
+      {link("files", <ImageIcon size={20} />, w("owner.deletedFiles"), w("owner.deletedFilesHint"), OWNER_LINKS.files)}
+      {row("translations", <Globe size={20} />, w("owner.translations"), w("owner.translationsHint"))}
+      {link("boards", <LayoutDashboard size={20} />, w("owner.boards"), w("owner.boardsHint"), OWNER_LINKS.boards)}
+      {link("releases", <Tag size={20} />, w("owner.releases"), w("owner.releasesHint"), OWNER_LINKS.releases)}
+    </div>
+    <small className="muted owner-links-note">{w("owner.linksNote")}</small>
   </>);
+}
+// DT360: where the links go. The database's own page needs its id, which is set at deploy time and is not in the repo, so
+// Database backups opens the list of the project's databases; each has Disaster Recovery.
+const GCP = "project-fb3c5fab-00d1-4d11-ac7";
+export const OWNER_LINKS = {
+  backups: `https://console.cloud.google.com/firestore/databases?project=${GCP}`,
+  files: `https://console.cloud.google.com/storage/browser/${GCP}.firebasestorage.app?project=${GCP}`,
+  boards: "https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe",
+  releases: "https://github.com/mistancevic/PlateMate-Scanner/blob/main/docs/versions.md",
+  sr: "https://claude.ai/artifact/2htHaGqeriJjoEJ4fjEr3B",
+  de: "https://claude.ai/artifact/Pb2nuwf2zAQZ6ReatRzkSo",
+};
+// DT360 (board DT360.2d): one row per language, from the language files at build time (scripts/built-counts.cjs)
+function TranslationsPanel() {
+  if (!useMetricsOwner(true)) return null;
+  const n = (x: number) => x.toLocaleString(phoneLoc());
+  const lang = (id: string, name: string, hint: string, href?: string) => (href
+    ? <a key={id} className={`menu-row owner-link lang-${id}`} href={href} target="_blank" rel="noopener noreferrer"><span className="menu-row-text"><b>{name}</b><small>{hint}</small></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+    : <div key={id} className={`menu-row lang-${id}`} style={{ cursor: "default" }}><span className="menu-row-text"><b>{name}</b><small>{hint}</small></span></div>);
+  return (<>
+    <p className="small">{w("owner.translationsWhy")}</p>
+    <div className="menu-list owner-langs">
+      {lang("en", langChip("en").name, w("owner.langEn", { lines: n(BUILT.langLines), words: n(BUILT.wordsInCode) }))}
+      {lang("sr", langChip("sr-Latn").name, BUILT.srConfirmed === BUILT.srLines ? w("owner.langSrAll", { lines: n(BUILT.srLines) }) : w("owner.langSrSome", { lines: n(BUILT.srLines), confirmed: n(BUILT.srConfirmed) }), OWNER_LINKS.sr)}
+      {lang("de", langChip("de").name, w("owner.langDe", { lines: n(BUILT.deLines) }), OWNER_LINKS.de)}
+    </div>
+    <small className="muted owner-links-note">{w("owner.langNew")}</small>
+  </>);
+}
+// DT360 (board DT360.2a, AC4): Share Chef Mealan is the QR button at the right of the title, in line with it
+function OwnerTitle({ title, share }: { title: string; share: () => void }) {
+  return <div className="owner-title"><h2 className="menu-title">{title}</h2>{useMetricsOwner(true) && <button type="button" className="icon owner-share" aria-label={w("menu.shareChefMealan")} onClick={share}><QrCode size={24} /></button>}</div>;
 }
 // the owner's pages do not open for anyone else, whatever leads to them (AC4)
 function OwnerOnly({ children }: { children: ReactNode }) { return useMetricsOwner(true) ? <>{children}</> : null; }
@@ -245,7 +292,8 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
       <div className="menu-head">{section === "health" && healthFromToday()
         ? <button className="link" onClick={() => { healthFromToday(false); close(); }}><ChevronLeft size={16} /> {w("tab.today")}</button>
         : <button className="link" onClick={() => ((from as string) === "me" || ME_SECTIONS.includes(section) && !from ? setSection("me", true) : setSection(from ?? "list", true))}><ChevronLeft size={16} /> {(from as string) === "me" ? w("menu.me") : from ? (ITEMS.find((i) => i.id === from)?.name ?? w("menu.menu")) : ME_SECTIONS.includes(section) ? w("menu.me") : w("menu.menu")}</button>}<button className="link" onClick={() => { healthFromToday(false); close(); }}>{w("menu.close")}</button></div>
-      {(section === "me" || title) && <h2 className="menu-title">{section === "me" ? w("menu.me") : title}</h2>}
+      {section === "owner" ? <OwnerTitle title={title} share={() => setSection("share")} />
+        : (section === "me" || title) && <h2 className="menu-title">{section === "me" ? w("menu.me") : title}</h2>}
       {section === "me" && <MeScreen {...p} />}
       {section === "profile" && <ProfilePanel {...p} />}
       {section === "goal" && <GoalPanel {...p} />}
@@ -266,6 +314,7 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
       {section === "costs" && <OwnerOnly><CostsScreen /></OwnerOnly>}
       {section === "owner" && <OwnerPanel p={p} open={(s) => setSection(s)} />}
       {section === "health" && <HealthPanel />}
+      {section === "translations" && <TranslationsPanel />}
       {section === "deploy" && <OwnerOnly><p className="small">{w("menu.deployWhy")}</p><DeployBlock /></OwnerOnly>}
       {section === "share" && <ShareGuard {...p} />}
       {section === "explorer" && <ExplorerScreen {...p} />}
