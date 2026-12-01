@@ -24,6 +24,7 @@ const backInFront = (): Promise<void> => new Promise((done) => {
   const t = window.setInterval(() => { if (ok()) { window.clearInterval(t); done(); } }, 500);
   window.setTimeout(() => { window.clearInterval(t); done(); }, 120000);
 });
+import { plateStatus } from "./plateStatus";
 import { CookStrip } from "./components/CookStrip";
 import { startMark, startWait } from "./startTimes";
 import { wholeOnPlate } from "./counted";
@@ -2460,7 +2461,7 @@ export default function App() {
       setState((s) => cooking.startCook(s, x));
       if (old) notify(w("app.oldSavedForLater", { name: old }));
     },
-    goOnCook: () => {
+    goOnCook: (pick?: string) => {
       const c = state.cook; if (!c) return;
       setMenuSection(null); setMenuFrom(null); setTalkOpen(false);
       // after eating, the cook waits on Today for its last question
@@ -2468,7 +2469,7 @@ export default function App() {
       if (c.stage === "carry" || c.stage === "later") { if (c.stage === "carry" && c.cardId) setCarryNow({ id: c.cardId, at: Date.now() }); setTab("home"); return; }
       // DT312 AC17 (0.3.201): the meal set on the Plate comes back with the cook's plate. After the app was closed and opened
       // the app's own pick was the free Plate's, so a cooked dish with lunch set asked Which meal was it?
-      setState((s) => cooking.swapIn(s)); setPlateKey((k) => k + 1); setPickState(c.plate.pick ?? null); if (c.filling) setFilling(c.filling); if (c.plateRecipeId) setPlateRecipeId(c.plateRecipeId);
+      setState((s) => cooking.swapIn(s)); setPlateKey((k) => k + 1); setPickState(pick ?? c.plate.pick ?? null); if (c.filling && !pick) setFilling(c.filling); if (c.plateRecipeId) setPlateRecipeId(c.plateRecipeId);
       setStep(c.ui.step ?? (c.stage === "eat" ? "after" : "made")); setTab("journey");
     },
     saveCookForLater: () => { setState((s) => cooking.saveCookForLater(s)); setPlateKey((k) => k + 1); setStep("in"); notify(w("app.savedForLaterTop")); },
@@ -2901,6 +2902,8 @@ export default function App() {
           <Mark size={28} color="var(--brand)" />
         </button>
         <h1>{menuSection ? (ME_PAGES.includes(menuSection) ? w("menu.me") : w("app.menu")) : TITLES[tab]}</h1>
+        {/* B177 (0.3.214, board Stories314): the Plate's status as a document, beside its name: Draft or Saved */}
+        {!menuSection && tab === "journey" && view === "me" && (() => { const st = plateStatus(state, !!recordNow); return <span className={`plate-status ${st}`} role="status">{w(st === "draft" ? "plate.statusDraft" : "plate.statusSaved")}</span>; })()}
         {/* DT232 (0.3.72): while the app is viewed as Coach or User, the header says so and leads back, on every page */}
         {view !== "me" ? <button className="ref view-as" onClick={() => setViewAs("me")}>{w("app.viewAsBack", { who: viewWord(view) })}</button>
         : tab !== "home" && <button className="ref" onClick={() => setGoalsOpen(true)} aria-label={w("app.editDailyReference")}>

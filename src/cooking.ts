@@ -54,6 +54,8 @@ export type Cook = {
   leftAt?: string; staleAsked?: boolean;
   // DT312 (Coach Milan 27 November 2026, 18:42): when Cooked was tapped, and the day Not yet was answered
   cookedAt?: string; eatAsked?: string;
+  // B177 (0.3.214): Plan asked once whether this cooked dish is the meal I picked it for
+  planAsked?: boolean;
   // DT312: a plate with nothing to cook (Eat it): it waits as Ready to eat, never as Cooked
   ready?: boolean;
   // DT312: the planned meal this cook is eaten for (a meal opened from the plan to eat). Leaving the Plate lets go of it, and

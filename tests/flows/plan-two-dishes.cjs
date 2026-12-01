@@ -84,13 +84,14 @@ const PORT = "3563";
   ok((await h.plan(p))["2026-11-16"].lunch.title === "Rice & Chicken breast", "D6, changed by B151: No meal selected after Replace it puts back what the meal held");
   await p.context().close();
 
-  // ---- the same for a meal already eaten: it asks the same way. Lunch at 13:45, and it is 18:00, so the pencil logs
+  // ---- a meal already eaten. Lunch at 13:45, and it is 18:00. Changed by B177: the pencil only sets it
   p = await h.open({ seed: (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)); sd.feedback = [{ id: "e1", meal: { id: "me1", title: "Rice & Chicken breast", items: [{ id: "e1a", food: F("Rice"), grams: 200, locked: false }], portion: 200, savedAt: "2026-11-15T13:30:00+01:00" }, status: "eaten", taste: "", notes: "", createdAt: "2026-11-15T13:45:00+01:00", slot: { date: "2026-11-15", slotId: "lunch", name: "Lunch", time: "13:45" } }]; } });
   await pen(p);
   ok(/Lunch 13:45 · eaten/.test((await h.rows(p, ".meal-line-open")).join(" | ")), "today's lunch says eaten: " + (await h.rows(p, ".meal-line-open")).join(" | "));
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
-  ok(/^Lunch already holds Rice & Chicken breast\. Replace it Add as another dish$/.test((await p.locator(".meal-line-open .live-held").innerText()).replace(/\s+/g, " ").trim()), "a meal already eaten asks the same way, with the same two answers");
-  await p.getByRole("button", { name: "Add as another dish" }).click(); await p.waitForTimeout(700);
+  // B177 (0.3.214, board Stories314): a meal that has passed is only set; nothing is asked at the pencil and nothing is logged.
+  // A meal already eaten is asked about when the plate is eaten (B167: Update that meal, or Keep both).
+  ok(await p.locator(".meal-line-open .live-held").count() === 0, "B177: a meal already eaten: the pencil asks nothing, it only sets Lunch");
   s = await h.st(p);
-  ok(s.feedback.filter((f) => f.slot?.slotId === "lunch" && f.status === "eaten").length === 2, "Add as another dish: today's lunch holds both, eaten");
+  ok(s.feedback.filter((f) => f.slot?.slotId === "lunch" && f.status === "eaten").length === 1, "B177: today's lunch still holds only what was eaten; the plate is a draft");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

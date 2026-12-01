@@ -18,12 +18,13 @@ const CE = require("./cook-eat.cjs");
   await CE.start(p);
   ok(await p.locator(".pcal").count() === 0 && (await h.st(p)).feedback.length === 0 && /Ready to eat/.test(await h.body(p)), "D11: Eat it › leads to Today: no meal was asked on the way, nothing is logged");
   await p.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await p.waitForTimeout(1500);
-  const cal = p.locator(".eat-cal-only");
-  ok(/Which meal was it\?/.test(await h.body(p)) && await cal.count() === 1 && /Which meal\? Based on the current time, 18:00:/.test(await cal.innerText()), "D11: I ate it ›: Which meal was it?, the same calendar, which says why: based on the current time, 18:00");
-  ok((await cal.locator(".pcal-day.on").innerText()).trim() === "Sun 15, today" && (await cal.locator(".pcal-row.on").innerText()).replace(/\s+/g, " ").trim() === "✓ Dinner 20:00 · next", "D11: on today, with the clock's guess, Dinner, marked");
+  // B177 (0.3.214, board Stories314): Which meal was it? is asked in the line on Today, with today's meals
+  const cal = p.locator(".open-which");
+  ok(/Which meal was it\?/.test(await h.body(p)) && await cal.count() === 1 && await cal.locator(".pcal-row").count() >= 3, "D11, B177 AC8: I ate it: Which meal was it?, in its line on Today, with today's meals");
+  ok((await cal.locator(".pcal-row.on").innerText()).replace(/\s+/g, " ").trim() === "✓ Dinner 20:00 · next", "D11: with the clock's guess, Dinner, marked");
   ok((await h.st(p)).feedback.length === 0, "D11: nothing is logged yet");
   // ---- D12: a tap on a meal
-  await h.row(p, "Dinner", ".eat-cal-only").click(); await p.waitForTimeout(1800);
+  await h.row(p, "Dinner", ".open-which").click(); await p.waitForTimeout(2200);
   let s = await h.st(p);
   const card = s.feedback.find((f) => f.status === "eaten");
   ok(!!card && card.slot?.slotId === "dinner" && card.slot.date === "2026-11-15", "D12: logged: the meal on Today for the dinner I tapped");

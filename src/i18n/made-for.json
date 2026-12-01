@@ -5886,6 +5886,16 @@
     "screen.open.timePassed": {"en":"{meal}, {time} · time passed","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
     "screen.open.didYouHaveIt": {"en":"Did you have it?","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
     "screen.open.makeIt": {"en":"Make it ›","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
-    "screen.open.fromYourBatch": {"en":"From your batch","area":"Words used across the app","where":"Across the app","release":"0.3.213"}
+    "screen.open.fromYourBatch": {"en":"From your batch","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
+    "screen.plate.statusDraft": {"en":"Draft","area":"The Plate","where":"The Plate","release":"0.3.214"},
+    "screen.plate.statusSaved": {"en":"Saved","area":"The Plate","where":"The Plate","release":"0.3.214"},
+    "screen.plate.liveDraft": {"en":"Set for {slot}. It counts once you eat it.","area":"The Plate","where":"The Plate","release":"0.3.214"},
+    "screen.open.draftOnPlate": {"en":"Draft on the Plate","area":"Words used across the app","where":"Across the app","release":"0.3.214"},
+    "screen.open.emptyThePlate": {"en":"Empty the plate","area":"Words used across the app","where":"Across the app","release":"0.3.214"},
+    "screen.open.cookedNoMeal": {"en":"Cooked at {time} · no meal yet","area":"Words used across the app","where":"Across the app","release":"0.3.214"},
+    "screen.plan.cookedToday": {"en":"You cooked {title} today at {time}.","area":"Plan","where":"Plan","release":"0.3.214"},
+    "screen.plan.isThisThat": {"en":"It has no meal yet. Is this that {meal}?","area":"Plan","where":"Plan","release":"0.3.214"},
+    "screen.plan.yesThisIsIt": {"en":"Yes, this is it","area":"Plan","where":"Plan","release":"0.3.214"},
+    "screen.plan.noPlanAgain": {"en":"No, plan it again","area":"Plan","where":"Plan","release":"0.3.214"}
   }
 }

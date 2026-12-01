@@ -6532,5 +6532,15 @@
     "gender": true
   },
   "open.makeIt": "Make it ›",
-  "open.fromYourBatch": "From your batch"
+  "open.fromYourBatch": "From your batch",
+  "plate.statusDraft": "Draft",
+  "plate.statusSaved": "Saved",
+  "plate.liveDraft": "Set for {slot}. It counts once you eat it.",
+  "open.draftOnPlate": "Draft on the Plate",
+  "open.emptyThePlate": "Empty the plate",
+  "open.cookedNoMeal": "Cooked at {time} · no meal yet",
+  "plan.cookedToday": "You cooked {title} today at {time}.",
+  "plan.isThisThat": "It has no meal yet. Is this that {meal}?",
+  "plan.yesThisIsIt": "Yes, this is it",
+  "plan.noPlanAgain": "No, plan it again"
 }

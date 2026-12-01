@@ -23548,6 +23548,46 @@
     "open.fromYourBatch": {
       "text": "Aus deinem Vorrat",
       "checked": true
+    },
+    "plate.statusDraft": {
+      "text": "Entwurf",
+      "checked": true
+    },
+    "plate.statusSaved": {
+      "text": "Gespeichert",
+      "checked": true
+    },
+    "plate.liveDraft": {
+      "text": "Eingestellt für: {slot}. Es zählt, sobald du es isst.",
+      "checked": true
+    },
+    "open.draftOnPlate": {
+      "text": "Entwurf auf dem Teller",
+      "checked": true
+    },
+    "open.emptyThePlate": {
+      "text": "Teller leeren",
+      "checked": true
+    },
+    "open.cookedNoMeal": {
+      "text": "Gekocht um {time} · noch ohne Mahlzeit",
+      "checked": true
+    },
+    "plan.cookedToday": {
+      "text": "Du hast {title} heute um {time} gekocht.",
+      "checked": true
+    },
+    "plan.isThisThat": {
+      "text": "Es hat noch keine Mahlzeit. Ist das dein {meal}?",
+      "checked": true
+    },
+    "plan.yesThisIsIt": {
+      "text": "Ja, das ist es",
+      "checked": true
+    },
+    "plan.noPlanAgain": {
+      "text": "Nein, nochmal planen",
+      "checked": true
     }
   }
 }

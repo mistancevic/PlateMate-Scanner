@@ -7,7 +7,10 @@ import { locOf } from "../lang";
 import { say } from "../chefScript";
 import { stepAt as stepAtCook, eatAskDue, giveEatAnswer } from "../cooking";
 import { CookStrip } from "../components/CookStrip";
-import { OpenBlock, OpenLine, CookOpenLine, cookIsOpen } from "../components/OpenBlock";
+import { OpenBlock, OpenLine, CookOpenLine, cookIsOpen, type MealRow } from "../components/OpenBlock";
+import { calRows } from "../plateCal";
+import { calStateText } from "./PlateCalendar";
+import { draftWaits } from "../plateStatus";
 import { travelOn, placeName as placeNameOf } from "../travel";
 import { SetupRow } from "../components/SetupRow";
 import { Fragment, useEffect, useState } from "react";
@@ -213,7 +216,19 @@ export function HomeScreen(p: AppApi) {
   // is left of a batch (the cards moved here). Each stands once: where it stood before, it is not any more.
   const openCook = cookIsOpen(p, !!ckSlot);
   const missedSlots = hasPlanToday ? slots.filter((sl) => !rec.done && rec.open.includes(sl) && held[sl.id] && !held[sl.id].skipped && sl.id !== next?.id && toMin(sl.time) <= nowMin) : [];
-  const openN = (openCook ? 1 : 0) + missedSlots.length + kept.length;
+  const foodHead = (i: { food: { name: string } }) => { return i.food.name.split(",")[0].trim(); };
+  // B177 (0.3.214, board Stories314): a plate in Draft with foods on it waits here too, to finish it or to empty it
+  const draftOpen = draftWaits(state, !!p.recordNow);
+  const [emptyAsk, setEmptyAsk] = useState(false);
+  const draftTitle = (state.title || "").trim() && state.title !== "DaaM" ? state.title.trim() : (() => { const n = state.items.map(foodHead); return n.length > 1 ? `${n.slice(0, -1).join(", ")} & ${n[n.length - 1]}` : n[0] ?? w("meal.meal"); })();
+  const emptyDraft = () => { setEmptyAsk(false); p.setPick(null); if (p.filling?.by === "line") p.setFilling(null); p.setState((s) => ({ ...s, items: [], portion: null, title: "", fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, photo: undefined })); };
+  // B177: Which meal was it? for a dish cooked with no meal: today's meals, as the pencil shows them, and Snack
+  const eatenToday: Record<string, string[]> = {};
+  for (const f of state.feedback) if (f.status === "eaten" && f.slot?.date === key) (eatenToday[f.slot.slotId] ??= []).push(f.meal.title);
+  const mealRows: MealRow[] = calRows({ date: key, now: new Date(now), slots, eaten: eatenToday, planned: held, mode: "ate" }).filter((r) => !r.off).map((r) => ({ pick: r.id ? `meal:${r.id}` : "snack", name: mealName(r.name), state: calStateText(r), done: r.state === "eaten" }));
+  // the clock's guess is marked, as the Plate's calendar marked it: the meal that is now, or next
+  { const g = mealRows.find((r) => /now|next/.test(r.state)) ?? null; if (g) g.guess = true; }
+  const openN = (openCook ? 1 : 0) + (draftOpen ? 1 : 0) + missedSlots.length + kept.length;
   if (openedMeal) {
     return <PastMeal p={p} f={openedMeal} day={w("tab.today")} slot={openedMeal.slot?.name ? mealName(openedMeal.slot.name) : undefined} start={howOpen ? "change" : undefined} back={() => { setMealOpen(null); setHowOpen(false); }}
       onChange={(ch) => p.changeCard(openedMeal.id, ch)} onDelete={() => { p.deleteCard(openedMeal.id, true); setMealOpen(null); }} />;
@@ -296,7 +311,9 @@ export function HomeScreen(p: AppApi) {
       </section>
       {/* DT260 (board Stories195; Coach Milan 09:16): new ways, below the title and below the goal */}
       <OpenBlock n={openN}>
-        {openCook && <CookOpenLine p={p} ask={ckAsk && ck ? { ate: ateIt, notAfterAll, notYet: () => p.setState((s) => (s.cook ? { ...s, cook: { ...s.cook, eatAsked: ymd(new Date()) } } : s)), line: w(ck.ready ? "today.readySinceNothing" : "today.cookedAtNothing", { time: new Date(ck.cookedAt!).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) }) } : null} />}
+        {openCook && <CookOpenLine p={p} rows={mealRows} ask={ckAsk && ck ? { ate: ateIt, notAfterAll, notYet: () => p.setState((s) => (s.cook ? { ...s, cook: { ...s.cook, eatAsked: ymd(new Date()) } } : s)), line: w(ck.ready ? "today.readySinceNothing" : "today.cookedAtNothing", { time: new Date(ck.cookedAt!).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) }) } : null} />}
+        {draftOpen && <OpenLine cls="open-draft" kind={w("open.draftOnPlate")} title={draftTitle} go={{ label: w("strip.goOn"), on: () => setTab("journey") }} x={{ label: w("open.emptyThePlate"), on: () => setEmptyAsk(!emptyAsk) }}
+          extra={emptyAsk ? <div className="button-row"><button type="button" className="pill pill-small cs-end-it" onClick={emptyDraft}>{w("plate.emptyConfirm")}</button><button type="button" className="link cs-keep" onClick={() => setEmptyAsk(false)}>{w("strip.keep")}</button></div> : null} />}
         {missedSlots.map((sl) => { const m = held[sl.id]; return (
           <OpenLine key={sl.id} cls="open-missed" kind={w("open.timePassed", { meal: mealName(sl.name), time: sl.time })} title={m.title} sub={w("open.didYouHaveIt")}
             go={m.items?.length ? { label: w("today.iAteIt"), aria: `${w("today.iAteIt")}, ${m.title}`, on: () => logged(p.logPlanned(m, { date: key, slotId: sl.id, name: sl.name, time: sl.time })) } : { label: w("open.makeIt"), on: () => eatFrom(sl.id) }}

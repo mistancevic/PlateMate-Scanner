@@ -234,7 +234,8 @@ export interface AppApi {
   // DT214 (0.3.53, board Stories162): the cook. startCook makes the plate as it is the cook's; goOnCook brings you back to where
   // you left it; the rest end it one way or another. See cooking.ts.
   startCook: (x: { title: string; recipeId?: string; stage?: "make" | "eat"; steps?: number }) => void;
-  goOnCook: () => void;
+  // B177: a meal given on Today (Which meal was it?) goes with it: meal:<slot> or snack
+  goOnCook: (pick?: string) => void;
   saveCookForLater: () => void;
   cookEaten: (cardId: string) => void;
   cookLater: () => void;

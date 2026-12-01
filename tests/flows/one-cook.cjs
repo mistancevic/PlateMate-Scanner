@@ -146,10 +146,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && await gone(p), "DT312 AC6: the same cook on Get it ready for a new dish");
     await buttonsOnly(p); await toEnd(p); await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
     strip = p.locator(".cook-strip, .open-cook");
-    ok(await p.locator(".next-cook").count() === 0 && await strip.count() === 1 && /Ready to eat/.test(await strip.innerText()) && /I ate it ›/.test(await strip.innerText()), "DT312 AC11: no meal was set: Today shows Ready to eat with I ate it ›");
+    ok(await p.locator(".next-cook").count() === 0 && await strip.count() === 1 && /Ready to eat/.test(await strip.innerText()) && /I ate it/.test(await strip.innerText()), "DT312 AC11, B177: no meal was set: Today shows it in Open, Ready to eat, with I ate it");
     await strip.locator(".cs-main, .open-go").click(); await p.waitForTimeout(1500);
-    ok(/Which meal was it\?/.test(await body(p)) && await p.locator(".eat-cal-only .pcal-row").count() >= 3 && (await st(p)).feedback.length === 0 && await gone(p), "DT312 AC11: I ate it › asks Which meal was it? before it logs");
-    await p.locator(".eat-cal-only .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(1800);
+    // B177 (0.3.214): Which meal was it? is asked in the line on Today
+    ok(/Which meal was it\?/.test(await body(p)) && await p.locator(".open-which .pcal-row").count() >= 3 && (await st(p)).feedback.length === 0, "DT312 AC11, B177 AC8: I ate it asks Which meal was it? in its line, before it logs");
+    await p.locator(".open-which .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(2200);
     s = await st(p); f = s.feedback.find((x) => x.status === "eaten");
     ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && !f.recipeId && s.meals.length === 2, "DT312 AC11: a tap on Lunch logs it as lunch; nothing is saved in My recipes by itself");
     await p.reload(); await p.waitForTimeout(1800); s = await st(p);
@@ -169,7 +170,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok((await ms.innerText()).trim() === "Eat it ›" && (await box(p, ms)).filled && await p.locator(".plate-steps").count() === 0, "DT312 AC2: nothing to cook and no steps (skyr and a banana): the one filled button says Eat it ›");
     await ms.click(); await p.waitForTimeout(1700);
     strip = p.locator(".cook-strip, .open-cook");
-    ok(await p.locator(".cook-mode").count() === 0 && await strip.count() === 1 && /Ready to eat/.test(await strip.innerText()) && /I ate it ›/.test(await strip.innerText()) && await gone(p) && /Your day|Today/.test(await body(p)), "DT312 AC12: Eat it › leads to Today with Ready to eat and I ate it ›, with no cook between");
+    ok(await p.locator(".cook-mode").count() === 0 && await strip.count() === 1 && /Ready to eat/.test(await strip.innerText()) && /I ate it/.test(await strip.innerText()) && await gone(p) && /Your day|Today/.test(await body(p)), "DT312 AC12, B177: Eat it › leads to Today with Ready to eat and I ate it ›, with no cook between");
     await p.context().close();
 
     // ---- AC15: Feta omelette changed for one plate ----
