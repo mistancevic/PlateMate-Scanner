@@ -87,7 +87,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 16:10 (0.3.214: B177 built; DT362 recorded)
+## State, 1 December 2026, 22:50 (B171 drawn, waits for Go)
+
+- Order given by Coach Milan before 0.4.0: B171, B152, DT356, DT354. Then 0.4.0 (his word still pending).
+- B171 drawn: board on Page 6 (Stories317, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories317) at y 202101, h 3189; next board at y 205410. AC1 to AC7, checks Light. Waits for Go. Files: design/boards/genB171.py, ticketB171.json, heightsB171.json (no pictures, no shot script). Canvas version 1796161586-932b. Kanban: B171 in Now.
+- Inventory, 0.3.214: about 2,094 times in 297 text files (docs/qa/runs 252 files and 1,921 times; design/boards 29 and 106; tests/flows 9 and 28; the blind run of 10 November 1 and 26, with 2 picture file names; src 3 and 7; backlog 4; changelog 1; scripts 1), and 9 pictures (3 board pictures r147a, r148c, r153c; 6 blind run screens), read by OCR. Landing videos read frame by frame: clean. Three addresses made from first names go to name@example.com.
+- The blind runs' people are made up for the runs, not testers: their names stay.
+- The mapping of real to invented names is on the board by tester label, never by real name. The real names are not written in any repo file or Project note; the check will hold SHA-256 fingerprints only.
+- Not in B171: git history, the canvas boards, the Project notes (private).
+
+## Before that, 1 December 2026, 16:10 (0.3.214: B177 built; DT362 recorded), still true
 
 B177 is built and done: merged into main as 0.3.214 (merge commit 0492852faa, tag v0.3.214 local, branch pm214 pushed). Go 13:22. On Opus 5.5. Checks Full: 843 unit tests (src/b177.test.ts against an account in memory, src/plateStatus.test.ts), the build, 258 of 258 walkthroughs (plate-draft new; plate-live, plate-live-cook, plan-two-dishes, one-cook, prepare-no-meal, plate-pick, cook-moves and cook-eat.cjs read the new way; foundations caught the status tag outside the design system, fixed). QA run docs/qa/runs/0.3.214.json.
 

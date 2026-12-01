@@ -1,0 +1,63 @@
+{
+ "id": "B171",
+ "title": "Testers' first names in the public repo: invented names instead",
+ "boardTitle": "B171: testers' first names in the public repo. Every place the repo shows them today gets an invented name instead, the records and the changelog too, and a check stops a real name from coming back. No screen changes",
+ "short": "No tester's first name or address anywhere in the repo as it is today: invented names in its place, and a check that fails if a real one comes back",
+ "opportunity": {
+  "from": "Seen while drawing B164, 26 November 2026: a walkthrough names members after testers. Coach Milan 11:26: invented names, yes. 1 December 2026: B171 third in the order before 0.4.0; then: proceed as strategized, the records and the changelog too.",
+  "job": "Keep the testers' trust: what they tell us stays with us, and the public repo never points at them.",
+  "kind": "Test data, notes and records that copied real first names, and three email addresses made from them.",
+  "why_now": "More testers join each week, and each new walkthrough copies the old ones. The longer it waits, the more places it reaches."
+ },
+ "problem": "The public repo shows testers' first names in about 2,090 places in 297 text files, and in 9 pictures. Two addresses on the sign-in walkthrough are a tester's name at a real mail service. Anyone who reads the repo can see who tested the app and what they said.",
+ "story": "As a tester, I want the public repo to never show my name, so that I can say what I think of the app without being pointed at.",
+ "now": "In main, 0.3.214: real first names in walkthroughs as members and recipe owners, in notes on old boards, in a comment in the app's code, in the changelog, in the backlog, in one blind run and in every walkthrough record. Labels Tester 1, Tester 2 and Tester 3 already stand in for three of them in some places.",
+ "found": "A search of every file the repo tracks, text and pictures. Pictures were read for words by a machine: 3 board pictures and 6 pictures of one blind run show a name. The landing videos were read frame by frame: no name. The two blind runs are made-up people played for the run, not testers: their own names stay.",
+ "proposed": "One invented name for each real one, the same everywhere, so every story still reads the same. Text: replaced as it is, capital or small letters kept. Pictures: the name painted over with the invented one, in the same font and size. File names with a name: renamed. Addresses: name@example.com, a domain kept for examples that never delivers. Then a check in the unit tests: it reads every file the repo tracks and fails if a word matches a tester's name. The check holds the names only as fingerprints, so it shows no name itself.",
+ "looked_at": "Rewrite git history: no. It changes every commit id the docs point to, and a copy anyone made keeps the old text anyway. Only the code and tests, not the records: no, the records are where most names are. Tester 1, Tester 2 as names: no, a member list needs names that read like names.",
+ "decision": "Drawn 1 December 2026 for Coach Milan's Go. No code before Go.",
+ "places": [
+  ["Walkthrough records, docs/qa/runs", "252", "1,921", "They copy the walkthroughs' notes and checks"],
+  ["Board scripts, design/boards", "29", "106", "Notes on old boards, member lists, quotes"],
+  ["Walkthroughs, tests/flows", "9", "28", "Members, recipe owners, two addresses"],
+  ["Blind run of 10 November, its record", "1", "26", "A member in the app it tested, and 2 picture file names"],
+  ["App code and its unit test, src", "3", "7", "A comment, and the test data for Made by. No screen and no word changes"],
+  ["Backlog, docs/backlog.json", "1", "4", "Where tickets came from"],
+  ["Changelog", "1", "1", "One release line"],
+  ["Clip script, scripts", "1", "1", "Its check that a name is absent"],
+  ["Pictures", "9", "9", "3 board pictures, 6 blind run pictures"]
+ ],
+ "names": [
+  ["Tester 1", "Petra"],
+  ["Tester 2", "Vesna"],
+  ["Tester 3", "Goran"],
+  ["A fourth tester", "Tamara, short name Tami"],
+  ["A fifth tester", "Ivana"],
+  ["A surname next to a member name", "Lukic"],
+  ["Three addresses from first names", "petra@example.com, goran@example.com, ivana@example.com"]
+ ],
+ "ac": [
+  {"id": "AC1", "title": "No name in text", "text": "Given every text file the repo tracks, when the check reads every word, then no word is a tester's first name or the surname"},
+  {"id": "AC2", "title": "No name in a file name", "text": "Given every path the repo tracks, when the check reads them, then no path holds a tester's name"},
+  {"id": "AC3", "title": "No name in a picture", "text": "Given every picture the repo tracks, when a machine reads its words, then no word is a tester's name"},
+  {"id": "AC4", "title": "The check stays silent", "text": "Given the new check, when anyone reads its file, then it shows fingerprints only and no name"},
+  {"id": "AC5", "title": "The check catches one", "text": "Given a tester's name added to a file, when the unit tests run, then the check fails and names the file and the line"},
+  {"id": "AC6", "title": "Same tests, same results", "text": "Given the renamed walkthroughs and unit tests, when they all run, then they pass as before"},
+  {"id": "AC7", "title": "Records still read", "text": "Given a record in docs/qa/runs, when I open it, then it reads as before with the invented names, and its counts are the same"}
+ ],
+ "unchanged": [
+  "Every screen and every word of the app, in all three languages.",
+  "What is stored, on the phone and in the account.",
+  "Git history: old commits keep the old text.",
+  "The labels Tester 1, Tester 2, Tester 3.",
+  "Coach Milan's own name, and the names already invented (Anna, Lena, Nina, Sara and the others)."
+ ],
+ "checks": "Light: no screen, no word and nothing stored changes. The unit tests with the new check, the build, and the walkthroughs whose files change (9), plus every walkthrough that reads the changed test data. What the checks cannot show: a name drawn in a picture that the machine misreads; names in git history; names on the canvas and in the Project notes, which are private and not in the repo.",
+ "details": [
+  "One mapping for the whole repo, so a story reads the same in a record, a board script and a walkthrough.",
+  "Capital and small letters kept: a name in a file name stays in small letters.",
+  "The check fingerprints each word in small letters and compares it with the list. A name that is also a common word is left out of the list and checked by hand.",
+  "Not in this ticket: the canvas boards and the Project notes. They are private; a later ticket if you want them clean too.",
+  "A new tester's name goes on the list when they join, so the check covers them from day one."
+ ]
+}
