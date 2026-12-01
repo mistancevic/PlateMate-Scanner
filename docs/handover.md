@@ -87,7 +87,9 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 10:30 (B177 redrawn, the tag in line with Meal and day)
+## State, 1 December 2026, 11:25 (B177 redrawn, the plate's status in the bar)
+
+- 10:53 to 11:19 Coach Milan: the status is the plate's, as a document: Draft from the first opening (empty too), Planned once it is in the plan, Eaten once a tap logs it; saving to My recipes changes nothing. It stands in the bar beside Plate (G); the goal line gives way there and ends with ... . Places tried and turned down are on the board under Looked at. R9 says so; Project note replaced. Canvas version 1796120479-b3dc. Waits for Go.
 
 - 10:25 Coach Milan: the tag in line with the title MEAL AND DAY. Drawn at the right of that line, above the pencil or the X; the name keeps its width. R9 says so (log 10:25); Project note replaced. Canvas version 1796117355-5293. Waits for Go.
 

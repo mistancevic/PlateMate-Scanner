@@ -100,13 +100,14 @@ const STATE = { ...S.state, feedback: [] };
   // ================= Redrawn 1 December 2026 on product model 1.5, R9: saves in the moment, only eaten waits =================
   const TAG = (p, kind, small, line) => p.evaluate(([kind, small, line, OUT]) => {
     const st = { Draft: "background:#fff3c4;color:#6b4e00", Planned: "background:#e3edfb;color:#123a7a", Eaten: "background:#dff3e6;color:#17663a" }[kind];
-    // the tag on the line of the title Meal and day, at the right edge, above the pencil (Coach Milan 10:25: in line with MEAL AND DAY)
-    const t = document.querySelector(".meal-line-title"), ml = document.querySelector(".plan-line.meal-line");
-    if (t && ml) { const s = document.createElement("span"); s.textContent = kind; s.style.cssText = `position:absolute;right:0;top:${t.getBoundingClientRect().top - ml.getBoundingClientRect().top + t.getBoundingClientRect().height / 2 - 16}px;z-index:5;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;${st};${OUT};outline-offset:2px`;
-      ml.style.position = "relative"; ml.style.overflow = "visible"; ml.style.alignItems = "flex-end"; ml.append(s); }
+    // the plate's status, in the bar beside Plate (Coach Milan 11:19: G); the goal line gives way and ends with ...
+    const h = document.querySelector("header, .topbar"), ttl = h ? [...h.querySelectorAll("*")].find((e) => e.children.length === 0 && e.textContent.trim() === "Plate") : null;
+    if (ttl) { const s = document.createElement("span"); s.textContent = kind; s.style.cssText = `flex:none;margin-left:8px;display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;${st};${OUT};outline-offset:2px`; ttl.after(s);
+      const goal = [...h.querySelectorAll("*")].find((e) => e.children.length === 0 && /Maintain/.test(e.textContent)); if (goal) { goal.style.minWidth = "0"; goal.style.overflow = "hidden"; goal.style.textOverflow = "ellipsis"; goal.style.whiteSpace = "nowrap"; } }
     const sm = document.querySelector(".meal-line-small"); if (sm) { if (small === null) sm.remove(); else if (small) sm.textContent = small; }
     const ll = document.querySelector(".live-line"); if (ll && line) { ll.textContent = line; ll.style.cssText += ";" + OUT; } }, [kind, small, line, OUT]);
-  await run("77-7", async () => { let p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/);
+  await run("77-7", async () => { let p = await open("/plate"); await build(p); await pen(p, null); await TAG(p, "Draft", undefined, null); await shot(p, "77-7a", "header", ".live-says"); await p.context().close();
+    p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/);
     await TAG(p, "Draft", null, "Set for Lunch. It counts once you eat it."); await two(p, "77-7b", "header", ".live-says", ".plate-end", ".plate-end");
     await p.locator(".plan-line-close").click().catch(() => {}); await sleep(400); await p.locator(".plan-line-pen").click().catch(() => {}); await sleep(200);
     await p.context().close();
