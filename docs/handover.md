@@ -87,7 +87,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 14:40 (0.3.213: DT361 built; B177 next)
+## State, 1 December 2026, 16:10 (0.3.214: B177 built; DT362 recorded)
+
+B177 is built and done: merged into main as 0.3.214 (merge commit 0492852faa, tag v0.3.214 local, branch pm214 pushed). Go 13:22. On Opus 5.5. Checks Full: 843 unit tests (src/b177.test.ts against an account in memory, src/plateStatus.test.ts), the build, 258 of 258 walkthroughs (plate-draft new; plate-live, plate-live-cook, plan-two-dishes, one-cook, prepare-no-meal, plate-pick, cook-moves and cook-eat.cjs read the new way; foundations caught the status tag outside the design system, fixed). QA run docs/qa/runs/0.3.214.json.
+
+- Code: JourneyScreen liveCommit: a meal that passed (or Snack) returns without logging; liveTap asks Replace or Add only for a planned meal; plate.liveDraft line; a past-day draft's main step is Put it in {slot}, eaten (addPast). src/plateStatus.ts (plateStatus, draftWaits); the bar's tag in App.tsx (.plate-status draft/saved, tokens close-soft/good-soft). HomeScreen: the draft line in Open (Go on ›, ✕ then Tap again to empty), Which meal was it? rows (calRows, the clock's guess marked) for the cook with no meal; OpenBlock CookOpenLine I ate it with no ›; goOnCook(pick?) in App and api. PlanScreen: the ask in PickSheet (cook.planAsked, new optional field on Cook), the cooked dish shown in its slot. Words: plate.statusDraft/Saved, plate.liveDraft, open.draftOnPlate, open.emptyThePlate, open.cookedNoMeal, plan.cookedToday, plan.isThisThat, plan.yesThisIsIt, plan.noPlanAgain. Both language tables have 0.3.214.
+- Known: a plate eaten through Eat it › or Prepare it › is logged at the time of I ate it. Make it a snack has no walkthrough (needs the AI).
+- Canvas: board B177 says built; Kanban published. Canvas version 1796137314-a491.
+- Agreed direction (15:34, answered 15:40, his word pending): 0.4.0 after Preview is clean, as a release with no new code; CR1a right after as 0.4.x. Priority list given: fixes from Preview, B171, B152, DT356, DT354, CR1a, DT344, DT322, EV1/DT270, OP8/OP9, PR1.
+- DT362 Navigator (15:45, 16:01): recorded in docs/backlog.json as next, with his words, the take, the open points. Expand when he says.
+
+## Before that, 1 December 2026, 14:40 (0.3.213), still true
 
 DT361 is built and done: merged into main as 0.3.213 (merge commit c8e096c18a, tag v0.3.213 local, branch pm213 pushed). Go 13:22 (as proposed: DT361 first, then B177). On Opus 5.5. Checks Middle: 837 unit tests, the build, 257 of 257 walkthroughs (busy-times passed on its rerun: a calendar timing check under a full run; today read the kept meal's old label and was fixed). QA run docs/qa/runs/0.3.213.json.
 

@@ -94,8 +94,8 @@ yC = max(row(0, y, 5, "Cooked with no meal", "a line in Open, and its meal at I 
   row(5, y, 6, "Plan asks once", "the cooked dish gets its meal", N6, ["I tap<br>Yes,<br>this is it"]))
 W = X(9) - G + 40
 y = max(yC, 30 + HT.get("card", 3000)) + 80
-acTable(B, y, W - 40, {**t, "rel": "Not built. Redrawn 1 December 2026 on product model 1.5, for Coach Milan's Go"})
+acTable(B, y, W - 40, {**t, "rel": "Go 1 December 2026, 13:22. Built in 0.3.214"})
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Redrawn 1 December 2026 on the product model, version 1.5, R9, for Coach Milan's Go; first drawn 00:25 on version 1.4. Ticket {ID}, Kanban column Next. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Redrawn 1 December 2026 on the product model, version 1.5, R9, Go 13:22; built in 0.3.214; first drawn 00:25 on version 1.4. Ticket {ID}, Kanban column Done. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Built as drawn.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outB177.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "lines", yA, yB, yC)
