@@ -87,7 +87,9 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 12:15 (DT361 drawn; B177 waits on it)
+## State, 1 December 2026, 13:20 (DT361 redrawn: every line the same shape; B177 waits on it)
+
+- 13:11 Coach Milan: I ate it with › and without, ✕ on some lines. Redrawn: one button of one width and ✕ on every line; I ate it the same on both (the cooked dish with no meal asks which meal in its line); › only where a button leaves Today. AC2 says so. Canvas version 1796127260-fe81. Waits for Go.
 
 - 11:38 to 12:02 Coach Milan: Today gets one block Open for what waits on me (DT361). In it: what I started and did not finish (a cook running, ready to eat, left from an earlier day; batch portions left; with B177 a plate in Draft and a dish cooked with no meal) and a planned meal whose time passed. Not in it: coach messages, data set aside, measured burn, How to, How was it, the note after a meal.
 - Board DT361 on Page 6 (Stories316, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories316) at y 196900, h 4994; next board at y 202014. AC1 to AC8, checks Middle. Waits for Go. Files: design/boards/shotDT361.cjs, genDT361.py, ticketDT361.json, heightsDT361.json, assetsDT361.json; canvas version 1796123340-5ff4.
@@ -238,8 +240,8 @@ DT357, release 2, is merged into main as 0.3.207 (merge commit ab70b2147e, tag v
 - Stories313 DT346 (redrawn on the product model) at x 0, y 182170, w 4900, h 5220. Stories301, the DT346 board of 26 November, keeps its place; its title says it is replaced.
 - Stories314 B177 at x 0, y 187510, w 3500, h 6002.
 - Stories315 B180 at x 0, y 193632, w 2100, h 3148.
-- Stories316 DT361 at x 0, y 196900, w 2100, h 4994.
-- The next board on Page 6 goes at x 0, y 202014.
+- Stories316 DT361 at x 0, y 196900, w 2100, h 5081.
+- The next board on Page 6 goes at x 0, y 202101.
 - A sheet that scrolls is drawn as one tall picture: shotDT339.cjs unroll() opens its scroll boxes at their real width.
 - Board tools: design/boards/genDT336.py, shotDT336.cjs, ticketDT336.json; the generator writes the board to /home/claude/canvas/project/. DT336 is built, so its board pictures can now come from main itself.
 - The Srpski table (0dce7ed4-62b8-4680-a346-bf82e221710a) has app-sr.json and release-pack.json of 0.3.193; the Deutsch table (b6e9715c-288c-4a19-bd6c-f8ac5a396aec) has release-pack.json of 0.3.193. 19 new or changed lines in 0.3.193, Srpski confirmed by Claude, German in Beta.

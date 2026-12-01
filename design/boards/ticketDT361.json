@@ -25,7 +25,7 @@
   {
    "id": "AC2",
    "title": "One line each",
-   "text": "Given the block, when I look at a line, then it says what and when, the name, the one button that resolves it, and ✕ where it can be let go: end the cook, not today, skipped"
+   "text": "Given the block, when I look at a line, then every line has the same shape: what and when, the name, one button, and ✕ to let it go (end the cook, empty the plate, I skipped it, not today); the same act has the same words on every line: I ate it, Go on ›; › only where the button leaves Today"
   },
   {
    "id": "AC3",
@@ -69,6 +69,8 @@
   "The lines for a plate in Draft and a dish cooked with no meal come with B177, drawn here so the block is seen whole.",
   "The block sits where the cook strip stands now: under My goal and How to.",
   "Words new: Open; the line heads (Cooked at {time} · no meal yet; Draft on the Plate; {meal}, {time} · time passed); Empty the plate. Buttons keep the words they have now. English, Srpski and German (Beta).",
-  "How was it? stays on the meal in Today's meals: it is optional and does not change the day's numbers."
+  "How was it? stays on the meal in Today's meals: it is optional and does not change the day's numbers.",
+  "I ate it on a dish cooked with no meal asks Which meal was it? in its line, with the four rows of the pencil, so it stays in the block and has no › (Coach Milan 13:11: one I ate it with ›, one without; a line with ✕, a line without).",
+  "The buttons of the block have one width, so the lines read as one list."
  ]
 }

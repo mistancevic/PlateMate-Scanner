@@ -34,11 +34,12 @@ const FIX = "header, .topbar, .bottom-nav, nav, .cook-strip { position: static !
     const sec = document.createElement("section"); sec.className = "card open-block"; sec.style.cssText = OUT + ";padding:14px 14px 6px";
     sec.innerHTML = `<p class="card-head" style="margin:0 0 6px">Open <span class="muted" style="font-weight:600">· ${lines.length}</span></p>` + lines.map((l) => `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line, #e3e8f2)">
       <div style="flex:1;min-width:0;display:flex;flex-direction:column"><small class="muted" style="font-weight:700">${l.kind}</small><b>${l.title}</b>${l.sub ? `<small class="muted">${l.sub}</small>` : ""}${l.extra || ""}</div>
-      <button type="button" class="pill pill-small pill-primary" style="flex:none">${l.go}</button>${l.x ? `<button type="button" class="icon" aria-label="${l.x}" style="flex:none;width:32px;height:32px;font-size:18px;color:var(--muted)">✕</button>` : ""}</div>`).join("");
+      <button type="button" class="pill pill-small pill-primary" style="flex:none;min-width:96px;justify-content:center">${l.go}</button>${l.x ? `<button type="button" class="icon" aria-label="${l.x}" style="flex:none;width:32px;height:32px;font-size:18px;color:var(--muted)">✕</button>` : ""}</div>`).join("");
     if (!lines.length) return; at.before(sec); }, [lines, OUT]);
-  const L = { cook: { kind: "Cooked at 14:00 · no meal yet", title: "Lazy Burek", sub: "Ready to eat", go: "I ate it ›" },
+  const L = { cook: { kind: "Cooked at 14:00 · no meal yet", title: "Lazy Burek", sub: "Ready to eat", go: "I ate it", x: "End the cook" },
     draft: { kind: "Draft on the Plate", title: "Eggs", go: "Go on ›", x: "Empty the plate" },
     bf: { kind: "Breakfast, 07:30 · time passed", title: "Skyr bowl with berries", sub: "Did you have it?", go: "I ate it", x: "I skipped it" } };
+  // Coach Milan 13:11: every line the same: one button with the same words (no › where it stays in the block) and ✕
   // a plate left as a draft: one food on the Plate, then back to Today
   await go("/plate"); await p.getByRole("button", { name: /^\+? ?Add$/ }).nth(7).click(); await sleep(800);
   await go("/today"); await OPEN([L.cook, L.draft, L.bf]); await shot("61-2a");
