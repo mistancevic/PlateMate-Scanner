@@ -5608,6 +5608,7 @@
       "version": "0.3.202",
       "rel": "Go 29 November 2026, 11:58; built in 0.3.202"
     },
+    {"id": "B180", "title": "The Plate is slow with a phone full of meals: each tap freezes the screen for seconds", "epic": "home", "state": "next", "why": "Coach Milan 1 December 2026, 08:33, on Preview: the Plate is so slow it is frustrating; editing the meal and the day takes forever with no sign of loading. Proved with a profile of main 0.3.211: the Plate's tip (a food that would lift this plate) asks for every food what kind it is, and that folds every name of the basic foods table again, on every tap. On a test phone with 600 meals and 33 foods, slowed 4 times: frozen 2.6 to 7.1 s per tap; with each food looked up once (tried on a copy, not in main): 0.3 to 0.7 s. 08:41: Draw B180. Drawn 1 December, board B180 on Page 6 (Stories315), AC1 to AC7, checks Middle. Waits for Go. B177 waits behind it."},
     {
       "id": "B177",
       "title": "A cooked dish with no meal set: no card on Today, and Plan plans it a second time",

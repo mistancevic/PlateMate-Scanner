@@ -1,0 +1,70 @@
+{
+ "id": "B180",
+ "title": "The Plate is slow with a phone full of meals: each tap freezes the screen for seconds",
+ "boardTitle": "B180: the Plate freezes for seconds at every tap on a full phone. The tip that looks for a food to lift the plate looks up every food in the basic foods table again on every tap. Each food is looked up once; the screens stay as they are",
+ "short": "The Plate answers each tap in under a second on a full phone: each food is looked up once, not on every tap",
+ "opportunity": {
+  "from": "Coach Milan, 1 December 2026, 08:33, on Preview: the Plate is so slow it is frustrating; editing the meal and the day takes forever and nothing shows that it is working.",
+  "job": "Set up a plan and change a meal without waiting.",
+  "kind": "A lookup that is done again on every tap, and grows with the foods I have.",
+  "why_now": "It blocks the simplest flow, plan setup and editing meals, for everyone with a few weeks of data."
+ },
+ "problem": "In main, 0.3.211, on a phone with 600 meals and 33 foods, slowed 4 times as a phone, the screen freezes for 2.6 to 7 seconds at each tap on the Plate: opening it, adding a food, the pencil, a meal, a day. No sign shows that it is working.",
+ "story": "As someone who sets up a plan and changes meals, I want the Plate to answer each tap at once, so that I never wonder whether my tap was taken.",
+ "now": "B180.1: open the Plate 2.8 s frozen, add a food 2.6 s, the pencil 5.9 s, tap Dinner 6.5 s, tap Wed 2 7.1 s. Measured twice, Chrome slowed 4 times, the sum of the long tasks.",
+ "found": "Proved with a profile of main: the Plate's tip (a food that would lift this plate) checks every food I have against every other on the plate, and each check asks what kind the food is. That asks the basic foods table, which folds every name of every basic food again, each time. Nothing keeps the answer, so every tap does it all again. The more foods I have, the longer it takes. Also found: every change on the Plate saves all my data to the phone, photos included. It costs time too, but less; it is not in this ticket.",
+ "proposed": "Fold the names of the basic foods table once, the first time it is needed, and keep each food's answer in memory. Same answers, once instead of on every tap. Nothing stored, no screen and no word changes.",
+ "looked_at": "A loading sign at each tap: no, it hides the wait and does not remove it. Showing the tip later or only on request: no, it changes the Plate, and the lookup also slows other screens. Saving less often: no, not in this ticket; it touches what is stored, and data comes first.",
+ "decision": "Drawn 1 December 2026 for Coach Milan's Go. Not built.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Open the Plate",
+   "text": "Given a phone with 600 meals and 33 foods, slowed 4 times, when I open the Plate, then the screen is frozen for less than 1 second in all"
+  },
+  {
+   "id": "AC2",
+   "title": "Add a food",
+   "text": "Given the same phone, when I add a food to the plate, then the screen is frozen for less than 1 second in all"
+  },
+  {
+   "id": "AC3",
+   "title": "The pencil",
+   "text": "Given the same phone and a food on the plate, when I tap the pencil of Meal and day, then the rows show and the screen is frozen for less than 1 second in all"
+  },
+  {
+   "id": "AC4",
+   "title": "A meal",
+   "text": "Given the rows open, when I tap Dinner, then the screen is frozen for less than 1 second in all"
+  },
+  {
+   "id": "AC5",
+   "title": "A day",
+   "text": "Given the rows open, when I tap another day, then the screen is frozen for less than 1 second in all"
+  },
+  {
+   "id": "AC6",
+   "title": "Same answers",
+   "text": "Given every name in the basic foods table and every food of the test phones, when the app asks which basic food it is, what kind it is and what goes with it, then every answer is the same as in 0.3.211"
+  },
+  {
+   "id": "AC7",
+   "title": "What is stored stays",
+   "text": "Given a phone with meals, recipes and photos, when I open the app after this release, then everything is there as it was; nothing is written in a new way"
+  }
+ ],
+ "unchanged": [
+  "Every screen and every word of the Plate, Today and Plan.",
+  "The tip's foods and its order.",
+  "What the pencil does at a tap: that is B177.",
+  "How the app saves to the phone and to the account."
+ ],
+ "checks": "Middle: nothing stored changes and no words change. The unit tests, the build, every walkthrough, a new unit test for AC6, and a new walkthrough plate-speed for AC1 to AC5 on a full phone, slowed 4 times, that fails above 1 second. What the checks cannot show: a real phone with more foods and photos than the test phone.",
+ "details": [
+  "The answers are kept in memory only, for as long as the app is open. Nothing is stored.",
+  "The table's names are folded the first time a food is looked up, once.",
+  "Measured as the sum of the tasks that freeze the screen for more than 50 ms, from the tap until the screen is still, in Chrome slowed 4 times as a phone.",
+  "The time of opening Today, Plan and a slot in Plan is under 1 second already; not drawn.",
+  "If the Plate still feels slow on Preview after this, the next step is the save after every change (all data with photos): its own ticket, checks Full."
+ ]
+}

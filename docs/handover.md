@@ -87,7 +87,20 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 00:25
+## State, 1 December 2026, 08:50
+
+B180 is drawn and waits for Coach Milan's Go. Main is 0.3.211, unchanged. The chat is on Opus 5.5 (commit trailer: Claude Opus 5.5).
+
+- 08:33 he tested Preview: the Plate freezes for seconds at each tap (pencil, meal, day), with no sign that it works. Plan setup and editing meals feel broken.
+- Cause, proved with a profile: the Plate's tip (a food that would lift this plate, `lifts` and `Tip` in JourneyScreen) calls fitsPlate, plateOk, goesWith, catOf, englishName, basicOf for every food on every render. basicOf (src/foodId.ts) folds every name of every REFERENCE food each call, with no cache.
+- Fix, tried on a copy and taken out again (diff in /home/claude/perf/basicOf-trial.diff, not in the repo): fold the table's names once into a Map, and keep each answer by refId and name. On a test phone (600 meals over 150 days, 33 foods, Chrome slowed 4 times), frozen time per tap: open Plate 2.8 to 0.6 s, add a food 2.6 to 0.7, pencil 5.9 to 0.6, Dinner 6.5 to 0.5, Wed 2 7.1 to 0.3.
+- Board B180 on Page 6 (Stories315, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories315), AC1 to AC7. Checks Middle: no stored data and no words change. New unit test for AC6 (same answers as 0.3.211 for every table name and test food) and a walkthrough plate-speed (heavy seed, CPU slowed 4 times, fails above 1 s).
+- Measuring tools: /home/claude/perf/heavy.cjs (the full phone), measure.cjs (times per tap), prof.cjs (CPU profile; needs an unminified build in /home/claude/perf/app). Not in the repo; copy heavy.cjs into tests/flows for plate-speed.
+- Next if Preview still feels slow: the save after every change (App.tsx writeLocal, withoutStored with structuredClone of all data and photos). Its own ticket, checks Full.
+- Order: B180, then B177 (drawn, waits for his judgment), then DT356, DT354, B171, EV1, CR1a, DT344.
+- Files: design/boards/shotB180.cjs, genB180.py, ticketB180.json, heightsB180.json, assetsB180.json. Canvas version 1796111102-a350.
+
+## Before that, 1 December 2026, 00:25, still true
 
 B177 is drawn and waits for Coach Milan's judgment. No Go, no code. Main is 0.3.211, unchanged. The chat is on Fable 5.2.
 
@@ -189,7 +202,8 @@ DT357, release 2, is merged into main as 0.3.207 (merge commit ab70b2147e, tag v
 - Stories312 DT360 at x 0, y 178140, w 2660, h 3910.
 - Stories313 DT346 (redrawn on the product model) at x 0, y 182170, w 4900, h 5220. Stories301, the DT346 board of 26 November, keeps its place; its title says it is replaced.
 - Stories314 B177 at x 0, y 187510, w 3500, h 6002.
-- The next board on Page 6 goes at x 0, y 193632.
+- Stories315 B180 at x 0, y 193632, w 2100, h 3148.
+- The next board on Page 6 goes at x 0, y 196900.
 - A sheet that scrolls is drawn as one tall picture: shotDT339.cjs unroll() opens its scroll boxes at their real width.
 - Board tools: design/boards/genDT336.py, shotDT336.cjs, ticketDT336.json; the generator writes the board to /home/claude/canvas/project/. DT336 is built, so its board pictures can now come from main itself.
 - The Srpski table (0dce7ed4-62b8-4680-a346-bf82e221710a) has app-sr.json and release-pack.json of 0.3.193; the Deutsch table (b6e9715c-288c-4a19-bd6c-f8ac5a396aec) has release-pack.json of 0.3.193. 19 new or changed lines in 0.3.193, Srpski confirmed by Claude, German in Beta.
