@@ -21,12 +21,32 @@ export function identityOf(f: Identified): string {
 export const sameIdentity = (a: Identified, b: Identified) => identityOf(a) === identityOf(b);
 
 // the basic food behind a food, by its id or by any of its names (a copy from the table made before refId existed)
+// B180 (0.3.212, board Stories315): the Plate asked this for every food on every tap, and each time every name of the table
+// was folded again; on a full phone each tap froze the screen for seconds. Now the table's names are folded once, the first
+// time they are needed (the first food of the table that carries a name wins, as before), and each answer is kept in memory,
+// by the food's refId and name, for as long as the app is open. Nothing is stored. The answers are the same as before.
+type Ref = (typeof REFERENCE)[number];
+let refByName: Map<string, Ref> | null = null;
+const basicKept = new Map<string, Ref | null>();
+const byName = () => {
+  if (refByName) return refByName;
+  refByName = new Map();
+  for (const r of REFERENCE) for (const x of refNamesOf(r)) { const k = fold(x); if (!refByName.has(k)) refByName.set(k, r); }
+  return refByName;
+};
 export function basicOf(f: Identified) {
-  if (f.refId) { const r = REFERENCE.find((x) => x.id === f.refId); if (r) return r; }
-  // the whole name, or a part of it: Cottage cheese (Hüttenkäse) is the table's cottage cheese by either name
-  const parts = [fold(f.name), ...fold(f.name).split(/[()]/).map((x) => x.trim()).filter(Boolean)];
-  for (const n of parts) { const r = REFERENCE.find((r) => refNamesOf(r).some((x) => fold(x) === n)); if (r) return r; }
-  return null;
+  const key = `${f.refId ?? ""}\u0000${f.name}`;
+  const kept = basicKept.get(key);
+  if (kept !== undefined) return kept;
+  let out: Ref | null = f.refId ? REFERENCE.find((x) => x.id === f.refId) ?? null : null;
+  if (!out) {
+    // the whole name, or a part of it: Cottage cheese (Hüttenkäse) is the table's cottage cheese by either name
+    const parts = [fold(f.name), ...fold(f.name).split(/[()]/).map((x) => x.trim()).filter(Boolean)];
+    for (const n of parts) { const r = byName().get(n); if (r) { out = r; break; } }
+  }
+  if (basicKept.size > 5000) basicKept.clear();
+  basicKept.set(key, out);
+  return out;
 }
 // the English name, for the rules: the job and the kind come from what the food is, never from a name in another language
 // (the basic tuna in water read as a Drink because its German name has Wasser in it)

@@ -78,8 +78,8 @@ band(y, "New: the same flow, each food looked up once"); y += 64
 yB = row(0, y, 2, "The Plate on a full phone", "the same screens, the new time", N2, ["I tap<br>Add", "I tap the<br>pencil", "I tap<br>Dinner", "I tap<br>Wed 2"], pre="2")
 W = X(5) - G + 40
 y = max(yB, 30 + HT.get("card", 3000)) + 80
-acTable(B, y, W - 40, {**t, "rel": "Not built. Drawn 1 December 2026 for Coach Milan's Go"})
+acTable(B, y, W - 40, {**t, "rel": "Go 1 December 2026, 09:05. Built in 0.3.212"})
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 1 December 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Next. Pictures from the real app, main {MAIN}; the new flow looks the same, only the time changes. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Drawn 1 December 2026; Go 09:05; built in 0.3.212. Ticket {ID}, Kanban column Done. Pictures from the real app, main {MAIN}; the new flow looks the same, only the time changes. Built as drawn.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outB180.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "line", yB)
