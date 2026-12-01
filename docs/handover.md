@@ -87,7 +87,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 08:50
+## State, 1 December 2026, 10:00
+
+B180 is built and done: merged into main as 0.3.212 (merge commit 99ce4f3dd5, tag v0.3.212 local, branch pm212 pushed). Go 09:05. Built on Opus 5.5 (commit trailer: Claude Opus 5.5). Checks Middle: 833 unit tests, the build, 256 of 256 walkthroughs (QA run docs/qa/runs/0.3.212.json), plate-speed included. No words changed, so no language tables were published.
+
+- The fix: basicOf in src/foodId.ts folds the basic foods table's names once and keeps each answer in memory (by refId and name). src/b180.test.ts compares every answer with 0.3.211's code. tests/flows/plate-speed.cjs: a full phone, slowed 4 times, fails if a tap freezes the screen for 1 s or more; with 0.3.211's code it fails AC2 and AC4.
+- Board B180 (Stories315) says built in 0.3.212; Kanban updated. Canvas version 1796114959-5f10.
+- Not shown by the checks (told him): a real phone with more foods and photos. If Preview still feels slow: the save after every change (App.tsx writeLocal, withoutStored copying all data with photos), its own ticket, checks Full.
+- B177, open with him (09:17): the board adds too much; he wanted a status tag on top, not many buttons whose labels change (other languages). He asked which logic is better, since the app saves in the moment. Claude proposed: everything saves in the moment (a meal ahead goes into Plan as Planned at the tap, as now); only eaten waits for a tap on buttons that already exist (Eat it ›, or Prepare it › then I ate it); one tag at the top next to Meal and day: Draft, Planned or Eaten; the cooked dish with no meal gets its card on Today, and Plan asks once. Asked whether to change R9 to that first; waiting for his word. Then redraw B177 (Stories314 gets replaced in place or a new board, his call).
+- Order after B177: DT356, DT354, B171, EV1, CR1a, DT344.
+
+## Before that, 1 December 2026, 08:50, still true
 
 B180 is drawn and waits for Coach Milan's Go. Main is 0.3.211, unchanged. The chat is on Opus 5.5 (commit trailer: Claude Opus 5.5).
 
