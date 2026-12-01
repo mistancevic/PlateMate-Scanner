@@ -23548,6 +23548,46 @@
     "open.fromYourBatch": {
       "text": "Iz tvoje veće količine",
       "checked": true
+    },
+    "plate.statusDraft": {
+      "text": "Nacrt",
+      "checked": true
+    },
+    "plate.statusSaved": {
+      "text": "Sačuvano",
+      "checked": true
+    },
+    "plate.liveDraft": {
+      "text": "Postavljeno za: {slot}. Računa se kad ga pojedeš.",
+      "checked": true
+    },
+    "open.draftOnPlate": {
+      "text": "Nacrt na Tanjiru",
+      "checked": true
+    },
+    "open.emptyThePlate": {
+      "text": "Isprazni tanjir",
+      "checked": true
+    },
+    "open.cookedNoMeal": {
+      "text": "Skuvano u {time} · još bez obroka",
+      "checked": true
+    },
+    "plan.cookedToday": {
+      "text": "{title} je skuvan danas u {time}.",
+      "checked": true
+    },
+    "plan.isThisThat": {
+      "text": "Još nema svoj obrok. Da li je ovo {meal}?",
+      "checked": true
+    },
+    "plan.yesThisIsIt": {
+      "text": "Da, to je to",
+      "checked": true
+    },
+    "plan.noPlanAgain": {
+      "text": "Ne, planiraj ponovo",
+      "checked": true
     }
   }
 }

@@ -3891,3 +3891,12 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .open-x { flex: none; width: 32px; height: 32px; font-size: 18px; color: var(--muted); }
 .open-extra { flex-basis: 100%; }
 .open-extra .which-meal { margin-top: 2px; }
+/* B177 (0.3.214, board Stories314): the Plate's status beside Plate in the bar; the goal line gives way and ends with ... */
+.plate-status { flex: none; display: inline-block; padding: 2px 8px; border-radius: var(--r-chip); font-size: var(--fs-small); font-weight: 700; white-space: nowrap; }
+.plate-status.draft { background: var(--close-soft); color: var(--close-text); }
+.plate-status.saved { background: var(--good-soft); color: var(--good-text); }
+.plan-cook-ask { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 12px; }
+.plan-cook-ask .button-row { margin-top: 6px; }
+.plan-slot-cooked { align-items: center; gap: 10px; }
+.open-which { margin-top: 2px; }
+.open-which .pcal-rows { margin-top: 6px; }

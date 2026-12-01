@@ -3,9 +3,11 @@
 // line has the same shape: what and when, the name, one button of one width, and ✕ to let it go (13:11: the same act has the
 // same words on every line; › only where the button leaves Today). The block is not there when nothing is open.
 import { useState, type ReactNode } from "react";
-import { w as wd, wn as wdn, dateText } from "../words";
+import { w as wd, wn as wdn, dateText, numLocale } from "../words";
 import type { AppApi } from "../screens/api";
 import { stripWords, staleCook, stepAt, giveEatAnswer } from "../cooking";
+import { say } from "../chefScript";
+import { ChefLine } from "./ChefLine";
 
 export function OpenBlock({ n, children }: { n: number; children: ReactNode }) {
   if (n <= 0) return null;
@@ -44,9 +46,21 @@ export const cookIsOpen = (p: AppApi, hasMeal: boolean) => {
 
 // the cook as a line: what the strip said, in the line's shape. ✕ while cooking asks Save for later or End it, as the strip
 // did; a cook left from an earlier day asks Tap again to end, since End it keeps nothing of its steps.
-export function CookOpenLine({ p, ask }: { p: AppApi; ask?: { ate: () => void; notAfterAll: () => void; notYet: () => void; line: string } | null }) {
+// B177 (0.3.214, board Stories314, B177.5): a dish cooked with no meal: I ate it asks Which meal was it? in its line, with the
+// rows of today's meals; a tap gives the dish that meal and logs it, once. It stays on Today, so the button has no ›.
+export type MealRow = { pick: string; name: string; state: string; done?: boolean; guess?: boolean };
+export function CookOpenLine({ p, ask, rows }: { p: AppApi; ask?: { ate: () => void; notAfterAll: () => void; notYet: () => void; line: string } | null; rows: MealRow[] }) {
   const c = p.state.cook;
   const [stop, setStop] = useState<null | "choose" | "end">(null);
+  const [which, setWhich] = useState(false);
+  const whichRows = which ? (
+    <div className="open-which">
+      <ChefLine text={say("eatWhichMeal")} />
+      <div className="pcal-rows" role="group" aria-label={say("eatWhichMeal")}>
+        {rows.map((r) => <button key={r.pick} type="button" className={`pcal-row${r.done ? " done" : ""}${r.guess ? " on" : ""}`} aria-pressed={!!r.guess} onClick={() => { setWhich(false); giveEatAnswer("ate"); p.goOnCook(r.pick); }}><b>{r.guess && <span aria-hidden="true">✓ </span>}{r.name}</b><span>{r.state}</span></button>)}
+      </div>
+    </div>
+  ) : null;
   if (!c) return null;
   const stale = staleCook(c);
   if (stale) {
@@ -72,10 +86,18 @@ export function CookOpenLine({ p, ask }: { p: AppApi; ask?: { ate: () => void; n
     </div>
   ) : null;
   // DT312.13: 30 minutes on, a cooked dish is asked about once; in its line now: I ate it, ✕ Not after all, and Not yet
+  // DT312: a plate with nothing to cook waits as Ready to eat, never as Cooked
+  const cookedAt = c.cookedAt && !c.ready ? new Date(c.cookedAt).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) : null;
   if (ask) return (
-    <OpenLine cls="open-cook open-ask" kind={words.lead} title={c.title} sub={ask.line}
-      go={{ label: wd("strip.iAteIt"), on: ask.ate }} x={{ label: wd("today.notAfterAll"), on: ask.notAfterAll }}
-      extra={<button type="button" className="link open-not-yet" onClick={ask.notYet}>{wd("today.notYet")}</button>} />
+    <OpenLine cls="open-cook open-ask" kind={eat && cookedAt ? wd("open.cookedNoMeal", { time: cookedAt }) : words.lead} title={c.title} sub={ask.line}
+      go={{ label: wd("today.iAteIt"), on: () => setWhich(!which) }} x={{ label: wd("today.notAfterAll"), on: ask.notAfterAll }}
+      extra={<>{whichRows}<button type="button" className="link open-not-yet" onClick={ask.notYet}>{wd("today.notYet")}</button></>} />
+  );
+  if (eat) return (
+    <OpenLine cls="open-cook" kind={cookedAt ? wd("open.cookedNoMeal", { time: cookedAt }) : words.lead} title={c.title} sub={cookedAt ? wd("cook.readyToEat") : undefined}
+      go={{ label: wd("today.iAteIt"), aria: wd("strip.iAteItAria", { lead: words.lead, rest: words.rest }), on: () => setWhich(!which) }}
+      x={{ label: wd("strip.endTheCook"), on: () => setStop("choose") }}
+      extra={<>{whichRows}{stopRow}</>} />
   );
   return (
     <OpenLine cls="open-cook" kind={words.lead} title={words.rest}

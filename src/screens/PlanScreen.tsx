@@ -27,6 +27,7 @@ import { NotCountedRow } from "../components/Served";
 import { DayEditor } from "../components/DayEditor";
 import { dayLog } from "../today";
 import { dayRecord } from "../record";
+import { giveEatAnswer } from "../cooking";
 import { livedByPlan } from "../metricsCalc";
 import { CalendarState, ShopOn, calendarNudge } from "../components/Calendar";
 import { useDayBusy, busyBefore, busyAfter, AskCard, SlotNotes } from "../components/BusyAsk";
@@ -130,6 +131,15 @@ export function PlanScreen(p: AppApi) {
     p.notify(k >= b.lo && k <= b.hi ? w("plan.insideRange", { day: (l) => { const x = (dayV as (y: typeof l) => string | null)(l); return x && x.charAt(0).toUpperCase() + x.slice(1); }, kcal: fmt(k, 0) }) : w("plan.fittedTo", { day: dayV, kcal: fmt(k, 0) })); };
   const usualDay = () => { const next = usualPortions(held); for (const [id, m] of Object.entries(next)) p.fill(key, id, m); p.notify(w("plan.backUsual")); };
   const fillingOf = (s: Slot): Filling => ({ date: key, slotId: s.id, name: s.name, time: s.time, dayName });
+  // B177 (0.3.214, board Stories314, B177.6): a dish cooked today with no meal: when I pick that recipe for a meal of today,
+  // Plan asks once whether this is that meal. Yes gives the cooked dish the meal and plans nothing; No plans it a second time.
+  const ck = p.state.cook && !p.state.cook.inView && p.state.cook.stage === "eat" ? p.state.cook : null;
+  const ckPick = (ck?.plate as { pick?: string } | undefined)?.pick;
+  const ckFree = isToday && !!ck && !ck.filling && !ckPick?.startsWith("meal:") && !!ck.recipeId && !ck.planAsked;
+  const ckTime = ck?.cookedAt ? new Date(ck.cookedAt).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) : "";
+  const ckSlotId = isToday && ck && ckPick?.startsWith("meal:") ? ckPick.slice(5) : null;
+  const useCooked = (s: Slot) => { p.setState((st) => (st.cook ? { ...st, cook: { ...st.cook, plate: { ...st.cook.plate, pick: `meal:${s.id}` }, planAsked: true } } : st)); setOpen(null); };
+  const notCooked = (s: Slot, m: PlannedMeal) => { p.setState((st) => (st.cook ? { ...st, cook: { ...st.cook, planAsked: true } } : st)); put(s, m); };
   const put = (s: Slot, m: PlannedMeal) => { p.fill(key, s.id, m); setOpen(null); p.notify(w("plan.isSlot", { title: m.title, meal: mealV(s.name, true), day: dayV })); };
   return (
     <>
@@ -203,6 +213,14 @@ export function PlanScreen(p: AppApi) {
                     <small className="fit-ok plan-eaten-line">{w("plan.eatenAt", { time: new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })} · {w("plan.kcalProteinG", { kcal: fmt(Math.round(a.calories ?? 0), 0), protein: Math.round(a.protein ?? 0) })}</small></span>
                   <ChevronRight size={18} />
                 </div>); })}
+            </div>);
+          // B177: the cooked dish given this meal (in Plan or on the Plate) stands in its slot, ready to eat
+          if (ckSlotId === r.slot.id && ck && !held[r.slot.id]) return (
+            <div key={r.slot.id} className="plan-slot-wrap">
+              <div className="menu-row plan-slot plan-slot-cooked">
+                <div className="menu-row-text"><small>{mealName(r.slot.name)}, {r.slot.time}</small><b>{ck.title}</b><small className="plan-slot-sub">{w("today.cookedReady")}</small></div>
+                <button type="button" className="pill pill-small pill-primary" onClick={() => { giveEatAnswer("ate"); p.goOnCook(); }}>{w("strip.iAteIt")}</button>
+              </div>
             </div>);
           const m = held[r.slot.id];
           // a planned meal's mark is its protein; the size of the whole day is the head card's to say (plan-off)
@@ -284,7 +302,8 @@ export function PlanScreen(p: AppApi) {
           </div>
         </div>
       )}
-      {open && <PickSheet p={p} slot={open} slots={slots} day={numbers} planned={held} target={target} unit={unit} held={held[open.id]} close={() => setOpen(null)} put={(m) => put(open, m)} onPlate={(meal) => { setOpen(null); p.fillOnPlate(fillingOf(open), meal); }} clear={() => { p.fill(key, open.id, null); setOpen(null); }} />}
+      {open && <PickSheet p={p} slot={open} slots={slots} day={numbers} planned={held} target={target} unit={unit} held={held[open.id]} close={() => setOpen(null)} put={(m) => put(open, m)}
+        cooked={ckFree && ck ? { recipeId: ck.recipeId!, title: ck.title, time: ckTime } : null} useCooked={() => useCooked(open)} notCooked={(m) => notCooked(open, m)} onPlate={(meal) => { setOpen(null); p.fillOnPlate(fillingOf(open), meal); }} clear={() => { p.fill(key, open.id, null); setOpen(null); }} />}
     </>
   );
 }
@@ -556,7 +575,8 @@ function MealSheet({ p, slot, m, day, target, unit, close, swap, onPlate, keep }
 }
 
 // the sheet for a slot: what it needs, then My recipes, Coach's recipes and the starters, each with its PD mark on the right
-function PickSheet({ p, slot, slots, day, planned, target, unit, held, close, put, onPlate, clear }: { p: AppApi; slot: Slot; slots: Slot[]; day: { kcal: number; protein: number } | null; planned: Record<string, PlannedMeal>; target: number | null; unit: "pd" | "pct"; held?: PlannedMeal; close: () => void; put: (m: PlannedMeal) => void; onPlate: (meal: import("../pilot").Meal | null) => void; clear: () => void }) {
+function PickSheet({ p, slot, slots, day, planned, target, unit, held, close, put, onPlate, clear, cooked, useCooked, notCooked }: { p: AppApi; slot: Slot; slots: Slot[]; day: { kcal: number; protein: number } | null; planned: Record<string, PlannedMeal>; target: number | null; unit: "pd" | "pct"; held?: PlannedMeal; close: () => void; put: (m: PlannedMeal) => void; onPlate: (meal: import("../pilot").Meal | null) => void; clear: () => void; cooked?: { recipeId: string; title: string; time: string } | null; useCooked?: () => void; notCooked?: (m: PlannedMeal) => void }) {
+  const [cookAsk, setCookAsk] = useState<PlannedMeal | null>(null);
   // DT74: what this slot has left once the other slots' meals are counted
   const need = leftOf(slots, slot, day, planned);
   const othersSet = slots.some((s) => s.id !== slot.id && planned[s.id]);
@@ -584,7 +604,10 @@ function PickSheet({ p, slot, slots, day, planned, target, unit, held, close, pu
       <div className="sheet pick-sheet" role="dialog" aria-label={`${mealName(slot.name)}, ${slot.time}`} onClick={(e) => e.stopPropagation()}>
         <div className="card-top"><span>{mealName(slot.name)}, {slot.time}</span><button type="button" className="link" onClick={close}>{w("plan.close")}</button></div>
         <p className="small pick-why">{held ? w("plan.heldInSlot", { dish: held.title }) : w("plan.tapAMealToPut")}{need ? ` ${othersSet ? need.kcal <= 0 ? w("plan.othersReachKcal") : need.protein <= 0 ? w("plan.proteinCovered", { kcal: fmt(need.kcal, 0) }) : w("plan.othersLeft", { kcal: fmt(need.kcal, 0), g: need.protein, pd: pdText(leftPd) }) : w("plan.itNeeds", { kcal: fmt(need.kcal, 0), g: need.protein, pd: pdText(leftPd) })}` : ""}</p>
-        {group(w("plan.myRecipes"), mine.map((x) => row(x.planned, x.meal.id, () => put(x.planned))))}
+        {group(w("plan.myRecipes"), mine.map((x) => { const plain = row(x.planned, x.meal.id, () => { put(x.planned); }); if (!(cooked && x.meal.id === cooked.recipeId)) return plain; return (<Fragment key={x.meal.id}>{row(x.planned, `${x.meal.id}-r`, () => setCookAsk(x.planned))}{cookAsk && <div className="card plan-cook-ask" role="group">
+              <b>{w("plan.cookedToday", { title: cooked.title, time: cooked.time })}</b><small>{w("plan.isThisThat", { meal: mealV(slot.name, true) })}</small>
+              <div className="button-row"><button type="button" className="pill pill-small" onClick={() => { const m = cookAsk; setCookAsk(null); notCooked?.(m); }}>{w("plan.noPlanAgain")}</button><button type="button" className="pill pill-small pill-primary" onClick={() => { setCookAsk(null); useCooked?.(); }}>{w("plan.yesThisIsIt")}</button></div>
+            </div>}</Fragment>); }))}
         {group(w("plan.coachSRecipes"), coach.map((x) => row(x.planned, x.meal.id, () => put(x.planned))))}
         {group(w("plan.chefMealanSStarters"), STARTERS.map((m) => row(m, m.title, () => put(m))))}
         <button type="button" className="pill pill-wide pick-plate" onClick={() => onPlate(null)}><ChefHat size={18} /> {w("plan.createANewMealOn")}</button>

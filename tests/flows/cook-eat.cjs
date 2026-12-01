@@ -31,11 +31,12 @@ async function ate(page, meal) {
   const place = page.locator(".next-cook, .eat-ask").getByRole("button", { name: "I ate it ›" });
   if (await place.count()) await place.first().click(); else await page.locator(".cook-strip .cs-main, .open-cook .open-go").click();
   await wait(page, 1500);
-  const cal = page.locator(".eat-cal-only");
+  // B177 (0.3.214): a dish with no meal is asked Which meal was it? in its line on Today
+  const cal = page.locator(".eat-cal-only, .open-which");
   if (!(await cal.count())) return null;
   const row = meal ? cal.locator(".pcal-row").filter({ hasText: new RegExp("^\\s*(✓\\s*)?" + meal, "i") }).first() : (await cal.locator(".pcal-row.on").count()) ? cal.locator(".pcal-row.on").first() : cal.locator(".pcal-row").first();
   const said = ((await row.innerText()) || "").replace(/\s+/g, " ").trim();
-  await row.click(); await wait(page, 1500);
+  await row.click(); await wait(page, 2200);
   return said;
 }
 async function how(page, o = {}) {
