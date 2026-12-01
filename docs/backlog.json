@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.213",
     "0.3.212",
     "0.3.211",
     "0.3.210",
@@ -5627,10 +5628,16 @@
       "id": "DT361",
       "title": "Today: one block Open, for everything that waits on me to finish or answer",
       "epic": "home",
-      "state": "next",
-      "why": "Coach Milan 1 December 2026, 11:38, on B177: Then we need to consolidate Today screen with a messy list now. Should we craft blocks where it is title like Drafts. Or open points... something like that. So they can be resolved. 11:40: yes to a ticket of its own, brainstormed and drawn before B177's Today parts (the draft strip, AC6, and the cooked dish's card, AC7), which become lines in this block. Inventory of main 0.3.212 (HomeScreen): the cook strip (cooking, ready to eat, left open on an earlier day), the card Cooked, ready to eat (a cook with a meal), the batch card (one from your batch: I ate one, Not today), the missed planned meal in What's in the plan (did you have it), How was it on a meal I ate, the coach's recipe (Make it, Keep it), the coach's note, the data set aside (DT358), the measured burn ready, How to tips. 12:02: OK (Open holds what I started and did not finish, and a passed planned meal); let's test it visually. Drawn: board DT361 on Page 6 (Stories316), AC1 to AC8, checks Middle. Found while drawing: main already asks Which meal was it? on the Plate when the strip's I ate it has a dish with no meal. Waits for Go. 13:11: I ate it with › on one line and without on another; a line with ✕ and a line without. Redrawn: every line the same shape, one button of one width and ✕; I ate it the same words on both lines (it asks which meal in its line); › only where a button leaves Today.",
+      "state": "done",
+      "why": "Coach Milan 1 December 2026, 11:38, on B177: Then we need to consolidate Today screen with a messy list now. Should we craft blocks where it is title like Drafts. Or open points... something like that. So they can be resolved. 11:40: yes to a ticket of its own, brainstormed and drawn before B177's Today parts (the draft strip, AC6, and the cooked dish's card, AC7), which become lines in this block. Inventory of main 0.3.212 (HomeScreen): the cook strip (cooking, ready to eat, left open on an earlier day), the card Cooked, ready to eat (a cook with a meal), the batch card (one from your batch: I ate one, Not today), the missed planned meal in What's in the plan (did you have it), How was it on a meal I ate, the coach's recipe (Make it, Keep it), the coach's note, the data set aside (DT358), the measured burn ready, How to tips. 12:02: OK (Open holds what I started and did not finish, and a passed planned meal); let's test it visually. Drawn: board DT361 on Page 6 (Stories316), AC1 to AC8, checks Middle. Found while drawing: main already asks Which meal was it? on the Plate when the strip's I ate it has a dish with no meal. Waits for Go. 13:11: I ate it with › on one line and without on another; a line with ✕ and a line without. Redrawn: every line the same shape, one button of one width and ✕; I ate it the same words on both lines (it asks which meal in its line); › only where a button leaves Today. Go 13:22 (as proposed: DT361 first, then B177). Built in 0.3.213, checks Middle: 837 unit tests, 257 of 257 walkthroughs (today-open new).",
       "board": "Stories316",
-      "where": "Page 6"
+      "where": "Page 6",
+      "version": "0.3.213",
+      "built": "0.3.213 (merge c8e096c18a): the block Open on Today",
+      "open": [
+        "Not in this release: the lines of B177 (a plate in Draft, a dish cooked with no meal). The cook's I ate it still goes to the Plate to ask which meal (›); B177 asks it in the line.",
+        "Not shown by the checks: a real phone with a cook, several passed meals and kept meals at once."
+      ]
     },
     {
       "id": "B177",

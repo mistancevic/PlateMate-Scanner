@@ -74,8 +74,8 @@ band(y, "New: one block Open"); y += 64
 yB = row(0, y, 2, "Today", "Open, a line resolved, nothing open", N2, ["I tap<br>I ate it<br>on<br>Breakfast", "I ate the<br>burek,<br>I emptied<br>the plate"], pre="2")
 W = X(5) - G + 40
 y = max(yB, 30 + HT.get("card", 3000)) + 80
-acTable(B, y, W - 40, {**t, "rel": "Not built. Drawn 1 December 2026 for Coach Milan's Go"})
+acTable(B, y, W - 40, {**t, "rel": "Go 1 December 2026, 13:22. Built in 0.3.213"})
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 1 December 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Next. Pictures from the real app, main {MAIN}; the new flow is drawn into the real Today. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Drawn 1 December 2026; Go 13:22; built in 0.3.213. Ticket {ID}, Kanban column Done. Pictures from the real app, main {MAIN}; the new flow is drawn into the real Today. Built as drawn; the lines of B177 come with B177.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outDT361.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "line", yB)

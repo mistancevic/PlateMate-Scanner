@@ -15,7 +15,7 @@
  "found": "Main already asks Which meal was it? on the Plate when the strip's I ate it has a dish with no meal (seen while drawing; the burek went to Lunch). B177's AC8 builds on it. The strip shows other things too: Eaten · Chef Mealan asks how it carried you, after a meal; that is a note, not an open point, and stays.",
  "proposed": "1. One block Open, under My goal, where the cook strip stands now, with its count. 2. In it, one line per open point: what I started and did not finish (a cook running, a cook ready to eat, a cook left from an earlier day, portions left from a batch; with B177 a plate in Draft and a dish cooked with no meal) and a planned meal whose time passed and is not answered. 3. Each line: what and when, the name, the one button that resolves it, and ✕ where it can be let go. 4. A resolved line leaves the block; what it did lands where it belongs. 5. Nothing open: no block. 6. The strip, the plan's question and the batch card move into the block: they do not stand twice.",
  "looked_at": "A block called Drafts: no, a draft is the plate's status; a cook or a passed meal is not a draft. Coach messages, data set aside, How to and How was it in the block: no, they come from others or are optional (Coach Milan 12:02: OK). A second block for messages: not now.",
- "decision": "Drawn 1 December 2026 for Coach Milan's Go. Not built.",
+ "decision": "Drawn 1 December 2026 for Coach Milan's Go. Go 13:22. Built in 0.3.213, checks Middle.",
  "ac": [
   {
    "id": "AC1",

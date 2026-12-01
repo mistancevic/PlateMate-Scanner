@@ -87,7 +87,19 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 13:25 (B177 redrawn into DT361's Open; both wait for Go)
+## State, 1 December 2026, 14:40 (0.3.213: DT361 built; B177 next)
+
+DT361 is built and done: merged into main as 0.3.213 (merge commit c8e096c18a, tag v0.3.213 local, branch pm213 pushed). Go 13:22 (as proposed: DT361 first, then B177). On Opus 5.5. Checks Middle: 837 unit tests, the build, 257 of 257 walkthroughs (busy-times passed on its rerun: a calendar timing check under a full run; today read the kept meal's old label and was fixed). QA run docs/qa/runs/0.3.213.json.
+
+- Code: src/components/OpenBlock.tsx (OpenBlock, OpenLine, CookOpenLine, cookIsOpen), src/screens/HomeScreen.tsx (openCook, missedSlots, kept as lines; the strip stays only for the note after a meal; the plan's question and the batch cards are gone from their places), CSS .open-block / .open-line / .open-go (min-width 96px) / .open-x; tests src/openBlock.test.ts, tests/flows/today-open.cjs; walkthroughs read the line too (selectors like ".cook-strip .cs-main, .open-cook .open-go").
+- A cook with its meal of today keeps its card in Next (DT312); only a cook with no meal is a line. Its I ate it › still goes to the Plate to ask which meal; B177 asks it in the line.
+- Words: open.title Open, open.aria, open.timePassed, open.didYouHaveIt, open.makeIt, open.fromYourBatch; both language tables have release-pack.json of 0.3.213, the Srpski one app-sr.json too.
+- Canvas: board DT361 says built; Kanban published. Canvas version 1796132223-ee97.
+- Next: B177 as 0.3.214, checks Full (Go 13:22).
+
+## Before that, 1 December 2026, 13:25, still true
+
+- (13:25) B177 redrawn into DT361's Open; both waited for Go.
 
 - 13:16: B177 redrawn: its draft and its dish cooked with no meal are lines in Open (AC6 to AC8); I ate it asks which meal in the line. Canvas version 1796127563-aa22. Proposed order: DT361 first (0.3.213, checks Middle), then B177 (0.3.214, checks Full). Both wait for Go.
 
