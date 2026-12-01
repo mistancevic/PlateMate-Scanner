@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 10:00
+## State, 1 December 2026, 10:00 (B177 redrawn)
+
+Main is 0.3.212 (B180 built and done, below). Product model 1.5: R9 changed by Coach Milan's word (09:51): everything on the Plate saves in the moment; a meal ahead is planned at the tap; only eaten waits, for a button the Plate already has (Eat it ›, or Prepare it › then I ate it); one tag at the top beside Meal and day: Draft, Planned or Eaten; no button changes its words. Project note claude/chef-mealan-product-model.md replaced with 1.5.
+
+- B177 redrawn on it, in place (Stories314, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories314). New rows: B177.3 a meal that passed (Draft at the pencil, Today unmoved, Eaten after Prepare it › and I ate it), B177.4 a meal ahead (Planned at the tap, as now, with the tag), B177.5 cooked with no meal (card on Today, I ate it asks which meal), B177.6 Plan asks once. AC1 to AC10. Checks Full. Waits for Go.
+- New words if built: the tags Draft, Planned, Eaten (sr Nacrt, Planirano, Pojedeno; de Entwurf, Geplant, Gegessen); Set for {slot}. It counts once you eat it.; no meal yet; Which meal was it?; Plan's question and buttons.
+- Canvas version 1796115294-1627. Shots: design/boards/shotB177.cjs runs 77-7 and 77-8 for the redraw (77-7d is cropped to its top 650 px after).
+
+## Before that, 1 December 2026, 10:00, still true
 
 B180 is built and done: merged into main as 0.3.212 (merge commit 99ce4f3dd5, tag v0.3.212 local, branch pm212 pushed). Go 09:05. Built on Opus 5.5 (commit trailer: Claude Opus 5.5). Checks Middle: 833 unit tests, the build, 256 of 256 walkthroughs (QA run docs/qa/runs/0.3.212.json), plate-speed included. No words changed, so no language tables were published.
 

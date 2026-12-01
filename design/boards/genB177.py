@@ -60,22 +60,22 @@ M2 = [("a", "The step by step mode, the end", "draft", "Lazy Burek, cooked with 
   ("d", "Plan, Lunch", "draft", "Lunch is open, and Lazy Burek is offered again."),
   ("e", "Plan, after", "draft", "A second Lazy Burek, planned for lunch. The cooked one keeps waiting in the strip.")]
 N3 = [("a", "The Plate, the pencil open", "same", "No change."),
-  ("b", "I tap Lunch, 13:45", "changed", N + "the line says Draft. Not counted yet. Under the rows: nothing counts until I confirm it below. At the bottom the buttons confirm: Prepare it › as now, and Put it in Lunch, eaten for a meal I already had."),
-  ("c", "Today, while it is a draft", "changed", N + "the numbers have not moved. A card shows the draft, its meal and Go on ›, which opens the Plate as I left it."),
-  ("d", "Today's meals, after I confirm", "changed", "The same card as in main. " + N + "it comes here at the confirm, not at the pencil.")]
-N4 = [("a", "I tap Dinner, 20:00", "changed", N + "Draft. Not in your plan yet. The main button is Put it in Dinner; Prepare it › is second."),
-  ("b", "The Plate, after", "same", "No change in words: Planned, and Today will ask if I ate it. " + N + "it comes at the button.")]
+  ("b", "I tap Lunch, 13:45", "changed", N + "the tag Draft beside Meal and day. The line under the rows: Set for Lunch. It counts once you eat it. The buttons stay as they are, with their words."),
+  ("c", "Today, while it is a draft", "changed", "No change in look. " + N + "nothing was logged, so the numbers have not moved."),
+  ("d", "After Prepare it ›, then I ate it", "changed", N + "the tag says Eaten. The line under the day keeps: Changes to this plate change this meal. Eat it › does the same when the plate is ready to eat."),
+  ("e", "Today, Today's meals", "same", "No change in look: the meal is here, Eaten. " + N + "it comes at I ate it, not at the pencil.")]
+N4 = [("a", "I tap Dinner, 20:00", "changed", "It goes into my plan at the tap, as now: planned counts for nothing. " + N + "the tag Planned. The line under the rows stays.")]
 N5 = [("a", "The step by step mode, the end", "same", "No change."),
   ("b", "Today", "changed", N + "the cooked dish has its card, the same as a dish with a meal. The head says no meal yet. The strip stays."),
   ("c", "I ate it asks which meal", "changed", N + "Which meal was it? The same four rows as the pencil. My tap logs it there, once."),
   ("d", "Today's meals", "changed", N + "the dish is logged in the meal I named.")]
 N6 = [("a", "Plan, Lunch, I tap Lazy Burek", "changed", N + "Plan knows I cooked it today and it has no meal. It asks once: is this that lunch?"),
   ("b", "Plan, after Yes", "changed", N + "the cooked dish is the lunch: Cooked at 14:00, ready to eat, with I ate it ›. Nothing is planned a second time. No plans it again, as now.")]
-how = ("Top line, in main, 0.3.211: B177.1 the pencil on a plate I build, B177.2 a dish cooked with no meal. Below, the new flow whole: B177.3 a draft for a meal that passed, B177.4 a draft for a meal ahead, B177.5 cooked with no meal, B177.6 Plan asks. A blue outline marks what is new. A sand strip in a picture means the page goes on further down. The clock in every picture is Tuesday 1 December, 14:00.")
-words = ("29 November 2026, 11:16 to 11:34, on Preview: cooked with no meal set, no card on Today, Plan planned it a second time; a snack logged with no tap he remembers. 30 November, 09:56: yes, Plan asks once. 30 November, late: I would say until it is saved that is a draft. So we should let user know about that status. Once it is confirmed should go to every place where was the intention to be. 1 December, 00:04: Draw it and I can judge. So ctas should make that confirmation. Once we know what is the action point with that draft we can log it in other places. Until then, it is like we have on today, a draft. Something has started, but didnt finish.")
+how = ("Top line, in main, 0.3.211 (0.3.212 is the same here): B177.1 the pencil on a plate I build, B177.2 a dish cooked with no meal. Below, the new flow whole, on product model 1.5, R9: B177.3 a meal that passed is a draft until I eat it, B177.4 a meal ahead is planned at the tap, B177.5 cooked with no meal, B177.6 Plan asks. A blue outline marks what is new. A sand strip in a picture means the page goes on further down. The clock in every picture is Tuesday 1 December, 14:00.")
+words = ("29 November 2026, 11:16 to 11:34, on Preview: cooked with no meal set, no card on Today, Plan planned it a second time; a snack logged with no tap he remembers. 30 November, 09:56: yes, Plan asks once. 30 November, late: I would say until it is saved that is a draft. So we should let user know about that status. Once it is confirmed should go to every place where was the intention to be. 1 December, 00:04: Draw it and I can judge. So ctas should make that confirmation. Once we know what is the action point with that draft we can log it in other places. Until then, it is like we have on today, a draft. Something has started, but didnt finish. 09:17, on the first board: Idea with Draft was related to sign/tag/badge status visible, say, on top of the page. Other info is welcome but not to overwhelm. But now all those buttons and everyt is a bit chaotic. Button labels are now dynamic and I am not sure when it comes to other languages how will that fit. So the question is which logic is better since the whole app relies on the saved in the moment with settings change. 09:51: R9 change first.")
 parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
   ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {how}"),
-  ("Builds on the product model", "docs/product-model.md, version 1.4: R9, a plate is a draft until I confirm it; setting meal, day or time writes nothing and the Plate says so; once confirmed it goes to every place it was meant for. And R1: a meal in its day never changes."),
+  ("Builds on the product model", "docs/product-model.md, version 1.5: R9, changed by Coach Milan's word on 1 December, 09:51. Everything on the Plate saves in the moment; a meal ahead is planned at once; only eaten waits, for a button the Plate has; one tag at the top: Draft, Planned or Eaten; no button changes its words. And R1: a meal in its day never changes."),
   ("1. The request", ""), ("Opportunity, why we act", f'<b>Where it comes from:</b> {o["from"]}<br><b>The job:</b> {o["job"]}<br><b>What stood in the way:</b> {o["kind"]}<br><b>Why now:</b> {o["why_now"]}'),
   ("Problem", t["problem"]), ("Story", t["story"]), ("In Coach Milan's words", words),
   ("2. The solution and the decision", ""), ("Now", t["now"]), ("Found while drawing", t["found"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
@@ -87,15 +87,15 @@ y = 30; band(y, f"In main, {MAIN}: the flow as it is"); y += 64
 yA = max(row(0, y, 1, "The pencil on a plate I build", "it logs or plans at the tap", M1, ["I tap<br>Lunch", "I open<br>Today", ""]),
   row(4, y, 2, "Cooked with no meal", "no card, and Plan plans it again", M2, ["I tap<br>Cooked ›", "I tap<br>Plate", "I open<br>Plan, tap<br>Lunch", "I tap<br>Lazy<br>Burek"]))
 y = yA + 70; band(y, "New: the flow whole, on the product model, R9"); y += 64
-yB = max(row(0, y, 3, "A draft, a meal that passed", "the pencil sets, the button confirms", N3, ["I tap<br>Lunch", "I open<br>Today", "Go on ›,<br>then I<br>confirm"]),
-  row(5, y, 4, "A draft, a meal ahead", "Put it in Dinner confirms", N4, ["I tap<br>Put it in<br>Dinner"]))
+yB = max(row(0, y, 3, "A meal that passed", "a draft until I eat it", N3, ["I tap<br>Lunch", "I open<br>Today", "Back on<br>the Plate:<br>Prepare it ›,<br>I ate it", "I open<br>Today"], pre=7),
+  row(6, y, 4, "A meal ahead", "planned at the tap, as now", N4, [], pre=8))
 y = yB + 70
 yC = max(row(0, y, 5, "Cooked with no meal", "its card, and its meal at I ate it", N5, ["I tap<br>Cooked ›", "I tap<br>I ate it ›", "I tap<br>Lunch"]),
   row(5, y, 6, "Plan asks once", "the cooked dish gets its meal", N6, ["I tap<br>Yes,<br>this is it"]))
 W = X(9) - G + 40
 y = max(yC, 30 + HT.get("card", 3000)) + 80
-acTable(B, y, W - 40, {**t, "rel": "Not built. Drawn 1 December 2026 for Coach Milan's judgment"})
+acTable(B, y, W - 40, {**t, "rel": "Not built. Redrawn 1 December 2026 on product model 1.5, for Coach Milan's Go"})
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 1 December 2026 on the product model, version 1.4, R9, for Coach Milan's judgment. Ticket {ID}, Kanban column Next. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Redrawn 1 December 2026 on the product model, version 1.5, R9, for Coach Milan's Go; first drawn 00:25 on version 1.4. Ticket {ID}, Kanban column Next. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages. Nothing in the app is changed yet.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outB177.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "lines", yA, yB, yC)

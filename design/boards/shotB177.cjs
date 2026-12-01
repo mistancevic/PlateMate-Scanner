@@ -96,5 +96,21 @@ const STATE = { ...S.state, feedback: [] };
     await shot(p, "77-6b"); await p.context().close(); });
   await run("77-y", async () => { const p = await open("/my-recipes/m-burek"); await cook(p, /^\s*(✓\s*)?Lunch/); await p.locator(".cook-to-eat").click(); await sleep(1300); await fix(p);
     await p.locator(".next-cook").getByRole("button").first().click(); await sleep(1200); await fix(p); await shot(p, "77-5d", card("Today's meals"), card("Today's meals")); await p.context().close(); });
+
+  // ================= Redrawn 1 December 2026 on product model 1.5, R9: saves in the moment, only eaten waits =================
+  const TAG = (p, kind, small, line) => p.evaluate(([kind, small, line, OUT]) => {
+    const st = { Draft: "background:#fff3c4;color:#6b4e00", Planned: "background:#e3edfb;color:#123a7a", Eaten: "background:#dff3e6;color:#17663a" }[kind];
+    const t = document.querySelector(".meal-line-title"); if (t) { const s = document.createElement("span"); s.textContent = kind; s.style.cssText = `display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;vertical-align:1px;${st};${OUT};outline-offset:2px`; t.append(s); }
+    const sm = document.querySelector(".meal-line-small"); if (sm) { if (small === null) sm.remove(); else if (small) sm.textContent = small; }
+    const ll = document.querySelector(".live-line"); if (ll && line) { ll.textContent = line; ll.style.cssText += ";" + OUT; } }, [kind, small, line, OUT]);
+  await run("77-7", async () => { let p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/);
+    await TAG(p, "Draft", null, "Set for Lunch. It counts once you eat it."); await two(p, "77-7b", "header", ".live-says", ".plate-end", ".plate-end");
+    await p.locator(".plan-line-close").click().catch(() => {}); await sleep(400); await p.locator(".plan-line-pen").click().catch(() => {}); await sleep(200);
+    await p.context().close();
+    p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/); await p.locator(".plan-line-close").click().catch(() => {}); await sleep(500);
+    await TAG(p, "Eaten", "Changes to this plate change this meal.", null); await shot(p, "77-7d", "header", ".pd-card, .plate-card .card"); // the board uses its top 650 px (cropped after) await p.context().close();
+    p = await open("/today"); await shot(p, "77-7c", "header", card("1 new way")); await p.context().close(); });
+  await run("77-8", async () => { const p = await open("/plate"); await build(p); await pen(p, /Dinner/);
+    await TAG(p, "Planned", null, null); await shot(p, "77-8a", "header", ".live-says"); await p.context().close(); });
   await b.close(); s.kill();
 })();
