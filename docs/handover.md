@@ -87,9 +87,11 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 10:00 (B177 redrawn)
+## State, 1 December 2026, 10:05 (B177 redrawn, the tag beside the plate's name)
 
-Main is 0.3.212 (B180 built and done, below). Product model 1.5: R9 changed by Coach Milan's word (09:51): everything on the Plate saves in the moment; a meal ahead is planned at the tap; only eaten waits, for a button the Plate already has (Eat it ›, or Prepare it › then I ate it); one tag at the top beside Meal and day: Draft, Planned or Eaten; no button changes its words. Project note claude/chef-mealan-product-model.md replaced with 1.5.
+- 10:02 Coach Milan: the tag stands beside the plate's name (shown against the bar at the top and beside the meal). R9 in the product model says so (log 10:02); Project note replaced. Board B177 redrawn so; canvas version 1796115832-4041. Waits for Go.
+
+Main is 0.3.212 (B180 built and done, below). Product model 1.5: R9 changed by Coach Milan's word (09:51): everything on the Plate saves in the moment; a meal ahead is planned at the tap; only eaten waits, for a button the Plate already has (Eat it ›, or Prepare it › then I ate it); one tag at the top, beside the plate's name: Draft, Planned or Eaten; no button changes its words. Project note claude/chef-mealan-product-model.md replaced with 1.5.
 
 - B177 redrawn on it, in place (Stories314, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories314). New rows: B177.3 a meal that passed (Draft at the pencil, Today unmoved, Eaten after Prepare it › and I ate it), B177.4 a meal ahead (Planned at the tap, as now, with the tag), B177.5 cooked with no meal (card on Today, I ate it asks which meal), B177.6 Plan asks once. AC1 to AC10. Checks Full. Waits for Go.
 - New words if built: the tags Draft, Planned, Eaten (sr Nacrt, Planirano, Pojedeno; de Entwurf, Geplant, Gegessen); Set for {slot}. It counts once you eat it.; no meal yet; Which meal was it?; Plan's question and buttons.

@@ -100,7 +100,9 @@ const STATE = { ...S.state, feedback: [] };
   // ================= Redrawn 1 December 2026 on product model 1.5, R9: saves in the moment, only eaten waits =================
   const TAG = (p, kind, small, line) => p.evaluate(([kind, small, line, OUT]) => {
     const st = { Draft: "background:#fff3c4;color:#6b4e00", Planned: "background:#e3edfb;color:#123a7a", Eaten: "background:#dff3e6;color:#17663a" }[kind];
-    const t = document.querySelector(".meal-line-title"); if (t) { const s = document.createElement("span"); s.textContent = kind; s.style.cssText = `display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;vertical-align:1px;${st};${OUT};outline-offset:2px`; t.append(s); }
+    // the tag beside the plate's name (Coach Milan 10:02: yes, place A)
+    const t = [...document.querySelectorAll("input")].find((i) => /Eggs/.test(i.value || i.placeholder || "")); if (t) { const row = t.parentElement; row.style.position = "relative"; t.style.paddingRight = "80px";
+      const s = document.createElement("span"); s.textContent = kind; s.style.cssText = `position:absolute;right:4px;top:${t.offsetTop + t.offsetHeight / 2 - 14}px;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;${st};${OUT};outline-offset:2px`; row.append(s); }
     const sm = document.querySelector(".meal-line-small"); if (sm) { if (small === null) sm.remove(); else if (small) sm.textContent = small; }
     const ll = document.querySelector(".live-line"); if (ll && line) { ll.textContent = line; ll.style.cssText += ";" + OUT; } }, [kind, small, line, OUT]);
   await run("77-7", async () => { let p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/);
