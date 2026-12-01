@@ -15,7 +15,7 @@
  "found": "Proved with a profile of main: the Plate's tip (a food that would lift this plate) checks every food I have against every other on the plate, and each check asks what kind the food is. That asks the basic foods table, which folds every name of every basic food again, each time. Nothing keeps the answer, so every tap does it all again. The more foods I have, the longer it takes. Also found: every change on the Plate saves all my data to the phone, photos included. It costs time too, but less; it is not in this ticket.",
  "proposed": "Fold the names of the basic foods table once, the first time it is needed, and keep each food's answer in memory. Same answers, once instead of on every tap. Nothing stored, no screen and no word changes.",
  "looked_at": "A loading sign at each tap: no, it hides the wait and does not remove it. Showing the tip later or only on request: no, it changes the Plate, and the lookup also slows other screens. Saving less often: no, not in this ticket; it touches what is stored, and data comes first.",
- "decision": "Drawn 1 December 2026 for Coach Milan's Go. Not built.",
+ "decision": "Drawn 1 December 2026 for Coach Milan's Go. Go 09:05. Built in 0.3.212, checks Middle.",
  "ac": [
   {
    "id": "AC1",
