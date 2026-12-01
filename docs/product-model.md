@@ -6,7 +6,7 @@ What the product is made of: the things, their names and the rules between them.
 - Every ticket says which line here it builds on. If a ticket needs a change here, this page changes first, by Coach Milan's word, and then the board.
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 1.4, 30 November 2026. Agreed in the brainstorm of DT346.
+Version 1.5, 1 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177.
 
 ## 1. The idea
 
@@ -35,7 +35,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 - R5. A recipe from others stays as written. Save to mine makes my copy, and my edits touch only my copy.
 - R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays.
 - R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
-- R9. A plate is a draft until I confirm it. Setting its meal, day or time says where it is meant to go and writes nothing; the Plate says so. Once I confirm, it goes to every place it was meant for: the meal of that day, the plan, the numbers of the goal. (Agreed in B177; how the Plate shows it is on that board.)
+- R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). Until then the plate is a draft. One tag at the top of the Plate, next to Meal and day, says which: Draft, Planned or Eaten. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.)
 - R8. There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.
 
 ## 4. The ways to a meal
@@ -95,4 +95,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 30 Nov 2026, 14:51 | Prep steps is writing the steps, Prepare it is doing them. Start cooking becomes Prepare it. R3, part 5. Found on the first board of DT346, which used Prepare it for both. | Coach Milan |
 | 30 Nov 2026, 17:06 | The lists have short names: My recipes, Others, My meals. Recipe builder says its name at every door. | Coach Milan |
 | 30 Nov 2026, 23:52 | A plate is a draft until it is confirmed; then it goes to every place it was meant for. R9. | Coach Milan |
+| 1 Dec 2026, 09:51 | R9 changed: the app saves in the moment, only eaten waits for a tap on a button that exists; one tag at the top: Draft, Planned or Eaten. The first board of B177 had too many buttons, with words that change, hard to fit in other languages. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |
