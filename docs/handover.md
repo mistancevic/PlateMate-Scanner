@@ -87,7 +87,9 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 13:20 (DT361 redrawn: every line the same shape; B177 waits on it)
+## State, 1 December 2026, 13:25 (B177 redrawn into DT361's Open; both wait for Go)
+
+- 13:16: B177 redrawn: its draft and its dish cooked with no meal are lines in Open (AC6 to AC8); I ate it asks which meal in the line. Canvas version 1796127563-aa22. Proposed order: DT361 first (0.3.213, checks Middle), then B177 (0.3.214, checks Full). Both wait for Go.
 
 - 13:11 Coach Milan: I ate it with › and without, ✕ on some lines. Redrawn: one button of one width and ✕ on every line; I ate it the same on both (the cooked dish with no meal asks which meal in its line); › only where a button leaves Today. AC2 says so. Canvas version 1796127260-fe81. Waits for Go.
 

@@ -72,6 +72,16 @@ const STATE = { ...S.state, feedback: [] };
   const CARD = (p, head, title, small, btn, extra) => p.evaluate(([head, title, small, btn, extra, OUT]) => { const nm = document.querySelector(".next-meal"); const sec = document.createElement("section"); sec.className = "next-meal"; sec.id = "b177card";
     sec.innerHTML = `<div class="card next-planned next-cook" style="${OUT}"><p class="label next-head">${head}</p><div class="log-photo recipe-tile-blank"></div><div class="next-planned-text"><b>${title}</b><small>${small}</small></div><div class="button-row next-planned-acts"><button type="button" class="pill pill-small pill-primary">${btn}</button></div>${extra || ""}</div>`;
     nm.before(sec); }, [head, title, small, btn, extra, OUT]);
+  // DT361's block Open (board Stories316): B177's two Today pieces are lines in it (Coach Milan 13:16)
+  const OPEN = (p, lines) => p.evaluate(([lines, OUT]) => {
+    document.querySelectorAll(".cook-strip, .missed-ask").forEach((e) => (e.style.display = "none"));
+    const at = document.querySelector(".howto-today") || document.querySelector("section.plan");
+    const sec = document.createElement("section"); sec.className = "card open-block"; sec.id = "b177open"; sec.style.cssText = OUT + ";padding:14px 14px 6px";
+    sec.innerHTML = `<p class="card-head" style="margin:0 0 6px">Open <span class="muted" style="font-weight:600">· ${lines.length}</span></p>` + lines.map((l) => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line, #e3e8f2)">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column"><small class="muted" style="font-weight:700">${l.kind}</small><b>${l.title}</b>${l.sub ? `<small class="muted">${l.sub}</small>` : ""}</div>
+      <button type="button" class="pill pill-small pill-primary" style="flex:none;min-width:96px;justify-content:center">${l.go}</button><button type="button" class="icon" aria-label="${l.x}" style="flex:none;width:32px;height:32px;font-size:18px;color:var(--muted)">✕</button>${l.extra ? `<div style="flex-basis:100%">${l.extra}</div>` : ""}</div>`).join("");
+    at.before(sec); }, [lines, OUT]);
+  const ROWS = `<p class="label" style="margin:2px 0 6px">Which meal was it?</p><div class="meal-line-open" style="margin:0"><div class="pcal-rows"><button type="button" class="pcal-row"><b>Breakfast</b><span>07:30 · not eaten</span></button><button type="button" class="pcal-row"><b>Lunch</b><span>13:45 · next</span></button><button type="button" class="pcal-row"><b>Dinner</b><span>20:00</span></button><button type="button" class="pcal-row"><b>Snack</b><span>now</span></button></div></div>`;
   await run("77-3", async () => { let p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/);
     await ED(p, { small: "Draft. Not counted yet.", line: "A draft for today's Lunch. Nothing counts until you confirm it below.", ends: [["after", "", "Put it in Lunch, eaten"]] });
     await two(p, "77-3b", "header", ".live-says", ".plate-end", ".plate-end"); await p.context().close();
@@ -81,11 +91,9 @@ const STATE = { ...S.state, feedback: [] };
     await ED(p, { small: "Draft. Not in your plan yet.", line: "A draft for today's Dinner. Nothing goes into your plan until you confirm it below.", ends: [["before", "pill-primary", "Put it in Dinner"]], prepLow: true });
     await two(p, "77-4a", "header", ".live-says", ".plate-end", ".plate-end"); await p.context().close(); });
   await run("77-5", async () => { const p = await open("/my-recipes/m-burek"); await cook(p, null); await p.locator(".cook-to-eat").click(); await sleep(1300); await fix(p);
-    await CARD(p, "Cooked at 14:00 · no meal yet", "Lazy Burek", "Cooked, ready to eat", "I ate it ›"); await shot(p, "77-5b", "header", "#b177card");
-    await p.evaluate((OUT) => { const c = document.querySelector("#b177card .card"); const d = document.createElement("div"); d.style.cssText = "flex-basis:100%;width:100%;margin-top:10px;" + OUT;
-      d.innerHTML = `<p class="label" style="margin:0 0 6px">Which meal was it?</p><div class="meal-line-open" style="margin:0"><div class="pcal-rows"><button type="button" class="pcal-row"><b>Breakfast</b><span>07:30 · not eaten</span></button><button type="button" class="pcal-row"><b>Lunch</b><span>13:45 · next</span></button><button type="button" class="pcal-row"><b>Dinner</b><span>20:00</span></button><button type="button" class="pcal-row"><b>Snack</b><span>now</span></button></div></div>`;
-      c.style.outline = "none"; c.append(d); }, OUT);
-    await shot(p, "77-5c", "header", "#b177card");
+    const COOK = { kind: "Cooked at 14:00 · no meal yet", title: "Lazy Burek", sub: "Ready to eat", go: "I ate it", x: "End the cook" };
+    await OPEN(p, [COOK]); await shot(p, "77-5b", "header", "#b177open");
+    await go(p, "/today"); await OPEN(p, [{ ...COOK, extra: ROWS }]); await shot(p, "77-5c", "header", "#b177open");
     await go(p, "/plan"); await p.locator(".menu-row", { hasText: /Lunch/ }).first().click(); await sleep(900);
     await p.evaluate((OUT) => { const e = [...document.querySelectorAll("button, .menu-row")].find((x) => x.innerText.includes("Lazy Burek")); const d = document.createElement("div"); d.className = "card"; d.style.cssText = "margin:8px 0;padding:12px;" + OUT;
       d.innerHTML = `<b style="display:block;font-size:15px">You cooked Lazy Burek today at 14:00.</b><small style="display:block;margin:4px 0 10px">It has no meal yet. Is this that lunch?</small><div class="button-row"><button type="button" class="pill pill-small pill-primary">Yes, this is it</button><button type="button" class="pill pill-small">No, plan it again</button></div>`; e.after(d); }, OUT);
@@ -109,12 +117,10 @@ const STATE = { ...S.state, feedback: [] };
   await run("77-7", async () => { let p = await open("/plate"); await build(p); await pen(p, null); await TAG(p, "Draft", undefined, null); await shot(p, "77-7a", "header", ".live-says"); await p.context().close();
     p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/);
     await TAG(p, "Draft", null, "Set for Lunch. It counts once you eat it."); await two(p, "77-7b", "header", ".live-says", ".plate-end", ".plate-end");
-    // Today while the plate is a draft: the strip says so, where the cook strip stands (Coach Milan 11:26). A fresh phone, since
+    // Today while the plate is a draft: a line in Open (DT361; Coach Milan 11:26, 13:16). A fresh phone, since
     // main still logs Lunch at the pencil: the draft is built and left with no meal, so the numbers are the draft's truth
-    await p.context().close(); p = await open("/plate"); await build(p); await go(p, "/today"); await p.evaluate((OUT) => { const after = document.querySelector(".howto-today") || document.querySelector(".day-band"); const d = document.createElement("div"); d.className = "cook-strip"; d.style.cssText = OUT + ";outline-offset:-2px";
-      d.innerHTML = `<button type="button" class="cs-main"><span class="cs-words"><b>Draft</b> · Eggs &amp; Skyr</span><b class="cs-go">Go on ›</b></button><button type="button" class="cs-end" aria-label="Empty the plate">✕</button>`; after.after(d);
-      document.querySelectorAll(".next-meal, .meals-card").forEach(() => {}); }, OUT);
-    await shot(p, "77-7c", "header", ".cook-strip"); await p.context().close();
+    await p.context().close(); p = await open("/plate"); await build(p); await go(p, "/today"); await OPEN(p, [{ kind: "Draft on the Plate", title: "Eggs &amp; Skyr", go: "Go on ›", x: "Empty the plate" }]);
+    await shot(p, "77-7c", "header", "#b177open"); await p.context().close();
     p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/); await p.locator(".plan-line-close").click().catch(() => {}); await sleep(500);
     await TAG(p, "Saved", undefined, null); await shot(p, "77-7d", "header", ".pd-card, .plate-card .card"); // the board uses its top 650 px (cropped after)
     await p.context().close(); });
