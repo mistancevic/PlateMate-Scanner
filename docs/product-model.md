@@ -35,7 +35,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 - R5. A recipe from others stays as written. Save to mine makes my copy, and my edits touch only my copy.
 - R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays.
 - R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
-- R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). Until then the plate is a draft. One tag at the top of the Plate, under its name at the right, says which: Draft, Planned or Eaten. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.)
+- R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). Until then the plate is a draft. One tag on the Plate, at the right of the line Meal and day, says which: Draft, Planned or Eaten. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.)
 - R8. There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.
 
 ## 4. The ways to a meal
@@ -98,4 +98,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 1 Dec 2026, 09:51 | R9 changed: the app saves in the moment, only eaten waits for a tap on a button that exists; one tag at the top: Draft, Planned or Eaten. The first board of B177 had too many buttons, with words that change, hard to fit in other languages. | Coach Milan |
 | 1 Dec 2026, 10:02 | The tag of R9 stands beside the plate's name. | Coach Milan |
 | 1 Dec 2026, 10:19 | The tag moves to the line under the plate's name, at the right: a long name keeps its width. | Coach Milan |
+| 1 Dec 2026, 10:25 | The tag moves in line with the title Meal and day, at the right: with the meal it tells about; the name keeps its width. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |

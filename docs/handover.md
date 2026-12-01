@@ -87,7 +87,9 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 10:25 (B177 redrawn, the tag under the plate's name, at the right)
+## State, 1 December 2026, 10:30 (B177 redrawn, the tag in line with Meal and day)
+
+- 10:25 Coach Milan: the tag in line with the title MEAL AND DAY. Drawn at the right of that line, above the pencil or the X; the name keeps its width. R9 says so (log 10:25); Project note replaced. Canvas version 1796117355-5293. Waits for Go.
 
 - 10:19 Coach Milan: the tag stands on the line under the plate's name (Name it, or keep the foods' name.), at the right, so a long name keeps its width. R9 says so (log 10:19); Project note replaced. Board redrawn; canvas version 1796116850-01c0. Waits for Go. Long names are cut by the one-line name field already today: a possible ticket of its own, if he wants it.
 
