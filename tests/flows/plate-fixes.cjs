@@ -75,9 +75,9 @@ const PHOTO = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "
     const cook = { id: "ck1", startedAt: day(16, 0), title: "Test", stage: "make", plate: { items: [], title: "Test" }, ui: { ticks: ["s0"] }, steps: 2 };
     p = await open({ ...seed, cook }); await photo(p);
     ok(await p.locator(".cook-open-ask").count() === 1 && /You were cooking Test, step 2 of 2\. A new plate came in\. Go on with Test, or end it\?/.test(await p.locator(".cook-open-ask").innerText()), "Chef Mealan asks once: Go on with Test, or end it");
-    ok(await p.locator(".cook-strip").count() === 0, "the strip waits for the answer");
+    ok(await p.locator(".cook-strip, .open-cook").count() === 0, "the strip waits for the answer");
     await p.locator(".cook-open-ask").getByRole("button", { name: "End it" }).click(); await p.waitForTimeout(800);
-    ok(await p.locator(".cook-open-ask").count() === 0 && await p.locator(".cook-strip").count() === 0 && !(await saved(p)).cook, "End it: the cook ends, no strip");
+    ok(await p.locator(".cook-open-ask").count() === 0 && await p.locator(".cook-strip, .open-cook").count() === 0 && !(await saved(p)).cook, "End it: the cook ends, no strip");
     ok(/Chicken breast/.test(await main(p)), "the new plate stays as it is");
     await p.context().close();
 
@@ -109,30 +109,30 @@ const PHOTO = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "
     const stale = { id: "ck9", startedAt: new Date(2026, 9, 24, 13, 30).toISOString(), title: "Chicken rice bowl", stage: "make", plate: { items: [], title: "Chicken rice bowl" }, ui: { ticks: [] }, steps: 5 };
     p = await open({ ...seed, cook: stale });
     await p.goto(U + "/plate"); await p.waitForTimeout(1200);
-    const staleCard = p.locator(".cook-stale");
-    ok(await staleCard.count() === 1 && await p.locator(".cook-strip").count() === 0, "a cook from 24 October: asked about, in place of the strip");
+    const staleCard = p.locator(".cook-stale, .open-stale");
+    ok(await staleCard.count() === 1 && await p.locator(".cook-strip, .open-cook").count() === 0, "a cook from 24 October: asked about, in place of the strip");
     const said = (await staleCard.innerText()).replace(/\s+/g, " ");
     ok(/You started Chicken rice bowl on 24 October and stopped at step 1 of 5\./.test(said) && /That is 13 days ago\. Go on with it, or end it\?/.test(said) && /End it keeps nothing of its steps\. Your recipe stays as it is\./.test(said), "it says when it started, where it stopped and how long ago: " + said);
     const btns = await staleCard.locator("button").allInnerTexts();
     ok(btns[0] === "End it" && btns[1] === "Go on with it" && await staleCard.locator("button").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "End it is the first button, then Go on with it; both at least 44 px");
     await p.goto(U + "/today"); await p.waitForTimeout(1000);
-    ok(await p.locator(".cook-stale").count() === 1, "Today asks too");
-    await p.locator(".cook-stale").getByRole("button", { name: "Go on with it" }).click(); await p.waitForTimeout(1000);
+    ok(await p.locator(".cook-stale, .open-stale").count() === 1, "Today asks too");
+    await p.locator(".cook-stale, .open-stale").getByRole("button", { name: "Go on with it" }).click(); await p.waitForTimeout(1000);
     let c273 = (await saved(p)).cook;
     ok(c273 && c273.staleAsked === true && c273.inView === true, "Go on with it opens the cook, and it is marked as asked");
     // changed by DT312 (0.3.201): Go on with it opens the cook itself (no Make page); ✕ Close leads back to Today
     ok(await p.locator(".cook-mode").count() === 1, "DT312: Go on with it opens the cook");
     await p.getByRole("button", { name: "✕ Close" }).click(); await p.waitForTimeout(1200);
-    ok(await p.locator(".cook-stale").count() === 0 && await p.locator(".cook-strip").count() === 1 && !!(await saved(p)).cook.leftAt, "back on Today the strip is there again, not the question");
+    ok(await p.locator(".cook-stale, .open-stale").count() === 0 && await p.locator(".cook-strip, .open-cook").count() === 1 && !!(await saved(p)).cook.leftAt, "back on Today the strip is there again, not the question");
     await p.context().close();
     p = await open({ ...seed, cook: { ...stale, staleAsked: true } });
     await p.goto(U + "/plate"); await p.waitForTimeout(1200);
-    ok(await p.locator(".cook-stale").count() === 0 && await p.locator(".cook-strip").count() === 1, "a cook that was asked about is not asked about again, however old");
+    ok(await p.locator(".cook-stale, .open-stale").count() === 0 && await p.locator(".cook-strip, .open-cook").count() === 1, "a cook that was asked about is not asked about again, however old");
     await p.context().close();
     p = await open({ ...seed, cook: stale });
     await p.goto(U + "/plate"); await p.waitForTimeout(1200);
-    await p.locator(".cook-stale").getByRole("button", { name: "End it" }).click(); await p.waitForTimeout(700);
-    ok(!(await saved(p)).cook && await p.locator(".cook-stale").count() === 0 && await p.locator(".cook-strip").count() === 0, "End it ends the cook: no question, no strip");
+    await p.locator(".cook-stale, .open-stale").getByRole("button", { name: "End it" }).click(); await p.waitForTimeout(700);
+    ok(!(await saved(p)).cook && await p.locator(".cook-stale, .open-stale").count() === 0 && await p.locator(".cook-strip, .open-cook").count() === 0, "End it ends the cook: no question, no strip");
     await p.context().close();
 
     // 0.3.121 (Coach Milan 10 November): the same photo read again is no new plate. With a cook still open it does not ask
@@ -141,13 +141,13 @@ const PHOTO = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "
       title: "Sweet egg white pancake", photo: { image: PHOTO, at: day(18, 5), who: "idea", unsure: null, which: null }, pick: "exploring", plateAt: day(18, 5) };
     p = await open(old);
     await p.goto(U + "/plate"); await p.waitForTimeout(1200);
-    ok(await p.locator(".cook-open-ask").count() === 0 && await p.locator(".cook-strip").count() === 1 && await p.locator(".sv-plate").count() === 0, "an Exploring plate from before, a cook open: the strip shows, no question, no Served block");
+    ok(await p.locator(".cook-open-ask").count() === 0 && await p.locator(".cook-strip, .open-cook").count() === 1 && await p.locator(".sv-plate").count() === 0, "an Exploring plate from before, a cook open: the strip shows, no question, no Served block");
     await require("./one-more-photo.cjs")(p);
     await p.locator(".mp-help").getByLabel("Anything Chef Mealan should know?") /* B144 (0.3.150): the words box asks what is in it */.fill("egg whites with hazelnut cream and cocoa");
     await p.locator(".mp-help .pill-primary").click(); await p.waitForTimeout(2000);
     const reread = await saved(p);
     ok(/Chicken breast/.test(await main(p)) && reread.items.length === 5, "Read it again replaces the foods with the new read");
-    ok(await p.locator(".cook-open-ask").count() === 0 && await p.locator(".cook-strip").count() === 1 && !!reread.cook, "reading the same photo again does not ask about the open cook; the strip stays");
+    ok(await p.locator(".cook-open-ask").count() === 0 && await p.locator(".cook-strip, .open-cook").count() === 1 && !!reread.cook, "reading the same photo again does not ask about the open cook; the strip stays");
     ok(!(reread.served || []).length && !reread.photo?.served && await p.locator(".sv-plate").count() === 0, "and it is not kept as Served: it was on the Plate before Served came");
     await p.context().close();
     p = await open({ ...seed, cook }); await photo(p);

@@ -60,10 +60,11 @@ const U = "http://127.0.0.1:3242";
     const card = page.locator(".next-planned").first(), cb = await card.boundingBox();
     const nb = await row(card.locator(".next-planned-acts button"));
     ok(nb.length === 2 && nb[0][1] === nb[1][1] && Math.abs(nb[0][2] - nb[1][2]) <= 2 && nb[0][0] - cb.x <= 16 && cb.x + cb.width - (nb[1][0] + nb[1][2]) <= 16, "B: I ate it and Change it share one row, the card's full width, equal widths");
-    const ask = page.locator(".missed-ask").first(), ab = await ask.boundingBox(), mb = await row(ask.getByRole("button"));
+    const ask = page.locator(".missed-ask, .open-missed").first(), ab = await ask.boundingBox(), mb = await row(ask.getByRole("button"));
     // DT289 (0.3.143): the main one on the right; the row still runs edge to edge
     const mx = [...mb].sort((a, b) => a[0] - b[0]);
-    ok(mb.length === 3 && new Set(mb.map((x) => x[1])).size === 1 && mx[0][0] - ab.x <= 4 && ab.x + ab.width - (mx[2][0] + mx[2][2]) <= 4, "B: Did you have it? I ate it, Change it, Skipped it, one row, edge to edge");
+    // DT361 (0.3.213): the question is a line in Open: one button and ✕ on one row, at the line's right edge
+    ok(mb.length === 2 && Math.abs(mb[0][1] - mb[1][1]) <= 8 && ab.x + ab.width - (mx[1][0] + mx[1][2]) <= 4, "B, DT361: Did you have it? in Open: I ate it and ✕, one row, at the right edge");
     const carry = page.locator(".carry-acts button");
     ok(await carry.count() === 3 && (await carry.evaluateAll((bs) => bs.every((b) => b.classList.contains("choice") && !b.classList.contains("pill")))), "C: How did it carry you? answers are chips");
     // ---- A: the recipe page has one filled button, Make it; the Plate's food list adds are outlined ----

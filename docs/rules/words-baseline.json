@@ -36,6 +36,7 @@
  "src/components/Members.tsx": 2,
  "src/components/Modal.tsx": 0,
  "src/components/NutritionCard.tsx": 0,
+ "src/components/OpenBlock.tsx": 0,
  "src/components/PastMeal.tsx": 3,
  "src/components/PdCard.tsx": 0,
  "src/components/PdScale.tsx": 0,

@@ -58,18 +58,18 @@ const U = "http://127.0.0.1:3240";
     ok(st.pos !== "sticky" && st.bg === "rgba(0, 0, 0, 0)" && st.line === "rgb(42, 114, 217)" && st.w === "3px", "the day is a header, not a button: no fill, a blue line under it, in the page");
     const order = await page.evaluate(() => { const at = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().top + scrollY : -1; }; const bs = [...document.querySelectorAll(".day-band")].map((e) => e.getBoundingClientRect().top + scrollY); return { today: bs[0], plan: at("section.cooking"), know: at(".ft-know"), tomorrow: bs[1], tCard: at(".tomorrow-plan"), earlier: bs[2], days: at(".days .day-card") }; });
     ok(order.today < order.plan && order.plan < order.know && order.know < order.tomorrow && order.tomorrow < order.tCard && order.tCard < order.earlier && order.earlier < order.days, "Today (plan, Getting to know you), then Tomorrow, then Earlier (the last few days)");
-    const asks = page.locator(".missed-ask");
-    ok(await asks.count() === 1 && /07:30 has passed\. Did you have it\?/.test(await asks.first().textContent()), "breakfast, 07:30, has passed: Did you have it?; lunch, the next meal, does not ask");
-    ok(JSON.stringify(await asks.first().getByRole("button").allTextContents()) === JSON.stringify([" I ate it", "Change it", "Skipped it"]) || /I ate it.*Change it.*Skipped it/.test((await asks.first().getByRole("button").allTextContents()).join("|")), "I ate it, Change it, Skipped it");
+    const asks = page.locator(".missed-ask, .open-missed");
+    ok(await asks.count() === 1 && /Breakfast, 07:30 · time passed.*Did you have it\?/.test(await asks.first().textContent()), "breakfast, 07:30, has passed: Did you have it?, in Open (DT361); lunch, the next meal, does not ask");
+    ok((await asks.first().locator(".open-go").innerText()).trim() === "I ate it" && await asks.first().getByRole("button", { name: "Skipped it" }).count() === 1, "DT361: one button, I ate it, and ✕ for Skipped it");
     await asks.first().getByRole("button", { name: /I ate it/ }).click(); await page.waitForTimeout(600);
     const log = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.map((f) => `${f.meal.title}:${f.slot?.slotId}`));
-    ok(log.includes("DaaM good protein crêpes:breakfast") && await page.locator(".missed-ask").count() === 0, "I ate it logs breakfast as planned; the question goes");
+    ok(log.includes("DaaM good protein crêpes:breakfast") && await page.locator(".missed-ask, .open-missed").count() === 0, "I ate it logs breakfast as planned; the question goes");
     // ---- 21:40: dinner has passed; Skipped it closes it on purpose ----
     const p2 = await open("2026-10-19T19:40:00Z");
-    const a2 = p2.locator(".missed-ask");
+    const a2 = p2.locator(".missed-ask, .open-missed");
     ok(await a2.count() === 3, "21:40: breakfast, lunch and dinner ask");
-    await p2.locator(".missed-ask").filter({ hasText: "20:00" }).getByRole("button", { name: "Skipped it" }).click(); await p2.waitForTimeout(500);
-    ok(/Skipped on purpose/.test(await p2.locator(".plan-slot-skipped").first().textContent()) && await p2.locator(".missed-ask").count() === 2, "Skipped it: dinner is skipped on purpose, with Undo");
+    await p2.locator(".missed-ask, .open-missed").filter({ hasText: "20:00" }).getByRole("button", { name: "Skipped it" }).click(); await p2.waitForTimeout(500);
+    ok(/Skipped on purpose/.test(await p2.locator(".plan-slot-skipped").first().textContent()) && await p2.locator(".missed-ask, .open-missed").count() === 2, "Skipped it: dinner is skipped on purpose, with Undo");
     // ---- DS6 L and M, DS7 N: Next stays a card when the day is done; the three cards; the two day cards open that day ----
     const nx = p2.locator(".next-meal .next-planned").first();
     ok(await nx.count() === 1 && /Next: /.test(await nx.textContent()) && await nx.locator(".button-row button").count() >= 1, "L: Next is a card with its heading inside and its buttons, at 21:40 too: " + (await nx.textContent()).replace(/\s+/g, " ").slice(0, 80));

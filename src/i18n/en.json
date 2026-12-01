@@ -6523,5 +6523,14 @@
   "recipes.hasRecipe": "Has a recipe ›",
   "recipes.savedInMyRecipesLink": "Saved in My recipes ›",
   "pastmeal.hasRecipe": "Has a recipe: {title} ›",
-  "pastmeal.savedAsMeal": "Saved in My recipes, as a meal ›"
+  "pastmeal.savedAsMeal": "Saved in My recipes, as a meal ›",
+  "open.title": "Open",
+  "open.aria": "Open: {n} to finish or answer",
+  "open.timePassed": "{meal}, {time} · time passed",
+  "open.didYouHaveIt": {
+    "text": "Did you have it?",
+    "gender": true
+  },
+  "open.makeIt": "Make it ›",
+  "open.fromYourBatch": "From your batch"
 }

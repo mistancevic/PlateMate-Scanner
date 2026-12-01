@@ -120,9 +120,9 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()), "two steps on");
     await say("stop"); await page.waitForTimeout(300);
     await page.waitForTimeout(900);
-    ok(await page.locator(".cook-mode").count() === 0 && /Cooking now/.test(await page.locator(".cook-strip").innerText()) && /step 3 of 6/.test(await page.locator(".cook-strip").innerText()), "DT312: stop closes the cook and leads to Today: Cooking now, step 3 of 6 (the two finished steps are kept)");
-    ok(/Go on ›/.test(await page.locator(".cook-strip").innerText()), "Today says Go on ›");
-    await page.locator(".cook-strip .cs-main").click(); await page.waitForTimeout(1200);
+    ok(await page.locator(".cook-mode").count() === 0 && /Cooking now/.test(await page.locator(".cook-strip, .open-cook").innerText()) && /step 3 of 6/.test(await page.locator(".cook-strip, .open-cook").innerText()), "DT312: stop closes the cook and leads to Today: Cooking now, step 3 of 6 (the two finished steps are kept)");
+    ok(/Go on ›/.test(await page.locator(".cook-strip, .open-cook").innerText()), "Today says Go on ›");
+    await page.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await page.waitForTimeout(1200);
     ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()) && await cm.locator(".cook-ask").count() === 0, "it goes on at step 3, and voice is not asked again");
     for (let i = 0; i < 4; i++) { await cm.getByRole("button", { name: /^(Next ›|Done ✓)$/ }).click(); await page.waitForTimeout(200); }
     ok(/Done\. Enjoy your meal\./.test(await cm.textContent()), "the last step's Done: done");

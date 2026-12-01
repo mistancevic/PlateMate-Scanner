@@ -5880,6 +5880,12 @@
     "screen.recipes.hasRecipe": {"en":"Has a recipe ›","area":"Recipes","where":"Recipes","release":"0.3.211"},
     "screen.recipes.savedInMyRecipesLink": {"en":"Saved in My recipes ›","area":"Recipes","where":"Recipes","release":"0.3.211"},
     "screen.pastmeal.hasRecipe": {"en":"Has a recipe: {title} ›","area":"Words used across the app","where":"Across the app","release":"0.3.211"},
-    "screen.pastmeal.savedAsMeal": {"en":"Saved in My recipes, as a meal ›","area":"Words used across the app","where":"Across the app","release":"0.3.211"}
+    "screen.pastmeal.savedAsMeal": {"en":"Saved in My recipes, as a meal ›","area":"Words used across the app","where":"Across the app","release":"0.3.211"},
+    "screen.open.title": {"en":"Open","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
+    "screen.open.aria": {"en":"Open: {n} to finish or answer","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
+    "screen.open.timePassed": {"en":"{meal}, {time} · time passed","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
+    "screen.open.didYouHaveIt": {"en":"Did you have it?","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
+    "screen.open.makeIt": {"en":"Make it ›","area":"Words used across the app","where":"Across the app","release":"0.3.213"},
+    "screen.open.fromYourBatch": {"en":"From your batch","area":"Words used across the app","where":"Across the app","release":"0.3.213"}
   }
 }

@@ -1,6 +1,6 @@
 {
-  "release": "0.3.211",
-  "at": "2026-11-30T21:52:47.127Z",
+  "release": "0.3.213",
+  "at": "2026-12-01T12:27:51.836Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -55439,6 +55439,113 @@
       "release": "0.3.211",
       "order": 900016,
       "at": "2026-11-30T21:52:47.127Z"
+    },
+    {
+      "id": "screen.open.title",
+      "kind": "screen",
+      "key": "open.title",
+      "en": "Open",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Otvoreno",
+      "de": "Offen",
+      "checked": true,
+      "beta": true,
+      "release": "0.3.213",
+      "order": 900000,
+      "at": "2026-12-01T12:27:51.836Z"
+    },
+    {
+      "id": "screen.open.aria",
+      "kind": "screen",
+      "key": "open.aria",
+      "en": "Open: {n} to finish or answer",
+      "forms": "plain",
+      "slots": [
+        "n"
+      ],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Otvoreno, za završiti ili odgovoriti: {n}",
+      "de": "Offen, zu erledigen oder zu beantworten: {n}",
+      "checked": true,
+      "beta": true,
+      "release": "0.3.213",
+      "order": 900001,
+      "at": "2026-12-01T12:27:51.836Z"
+    },
+    {
+      "id": "screen.open.timePassed",
+      "kind": "screen",
+      "key": "open.timePassed",
+      "en": "{meal}, {time} · time passed",
+      "forms": "plain",
+      "slots": [
+        "meal",
+        "time"
+      ],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "{meal}, {time} · vreme je prošlo",
+      "de": "{meal}, {time} · Zeit vorbei",
+      "checked": true,
+      "beta": true,
+      "release": "0.3.213",
+      "order": 900002,
+      "at": "2026-12-01T12:27:51.836Z"
+    },
+    {
+      "id": "screen.open.didYouHaveIt",
+      "kind": "screen",
+      "key": "open.didYouHaveIt",
+      "en": "Did you have it?",
+      "forms": "gender",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Da li si jeo?|Da li si jela?",
+      "de": "Hast du es gegessen?",
+      "checked": true,
+      "beta": true,
+      "release": "0.3.213",
+      "order": 900003,
+      "at": "2026-12-01T12:27:51.836Z"
+    },
+    {
+      "id": "screen.open.makeIt",
+      "kind": "screen",
+      "key": "open.makeIt",
+      "en": "Make it ›",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Napravi ›",
+      "de": "Zubereiten ›",
+      "checked": true,
+      "beta": true,
+      "release": "0.3.213",
+      "order": 900004,
+      "at": "2026-12-01T12:27:51.836Z"
+    },
+    {
+      "id": "screen.open.fromYourBatch",
+      "kind": "screen",
+      "key": "open.fromYourBatch",
+      "en": "From your batch",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Iz tvoje veće količine",
+      "de": "Aus deinem Vorrat",
+      "checked": true,
+      "beta": true,
+      "release": "0.3.213",
+      "order": 900005,
+      "at": "2026-12-01T12:27:51.836Z"
     }
   ]
 }
