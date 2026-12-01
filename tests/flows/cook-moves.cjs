@@ -80,7 +80,7 @@ const PORT = "3345", B = `http://127.0.0.1:${PORT}`;
     await cm.locator(".cook-meal-take").click(); await cm.locator(".pp-camera input").setInputFiles(path.resolve(__dirname, "plate.jpg")); await page.waitForTimeout(900);
     ok(await cm.locator(".cook-meal-shot img").count() === 1 && await cm.locator(".cook-meal-take").count() === 0 && /Take it again/.test(await cm.locator(".cook-meal-shot").textContent()), "DT222: the photo shows, Take it again under it");
     await cm.getByRole("button", { name: "Cooked ›" }).click(); await page.waitForTimeout(1500);
-    ok(await page.locator(".cook-mode").count() === 0 && /Ready to eat/.test(await page.locator("body").innerText()) && /I ate it ›/.test(await page.locator("body").innerText()), "DT312: Cooked › leads to Today, where the meal waits: Ready to eat, I ate it ›");
+    ok(await page.locator(".cook-mode").count() === 0 && /Ready to eat/.test(await page.locator("body").innerText()) && /I ate it/.test(await page.locator("body").innerText()), "DT312, B177: Cooked › leads to Today, where the meal waits: Ready to eat, I ate it");
     await require("./cook-eat.cjs").ate(page);
     { const f = (await store(page)).feedback.find((x) => x.status === "eaten");
       ok(!!f && (f.hasPhoto || !!f.photo) && f.photoCount === 1, "DT222, DT312: I ate it › logs the meal with the photo taken in the cook"); }
