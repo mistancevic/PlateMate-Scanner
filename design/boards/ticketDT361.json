@@ -1,0 +1,74 @@
+{
+ "id": "DT361",
+ "title": "Today: one block Open, for everything that waits on me to finish or answer",
+ "boardTitle": "DT361: Today gathers what waits on me in one block, Open, under My goal: one line each, with the one button that resolves it. What I started and did not finish, and a planned meal whose time passed. The block goes when nothing is open",
+ "short": "One block Open on Today: what I started and did not finish, and a passed planned meal; one line each, one button",
+ "opportunity": {
+  "from": "Coach Milan, 1 December 2026, 11:38, on B177: consolidate the Today screen, a messy list now; blocks with a title like Drafts or Open points, so they can be resolved.",
+  "job": "See at once what I left unfinished today, and finish it or let it go.",
+  "kind": "Each open thing on Today has its own shape and place: a strip, a card, a question inside the plan.",
+  "why_now": "B177 adds two more: a plate in Draft and a dish cooked with no meal. Without one place, Today gets messier."
+ },
+ "problem": "In main, 0.3.212, at 14:00 with breakfast planned and not eaten, Lazy Burek cooked with no meal, and a plate left on the Plate: the cook shows as a strip under How to; the breakfast asks Did you have it? inside What's in the plan, far down; the plate shows nowhere. Each waits on me in another shape.",
+ "story": "As someone who starts things in the app, I want what I left unfinished in one place on Today, so that I finish it or let it go, and nothing floats around unseen.",
+ "now": "DT361.1: Today at 14:00. The strip Ready to eat · Lazy Burek, I ate it ›, between How to and Next. The question 07:30 has passed. Did you have it? with Change it, Skipped it, I ate it, inside What's in the plan. The plate left on the Plate: not shown.",
+ "found": "Main already asks Which meal was it? on the Plate when the strip's I ate it has a dish with no meal (seen while drawing; the burek went to Lunch). B177's AC8 builds on it. The strip shows other things too: Eaten · Chef Mealan asks how it carried you, after a meal; that is a note, not an open point, and stays.",
+ "proposed": "1. One block Open, under My goal, where the cook strip stands now, with its count. 2. In it, one line per open point: what I started and did not finish (a cook running, a cook ready to eat, a cook left from an earlier day, portions left from a batch; with B177 a plate in Draft and a dish cooked with no meal) and a planned meal whose time passed and is not answered. 3. Each line: what and when, the name, the one button that resolves it, and ✕ where it can be let go. 4. A resolved line leaves the block; what it did lands where it belongs. 5. Nothing open: no block. 6. The strip, the plan's question and the batch card move into the block: they do not stand twice.",
+ "looked_at": "A block called Drafts: no, a draft is the plate's status; a cook or a passed meal is not a draft. Coach messages, data set aside, How to and How was it in the block: no, they come from others or are optional (Coach Milan 12:02: OK). A second block for messages: not now.",
+ "decision": "Drawn 1 December 2026 for Coach Milan's Go. Not built.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "One block",
+   "text": "Given things that wait on me (a cook running, ready to eat or left from an earlier day, portions left from a batch, a planned meal whose time passed and is not answered), when I open Today, then they stand as lines in one block Open under My goal, with their count"
+  },
+  {
+   "id": "AC2",
+   "title": "One line each",
+   "text": "Given the block, when I look at a line, then it says what and when, the name, the one button that resolves it, and ✕ where it can be let go: end the cook, not today, skipped"
+  },
+  {
+   "id": "AC3",
+   "title": "Resolved, it leaves",
+   "text": "Given a line, when I resolve it or let it go, then it leaves the block, the count goes down, and what it did lands where it belongs: Today's meals, the plan"
+  },
+  {
+   "id": "AC4",
+   "title": "Nothing open",
+   "text": "Given nothing waits on me, when I open Today, then there is no block Open"
+  },
+  {
+   "id": "AC5",
+   "title": "Moved, not doubled",
+   "text": "Given the block, when I look at the rest of Today, then the cook strip, the question Did you have it? in What's in the plan and the batch card are not there any more; the plan still shows its meals"
+  },
+  {
+   "id": "AC6",
+   "title": "The order",
+   "text": "Given several lines, when I look at the block, then a cook ready to eat comes first, then a cook running, then what was left on other days, then passed meals by their time, then batches"
+  },
+  {
+   "id": "AC7",
+   "title": "Messages stay",
+   "text": "Given a coach's recipe or note, data set aside, the measured burn, How to, How was it, or the note after a meal, when I open Today, then each stays where it is, outside the block"
+  },
+  {
+   "id": "AC8",
+   "title": "What is stored stays",
+   "text": "Given any phone, when I open the app after this release, then nothing stored has changed; the block only reads what is there"
+  }
+ ],
+ "unchanged": [
+  "What each button does: I ate it, Go on, End it, Skipped it, I ate one, Not today, as in 0.3.212.",
+  "The Plate, Plan, Recipes.",
+  "Coach messages, data set aside, the measured burn, How to, How was it, the note after a meal.",
+  "My goal, Next, What's in the plan (its rows), Today's meals, Tomorrow, Earlier."
+ ],
+ "checks": "Middle: nothing stored changes; Today shows what it shows today in one place. The unit tests, the build, every walkthrough (the walkthroughs that read the cook strip and the plan's question will change), a new walkthrough today-open for AC1 to AC8, and the German sweep for the new words.",
+ "details": [
+  "The lines for a plate in Draft and a dish cooked with no meal come with B177, drawn here so the block is seen whole.",
+  "The block sits where the cook strip stands now: under My goal and How to.",
+  "Words new: Open; the line heads (Cooked at {time} · no meal yet; Draft on the Plate; {meal}, {time} · time passed); Empty the plate. Buttons keep the words they have now. English, Srpski and German (Beta).",
+  "How was it? stays on the meal in Today's meals: it is optional and does not change the day's numbers."
+ ]
+}

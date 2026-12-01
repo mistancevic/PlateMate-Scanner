@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 11:35 (B177 redrawn: Draft or Saved in the bar, a strip for a draft)
+## State, 1 December 2026, 12:15 (DT361 drawn; B177 waits on it)
+
+- 11:38 to 12:02 Coach Milan: Today gets one block Open for what waits on me (DT361). In it: what I started and did not finish (a cook running, ready to eat, left from an earlier day; batch portions left; with B177 a plate in Draft and a dish cooked with no meal) and a planned meal whose time passed. Not in it: coach messages, data set aside, measured burn, How to, How was it, the note after a meal.
+- Board DT361 on Page 6 (Stories316, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories316) at y 196900, h 4994; next board at y 202014. AC1 to AC8, checks Middle. Waits for Go. Files: design/boards/shotDT361.cjs, genDT361.py, ticketDT361.json, heightsDT361.json, assetsDT361.json; canvas version 1796123340-5ff4.
+- Found while drawing: main already asks Which meal was it? on the Plate when the strip's I ate it has a dish with no meal.
+- B177's Today parts (AC6 strip, AC7 card) become lines in Open once DT361 is agreed; B177 to be redrawn so.
+
+## Before that, 1 December 2026, 11:35 (B177 redrawn: Draft or Saved in the bar, a strip for a draft)
 
 - 11:23 to 11:26 Coach Milan: the bar beside Plate is for the document only: Draft from the first opening, Saved once a tap puts the plate in a day, the plan or My recipes. Planned and Eaten stay the meal's words on the meal line, as now. A draft with foods shows a strip on Today (Draft · name, Go on ›, ✕ to empty), where the cook strip stands. The model's word Saved widens to kept somewhere. R9 says so; Project note replaced. Board redrawn, AC1 to AC11; canvas version 1796120939-a62f. Waits for Go.
 
@@ -231,7 +238,8 @@ DT357, release 2, is merged into main as 0.3.207 (merge commit ab70b2147e, tag v
 - Stories313 DT346 (redrawn on the product model) at x 0, y 182170, w 4900, h 5220. Stories301, the DT346 board of 26 November, keeps its place; its title says it is replaced.
 - Stories314 B177 at x 0, y 187510, w 3500, h 6002.
 - Stories315 B180 at x 0, y 193632, w 2100, h 3148.
-- The next board on Page 6 goes at x 0, y 196900.
+- Stories316 DT361 at x 0, y 196900, w 2100, h 4994.
+- The next board on Page 6 goes at x 0, y 202014.
 - A sheet that scrolls is drawn as one tall picture: shotDT339.cjs unroll() opens its scroll boxes at their real width.
 - Board tools: design/boards/genDT336.py, shotDT336.cjs, ticketDT336.json; the generator writes the board to /home/claude/canvas/project/. DT336 is built, so its board pictures can now come from main itself.
 - The Srpski table (0dce7ed4-62b8-4680-a346-bf82e221710a) has app-sr.json and release-pack.json of 0.3.193; the Deutsch table (b6e9715c-288c-4a19-bd6c-f8ac5a396aec) has release-pack.json of 0.3.193. 19 new or changed lines in 0.3.193, Srpski confirmed by Claude, German in Beta.
