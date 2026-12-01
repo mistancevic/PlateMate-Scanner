@@ -23524,6 +23524,30 @@
     "pastmeal.savedAsMeal": {
       "text": "In Meine Rezepte gespeichert, als Mahlzeit ›",
       "checked": true
+    },
+    "open.title": {
+      "text": "Offen",
+      "checked": true
+    },
+    "open.aria": {
+      "text": "Offen, zu erledigen oder zu beantworten: {n}",
+      "checked": true
+    },
+    "open.timePassed": {
+      "text": "{meal}, {time} · Zeit vorbei",
+      "checked": true
+    },
+    "open.didYouHaveIt": {
+      "text": "Hast du es gegessen?",
+      "checked": true
+    },
+    "open.makeIt": {
+      "text": "Zubereiten ›",
+      "checked": true
+    },
+    "open.fromYourBatch": {
+      "text": "Aus deinem Vorrat",
+      "checked": true
     }
   }
 }

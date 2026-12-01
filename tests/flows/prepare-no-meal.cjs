@@ -17,7 +17,7 @@ const CE = require("./cook-eat.cjs");
   ok(/^No meal selected$/.test(await h.line(p)), "D11, given: foods on the plate, no meal set");
   await CE.start(p);
   ok(await p.locator(".pcal").count() === 0 && (await h.st(p)).feedback.length === 0 && /Ready to eat/.test(await h.body(p)), "D11: Eat it › leads to Today: no meal was asked on the way, nothing is logged");
-  await p.locator(".cook-strip .cs-main").click(); await p.waitForTimeout(1500);
+  await p.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await p.waitForTimeout(1500);
   const cal = p.locator(".eat-cal-only");
   ok(/Which meal was it\?/.test(await h.body(p)) && await cal.count() === 1 && /Which meal\? Based on the current time, 18:00:/.test(await cal.innerText()), "D11: I ate it ›: Which meal was it?, the same calendar, which says why: based on the current time, 18:00");
   ok((await cal.locator(".pcal-day.on").innerText()).trim() === "Sun 15, today" && (await cal.locator(".pcal-row.on").innerText()).replace(/\s+/g, " ").trim() === "✓ Dinner 20:00 · next", "D11: on today, with the clock's guess, Dinner, marked");

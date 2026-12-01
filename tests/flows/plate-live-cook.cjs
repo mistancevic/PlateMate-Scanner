@@ -68,8 +68,8 @@ const PORT = "3572";
   // ---- AC7: Not after all. changed by DT312: it is an answer to Chef Mealan's one question, 30 minutes after the meal's time
   p = await toToday(false);
   await p.clock.setSystemTime(new Date("2026-11-15T14:25:00+01:00")); await h.tab(p, "Plan"); await h.tab(p, "Today");
-  ok(await p.locator(".eat-ask").count() === 1, "AC7, DT312: 30 minutes on, Today asks once whether I ate it");
-  await p.locator(".eat-ask").getByRole("button", { name: "Not after all" }).click(); await p.waitForTimeout(1800);
+  ok(await p.locator(".eat-ask, .open-ask").count() === 1, "AC7, DT312: 30 minutes on, Today asks once whether I ate it");
+  await p.locator(".eat-ask, .open-ask").getByRole("button", { name: "Not after all" }).click(); await p.waitForTimeout(1800);
   s = await h.st(p);
   ok((await eaten(p)).length === 0 && s.feedback.every((f) => f.status === "not-used") && !s.recorded, "AC7: Not after all: the plate is out of Lunch again, and nothing is logged");
   ok(/Nothing planned or eaten yet today/.test(await h.body(p)) && await p.getByRole("button", { name: /^I ate it/ }).count() === 0, "AC7: Today has nothing logged, and nothing waits");
@@ -77,7 +77,7 @@ const PORT = "3572";
   // ---- unchanged in what it asks: a plate with no meal set is asked which meal, now by I ate it › (it was under Save on Eat)
   p = await h.open({ time: "2026-11-15T13:50:00+01:00" });
   await CE.start(p);
-  await p.locator(".cook-strip .cs-main").click(); await p.waitForTimeout(1500);
+  await p.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await p.waitForTimeout(1500);
   ok(await p.locator(".eat-cal-only").count() === 1 && /Which meal was it\?/.test(await h.body(p)) && (await h.st(p)).feedback.length === 0, "a plate with no meal set is asked Which meal was it? by I ate it ›, before anything is logged");
   await p.context().close();
   // ---- a plate logged on a past day: its cook today is a cook of its own

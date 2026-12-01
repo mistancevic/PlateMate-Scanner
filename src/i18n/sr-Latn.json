@@ -23524,6 +23524,30 @@
     "pastmeal.savedAsMeal": {
       "text": "Sačuvano u Mojim receptima, kao obrok ›",
       "checked": true
+    },
+    "open.title": {
+      "text": "Otvoreno",
+      "checked": true
+    },
+    "open.aria": {
+      "text": "Otvoreno, za završiti ili odgovoriti: {n}",
+      "checked": true
+    },
+    "open.timePassed": {
+      "text": "{meal}, {time} · vreme je prošlo",
+      "checked": true
+    },
+    "open.didYouHaveIt": {
+      "text": "Da li si jeo?|Da li si jela?",
+      "checked": true
+    },
+    "open.makeIt": {
+      "text": "Napravi ›",
+      "checked": true
+    },
+    "open.fromYourBatch": {
+      "text": "Iz tvoje veće količine",
+      "checked": true
     }
   }
 }

@@ -29,7 +29,7 @@ async function toEnd(page) {
 async function cooked(page) { await page.locator(".cook-to-eat").click(); await wait(page, 1500); }
 async function ate(page, meal) {
   const place = page.locator(".next-cook, .eat-ask").getByRole("button", { name: "I ate it ›" });
-  if (await place.count()) await place.first().click(); else await page.locator(".cook-strip .cs-main").click();
+  if (await place.count()) await place.first().click(); else await page.locator(".cook-strip .cs-main, .open-cook .open-go").click();
   await wait(page, 1500);
   const cal = page.locator(".eat-cal-only");
   if (!(await cal.count())) return null;

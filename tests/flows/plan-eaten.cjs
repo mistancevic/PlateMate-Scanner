@@ -88,12 +88,12 @@ const planned = { "2026-11-23": { dinner: { title: "Lazy Burek", kcal: 2318, pro
   await h.tab(p, "Today");
   const line = (await p.locator(".meals-card .logged-line").innerText()).replace(/\s+/g, " ");
   ok(/^1 of 1 by the plan · 4,446 of 2,200 kcal/.test(line), "AC7: Today counts the meal once, both dishes in the kcal: " + line);
-  ok(await p.locator(".cook-strip").count() === 1 && /Eaten 22:2\d/.test(await p.locator(".cook-strip").innerText()), "Given: the strip says Eaten 22:24");
+  ok(await p.locator(".cook-strip, .open-cook").count() === 1 && /Eaten 22:2\d/.test(await p.locator(".cook-strip, .open-cook").innerText()), "Given: the strip says Eaten 22:24");
   const second = e.find((f) => f.id !== "c1");
   await p.locator(".meals-card .log-card").filter({ hasText: /10:2\d PM|22:2\d/ }).first().getByRole("button", { name: /Change or delete/ }).click(); await p.waitForTimeout(700);
   await p.locator(".pm-delete").click(); await p.waitForTimeout(400); await p.locator(".pm-sure").click(); await p.waitForTimeout(900);
   const s = await h.st(p);
-  ok(!s.feedback.some((f) => f.id === second.id) && !s.cook && await p.locator(".cook-strip").count() === 0, "AC6: the cook's meal deleted: the cook ends, no strip");
+  ok(!s.feedback.some((f) => f.id === second.id) && !s.cook && await p.locator(".cook-strip, .open-cook").count() === 0, "AC6: the cook's meal deleted: the cook ends, no strip");
   ok(await p.locator(`[data-carry="${second.id}"]`).count() === 0 && await p.locator(".carry-in").evaluateAll((xs) => xs.every((x) => x.getAttribute("data-carry") === "c1")), "AC6: nothing asks how a deleted meal carried me (the 18:28 dinner keeps its own question)");
   await p.context().close();
   // ---- Srpski and German: Plan's line

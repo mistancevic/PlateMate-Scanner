@@ -83,13 +83,13 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     ok(st.meals.find((m) => m.id === "m-bowl").stepPicMeta?.[1]?.by === "me", "the step photo is the recipe's step photo, the step had none");
     // ---- 3. leave: the Plate is free, the strip says where it stands ----
     await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1200);
-    ok(/Cooking now · Chicken rice bowl · step 3 of 4/.test(await page.locator(".cook-strip").textContent()), "DT312: closing the cook leads to Today: Cooking now, the dish, the step");
-    const goal = await page.locator("section.plan").boundingBox(), strip = await page.locator(".cook-strip").boundingBox();
+    ok(/Cooking now(\s·\s)?Chicken rice bowl · step 3 of 4/.test(await page.locator(".cook-strip, .open-cook").textContent()), "DT312: closing the cook leads to Today: Cooking now, the dish, the step");
+    const goal = await page.locator("section.plan").boundingBox(), strip = await page.locator(".cook-strip, .open-cook").boundingBox();
     ok(strip.y > goal.y + goal.height - 1, "the strip sits under the My goal block, never above the title");
     await nav(page, "Plate"); await page.waitForTimeout(700);
     st = await store(page);
     ok(st.items.length === 0 && st.cook.plate.items.length === 4, "the Plate is free; the dish waits with the cook");
-    ok(/Nothing on your plate yet\./.test(await main()) && await page.locator(".cook-strip").count() === 1, "the Plate is empty, with the cook's strip"); // DT308 (0.3.154): What are you craving? is gone from the page
+    ok(/Nothing on your plate yet\./.test(await main()) && await page.locator(".cook-strip, .open-cook").count() === 1, "the Plate is empty, with the cook's strip"); // DT308 (0.3.154): What are you craving? is gone from the page
     // ---- 4. a food while cooking asks where it goes ----
     await (await require("./more.cjs")(page)).fill("Skyr"); await page.waitForTimeout(400); // DT308 (0.3.154, board Stories236): a food of yours is found in From the list
     await page.locator(".rows .row-food").filter({ hasText: "Skyr, natural" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
@@ -102,16 +102,16 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1200);
     // ---- 5. coming back: Go on opens the cook where it was left ----
     await nav(page, "Recipes"); await page.waitForTimeout(500);
-    ok(await page.locator(".cook-strip").count() === 0, "no strip on Recipes (Coach Milan 19:00: Today and the Plate only)");
+    ok(await page.locator(".cook-strip, .open-cook").count() === 0, "no strip on Recipes (Coach Milan 19:00: Today and the Plate only)");
     await nav(page, "Plan"); await page.waitForTimeout(500);
-    ok(await page.locator(".cook-strip").count() === 0, "no strip on Plan either");
+    ok(await page.locator(".cook-strip, .open-cook").count() === 0, "no strip on Plan either");
     await nav(page, "Today"); await page.waitForTimeout(500);
-    await page.locator(".cook-strip .cs-main").click(); await page.waitForTimeout(1200);
+    await page.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await page.waitForTimeout(1200);
     st = await store(page);
     ok(await cm.count() === 1 && st.cook.ui.ticks.length === 2 && Object.keys(st.cook.ui.stepPhotos).length === 1, "DT312: Go on › opens the cook again, with no question between; the ticks and the photo are all there");
     await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1000);
     await page.reload(); await page.waitForTimeout(1200);
-    await page.locator(".cook-strip .cs-main").first().click(); await page.waitForTimeout(1200);
+    await page.locator(".cook-strip .cs-main, .open-cook .open-go").first().click(); await page.waitForTimeout(1200);
     ok(await cm.count() === 1 && (await store(page)).cook.ui.ticks.length === 2, "the app closed and opened again: nothing lost");
     // ---- 6. Cooked, then I ate it on Today, then How was it? ----
     await CE.toEnd(page);
@@ -124,15 +124,15 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     st = await store(page);
     ok(st.cook && st.cook.stage === "carry" && st.cook.cardId === st.feedback[0].id && st.feedback[0].photoSteps?.[0] === 1, "eaten: the cook waits for the last question; the card keeps the step's photo with its step");
     await nav(page, "Today"); await page.waitForTimeout(600);
-    ok(/Eaten 12:\d\d · Chicken rice bowl · Chef Mealan asks how it carried you in \d+ min/.test(await page.locator(".cook-strip").textContent()), "the strip says when Chef Mealan asks");
+    ok(/Eaten 12:\d\d · Chicken rice bowl · Chef Mealan asks how it carried you in \d+ min/.test(await page.locator(".cook-strip, .open-cook").textContent()), "the strip says when Chef Mealan asks");
     // ---- DT218 (0.3.58, board Stories164): Go on opens the question on the meal's card at once; a ✕ on the strip; none on Explorer ----
     await nav(page, "Plate"); await page.waitForTimeout(500);
-    const xb = await page.locator(".cook-strip .cs-end").boundingBox();
+    const xb = await page.locator(".cook-strip .cs-end, .open-cook .open-x").boundingBox();
     ok(xb && xb.width >= 44 && xb.height >= 44, "DT218: after eating the strip has a ✕, 44 px");
-    await page.locator(".cook-strip .cs-main").click(); await page.waitForTimeout(900);
+    await page.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await page.waitForTimeout(900);
     ok(/Today/.test(await page.locator("h1, .app-title, header").first().textContent()) && /How did it carry you\? Answer now, or in \d+ minutes, when I ask\./.test(await page.locator(".carry-in").first().textContent()), "DT218: Go on lands on Today with the question open on the meal's card");
     await nav(page, "Explorer"); await page.waitForTimeout(500);
-    ok(await page.locator(".cook-strip").count() === 0, "no strip on Explorer (Coach Milan 18:30)");
+    ok(await page.locator(".cook-strip, .open-cook").count() === 0, "no strip on Explorer (Coach Milan 18:30)");
     await nav(page, "Today"); await page.waitForTimeout(500);
     // ---- 7. 30 minutes on ----
     await page.clock.fastForward("31:00"); await page.reload(); await page.waitForTimeout(1200);
@@ -140,7 +140,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     ok(/Your answer closes the cook/.test(await page.locator(".carry-in").first().textContent()), "the answer closes the cook, it says so");
     await page.locator(".carry-acts button").first().click(); await page.waitForTimeout(500);
     st = await store(page);
-    ok(!st.cook && st.feedback[0].carry?.how === "light" && await page.locator(".cook-strip").count() === 0, "answered: the strip goes, the card keeps it all");
+    ok(!st.cook && st.feedback[0].carry?.how === "light" && await page.locator(".cook-strip, .open-cook").count() === 0, "answered: the strip goes, the card keeps it all");
     await toRecipe(page);
     ok(/Your cooks/.test(await main()) && /As the steps say: 1 of 1/.test(await page.locator(".rq-cooks").textContent()), "the recipe collects its cooks");
     // DT225 v2: every time you ate it, at the end of the recipe, under its buttons

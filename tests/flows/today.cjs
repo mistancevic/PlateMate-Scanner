@@ -19,7 +19,8 @@ seed.feedback = [card("eaten", 0, "Skyr bowl"), card("prepared", 0, "Evening sky
   const line = await page.locator(".logged-line").textContent();
   ok(/1 meal logged, 189 kcal and 33 g protein so far/.test(line), "logged line is information: " + line.trim());
   // R5 (Milan 17:23 to 19:00, board RS13): the batch sits under what comes next, as a way to eat it; I ate it asks which meal it is, then Log it
-  ok(await page.getByText(/from your batch$/).count() === 1, "a prepared card waits");
+  // DT361 (0.3.213): the kept meal is a line in Open, From your batch
+  ok(await page.getByText(/from your batch$/i).count() === 1, "a prepared card waits, in Open");
   await page.getByRole("button", { name: /I ate it/ }).click(); await page.waitForTimeout(300);
   await page.getByRole("button", { name: "Log it" }).click(); await page.waitForTimeout(300);
   ok(/2 meals logged, 378 kcal/.test(await page.locator(".logged-line").textContent()), "I ate it moves it into the log");
