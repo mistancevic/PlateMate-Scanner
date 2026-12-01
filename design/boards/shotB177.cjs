@@ -99,8 +99,8 @@ const STATE = { ...S.state, feedback: [] };
 
   // ================= Redrawn 1 December 2026 on product model 1.5, R9: saves in the moment, only eaten waits =================
   const TAG = (p, kind, small, line) => p.evaluate(([kind, small, line, OUT]) => {
-    const st = { Draft: "background:#fff3c4;color:#6b4e00", Planned: "background:#e3edfb;color:#123a7a", Eaten: "background:#dff3e6;color:#17663a" }[kind];
-    // the plate's status, in the bar beside Plate (Coach Milan 11:19: G); the goal line gives way and ends with ...
+    const st = { Draft: "background:#fff3c4;color:#6b4e00", Planned: "background:#e3edfb;color:#123a7a", Eaten: "background:#dff3e6;color:#17663a", Saved: "background:#dff3e6;color:#17663a" }[kind];
+    // the plate's status as a document, in the bar beside Plate (Coach Milan 11:19: G; 11:23: Draft or Saved, for the document only)
     const h = document.querySelector("header, .topbar"), ttl = h ? [...h.querySelectorAll("*")].find((e) => e.children.length === 0 && e.textContent.trim() === "Plate") : null;
     if (ttl) { const s = document.createElement("span"); s.textContent = kind; s.style.cssText = `flex:none;margin-left:8px;display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;${st};${OUT};outline-offset:2px`; ttl.after(s);
       const goal = [...h.querySelectorAll("*")].find((e) => e.children.length === 0 && /Maintain/.test(e.textContent)); if (goal) { goal.style.minWidth = "0"; goal.style.overflow = "hidden"; goal.style.textOverflow = "ellipsis"; goal.style.whiteSpace = "nowrap"; } }
@@ -109,12 +109,16 @@ const STATE = { ...S.state, feedback: [] };
   await run("77-7", async () => { let p = await open("/plate"); await build(p); await pen(p, null); await TAG(p, "Draft", undefined, null); await shot(p, "77-7a", "header", ".live-says"); await p.context().close();
     p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/);
     await TAG(p, "Draft", null, "Set for Lunch. It counts once you eat it."); await two(p, "77-7b", "header", ".live-says", ".plate-end", ".plate-end");
-    await p.locator(".plan-line-close").click().catch(() => {}); await sleep(400); await p.locator(".plan-line-pen").click().catch(() => {}); await sleep(200);
-    await p.context().close();
+    // Today while the plate is a draft: the strip says so, where the cook strip stands (Coach Milan 11:26). A fresh phone, since
+    // main still logs Lunch at the pencil: the draft is built and left with no meal, so the numbers are the draft's truth
+    await p.context().close(); p = await open("/plate"); await build(p); await go(p, "/today"); await p.evaluate((OUT) => { const after = document.querySelector(".howto-today") || document.querySelector(".day-band"); const d = document.createElement("div"); d.className = "cook-strip"; d.style.cssText = OUT + ";outline-offset:-2px";
+      d.innerHTML = `<button type="button" class="cs-main"><span class="cs-words"><b>Draft</b> · Eggs &amp; Skyr</span><b class="cs-go">Go on ›</b></button><button type="button" class="cs-end" aria-label="Empty the plate">✕</button>`; after.after(d);
+      document.querySelectorAll(".next-meal, .meals-card").forEach(() => {}); }, OUT);
+    await shot(p, "77-7c", "header", ".cook-strip"); await p.context().close();
     p = await open("/plate"); await build(p); await pen(p, /^\s*(✓\s*)?Lunch/); await p.locator(".plan-line-close").click().catch(() => {}); await sleep(500);
-    await TAG(p, "Eaten", "Changes to this plate change this meal.", null); await shot(p, "77-7d", "header", ".pd-card, .plate-card .card"); // the board uses its top 650 px (cropped after) await p.context().close();
-    p = await open("/today"); await shot(p, "77-7c", "header", card("1 new way")); await p.context().close(); });
+    await TAG(p, "Saved", undefined, null); await shot(p, "77-7d", "header", ".pd-card, .plate-card .card"); // the board uses its top 650 px (cropped after)
+    await p.context().close(); });
   await run("77-8", async () => { const p = await open("/plate"); await build(p); await pen(p, /Dinner/);
-    await TAG(p, "Planned", null, null); await shot(p, "77-8a", "header", ".live-says"); await p.context().close(); });
+    await TAG(p, "Saved", undefined, null); await shot(p, "77-8a", "header", ".live-says"); await p.context().close(); });
   await b.close(); s.kill();
 })();

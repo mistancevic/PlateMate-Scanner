@@ -87,7 +87,9 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 11:25 (B177 redrawn, the plate's status in the bar)
+## State, 1 December 2026, 11:35 (B177 redrawn: Draft or Saved in the bar, a strip for a draft)
+
+- 11:23 to 11:26 Coach Milan: the bar beside Plate is for the document only: Draft from the first opening, Saved once a tap puts the plate in a day, the plan or My recipes. Planned and Eaten stay the meal's words on the meal line, as now. A draft with foods shows a strip on Today (Draft · name, Go on ›, ✕ to empty), where the cook strip stands. The model's word Saved widens to kept somewhere. R9 says so; Project note replaced. Board redrawn, AC1 to AC11; canvas version 1796120939-a62f. Waits for Go.
 
 - 10:53 to 11:19 Coach Milan: the status is the plate's, as a document: Draft from the first opening (empty too), Planned once it is in the plan, Eaten once a tap logs it; saving to My recipes changes nothing. It stands in the bar beside Plate (G); the goal line gives way there and ends with ... . Places tried and turned down are on the board under Looked at. R9 says so; Project note replaced. Canvas version 1796120479-b3dc. Waits for Go.
 

@@ -23,7 +23,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 | Prep steps | Writing the steps. The button on a meal with no steps says Prep steps, and it opens Recipe builder. |
 | The Plate | Where I build and calculate a meal for a day. |
 | Recipes | The one place for what is kept. Three lists: My recipes, Others, My meals. |
-| Saved | Kept for the future. Saved means it is in My recipes. Nothing in between. |
+| Saved | Kept somewhere: in a day, in the plan, or in My recipes. Kept for the future means in My recipes. Nothing in between. |
 | Recipe builder | The page of a recipe in My recipes in edit, where it gets its name, portions and steps. It has four doors and one name: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe. |
 
 ## 3. The rules
@@ -35,7 +35,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 - R5. A recipe from others stays as written. Save to mine makes my copy, and my edits touch only my copy.
 - R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays.
 - R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
-- R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). The bar at the top of the Plate says the plate's status, as a document: Draft from the first opening, empty too; Planned once a tap puts it in the plan; Eaten once a tap logs it. Building it keeps it Draft: its foods, its name, a meal that has passed; a meal ahead goes into the plan, so it says Planned. Saving to My recipes keeps a copy and does not change it. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.)
+- R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). The bar at the top of the Plate says the plate's status, as a document, and only that: Draft from the first opening, empty too; Saved once a tap puts it somewhere: in a day, in the plan or in My recipes. Planned and Eaten are the meal's words and stay on the meal line. A draft with foods on it shows a strip on Today, to finish it or empty it, so nothing floats around unseen. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.)
 - R8. There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.
 
 ## 4. The ways to a meal
@@ -100,4 +100,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 1 Dec 2026, 10:19 | The tag moves to the line under the plate's name, at the right: a long name keeps its width. | Coach Milan |
 | 1 Dec 2026, 10:25 | The tag moves in line with the title Meal and day, at the right: with the meal it tells about; the name keeps its width. | Coach Milan |
 | 1 Dec 2026, 10:53 to 11:19 | The status is the plate's, as a document, not the meal's: Draft from the first opening, then Planned or Eaten. It stands in the bar beside Plate. | Coach Milan |
+| 1 Dec 2026, 11:23 to 11:26 | The bar is for the document only: Draft or Saved. Saved once a tap puts the plate somewhere; the word Saved widens to that. A draft shows a strip on Today, to finish it or empty it. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |
