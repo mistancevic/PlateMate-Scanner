@@ -1161,7 +1161,7 @@
   },
   {
    "file": "chat-fails.cjs",
-   "about": "DT152 (0.2.132, canvas Page 2, board Stories104; Coach Milan 29 October 10:22 and 10:55 \"Go\", from Tester 3 Marko's testing): when Chef Mealan doesn't answer, the chat says so as his answer, right under the question: the reason in one line, and Your question and the plate are kept. Ask again sends the same question; Back to the plate when the chat came from the Plate. The app's message at the bottom is not used for it. After Ask again the failed line greys, with Asked again. Chef Mealan's answers are stand-ins (no AI).",
+   "about": "DT152 (0.2.132, canvas Page 2, board Stories104; Coach Milan 29 October 10:22 and 10:55 \"Go\", from Tester 3 Goran's testing): when Chef Mealan doesn't answer, the chat says so as his answer, right under the question: the reason in one line, and Your question and the plate are kept. Ask again sends the same question; Back to the plate when the chat came from the Plate. The app's message at the bottom is not used for it. After Ask again the failed line greys, with Asked again. Chef Mealan's answers are stand-ins (no AI).",
    "pass": true,
    "seconds": 9,
    "checks": [
@@ -1321,7 +1321,7 @@
   },
   {
    "file": "chat-ticks.cjs",
-   "about": "DT153 (0.2.132, canvas Page 2, board Stories105; Coach Milan 29 October 10:22 to 10:55 \"Go\", Tester 3 Marko's screen): a done row in the chat is a plain green tick, not a pill: \u2713 On the plate, \u2713 Out, \u2713 In the plan. Undo sits under the tick while the chat is open and puts things back as they were. Back to the plate becomes the main button after the first Add. The chat's head stays at the top and says where you came from: Back to the plate, Back to the plan, or Close. Swap and Move: chat-kinds.",
+   "about": "DT153 (0.2.132, canvas Page 2, board Stories105; Coach Milan 29 October 10:22 to 10:55 \"Go\", Tester 3 Goran's screen): a done row in the chat is a plain green tick, not a pill: \u2713 On the plate, \u2713 Out, \u2713 In the plan. Undo sits under the tick while the chat is open and puts things back as they were. Back to the plate becomes the main button after the first Add. The chat's head stays at the top and says where you came from: Back to the plate, Back to the plan, or Close. Swap and Move: chat-kinds.",
    "pass": true,
    "seconds": 19,
    "checks": [
@@ -2079,7 +2079,7 @@
     },
     {
      "ok": true,
-     "text": "CO2: Davorka's stir-fry at your dinner, within 5 % of its size: Picture by Chef MealanChicken and broccoli stir-fry with riceBalkan \u00b7 shared by DavorkaYour dinner: 780 g \u00b7 930 kcal \u00b7 PD 9.2"
+     "text": "CO2: Tamara's stir-fry at your dinner, within 5 % of its size: Picture by Chef MealanChicken and broccoli stir-fry with riceBalkan \u00b7 shared by TamaraYour dinner: 780 g \u00b7 930 kcal \u00b7 PD 9.2"
     },
     {
      "ok": true,
@@ -3729,11 +3729,11 @@
     },
     {
      "ok": true,
-     "text": "FT7: Davorka's burn on her page, with the gap line"
+     "text": "FT7: Tamara's burn on her page, with the gap line"
     },
     {
      "ok": true,
-     "text": "FT7: From Davorka's data as a formula pin"
+     "text": "FT7: From Tamara's data as a formula pin"
     }
    ]
   },
@@ -4427,7 +4427,7 @@
   },
   {
    "file": "idea-and-swap.cjs",
-   "about": "JOURNEY (0.2.129, DT148, board Stories100 version 2; Tester 3, UX2 and Bug 1; Coach Milan 28 October 23:10 and 23:39 Go): Marko asked for a cheesecake from the box on top of the Plate. While Chef Mealan works, a card that moves and counts the seconds. The idea is to read: its foods as points with grams, How to make it, then Put it on my plate; nothing to edit on the card. Chef Mealan is told where you shop. On the Plate, one line says swipe left to swap, right to remove; + Add a food sits right under the last food and opens the search there. Swap (rule C51) lists the same kind first, your foods before the basic foods sold where you shop, never the food swapped away under another name; other kinds wait behind one line. One word: + Add.",
+   "about": "JOURNEY (0.2.129, DT148, board Stories100 version 2; Tester 3, UX2 and Bug 1; Coach Milan 28 October 23:10 and 23:39 Go): Goran asked for a cheesecake from the box on top of the Plate. While Chef Mealan works, a card that moves and counts the seconds. The idea is to read: its foods as points with grams, How to make it, then Put it on my plate; nothing to edit on the card. Chef Mealan is told where you shop. On the Plate, one line says swipe left to swap, right to remove; + Add a food sits right under the last food and opens the search there. Swap (rule C51) lists the same kind first, your foods before the basic foods sold where you shop, never the food swapped away under another name; other kinds wait behind one line. One word: + Add.",
    "pass": true,
    "seconds": 23,
    "checks": [
@@ -5461,7 +5461,7 @@
     },
     {
      "ok": true,
-     "text": "MB: Made by: all, me, the cooks with their counts, the unnamed: All7,Me2,Your coach1,All members4,Tester32,Davorka1,A member without a name1"
+     "text": "MB: Made by: all, me, the cooks with their counts, the unnamed: All7,Me2,Your coach1,All members4,Tester32,Tamara1,A member without a name1"
     },
     {
      "ok": true,
@@ -6047,7 +6047,7 @@
   },
   {
    "file": "places.cjs",
-   "about": "JOURNEY (0.2.120, board Stories93 version 3, DT136; Milan 27 October 18:23 to 28 October 14:59, \"DT136. Can go\"; Tester 3): foods by place. Marko shops in Limassol; Belgrade's foods and members' foods seen in Belgrade wait behind their chip; a basic food takes Limassol's name. Where I shop is one list of places: home always on, another place's switch, its starter foods the first time, Delete unused keeps what was used. A trip on Plan puts its place on and tags the foods added then.",
+   "about": "JOURNEY (0.2.120, board Stories93 version 3, DT136; Milan 27 October 18:23 to 28 October 14:59, \"DT136. Can go\"; Tester 3): foods by place. Goran shops in Limassol; Belgrade's foods and members' foods seen in Belgrade wait behind their chip; a basic food takes Limassol's name. Where I shop is one list of places: home always on, another place's switch, its starter foods the first time, Delete unused keeps what was used. A trip on Plan puts its place on and tags the foods added then.",
    "pass": true,
    "seconds": 19,
    "checks": [
@@ -8053,7 +8053,7 @@
     },
     {
      "ok": true,
-     "text": "DT126c: Made by: all, me, the coach, the cooks with counts, a member without a name: All10,Me4, one shared without your name,Your coach1,All members5,Darinka1,Davorka1,Marko1,A member without a name2"
+     "text": "DT126c: Made by: all, me, the coach, the cooks with counts, a member without a name: All10,Me4, one shared without your name,Your coach1,All members5,Vesna1,Tamara1,Goran1,A member without a name2"
     },
     {
      "ok": true,
@@ -8065,7 +8065,7 @@
     },
     {
      "ok": true,
-     "text": "DT126: Fits my day drops Darinka's sarma, PD 5.9 under your 6.5; your own sarma stays: 9 of 10 recipes \u00b7 Fits my day \u00b7 Clear all"
+     "text": "DT126: Fits my day drops Vesna's sarma, PD 5.9 under your 6.5; your own sarma stays: 9 of 10 recipes \u00b7 Fits my day \u00b7 Clear all"
     },
     {
      "ok": true,
@@ -8077,7 +8077,7 @@
     },
     {
      "ok": true,
-     "text": "DT126: Highest PD: Protein first, Tuna salata, ... Sarma last: Protein first | Tuna salata | Davorka's chicken stir fry | Overnight oats with skyr | Sarma"
+     "text": "DT126: Highest PD: Protein first, Tuna salata, ... Sarma last: Protein first | Tuna salata | Tamara's chicken stir fry | Overnight oats with skyr | Sarma"
     },
     {
      "ok": true,
@@ -10353,7 +10353,7 @@
     },
     {
      "ok": true,
-     "text": "the shared parts below, what wasn't shared said, no private row:  of these, answered 14 October Chef Mealan helps with everything. Asked again once a year. \u2713 Chef reads Not shared What you eat, alcohol, in your own words, allergies and intolerances, your body data. Davorka keeps these to themselves. Save as PDF, as of today"
+     "text": "the shared parts below, what wasn't shared said, no private row:  of these, answered 14 October Chef Mealan helps with everything. Asked again once a year. \u2713 Chef reads Not shared What you eat, alcohol, in your own words, allergies and intolerances, your body data. Tamara keeps these to themselves. Save as PDF, as of today"
     },
     {
      "ok": true,

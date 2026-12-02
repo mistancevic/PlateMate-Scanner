@@ -121,7 +121,7 @@ row("DT260", "For you: your testers", [
   ("Coach Milan, 09:16", "Show me what was ticked on the user's end. Is it ok?"),
   ("New", "Tap a tester: each situation with Tried and the day, Didn't work with the note, or Not yet. Testers are told on their How to: Coach Milan sees what you tried, and your notes. The privacy page says it too."),
   ("Open for later", "How to for coaches: invite a client, see a client's week, answer a card. A second list, once the client one works."),
-], [("New: your testers", "r260g", "changed", "Who tried what."), ("New: one tester", "r260h", "changed", "What Marko ticked.")], nid="DT260", at=6)
+], [("New: your testers", "r260g", "changed", "Who tried what."), ("New: one tester", "r260h", "changed", "What Goran ticked.")], nid="DT260", at=6)
 board("Stories195.dc.html", "DT260. How to",
   "8 November 2026 (Coach Milan 08:53 to 17:11). Drawn with my picks, for iterating; nothing built.",
   B, W, y - 100, "Stories194.dc.html")

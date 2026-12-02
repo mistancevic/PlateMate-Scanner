@@ -1,4 +1,4 @@
-// DT147 (Marko, Tester 3, 28 October: Canadian working hours from Cyprus): your own work hours, and meals and training around them
+// DT147 (Goran, Tester 3, 28 October: Canadian working hours from Cyprus): your own work hours, and meals and training around them
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -27,7 +27,7 @@ const PORT = "3315", U = `http://127.0.0.1:${PORT}`;
   // DT147a, now
   await page.goto(U + "/me/lifestyle"); await page.waitForTimeout(1300);
   await markSetting("^Working hours"); await markSetting("^Meal times");
-  await note("^Meal times", "Now (0.2.127): Marko works Canadian hours from Cyprus, 16:00 to 23:00. Working hours offers 9 to 5, 8 to 4, 7 to 3. And whatever is picked changes nothing: meal times stay 07:30, 13:45, 20:00, and training stays evening.");
+  await note("^Meal times", "Now (0.2.127): Goran works Canadian hours from Cyprus, 16:00 to 23:00. Working hours offers 9 to 5, 8 to 4, 7 to 3. And whatever is picked changes nothing: meal times stay 07:30, 13:45, 20:00, and training stays evening.");
   await shot("r147a");
   // DT147b, new: My hours, and meal times that fit around them
   await page.goto(U + "/me/lifestyle"); await page.waitForTimeout(1300);

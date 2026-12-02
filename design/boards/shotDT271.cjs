@@ -39,14 +39,14 @@ const WHOSE = (on) => `<div class="whose" style="${mark};padding:8px;margin:2px 
   await note(p, "New, the Plate, the Served card: Whose plate, Mine or Someone else's, right under the head. One tap changes it. Here it was set to Someone else's.", ".sv-plate");
   await shot(p, "rdt271b", ".bnote");
   // c. new: Recipes, the visit after the change
-  const moved = { ...state, items: [], photo: undefined, title: "", served: [{ ...served[0], mine: false, name: "Marko's quesadilla" }, served[1]] };
+  const moved = { ...state, items: [], photo: undefined, title: "", served: [{ ...served[0], mine: false, name: "Goran's quesadilla" }, served[1]] };
   p = await open(moved, "Recipes");
   await p.evaluate(({ mark }) => { const v = document.querySelector(".sv-visit"); if (v) v.style.cssText += ";" + mark; }, { mark });
   await note(p, "New, Recipes, the same visit: the plate moved from Mine to Others at the table, and Mine's total went down with it. Nothing else changed.", ".sv-visit");
   await shot(p, "rdt271c", ".bnote");
   // d. new: a Served plate open says whose
   p = await open(moved, "Recipes");
-  await p.locator(".sv-row").filter({ hasText: "Marko" }).click(); await p.waitForTimeout(500);
+  await p.locator(".sv-row").filter({ hasText: "Goran" }).click(); await p.waitForTimeout(500);
   await p.evaluate((html) => { document.querySelector(".sv-one .sv-tags").insertAdjacentHTML("afterend", html); }, WHOSE(1));
   await note(p, "New, a Served plate opened from Recipes: the same two choices under its name. You can set it right days later.", ".sv-one .whose");
   await shot(p, "rdt271d", ".sv-back");

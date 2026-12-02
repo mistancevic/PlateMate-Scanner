@@ -2896,7 +2896,7 @@
     },
     {
      "ok": true,
-     "text": "your dishes in the order of a meal with their dish, then the others: Bruschetta about 184 kcal · 6 g protein Starter | Meatballs, mine about 465 kcal · 27 g protein Main | Marko's quesadilla about 411 kcal · 32 g protein"
+     "text": "your dishes in the order of a meal with their dish, then the others: Bruschetta about 184 kcal · 6 g protein Starter | Meatballs, mine about 465 kcal · 27 g protein Main | Goran's quesadilla about 411 kcal · 32 g protein"
     },
     {
      "ok": true,
@@ -2936,7 +2936,7 @@
     },
     {
      "ok": true,
-     "text": "each plate with its line, weight and course; one not sure: Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched | Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched | Marko's quesadilla Kesadilja sa piletinom / Kesadilja sa sirom not sure"
+     "text": "each plate with its line, weight and course; one not sure: Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched | Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched | Goran's quesadilla Kesadilja sa piletinom / Kesadilja sa sirom not sure"
     },
     {
      "ok": true,
@@ -3008,7 +3008,7 @@
     },
     {
      "ok": true,
-     "text": "Send it hands one picture to the share sheet: [{\"title\":\"Marko's quesadilla\",\"files\":[{\"name\":\"marko-s-quesadilla.jpg\",\"type\":\"image/jpeg\",\"size\":119132}]}]"
+     "text": "Send it hands one picture to the share sheet: [{\"title\":\"Goran's quesadilla\",\"files\":[{\"name\":\"goran-s-quesadilla.jpg\",\"type\":\"image/jpeg\",\"size\":119132}]}]"
     },
     {
      "ok": true,
@@ -3048,7 +3048,7 @@
     },
     {
      "ok": true,
-     "text": "it asks when; your two dishes and the one meal's total, not Marko's"
+     "text": "it asks when; your two dishes and the one meal's total, not Goran's"
     },
     {
      "ok": true,

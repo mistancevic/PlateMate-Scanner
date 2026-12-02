@@ -72,7 +72,7 @@ const spots = {};
     <button id="b-save" class="pill pill-primary pill-wide" style="min-height:48px">Save changes</button><button id="b-cancel" class="link" style="min-height:44px">Cancel</button></div>`;
   const formPage = async (p, n = 0, st = { half: true, daam: true, words: "Changed on the call: half a portion." }) => { await mealPage(p, n, false); await p.evaluate((html) => { document.querySelector("#pm-new").remove(); const a = document.querySelector(".past-meal .pm-actions"); a.style.display = "none"; document.querySelector(".pm-foods").insertAdjacentHTML("beforebegin", html); }, FORM(st)); };
 
-  // ---------- prototype: Darinka's case. Delete the double, then change the first one ----------
+  // ---------- prototype: Vesna's case. Delete the double, then change the first one ----------
   p = await open([logged, twice]); await rowsTap(p); await proto(p, "p1-two", ".rq-eats", [["#eatrow0", "p2-meal2113"], ["#eatrow1", "p5-meal1008"]]); await p.context().close();
   p = await open([logged, twice]); await mealPage(p, 0, false); await proto(p, "p2-meal2113", null, [["#b-del", "p3-sure"], ["#b-change", "p6-form"], [".pm-back", "p1-two"]]); await p.context().close();
   p = await open([logged, twice]); await mealPage(p, 0, true); await proto(p, "p3-sure", "#pm-new", [["#b-sure", "p4-one"], ["#b-keep", "p2-meal2113"]], 300); await p.context().close();

@@ -85,7 +85,7 @@ class Component extends DCLogic {{
 W = SX + 3 * (SW + GAP) - GAP + 70
 B = Board(); y = 30
 cy = storyCard(B, y, "DT152", "Chef Mealan doesn't answer: the failure in the chat, with Ask again", [
-  ("Coach Milan, 29 October 10:22, from Tester 3 Marko's testing", "Asking Chef Mealan in the chat. It ran out of time, and the message appeared but we missed it: it was at the bottom of the page. Such messages are better on top. In the chat there was nothing to do. The crafted question from the Plate, with all the data, was sitting there, and below it nothing. It could say Try again."),
+  ("Coach Milan, 29 October 10:22, from Tester 3 Goran's testing", "Asking Chef Mealan in the chat. It ran out of time, and the message appeared but we missed it: it was at the bottom of the page. Such messages are better on top. In the chat there was nothing to do. The crafted question from the Plate, with all the data, was sitting there, and below it nothing. It could say Try again."),
   ("Now, checked in 0.2.131", "A failed answer goes to the app's general message at the bottom, over the chat field: Chef Mealan took too long and stopped. Try again in a moment. It says Try again, but there is no button. The chat ends with your question; the chips come back only after an answer, so nothing is tappable."),
   ("The story", "When Chef Mealan doesn't answer, the chat shows it as his answer, right under your question, where you are looking: I didn't answer this time, then the reason in one line (I took too long and stopped; the AI isn't reachable just now), then Your question and the plate are kept. Two buttons: Ask again, primary, sends the same question with the same plate data, nothing to type; Back to the plate, when the chat was opened from the Plate. The general message at the bottom is not used for this. After Ask again, the answer lands under it; the failed line stays, greyed, with Asked again."),
   ("Not in it", "Moving the app's general messages to the top everywhere. That is its own decision. A retry by itself without your tap."),
@@ -97,5 +97,5 @@ h = rowEnd(cy,
   B.screen("DT152c", 2, y, "New: after Ask again", "r152c", "changed", "The answer lands; the failed line greys, Asked again."))
 y = h
 board("Stories104.dc.html", "DT152. Chef Mealan doesn't answer",
-  "29 October 2026 (Coach Milan, from Tester 3 Marko's testing). Now: 0.2.131, untouched. Drawn for your approval; nothing built.",
+  "29 October 2026 (Coach Milan, from Tester 3 Goran's testing). Now: 0.2.131, untouched. Drawn for your approval; nothing built.",
   B, W, y - 100, "Stories103.dc.html")

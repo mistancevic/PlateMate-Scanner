@@ -1,4 +1,4 @@
-// DT153 c and d (Milan 10:32, Tester 3 Marko's screen: In the plan) (Coach Milan 29 October 10:22, from Tester 3 Marko's testing): the chat's failed answer, and On plate that looks like a button
+// DT153 c and d (Milan 10:32, Tester 3 Goran's screen: In the plan) (Coach Milan 29 October 10:22, from Tester 3 Goran's testing): the chat's failed answer, and On plate that looks like a button
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -41,7 +41,7 @@ const R = "/home/claude/boards/rs";
   await fill.first().click(); await page.waitForTimeout(1500);
   await page.getByRole("button", { name: "Put them in the plan" }).first().click(); await page.waitForTimeout(700);
   await page.evaluate((mark) => { const d = [...document.querySelectorAll(".pill-done")].find((x) => /In the plan/.test(x.textContent)); if (d) d.style.cssText += ";" + mark; document.querySelector(".toast")?.remove(); }, mark);
-  await note(".fill-rows", "Now (0.2.131), Tester 3 Marko's screen: after Put them in the plan the row says In the plan in a pill shaped like a button. It is a message, not a button. Close is at the top, scrolled away.", "before");
+  await note(".fill-rows", "Now (0.2.131), Tester 3 Goran's screen: after Put them in the plan the row says In the plan in a pill shaped like a button. It is a message, not a button. Close is at the top, scrolled away.", "before");
   await page.evaluate(() => { document.querySelector(".chips-again")?.scrollIntoView({ block: "end" }); });
   await shot("r153c");
   await page.evaluate(({ mark }) => {

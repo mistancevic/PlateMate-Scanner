@@ -1,4 +1,4 @@
-// DT152 and DT153 (Coach Milan 29 October 10:22, from Tester 3 Marko's testing): the chat's failed answer, and On plate that looks like a button
+// DT152 and DT153 (Coach Milan 29 October 10:22, from Tester 3 Goran's testing): the chat's failed answer, and On plate that looks like a button
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");

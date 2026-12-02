@@ -87,7 +87,7 @@ class Component extends DCLogic {{
 W = SX + 2 * (SW + GAP) - GAP + 70
 B = Board(); y = 30
 cy = storyCard(B, y, "DT126", "Recipes: search, filters with drop-downs, sort, and a Member list that hides nothing", [
-  ("Milan, 13:48, 13:49 and 14:22", "Tester 3's Tuna salata was in Members all along, shared without his name; the Marko chip hid it and the count said 1. We need a search bar in the recipes, filtering with several options, sorting as well. Members and kitchens go into the filter too: soon there will be tens of member chips, and ten kitchens picked are ten chips."),
+  ("Milan, 13:48, 13:49 and 14:22", "Tester 3's Tuna salata was in Members all along, shared without his name; the Goran chip hid it and the count said 1. We need a search bar in the recipes, filtering with several options, sorting as well. Members and kitchens go into the filter too: soon there will be tens of member chips, and ten kitchens picked are ten chips."),
   ("Why", "Members and Mine are plain lists with two chip rows, cook and kitchen. With five testers and their recipes the lists already need finding, and the cook chip reads a privacy switch as a filter: a recipe shared without a name drops out of its cook's chip, and the count counts the named ones only. That looks like a lost recipe."),
   ("New: one search", "One field at the top of Mine and Members. It takes the same words the food search takes and matches the title, the foods in the recipe (in any of the pilot's languages, through the one food list of DT125) and the cook's name. The line under the bar says what is shown of what: 1 of 5 recipes."),
   ("New: filters, several at once", "The two chip rows of today (members, kitchens) go. Kitchen and Member are drop-downs in the bar: one line per kitchen or member with its count, most recipes first, All at the top; a pick shows in the chip (Kitchen: Balkan). The other chips: Moment (breakfast, lunch, dinner, snack, by the recipe's share of the day), Fits my day (PD at or above today's target), No cooking (no step needs a pot, the culinary rules' needsCooking), With my foods (every food already in your list). A lit chip clears on a tap. The allergy filter stays silent and always on. Search, drop-downs and chips work together. On Mine, Member reads Shared: with members, with Coach Milan, not shared."),
@@ -97,7 +97,7 @@ cy = storyCard(B, y, "DT126", "Recipes: search, filters with drop-downs, sort, a
   ("Not in this step", "Saved filters. Tags of your own on a recipe. A filter by a food you want to use up (that is the Plate's job)."),
 ])
 h = rowEnd(cy,
-  B.screen("DT126a", 0, y, "Now: the Marko chip, one recipe", "r126now", "now", "Members with the cook chip on. Tuna salata, shared without a name, is not here and the count says 1."),
+  B.screen("DT126a", 0, y, "Now: the Goran chip, one recipe", "r126now", "now", "Members with the cook chip on. Tuna salata, shared without a name, is not here and the count says 1."),
   B.screen("DT126b", 1, y, "New: the search finds it", "r126search", "changed", "Tuna typed: the title, the foods in it and the cook's name answer. The bar: Kitchen and Member as drop-downs, four chips, the sort. No chip rows."))
 y = h
 h = rowEnd(

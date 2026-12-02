@@ -1,5 +1,5 @@
 // JOURNEY (0.2.129, DT148, board Stories100 version 2; Tester 3, UX2 and Bug 1; Coach Milan 28 October 23:10 and 23:39 Go):
-// Marko asked for a cheesecake from the box on top of the Plate. While Chef Mealan works, a card that moves and counts the
+// Goran asked for a cheesecake from the box on top of the Plate. While Chef Mealan works, a card that moves and counts the
 // seconds. The idea is to read: its foods as points with grams, How to make it, then Put it on my plate; nothing to edit on the
 // card. Chef Mealan is told where you shop. On the Plate, one line says swipe left to swap, right to remove; + Add a food sits
 // right under the last food and opens the search there. Swap (rule C51) lists the same kind first, your foods before the basic

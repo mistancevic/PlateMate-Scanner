@@ -30,7 +30,7 @@ const NOTE_SHEET = `<div style="${mark};margin:12px;padding:16px;background:#fff
   <button class="pill pill-primary pill-wide" style="min-height:48px">Send</button><button class="link" style="min-height:44px">Cancel</button></div>`;
 const TESTERS = `<div style="${mark};margin:12px;padding:14px;background:#f6f9ff;display:flex;flex-direction:column;gap:10px;${F}">
   <b style="font-size:20px">How to: your testers</b>
-  ${[["Mia", 6, "", ""], ["Marko", 3, "1 didn't work", "A recipe from a screenshot: Step 2: the Gallery did not open on my Android."], ["Tester 2", 1, "", ""], ["Dajana", 0, "", ""]].map(([n, k, d, q]) => `<div style="background:#fff;border:1.5px solid #d1dcf0;border-radius:14px;padding:10px 12px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">${n}</b><span style="font-size:14px;font-weight:800;color:${k ? "#0f7d5b" : "#53627f"}">${k} of 8 tried</span></div>${d ? `<small style="display:block;margin-top:6px;font-size:14px;color:#b3261e;font-weight:700">${d}</small><small style="display:block;font-size:14px;line-height:1.4">${q}</small>` : ""}</div>`).join("")}
+  ${[["Petra", 6, "", ""], ["Goran", 3, "1 didn't work", "A recipe from a screenshot: Step 2: the Gallery did not open on my Android."], ["Tester 2", 1, "", ""], ["Ivana", 0, "", ""]].map(([n, k, d, q]) => `<div style="background:#fff;border:1.5px solid #d1dcf0;border-radius:14px;padding:10px 12px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">${n}</b><span style="font-size:14px;font-weight:800;color:${k ? "#0f7d5b" : "#53627f"}">${k} of 8 tried</span></div>${d ? `<small style="display:block;margin-top:6px;font-size:14px;color:#b3261e;font-weight:700">${d}</small><small style="display:block;font-size:14px;line-height:1.4">${q}</small>` : ""}</div>`).join("")}
   <small style="font-size:14px;color:#53627f;line-height:1.45">Which situation no one tried yet: A busy day. A good one for the next 1:1.</small></div>`;
 (async () => {
   const server = spawn(process.execPath, ["dist/server.cjs"], { cwd: ROOT, env: { ...process.env, NODE_ENV: "production", PORT, GEMINI_API_KEY: "" }, stdio: "ignore" });
@@ -77,10 +77,10 @@ const TESTERS = `<div style="${mark};margin:12px;padding:14px;background:#f6f9ff
   await shot(p, "r260g");
   // DT260h (Coach Milan 09:16): what one tester ticked
   const SITN = SITS.flatMap(([, xs]) => xs.map((x) => x[1]));
-  const MARKO = { "What should I eat now?": ["tried", "6 Nov"], "I ate something: log it with a photo": ["tried", "6 Nov"], "A recipe from a screenshot": ["didnt", "7 Nov", "Step 2: the Gallery did not open on my Android."], "Cook hands free": ["tried", "7 Nov"] };
+  const GORAN = { "What should I eat now?": ["tried", "6 Nov"], "I ate something: log it with a photo": ["tried", "6 Nov"], "A recipe from a screenshot": ["didnt", "7 Nov", "Step 2: the Gallery did not open on my Android."], "Cook hands free": ["tried", "7 Nov"] };
   const ONE = `<div style="${mark};margin:12px;padding:14px;background:#f6f9ff;display:flex;flex-direction:column;gap:8px;${F}">
-    <button class="link" style="min-height:44px;text-align:left">‹ Your testers</button><b style="font-size:20px">Marko: 3 of 8 tried</b>
-    ${SITN.map((t) => { const m = MARKO[t]; const st = !m ? '<span style="color:#53627f;font-weight:700">Not yet</span>' : m[0] === "tried" ? `<span style="color:#0f7d5b;font-weight:800">✓ Tried, ${m[1]}</span>` : `<span style="color:#b3261e;font-weight:800">Didn't work, ${m[1]}</span>`;
+    <button class="link" style="min-height:44px;text-align:left">‹ Your testers</button><b style="font-size:20px">Goran: 3 of 8 tried</b>
+    ${SITN.map((t) => { const m = GORAN[t]; const st = !m ? '<span style="color:#53627f;font-weight:700">Not yet</span>' : m[0] === "tried" ? `<span style="color:#0f7d5b;font-weight:800">✓ Tried, ${m[1]}</span>` : `<span style="color:#b3261e;font-weight:800">Didn't work, ${m[1]}</span>`;
       return `<div style="background:#fff;border:1.5px solid #d1dcf0;border-radius:14px;padding:10px 12px"><b style="font-size:15px">${t}</b><div style="font-size:14px;margin-top:2px">${st}</div>${m && m[2] ? `<div style="font-size:14px;line-height:1.4;margin-top:4px">“${m[2]}”</div>` : ""}</div>`; }).join("")}</div>`;
   p = await open(); await menu(p); await screen(p, ONE);
   await note(p, "New: tap a tester. Each situation: Tried with the day, Didn't work with the note, or Not yet.", "main > div");

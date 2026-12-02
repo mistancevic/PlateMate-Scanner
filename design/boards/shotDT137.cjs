@@ -37,7 +37,7 @@ const PORT = "3305", U = `http://127.0.0.1:${PORT}`;
   await page.goto(U + "/plate"); await page.waitForTimeout(1200);
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(1400);
   await page.evaluate((mark) => { for (const t of document.querySelectorAll(".recipe-tile")) if (/Skyr breakfast/.test(t.textContent)) t.style.cssText += ";" + mark; }, mark);
-  await noteAfter(".recipe-tile", "Now (0.2.121): a recipe changed on the Plate is saved as a new recipe with the same name (Put it in tomorrow's breakfast says: Saved to My recipes too). Darinka's breakfast: the first one with egg whites, a second without them. Plan points to the one it was planned from, so it kept PD 6.7 while the Plate showed 7.7.");
+  await noteAfter(".recipe-tile", "Now (0.2.121): a recipe changed on the Plate is saved as a new recipe with the same name (Put it in tomorrow's breakfast says: Saved to My recipes too). Vesna's breakfast: the first one with egg whites, a second without them. Plan points to the one it was planned from, so it kept PD 6.7 while the Plate showed 7.7.");
   await shot("r137a");
   // DT137b, new: the Plate asks when the plate is changed from its recipe
   await page.goto(U + "/plate"); await page.waitForTimeout(800);

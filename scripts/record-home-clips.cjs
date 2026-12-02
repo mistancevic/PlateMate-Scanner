@@ -413,7 +413,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await sleep(900);
       await a.tap(page.locator("section.waiting button.menu-row").filter({ hasText: /look at this/ }).first(), 1600);
       await a.swipe(380, 1300); await a.swipe(360, 600);
-      return { HP3: { ok: !/Davorka/.test(await page.locator("main").textContent()), what: "made-up names only" } };
+      // B171: no tester's first name on the page, read as fingerprints (src/testerNames.ts holds the list).
+      const prints = new Set(fs.readFileSync(path.join(__dirname, "../src/testerNames.ts"), "utf8").match(/"[0-9a-f]{24}"/g).map((x) => x.slice(1, -1)));
+      const words = ((await page.locator("main").textContent()) || "").normalize("NFD").replace(/\p{M}+/gu, "").split(/[^\p{L}]+/u).map((w) => w.toLowerCase());
+      const named = words.some((w) => prints.has(require("node:crypto").createHash("sha256").update("chefmealan-b171:" + w).digest("hex").slice(0, 24)));
+      return { HP3: { ok: !named, what: "made-up names only" } };
     }, { path: "/today?coachdemo", setup: async (page, click) => { await click(page.locator(".bottom-nav button").filter({ hasText: "Clients" }), 900); } });
     // DT253 (board Stories188; Coach Milan 7 November 13:45 to 14:06): Chef Mealan in three languages, nine beats of about 2 s.
     // Today in English; Settings, Language, Srpski; Danas; a recipe saved from a Serbian link, as written; Deutsch (Beta); the

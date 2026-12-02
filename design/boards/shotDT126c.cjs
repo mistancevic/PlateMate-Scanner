@@ -20,10 +20,10 @@ seed.goals = { ...seed.goals, calories: 2750, protein: 180, fats: 90, carbs: 300
 const it = (name, grams, calories, protein, fats, carbs) => ({ id: name.slice(0, 6) + grams, grams, food: { name, brand: "", calories, protein, fats, carbs, fiber: 0, readyToEat: true } });
 const S = (id, title, name, kitchen, items, steps, sharedAt, made, mine = false) => ({ id, title, name, kitchen, items, steps, sharedAt, updatedAt: sharedAt, made, mine, cover: null, coverKind: "drawn" });
 const SHARED = [
-  S("s1", "Protein first", "Marko", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
+  S("s1", "Protein first", "Goran", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
   S("s2", "Tuna salata", "", null, [it("Tunina v oljčnem olju", 160, 190, 25, 10, 0), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6), it("Apple", 150, 52, 0.3, 0.2, 14), it("Red onion", 57, 40, 1.1, 0.1, 9)], ["Drain.", "Mix."], "2026-10-23T19:30:00Z", 1),
-  S("s3", "Sarma", "Darinka", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
-  S("s4", "Davorka's chicken stir fry", "Davorka", "Asian", [it("Chicken breast, raw", 400, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28)], ["Fry hot and fast."], "2026-10-21T12:00:00Z", 0),
+  S("s3", "Sarma", "Vesna", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
+  S("s4", "Tamara's chicken stir fry", "Tamara", "Asian", [it("Chicken breast, raw", 400, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28)], ["Fry hot and fast."], "2026-10-21T12:00:00Z", 0),
   S("s5", "Overnight oats with skyr", "", null, [it("Oats", 60, 372, 13.5, 7, 58.7), it("Skyr, natural", 200, 63, 11, 0.2, 4)], ["Mix and leave overnight."], "2026-10-20T12:00:00Z", 4),
 ];
 const mark = `outline:3px solid #2e7be8;outline-offset:3px;border-radius:10px`;
@@ -106,7 +106,7 @@ const NOTE = `${mark};background:#fff8d6;padding:8px 10px;margin:10px 0;font-siz
       + group("Made by me", "4") + tile("Quark with apple", "One portion · 300 kcal · 29 g protein · PD 9.6", "") + tile("Chocolate quark pudding", "One portion · 420 kcal · 42 g protein · PD 10.0", "Shared with members")
       + `<div style="font-size:13px;color:#1f5fc7;font-weight:700;margin:-2px 0 10px">2 more of mine ›</div>`
       + group("Made by Coach Milan", "1") + tile("Quark bowl, berries", "One portion · 380 kcal · 44 g protein · PD 11.6", "")
-      + group("Made by members", "5") + tile("Protein first", "Mediterranean · shared by Marko · made 2 times", "Your lunch: 810 g · 917 kcal · PD 12.2") + tile("Tuna salata", "shared by a member · made once", "Your lunch: 995 g · 916 kcal · PD 11.7")
+      + group("Made by members", "5") + tile("Protein first", "Mediterranean · shared by Goran · made 2 times", "Your lunch: 810 g · 917 kcal · PD 12.2") + tile("Tuna salata", "shared by a member · made once", "Your lunch: 995 g · 916 kcal · PD 11.7")
       + `<div style="font-size:13px;color:#1f5fc7;font-weight:700;margin:-2px 0 10px">3 more from members ›</div>`,
       "No tabs. Recipes is one list under one bar, and Made by is a drop-down of the filter set: Me, Coach Milan, each member, A member without a name. Idle, the list is grouped by who made it, two rows per group and a line for the rest; Add a recipe sits under the bar. The line under the bar says 10 recipes. Each row keeps its own line: one portion for mine and the coach's, your portion for the meal ahead for members'.");
     await shot(p, "r126cIdle"); await p.close();
@@ -119,14 +119,14 @@ const NOTE = `${mark};background:#fff8d6;padding:8px 10px;margin:10px 0;font-siz
     await shot(p, "r126cSearch"); await p.close();
     // d: New, Made by open
     p = await fresh(SHARED);
-    await page2(p, bar3("", {}, "Newest", "10 recipes", sheetHtml("MADE BY", [["All", "10", true], ["Me", "4", false], ["Coach Milan", "1", false], ["Marko", "1", false], ["Darinka", "1", false], ["Davorka", "1", false], ["A member without a name", "2", false]])),
-      "Made by, open: Me, Coach Milan, then each member with a count, then A member without a name. One line per person, however many members there are. Marko sees himself as Me, and his recipe shared without a name counts under Me (2, one without your name). Tap a line and the list is that person's only; the chip reads Made by: Marko.");
+    await page2(p, bar3("", {}, "Newest", "10 recipes", sheetHtml("MADE BY", [["All", "10", true], ["Me", "4", false], ["Coach Milan", "1", false], ["Goran", "1", false], ["Vesna", "1", false], ["Tamara", "1", false], ["A member without a name", "2", false]])),
+      "Made by, open: Me, Coach Milan, then each member with a count, then A member without a name. One line per person, however many members there are. Goran sees himself as Me, and his recipe shared without a name counts under Me (2, one without your name). Tap a line and the list is that person's only; the chip reads Made by: Goran.");
     await shot(p, "r126cMadeBy"); await p.close();
-    // e: New, Made by Marko, No cooking, Highest PD
+    // e: New, Made by Goran, No cooking, Highest PD
     p = await fresh(SHARED);
-    await page2(p, bar3("", { from: "Marko", nocook: true }, "Highest PD", "0 of 10 recipes · Made by: Marko · No cooking")
-      + `<div style="background:#fff;border-radius:16px;border:1px solid #d1dcf0;padding:14px;color:#5b6b8a;font-size:14px">Nothing of Marko's without cooking. Clear a filter or the search.</div>`,
-      "Filters stack with Made by like any other: Made by: Marko and No cooking leave nothing, and the line says so with the two filters named. Clear all empties the set. The allergy filter stays silent and always on.");
+    await page2(p, bar3("", { from: "Goran", nocook: true }, "Highest PD", "0 of 10 recipes · Made by: Goran · No cooking")
+      + `<div style="background:#fff;border-radius:16px;border:1px solid #d1dcf0;padding:14px;color:#5b6b8a;font-size:14px">Nothing of Goran's without cooking. Clear a filter or the search.</div>`,
+      "Filters stack with Made by like any other: Made by: Goran and No cooking leave nothing, and the line says so with the two filters named. Clear all empties the set. The allergy filter stays silent and always on.");
     await shot(p, "r126cEmpty"); await p.close();
   } catch (e) { console.log("ERR", e.message); }
   await b.close(); server.kill();

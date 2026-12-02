@@ -2284,7 +2284,7 @@
     },
     {
      "ok": true,
-     "text": "the link goes to the email, small letters: [[\"dajana@hotmail.com\",\"signin\"]]"
+     "text": "the link goes to the email, small letters: [[\"ivana@example.com\",\"signin\"]]"
     },
     {
      "ok": true,
@@ -2328,7 +2328,7 @@
     },
     {
      "ok": true,
-     "text": "the same phone signs in with the kept email: [[\"dajana@hotmail.com\",\"signin\"]]"
+     "text": "the same phone signs in with the kept email: [[\"ivana@example.com\",\"signin\"]]"
     },
     {
      "ok": true,

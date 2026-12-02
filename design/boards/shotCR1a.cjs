@@ -107,7 +107,7 @@ const PIC = "/landing/hero/curry-m.webp";
     <div style="margin-top:12px;${mark};background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
       <b style="font-size:19px">Not open yet. You are first in line.</b>
       <p style="margin:0;font-size:15px;line-height:1.5">Creator opens when the app opens to everyone. You pay nothing now; there is no card to enter. Your first month will be free, €29 a month after that, and you can stop any month.</p>
-      <div style="font-size:14px;color:#53627f">We write to <b style="color:#172742">dajana@example.com</b> when it opens.</div>
+      <div style="font-size:14px;color:#53627f">We write to <b style="color:#172742">ivana@example.com</b> when it opens.</div>
       <button class="pill pill-primary pill-wide" style="min-height:48px">Put me first in line ›</button>
       <button class="link" style="min-height:44px">Back to my post</button></div></div>`;
   p = await open(); await screen(p, DOOR);

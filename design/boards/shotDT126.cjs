@@ -1,6 +1,6 @@
 // Board DT126 (Milan 25 October 13:49: "we need some search bar in the recipes. Also filtering with several additional
 // options. Sorting as well"; 13:48: Tester 3's Tuna salata was there all along, shared without his name, and the cook chip
-// hid it). Now: 0.2.104, the Members tab with the Marko chip on. New: the same pages with the search, the filter chips, the
+// hid it). Now: 0.2.104, the Members tab with the Goran chip on. New: the same pages with the search, the filter chips, the
 // sort and the honest cook chip drawn in the browser. Nothing in the repo changes.
 const ROOT = process.env.APP_DIR || "/home/claude/platemate-scanner";
 const { chromium } = require("/home/claude/platemate-scanner/node_modules/playwright");
@@ -20,10 +20,10 @@ seed.goals = { ...seed.goals, calories: 2750, protein: 180, fats: 90, carbs: 300
 const it = (name, grams, calories, protein, fats, carbs) => ({ id: name.slice(0, 6) + grams, grams, food: { name, brand: "", calories, protein, fats, carbs, fiber: 0, readyToEat: true } });
 const S = (id, title, name, kitchen, items, steps, sharedAt, made, mine = false) => ({ id, title, name, kitchen, items, steps, sharedAt, updatedAt: sharedAt, made, mine, cover: null, coverKind: "drawn" });
 const SHARED = [
-  S("s1", "Protein first", "Marko", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
+  S("s1", "Protein first", "Goran", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
   S("s2", "Tuna salata", "", null, [it("Tunina v oljčnem olju", 160, 190, 25, 10, 0), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6), it("Apple", 150, 52, 0.3, 0.2, 14), it("Red onion", 57, 40, 1.1, 0.1, 9)], ["Drain.", "Mix."], "2026-10-23T19:30:00Z", 1),
-  S("s3", "Sarma", "Darinka", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
-  S("s4", "Davorka's chicken stir fry", "Davorka", "Asian", [it("Chicken breast, raw", 400, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28)], ["Fry hot and fast."], "2026-10-21T12:00:00Z", 0),
+  S("s3", "Sarma", "Vesna", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
+  S("s4", "Tamara's chicken stir fry", "Tamara", "Asian", [it("Chicken breast, raw", 400, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28)], ["Fry hot and fast."], "2026-10-21T12:00:00Z", 0),
   S("s5", "Overnight oats with skyr", "", null, [it("Oats", 60, 372, 13.5, 7, 58.7), it("Skyr, natural", 200, 63, 11, 0.2, 4)], ["Mix and leave overnight."], "2026-10-20T12:00:00Z", 4),
 ];
 const mark = `outline:3px solid #2e7be8;outline-offset:3px;border-radius:10px`;
@@ -74,28 +74,28 @@ const NOTE = `${mark};background:#fff8d6;padding:8px 10px;margin:10px 0;font-siz
     if (o.note) { const n = document.createElement("div"); n.style.cssText = NOTE; n.textContent = o.note; (main.querySelector(".mb-head") ?? d.firstElementChild ?? main).after?.(n) ?? main.appendChild(n); if (o.hideHead) main.querySelector(".segments").after(n); }
   }, { o, NOTE });
   try {
-    // a: Now, Members with the Marko chip on: one recipe, the tuna salad gone
+    // a: Now, Members with the Goran chip on: one recipe, the tuna salad gone
     let p = await fresh(SHARED);
     await p.getByRole("tab", { name: "Members" }).click(); await p.waitForTimeout(900);
-    await p.getByRole("group", { name: "Members" }).getByRole("button", { name: "Marko" }).click(); await p.waitForTimeout(500);
+    await p.getByRole("group", { name: "Members" }).getByRole("button", { name: "Goran" }).click(); await p.waitForTimeout(500);
     await shot(p, "r126now"); await p.close();
     // b: New, Members, the search for tuna across all members: the tuna salad, shared without a name, is found
     p = await fresh(SHARED);
     await p.getByRole("tab", { name: "Members" }).click(); await p.waitForTimeout(900);
-    await draw(p, { bar: BAR("tuna", [], "Newest", "1 of 5 recipes"), hide: ["Protein first", "Sarma", "Davorka's chicken stir fry", "Overnight oats with skyr"],
+    await draw(p, { bar: BAR("tuna", [], "Newest", "1 of 5 recipes"), hide: ["Protein first", "Sarma", "Tamara's chicken stir fry", "Overnight oats with skyr"],
       note: "One search over Members: the title, the foods in it, the cook's name. Tuna finds Tuna salata by its food, in any of the pilot's languages. It was shared without a name, so it says shared by a member. The two chip rows of today (members, kitchens) go: with ten kitchens and thirty members they are a wall. Kitchen and Member are drop-downs in the bar, one line each, with counts inside. The other chips: Moment (by the recipe's share of the day), Fits my day (PD at or above today's target), No cooking, With my foods (every food already in your list). Several at once. The allergy filter stays silent and always on. Sort: Newest, Most made, Highest PD, Quickest (fewest steps), A to Z. The line under the bar says what is shown of what." });
     await shot(p, "r126search"); await p.close();
     // c: New, Members, two filters and a sort: No cooking, Fits my day, Highest PD
     p = await fresh(SHARED);
     await p.getByRole("tab", { name: "Members" }).click(); await p.waitForTimeout(900);
-    await draw(p, { bar: BAR("", ["day", "nocook"], "Highest PD", "2 of 5 recipes · No cooking · Fits my day"), hide: ["Sarma", "Davorka's chicken stir fry", "Overnight oats with skyr"],
+    await draw(p, { bar: BAR("", ["day", "nocook"], "Highest PD", "2 of 5 recipes · No cooking · Fits my day"), hide: ["Sarma", "Tamara's chicken stir fry", "Overnight oats with skyr"],
       note: "Filters stack. No cooking keeps recipes whose steps need no pot (the culinary rules' needsCooking, the same line the day gate uses). Fits my day keeps PD at or above today's target. Highest PD puts Protein first before Tuna salata. A tap on a lit chip clears it; the search and the chips work together." });
     await shot(p, "r126filter"); await p.close();
-    // d: New, Members as Marko sees it: the Member drop-down open, his own line counts the unnamed one too
+    // d: New, Members as Goran sees it: the Member drop-down open, his own line counts the unnamed one too
     const MINE = SHARED.map((r) => (r.id === "s1" || r.id === "s2" ? { ...r, mine: true } : r));
     p = await fresh(MINE);
     await p.getByRole("tab", { name: "Members" }).click(); await p.waitForTimeout(900);
-    SHEET = sheet("MEMBER", [["All members", "5", false], ["You", "2, one without your name", true], ["Darinka", "1", false], ["Davorka", "1", false], ["Without a name", "2", false]]);
+    SHEET = sheet("MEMBER", [["All members", "5", false], ["You", "2, one without your name", true], ["Vesna", "1", false], ["Tamara", "1", false], ["Without a name", "2", false]]);
     await p.evaluate(({ mark }) => {
       for (const t of document.querySelectorAll(".recipe-tile")) { const n = t.querySelector(".tile-name")?.textContent.trim(); if (n !== "Protein first" && n !== "Tuna salata") t.style.display = "none"; }
       const tuna = [...document.querySelectorAll(".recipe-tile")].find((x) => x.querySelector(".tile-name")?.textContent.trim() === "Tuna salata"); if (tuna) { const sm = tuna.querySelector(".recipe-tile-body small"); if (sm) { sm.textContent = "shared by you, without your name"; sm.style.cssText = mark + ";display:inline-block;padding:2px 6px"; } }

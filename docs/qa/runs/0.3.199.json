@@ -662,7 +662,7 @@
   },
   {
    "file": "idea-and-swap.cjs",
-   "about": "JOURNEY (0.2.129, DT148, board Stories100 version 2; Tester 3, UX2 and Bug 1; Coach Milan 28 October 23:10 and 23:39 Go): Marko asked for a cheesecake from the box on top of the Plate. While Chef Mealan works, a card that moves and counts the seconds. The idea is to read: its foods as points with grams, How to make it, then Put it on my plate; nothing to edit on the card. Chef Mealan is told where you shop. On the Plate, one line says swipe left to swap, right to remove; + Add a food sits right under the last food and opens the search there. Swap (rule C51) lists the same kind first, your foods before the basic foods sold where you shop, never the food swapped away under another name; other kinds wait behind one line. One word: + Add. Changed by story DT301 (0.3.149, board Stories223; Coach Milan 14 November 21:02 and 21:08 Go): Find ideas asks Chef Mealan; an idea is kept with its steps when it goes on the plate (or on Save in My recipes), not by itself.",
+   "about": "JOURNEY (0.2.129, DT148, board Stories100 version 2; Tester 3, UX2 and Bug 1; Coach Milan 28 October 23:10 and 23:39 Go): Goran asked for a cheesecake from the box on top of the Plate. While Chef Mealan works, a card that moves and counts the seconds. The idea is to read: its foods as points with grams, How to make it, then Put it on my plate; nothing to edit on the card. Chef Mealan is told where you shop. On the Plate, one line says swipe left to swap, right to remove; + Add a food sits right under the last food and opens the search there. Swap (rule C51) lists the same kind first, your foods before the basic foods sold where you shop, never the food swapped away under another name; other kinds wait behind one line. One word: + Add. Changed by story DT301 (0.3.149, board Stories223; Coach Milan 14 November 21:02 and 21:08 Go): Find ideas asks Chef Mealan; an idea is kept with its steps when it goes on the plate (or on Save in My recipes), not by itself.",
    "pass": true,
    "seconds": 22,
    "checks": [
@@ -1156,7 +1156,7 @@
     },
     {
      "ok": true,
-     "text": "DT126c: Made by: all, me, the coach, the cooks with counts, a member without a name: All10,Me4, one shared without your name,Your coach1,All members5,Darinka1,Marko1,Nina1,A member without a name2"
+     "text": "DT126c: Made by: all, me, the coach, the cooks with counts, a member without a name: All10,Me4, one shared without your name,Your coach1,All members5,Vesna1,Goran1,Nina1,A member without a name2"
     },
     {
      "ok": true,
@@ -1168,7 +1168,7 @@
     },
     {
      "ok": true,
-     "text": "DT126: Fits my day drops Darinka's sarma, PD 5.9 under your 6.5; your own sarma stays: 9 of 10 recipes · Fits my day · Clear all"
+     "text": "DT126: Fits my day drops Vesna's sarma, PD 5.9 under your 6.5; your own sarma stays: 9 of 10 recipes · Fits my day · Clear all"
     },
     {
      "ok": true,
@@ -1356,7 +1356,7 @@
     },
     {
      "ok": true,
-     "text": "your dishes in the order of a meal with their dish, then the others: Bruschetta about 184 kcal · 6 g protein Starter | Meatballs, mine about 465 kcal · 27 g protein Main | Marko's quesadilla about 411 kcal · 32 g protein"
+     "text": "your dishes in the order of a meal with their dish, then the others: Bruschetta about 184 kcal · 6 g protein Starter | Meatballs, mine about 465 kcal · 27 g protein Main | Goran's quesadilla about 411 kcal · 32 g protein"
     },
     {
      "ok": true,
@@ -1396,7 +1396,7 @@
     },
     {
      "ok": true,
-     "text": "each plate with its line, weight and course; one not sure: Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched | Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched | Marko's quesadilla Kesadilja sa piletinom / Kesadilja sa sirom not sure"
+     "text": "each plate with its line, weight and course; one not sure: Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched | Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched | Goran's quesadilla Kesadilja sa piletinom / Kesadilja sa sirom not sure"
     },
     {
      "ok": true,
@@ -1468,7 +1468,7 @@
     },
     {
      "ok": true,
-     "text": "Send it hands one picture to the share sheet: [{\"title\":\"Marko's quesadilla\",\"files\":[{\"name\":\"marko-s-quesadilla.jpg\",\"type\":\"image/jpeg\",\"size\":119132}]}]"
+     "text": "Send it hands one picture to the share sheet: [{\"title\":\"Goran's quesadilla\",\"files\":[{\"name\":\"goran-s-quesadilla.jpg\",\"type\":\"image/jpeg\",\"size\":119132}]}]"
     },
     {
      "ok": true,
@@ -1508,7 +1508,7 @@
     },
     {
      "ok": true,
-     "text": "it asks when; your two dishes and the one meal's total, not Marko's"
+     "text": "it asks when; your two dishes and the one meal's total, not Goran's"
     },
     {
      "ok": true,

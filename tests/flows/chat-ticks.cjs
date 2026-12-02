@@ -1,4 +1,4 @@
-// DT153 (0.2.132, canvas Page 2, board Stories105; Coach Milan 29 October 10:22 to 10:55 "Go", Tester 3 Marko's screen): a done
+// DT153 (0.2.132, canvas Page 2, board Stories105; Coach Milan 29 October 10:22 to 10:55 "Go", Tester 3 Goran's screen): a done
 // row in the chat is a plain green tick, not a pill: ✓ On the plate, ✓ Out, ✓ In the plan. Undo sits under the tick while the
 // chat is open and puts things back as they were. Back to the plate becomes the main button after the first Add. The chat's
 // head stays at the top and says where you came from: Back to the plate, Back to the plan, or Close. Swap and Move: chat-kinds.

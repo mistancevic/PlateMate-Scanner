@@ -103,7 +103,7 @@ def row(rid, title, parts, shots, nid=None, at=0):
     hs = [B.screen(f"{nid or rid}{chr(97 + at + i)}", i, y, t, n, st, wd) for i, (t, n, st, wd) in enumerate(shots)]
     y = rowEnd(c, *hs)
 row("DT259", "Sign in with any email", [
-  ("Coach Milan, 8 November 08:11 and 08:21", "Dajana applied for the beta with Hotmail. Only Google works, and there was no warning. So we can have any email sign up."),
+  ("Coach Milan, 8 November 08:11 and 08:21", "Ivana applied for the beta with Hotmail. Only Google works, and there was no warning. So we can have any email sign up."),
   ("Now", "Sign in is Google only. The beta form and the invite form take any email, so a Hotmail or a work email gets an invite it cannot use."),
   ("New", "Sign in offers Continue with Google, or your email: Chef Mealan sends a link, one tap and you are in. No password. Check your inbox names spam."),
   ("Your part", "In the Firebase console: Authentication, Sign-in method, Email/Password, turn on Email link. About 2 minutes."),
@@ -116,7 +116,7 @@ row("DT259", "The link on another phone, and Delete my account", [
   ("New", "Menu, Delete my account opens its own screen: what goes, in words, Export my data first, then the check that it is you. A link for an email account, Continue with Google for a Google one. Nothing is deleted before that check, for both."),
 ], [("New: another phone", "r259d", "changed", "Which email is this link for?"), ("New: Delete my account", "r259e", "changed", "What goes, Export first, then the link.")], nid="DT259", at=3)
 row("DT259", "Remove old invites", [
-  ("Coach Milan, 8 November 08:11", "I had to revoke it but also there is no option for me to delete it. Also there is one from Dada that was revoked."),
+  ("Coach Milan, 8 November 08:11", "I had to revoke it but also there is no option for me to delete it. Also there is one from Tami that was revoked."),
   ("Now", "Revoke closes an invite. It then stays in Clients, Invites for good."),
   ("New", "remove on a revoked or an expired invite takes it out of the list. A used invite stays: it ties a client to you."),
 ], [("Now: Clients, Invites", "r259f", "draft", "Revoked stays."), ("New: remove", "r259g", "changed", "On revoked and expired."), ("New: after remove", "r259h", "changed", "Used stays.")], nid="DT259", at=5)

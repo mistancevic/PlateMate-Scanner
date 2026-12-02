@@ -1,5 +1,5 @@
 // JOURNEY (0.2.120, board Stories93 version 3, DT136; Milan 27 October 18:23 to 28 October 14:59, "DT136. Can go"; Tester 3):
-// foods by place. Marko shops in Limassol; Belgrade's foods and members' foods seen in Belgrade wait behind their chip; a
+// foods by place. Goran shops in Limassol; Belgrade's foods and members' foods seen in Belgrade wait behind their chip; a
 // basic food takes Limassol's name. Where I shop is one list of places: home always on, another place's switch, its starter
 // foods the first time, Delete unused keeps what was used. A trip on Plan puts its place on and tags the foods added then.
 const { chromium } = require("playwright");
