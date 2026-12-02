@@ -123,7 +123,9 @@
       "id": "DT363",
       "title": "Recipe builder from every way in the product model, and a long press on Recipes",
       "epic": "plate",
-      "state": "next",
+      "state": "now",
+      "board": "Stories319",
+      "where": "Page 6",
       "why": "Coach Milan 2 December 2026, 09:59: What about Recipe builder? When that will come? 10:00: It is complex to reach Recipe builder. 10:02: Yes (record it, brainstorm after B152). We can add shortcut quick access by making long press on My Recipes button on the bottom menu. Feature like quick access to camera for scanning.",
       "found": "Main, 0.3.215: one way in only, Recipes > My meals > a dish > Prep steps (DT346, 0.3.211). The product model's line Recipe builder names four: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe. Three are not built. B152 (a recipe crafted on the Plate) meets the same gap. The long press on Plate (DT309, 0.3.153) opens a small menu with the camera: the same kind of shortcut.",
       "open": "[\"The long press on Recipes: what it opens. An empty Recipe builder meets R8 (no empty New recipe button; preparing starts from a dish): R8 changes first, by Coach Milan's word, or the shortcut opens a dish to start from.\", \"Brainstorm after B152.\"]"

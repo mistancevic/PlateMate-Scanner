@@ -1,0 +1,43 @@
+{
+ "id": "DT363",
+ "title": "Recipe builder is hard to reach: one menu of four starts, in My recipes and on a long press of Recipes",
+ "boardTitle": "DT363: Add a recipe becomes one menu of four starts: New recipe, From my plate, From a meal I ate, From a link or screenshots. In My recipes, and on a long press of Recipes from any tab",
+ "short": "Add a recipe: New recipe, From my plate, From a meal I ate, From a link or screenshots; the same menu on a long press of Recipes",
+ "opportunity": {
+  "from": "Coach Milan 2 December 2026: 09:59 What about Recipe builder? 10:00 It is complex to reach Recipe builder. 10:02 a long press on Recipes, like the camera's on Plate. 23:35 to 23:38: R8 changes; the four starts in one menu; Add a recipe in My recipes opens it too; draw it.",
+  "job": "Start a recipe of my own from where I am: from nothing, from what is on my Plate, from a meal I ate, or from a link.",
+  "kind": "Only one way in: Recipes, My meals, a dish, Prep steps. R8 held that a recipe never starts empty.",
+  "why_now": "Recipe builder came in 0.3.211 and hardly anyone finds it. B152 showed a tester making a recipe on the Plate, with no way from there to the builder."
+ },
+ "problem": "Recipe builder opens only from a dish in My meals: three taps deep, and only for a meal already eaten. Add a recipe in My recipes takes a link or screenshots only. A recipe I have in my head, or the dish on my Plate, has no way into the builder.",
+ "story": "As a cook, I want one place that starts a recipe of mine in the way I have it at hand, so that I write it while I think of it.",
+ "now": "In main, 0.3.216: My recipes shows the card Add a recipe with Use a screenshot and Paste a link. Recipe builder: Recipes, My meals, a dish, Prep steps. A long press on Recipes does nothing more than a tap.",
+ "found": "Edit recipe on a recipe already opens the page in edit with the label Recipe builder, so that door is in place. The Steps card on the Plate (Draft the steps with Chef Mealan, Write my own) writes the steps on the Plate itself, as DT312 agreed; turning those into doors to Recipe builder changes the Plate's cooking. Proposed as a ticket of its own, DT364, not on this board unless you say.",
+ "proposed": "1. Add a recipe in My recipes becomes one card of four lines, in this order: New recipe, From my plate, From a meal I ate, From a link or screenshots (its two buttons stay under it). 2. New recipe opens Recipe builder empty: no name, no foods; Save to My recipes saves it, Cancel writes nothing. 3. From my plate opens Recipe builder with the Plate's name and foods; the Plate stays as it is. With an empty plate the line says Your plate is empty and does nothing. 4. From a meal I ate opens My meals, where a dish's Prep steps opens the builder as now. 5. A long press on Recipes in the bottom menu, from any tab, opens the same four lines in a small menu above the icon, as the long press on Plate does; X or a tap outside closes it. A short tap opens Recipes as now. 6. Every recipe says where it came from (R7): one more source, Written in Recipe builder, for New recipe.",
+ "looked_at": "An empty Recipe builder straight from the long press: it hides the other three starts (Coach Milan 23:36: how do we tell them apart). A new button beside Add a recipe: two buttons for one job (23:37). Keeping R8 as it was, with no empty start: Coach Milan 23:35, it changes.",
+ "decision": "Drawn 2 December 2026 for Coach Milan's Go. Product model version 1.6 (R8 changed 23:38) is in place. No code before Go.",
+ "ac": [
+  {"id": "AC1", "title": "Four starts", "text": "Given My recipes, when I look at Add a recipe, then it shows New recipe, From my plate, From a meal I ate and From a link or screenshots, in this order, with Use a screenshot and Paste a link under the last"},
+  {"id": "AC2", "title": "New recipe", "text": "Given the card, when I tap New recipe, then Recipe builder opens with no name and no foods; Save to My recipes saves one recipe once it has a name and a food; Cancel writes nothing"},
+  {"id": "AC3", "title": "From my plate", "text": "Given foods on the Plate, when I tap From my plate, then Recipe builder opens with the Plate's name and foods, and the Plate stays as it is; given an empty plate, the line says Your plate is empty and does nothing"},
+  {"id": "AC4", "title": "From a meal I ate", "text": "Given the card, when I tap From a meal I ate, then My meals opens, and a dish's Prep steps opens Recipe builder as now"},
+  {"id": "AC5", "title": "Long press", "text": "Given any tab, when I press and hold Recipes in the bottom menu, then the small menu Add a recipe opens above it with the same four lines; X or a tap outside closes it and nothing else happens; a short tap opens Recipes as now"},
+  {"id": "AC6", "title": "Link from the menu", "text": "Given the small menu, when I tap From a link or screenshots, then My recipes opens at Add a recipe, with Use a screenshot and Paste a link"},
+  {"id": "AC7", "title": "Where it came from", "text": "Given a recipe saved from New recipe or From my plate, when I open it, then its line says Written in Recipe builder, or From my plate"},
+  {"id": "AC8", "title": "Stored data", "text": "Given Save to My recipes, when the app is closed and opened, on the phone and from the account, then the recipe is there once, and every other recipe, meal and photo is as it was; nothing is written before Save"},
+  {"id": "AC9", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the card and the small menu show, then every line fits and each start is one tap of 44 px or more"}
+ ],
+ "unchanged": [
+  "My meals, a dish's page and its Prep steps.",
+  "Edit recipe on a recipe: Recipe builder in edit, as now.",
+  "The Steps card on the Plate (Draft the steps, Write my own): as now, see DT364.",
+  "The long press on Plate and its camera menu.",
+  "Use a screenshot and Paste a link: what they do."
+ ],
+ "checks": "Full: Save to My recipes writes a recipe. Unit tests (an empty recipe and one from the Plate, through an account in memory), the build, every walkthrough with a new one, the German sweep at 360 px. What the checks cannot show: whether people find the long press; a long press on a phone with a slow touch.",
+ "details": [
+  "The card's lines are buttons the width of the card, each 56 px with a short second line; From my plate names the Plate's dish and its count of foods.",
+  "The small menu takes the place and the closing of the Plate's camera menu (DT309), with a list in place of the modes.",
+  "Recipe builder says its name at every door (product model, Recipe builder)."
+ ]
+}

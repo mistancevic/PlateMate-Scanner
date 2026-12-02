@@ -87,7 +87,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 2 December 2026, 21:20 (0.3.216: B152 built)
+## State, 2 December 2026, 23:45 (product model 1.6; DT363 drawn, waits for Go)
+
+- Product model 1.6 (commit a7629aa; Project note claude/chef-mealan-product-model.md updated): R8 changed by Coach Milan 23:35 to 23:38. A recipe starts in one menu, Add a recipe, of four lines: New recipe (Recipe builder empty), From my plate (Recipe builder with the Plate's foods), From a meal I ate (My meals), From a link or screenshots. The button Add a recipe in My recipes opens it; a long press on Recipes in the bottom menu opens it from any tab. Nothing saved until Save to My recipes. The word Recipe builder lists the doors.
+- DT363 drawn: board on Page 6 (Stories319, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories319) at y 211804, h 4731; next board at y 216535. AC1 to AC9, checks Full. Waits for Go. Open at Go: R7 gets one more source, Written in Recipe builder (AC7). Files: design/boards/shotDT363.cjs (evals the seed of tests/flows/my-meals.cjs; pictures in /home/claude/boards/rs363; 63-3ct and 63-6at are the top 1100 px of 63-3c and 63-6a, cut by a python step), genDT363.py, ticketDT363.json, heightsDT363.json, assetsDT363.json. Canvas version 1796251476-b496. Kanban: DT363 in Now.
+- Found while drawing: Edit recipe already opens Recipe builder (label recipe.editingTheRecipe); the Plate's Steps card (Draft the steps, Write my own) writes steps on the Plate (DT312): proposed as DT364, not recorded until he says.
+
+## Before that, 2 December 2026, 21:20 (0.3.216: B152 built), still true
 
 B152 is built and done: merged into main as 0.3.216 (merge commit 602a5d1089, tag v0.3.216 local, branch pm216 pushed). Go 2 December 20:05. On Opus 5.5. Checks Full: 850 unit tests (src/b152.test.ts: the match, the count, the recipe through an account in memory), the build, 260 of 260 walkthroughs in 38 minutes (docs/qa/runs/0.3.216.json; plate-ask failed once on the new rule, its plate is now eggs and oats, rerun merged), new walkthrough tests/flows/photo-portion.cjs (PORT 3633; AC1 to AC9, closes and opens after every write, Srpski and German at 360 px; SHOTS=<dir> keeps pictures).
 
