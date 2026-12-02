@@ -85,7 +85,7 @@ class Component extends DCLogic {{
 W = SX + 3 * (SW + GAP) - GAP + 70
 B = Board(); y = 30
 cy = storyCard(B, y, "DT136", "Foods by place: home, a trip, and taking a place out", [
-  ("Milan, 27 October 18:23 to 20:29", "Three cases. Home: where I live, shop and cook, one place, its starter foods. A trip: short term, part of the calendar, a setting to turn its foods on or off in the search. Marko: he had Belgrade's list and must be able to take it out. A food has a tag for the place where it was bought or sold, so it stays there and comes back when that city is chosen."),
+  ("Milan, 27 October 18:23 to 20:29", "Three cases. Home: where I live, shop and cook, one place, its starter foods. A trip: short term, part of the calendar, a setting to turn its foods on or off in the search. Goran: he had Belgrade's list and must be able to take it out. A food has a tag for the place where it was bought or sold, so it stays there and comes back when that city is chosen."),
   ("Why, from the code", "Members' foods come from every place, each row saying seen in Belgrade; and a basic food keeps the name of the place it was added in (Pileća prsa, sirova). A food has no place today."),
   ("The tag", "Every food knows where it is sold: the place you are in when you add it (scanned, typed, taken from a member, from a recipe or a screenshot), or your trip's place on the trip's days. A food can have several places, or be sold everywhere (eggs, oats, the basic foods). You can change it on the food's card."),
   ("The search", "Shows your place, foods sold everywhere, and a trip's place while its switch is on. Chips: Foods from Limassol, Belgrade · 14, All places. Other places' foods are kept, never shown by surprise, and come back when you pick that place. A basic food takes the name of where you are now."),
@@ -97,7 +97,7 @@ y = h
 cy = storyCard(B, y, "DT136", "Home, and taking a place out: one list", [
   ("Milan, 28 October 14:51", "Add starter foods for Limassol should be part of the city listed, so it can be activated and deactivated. No need to have two places."),
   ("One list", "Where I shop and cook is one list of places. Home is where you live, shop and cook: always on, its foods always in your search. Every other place has a switch. On puts its foods in your search; the first time, its starter foods come with it. Off takes them out of the search and keeps them. Make it home moves your home; the old home gets a switch."),
-  ("For Marko", "Belgrade: off. Nothing from Belgrade shows in Limassol; his logs and recipes stay. Delete 9 unused removes the ones he never touched, if he wants them gone."),
+  ("For Goran", "Belgrade: off. Nothing from Belgrade shows in Limassol; his logs and recipes stay. Delete 9 unused removes the ones he never touched, if he wants them gone."),
   ("Foods already in a library", "Read from the name: a basic food named in Serbian came from Belgrade or Serbia; a member's copy says where it was seen; the fifty Cypriot foods are Limassol. A food with no clue is sold everywhere and always shows."),
 ])
 h = rowEnd(cy,

@@ -68,7 +68,7 @@ const PORT = "3301", U = `http://127.0.0.1:${PORT}`;
       row("Munich", "About twenty starter foods", off) + row("Madrid", "About twenty starter foods", off) +
       row("Germany, Austria, Switzerland, Serbia, Spain, Cyprus, elsewhere", "Seven more places", '<a class="link">Show</a>');
   }, { mark });
-  await noteAfter("section.card", "New: one list. The place and its starter foods are the same row. Home is on and stays on. Belgrade, for Marko: off, its foods kept. Munich and Madrid: switching one on adds its starter foods the first time. Make it home moves your home.");
+  await noteAfter("section.card", "New: one list. The place and its starter foods are the same row. Home is on and stays on. Belgrade, for Goran: off, its foods kept. Munich and Madrid: switching one on adds its starter foods the first time. Make it home moves your home.");
   await shot("r136d");
 
   // DT136e, new: a trip on Plan

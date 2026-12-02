@@ -91,7 +91,7 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
 
   // CO2: Members, at your portion; another member's recipes, one with your declared allergy
   const as = (who, body) => api("/api/members", { method: "POST", headers: { "Content-Type": "application/json", "x-local-as": who }, body: JSON.stringify(body) });
-  await as("nina", { recipe: stir, cover: pic, coverKind: "drawn", named: true, name: "Nina Bokic" });
+  await as("nina", { recipe: stir, cover: pic, coverKind: "drawn", named: true, name: "Nina Lukic" });
   await as("member", { recipe: salmon, cover: pic, coverKind: "photo", named: false });
   await as("member", { recipe: toast, cover: null, coverKind: "drawn", named: false });
   // Changed by story DT126c (0.2.106, board Stories74): no tabs; Made by: members is the members' part of the one list

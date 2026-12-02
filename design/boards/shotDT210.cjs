@@ -65,7 +65,7 @@ const mark = "outline:3px solid #2e7be8;outline-offset:3px;border-radius:10px", 
   // f: new, the client's page with tabs inside it
   p = await fresh(); await toClients(p); await p.locator(".bottom-nav button").filter({ hasText: "Clients" }).click(); await p.waitForTimeout(900);
   const row = p.locator(".client-row, .menu-row.client, [class*=client-row]").first();
-  if (await row.count()) await row.click(); else await p.locator("main button").filter({ hasText: /Nina|Lena|Mia|Tom|Sara/ }).first().click();
+  if (await row.count()) await row.click(); else await p.locator("main button").filter({ hasText: /Nina|Lena|Petra|Tom|Sara/ }).first().click();
   await p.waitForTimeout(900);
   await p.evaluate(({ mark }) => { const h = document.querySelector("header h1"); if (h) h.textContent = "Clients";
     const first = document.querySelector("main > *:not(script)"); const tabs = document.createElement("div"); tabs.setAttribute("role", "tablist"); tabs.style.cssText = mark + ";display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap";

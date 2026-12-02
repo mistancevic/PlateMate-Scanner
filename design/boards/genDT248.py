@@ -103,7 +103,7 @@ def row(rid, title, parts, shots):
     hs = [B.screen(f"{rid}{chr(97 + i)}", i, y, t, n, st, wd) for i, (t, n, st, wd) in enumerate(shots)]
     y = rowEnd(c, *hs)
 row("DT248", "Voice in the app's language", [
-  ("Coach Milan, 7 November 05:54", "Tested with Darinka in a loud room, Srpski on, an English recipe: the voice felt English only. Its own item, with a board (06:01)."),
+  ("Coach Milan, 7 November 05:54", "Tested with Vesna in a loud room, Srpski on, an English recipe: the voice felt English only. Its own item, with a board (06:01)."),
   ("Now", "Cook mode listens in Srpski and hears Srpski, English and German commands; Chef Mealan's answers are spoken in Srpski. Every other line it says is English, in an English voice. Say what you have on the Plate listens in English only."),
   ("New", "Every line cook mode says out loud is in the app's language, in a voice of that language. The step's own words are read in the recipe's language. Say what you have listens in the app's language. The words on the cook mode screen (Close, Back, Repeat) go with DT243."),
 ], [("Now: cook mode in Srpski", "r248a", "draft", "Listens in Srpski, says English."), ("New: says it in Srpski", "r248b", "changed", "The recipe's words in its own language."), ("New: Say what you have", "r248c", "changed", "Listens in Srpski.")])

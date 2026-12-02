@@ -58,7 +58,7 @@ const IDEA = { idea: { title: "Cheesecake cup", why: "Creamy and sweet like chee
   await page.mouse.up(); await page.waitForTimeout(800);
   const swapNames = await page.locator(".sheet .row-text b").allInnerTexts(); console.log("swap now:", swapNames.join(" | "));
   await page.evaluate((m) => { const x = document.querySelector(".sheet"); if (x) x.style.cssText += ";" + m; }, mark);
-  await page.evaluate((NOTE) => { const x = document.querySelector(".sheet"); const d = document.createElement("div"); d.className = "dt-note"; d.style.cssText = NOTE; d.textContent = "Now: swipe Quark to swap. First comes Quark again (Magerquark), the food Marko doesn't know. Then skyr, cottage cheese, Greek yogurt, whey, milk, biscuits, fruit, almonds, ice cream: one list, sorted by PD, whatever kind of food it is. A basic food sold in Limassol that is not in the library never shows."; x.prepend(d); x.style.maxHeight = "86dvh"; }, NOTE);
+  await page.evaluate((NOTE) => { const x = document.querySelector(".sheet"); const d = document.createElement("div"); d.className = "dt-note"; d.style.cssText = NOTE; d.textContent = "Now: swipe Quark to swap. First comes Quark again (Magerquark), the food Goran doesn't know. Then skyr, cottage cheese, Greek yogurt, whey, milk, biscuits, fruit, almonds, ice cream: one list, sorted by PD, whatever kind of food it is. A basic food sold in Limassol that is not in the library never shows."; x.prepend(d); x.style.maxHeight = "86dvh"; }, NOTE);
   await page.waitForTimeout(400); await page.screenshot({ path: `${R}/r148c.png` }); console.log("shot r148c");
   await page.keyboard.press("Escape"); await page.goto(U + "/"); await page.waitForTimeout(500);
   // d, now: the plate after Quark is removed: Add is far below

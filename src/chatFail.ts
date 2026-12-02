@@ -1,4 +1,4 @@
-// DT152 (0.2.132, board Stories104; Coach Milan 29 October 10:22, from Tester 3 Marko's testing): when Chef Mealan does not
+// DT152 (0.2.132, board Stories104; Coach Milan 29 October 10:22, from Tester 3 Goran's testing): when Chef Mealan does not
 // answer in the chat, the failure is his answer under the question, with Ask again; and the question from the Plate fits the server.
 import { w } from "./words";
 // DT152 (0.2.132): why an answer failed, in one line in his voice

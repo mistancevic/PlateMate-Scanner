@@ -44,16 +44,16 @@ const STUB = () => {
     const small = await page.locator(".signin-panel button, .signin-panel input").evaluateAll((xs) => xs.filter((x) => x.getBoundingClientRect().height > 0 && x.getBoundingClientRect().height < 44).map((x) => x.className));
     ok(small.length === 0, "every button and the field at least 44 px: " + small.join(", "));
     // 2. a wrong email is named; a right one sends the link
-    await page.locator(".si-email").fill("dajana@hotmail"); await page.locator(".si-send").click(); await page.waitForTimeout(200);
+    await page.locator(".si-email").fill("ivana@example"); await page.locator(".si-send").click(); await page.waitForTimeout(200);
     ok(await text(page, ".si-err") === "Check the email.", "an email without its ending: Check the email.");
-    await page.locator(".si-email").fill("Dajana@Hotmail.com "); await page.locator(".si-send").click(); await page.waitForTimeout(300);
+    await page.locator(".si-email").fill("Ivana@Example.com "); await page.locator(".si-send").click(); await page.waitForTimeout(300);
     const sent = await page.evaluate(() => window.__sent);
-    ok(sent.length === 1 && sent[0][0] === "dajana@hotmail.com" && sent[0][1] === "signin", "the link goes to the email, small letters: " + JSON.stringify(sent));
+    ok(sent.length === 1 && sent[0][0] === "ivana@example.com" && sent[0][1] === "signin", "the link goes to the email, small letters: " + JSON.stringify(sent));
     ok(await text(page, ".signin-panel h2") === "Check your inbox", "Check your inbox");
-    ok(/We sent a link to dajana@hotmail\.com\./.test(await text(page, ".si-sent")), "it names the email");
+    ok(/We sent a link to ivana@example\.com\./.test(await text(page, ".si-sent")), "it names the email");
     ok(/Look in spam/.test(await text(page, ".signin-panel .si-line")), "it names spam");
     ok(await page.locator(".si-again").isDisabled() && /Send it again in 1:00|Send it again in 0:59/.test(await text(page, ".si-again")), "Send it again waits: " + await text(page, ".si-again"));
-    ok(await page.evaluate(() => localStorage.getItem("chefmealan-link-email")) === "dajana@hotmail.com", "the email is kept on this phone for the link");
+    ok(await page.evaluate(() => localStorage.getItem("chefmealan-link-email")) === "ivana@example.com", "the email is kept on this phone for the link");
     await page.clock.fastForward(30_000); await page.waitForTimeout(200);
     ok(/in 0:3\d/.test(await text(page, ".si-again")), "half a minute later it still waits: " + await text(page, ".si-again"));
     await page.clock.fastForward(31_000); await page.waitForTimeout(200);
@@ -66,10 +66,10 @@ const STUB = () => {
     ok(await page.locator(".signin-panel").count() === 0, "Cancel closes it");
     await page.context().close();
     // 3. the link back on the same phone: no question
-    page = await fresh("dajana@hotmail.com");
+    page = await fresh("ivana@example.com");
     await page.goto(U + "/?home&for=signin&apiKey=k&oobCode=abc&mode=signIn"); await page.waitForTimeout(900);
     const fin = await page.evaluate(() => window.__finished);
-    ok(fin.length === 1 && fin[0][0] === "dajana@hotmail.com" && fin[0][1] === "signin", "the same phone signs in with the kept email: " + JSON.stringify(fin));
+    ok(fin.length === 1 && fin[0][0] === "ivana@example.com" && fin[0][1] === "signin", "the same phone signs in with the kept email: " + JSON.stringify(fin));
     ok(!page.url().includes("oobCode"), "the link leaves the address bar");
     ok(await page.evaluate(() => localStorage.getItem("chefmealan-link-email")) === null, "the kept email goes once used");
     await page.context().close();
@@ -78,8 +78,8 @@ const STUB = () => {
     await page.goto(U + "/?home&for=signin&apiKey=k&oobCode=abc&mode=signIn"); await page.waitForTimeout(900);
     ok(await text(page, ".signin-panel h2") === "Which email is this link for?", "another phone asks for the email");
     ok(await page.locator(".si-finish").isDisabled(), "Sign in waits for an email");
-    await page.locator(".si-email").fill("dajana@hotmail.com"); await page.locator(".si-finish").click(); await page.waitForTimeout(300);
-    ok(JSON.stringify(await page.evaluate(() => window.__finished)) === JSON.stringify([["dajana@hotmail.com", "signin"]]), "it signs in with the typed email");
+    await page.locator(".si-email").fill("ivana@example.com"); await page.locator(".si-finish").click(); await page.waitForTimeout(300);
+    ok(JSON.stringify(await page.evaluate(() => window.__finished)) === JSON.stringify([["ivana@example.com", "signin"]]), "it signs in with the typed email");
     await page.context().close();
     // 5. in Srpski and German
     for (const [l, h, s] of [["sr-Latn", "Prijava", "Pošalji mi link"], ["de", "Anmelden", "Schick mir einen Link"]]) {

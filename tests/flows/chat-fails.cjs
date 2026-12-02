@@ -1,4 +1,4 @@
-// DT152 (0.2.132, canvas Page 2, board Stories104; Coach Milan 29 October 10:22 and 10:55 "Go", from Tester 3 Marko's testing):
+// DT152 (0.2.132, canvas Page 2, board Stories104; Coach Milan 29 October 10:22 and 10:55 "Go", from Tester 3 Goran's testing):
 // when Chef Mealan doesn't answer, the chat says so as his answer, right under the question: the reason in one line, and
 // Your question and the plate are kept. Ask again sends the same question; Back to the plate when the chat came from the
 // Plate. The app's message at the bottom is not used for it. After Ask again the failed line greys, with Asked again.

@@ -48,7 +48,7 @@ const R = {
   ok((await call("/api/members/name?check=Mi"))[1].ok === false && (await call("/api/members/name", null, { name: "Mi lan" }))[0] === 400, "MB: too short or with a space is refused");
   await call("/api/members", "testerthree", { recipe: R.souvla, cover: null, coverKind: "drawn", named: true });
   await call("/api/members", "testerthree", { recipe: R.koupepia, cover: null, coverKind: "drawn", named: true });
-  await call("/api/members", "nina", { recipe: R.stir, cover: null, coverKind: "drawn", named: true, name: "Nina Bokic" });
+  await call("/api/members", "nina", { recipe: R.stir, cover: null, coverKind: "drawn", named: true, name: "Nina Lukic" });
   await call("/api/members", "member", { recipe: R.oats, cover: null, coverKind: "drawn", named: false });
   const list = (await call("/api/members"))[1].recipes;
   ok(list.find((r) => r.title === R.stir.title).name === "Nina" && list.find((r) => r.title === R.oats.title).name === "" && !JSON.stringify(list).includes("local-"), "MB: an earlier first name share gets that name; no name stays no name; who holds it never leaves the server");

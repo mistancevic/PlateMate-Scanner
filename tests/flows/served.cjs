@@ -104,7 +104,7 @@ const READS = [
     await page.locator(".sv-plate .pp-gallery input[type=file]").setInputFiles(file); await page.waitForTimeout(2200);
     s = await st();
     ok(s.served.length === 3 && s.served[0].name === "Chicken quesadilla" && s.served[0].mine === false && new Set(s.served.map((x) => x.visit)).size === 1 && s.feedback.length === 0, "a third plate, someone else's, in the same visit; still nothing logged");
-    await page.locator(".sv-name").fill("Marko's quesadilla"); await page.waitForTimeout(300);
+    await page.locator(".sv-name").fill("Goran's quesadilla"); await page.waitForTimeout(300);
     // ---- 4. Recipes: the visit as one card ----
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(900);
     const g = page.locator(".sv-group");
@@ -112,7 +112,7 @@ const READS = [
     ok(await page.evaluate(() => { const a = document.querySelector(".sv-group"), b = [...document.querySelectorAll(".rc-group")].find((x) => !x.classList.contains("sv-group")); return !!a && !!b && a.getBoundingClientRect().top < b.getBoundingClientRect().top; }), "above Made by me");
     ok(/Saturday.* 7 November, lunch/.test(await text(".sv-visit-title b")), "with no note the visit is the day and the meal: " + await text(".sv-visit-title b"));
     const rows = await g.locator(".sv-row").allInnerTexts();
-    ok(rows.length === 3 && /Bruschetta/.test(rows[0]) && /Starter/.test(rows[0]) && /Meatballs, mine/.test(rows[1]) && /Main/.test(rows[1]) && /Marko's quesadilla/.test(rows[2]) && !/Main|Starter/.test(rows[2]), "your dishes in the order of a meal with their dish, then the others: " + rows.map((x) => x.replace(/\n/g, " ")).join(" | "));
+    ok(rows.length === 3 && /Bruschetta/.test(rows[0]) && /Starter/.test(rows[0]) && /Meatballs, mine/.test(rows[1]) && /Main/.test(rows[1]) && /Goran's quesadilla/.test(rows[2]) && !/Main|Starter/.test(rows[2]), "your dishes in the order of a meal with their dish, then the others: " + rows.map((x) => x.replace(/\n/g, " ")).join(" | "));
     ok(/Mine · about [\d,]+ kcal · \d+ g protein/.test(await text(".sv-part")) && /Others at the table/.test(await text(".sv-visit")), "Mine with its total, then Others at the table: " + await text(".sv-part"));
     // the chip shows Served alone
     // changed by DT347 (0.3.199): Served is a row of the Filters panel, under For me; Show N recipes closes the panel
@@ -137,12 +137,12 @@ const READS = [
     ok(menuAsked && menuAsked.plates.length === 3 && menuAsked.plates.every((x) => x.id && x.name && x.foods.length && !("photo" in x)) && /^data:image/.test(menuAsked.image), "the read gets the menu's photo and the plates as names and foods, no photo of them");
     ok(/5 lines read/.test(await text(".sv-menu .sv-label")) && await mn.locator(".sv-menu-line").count() === 5 && await mn.locator(".sv-menu-line.on").count() === 2, "five lines as printed; the two matched ones marked");
     const mp = (await mn.locator(".sv-menu-plate").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
-    ok(/Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched/.test(mp[0]) && /Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched/.test(mp[1]) && /Marko's quesadilla Kesadilja sa piletinom \/ Kesadilja sa sirom not sure/.test(mp[2]), "each plate with its line, weight and course; one not sure: " + mp.join(" | "));
+    ok(/Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched/.test(mp[0]) && /Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched/.test(mp[1]) && /Goran's quesadilla Kesadilja sa piletinom \/ Kesadilja sa sirom not sure/.test(mp[2]), "each plate with its line, weight and course; one not sure: " + mp.join(" | "));
     s = await st();
     const after = s.served.find((x) => /Meatballs/.test(x.name));
     ok(after.menu?.grams === 300 && after.items.reduce((n, i) => n + i.grams, 0) === 300 && before.items.reduce((n, i) => n + i.grams, 0) === 245 && after.items.every((i) => i.est && i.est.high - i.est.low < i.grams * 0.32), "the menu's weight is the plate's total (245 g read, 300 g printed), with the menu's tighter range");
     ok(s.servedMenus?.length === 1 && s.servedMenus[0].lines.length === 5 && s.servedMenus[0].asks.length === 1, "the menu is kept with the visit, one question open");
-    ok(/Marko's quesadilla: which one on the menu\?/.test(await text(".sv-menu-ask")) && await mn.locator(".sv-menu-ask .pill").count() === 2 && await mn.getByRole("button", { name: "Neither" }).count() === 1, "the one question: which of the two, or Neither");
+    ok(/Goran's quesadilla: which one on the menu\?/.test(await text(".sv-menu-ask")) && await mn.locator(".sv-menu-ask .pill").count() === 2 && await mn.getByRole("button", { name: "Neither" }).count() === 1, "the one question: which of the two, or Neither");
     ok(/A menu weight is what the kitchen says, often before cooking/.test(await text(".sv-menu .sv-foot")), "the limit is said: a menu weight is the kitchen's word");
     const lowM = await mn.locator("button, label.pill").evaluateAll((xs) => xs.filter((x) => x.getBoundingClientRect().height < 44).map((x) => x.className));
     ok(lowM.length === 0, "every button at least 44 px: " + lowM.join(", "));
@@ -153,9 +153,9 @@ const READS = [
     await mn.locator(".sv-back").click(); await page.waitForTimeout(400);
     ok(await g.getByRole("button", { name: "The menu ›" }).count() === 1 && await g.locator(".sv-menu-btn").count() === 0, "back on Recipes the visit says The menu");
     // ---- 5. a Served plate, open ----
-    await g.locator(".sv-row").filter({ hasText: "Marko's quesadilla" }).click(); await page.waitForTimeout(500);
+    await g.locator(".sv-row").filter({ hasText: "Goran's quesadilla" }).click(); await page.waitForTimeout(500);
     const one = page.locator(".sv-one");
-    ok(await one.locator("h3").innerText() === "Marko's quesadilla" && await one.locator(".sv-mark").count() === 1 && /Café Jadran/.test(await text(".sv-tags")), "the plate opens: its name, the Served mark, the visit");
+    ok(await one.locator("h3").innerText() === "Goran's quesadilla" && await one.locator(".sv-mark").count() === 1 && /Café Jadran/.test(await text(".sv-tags")), "the plate opens: its name, the Served mark, the visit");
     ok(/Read from a photo, not weighed\. A kitchen you did not cook in often uses more oil and butter/.test(await text(".sv-honest")), "the honest line");
     ok(await one.locator(".sv-food").count() === 2 && /^data:image/.test(await one.locator(".sv-photo").getAttribute("src")), "the photo and the foods as read");
     ok(/On the menu: Kesadilja sa sirom, 280 g/.test(await text(".sv-on-menu")) && /The menu gave the weight\. The amounts follow the menu now/.test(await text(".sv-tighter")), "the plate says its line on the menu, and that its amounts follow the menu");
@@ -174,7 +174,7 @@ const READS = [
     ok(dim === "1080x1350", "the picture is 1080 by 1350: " + dim);
     await sh.getByRole("button", { name: "Send it ›" }).click(); await page.waitForTimeout(600);
     const shared = await page.evaluate(() => window.__shared);
-    ok(shared.length === 1 && shared[0].files.length === 1 && shared[0].files[0].type === "image/jpeg" && /^marko-s-quesadilla\.jpg$/.test(shared[0].files[0].name) && shared[0].files[0].size > 20000, "Send it hands one picture to the share sheet: " + JSON.stringify(shared));
+    ok(shared.length === 1 && shared[0].files.length === 1 && shared[0].files[0].type === "image/jpeg" && /^goran-s-quesadilla\.jpg$/.test(shared[0].files[0].name) && shared[0].files[0].size > 20000, "Send it hands one picture to the share sheet: " + JSON.stringify(shared));
     ok(await sh.locator("button").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "its buttons are at least 44 px");
     await sh.locator(".sv-back").click(); await page.waitForTimeout(300);
     ok(await page.locator(".sv-one").count() === 1, "Back returns to the plate");
@@ -201,7 +201,7 @@ const READS = [
     await g.locator(".sv-row").filter({ hasText: "Meatballs, mine" }).click(); await page.waitForTimeout(400);
     await page.locator(".sv-one .sv-ate").click(); await page.waitForTimeout(400);
     const ate = page.locator(".sv-ate-card");
-    ok(/When did you eat it\?/.test(await text(".sv-ate-card h3")) && await ate.locator(".sv-ate-dish").count() === 2 && /One meal\s*about [\d,]+ kcal · \d+ g protein/.test(await text(".sv-ate-total")), "it asks when; your two dishes and the one meal's total, not Marko's");
+    ok(/When did you eat it\?/.test(await text(".sv-ate-card h3")) && await ate.locator(".sv-ate-dish").count() === 2 && /One meal\s*about [\d,]+ kcal · \d+ g protein/.test(await text(".sv-ate-total")), "it asks when; your two dishes and the one meal's total, not Goran's");
     ok(/^[\d,]+ to [\d,]+ kcal$/.test((await text(".sv-ate-range")).trim()), "the meal's range under the total: " + await text(".sv-ate-range"));
     ok(await ate.getByRole("radio", { name: /the day of the photo/ }).getAttribute("aria-checked") === "true" && await ate.getByRole("radio", { name: "Lunch" }).getAttribute("aria-checked") === "true", "the day of the photo and the meal by its time are set");
     ok(/Put it in Saturday's lunch, eaten/.test(await text(".sv-put")), "the button says where it goes: " + await text(".sv-put"));
@@ -220,7 +220,7 @@ const READS = [
     ok(/Meatballs, mine/.test(await text(".meals-card")) && /^(data:image|blob:)/.test((await page.locator(".meals-card img.log-photo").first().getAttribute("src")) ?? ""), "Today shows the meal with its photo");
     // ---- 7. Put it on the Plate; Remove ----
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(800);
-    await page.locator(".sv-row").filter({ hasText: "Marko's quesadilla" }).click(); await page.waitForTimeout(400);
+    await page.locator(".sv-row").filter({ hasText: "Goran's quesadilla" }).click(); await page.waitForTimeout(400);
     await page.locator(".sv-one .sv-remove").click(); await page.locator(".sv-one .sv-remove-yes").click(); await page.waitForTimeout(400);
     s = await st();
     ok(s.served.length === 2 && await page.locator(".sv-one").count() === 0 && /1 visit, 2 plates/.test(await text(".sv-group .rc-group-title")), "Remove this plate takes it off and goes back to Recipes");

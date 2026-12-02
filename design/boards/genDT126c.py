@@ -89,10 +89,10 @@ cy = storyCard(B, y, "DT126c", "Recipes: no tabs, one list, Made by in the filte
   ("Milan, 15:00 to 15:08", "The search is universal and relates to any tab. Tabs are also part of the filter selection. Mine, Coach's, Members should be in the filter drop-down, as Cook, or Creator."),
   ("Why", "0.2.105 has three tabs and a bar per tab, each with its own state. Where a recipe comes from is a filter question like Kitchen, so it goes into the filter set and the tabs go."),
   ("New: one list, one bar", "Recipes is one list under one bar. The filter set: the search, Made by, Kitchen, Moment, Fits my day, No cooking, With my foods, the sort. Made by is a drop-down: Me, Coach Milan, each member with a count, A member without a name. Idle, the list is grouped by who made it, Made by me, Made by Coach Milan, Made by members, two rows per group and a line for the rest; Add a recipe sits under the bar. The line under the bar says 10 recipes."),
-  ("New: a search or a filter", "The same list, only the hits, grouped with the counts in the headings; an empty group drops out. Made by: Marko with No cooking and nothing left says so, with the filters named. Clear all empties the set. Each row keeps its line: one portion for mine and the coach's, your portion for the meal ahead for members'. The allergy filter stays silent and always on."),
+  ("New: a search or a filter", "The same list, only the hits, grouped with the counts in the headings; an empty group drops out. Made by: Goran with No cooking and nothing left says so, with the filters named. Clear all empties the set. Each row keeps its line: one portion for mine and the coach's, your portion for the meal ahead for members'. The allergy filter stays silent and always on."),
   ("The word", "Made by, because the app already says made by (the cook of a plate, madeBy) and Cook is the publishing permission on Clients. Creator fits too; say which."),
-  ("You, as a member", "Marko sees himself as Me, and his recipe shared without a name counts under Me: 2, one without your name; its row says shared by you, without your name. For others it sits under A member without a name."),
-  ("The address", "/my-recipes?member=Marko still opens Recipes with Made by: Marko. The links All of Marko's recipes › on a member's recipe page set the same."),
+  ("You, as a member", "Goran sees himself as Me, and his recipe shared without a name counts under Me: 2, one without your name; its row says shared by you, without your name. For others it sits under A member without a name."),
+  ("The address", "/my-recipes?member=Goran still opens Recipes with Made by: Goran. The links All of Goran's recipes › on a member's recipe page set the same."),
   ("Not in this step", "The coach's list on Clients. Saved filters. One field over recipes and foods together."),
 ])
 h = rowEnd(cy,
@@ -104,7 +104,7 @@ h = rowEnd(
   B.screen("DT126c-d", 1, y, "New: Made by, open", "r126cMadeBy", "changed", "Me, Coach Milan, each member, A member without a name, with counts."))
 y = h
 h = rowEnd(
-  B.screen("DT126c-e", 0, y, "New: filters stack, and an empty answer", "r126cEmpty", "changed", "Made by: Marko and No cooking leave nothing; the line names both."))
+  B.screen("DT126c-e", 0, y, "New: filters stack, and an empty answer", "r126cEmpty", "changed", "Made by: Goran and No cooking leave nothing; the line names both."))
 y = h
 board("Stories74.dc.html", "DT126c. Recipes: no tabs, one list under one bar, Made by in the filter set",
   "25 October 2026 (Milan 15:00 to 15:08). Now: 0.2.105, untouched. New: drawn in. Nothing built. Replaces DT126b (Stories73).",

@@ -41,7 +41,7 @@ const PORT = "3301", U = `http://127.0.0.1:${PORT}`;
   // DT136a, now
   await search();
   await markEach(".rows .row", "seen in Belgrade|Pileća prsa");
-  await noteAfter("p.group-label", "Now (0.2.118): Marko shops in Limassol. His search still lists Belgrade. Members' foods come from every place: Limassol's first, then all the others, each row saying a member's, seen in Belgrade. And a basic food keeps the name of the place it was added in: Pileća prsa, sirova, taken while his place was Belgrade.");
+  await noteAfter("p.group-label", "Now (0.2.118): Goran shops in Limassol. His search still lists Belgrade. Members' foods come from every place: Limassol's first, then all the others, each row saying a member's, seen in Belgrade. And a basic food keeps the name of the place it was added in: Pileća prsa, sirova, taken while his place was Belgrade.");
   await shot("r136a");
 
   // DT136b, new

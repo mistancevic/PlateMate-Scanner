@@ -1,8 +1,8 @@
 {
  "title": "Jelena, first run, 0.3.125",
  "who": "Jelena, 41, office worker from Novi Sad, 170 cm and 74 kg, wants to lose a few kilos slowly, does pilates twice a week, cooks Balkan and Italian food, reads Serbian on an Android phone and is not technical.",
- "goal": "Set up the app on Saturday 7 November, then at a café log her own croque madame, keep Ana's meatballs and Marko's chocolate cake without counting them, add the menu and send Ana her numbers. On Monday 9 November find Saturday's lunch and the friends' plates again and plan a dinner to cook.",
- "result": "Jelena finished setup (goal 1) in 24 taps and 3 typed fields, about 6 minutes, and logged her own lunch in 5 taps (643 kcal, 42 g protein). Goal 2 took two tries and about 30 taps over roughly 12 minutes: her first try at Ana's plate ended with the plate thrown away by 'Nije moje', and she found the way to keep a friend's plate (pencil, 'Istraživanje', 'Tuđi') by luck. From there Marko's plate, the menu (goal 3, 5 taps) and sending Ana's numbers (goal 4, 2 taps) went well, though the menu changed Ana's numbers from 603 to 528 kcal after she had sent them. On Monday she found Saturday's lunch in 2 taps and the friends' plates under Recepti, Posluženo (goal 5), and planned dinner for today and tomorrow in 2 and 4 taps (goal 6), but cooking steps need the AI and planning sarma overwrote Marko's saved plate. The biggest problems: no 'someone else's plate' answer where the app asks, a friend's plate that stays on the Tanjir and corrupts later work, and a lot of English on Serbian screens. Test notes: the app was reopened between scripts, which interrupted setup once; I restarted fresh once to count taps on a clean path; the test phone does not carry the photo store between scripts, so the lunch photo on Monday was checked in one unbroken session (it is kept).",
+ "goal": "Set up the app on Saturday 7 November, then at a café log her own croque madame, keep Ana's meatballs and Goran's chocolate cake without counting them, add the menu and send Ana her numbers. On Monday 9 November find Saturday's lunch and the friends' plates again and plan a dinner to cook.",
+ "result": "Jelena finished setup (goal 1) in 24 taps and 3 typed fields, about 6 minutes, and logged her own lunch in 5 taps (643 kcal, 42 g protein). Goal 2 took two tries and about 30 taps over roughly 12 minutes: her first try at Ana's plate ended with the plate thrown away by 'Nije moje', and she found the way to keep a friend's plate (pencil, 'Istraživanje', 'Tuđi') by luck. From there Goran's plate, the menu (goal 3, 5 taps) and sending Ana's numbers (goal 4, 2 taps) went well, though the menu changed Ana's numbers from 603 to 528 kcal after she had sent them. On Monday she found Saturday's lunch in 2 taps and the friends' plates under Recepti, Posluženo (goal 5), and planned dinner for today and tomorrow in 2 and 4 taps (goal 6), but cooking steps need the AI and planning sarma overwrote Goran's saved plate. The biggest problems: no 'someone else's plate' answer where the app asks, a friend's plate that stays on the Tanjir and corrupts later work, and a lot of English on Serbian screens. Test notes: the app was reopened between scripts, which interrupted setup once; I restarted fresh once to count taps on a clean path; the test phone does not carry the photo store between scripts, so the lunch photo on Monday was checked in one unbroken session (it is kept).",
  "build": "0.3.125, the local build without accounts; the AI is a stand-in for plate and menu photos, absent elsewhere",
  "compared": "",
  "steps": [
@@ -128,15 +128,15 @@
   ],
   [
    "75-scan-another-plate-someone-elses.jpg",
-   "For Marko she taps 'Tuđi tanjir'. Two more choices appear: '📷 Kamera', '🖼 Galerija'."
+   "For Goran she taps 'Tuđi tanjir'. Two more choices appear: '📷 Kamera', '🖼 Galerija'."
   ],
   [
-   "80-marko-served-card.jpg",
-   "Marko's cake is read at once as someone else's, 'Desert' already chosen: 456 kcal, 6 g protein. She names it 'Marko: čokoladna torta'. No dessert question this time."
+   "80-goran-served-card.jpg",
+   "Goran's cake is read at once as someone else's, 'Desert' already chosen: 456 kcal, 6 g protein. She names it 'Goran: čokoladna torta'. No dessert question this time."
   ],
   [
    "81-recipes-with-served.jpg",
-   "'Recepti' now has 'Posluženo · 1 poseta, 2 tanjira' with 'OSTALI ZA STOLOM': Marko and Ana with photos. Above it still 'Ovde još nema ničega.' Her own lunch is not in this visit."
+   "'Recepti' now has 'Posluženo · 1 poseta, 2 tanjira' with 'OSTALI ZA STOLOM': Goran and Ana with photos. Above it still 'Ovde još nema ničega.' Her own lunch is not in this visit."
   ],
   [
    "85-menu-read.jpg",
@@ -144,11 +144,11 @@
   ],
   [
    "87-menu-which-one.jpg",
-   "Ana's plate is '✓ povezano' to 'Ćufte u paradajz sosu, pire, 350 g'. For Marko it asks 'koje je to na jelovniku?': 'Čokoladna torta, 130 g' or 'Sacher torta, 120 g'. She picks the first."
+   "Ana's plate is '✓ povezano' to 'Ćufte u paradajz sosu, pire, 350 g'. For Goran it asks 'koje je to na jelovniku?': 'Čokoladna torta, 130 g' or 'Sacher torta, 120 g'. She picks the first."
   ],
   [
    "86-visit-after-menu.jpg",
-   "Back on the visit Ana's numbers have changed from 603 kcal and 32 g to 'oko 528 kcal · 28 g proteina'. Later Marko's go from 456 to 494 kcal. Nothing on this screen says why."
+   "Back on the visit Ana's numbers have changed from 603 kcal and 32 g to 'oko 528 kcal · 28 g proteina'. Later Goran's go from 456 to 494 kcal. Nothing on this screen says why."
   ],
   [
    "90-ana-detail-top.jpg",
@@ -188,11 +188,11 @@
   ],
   [
    "116-sarma-on-plate.jpg",
-   "'Napravi ga na Tanjiru': 'Tvoj tanjir već ima 1 namirnicu: Chocolate cake.' That is Marko's cake from Saturday. She taps 'Počni nov tanjir'."
+   "'Napravi ga na Tanjiru': 'Tvoj tanjir već ima 1 namirnicu: Chocolate cake.' That is Goran's cake from Saturday. She taps 'Počni nov tanjir'."
   ],
   [
-   "119-marko-plate-after-sarma.jpg",
-   "Marko's saved plate now reads 'oko 409 kcal', 22 g protein, with 'Cabbage, raw', 'Beef mince' under his cake photo. The sarma has overwritten it."
+   "119-goran-plate-after-sarma.jpg",
+   "Goran's saved plate now reads 'oko 409 kcal', 22 g protein, with 'Cabbage, raw', 'Beef mince' under his cake photo. The sarma has overwritten it."
   ],
   [
    "121-steps-with-chef-attempt.jpg",
@@ -210,8 +210,8 @@
  "findings": [
   [
    "Blocker",
-   "Planning dinner overwrote Marko's saved plate",
-   "Monday evening she planned Sarma and tapped 'Napravi ga na Tanjiru'. The app said 'Tvoj tanjir već ima 1 namirnicu: Chocolate cake.' (Marko's cake, still on the Tanjir since Saturday). She tapped 'Počni nov tanjir'. The new plate kept the card 'Posluženo, Sačuvano u Receptima, pod Posluženo' with 'NAZIV: Marko: čokoladna torta', and the line 'Istražujem sliku. 6 namirnica pročitano ... Nije upisano: nije tvoj obrok.' In Recepti, 'Marko: čokoladna torta' now shows 'oko 409 kcal · 22 g proteina' and the foods 'Cabbage, raw 150 g, Beef mince, 15 % fat, raw 90 g ...' under his cake photo. On reopening, Tanjir asked 'Tvoj tanjir od subota, 12:40: Sarma, sa tvoje slike. Da li si to pojela?'. She cannot get Marko's cake numbers back.",
+   "Planning dinner overwrote Goran's saved plate",
+   "Monday evening she planned Sarma and tapped 'Napravi ga na Tanjiru'. The app said 'Tvoj tanjir već ima 1 namirnicu: Chocolate cake.' (Goran's cake, still on the Tanjir since Saturday). She tapped 'Počni nov tanjir'. The new plate kept the card 'Posluženo, Sačuvano u Receptima, pod Posluženo' with 'NAZIV: Goran: čokoladna torta', and the line 'Istražujem sliku. 6 namirnica pročitano ... Nije upisano: nije tvoj obrok.' In Recepti, 'Goran: čokoladna torta' now shows 'oko 409 kcal · 22 g proteina' and the foods 'Cabbage, raw 150 g, Beef mince, 15 % fat, raw 90 g ...' under his cake photo. On reopening, Tanjir asked 'Tvoj tanjir od subota, 12:40: Sarma, sa tvoje slike. Da li si to pojela?'. She cannot get Goran's cake numbers back.",
    "When a plate is saved under Posluženo, take it off the Tanjir, or cut the link the moment the Tanjir gets other food. 'Počni nov tanjir' must start a plate with no photo, no Posluženo card and no 'Istraživanje' label."
   ],
   [
@@ -235,25 +235,25 @@
   [
    "Confusing",
    "The menu photo silently changed numbers she had already sent",
-   "Before the menu Ana's plate was '603 kcal, 32 g proteina' and she sent that card. After the menu photo the visit list showed 'oko 528 kcal · 28 g proteina'. Marko's went from 'oko 456 kcal · 6 g' to 'oko 494 kcal · 7 g' after she picked 'Čokoladna torta, 130 g'. The list gives no reason. Only the plate's own page says 'Jelovnik je dao težinu. Količine sada prate jelovnik, a ne procenu sa fotografije.' The share card still says 'pročitano sa fotografije'. The Tanjir tab kept showing Marko's cake at '~120 g'.",
+   "Before the menu Ana's plate was '603 kcal, 32 g proteina' and she sent that card. After the menu photo the visit list showed 'oko 528 kcal · 28 g proteina'. Goran's went from 'oko 456 kcal · 6 g' to 'oko 494 kcal · 7 g' after she picked 'Čokoladna torta, 130 g'. The list gives no reason. Only the plate's own page says 'Jelovnik je dao težinu. Količine sada prate jelovnik, a ne procenu sa fotografije.' The share card still says 'pročitano sa fotografije'. The Tanjir tab kept showing Goran's cake at '~120 g'.",
    "After a menu match show one line on the visit: 'Jelovnik je promenio: Ana 603 → 528 kcal'. Offer the menu photo before 'Podeli brojeve' ('Imaš jelovnik? Slikaj ga pre slanja'). Put 'težina sa jelovnika' on the share card."
   ],
   [
    "Confusing",
    "The menu did nothing for her own lunch, and her lunch is not part of the visit",
-   "She hoped the menu would help all three dishes. The menu page read 'Krok madam, salata, 280 g' but linked only Ana and Marko. Her lunch stayed at 643 kcal from the photo estimate of 327 g. The visit is titled 'Posluženo · 1 poseta, 2 tanjira' and lists only 'OSTALI ZA STOLOM'. Nothing says that her own plate is elsewhere (on Danas).",
+   "She hoped the menu would help all three dishes. The menu page read 'Krok madam, salata, 280 g' but linked only Ana and Goran. Her lunch stayed at 643 kcal from the photo estimate of 327 g. The visit is titled 'Posluženo · 1 poseta, 2 tanjira' and lists only 'OSTALI ZA STOLOM'. Nothing says that her own plate is elsewhere (on Danas).",
    "Show her logged meal from the same hour in the visit ('Tvoj tanjir: Croque madame, 643 kcal, upisano') and let the menu match it too, with a question before changing a logged meal."
   ],
   [
    "Confusing",
    "Friend plates left on the Tanjir are treated as hers",
-   "With Ana's and Marko's plates on screen the app kept coaching her: 'Tvoj tanjir je 2,5 ispod cilja. Dodaj jednu od ovih iz svojih namirnica da ga podigneš', 'Tvoj tanjir je 6,4 ispod cilja', 'Uklopi u moj obrok (obrok)', '✕ Nutritivno. Više od pola energije ovog obroka (obrok) je mast: 53 posto, 35 g.' Marko's cake stayed on the Tanjir for two days.",
+   "With Ana's and Goran's plates on screen the app kept coaching her: 'Tvoj tanjir je 2,5 ispod cilja. Dodaj jednu od ovih iz svojih namirnica da ga podigneš', 'Tvoj tanjir je 6,4 ispod cilja', 'Uklopi u moj obrok (obrok)', '✕ Nutritivno. Više od pola energije ovog obroka (obrok) je mast: 53 posto, 35 g.' Goran's cake stayed on the Tanjir for two days.",
    "For a plate marked 'Tuđi' hide goal coaching and 'Uklopi'. Show only numbers, name, share, and 'Sledeći tanjir'. Clear the Tanjir once the plate is saved."
   ],
   [
    "Friction",
    "Friends' plates are kept under 'Recepti', below a line that says nothing is there",
-   "On Monday she found Ana's and Marko's plates only because she remembered 'Sačuvano u Receptima, pod Posluženo'. The Recepti tab opens with 'Dodaj recept' and 'Ovde još nema ničega. Dodaj jedan gore, ili napravi prvi na Tanjiru.' and a big 'Napravi moj prvi recept'. The plates are one screen further down. Saturday's day view in Plan and the 'Ranije' card on Danas do not mention the visit.",
+   "On Monday she found Ana's and Goran's plates only because she remembered 'Sačuvano u Receptima, pod Posluženo'. The Recepti tab opens with 'Dodaj recept' and 'Ovde još nema ničega. Dodaj jedan gore, ili napravi prvi na Tanjiru.' and a big 'Napravi moj prvi recept'. The plates are one screen further down. Saturday's day view in Plan and the 'Ranije' card on Danas do not mention the visit.",
    "Link the visit from that day ('Subota: ručak + 2 tanjira za stolom ›'). In Recepti show Posluženo first when there are no recipes, and drop 'Ovde još nema ničega' when the tab has content."
   ],
   [
@@ -347,7 +347,7 @@
    "Fix each in place."
   ]
  ],
- "good": "Language choice on the first screen is clear and holds. Body data is saved as she types, and after an interruption the app comes back to Danas with a pointer to the unfinished part. With the live camera, her own lunch took 5 taps from Danas to 'Upisano. Na Danas je.' and the day totals were right at once (643 kcal, 42 g protein). Once she reached the 'Posluženo' card, the rest of the café job was good: 'Tuđi tanjir' read Marko's cake in one step with 'Desert' filled in, the menu photo read six lines, linked Ana's plate by itself and asked one clear question for Marko's ('Čokoladna torta, 130 g' or 'Sacher torta, 120 g'), and the saved plate explains estimates with ranges ('Pročitano sa fotografije, nije izmereno'). 'Podeli brojeve' makes a clean card with photo, name, kcal and protein in two taps. On Monday the 'Ranije' card on Danas led to Saturday in two taps, with the eaten meal, its foods and its photo. Planning a dinner is one tap on a slot and one on a dish, with a clear toast. The guard 'Tvoj tanjir već ima 1 namirnicu ... Počni nov tanjir / Dodaj na moj tanjir / Zadrži moj tanjir' is the right question, and most Serbian text uses the feminine form after she chose 'Žensko'.",
+ "good": "Language choice on the first screen is clear and holds. Body data is saved as she types, and after an interruption the app comes back to Danas with a pointer to the unfinished part. With the live camera, her own lunch took 5 taps from Danas to 'Upisano. Na Danas je.' and the day totals were right at once (643 kcal, 42 g protein). Once she reached the 'Posluženo' card, the rest of the café job was good: 'Tuđi tanjir' read Goran's cake in one step with 'Desert' filled in, the menu photo read six lines, linked Ana's plate by itself and asked one clear question for Goran's ('Čokoladna torta, 130 g' or 'Sacher torta, 120 g'), and the saved plate explains estimates with ranges ('Pročitano sa fotografije, nije izmereno'). 'Podeli brojeve' makes a clean card with photo, name, kcal and protein in two taps. On Monday the 'Ranije' card on Danas led to Saturday in two taps, with the eaten meal, its foods and its photo. Planning a dinner is one tap on a slot and one on a dish, with a clear toast. The guard 'Tvoj tanjir već ima 1 namirnicu ... Počni nov tanjir / Dodaj na moj tanjir / Zadrži moj tanjir' is the right question, and most Serbian text uses the feminine form after she chose 'Žensko'.",
  "ai": [
   "After every plate photo a second AI call for the dish failed: 'Chef Mealan nije mogao da pročita tvoj tanjir. Pokušaj ponovo', shown right under 'Pročitano sa tvoje slike'. The wording clashes with a plate that was read.",
   "Cooking steps for sarma: 'Napiši korake sa Chef Mealanom' answered 'AI is not configured. Use manual entry or barcode lookup.' (English). She could not get steps.",

@@ -118,7 +118,7 @@ export function groupRows(rows: RecipeRow[], coachLabel: string): Group[] {
   for (const r of rows) g.find((x) => x.key === r.source)!.rows.push(r);
   return g.filter((x) => x.rows.length > 0);
 }
-// the line under the bar: 10 recipes; or 2 of 10 recipes · Made by: Marko · No cooking
+// the line under the bar: 10 recipes; or 2 of 10 recipes · Made by: Goran · No cooking
 export function countLine(shown: number, total: number, f: Filters, coachLabel: string): string {
   const parts = [isIdle(f) ? wn("rf.count", total) : wn("rf.countOf", total, { shown })];
   if (f.madeBy) parts.push(w("rf.madeByIs", { who: madeByLabel(f.madeBy, coachLabel) }));

@@ -20,10 +20,10 @@ seed.goals = { ...seed.goals, calories: 2750, protein: 180, fats: 90, carbs: 300
 const it = (name, grams, calories, protein, fats, carbs) => ({ id: name.slice(0, 6) + grams, grams, food: { name, brand: "", calories, protein, fats, carbs, fiber: 0, readyToEat: true } });
 const S = (id, title, name, kitchen, items, steps, sharedAt, made, mine = false) => ({ id, title, name, kitchen, items, steps, sharedAt, updatedAt: sharedAt, made, mine, cover: null, coverKind: "drawn" });
 const SHARED = [
-  S("s1", "Protein first", "Marko", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
+  S("s1", "Protein first", "Goran", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
   S("s2", "Tuna salata", "", null, [it("Tunina v oljčnem olju", 160, 190, 25, 10, 0), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6), it("Apple", 150, 52, 0.3, 0.2, 14), it("Red onion", 57, 40, 1.1, 0.1, 9)], ["Drain.", "Mix."], "2026-10-23T19:30:00Z", 1),
-  S("s3", "Sarma", "Darinka", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
-  S("s4", "Davorka's chicken stir fry", "Davorka", "Asian", [it("Chicken breast, raw", 400, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28)], ["Fry hot and fast."], "2026-10-21T12:00:00Z", 0),
+  S("s3", "Sarma", "Vesna", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
+  S("s4", "Tamara's chicken stir fry", "Tamara", "Asian", [it("Chicken breast, raw", 400, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28)], ["Fry hot and fast."], "2026-10-21T12:00:00Z", 0),
   S("s5", "Overnight oats with skyr", "", null, [it("Oats", 60, 372, 13.5, 7, 58.7), it("Skyr, natural", 200, 63, 11, 0.2, 4)], ["Mix and leave overnight."], "2026-10-20T12:00:00Z", 4),
 ];
 const mark = `outline:3px solid #2e7be8;outline-offset:3px;border-radius:10px`;
@@ -115,7 +115,7 @@ const NOTE = `${mark};background:#fff8d6;padding:8px 10px;margin:10px 0;font-siz
     await shot(p, "r126bSearch"); await p.close();
     // d: New, the From drop-down: the tabs as lines, then the people
     p = await fresh(SHARED);
-    await page2(p, bar2("", { from: null }, "Newest", "", sheetHtml("FROM", [["All", "10", true], ["Mine", "4", false], ["Coach Milan", "1", false], ["Members, all", "5", false], ["Marko", "1", false], ["Darinka", "1", false], ["Davorka", "1", false], ["Without a name", "2", false]])) + tabs([["Mine", "4"], ["Coach's", "1"], ["Members", "5"]], null),
+    await page2(p, bar2("", { from: null }, "Newest", "", sheetHtml("FROM", [["All", "10", true], ["Mine", "4", false], ["Coach Milan", "1", false], ["Members, all", "5", false], ["Goran", "1", false], ["Vesna", "1", false], ["Tamara", "1", false], ["Without a name", "2", false]])) + tabs([["Mine", "4"], ["Coach's", "1"], ["Members", "5"]], null),
       "From, open. The three tabs are its first lines, then each member with a count, then Without a name. One pick narrows everything else in the bar to that source; the matching tab lights. Tapping a lit tab clears From. On Mine a recipe shared with members is still Mine: From says where it came from, Shared (in the row's state) says where it went.");
     await shot(p, "r126bFrom"); await p.close();
     // e: New, a chip with no search: all sources, grouped; then a tab narrows it

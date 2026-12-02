@@ -1242,7 +1242,7 @@
   },
   {
    "file": "chat-ticks.cjs",
-   "about": "DT153 (0.2.132, canvas Page 2, board Stories105; Coach Milan 29 October 10:22 to 10:55 \"Go\", Tester 3 Marko's screen): a done row in the chat is a plain green tick, not a pill: ✓ On the plate, ✓ Out, ✓ In the plan. Undo sits under the tick while the chat is open and puts things back as they were. Back to the plate becomes the main button after the first Add. The chat's head stays at the top and says where you came from: Back to the plate, Back to the plan, or Close. Swap and Move: chat-kinds. Changed by story B143 (0.3.149, board Stories222; Coach Milan 14 November 17:46 and 17:54 Go): after Put them in the plan, ✓ In the plan stands on its own line, and under it one row: Undo on the left, Back to the plan on the right, both 44 px.",
+   "about": "DT153 (0.2.132, canvas Page 2, board Stories105; Coach Milan 29 October 10:22 to 10:55 \"Go\", Tester 3 Goran's screen): a done row in the chat is a plain green tick, not a pill: ✓ On the plate, ✓ Out, ✓ In the plan. Undo sits under the tick while the chat is open and puts things back as they were. Back to the plate becomes the main button after the first Add. The chat's head stays at the top and says where you came from: Back to the plate, Back to the plan, or Close. Swap and Move: chat-kinds. Changed by story B143 (0.3.149, board Stories222; Coach Milan 14 November 17:46 and 17:54 Go): after Put them in the plan, ✓ In the plan stands on its own line, and under it one row: Undo on the left, Back to the plan on the right, both 44 px.",
    "pass": true,
    "seconds": 23,
    "checks": [
@@ -6796,7 +6796,7 @@
     },
     {
      "ok": true,
-     "text": "DT126c: Made by: all, me, the coach, the cooks with counts, a member without a name: All10,Me4, one shared without your name,Your coach1,All members5,Darinka1,Marko1,Nina1,A member without a name2"
+     "text": "DT126c: Made by: all, me, the coach, the cooks with counts, a member without a name: All10,Me4, one shared without your name,Your coach1,All members5,Vesna1,Goran1,Nina1,A member without a name2"
     },
     {
      "ok": true,
@@ -6808,7 +6808,7 @@
     },
     {
      "ok": true,
-     "text": "DT126: Fits my day drops Darinka's sarma, PD 5.9 under your 6.5; your own sarma stays: 9 of 10 recipes · Fits my day · Clear all"
+     "text": "DT126: Fits my day drops Vesna's sarma, PD 5.9 under your 6.5; your own sarma stays: 9 of 10 recipes · Fits my day · Clear all"
     },
     {
      "ok": true,
@@ -7028,7 +7028,7 @@
     },
     {
      "ok": true,
-     "text": "your dishes in the order of a meal with their dish, then the others: Bruschetta about 184 kcal · 6 g protein Starter | Meatballs, mine about 465 kcal · 27 g protein Main | Marko's quesadilla about 411 kcal · 32 g protein"
+     "text": "your dishes in the order of a meal with their dish, then the others: Bruschetta about 184 kcal · 6 g protein Starter | Meatballs, mine about 465 kcal · 27 g protein Main | Goran's quesadilla about 411 kcal · 32 g protein"
     },
     {
      "ok": true,
@@ -7068,7 +7068,7 @@
     },
     {
      "ok": true,
-     "text": "each plate with its line, weight and course; one not sure: Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched | Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched | Marko's quesadilla Kesadilja sa piletinom / Kesadilja sa sirom not sure"
+     "text": "each plate with its line, weight and course; one not sure: Bruschetta Brusketi sa paradajzom, 150 g · starter ✓ matched | Meatballs, mine Ćufte u paradajz sosu, pire, 300 g · main ✓ matched | Goran's quesadilla Kesadilja sa piletinom / Kesadilja sa sirom not sure"
     },
     {
      "ok": true,
@@ -7140,7 +7140,7 @@
     },
     {
      "ok": true,
-     "text": "Send it hands one picture to the share sheet: [{\"title\":\"Marko's quesadilla\",\"files\":[{\"name\":\"marko-s-quesadilla.jpg\",\"type\":\"image/jpeg\",\"size\":119132}]}]"
+     "text": "Send it hands one picture to the share sheet: [{\"title\":\"Goran's quesadilla\",\"files\":[{\"name\":\"goran-s-quesadilla.jpg\",\"type\":\"image/jpeg\",\"size\":119132}]}]"
     },
     {
      "ok": true,
@@ -7180,7 +7180,7 @@
     },
     {
      "ok": true,
-     "text": "it asks when; your two dishes and the one meal's total, not Marko's"
+     "text": "it asks when; your two dishes and the one meal's total, not Goran's"
     },
     {
      "ok": true,

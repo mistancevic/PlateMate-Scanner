@@ -19,9 +19,9 @@ seed.goals = { ...seed.goals, calories: 2750, protein: 180, fats: 90, carbs: 300
 const it = (name, grams, calories, protein, fats, carbs) => ({ id: name.slice(0, 6) + grams, grams, food: { name, brand: "", calories, protein, fats, carbs, fiber: 0, readyToEat: true } });
 const R = (id, title, name, kitchen, items, steps, sharedAt, made, mine = false) => ({ id, title, name, kitchen, items, steps, sharedAt, updatedAt: sharedAt, made, mine, cover: null, coverKind: "drawn" });
 const SHARED = [
-  R("s1", "Protein first", "Marko", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
+  R("s1", "Protein first", "Goran", "Mediterranean", [it("Chicken breast, raw", 600, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6)], ["Grill.", "Serve."], "2026-10-23T18:00:00Z", 2),
   R("s2", "Tuna salata", "", null, [it("Tunina v oljčnem olju", 160, 190, 25, 10, 0), it("Greek yoghurt", 200, 59, 10, 0.4, 3.6), it("Apple", 150, 52, 0.3, 0.2, 14), it("Red onion", 57, 40, 1.1, 0.1, 9)], ["Drain.", "Mix."], "2026-10-23T19:30:00Z", 1),
-  R("s3", "Sarma", "Darinka", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
+  R("s3", "Sarma", "Vesna", "Balkan", [it("Beef mince, raw", 500, 215, 18.6, 15, 0), it("Rice, raw", 200, 360, 6.6, 0.6, 79), it("Sauerkraut leaves", 600, 19, 0.9, 0.1, 4)], ["Roll.", "Simmer two hours."], "2026-10-22T12:00:00Z", 3),
   R("s4", "Nina's chicken stir fry", "Nina", "Asian", [it("Chicken breast, raw", 400, 120, 22.5, 2.6, 0), it("Rice, cooked", 400, 130, 2.7, 0.3, 28)], ["Fry hot and fast."], "2026-10-21T12:00:00Z", 0),
   R("s5", "Overnight oats with skyr", "", null, [it("Oats", 60, 372, 13.5, 7, 58.7), it("Skyr, natural", 200, 63, 11, 0.2, 4)], ["Mix and leave overnight."], "2026-10-20T12:00:00Z", 4),
 ];
@@ -85,7 +85,7 @@ const PORT = 3268, U = `http://127.0.0.1:${PORT}`;
   await page.getByLabel("Search recipes").fill("tuna"); await page.waitForTimeout(400);
   ok((await titles(page)).join() === "Tuna salata" && /1 of 6 recipes/.test(await count(page)) && (await groupTitles(page)).join() === "Made by members · 1", "DT126: tuna finds Tuna salata by its food, in Slovenian, under its group: " + (await titles(page)).join());
   ok(/shared by a member/.test(await page.locator(".recipe-tile").first().textContent()), "DT126: shared without a name, it says shared by a member");
-  await page.getByLabel("Search recipes").fill("darinka"); await page.waitForTimeout(400);
+  await page.getByLabel("Search recipes").fill("vesna"); await page.waitForTimeout(400);
   ok((await titles(page)).join() === "Sarma", "DT126: the cook's name finds her recipe");
   await page.getByLabel("Search recipes").fill("quark"); await page.waitForTimeout(400);
   ok((await titles(page)).join() === "Quark bowl, berries" && (await groupTitles(page)).join() === "Made by your coach · 1", "DT126c and DT346: quark in Others: the coach's one, the empty group gone");
@@ -101,7 +101,7 @@ const PORT = 3268, U = `http://127.0.0.1:${PORT}`;
   // chips stack; the count line names them
   await toList(page, 1);
   await filt(page, "Fits my day"); // changed by DT347: inside Filters
-  ok(!(await titles(page)).includes("Sarma") && /of 6 recipes · Fits my day/.test(await count(page)), "DT126: Fits my day drops Darinka's sarma, PD 5.9 under your 6.5: " + await count(page));
+  ok(!(await titles(page)).includes("Sarma") && /of 6 recipes · Fits my day/.test(await count(page)), "DT126: Fits my day drops Vesna's sarma, PD 5.9 under your 6.5: " + await count(page));
   await toList(page, 0);
   ok((await titles(page)).includes("Sarma") && /Fits my day/.test(await count(page)), "DT126: your own sarma stays, and the filter stays when the list changes: " + await count(page));
   await toList(page, 1);
