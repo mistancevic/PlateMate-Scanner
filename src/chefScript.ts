@@ -7,6 +7,7 @@ import { wIn, wnIn, mealV } from "./words";
 import { whenWords, whenIn, agoWords, agoIn } from "./cooking";
 import srLines from "./i18n/sr-Latn.json" with { type: "json" };
 const n = (k: number, one: string, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;
+const cap1 = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const CHEF = {
   // ---- the Plate ----
   photoWhose: (from: string) => `${from.replace(/\.$/, "")}. Whose plate is it, and when?`,
@@ -24,6 +25,16 @@ export const CHEF = {
   // DT258 (0.3.112, board Stories193): the same with a photo's foods, its own line, so each language says the whole sentence
   // B146 (0.3.152, board Stories235, frame h): on the decision screen he says what the photo holds; the issue stands above him
   plateHolds: (list: string) => `The photo holds ${list}.`,
+  // B152 (0.3.216, board Stories318): a photo of one portion onto the whole dish. What the photo holds, which foods are on the
+  // plate already, and how much of the plate the photo is, by energy (kcal and of come written as numbers in the language)
+  plateSameAll: (list: string) => `The photo holds ${list}. All of them are on your plate already.`,
+  plateSameAllPart: (list: string, kcal: string, of: string, k: number) => `The photo holds ${list}. All of them are on your plate already. It looks like one portion: about ${kcal} kcal of its ${of} kcal, so about ${k} portions.`,
+  plateSameSome: (list: string, fresh: string, freshN: number) => `The photo holds ${list}. ${cap1(fresh)} ${freshN === 1 ? "is" : "are"} new; the rest is on your plate already.`,
+  plateSameSomePart: (list: string, fresh: string, freshN: number, kcal: string, of: string, k: number) => `The photo holds ${list}. ${cap1(fresh)} ${freshN === 1 ? "is" : "are"} new; the rest is on your plate already. It looks like one portion: about ${kcal} kcal of its ${of} kcal, so about ${k} portions.`,
+  // and on the Plate, beside the photo that went with it
+  photoOnPlate: () => "Your photo goes with this plate.",
+  photoOnPlatePart: (kcal: string, of: string, k: number) => `Your photo is one portion of this plate: about ${kcal} kcal of its ${of} kcal, so about ${k} portions. Save it, and the recipe keeps the photo and ${k} portions.`,
+  photoOnPlateAdded: (added: string, kcal: string, of: string, k: number) => `${cap1(added)} joined your plate, marked ~. The rest of your photo is one portion of this plate: about ${kcal} kcal of its ${of} kcal, so about ${k} portions.`,
   // DT308.12 (0.3.157, board Stories245, frame w): the same screen for a recipe from Recipe photo or Recipe link: what the recipe is
   plateRecipe: (title: string, foods: number) => `The recipe is ${title}: ${n(foods, "food")}.`,
   plateRecipeFor: (title: string, foods: number, makes: string) => `The recipe is ${title}: ${n(foods, "food")}, for ${makes}.`,
@@ -101,6 +112,12 @@ export const SR_SLOTS: Partial<Record<ChefLineName, SrSlots>> = {
   plateArrives: (what: string) => ({ what }),
   plateAddPhoto: addOrNew,
   plateHolds: (list: string) => ({ list }),
+  plateSameAll: (list: string) => ({ list }),
+  plateSameAllPart: (list: string, kcal: string, of: string, k: number) => ({ list, kcal, of, n: String(k) }),
+  plateSameSome: (list: string, fresh: string) => ({ list, fresh: cap1(fresh) }),
+  plateSameSomePart: (list: string, fresh: string, _f: number, kcal: string, of: string, k: number) => ({ list, fresh: cap1(fresh), kcal, of, n: String(k) }),
+  photoOnPlatePart: (kcal: string, of: string, k: number) => ({ kcal, of, n: String(k) }),
+  photoOnPlateAdded: (added: string, kcal: string, of: string, k: number) => ({ added: cap1(added), kcal, of, n: String(k) }),
   plateRecipe: (title: string, foods: number) => ({ title, foods: foodsHas(foods) }),
   plateRecipeFor: (title: string, foods: number, makes: string) => ({ title, foods: foodsHas(foods), makes }),
   busyMeal: (meal: string, time: string, block: string, day: string) => ({ meal: mealIn(meal), time, block, day: dayIn(local(), day) }),
@@ -129,7 +146,8 @@ export const SR_SLOTS: Partial<Record<ChefLineName, SrSlots>> = {
 // the slots each line takes, by name: the Serbian line names each of them once or more, and no other (the release check, the table)
 export const SR_ALLOWED: Partial<Record<ChefLineName, string[]>> = {
   photoWhose: ["from"], photoHere: ["from"], plateArrives: ["what"], plateOldAte: ["when", "plate"], plateOldBeforeCook: ["when", "plate"], plateSaveOrClear: ["foods", "ago", "dish"],
-  plateAddPhoto: ["foods", "title", "what"], plateHolds: ["list"], plateRecipe: ["title", "foods"], plateRecipeFor: ["title", "foods", "makes"], scanWhileCooking: ["dish", "food"], useInCook: ["food", "dish"], resume: ["dish", "done"],
+  plateAddPhoto: ["foods", "title", "what"], plateHolds: ["list"], plateSameAll: ["list"], plateSameAllPart: ["list", "kcal", "of", "n"], plateSameSome: ["list", "fresh"], plateSameSomePart: ["list", "fresh", "kcal", "of", "n"],
+  photoOnPlatePart: ["kcal", "of", "n"], photoOnPlateAdded: ["added", "kcal", "of", "n"], plateRecipe: ["title", "foods"], plateRecipeFor: ["title", "foods", "makes"], scanWhileCooking: ["dish", "food"], useInCook: ["food", "dish"], resume: ["dish", "done"],
   howManyAte: ["made"], didYouEat: ["dish"], carryNow: ["minutes"], busyMeal: ["meal", "time", "block", "day"], busyLate: ["until", "meal", "time", "free", "quick"], busyLateAhead: ["until", "meal", "time", "free", "quick", "day"],
   busyCarry: ["block", "meal"], busyTraining: ["time", "block", "day"],
   cookOpen: ["cook", "dish"], plateFills: ["meal", "kcal"], secondDish: ["dish", "minutes", "prev", "meal"], recipeOther: ["from", "to"], cookOther: ["from", "to"],

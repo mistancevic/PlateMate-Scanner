@@ -6542,5 +6542,14 @@
   "plan.cookedToday": "You cooked {title} today at {time}.",
   "plan.isThisThat": "It has no meal yet. Is this that {meal}?",
   "plan.yesThisIsIt": "Yes, this is it",
-  "plan.noPlanAgain": "No, plan it again"
+  "plan.noPlanAgain": "No, plan it again",
+  "plate.notEmptyWhySame": "It already has {plate}, and your photo shows the same foods. Nothing lands on the plate until you choose.",
+  "plate.notEmptyWhySome": "It already has {plate}, and your photo shows some of its foods and something new. Nothing lands on the plate until you choose.",
+  "plate.photoWhatQ": "What do you do with the photo?",
+  "plate.usePhoto": "Use the photo for my plate",
+  "plate.usePhotoHelpAll": "Use the photo: your foods and amounts stay as they are, and the photo goes with your plate. Start a new plate: only the photo's foods.",
+  "plate.usePhotoHelpSome": {
+    "one": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.",
+    "other": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods."
+  }
 }

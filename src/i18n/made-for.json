@@ -5896,6 +5896,19 @@
     "screen.plan.cookedToday": {"en":"You cooked {title} today at {time}.","area":"Plan","where":"Plan","release":"0.3.214"},
     "screen.plan.isThisThat": {"en":"It has no meal yet. Is this that {meal}?","area":"Plan","where":"Plan","release":"0.3.214"},
     "screen.plan.yesThisIsIt": {"en":"Yes, this is it","area":"Plan","where":"Plan","release":"0.3.214"},
-    "screen.plan.noPlanAgain": {"en":"No, plan it again","area":"Plan","where":"Plan","release":"0.3.214"}
+    "screen.plan.noPlanAgain": {"en":"No, plan it again","area":"Plan","where":"Plan","release":"0.3.214"},
+    "chef.plateSameAll": {"en":"The photo holds {list}. All of them are on your plate already.","area":"The Plate","where":"A photo onto a plate: every food on it already","release":"0.3.216"},
+    "chef.plateSameAllPart": {"en":"The photo holds {list}. All of them are on your plate already. It looks like one portion: about {kcal} kcal of its {of} kcal, so about {n} portions.","area":"The Plate","where":"A photo onto a plate: every food on it already, and the portions","release":"0.3.216"},
+    "chef.plateSameSome": {"en":"The photo holds {list}. {fresh} are new; the rest is on your plate already.","area":"The Plate","where":"A photo onto a plate: some foods on it already, some new","release":"0.3.216"},
+    "chef.plateSameSomePart": {"en":"The photo holds {list}. {fresh} are new; the rest is on your plate already. It looks like one portion: about {kcal} kcal of its {of} kcal, so about {n} portions.","area":"The Plate","where":"A photo onto a plate: some on it already, some new, and the portions","release":"0.3.216"},
+    "chef.photoOnPlate": {"en":"Your photo goes with this plate.","area":"The Plate","where":"The photo that went with the plate","release":"0.3.216"},
+    "chef.photoOnPlatePart": {"en":"Your photo is one portion of this plate: about {kcal} kcal of its {of} kcal, so about {n} portions. Save it, and the recipe keeps the photo and {n} portions.","area":"The Plate","where":"The photo that went with the plate: one portion of it","release":"0.3.216"},
+    "chef.photoOnPlateAdded": {"en":"{added} joined your plate, marked ~. The rest of your photo is one portion of this plate: about {kcal} kcal of its {of} kcal, so about {n} portions.","area":"The Plate","where":"The photo that went with the plate: what joined, and the portions","release":"0.3.216"},
+    "screen.plate.notEmptyWhySame": {"en":"It already has {plate}, and your photo shows the same foods. Nothing lands on the plate until you choose.","area":"The Plate","where":"The Plate","release":"0.3.216"},
+    "screen.plate.notEmptyWhySome": {"en":"It already has {plate}, and your photo shows some of its foods and something new. Nothing lands on the plate until you choose.","area":"The Plate","where":"The Plate","release":"0.3.216"},
+    "screen.plate.photoWhatQ": {"en":"What do you do with the photo?","area":"The Plate","where":"The Plate","release":"0.3.216"},
+    "screen.plate.usePhoto": {"en":"Use the photo for my plate","area":"The Plate","where":"The Plate","release":"0.3.216"},
+    "screen.plate.usePhotoHelpAll": {"en":"Use the photo: your foods and amounts stay as they are, and the photo goes with your plate. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"},
+    "screen.plate.usePhotoHelpSome": {"en":"Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.|Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"}
   }
 }

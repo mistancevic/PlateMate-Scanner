@@ -3900,3 +3900,8 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .plan-slot-cooked { align-items: center; gap: 10px; }
 .open-which { margin-top: 2px; }
 .open-which .pcal-rows { margin-top: 6px; }
+
+/* B152 (0.3.216, board Stories318): the three answers under each other; the photo that went with the plate, under its numbers */
+.plate-ask .pa-go.pa-go-col { flex-direction: column; }
+.plate-ask .pa-go.pa-go-col > .pill { width: 100%; }
+.chef-line.photo-on-plate { margin: 14px 0 4px; }

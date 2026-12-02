@@ -130,6 +130,7 @@ import { mixTip, mixLabel, catOf, plateOk, isIngredient, type Mix, type MixTip }
 import { ratesOf } from "./letters";
 import { asMine, travels, toShare } from "./memberFoods";
 import { cleanRead, cookingNamed, itemsOfRead, toldAgain, settled, holdsMore, type Vessel } from "./mealPhoto";
+import { photoSame, r10, listWords } from "./photoMatch";
 import { sameKind } from "./swap";
 import { dishOf, visitFor, upsertServed, withNote, mealItems, mealTitle, cleanMenu, applyMenu, withMenuLine, withoutMenuLine, type Served, type OnPlate, type VisitMenu, type Dish } from "./served";
 import { identityTwins } from "./foodId";
@@ -2195,7 +2196,13 @@ export default function App() {
           ...((photoAsk?.saved && who === "ate") || (again && state.photo?.atSaved) ? { atSaved: true as const } : {}), ...(!(x?.title ?? "").trim() && (read.dishLocal || read.dish) ? { namedAs: read.dishLocal || read.dish } : again && state.photo?.namedAs ? { namedAs: state.photo.namedAs } : {}) };
         // B146 (0.3.152): a name typed on the photo screen is kept for a new plate
         const named = (x?.title ?? "").trim();
-        const land = (how: "add" | "new") => {
+        // B152 (0.3.216, board Stories318): the photo's foods that are on the plate already, and how much of it the photo is
+        const ps = !x?.replace && state.items.length ? photoSame(state.items, items) : null;
+        const freshOf = (idx: number[]) => listWords(idx.map((i) => items[i].food.name.split(",")[0].toLowerCase()));
+        const part = ps?.n ? { n: ps.n, kcal: r10(ps.readKcal), of: r10(ps.plateKcal) } : undefined;
+        const land = (how: "add" | "new" | "photo") => {
+          // B152: Use the photo for my plate: the foods stay as they are; the photo goes with the plate
+          if (how === "photo") { setState((s) => ({ ...s, photo: { ...photo, joined: true as const, ...(part ? { part } : {}) } })); setKind("meal"); setStep("in"); return; }
           // 0.3.62: an Exploring photo is no meal of yours: the plate leaves the meal it was for (a past dinner, a planned lunch,
           // the clock's guess) and the pencil block says Exploring; that meal stays as it was, and Chef Mealan says so
           if (who === "idea") { if (filling) { setExploreLeft(fillingName(filling)); setFilling(null); } else setExploreLeft(null); setPick("exploring"); } else { setExploreLeft(null); if (pick === "exploring" && how === "new") setPick(null); }
@@ -2211,7 +2218,10 @@ export default function App() {
           const readView = how === "new" && (!again || !!x?.told) && !potId && who !== "idea" && !(filling && plateWhenOf(filling) === "now");
           if (readView) photo.view = "read";
           // 0.3.157 (DT308.12, board Stories244): the photo's foods join; the plate keeps its own time and its own meal line
-          if (how === "add") setState((s) => ({ ...s, foods: fresh.length ? [...s.foods, ...fresh] : s.foods, items: [...s.items, ...items], portion: null, photo: { ...photo, joined: true as const } }));
+          // B152: with foods on the plate already, Add to my plate brings only the new ones
+          if (how === "add" && ps) { const add = ps.fresh.map((i) => items[i]), addFoods = fresh.filter((f) => add.some((i) => i.food.id === f.id));
+            setState((s) => ({ ...s, foods: addFoods.length ? [...s.foods, ...addFoods] : s.foods, items: [...s.items, ...add], portion: null, photo: { ...photo, joined: true as const, ...(part ? { part: { ...part, added: freshOf(ps.fresh) } } : {}) } })); }
+          else if (how === "add") setState((s) => ({ ...s, foods: fresh.length ? [...s.foods, ...fresh] : s.foods, items: [...s.items, ...items], portion: null, photo: { ...photo, joined: true as const } }));
           else if (potId) {
             const whole = items.map((i) => ({ ...i, locked: true, est: undefined })), total = whole.reduce((n, i) => n + i.grams, 0), n = Math.max(2, read.serves ?? Math.round(total / 350));
             const title = read.dishLocal || read.dish || w("app.aPot");
@@ -2230,7 +2240,8 @@ export default function App() {
         { const parts = items.map((i) => `${i.food.name.split(",")[0].toLowerCase()} ~${Math.round(i.grams)} g`);
           // B146: what the photo holds, as a list in words (pancakes ~180 g and raspberries ~30 g), for the decision screen
           let holds = parts.join(", "); try { holds = new (Intl as any).ListFormat(locOf(getLang()), { style: "long", type: "conjunction" }).format(parts); } catch { /* an old phone: the commas */ }
-          askPlate({ kind: "photo", what: wn("app.photoRead", items.length, { list: parts.join(", ") }), image: thumb, holds, apply: land, back: asked ? () => { setPlateAsk(null); setPhotoAsk(asked); } : undefined }); }
+          askPlate({ kind: "photo", what: wn("app.photoRead", items.length, { list: parts.join(", ") }), image: thumb, holds, apply: land,
+            ...(ps ? { same: { all: !ps.fresh.length, fresh: freshOf(ps.fresh), freshN: ps.fresh.length, sameN: ps.same.length, kcal: r10(ps.readKcal), of: r10(ps.plateKcal), n: ps.n } } : {}), back: asked ? () => { setPlateAsk(null); setPhotoAsk(asked); } : undefined }); }
         setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
         log("meal_photo", { foods: items.length, unsure: Boolean(read.unsure), who: x?.who ?? "camera" });
         return true;
@@ -2357,7 +2368,7 @@ export default function App() {
       if (keep) notify(w("dish.savedForLater"));
     },
     carryNow,
-    plateAsk, answerPlateAsk: (how: "add" | "new" | null) => { const x = plateAsk; setPlateAsk(null); if (x && how) x.apply(how); },
+    plateAsk, answerPlateAsk: (how: "add" | "new" | "photo" | null) => { const x = plateAsk; setPlateAsk(null); if (x && how) x.apply(how); },
     saveIdea: (meal: Meal, photo: string | null, slot?: { date: string; slotId: string } | null) => {
       const m: Meal = { ...meal, items: meal.items.map((i) => ({ ...i, est: undefined })), steps: meal.steps ?? [], idea: { at: new Date().toISOString(), from: "photo" }, ...(photo ? { ...withRecipePhotos([photo]), foreignPhotos: [sig(photo)] } : {}) };
       setState((s) => ({ ...s, meals: [m, ...s.meals], items: [], portion: null, title: "", photo: undefined }));

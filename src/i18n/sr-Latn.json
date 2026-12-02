@@ -168,6 +168,34 @@
     "eatWhichMeal": {
       "text": "Koji je to obrok bio?",
       "checked": true
+    },
+    "plateSameAll": {
+      "text": "Na fotografiji: {list}. Sve su već na tvom tanjiru.",
+      "checked": true
+    },
+    "plateSameAllPart": {
+      "text": "Na fotografiji: {list}. Sve su već na tvom tanjiru. Izgleda kao jedna porcija: oko {kcal} kcal od {of} kcal tanjira. Broj porcija: oko {n}.",
+      "checked": true
+    },
+    "plateSameSome": {
+      "text": "Na fotografiji: {list}. {fresh}: novo. Ostalo je već na tvom tanjiru.",
+      "checked": true
+    },
+    "plateSameSomePart": {
+      "text": "Na fotografiji: {list}. {fresh}: novo. Ostalo je već na tvom tanjiru. Izgleda kao jedna porcija: oko {kcal} kcal od {of} kcal tanjira. Broj porcija: oko {n}.",
+      "checked": true
+    },
+    "photoOnPlate": {
+      "text": "Tvoja fotografija ide uz ovaj tanjir.",
+      "checked": true
+    },
+    "photoOnPlatePart": {
+      "text": "Tvoja fotografija je jedna porcija ovog tanjira: oko {kcal} kcal od {of} kcal tanjira. Broj porcija: oko {n}. Kad ga sačuvaš, recept zadržava fotografiju i broj porcija: {n}.",
+      "checked": true
+    },
+    "photoOnPlateAdded": {
+      "text": "{added}: dodato na tvoj tanjir, sa oznakom ~. Ostatak fotografije je jedna porcija ovog tanjira: oko {kcal} kcal od {of} kcal tanjira. Broj porcija: oko {n}.",
+      "checked": true
     }
   },
   "safety": {
@@ -23587,6 +23615,30 @@
     },
     "plan.noPlanAgain": {
       "text": "Ne, planiraj ponovo",
+      "checked": true
+    },
+    "plate.notEmptyWhySame": {
+      "text": "Na njemu je već: {plate}, a fotografija pokazuje iste namirnice. Ništa ne ide na tanjir dok ti ne izabereš.",
+      "checked": true
+    },
+    "plate.notEmptyWhySome": {
+      "text": "Na njemu je već: {plate}, a fotografija pokazuje neke od njegovih namirnica i nešto novo. Ništa ne ide na tanjir dok ti ne izabereš.",
+      "checked": true
+    },
+    "plate.photoWhatQ": {
+      "text": "Šta radiš sa fotografijom?",
+      "checked": true
+    },
+    "plate.usePhoto": {
+      "text": "Koristi fotografiju za moj tanjir",
+      "checked": true
+    },
+    "plate.usePhotoHelpAll": {
+      "text": "Koristi fotografiju: tvoje namirnice i količine ostaju kakve jesu, a fotografija ide uz tvoj tanjir. Počni nov tanjir: samo namirnice sa fotografije.",
+      "checked": true
+    },
+    "plate.usePhotoHelpSome": {
+      "text": "Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.",
       "checked": true
     }
   }

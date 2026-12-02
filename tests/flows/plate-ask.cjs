@@ -14,6 +14,8 @@
 // same screen as a photo. Add to my plate comes first, Keep my plate is gone, and Back to the recipe takes its place:
 // nothing lands, and you are on the recipe's page.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// changed by B152 (0.3.216, board Stories318): a photo whose foods are on the plate already has its own screen
+// (tests/flows/photo-portion.cjs); this plate is eggs and oats, so the photo's chicken, rice and salad are all new.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -67,7 +69,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const chips = async () => (await page.locator(".pa-chip").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
 
   const typed = async () => { await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = (re) => s.foods.find((x) => re.test(x.name));
-    s.items = [{ id: "c1", food: f(/^Chicken breast, cooked/i) || s.foods[0], grams: 180, locked: false }, { id: "c2", food: f(/^Rice/) || s.foods[1], grams: 150, locked: false }]; s.title = "Chicken and rice"; s.photo = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1500); };
+    s.items = [{ id: "c1", food: f(/^Eggs/) || s.foods[0], grams: 120, locked: false }, { id: "c2", food: f(/^Oats/) || s.foods[1], grams: 60, locked: false }]; s.title = "Eggs and oats"; s.photo = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1500); };
   const shoot = async (hold = false) => { await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500); await page.locator("#camera-shutter-button").click(); await page.waitForTimeout(400); if (await page.locator(".cam-analyze").count()) await page.locator(".cam-analyze").click(); await page.waitForTimeout(1500); if (!hold && await page.locator(".pa-screen").count()) { await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(2000); } };
   await page.goto(U + "/plate"); await page.waitForTimeout(1500);
   await typed();
@@ -78,13 +80,13 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const ttl = page.locator(".step-head input.title-input");
   ok(await ttl.inputValue() === "" && await ttl.getAttribute("placeholder") === "Untitled plate", "B146, changed by B150: the photo screen starts with an empty title, Untitled plate, not the plate's name");
   const warn = page.locator(".plate-waits");
-  ok(await warn.count() === 1 && await warn.locator("svg").count() === 1 && /^Your plate is not empty\.\s?It has Chicken and rice\. After the read you choose: add the photo's foods to it, or start a new plate\.$/.test(await text(".plate-waits")) && await warn.evaluate((x) => !!(x.compareDocumentPosition(document.querySelector(".photo-screen")) & 4)), "B146: a warning before the read, with a warning sign, above the photo: " + (await text(".plate-waits")).slice(0, 60));
-  ok((await st()).title === "Chicken and rice" && (await st()).items.length === 2, "B146: the plate that was there is not touched");
+  ok(await warn.count() === 1 && await warn.locator("svg").count() === 1 && /^Your plate is not empty\.\s?It has Eggs and oats\. After the read you choose: add the photo's foods to it, or start a new plate\.$/.test(await text(".plate-waits")) && await warn.evaluate((x) => !!(x.compareDocumentPosition(document.querySelector(".photo-screen")) & 4)), "B146: a warning before the read, with a warning sign, above the photo: " + (await text(".plate-waits")).slice(0, 60));
+  ok((await st()).title === "Eggs and oats" && (await st()).items.length === 2, "B146: the plate that was there is not touched");
   await ttl.fill("Sunday salad plate");
   await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(2000);
   ok(sent.length === 1 && (await st()).items.length === 2, "DT131: the photo is read; nothing lands yet");
   // B146: after the read: the decision, a screen of its own
-  ok(await page.locator(".step-head input.title-input").count() === 0 && (await text(".plate-ask-head h2")) === "Your plate is not empty" && await page.locator(".plate-ask-head h2 svg").count() === 1 && /^It already has Chicken and rice, and your photo brings new foods\. They cannot land on the plate by themselves: you decide where they go\.$/.test(await text(".plate-ask-head .warn-box")), "B146: the decision says the issue first, with a warning sign, and why you are asked; no plate title over it");
+  ok(await page.locator(".step-head input.title-input").count() === 0 && (await text(".plate-ask-head h2")) === "Your plate is not empty" && await page.locator(".plate-ask-head h2 svg").count() === 1 && /^It already has Eggs and oats, and your photo brings new foods\. They cannot land on the plate by themselves: you decide where they go\.$/.test(await text(".plate-ask-head .warn-box")), "B146: the decision says the issue first, with a warning sign, and why you are asked; no plate title over it");
   const ask = await text(".plate-ask");
   ok(/The photo holds chicken breast ~180 g, rice ~150 g and mixed salad ~90 g\./.test(ask) && /Add them to your plate, or start a new plate\?/.test(ask), "DT131, B146: Chef Mealan says what the photo holds; then the question: " + ask.slice(0, 160));
   const ib = await page.locator(".plate-ask .chef-line-img").boundingBox(), rb = await page.locator(".plate-ask .pa-keep").boundingBox();
@@ -93,7 +95,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   ok(btns === "Add to my plate,Start a new plate" && (await page.locator(".plate-ask .pill-primary").textContent()) === "Add to my plate" && /Remove the photo/.test(ask) && await page.locator("main .pill-primary:visible").count() === 1, "DT131: for a photo, Add to my plate first, Start a new plate, Remove the photo: " + btns);
   await page.getByRole("button", { name: "Add to my plate" }).click(); await page.waitForTimeout(500);
   let s = await st();
-  ok(s.items.length === 5 && s.title === "Chicken and rice" && s.items.filter((i) => i.est).length === 3 && s.photo && await page.locator(".plate-ask").count() === 0, "DT131: Add: five foods, yours as they were, the photo's three marked ~, the name kept, the photo on the plate");
+  ok(s.items.length === 5 && s.title === "Eggs and oats" && s.items.filter((i) => i.est).length === 3 && s.photo && await page.locator(".plate-ask").count() === 0, "DT131: Add: five foods, yours as they were, the photo's three marked ~, the name kept, the photo on the plate");
   // Start a new plate
   await typed(); await shoot();
   await page.getByRole("button", { name: "Start a new plate" }).click(); await page.waitForTimeout(500);
@@ -109,17 +111,17 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await typed(); await shoot();
   await page.getByRole("button", { name: "Remove the photo" }).click(); await page.waitForTimeout(400);
   s = await st();
-  ok(s.items.length === 2 && s.title === "Chicken and rice" && !s.photo && await page.locator(".plate-ask").count() === 0, "DT131: Remove the photo: the plate as it was");
+  ok(s.items.length === 2 && s.title === "Eggs and oats" && !s.photo && await page.locator(".plate-ask").count() === 0, "DT131: Remove the photo: the plate as it was");
   // a recipe from Recipes onto the plate: the photo's screen, Back to the recipe (DT313)
   await typed();
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(1200);
   await page.getByText("Lentil soup").first().click(); await page.waitForTimeout(900);
   await page.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await page.waitForTimeout(900);
   const ask2 = await text("main");
-  ok(/Your plate is not empty\s?It already has Chicken and rice, and the recipe brings its own foods/.test(ask2) && /The recipe is Lentil soup, from My recipes: 2 foods\./.test(ask2) && (await page.locator(".plate-ask .pa-go button").allTextContents()).join() === "Add to my plate,Start a new plate" && !/Keep my plate/.test(ask2), "DT131, as DT313 changed it: a recipe asks on the photo's screen: Add to my plate first, then Start a new plate, no Keep my plate: " + ask2.slice(0, 140));
+  ok(/Your plate is not empty\s?It already has Eggs and oats, and the recipe brings its own foods/.test(ask2) && /The recipe is Lentil soup, from My recipes: 2 foods\./.test(ask2) && (await page.locator(".plate-ask .pa-go button").allTextContents()).join() === "Add to my plate,Start a new plate" && !/Keep my plate/.test(ask2), "DT131, as DT313 changed it: a recipe asks on the photo's screen: Add to my plate first, then Start a new plate, no Keep my plate: " + ask2.slice(0, 140));
   await page.locator(".ask-back").click(); await page.waitForTimeout(600);
   s = await st();
-  ok(s.items.length === 2 && s.title === "Chicken and rice" && await page.locator(".plate-ask").count() === 0, "DT131, as DT313 changed it: Back to the recipe: nothing changes");
+  ok(s.items.length === 2 && s.title === "Eggs and oats" && await page.locator(".plate-ask").count() === 0, "DT131, as DT313 changed it: Back to the recipe: nothing changes");
   await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
   // an empty plate: no question
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1500);

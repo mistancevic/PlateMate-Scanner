@@ -168,6 +168,34 @@
     "eatWhichMeal": {
       "text": "Welche Mahlzeit war es?",
       "checked": true
+    },
+    "plateSameAll": {
+      "text": "Auf dem Foto: {list}. Alle sind schon auf deinem Teller.",
+      "checked": true
+    },
+    "plateSameAllPart": {
+      "text": "Auf dem Foto: {list}. Alle sind schon auf deinem Teller. Es sieht aus wie eine Portion: etwa {kcal} kcal von seinen {of} kcal, also etwa {n} Portionen.",
+      "checked": true
+    },
+    "plateSameSome": {
+      "text": "Auf dem Foto: {list}. {fresh}: neu. Der Rest ist schon auf deinem Teller.",
+      "checked": true
+    },
+    "plateSameSomePart": {
+      "text": "Auf dem Foto: {list}. {fresh}: neu. Der Rest ist schon auf deinem Teller. Es sieht aus wie eine Portion: etwa {kcal} kcal von seinen {of} kcal, also etwa {n} Portionen.",
+      "checked": true
+    },
+    "photoOnPlate": {
+      "text": "Dein Foto gehört zu diesem Teller.",
+      "checked": true
+    },
+    "photoOnPlatePart": {
+      "text": "Dein Foto ist eine Portion dieses Tellers: etwa {kcal} kcal von seinen {of} kcal, also etwa {n} Portionen. Speichere ihn, und das Rezept behält das Foto und {n} Portionen.",
+      "checked": true
+    },
+    "photoOnPlateAdded": {
+      "text": "{added}: zu deinem Teller hinzugefügt, mit ~ markiert. Der Rest deines Fotos ist eine Portion dieses Tellers: etwa {kcal} kcal von seinen {of} kcal, also etwa {n} Portionen.",
+      "checked": true
     }
   },
   "safety": {
@@ -23587,6 +23615,30 @@
     },
     "plan.noPlanAgain": {
       "text": "Nein, nochmal planen",
+      "checked": true
+    },
+    "plate.notEmptyWhySame": {
+      "text": "Darauf ist schon: {plate}, und dein Foto zeigt dieselben Lebensmittel. Nichts kommt auf den Teller, bis du entscheidest.",
+      "checked": true
+    },
+    "plate.notEmptyWhySome": {
+      "text": "Darauf ist schon: {plate}, und dein Foto zeigt einige seiner Lebensmittel und etwas Neues. Nichts kommt auf den Teller, bis du entscheidest.",
+      "checked": true
+    },
+    "plate.photoWhatQ": {
+      "text": "Was machst du mit dem Foto?",
+      "checked": true
+    },
+    "plate.usePhoto": {
+      "text": "Foto für meinen Teller nehmen",
+      "checked": true
+    },
+    "plate.usePhotoHelpAll": {
+      "text": "Foto für meinen Teller nehmen: Deine Lebensmittel und Mengen bleiben, wie sie sind, und das Foto gehört zu deinem Teller. Neuen Teller beginnen: nur die Lebensmittel vom Foto.",
+      "checked": true
+    },
+    "plate.usePhotoHelpSome": {
+      "text": "Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommt dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.|Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommen dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.",
       "checked": true
     }
   }
