@@ -15,7 +15,7 @@
  "found": "Replayed in main with a read set by the board (no AI): the duplicates come back at once. A food of the read is the plate's own food when it has the same name (tomato passata, olive oil); a read prawns is a new food beside shrimp; pasta, cooked is the table's other pasta. With a photo on it, the Plate's end is What do you do with it? Save it, Plan it, Ate it; Save it keeps the photo as the recipe's photo (main). The photo itself is not shown on the Plate after Add.",
  "proposed": "1. After the read, the Plate compares the photo's foods with its own: the same food, the same food of the table, or the same kind (pasta, dry and pasta, cooked; shrimp and prawns). 2. When some are the same, the screen says so, and its first answer is Use the photo for my plate: my foods and amounts stay as they are, and the photo goes with the plate. 3. Chef Mealan says how much of the plate the photo shows, by energy, which a cooked or a raw weight does not change: about 500 kcal of its 3,080 kcal, so about 6 portions. Under 2 portions, no count. 4. On the Plate the photo stays visible, in Chef Mealan's line under the plate's numbers, with Remove the photo. 5. Save it keeps the photo and makes the recipe N portions. 6. Add to my plate adds only the foods that are new, marked ~; when there is none, it is not offered. The words of the buttons do not change. 7. No same food: the screen as in main.",
  "looked_at": "B, Add to my plate that only skips the foods already there: smaller, but the photo and the portions are lost, and she was making a recipe (Coach Milan 09:58: A). Portions by weight: a cooked pasta weighs more than the dry one, so the count would be off; energy stays the same. Changing amounts to the photo's: no, the dish is the truth, the photo is one portion of it.",
- "decision": "Drawn 2 December 2026 for Coach Milan's Go. No code before Go.",
+ "decision": "Go 2 December 2026, 20:05. Built in 0.3.216 (merge 602a5d1089), checks Full: 850 unit tests, the build, 260 of 260 walkthroughs (photo-portion new), 13 new lines in three languages. Built as drawn, one change: prawns and shrimp are joined in the match, not in the table's names, so a read prawns elsewhere stays as it was.",
  "ac": [
   {
    "id": "AC1",
@@ -77,5 +77,6 @@
   "The count uses the energy of the matched foods only, so a side on the photo does not change it.",
   "Words in Chef Mealan's lines name the foods and the numbers; the buttons keep their words in every case.",
   "The photo on the Plate is the plate's photo as now (state.photo, joined): nothing new is stored for it."
- ]
+ ],
+ "rel": "Agreed: Go 2 December 2026, 20:05. Built in 0.3.216"
 }

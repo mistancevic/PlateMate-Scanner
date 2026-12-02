@@ -90,6 +90,6 @@ W = X(4) - G + 40
 y = max(yC, 30 + HT.get("card", 3000)) + 80
 acTable(B, y, W - 40, t)
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 2 December 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"] + " (built, 0.3.216)", f"Built in 0.3.216 (merge 602a5d1089). Go 2 December 2026, 20:05. Ticket {ID}, Kanban column Done. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outB152.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "lines", yA, yB, yC)

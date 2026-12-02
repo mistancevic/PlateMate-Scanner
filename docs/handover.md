@@ -87,7 +87,18 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 2 December 2026, 10:15 (B152 drawn, waits for Go; DT363 recorded)
+## State, 2 December 2026, 21:20 (0.3.216: B152 built)
+
+B152 is built and done: merged into main as 0.3.216 (merge commit 602a5d1089, tag v0.3.216 local, branch pm216 pushed). Go 2 December 20:05. On Opus 5.5. Checks Full: 850 unit tests (src/b152.test.ts: the match, the count, the recipe through an account in memory), the build, 260 of 260 walkthroughs in 38 minutes (docs/qa/runs/0.3.216.json; plate-ask failed once on the new rule, its plate is now eggs and oats, rerun merged), new walkthrough tests/flows/photo-portion.cjs (PORT 3633; AC1 to AC9, closes and opens after every write, Srpski and German at 360 px; SHOTS=<dir> keeps pictures).
+
+- Code: src/photoMatch.ts (onPlateAlready: same food id, same basicOf, same kindKey; a small SAME map joins prawns and shrimp; photoSame gives same, fresh, kcal and n by energy, n null under 1.5); src/App.tsx readMealPhoto computes ps and part, land("photo") joins the photo with photo.part, land("add") with ps adds only the fresh foods; src/screens/api.ts PlateAsk.same and apply "photo"; src/pilot.ts photo.part { n, kcal, of, added? }; src/screens/JourneyScreen.tsx the screen .plate-ask-same (.pa-go-col), the Plate line .photo-on-plate (photoLine) with Remove the photo, saveIt with a joined photo gives the recipe the photo and makes n, portion total/n; src/chefScript.ts seven lines plateSameAll, plateSameAllPart, plateSameSome, plateSameSomePart, photoOnPlate, photoOnPlatePart, photoOnPlateAdded (SR_SLOTS, SR_ALLOWED; src/langRelease.ts and src/srLines.test.ts know them); src/index.css (search B152).
+- Words: 13 new lines (7 Chef Mealan, 6 screen) in three languages; Srpski confirmed by Claude (Koristi fotografiju za moj tanjir; counts said as Broj porcija: oko {n}), German Beta (Foto für meinen Teller nehmen). Language tables at 0.3.216.
+- One change from the board: prawns and shrimp are joined in the match only, not in the table's names, so a read prawns elsewhere keeps its own food.
+- Not shown by the checks: the match on real AI reads; a count when the photo is two portions or half of one.
+- Canvas: board B152 built, Kanban published, version 1796242763-d0ea.
+- Next: DT363 brainstorm (Recipe builder from every way in, the long press on Recipes; R8). Then DT356, DT354. 0.4.0: his word pending.
+
+## Before that, 2 December 2026, 10:15 (B152 drawn; DT363 recorded), still true
 
 - B152 brainstorm: Coach Milan 09:58 chose A. Board on Page 6 (Stories318, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories318) at y 205410, h 6274; next board at y 211734. AC1 to AC9, checks Full. Waits for Go. Files: design/boards/shotB152.cjs (pictures in /home/claude/boards/rs152; 52-1t, -t/-b crops made from marks.json by a python step after the run), genB152.py, ticketB152.json, heightsB152.json, assetsB152.json. Canvas version 1796202647-929e. Kanban: B152 in Now.
 - What B152 proposes: the read's foods are matched in code with the plate's (same food id, same refId, same kindOf); when some match, the decision screen says so, first answer Use the photo for my plate (foods stay, photo joined, shown in a Chef Mealan line under the numbers with Remove the photo); the portion count is by the energy of the matched foods (about 500 of 3,080 kcal, about 6); Save it keeps the photo and N portions; Add to my plate adds only new foods and is not offered when none is new. Prawns to be added to the table's names for shrimp.
