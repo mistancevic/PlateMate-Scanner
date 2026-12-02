@@ -2475,7 +2475,9 @@
       "id": "B152",
       "title": "A dish is on the plate twice: whole amounts and a portion's amounts",
       "epic": "plate",
-      "state": "next",
+      "state": "now",
+      "board": "Stories318",
+      "where": "Page 6",
       "why": "Coach Milan 18 November 21:48, a screenshot of a tester's read in Serbian: ten foods, four of them twice. Prawns 700 g and ~50 g, passata 500 g and ~80 g, olive oil 50 g and ~8 g, fusilli 500 g and cooked fusilli ~220 g. The six exact amounts carry no ~, so they did not come from that read as estimates; the four with ~ did. Her steps are not known yet: needed before it can be replayed and drawn. Her answer, 18 November 23:12, through Coach Milan: she was crafting a recipe on the Plate, added a photo and asked Chef Mealan about it; the list came out of his read. So the recipe's foods were on the plate and the read of the photo was added to them."
     },
     {

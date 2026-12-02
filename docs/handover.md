@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 2 December 2026, 08:10 (0.3.215: B171 built)
+## State, 2 December 2026, 10:15 (B152 drawn, waits for Go; DT363 recorded)
+
+- B152 brainstorm: Coach Milan 09:58 chose A. Board on Page 6 (Stories318, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories318) at y 205410, h 6274; next board at y 211734. AC1 to AC9, checks Full. Waits for Go. Files: design/boards/shotB152.cjs (pictures in /home/claude/boards/rs152; 52-1t, -t/-b crops made from marks.json by a python step after the run), genB152.py, ticketB152.json, heightsB152.json, assetsB152.json. Canvas version 1796202647-929e. Kanban: B152 in Now.
+- What B152 proposes: the read's foods are matched in code with the plate's (same food id, same refId, same kindOf); when some match, the decision screen says so, first answer Use the photo for my plate (foods stay, photo joined, shown in a Chef Mealan line under the numbers with Remove the photo); the portion count is by the energy of the matched foods (about 500 of 3,080 kcal, about 6); Save it keeps the photo and N portions; Add to my plate adds only new foods and is not offered when none is new. Prawns to be added to the table's names for shrimp.
+- Replay found: in main a read prawns is a new food beside shrimp, pasta cooked is the table's other pasta; the joined photo is not shown on the Plate.
+- DT363 recorded (Coach Milan 09:59 to 10:02): Recipe builder from every way in the product model (only My meals > a dish > Prep steps is built), and a long press on Recipes as a shortcut, like the long press on Plate. Open: R8 forbids an empty New recipe; R8 changes first, or the shortcut opens a dish to start from. Brainstorm after B152.
+
+## Before that, 2 December 2026, 08:10 (0.3.215: B171 built), still true
 
 B171 is built and done: merged into main as 0.3.215 (merge commit 71ab430c3b, tag v0.3.215 local, branch pm215 pushed). Go 2 December 07:45. On Opus 5.5. Checks Light: 846 unit tests (src/b171.test.ts reads every file and path git tracks, about 12 s), the build, 10 of 10 walkthroughs (the 9 whose files changed and no-tester-names, new), every picture in the repo read again by OCR (381, no name). QA run docs/qa/runs/0.3.215.json (reduced).
 

@@ -1,0 +1,81 @@
+{
+ "id": "B152",
+ "title": "A dish is on the plate twice: whole amounts and a portion's amounts",
+ "boardTitle": "B152: a photo of one portion onto the whole dish. The Plate sees the same foods, says how much of the dish the photo shows, and keeps the photo with my plate instead of adding the foods again",
+ "short": "A photo of a portion onto the whole dish: the same foods are found, not added twice; Use the photo for my plate keeps my foods, the photo and the count of portions",
+ "opportunity": {
+  "from": "Coach Milan 18 November 2026, 21:48: a screenshot of a tester's read in Serbian, ten foods, four of them twice. 23:12, her answer through him: she was crafting a recipe on the Plate, added a photo and asked Chef Mealan about it. 2 December, 08:06: next; 09:58: A.",
+  "job": "Make a dish of my own on the Plate and keep it as a recipe, with its photo and how many portions it makes.",
+  "kind": "The photo's foods always land as new rows. The Plate does not look at what is already on it.",
+  "why_now": "Next in the order before 0.4.0. Coach Milan's own Preview tests and the testers make dishes on the Plate every day; every photo onto such a plate can double it."
+ },
+ "problem": "A whole dish on the Plate, then a photo of one portion of it. Your plate is not empty offers Add to my plate first, and it adds every food of the photo, also those already on the plate. Shrimp 700 g and prawns ~50 g, pasta 500 g and pasta ~220 g. The plate's numbers count the dish and a portion on top, and nothing says so.",
+ "story": "As a cook making a dish of my own on the Plate, I want a photo of one portion to go with my dish instead of being added to it, so that my foods stay right and the dish knows its photo and its portions.",
+ "now": "In main, 0.3.215: the same flow as on 18 November, with B146's screen in between (0.3.152). The photo screen warns that the plate is not empty; after the read: Add to my plate (first) or Start a new plate, and Remove the photo. Add puts the photo's four foods under the dish's four: 8 rows, 2,108 g, 3,580 kcal.",
+ "found": "Replayed in main with a read set by the board (no AI): the duplicates come back at once. A food of the read is the plate's own food when it has the same name (tomato passata, olive oil); a read prawns is a new food beside shrimp; pasta, cooked is the table's other pasta. With a photo on it, the Plate's end is What do you do with it? Save it, Plan it, Ate it; Save it keeps the photo as the recipe's photo (main). The photo itself is not shown on the Plate after Add.",
+ "proposed": "1. After the read, the Plate compares the photo's foods with its own: the same food, the same food of the table, or the same kind (pasta, dry and pasta, cooked; shrimp and prawns). 2. When some are the same, the screen says so, and its first answer is Use the photo for my plate: my foods and amounts stay as they are, and the photo goes with the plate. 3. Chef Mealan says how much of the plate the photo shows, by energy, which a cooked or a raw weight does not change: about 500 kcal of its 3,080 kcal, so about 6 portions. Under 2 portions, no count. 4. On the Plate the photo stays visible, in Chef Mealan's line under the plate's numbers, with Remove the photo. 5. Save it keeps the photo and makes the recipe N portions. 6. Add to my plate adds only the foods that are new, marked ~; when there is none, it is not offered. The words of the buttons do not change. 7. No same food: the screen as in main.",
+ "looked_at": "B, Add to my plate that only skips the foods already there: smaller, but the photo and the portions are lost, and she was making a recipe (Coach Milan 09:58: A). Portions by weight: a cooked pasta weighs more than the dry one, so the count would be off; energy stays the same. Changing amounts to the photo's: no, the dish is the truth, the photo is one portion of it.",
+ "decision": "Drawn 2 December 2026 for Coach Milan's Go. No code before Go.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Same foods found",
+   "text": "Given a plate with foods and a photo read with foods that are the same food, the same food of the table or the same kind, when the read comes, then the screen says which are on the plate already and its first answer is Use the photo for my plate"
+  },
+  {
+   "id": "AC2",
+   "title": "The portion said",
+   "text": "Given the same foods, when Chef Mealan speaks, then he says the photo's energy of those foods against the plate's energy of the same foods and how many portions that is, rounded; under 2 portions he gives no count"
+  },
+  {
+   "id": "AC3",
+   "title": "Use the photo",
+   "text": "Given the screen, when I tap Use the photo for my plate, then my foods, amounts and name stay as they were, the photo goes with the plate, and the Plate shows it in Chef Mealan's line with Remove the photo"
+  },
+  {
+   "id": "AC4",
+   "title": "Save keeps photo and portions",
+   "text": "Given the plate with the photo and a count of N portions, when I tap Save it, then My recipes has the recipe with that photo and N portions, and its foods are the whole dish"
+  },
+  {
+   "id": "AC5",
+   "title": "Add only what is new",
+   "text": "Given a photo with the same foods and a new one, when I tap Add to my plate, then only the new food joins, marked ~; given no new food, Add to my plate is not offered"
+  },
+  {
+   "id": "AC6",
+   "title": "No same food",
+   "text": "Given a photo whose foods are all new to the plate, when the read comes, then the screen is as in main: Add to my plate first, or Start a new plate"
+  },
+  {
+   "id": "AC7",
+   "title": "As before",
+   "text": "Given the screen, when I tap Start a new plate, Remove the photo or Back to the photo, then each does what it does in main"
+  },
+  {
+   "id": "AC8",
+   "title": "Stored data",
+   "text": "Given Use the photo or Save it, when the app is closed and opened, on the phone and from the account, then the plate, its photo and the recipe are there, and nothing else stored changed"
+  },
+  {
+   "id": "AC9",
+   "title": "Three languages",
+   "text": "Given Srpski and German, when the screen and the Plate's line show at 360 px, then every word fits and the buttons keep one size"
+  }
+ ],
+ "unchanged": [
+  "The photo screen before the read, its warning, and Read the plate.",
+  "An empty plate: the photo's foods land at once, as now.",
+  "Start a new plate keeps the old plate in My recipes, as now.",
+  "A recipe, a meal from the Plan, the chat and foods said in words onto a plate that has foods: their screen as now.",
+  "The photo read again (Help Chef Mealan read it): as now."
+ ],
+ "checks": "Full: it writes a photo onto the plate and a count of portions into a recipe. Unit tests (the match, the count, the save against an account in memory), the build, every walkthrough with a new one, the German sweep at 360 px. What the checks cannot show: how well the match works on real reads by the AI (prawns and shrimp, a pasta in two states); a count when the photo is two portions or half of one.",
+ "details": [
+  "The match is done in code, not by the AI: the same food id, the same food of the table (refId), or the same kind (kindOf in src/swap.ts).",
+  "Prawns is added to the table's names for shrimp (in three languages), so a read prawns is the table's shrimp.",
+  "The count uses the energy of the matched foods only, so a side on the photo does not change it.",
+  "Words in Chef Mealan's lines name the foods and the numbers; the buttons keep their words in every case.",
+  "The photo on the Plate is the plate's photo as now (state.photo, joined): nothing new is stored for it."
+ ]
+}
