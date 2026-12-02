@@ -338,6 +338,10 @@ export type PilotState = {
     // 0.3.157 (DT308.12, board Stories244): the photo's foods joined a plate that had foods (Add to my plate). The plate
     // stays the plate it was: the photo's day and time do not take it over, and it is not a dish as served
     joined?: true;
+    // B152 (0.3.216, board Stories318): a photo of one portion of the dish on the plate (Use the photo for my plate, or Add to
+    // my plate with the same foods): n portions by energy, kcal of the photo's same foods against of, the plate's; added, the
+    // names of the foods that joined. Save it gives the recipe the photo and n portions.
+    part?: { n: number; kcal: number; of: number; added?: string };
     // DT228 v2 (0.3.63): the other photos of the meal (thumbnails, at most 3), the person's words, and the kind the read could not tell
     more?: string[]; note?: string; which?: import("./mealPhoto").Which | null;
     // DT268 (0.3.118): an Exploring plate is kept as Served: its id there, whose it is, its visit, which dish; keep false: Don't keep it

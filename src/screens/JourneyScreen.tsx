@@ -1,6 +1,6 @@
 import { PdCard } from "../components/PdCard";
 import { hasSteps } from "../recipeMark";
-import { w, wn, wIn, dec, mealV, mealName, wordV, dateV, dateText, type Val, type WordKey } from "../words";
+import { w, wn, wIn, dec, numText, mealV, mealName, wordV, dateV, dateText, type Val, type WordKey } from "../words";
 import { samePhotoMeal, updateWith, deleteCard as deleteCardIn } from "../pastMeal";
 import { eatenIn } from "../planEaten";
 import { liveStatus, minutesOf, type LiveStatus } from "../plateLive";
@@ -169,6 +169,8 @@ const BIG_MEAL = 2000;
 // draws what a later part of the same screen built (DT314: the calendar under the question for a plate from earlier)
 function Late({ get }: { get: () => React.ReactNode }) { return <>{get()}</>; }
 
+// B152 (0.3.216, board Stories318): his line beside the photo that went with the plate
+const photoLine = (part?: { n: number; kcal: number; of: number; added?: string }) => !part ? say("photoOnPlate") : part.added ? say("photoOnPlateAdded", part.added, numText(part.kcal), numText(part.of), part.n) : say("photoOnPlatePart", numText(part.kcal), numText(part.of), part.n);
 export function JourneyScreen(p: AppApi) {
   const { state: stateAll, setState, setTab, step, setStep, setCamera, setMode, blank, updateItem,
     setAdjustId, mixWith, options, pdRef, saveMeal, notify, setError, setFeedback, add } = p;
@@ -1774,6 +1776,24 @@ export function JourneyScreen(p: AppApi) {
       // B146 (0.3.152, board Stories235, frame h): a photo onto a plate that has foods is a screen of its own. First the issue,
       // with a warning sign: your plate is not empty, and why you are asked. Then what the photo holds, with Remove the photo
       // beside the photo. Then the question and its two answers.
+      // B152 (0.3.216, board Stories318; Coach Milan, Go 2 December 20:05): when the photo shows foods that are on the plate
+      // already, the screen says so and its first answer is Use the photo for my plate; Add to my plate brings only new foods
+      // and is not offered when none is new. The buttons keep their words.
+      if (photo && a.holds && a.image && a.same) { ownHead = true; const sm = a.same;
+        const why = w(sm.all ? "plate.notEmptyWhySame" : "plate.notEmptyWhySome", { plate: "\u0001" }).split("\u0001");
+        const holds = a.holds, kc = numText(sm.kcal), of = numText(sm.of);
+        const text = sm.all ? (sm.n ? say("plateSameAllPart", holds, kc, of, sm.n) : say("plateSameAll", holds)) : sm.n ? say("plateSameSomePart", holds, sm.fresh, sm.freshN, kc, of, sm.n) : say("plateSameSome", holds, sm.fresh, sm.freshN);
+        return (<>
+        {a.back && <button type="button" className="link ask-back" onClick={a.back}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>}
+        <div className="step-head plate-ask-head"><h2 className="warn-title"><TriangleAlert size={26} aria-hidden="true" />{w("plate.notEmpty")}</h2><div className="warn-box">{why[0]}<b>{plateHas}</b>{why[1] ?? ""}</div></div>
+        <section className="chef-ask pa plate-ask plate-ask-photo plate-ask-same" aria-label={w("plate.photoWhatQ")}>
+          <ChefLine image={a.image} text={text} side={<button type="button" className="pill pill-small pill-danger-line pa-keep" onClick={() => p.answerPlateAsk(null)}>{w("plate.dropPhoto")}</button>} />
+          <b className="pa-ask-q">{w("plate.photoWhatQ")}</b>
+          <div className="ca-go pa-go pa-go-col"><button type="button" className="pill pill-primary pa-use" onClick={() => p.answerPlateAsk("photo")}>{w("plate.usePhoto")}</button>
+            {!sm.all && <button type="button" className="pill" onClick={() => p.answerPlateAsk("add")}>{w("plate.addToMine")}</button>}
+            <button type="button" className="pill" onClick={() => { parkOld("photo"); p.answerPlateAsk("new"); }}>{w("plate.startNew")}</button></div>
+          <small>{sm.all ? w("plate.usePhotoHelpAll") : wn("plate.usePhotoHelpSome", sm.freshN, { fresh: sm.fresh })} <span className="ask-old-goes">{w("plate.oldSavedSoft", { plate: plateHas })}</span></small>
+        </section></>); }
       if (photo && a.holds && a.image) { ownHead = true; const why = w("plate.notEmptyWhy", { plate: "\u0001" }).split("\u0001"); return (<>
         {/* DT308.12f (0.3.157, board Stories244): Back returns to the photo screen with nothing changed */}
         {a.back && <button type="button" className="link ask-back" onClick={a.back}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>}
@@ -2014,6 +2034,10 @@ export function JourneyScreen(p: AppApi) {
   const plateSaved = !!savedId && state.meals.some((m) => m.id === savedId);
   const saveIt = () => {
     if (state.photo && state.photo.who !== "idea") { p.saveRead(plateMeal(), state.photo.image); return; }
+    // B152 (0.3.216): a photo that went with the plate is the recipe's photo; a photo of one portion gives it n portions
+    if (joinedPhoto) { const part = joinedPhoto.part, all = structuredClone(items).map((i) => ({ ...i, est: undefined })), total = all.reduce((n, i) => n + i.grams, 0);
+      const m: Meal = { ...plateMeal(), items: all, steps: [], ...withRecipePhotos([joinedPhoto.image]), ...(part ? { makes: { n: part.n, unit: "portions" }, portion: Math.round(total / part.n) } : {}) };
+      setState((s) => ({ ...s, meals: [m, ...s.meals], savedPlate: { id: m.id, sig: sigNow } })); return; }
     const m: Meal = { ...plateMeal(), items: structuredClone(items).map((i) => ({ ...i, est: undefined })), steps: [] };
     setState((s) => ({ ...s, meals: [m, ...s.meals], savedPlate: { id: m.id, sig: sigNow } }));
   };
@@ -2216,6 +2240,8 @@ export function JourneyScreen(p: AppApi) {
         {/* DT308.7 and DT310.3 (0.3.155): Fit to my target directly under the result: solid blue with Chef Mealan's hat when the
             plate misses your target, white with a blue border when it fits */}
         {plainWays && items.length > 0 && <button className={`pill pill-wide fit-top${fitsTarget ? " pill-action" : " pill-primary"}`} onClick={makeAMeal}><ChefHat size={18} className="hat" /> {fit ? w("plate.fitAgain") : w("plate.fit")}</button>}
+        {/* B152 (0.3.216, board Stories318): the photo that went with the plate shows, with how much of it the photo is */}
+        {joinedPhoto && items.length > 0 && (() => { const text = photoLine(joinedPhoto.part); return <ChefLine className="photo-on-plate" image={joinedPhoto.image} text={text} side={<button type="button" className="pill pill-small pill-danger-line pa-keep" onClick={() => setState((s) => ({ ...s, photo: undefined }))}>{w("plate.dropPhoto")}</button>} />; })()}
         {/* DT301 (0.3.149, board Stories223): an empty plate shows a plate with Nothing on the plate yet, and the four ways as
             tiles in two rows, icon above the word, under the heading Add a food. With foods on the plate the ways stay as they were. */}
         {/* DT308 (0.3.154, board Stories236, DT308.0c; Coach Milan 17 November 09:11 to 09:28): the empty plate is a small picture

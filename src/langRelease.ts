@@ -30,6 +30,10 @@ const CHEF_WHERE: Record<string, [string, string]> = {
   cookOpen: ["Cooking", "A new plate while a cook is open"], photoLost: ["The Plate", "A photo whose answer was lost"],
   plateFills: ["The Plate", "Fit to my target on a plate that fills its meal"], secondDish: ["The Plate", "A second photo soon after a meal"],
   recipeOther: ["Recipes", "A recipe in another language: the offer on its page"], cookOther: ["Cooking", "Start cooking a recipe in another language"],
+  plateSameAll: ["The Plate", "A photo onto a plate: every food on it already"], plateSameAllPart: ["The Plate", "A photo onto a plate: every food on it already, and the portions"],
+  plateSameSome: ["The Plate", "A photo onto a plate: some foods on it already, some new"], plateSameSomePart: ["The Plate", "A photo onto a plate: some on it already, some new, and the portions"],
+  photoOnPlate: ["The Plate", "The photo that went with the plate"], photoOnPlatePart: ["The Plate", "The photo that went with the plate: one portion of it"],
+  photoOnPlateAdded: ["The Plate", "The photo that went with the plate: what joined, and the portions"],
 };
 const SAFE_WHERE: Record<string, string> = { eating: "Eating disorder", pregnancy: "Pregnancy", diabetes: "Diabetes", allergies: "Allergies", medication: "Medication", off: "Safety notes switched off" };
 
@@ -45,6 +49,8 @@ function chefTemplate(k: string): string {
     howManyAte: ["{made}"], didYouEat: ["{dish}"], carryNow: [7], busyMeal: ["{meal}", "{time}", "{block}", "{day}"], busyLate: ["{until}", "{meal}", "{time}", 7, "{quick}"], busyLateAhead: ["{until}", "{meal}", "{time}", 7, "{quick}", "{day}"],
     busyCarry: ["{block}", "{meal}"], busyTraining: ["{time}", "{block}", "{day}"],
     cookOpen: ["{cook}", "{dish}"], plateFills: ["{meal}", "{kcal}"], secondDish: ["{dish}", 7, "{prev}", "{meal}"], recipeOther: ["sr-Latn", "en"], cookOther: ["sr-Latn", "en"],
+    plateSameAll: ["{list}"], plateSameAllPart: ["{list}", "{kcal}", "{of}", "{n}"], plateSameSome: ["{list}", "{fresh}", 2], plateSameSomePart: ["{list}", "{fresh}", 2, "{kcal}", "{of}", "{n}"],
+    photoOnPlatePart: ["{kcal}", "{of}", "{n}"], photoOnPlateAdded: ["{added}", "{kcal}", "{of}", "{n}"],
   };
   if (k === "recipeOther" || k === "cookOther") return f(...args[k]).replace("in Srpski", "{from}").replace("in English", "{to}");
   return f(...args[k]).replace(whenWords(D), "{when}").replace(agoWords(D), "{ago}").replace("2 foods", "{foods}").replace("7 minutes", "{minutes}").replace("leaves {minutes}", "leaves {free}");

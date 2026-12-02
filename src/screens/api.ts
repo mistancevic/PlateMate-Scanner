@@ -7,7 +7,10 @@ export type Tab = "home" | "journey" | "plan" | "me" | "clients" | "meal" | "che
 // B167 (0.3.191): kind slot asks about a meal of the day already eaten, not about the same photo
 export type SameAsk = { earlier: import("../pilot").Feedback; update: () => void; both: () => void; kind?: "slot" };
 // B146 (0.3.152): holds is what a photo read, as a list in words; with it the question shows as a screen of its own
-export type PlateAsk = { kind: "photo" | "recipe" | "slot" | "food" | "chat" | "said"; what: string; image?: string; holds?: string; apply: (how: "add" | "new") => void;
+export type PlateAsk = { kind: "photo" | "recipe" | "slot" | "food" | "chat" | "said"; what: string; image?: string; holds?: string; apply: (how: "add" | "new" | "photo") => void;
+  // B152 (0.3.216, board Stories318): the photo's foods that are on the plate already. all: every one; fresh: the new ones in
+  // words (mixed salad), freshN how many; sameN: how many are the same; kcal against of: the photo against the plate, n portions
+  same?: { all: boolean; fresh: string; freshN: number; sameN: number; kcal: number; of: number; n: number | null };
   // 0.3.157 (DT308.12f): Back returns to where the question came from (the photo screen), with nothing changed
   back?: () => void;
   // 0.3.159 (DT313, board Stories250): every kind asks on the photo's screen. backTo: where Back leads, for its words
@@ -71,7 +74,7 @@ export interface AppApi {
   chatLand: (items: Ingredient[]) => void;
   // DT131 (0.2.113): foods waiting to land on a plate that has foods; null when nothing waits
   plateAsk: PlateAsk | null;
-  answerPlateAsk: (how: "add" | "new" | null) => void;
+  answerPlateAsk: (how: "add" | "new" | "photo" | null) => void;
   photoAsk: { image: string; at: string; taken?: boolean; more?: string[]; saved?: boolean; note?: string } | null;
   dropPhotoAsk: () => void;
   // DT219 (0.3.58, board Stories164): a read that found no foods; the Plate stays as it was and Chef Mealan says so
