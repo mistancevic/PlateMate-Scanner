@@ -50,6 +50,6 @@ yB = y + HT.get("t3", 360)
 y = max(yB, 30 + HT.get("card", 3000)) + 80
 acTable(B, y, W - 40, t)
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 1 December 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Next. No screens: nothing in the app changes. Counts from main {MAIN}.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"] + " (built, 0.3.215)", f"Built in 0.3.215 (merge 71ab430c3b). Go 2 December 2026, 07:45. Ticket {ID}, Kanban column Done. No screens: nothing in the app changes. Counts from main {MAIN}.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outB171.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230)

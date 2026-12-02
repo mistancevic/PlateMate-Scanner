@@ -87,7 +87,18 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 1 December 2026, 22:50 (B171 drawn, waits for Go)
+## State, 2 December 2026, 08:10 (0.3.215: B171 built)
+
+B171 is built and done: merged into main as 0.3.215 (merge commit 71ab430c3b, tag v0.3.215 local, branch pm215 pushed). Go 2 December 07:45. On Opus 5.5. Checks Light: 846 unit tests (src/b171.test.ts reads every file and path git tracks, about 12 s), the build, 10 of 10 walkthroughs (the 9 whose files changed and no-tester-names, new), every picture in the repo read again by OCR (381, no name). QA run docs/qa/runs/0.3.215.json (reduced).
+
+- Code: src/testerNames.ts (salted SHA-256 fingerprints cut to 24 hex, wordsOf skips base64 runs and hex ids, findNames); src/b171.test.ts; tests/flows/no-tester-names.cjs (the app's tabs and the Walkthroughs page); scripts/record-home-clips.cjs HP3 reads the same fingerprints. A new tester: add their fingerprint to src/testerNames.ts (the comment there says how).
+- Replaced: about 2,590 names in 297 text files, capital and small letters kept; addresses from first names now use example.com; 2 blind run pictures renamed; the name painted over in 9 pictures (Nunito, same size).
+- Not shown by the checks: a name in a picture that OCR misreads; git history; the canvas boards and the Project notes (private). The fingerprints do not stop someone who tries a list of first names.
+- Language tables: release-pack.json of 0.3.215 (no new lines) in both, app-sr.json in Srpski.
+- Canvas: board B171 says built; Kanban published. Canvas version 1796195104-455f.
+- Next in the order: B152, DT356, DT354. Then 0.4.0 (his word pending).
+
+## Before that, 1 December 2026, 22:50 (B171 drawn), still true
 
 - Order given by Coach Milan before 0.4.0: B171, B152, DT356, DT354. Then 0.4.0 (his word still pending).
 - B171 drawn: board on Page 6 (Stories317, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories317) at y 202101, h 3189; next board at y 205410. AC1 to AC7, checks Light. Waits for Go. Files: design/boards/genB171.py, ticketB171.json, heightsB171.json (no pictures, no shot script). Canvas version 1796161586-932b. Kanban: B171 in Now.
