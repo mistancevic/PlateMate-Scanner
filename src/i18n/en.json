@@ -6551,5 +6551,10 @@
   "plate.usePhotoHelpSome": {
     "one": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.",
     "other": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods."
-  }
+  },
+  "recipes.newRecipe": "New recipe",
+  "recipes.addScreenshot": "Screenshot",
+  "recipes.addLink": "Link",
+  "recipes.builderNew": "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.",
+  "recipe.nameYourRecipe": "Name your recipe"
 }

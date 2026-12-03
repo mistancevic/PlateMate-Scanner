@@ -1,3 +1,4 @@
+import type { RecipeStart } from "../components/RecipeAddMenu";
 import type { Dispatch, SetStateAction, ReactNode, RefObject } from "react";
 import type { Food, Ingredient, Meal, PilotState, Feedback } from "../pilot";
 import type { ScannerMode } from "../types";
@@ -268,6 +269,8 @@ export interface AppApi {
   clearOpenFromPath: () => void;
   // R8, choice A: counts taps on the Recipes tab while it shows; each one goes to the list
   recipesHome: number;
+  // DT363 (0.3.217): a start picked in the long press menu on Recipes, for My recipes to carry out once; n tells two apart
+  recipeStart: (RecipeStart & { n: number }) | null; takeRecipeStart: () => void;
   landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => void;
   // R5 (0.2.42): Today opens the recipe a meal came from, with no line
   openRecipePage: (id: string) => void;

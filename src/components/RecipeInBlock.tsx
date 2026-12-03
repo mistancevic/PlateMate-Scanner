@@ -24,7 +24,7 @@ export function useRecipeIn(o: { kitchens: string[]; region: unknown; onError: (
   const [inFlow, setInFlow] = useState<InFlow | null>(null);
   // a slow read (0.2.23, IM23d): after 20 seconds the card says it takes longer
   const [slowRead, setSlowRead] = useState(false);
-  async function addShots(files: FileList | null, base: string[] = []) {
+  async function addShots(files: FileList | File[] | null, base: string[] = []) {
     const list = Array.from(files ?? []).slice(0, MAX_SHOTS - base.length);
     if (!list.length) return;
     const read = await Promise.all(list.map(async (f) => { const raw = await readFile(f); return resizeImageBase64(raw, 1600, 1600).catch(() => raw); }));

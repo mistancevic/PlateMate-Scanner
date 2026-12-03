@@ -61,7 +61,8 @@ import { sharedOf, contentSig, type SharedRecipe } from "../members";
 import { DeleteRecipe, type DeleteChoice } from "../components/DeleteRecipe";
 import { deletePlan, deletedLine, forgetRecipe } from "../recipeDelete";
 import { foodNames, originalFoodsOf, diffFoods } from "../stepsState";
-import { useRecipeIn, RecipeInFlow, StartWays, mealFromRead } from "../components/RecipeInBlock";
+import { useRecipeIn, RecipeInFlow, mealFromRead } from "../components/RecipeInBlock";
+import { RecipeAddTiles, type RecipeStart } from "../components/RecipeAddMenu";
 import { log } from "../log";
 import type { InFlow } from "../components/RecipeIn";
 import { whenWords, stepsTicked, dayIn, dayWord } from "../cooking";
@@ -274,6 +275,19 @@ export function RecipesScreen(p: AppApi) {
     p.clearLanding();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.landing]);
+  // DT363 (0.3.217, board Stories319): New recipe opens Recipe builder as an empty template; Screenshot and Link take a recipe
+  // in, as before. The long press menu on Recipes hands its start here, and it is carried out once.
+  const startRecipe = (st: RecipeStart) => {
+    if (st.kind === "new") { setBuilder({ id: uid(), title: "", items: [], steps: [], savedAt: new Date().toISOString() } as unknown as Meal); return; }
+    if (st.kind === "link") { recipeIn.setInFlow({ kind: "link", url: "" }); return; }
+    void recipeIn.addShots(st.files, []);
+  };
+  const started = useRef(0);
+  useEffect(() => {
+    const st = p.recipeStart; if (!st || st.n === started.current) return;
+    started.current = st.n; p.takeRecipeStart(); setOpenId(null); setLanded(null); setDishOpen(null); setList("mine"); startRecipe(st);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.recipeStart]);
   // R8, choice A (Milan 02:38): the Recipes tab tapped on an open recipe goes to the list, as a tab does in most apps
   const homeTaps = useRef(p.recipesHome);
   useEffect(() => {
@@ -343,7 +357,7 @@ export function RecipesScreen(p: AppApi) {
   if (builder) {
     const d = dishes.find((x) => { return x.key === builder.fromMeal?.key; });
     return <RecipePage key={builder.id} meal={builder} cards={[]} foods={state.foods} cook={false} state={null} pub={null} approver={approver} direct={cook.direct}
-      builder={{ line: d ? wn("recipes.builderFromMeal", d.n) : w("recipes.builderFromMealOnce"), save: w("recipes.saveToMyRecipes") }}
+      builder={{ line: !builder.fromMeal ? w("recipes.builderNew") : d ? wn("recipes.builderFromMeal", d.n) : w("recipes.builderFromMealOnce"), save: w("recipes.saveToMyRecipes") }}
       onPatch={(patch) => { const m = { ...builder, ...patch, id: builder.id, savedAt: new Date().toISOString() } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setBuilder(null); setDishOpen(null); setOpenId(m.id); }}
       onRename={(t) => setBuilder((b) => (b ? { ...b, title: t } : b))} onMakeIt={() => {}} onPublish={() => {}} onDelete={null} close={() => setBuilder(null)} />;
   }
@@ -427,8 +441,7 @@ export function RecipesScreen(p: AppApi) {
           {(rows.length > 0 || bar.madeBy) && <RecipeBar f={bar} set={setBar} sort={sort} setSort={setSort} kitchens={kitchenLines(applyFilters(listRows, { ...bar, kitchen: null }, ctx))} madeBy={madeByLines(applyFilters(listRows, { ...bar, madeBy: null }, ctx), p.coachLabel)} shown={kept.length} total={listRows.length} coachLabel={p.coachLabel} target={ctx.target} served={{ n: servedN, on: servedOn, toggle: () => setServedOn((x) => !x) }} />}
           {list === "mine" && <section className="card plate-card recipe-add" aria-label={w("recipes.addARecipe")}>
             <div className="card-top"><span>{w("recipes.addARecipe")}</span></div>
-            <small className="muted">{w("recipes.fromALinkOrScreenshots")}</small>
-            <StartWays flow={recipeIn} />
+            <RecipeAddTiles pick={startRecipe} />
           </section>}
           {list === "mine" && nMine === 0 && bar.madeBy !== MEMBERS && (
             <section className="card recipes-empty">

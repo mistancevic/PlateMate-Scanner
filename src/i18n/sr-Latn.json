@@ -23640,6 +23640,26 @@
     "plate.usePhotoHelpSome": {
       "text": "Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.",
       "checked": true
+    },
+    "recipes.newRecipe": {
+      "text": "Novi recept",
+      "checked": true
+    },
+    "recipes.addScreenshot": {
+      "text": "Snimak ekrana",
+      "checked": true
+    },
+    "recipes.addLink": {
+      "text": "Link",
+      "checked": true
+    },
+    "recipes.builderNew": {
+      "text": "Novi recept. Daj mu ime, dodaj namirnice, pa napiši korake i koliko porcija daje.",
+      "checked": true
+    },
+    "recipe.nameYourRecipe": {
+      "text": "Daj ime receptu",
+      "checked": true
     }
   }
 }

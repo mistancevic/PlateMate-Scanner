@@ -340,7 +340,7 @@ export function RecipePage({ builder = null, fromDish = null, onSaveNew, onCardC
       {/* the name: tap to rename (the dashed field, as on the Plate) */}
       {naming !== null
         ? <input className="title-input rq-name-input" aria-label={w("recipe.nameOfTheRecipe")} autoFocus value={naming} onChange={(e) => setNaming(e.target.value)} onBlur={saveName} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} enterKeyHint="done" maxLength={80} />
-        : <button type="button" className="rq-name" aria-label={w("recipe.rename", { title: meal.title })} onClick={() => setNaming(meal.title)}>{meal.title}</button>}
+        : <button type="button" className={`rq-name${meal.title ? "" : " rq-name-empty"}`} aria-label={w("recipe.rename", { title: meal.title })} onClick={() => setNaming(meal.title)}>{meal.title || w("recipe.nameYourRecipe")}</button>}
       {/* DT202 (0.3.75, board Stories174): From the kitchen, or On paper, and what it means */}
       {/* DT346 (0.3.210): Meal or Recipe, then the kitchen's mark */}
       {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
@@ -663,7 +663,7 @@ export function RecipePage({ builder = null, fromDish = null, onSaveNew, onCardC
           {ask ? askBlock : (<>
           {/* DT346.7b (0.3.210): the point where a meal becomes a recipe is the save, and the page says it before */}
           {becomes && <small className="muted rq-becomes-line">{w("recipe.becomesRecipe")}</small>}
-          <button className="pill pill-wide pill-primary" disabled={!edit.items.some((i) => i.grams > 0)} onClick={save}>{builder ? builder.save : w("recipe.saveChanges")}</button>
+          <button className="pill pill-wide pill-primary" disabled={!edit.items.some((i) => i.grams > 0) || (!!builder && !meal.title.trim())} onClick={save}>{builder ? builder.save : w("recipe.saveChanges")}</button>
           {onSaveNew && <button className="pill pill-wide recipe-save-new" disabled={!edit.items.some((i) => i.grams > 0)} onClick={saveNew}>{w("make.saveAsANewRecipe")}</button>}
           </>)}
           <small className="muted rq-under">{edit.items.some((i) => i.grams > 0) ? w("recipe.theNumbersAboveFollowAs") : w("recipe.aRecipeNeedsAtLeast")}</small>

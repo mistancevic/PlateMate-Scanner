@@ -5909,6 +5909,11 @@
     "screen.plate.photoWhatQ": {"en":"What do you do with the photo?","area":"The Plate","where":"The Plate","release":"0.3.216"},
     "screen.plate.usePhoto": {"en":"Use the photo for my plate","area":"The Plate","where":"The Plate","release":"0.3.216"},
     "screen.plate.usePhotoHelpAll": {"en":"Use the photo: your foods and amounts stay as they are, and the photo goes with your plate. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"},
-    "screen.plate.usePhotoHelpSome": {"en":"Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.|Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"}
+    "screen.plate.usePhotoHelpSome": {"en":"Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.|Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"},
+    "screen.recipes.newRecipe": {"en":"New recipe","area":"Recipes","where":"Recipes","release":"0.3.217"},
+    "screen.recipes.addScreenshot": {"en":"Screenshot","area":"Recipes","where":"Recipes","release":"0.3.217"},
+    "screen.recipes.addLink": {"en":"Link","area":"Recipes","where":"Recipes","release":"0.3.217"},
+    "screen.recipes.builderNew": {"en":"New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.","area":"Recipes","where":"Recipes","release":"0.3.217"},
+    "screen.recipe.nameYourRecipe": {"en":"Name your recipe","area":"Recipes","where":"Recipes","release":"0.3.217"}
   }
 }

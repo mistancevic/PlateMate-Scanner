@@ -131,6 +131,7 @@ import { ratesOf } from "./letters";
 import { asMine, travels, toShare } from "./memberFoods";
 import { cleanRead, cookingNamed, itemsOfRead, toldAgain, settled, holdsMore, type Vessel } from "./mealPhoto";
 import { photoSame, r10, listWords } from "./photoMatch";
+import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { sameKind } from "./swap";
 import { dishOf, visitFor, upsertServed, withNote, mealItems, mealTitle, cleanMenu, applyMenu, withMenuLine, withoutMenuLine, type Served, type OnPlate, type VisitMenu, type Dish } from "./served";
 import { identityTwins } from "./foodId";
@@ -322,6 +323,8 @@ export default function App() {
     // R8 (0.2.31): a reload or a saved link on /my-recipes/<id> opens that recipe, once Back is ready
     // R8, choice A (Milan 02:38): the Recipes tab, tapped while a recipe is open, goes to the list
     [recipesHome, setRecipesHome] = useState(0),
+    // DT363 (0.3.217): the long press menu on Recipes, and the start picked in it
+    [recipeMenu, setRecipeMenu] = useState(false), [recipeStart, setRecipeStart] = useState<(RecipeStart & { n: number }) | null>(null),
     [recipeFromPath, setRecipeFromPath] = useState<string | null>(() => (typeof location !== "undefined" ? recipeIdOfPath(location.pathname) : null)),
     [profileReady, setProfileReady] = useState(false),
     [loadTry, setLoadTry] = useState(0),
@@ -409,6 +412,8 @@ export default function App() {
     onPointerUp: holdEnd, onPointerLeave: holdEnd, onPointerCancel: holdEnd,
     onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault(),
   };
+  // DT363 (0.3.217, board Stories319): the same half second on Recipes opens Add a recipe above it
+  const recipesHold = { ...plateHold, onPointerDown: () => { holdEnd(); holdRef.current.fired = false; holdRef.current.t = setTimeout(() => { holdRef.current.t = null; holdRef.current.fired = true; setRecipeMenu(true); }, 500); } };
   const setMenuSection = (s: MenuSection | null, up = false) => setMenuTrail((t) => {
     if (!s) return [];
     const i = t.indexOf(s);
@@ -2443,6 +2448,7 @@ export default function App() {
     cover: { count: coverCount, drawing: coverDrawing, draw: (m: Meal) => { void drawCover(m); }, refresh: refreshCoverCount },
     landing, clearLanding: () => setLanding(null),
     openFromPath: backReady ? recipeFromPath : null, clearOpenFromPath: () => setRecipeFromPath(null), recipesHome,
+    recipeStart, takeRecipeStart: () => setRecipeStart(null),
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
@@ -2998,14 +3004,19 @@ export default function App() {
             key={n.id}
             className={!menuSection && (tab === n.id || (n.id === "journey" && (tab === "meal" || tab === "chef"))) ? "active" : ""}
             aria-current={!menuSection && tab === n.id ? "page" : undefined}
-            {...(n.id === "journey" ? plateHold : {})}
-            onClick={() => { if (n.id === "journey" && holdRef.current.fired) { holdRef.current.fired = false; return; } if (n.id === "recipes" && tab === "recipes") setRecipesHome((k) => k + 1); setMenuSection(null); setTalkOpen(false); if (n.id !== "journey") setFilling(null); setTab(n.id); }}
+            data-nav={n.id}
+            {...(n.id === "journey" ? plateHold : n.id === "recipes" ? recipesHold : {})}
+            onClick={() => { if ((n.id === "journey" || n.id === "recipes") && holdRef.current.fired) { holdRef.current.fired = false; return; } if (n.id === "recipes" && tab === "recipes") setRecipesHome((k) => k + 1); setMenuSection(null); setTalkOpen(false); if (n.id !== "journey") setFilling(null); setTab(n.id); }}
           >
             {n.icon}
             <span>{n.label}</span>
           </button>
         ))}
       </nav>
+      {recipeMenu && <RecipeAddMenu close={() => setRecipeMenu(false)} pick={(st) => {
+        // DT363: My recipes carries out the start; its list comes first, as a tap on Recipes does
+        setRecipeMenu(false); setTalkOpen(false); setMenuSection(null); setFilling(null); setTab("recipes"); setRecipeStart({ ...st, n: Date.now() });
+      }} />}
       {camMenu && <PlateCamMenu meal={screenProps.ai.on} close={() => setCamMenu(false)} pick={(m) => {
         // DT309: the camera opens in the chosen mode, as the Plate's camera: what it reads lands on the plate. Closing it
         // without a photo or a scan brings you back to where you held the button.

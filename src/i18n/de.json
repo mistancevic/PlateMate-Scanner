@@ -23640,6 +23640,26 @@
     "plate.usePhotoHelpSome": {
       "text": "Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommt dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.|Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommen dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.",
       "checked": true
+    },
+    "recipes.newRecipe": {
+      "text": "Neues Rezept",
+      "checked": true
+    },
+    "recipes.addScreenshot": {
+      "text": "Screenshot",
+      "checked": true
+    },
+    "recipes.addLink": {
+      "text": "Link",
+      "checked": true
+    },
+    "recipes.builderNew": {
+      "text": "Neues Rezept. Gib ihm einen Namen, füge die Lebensmittel hinzu und schreib dann die Schritte und wie viele Portionen es ergibt.",
+      "checked": true
+    },
+    "recipe.nameYourRecipe": {
+      "text": "Benenne dein Rezept",
+      "checked": true
     }
   }
 }

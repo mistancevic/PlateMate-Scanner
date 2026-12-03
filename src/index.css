@@ -3905,3 +3905,14 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .plate-ask .pa-go.pa-go-col { flex-direction: column; }
 .plate-ask .pa-go.pa-go-col > .pill { width: 100%; }
 .chef-line.photo-on-plate { margin: 14px 0 4px; }
+
+/* DT363 (0.3.217, board Stories319): Add a recipe, three tiles; in My recipes in one row, and in the long press menu on Recipes */
+.recipe-add-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
+.recipe-add .recipe-add-tiles > .pill.pill-small.plate-cam-mode { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 80px; min-height: 80px; box-sizing: border-box; line-height: 1.2; padding: 6px 2px; font-size: 13px; text-align: center; white-space: normal; }
+.recipe-add-menu::after { display: none; }
+.recipe-add-menu .ra-arrow { position: absolute; left: 50%; bottom: -8px; width: 16px; height: 16px; background: var(--surface); transform: translateX(-50%) rotate(45deg); }
+@media (min-width: 920px) { .recipe-add-menu .ra-arrow { display: none; } }
+/* DT363: a recipe with no name yet says what to do, in the muted colour */
+.rq-name.rq-name-empty { color: var(--muted); }
+.recipe-add-tiles > * { align-self: stretch; }
+.recipe-add-menu .recipe-add-tiles > .pill.pill-small.plate-cam-mode { height: 80px; min-height: 80px; box-sizing: border-box; line-height: 1.2; cursor: pointer; }
