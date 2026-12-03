@@ -120,6 +120,15 @@
   ],
   "tickets": [
     {
+      "id": "B181",
+      "title": "The Plate's list of foods goes away after the first food",
+      "epic": "plate",
+      "state": "next",
+      "why": "Coach Milan 3 December 2026, 09:42: We should bring back list of foods when selected the first food. Because selection of one food doesn't resolve the need for additional food and may confuse users where the list is gone.",
+      "found": "Main, 0.3.216, src/screens/JourneyScreen.tsx: an empty plate shows the list of foods in place; once it has a food, the list hides behind + Add more to your plate (moreOpen starts false), so the list is gone after the first tap.",
+      "open": "[\"Proposed: the list stays open after the first food, the same list under the plate's foods, with its X to close; + Add more to your plate only once it is closed. To draw.\", \"The same holds in Recipe builder if it becomes the Plate (DT364).\"]"
+    },
+    {
       "id": "DT364",
       "title": "Recipe builder is the Plate in recipe mode: only the entrance and the end differ",
       "epic": "plate",
