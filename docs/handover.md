@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 10:16 (DT364 redrawn: A recipe in Meal and day, drafts in My recipes; DT363 follows)
+## State, 3 December 2026, 11:35 (DT364 redrawn: what the plate is for, chosen at the Plate's title)
+
+- Coach Milan 10:59 to 11:31: A recipe was plain, not a call to act, and sat in the wrong place: Meal and day answers when; a recipe and No meal selected answer what the plate is for. Then: Draw it.
+- DT364 redrawn (Stories320, y 216197, h 7905; next board at y 224222; canvas 1796294096-ea6b): a tap on the title Plate ▾ opens What is this plate for?: Meal, Just looking, Recipe builder, and X. The title shows the choice; the Plate tab keeps its name. Meal: Meal and day's sheet holds days and meals only; with none chosen the row reads Choose a meal and a day. Just looking: a line Nothing counts. You are just looking. in place of the row. Recipe builder: the row reads Makes [4] portions (no pencil); the rest as at 10:16. Drafts in My recipes with Go on › as at 10:16. Rows DT364.2 to DT364.8, AC1 to AC12. Proposed model lines: what a plate is for (No meal selected becomes Just looking), Recipe builder, R6, R9.
+- Open question in Found while drawing: a Meal with no meal chosen counts nothing, as Just looking does.
+- DT363 (Stories319, h 4273) follows: 2b is the empty Recipe builder as drawn now.
+- Both wait for his look, then Go. No model change, no code before. pm217 still parked.
+
+## Before that, 3 December 2026, 10:16 (DT364 redrawn: A recipe in Meal and day, drafts in My recipes; DT363 follows), superseded where it differs
 
 - Coach Milan 10:06 to 10:08: no more blocks that push the main content down; the title Plate reads Recipe builder; drafted recipes kept in My recipes. DT364 redrawn (Stories320, y 216197, h 6496; next board at y 222693; canvas 1796289377-aaad): no switch. Meal and day's pencil gets A recipe under No meal selected. Chosen: the title reads Recipe builder (the Plate tab keeps its name), the row reads Recipe, Makes [4] portions, The whole recipe with one portion's numbers, the meal's helpers off, the Steps card always, Save to My recipes or Update my recipe and Save as a new one. A recipe not saved waits in My recipes marked Draft, with Go on ›. Doors: New recipe, Prep steps, Edit recipe, Go on ›. Proposed model lines: Recipe builder, R6, R9 (Draft in My recipes). AC1 to AC10.
 - DT363 follows (Stories319, y 211804, h 4273): 2b is the new empty Recipe builder; Cancel gone, a new recipe with a food waits as a Draft; R8's new text says so.

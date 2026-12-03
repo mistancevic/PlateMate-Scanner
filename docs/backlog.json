@@ -130,14 +130,14 @@
     },
     {
       "id": "DT364",
-      "title": "Recipe builder is a choice on the Plate: A recipe, in Meal and day; drafts in My recipes",
+      "title": "Recipe builder is what a plate is for: chosen at the Plate's title, with Meal and Just looking",
       "epic": "plate",
       "state": "now",
       "board": "Stories320",
       "where": "Page 6",
       "why": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. 08:16 to 08:22: its own ticket, before DT363.",
       "found": "Main, 0.3.216: Recipe builder is RecipePage in edit (DT346), a screen of its own with its own Foods block. The line The whole recipe makes [8] [sarmas] breaks: the unit box goes under the number. Product model 28 November: two tools, one logic.",
-      "open": ["Proposed: A recipe is a choice in Meal and day's pencil. Chosen, the screen is called Recipe builder, the row reads Recipe, Makes [4] portions, the meal's helpers are off, the Steps card is always there; Save to My recipes, or Update my recipe and Save as a new one. A recipe not saved yet waits in My recipes marked Draft, with Go on. Doors: New recipe, Prep steps, Edit recipe, Go on. Checks Full.", "Product model: proposed change on its board (Recipe builder, R6, R9), applied at Go only."]
+      "open": ["Proposed: a tap on the Plate's title opens What is this plate for?: Meal, Just looking, Recipe builder. No meal selected leaves Meal and day and becomes Just looking. Recipe builder: the row reads Makes [4] portions, the meal's helpers are off, the Steps card is always there; Save to My recipes, or Update my recipe and Save as a new one. A recipe not saved waits in My recipes marked Draft, with Go on. Doors: New recipe, Prep steps, Edit recipe, Go on. Checks Full.", "Product model: proposed change on its board (what a plate is for, Recipe builder, R6, R9), applied at Go only."]
     },
     {
       "id": "DT363",
