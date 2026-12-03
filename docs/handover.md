@@ -87,7 +87,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 08:30 (a new rule for model changes; product model 1.8; DT364 recorded; DT363 redrawn, waits for Go)
+## State, 3 December 2026, 09:15 (DT363 and DT364 drawn as one package; DT363 code parked on pm217)
+
+- Coach Milan 09:03: he wanted the drawings to contemplate, not a build; DT364 as a package with DT363. At 08:35 Claude took "I want to see it asap" as a Go and built DT363 on branch pm217; the change of the product model was refused before it ran, and Claude stopped and asked. pm217 holds that build (commit on the branch, pushed, NOT merged; 0.3.217 in its package.json; walkthrough tests/flows/new-recipe.cjs and src/dt363.test.ts pass there). main is unchanged at 0.3.216 code. The product model is 1.8.
+- DT364 drawn: Page 6, Stories320 (https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories320), y 216136, h 5474; next board at y 221610. Recipe builder becomes the Plate in recipe mode: chip Recipe builder in place of Draft or Saved, back link and the door's line, no Meal and day, The whole recipe with Makes [4] portions on one line, the meal's helpers off, the Steps card always, the end Save to My recipes or Save changes, Save as a new recipe, Cancel; three doors (Edit recipe, Prep steps, New recipe); its own copy, the Plate untouched; photos stay on the recipe's page. Product model: proposed change for the word Recipe builder on the card. AC1 to AC9, checks Full. Files: design/boards/shotDT364.cjs (pictures in /home/claude/boards/rs364; 64-1at and 64-1bt are crops; 64-6a and 64-7a are copies of 63-3b and 63-4a), genDT364.py, ticketDT364.json, heightsDT364.json, assetsDT364.json.
+- DT363's 2b is now the empty builder as DT364 draws it. Canvas 1796285365-2fff. Both wait for his look, then Go.
+
+## Before that, 3 December 2026, 08:30 (rule for model changes; DT364 recorded; DT363 redrawn), still true where not changed above
 
 - New rule, Coach Milan 08:20 to 08:22: a board proposes the model's new text in a block Product model: proposed change; docs/product-model.md changes only with the Go on that board, and code starts after that. In a brainstorm Claude answers the question asked; a bigger idea gets one line and a question. Written in docs/product-model.md (its rules at the top) and docs/ticket-form.md (part 3 of the card).
 - Product model 1.8: R8 and the word Recipe builder back to their text of 1.5 until DT363's Go; the log keeps the moves of 2 and 3 December.

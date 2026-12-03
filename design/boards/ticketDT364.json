@@ -1,0 +1,79 @@
+{
+ "id": "DT364",
+ "title": "Recipe builder is the Plate in recipe mode: only the entrance and the end differ",
+ "boardTitle": "DT364: Recipe builder becomes the Plate in recipe mode. The same foods, numbers, parts and Steps card; only the door in and the end (Save to My recipes, Cancel) differ. A package with DT363",
+ "short": "Recipe builder is the Plate in recipe mode: same flow, its own door and end",
+ "opportunity": {
+  "from": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. And Foods block has broken line with number enter field and the food. 09:03: I need DT364 as a package with DT363.",
+  "job": "Build a recipe with the tool I already know from the Plate: the same foods, numbers and steps, wherever I start it.",
+  "kind": "Two tools for one job: Recipe builder (0.3.211) is the recipe page in edit, with its own Foods block, its own number fields and its own look.",
+  "why_now": "DT363 opens Recipe builder from New recipe; it should open the builder we keep. Product model, 28 November: two tools, one logic."
+ },
+ "problem": "Recipe builder is a different screen from the Plate. Foods, amounts and numbers look and work another way there, and its Foods block breaks: The whole recipe makes [8] puts the unit box on a line of its own. What I learn on the Plate does not help me build a recipe.",
+ "story": "As a cook, I want to build a recipe on the screen I already know, so that I do not learn a second tool for the same job.",
+ "now": "In main, 0.3.216: Edit recipe and Prep steps open the recipe page in edit (Recipe builder): the photo first, a numbers card, a Foods block with The whole recipe makes [ ] [ ] and grams fields, the Steps block with + Add a step, then Save to My recipes or Save changes, Save as a new recipe and Cancel.",
+ "found": "On the Plate a whole recipe trips the meal's helpers: 600 g is over a portion of chicken breast; Olive oil is an ingredient, not a food; Your plate is under, add one of these. They judge one meal, not a pot of four portions. The Plate's Steps card shows only when a food is cooked; a recipe always has steps.",
+ "proposed": "1. Recipe builder is the Plate's screen in Recipes: the name, the numbers card, Chef Mealan's parts, the foods with Swap and Remove, + Add a food and the Steps card, as on the Plate. 2. What differs: a chip Recipe builder in the bar in place of Draft or Saved; a back link and the door's line under the name; no Meal and day; the numbers card says The whole recipe, with Makes [4] portions on one line and one portion's energy and protein; the meal's helpers stay off (a portion's limits, an ingredient that is not a food, Fit to my target, Your plate is under); the Steps card is always there. 3. The end: Save to My recipes and Cancel; from Edit recipe: Save changes, Save as a new recipe and Cancel. 4. Three doors: Edit recipe (the recipe's foods, portions and steps), Prep steps (a meal's foods, from My meals), New recipe (empty, DT363). 5. The builder works on its own copy: the Plate's own plate stays as it is, and nothing is written before Save. 6. Photos stay on the recipe's page.",
+ "looked_at": "Keep the recipe page in edit and mend its Foods line: a second tool stays (Coach Milan 08:13: reuse the Plate). Fit to my target in the builder: it fits one meal to a day; a recipe is fitted when it goes on the Plate. Put the recipe on the Plate itself to edit it: the plate I am building for today would be replaced.",
+ "decision": "Drawn 3 December 2026 for Coach Milan, with DT363, as one package (09:03). The screens and the model's new lines below; the model changes at Go. No code before Go.",
+ "model": "<b>Recipe builder, now:</b> The page of a recipe in My recipes in edit, where it gets its name, portions and steps. It has four doors and one name: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe.<br><b>Recipe builder, new:</b> The Plate in recipe mode, in Recipes, where a recipe gets its name, foods, portions and steps: the same foods, numbers, parts and Steps card as the Plate. Only the door and the end differ: it opens from Edit recipe, Prep steps or New recipe, and ends in Save to My recipes or Cancel. It works on its own copy: the Plate's own plate stays as it is.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The Plate's screen",
+   "text": "Given Recipe builder from any door, when it opens, then it shows the Plate's name field, numbers card, parts, foods with Swap and Remove, + Add a food and the Steps card, with the chip Recipe builder in the bar"
+  },
+  {
+   "id": "AC2",
+   "title": "The whole recipe",
+   "text": "Given foods in the builder, when I set Makes 4 portions, then the card says The whole recipe and one portion's energy and protein, and Makes, the number and portions stand on one line at 360 px"
+  },
+  {
+   "id": "AC3",
+   "title": "No meal's helpers",
+   "text": "Given 600 g of chicken and 20 g of oil in the builder, when it shows, then no portion limit, no ingredient warning, no Fit to my target and no Your plate is under appear"
+  },
+  {
+   "id": "AC4",
+   "title": "Edit recipe",
+   "text": "Given a recipe of mine with steps, when I tap Edit recipe, then the builder opens with its foods, portions and steps; Save changes changes it, Save as a new recipe adds one, Cancel changes nothing"
+  },
+  {
+   "id": "AC5",
+   "title": "Prep steps",
+   "text": "Given a dish in My meals, when I tap Prep steps, then the builder opens with its foods and the line From my meal, eaten N times; Save to My recipes adds one recipe that links to the dish, as now"
+  },
+  {
+   "id": "AC6",
+   "title": "New recipe",
+   "text": "Given Add a recipe, when I tap New recipe, then the builder opens empty, and Save waits for a name and a food"
+  },
+  {
+   "id": "AC7",
+   "title": "The Plate stays",
+   "text": "Given foods on the Plate, when I build, save or cancel a recipe, then the Plate's foods, name, meal and status are as they were"
+  },
+  {
+   "id": "AC8",
+   "title": "Stored data",
+   "text": "Given Save, when the app is closed and opened, on the phone and from the account, then the recipe is there once with its foods, portions and steps, and every other recipe, meal and photo is as it was; nothing is written before Save"
+  },
+  {
+   "id": "AC9",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the builder shows, then the chip, the door's line and Makes portions fit"
+  }
+ ],
+ "unchanged": [
+  "The Plate itself: its draft, its status, its helpers and its end.",
+  "The recipe's page when it is not in edit: photos, numbers, Your cooks, Prepare it, sharing.",
+  "My meals and a dish's page.",
+  "What a recipe stores: name, foods, portions, parts, steps, where it came from."
+ ],
+ "checks": "Full: the builder writes and changes recipes. Unit tests (a change, a new recipe and one from a dish, through an account in memory), the build, every walkthrough with a new one, the walkthroughs of the recipe page in edit rewritten to the new builder, the German sweep at 360 px. What the checks cannot show: how a cook with a long recipe finds the Plate's list of foods; old recipes with odd portions (a unit other than portions).",
+ "details": [
+  "The builder reuses the Plate's components, not a copy of them: one change to the Plate's rows reaches both.",
+  "The chip uses the place and size of Draft and Saved (B177).",
+  "The unit of Makes stays as the recipe has it (servings, sarmas); a new recipe says portions."
+ ]
+}
