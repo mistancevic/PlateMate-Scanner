@@ -62,7 +62,7 @@
  ],
  "checks": "Full: Save to My recipes writes a recipe. Unit tests (an empty recipe through an account in memory), the build, every walkthrough with a new one, the German sweep at 360 px. What the checks cannot show: whether people find the long press; a long press on a phone with a slow touch.",
  "details": [
-  "The row: three buttons of one width, 48 px, icon and word; New recipe filled, the other two outlined.",
+  "The row: three tiles of one width, the icon above the word, as in the Plate's camera menu, so a long word in Srpski or German has room. The long press menu shows the same three tiles.",
   "The menu takes the place, the arrow, the timing and the closing of the Plate's camera menu (DT309), with three tiles.",
   "Recipe builder says its name at every door (product model, Recipe builder)."
  ],

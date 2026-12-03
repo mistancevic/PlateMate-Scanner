@@ -53,7 +53,7 @@ M1 = [("a", "My recipes", "draft", "Add a recipe: Use a screenshot, Paste a link
   ("b", "My meals", "draft", "The way to Recipe builder today: the third list, then a dish."),
   ("c", "A dish I ate", "draft", "Prep steps ›: opens Recipe builder with its foods."),
   ("d", "Recipe builder", "draft", "The only door in main. The page is cut: Steps and Save follow below.")]
-N2 = [("a", "My recipes: Add a recipe", "changed", N + "one row of three, no line of explanation: + New recipe, Screenshot, Link. The first recipe shows above the fold."),
+N2 = [("a", "My recipes: Add a recipe", "changed", N + "one row of three tiles, icon above the word, as in the camera menu, no line of explanation: New recipe, Screenshot, Link. The first recipe shows above the fold."),
   ("b", "Recipe builder, empty", "changed", N + "an empty template: no name, no foods. Save to My recipes once it has a name and a food; Cancel writes nothing. Drawn as main's builder; DT364 makes it the Plate in recipe mode.")]
 N5 = [("a", "Any tab: hold Recipes", "changed", N + "a small menu above Recipes, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. X or a tap outside closes it. A short tap opens Recipes as now."),
   ("b", "Recipe builder, empty", "same", "No change: New recipe in the menu opens the same empty Recipe builder as DT363.2b.")]
