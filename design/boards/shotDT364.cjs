@@ -35,7 +35,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await run("64-1", async () => { const p = await open("/my-recipes"); await p.locator(".tile-name").filter({ hasText: "Lazy Burek" }).first().click(); await sleep(1000); await shot(p, "64-1a"); console.log(await txt(p));
     await p.getByRole("button", { name: "Edit recipe" }).first().click(); await sleep(900); await shot(p, "64-1b"); console.log(await txt(p)); await p.context().close(); });
   await run("64-2", async () => { const p = await open("/plate", "burek"); await shot(p, "64-2a"); console.log(await txt(p)); await p.context().close(); });
-  await run("64-9", async () => { const p = await open("/plate", "bowl"); await shot(p, "64-9a"); console.log(await txt(p));
+  await run("64-0", async () => { const p = await open("/plate", "bowl"); await shot(p, "64-0a"); console.log(await txt(p));
     fs.writeFileSync(`${R}/plate.html`, await p.evaluate(() => document.querySelector("main").outerHTML.replace(/<svg[\s\S]*?<\/svg>/g, "<svg/>").replace(/src="data:[^"]+"/g, 'src="D"'))); await p.context().close(); });
 
   // ================= New: Recipe builder, an option on the Plate =================
@@ -51,14 +51,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const head = q(".step-head"); const name = q(".step-head .title-input");
     if (o.empty) { const c = name.cloneNode(true); c.setAttribute("value", ""); c.value = ""; c.placeholder = "Name your recipe"; name.replaceWith(c); }
     const lead = q(".step-head p"); if (o.line) { lead.textContent = o.line; lead.style.cssText += ";" + OUT; }
-    head.insertAdjacentHTML("afterend", SW);
     if (!o.on) return;
-    q(".plan-line.meal-line")?.remove();
+    const h1 = [...document.querySelectorAll("header *")].find((e) => e.children.length === 0 && e.textContent.trim() === "Plate"); if (h1) { h1.textContent = "Recipe builder"; h1.style.cssText += ";" + OUT; }
+    const ml = q(".plan-line.meal-line"); if (ml) { ml.querySelector(".meal-line-title").textContent = "Recipe"; const v = ml.querySelector(".meal-line-unset, .meal-line-text b");
+      v.outerHTML = `<span style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-top:4px"><b>Makes</b><input value="${o.empty ? "" : o.n}" placeholder="4" style="width:64px;min-height:44px;text-align:center;border:1px solid var(--line,#d9dfea);border-radius:12px;font:inherit;font-weight:700"><b>portions</b></span>`; ml.style.cssText += ";" + OUT; }
     const top = q(".plate-card .card-top span"); if (top) top.textContent = "The whole recipe";
     const rt = q(".readout-top span"); if (rt) rt.textContent = o.empty ? "" : "One portion of " + o.n;
     const short = q(".pd-short"); if (short) short.textContent = o.empty ? "" : o.portion;
     if (o.empty) { all(".rd-rows b").forEach((b) => (b.textContent = "0")); const pd = q(".pd-tap"); if (pd) pd.textContent = "–"; }
-    q(".plate-card .card-top").insertAdjacentHTML("afterend", `<div class="makes-line" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:6px 0 10px;${OUT}"><span>Makes</span><input value="${o.empty ? "" : o.n}" placeholder="4" style="width:64px;min-height:44px;text-align:center;border:1px solid var(--line,#d9dfea);border-radius:12px;font:inherit"><span>portions</span></div>`);
     byText(/^Fit to my target$/, "main button").forEach((e) => e.remove());
     byText(/is over a portion of/, "main small, main p").forEach((e) => e.remove());
     all("main section, main .card").filter((c) => !c.classList.contains("plate-card") && /is an ingredient, not a food|Your plate is .* under/.test(c.innerText) && c.innerText.length < 400).forEach((c) => c.remove());
@@ -74,7 +74,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const end = document.createElement("div"); end.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:16px 0 8px;" + OUT;
     end.innerHTML = o.ends.map((t, k) => `<button type="button" class="pill pill-wide${k === 0 ? " pill-primary" : ""}"${k === 0 && o.empty ? " disabled" : ""}>${t}</button>`).join("");
     (steps || q(".plate-card")).insertAdjacentElement("afterend", end);
-  }, [o, OUT, SWITCH(o.on)]);
+  }, [o, OUT, ""]);
   // the Plate as it is, with the switch off
   await run("64-2", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: false }); await shot(p, "64-2b"); await p.context().close(); });
   await run("64-3", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", ends: ["Save to My recipes"] });
@@ -83,5 +83,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await shot(p, "64-4a"); await p.context().close(); });
   await run("64-5", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes"] });
     await shot(p, "64-5a"); await p.context().close(); });
+  await run("64-8", async () => { const p = await open("/plate", "bowl"); await p.locator(".plan-line-pen").click(); await sleep(800);
+    await p.evaluate((OUT) => { const none = [...document.querySelectorAll("main button, main li, main div")].filter((e) => /^✓?\s*No meal selected$/.test(e.innerText.trim()) && e.getBoundingClientRect().height < 80).pop();
+      const row = none.cloneNode(true); row.classList.remove("on", "active", "sel"); row.innerHTML = `<span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><b>A recipe</b><small class="muted" style="font-weight:400">Makes portions and steps, kept in My recipes.</small></span>`;
+      row.style.cssText += ";background:var(--surface,#fff);color:var(--ink,#172742);min-height:60px;" + OUT; let after = none; const nx = none.nextElementSibling; if (nx && /Nothing counts/.test(nx.innerText)) after = nx; after.insertAdjacentElement("afterend", row); }, OUT);
+    await shot(p, "64-8a"); await p.context().close(); });
+  await run("64-9", async () => { const p = await open("/my-recipes", "bowl"); await p.evaluate((OUT) => { const name = document.querySelector(".tile-name"); let t = name; while (t && !/tile/.test(t.className || "") || (t && t.getBoundingClientRect().height < 150)) t = t.parentElement;
+      const c = t.cloneNode(true); c.querySelector(".tile-name").textContent = "Chicken and rice"; const info = c.querySelector(".card-top + small, .card-top ~ small"); if (info) info.textContent = "Draft · on the Plate · 4 foods, no steps yet";
+      const marks = c.querySelector(".tile-marks"); if (marks) marks.innerHTML = '<span class="tile-mark" style="background:var(--close-soft,#fff3d6);color:var(--close-text,#7a5600);border-radius:999px;padding:2px 10px;font-weight:700">Draft</span><span style="margin-left:auto;font-weight:700;color:var(--action,#2a72d9)">Go on ›</span>';
+      c.style.cssText += ";" + OUT; t.insertAdjacentElement("beforebegin", c); }, OUT); await shot(p, "64-9a", false); await p.context().close(); });
   await server.kill(); await b.close();
 })();

@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 09:55 (DT364 redrawn: Recipe builder a switch on the Plate; B181 recorded)
+## State, 3 December 2026, 10:16 (DT364 redrawn: A recipe in Meal and day, drafts in My recipes; DT363 follows)
+
+- Coach Milan 10:06 to 10:08: no more blocks that push the main content down; the title Plate reads Recipe builder; drafted recipes kept in My recipes. DT364 redrawn (Stories320, y 216197, h 6496; next board at y 222693; canvas 1796289377-aaad): no switch. Meal and day's pencil gets A recipe under No meal selected. Chosen: the title reads Recipe builder (the Plate tab keeps its name), the row reads Recipe, Makes [4] portions, The whole recipe with one portion's numbers, the meal's helpers off, the Steps card always, Save to My recipes or Update my recipe and Save as a new one. A recipe not saved waits in My recipes marked Draft, with Go on ›. Doors: New recipe, Prep steps, Edit recipe, Go on ›. Proposed model lines: Recipe builder, R6, R9 (Draft in My recipes). AC1 to AC10.
+- DT363 follows (Stories319, y 211804, h 4273): 2b is the new empty Recipe builder; Cancel gone, a new recipe with a food waits as a Draft; R8's new text says so.
+- Pictures: design/boards/shotDT364.cjs runs 64-8 (the pencil sheet) and 64-9 (a draft in My recipes).
+- Both wait for his look, then Go. No model change, no code before. pm217 still parked.
+
+## Before that, 3 December 2026, 09:55 (DT364 redrawn: Recipe builder a switch on the Plate; B181 recorded), superseded where it differs
 
 - Coach Milan 09:42 to 09:49: keep the Plate as the Recipe builder, made visible; Recipe builder as an option, no extra logic. DT364 redrawn (Stories320, y 216136, h 5920; next board at y 222056; canvas 1796287931-1c00): a switch Recipe builder under the plate's name; on, the same plate as a recipe (The whole recipe, Makes [4] portions on one line, one portion's numbers, no Meal and day, meal helpers off, Steps card always, Save to My recipes, or Update my recipe and Save as a new one for a recipe of mine, R4); the bar keeps Draft or Saved (R9). Doors: New recipe, Prep steps, Edit recipe open the Plate with it on; a plate with foods asks first, as a recipe onto the Plate does (B146). One plate, no copy. Proposed model: the word Recipe builder, and a line added to R6. AC1 to AC9.
 - DT363's 2b is the empty Plate with Recipe builder on.

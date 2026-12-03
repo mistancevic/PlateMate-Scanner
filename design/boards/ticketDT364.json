@@ -1,10 +1,10 @@
 {
  "id": "DT364",
- "title": "Recipe builder is an option on the Plate: the same plate, written as a recipe",
- "boardTitle": "DT364: Recipe builder becomes a switch on the Plate. On, the same plate is written as a recipe: portions, the whole recipe, the Steps card, Save to My recipes. No second screen, no copy. A package with DT363",
- "short": "Recipe builder: a switch on the Plate, the same plate written as a recipe",
+ "title": "Recipe builder is a choice on the Plate: A recipe, in Meal and day",
+ "boardTitle": "DT364: Recipe builder becomes a choice on the Plate. In Meal and day's pencil, A recipe sits next to the meals. Chosen, the screen is called Recipe builder and the same plate is written as a recipe. Drafts wait in My recipes. A package with DT363",
+ "short": "Recipe builder: A recipe as a choice in Meal and day, drafts in My recipes",
  "opportunity": {
-  "from": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. And Foods block has broken line with number enter field and the food. 09:03: I need DT364 as a package with DT363. 09:42: keep the Plate as the Recipe builder but make it visible; Recipe builder as an option, so there are no additional logics and no mess. 09:49: redraw it so.",
+  "from": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. Main flow is the same. Only entrance and output from it are different. 09:03: I need DT364 as a package with DT363. 09:42: keep the Plate as the Recipe builder but make it visible, as an option. 10:06: no more blocks that push the main content down; should the title Plate be Recipe builder? 10:08: drafted recipes need a place, My recipes.",
   "job": "Build a recipe with the tool I already know from the Plate: the same foods, numbers and steps, wherever I start it.",
   "kind": "Two tools for one job: Recipe builder (0.3.211) is the recipe page in edit, with its own Foods block and number fields. The Plate already builds foods, saves to My recipes and asks Update my recipe or Save as a new one (R4), but nothing on it says it builds recipes.",
   "why_now": "DT363 opens Recipe builder from New recipe; it should open the builder we keep. Product model, 28 November: two tools, one logic."
@@ -12,69 +12,77 @@
  "problem": "Recipe builder is a different screen from the Plate. Foods, amounts and numbers look and work another way there, and its Foods block breaks: The whole recipe makes [8] puts the unit box on a line of its own. What I learn on the Plate does not help me build a recipe.",
  "story": "As a cook, I want to build a recipe on the screen I already know, so that I do not learn a second tool for the same job.",
  "now": "In main, 0.3.216: Edit recipe and Prep steps open the recipe page in edit (Recipe builder): the photo first, a numbers card, a Foods block with The whole recipe makes [ ] [ ] and grams fields, the Steps block with + Add a step, then Save to My recipes or Save changes, Save as a new recipe and Cancel.",
- "found": "The Plate already has most of a recipe builder: Save it to My recipes, R4's Update my recipe or Save as a new one, the Steps card, parts. What it lacks: a name for it, the portions, and the Steps card when no food is cooked. A whole recipe trips the meal's helpers: 600 g is over a portion of chicken breast; Olive oil is an ingredient, not a food; Your plate is under.",
- "proposed": "1. The Plate gets a switch under the plate's name: Recipe builder. Off, the Plate is as now. 2. On, the same plate is written as a recipe: Meal and day goes; the numbers card says The whole recipe, with Makes [4] portions on one line and one portion's energy and protein; the meal's helpers stay off (a portion's limits, an ingredient that is not a food, Fit to my target, Your plate is under); the Steps card is always there; the end is Save to My recipes, or for a recipe of mine Update my recipe and Save as a new one (R4). The bar keeps Draft or Saved (R9). Off again, the Plate is a meal again, foods kept. 3. Three doors open the Plate with the switch on: New recipe (empty, DT363), Prep steps (a dish's foods, from My meals), Edit recipe (the recipe's foods, portions and steps). 4. One plate at a time: a plate with foods asks first, as a recipe onto the Plate asks now (B146): Start a new plate, and the plate before is kept. 5. No second screen and no copy: one plate, one way of saving. Photos stay on the recipe's page.",
- "looked_at": "The Plate's screen as a second copy in Recipes, drawn 3 December 09:15: a second state and a second way of saving on a screen that looks the same (Coach Milan 09:42: an option, no additional logics). Keeping the recipe page in edit and mending its Foods line: two tools stay. Fit to my target with the switch on: it fits one meal to a day; a recipe is fitted when it is eaten.",
- "decision": "Redrawn 3 December 2026 for Coach Milan, with DT363, as one package. The screens and the model's new lines below; the model changes at Go. No code before Go.",
- "model": "<b>Recipe builder, now:</b> The page of a recipe in My recipes in edit, where it gets its name, portions and steps. It has four doors and one name: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe.<br><b>Recipe builder, new:</b> An option on the Plate. Switched on, the plate is written as a recipe: its portions, the whole recipe's numbers and its steps; the meal and day and the meal's helpers are off. It ends in Save to My recipes, or for a recipe of mine in Update my recipe or Save as a new one (R4). New recipe, Prep steps and Edit recipe open the Plate with it on.<br><b>R6, added:</b> With Recipe builder on, a change is for the recipe, and saving asks as R4 says.",
+ "found": "The Plate already has most of a recipe builder: Save it to My recipes, R4's Update my recipe or Save as a new one, the Steps card, parts. What it lacks: a name for it, the portions, and the Steps card when no food is cooked. A whole recipe trips the meal's helpers: 600 g is over a portion of chicken breast; Olive oil is an ingredient, not a food; Your plate is under. Meal and day already says what a plate is for: a meal of a day, or No meal selected (just looking). A recipe is one more answer to that question, so it needs no block of its own.",
+ "proposed": "1. Meal and day's pencil gets one more choice, under No meal selected: A recipe (Makes portions and steps, kept in My recipes). 2. Chosen, the same plate is written as a recipe: the screen's title reads Recipe builder (the Plate tab keeps its name); the Meal and day row reads Recipe, Makes [4] portions, on one line, with its pencil; the numbers card says The whole recipe and one portion's energy and protein; the meal's helpers stay off (a portion's limits, an ingredient that is not a food, Fit to my target, Your plate is under); the Steps card is always there; the end is Save to My recipes, or for a recipe of mine Update my recipe and Save as a new one (R4). The bar keeps Draft or Saved (R9). No new block. 3. Choosing a meal or No meal selected again makes it a meal again, foods kept. 4. A recipe not saved yet is kept in My recipes as a tile marked Draft, with Go on ›, which opens the Plate with A recipe chosen. While it is on the Plate it also shows on Today's Open line, as a draft plate does now. A new plate does not remove it. 5. Four doors open the Plate with A recipe chosen: New recipe (empty, DT363), Prep steps (a dish's foods), Edit recipe (the recipe's foods, portions and steps), Go on › on a draft. 6. One plate at a time: a plate with foods asks first, as a recipe onto the Plate asks now (B146), and the plate before is kept. 7. No second screen and no copy: one plate, one way of saving. Photos stay on the recipe's page.",
+ "looked_at": "A switch Recipe builder under the plate's name, drawn 3 December 09:55: one more block above the foods (Coach Milan 10:06: blocks push the main content down). A Makes portions line of its own under the numbers: one more block; it now sits in the Meal and day row. The Plate's screen as a second copy in Recipes, drawn 09:15: a second state and a second way of saving (09:42: an option, no additional logics). Keeping the recipe page in edit and mending its Foods line: two tools stay. Drafts only on the Plate: a draft is lost from sight once a new plate starts (10:08). Fit to my target with A recipe: it fits one meal to a day; a recipe is fitted when it is eaten.",
+ "decision": "Redrawn 3 December 2026, 10:08, for Coach Milan, with DT363, as one package. The screens and the model's new lines below; the model changes at Go. No code before Go.",
+ "model": "<b>Recipe builder, now:</b> The page of a recipe in My recipes in edit, where it gets its name, portions and steps. It has four doors and one name: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe.<br><b>Recipe builder, new:</b> A choice of what the plate is: A recipe, in Meal and day, next to a meal and No meal selected. Chosen, the screen is called Recipe builder and the plate is written as a recipe: its portions in the Meal and day row, the whole recipe's numbers with one portion's, and its steps; the meal's helpers are off. It ends in Save to My recipes, or for a recipe of mine in Update my recipe or Save as a new one (R4). New recipe, Prep steps, Edit recipe and Go on › open the Plate with it chosen.<br><b>R6, added:</b> With A recipe chosen, a change is for the recipe, and saving asks as R4 says.<br><b>R9, added:</b> A recipe not saved yet is kept in My recipes marked Draft, with Go on ›. It stays Draft until Save to My recipes. Nothing removes it but the cook.",
  "ac": [
   {
    "id": "AC1",
-   "title": "The switch",
-   "text": "Given the Plate, when I look under the plate's name, then a switch Recipe builder is there, off; on, the Plate shows The whole recipe, Makes [ ] portions on one line, the Steps card and Save to My recipes, and Meal and day goes"
+   "title": "The choice",
+   "text": "Given the Plate, when I tap Meal and day's pencil, then A recipe is there under No meal selected, with the line Makes portions and steps, kept in My recipes"
   },
   {
    "id": "AC2",
-   "title": "Off again",
-   "text": "Given the switch on, when I turn it off, then the Plate is a meal again with the same foods, name and status"
+   "title": "A recipe chosen",
+   "text": "Given A recipe chosen, when the Plate shows, then the title reads Recipe builder, the Meal and day row reads Recipe, Makes [ ] portions on one line, the card says The whole recipe, the Steps card and Save to My recipes are there, and no new block is above the foods; the Plate tab keeps its name"
   },
   {
    "id": "AC3",
-   "title": "No meal's helpers",
-   "text": "Given the switch on with 600 g of chicken and 20 g of oil, when the Plate shows, then no portion limit, no ingredient warning, no Fit to my target and no Your plate is under appear"
+   "title": "A meal again",
+   "text": "Given A recipe chosen, when I choose a meal or No meal selected, then the Plate is a meal again with the same foods and name, titled Plate"
   },
   {
    "id": "AC4",
-   "title": "Portions",
-   "text": "Given the switch on, when I set Makes 4 portions, then the card says one portion's energy and protein, and the recipe saved makes 4"
+   "title": "No meal's helpers",
+   "text": "Given A recipe chosen with 600 g of chicken and 20 g of oil, when the Plate shows, then no portion limit, no ingredient warning, no Fit to my target and no Your plate is under appear"
   },
   {
    "id": "AC5",
-   "title": "Edit recipe",
-   "text": "Given a recipe of mine, when I tap Edit recipe, then the Plate opens with the switch on and its foods, portions and steps; Update my recipe changes it, Save as a new one adds one"
+   "title": "Portions",
+   "text": "Given A recipe chosen, when I set Makes 4 portions, then the card says one portion's energy and protein, and the recipe saved makes 4"
   },
   {
    "id": "AC6",
-   "title": "Prep steps and New recipe",
-   "text": "Given a dish in My meals or Add a recipe, when I tap Prep steps or New recipe, then the Plate opens with the switch on, with the dish's foods or empty, and the door's line"
+   "title": "Draft in My recipes",
+   "text": "Given A recipe chosen with a food and not saved, when I open My recipes, then its tile is there marked Draft with Go on ›; Go on › opens the Plate with it, A recipe chosen; a new plate does not remove it; Save to My recipes takes Draft off"
   },
   {
    "id": "AC7",
+   "title": "The doors",
+   "text": "Given a recipe of mine, a dish in My meals or Add a recipe, when I tap Edit recipe, Prep steps or New recipe, then the Plate opens with A recipe chosen, with the recipe's foods, portions and steps, the dish's foods, or empty, and the door's line; Update my recipe changes a recipe, Save as a new one adds one"
+  },
+  {
+   "id": "AC8",
    "title": "A plate with foods",
    "text": "Given foods on the Plate, when a door opens the Plate, then it asks first, as a recipe onto the Plate does now, and the plate before is kept"
   },
   {
-   "id": "AC8",
+   "id": "AC9",
    "title": "Stored data",
-   "text": "Given Save, Update or Save as a new one, when the app is closed and opened, on the phone and from the account, then the recipe is there once with its foods, portions and steps, and every other recipe, meal and photo is as it was"
+   "text": "Given Save, Update, Save as a new one or a draft, when the app is closed and opened, on the phone and from the account, then the recipe or draft is there once with its foods, portions and steps, and every other recipe, meal and photo is as it was"
   },
   {
-   "id": "AC9",
+   "id": "AC10",
    "title": "Three languages",
-   "text": "Given Srpski and German at 360 px, when the switch, the door's line and Makes portions show, then every word fits"
+   "text": "Given Srpski and German at 360 px, when A recipe, Recipe builder, Recipe, Makes portions, Draft and Go on › show, then every word fits"
   }
  ],
  "unchanged": [
-  "The Plate with the switch off: everything as now.",
+  "The Plate with a meal or No meal selected: everything as now.",
+  "The Plate tab's name in the bottom menu.",
   "The bar's Draft or Saved (R9).",
   "The recipe's page when it is not edited: photos, numbers, Your cooks, Prepare it, sharing.",
   "My meals and a dish's page.",
-  "What a recipe stores: name, foods, portions, parts, steps, where it came from."
+  "What a recipe stores: name, foods, portions, parts, steps, where it came from; a draft adds one mark."
  ],
- "checks": "Full: Save, Update and Save as a new one write recipes. Unit tests (a new recipe, an update, one from a dish, through an account in memory), the build, every walkthrough with a new one, the walkthroughs of the recipe page in edit rewritten to the Plate, the German sweep at 360 px. What the checks cannot show: how people find the switch; old recipes with a unit other than portions.",
+ "checks": "Full: Save, Update, Save as a new one and drafts write recipes. Unit tests (a new recipe, an update, one from a dish, a draft kept and gone on, through an account in memory), the build, every walkthrough with a new one, the walkthroughs of the recipe page in edit rewritten to the Plate, the German sweep at 360 px. What the checks cannot show: how people find A recipe in the pencil; old recipes with a unit other than portions.",
  "details": [
-  "One plate and one state: the switch is a field of the plate, saved with it in the moment (R9).",
+  "One plate and one state: A recipe is a field of the plate, like its meal and day, saved with it in the moment (R9).",
+  "With A recipe chosen, the day chips and What is it? have nothing to say; the sheet shows them greyed.",
   "The unit of Makes stays as the recipe has it (servings, sarmas); a new recipe says portions.",
-  "The recipe page's edit mode goes once all three doors open the Plate."
+  "A draft in My recipes is a recipe marked Draft, so Search, Filters and sharing see it as a draft; it is not shared.",
+  "The recipe page's edit mode goes once all four doors open the Plate."
  ]
 }
