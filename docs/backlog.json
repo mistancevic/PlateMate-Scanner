@@ -130,7 +130,7 @@
     },
     {
       "id": "DT364",
-      "title": "Recipe builder is the Plate in recipe mode: only the entrance and the end differ",
+      "title": "Recipe builder is an option on the Plate: the same plate, written as a recipe",
       "epic": "plate",
       "state": "now",
       "board": "Stories320",

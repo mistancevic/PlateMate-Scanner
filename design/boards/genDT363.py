@@ -54,7 +54,7 @@ M1 = [("a", "My recipes", "draft", "Add a recipe: Use a screenshot, Paste a link
   ("c", "A dish I ate", "draft", "Prep steps ›: opens Recipe builder with its foods."),
   ("d", "Recipe builder", "draft", "The only door in main. The page is cut: Steps and Save follow below.")]
 N2 = [("a", "My recipes: Add a recipe", "changed", N + "one row of three tiles, icon above the word, as in the camera menu, no line of explanation: New recipe, Screenshot, Link. The first recipe shows above the fold."),
-  ("b", "Recipe builder, empty", "changed", N + "an empty template, as DT364 draws the builder: the Plate in recipe mode. Save to My recipes once it has a name and a food; Cancel writes nothing.")]
+  ("b", "Recipe builder, empty", "changed", N + "an empty plate with Recipe builder on, as DT364 draws it. Save to My recipes once it has a name and a food; Cancel writes nothing.")]
 N5 = [("a", "Any tab: hold Recipes", "changed", N + "a small menu above Recipes, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. X or a tap outside closes it. A short tap opens Recipes as now."),
   ("b", "Recipe builder, empty", "same", "No change: New recipe in the menu opens the same empty Recipe builder as DT363.2b (DT364.4b).")]
 how = ("Top line, in main, 0.3.216: DT363.1 the one way into Recipe builder. Below, the new flow whole: DT363.2 Add a recipe as one row of three; DT363.3 the long press on Recipes opens the same three in a small menu. The screens are the real app; the new parts are drawn into the real pages, with a blue outline.")

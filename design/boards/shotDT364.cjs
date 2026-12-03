@@ -1,4 +1,4 @@
-// Board DT364 (Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate; 09:03: DT364 as a package with DT363). Was: Board DT363 (Coach Milan 2 December 2026, 23:35 to 23:38: R8 changed; redrawn 3 December 07:59 to 08:00: only New recipe,
+// Board DT364 (Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate; 09:03: DT364 as a package with DT363; 09:42 to 09:49: Recipe builder as an option on the Plate itself, no copy). Was: Board DT363 (Coach Milan 2 December 2026, 23:35 to 23:38: R8 changed; redrawn 3 December 07:59 to 08:00: only New recipe,
 // an empty template; 08:13 to 08:22: Add a recipe one row of three, the long press a small menu as the Plate's camera menu). Pictures: main, 0.3.216, this repo built; the new screens drawn into the real pages in the browser.
 // The account is the one of tests/flows/my-meals.cjs (three dishes eaten, two recipes). CHROME=/usr/bin/google-chrome. ONLY=63-1
 var path = require("node:path"), fs = require("node:fs");
@@ -38,18 +38,21 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await run("64-9", async () => { const p = await open("/plate", "bowl"); await shot(p, "64-9a"); console.log(await txt(p));
     fs.writeFileSync(`${R}/plate.html`, await p.evaluate(() => document.querySelector("main").outerHTML.replace(/<svg[\s\S]*?<\/svg>/g, "<svg/>").replace(/src="data:[^"]+"/g, 'src="D"'))); await p.context().close(); });
 
-  // ================= New: Recipe builder is the Plate in recipe mode =================
-  // drawn into the real Plate: the Recipe builder chip in place of Draft, the door's line, no Meal and day, the whole recipe and
-  // its portions on one line, the meal's warnings off, the Steps card, and the end Save to My recipes and Cancel
-  const RECIPE = (p, o) => p.evaluate(([o, OUT]) => {
+  // ================= New: Recipe builder, an option on the Plate =================
+  // the switch under the plate's name; on, the same plate is written as a recipe: Makes N portions on one line, The whole
+  // recipe, the meal's day and helpers off, the Steps card always, and the end Save to My recipes (R4: Update my recipe or
+  // Save as a new one for a recipe of mine). The bar keeps Draft or Saved (R9).
+  const SWITCH = (on) => `<div class="rb-switch" style="display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line,#d9dfea);border-radius:14px;background:var(--surface,#fff);${OUT}">
+    <span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Recipe builder</b><small class="muted">${on ? "On: portions and steps, kept in My recipes." : "Write this plate as a recipe: portions and steps."}</small></span>
+    <span role="switch" aria-checked="${on}" style="width:52px;height:30px;border-radius:15px;background:${on ? "#2a72d9" : "#c9d2e3"};position:relative;flex:none"><span style="position:absolute;top:3px;${on ? "right" : "left"}:3px;width:24px;height:24px;border-radius:50%;background:#fff"></span></span></div>`;
+  const RECIPE = (p, o) => p.evaluate(([o, OUT, SW]) => {
     const q = (sel) => document.querySelector(sel), all = (sel) => [...document.querySelectorAll(sel)];
     const byText = (re, sel = "main *") => all(sel).filter((e) => re.test((e.innerText || "").trim()) && e.children.length < 6);
-    const chip = q(".plate-status"); if (chip) { chip.textContent = "Recipe builder"; chip.style.cssText += ";white-space:nowrap;" + OUT; }
-    const h1 = q("header h1, .app-title, header b"); if (h1 && /Plate/.test(h1.textContent)) h1.textContent = "Recipes";
-    all("nav.bottom-nav button").forEach((b) => b.classList.toggle("active", /Recipes/.test(b.innerText)));
-    const head = q(".step-head"); head.insertAdjacentHTML("beforebegin", '<button class="link rq-back" style="margin-bottom:6px"><span aria-hidden="true">‹</span> ' + o.back + '</button>');
-    const name = q(".step-head .title-input"); if (o.empty) { name.value = ""; name.placeholder = "Name your recipe"; } else if (o.title) name.value = o.title;
-    const lead = q(".step-head p"); lead.textContent = o.line; lead.style.cssText += ";" + OUT;
+    const head = q(".step-head"); const name = q(".step-head .title-input");
+    if (o.empty) { const c = name.cloneNode(true); c.setAttribute("value", ""); c.value = ""; c.placeholder = "Name your recipe"; name.replaceWith(c); }
+    const lead = q(".step-head p"); if (o.line) { lead.textContent = o.line; lead.style.cssText += ";" + OUT; }
+    head.insertAdjacentHTML("afterend", SW);
+    if (!o.on) return;
     q(".plan-line.meal-line")?.remove();
     const top = q(".plate-card .card-top span"); if (top) top.textContent = "The whole recipe";
     const rt = q(".readout-top span"); if (rt) rt.textContent = o.empty ? "" : "One portion of " + o.n;
@@ -58,26 +61,27 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     q(".plate-card .card-top").insertAdjacentHTML("afterend", `<div class="makes-line" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:6px 0 10px;${OUT}"><span>Makes</span><input value="${o.empty ? "" : o.n}" placeholder="4" style="width:64px;min-height:44px;text-align:center;border:1px solid var(--line,#d9dfea);border-radius:12px;font:inherit"><span>portions</span></div>`);
     byText(/^Fit to my target$/, "main button").forEach((e) => e.remove());
     byText(/is over a portion of/, "main small, main p").forEach((e) => e.remove());
-    byText(/^Empty plate$/, "main button").forEach((e) => e.remove());
-    const more = byText(/^\+ Add more to your plate$/, "main button")[0]; if (more) { more.textContent = "+ Add a food"; }
     all("main section, main .card").filter((c) => !c.classList.contains("plate-card") && /is an ingredient, not a food|Your plate is .* under/.test(c.innerText) && c.innerText.length < 400).forEach((c) => c.remove());
     byText(/^Fit calculates the amounts/, "main small, main p").forEach((e) => e.remove());
     all(".plate-end").forEach((e) => e.remove()); byText(/^Save it to My recipes$/, "main button").forEach((e) => e.remove());
     if (o.empty) { all("main div, main section").filter((c) => !c.classList.contains("plate-card") && /A food here is cooked/.test(c.innerText) && c.innerText.length < 900).sort((a, b) => b.innerText.length - a.innerText.length).slice(0, 1).forEach((c) => c.remove());
-      const rows = all("main .swipe-row, main .ing-row, main li.item, main .plate-row"); rows.forEach((r) => r.remove());
       all("main .row-food, main [class*=row]").filter((e) => /weigh it|Chef Mealan can change this amount/.test(e.innerText) && e.getBoundingClientRect().height < 160).forEach((e) => e.remove());
-      byText(/^Group into parts$/, "main button").forEach((e) => e.remove()); byText(/^Swipe a food left/, "main small").forEach((e) => e.remove()); }
+      byText(/^Group into parts$/, "main button").forEach((e) => e.remove()); byText(/^Empty plate$/, "main button").forEach((e) => e.remove()); byText(/^Swipe a food left/, "main small").forEach((e) => e.remove());
+      const more = byText(/^\+ Add more to your plate$/, "main button")[0]; if (more) more.textContent = "+ Add a food"; }
     const steps = all("main section.card").find((c) => /^Steps/.test(c.innerText.trim())) || q(".plate-steps");
+    if (steps) steps.style.cssText += ";" + OUT;
     if (steps && o.steps) { const list = steps.querySelector("small, p"); list.insertAdjacentHTML("afterend", `<ol style="margin:8px 0 10px 22px;padding:0;list-style:decimal">${o.steps.map((x) => `<li style="margin:4px 0">${x}</li>`).join("")}</ol>`); list.remove(); }
     const end = document.createElement("div"); end.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:16px 0 8px;" + OUT;
     end.innerHTML = o.ends.map((t, k) => `<button type="button" class="pill pill-wide${k === 0 ? " pill-primary" : ""}"${k === 0 && o.empty ? " disabled" : ""}>${t}</button>`).join("");
     (steps || q(".plate-card")).insertAdjacentElement("afterend", end);
-  }, [o, OUT]);
-  await run("64-3", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { back: "Chicken and rice", line: "Edit recipe: the recipe's foods and steps, as on the Plate. My recipe changes when I save.", n: 4, portion: "One portion: 513 kcal · 40 g protein", steps: ["Brown the onion in the oil.", "Add the chicken, then the rice and water.", "Cook 18 minutes, covered."], ends: ["Save changes", "Save as a new recipe", "Cancel"] });
-    await shot(p, "64-3a"); console.log(await txt(p)); await p.context().close(); });
-  await run("64-4", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { back: "My meals", line: "From my meal, eaten 3 times. The foods are filled in. Write the steps and how many portions it makes.", n: 4, portion: "One portion: 513 kcal · 40 g protein", ends: ["Save to My recipes", "Cancel"] });
+  }, [o, OUT, SWITCH(o.on)]);
+  // the Plate as it is, with the switch off
+  await run("64-2", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: false }); await shot(p, "64-2b"); await p.context().close(); });
+  await run("64-3", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", ends: ["Save to My recipes"] });
+    await shot(p, "64-3a"); await p.context().close(); });
+  await run("64-4", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", line: "From My recipes: Chicken and rice. Change what you like; Save asks to update it or to keep a new one.", steps: ["Brown the onion in the oil.", "Add the chicken, then the rice and water.", "Cook 18 minutes, covered."], ends: ["Update my recipe", "Save as a new one"] });
     await shot(p, "64-4a"); await p.context().close(); });
-  await run("64-5", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { back: "My recipes", empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes", "Cancel"] });
-    await shot(p, "64-5a"); console.log(await txt(p)); await p.context().close(); });
+  await run("64-5", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes"] });
+    await shot(p, "64-5a"); await p.context().close(); });
   await server.kill(); await b.close();
 })();

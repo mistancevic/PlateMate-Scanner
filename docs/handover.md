@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 09:15 (DT363 and DT364 drawn as one package; DT363 code parked on pm217)
+## State, 3 December 2026, 09:55 (DT364 redrawn: Recipe builder a switch on the Plate; B181 recorded)
+
+- Coach Milan 09:42 to 09:49: keep the Plate as the Recipe builder, made visible; Recipe builder as an option, no extra logic. DT364 redrawn (Stories320, y 216136, h 5920; next board at y 222056; canvas 1796287931-1c00): a switch Recipe builder under the plate's name; on, the same plate as a recipe (The whole recipe, Makes [4] portions on one line, one portion's numbers, no Meal and day, meal helpers off, Steps card always, Save to My recipes, or Update my recipe and Save as a new one for a recipe of mine, R4); the bar keeps Draft or Saved (R9). Doors: New recipe, Prep steps, Edit recipe open the Plate with it on; a plate with foods asks first, as a recipe onto the Plate does (B146). One plate, no copy. Proposed model: the word Recipe builder, and a line added to R6. AC1 to AC9.
+- DT363's 2b is the empty Plate with Recipe builder on.
+- B181 recorded (next): the Plate's list of foods hides behind + Add more after the first food (moreOpen starts false); proposed: it stays open until X. Not drawn.
+- Both DT363 and DT364 wait for his look, then Go. pm217 still parked.
+
+## Before that, 3 December 2026, 09:15 (DT363 and DT364 drawn as one package; DT363 code parked on pm217), superseded where it differs
 
 - Coach Milan 09:03: he wanted the drawings to contemplate, not a build; DT364 as a package with DT363. At 08:35 Claude took "I want to see it asap" as a Go and built DT363 on branch pm217; the change of the product model was refused before it ran, and Claude stopped and asked. pm217 holds that build (commit on the branch, pushed, NOT merged; 0.3.217 in its package.json; walkthrough tests/flows/new-recipe.cjs and src/dt363.test.ts pass there). main is unchanged at 0.3.216 code. The product model is 1.8.
 - DT364 drawn: Page 6, Stories320 (https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories320), y 216136, h 5474; next board at y 221610. Recipe builder becomes the Plate in recipe mode: chip Recipe builder in place of Draft or Saved, back link and the door's line, no Meal and day, The whole recipe with Makes [4] portions on one line, the meal's helpers off, the Steps card always, the end Save to My recipes or Save changes, Save as a new recipe, Cancel; three doors (Edit recipe, Prep steps, New recipe); its own copy, the Plate untouched; photos stay on the recipe's page. Product model: proposed change for the word Recipe builder on the card. AC1 to AC9, checks Full. Files: design/boards/shotDT364.cjs (pictures in /home/claude/boards/rs364; 64-1at and 64-1bt are crops; 64-6a and 64-7a are copies of 63-3b and 63-4a), genDT364.py, ticketDT364.json, heightsDT364.json, assetsDT364.json.
