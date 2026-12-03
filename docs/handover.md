@@ -87,7 +87,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 2 December 2026, 23:45 (product model 1.6; DT363 drawn, waits for Go)
+## State, 3 December 2026, 08:10 (product model 1.7; DT363 redrawn, waits for Go)
+
+- Coach Milan 07:59: New Recipe is from an empty template; the other starts are already prepared where they are managed. The four-start menu was my proposal at 23:36, from reading his question too wide. 08:00: the long press opens the empty Recipe builder straight away.
+- Product model 1.7 (commit e665c5e; Project note updated): R8 narrowed. New recipe opens Recipe builder as an empty template; it is in Add a recipe in My recipes, beside From a link or screenshots, and a long press on Recipes opens it straight away from any tab. R7 unchanged.
+- DT363 redrawn on the same board (Stories319, y 211804, h 3641; next board at y 215445): DT363.1 main, DT363.2 New recipe in Add a recipe, DT363.3 the long press. AC1 to AC7, checks Full. Waits for Go. Canvas version 1796281404-69ca. The four-start pictures (63-6at, the menu) are off the board.
+
+## Before that, 2 December 2026, 23:45 (product model 1.6; DT363 drawn), superseded by the state above where they differ
 
 - Product model 1.6 (commit a7629aa; Project note claude/chef-mealan-product-model.md updated): R8 changed by Coach Milan 23:35 to 23:38. A recipe starts in one menu, Add a recipe, of four lines: New recipe (Recipe builder empty), From my plate (Recipe builder with the Plate's foods), From a meal I ate (My meals), From a link or screenshots. The button Add a recipe in My recipes opens it; a long press on Recipes in the bottom menu opens it from any tab. Nothing saved until Save to My recipes. The word Recipe builder lists the doors.
 - DT363 drawn: board on Page 6 (Stories319, https://claude.ai/artifact/VSNwRoRQqpi7S6NXdCnFhe#artboard-Stories319) at y 211804, h 4731; next board at y 216535. AC1 to AC9, checks Full. Waits for Go. Open at Go: R7 gets one more source, Written in Recipe builder (AC7). Files: design/boards/shotDT363.cjs (evals the seed of tests/flows/my-meals.cjs; pictures in /home/claude/boards/rs363; 63-3ct and 63-6at are the top 1100 px of 63-3c and 63-6a, cut by a python step), genDT363.py, ticketDT363.json, heightsDT363.json, assetsDT363.json. Canvas version 1796251476-b496. Kanban: DT363 in Now.

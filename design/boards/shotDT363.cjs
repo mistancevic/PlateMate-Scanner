@@ -1,5 +1,5 @@
-// Board DT363 (Coach Milan 2 December 2026, 23:35 to 23:38: R8 changed; Add a recipe and a long press on Recipes open one
-// menu of four starts). Pictures: main, 0.3.216, this repo built; the new screens drawn into the real pages in the browser.
+// Board DT363 (Coach Milan 2 December 2026, 23:35 to 23:38: R8 changed; redrawn 3 December 07:59 to 08:00: only New recipe,
+// an empty template, in Add a recipe and on a long press of Recipes, which opens it straight away). Pictures: main, 0.3.216, this repo built; the new screens drawn into the real pages in the browser.
 // The account is the one of tests/flows/my-meals.cjs (three dishes eaten, two recipes). CHROME=/usr/bin/google-chrome. ONLY=63-1
 var path = require("node:path"), fs = require("node:fs");
 var ROOT = path.resolve(__dirname, "../.."); const R = process.env.BOARDS_SHOTS || "/home/claude/boards/rs363"; fs.mkdirSync(R, { recursive: true });
@@ -41,7 +41,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const MENU = (p) => p.evaluate(([html, OUT]) => { const card = document.querySelector(".recipe-add"); const sw = card.querySelector(".start-ways, .sw, div:last-child"); const keep = sw ? sw.outerHTML : "";
     card.querySelector("small.muted")?.remove(); [...card.children].forEach((c) => { if (!c.classList.contains("card-top")) c.remove(); });
     card.insertAdjacentHTML("beforeend", html.replace("%SW%", keep)); card.style.cssText += ";" + OUT; }, [rowsHtml("%SW%"), OUT]);
-  await run("63-4", async () => { const p = await open("/my-recipes"); await MENU(p); await shot(p, "63-4a", false); await p.context().close(); });
+  // Add a recipe: New recipe first, then the link and the screenshots as now
+  const NEWLINE = `<button type="button" class="add-start" style="display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 12px;margin:6px 0 10px;background:none;border:1px solid var(--line, #d9dfea);border-radius:12px;text-align:left;font:inherit;color:inherit;outline:3px solid #2a72d9;outline-offset:3px">
+    <span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>New recipe</b><small class="muted">An empty recipe: its name, foods, steps and portions.</small></span><span aria-hidden="true" style="font-size:22px;color:var(--muted,#667)">›</span></button>`;
+  await run("63-4", async () => { const p = await open("/my-recipes"); await p.evaluate((h) => { document.querySelector(".recipe-add .card-top").insertAdjacentHTML("afterend", h); }, NEWLINE); await shot(p, "63-4a", false); await p.context().close(); });
   // Recipe builder from the menu: the real builder of a dish, its first line and its content as New recipe and From my plate say
   const builder = async (fromPlate) => { const p = await open("/my-recipes?list=meals"); await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(900);
     await p.locator(".dish-prep-steps").click(); await sleep(1000);
@@ -57,9 +60,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     return p; };
   await run("63-5", async () => { const p = await builder(false); await shot(p, "63-5a"); console.log(await txt(p)); await p.context().close(); });
   await run("63-6", async () => { const p = await builder(true); await shot(p, "63-6a"); await p.context().close(); });
-  await run("63-8", async () => { const p = await open("/today"); await p.evaluate(([html]) => { const rb = [...document.querySelectorAll("nav.bottom-nav button")].find((x) => /Recipes/.test(x.innerText)).getBoundingClientRect();
-      const back = document.createElement("div"); back.className = "plate-cam-back"; back.innerHTML = `<div class="plate-cam-menu" role="dialog" style="outline:3px solid #2a72d9;outline-offset:3px"><div class="plate-cam-top"><b>Add a recipe</b><button type="button" class="icon plate-cam-x" aria-label="Close">✕</button></div><div style="padding:0 6px 4px">${html}</div><span style="position:absolute;bottom:-9px;left:${rb.left + rb.width / 2 - 21}px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-right:3px solid #2a72d9;border-bottom:3px solid #2a72d9"></span></div>`;
-      document.body.appendChild(back); const st = document.createElement("style"); st.textContent = ".plate-cam-menu::after,.plate-cam-menu::before{display:none!important}"; document.head.appendChild(st); const m = back.querySelector(".plate-cam-menu"); m.style.cssText += ";position:fixed;left:12px;right:12px;width:auto;max-width:none;transform:none;top:auto;bottom:" + (innerHeight - rb.top + 10) + "px"; }, [rowsHtml("")]);
+  await run("63-8", async () => { const p = await open("/today"); await p.evaluate(() => { const rb = [...document.querySelectorAll("nav.bottom-nav button")].find((x) => /Recipes/.test(x.innerText)); rb.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px;border-radius:12px";
+      const r = rb.getBoundingClientRect(), d = document.createElement("div"); d.style.cssText = `position:fixed;left:${r.left + r.width / 2 - 28}px;top:${r.top - 4}px;width:56px;height:56px;border-radius:50%;background:rgba(42,114,217,.18);border:2px solid #2a72d9;pointer-events:none`; document.body.appendChild(d); });
     await shot(p, "63-8a", false); await p.context().close(); });
   await server.kill(); await b.close();
 })();

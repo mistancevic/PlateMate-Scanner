@@ -121,7 +121,7 @@
   "tickets": [
     {
       "id": "DT363",
-      "title": "Recipe builder from every way in the product model, and a long press on Recipes",
+      "title": "Recipe builder is hard to reach: New recipe, an empty template, in Add a recipe and on a long press of Recipes",
       "epic": "plate",
       "state": "now",
       "board": "Stories319",

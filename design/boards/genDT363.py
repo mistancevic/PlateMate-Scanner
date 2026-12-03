@@ -53,16 +53,15 @@ M1 = [("a", "My recipes", "draft", "Add a recipe: Use a screenshot, Paste a link
   ("b", "My meals", "draft", "The way to Recipe builder today: the third list, then a dish."),
   ("c", "A dish I ate", "draft", "Prep steps ›: opens Recipe builder with its foods."),
   ("d", "Recipe builder", "draft", "The only door in main. The page is cut: Steps and Save follow below.")]
-N2 = [("a", "My recipes: Add a recipe", "changed", N + "four starts, one tap each: New recipe, From my plate (it names the Plate's dish), From a meal I ate, From a link or screenshots with its two buttons."),
-  ("b", "Recipe builder, empty", "changed", N + "no name, no foods. Its first line says what to do. Save to My recipes once it has a name and a food; Cancel writes nothing.")]
-N3 = [("a", "Recipe builder, from my plate", "changed", N + "the Plate's name and foods, filled in. The Plate stays as it is. The page is cut: Steps and Save follow below.")]
-N4 = [("a", "My meals", "same", "No change: pick a dish, then Prep steps ›, as in the line at the top.")]
-N5 = [("a", "Any tab: hold Recipes", "changed", N + "a long press on Recipes opens Add a recipe above it, the same four lines. X or a tap outside closes it. A short tap opens Recipes as now.")]
-how = ("Top line, in main, 0.3.216: DT363.1 the one way into Recipe builder. Below, the new flow whole: DT363.2 Add a recipe with four starts and New recipe; DT363.3 From my plate; DT363.4 From a meal I ate; DT363.5 the long press on Recipes from any tab. The screens are the real app; the new parts are drawn into the real pages, with a blue outline.")
-words = ("2 December 2026, 09:59: What about Recipe builder? When that will come? 10:00: It is complex to reach Recipe builder. 10:02: We can add shortcut quick access by making long press on My Recipes button on the bottom menu. Feature like quick access to camera for scanning. 23:35: Then we need to change that to fit into this case. 23:36: How do we differentiate between the other possibilities. 23:37: Do we need a button on My Recipes as well? 23:38: Yes. Should we draw it?")
+N2 = [("a", "My recipes: Add a recipe", "changed", N + "New recipe › first: an empty recipe, its name, foods, steps and portions. Use a screenshot and Paste a link stay under it, as now."),
+  ("b", "Recipe builder, empty", "changed", N + "an empty template: no name, no foods. Its first line says what to do. Save to My recipes once it has a name and a food; Cancel writes nothing.")]
+N5 = [("a", "Any tab: hold Recipes", "changed", N + "a long press on Recipes opens the empty Recipe builder straight away, no menu in between. A short tap opens Recipes as now."),
+  ("b", "Recipe builder, empty", "same", "No change: the same empty Recipe builder as DT363.2b.")]
+how = ("Top line, in main, 0.3.216: DT363.1 the one way into Recipe builder. Below, the new flow whole: DT363.2 New recipe in Add a recipe; DT363.3 the long press on Recipes from any tab. The screens are the real app; the new parts are drawn into the real pages, with a blue outline.")
+words = ("2 December 2026, 09:59: What about Recipe builder? When that will come? 10:00: It is complex to reach Recipe builder. 10:02: We can add shortcut quick access by making long press on My Recipes button on the bottom menu. Feature like quick access to camera for scanning. 23:35: Then we need to change that to fit into this case. 23:36: How do we differentiate between the other possibilities. 23:37: Do we need a button on My Recipes as well? 23:38: Yes. Should we draw it? 3 December, 07:59: No. New Recipe is from empty template. Others are already prepared from different starting points and are managed there. 08:00, to the long press opening the empty Recipe builder straight away: Yes.")
 parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
   ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {how}"),
-  ("Builds on the product model", "docs/product-model.md, version 1.6: R8 changed by Coach Milan's word, 2 December 23:35 to 23:38 (one menu, Add a recipe, of four starts; in My recipes and on a long press of Recipes), and the word Recipe builder (its doors). R7 (where a recipe came from) gets one more source: Written in Recipe builder; your word at Go."),
+  ("Builds on the product model", "docs/product-model.md, version 1.7: R8 changed by Coach Milan's word, 2 December 23:35, narrowed 3 December 07:59 to 08:00 (New recipe, an empty template, in Add a recipe and on a long press of Recipes; the other starts stay where they are managed), and the word Recipe builder (its doors). R7 unchanged."),
   ("1. The request", ""), ("Opportunity, why we act", f'<b>Where it comes from:</b> {o["from"]}<br><b>The job:</b> {o["job"]}<br><b>What stood in the way:</b> {o["kind"]}<br><b>Why now:</b> {o["why_now"]}'),
   ("Problem", t["problem"]), ("Story", t["story"]), ("In Coach Milan's words", words),
   ("2. The solution and the decision", ""), ("Now", t["now"]), ("Found while drawing", t["found"]), ("Proposed", t["proposed"]), ("Looked at, not chosen", t["looked_at"]),
@@ -80,15 +79,13 @@ def row2(i0, y, rid, text, sub, screens, taps, lead=None):
 y = 30; band(y, f"In main, {MAIN}: the flow as it is"); y += 64
 yA = row2(0, y, 1, "The one way into Recipe builder", "three taps, from a meal I ate", list(zip(["63-1a", "63-3a", "63-3b", "63-3ct"], M1)), ["I tap<br>My meals", "I tap<br>a dish", "I tap<br>Prep steps"])
 y = yA + 70; band(y, "New: the flow whole"); y += 64
-yB = row2(0, y, 2, "Add a recipe: four starts", "New recipe opens Recipe builder empty", list(zip(["63-4a", "63-5a"], N2)), ["I tap<br>New recipe"])
-yB2 = row2(2, y, 3, "From my plate", "the Plate's foods, filled in", list(zip(["63-6at"], N3)), [], lead="I tap<br>From my<br>plate, in<br>2a")
-y = max(yB, yB2) + 70
-yC = row2(0, y, 4, "From a meal I ate", "My meals, as now", list(zip(["63-3a"], N4)), [])
-yD = row2(2, y, 5, "A long press on Recipes", "the same four, from any tab", list(zip(["63-8a"], N5)), [])
+yB = row2(0, y, 2, "New recipe in Add a recipe", "an empty Recipe builder", list(zip(["63-4a", "63-5a"], N2)), ["I tap<br>New recipe"])
+yC = row2(2, y, 3, "A long press on Recipes", "the same, from any tab", list(zip(["63-8a", "63-5a"], N5)), ["I press<br>and hold<br>Recipes"])
+yD = 0
 W = X(4) - G + 40
 y = max(yC, yD, 30 + HT.get("card", 3000)) + 80
 acTable(B, y, W - 40, t)
 Hc = y + HT.get("ac", 1500) + 40
-board(FILE, t["boardTitle"], f"Drawn 3 December 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages.", B, W, Hc, AFTER)
+board(FILE, t["boardTitle"], f"Redrawn 3 December 2026 for Coach Milan's Go. Ticket {ID}, Kanban column Now. Pictures from the real app: the top line is main, {MAIN}; the new flow is drawn into the real pages.", B, W, Hc, AFTER)
 out = os.environ.get("BOARDS_OUT", "/home/claude/boards/outDT363.json"); d = {}
 d[ID] = {"file": FILE, "w": W, "h": min(8000, Hc + 230), "inner": B.render(W, Hc)}; json.dump(d, open(out, "w")); print(ID, W, Hc + 230, "lines", yA, yB, yC, yD)
