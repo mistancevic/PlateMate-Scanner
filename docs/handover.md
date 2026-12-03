@@ -87,7 +87,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 11:55 (DT364 redrawn: tabs Meal, Just looking, Recipe under the Plate's title)
+## State, 3 December 2026, 15:12 (DT364 redrawn: the Plate grows by what is added)
+
+- Coach Milan 15:01 to 15:05: a food on the Plate, then a meal, then a recipe with steps; simplify, the Plate page became complex. Then: Yes, draw it.
+- DT364 redrawn (Stories320, y 216197, w 2800, h 6116; next board at y 222313; canvas 1796307087-adcc): no tabs, no switch, no menu. Foods: the row reads Choose a meal and a day, Nothing counts until you choose. A meal: meal and day chosen; the sheet holds days and meals only. A recipe: steps written; Makes [ ] portions at the top of the Steps card; PD card says Whole recipe, 4 portions and one portion's numbers; the meal's helpers judge one portion; the end under the Steps card is Save to My recipes and Prepare it ›. Maintain · PD in the PD card. Drafts in My recipes with Go on ›. Doors open the Plate with the Steps card open. Rows 2 foods then a meal, 3 steps make a recipe, 7 draft, 4 Edit recipe, 5 Prep steps, 6 New recipe. AC1 to AC10.
+- Open question in Found while drawing: with steps and a meal chosen, the meal I log is one portion of the recipe.
+- DT363 (Stories319) follows: 2b is the empty Plate with its Steps card open.
+- shotDT364.cjs: STEPS, LOOK, NOREF, CUT; runs 64-13 (Dinner chosen), 64-14 (Prep steps). TABS and TITLE stay unused.
+- Both wait for his look, then Go. No model change, no code before. pm217 still parked.
+
+## Before that, 3 December 2026, 11:55 (DT364 redrawn: tabs Meal, Just looking, Recipe under the Plate's title), superseded where it differs
 
 - Coach Milan 11:50 to 11:51: no drop-down at the title; Maintain · PD can leave the title line. Then: Draw it.
 - DT364 redrawn (Stories320, y 216197, h 7958; next board at y 224275; canvas 1796295283-dbb0): three tabs under the Plate's title, in the header, full width: Meal, Just looking, Recipe. In the title line itself they pushed the menu off at 390 px, so they take a slim line of their own; they fit at 360 px in English, Srpski and German. Recipe: the title reads Recipe builder. Maintain · PD goes into the PD card as Plan: Maintain · PD 4.8 today (not with Recipe); other tabs keep it as now. Rows: 2 tabs and Recipe, 3 Just looking, 4 Meal and day, 5 Edit recipe, 6 Prep steps, 7 New recipe, 8 draft in My recipes. AC1 to AC13.

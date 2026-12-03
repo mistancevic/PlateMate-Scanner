@@ -51,25 +51,24 @@ def row(i0, y, rid, text, sub, screens, taps, lead=None, pre=None):
 N = "<b>New:</b> "
 M1 = [("a", "A recipe of mine", "draft", "Lazy Burek, its page. Edit recipe is further down."),
   ("b", "Recipe builder today", "draft", "The recipe page in edit: a screen of its own. The whole recipe makes [4] puts the unit on its own line. The page is cut here.")]
-N2 = [("a", "The Plate, Meal", "changed", N + "three tabs under the title: Meal, Just looking, Recipe. Maintain · PD leaves the title line for the PD card. With no meal chosen, the row reads Choose a meal and a day. The page is cut."),
-  ("b", "Recipe: the Recipe builder", "changed", N + "the title reads Recipe builder; the row reads Makes 4 portions; The whole recipe, one portion's numbers; no meal's warnings; the Steps card; Save to My recipes. No new block. The page is cut.")]
-N3 = [("a", "The Plate, Meal", "changed", "As DT364.2a."),
-  ("b", "Just looking", "changed", N + "the line Nothing counts. You are just looking. stands where Meal and day was. The PD card keeps the Plan line. The page is cut.")]
-N4 = [("a", "The Plate, Meal", "changed", "As DT364.2a."),
-  ("b", "Meal and day's pencil", "changed", N + "days and meals only: No meal selected leaves the sheet, and with it its line. What is it? and the moment stay as now. The page is cut.")]
-N5 = [("a", "A recipe of mine", "same", "No change: Edit recipe on its page."),
-  ("b", "Edit recipe: Recipe builder", "changed", N + "the recipe's foods, portions and steps on the Plate, Recipe chosen, the door's line. Update my recipe or Save as a new one (R4). The page is cut.")]
-N6 = [("a", "A dish in My meals", "same", "No change: Prep steps ›."),
-  ("b", "Prep steps: Recipe builder", "changed", N + "as DT364.2b, with the dish's foods and the line From my meal, eaten N times. Drawn with the plate of 2b.")]
-N7 = [("a", "My recipes: Add a recipe", "same", "As DT363 draws it: New recipe, Screenshot, Link."),
-  ("b", "New recipe: Recipe builder", "changed", N + "an empty plate, Recipe chosen: Name your recipe, Makes [ ] portions, + Add a food, the Steps card. Save waits for a name and a food.")]
-N8 = [("a", "My recipes: a draft", "changed", N + "a recipe not saved yet waits here as a tile marked Draft, with Go on ›. The Add a recipe card is drawn as in main; DT363 makes it three tiles."),
-  ("b", "Go on: Recipe builder", "changed", N + "the Plate opens with the draft, Recipe chosen, as DT364.2b. Save to My recipes takes Draft off.")]
-how = ("Top line, in main, 0.3.216: DT364.1 Edit recipe opens the recipe page in edit. Below, the new flow whole: DT364.2 the tabs and Recipe; DT364.3 Just looking; DT364.4 Meal and day without No meal selected; DT364.5 Edit recipe; DT364.6 Prep steps; DT364.7 New recipe from DT363's row; DT364.8 a draft in My recipes. With foods on the Plate, a door asks first, as a recipe onto the Plate does now. The screens are the real app; the new parts are drawn into the real Plate, with a blue outline. To read with DT363, the board above.")
-words = ("3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. UX wise above the fold is taken with so many things so the first recipe is barely visible. And Foods block has broken line with number enter filed and the food. 09:03: I wanted drawings to see the design so I can contemplate. I need DT364 as a package with DT363. 09:42: Maybe to not introduce complexity but to keep the Plate as the Recipe builder but to make it visible. Maybe it is better to have Recipe builder as an option and then we dont have additional logics and a mess around. 09:49, to redraw it so: Yes. 10:06: We are adding more and more blocks that push the main content down. I already addressed that. It makes sense with selection but how to resolve the mess with settings. Also should the Plate title of the screen be renamed or better to keep it as is? So title Plate to be Recipe builder? 10:08: So we need those drafted recipes to be available somewhere. My Recipes would be the right one? In case someone does something off from the builder. Then: Yes. 10:59: Still label is plain and not much cta oriented. 11:31: This part is part of the meal and date setting so maybe it is not the best place. Also No meal selected is also a bit weird to be listed on the bottom as a selection and to have Recipe builder. We should rethink it. Then: Draw it. 11:50: I dont like to have title as drop-down selection. Also, we can move the information from the title line Maintain PD... 11:51: Draw it.")
+N2 = [("a", "Foods", "changed", N + "no tabs; the title line holds Plate and Draft. The row reads Choose a meal and a day, Nothing counts until you choose. Maintain · PD is in the PD card. The page is cut."),
+  ("b", "Meal and day's pencil", "changed", N + "days and meals only: No meal selected leaves the sheet, and with it its line. What is it? and the moment stay as now."),
+  ("c", "A meal: Dinner", "same", "No change: the plate counts as Dinner, Thursday 3 December. The PD card's Plan line comes when the PD card says how the plate stands to the plan. The page is cut.")]
+N3 = [("a", "Foods", "changed", "As DT364.2a."),
+  ("b", "Steps: a recipe", "changed", N + "the Steps card holds Makes 4 portions and the steps; the PD card says Whole recipe, 4 portions and one portion's numbers; no portion warnings, no olive oil warning; the end under it: Save to My recipes, Prepare it ›.")]
+N4 = [("a", "A recipe of mine", "same", "No change: Edit recipe on its page."),
+  ("b", "Edit recipe", "changed", N + "the recipe's foods, portions and steps on the Plate, the door's line. Update my recipe or Save as a new one (R4).")]
+N5 = [("a", "A dish in My meals", "same", "No change: Prep steps ›."),
+  ("b", "Prep steps", "changed", N + "the dish's foods on the Plate with the line From my meal, eaten N times, and the Steps card open: Makes [ ] portions, the first step. Drawn with the plate of 2a.")]
+N6 = [("a", "My recipes: Add a recipe", "same", "As DT363 draws it: New recipe, Screenshot, Link."),
+  ("b", "New recipe", "changed", N + "an empty plate: Name your recipe, + Add more to your plate, the Steps card open. Save waits for a name and a food.")]
+N7 = [("a", "My recipes: a draft", "changed", N + "a recipe with steps not saved yet waits here as a tile marked Draft, with Go on ›. The Add a recipe card is drawn as in main; DT363 makes it three tiles."),
+  ("b", "Go on", "changed", N + "the Plate opens with the draft, as DT364.3b. Save to My recipes takes Draft off.")]
+how = ("Top line, in main, 0.3.216: DT364.1 Edit recipe opens the recipe page in edit. Below, the new flow whole: DT364.2 foods, then a meal; DT364.3 steps make it a recipe; DT364.4 Edit recipe; DT364.5 Prep steps; DT364.6 New recipe from DT363's row; DT364.7 a draft in My recipes. With foods on the Plate, a door asks first, as a recipe onto the Plate does now. The screens are the real app; the new parts are drawn into the real Plate, with a blue outline. To read with DT363, the board above.")
+words = ("3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. UX wise above the fold is taken with so many things so the first recipe is barely visible. And Foods block has broken line with number enter filed and the food. 09:03: I wanted drawings to see the design so I can contemplate. I need DT364 as a package with DT363. 09:42: Maybe to not introduce complexity but to keep the Plate as the Recipe builder but to make it visible. Maybe it is better to have Recipe builder as an option and then we dont have additional logics and a mess around. 09:49, to redraw it so: Yes. 10:06: We are adding more and more blocks that push the main content down. I already addressed that. It makes sense with selection but how to resolve the mess with settings. Also should the Plate title of the screen be renamed or better to keep it as is? So title Plate to be Recipe builder? 10:08: So we need those drafted recipes to be available somewhere. My Recipes would be the right one? In case someone does something off from the builder. Then: Yes. 10:59: Still label is plain and not much cta oriented. 11:31: This part is part of the meal and date setting so maybe it is not the best place. Also No meal selected is also a bit weird to be listed on the bottom as a selection and to have Recipe builder. We should rethink it. Then: Draw it. 11:50: I dont like to have title as drop-down selection. Also, we can move the information from the title line Maintain PD... 11:51: Draw it. 15:01: Then, default is a food on the Plate, adding more becomes a Meal on the plate, adding steps and ingredients list becomes a recipe. Is that correct progress. 15:04: It seems so. I want to simplify the process so it can serve several cases like what we have but regarding the possible cases the Plate page became a bit complex. 15:05: Yes.")
 parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
   ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {how}"),
-  ("Builds on the product model", "docs/product-model.md, version 1.8: the word Recipe builder, R4, R6, R9, and the log of 28 November (two tools, one logic). The words Recipe builder and Just looking, R6 and R9 change at Go, as the block below says."),
+  ("Builds on the product model", "docs/product-model.md, version 1.8: the word Recipe builder, R4, R6, R9, and the log of 28 November (two tools, one logic). The words Recipe builder and what a plate is, R6 and R9 change at Go, as the block below says."),
   ("Product model: proposed change", t["model"]),
   ("1. The request", ""), ("Opportunity, why we act", f'<b>Where it comes from:</b> {o["from"]}<br><b>The job:</b> {o["job"]}<br><b>What stood in the way:</b> {o["kind"]}<br><b>Why now:</b> {o["why_now"]}'),
   ("Problem", t["problem"]), ("Story", t["story"]), ("In Coach Milan's words", words),
@@ -77,7 +76,7 @@ parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is her
   ("Decision", t["decision"]), ("3. The agreement", "In the wide block at the bottom of this board.")]
 n0 = len(B.html); storyCard(B, 30, ID, t["title"], parts, 350); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
 def band(y, text):
-    B.html.append(f'<div style="position:absolute;left:{X(0)}px;top:{y}px;width:{6 * PW + 5 * G}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">{text}</div>')
+    B.html.append(f'<div style="position:absolute;left:{X(0)}px;top:{y}px;width:{7 * PW + 6 * G}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">{text}</div>')
 def row2(i0, y, rid, text, sub, screens, taps, lead=None):
     label(i0, y, f"{ID}.{rid} {text}", sub, len(screens)); y += 72
     ends = [shot(X(i0 + k), y, f, f"{ID}.{rid}{c} {ti}", st, no) for k, (f, (c, ti, st, no)) in enumerate(screens)]
@@ -88,19 +87,17 @@ def row2(i0, y, rid, text, sub, screens, taps, lead=None):
 y = 30; band(y, f"In main, {MAIN}: the flow as it is"); y += 64
 yA = row2(0, y, 1, "Recipe builder today", "a screen of its own", list(zip(["64-1at", "64-1bt"], M1)), ["I tap<br>Edit recipe"])
 y = yA + 70; band(y, "New: the flow whole"); y += 64
-yB = row2(0, y, 2, "What the plate is for", "three tabs under the title", list(zip(["64-2b", "64-3a"], N2)), ["I tap<br>Recipe"])
-yB2 = row2(2, y, 3, "Just looking", "nothing counts", list(zip(["64-2b", "64-10a"], N3)), ["I tap<br>Just looking"])
-yB3 = row2(4, y, 4, "Meal and day", "days and meals only", list(zip(["64-2b", "64-11a"], N4)), ["I tap<br>the pencil"])
+yB = row2(0, y, 2, "Foods, then a meal", "a meal and a day make it count", list(zip(["64-2b", "64-11a", "64-13a"], N2)), ["I tap<br>the pencil", "I tap<br>Dinner"])
+yB2 = row2(3, y, 3, "Steps make it a recipe", "portions come with the steps", list(zip(["64-2b", "64-3a"], N3)), ["I write<br>the steps"])
+yB3 = row2(5, y, 7, "A draft in My recipes", "kept until saved", list(zip(["64-9a", "64-3a"], N7)), ["I tap<br>Go on ›"])
 y = max(yB, yB2, yB3) + 70
-yC = row2(0, y, 5, "Edit recipe", "the recipe on the Plate", list(zip(["64-1at", "64-4a"], N5)), ["I tap<br>Edit recipe"])
-yC2 = row2(2, y, 6, "Prep steps", "a dish's foods", list(zip(["64-6a", "64-3a"], N6)), ["I tap<br>Prep steps"])
-yC3 = row2(4, y, 7, "New recipe", "empty, from DT363", list(zip(["64-7a", "64-5a"], N7)), ["I tap<br>New recipe"])
-y = max(yC, yC2, yC3) + 70
-yE = row2(0, y, 8, "A draft in My recipes", "kept until saved", list(zip(["64-9a", "64-3a"], N8)), ["I tap<br>Go on ›"])
-yE2 = yE
+yC = row2(0, y, 4, "Edit recipe", "the recipe on the Plate", list(zip(["64-1at", "64-4a"], N4)), ["I tap<br>Edit recipe"])
+yC2 = row2(2, y, 5, "Prep steps", "a dish's foods", list(zip(["64-6a", "64-14a"], N5)), ["I tap<br>Prep steps"])
+yC3 = row2(4, y, 6, "New recipe", "empty, from DT363", list(zip(["64-7a", "64-5a"], N6)), ["I tap<br>New recipe"])
+yE = yE2 = max(yC, yC2, yC3)
 yC = max(yE, yE2)
 
-W = X(6) - G + 40
+W = X(7) - G + 40
 y = max(yC, 30 + HT.get("card", 3000)) + 80
 acTable(B, y, W - 40, t)
 Hc = y + HT.get("ac", 1500) + 40

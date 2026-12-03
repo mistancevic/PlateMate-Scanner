@@ -88,21 +88,58 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     end.innerHTML = o.ends.map((t, k) => `<button type="button" class="pill pill-wide${k === 0 ? " pill-primary" : ""}"${k === 0 && o.empty ? " disabled" : ""}>${t}</button>`).join("");
     (steps || q(".plate-card")).insertAdjacentElement("afterend", end);
   }, [o, OUT, ""]);
+  // Coach Milan 15:01 to 15:05: no tabs. The plate grows by what is added: foods; a meal once a meal and a day are chosen; a recipe once it has steps, with Makes [ ] portions in the Steps card
+  const STEPS = (p, o) => p.evaluate(([o, OUT]) => {
+    const q = (sel) => document.querySelector(sel), all = (sel) => [...document.querySelectorAll(sel)];
+    const byText = (re, sel = "main *") => all(sel).filter((e) => re.test((e.innerText || "").trim()) && e.children.length < 6);
+    const name = q(".step-head .title-input");
+    if (o.empty) { const c = name.cloneNode(true); c.setAttribute("value", ""); c.value = ""; c.placeholder = "Name your recipe"; name.replaceWith(c); }
+    const lead = q(".step-head p"); if (o.line) { lead.textContent = o.line; lead.style.cssText += ";" + OUT; }
+    if (o.n) { const rt = q(".readout-top span"); if (rt) { rt.textContent = "Whole recipe, " + o.n + " portions"; rt.style.cssText += ";border-radius:8px;padding:0 4px;" + OUT + ";outline-color:#fff"; }
+      const short = q(".pd-short"); if (short) { short.textContent = o.portion; short.style.cssText += ";border-radius:8px;" + OUT + ";outline-color:#fff"; } }
+    if (o.empty) { all(".rd-rows b").forEach((b) => (b.textContent = "0")); const pd = q(".pd-tap"); if (pd) pd.textContent = "–"; const sh = q(".pd-short"); if (sh) sh.textContent = "";
+      all("main div, main section").filter((c) => !c.classList.contains("plate-card") && /A food here is cooked/.test(c.innerText) && c.innerText.length < 900).sort((a, b) => b.innerText.length - a.innerText.length).slice(0, 1).forEach((c) => c.remove());
+      all("main .row-food, main [class*=row]").filter((e) => /weigh it|Chef Mealan can change this amount/.test(e.innerText) && e.getBoundingClientRect().height < 160).forEach((e) => e.remove());
+      byText(/^Group into parts$/, "main button").forEach((e) => e.remove()); byText(/^Empty plate$/, "main button").forEach((e) => e.remove()); byText(/^Swipe a food left/, "main small").forEach((e) => e.remove());
+      byText(/^Fit to my target$/, "main button").forEach((e) => e.remove()); }
+    byText(/is over a portion of/, "main small, main p").forEach((e) => e.remove());
+    all(".gate-card").filter((c) => /is an ingredient, not a food/.test(c.innerText)).forEach((c) => c.remove());
+    const steps = q(".plate-steps"); const box = `border:1px solid var(--line,#d9dfea);border-radius:12px;font:inherit`;
+    steps.innerHTML = `<b>Steps</b><div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:8px 0 6px"><span style="font-weight:700">Makes</span><input value="${o.n || ""}" placeholder="4" style="width:64px;min-height:44px;text-align:center;${box};font-weight:700"><span style="font-weight:700">portions</span></div>`
+      + (o.steps ? `<ol style="margin:6px 0 6px 22px;padding:0;list-style:decimal">${o.steps.map((x) => `<li style="margin:6px 0">${x}</li>`).join("")}</ol>` : `<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="font-weight:800">1.</span><input placeholder="Write the first step" style="flex:1;min-height:44px;padding:0 12px;${box}"></div>`)
+      + `<div class="button-row"><button class="pill pill-small">+ Add a step</button>${o.steps ? "" : '<button class="pill pill-small pill-action">Draft the steps</button>'}</div>`;
+    steps.style.cssText += ";" + OUT;
+    all(".plate-end").forEach((e) => e.remove()); byText(/^Save it to My recipes$/, "main button").forEach((e) => e.remove());
+    const end = document.createElement("div"); end.className = "plate-end"; end.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:16px 0 8px;" + OUT;
+    end.innerHTML = o.ends.map((t, k) => `<button type="button" class="pill pill-wide${k === 0 ? " pill-primary" : ""}"${k === 0 && o.empty ? " disabled" : ""}>${t}</button>`).join("");
+    steps.insertAdjacentElement("afterend", end);
+  }, [o, OUT]);
+  const LOOK = (p) => p.evaluate(() => { const ml = document.querySelector(".plan-line.meal-line"); ml.insertAdjacentHTML("beforeend", `<small class="muted" style="display:block;flex-basis:100%;margin-top:2px">Nothing counts until you choose.</small>`); ml.style.flexWrap = "wrap"; });
+  // the page is cut: the parts card, Chef Mealan's cards and the small lines go, to keep the board in its size
+  const CUT = (p) => p.evaluate(() => { const all = (sel) => [...document.querySelectorAll(sel)];
+    all("main div, main section").filter((c) => !c.classList.contains("plate-card") && /A food here is cooked/.test(c.innerText) && c.innerText.length < 900).sort((a, b) => b.innerText.length - a.innerText.length).slice(0, 1).forEach((c) => c.remove());
+    all(".gate-card").forEach((c) => c.remove()); all("main small, main p").filter((e) => /^(Fit calculates the amounts|Swipe a food left)/.test(e.innerText.trim())).forEach((e) => e.remove()); });
+  const NOREF = (p) => p.evaluate(() => { document.querySelector("header.topbar .ref")?.remove(); });
   // the Plate as it is, with the switch off
   await run("64-12", async () => { for (const [w, words] of [[390, null], [360, null], [360, ["Mahlzeit", "Nur schauen", "Rezept"]], [360, ["Obrok", "Samo gledam", "Recept"]]]) { const p = await open("/plate", "bowl"); await p.setViewportSize({ width: w, height: 900 }); await sleep(300);
     console.log("fit", w, words ? words[0] : "en", JSON.stringify(await TABS(p, 0, words || undefined)), await p.evaluate(() => { const h = document.querySelector("header.topbar"); return [h.scrollWidth, h.clientWidth, innerWidth, JSON.stringify(h.getBoundingClientRect())]; }));
     await p.screenshot({ path: `${R}/fit-${w}-${words ? words[0] : "en"}.png`, clip: { x: 0, y: 0, width: w, height: 80 } }); await p.context().close(); } });
-  await run("64-2", async () => { const p = await open("/plate", "bowl"); await TABS(p, 0); await UNSET(p); await PLAN(p); await shot(p, "64-2b"); await p.context().close(); });
-  await run("64-3", async () => { const p = await open("/plate", "bowl"); await TABS(p, 2); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", ends: ["Save to My recipes"] });
-    await shot(p, "64-3a"); await p.context().close(); });
-  await run("64-4", async () => { const p = await open("/plate", "bowl"); await TABS(p, 2); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", line: "From My recipes: Chicken and rice. Change what you like; Save asks to update it or to keep a new one.", steps: ["Brown the onion in the oil.", "Add the chicken, then the rice and water.", "Cook 18 minutes, covered."], ends: ["Update my recipe", "Save as a new one"] });
-    await shot(p, "64-4a"); await p.context().close(); });
-  await run("64-5", async () => { const p = await open("/plate", "bowl"); await TABS(p, 2); await RECIPE(p, { on: true, empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes"] });
-    await shot(p, "64-5a"); await p.context().close(); });
-  await run("64-10", async () => { const p = await open("/plate", "bowl"); await TABS(p, 1); await PLAN(p);
-    await p.evaluate((OUT) => { const ml = document.querySelector(".plan-line.meal-line"); ml.outerHTML = `<div style="margin:10px 0 6px;padding:10px 12px;border-radius:14px;background:#eef3fb;color:#3d4a63;font-weight:700;${OUT}">Nothing counts. You are just looking.</div>`; }, OUT);
-    await shot(p, "64-10a", false); await p.context().close(); });
-  await run("64-11", async () => { const p = await open("/plate", "bowl"); await TABS(p, 0); await UNSET(p); await p.locator(".plan-line-pen").click(); await sleep(800);
+  await run("64-2", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p); await CUT(p); await shot(p, "64-2b"); await p.context().close(); });
+  await run("64-13", async () => { const p = await open("/plate", "bowl"); await p.locator(".plan-line-pen").click(); await sleep(600); await p.getByText("Dinner", { exact: true }).first().click(); await sleep(900);
+    const done = p.getByRole("button", { name: /^(Done|Close|OK)$/ }); if (await done.count()) await done.first().click().catch(() => {}); await sleep(600);
+    await NOREF(p); await PLAN(p); await p.evaluate((OUT) => { const ml = document.querySelector(".plan-line.meal-line"); if (ml) ml.style.cssText += ";" + OUT; }, OUT); console.log(await p.evaluate(() => document.querySelector(".plan-line.meal-line")?.innerText));
+    await CUT(p); await shot(p, "64-13a"); await p.context().close(); });
+  await run("64-3", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p);
+    await STEPS(p, { n: 4, portion: "One portion: 513 kcal · 40 g protein", steps: ["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."], ends: ["Save to My recipes", "Prepare it ›"] });
+    await CUT(p); await shot(p, "64-3a"); await p.context().close(); });
+  await run("64-14", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p);
+    await STEPS(p, { line: "From my meal Chicken rice bowl, eaten 3 times. Write its steps and how many portions it makes.", ends: ["Save to My recipes"] }); await CUT(p); await shot(p, "64-14a"); await p.context().close(); });
+  await run("64-4", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p);
+    await STEPS(p, { n: 4, portion: "One portion: 513 kcal · 40 g protein", line: "From My recipes: Chicken and rice. Change what you like; Save asks to update it or to keep a new one.", steps: ["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."], ends: ["Update my recipe", "Save as a new one"] });
+    await CUT(p); await shot(p, "64-4a"); await p.context().close(); });
+  await run("64-5", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p);
+    await STEPS(p, { empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes"] }); await shot(p, "64-5a"); await p.context().close(); });
+  await run("64-11", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await p.locator(".plan-line-pen").click(); await sleep(800);
     await p.evaluate((OUT) => { const none = [...document.querySelectorAll("main button, main li, main div")].filter((e) => /^✓?\s*No meal selected$/.test(e.innerText.trim()) && e.getBoundingClientRect().height < 80).pop();
       const box = none.parentElement; const nx = none.nextElementSibling; if (nx && /Nothing counts/.test(nx.innerText)) nx.remove(); none.remove();
       [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && /^Nothing counts\. You are just looking\.$/.test(e.textContent.trim())).forEach((e) => e.remove());
