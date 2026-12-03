@@ -48,6 +48,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // the screen's title says what the plate is for, and a tap on it opens the choice (Coach Milan 11:31: Draw it)
   const TITLE = (p, text) => p.evaluate(([text, OUT]) => { const h1 = [...document.querySelectorAll("header *")].find((e) => e.children.length === 0 && /^(Plate|Recipe builder)$/.test(e.textContent.trim()));
     if (h1) { h1.innerHTML = `${text} <span style="font-size:.8em;color:#2a72d9">▾</span>`; h1.style.cssText += ";white-space:nowrap;border-radius:10px;padding:0 4px;" + OUT; } }, [text, OUT]);
+  // Coach Milan 11:50: no drop-down at the title; Maintain · PD moves out of the title line. The title line holds three tabs: Meal, Just looking, Recipe
+  const TABS = (p, on, words = ["Meal", "Just looking", "Recipe"]) => p.evaluate(([on, words, OUT]) => { const h = document.querySelector("header.topbar"); h.querySelector(".ref")?.remove();
+    h.querySelector(".menu-button").style.marginLeft = "auto"; h.style.flexWrap = "wrap"; h.style.rowGap = "8px";
+    const tabs = document.createElement("div"); tabs.className = "plate-for"; tabs.setAttribute("role", "tablist");
+    tabs.style.cssText = "display:flex;flex:1 0 100%;background:#e3eaf6;border-radius:999px;padding:3px;gap:2px;margin-bottom:2px;" + OUT;
+    tabs.innerHTML = words.map((w, k) => `<span role="tab" aria-selected="${k === on}" style="flex:1;text-align:center;padding:8px 6px;border-radius:999px;font-size:14.5px;font-weight:800;white-space:nowrap;${k === on ? "background:#2a72d9;color:#fff" : "color:#3d4a63"}">${w}</span>`).join("");
+    h.appendChild(tabs); const r = tabs.getBoundingClientRect(); return { fits: r.right <= innerWidth && [...tabs.children].every((c) => c.scrollWidth <= c.clientWidth + 1), w: Math.round(r.width) }; }, [on, words, OUT]);
+  const PLAN = (p) => p.evaluate((OUT) => { const a = [...document.querySelectorAll("main *")].find((e) => e.children.length === 0 && /above your|under your|on your plan|your plan/.test(e.textContent)); if (!a) return "none";
+    a.insertAdjacentHTML("afterend", `<div style="margin-top:4px;font-size:13px;font-weight:700;opacity:.9;${OUT};outline-color:#fff">Plan: Maintain · PD 4.8 today</div>`); return "ok"; }, OUT);
   const UNSET = (p) => p.evaluate((OUT) => { const ml = document.querySelector(".plan-line.meal-line"); const u = ml && ml.querySelector(".meal-line-unset, .meal-line-text b"); if (u) { u.textContent = "Choose a meal and a day"; u.style.cssText += ";color:#2a72d9;" ; ml.style.cssText += ";" + OUT; } }, OUT);
   const RECIPE = (p, o) => p.evaluate(([o, OUT, SW]) => {
     const q = (sel) => document.querySelector(sel), all = (sel) => [...document.querySelectorAll(sel)];
@@ -56,7 +65,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (o.empty) { const c = name.cloneNode(true); c.setAttribute("value", ""); c.value = ""; c.placeholder = "Name your recipe"; name.replaceWith(c); }
     const lead = q(".step-head p"); if (o.line) { lead.textContent = o.line; lead.style.cssText += ";" + OUT; }
     if (!o.on) return;
-    const h1 = [...document.querySelectorAll("header *")].find((e) => e.children.length === 0 && e.textContent.trim() === "Plate"); if (h1) { h1.innerHTML = 'Recipe builder <span style="font-size:.8em;color:#2a72d9">▾</span>'; h1.style.cssText += ";white-space:nowrap;border-radius:10px;padding:0 4px;" + OUT; }
+    const h1 = [...document.querySelectorAll("header *")].find((e) => e.children.length === 0 && e.textContent.trim() === "Plate"); if (h1) { h1.textContent = "Recipe builder"; h1.style.cssText += ";white-space:nowrap;border-radius:10px;padding:0 4px;" + OUT; }
     const ml = q(".plan-line.meal-line"); if (ml) { ml.querySelector(".meal-line-title")?.remove(); ml.querySelector(".plan-line-pen")?.remove(); const v = ml.querySelector(".meal-line-unset, .meal-line-text b");
       v.outerHTML = `<span style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:2px 0"><b>Makes</b><input value="${o.empty ? "" : o.n}" placeholder="4" style="width:64px;min-height:44px;text-align:center;border:1px solid var(--line,#d9dfea);border-radius:12px;font:inherit;font-weight:700"><b>portions</b></span>`; ml.style.cssText += ";" + OUT; }
     const top = q(".plate-card .card-top span"); if (top) top.textContent = "The whole recipe";
@@ -80,24 +89,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     (steps || q(".plate-card")).insertAdjacentElement("afterend", end);
   }, [o, OUT, ""]);
   // the Plate as it is, with the switch off
-  await run("64-2", async () => { const p = await open("/plate", "bowl"); await TITLE(p, "Plate"); await UNSET(p); await shot(p, "64-2b"); await p.context().close(); });
-  await run("64-3", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", ends: ["Save to My recipes"] });
+  await run("64-12", async () => { for (const [w, words] of [[390, null], [360, null], [360, ["Mahlzeit", "Nur schauen", "Rezept"]], [360, ["Obrok", "Samo gledam", "Recept"]]]) { const p = await open("/plate", "bowl"); await p.setViewportSize({ width: w, height: 900 }); await sleep(300);
+    console.log("fit", w, words ? words[0] : "en", JSON.stringify(await TABS(p, 0, words || undefined)), await p.evaluate(() => { const h = document.querySelector("header.topbar"); return [h.scrollWidth, h.clientWidth, innerWidth, JSON.stringify(h.getBoundingClientRect())]; }));
+    await p.screenshot({ path: `${R}/fit-${w}-${words ? words[0] : "en"}.png`, clip: { x: 0, y: 0, width: w, height: 80 } }); await p.context().close(); } });
+  await run("64-2", async () => { const p = await open("/plate", "bowl"); await TABS(p, 0); await UNSET(p); await PLAN(p); await shot(p, "64-2b"); await p.context().close(); });
+  await run("64-3", async () => { const p = await open("/plate", "bowl"); await TABS(p, 2); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", ends: ["Save to My recipes"] });
     await shot(p, "64-3a"); await p.context().close(); });
-  await run("64-4", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", line: "From My recipes: Chicken and rice. Change what you like; Save asks to update it or to keep a new one.", steps: ["Brown the onion in the oil.", "Add the chicken, then the rice and water.", "Cook 18 minutes, covered."], ends: ["Update my recipe", "Save as a new one"] });
+  await run("64-4", async () => { const p = await open("/plate", "bowl"); await TABS(p, 2); await RECIPE(p, { on: true, n: 4, portion: "One portion: 513 kcal · 40 g protein", line: "From My recipes: Chicken and rice. Change what you like; Save asks to update it or to keep a new one.", steps: ["Brown the onion in the oil.", "Add the chicken, then the rice and water.", "Cook 18 minutes, covered."], ends: ["Update my recipe", "Save as a new one"] });
     await shot(p, "64-4a"); await p.context().close(); });
-  await run("64-5", async () => { const p = await open("/plate", "bowl"); await RECIPE(p, { on: true, empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes"] });
+  await run("64-5", async () => { const p = await open("/plate", "bowl"); await TABS(p, 2); await RECIPE(p, { on: true, empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes"] });
     await shot(p, "64-5a"); await p.context().close(); });
-  await run("64-8", async () => { const p = await open("/plate", "bowl"); await TITLE(p, "Plate"); await UNSET(p);
-    await p.evaluate((OUT) => { const h = document.querySelector("header"); const r = h.getBoundingClientRect();
-      const rows = [["Meal", "It counts toward my day. Meal and day says when.", true], ["Just looking", "Nothing counts.", false], ["Recipe builder", "Portions and steps, saved to My recipes.", false]];
-      document.body.insertAdjacentHTML("beforeend", `<div style="position:fixed;inset:0;background:rgba(23,39,66,.35);z-index:50"></div><div style="position:fixed;left:14px;right:14px;top:${r.bottom + 6}px;z-index:51;background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(23,39,66,.25);padding:8px;${OUT}">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 8px"><b style="font-size:15px;color:#3d4a63">What is this plate for?</b><span style="width:36px;height:36px;border-radius:12px;background:#eef3fb;display:grid;place-items:center;font-weight:900">✕</span></div>
-        ${rows.map(([t, l, on]) => `<div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;min-height:56px;${on ? "background:#e6efff;" : ""}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:17px">${t}</b><small style="color:#5b6780;font-size:14px">${l}</small></span>${on ? '<b style="color:#2a72d9;font-size:20px">✓</b>' : '<span style="color:#9aa6bd;font-size:22px">›</span>'}</div>`).join("")}</div>`); }, OUT);
-    await shot(p, "64-8a", false); await p.context().close(); });
-  await run("64-10", async () => { const p = await open("/plate", "bowl"); await TITLE(p, "Just looking");
+  await run("64-10", async () => { const p = await open("/plate", "bowl"); await TABS(p, 1); await PLAN(p);
     await p.evaluate((OUT) => { const ml = document.querySelector(".plan-line.meal-line"); ml.outerHTML = `<div style="margin:10px 0 6px;padding:10px 12px;border-radius:14px;background:#eef3fb;color:#3d4a63;font-weight:700;${OUT}">Nothing counts. You are just looking.</div>`; }, OUT);
     await shot(p, "64-10a", false); await p.context().close(); });
-  await run("64-11", async () => { const p = await open("/plate", "bowl"); await TITLE(p, "Plate"); await UNSET(p); await p.locator(".plan-line-pen").click(); await sleep(800);
+  await run("64-11", async () => { const p = await open("/plate", "bowl"); await TABS(p, 0); await UNSET(p); await p.locator(".plan-line-pen").click(); await sleep(800);
     await p.evaluate((OUT) => { const none = [...document.querySelectorAll("main button, main li, main div")].filter((e) => /^✓?\s*No meal selected$/.test(e.innerText.trim()) && e.getBoundingClientRect().height < 80).pop();
       const box = none.parentElement; const nx = none.nextElementSibling; if (nx && /Nothing counts/.test(nx.innerText)) nx.remove(); none.remove();
       [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && /^Nothing counts\. You are just looking\.$/.test(e.textContent.trim())).forEach((e) => e.remove());

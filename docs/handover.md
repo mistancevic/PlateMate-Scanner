@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 11:35 (DT364 redrawn: what the plate is for, chosen at the Plate's title)
+## State, 3 December 2026, 11:55 (DT364 redrawn: tabs Meal, Just looking, Recipe under the Plate's title)
+
+- Coach Milan 11:50 to 11:51: no drop-down at the title; Maintain · PD can leave the title line. Then: Draw it.
+- DT364 redrawn (Stories320, y 216197, h 7958; next board at y 224275; canvas 1796295283-dbb0): three tabs under the Plate's title, in the header, full width: Meal, Just looking, Recipe. In the title line itself they pushed the menu off at 390 px, so they take a slim line of their own; they fit at 360 px in English, Srpski and German. Recipe: the title reads Recipe builder. Maintain · PD goes into the PD card as Plan: Maintain · PD 4.8 today (not with Recipe); other tabs keep it as now. Rows: 2 tabs and Recipe, 3 Just looking, 4 Meal and day, 5 Edit recipe, 6 Prep steps, 7 New recipe, 8 draft in My recipes. AC1 to AC13.
+- Open question in Found while drawing: a Meal with no meal chosen counts nothing, as Just looking does.
+- DT363 (Stories319) follows: 2b is the empty Recipe builder with the tabs.
+- Both wait for his look, then Go. No model change, no code before. pm217 still parked.
+
+## Before that, 3 December 2026, 11:35 (DT364 redrawn: what the plate is for, chosen at the Plate's title), superseded where it differs
 
 - Coach Milan 10:59 to 11:31: A recipe was plain, not a call to act, and sat in the wrong place: Meal and day answers when; a recipe and No meal selected answer what the plate is for. Then: Draw it.
 - DT364 redrawn (Stories320, y 216197, h 7905; next board at y 224222; canvas 1796294096-ea6b): a tap on the title Plate ▾ opens What is this plate for?: Meal, Just looking, Recipe builder, and X. The title shows the choice; the Plate tab keeps its name. Meal: Meal and day's sheet holds days and meals only; with none chosen the row reads Choose a meal and a day. Just looking: a line Nothing counts. You are just looking. in place of the row. Recipe builder: the row reads Makes [4] portions (no pencil); the rest as at 10:16. Drafts in My recipes with Go on › as at 10:16. Rows DT364.2 to DT364.8, AC1 to AC12. Proposed model lines: what a plate is for (No meal selected becomes Just looking), Recipe builder, R6, R9.
