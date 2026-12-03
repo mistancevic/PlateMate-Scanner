@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 08:10 (product model 1.7; DT363 redrawn, waits for Go)
+## State, 3 December 2026, 08:30 (a new rule for model changes; product model 1.8; DT364 recorded; DT363 redrawn, waits for Go)
+
+- New rule, Coach Milan 08:20 to 08:22: a board proposes the model's new text in a block Product model: proposed change; docs/product-model.md changes only with the Go on that board, and code starts after that. In a brainstorm Claude answers the question asked; a bigger idea gets one line and a question. Written in docs/product-model.md (its rules at the top) and docs/ticket-form.md (part 3 of the card).
+- Product model 1.8: R8 and the word Recipe builder back to their text of 1.5 until DT363's Go; the log keeps the moves of 2 and 3 December.
+- DT364 recorded (state next): Recipe builder is the Plate in recipe mode, only the entrance and the end differ (Coach Milan 08:13). First, before DT363 (Claude's take 08:16, not contested). Not drawn yet.
+- DT363 redrawn (Stories319, y 211804, h 4212; next board at y 216016; canvas 1796282728-7a11): Add a recipe one row of three (+ New recipe, Screenshot, Link; the first recipe above the fold); the long press on Recipes opens the same three in a small menu like the Plate's camera menu (08:18). The card holds Product model: proposed change (R8 new, Recipe builder's doors add New recipe). AC1 to AC7, checks Full. Waits for Go.
+
+## Before that, 3 December 2026, 08:10 (product model 1.7; DT363 redrawn), superseded by the state above where they differ
 
 - Coach Milan 07:59: New Recipe is from an empty template; the other starts are already prepared where they are managed. The four-start menu was my proposal at 23:36, from reading his question too wide. 08:00: the long press opens the empty Recipe builder straight away.
 - Product model 1.7 (commit e665c5e; Project note updated): R8 narrowed. New recipe opens Recipe builder as an empty template; it is in Add a recipe in My recipes, beside From a link or screenshots, and a long press on Recipes opens it straight away from any tab. R7 unchanged.

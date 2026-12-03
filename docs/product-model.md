@@ -3,10 +3,10 @@
 What the product is made of: the things, their names and the rules between them. Screens and tickets change. This stays until Coach Milan changes it.
 
 - Boards are the truth for screens. This page is the truth for meaning.
-- Every ticket says which line here it builds on. If a ticket needs a change here, this page changes first, by Coach Milan's word, and then the board.
+- Every ticket says which line here it builds on. A ticket that needs a change here proposes the new text on its board, in a block Product model: proposed change. This page changes only with Coach Milan's Go on that board, and code starts after that (rule of 3 December 2026).
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 1.7, 3 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; R8 changed in DT363.
+Version 1.8, 3 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177. R8 is as in 1.5 until DT363's Go.
 
 ## 1. The idea
 
@@ -24,7 +24,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 | The Plate | Where I build and calculate a meal for a day. |
 | Recipes | The one place for what is kept. Three lists: My recipes, Others, My meals. |
 | Saved | Kept somewhere: in a day, in the plan, or in My recipes. Kept for the future means in My recipes. Nothing in between. |
-| Recipe builder | The page of a recipe in My recipes in edit, where it gets its name, portions and steps. One name at every door: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe, and New recipe. |
+| Recipe builder | The page of a recipe in My recipes in edit, where it gets its name, portions and steps. It has four doors and one name: Prep steps on a meal, Draft the steps and Write my own on the Steps card, Edit recipe on a recipe. |
 
 ## 3. The rules
 
@@ -36,7 +36,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 - R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays.
 - R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
 - R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). The bar at the top of the Plate says the plate's status, as a document, and only that: Draft from the first opening, empty too; Saved once a tap puts it somewhere: in a day, in the plan or in My recipes. Planned and Eaten are the meal's words and stay on the meal line. A draft with foods on it shows a strip on Today, to finish it or empty it, so nothing floats around unseen. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.)
-- R8. No Kitchen item in the bottom menu. A recipe can start empty: New recipe opens Recipe builder as an empty template. It is in Add a recipe in My recipes, beside From a link or screenshots, and a long press on Recipes in the bottom menu opens it straight away, from any tab. The other starts stay where they are managed: a meal I ate (My meals, Prep steps) and the Plate. Nothing is saved until Save to My recipes.
+- R8. There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.
 
 ## 4. The ways to a meal
 
@@ -103,4 +103,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 1 Dec 2026, 11:23 to 11:26 | The bar is for the document only: Draft or Saved. Saved once a tap puts the plate somewhere; the word Saved widens to that. A draft shows a strip on Today, to finish it or empty it. | Coach Milan |
 | 2 Dec 2026, 23:35 to 23:38 | R8 changed: a recipe can start empty. Add a recipe in My recipes and a long press on Recipes open one menu of four starts: New recipe, From my plate, From a meal I ate, From a link or screenshots. Found in DT363: Recipe builder was hard to reach. | Coach Milan |
 | 3 Dec 2026, 07:59 to 08:00 | R8 narrowed: only New recipe is new, an empty template, in Add a recipe and on a long press of Recipes, which opens it straight away. The other starts stay where they are managed. The menu of four starts (2 Dec, 23:38) goes. | Coach Milan |
+| 3 Dec 2026, 08:20 to 08:22 | A new rule for changes: a board proposes the model's new text, and this page changes only with the Go on that board. R8 goes back to its text of 1.5; DT363 proposes the new one on its board. The two changes of R8 on 2 and 3 December were made before a board was seen. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |

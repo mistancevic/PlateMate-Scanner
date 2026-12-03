@@ -120,8 +120,17 @@
   ],
   "tickets": [
     {
+      "id": "DT364",
+      "title": "Recipe builder is the Plate in recipe mode: only the entrance and the end differ",
+      "epic": "plate",
+      "state": "next",
+      "why": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. 08:16 to 08:22: its own ticket, before DT363.",
+      "found": "Main, 0.3.216: Recipe builder is RecipePage in edit (DT346), a screen of its own with its own Foods block. The line The whole recipe makes [8] [sarmas] breaks: the unit box goes under the number. Product model 28 November: two tools, one logic.",
+      "open": "[\"Proposed: the Plate's screen (foods, numbers, Add more, Fit, the Steps card) with a recipe bar in place of Draft or Saved and the meal and day; the end Save to My recipes and Cancel; the builder works on its own copy, the Plate's draft stays. Doors: Prep steps (a dish's foods), Edit recipe (the recipe's foods and steps). Checks Full.\", \"Product model: proposed change on its board, applied at Go (rule of 3 December).\"]"
+    },
+    {
       "id": "DT363",
-      "title": "Recipe builder is hard to reach: New recipe, an empty template, in Add a recipe and on a long press of Recipes",
+      "title": "Recipe builder is hard to reach: New recipe in a row of three in My recipes, and in a small menu on a long press of Recipes",
       "epic": "plate",
       "state": "now",
       "board": "Stories319",

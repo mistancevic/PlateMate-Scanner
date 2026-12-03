@@ -18,6 +18,7 @@ Decided by Coach Milan on 18 November 2026, 12:41. Used from the next ticket on,
    - Story: what the person wants to be able to do, and why. One thought. It still holds if the design changes.
    - Coach Milan's words, with the time, when the request came from him.
 2. The solution and the decision: now, proposed, what was looked at and not chosen, the decision with its time.
+3. Product model: proposed change (Coach Milan 3 December 2026, 08:20 to 08:22), only when the ticket needs one: which line, its text now and its new text. docs/product-model.md changes only with the Go on the board, and code starts after that. In a brainstorm Claude answers the question asked; a bigger idea gets one line and a question.
 
 **The screens, the design.** The step before first, then the app as it is, then the change.
 
