@@ -87,7 +87,11 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 10:42 (DT365 drawn: D15, one photo rule for the design system)
+## State, 4 December 2026, 10:52 (DT365: the app's line icons; the empty photo's height asked)
+
+- Coach Milan 10:47: "I agree" (not read as a Go: he asked a question in the same message). The plate emoji on DT365's card spec was not the app's style: replaced by the app's Lucide icons (utensils, camera) on the spec and on d2a, d2d (canvas 1796377745-4048). Asked: is the 48 high Add a photo right for the page and the whole experience? Answered with options; waiting for his choice.
+
+## Before that, 4 December 2026, 10:42 (DT365 drawn: D15, one photo rule for the design system), still true
 
 - Coach Milan 10:25: is the Add a photo aligned across screens in place and shape, and are the photo's sizes in the design system? Measured in main 0.3.216: recipe page empty 354 × 266 4:3 dashed corners 20 plus a 72 × 72 Add tile corners 14; dish page 320 × 320 square fitted inside corners 14; My meals card 352 × 150; empty card 90; end of cooking up to 260, corners 16; the Plate none. docs/rules/design.md has no photo rule. 10:34: Draw it so I can see it and judge it.
 - DT365 (new ticket, backlog state now, board Stories321, Page 6, y 224618, h 3845; canvas 1796377207-0011): row 1 main with sizes written on the pictures; row 2 the same places by D15 (the photo first under the title and its line; with a photo full width 4:3 filled corners 20; with none one row 48 high dashed corners 14 Add a photo; cards 150 high with or without a photo); a block with the component drawn to size. Proposed D15 text on the board (Design rules: proposed change); docs/rules/design.md changes only at Go. Checks Middle.

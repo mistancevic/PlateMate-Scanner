@@ -45,6 +45,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     p = await open("/my-recipes?list=meals"); await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(900); console.log("DISH img", JSON.stringify(await m("main img")(p))); console.log("DISH tiles?", JSON.stringify(await m(".dish-tile img, .dish-tile [class*=photo]")(p))); await p.context().close();
     p = await open("/my-recipes?list=meals"); console.log("MEALS tiles", JSON.stringify(await m(".dish-tile img, .dish-tile > div:first-child")(p))); await p.context().close();
     p = await open("/my-recipes"); console.log("RECIPE tiles", JSON.stringify(await m(".recipe-tile-blank, .recipe-tile img")(p))); await p.context().close(); });
+  await run("64-24", async () => { const p = await open("/my-recipes"); fs.writeFileSync(`${R}/blank-icon.svg`, await p.evaluate(() => document.querySelector(".recipe-tile-blank svg").outerHTML)); await p.context().close(); });
   await run("64-21", async () => { const p = await open("/plate", "none"); await shot(p, "64-21a"); console.log(await txt(p));
     fs.writeFileSync(`${R}/empty.html`, await p.evaluate(() => document.querySelector("main").outerHTML.replace(/<svg[\s\S]*?<\/svg>/g, "<svg/>").replace(/src="data:[^"]+"/g, 'src="D"'))); await p.context().close(); });
   // ================= In main, 0.3.216 =================
@@ -267,7 +268,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const t = document.createElement("div"); t.textContent = text; t.style.cssText = `position:absolute;left:${r.left + scrollX + 8}px;top:${r.top + scrollY + 8}px;z-index:99;background:#123a7a;color:#fff;font:800 12.5px/1.25 Nunito,system-ui,sans-serif;padding:4px 8px;border-radius:8px;max-width:${Math.max(120, r.width - 16)}px;box-shadow:0 1px 4px rgba(0,0,0,.25)`;
     document.body.appendChild(t); return "ok"; }, [sel, text, k]);
   const SLIM = `display:flex;align-items:center;gap:10px;width:100%;min-height:48px;height:48px;margin:10px 0 4px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font:inherit;font-weight:800;box-sizing:border-box`;
-  const CAM = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+  // the app's own icons are Lucide, line icons: camera and utensils (Coach Milan 10:47)
+  const CAM = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`;
   const BIG = "display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:20px;margin:10px 0 4px";
   const openRecipe = async () => { const p = await open("/my-recipes"); await p.locator(".tile-name").filter({ hasText: "Lazy Burek" }).first().click(); await sleep(1000); return p; };
   const openDish = async () => { const p = await open("/my-recipes?list=meals"); await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(900); return p; };

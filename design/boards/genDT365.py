@@ -47,7 +47,8 @@ y = yA + 70; band(y, "New: D15, one photo rule"); y += 64
 yB = row2(0, y, 2, "The same places by D15", "one place, one shape, one size", list(zip(["d2a", "d2b", "d2c", "d2d", "d2e", "d2f", "d2g"], N2)))
 # the component, drawn to size (1 px here = 1 px at 390)
 y = yB + 70; band(y, "D15, the component Photo, drawn to size"); y += 70
-cam = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'
+cam = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>'
+ute = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>'
 def spec(i, title, body, lines):
     B.html.append(f'<div style="position:absolute;left:{X(i)}px;top:{y}px;width:{2 * PW + G}px;background:#fff;border:2px solid #d1dcf0;border-radius:16px;padding:16px;box-sizing:border-box">'
       f'<div style="font-size:18px;font-weight:900;color:#123a7a;margin-bottom:10px">{title}</div>{body}'
@@ -57,8 +58,8 @@ spec(0, "With a photo", f'<div style="width:354px;height:266px;border-radius:20p
   ["Full width of the content: 354 at 390 px", "4:3, so 266 high", "Filled: cropped to the shape in view, the photo kept is whole", "Corners 20", "Right under the title and its one line"])
 spec(2, "With none", f'<div style="display:flex;align-items:center;gap:10px;width:354px;height:48px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font-weight:800;box-sizing:border-box">{cam}Add a photo</div>',
   ["One row, 48 high, full width", "Dashed border 2, corners 14", "A camera and Add a photo", "A tap takes or chooses a photo", "The same place as the photo"])
-spec(4, "On a card", '<div style="width:354px;border-radius:16px;overflow:hidden;border:1px solid #d1dcf0"><div style="height:150px;background:#e8effc;display:grid;place-items:center;color:#7d8aa5;font-size:28px">🍽</div><div style="padding:10px 12px;font-weight:900">A recipe or a meal</div></div>',
-  ["The photo across the card, 150 high", "No photo: the same 150, the plate sign", "More photos of a recipe: a row of 72 × 72, corners 14, under its photo"])
+spec(4, "On a card", f'<div style="width:354px;border-radius:16px;overflow:hidden;border:1px solid #d1dcf0"><div style="height:150px;background:#e8effc;display:grid;place-items:center;color:#7d8aa5">{ute}</div><div style="padding:10px 12px;font-weight:900">A recipe or a meal</div></div>',
+  ["The photo across the card, 150 high", "No photo: the same 150, the app's utensils icon", "More photos of a recipe: a row of 72 × 72, corners 14, under its photo"])
 y += 520
 W = X(7) - G + 40
 y = max(y, 30 + HT.get("card", 3000)) + 80
