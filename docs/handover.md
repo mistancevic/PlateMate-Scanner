@@ -87,7 +87,12 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 10:52 (DT365: the app's line icons; the empty photo's height asked)
+## State, 4 December 2026, 11:00 (DT365 redrawn: the 4:3 box on recipe and dish pages, the slim row on the Plate only)
+
+- Coach Milan 10:56: Draw so I can see it. DT365 (Stories321, h 4253; canvas 1796378284-68e7): 2a, a recipe's page with no photo, shows the same 4:3 box empty (dashed, corners 20, camera, Add a photo; no Add tile); the 48 high row is for the Plate only, until there is a photo. The spec block shows both. D15's proposed text, AC3 and Proposed 4 say so.
+- Waits for his look and Go; then DT363 and DT364 follow D15.
+
+## Before that, 4 December 2026, 10:52 (DT365: the app's line icons; the empty photo's height asked), still true
 
 - Coach Milan 10:47: "I agree" (not read as a Go: he asked a question in the same message). The plate emoji on DT365's card spec was not the app's style: replaced by the app's Lucide icons (utensils, camera) on the spec and on d2a, d2d (canvas 1796377745-4048). Asked: is the 48 high Add a photo right for the page and the whole experience? Answered with options; waiting for his choice.
 

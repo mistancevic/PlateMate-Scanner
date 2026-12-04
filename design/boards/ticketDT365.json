@@ -4,7 +4,7 @@
  "boardTitle": "DT365: One photo rule for the design system, D15: where a photo sits, its shape and its size, the same on the Plate, a recipe's page, a dish's page and the cards in My recipes and My meals",
  "short": "D15 Photo: one place, one shape, one size, on every screen",
  "opportunity": {
-  "from": "Coach Milan 4 December 2026, 10:25, looking at DT364: Is the position of the Add a photo aligned accross the screens and especially where we have the photo displayed. Also are the shape of the Add a photo aligned accross the screens? We should have that in design system clarified. Also the sizes of the photo itself if that is synchronized with the UX approach and design system. 10:34: Draw it so I can see it and judge it.",
+  "from": "Coach Milan 4 December 2026, 10:25, looking at DT364: Is the position of the Add a photo aligned accross the screens and especially where we have the photo displayed. Also are the shape of the Add a photo aligned accross the screens? We should have that in design system clarified. Also the sizes of the photo itself if that is synchronized with the UX approach and design system. 10:34: Draw it so I can see it and judge it. 10:47: is a 48 high Add a photo right for the page and the whole experience? The plate icon is not the app's style. 10:56: Draw so I can see it.",
   "job": "See my food the same way wherever its photo shows, and add one the same way everywhere.",
   "kind": "Looks broken: five screens draw a photo in five sizes, three shapes and four corner sizes, and an empty photo in two ways.",
   "why_now": "DT364 brings a photo onto the Plate and DT363 changes the top of My recipes. One rule now keeps both, and every screen after them, aligned."
@@ -13,10 +13,10 @@
  "story": "As a cook, I want my food's photo in the same place and shape on every screen, so that I know it at a glance and add one the same way everywhere.",
  "now": "In main, 0.3.216, measured at 390 px: recipe page, empty 354 × 266, 4:3, dashed, corners 20, and a 72 × 72 Add tile, corners 14; dish page, 320 × 320, square, fitted inside, corners 14; My meals card, 352 × 150; a card with no photo, 352 × 90; the end of cooking, up to 260 high, corners 16; the Plate, none. docs/rules/design.md has no rule on photos.",
  "found": "The recipe page's photo is already 4:3 with corners 20: D15 keeps it. Corners 14 is what the 72 × 72 tiles and the controls use. The end of cooking (the photo of your meal) shows only after cooking; it follows D15 too and is not drawn here. On the Plate a photo pushes the PD card down by about 270, Add a photo by about 60.",
- "proposed": "1. Every photo is one component, Photo, as every PD card is PdCard (D14). 2. Place: right under the page's title and its one line, before anything else: on a recipe's page, a dish's page and the Plate. 3. With a photo: the content's full width, 4:3 (354 × 266 at 390 px), filled and cropped, never fitted inside, corners 20. 4. With none: one row, 48 high, a dashed border, corners 14, a camera and Add a photo; a tap takes or chooses one. The tall empty block on a recipe's page goes, and so does its Add tile while there is no photo. 5. Cards in My recipes and My meals: the photo across the card, 150 high; a card with no photo keeps the same 150. 6. More photos of a recipe stay in the row of 72 × 72 squares, corners 14, under its photo. 7. DT363 and DT364 draw their photos by D15 once it is agreed.",
- "looked_at": "A photo square left of the name (DT364, 4 December 09:45): it takes the name's space (09:56). Keeping the tall empty block on a recipe's page: 266 of nothing above the numbers. A square photo on a dish's page: the same food crops one way there and another on its recipe. Cards of 90 with no photo and 150 with one: a list that jumps.",
+ "proposed": "1. Every photo is one component, Photo, as every PD card is PdCard (D14). 2. Place: right under the page's title and its one line, before anything else: on a recipe's page, a dish's page and the Plate. 3. With a photo: the content's full width, 4:3 (354 × 266 at 390 px), filled and cropped, never fitted inside, corners 20. 4. With none, on a page about one recipe or dish: the same 4:3 box, empty, a dashed border, corners 20, a camera and Add a photo; the page does not move when a photo comes, and the empty frame asks for one. Its Add tile goes while there is no photo. On the Plate, a working screen: one row, 48 high, a dashed border, corners 14, until there is a photo, so the foods and numbers stay above the fold. A tap takes or chooses one. 5. Cards in My recipes and My meals: the photo across the card, 150 high; a card with no photo keeps the same 150. 6. More photos of a recipe stay in the row of 72 × 72 squares, corners 14, under its photo. 7. DT363 and DT364 draw their photos by D15 once it is agreed.",
+ "looked_at": "A photo square left of the name (DT364, 4 December 09:45): it takes the name's space (09:56). Keeping the tall empty block on a recipe's page: 266 of nothing above the numbers. A square photo on a dish's page: the same food crops one way there and another on its recipe. Cards of 90 with no photo and 150 with one: a list that jumps. A 48 high row on every page (drawn 10:42): it saves space, but on a page about the food the photo is the point, and the page jumps when a photo comes (10:47).",
  "decision": "Drawn 4 December 2026, 10:34, for Coach Milan to see and judge. docs/rules/design.md gets D15 at Go. No code before Go.",
- "model": "<b>D15, new:</b> Every photo is one component, Photo. It sits right under the page's title and its one line, before anything else. With a photo: the content's full width, 4:3, filled, never fitted inside, corners 20. With none: one row, 48 high, a dashed border, corners 14, a camera and Add a photo; a tap takes or chooses one. A card in a list shows its photo across the card, 150 high; a card with no photo keeps the same 150. More photos of a recipe sit in a row of 72 × 72 squares, corners 14, under its photo.",
+ "model": "<b>D15, new:</b> Every photo is one component, Photo. It sits right under the page's title and its one line, before anything else. With a photo: the content's full width, 4:3, filled, never fitted inside, corners 20. With none: on a page about one recipe or dish, the same 4:3 box, dashed, corners 20, a camera and Add a photo; on the Plate, one row 48 high, dashed, corners 14, until there is a photo. A tap takes or chooses one. Icons are the app's line icons. A card in a list shows its photo across the card, 150 high; a card with no photo keeps the same 150. More photos of a recipe sit in a row of 72 × 72 squares, corners 14, under its photo.",
  "ac": [
   {
    "id": "AC1",
@@ -31,7 +31,7 @@
   {
    "id": "AC3",
    "title": "With none",
-   "text": "Given no photo, when the page shows, then one row 48 high, dashed, corners 14, reads Add a photo with a camera; a tap takes or chooses one; a recipe's page shows no tall empty block and no Add tile"
+   "text": "Given no photo, when a recipe's or a dish's page shows, then the same 4:3 box shows empty, dashed, corners 20, with a camera and Add a photo, and no Add tile; when the Plate shows, then one row 48 high, dashed, corners 14; a tap takes or chooses a photo"
   },
   {
    "id": "AC4",
@@ -65,6 +65,7 @@
   "4:3 at 390 px is 354 × 266: the size of the recipe page's photo today.",
   "Corners 20 are the recipe page's photo today; corners 14 the 72 × 72 tiles and the controls.",
   "Filled means cropped to the shape in view only; the photo kept is whole.",
-  "The headers drawn in the new row are as DT364 draws them, without Maintain · PD."
+  "The headers drawn in the new row are as DT364 draws them, without Maintain · PD.",
+  "Icons are the app's own line icons (Lucide): camera, utensils. No emoji."
  ]
 }
