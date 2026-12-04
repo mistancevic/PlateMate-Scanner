@@ -1,6 +1,6 @@
 # Design rules
 
-Version 1, 16 November 2026. Written down from the walkthrough that guards them (tests/flows/design-rules.cjs, boards DS1, DS2, DS4, DS5; Milan, 20 October 2026) and from the rules Coach Milan repeats in every session. Added on 16 November with DT305 (boards Stories230 and Stories231): D6 and D7. Added on 25 November with DT349 (board B168 and DT349, canvas Page 6): D14.
+Version 1, 16 November 2026. Written down from the walkthrough that guards them (tests/flows/design-rules.cjs, boards DS1, DS2, DS4, DS5; Milan, 20 October 2026) and from the rules Coach Milan repeats in every session. Added on 16 November with DT305 (boards Stories230 and Stories231): D6 and D7. Added on 25 November with DT349 (board B168 and DT349, canvas Page 6): D14. Added on 4 December with DT365 (board Stories321, canvas Page 6; Coach Milan, Go 13:03): D15.
 
 ## Buttons and answers
 
@@ -21,6 +21,10 @@ D7. The buttons of a section sit under the whole section, in one row, side by si
 ## Cards
 
 D14. Every PD card is one component, PdCard (src/components/PdCard.tsx): the Plate's, a recipe page's and any new one. Each label heads its own column: on the left, under PD, the number and the short words against the target; on the right, under the title, Energy, Weight and Protein. A long line takes the full width under both. The letters under them. The card's numbers open under the card, never inside it. Coach Milan 24 November 2026, 07:42 (the same PD card on the Plate and in the design system); 25 November 13:16 (the columns), 14:26 (variation B). Guarded: design-rules.cjs, rule I.
+
+## Photos
+
+D15. Every photo is one component, Photo (src/components/Photo.tsx), on every screen. It sits right under the page's title and its one line, before anything else. By state, not by page: with no photo, one row, 48 high, a dashed border, corners 14, the camera and Add a photo centred; a tap takes or chooses one. With a photo, the content's full width, 4:3, filled (cropped in view only, the photo kept is whole), corners 20. A card in a list shows its photo across the card, 150 high, and a card with no photo keeps the same 150. More photos of a recipe sit in a row of 72 by 72 squares, corners 14, under its photo. Icons are the app's line icons, never emoji. Guarded: photo-rule.cjs.
 
 ## Standing rules, not yet guarded by a walkthrough of their own
 

@@ -1,3 +1,4 @@
+import { PhotoAdd, PhotoShown } from "./Photo";
 import { PastMeal } from "./PastMeal";
 import { tasteWord } from "./YourCooks";
 import { StepPicWide, StepPicSheet, StepPhotosPlace, StepPlayer, CoverVideo } from "./StepPics";
@@ -359,18 +360,18 @@ export function RecipePage({ builder = null, fromDish = null, onSaveNew, onCardC
         ? <CoverVideo title={meal.title} pics={video} cover={list[0] ?? video[video.length - 1].src} coverAlt={w("recipe.coverOf", { title: meal.title })} onWords={() => setWatching(true)}
             marks={<>{list.length > 0 && !drawn && <span className="rph-cover">{w("recipe.cover")}</span>}{(drawn || (list[0] && isDrawnPhoto(meal, list[0]))) ? <span className="rq-drawn">{w("recipe.drawnByChef")}</span> : list[0] && gal[0]?.by === "ai" && <span className="rq-drawn">{w("steppics.aiBeta")}</span>}</>} />
         : drawn
-        ? <figure className="rq-hero"><img src={list[0]} alt={w("recipe.pictureOfBy", { title: meal.title })} /><span className="rq-drawn">{w("recipe.drawnByChef")}</span></figure>
+        ? <PhotoShown className="rq-hero" src={list[0]} alt={w("recipe.pictureOfBy", { title: meal.title })}><span className="rq-drawn">{w("recipe.drawnByChef")}</span></PhotoShown>
         : shown
-        ? <figure className="rq-hero"><img src={shown} alt={shown === list[0] ? w("recipe.coverOf", { title: meal.title }) : w("recipe.photoOf", { n: gal.findIndex((g) => g.src === shown) + 1, title: meal.title })} />{shown === list[0] && <span className="rph-cover">{w("recipe.cover")}</span>}{isDrawnPhoto(meal, shown) ? <span className="rq-drawn">{w("recipe.drawnByChef")}</span> : gal.find((g) => g.src === shown)?.by === "ai" && <span className="rq-drawn">{w("steppics.aiBeta")}</span>}</figure>
+        ? <PhotoShown className="rq-hero" src={shown} alt={shown === list[0] ? w("recipe.coverOf", { title: meal.title }) : w("recipe.photoOf", { n: gal.findIndex((g) => g.src === shown) + 1, title: meal.title })}>{shown === list[0] && <span className="rph-cover">{w("recipe.cover")}</span>}{isDrawnPhoto(meal, shown) ? <span className="rq-drawn">{w("recipe.drawnByChef")}</span> : gal.find((g) => g.src === shown)?.by === "ai" && <span className="rq-drawn">{w("steppics.aiBeta")}</span>}</PhotoShown>
         // 0.3.134: with no photo at all, the card below (Chef Mealan draws one, Add my photo) is the one place to add it
         : picture && gal.length === 0 ? null
-        : <button className="rq-hero rq-hero-empty" onClick={() => fileRef.current?.click()}><Camera size={26} /><span>{w("recipe.addAPhoto")}</span></button>}
+        : <PhotoAdd className="rq-hero-empty" onClick={() => fileRef.current?.click()} />}
       {drawn && (<>
         <small className="muted rq-hint">{w("recipe.chefDrewIt")}</small>
         <div className="button-row rq-drawn-row"><button className="pill pill-small" disabled={busy} onClick={() => fileRef.current?.click()}>{w("recipe.addMyPhoto")}</button></div>
       </>)}
       {/* a drawn cover hides the row, unless the recipe has step photos: they are changed here too */}
-      <div className="rq-thumbs" hidden={(drawn && gal.length <= list.length) || (!!picture && gal.length === 0)}>
+      <div className="rq-thumbs" hidden={(drawn && gal.length <= list.length) || gal.length === 0}>
         {gal.map((g, i) => (
           <div key={g.src.slice(-24) + i} className="rq-thumb">
             <button className={`publish-photo ${pk === g.src ? "on" : ""}`} aria-pressed={pk === g.src} onClick={() => setPicked(pk === g.src ? null : g.src)} aria-label={w("recipe.photoAria", { n: i + 1, cover: g.src === list[0] ? wordV("recipe.photoAriaCover") : "", picked: pk === g.src ? wordV("recipe.photoAriaPicked") : "" })}><img src={g.src} alt="" /></button>
@@ -426,7 +427,8 @@ export function RecipePage({ builder = null, fromDish = null, onSaveNew, onCardC
           <ConfirmButton className="pill pill-small pill-danger-line" ariaLabel={w("recipe.removeTheCover")} label={w("recipe.removeIt")} confirmLabel={w("recipe.sureRemoveIt")} onConfirm={() => { setPhotos(list.slice(1)); setPicked(null); }} />
         </div>
       </>)}
-      {!coverToday && !drawn && !(picture && list.length === 0) && <small className="muted rq-hint">{gal.length === 0 ? w("recipe.aPhotoMakesItEasy") : full ? w("recipe.galleryFull", { max: MAX_GALLERY }) : w("recipe.galleryCount", { n: gal.length, max: MAX_GALLERY })}</small>}
+      {/* D15 (DT365): with no photo, the Add a photo row says it all; the count shows once there are photos */}
+      {!coverToday && !drawn && gal.length > 0 && <small className="muted rq-hint">{full ? w("recipe.galleryFull", { max: MAX_GALLERY }) : w("recipe.galleryCount", { n: gal.length, max: MAX_GALLERY })}</small>}
       {/* DT282 (0.3.135): the row of photos offered from the cooks went; a cook opened from Your cooks adds its photo */}
       {tryPhoto && <TryPhoto meal={meal} tryPhoto={tryPhoto} use={(img) => { const list = recipePhotosOf(meal).filter((x) => x !== img); onPatch({ ...withRecipePhotos([img, ...list].slice(0, MAX_RECIPE_PHOTOS)), coverSig: sig(img) }); }} />}
       </>)}
