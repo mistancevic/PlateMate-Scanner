@@ -87,7 +87,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 3 December 2026, 15:12 (DT364 redrawn: the Plate grows by what is added)
+## State, 4 December 2026, 09:20 (DT364: PD card as it is, menu top right; photo question)
+
+- Coach Milan 09:13: the PD card design was broken, with mess added for no reason; the menu floated instead of staying top right. Fixed on Stories320 (h 6237; canvas 1796372160-af8d): no Plan line, no One portion line; with Makes 4 only the card's label reads One portion of 4 and its three numbers are one portion's. NOREF now keeps the menu at the right. AC1 to AC9.
+- He asked where a photo or video of the meal goes: there is no placeholder on the Plate today (a photo joins only as Chef Mealan's line after a scan, or at the end of cooking). Asked him, not drawn yet.
+- Everything else as at 15:12 below.
+
+## Before that, 3 December 2026, 15:12 (DT364 redrawn: the Plate grows by what is added), still true where not changed above
 
 - Coach Milan 15:01 to 15:05: a food on the Plate, then a meal, then a recipe with steps; simplify, the Plate page became complex. Then: Yes, draw it.
 - DT364 redrawn (Stories320, y 216197, w 2800, h 6116; next board at y 222313; canvas 1796307087-adcc): no tabs, no switch, no menu. Foods: the row reads Choose a meal and a day, Nothing counts until you choose. A meal: meal and day chosen; the sheet holds days and meals only. A recipe: steps written; Makes [ ] portions at the top of the Steps card; PD card says Whole recipe, 4 portions and one portion's numbers; the meal's helpers judge one portion; the end under the Steps card is Save to My recipes and Prepare it ›. Maintain · PD in the PD card. Drafts in My recipes with Go on ›. Doors open the Plate with the Steps card open. Rows 2 foods then a meal, 3 steps make a recipe, 7 draft, 4 Edit recipe, 5 Prep steps, 6 New recipe. AC1 to AC10.

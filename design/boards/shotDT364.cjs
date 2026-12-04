@@ -95,8 +95,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const name = q(".step-head .title-input");
     if (o.empty) { const c = name.cloneNode(true); c.setAttribute("value", ""); c.value = ""; c.placeholder = "Name your recipe"; name.replaceWith(c); }
     const lead = q(".step-head p"); if (o.line) { lead.textContent = o.line; lead.style.cssText += ";" + OUT; }
-    if (o.n) { const rt = q(".readout-top span"); if (rt) { rt.textContent = "Whole recipe, " + o.n + " portions"; rt.style.cssText += ";border-radius:8px;padding:0 4px;" + OUT + ";outline-color:#fff"; }
-      const short = q(".pd-short"); if (short) { short.textContent = o.portion; short.style.cssText += ";border-radius:8px;" + OUT + ";outline-color:#fff"; } }
+    // Coach Milan 4 Dec 09:13: no more lines in the PD card. With Makes 4, the card's label and its three numbers are one portion's; nothing is added
+    if (o.n) { const rt = q(".readout-top span"); if (rt) { rt.textContent = "One portion of " + o.n; rt.style.cssText += ";border-radius:8px;padding:0 4px;" + OUT + ";outline-color:#fff"; }
+      const bs = all(".rd-rows b"); o.per.forEach((v, k) => { if (bs[k]) bs[k].textContent = v; }); }
     if (o.empty) { all(".rd-rows b").forEach((b) => (b.textContent = "0")); const pd = q(".pd-tap"); if (pd) pd.textContent = "–"; const sh = q(".pd-short"); if (sh) sh.textContent = "";
       all("main div, main section").filter((c) => !c.classList.contains("plate-card") && /A food here is cooked/.test(c.innerText) && c.innerText.length < 900).sort((a, b) => b.innerText.length - a.innerText.length).slice(0, 1).forEach((c) => c.remove());
       all("main .row-food, main [class*=row]").filter((e) => /weigh it|Chef Mealan can change this amount/.test(e.innerText) && e.getBoundingClientRect().height < 160).forEach((e) => e.remove());
@@ -119,23 +120,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const CUT = (p) => p.evaluate(() => { const all = (sel) => [...document.querySelectorAll(sel)];
     all("main div, main section").filter((c) => !c.classList.contains("plate-card") && /A food here is cooked/.test(c.innerText) && c.innerText.length < 900).sort((a, b) => b.innerText.length - a.innerText.length).slice(0, 1).forEach((c) => c.remove());
     all(".gate-card").forEach((c) => c.remove()); all("main small, main p").filter((e) => /^(Fit calculates the amounts|Swipe a food left)/.test(e.innerText.trim())).forEach((e) => e.remove()); });
-  const NOREF = (p) => p.evaluate(() => { document.querySelector("header.topbar .ref")?.remove(); });
+  const NOREF = (p) => p.evaluate(() => { document.querySelector("header.topbar .ref")?.remove(); const m = document.querySelector("header.topbar .menu-button"); if (m) m.style.marginLeft = "auto"; });
   // the Plate as it is, with the switch off
   await run("64-12", async () => { for (const [w, words] of [[390, null], [360, null], [360, ["Mahlzeit", "Nur schauen", "Rezept"]], [360, ["Obrok", "Samo gledam", "Recept"]]]) { const p = await open("/plate", "bowl"); await p.setViewportSize({ width: w, height: 900 }); await sleep(300);
     console.log("fit", w, words ? words[0] : "en", JSON.stringify(await TABS(p, 0, words || undefined)), await p.evaluate(() => { const h = document.querySelector("header.topbar"); return [h.scrollWidth, h.clientWidth, innerWidth, JSON.stringify(h.getBoundingClientRect())]; }));
     await p.screenshot({ path: `${R}/fit-${w}-${words ? words[0] : "en"}.png`, clip: { x: 0, y: 0, width: w, height: 80 } }); await p.context().close(); } });
-  await run("64-2", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p); await CUT(p); await shot(p, "64-2b"); await p.context().close(); });
+  await run("64-2", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await CUT(p); await shot(p, "64-2b"); await p.context().close(); });
   await run("64-13", async () => { const p = await open("/plate", "bowl"); await p.locator(".plan-line-pen").click(); await sleep(600); await p.getByText("Dinner", { exact: true }).first().click(); await sleep(900);
     const done = p.getByRole("button", { name: /^(Done|Close|OK)$/ }); if (await done.count()) await done.first().click().catch(() => {}); await sleep(600);
-    await NOREF(p); await PLAN(p); await p.evaluate((OUT) => { const ml = document.querySelector(".plan-line.meal-line"); if (ml) ml.style.cssText += ";" + OUT; }, OUT); console.log(await p.evaluate(() => document.querySelector(".plan-line.meal-line")?.innerText));
+    await NOREF(p); await p.evaluate((OUT) => { const ml = document.querySelector(".plan-line.meal-line"); if (ml) ml.style.cssText += ";" + OUT; }, OUT); console.log(await p.evaluate(() => document.querySelector(".plan-line.meal-line")?.innerText));
     await CUT(p); await shot(p, "64-13a"); await p.context().close(); });
-  await run("64-3", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p);
-    await STEPS(p, { n: 4, portion: "One portion: 513 kcal · 40 g protein", steps: ["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."], ends: ["Save to My recipes", "Prepare it ›"] });
+  await run("64-3", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p);
+    await STEPS(p, { n: 4, per: ["513", "268", "40"], steps: ["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."], ends: ["Save to My recipes", "Prepare it ›"] });
     await CUT(p); await shot(p, "64-3a"); await p.context().close(); });
-  await run("64-14", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p);
+  await run("64-14", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p);
     await STEPS(p, { line: "From my meal Chicken rice bowl, eaten 3 times. Write its steps and how many portions it makes.", ends: ["Save to My recipes"] }); await CUT(p); await shot(p, "64-14a"); await p.context().close(); });
-  await run("64-4", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p); await PLAN(p);
-    await STEPS(p, { n: 4, portion: "One portion: 513 kcal · 40 g protein", line: "From My recipes: Chicken and rice. Change what you like; Save asks to update it or to keep a new one.", steps: ["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."], ends: ["Update my recipe", "Save as a new one"] });
+  await run("64-4", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p);
+    await STEPS(p, { n: 4, per: ["513", "268", "40"], line: "From My recipes: Chicken and rice. Change what you like; Save asks to update it or to keep a new one.", steps: ["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."], ends: ["Update my recipe", "Save as a new one"] });
     await CUT(p); await shot(p, "64-4a"); await p.context().close(); });
   await run("64-5", async () => { const p = await open("/plate", "bowl"); await NOREF(p); await UNSET(p); await LOOK(p);
     await STEPS(p, { empty: true, line: "New recipe. Give it a name, add its foods, then write the steps and how many portions it makes.", ends: ["Save to My recipes"] }); await shot(p, "64-5a"); await p.context().close(); });
