@@ -34,7 +34,7 @@ const PORT = "3619", U = `http://127.0.0.1:${PORT}`;
   await p.route("**/api/members**", (r) => r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ recipes: [shared] }) }) : r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
   const txt = async (loc) => ((await loc.count()) ? (await loc.first().innerText()).replace(/\s+/g, " ").trim() : "");
   const openShared = async () => { await p.goto(U + "/"); await p.waitForTimeout(1500); await p.locator("nav button").filter({ hasText: "Recipes" }).click(); await p.waitForTimeout(1500);
-    await p.locator(".rc-lists .rc-list").nth(1).click(); await p.waitForTimeout(500); // DT346 (0.3.210): a member's recipe is in Others
+    await require("./source.cjs")(p, "Others"); // DT346 (0.3.210): a member's recipe is in Others (changed by DT363 (0.4.0): Source in the filter panel)
     await p.locator(".recipe-tile").filter({ hasText: "Lazy Burek" }).first().click(); await p.waitForTimeout(900); };
   // B170 (0.3.196, board B170, canvas Page 6; Coach Milan, Go 25 November 2026, 20:01): a shared recipe keeps each food's source,
   // barcode and basic food; what members get is what the app's own sharedOf and cleanShared make of Sam's recipe. I have my own
@@ -62,7 +62,7 @@ const PORT = "3619", U = `http://127.0.0.1:${PORT}`;
     await q.route("**/api/members**", (r) => r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ recipes: [sh] }) }) : r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
     const st = () => q.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
     const openSam = async () => { await q.goto(U + "/"); await q.waitForTimeout(1500); await q.locator("nav button").filter({ hasText: "Recipes" }).click(); await q.waitForTimeout(1500);
-      await q.locator(".rc-lists .rc-list").nth(1).click(); await q.waitForTimeout(500); // DT346: in Others
+      await require("./source.cjs")(q, "Others"); // DT346: in Others (changed by DT363 (0.4.0))
       await q.locator(".recipe-tile").filter({ hasText: "Lazy Burek" }).first().click(); await q.waitForTimeout(900); };
     ok(got.items[3].food.barcode === "4000000000035" && got.items[3].food.source === "label" && got.items[1].food.refId === "egg-whole" && got.items[3].food.notes === undefined, "B170 AC1: members get the pack's source and barcode and the eggs' basic food");
     await openSam();

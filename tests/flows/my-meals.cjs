@@ -43,7 +43,10 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
   };
   const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const text = (p, sel) => p.locator(sel).first().innerText().then((t) => t.replace(/\s+/g, " ").trim()).catch(() => "");
-  const toMeals = async (p) => { await p.locator(".rc-lists .rc-list").nth(2).click(); await sleep(500); };
+  // changed by DT363 (0.4.0, board Stories319): the three lists are Source lines in the filter panel; no count line, no What I kept line
+  const SRC = require("./source.cjs");
+  const toMeals = async (p) => { await SRC(p, "My meals"); await sleep(300); };
+  const sources = async (p) => { await SRC.open(p); const t = (await p.locator(".rb-panel .rb-source").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()); await p.locator(".rb-filter-icon").click(); await sleep(200); return t; };
   // AC9: what the account held is all there: every meal I ate as it was, every recipe, every photo
   // the meals compared by what they hold: id, when, the foods and their grams, the photo kept (the app keeps photos as files)
   const sig = (f) => JSON.stringify([f.id, f.createdAt, f.status, f.recipeId ?? null, f.meal.title, f.meal.items.map((i) => [i.food.name, i.grams]), Boolean(f.photo || f.photoSig || f.photos?.length)]);
@@ -57,20 +60,20 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
   try {
     // ---- AC4: My meals ----
     let { ctx, p } = await open("/my-recipes");
-    const chips = (await p.locator(".rc-lists .rc-list").allInnerTexts()).map((x) => x.trim());
-    ok(chips.join(" | ") === "My recipes · 2 | Others · 0 | My meals · 3", `DT346 AC1: three lists, each with its number (${chips.join(" | ")})`);
+    const chips = await sources(p);
+    ok(chips.slice(1).join(" | ") === "My recipes 2 | Others 0 | My meals 3", `DT346 AC1, changed by DT363: three lists in Source, each with its number (${chips.join(" | ")})`);
     await toMeals(p);
-    ok(/list=meals/.test(p.url()) && /^3 dishes$/.test(await text(p, ".rb-count")) && /one line per dish/.test(await text(p, ".rc-list-line")), "DT346 AC4: My meals: 3 dishes, and one line says what it holds");
+    ok(/list=meals/.test(p.url()) && await p.locator(".dish-tile").count() === 3, "DT346 AC4, changed by DT363: My meals: 3 dishes");
     const tiles = await p.locator(".dish-tile").evaluateAll((ts) => ts.map((t) => ({ name: t.querySelector(".tile-name").innerText.trim(), eaten: t.querySelector(".dish-eaten").innerText.trim(), mark: t.querySelector(".dish-has")?.innerText.trim() ?? "", img: !!t.querySelector("img") })));
     ok(tiles.map((t) => t.name).join(" | ") === "Skyr oats | Chicken rice bowl | Lazy Burek", "DT346 AC4: one line per dish, the most eaten first: " + tiles.map((t) => t.name).join(" | "));
     ok(tiles[0].eaten === "Eaten 3 times · last today" && tiles[2].eaten.startsWith("Eaten once"), `DT346 AC4: how often and when last; capitals and spaces aside one dish; the prepared meal not counted (${tiles[0].eaten}; ${tiles[2].eaten})`);
     ok(tiles[0].img && tiles[0].mark === "" && tiles[1].mark === "Saved in My recipes ›" && tiles[2].mark === "Has a recipe ›", "a dish shows its photo; the bowl is saved as a meal, Lazy Burek has a recipe");
     await p.reload(); await sleep(1500);
-    ok((await p.locator(".rc-lists .rc-list.on").innerText()).startsWith("My meals"), "a reload keeps My meals open");
+    ok((await SRC.on(p)).startsWith("My meals"), "a reload keeps My meals open");
     whole(await stored(p), seed, "opening My meals");
     // the search
     await p.getByLabel("Search recipes").fill("rice"); await sleep(300);
-    ok((await p.locator(".dish-tile .tile-name").allInnerTexts()).join() === "Chicken rice bowl" && /^1 of 3 dishes$/.test(await text(p, ".rb-count")), "a search finds a dish by its name");
+    ok((await p.locator(".dish-tile .tile-name").allInnerTexts()).join() === "Chicken rice bowl" && await p.locator(".recipe-tile").count() === 1, "a search finds a dish by its name");
     await p.getByLabel("Search recipes").fill(""); await sleep(300);
     // ---- AC5: Prep steps, and Cancel makes nothing ----
     await p.locator(".dish-tile").first().click(); await sleep(900);
@@ -98,7 +101,7 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     ({ ctx, p } = await open("/my-recipes?list=meals"));
     const t2 = await p.locator(".dish-tile").evaluateAll((ts) => ts.map((t) => [t.querySelector(".tile-name").innerText.trim(), t.querySelector(".dish-has")?.innerText.trim() ?? ""]));
     ok(t2.length === 3 && t2[0][0] === "Skyr oats" && t2[0][1] === "Has a recipe ›", "DT346 AC6: closed and opened, the dish is still there and says Has a recipe");
-    ok((await p.locator(".rc-lists .rc-list").first().innerText()).trim() === "My recipes · 3", "the recipe is in My recipes");
+    ok((await sources(p))[1] === "My recipes 3", "the recipe is in My recipes");
     await p.locator(".dish-tile").first().click(); await sleep(900);
     ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && await p.locator(".rq-editing").count() === 0, "DT346 AC6: a tap opens the recipe");
     await p.locator(".rq-from-meal").click(); await sleep(900);
@@ -124,12 +127,14 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     // ---- the three lists at 360 px in Srpski and German ----
     for (const lang of ["sr-Latn", "de"]) {
       ({ ctx, p } = await open("/my-recipes", { lang, width: 360 }));
-      const r = await p.locator(".rc-lists").evaluate((g) => { const bs = [...g.querySelectorAll(".rc-list")]; return { w: [g.clientWidth, ...bs.map((x) => Math.round(x.getBoundingClientRect().width)), getComputedStyle(bs[0]).paddingLeft, getComputedStyle(g).columnGap], t: bs.map((x) => x.innerText.trim()), one: bs.every((x) => Math.abs(x.getBoundingClientRect().top - bs[0].getBoundingClientRect().top) < 1), fits: bs.every((x) => x.getBoundingClientRect().right <= innerWidth - 8) }; });
-      ok(r.t.length === 3 && r.one && r.fits, `${lang}: the three lists on one line at 360 px (${r.t.join(" | ")}; ${r.w.join(" ")})`);
-      const hs = await p.locator(".rc-lists .rc-list").evaluateAll((bs) => bs.map((x) => Math.round(x.getBoundingClientRect().height)));
-      ok(hs.every((h) => h >= 44 && h === hs[0]), `${lang}: the chips are 44 px or more, all the same height (${hs.join(", ")})`);
-      await p.screenshot({ path: `/tmp/lists-${lang}.png`, clip: { x: 0, y: 0, width: 360, height: 220 } }).catch(() => {});
-      await p.locator(".rc-lists .rc-list").nth(2).click(); await sleep(500);
+      // changed by DT363 (0.4.0): the lists are Source lines in the filter panel; each fits on its line at 360 px
+      await SRC.open(p);
+      const r = await p.locator(".rb-panel .rb-source").evaluateAll((bs) => ({ t: bs.map((x) => x.innerText.replace(/\s+/g, " ").trim()), fits: bs.every((x) => x.getBoundingClientRect().right <= innerWidth && x.scrollWidth <= x.clientWidth + 1), hs: bs.map((x) => Math.round(x.getBoundingClientRect().height)) }));
+      ok(r.t.length === 4 && r.fits, `${lang}: the four Source lines fit at 360 px (${r.t.join(" | ")})`);
+      ok(r.hs.every((h) => h >= 40 && h === r.hs[0]), `${lang}: the lines are the panel's lines (DT347), all the same height (${r.hs.join(", ")})`);
+      await p.screenshot({ path: `/tmp/lists-${lang}.png`, clip: { x: 0, y: 0, width: 360, height: 420 } }).catch(() => {});
+      await p.locator(".rb-filter-icon").click(); await sleep(200);
+      await SRC(p, 3); await sleep(300);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && !/Eaten|My meals/.test(await text(p, "main")), `${lang}: My meals in the language, no sideways scroll`);
       await ctx.close();
     }

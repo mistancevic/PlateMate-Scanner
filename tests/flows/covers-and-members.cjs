@@ -4,6 +4,7 @@
 // For members panel, Share, a change reaching members, Take it back, the Members tab at your portion, allergies, the order,
 // a member's recipe, Make it, Keep in mine, and the owner's take down. Members runs on the real local server.
 const { chromium } = require("playwright");
+const SRC = require("./source.cjs");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
 const ROOT = path.resolve(__dirname, "../..");
@@ -97,12 +98,13 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
   // Changed by story DT126c (0.2.106, board Stories74): no tabs; Made by: members is the members' part of the one list
   // Changed by story DT346 (0.3.210, board Stories313): Made by gave way to the lists My recipes and Others; made= in the address still picks
   await recipes(); await page.setExtraHTTPHeaders({ "X-Forwarded-For": `10.99.0.${++fresh}` }); await page.goto(U + "/my-recipes?made=members"); await page.waitForTimeout(1500);
-  ok(await page.getByRole("tab").count() === 0 && /Made by: members/.test(await page.locator(".rb-count").textContent()) && /Others/.test(await page.locator(".rc-lists .rc-list.on").textContent()), "CO2 and DT346: no tabs; the members' recipes, in Others: " + page.url());
+  // changed by DT363 (0.4.0): no count line and no list chips; Source in the filter panel says Others
+  ok(await page.getByRole("tab").count() === 0 && /^Others/.test(await SRC.on(page)), "CO2 and DT346: no tabs; the members' recipes, in Others: " + page.url());
   const head = (await page.locator(".rc-lead").textContent()).replace(/\s+/g, " ");
   const need = Number((head.match(/about ([\d,]+) kcal/) || [])[1]?.replace(",", ""));
   ok(/Dinner is about [\d,]+ kcal at PD 6\.4 or more/.test(head), "CO2: the line says the meal ahead, its size and the target: " + head);
   // changed by DT347 (0.3.199): Newest is the default sort; For your day keeps the members at or above your target first
-  await page.locator(".rb-sort-chip").click(); await page.waitForTimeout(200); await page.locator("#rb-sort").getByRole("button", { name: "For your day", exact: true }).click(); await page.waitForTimeout(400);
+  await SRC.sort(page, "For your day"); // changed by DT363 (0.4.0): Sort is in the filter panel
   const tiles = page.locator(".recipe-tile");
   const titles = await tiles.locator(".tile-name").allTextContents();
   ok(!titles.includes("Toast with peanut butter"), "CO2: a recipe with your declared allergy is not shown");
@@ -114,7 +116,7 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
   ok(/under your 6\.4/.test(await tiles.filter({ hasText: "Salmon" }).textContent()) && /Photo by a member/.test(await tiles.filter({ hasText: "Salmon" }).textContent()), "CO2: the salmon is marked under your target, with a member's photo");
   // DT126c: a recipe of yours shared with members is one row, under Made by me, with its state
   ok(await tiles.filter({ hasText: "rye bread" }).count() === 0, "CO2: your own shared recipe is not repeated under members");
-  await page.locator(".rc-lists .rc-list").nth(0).click(); await page.waitForTimeout(400);
+  await SRC(page, "My recipes"); // changed by DT363 (0.4.0)
   ok(/Shared with members/.test(await tiles.filter({ hasText: "rye bread" }).textContent()), "CO2: in My recipes it says Shared with members");
   await page.setExtraHTTPHeaders({ "X-Forwarded-For": `10.99.0.${++fresh}` }); await page.goto(U + "/my-recipes?made=none"); await page.waitForTimeout(1500);
   ok((await tiles.locator(".tile-name").allTextContents()).join() === "Salmon with lemon potatoes", "CO2: A member without a name: the salmon (the toast is held back by your allergy)");
@@ -122,10 +124,10 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
   // Changed by story DT126 (0.2.105, board Stories72): Kitchen is a drop-down in the bar, one line per kitchen with its count
   // changed by DT347 (0.3.199): Kitchen is a block of the Filters panel, closed with Show N recipes
   const showN = async () => { await page.locator("#rb-filters .rb-panel-actions .pill-primary").click(); await page.waitForTimeout(400); };
-  await page.locator(".rb-filters-chip").click(); await page.waitForTimeout(200);
+  await SRC.open(page); // changed by DT363 (0.4.0): the filter icon opens the panel
   await page.locator("#rb-filters .rb-line").filter({ hasText: "Mediterranean" }).click(); await page.waitForTimeout(300); await showN();
-  ok((await tiles.locator(".tile-name").allTextContents()).join() === "Salmon with lemon potatoes" && /Kitchen: Mediterranean/.test(await page.locator(".rb-count").textContent()), "CO2: a kitchen filters the list, and the line says so");
-  await page.locator(".rb-filters-chip").click(); await page.waitForTimeout(200);
+  ok((await tiles.locator(".tile-name").allTextContents()).join() === "Salmon with lemon potatoes" && /, 3 on$/.test(await page.locator(".rb-filter-icon").getAttribute("aria-label")), "CO2: a kitchen filters the list, and the filter icon says so (DT363)");
+  await SRC.open(page);
   await page.locator("#rb-filters .rb-line").filter({ hasText: "All kitchens" }).click(); await page.waitForTimeout(200); await showN();
 
   // CO3: a member's recipe. Changed by DT353 (0.3.195): the page opens on the recipe as the member wrote it; my portion comes
@@ -149,12 +151,12 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
   ok((await api("/api/members")).d.recipes.find((r) => r.title.includes("stir-fry")).made === 1, "CO3: made counts once for the cook");
   // the owner's take down
   await recipes(); await page.waitForTimeout(600);
-  await page.locator(".rc-lists .rc-list").nth(1).click(); await page.waitForTimeout(400); // DT346: the members' recipes are in Others
+  await SRC(page, "Others"); // DT346: the members' recipes are in Others (changed by DT363 (0.4.0))
   await tiles.filter({ hasText: "Salmon" }).click(); await page.waitForTimeout(400);
   await page.getByRole("button", { name: /Take it down/ }).click(); await page.getByRole("button", { name: /Sure\?/ }).click(); await page.waitForTimeout(800);
   ok(!(await api("/api/members")).d.recipes.some((r) => r.title.startsWith("Salmon")), "the owner takes a recipe down for every member");
   // CO4b: Take it back
-  await page.locator(".rc-lists .rc-list").nth(0).click(); await page.waitForTimeout(400);
+  await SRC(page, "My recipes"); // changed by DT363 (0.4.0)
   await page.locator(".recipe-tile").filter({ hasText: "rye bread" }).click(); await page.waitForTimeout(500);
   await page.locator(".mb-share").getByRole("button", { name: "Take it back" }).click(); await page.waitForTimeout(800);
   ok(!(await meal("m-sopska")).members && !(await api("/api/members")).d.recipes.some((r) => r.title.includes("rye")), "CO4b: Take it back removes it from Members");

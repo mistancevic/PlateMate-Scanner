@@ -6,6 +6,7 @@
 // says its name, and the lines at its doors say so. AC13: How to's main button names where it goes. Swap is a round button.
 // The lists in Srpski and German stay on one line at 360 px.
 const { chromium } = require("playwright");
+const SRC = require("./source.cjs");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
 const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "utf8")); seed.items = []; seed.feedback = [];
@@ -39,25 +40,25 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
   try {
     // ---- AC1 and AC2: the lists and the marks ----
     let { ctx, p } = await open("/my-recipes");
-    const chips = await p.locator(".rc-lists .rc-list").allInnerTexts();
-    // changed by DT346 release 2 (0.3.211): My meals is the third list
-    ok(JSON.stringify(chips.map((x) => x.trim())) === JSON.stringify(["My recipes · 2", "Others · 1", "My meals · 2"]), `DT346 AC1: three lists on top, each with its number (${chips.join(" | ")})`);
-    ok(await p.locator(".rc-lists .rc-list.on").innerText() === "My recipes · 2", "DT346 AC1: My recipes is open");
+    // changed by DT363 (0.4.0, board Stories319): one list; the lists are Source lines in the filter panel, each with its
+    // number; no heading, no What I kept line and no Add a recipe card (AC1)
+    await SRC.open(p);
+    const chips = (await p.locator(".rb-panel .rb-source").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
+    ok(JSON.stringify(chips.slice(1)) === JSON.stringify(["My recipes 2", "Others 1", "My meals 2"]), `DT346 AC1, changed by DT363: the lists in Source, each with its number (${chips.join(" | ")})`);
+    ok(/^All/.test(await text(p, ".rb-panel .rb-source.on")), "DT363 AC1: All is on: one list");
+    await p.locator(".rb-filter-icon").click(); await sleep(200);
     ok(await p.getByRole("button", { name: /^Made by/ }).count() === 0, "DT346 AC1: no filter Made by");
-    const hs = await p.locator(".rc-lists .rc-list").evaluateAll((bs) => bs.map((x) => Math.round(x.getBoundingClientRect().height)));
-    ok(hs.every((h) => h >= 44), `the lists are chips 44 px high or more (${hs.join(", ")})`);
-    ok(await p.locator(".rc-group-title").count() === 0 && /What I kept/.test(await text(p, ".rc-list-line")), "My recipes has no heading of its own, one line says what it holds");
-    ok(await p.locator(".recipe-add").count() === 1, "Add a recipe stays in My recipes");
-    const kind = (name) => p.locator(".recipe-tile").filter({ hasText: name }).locator(".tile-kind").innerText();
+    ok(await p.locator(".rc-group-title").count() === 0 && await p.locator(".rc-list-line").count() === 0 && await p.locator(".recipe-add").count() === 0 && await p.locator(".rb-add").count() === 1, "DT363 AC1: no heading, no What I kept line, no Add a recipe card; one row + Add a recipe");
+    const kind = (name) => p.locator(".recipe-tile:not(.dish-tile)").filter({ hasText: name }).locator(".tile-kind").innerText();
     ok(await kind("Chicken rice bowl") === "Meal" && await kind("Lazy Burek") === "Recipe", "DT346 AC2: a saved plate says Meal, a recipe with steps says Recipe");
     const sizes = await p.locator(".recipe-tile").first().evaluate((t) => { const a = t.querySelector(".tile-kind"), c = t.querySelector(".tile-mark"), A = getComputedStyle(a), C = getComputedStyle(c);
       return { same: A.fontSize === C.fontSize && A.fontWeight === C.fontWeight && A.paddingTop === C.paddingTop && A.paddingLeft === C.paddingLeft && Math.abs(a.getBoundingClientRect().height - c.getBoundingClientRect().height) < 1, row: Math.abs(a.getBoundingClientRect().top - c.getBoundingClientRect().top) < 1 }; });
     ok(sizes.same && sizes.row, "the mark has the size of the app's chip, side by side with From the kitchen");
-    await p.locator(".rc-lists .rc-list").nth(1).click(); await sleep(600);
+    await SRC(p, "Others");
     ok(await p.locator(".recipe-tile").count() === 1 && /Lentil soup/.test(await text(p, ".recipe-tile")) && /list=others/.test(p.url()), "DT346 AC1: Others holds the coach's recipe, and the address keeps the list");
-    ok(await p.locator(".recipe-add").count() === 0 && /your coach/i.test(await text(p, ".rc-group-title")), "Others keeps its groups by who made them; no Add a recipe");
+    ok(await p.locator(".rc-group-title").count() === 0, "DT363: Others is part of the one list, no group headings");
     await p.reload(); await sleep(1400);
-    ok(await p.locator(".rc-lists .rc-list.on").innerText() === "Others · 1", "a reload keeps Others open");
+    ok(/^Others 1$/.test(await SRC.on(p)), "a reload keeps Others open");
     await ctx.close();
     // ---- AC2, AC12, Swap and AC3: a saved meal becomes a recipe ----
     ({ ctx, p } = await open("/my-recipes/m-bowl"));
@@ -83,7 +84,7 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     // the app closed and opened after the write
     ctx = await b.newContext({ viewport: { width: 390, height: 900 } }); p = await ctx.newPage(); p.on("pageerror", (e) => errs.push(e.message));
     await p.addInitScript((s) => { localStorage.setItem("seeded", "1"); localStorage.setItem("platemate-pilot-v1", s); localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" })); }, JSON.stringify(st));
-    await require("./adult.cjs")(p); await p.goto(U + "/my-recipes"); await sleep(1600);
+    await require("./adult.cjs")(p); await p.goto(U + "/my-recipes?list=mine"); await sleep(1600);
     ok(await p.locator(".recipe-tile").filter({ hasText: "Chicken rice bowl" }).locator(".tile-kind").innerText() === "Recipe" && await p.locator(".recipe-tile").count() === 2, "DT346 AC3: closed and opened, the bowl is a recipe and nothing else changed in My recipes");
     await ctx.close();
     // ---- AC10 and AC12 on a recipe with steps; AC10 on the Plate ----
@@ -125,10 +126,12 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     }
     await ctx.close();
     // ---- the lists in Srpski and German at 360 px ----
-    for (const [lang, a, b2] of [["sr-Latn", "Moji recepti · 2", "Od drugih · 1"], ["de", "Meine Rezepte · 2", "Andere · 1"]]) {
+    // changed by DT363 (0.4.0): the lists are Source lines in the filter panel
+    for (const [lang, a, b2] of [["sr-Latn", "Moji recepti 2", "Od drugih 1"], ["de", "Meine Rezepte 2", "Andere 1"]]) {
       ({ ctx, p } = await open("/my-recipes", { lang, width: 360 }));
-      const r = await p.locator(".rc-lists").evaluate((g) => { const bs = [...g.querySelectorAll(".rc-list")]; return { t: bs.map((x) => x.innerText.trim()), one: bs.every((x) => Math.abs(x.getBoundingClientRect().top - bs[0].getBoundingClientRect().top) < 1), fits: bs.every((x) => x.getBoundingClientRect().right <= innerWidth) && g.scrollWidth <= g.clientWidth + 1 }; });
-      ok(r.t[0] === a && r.t[1] === b2 && r.t.length === 3 && r.one && r.fits, `${lang}: the lists on one line at 360 px (${r.t.join(" | ")})`);
+      await SRC.open(p);
+      const r = await p.locator(".rb-panel .rb-source").evaluateAll((bs) => ({ t: bs.map((x) => x.innerText.replace(/\s+/g, " ").trim()), fits: bs.every((x) => x.getBoundingClientRect().right <= innerWidth && x.scrollWidth <= x.clientWidth + 1) }));
+      ok(r.t[1] === a && r.t[2] === b2 && r.t.length === 4 && r.fits, `${lang}: the Source lines fit at 360 px (${r.t.join(" | ")})`);
       await ctx.close();
     }
   } catch (e) { ok(false, "walkthrough crashed: " + e.message.slice(0, 300)); }

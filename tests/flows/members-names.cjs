@@ -1,6 +1,7 @@
 // JOURNEY (0.2.61, board MB; Milan 16:46 to 17:11): one name per cook in Members, checked by the server; a cook's kitchen;
 // the Recipes tab and the cook in the address, so a reload keeps them; sharing with your name asks for it once.
 const { chromium } = require("playwright");
+const SRC = require("./source.cjs");
 const path = require("node:path"); const S = { MAIN: path.resolve(__dirname, "../..") };
 const { spawn } = require("node:child_process"); const fs = require("node:fs");
 const seed = JSON.parse(fs.readFileSync(S.MAIN + "/tests/flows/seed.json", "utf8"));
@@ -60,15 +61,18 @@ const R = {
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(900);
   // Changed by story DT346 (0.3.210, board Stories313): Made by gave way to two lists, My recipes and Others; a member's recipes
   // open from their page (All of Tester3's recipes ›) and keep made= in the address
-  const ls = (await page.locator(".rc-lists .rc-list").allTextContents()).map((x) => x.trim());
-  ok(ls.slice(0, 2).join(",") === "My recipes · 2,Others · 5" && /^My meals · \d+$/.test(ls[2]), "DT346: My recipes holds my two, Others the coach's one and the members' four: " + ls.join(","));
-  await page.locator(".rc-lists .rc-list").nth(1).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: /^Show all \d+ from members$/ }).click(); /* B164 (0.3.198): the line is a button */ await page.waitForTimeout(300);
+  // changed by DT363 (0.4.0): the lists are the Source lines of the filter panel, each with its number
+  await SRC.open(page);
+  const ls = (await page.locator(".rb-panel .rb-source").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
+  ok(ls.slice(1, 3).join(",") === "My recipes 2,Others 5" && /^My meals \d+$/.test(ls[3]), "DT346: My recipes holds my two, Others the coach's one and the members' four: " + ls.join(","));
+  await SRC(page, "Others");
+  // changed by DT363 (0.4.0): one list with every recipe, so no Show all from members button (B164)
+  ok(await page.getByRole("button", { name: /^Show all \d+ from members$/ }).count() === 0, "DT363: Others shows all the members' recipes, no Show all button");
   await page.getByRole("button", { name: `Open ${R.koupepia.title}` }).click(); await page.waitForTimeout(700);
   await page.getByRole("button", { name: "All of Tester3's recipes ›" }).click(); await page.waitForTimeout(600);
-  ok(await page.locator(".recipe-tile").count() === 2 && /made=Tester3/.test(page.url()) && /2 of 5 recipes · Made by: Tester3/.test(await page.locator(".rb-count").textContent()) && /Others/.test(await page.locator(".rc-lists .rc-list.on").textContent()), "MB: All of Tester3's recipes › opens his two, in Others, and the line says 2 of 5: " + page.url());
+  ok(await page.locator(".recipe-tile").count() === 2 && /made=Tester3/.test(page.url()) && /, 2 on$/.test(await page.locator(".rb-filter-icon").getAttribute("aria-label")) && /^Others/.test(await SRC.on(page)), "MB: All of Tester3's recipes › opens his two, in Others, and the filter icon says a filter is on (DT363): " + page.url());
   await page.reload(); await page.waitForTimeout(1500);
-  ok(await page.locator(".recipe-tile").count() === 2 && /Made by: Tester3/.test(await page.locator(".rb-count").textContent()), "MB: a reload keeps Tester3's recipes");
+  ok(await page.locator(".recipe-tile").count() === 2 && /^Others/.test(await SRC.on(page)), "MB: a reload keeps Tester3's recipes");
   // sharing with my name: asked once, checked
   await page.goto(U + "/my-recipes?made=me"); await page.waitForTimeout(1200);
   await page.locator(".recipe-tile").first().click(); await page.waitForTimeout(900);

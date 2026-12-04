@@ -38,9 +38,11 @@ const U = "http://127.0.0.1:3232";
   try {
     await page.goto(U + "/"); await page.waitForTimeout(900);
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(600);
-    const add = page.locator(".recipe-add");
-    ok(await add.count() === 1 && await add.getByRole("button", { name: "Link" }).count() === 1 && /Use a screenshot/.test(await add.textContent()) && /Paste a link/.test(await add.textContent()), "Recipes, Mine: Add a recipe with Use a screenshot and Paste a link (DT301)");
-    await add.getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
+    // changed by DT363 (0.4.0, board Stories319): + Add a recipe under the search opens New recipe, Screenshot, Link; Link does what Paste a link did
+    await page.locator(".rb-add").click(); await page.waitForTimeout(300);
+    const add = page.locator(".recipe-add-menu");
+    ok(await page.locator(".recipe-add").count() === 0 && await add.locator(".ra-new").count() === 1 && await add.locator(".ra-shot").count() === 1 && /Link/.test(await add.locator(".ra-link").textContent()), "Recipes: + Add a recipe with New recipe, Screenshot and Link (DT301, changed by DT363)");
+    await add.locator(".ra-link").click(); await page.waitForTimeout(300);
     await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
     const card = page.locator(".in-card");
     const ct = (await card.textContent()).replace(/\s+/g, " ");

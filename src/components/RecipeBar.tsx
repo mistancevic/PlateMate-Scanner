@@ -5,54 +5,40 @@
 import { w, wn } from "../words";
 import { optWord } from "../optWords";
 import { useState } from "react";
+import { Plus, SlidersHorizontal } from "lucide-react";
 import { ClearField } from "./ClearField";
 import { pdTag, pdVal } from "../ui";
-import { EMPTY, MOMENTS, PDS, pdRangeLabel, pdRangeOf, SORTS, countLine, isIdle, madeByLabel, type Filters, type Line, type Sort } from "../recipeFilter";
+import { EMPTY, MOMENTS, PDS, pdRangeLabel, pdRangeOf, SORTS, type Filters, type Line, type Sort } from "../recipeFilter";
 
-// DT347 (0.3.199): the sort and Made by, then the filters in one row; each drop-down opens its choices under its row
-type Open = "madeBy" | "sort" | "filters" | null;
-
-export function RecipeBar({ f, set, sort, setSort, kitchens, madeBy, shown, total, coachLabel, served, target }:
-  { target?: number | null; f: Filters; set: (f: Filters) => void; sort: Sort; setSort: (s: Sort) => void; kitchens: Line[]; madeBy: Line[]; shown: number; total: number; coachLabel: string;
-    // DT268 (0.3.118): the Served chip, when there are plates scanned to explore
-    served?: { n: number; on: boolean; toggle: () => void } }) {
-  const [open, setOpen] = useState<Open>(null);
-  const toggle = (o: Open) => setOpen(open === o ? null : o);
-  const drop = (id: Exclude<Open, null>, label: string, lit: string | null, lines: Line[], value: string | null) => (
-    <button type="button" className={`choice rb-drop ${value ? "on" : ""}`} aria-expanded={open === id} aria-controls={`rb-${id}`} onClick={() => toggle(id)} disabled={!lines.length && !value}>{value ? `${label}: ${lit}` : label} ▾</button>
-  );
-  const sheet = (id: Exclude<Open, null>, title: string, lines: Line[], value: string | null, pick: (k: string | null) => void, allLabel: string, allCount: string) => open === id && (
-    <div className="rb-sheet" id={`rb-${id}`} role="group" aria-label={title}>
-      <small className="rb-sheet-title">{title}</small>
-      <button type="button" className={`rb-line ${value === null ? "on" : ""}`} onClick={() => { pick(null); setOpen(null); }}><span>{allLabel}</span><small>{allCount}</small></button>
-      {lines.map((l) => <button type="button" key={l.key} className={`rb-line ${value === l.key ? "on" : ""}`} onClick={() => { pick(value === l.key ? null : l.key); setOpen(null); }}><span>{l.label}</span><small>{l.count}</small></button>)}
-    </div>
-  );
-  const chip = (on: boolean, label: string, flip: () => void) => <button type="button" className={`choice ${on ? "on" : ""}`} aria-pressed={on} onClick={flip}>{label}</button>;
-  const momentLabel = f.moment ? MOMENTS.find((m) => m.id === f.moment)!.label : null;
+// DT363 (0.4.0, board Stories319; Coach Milan, Go 4 December 2026): the search full width, without its card, finds in
+// everything; the sort and the filters open behind its icon as one panel: Source first (All, My recipes, Others, My meals, with
+// their numbers), then Sort, then the filters as before. Under the search one row, + Add a recipe, the look of Add a photo
+// (D15). The count line went with the lists' chips.
+export type SourceKey = "all" | "mine" | "others" | "meals";
+export function RecipeBar({ f, set, sort, setSort, kitchens, shown, total, served, target, source, onAdd }:
+  { target?: number | null; f: Filters; set: (f: Filters) => void; sort: Sort; setSort: (s: Sort) => void; kitchens: Line[]; shown: number; total: number;
+    // DT268 (0.3.118): the Served row, when there are plates scanned to explore
+    served?: { n: number; on: boolean; toggle: () => void };
+    source: { value: SourceKey; lines: { key: SourceKey; label: string; count: number }[]; pick: (k: SourceKey) => void };
+    onAdd: (el: HTMLElement) => void }) {
+  const [open, setOpen] = useState(false);
   const momentLines = MOMENTS.map((m) => ({ key: m.id, label: m.label, count: "" }));
-  // DT347: how many filters inside Filters are set (the sort, Made by and the search stay outside)
-  const nSet = [f.kitchen, f.moment, f.pd, f.day, f.nocook, f.withMine, served?.on].filter(Boolean).length;
+  // how many filters are set (the search stays outside); a Source other than All counts as one
+  const nSet = [f.kitchen, f.madeBy, f.moment, f.pd, f.day, f.nocook, f.withMine, served?.on, source.value !== "all"].filter(Boolean).length;
   return (
-    <section className="card rb" aria-label={w("recipebar.findARecipe")}>
-      <ClearField value={f.q} onClear={() => set({ ...f, q: "" })} label={w("recipebar.clearTheSearch")}>
-        <input className="search rb-search" aria-label={w("recipebar.searchRecipes")} placeholder={w("recipebar.searchRecipesTheFoodsIn")} value={f.q} onChange={(e) => set({ ...f, q: e.target.value })} />
-      </ClearField>
-      {/* DT347 (0.3.199, Coach Milan 26 November 11:46 to 12:16): one row, the sort first (Newest), then Made by, each showing its
-          choice, then Filters, the one place to pick several: it opens a panel downwards with every filter, Show N recipes at the end */}
-      <div className="rb-chips" role="group" aria-label={w("recipebar.filters")}>
-        <button type="button" className="choice rb-drop rb-sort-chip on" aria-expanded={open === "sort"} aria-controls="rb-sort" aria-label={w("recipebar.sortIs", { sort: SORTS.find((x) => x.id === sort)!.label })} onClick={() => toggle("sort")}>{SORTS.find((x) => x.id === sort)!.label} ▾</button>
-        {/* DT346 (0.3.210): Made by gave way to the lists above the bar, My recipes and Others */}
-        <button type="button" className={`choice rb-drop rb-filters-chip ${nSet ? "on" : ""}`} aria-expanded={open === "filters"} aria-controls="rb-filters" onClick={() => toggle("filters")}>{nSet ? w("recipebar.filtersN", { n: nSet }) : w("recipebar.filters")} ▾</button>
+    <section className="card rb rb-top" aria-label={w("recipebar.findARecipe")}>
+      <div className="rb-row">
+        <ClearField value={f.q} onClear={() => set({ ...f, q: "" })} label={w("recipebar.clearTheSearch")}>
+          <input className="search rb-search" aria-label={w("recipebar.searchRecipes")} placeholder={w("recipebar.searchRecipesAndMeals")} value={f.q} onChange={(e) => set({ ...f, q: e.target.value })} />
+        </ClearField>
+        <button type="button" className={`icon rb-filter-icon${open || nSet ? " on" : ""}`} aria-label={nSet ? w("recipebar.sortAndFiltersN", { n: nSet }) : w("recipebar.sortAndFilters")} aria-expanded={open} aria-controls="rb-filters" onClick={() => setOpen(!open)}><SlidersHorizontal size={22} aria-hidden="true" /></button>
       </div>
-      {open === "sort" && (
-        <div className="rb-sheet" id="rb-sort" role="group" aria-label={w("recipebar.sort")}>
-          <small className="rb-sheet-title">{w("recipebar.sort")}</small>
-          <div className="rb-chips">{SORTS.map((s) => <button type="button" key={s.id} className={`choice ${sort === s.id ? "on" : ""}`} aria-pressed={sort === s.id} onClick={() => { setSort(s.id); setOpen(null); }}>{s.label}</button>)}</div>
-        </div>
-      )}
-      {open === "filters" && (
+      {open && (
         <div className="rb-sheet rb-panel" id="rb-filters" role="group" aria-label={w("recipebar.filters")}>
+          <small className="rb-sheet-title">{w("rf.source")}</small>
+          {source.lines.map((l) => <button type="button" key={l.key} className={`rb-line rb-source ${source.value === l.key ? "on" : ""}`} aria-pressed={source.value === l.key} onClick={() => source.pick(l.key)}><span>{l.label}</span><small>{l.count}</small></button>)}
+          <small className="rb-sheet-title">{w("recipebar.sort")}</small>
+          {SORTS.map((x) => <button type="button" key={x.id} className={`rb-line rb-sort ${sort === x.id ? "on" : ""}`} aria-pressed={sort === x.id} onClick={() => setSort(x.id)}><span>{x.label}</span><small /></button>)}
           <small className="rb-sheet-title">{w("rb.kitchen")}</small>
           {[{ key: null as string | null, label: w("recipebar.allKitchens"), count: String(total) }, ...kitchens].map((l) => <button type="button" key={l.key ?? "all"} className={`rb-line ${f.kitchen === l.key ? "on" : ""}`} onClick={() => set({ ...f, kitchen: f.kitchen === l.key ? null : l.key })}><span>{l.label}</span><small>{l.count}</small></button>)}
           <small className="rb-sheet-title">{w("rb.moment")}</small>
@@ -61,19 +47,17 @@ export function RecipeBar({ f, set, sort, setSort, kitchens, madeBy, shown, tota
           <small className="rb-sheet-title">{w("rf.pdTitle", { tag: pdTag() })}</small>
           {[{ key: null as string | null, label: w("rf.pdAny", { tag: pdTag() }), count: "" }, ...PDS.map((r) => ({ key: r.id as string | null, label: pdRangeLabel(r.id), count: target != null && pdRangeOf(target) === r.id ? w("rf.pd.yours", { v: pdVal(target) }) : "" }))].map((l) => <button type="button" key={l.key ?? "any"} className={`rb-line ${f.pd === l.key ? "on" : ""}`} onClick={() => set({ ...f, pd: (f.pd === l.key ? null : l.key) as Filters["pd"] })}><span>{l.label}</span><small>{l.count}</small></button>)}
           <small className="rb-sheet-title">{w("recipebar.more")}</small>
-          {/* DT347 (Coach Milan 12:29): the same rows as Kitchen and Moment; each one on or off, so several can be on */}
           {[{ on: f.day, label: w("recipebar.fitsMyDay"), flip: () => set({ ...f, day: !f.day }) }, { on: f.nocook, label: w("recipebar.noCooking"), flip: () => set({ ...f, nocook: !f.nocook }) },
             { on: f.withMine, label: w("recipebar.withMyFoods"), flip: () => set({ ...f, withMine: !f.withMine }) },
             ...(served && served.n > 0 ? [{ on: served.on, label: w("served.chip", { n: served.n }), flip: served.toggle }] : [])].map((x) =>
             <button type="button" key={x.label} className={`rb-line ${x.on ? "on" : ""}`} aria-pressed={x.on} onClick={x.flip}><span>{x.label}</span><small /></button>)}
           <div className="rb-panel-actions">
-            <button type="button" className="pill pill-danger-line" disabled={!nSet} onClick={() => set({ ...EMPTY, q: f.q, madeBy: f.madeBy })}>{w("recipebar.clearAll")}</button>
-            <button type="button" className="pill pill-primary" onClick={() => setOpen(null)}>{wn("recipebar.showN", shown)}</button>
+            <button type="button" className="pill pill-danger-line" disabled={!nSet} onClick={() => { set({ ...EMPTY, q: f.q }); source.pick("all"); if (served?.on) served.toggle(); }}>{w("recipebar.clearAll")}</button>
+            <button type="button" className="pill pill-primary" onClick={() => setOpen(false)}>{wn("recipebar.showN", shown)}</button>
           </div>
         </div>
       )}
-      {/* DT347: while Filters is open, its own Clear all and Show N recipes stand in for the line */}
-      {open !== "filters" && <small className="muted rb-count">{countLine(shown, total, f, coachLabel)}{!isIdle(f) ? <> · <button type="button" className="pill pill-small pill-danger-line" onClick={() => set(EMPTY)}>{w("recipebar.clearAll")}</button></> : null}</small>}
+      {!open && <button type="button" className="photo-add-row rb-add" onClick={(e) => onAdd(e.currentTarget)}><Plus size={22} aria-hidden="true" /><span>{w("recipes.addARecipe")}</span></button>}
     </section>
   );
 }

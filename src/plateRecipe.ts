@@ -11,7 +11,7 @@ import { w } from "./words";
 // the name a plate takes when none was typed: its foods (moved here from the Plate screen, one place for both)
 export const autoTitleOf = (its: Ingredient[]) => { const n = its.map((i) => i.food.name.split(",")[0].trim()); return n.length <= 1 ? n[0] ?? w("meal.meal") : `${n.slice(0, -1).join(", ")} & ${n[n.length - 1]}`; };
 
-export type Door = "edit" | "prep" | "draft";
+export type Door = "edit" | "prep" | "draft" | "new";
 // which door opened the Plate: edit names the recipe of mine; prep the dish of My meals (its key, name and how many
 // times it was eaten, for the door's line); draft the draft in My recipes
 // base: the recipe as it stood on the Plate once the Plate had settled it (a counted food such as eggs is shown as whole
@@ -47,7 +47,8 @@ export function recipeOfPlate(s: PilotState, base: Partial<Meal> & { id: string;
 // at the first step with a food on the plate, follows the plate, and stays when a new plate starts. Nothing removes it but
 // the cook; Save to My recipes takes Draft off.
 export function syncDraft(s0: PilotState, now: string, newId: () => string, auto: string): PilotState {
-  if (!hasPlateSteps(s0)) return s0;
+  // DT363 (0.4.0): New recipe is a recipe from the start; it waits as a Draft once it has a food, steps or not
+  if (!hasPlateSteps(s0) && s0.builder?.door !== "new") return s0;
   // R6: a recipe's portion on the Plate (its foods carry the dish) is for that cooking: no draft
   if (s0.items.some((i) => i.dish)) return s0;
   const s = bindMine(s0);
@@ -77,6 +78,8 @@ export const recipeSig = (m: Pick<Meal, "title" | "items" | "steps" | "makes"> &
 export const sameRecipe = (a: Meal, b: Meal) => recipeSig(a) === recipeSig(b);
 
 // Save to My recipes: the draft becomes a recipe (Draft taken off), or a new recipe is made; the plate then edits it
+// DT363: New recipe saves once it has a name I gave it and a food
+export const canSaveNew = (s: Pick<PilotState, "title" | "items">) => !!(s.title ?? "").trim() && s.title !== "DaaM" && s.items.some((i) => i.grams > 0);
 export function saveToMine(s: PilotState, now: string, newId: () => string, auto: string): { state: PilotState; id: string } | null {
   const at = s.draftId ? s.meals.find((m) => m.id === s.draftId) : undefined;
   const id = at?.id ?? newId();
@@ -135,11 +138,17 @@ export function plateOfRecipe(s: PilotState, m: Meal, b: Builder, newId: () => s
   };
 }
 
+// DT363 (0.4.0): New recipe: an empty Recipe builder, no name, no foods, no steps
+export function plateOfNew(s: PilotState): PilotState {
+  return plateOfRecipe(s, { id: "", title: "", items: [], portion: 0, savedAt: "", steps: [] } as Meal, { door: "new" }, () => "");
+}
+
 // A new plate (the foods and the name gone): the recipe's parts of the plate go with it. The draft stays in My recipes.
 export function newPlateParts(prev: PilotState, s: PilotState): PilotState {
   const was = prev.items.length > 0 || (prev.title ?? "").trim().length > 0;
   const blank = s.items.length === 0 && !(s.title ?? "").trim();
   if (!was || !blank) return s;
+  if (s.builder?.door === "new") return s; // New recipe is empty by design: the template stays
   if (s.steps === undefined && s.makes === undefined && s.platePhoto === undefined && s.builder === undefined && s.draftId === undefined) return s;
   return { ...s, steps: undefined, makes: undefined, platePhoto: undefined, builder: undefined, draftId: undefined };
 }

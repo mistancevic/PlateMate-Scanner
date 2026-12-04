@@ -147,6 +147,7 @@ const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(n
   return d.toDateString() === now.toDateString() ? w("app.loggedAt", { time }) : d.toDateString() === y.toDateString() ? w("app.loggedForYesterday", { time }) : w("app.loggedForDay", { day: dateText(d, { weekday: "long", day: "numeric", month: "long" }), time }); };
 import { unseenFromCoach } from "./coachNotes";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
+import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
 import { activePlaces, inPlace, inferPlaces, placesOfNew, renameForPlace, usedIds, tripOn, tripOver, getPlacesOn, setPlacesOn, getTrip, setTrip, getStarted, setStarted, MIGRATED, type Trip } from "./places";
 import { Home, CircleUser, Menu, Users, CalendarDays } from "lucide-react";
@@ -323,6 +324,8 @@ export default function App() {
     // R8 (0.2.31): a reload or a saved link on /my-recipes/<id> opens that recipe, once Back is ready
     // R8, choice A (Milan 02:38): the Recipes tab, tapped while a recipe is open, goes to the list
     [recipesHome, setRecipesHome] = useState(0),
+    // DT363 (0.4.0): the long press menu on Recipes, and a start picked there (Screenshot or Link) for Recipes to carry out once
+    [recipeMenu, setRecipeMenu] = useState(false), [recipeStart, setRecipeStart] = useState<(RecipeStart & { n: number }) | null>(null),
     [recipeFromPath, setRecipeFromPath] = useState<string | null>(() => (typeof location !== "undefined" ? recipeIdOfPath(location.pathname) : null)),
     [profileReady, setProfileReady] = useState(false),
     [loadTry, setLoadTry] = useState(0),
@@ -410,6 +413,8 @@ export default function App() {
     onPointerUp: holdEnd, onPointerLeave: holdEnd, onPointerCancel: holdEnd,
     onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault(),
   };
+  // DT363 (0.4.0, board Stories319): the same half second on Recipes opens Add a recipe above it
+  const recipesHold = { ...plateHold, onPointerDown: () => { holdEnd(); holdRef.current.fired = false; holdRef.current.t = setTimeout(() => { holdRef.current.t = null; holdRef.current.fired = true; setRecipeMenu(true); }, 500); } };
   const setMenuSection = (s: MenuSection | null, up = false) => setMenuTrail((t) => {
     if (!s) return [];
     const i = t.indexOf(s);
@@ -1921,11 +1926,17 @@ export default function App() {
     setState((s) => plateOfRecipe(s, m, b, uid));
     setKind(m.kind ?? "meal"); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
   };
+  // DT363 (0.4.0): a start from Add a recipe. New recipe opens the empty Recipe builder on the Plate; Screenshot and Link go to
+  // Recipes, which reads them as before
+  const startRecipe = (st: RecipeStart) => {
+    if (st.kind === "new") { openBuilder({ id: "", title: "", items: [], portion: 0, savedAt: "", steps: [] } as Meal, { door: "new" }); return; }
+    setTalkOpen(false); setMenuSection(null); setMenuFrom(null); setFilling(null); setTab("recipes"); setRecipeStart({ ...st, n: Date.now() });
+  };
   const openBuilder = (m: Meal, b: Builder) => {
     const here = (b.door === "draft" && state.draftId === m.id) || (b.door === "edit" && state.builder?.door === "edit" && state.builder.recipeId === m.id);
     if (here) { setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return; }
     if (!state.items.length) { openBuilderNow(m, b); return; }
-    setPlateAsk({ kind: "recipe", only: "new", what: wn("plate.arrRecipe", m.items.length, { title: m.title }), backTo: "recipe",
+    setPlateAsk({ kind: "recipe", only: "new", what: b.door === "new" ? w("plate.arrNewRecipe") : wn("plate.arrRecipe", m.items.length, { title: m.title }), backTo: "recipe",
       back: () => { setPlateAsk(null); if (b.door === "prep") setTab("recipes"); else { setLanding({ id: m.id, line: "", quiet: true }); setTab("recipes"); } },
       apply: (how) => { if (how === "new") openBuilderNow(m, b); } });
     setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
@@ -2473,7 +2484,7 @@ export default function App() {
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
-    openBuilder,
+    openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null),
     // DT131: a recipe onto a plate that has foods asks first; Add puts its foods next to yours, without the recipe's link
     openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan" }) => {
       const cook = !!opts?.cook;
@@ -3025,14 +3036,16 @@ export default function App() {
             key={n.id}
             className={!menuSection && (tab === n.id || (n.id === "journey" && (tab === "meal" || tab === "chef"))) ? "active" : ""}
             aria-current={!menuSection && tab === n.id ? "page" : undefined}
-            {...(n.id === "journey" ? plateHold : {})}
-            onClick={() => { if (n.id === "journey" && holdRef.current.fired) { holdRef.current.fired = false; return; } if (n.id === "recipes" && tab === "recipes") setRecipesHome((k) => k + 1); setMenuSection(null); setTalkOpen(false); if (n.id !== "journey") setFilling(null); setTab(n.id); }}
+            data-nav={n.id}
+            {...(n.id === "journey" ? plateHold : n.id === "recipes" ? recipesHold : {})}
+            onClick={() => { if ((n.id === "journey" || n.id === "recipes") && holdRef.current.fired) { holdRef.current.fired = false; return; } if (n.id === "recipes" && tab === "recipes") setRecipesHome((k) => k + 1); setMenuSection(null); setTalkOpen(false); if (n.id !== "journey") setFilling(null); setTab(n.id); }}
           >
             {n.icon}
             <span>{n.label}</span>
           </button>
         ))}
       </nav>
+      {recipeMenu && <RecipeAddMenu close={() => setRecipeMenu(false)} pick={(st) => { setRecipeMenu(false); startRecipe(st); }} />}
       {camMenu && <PlateCamMenu meal={screenProps.ai.on} close={() => setCamMenu(false)} pick={(m) => {
         // DT309: the camera opens in the chosen mode, as the Plate's camera: what it reads lands on the plate. Closing it
         // without a photo or a scan brings you back to where you held the button.

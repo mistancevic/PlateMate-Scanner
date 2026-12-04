@@ -6583,5 +6583,19 @@
     "other": "{n} steps"
   },
   "recipes.finishOnPlate": "Finish it on the Plate",
-  "recipes.openDraft": "Open the draft {title} on the Plate"
+  "recipes.openDraft": "Open the draft {title} on the Plate",
+  "recipes.newRecipe": "New recipe",
+  "recipes.addScreenshot": "Screenshot",
+  "recipes.addLink": "Link",
+  "plate.arrNewRecipe": "A new recipe: a name, its foods and its steps to write.",
+  "recipe.nameYourRecipe": "Name your recipe",
+  "plate.doorNew": "New recipe. Name it, add its foods, then how many servings it makes and the steps.",
+  "plate.foods": "Foods",
+  "plate.searchAFoodToAdd": "Search a food to add",
+  "plate.saveWaitsNameFood": "Save waits for a name and a food.",
+  "recipebar.searchRecipesAndMeals": "Search recipes and meals",
+  "recipebar.sortAndFilters": "Sort and filters",
+  "recipebar.sortAndFiltersN": "Sort and filters, {n} on",
+  "rf.source": "Source",
+  "rf.sourceAll": "All"
 }
