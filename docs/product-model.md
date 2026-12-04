@@ -6,7 +6,7 @@ What the product is made of: the things, their names and the rules between them.
 - Every ticket says which line here it builds on. A ticket that needs a change here proposes the new text on its board, in a block Product model: proposed change. This page changes only with Coach Milan's Go on that board, and code starts after that (rule of 3 December 2026).
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 1.9, 4 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364 (Go 4 December). R8 is as in 1.5 until DT363's Go.
+Version 2.0, 4 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364; R8 changed in DT363 (Go 4 December).
 
 ## 1. The idea
 
@@ -24,7 +24,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 | The Plate | Where I build and calculate a meal for a day. A plate grows by what is added. Foods: the numbers. A meal and a day chosen: it counts toward my day; with none chosen nothing counts (Choose a meal and a day; No meal selected left the sheet). Steps written: it is a recipe (R1, R3), and Makes [ ] portions comes with the steps, with each portion's numbers; the PD card stays the whole plate, and the meal's helpers judge one portion. |
 | Recipes | The one place for what is kept. Three lists: My recipes, Others, My meals. |
 | Saved | Kept somewhere: in a day, in the plan, or in My recipes. Kept for the future means in My recipes. Nothing in between. |
-| Recipe builder | The Plate while it has steps: its Steps card holds the portions and the steps, and the end is Save to My recipes, or for a recipe of mine Update my recipe or Save as a new one (R4). New recipe, Prep steps, Edit recipe and a draft's card open the Plate with the Steps card open. (Before DT364: the page of a recipe in My recipes in edit.) For now Edit recipe and Write my own on a recipe's page keep that page's own edit, until DT83's swap (the same energy or the same weight, the change line, Undo) is on the Plate. |
+| Recipe builder | The Plate while it has steps: its Steps card holds the portions and the steps, and the end is Save to My recipes, or for a recipe of mine Update my recipe or Save as a new one (R4). New recipe (DT363), Prep steps, Edit recipe and a draft's card open the Plate with the Steps card open. (Before DT364: the page of a recipe in My recipes in edit.) For now Edit recipe and Write my own on a recipe's page keep that page's own edit, until DT83's swap (the same energy or the same weight, the change line, Undo) is on the Plate. |
 
 ## 3. The rules
 
@@ -36,7 +36,7 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 - R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays. Once the plate has steps, saving asks as R4 says.
 - R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
 - R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). The bar at the top of the Plate says the plate's status, as a document, and only that: Draft from the first opening, empty too; Saved once a tap puts it somewhere: in a day, in the plan or in My recipes. Planned and Eaten are the meal's words and stay on the meal line. A draft with foods on it shows a strip on Today, to finish it or empty it, so nothing floats around unseen. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.) A recipe not saved yet is kept in My recipes marked Draft, with a draft's card. It stays Draft until Save to My recipes. Nothing removes it but the cook.
-- R8. There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.
+- R8. No Kitchen item in the bottom menu. A recipe can start empty: New recipe opens Recipe builder as an empty template. + Add a recipe, a row under the search in Recipes, opens New recipe, Screenshot, Link in a small menu; a long press on Recipes in the bottom menu opens the same three in a small menu, from any tab. The other starts stay where they are managed: a meal I ate and the Plate. Once it has a food, it waits in My recipes as a Draft until Save to My recipes (R9, DT364). (Changed in DT363, 4 December 2026.)
 
 ## 4. The ways to a meal
 
@@ -106,4 +106,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 3 Dec 2026, 08:20 to 08:22 | A new rule for changes: a board proposes the model's new text, and this page changes only with the Go on that board. R8 goes back to its text of 1.5; DT363 proposes the new one on its board. The two changes of R8 on 2 and 3 December were made before a board was seen. | Coach Milan |
 | 4 Dec 2026, 13:03 and 15:24 | DT364 (board Stories320, Go): a plate grows by what is added; Recipe builder is the Plate while it has steps, with Makes [ ] portions and each portion's numbers; four doors open it; R6 and R9 added to (saving with steps asks as R4 says; a recipe not saved yet is a Draft in My recipes). Applied at the start of DT364 B, 0.3.219. | Coach Milan |
 | 4 Dec 2026, 18:16 | DT364 B: Edit recipe and Write my own keep the recipe page's own edit for now; the journey invariant of DT83 (a food in a recipe swapped by the same energy or the same weight) lives there. A ticket of its own moves it onto the Plate, then the page's edit goes. | Coach Milan |
+| 4 Dec 2026, 13:03 and 19:10 | DT363 (board Stories319, Go): R8 changed: a recipe can start empty; + Add a recipe under the search and a long press on Recipes open New recipe, Screenshot, Link. Recipe builder's doors add New recipe. Applied at the start of DT363, 0.4.0. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |
