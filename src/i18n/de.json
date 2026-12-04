@@ -23744,6 +23744,62 @@
     "recipes.openDraft": {
       "text": "Entwurf {title} auf dem Teller öffnen",
       "checked": true
+    },
+    "recipes.newRecipe": {
+      "text": "Neues Rezept",
+      "checked": true
+    },
+    "recipes.addScreenshot": {
+      "text": "Screenshot",
+      "checked": true
+    },
+    "recipes.addLink": {
+      "text": "Link",
+      "checked": true
+    },
+    "plate.arrNewRecipe": {
+      "text": "Ein neues Rezept: ein Name, seine Lebensmittel und seine Schritte zum Schreiben.",
+      "checked": true
+    },
+    "recipe.nameYourRecipe": {
+      "text": "Benenne dein Rezept",
+      "checked": true
+    },
+    "plate.doorNew": {
+      "text": "Neues Rezept. Benenne es, füge seine Lebensmittel hinzu, dann wie viele Portionen es ergibt und die Schritte.",
+      "checked": true
+    },
+    "plate.foods": {
+      "text": "Lebensmittel",
+      "checked": true
+    },
+    "plate.searchAFoodToAdd": {
+      "text": "Lebensmittel zum Hinzufügen suchen",
+      "checked": true
+    },
+    "plate.saveWaitsNameFood": {
+      "text": "Speichern wartet auf einen Namen und ein Lebensmittel.",
+      "checked": true
+    },
+    "recipebar.searchRecipesAndMeals": {
+      "text": "Rezepte und Mahlzeiten suchen",
+      "checked": true
+    },
+    "recipebar.sortAndFilters": {
+      "text": "Sortierung und Filter",
+      "checked": true
+    },
+    "recipebar.sortAndFiltersN": {
+      "text": "Sortierung und Filter, {n} an",
+      "checked": true
+    },
+    "rf.source": {
+      "text": "Quelle",
+      "checked": true
+    },
+    "rf.sourceAll": {
+      "text": "Alle",
+      "checked": true
     }
   }
 }

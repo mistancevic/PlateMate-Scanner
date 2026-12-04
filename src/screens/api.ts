@@ -275,6 +275,9 @@ export interface AppApi {
   openRecipePage: (id: string) => void;
   // DT364 B (0.3.219): Edit recipe, Prep steps and a draft's card open the Plate as Recipe builder
   openBuilder: (m: import("../pilot").Meal, b: import("../plateRecipe").Builder) => void;
+  // DT363 (0.4.0): a start from Add a recipe (New recipe, Screenshot, Link); Screenshot and Link wait here for Recipes, once
+  startRecipe: (st: import("../components/RecipeAddMenu").RecipeStart) => void;
+  recipeStart: (import("../components/RecipeAddMenu").RecipeStart & { n: number }) | null; takeRecipeStart: () => void;
   // Chef Mealan's pictures (0.2.18, board IM, IM11): the day's count, the recipe being drawn, Draw a picture
   cover: { count: { used: number; limit: number } | null; drawing: string | null; draw: (meal: Meal) => void; refresh: () => void };
   fill: (date: string, slotId: string, meal: import("../planned").PlannedMeal | null) => void;

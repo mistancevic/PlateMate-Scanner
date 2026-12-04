@@ -99,7 +99,7 @@ import { plateChecks } from "./PlateChecks";
 import { plateMealLine, type MealSet } from "./PlateMealLine";
 import { plateRead } from "./PlateRead";
 import { platePhotoWaits, platePhotoCard, PhotoSaid, HelpRead } from "./PlatePhoto";
-import { autoTitleOf, eachPortion, editedRecipe, hasPlateSteps, plateChanged, saveAsNewOne, saveToMine, updateMine, withBase } from "../plateRecipe";
+import { autoTitleOf, canSaveNew, eachPortion, editedRecipe, hasPlateSteps, plateChanged, saveAsNewOne, saveToMine, updateMine, withBase } from "../plateRecipe";
 import { PhotoAdd, PhotoShown } from "../components/Photo";
 import { StepsEditor } from "../components/StepsEditor";
 import { ONE, unitWord } from "../recipeWords";
@@ -824,6 +824,9 @@ export function JourneyScreen(p: AppApi) {
   // the plate is the recipe that came in while its foods are the recipe's (or a way to fit it is on); add a food and it is a plate like any other
   const imported = !!rec && items.length > 0 && (way !== null || items.every((i) => !!i.optional || rec.items.some((r) => r.food.id === i.food.id)));
   // DT364 B (0.3.219, product model 1.9): with steps the plate is a recipe; the meal's helpers then judge one portion
+  // DT363 (0.4.0, board DT364.6c as redrawn 4 December): New recipe, still with no food: everything in its place (Meal and day,
+  // the grey PD card), and under it Foods with its search in place of the three ways to add; then Steps
+  const newEmpty = state.builder?.door === "new" && items.length === 0;
   const stepsOn = hasPlateSteps(state) && !items.some((i) => i.dish), perPortion = stepsOn && (state.makes?.n ?? 0) >= 1 ? state.makes!.n : 1;
   const opts: PlateOpt[] = state.optional ?? [], leftOut = state.leftOut ?? [];
   // a part left out keeps its place among the parts
@@ -1450,7 +1453,7 @@ export function JourneyScreen(p: AppApi) {
       })
       .catch((e: any) => setPlateDraft(e?.message || w("make.couldNotAnswerAgain")));
   }
-  const Head = ({ title, sub, name, back }: { title: string; sub?: string; name?: boolean; back?: typeof STEPS[number] }) => stepHead({ n, title, sub, bare: step === "in" && items.length === 0 && !state.photo && !state.fromRecipe && !p.filling, label: p.filling && plateWhen !== "now" ? w(plateWhen === "plan" ? "plate.planningSlot" : "plate.addingSlot", { slot: slotV(p.filling) }) : undefined, back: back ? <Back to={back} /> : undefined, nameField: name ? { value: state.title === "DaaM" ? "" : state.title, placeholder: items.length ? autoTitle(items) : w("make.nameTheMeal"), onChange: (v: string) => setState((s) => ({ ...s, title: v })), onCommit: (v: string) => p.renamePlate(v) } : undefined });
+  const Head = ({ title, sub, name, back }: { title: string; sub?: string; name?: boolean; back?: typeof STEPS[number] }) => stepHead({ n, title, sub, bare: step === "in" && items.length === 0 && !state.photo && !state.fromRecipe && !p.filling, label: p.filling && plateWhen !== "now" ? w(plateWhen === "plan" ? "plate.planningSlot" : "plate.addingSlot", { slot: slotV(p.filling) }) : undefined, back: back ? <Back to={back} /> : undefined, nameField: name ? { value: state.title === "DaaM" ? "" : state.title, placeholder: state.builder?.door === "new" ? w("recipe.nameYourRecipe") : items.length ? autoTitle(items) : w("make.nameTheMeal"), onChange: (v: string) => setState((s) => ({ ...s, title: v })), onCommit: (v: string) => p.renamePlate(v) } : undefined });
   // 0.2.54, design system rule E (board DS2): Back sits top left, above the step bar, and says where it goes
   // DT211 v8 (0.3.53): Eat goes back to making it
   const BACK_TO: Record<string, WordKey> = { in: "make.backToThePlate", recipe: "plate.backToAmounts" };
@@ -1666,8 +1669,8 @@ export function JourneyScreen(p: AppApi) {
           </div>
   );
   const listBlock = (empty: boolean) => (<>
-        <b className="ways-head ways-head-second">{w("plate.fromTheList")}</b>
-        <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={w("plate.searchAll")} placeholder={w("plate.searchAll")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
+        <b className="ways-head ways-head-second">{newEmpty ? w("plate.foods") : w("plate.fromTheList")}</b>
+        <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={w("plate.searchAll")} placeholder={newEmpty ? w("plate.searchAFoodToAdd") : w("plate.searchAll")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
         <div className="rows">
           {/* R9 (0.2.33, boards RS4 and RS5): while a recipe is on the plate, only foods that go with the dish; one line names what was held back */}
           {heldBack.length > 0 && plateTasteOf && <small className="muted held-back">{heldBackLine(plateTasteOf, heldBack)}</small>}
@@ -1703,7 +1706,7 @@ export function JourneyScreen(p: AppApi) {
   // DT307.1 (0.3.163, board DT307): Back to the photo, at the top of the read and once more at its end
   const backToPhoto = (cls: string) => <button type="button" className={`link ask-back ${cls}`} onClick={p.backToPhoto}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>;
   // DT307.1 (0.3.163, board DT307; Coach Milan 16 November, Go 18 November 19:13): one light row above the title
-  const doorLine = !state.builder ? undefined : state.builder.door === "draft" ? w("plate.doorDraft")
+  const doorLine = !state.builder ? undefined : state.builder.door === "new" ? w("plate.doorNew") : state.builder.door === "draft" ? w("plate.doorDraft")
     : state.builder.door === "prep" ? wn("plate.doorPrep", state.builder.dish?.n ?? 1, { title: state.builder.dish?.title ?? state.title })
     : w("plate.doorEdit", { title: editedRecipe(state)?.title ?? state.title });
   // DT364 B (board Stories320, D15): the plate's photo under its name and line: one row 48 high, Add a photo, until there is
@@ -2114,7 +2117,7 @@ export function JourneyScreen(p: AppApi) {
   const recipeEndEl = (() => {
     if (!(stepsOn || state.builder) || step !== "in" || p.filling || partsMode) return null;
     const auto = autoTitle(items), mine = editedRecipe(state), changed = mine ? plateChanged(state, auto) : false;
-    const canSave = items.some((i) => i.grams > 0);
+    const canSave = state.builder?.door === "new" ? canSaveNew(state) : items.some((i) => i.grams > 0);
     const prep = items.length > 0 && stepsOn && !madeBy ? <button type="button" className="pill pill-wide prepare-it rb-prepare" onClick={livePrepare}>{w("plate.startCooking")}</button> : null;
     if (mine && changed) return (
       <div className="plate-end plate-end-recipe">
@@ -2135,7 +2138,7 @@ export function JourneyScreen(p: AppApi) {
     return (
       <div className="plate-end plate-end-recipe">
         <button type="button" className="pill pill-wide pill-primary pe-save rb-save" disabled={!canSave} onClick={() => setState((x) => { const r = saveToMine(x, new Date().toISOString(), uid, autoTitle(x.items)); return r ? { ...r.state, savedPlate: { id: r.id, sig: x.items.map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|") } } : x; })}>{w("recipes.saveToMyRecipes")}</button>
-        {!canSave && <small className="muted center rb-save-waits">{w("plate.saveWaitsForAFood")}</small>}
+        {!canSave && <small className="muted center rb-save-waits">{w(state.builder?.door === "new" ? "plate.saveWaitsNameFood" : "plate.saveWaitsForAFood")}</small>}
         {prep}
       </div>);
   })();
@@ -2351,8 +2354,8 @@ export function JourneyScreen(p: AppApi) {
             of the state, not a button. Under it one title, Add to your plate, and three tiles in one row, each an icon and a short
             name: Recipe photo, Recipe link, and Photo or scan on the right, where the thumb is. Then From the list. */}
         {/* DT364 A (0.3.218): the grey PD card above takes the place of the small picture of an empty plate */}
-        {items.length === 0 && <b className="ways-head">{w("plate.addToYourPlate")}</b>}
-        {items.length === 0 && addTiles}
+        {items.length === 0 && !newEmpty && <b className="ways-head">{w("plate.addToYourPlate")}</b>}
+        {items.length === 0 && !newEmpty && addTiles}
         {/* DT308 Release 2 (0.3.155): with foods on the plate the old row of Manual, Scan, Photo of my meal and Say what you have
             is gone; the same three tiles and the list open under + Add more to your plate */}
         {chefOpen && <PlateChef p={p} need={mealNeed} target={pdRef} close={() => setChefOpen(false)} />}

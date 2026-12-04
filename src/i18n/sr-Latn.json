@@ -23744,6 +23744,62 @@
     "recipes.openDraft": {
       "text": "Otvori nacrt {title} na Tanjiru",
       "checked": true
+    },
+    "recipes.newRecipe": {
+      "text": "Nov recept",
+      "checked": true
+    },
+    "recipes.addScreenshot": {
+      "text": "Snimak ekrana",
+      "checked": true
+    },
+    "recipes.addLink": {
+      "text": "Link",
+      "checked": true
+    },
+    "plate.arrNewRecipe": {
+      "text": "Nov recept: naziv, njegove namirnice i koraci za pisanje.",
+      "checked": true
+    },
+    "recipe.nameYourRecipe": {
+      "text": "Nazovi svoj recept",
+      "checked": true
+    },
+    "plate.doorNew": {
+      "text": "Nov recept. Nazovi ga, dodaj namirnice, pa za koliko porcija je i korake.",
+      "checked": true
+    },
+    "plate.foods": {
+      "text": "Namirnice",
+      "checked": true
+    },
+    "plate.searchAFoodToAdd": {
+      "text": "Potraži namirnicu za dodavanje",
+      "checked": true
+    },
+    "plate.saveWaitsNameFood": {
+      "text": "Čuvanje čeka naziv i namirnicu.",
+      "checked": true
+    },
+    "recipebar.searchRecipesAndMeals": {
+      "text": "Pretraži recepte i obroke",
+      "checked": true
+    },
+    "recipebar.sortAndFilters": {
+      "text": "Redosled i filteri",
+      "checked": true
+    },
+    "recipebar.sortAndFiltersN": {
+      "text": "Redosled i filteri, uključeno: {n}",
+      "checked": true
+    },
+    "rf.source": {
+      "text": "Izvor",
+      "checked": true
+    },
+    "rf.sourceAll": {
+      "text": "Sve",
+      "checked": true
     }
   }
 }

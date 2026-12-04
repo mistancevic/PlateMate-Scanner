@@ -3934,3 +3934,22 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .plate-own-photo { margin: 10px 0 4px; }
 .plate-own-photo .plate-photo-shown { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; min-height: 0; }
 .plate-own-photo .photo-shown { margin: 0; }
+
+/* DT363 (0.4.0, board Stories319): Add a recipe, three tiles in one small menu, under + Add a recipe or above Recipes */
+.recipe-add-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
+.recipe-add-tiles > * { align-self: stretch; }
+.recipe-add-menu .recipe-add-tiles > .pill.pill-small.plate-cam-mode { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 80px; min-height: 80px; box-sizing: border-box; line-height: 1.2; padding: 6px 2px; text-align: center; white-space: normal; cursor: pointer; }
+.recipe-add-menu::after { display: none; }
+.recipe-add-menu .ra-arrow { position: absolute; left: 50%; bottom: -8px; width: 16px; height: 16px; background: var(--surface); transform: translateX(-50%) rotate(45deg); }
+.recipe-add-menu.ra-below .ra-arrow { bottom: auto; top: -8px; }
+@media (min-width: 920px) { .recipe-add-menu:not(.ra-below) .ra-arrow { display: none; } }
+/* DT363: the top of Recipes: the search full width without its card, the filter icon in it, + Add a recipe under it (D15's row) */
+section.rb.rb-top { background: transparent; border: 0; box-shadow: none; padding: 0; margin: 4px 0 12px; }
+.rb-top .rb-row { position: relative; }
+.rb-top .rb-row .rb-search { width: 100%; padding-right: 52px; box-sizing: border-box; }
+.rb-top .rb-filter-icon { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; min-height: 44px; display: grid; place-items: center; color: var(--brand-text); border-radius: 12px; background: transparent; border: 0; }
+.rb-top .rb-filter-icon.on { background: var(--tint); }
+.rb-top .rb-add { margin-top: 10px; }
+.rb-top .rb-panel { margin-top: 10px; }
+.rb-top .clear-field .rb-search { padding-right: 96px; }
+.rb-top .clear-field .clear-x { right: 52px; }

@@ -162,6 +162,9 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(fromDish && !fromDish.draft && fromDish.steps.length === 1 && (fromDish.photoSigs ?? []).some(Boolean), "AC2: on Save the plate's photo is the recipe's photo");
     await reopen(p, "/my-recipes?list=meals");
     ok(/Has a recipe|Recipe/.test(await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().innerText()), "AC13: opened again, the dish leads to its recipe");
+    // added by DT363 (0.4.0): in the one list (All) the dish saved as a recipe shows once, as the recipe
+    await reopen(p, "/my-recipes");
+    ok(await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).count() === 0 && await p.locator(".recipe-tile:not(.dish-tile)").filter({ hasText: "Skyr oats" }).count() === 1, "DT363 AC1: in All the dish shows once, as its recipe");
     await ctx.close();
 
     // ---- AC10: a door with foods on the Plate asks first; the plate before is kept ----

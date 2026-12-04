@@ -21,7 +21,12 @@ export function recipeOfDish(key: string, cards: Feedback[], meals0: Meal[]): Me
   const made = meals.find((m) => m.fromMeal?.key === key);
   if (made) return made;
   for (const f of cards) { const r = f.recipeId ? meals.find((m) => m.id === f.recipeId) : undefined; if (r) return r; }
-  return meals.find((m) => m.from !== "coach" && !m.memberOf && dishKey(m) === key) ?? null;
+  const same = meals.find((m) => m.from !== "coach" && !m.memberOf && dishKey(m) === key);
+  if (same) return same;
+  // DT363 (0.4.0): the one list shows a dish once, as its recipe; the meal's page already says "Has a recipe" when the
+  // meal is the recipe's own or carries its name (PastMeal.recipeOfEaten), so the list goes by the same rule
+  for (const f of cards) { const r = meals.find((m) => !m.memberOf && (m.id === f.meal?.id || (!!f.meal?.title && m.title === f.meal.title))); if (r) return r; }
+  return null;
 }
 
 export function dishesOf(feedback: Feedback[], meals: Meal[]): MealDish[] {

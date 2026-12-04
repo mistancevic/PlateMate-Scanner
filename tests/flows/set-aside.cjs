@@ -78,7 +78,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(s.meals.length === 1 && s.meals[0].id === "m-burek" && s.foods.length === s0.foods.length - 1 && s.feedback.length === 3 && a.map((x) => x.k).sort().join(",") === "foods/f,recipes/m-om", `DT358 AC1: a recipe and a food that fail are set aside alone; the other recipe, the other foods and the 3 meals load (${a.map((x) => x.k).join(", ")})`);
     ok(/^A part of this phone's copy could not be read/.test(ct2) && /kept aside on this phone for 30 days \(recipes: 1, foods: 1\)/.test(ct2), `DT358 AC2: with more than one part the card counts them (${ct2.slice(0, 150)})`);
     await p.locator("nav button").filter({ hasText: "Recipes" }).click(); await p.waitForTimeout(1200);
-    ok(/Lazy Burek/.test(await body(p)) && !/Feta omelette/.test(await p.locator("main").innerText()), "DT358 AC1: Recipes shows the recipe that was read");
+    // changed by DT363 (0.4.0): the one list also shows meals, so the eaten omelette may show as a meal, never as a recipe
+    ok(/Lazy Burek/.test(await body(p)) && !(await p.locator(".recipe-tile:not(.dish-tile)").filter({ hasText: "Feta omelette" }).count()), "DT358 AC1: Recipes shows the recipe that was read");
     await p.context().close();
     // ---- AC4: not Chef Mealan data at all ----
     p = await open("this is not a Chef Mealan copy {"); t = await body(p); a = await aside(p); s = await st(p);

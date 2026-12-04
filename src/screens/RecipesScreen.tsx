@@ -7,6 +7,7 @@ import { recipeName } from "../recipeDiff";
 import { portionOf, uid } from "../pilot";
 import { newNameFor } from "../recipeDiff";
 import { RecipeBar } from "../components/RecipeBar";
+import { RecipeAddMenu, type RecipeStart } from "../components/RecipeAddMenu";
 import { EMPTY, ME, COACH, MEMBERS, isIdle, applyFilters, sortRows, kitchenLines, madeByLines, groupRows, type Filters, type Sort, type Context, type RecipeRow } from "../recipeFilter";
 import { membersFor } from "../members";
 import { needsCooking } from "../cookWords";
@@ -144,9 +145,10 @@ export function RecipesScreen(p: AppApi) {
   // Others (the coach's and the members'), in place of Made by. Made by stays inside, for a member's name from their page. The
   // address keeps the list: ?list=others, or a made= that names someone else.
   // DT346 release 2 (0.3.211): a third list, My meals, ?list=meals
-  type List = "mine" | "others" | "meals";
-  const listFromUrl = (): List => { const u = q(); if (u.get("list") === "others") return "others"; if (u.get("list") === "meals") return "meals"; const m = madeFromUrl(); return m && m !== ME ? "others" : "mine"; };
-  const toUrl = (made: string | null, lst: List = "mine") => { try { if (/^\/my-recipes\/?$/.test(location.pathname)) { const qs = made ? `?made=${encodeURIComponent(made)}` : lst !== "mine" ? `?list=${lst}` : ""; history.replaceState(history.state, "", `${location.pathname}${qs}`); } } catch { /* the address stays */ } };
+  // DT363 (0.4.0, board Stories319): one list, everything by default; the lists became the Source in the filters
+  type List = "all" | "mine" | "others" | "meals";
+  const listFromUrl = (): List => { const u = q(); const l = u.get("list"); if (l === "others" || l === "meals" || l === "mine") return l; const m = madeFromUrl(); return m && m !== ME ? "others" : m === ME ? "mine" : "all"; };
+  const toUrl = (made: string | null, lst: List = "all") => { try { if (/^\/my-recipes\/?$/.test(location.pathname)) { const qs = made ? `?made=${encodeURIComponent(made)}` : lst !== "all" ? `?list=${lst}` : ""; history.replaceState(history.state, "", `${location.pathname}${qs}`); } } catch { /* the address stays */ } };
   const [memberList, setMemberList] = useState<SharedRecipe[] | null>(null);
   const [owner, setOwner] = useState(false), [loadingMembers, setLoadingMembers] = useState(false), [membersErr, setMembersErr] = useState("");
   const [memberOpen, setMemberOpen] = useState<string | null>(null);
@@ -213,20 +215,25 @@ export function RecipesScreen(p: AppApi) {
   // DT346 release 2: the dishes of My meals, made from the meals in my days each time; nothing of it is stored
   const dishes = useMemo(() => { return dishesOf(state.feedback, state.meals); }, [state.feedback, state.meals]);
   const [dishOpen, setDishOpen] = useState<string | null>(null);
-  const [dishQ, setDishQ] = useState("");
   const othersOf = (made: string | null) => Boolean(made && made !== ME);
   const setBar = (f: Filters) => { setBarState(f); const lst = f.madeBy === ME ? "mine" : othersOf(f.madeBy) ? "others" : list; if (lst !== list) setListState(lst); if (f.madeBy !== bar.madeBy || lst !== list) toUrl(f.madeBy, lst); };
-  const setList = (lst: List) => { setDishOpen(null); setListState(lst); setBarState((f) => ({ ...f, madeBy: null })); toUrl(null, lst); };
-  const [sort, setSort] = useState<Sort>("new"); // DT347 (0.3.199, Coach Milan 26 November 10:43): Newest is the default; For your day keeps each source's own order
+  const setList = (lst: List) => { setDishOpen(null); setListState(lst); if (lst === "meals" && sort === "new") setSort("made"); setBarState((f) => ({ ...f, madeBy: null })); toUrl(null, lst); };
+  // DT363 (0.4.0): My meals keeps its order of before, the most eaten first, as Most made in Sort
+  const [sort, setSort] = useState<Sort>(() => (listFromUrl() === "meals" ? "made" : "new")); // DT347 (0.3.199, Coach Milan 26 November 10:43): Newest is the default; For your day keeps each source's own order
   const rowOfMeal = (m: Meal): RecipeRow => { const o = portionOf(m); return { id: m.id, title: m.title, foods: m.items.map((i) => i.food.name), steps: m.steps ?? [], kitchen: m.kitchen ?? null, source: m.from === "coach" ? "coach" : "me", cook: "", unnamed: Boolean(m.members && !m.members.named), at: m.savedAt, made: madeTimes(m), kcal: o ? Math.round(o.kcal) : null, pd: o?.pd ?? null }; };
   // the members' rows: the allergy filter and the rank for your day first (membersFor); a recipe of yours shared with members is one row, under me
   const safeMembers = memberList ? membersFor(memberList.filter((r) => !r.mine), { target: ahead?.target ?? null, kitchens: p.personal.kitchens ?? [], allergies: p.safety.allergies ?? [], kitchen: null }) : [];
-  const rows: RecipeRow[] = [...mine.map(rowOfMeal), ...fromCoach.map(rowOfMeal), ...safeMembers.map(rowOfShared)];
+  // DT363: a dish of My meals is a row of the one list, unless it has a recipe: then the recipe shows, once
+  const rowOfDish = (d: MealDish): RecipeRow => { const o = portionOf(d.last.meal); return { id: `dish:${d.key}`, title: d.title, foods: d.last.meal.items.map((i) => i.food.name), steps: [], kitchen: null, source: "meal", cook: "", at: d.last.createdAt, made: d.n, kcal: o ? Math.round(o.kcal) : null, pd: o?.pd ?? null }; };
+  const isMemberRow = (r: RecipeRow) => r.source === "member";
+  // DT363 (0.4.0, board Stories319): in the one list a dish saved as a recipe shows once, as the recipe; My meals (Source)
+  // stays as it was, every dish with Has a recipe ›, as the board's Already works, must not change says
+  const dishRows = dishes.map(rowOfDish), withRecipe = new Set(dishes.filter((d) => d.recipe).map((d) => `dish:${d.key}`)), dishOfRow = new Map(dishes.map((d) => [`dish:${d.key}`, d]));
+  const rows: RecipeRow[] = [...mine.map(rowOfMeal), ...fromCoach.map(rowOfMeal), ...safeMembers.map(rowOfShared), ...dishRows];
   const ctx: Context = { target: ahead?.target ?? null, dayKcal: p.numbersFor(new Date())?.kcal ?? null, myFoods: state.foods.map((x) => x.name), needsCooking };
-  const inList = (r: RecipeRow) => (list === "mine" ? r.source === "me" : r.source !== "me");
-  const listRows = rows.filter(inList), nMine = rows.filter((r) => r.source === "me").length, nOthers = rows.length - nMine;
+  const inList = (r: RecipeRow) => (list === "all" ? !withRecipe.has(r.id) : list === "mine" ? r.source === "me" : list === "meals" ? r.source === "meal" : r.source === "coach" || r.source === "member");
+  const listRows = rows.filter(inList), nMine = rows.filter((r) => r.source === "me").length, nMeals = dishRows.length, nOthers = rows.length - nMine - nMeals, nAll = rows.length - withRecipe.size;
   const kept = sortRows(applyFilters(listRows, bar, ctx), sort);
-  const groups = groupRows(kept, p.coachLabel);
   const idle = isIdle(bar);
   const mealOf = new Map(state.meals.map((m) => [m.id, m])), sharedOfId = new Map(safeMembers.map((r) => [r.id, r]));
   const mealTile = (m: Meal) => {
@@ -259,6 +266,31 @@ export function RecipesScreen(p: AppApi) {
       </button>
     );
   };
+  // DT346.5c, in the one list since DT363: a dish of My meals with how often and when last; it opens its own page (Prep steps)
+  const dishTile = (d: MealDish) => { const o = portionOf(d.last.meal), at = new Date(d.last.createdAt), photo = d.cards.find((c) => Boolean(c.photo))?.photo;
+    return (
+      <button type="button" className="card recipe-tile dish-tile" key={d.key} onClick={() => (d.recipe ? setOpenId(d.recipe.id) : setDishOpen(d.key))} aria-label={w("recipes.open", { title: d.title })}>
+        {photo ? <img src={photo} alt="" /> : <div className="recipe-tile-blank"><span><Utensils size={28} /></span></div>}
+        <div className="recipe-tile-body">
+          <div className="card-top"><b className="tile-name">{d.title}</b><ChevronRight size={20} className="tile-go" /></div>
+          <small className="dish-eaten"><b>{wn("recipes.dishEaten", d.n, { day: (l) => dayIn(l, at) ?? dayWord(at) })}</b></small>
+          {o && <small>{w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n })}</small>}
+          {d.recipe && <span className="tile-marks"><small className="tile-mark cooked dish-has">{d.hasRecipe ? w("recipes.hasRecipe") : w("recipes.savedInMyRecipesLink")}</small></span>}
+        </div>
+      </button>); };
+  // DT363: the small menu of + Add a recipe, under the row; Screenshot and Link read here, as Use a screenshot and Paste a link did
+  const [addAt, setAddAt] = useState<HTMLElement | null>(null);
+  const startRecipe = (st: RecipeStart) => {
+    if (st.kind === "new") { p.startRecipe(st); return; }
+    if (st.kind === "link") { recipeIn.setInFlow({ kind: "link", url: "" }); return; }
+    void recipeIn.addShots(st.files, []);
+  };
+  const started = useRef(0);
+  useEffect(() => {
+    const st = p.recipeStart; if (!st || st.n === started.current) return;
+    started.current = st.n; p.takeRecipeStart(); setOpenId(null); setDishOpen(null); startRecipe(st);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.recipeStart]);
   const opened = openId ? state.meals.find((m) => m.id === openId) ?? null : null;
   // IM23c (0.2.23): after How was it, the recipe the meal made or changed opens here, with one line for today
   const [landed, setLanded] = useState<{ id: string; line: string; title?: string; back?: "recipes" } | null>(null);
@@ -416,44 +448,32 @@ export function RecipesScreen(p: AppApi) {
       {recipeIn.inFlow
         ? <RecipeInFlow flow={recipeIn} put={(f) => void saveRead(f)} putLabel={w("recipes.saveInMyRecipes")} />
         : (<>
-          {/* DT346.5a (0.3.210): the lists, each with its number; the open one is lit */}
-          {(rows.length > 0 || dishes.length > 0) && <div className="rb-chips rc-lists" role="group" aria-label={w("recipes.lists")}>
-            {([["mine", "recipes.listMine", nMine], ["others", "recipes.listOthers", nOthers], ["meals", "recipes.listMeals", dishes.length]] as const).map(([k, key, n]) =>
-              <button type="button" key={k} className={`choice rc-list ${list === k ? "on" : ""}`} aria-pressed={list === k} onClick={() => setList(k)}>{w(key)} · {n}</button>)}
-          </div>}
-          {list === "meals" ? <MyMeals dishes={dishes} q={dishQ} setQ={setDishQ} open={(d) => { if (d.recipe) setOpenId(d.recipe.id); else setDishOpen(d.key); }} /> : (<>
-          {(rows.length > 0 || bar.madeBy) && <RecipeBar f={bar} set={setBar} sort={sort} setSort={setSort} kitchens={kitchenLines(applyFilters(listRows, { ...bar, kitchen: null }, ctx))} madeBy={madeByLines(applyFilters(listRows, { ...bar, madeBy: null }, ctx), p.coachLabel)} shown={kept.length} total={listRows.length} coachLabel={p.coachLabel} target={ctx.target} served={{ n: servedN, on: servedOn, toggle: () => setServedOn((x) => !x) }} />}
-          {list === "mine" && <section className="card plate-card recipe-add" aria-label={w("recipes.addARecipe")}>
-            <div className="card-top"><span>{w("recipes.addARecipe")}</span></div>
-            <small className="muted">{w("recipes.fromALinkOrScreenshots")}</small>
-            <StartWays flow={recipeIn} />
-          </section>}
-          {list === "mine" && nMine === 0 && bar.madeBy !== MEMBERS && (
+          {/* DT363 (0.4.0, board Stories319): one list. The search full width, its icon opens Source, Sort and the filters; under
+              it + Add a recipe opens New recipe, Screenshot, Link. No chips, no count, no Add a recipe card, no line What I kept */}
+          <RecipeBar f={bar} set={setBar} sort={sort} setSort={setSort} kitchens={kitchenLines(applyFilters(listRows, { ...bar, kitchen: null }, ctx))} shown={kept.length} total={listRows.length} target={ctx.target}
+            served={{ n: servedN, on: servedOn, toggle: () => setServedOn((v) => !v) }}
+            source={{ value: list, pick: (k) => setList(k), lines: [{ key: "all", label: w("rf.sourceAll"), count: nAll }, { key: "mine", label: w("recipes.listMine"), count: nMine }, { key: "others", label: w("recipes.listOthers"), count: nOthers }, { key: "meals", label: w("recipes.listMeals"), count: nMeals }] }}
+            onAdd={(el) => setAddAt(el)} />
+          {addAt && <RecipeAddMenu under={addAt} close={() => setAddAt(null)} pick={(st) => { setAddAt(null); if (st.kind === "new") p.startRecipe(st); else startRecipe(st); }} />}
+          {rows.length === 0 && (
             <section className="card recipes-empty">
               <small>{w("recipes.nothingHereYetAddOne")}</small>
               <button className="pill pill-wide pill-primary" onClick={() => { p.setKind("meal"); p.setStep("in"); setTab("journey"); }}>{w("recipes.makeMyFirstRecipe")}</button>
             </section>
           )}
           {kept.length === 0 && list === "others" && isIdle({ ...bar, madeBy: null }) && <section className="card recipes-empty"><small className="rc-lead">{membersLead(ahead)}</small><small>{w("recipes.nothingSharedYetARecipe")}</small></section>}
-          {listRows.length > 0 && kept.length === 0 && !(list === "others" && isIdle({ ...bar, madeBy: null })) && <section className="card recipes-empty"><small>{w("recipes.nothingMatchesClearAFilter")}</small></section>}
+          {rows.length > 0 && kept.length === 0 && !(list === "others" && isIdle({ ...bar, madeBy: null })) && <section className="card recipes-empty"><small>{w("recipes.nothingMatchesClearAFilter")}</small></section>}
           {membersErr && <small className="muted">{membersErr}</small>}
-          {list === "mine" && kept.length > 0 && <small className="muted rc-lead rc-list-line">{w("recipes.listMineLine")}</small>}
-          {list === "mine" && (servedOn || idle) && <ServedGroup p={p} open={setServedOpen} openMenu={setMenuOpen} />}
-          {!servedOn && groups.map((g) => {
-            // idle: two rows per group and a line for the rest (a lone group, or one of three rows or fewer, shows whole); a search or a filter: every hit
-            const cut = idle && groups.length > 1 && g.rows.length > 3 ? 2 : g.rows.length, shownRows = g.rows.slice(0, cut), more = g.rows.length - shownRows.length;
-            return (
-              <section key={g.key} className="rc-group" aria-label={g.title}>
-                {list === "others" && <p className="label rc-group-title">{g.title} · {g.rows.length}</p>}
-                {g.key === "member" && <small className="muted rc-lead">{membersLead(ahead)}</small>}
-                {shownRows.map((r) => (g.key === "member" ? <MemberTile key={r.id} r={sharedOfId.get(r.id)!} ahead={ahead} open={setMemberOpen} /> : mealTile(mealOf.get(r.id)!)))}
-                {/* B164 (0.3.198): an action, so a button (D9), 44 px (D10), the same space as between the recipes (D15) */}
-                {more > 0 && <button type="button" className="pill pill-action rc-more" onClick={() => setBar({ ...bar, madeBy: g.key === "me" ? ME : g.key === "coach" ? COACH : MEMBERS })}>{g.key === "me" ? w("recipes.allOfMine", { n: g.rows.length }) : g.key === "coach" ? w("recipes.allFromCoach", { n: g.rows.length, coach: p.coachLabel }) : w("recipes.allFromMembers", { n: g.rows.length })}</button>}
-              </section>
-            );
-          })}
+          {(list === "all" || list === "mine") && (servedOn || idle) && <ServedGroup p={p} open={setServedOpen} openMenu={setMenuOpen} />}
+          {!servedOn && kept.length > 0 && (
+            <section className="rc-group rc-one" aria-label={w("recipes.recipes")}>
+              {kept.some(isMemberRow) && <small className="muted rc-lead">{membersLead(ahead)}</small>}
+              {kept.map((r) => (r.source === "member" ? <MemberTile key={r.id} r={sharedOfId.get(r.id)!} ahead={ahead} open={setMemberOpen} />
+                : r.source === "meal" ? dishTile(dishOfRow.get(r.id)!) : mealTile(mealOf.get(r.id)!)))}
+            </section>
+          )}
           {loadingMembers && !memberList && <small className="muted">{w("recipes.loadingWhatMembersShared")}</small>}
-          </>)}
+
         </>)}
       {sheet}
     </>
@@ -500,31 +520,3 @@ function SlotBar({ p, from, back }: { p: AppApi; from: MealFrom; back: () => voi
   );
 }
 
-// DT346.5c (0.3.211, board Stories313): My meals. One line per dish, the most eaten first, with how often and when last. A dish
-// with a recipe says so and opens it; one without opens its own page, with Prep steps. A search over the name and the foods.
-function MyMeals({ dishes, q, setQ, open }: { dishes: MealDish[]; q: string; setQ: (q: string) => void; open: (d: MealDish) => void }) {
-  const f = (x: string) => x.toLowerCase();
-  const shown = q.trim() ? dishes.filter((d) => f(d.title).includes(f(q.trim())) || d.last.meal.items.some((i) => f(i.food.name).includes(f(q.trim())))) : dishes;
-  return (<>
-    <section className="card rb" aria-label={w("recipebar.findARecipe")}>
-      <input className="search rb-search" aria-label={w("recipebar.searchRecipes")} placeholder={w("recipebar.searchRecipesTheFoodsIn")} value={q} onChange={(e) => setQ(e.target.value)} />
-      <small className="muted rb-count">{q.trim() ? w("recipes.dishesOf", { n: shown.length, all: dishes.length }) : wn("recipes.dishesN", dishes.length)}</small>
-    </section>
-    {dishes.length > 0 ? <small className="muted rc-lead rc-list-line">{w("recipes.listMealsLine")}</small>
-      : <section className="card recipes-empty"><small>{w("recipes.noMealsYet")}</small></section>}
-    <section className="rc-group my-meals" aria-label={w("recipes.listMeals")}>
-      {shown.map((d) => { const o = portionOf(d.last.meal), at = new Date(d.last.createdAt), photo = d.cards.find((c) => { return Boolean(c.photo); })?.photo;
-        return (
-          <button type="button" className="card recipe-tile dish-tile" key={d.key} onClick={() => open(d)} aria-label={w("recipes.open", { title: d.title })}>
-            {photo ? <img src={photo} alt="" /> : <div className="recipe-tile-blank"><span><Utensils size={28} /></span></div>}
-            <div className="recipe-tile-body">
-              <div className="card-top"><b className="tile-name">{d.title}</b><ChevronRight size={20} className="tile-go" /></div>
-              <small className="dish-eaten"><b>{wn("recipes.dishEaten", d.n, { day: (l) => dayIn(l, at) ?? dayWord(at) })}</b></small>
-              {o && <small>{w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n })}</small>}
-              {d.recipe && <span className="tile-marks"><small className="tile-mark cooked dish-has">{d.hasRecipe ? w("recipes.hasRecipe") : w("recipes.savedInMyRecipesLink")}</small></span>}
-            </div>
-          </button>);
-      })}
-    </section>
-  </>);
-}

@@ -10,7 +10,8 @@ import { synonymsOf } from "./reference";
 import { pdTag, pdUnit } from "./ui";
 
 // what the bar needs of a recipe, the same for a recipe of yours and a member's
-export type Source = "me" | "coach" | "member";
+// DT363 (0.4.0): a dish of My meals is a row too, in the one list
+export type Source = "me" | "coach" | "member" | "meal";
 export type RecipeRow = {
   id: string; title: string; foods: string[]; steps: string[]; kitchen: string | null;
   source: Source;        // who made it: you, your coach, a member
