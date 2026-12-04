@@ -55,7 +55,7 @@ M1 = [("a", "My recipes", "draft", "Add a recipe: Use a screenshot, Paste a link
   ("d", "Recipe builder", "draft", "The only door in main. The page is cut: Steps and Save follow below.")]
 N2 = [("a", "My recipes: the top", "changed", N + "one list, everything by default: no chips. The search full width without its card, sort and filters behind its icon; under it one row + Add a recipe, the look of Add a photo. Cards 150 high by D15. Orange: the tap on + Add a recipe."),
   ("b", "+ Add a recipe: three tiles", "changed", N + "a small menu under the row, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. Screenshot and Link do what they do now. Orange: the tap on New recipe."),
-  ("c", "Recipe builder, empty", "changed", N + "an empty plate built to write a recipe: Name your recipe, Add a photo, the plain PD card that asks for a food, Foods, Steps with Makes [ ] portions, Save to My recipes once it has a name and a food; as DT364.6c.")]
+  ("c", "Recipe builder, empty", "changed", N + "an empty plate built to write a recipe: Name your recipe, Add a photo, the PD card in grey that asks for a food, Foods, Steps with Makes [ ] portions, Save to My recipes once it has a name and a food; as DT364.6c.")]
 N5 = [("a", "Any tab: hold Recipes", "changed", N + "a small menu above Recipes, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. X or a tap outside closes it. A short tap opens Recipes as now. Orange: the tap on New recipe."),
   ("b", "Recipe builder, empty", "same", "No change: the same empty Recipe builder as DT363.2c.")]
 N6 = [("a", "Recipes: the search", "changed", N + "the search looks in everything: my recipes, others' and my meals. Orange: the tap on the filter icon."),

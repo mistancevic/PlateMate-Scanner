@@ -87,7 +87,11 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 12:25 (DT364: the plain PD card on an empty plate)
+## State, 4 December 2026, 12:52 (DT364: the empty PD card complete in grey; On your plate and Meal and day always there)
+
+- Coach Milan 12:46 to 12:47: the empty card either a plain label with the CTA, or greyed but complete; the box's title always there; no popping in and out. Chosen: greyed and complete. DT364 6c, 6e (Stories320, h 6764; canvas 1796384963-ed60): Meal and day, the title On your plate and the PD card complete in grey (PD and a dash, This plate, Energy, Weight, Protein as dashes, the letters row in grey; + Add a food to see its PD and numbers in the sentence's place). 6d: same places, colour and values only; Fit to my target and the plate's tools come under the card. The lead line is the same on 6c, 6d, 6e. Proposed 10 and AC9 rewritten. DT363 2c the same screen.
+
+## Before that, 4 December 2026, 12:25 (DT364: the plain PD card on an empty plate), superseded where it differs
 
 - Coach Milan 12:15 to 12:19: on an empty plate, a plain placeholder in the PD card's place that invites to add a food, then the coloured card; back when the last food goes. Yes, draw.
 - DT364 (Stories320, y 217891, w 3680, h 6745; canvas 1796383400-a533): row 6 is now five screens: 6a Recipes top, 6b the menu, 6c New recipe empty with the plain card (dashed, 236 high, corners 20, PD and numbers as dashes, Add a food to see its PD and numbers, a tap goes to the search), 6d Skyr added: the card in colour, nothing moves, Meal and day comes; 6e the last food removed: plain again, name, photo row, Makes and steps kept, Save off. Proposed 10, AC9 The empty plate, a design detail: PdCard's empty state (D14). The board is 9 columns wide now; the story card is 520 wide (SX 580).
