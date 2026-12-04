@@ -87,7 +87,11 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 11:10 (DT363 and DT364 follow D15; order agreed: DT365 first as its own release)
+## State, 4 December 2026, 11:45 (Add a photo centred; the Plate's row really 48 high; 4a to 4b size change asked)
+
+- Coach Milan 11:38: DT364 4a to 4b changes the Add a photo's size (4:3 box on the recipe page, the row on the Plate); Add a photo should be centred on all screens. Centred on DT364, DT365 (spec and d2d) and DT363. Found while doing it: the app's button rule gave the Plate's row a min-height of 96, so the drawings showed it 96 high; now 48 (min-height 48). Canvas 1796380951-3c9a. The 4a to 4b question is answered in chat with a proposal; waiting for his answer.
+
+## Before that, 4 December 2026, 11:10 (DT363 and DT364 follow D15; order agreed: DT365 first as its own release), still true
 
 - Coach Milan 11:00 to 11:03: "D15. Great." Asked what Go means: D15 needs code in three places (dish page photo 4:3, cards 150, recipe page's Add tile gone while empty). He chose: DT365 its own small release first, then the DT363 and DT364 package. "First draw so we are aligned on the design. Then coding is easy." No Go yet on any of the three.
 - Redrawn to D15 (canvas 1796378763-a14e): DT364 (Stories320, y 216841, h 7797): Plate photo 4:3 corners 20 or the 48 row with the app's camera icon; 4a no Add tile; 5a dish photo 4:3; cards 150 on n6a, n6m, n7a. DT363 (Stories319, h 4917): q2a, q2b cards 150. DT365 (Stories321, y 224758, h 4253).

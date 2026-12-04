@@ -181,7 +181,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // D15 (DT365, Coach Milan 4 December 11:00): on the Plate, no photo: one row 48 high, dashed, corners 14; a photo: full width, 4:3, filled, corners 20. The app's line icons.
   const PHOTO = (p, src, mark) => p.evaluate(([src, mark, OUT, CAM]) => { const head = document.querySelector(".step-head"); const ph = document.createElement(src ? "img" : "button"); ph.className = "plate-photo";
     if (src) { ph.src = src; ph.alt = ""; ph.style.cssText = "display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;margin:10px 0 4px;border-radius:20px;" + (mark ? OUT : ""); }
-    else { ph.type = "button"; ph.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;height:48px;margin:10px 0 4px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font:inherit;font-weight:800;box-sizing:border-box;" + (mark ? OUT : ""); ph.innerHTML = CAM + "Add a photo"; }
+    else { ph.type = "button"; ph.style.cssText = "display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;min-height:48px;margin:10px 0 4px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font:inherit;font-weight:800;box-sizing:border-box;" + (mark ? OUT : ""); ph.innerHTML = CAM + "Add a photo"; }
     head.appendChild(ph); }, [src, mark, OUT, `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`]);
   // D15: every card's picture 150 high, a photo or none
   const CARDS = (p) => p.evaluate(() => { document.querySelectorAll(".recipe-tile-blank, .dish-tile img").forEach((e) => { e.style.height = "150px"; }); });
@@ -277,7 +277,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const TAG = (p, sel, text, k = 0) => p.evaluate(([sel, text, k]) => { const e = document.querySelectorAll(sel)[k]; if (!e) return "none:" + sel; const r = e.getBoundingClientRect();
     const t = document.createElement("div"); t.textContent = text; t.style.cssText = `position:absolute;left:${r.left + scrollX + 8}px;top:${r.top + scrollY + 8}px;z-index:99;background:#123a7a;color:#fff;font:800 12.5px/1.25 Nunito,system-ui,sans-serif;padding:4px 8px;border-radius:8px;max-width:${Math.max(120, r.width - 16)}px;box-shadow:0 1px 4px rgba(0,0,0,.25)`;
     document.body.appendChild(t); return "ok"; }, [sel, text, k]);
-  const SLIM = `display:flex;align-items:center;gap:10px;width:100%;min-height:48px;height:48px;margin:10px 0 4px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font:inherit;font-weight:800;box-sizing:border-box`;
+  const SLIM = `display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;height:48px;margin:10px 0 4px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font:inherit;font-weight:800;box-sizing:border-box`;
   // the app's own icons are Lucide, line icons: camera and utensils (Coach Milan 10:47)
   const CAM = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`;
   const BIG = "display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:20px;margin:10px 0 4px";
@@ -307,5 +307,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await TAG(p, ".dish-tile img", "Card photo: full width, 150 high"); await TAG(p, ".recipe-tile-blank", "No photo: the same 150", 0); await shot(p, "d2f", false); await p.context().close();
     p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); await p.evaluate((OUT) => { document.querySelectorAll(".recipe-tile-blank").forEach((e) => { e.style.height = "150px"; e.style.cssText += ";" + OUT + ";border-radius:0;outline-offset:-3px"; }); }, OUT);
     await TAG(p, ".recipe-tile-blank", "No photo: 150 high, as a card photo", 0); await shot(p, "d2g", false); await p.context().close(); });
+  await run("64-25", async () => { const p = await open("/plate", "bowl"); await PHOTO(p, null, false); console.log("PH", await p.evaluate(() => { const e = document.querySelector(".plate-photo"); const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return [r.height, cs.minHeight, cs.padding, cs.height, e.className]; })); await p.context().close(); });
   await server.kill(); await b.close();
 })();
