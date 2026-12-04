@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 13:10 (Go 13:03: the check's fixes on the boards; releases DT365, DT364 A, DT364 B, DT363)
+## State, 4 December 2026, 14:20 (DT365 merged as 0.3.217; next DT364 A; the series ends with 0.4.0)
+
+- DT365 is merged into main as 0.3.217 (merge 48627c376e, tag v0.3.217 local, branch pm217-dt365 pushed). D15 is in docs/rules/design.md. src/components/Photo.tsx: PhotoAdd (the 48 row, camera and Add a photo centred) and PhotoShown (4:3, cover, corners 20). RecipePage: the empty hero is PhotoAdd; with no photo the thumbs row (Add tile) and the hint line are gone. PastMeal: the photo is PhotoShown (img keeps class pm-photo). CSS: .photo-add-row, .photo-shown, .past-meal .pm-photo 4:3, .recipe-tile-blank 150. Colours from the tokens (foundations.cjs): border var(--line), fill var(--tint).
+- Checks Middle: 850 unit tests, the build, 261 of 261 walkthroughs (built.cjs failed in the full run only because built facts were refreshed after the build; rebuilt and rerun alone with MERGE=1: passed). No new words, so no German sweep. QA run docs/qa/runs/0.3.217.json.
+- Not changed: a dish with no photo still shows its "No photo" box (PastMeal .pm-nophoto): it has no way to take one yet; the AI picture card on a recipe page (AI on) stays the place to add a photo there.
+- Coach Milan 13:28: the series ends with 0.4.0: 0.3.218 DT364 A, 0.3.219 DT364 B, then DT363 as 0.4.0 (the new core of the Plate and Recipe builder).
+- Next: DT364 A (0.3.218).
+
+## Before that, 4 December 2026, 13:10 (Go 13:03: the check's fixes on the boards; releases DT365, DT364 A, DT364 B, DT363), still true where not changed
 
 - Coach Milan 12:59: double check scope and breakage before the code; plan the releases. Found: (1) the title line's Maintain · PD is the only door to Your daily reference (GoalsEditor, setGoalsOpen); (2) with No meal selected gone, no way to take a meal off; (3) in one list a dish saved as a recipe would show twice; (4) drafts must stay private; (5) Today's Open line says Go on ›. 13:03: "Yes. Go".
 - On the boards (canvas 1796385977-0867): DT364 rows 8 to 10 (8 Your daily reference in the menu under Me; 9 the chosen meal tapped again is taken off; 10 Today: Finish it ›), Proposed 11 to 14, AC1 to AC14, Checks split into DT364 A and B. DT363: Proposed 1 and AC1 with the once-only rule; built as 0.3.220.
