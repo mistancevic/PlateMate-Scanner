@@ -87,7 +87,12 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 11:45 (Add a photo centred; the Plate's row really 48 high; 4a to 4b size change asked)
+## State, 4 December 2026, 11:52 (D15 by state: no photo one row, a photo 4:3, on every screen)
+
+- Coach Milan 11:45: state 1 no photo, state 2 a photo, as the rule; Yes, redraw. DT365 (Stories321, h 4537): 2a a recipe's page with no photo shows the row 48 high (no tall block, no Add tile); 2d the same row on the Plate; spec block State 2 and State 1; Proposed 4, D15 text, AC3 by state. DT364 (Stories320, h 7878): 4a Lazy Burek's page with the row, so 4a and 4b match. Cards stay 150 high. Canvas 1796381290-0892.
+- All three wait for his look; then a Go on DT365 (code, its own release first), then on the package.
+
+## Before that, 4 December 2026, 11:45 (Add a photo centred; the Plate's row really 48 high; 4a to 4b size change asked), still true
 
 - Coach Milan 11:38: DT364 4a to 4b changes the Add a photo's size (4:3 box on the recipe page, the row on the Plate); Add a photo should be centred on all screens. Centred on DT364, DT365 (spec and d2d) and DT363. Found while doing it: the app's button rule gave the Plate's row a min-height of 96, so the drawings showed it 96 high; now 48 (min-height 48). Canvas 1796380951-3c9a. The 4a to 4b question is answered in chat with a proposal; waiting for his answer.
 
