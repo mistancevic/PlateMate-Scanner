@@ -43,6 +43,8 @@
     }
   },
   "versions": [
+    "0.3.218",
+    "0.3.217",
     "0.3.216",
     "0.3.215",
     "0.3.214",
@@ -133,6 +135,7 @@
       "title": "The Plate grows by what is added: foods, a meal with a meal and day, a recipe with steps and portions",
       "epic": "plate",
       "state": "now",
+      "built": "0.3.218 DT364 A (merge f58c649210): Your daily reference in the menu under Me, the title line without the goal; the meal line Choose a meal and a day with Nothing counts until you choose.; No meal selected gone, a tap on the chosen meal again takes it off; an empty plate shows On your plate and the PD card in grey with + Add a food to see its PD and numbers; the PD line across the card; Today says Finish it ›. Next: DT364 B (0.3.219) builds recipes on the Plate.",
       "board": "Stories320",
       "where": "Page 6",
       "why": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. 08:16 to 08:22: its own ticket, before DT363.",
