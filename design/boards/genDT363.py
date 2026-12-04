@@ -53,7 +53,7 @@ M1 = [("a", "My recipes", "draft", "Add a recipe: Use a screenshot, Paste a link
   ("b", "My meals", "draft", "The way to Recipe builder today: the third list, then a dish."),
   ("c", "A dish I ate", "draft", "Prep steps ›: opens Recipe builder with its foods."),
   ("d", "Recipe builder", "draft", "The only door in main. The page is cut: Steps and Save follow below.")]
-N2 = [("a", "My recipes: the top", "changed", N + "one row under the lists: the search, with sort and filters in it, and + Add. No count, no Add a recipe card, no line. The first recipe's picture shows near the top. Orange: the tap on + Add."),
+N2 = [("a", "My recipes: the top", "changed", N + "one row under the lists: the search, with sort and filters in it, and + Add. No count, no Add a recipe card, no line. Cards 150 high by D15 (DT365). The first recipe's picture shows near the top. Orange: the tap on + Add."),
   ("b", "+ Add: three tiles", "changed", N + "a small menu under + Add, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. Screenshot and Link do what they do now. Orange: the tap on New recipe."),
   ("c", "Recipe builder, empty", "changed", N + "an empty plate built to write a recipe: Name your recipe, Add a photo, Foods, Steps with Makes [ ] portions, Save to My recipes once it has a name and a food; as DT364.6c.")]
 N5 = [("a", "Any tab: hold Recipes", "changed", N + "a small menu above Recipes, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. X or a tap outside closes it. A short tap opens Recipes as now. Orange: the tap on New recipe."),

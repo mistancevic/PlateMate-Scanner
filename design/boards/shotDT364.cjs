@@ -178,11 +178,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     let t = e; if (!t) { const leaf = [...document.querySelectorAll("main *")].find((x) => x.children.length === 0 && x.textContent.trim() === find); t = leaf && (leaf.closest("button, li, [role=button], a") || leaf.parentElement); }
     if (!t) return "none:" + find; t.style.cssText += ";" + TAPS; return "ok"; }, [find, TAPS]);
   const TAPS = "outline:4px solid #f0a81c;outline-offset:2px;border-radius:12px";
-  const PHOTO = (p, src, mark) => p.evaluate(([src, mark, OUT]) => { const head = document.querySelector(".step-head"); const ph = document.createElement(src ? "div" : "button"); ph.className = "plate-photo";
-    if (src) { ph.style.cssText = "display:block;width:100%;height:190px;margin:10px 0 4px;border-radius:16px;overflow:hidden;" + (mark ? OUT : ""); ph.innerHTML = `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover">`; }
-    else { ph.type = "button"; ph.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:10px 0 4px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font:inherit;font-weight:800;" + (mark ? OUT : "");
-      ph.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo`; }
-    head.appendChild(ph); }, [src, mark, OUT]);
+  // D15 (DT365, Coach Milan 4 December 11:00): on the Plate, no photo: one row 48 high, dashed, corners 14; a photo: full width, 4:3, filled, corners 20. The app's line icons.
+  const PHOTO = (p, src, mark) => p.evaluate(([src, mark, OUT, CAM]) => { const head = document.querySelector(".step-head"); const ph = document.createElement(src ? "img" : "button"); ph.className = "plate-photo";
+    if (src) { ph.src = src; ph.alt = ""; ph.style.cssText = "display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;margin:10px 0 4px;border-radius:20px;" + (mark ? OUT : ""); }
+    else { ph.type = "button"; ph.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;height:48px;margin:10px 0 4px;padding:0 14px;border-radius:14px;border:2px dashed #9fb6dd;background:#e8effc;color:#2a72d9;font:inherit;font-weight:800;box-sizing:border-box;" + (mark ? OUT : ""); ph.innerHTML = CAM + "Add a photo"; }
+    head.appendChild(ph); }, [src, mark, OUT, `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`]);
+  // D15: every card's picture 150 high, a photo or none
+  const CARDS = (p) => p.evaluate(() => { document.querySelectorAll(".recipe-tile-blank, .dish-tile img").forEach((e) => { e.style.height = "150px"; }); });
+  // D15: a recipe's page with no photo keeps its 4:3 box and loses the Add tile; a dish's page shows its photo 4:3, filled, corners 20
+  const D15PAGE = (p) => p.evaluate(() => { if (document.querySelector(".rq-hero-empty")) { document.querySelector(".rq-thumbs")?.remove(); [...document.querySelectorAll("main small, main p")].filter((e) => /^A photo makes the recipe easy to find/.test(e.innerText.trim())).forEach((e) => e.remove()); }
+    const im = document.querySelector("img.pm-photo"); if (im) im.style.cssText += ";width:100%;aspect-ratio:4/3;height:auto;max-height:none;object-fit:cover;border-radius:20px"; });
   // the PD card's sentence takes the card's whole width, on one line (Coach Milan 4 December 09:56: yes, in this package)
   const PDL = (p, mark) => p.evaluate(([mark, OUT]) => { const s = document.querySelector(".pd-short"), c = document.querySelector(".pd-cols"); if (!s || !c) return; c.insertAdjacentElement("afterend", s); s.style.cssText += ";display:block;margin:6px 0 2px;white-space:nowrap" + (mark ? ";border-radius:8px;" + OUT + ";outline-color:#fff" : ""); }, [mark, OUT]);
   // My recipes, the top as DT363 draws it: one row with the search (sort and filters inside) and + Add; no count, no Add a recipe card, no line
@@ -215,6 +220,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     end.innerHTML = o.ends.map((t, k) => `<button type="button" class="pill pill-wide${k === 0 ? " pill-primary" : ""}"${k === 0 && o.off ? " disabled" : ""}>${t}</button>`).join("") + (o.off ? `<small class="muted center">${o.off}</small>` : "");
     steps.insertAdjacentElement("afterend", end); }, [o, OUT]);
   const outline = (p, sel) => p.evaluate(([sel, OUT]) => { const e = document.querySelector(sel); if (e) e.style.cssText += ";" + OUT; return !!e; }, [sel, OUT]);
+  const openDish0 = async () => { const p = await open("/my-recipes?list=meals"); await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(900); return p; };
   const recipeInfo = async () => { const p = await open("/my-recipes"); await p.locator(".tile-name").filter({ hasText: "Lazy Burek" }).first().click(); await sleep(1000);
     const r = await p.evaluate(() => ({ steps: [...document.querySelectorAll("main ol li")].map((l) => l.innerText.replace(/^\d+\s*/, "").trim()) })); await p.context().close(); return r; };
   const dishInfo = async () => { const p = await open("/my-recipes?list=meals"); await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(900);
@@ -232,15 +238,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await run("n3", async () => { let p = await open("/plate", "bowl"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, null, false); await PDL(p, false); console.log("tap", await tapOn(p, "Write my own")); await CUT(p); await shot(p, "n3a"); await p.context().close();
     p = await open("/plate", "bowl"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, null, false); await PDL(p, false);
     await STEPS2(p, { mark: true, n: 4, each: "513 kcal · 40 g protein", steps: STEPS_BOWL, ends: ["Save to My recipes", "Prepare it ›"] }); await CUT(p); await shot(p, "n3b"); await p.context().close(); });
-  await run("n4", async () => { const r = await recipeInfo(); const p = await open("/plate", "meal:Lazy Burek"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, null, true); await PDL(p, false);
+  await run("n4", async () => { const r = await recipeInfo(); { const p = await open("/my-recipes"); await p.locator(".tile-name").filter({ hasText: "Lazy Burek" }).first().click(); await sleep(1000); await NOREF(p); await D15PAGE(p);
+      console.log("tap", await tapOn(p, "Edit recipe")); const top = await p.evaluate(() => { const b = [...document.querySelectorAll("main button")].find((x) => x.innerText.trim() === "Edit recipe"); return b.getBoundingClientRect().top + scrollY; });
+      await shot(p, "n4a-full"); fs.writeFileSync(`${R}/n4a.cut.json`, JSON.stringify({ top })); await p.context().close(); }
+    const p = await open("/plate", "meal:Lazy Burek"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, null, true); await PDL(p, false);
     await SAY(p, "From My recipes: Lazy Burek. Change what you like; Save asks to update it or to keep a new one.", true);
     await STEPS2(p, { mark: true, n: 4, each: "778 kcal · 11 g protein", steps: r.steps, ends: ["Update my recipe", "Save as a new one"] }); await CUT(p); await shot(p, "n4b"); await p.context().close(); });
-  await run("n5", async () => { const d = await dishInfo(); const p = await open("/plate", "meal:Skyr oats"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, d.src, true); await PDL(p, false);
+  await run("n5", async () => { const d = await dishInfo(); { const p = await openDish0(); await NOREF(p); await D15PAGE(p); console.log("tap", await tapOn(p, ".dish-prep-steps")); await shot(p, "n5a"); await p.context().close(); }
+    const p = await open("/plate", "meal:Skyr oats"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, d.src, true); await PDL(p, false);
     await SAY(p, "From my meal " + d.title + ", eaten 3 times. Write its steps and how many portions it makes.", true);
     await STEPS2(p, { mark: true, ends: ["Save to My recipes"] }); await CUT(p); await shot(p, "n5b"); await p.context().close(); });
-  await run("n6", async () => { let p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); console.log("tap", await tapOn(p, ".rb-add")); await shot(p, "n6a", false); await p.context().close();
-    p = await open("/my-recipes"); await NOREF(p); await TOPR(p, true); console.log("tap", await tapOn(p, ".rb-add")); await shot(p, "q2a", false); await p.context().close();
-    p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); await ADDMENU(p); await p.evaluate((TAPS) => { const b = [...document.querySelectorAll(".plate-cam-mode")].find((x) => /New recipe/.test(x.innerText)); b.style.cssText += ";" + TAPS; }, TAPS); await shot(p, "n6m", false); await p.context().close();
+  await run("n6", async () => { let p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); await CARDS(p); console.log("tap", await tapOn(p, ".rb-add")); await shot(p, "n6a", false); await p.context().close();
+    p = await open("/my-recipes"); await NOREF(p); await TOPR(p, true); await CARDS(p); console.log("tap", await tapOn(p, ".rb-add")); await shot(p, "q2a", false); await p.context().close();
+    p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); await CARDS(p); await ADDMENU(p); await p.evaluate((TAPS) => { const b = [...document.querySelectorAll(".plate-cam-mode")].find((x) => /New recipe/.test(x.innerText)); b.style.cssText += ";" + TAPS; }, TAPS); await shot(p, "n6m", false); await p.context().close();
     p = await open("/plate", "none"); await NOREF(p); await PHOTO(p, null, true);
     await p.evaluate((OUT) => { const q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
       const t = q(".title-input"); t.placeholder = "Name your recipe";
@@ -252,7 +262,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const sec = q(".plate-card"); sec.style.cssText += ";" + OUT;
       const st = document.createElement("section"); st.className = "card mk-card plate-steps"; sec.insertAdjacentElement("afterend", st); }, OUT);
     await STEPS2(p, { mark: true, ends: ["Save to My recipes"], off: "Save waits for a name and a food." }); await shot(p, "n6b"); await p.context().close(); });
-  await run("n7", async () => { let p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); await DRAFTCARD(p); await shot(p, "n7a", false); await p.context().close();
+  await run("n7", async () => { let p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); await CARDS(p); await DRAFTCARD(p); await shot(p, "n7a", false); await p.context().close();
     p = await open("/plate", "bowl"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, null, false); await PDL(p, false); await SAY(p, "Your draft from My recipes. Finish it, then Save to My recipes.", true);
     await STEPS2(p, { mark: false, n: 4, each: "513 kcal · 40 g protein", steps: STEPS_BOWL, ends: ["Save to My recipes", "Prepare it ›"] }); await CUT(p); await shot(p, "n7b"); await p.context().close(); });
   await run("q3", async () => { const p = await open("/today"); await NOREF(p); await p.evaluate(([three, icons, TAPS]) => { const rb = [...document.querySelectorAll("nav.bottom-nav button")].find((x) => /Recipes/.test(x.innerText)).getBoundingClientRect();

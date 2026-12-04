@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 11:00 (DT365 redrawn: the 4:3 box on recipe and dish pages, the slim row on the Plate only)
+## State, 4 December 2026, 11:10 (DT363 and DT364 follow D15; order agreed: DT365 first as its own release)
+
+- Coach Milan 11:00 to 11:03: "D15. Great." Asked what Go means: D15 needs code in three places (dish page photo 4:3, cards 150, recipe page's Add tile gone while empty). He chose: DT365 its own small release first, then the DT363 and DT364 package. "First draw so we are aligned on the design. Then coding is easy." No Go yet on any of the three.
+- Redrawn to D15 (canvas 1796378763-a14e): DT364 (Stories320, y 216841, h 7797): Plate photo 4:3 corners 20 or the 48 row with the app's camera icon; 4a no Add tile; 5a dish photo 4:3; cards 150 on n6a, n6m, n7a. DT363 (Stories319, h 4917): q2a, q2b cards 150. DT365 (Stories321, y 224758, h 4253).
+- shotDT364.cjs: PHOTO (D15), CARDS, D15PAGE; n4 and n5 runs make n4a and n5a again.
+- Next: his look at all three, then a Go on DT365 (code), then on the package.
+
+## Before that, 4 December 2026, 11:00 (DT365 redrawn: the 4:3 box on recipe and dish pages, the slim row on the Plate only), still true
 
 - Coach Milan 10:56: Draw so I can see it. DT365 (Stories321, h 4253; canvas 1796378284-68e7): 2a, a recipe's page with no photo, shows the same 4:3 box empty (dashed, corners 20, camera, Add a photo; no Add tile); the 48 high row is for the Plate only, until there is a photo. The spec block shows both. D15's proposed text, AC3 and Proposed 4 say so.
 - Waits for his look and Go; then DT363 and DT364 follow D15.

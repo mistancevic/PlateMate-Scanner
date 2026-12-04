@@ -66,7 +66,8 @@
   "The menu: three tiles of one width, the icon above the word, as in the Plate's camera menu, so a long word in Srpski or German has room. + Add and the long press open the same menu.",
   "The menu takes the place, the arrow, the timing and the closing of the Plate's camera menu (DT309), with three tiles.",
   "Recipe builder says its name at every door (product model, Recipe builder).",
-  "Sort (Newest) and Filters move inside the search, behind its icon; they work as now."
+  "Sort (Newest) and Filters move inside the search, behind its icon; they work as now.",
+  "Cards follow D15 (DT365, built first): every card's picture 150 high, a photo or none."
  ],
  "model": "R8, now: There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.<br><b>R8, new:</b> No Kitchen item in the bottom menu. A recipe can start empty: New recipe opens Recipe builder as an empty template. + Add at the top of My recipes opens New recipe, Screenshot, Link in a small menu; a long press on Recipes in the bottom menu opens the same three in a small menu, from any tab. The other starts stay where they are managed: a meal I ate and the Plate. Once it has a food, it waits in My recipes as a Draft until Save to My recipes (R9, DT364).<br><b>Recipe builder, new:</b> its doors add New recipe."
 }
