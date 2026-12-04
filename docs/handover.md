@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 10:10 (DT363 compact top with + Add; DT364 photo as on a recipe, PD card whole, Draft in the corner)
+## State, 4 December 2026, 10:42 (DT365 drawn: D15, one photo rule for the design system)
+
+- Coach Milan 10:25: is the Add a photo aligned across screens in place and shape, and are the photo's sizes in the design system? Measured in main 0.3.216: recipe page empty 354 × 266 4:3 dashed corners 20 plus a 72 × 72 Add tile corners 14; dish page 320 × 320 square fitted inside corners 14; My meals card 352 × 150; empty card 90; end of cooking up to 260, corners 16; the Plate none. docs/rules/design.md has no photo rule. 10:34: Draw it so I can see it and judge it.
+- DT365 (new ticket, backlog state now, board Stories321, Page 6, y 224618, h 3845; canvas 1796377207-0011): row 1 main with sizes written on the pictures; row 2 the same places by D15 (the photo first under the title and its line; with a photo full width 4:3 filled corners 20; with none one row 48 high dashed corners 14 Add a photo; cards 150 high with or without a photo); a block with the component drawn to size. Proposed D15 text on the board (Design rules: proposed change); docs/rules/design.md changes only at Go. Checks Middle.
+- Files: design/boards/genDT365.py (uses genDT364's drawing helpers), ticketDT365.json, heightsDT365.json, assetsDT365.json; pictures d1a to d2g from shotDT364.cjs runs d1, d2 (helper TAG writes the size on the picture).
+- DT363 and DT364 still draw their photos as at 10:10; once D15 is agreed they follow it.
+- All three wait for his look, then Go. No code before.
+
+## Before that, 4 December 2026, 10:10 (DT363 compact top with + Add; DT364 photo as on a recipe, PD card whole, Draft in the corner), still true
 
 - Coach Milan 09:56 to 09:58: the photo square took the title's space, place it as on the recipe page (1a); the PD card always says the same, portion numbers elsewhere; fix the PD line in this package (yes); too much above the fold in My recipes; Draft in the card's corner and one destination. Then: Yes, and draw DT363's new top in DT364 too.
 - DT364 (Stories320, y 216761, h 7737; canvas 1796375095-a587): the photo under the name and its line, across the page (with a photo) or one slim row Add a photo; the PD card always the whole plate, its sentence on one line across the card; Each portion: ... under Makes in the Steps card; 7a: Draft in the top right corner of the card's picture, line 4 foods, 3 steps · Finish it on the Plate, the whole card opens it on the Plate (no button); 6 now n6a top with + Add, n6m the menu, n6b New recipe. AC1 to AC11.

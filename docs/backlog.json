@@ -140,6 +140,17 @@
       "open": ["Proposed: no tabs, no switch. Foods: the numbers; the row reads Choose a meal and a day, nothing counts until then. A meal: a meal and a day chosen, No meal selected leaves the sheet. A recipe: steps written, Makes [ ] portions in the Steps card, the meal's helpers judge one portion, Save to My recipes. Maintain and PD move into the PD card. A recipe not saved waits in My recipes marked Draft, with Go on. Doors open the Plate with the Steps card open. Checks Full.", "Product model: proposed change on its board (what a plate is, Recipe builder, R6, R9), applied at Go only."]
     },
     {
+      "id": "DT365",
+      "title": "One photo rule in the design system, D15: one place, one shape, one size for every photo",
+      "epic": "plate",
+      "state": "now",
+      "board": "Stories321",
+      "where": "Page 6",
+      "why": "Coach Milan 4 December 2026, 10:25: is the Add a photo aligned across the screens, in place and shape; the design system should clarify it, and the photo's sizes. 10:34: Draw it so I can see it and judge it.",
+      "found": "Main, 0.3.216: five places draw a photo in five sizes, three shapes and four corner sizes; docs/rules/design.md has no photo rule.",
+      "open": ["Proposed D15: the photo right under the title and its line; with a photo full width, 4:3, filled, corners 20; with none one row 48 high, dashed, corners 14, Add a photo; cards 150 high with or without a photo. Checks Middle.", "Design rules: proposed change on its board, written in docs/rules/design.md at Go only."]
+    },
+    {
       "id": "DT363",
       "title": "Recipe builder is hard to reach: + Add in a compact top of My recipes, and a small menu on a long press of Recipes",
       "epic": "plate",
