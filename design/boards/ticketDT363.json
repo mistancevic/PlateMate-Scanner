@@ -66,7 +66,7 @@
   "The long press on Plate and its camera menu.",
   "What a recipe card and a meal card show and where they open."
  ],
- "checks": "Full: Save to My recipes writes a recipe. Unit tests (an empty recipe through an account in memory), the build, every walkthrough with a new one, the German sweep at 360 px. What the checks cannot show: whether people find the long press; a long press on a phone with a slow touch. Built as 0.3.220, after DT364 B (New recipe opens its empty Plate).",
+ "checks": "Full: Save to My recipes writes a recipe. Unit tests (an empty recipe through an account in memory), the build, every walkthrough with a new one, the German sweep at 360 px. What the checks cannot show: whether people find the long press; a long press on a phone with a slow touch. Built as 0.4.0, after DT364 B (New recipe opens its empty Plate): the release that ends the series and brings the new core of the Plate and Recipe builder (Coach Milan 13:28).",
  "details": [
   "The menu: three tiles of one width, the icon above the word, as in the Plate's camera menu, so a long word in Srpski or German has room. + Add and the long press open the same menu.",
   "The menu takes the place, the arrow, the timing and the closing of the Plate's camera menu (DT309), with three tiles.",
