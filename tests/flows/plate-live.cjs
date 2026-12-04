@@ -11,6 +11,7 @@
 // A meal whose time passed, a past day, or Snack is only set: nothing is logged, the line says it counts once you eat it, and
 // the bar says Draft. A meal ahead still goes into the plan at the tap, and the bar says Saved. A day gone by is eaten by Put
 // it in ..., eaten. The question Replace it or Add as another dish stays for a planned meal; an eaten one is asked when eaten.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const PORT = "3571";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -48,7 +49,7 @@ const PORT = "3571";
   await h.tab(p, "Plate");
   // ---- AC8: taking it back
   await pen(p);
-  await p.locator(".pcal-looking").click(); await p.waitForTimeout(600);
+  await p.locator(".pcal-off").click(); await p.waitForTimeout(600);
   ok(await says(p) === "Nothing counts. You are just looking.", "AC8, B177: No meal selected: nothing counts");
   ok((await eaten(p)).length === 0 && (await h.st(p)).items.length === 4, "AC8: nothing logged, the plate still on the Plate");
   // ---- AC2: a meal still ahead is a plan
@@ -80,7 +81,7 @@ const PORT = "3571";
     const ev = await eaten(q);
     ok(ev.length === 1 && ev[0].slot?.slotId === "dinner", "AC3: I ate it on Today logs the Dinner");
     await h.tab(q, "Plate"); await q.waitForTimeout(500);
-    ok(/No meal selected/.test(await h.line(q)) && !(await h.st(q)).plannedAt && (await eaten(q)).length === 1, "AC3: after that the plate on the Plate is no longer the plan's, and nothing is logged twice");
+    ok(/Choose a meal and a day/.test(await h.line(q)) && !(await h.st(q)).plannedAt && (await eaten(q)).length === 1, "AC3: after that the plate on the Plate is no longer the plan's, and nothing is logged twice");
   }
   // ---- AC4, changed by B177: changing the time to one that passed takes it out of the plan; it is set, not logged
   await pen(p);
@@ -115,7 +116,7 @@ const PORT = "3571";
   ok(await held.count() === 1 && /^Dinner already holds Lentil soup\./.test((await held.innerText()).replace(/\s+/g, " ").trim()), "AC9: a planned Dinner that holds Lentil soup asks too");
   plan = await h.plan(p);
   ok(plan["2026-11-15"].dinner.dishes?.length === 2, "AC9: until I say otherwise the plate is one more dish in the planned Dinner");
-  await p.locator(".pcal-looking").click(); await p.waitForTimeout(600);
+  await p.locator(".pcal-off").click(); await p.waitForTimeout(600);
   plan = await h.plan(p);
   ok(plan["2026-11-15"].dinner.title === "Lentil soup" && !plan["2026-11-15"].dinner.dishes, "AC8: No meal selected takes the plate out of the plan; Lentil soup is Dinner again");
   // ---- the meal first, the foods after, changed by B177: the first food logs nothing; the plate is a draft for Lunch
@@ -127,7 +128,7 @@ const PORT = "3571";
   ok((await eaten(p)).length === 0 && /Lunch/.test(await h.line(p)), "B177: the first food on a plate set for Lunch: nothing logged, still set for Lunch");
   // ---- an emptied plate is a new plate: no meal is set
   await p.locator(".plate-empty-link").click(); await p.waitForTimeout(300); await p.locator(".plate-empty-link").click(); await p.waitForTimeout(800);
-  ok((await eaten(p)).length === 0 && (await h.st(p)).items.length === 0 && /No meal selected/.test(await h.line(p)), "Empty plate: nothing logged, and no meal is set for the new plate");
+  ok((await eaten(p)).length === 0 && (await h.st(p)).items.length === 0 && /Choose a meal and a day/.test(await h.line(p)), "Empty plate: nothing logged, and no meal is set for the new plate");
   // ---- Save it to My recipes
   p = await h.open();
   await p.locator(".plate-end .pe-save").click(); await p.waitForTimeout(600);

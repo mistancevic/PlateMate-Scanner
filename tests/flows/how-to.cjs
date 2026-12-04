@@ -3,6 +3,7 @@
 // to Coach Milan; the card on Today below the title and the goal, Not now until the next release.
 // Changed by story DT329 (0.3.166, board DT329; Coach Milan, Go 19 November 18:55): nine situations, the words of doing (Do it now,
 // I did it, Done, 1 of 9 done), and I did it asks How did it go? before it counts
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the title line has no goal and no PD; Your daily reference is the menu's row under Me.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -75,7 +76,7 @@ const PORT = "3488", U = `http://127.0.0.1:${PORT}`;
     ok(/\/me\/calendar$/.test(page.url()), "Try it for A busy day opens Google Calendar: " + page.url());
     await page.goto(U + "/today"); await page.waitForTimeout(1000);
     await page.locator("header .menu-button").click(); await page.waitForTimeout(500);
-    ok(await page.locator(".menu-list .menu-row").nth(1).evaluate((x) => x.classList.contains("howto-row")) && (await text(".howto-row")).replace(/\s+/g, "") === `How to 1 of 9 done${newN(NEW.length)}`.replace(/\s+/g, ""), "the Menu's second row, under Me (0.3.116): " + await text(".howto-row"));
+    ok(await page.locator(".menu-list .menu-row").nth(2).evaluate((x) => x.classList.contains("howto-row")) && (await text(".howto-row")).replace(/\s+/g, "") === `How to 1 of 9 done${newN(NEW.length)}`.replace(/\s+/g, ""), "the Menu's third row, under Me and Your daily reference (0.3.116, changed by DT364 A): " + await text(".howto-row"));
     await page.locator(".howto-row").click(); await page.waitForTimeout(400);
     await page.locator(".ht-eatNow").click(); await page.waitForTimeout(300);
     await page.locator(".ht-try").click(); await page.waitForTimeout(700);

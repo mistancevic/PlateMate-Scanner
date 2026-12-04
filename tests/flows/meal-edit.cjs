@@ -6,6 +6,7 @@
 // selected takes the meal off. A meal is logged on the day of the meal that is set, at that meal's time. A record that
 // holds two days is repaired when the app opens. The words Just looking are gone; a plate with no name says Untitled plate.
 // The checks name the acceptance criteria of the board (B150 AC1 to AC17).
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const fs = require("node:fs"), path = require("node:path");
 const PORT = "3571";
@@ -29,24 +30,24 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   await p.locator(".step-head .title-pen").click(); await p.waitForTimeout(200);
   ok(await p.evaluate(() => document.activeElement === document.querySelector(".step-head input.title-input")), "B150 AC14: a tap on the pencil puts the cursor in the name");
   // ---- AC1: no meal selected, said on the line
-  ok(await ln(p) === "No meal selected" && await titled(p) && await p.locator(pen).count() === 1, "B150 AC1: before the read the line says Meal and day, No meal selected, with the pencil");
+  ok(await ln(p) === "Choose a meal and a day Nothing counts until you choose." && await titled(p) && await p.locator(pen).count() === 1, "B150 AC1: before the read the line says Meal and day, No meal selected, with the pencil");
   await h.readIt(p);
-  ok(await ln(p) === "No meal selected" && await titled(p) && await p.locator(pen).count() === 1 && await p.locator(".plan-line-x").count() === 0 && !/Not counted/.test(await h.main(p)), "B150 AC1: after the read the line is the same: the title, No meal selected, the pencil, and no Not counted");
+  ok(await ln(p) === "Choose a meal and a day Nothing counts until you choose." && await titled(p) && await p.locator(pen).count() === 1 && await p.locator(".plan-line-x").count() === 0 && !/Not counted/.test(await h.main(p)), "B150 AC1: after the read the line is the same: the title, No meal selected, the pencil, and no Not counted");
   ok(/What do you do with it\?/.test(await h.main(p)) && await p.locator(".plate-end .pe-ate").count() === 1, "B150 AC1: the read ends with What do you do with it?");
   // ---- AC17: the line under the title says who named it
   ok((await p.locator(".step-head p").innerText()).trim() === "Chef Mealan named it from your photo." && !/Read from your photo/.test(await h.main(p)), "B150 AC17: under the title: Chef Mealan named it from your photo.");
   // ---- AC2: the pencil opens edit mode, the X closes it
   await edit(p);
   ok(await p.locator(open + " .pcal").count() === 1 && (await p.locator(open + " .pcal-day.on").innerText()).trim() === "Sat 14", "B150 AC2: a tap on the pencil opens edit mode on Sat 14, the photo's day");
-  ok(/^✓\s*No meal selected$/.test((await p.locator(open + " .pcal-row.on").innerText()).replace(/\s+/g, " ").trim()) && await p.locator(open + " .pcal-row.on").count() === 1, "B150 AC2: the row No meal selected is marked, and no other");
+  ok(await p.locator(open + " .pcal-row.on").count() === 0 && await p.locator(open + " .pcal-looking").count() === 0, "B150 AC2, changed by DT364 A: no row is marked, and there is no row No meal selected");
   ok(await p.locator(".meal-line .plan-line-close").count() === 1 && await p.locator(".meal-line .plan-line-close svg.lucide-x").count() === 1, "B150 AC2: the pencil turned into an X");
   // ---- AC3: the photo's time is a reference; this photo carries only the time it was saved
   const ref = p.locator(open + " .pcal-ref");
   ok((await ref.innerText()).trim() === "The photo was saved on Saturday, 15:57. When it was taken is not known.", "B150 AC3: a photo with no time of its own: The photo was saved on Saturday, 15:57. When it was taken is not known.");
   await ref.click(); await p.waitForTimeout(300);
-  ok(await p.locator(open + " .pcal").count() === 1 && await ln(p) === "No meal selected", "B150 AC3: a tap on the line does nothing");
+  ok(await p.locator(open + " .pcal").count() === 1 && await ln(p) === "Choose a meal and a day Nothing counts until you choose.", "B150 AC3: a tap on the line does nothing");
   await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(400);
-  ok(await p.locator(open).count() === 0 && await ln(p) === "No meal selected" && (await h.st(p)).photo && !(await h.st(p)).photo.meal, "B150 AC2: a tap on the X closes edit mode and changes nothing");
+  ok(await p.locator(open).count() === 0 && await ln(p) === "Choose a meal and a day Nothing counts until you choose." && (await h.st(p)).photo && !(await h.st(p)).photo.meal, "B150 AC2: a tap on the X closes edit mode and changes nothing");
   // ---- AC4: a meal is set and saved at once
   await edit(p); await h.row(p, "Dinner", open).click(); await p.waitForTimeout(700);
   ok(await ln(p) === "Dinner Saturday, 14 November, 20:00" && await p.locator(open + " .pcal").count() === 1, "B150 AC4: a tap on Dinner: the line says Dinner, Saturday, 14 November, 20:00 at once, and edit mode stays open");
@@ -69,8 +70,8 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   await edit(p);
   ok(await p.locator(open + " .pcal").count() === 1 && (await p.locator(open + " .pcal-day.on").innerText()).trim() === "Sat 14" && /^✓\s*Dinner/.test((await p.locator(open + " .pcal-row.on").innerText()).trim()), "B150 AC7: a tap on the pencil opens edit mode again, on the meal's day, with Dinner marked");
   // ---- AC9: back to no meal selected
-  await p.locator(open + " .pcal-row.pcal-looking").click(); await p.waitForTimeout(500);
-  ok(await ln(p) === "No meal selected" && /^✓\s*No meal selected$/.test((await p.locator(open + " .pcal-row.on").innerText()).replace(/\s+/g, " ").trim()) && /What do you do with it\?/.test(await h.main(p)), "B150 AC9: a tap on the row No meal selected: the line says No meal selected again");
+  await p.locator(open + " .pcal-off").click(); await p.waitForTimeout(500);
+  ok(await ln(p) === "Choose a meal and a day Nothing counts until you choose." && await p.locator(open + " .pcal-row.on").count() === 0 && /What do you do with it\?/.test(await h.main(p)), "B150 AC9, changed by DT364 A: a tap on the chosen Dinner again takes it off: the line says Choose a meal and a day");
   // ---- AC8: one dinner on the photo's day. DT340 (0.3.182): a past meal with nothing planned has I skipped it, so the check
   // reads the dinner alone: the planned Chicken rice bowl is gone and the dinner is not open
   await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600);
@@ -130,7 +131,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   // ---- AC15: Just looking is gone
   await edit(p);
   const openText = (await p.locator(open).innerText()).replace(/\s+/g, " ");
-  ok(!/Just looking/.test(await h.body(p)) && /No meal selected: nothing is logged until you select a meal\./.test(openText), "B150 AC15: edit mode says No meal selected where it said Just looking, in the row and in the help under it");
+  ok(!/Just looking/.test(await h.body(p)) && /A tap on the chosen meal again takes it off\./.test(openText) && !/No meal selected/.test(openText), "B150 AC15, changed by DT364 A: no Just looking and no No meal selected; the help says a tap on the chosen meal again takes it off");
   const en = JSON.parse(fs.readFileSync(path.join(__dirname, "../../src/i18n/en.json"), "utf8"));
   ok(!Object.values(en).some((v) => /Just looking/.test(typeof v === "string" ? v : Object.values(v).join(" "))), "B150 AC15: no English line of the app says Just looking");
   // ---- AC16: three languages

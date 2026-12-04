@@ -8,6 +8,7 @@
 // a meal within 0.2 of it. The marks are fits, close or under. DT76: the starter's numbers come from its foods (647 and 56).
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: the meal line is the new one: a slot opened from Plan says the meal, its day and time, and Goes into your plan; a plate with no slot says No meal selected.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -162,7 +163,7 @@ seed.items = [];
   ok(/^Dinner Monday,/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "")), "Create a new meal opens the Plate for the slot");
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(300);
   await page.getByRole("button", { name: /^Plate$/ }).first().click(); await page.waitForTimeout(300);
-  ok(/^No meal selected$/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "leaving the Plate drops the slot: No meal selected");
+  ok(/^Choose a meal and a day\b/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "leaving the Plate drops the slot: No meal selected");
   ok(errs.length === 0, errs.length ? "page errors: " + errs.join(" | ") : "no page errors");
   await b.close(); server.kill();
   process.exit(fail ? 1 : 0);

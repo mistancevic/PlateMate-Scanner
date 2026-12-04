@@ -6,6 +6,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: DT308.1 and DT308.9 replace R11's line and section. No meal is guessed: the line says No meal selected. The whole line still opens the section, which is now your calendar (today's meals, a snack and Just looking as its rows, in place of the chips of What is it for); the pencil closes it; a meal tapped is set, with an X. What still holds from R11: a meal picked sizes the plate for it and counts as that meal by the plan on Today, and the moment's question reads What kind of moment.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; Just looking and the X that took the meal off are gone (the row No meal selected does it); a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a plate kept as it is goes by the Plate's main step to Today, where I ate it › logs it as the meal set; the Prep, Make and Eat pages are gone.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -31,17 +32,17 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
     const line = async () => (await page.locator(".plan-line .meal-line-text").first().innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "");
     // changed by DT308.1 and DT308.9 (0.3.157): no meal is guessed; the calendar took the place of What is it for
-    ok(/^No meal selected$/.test(await line()), "nothing picked: the line says No meal selected; no meal is named by the clock: " + await line());
+    ok(/^Choose a meal and a day\b/.test(await line()), "nothing picked: the line says No meal selected; no meal is named by the clock: " + await line());
     // changed by B150 (0.3.160): the line or its pencil opens edit mode; the last row says No meal selected
     // and is marked while no meal is set; the pencil turns into an X that closes edit mode; a tap on a meal keeps it open
     await page.locator(".plan-line .meal-line-text").first().click(); await page.waitForTimeout(300);
     const rows = (await page.locator(".meal-line-open .pcal-row b").allTextContents()).map((t) => t.replace(/^✓\s*/, "").trim());
-    ok(rows.join("|") === "Breakfast|Lunch|Dinner|Snack|No meal selected" && await page.locator(".for-row").count() === 0, "the whole line opens your calendar: today's meals, a snack and No meal selected: " + rows.join(", "));
-    ok(await page.locator(".meal-line-open .pcal-row.on").count() === 1 && await page.locator(".meal-line-open .pcal-looking.on").count() === 1, "changed by B150: only the row No meal selected is marked: no meal is a guess");
+    ok(rows.join("|") === "Breakfast|Lunch|Dinner|Snack" && await page.locator(".for-row").count() === 0, "the whole line opens your calendar: today's meals, a snack and No meal selected: " + rows.join(", "));
+    ok(await page.locator(".meal-line-open .pcal-row.on").count() === 0 && await page.locator(".meal-line-open .pcal-looking").count() === 0, "changed by DT364 A: no row is marked and there is no row No meal selected: no meal is a guess");
     ok(await page.locator(".chef-line").filter({ hasText: "What kind of moment?" }).count() === 1 && await page.locator("p.label").filter({ hasText: "When is this for?" }).count() === 0, "the moment's question reads What kind of moment?, in Chef Mealan's line (DT213)");
     ok(await page.locator(".plan-line-done").count() === 0 && await page.locator(".plan-line-close.on").count() === 1, "changed by B150: while the calendar is open the pencil is an X; no Done");
     await page.locator(".plan-line-close").click(); await page.waitForTimeout(300);
-    ok(await page.locator(".meal-line-open").count() === 0 && /^No meal selected$/.test(await line()) && !/Make it a/.test(await page.locator("main").textContent()), "the X closes it with no meal set: not sized for a meal, and nothing offers to make it a meal");
+    ok(await page.locator(".meal-line-open").count() === 0 && /^Choose a meal and a day\b/.test(await line()) && !/Make it a/.test(await page.locator("main").textContent()), "the X closes it with no meal set: not sized for a meal, and nothing offers to make it a meal");
     await page.locator(".plan-line-pen").click(); await page.waitForTimeout(300);
     await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(300);
     ok(await page.locator(".meal-line-open").count() === 1 && await page.locator(".plan-line-x").count() === 0, "changed by B150: the tap sets the meal and keeps edit mode open; no X that takes the meal off");
@@ -58,7 +59,7 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     const nums = (await page.locator(".log-card .meal-which").first().textContent()).trim() + " · " + (await page.locator(".log-card .plan-mark").first().textContent()).trim();
     ok(/^Dinner\b/.test(nums) && /[Bb]y the plan$/.test(nums), "Today counts it as dinner, by the plan: " + nums);
     await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
-    ok(/^No meal selected$/.test(await line()), "after saving, a new plate starts with no meal set again: " + await line());
+    ok(/^Choose a meal and a day\b/.test(await line()), "after saving, a new plate starts with no meal set again: " + await line());
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   await b.close(); server.kill();

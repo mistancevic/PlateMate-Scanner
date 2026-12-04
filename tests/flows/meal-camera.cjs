@@ -14,6 +14,7 @@
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has the small title Meal and day and says No meal selected; Just looking is gone, and a photo read with no meal selected is a photo of yours (Don't count it makes it the kept plate, not-counted.cjs); a photo's meal is logged at the meal's time.
 // Changed by story DT307 (0.3.163, board DT307; Coach Milan, Go 19 November 11:36): + Add more stands left of Continue on the Plate, so Continue on the Plate is tapped by its own name (.rv-continue)
 // Changed by story DT306 (0.3.163, board DT306; Coach Milan, Go 19 November 11:36): Don't count it is an answer to Did you eat it? on Chef Mealan's card, then Done; with no meal selected the card has no buttons, so not-counted.cjs sets a meal first
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -98,7 +99,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   ok(await page.locator(".camera-ui").count() === 0 && await page.locator(".plate-card .pa-screen").count() === 1, "DT130, DT305: a photo from Your photos lands on the photo screen");
   ok(sent.length === 1, "DT130: nothing is read before Read the plate");
   ok(/A photo from 12:20 today, from Your photos\./.test(await text(".pa-from")) && !/Whose plate/.test(await text(".pa-from")) && await page.locator(".pa-from").count() === 1 && await page.locator(".pa-photo").count() === 1, "DT130, DT213, DT305: the photo's own time, in Chef Mealan's line, and no question: " + await text(".pa-from"));
-  ok(await page.locator(".pa-chip").count() === 0 && await page.locator(".pa-time").count() === 0 && /^No meal selected$/.test((await text(".plan-line")).trim().replace(/^\s*meal and day\s*/i, "")), "DT305: no chips and no time field; changed by DT308.5: the photo does not fill in the meal line: " + (await text(".plan-line")).slice(0, 40));
+  ok(await page.locator(".pa-chip").count() === 0 && await page.locator(".pa-time").count() === 0 && /^Choose a meal and a day/.test((await text(".plan-line")).trim().replace(/^\s*meal and day\s*/i, "")), "DT305: no chips and no time field; changed by DT308.5: the photo does not fill in the meal line: " + (await text(".plan-line")).slice(0, 40));
   await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(1800);
   const s2 = await st();
   ok(sent.length === 2 && s2.photo.who === "ate" && new Date(s2.photo.at).getHours() === 12 && new Date(s2.photo.at).getMinutes() === 20 && await page.locator(".pa").count() === 0, "DT130: Read the plate reads; the plate keeps the photo's time and who");
@@ -118,10 +119,10 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await toPlate();
   await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
   await pick("2026:10:24 19:10:00");
-  ok(/A photo from yesterday, 19:10, from Your photos\./.test(await text(".pa-from")) && /^No meal selected$/.test((await text(".plan-line")).trim().replace(/^\s*meal and day\s*/i, "")), "DT130, DT305, changed by DT308.5: a photo from yesterday: the meal line still says No meal selected");
+  ok(/A photo from yesterday, 19:10, from Your photos\./.test(await text(".pa-from")) && /^Choose a meal and a day/.test((await text(".plan-line")).trim().replace(/^\s*meal and day\s*/i, "")), "DT130, DT305, changed by DT308.5: a photo from yesterday: the meal line still says No meal selected");
   // DT305: Just looking is the meal line's own answer, behind the pencil
   await require("./just-looking.cjs")(page);
-  ok(/No meal selected/.test(await text(".plan-line")) && await page.locator(".pa-screen").count() === 1, "0.3.62, DT305, changed by B150: No meal selected behind the pencil; the photo waits");
+  ok(/Choose a meal and a day/.test(await text(".plan-line")) && await page.locator(".pa-screen").count() === 1, "0.3.62, DT305, changed by B150: No meal selected behind the pencil; the photo waits");
   await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(1800);
   // changed by B150: the photo is read as yours with no meal selected; Don't count it makes it the kept plate, with the idea's buttons
   ok(sent.length === 3 && (await st()).photo.who !== "idea" && !(await st()).pick, "changed by B150: read with no meal selected: a photo of yours, no meal");
@@ -151,7 +152,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await toPlate();
   await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
   await pick("2026:10:19 20:00:00");
-  ok(/A photo from Monday 19 October, 20:00, from Your photos\./.test(await text(".pa-from")) && /No meal selected/.test(await text(".plan-line")), "DT130, DT305, changed by B150: a photo from last week; the meal line says No meal selected");
+  ok(/A photo from Monday 19 October, 20:00, from Your photos\./.test(await text(".pa-from")) && /Choose a meal and a day/.test(await text(".plan-line")), "DT130, DT305, changed by B150: a photo from last week; the meal line says No meal selected");
   await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(1800);
   ok((await st()).photo.who !== "idea" && !(await st()).pick, "changed by B150: the plate before was not counted; this new photo is read as yours, with no meal selected");
   await require("./not-counted.cjs")(page);

@@ -2,6 +2,7 @@
 // a copy for a new meal. One line says so (AC1); a plate that holds foods is asked first, Keep my plate changes nothing (AC2);
 // an empty plate goes straight on (AC3); the copy has the meal's name, no meal set, and a change on it leaves the meal eaten
 // as it was (AC4). Saturday's lunch, 21 November; the clock is Monday 23 November, 13:15.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -51,7 +52,7 @@ const PORT = "3608", U = `http://127.0.0.1:${PORT}`;
     s = await st(page);
     ok(/\/plate$/.test(page.url()) && s.items.map((i) => i.food.name).join() === "Chicken breast, cooked,Sweet potato fries,Green salad", "DT319 AC4: the Plate holds the meal's three foods");
     ok(s.title === "Chicken and sweet potato fries", "DT319 AC4: the copy comes with its name: " + s.title);
-    ok(!s.recorded && !s.plannedAt && /No meal selected/i.test(await page.locator(".meal-line").first().innerText()), "DT319 AC4: no meal set, bound to nothing: " + (await page.locator(".meal-line").first().innerText()).replace(/\s+/g, " "));
+    ok(!s.recorded && !s.plannedAt && /Choose a meal and a day/i.test(await page.locator(".meal-line").first().innerText()), "DT319 AC4: no meal set, bound to nothing: " + (await page.locator(".meal-line").first().innerText()).replace(/\s+/g, " "));
     // a change on the copy: the chicken from 180 g to 250 g, on the Plate
     const box = await page.evaluateHandle(() => [...document.querySelectorAll("main input")].find((x) => x.value === "180"));
     await box.asElement().fill("250"); await box.asElement().press("Enter"); await page.waitForTimeout(900);

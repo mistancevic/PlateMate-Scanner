@@ -6,6 +6,7 @@
 // the tiles Manual, Scan, Photo of my meal and Say what you have, and Fit to my target. Recipe link opens the box for the
 // link, and its line names the tile by its words. With a food on the plate, the plate keeps its 0.3.152 look.
 // Replaces the walkthrough of DT301 (0.3.149, board Stories223), whose four tiles and second heading are gone.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -36,7 +37,7 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     await pen.click(); await page.waitForTimeout(200);
     ok(await title.evaluate((x) => document.activeElement === x), "the pencil opens the title to type");
     // the card
-    ok(await card.locator(".plate-empty-pic svg").count() === 1 && (await card.locator(".plate-empty-pic").innerText()).trim() === "Nothing on your plate yet." && (await card.locator(".plate-empty-pic svg").boundingBox()).width <= 90, "a small empty plate is drawn, with Nothing on your plate yet.");
+    ok(await card.locator(".plate-empty-pic").count() === 0 && await card.locator(".pd-empty").count() === 1 && /On your plate/.test(await card.innerText()) && /Add a food to see its PD and numbers/.test(await card.locator(".pd-empty").innerText()), "changed by DT364 A: the empty plate shows the grey PD card under On your plate, with Add a food to see its PD and numbers");
     const heads = await card.locator(".ways-head").allInnerTexts();
     ok(heads.join(" | ") === "Add to your plate | From the list", "two parts, each under its heading: " + heads.join(" | "));
     const tiles = card.locator(".ways.ways-three > *");
@@ -55,7 +56,7 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     ok(groups.join(" | ") === "Protein | Carbs | Fat" && per.every((n) => n >= 1 && n <= 3), "three of your foods each for Protein, Carbs and Fat: " + groups.join(" | ") + " (" + per.join(", ") + ")");
     const ends = (await list.locator(".list-ends button").allInnerTexts()).map((x) => x.trim());
     ok(ends.join(" | ") === "See all foods | Add manually" && await list.locator(".list-ends button").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "then See all foods and Add manually, each at least 44 px: " + ends.join(" | "));
-    const order = await card.evaluate((x) => [".plate-empty-pic", ".ways-three", ".from-list"].map((s) => x.querySelector(s).getBoundingClientRect().top));
+    const order = await card.evaluate((x) => [".pd-empty", ".ways-three", ".from-list"].map((s) => x.querySelector(s).getBoundingClientRect().top));
     ok(order[0] < order[1] && order[1] < order[2], "the order: the empty plate, Add to your plate, From the list");
     // Add manually opens the sheet for a food the list does not have
     await list.getByRole("button", { name: "Add manually" }).click(); await page.waitForTimeout(500);
@@ -78,7 +79,7 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     // a food from the list: on the plate, and the plate keeps its look with foods
     await page.locator(".from-list .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-    ok(st.items.length === 1 && await page.locator(".plate-empty-pic, .ways-three, .from-list").count() === 0 && /Empty plate/.test(await main()) && await page.getByRole("button", { name: "Fit to my target" }).count() >= 1, "+ Add on a food puts it on the plate; with a food the plate keeps its look, with Fit to my target");
+    ok(st.items.length === 1 && await page.locator(".pd-empty, .ways-three, .from-list").count() === 0 && /Empty plate/.test(await main()) && await page.getByRole("button", { name: "Fit to my target" }).count() >= 1, "+ Add on a food puts it on the plate; with a food the plate keeps its look, with Fit to my target");
     // in Serbian and German
     for (const [lang, a1, a2, a3] of [["sr-Latn", "Naziv obroka", "Dodaj na svoj tanjir | Sa liste", "Slika recepta | Link recepta | Slika ili skeniranje"], ["de", "Titel der Mahlzeit", "Auf deinen Teller legen | Aus der Liste", "Rezeptfoto | Rezeptlink | Foto oder Scan"]]) {
       await page.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, lang);

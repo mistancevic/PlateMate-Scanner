@@ -3907,3 +3907,14 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .plate-ask .pa-go.pa-go-col { flex-direction: column; }
 .plate-ask .pa-go.pa-go-col > .pill { width: 100%; }
 .chef-line.photo-on-plate { margin: 14px 0 4px; }
+
+/* DT364 A (0.3.218, board Stories320; Coach Milan 4 December 2026): the empty PD card, complete in grey, dashes for every value; its line the way to add a food */
+.readout.pd-empty { background: var(--quiet); color: var(--muted); border: 2px dashed var(--line); }
+.pd-empty .readout-top, .pd-empty .pd-cols small.rd-rows, .pd-empty .pd-num > b { color: var(--muted); }
+.pd-empty .pd-num > b { opacity: .55; }
+.pd-empty .pd-empty-go { display: block; width: 100%; margin: 10px 0 0; padding: 6px 10px; box-sizing: border-box; min-height: 44px; border: 0; background: transparent; color: var(--brand-text); font: inherit; font-weight: 900; text-align: center; line-height: 1.35; cursor: pointer; }
+.pd-empty .pd-empty-go svg { display: inline-block; vertical-align: -2px; }
+.pd-empty .pd-empty-letters { background: var(--base); color: var(--muted); }
+.readout .pd-line.pd-short { margin: 8px 0 0; }
+.meal-line-none { display: block; flex-basis: 100%; margin-top: 2px; color: var(--muted); font-weight: 700; }
+.pcal-off { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }

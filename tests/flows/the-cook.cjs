@@ -9,6 +9,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the cook is the whole of making it: the ticks and step photos are made in the cook, closing it leads to Today, Go on › opens it again with no question, it ends with Cooked ›, and the meal is logged by I ate it › on Today with the taste and the words given on its page (How was it? ›). The bar, the Make page and the Eat page are gone.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -89,7 +90,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     await nav(page, "Plate"); await page.waitForTimeout(700);
     st = await store(page);
     ok(st.items.length === 0 && st.cook.plate.items.length === 4, "the Plate is free; the dish waits with the cook");
-    ok(/Nothing on your plate yet\./.test(await main()) && await page.locator(".cook-strip, .open-cook").count() === 1, "the Plate is empty, with the cook's strip"); // DT308 (0.3.154): What are you craving? is gone from the page
+    ok(/Add a food to see its PD and numbers/.test(await main()) && await page.locator(".cook-strip, .open-cook").count() === 1, "the Plate is empty, with the cook's strip"); // DT308 (0.3.154): What are you craving? is gone from the page
     // ---- 4. a food while cooking asks where it goes ----
     await (await require("./more.cjs")(page)).fill("Skyr"); await page.waitForTimeout(400); // DT308 (0.3.154, board Stories236): a food of yours is found in From the list
     await page.locator(".rows .row-food").filter({ hasText: "Skyr, natural" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);

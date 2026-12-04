@@ -60,15 +60,15 @@ export function plateCal(given: PlateCalIn) {
           <Fragment key={r.id ?? "snack-off"}>
             {on && timeEdit && r.id && r.time
               ? <div className={`pcal-row pcal-row-set on${r.state === "eaten" ? " done" : ""}`}>
-                  <b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b>
+                  {looking ? <button type="button" className="pcal-off" aria-label={w("plate.takeOff", { meal: mealName(r.name) })} onClick={looking.tap}><b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b></button> : <b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b>}
                   <input className="pcal-time" type="time" aria-label={w("cal.timeOf", { meal: mealName(r.name) })} value={r.time} onChange={(e) => { const v = e.target.value; if (/^\d{2}:\d{2}$/.test(v)) timeEdit(day, r.id!, v); }} />
                 </div>
-              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} disabled={r.off} onClick={() => onPick(day, r)}>
+              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} disabled={r.off} onClick={() => (on && looking ? looking.tap() : onPick(day, r))}>
               <b>{on && <span aria-hidden="true">✓ </span>}{mealName(r.name)}</b><span>{calStateText(r)}</span>
             </button>}
             {under && under.id === r.id && under.node}
           </Fragment>); })}
-        {looking && <button type="button" className={`pcal-row pcal-looking${looking.on ? " on" : ""}`} aria-pressed={looking.on} onClick={looking.tap}><b>{looking.on && <span aria-hidden="true">✓ </span>}{w("plate.mealNotSet")}</b><span></span></button>}
+        {/* DT364 A (0.3.218): No meal selected left the list; a tap on the chosen meal again takes it off */}
       </div>
     </div>
   );

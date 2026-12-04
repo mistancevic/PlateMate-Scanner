@@ -1,4 +1,5 @@
 // 0.3.157 (DT311, board Stories246; Coach Milan, Go 18 November 11:14), changed by the story: Empty plate stands in the row above the foods, not at the top of the plate card.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate's grey PD card has + Add a food to see its PD and numbers, so the first food is added from its own row's + Add.
 
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -27,7 +28,7 @@ seed.items = [];
   const click = async (text) => { await page.getByRole("button", { name: text }).first().click({ timeout: 4000 }); await page.waitForTimeout(400); };
   const step = async (name, fn) => { try { await fn(); console.log("ok  ", name); } catch (e) { console.log("FAIL", name, "->", e.message.split("\n")[0]); await shot("fail-" + name.replace(/\W+/g, "_")); } };
   await step("plate", async () => { await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(400); });
-  await step("add first food", async () => { await page.getByRole("button", { name: /Add/ }).first().click(); await page.waitForTimeout(300); });
+  await step("add first food", async () => { await page.locator(".row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
   await step("add second food", async () => { await (await require("./more.cjs")(page)).fill("Rice"); await page.waitForTimeout(300); await page.locator(".add-more .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); }); // DT308 Release 2 (0.3.155): under + Add more to your plate
   await shot("1-plate");
   console.log("items in state:", await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.length));
@@ -45,7 +46,7 @@ seed.items = [];
     const n = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.length); if (n !== 0) throw new Error("items left: " + n);
     if (await page.getByRole("button", { name: /Empty plate/ }).count() !== 0) throw new Error("Empty plate still shown on an empty plate");
   });
-  await step("add first food again", async () => { await page.getByRole("button", { name: /Add/ }).first().click(); await page.waitForTimeout(300); });
+  await step("add first food again", async () => { await page.locator(".row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
   await step("add second food again", async () => { await (await require("./more.cjs")(page)).fill("Oats"); await page.waitForTimeout(300); await page.locator(".add-more .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
   await step("moment afterwork", async () => { await require("./line.cjs")(page); await click(/Afterwork event/i); });
   await step("ask", () => click(/^(Fit to my target|Make it an? \w+)$/i));

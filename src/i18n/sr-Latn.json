@@ -23640,6 +23640,30 @@
     "plate.usePhotoHelpSome": {
       "text": "Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.",
       "checked": true
+    },
+    "plate.chooseMealAndDay": {
+      "text": "Izaberi obrok i dan",
+      "checked": true
+    },
+    "plate.nothingCountsUntil": {
+      "text": "Ništa se ne računa dok ne izabereš.",
+      "checked": true
+    },
+    "plate.tapAgainToTakeOff": {
+      "text": "Još jedan dodir na izabrani obrok ga uklanja.",
+      "checked": true
+    },
+    "plate.takeOff": {
+      "text": "Ukloni {meal}",
+      "checked": true
+    },
+    "plate.addAFoodToSee": {
+      "text": "Dodaj namirnicu da vidiš PD i brojeve",
+      "checked": true
+    },
+    "open.finishIt": {
+      "text": "Završi ›",
+      "checked": true
     }
   }
 }

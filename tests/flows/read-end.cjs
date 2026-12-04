@@ -8,15 +8,16 @@
 // in My recipes with its photo; the plate stays and the button says Saved in My recipes.
 // The checks name the rows of the build brief (C1 to C6).
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const PORT = "3564";
 (async () => { const h = await start(PORT); const { ok } = h; try {
   // ---- C1, C2, C4: a photo taken now
   let p = await h.open({ foods: [] });
   await h.toPhoto(p, false);
-  ok(/^No meal selected$/.test(await h.line(p)), "A2: on the photo screen the line says No meal selected");
+  ok(/^Choose a meal and a day\b/.test(await h.line(p)), "A2: on the photo screen the line says No meal selected");
   await h.readIt(p);
-  ok(await p.locator(".read-view").count() === 1 && /^No meal selected$/.test(await h.line(p)), "A2: the photo is read: the line did not change, no meal is guessed");
+  ok(await p.locator(".read-view").count() === 1 && /^Choose a meal and a day\b/.test(await h.line(p)), "A2: the photo is read: the line did not change, no meal is guessed");
   ok(/This plate/.test(await p.locator(".read-view .readout-top").innerText()), "C1: the read's result says This plate");
   const end = p.locator(".read-view .plate-end");
   ok(await end.count() === 1 && /^What do you do with it\? Save it Plan it Ate it$/.test((await end.innerText()).replace(/\s+/g, " ").trim()) && await end.locator(".pill-primary").count() === 0, "C1: the read ends with What do you do with it? Save it, Plan it, Ate it, all three white");
@@ -35,9 +36,9 @@ const PORT = "3564";
   // ---- C3, C4: an older photo
   p = await h.open({ foods: [] });
   await h.toPhoto(p, true);
-  ok(/^No meal selected$/.test(await h.line(p)), "C3: an older photo waits: the line says No meal selected");
+  ok(/^Choose a meal and a day\b/.test(await h.line(p)), "C3: an older photo waits: the line says No meal selected");
   await h.readIt(p);
-  ok(/^No meal selected$/.test(await h.line(p)) && await p.locator(".read-view .plate-end").count() === 1, "C3: the read of the older photo: no meal set, the same end");
+  ok(/^Choose a meal and a day\b/.test(await h.line(p)) && await p.locator(".read-view .plate-end").count() === 1, "C3: the read of the older photo: no meal set, the same end");
   await p.locator(".pe-ate").click(); await p.waitForTimeout(400);
   const e2 = p.locator(".read-view .plate-end");
   ok(/Which meal\? From the photo, Saturday 15:57:/.test(await e2.innerText()) && (await e2.locator(".pcal-day.on").innerText()).trim() === "Sat 14", "C3: the calendar opens on the photo's day, Saturday, and says: from the photo, Saturday 15:57");
@@ -54,7 +55,7 @@ const PORT = "3564";
   p = await h.open({ foods: [] }); await h.toPhoto(p, true); await h.readIt(p);
   await p.locator(".pe-ate").click(); await p.waitForTimeout(300); await h.row(p, "Lunch", ".read-view").click(); await p.waitForTimeout(500);
   await require("./just-looking.cjs")(p);
-  ok(/^No meal selected$/.test(await h.line(p)) && await p.locator(".read-view .plate-end").count() === 1 && await p.locator(".rv-eat").count() === 0, "A7: X on the read: No meal selected again, and the read ends with What do you do with it? again");
+  ok(/^Choose a meal and a day\b/.test(await h.line(p)) && await p.locator(".read-view .plate-end").count() === 1 && await p.locator(".rv-eat").count() === 0, "A7: X on the read: No meal selected again, and the read ends with What do you do with it? again");
 
   // ---- C5: Plan it
   await p.locator(".pe-plan").click(); await p.waitForTimeout(400);

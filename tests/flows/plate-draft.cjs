@@ -4,6 +4,7 @@
 // is somewhere. AC3: Eat it ›, then I ate it, logs the meal once. AC4: a meal ahead is planned at the tap. AC5: the buttons keep
 // their words. AC6: a draft is a line in Open, Go on › and ✕. AC7, AC8: a dish cooked with no meal is a line in Open, and I ate
 // it asks which meal in the line. AC9: Plan asks once. AC11: what was logged before stays. German: Entwurf.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 const start = require("./plate157.cjs");
 const CE = require("./cook-eat.cjs");
 const PORT = "3573";
@@ -23,10 +24,10 @@ const PORT = "3573";
   // ---- AC6: the draft on Today, Go on ›
   await h.tab(p, "Today");
   let line = p.locator(".open-draft");
-  ok(await line.count() === 1 && /Draft on the Plate/.test(await line.innerText()) && /Skyr, Oats & Banana/.test(await line.innerText()) && await line.locator(".open-go").innerText() === "Go on ›" && await line.locator(".open-x").count() === 1, "AC6: Today has the draft in Open: Draft on the Plate, its name, Go on › and ✕");
+  ok(await line.count() === 1 && /Draft on the Plate/.test(await line.innerText()) && /Skyr, Oats & Banana/.test(await line.innerText()) && await line.locator(".open-go").innerText() === "Finish it ›" && await line.locator(".open-x").count() === 1, "AC6: Today has the draft in Open: Draft on the Plate, its name, Finish it › and ✕");
   ok(/0 of 2,200 kcal|0\s+of 2,200/.test(await h.body(p)) || (await eaten(p)).length === 0, "AC6: the day's numbers have not moved");
   await line.locator(".open-go").click(); await p.waitForTimeout(800);
-  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3, "AC6: Go on › opens the Plate as I left it");
+  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3, "AC6: Finish it › opens the Plate as I left it");
   // ---- AC3: Eat it ›, then I ate it, logs Lunch once
   await CE.start(p);
   ok((await eaten(p)).length === 0, "AC3: Eat it › logs nothing yet; the plate waits on Today");

@@ -7,6 +7,7 @@
 // The checks name the acceptance criteria of the board (DT313 AC1 to AC10). AC8, foods said in words onto a plate that has
 // foods, has no check: in the app foods are said only on an empty Plate, so the case cannot be reached by hand.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const PORT = "3568";
 const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
@@ -60,7 +61,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
   s = await h.st(p);
   ok(names(s) === "Rice, Chicken breast" && s.meals.some((m) => m.title === "Skyr, Oats & Banana") && await p.locator(".old-plate").count() === 1 && /Dinner/.test(await h.line(p)), "DT313 AC6: Start a new plate: the meal is on the plate as today's dinner, and the old plate is kept: " + await h.line(p));
   await p.locator(".old-plate-undo").click(); await p.waitForTimeout(800);
-  ok(names(await h.st(p)) === "Skyr, Oats, Banana" && /No meal selected/.test(await h.line(p)), "DT313 AC6: Undo: my plate is back, with no meal set");
+  ok(names(await h.st(p)) === "Skyr, Oats, Banana" && /Choose a meal and a day/.test(await h.line(p)), "DT313 AC6: Undo: my plate is back, with no meal set");
   await p.context().close();
   // ---- AC7: Chef Mealan's idea from the chat
   p = await h.open({});
