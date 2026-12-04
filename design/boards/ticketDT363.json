@@ -1,10 +1,10 @@
 {
  "id": "DT363",
- "title": "Recipe builder is hard to reach: + Add in a compact top of My recipes, and a small menu on a long press of Recipes",
- "boardTitle": "DT363: The top of My recipes becomes one row, the search and + Add; + Add and a long press on Recipes open New recipe, Screenshot, Link in a small menu, as the Plate's camera menu",
- "short": "My recipes: a compact top with + Add (New recipe, Screenshot, Link); the same in a long press menu on Recipes",
+ "title": "Recipe builder is hard to reach: Recipes as one list with a full width search and + Add a recipe under it, and a small menu on a long press of Recipes",
+ "boardTitle": "DT363: Recipes becomes one list; the search goes full width, the lists move into Filters as Source, and + Add a recipe sits under the search; it and a long press on Recipes open New recipe, Screenshot, Link in a small menu",
+ "short": "Recipes: one list, full width search, Source in Filters, + Add a recipe (New recipe, Screenshot, Link); the same in a long press menu",
  "opportunity": {
-  "from": "Coach Milan 2 December 2026: 09:59 What about Recipe builder? 10:00 It is complex to reach Recipe builder. 10:02 a long press on Recipes, like the camera's on Plate. 3 December: 07:59 New Recipe is from an empty template, the other starts are managed where they are. 08:13 above the fold is taken, the first recipe barely shows. 08:18 the long press opens a submenu, as the camera's for the Plate. 08:20 first draw. 4 December 2026, 09:56: settings and info above the fold in My recipes push the recipe pictures down; 09:58: Yes, and draw the new top in DT364 too.",
+  "from": "Coach Milan 2 December 2026: 09:59 What about Recipe builder? 10:00 It is complex to reach Recipe builder. 10:02 a long press on Recipes, like the camera's on Plate. 3 December: 07:59 New Recipe is from an empty template, the other starts are managed where they are. 08:13 above the fold is taken, the first recipe barely shows. 08:18 the long press opens a submenu, as the camera's for the Plate. 08:20 first draw. 4 December 2026, 09:56: settings and info above the fold in My recipes push the recipe pictures down; 09:58: Yes, and draw the new top in DT364 too. 11:59 to 12:06: the three chips pre-filter the search; one list, everything by default, Source in Filters (option 1); + Add stays in the page, not the title line, as its own row under the search; not fixed. 12:06: Draw it.",
   "job": "Write a recipe I have in my head, from nothing, wherever I am in the app.",
   "kind": "Only one way into Recipe builder, from a meal already eaten. R8 held that a recipe never starts empty.",
   "why_now": "Recipe builder came in 0.3.211 and hardly anyone finds it. B152 showed a tester making a recipe on the Plate, with no way from there to the builder."
@@ -13,44 +13,49 @@
  "story": "As a cook, I want to start an empty recipe from anywhere in the app, and to see my recipes when I open My recipes.",
  "now": "In main, 0.3.216: My recipes shows the card Add a recipe with Use a screenshot and Paste a link. Recipe builder: Recipes, My meals, a dish, Prep steps. A long press on Recipes does nothing more than a tap.",
  "found": "Edit recipe on a recipe already opens the page in edit with the label Recipe builder. The Plate's Steps card (Draft the steps with Chef Mealan, Write my own) writes the steps on the Plate itself, as DT312 agreed; not in this ticket.",
- "proposed": "1. The top of My recipes becomes one row under the lists: the search, with sort and filters inside it, and + Add. The count, the Add a recipe card and the line What I kept go. The first recipe's picture shows near the top. 2. + Add opens a small menu under it, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, and X. 3. New recipe opens Recipe builder as an empty template, built to write a recipe (DT364.6c). Save to My recipes saves it once it has a name and a food; with a food and no Save it waits in My recipes as a Draft (DT364). 4. Screenshot and Link do what Use a screenshot and Paste a link do now. 5. A long press on Recipes in the bottom menu, from any tab, opens the same small menu above the icon. A tap on one opens it; X or a tap outside closes it and nothing else happens. A short tap opens Recipes as now. 6. The other starts stay where they are managed: a meal I ate (My meals, Prep steps), the Plate.",
- "looked_at": "A menu of four starts with From my plate and From a meal I ate (2 December 23:45): 3 December 07:59, no, those are managed where they are. The long press straight into the builder: 08:18, no, a submenu as the camera's. The card with New recipe as a tall line above the two buttons: 08:13, it takes the screen. Add a recipe as a card of three tiles under the search, drawn 3 December: one more block above the recipes (4 December 09:56).",
+ "proposed": "1. Recipes becomes one list: my recipes, others' and my meals, newest first. The three chips go. 2. The search goes full width, without its card, and looks in everything; sort and filters open behind its icon. Filters gets Source first: All, My recipes, Others, My meals, with their numbers; then Sort; then Kitchen, Meal, PD and For me as now. 3. Under the search, one row + Add a recipe, 48 high, dashed, corners 14, centred: the look of Add a photo (D15). It scrolls with the page. The count, the Add a recipe card and the line What I kept go. 4. + Add a recipe opens a small menu under it, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, and X. 5. New recipe opens Recipe builder as an empty template, built to write a recipe (DT364.6c). Save to My recipes saves it once it has a name and a food; with a food and no Save it waits in My recipes as a Draft (DT364). 6. Screenshot and Link do what Use a screenshot and Paste a link do now. 7. A long press on Recipes in the bottom menu, from any tab, opens the same small menu above the icon. A tap on one opens it; X or a tap outside closes it and nothing else happens. A short tap opens Recipes as now. 8. The title line stays as it is: actions stay in the screen.",
+ "looked_at": "A menu of four starts with From my plate and From a meal I ate (2 December 23:45): 3 December 07:59, no, those are managed where they are. The long press straight into the builder: 08:18, no, a submenu as the camera's. The card with New recipe as a tall line above the two buttons: 08:13, it takes the screen. Add a recipe as a card of three tiles under the search, drawn 3 December: one more block above the recipes (4 December 09:56). The three lists as chips over the search: they pre-filter it, so searching everything takes three taps (12:02). + Add in the title line: a new kind of place for actions, which sit in the screen everywhere else (12:04). + Add fixed or floating: it costs list space on every scroll, and the long press on Recipes already reaches it from anywhere (12:06).",
  "decision": "Drawn 3 December 2026 for Coach Milan, with DT364 as one package (09:03); redrawn 4 December 09:58: the compact top with + Add. New recipe opens the empty Plate built to write a recipe, as DT364.6c draws it. The screens and the model's new R8 below; the model changes at Go. No code before Go (a first build of DT363 is parked on branch pm217, not merged).",
  "ac": [
   {
    "id": "AC1",
-   "title": "The top",
-   "text": "Given My recipes, when it opens, then under the lists one row holds the search, with sort and filters inside it, and + Add; no count, no Add a recipe card, no What I kept line; the first recipe's picture shows on a phone 390 by 844 without scrolling"
+   "title": "One list",
+   "text": "Given Recipes, when it opens, then one list shows my recipes, others' and my meals, newest first, with no chips; under the title line the search is full width, and under it one row + Add a recipe; no count, no Add a recipe card, no What I kept line; the first card's picture shows on a phone 390 by 844 without scrolling"
   },
   {
    "id": "AC2",
-   "title": "+ Add and New recipe",
-   "text": "Given My recipes, when I tap + Add, then a small menu opens under it with New recipe, Screenshot, Link and X; New recipe opens Recipe builder with no name, no foods and no steps"
+   "title": "+ Add a recipe and New recipe",
+   "text": "Given Recipes, when I tap + Add a recipe, then a small menu opens under it with New recipe, Screenshot, Link and X; New recipe opens Recipe builder with no name, no foods and no steps"
   },
   {
    "id": "AC3",
+   "title": "Search and Source",
+   "text": "Given Recipes, when I type in the search, then it finds in my recipes, others' and my meals; when I open the filter icon, then Source comes first with All, My recipes, Others and My meals and their numbers, then Sort, then the filters of now"
+  },
+  {
+   "id": "AC4",
    "title": "Save and Draft",
    "text": "Given the empty Recipe builder, when it has a name and a food and I tap Save to My recipes, then My recipes has the recipe once; when I leave it with a food and no Save, My recipes has it once, marked Draft; with no food, nothing is written"
   },
   {
-   "id": "AC4",
+   "id": "AC5",
    "title": "Screenshot and Link",
    "text": "Given the + Add menu, when I tap Screenshot or Link, then each does what Use a screenshot and Paste a link do in main"
   },
   {
-   "id": "AC5",
+   "id": "AC6",
    "title": "The long press menu",
    "text": "Given any tab, when I press and hold Recipes in the bottom menu, then a small menu Add a recipe opens above it with New recipe, Screenshot, Link and X; a tap on one opens it; X or a tap outside closes it and nothing else happens; a short tap opens Recipes as now"
   },
   {
-   "id": "AC6",
+   "id": "AC7",
    "title": "Stored data",
    "text": "Given Save to My recipes, when the app is closed and opened, on the phone and from the account, then the recipe is there once and every other recipe, meal and photo is as it was; nothing is written before Save"
   },
   {
-   "id": "AC7",
+   "id": "AC8",
    "title": "Three languages",
-   "text": "Given Srpski and German at 360 px, when the top row and the menu show, then the search and + Add stay on one row, the three tiles stay one size, their words fit, and each is 44 px or more"
+   "text": "Given Srpski and German at 360 px, when the search, + Add a recipe, Source and the menu show, then every word fits, the three tiles stay one size, and each is 44 px or more"
   }
  ],
  "unchanged": [
@@ -59,15 +64,16 @@
   "The Plate's Steps card (Draft the steps, Write my own).",
   "What a screenshot and a link read, and where the recipe goes.",
   "The long press on Plate and its camera menu.",
-  "The lists My recipes, Others, My meals, and the recipe cards."
+  "What a recipe card and a meal card show and where they open."
  ],
  "checks": "Full: Save to My recipes writes a recipe. Unit tests (an empty recipe through an account in memory), the build, every walkthrough with a new one, the German sweep at 360 px. What the checks cannot show: whether people find the long press; a long press on a phone with a slow touch.",
  "details": [
   "The menu: three tiles of one width, the icon above the word, as in the Plate's camera menu, so a long word in Srpski or German has room. + Add and the long press open the same menu.",
   "The menu takes the place, the arrow, the timing and the closing of the Plate's camera menu (DT309), with three tiles.",
   "Recipe builder says its name at every door (product model, Recipe builder).",
-  "Sort (Newest) and Filters move inside the search, behind its icon; they work as now.",
-  "Cards follow D15 (DT365, built first): every card's picture 150 high, a photo or none."
+  "Cards follow D15 (DT365, built first): every card's picture 150 high, a photo or none.",
+  "Sort and the filters open from the icon in the search, as one panel: Source, Sort, then the groups of now.",
+  "The row + Add a recipe is the look of Add a photo (D15): one way to add something, everywhere."
  ],
- "model": "R8, now: There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.<br><b>R8, new:</b> No Kitchen item in the bottom menu. A recipe can start empty: New recipe opens Recipe builder as an empty template. + Add at the top of My recipes opens New recipe, Screenshot, Link in a small menu; a long press on Recipes in the bottom menu opens the same three in a small menu, from any tab. The other starts stay where they are managed: a meal I ate and the Plate. Once it has a food, it waits in My recipes as a Draft until Save to My recipes (R9, DT364).<br><b>Recipe builder, new:</b> its doors add New recipe."
+ "model": "R8, now: There is no empty New recipe button and no Kitchen item in the bottom menu. Preparing starts from a dish. Add a recipe, in Recipes, takes one in from a link or screenshots.<br><b>R8, new:</b> No Kitchen item in the bottom menu. A recipe can start empty: New recipe opens Recipe builder as an empty template. + Add a recipe, a row under the search in Recipes, opens New recipe, Screenshot, Link in a small menu; a long press on Recipes in the bottom menu opens the same three in a small menu, from any tab. The other starts stay where they are managed: a meal I ate and the Plate. Once it has a food, it waits in My recipes as a Draft until Save to My recipes (R9, DT364).<br><b>Recipe builder, new:</b> its doors add New recipe."
 }

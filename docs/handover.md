@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 11:52 (D15 by state: no photo one row, a photo 4:3, on every screen)
+## State, 4 December 2026, 12:12 (DT363 redrawn: Recipes one list, full width search, Source in Filters, + Add a recipe row)
+
+- Coach Milan 11:59 to 12:06: the three chips pre-filter the search; option 1 chosen: one list, everything by default, Source in Filters. + Add stays in the screen (the title line keeps its job), its own row under the search, the look of Add a photo, not fixed (the long press on Recipes reaches it from anywhere). Then: Draw it.
+- DT363 (Stories319, h 5793; canvas 1796382565-d85d): 2a one list (a meal card among the recipes), search full width without its card, + Add a recipe row; 2b the menu under the row; 2c empty Recipe builder; 3 the long press; 4 new: Source in Filters (4a the filter icon, 4b the panel: Source All 5, My recipes 2, Others 0, My meals 3; Sort Newest, Most made; then the groups of now). AC1 to AC8. DT364 n6a, n6m, n7a use the same top.
+- shotDT364.cjs: TOP2 (one list, search, add row, panel with Source), mealTile; ADDMENU centred under the row.
+- All three boards wait for his look; then a Go on DT365 first.
+
+## Before that, 4 December 2026, 11:52 (D15 by state: no photo one row, a photo 4:3, on every screen), still true
 
 - Coach Milan 11:45: state 1 no photo, state 2 a photo, as the rule; Yes, redraw. DT365 (Stories321, h 4537): 2a a recipe's page with no photo shows the row 48 high (no tall block, no Add tile); 2d the same row on the Plate; spec block State 2 and State 1; Proposed 4, D15 text, AC3 by state. DT364 (Stories320, h 7878): 4a Lazy Burek's page with the row, so 4a and 4b match. Cards stay 150 high. Canvas 1796381290-0892.
 - All three wait for his look; then a Go on DT365 (code, its own release first), then on the package.
