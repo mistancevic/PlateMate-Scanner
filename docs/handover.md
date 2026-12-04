@@ -87,7 +87,12 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 12:52 (DT364: the empty PD card complete in grey; On your plate and Meal and day always there)
+## State, 4 December 2026, 12:58 (DT364: the CTA centred inside the grey card; the letters as dashes; a fit check)
+
+- Coach Milan 12:55: the CTA in the grey PD card touched the card's edge (my nowrap, unchecked); no invented numbers means no invented letters either. Fixed: the CTA centred, it wraps, 45 px from each edge at 390 and 46 at 360; the four letters are dashes. 6c, 6e and DT363 2c redrawn (canvas 1796385399-7052).
+- New board rule in docs/ticket-form.md (part 3): every word drawn into a screen is checked at 390 and 360 px before publishing, centred where the rule says, 12 px or more from its box's edges. FIT in shotDT364.cjs does it.
+
+## Before that, 4 December 2026, 12:52 (DT364: the empty PD card complete in grey; On your plate and Meal and day always there), still true
 
 - Coach Milan 12:46 to 12:47: the empty card either a plain label with the CTA, or greyed but complete; the box's title always there; no popping in and out. Chosen: greyed and complete. DT364 6c, 6e (Stories320, h 6764; canvas 1796384963-ed60): Meal and day, the title On your plate and the PD card complete in grey (PD and a dash, This plate, Energy, Weight, Protein as dashes, the letters row in grey; + Add a food to see its PD and numbers in the sentence's place). 6d: same places, colour and values only; Fit to my target and the plate's tools come under the card. The lead line is the same on 6c, 6d, 6e. Proposed 10 and AC9 rewritten. DT363 2c the same screen.
 
