@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 12:58 (DT364: the CTA centred inside the grey card; the letters as dashes; a fit check)
+## State, 4 December 2026, 13:10 (Go 13:03: the check's fixes on the boards; releases DT365, DT364 A, DT364 B, DT363)
+
+- Coach Milan 12:59: double check scope and breakage before the code; plan the releases. Found: (1) the title line's Maintain · PD is the only door to Your daily reference (GoalsEditor, setGoalsOpen); (2) with No meal selected gone, no way to take a meal off; (3) in one list a dish saved as a recipe would show twice; (4) drafts must stay private; (5) Today's Open line says Go on ›. 13:03: "Yes. Go".
+- On the boards (canvas 1796385977-0867): DT364 rows 8 to 10 (8 Your daily reference in the menu under Me; 9 the chosen meal tapped again is taken off; 10 Today: Finish it ›), Proposed 11 to 14, AC1 to AC14, Checks split into DT364 A and B. DT363: Proposed 1 and AC1 with the once-only rule; built as 0.3.220.
+- Release order agreed: 0.3.217 DT365 (D15, Middle); 0.3.218 DT364 A (the Plate's look, no stored data, Middle); 0.3.219 DT364 B (the Plate builds recipes, Full, product model lines at its start); 0.3.220 DT363 (Recipes, R8 at its start). Each in three languages, the full walkthrough run, a merge report.
+- Next: DT365 code, D15 into docs/rules/design.md.
+
+## Before that, 4 December 2026, 12:58 (DT364: the CTA centred inside the grey card; the letters as dashes; a fit check), still true
 
 - Coach Milan 12:55: the CTA in the grey PD card touched the card's edge (my nowrap, unchecked); no invented numbers means no invented letters either. Fixed: the CTA centred, it wraps, 45 px from each edge at 390 and 46 at 360; the four letters are dashes. 6c, 6e and DT363 2c redrawn (canvas 1796385399-7052).
 - New board rule in docs/ticket-form.md (part 3): every word drawn into a screen is checked at 390 and 360 px before publishing, centred where the rule says, 12 px or more from its box's edges. FIT in shotDT364.cjs does it.

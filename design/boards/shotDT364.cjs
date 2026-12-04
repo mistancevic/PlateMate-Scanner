@@ -363,5 +363,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await CUT(p); await shot(p, "n6d"); await p.context().close();
     p = await open("/plate", "none"); await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, null, false); await EMPTYRB(p, { name: "Skyr bowl", mark: true }); await PDEMPTY(p, size, true);
     await STEPS2(p, { mark: false, steps: ["Stir the skyr smooth."], ends: ["Save to My recipes"], off: "Save waits for a name and a food." }); await shot(p, "n6e"); await p.context().close(); });
+  // Coach Milan 13:03, Yes. Go: the fixes found in the check go on the board first
+  await run("n8", async () => {
+    let p = await open("/plate", "bowl"); await NOREF(p); await p.locator("header .menu-button").click(); await sleep(700);
+    const menuInfo = await p.evaluate((OUT) => { const btns = [...document.querySelectorAll("main button, main a")].filter((b) => b.getBoundingClientRect().width > 200 && b.offsetParent);
+      const me = btns.find((b) => /^Me\b/.test(b.innerText.trim())) || btns[0]; if (!me) return "none"; const it = me.cloneNode(true);
+      const leaf = [...it.querySelectorAll("*")].concat([it]).find((e) => e.children.length === 0 && e.textContent.trim().length > 1); if (leaf) leaf.textContent = "Your daily reference"; [...it.querySelectorAll("small")].forEach((sm) => sm.textContent = "PD, energy and protein for each day");
+      it.style.cssText += ";" + OUT + ";outline-offset:-3px"; me.insertAdjacentElement("afterend", it); return btns.slice(0, 8).map((b) => b.innerText.trim().split("\n")[0]).join(" / "); }, OUT);
+    console.log("MENU", menuInfo); await p.evaluate((TAPS) => { const it = [...document.querySelectorAll("button, a")].find((b) => b.innerText.trim().startsWith("Your daily reference")); if (it) it.style.cssText += ";" + TAPS; }, TAPS); await shot(p, "n8a", false); await p.context().close();
+    p = await open("/plate", "bowl"); await p.locator("header .ref").click(); await sleep(800); await NOREF(p); await shot(p, "n8b", false); await p.context().close();
+    p = await open("/plate", "bowl"); await NOREF(p); await p.locator(".plan-line-pen").click(); await sleep(600); await p.getByText("Dinner", { exact: true }).first().click(); await sleep(900);
+    await p.evaluate(() => { const none = [...document.querySelectorAll("main button, main li, main div")].filter((e) => /^✓?\s*No meal selected$/.test(e.innerText.trim()) && e.getBoundingClientRect().height < 80).pop(); if (none) { const nx = none.nextElementSibling; if (nx && /Nothing counts/.test(nx.innerText)) nx.remove(); none.remove(); }
+      [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && /^This goes into today/.test(e.textContent.trim())).forEach((e) => e.remove()); });
+    await p.evaluate((TAPS) => { const r = [...document.querySelectorAll("main *")].filter((e) => /^✓\s*Dinner/.test((e.innerText || "").trim()) && e.getBoundingClientRect().height < 80 && e.getBoundingClientRect().width > 250).pop(); if (r) r.style.cssText += ";" + TAPS + ";outline-offset:-3px"; }, TAPS); await shot(p, "n8c", false); await p.context().close();
+    p = await open("/plate", "bowl"); await NOREF(p); await UNSET2(p); await p.locator(".plan-line-pen").click(); await sleep(800);
+    await p.evaluate((OUT) => { const none = [...document.querySelectorAll("main button, main li, main div")].filter((e) => /^✓?\s*No meal selected$/.test(e.innerText.trim()) && e.getBoundingClientRect().height < 80).pop(); const box = none.parentElement; const nx = none.nextElementSibling; if (nx && /Nothing counts/.test(nx.innerText)) nx.remove(); none.remove();
+      [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && /^Nothing counts\. You are just looking\.$/.test(e.textContent.trim())).forEach((e) => e.remove());
+      const t = [...document.querySelectorAll("main *")].find((e) => e.children.length === 0 && e.textContent.trim() === "No meal selected"); if (t) t.textContent = "Choose a meal and a day";
+      const ml = document.querySelector(".plan-line.meal-line"); if (ml) ml.style.cssText += ";" + OUT; box.style.cssText += ";" + OUT; }, OUT); await shot(p, "n8d", false); await p.context().close();
+    p = await open("/today", "bowl"); await NOREF(p); console.log("TODAY", (await txt(p)).slice(0, 400));
+    console.log("go", await p.evaluate((OUT) => { const b = [...document.querySelectorAll("main button")].find((x) => /^Go on ›$/.test(x.innerText.trim())); if (!b) return "none"; b.textContent = "Finish it ›"; b.style.cssText += ";" + OUT; return "ok"; }, OUT)); await shot(p, "n8e", false); await p.context().close(); });
   await server.kill(); await b.close();
 })();
