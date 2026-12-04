@@ -584,7 +584,7 @@ function PickSheet({ p, slot, slots, day, planned, target, unit, held, close, pu
   const leftPd = need && need.kcal > 0 ? (need.protein > 0 ? density(need.protein, need.kcal) : 0) : target;
   // DT79: a batch recipe comes in the pieces closest to what this slot has left, 4 sarmas
   const sized = (m: PlannedMeal) => (isBatch(m) ? withPieces(m, piecesFor(m, need), false) : m);
-  const mine = p.state.meals.filter((m) => m.from !== "coach").map((m) => ({ meal: m, planned: sized(fromMeal(m, "mine")) }));
+  const mine = p.state.meals.filter((m) => m.from !== "coach" && !m.draft).map((m) => ({ meal: m, planned: sized(fromMeal(m, "mine")) }));
   const coach = p.state.meals.filter((m) => m.from === "coach").map((m) => ({ meal: m, planned: sized(fromMeal(m, "coach")) }));
   // R20 (0.2.48, board RS19, R20d): a meal with a clear answer says so where you pick it
   const reads = carryReads(p.state.meals, p.state.feedback);

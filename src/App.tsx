@@ -146,6 +146,7 @@ import { plateWhenOf, mealAt } from "./plateMode";
 const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(now); y.setDate(y.getDate() - 1); const time = d.toTimeString().slice(0, 5);
   return d.toDateString() === now.toDateString() ? w("app.loggedAt", { time }) : d.toDateString() === y.toDateString() ? w("app.loggedForYesterday", { time }) : w("app.loggedForDay", { day: dateText(d, { weekday: "long", day: "numeric", month: "long" }), time }); };
 import { unseenFromCoach } from "./coachNotes";
+import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
 import { activePlaces, inPlace, inferPlaces, placesOfNew, renameForPlace, usedIds, tripOn, tripOver, getPlacesOn, setPlacesOn, getTrip, setTrip, getStarted, setStarted, MIGRATED, type Trip } from "./places";
 import { Home, CircleUser, Menu, Users, CalendarDays } from "lucide-react";
@@ -453,7 +454,7 @@ export default function App() {
   // up never reports an empty copy as a loss.
   const healthTick = () => {
     const st = stateRef.current;
-    void reportAside(currentAside()).then(() => reportCounts({ recipes: st.meals.length, foods: st.foods.length, meals: st.feedback.length }, ymd(new Date())));
+    void reportAside(currentAside()).then(() => reportCounts({ recipes: st.meals.filter((m) => !m.draft).length, foods: st.foods.length, meals: st.feedback.length }, ymd(new Date())));
   };
   useEffect(() => { if (!cloudEnabled) healthTick(); }, []);
   const syncRecords = async (pull: boolean) => {
@@ -729,9 +730,11 @@ export default function App() {
     const weight = (xs: { grams: number }[]) => xs.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
     const batch = rec?.cook && rec.makes ? rec.cook.n / rec.makes.n : 1;           // DT81: the whole batch as cooked
     if (rec && servingsOf(rec) > 1 && weight(state.items) < weight(rec.items) * batch * 0.95) return;
+    // DT364 B (0.3.219): a recipe opened as Recipe builder keeps its amounts as written; the Plate does not round them
+    if (state.builder) return;
     const next = wholeOnPlate(state.items);
     if (next) setState((s) => ({ ...s, items: wholeOnPlate(s.items) ?? s.items }));
-  }, [state.items, state.fromRecipe, state.meals]);
+  }, [state.items, state.fromRecipe, state.meals, state.builder]);
   // the counter (0.2.5+r17, board M): what may leave the phone is sent while signed in, every minute and when the app hides
   useEffect(() => {
     // signed in on the live app; without accounts (local, walkthroughs) the local server counts
@@ -1903,6 +1906,30 @@ export default function App() {
   };
   // DT131 (0.2.113): foods about to land on a plate that has foods wait for one answer; on an empty plate they land at once
   const askPlate = (x: import("./screens/api").PlateAsk) => { if (!state.items.length) { x.apply("new"); return; } setPlateAsk(x); };
+  // DT364 B (0.3.219, board Stories320): a new plate lets go of the recipe's parts of the plate (steps, Makes, its photo, the
+  // door); a plate with steps keeps its draft in My recipes, made and followed here (src/plateRecipe.ts)
+  const prevPlate = useRef(state);
+  useEffect(() => {
+    const prev = prevPlate.current; prevPlate.current = state;
+    setState((s) => syncDraft(newPlateParts(prev, s), new Date().toISOString(), uid, autoTitleOf(s.items)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder]);
+  // DT364 B: a door opens the Plate as Recipe builder, with the Steps card open. A plate with foods asks first, as a recipe
+  // onto the Plate does (AC10); Start a new plate keeps the plate before in My recipes
+  const openBuilderNow = (m: Meal, b: Builder) => {
+    setFilling(null); setPlateRecipeId(null); setCookNow(false);
+    setState((s) => plateOfRecipe(s, m, b, uid));
+    setKind(m.kind ?? "meal"); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
+  };
+  const openBuilder = (m: Meal, b: Builder) => {
+    const here = (b.door === "draft" && state.draftId === m.id) || (b.door === "edit" && state.builder?.door === "edit" && state.builder.recipeId === m.id);
+    if (here) { setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return; }
+    if (!state.items.length) { openBuilderNow(m, b); return; }
+    setPlateAsk({ kind: "recipe", only: "new", what: wn("plate.arrRecipe", m.items.length, { title: m.title }), backTo: "recipe",
+      back: () => { setPlateAsk(null); if (b.door === "prep") setTab("recipes"); else { setLanding({ id: m.id, line: "", quiet: true }); setTab("recipes"); } },
+      apply: (how) => { if (how === "new") openBuilderNow(m, b); } });
+    setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
+  };
   // DT196 (0.3.37): a phone that has not opened the app for 30 days signs out, the usual way (saves first, clears the phone);
   // when the save cannot finish (offline) it stays signed in and tries at the next start. Every start marks the day.
   const idleRef2 = useRef(false);
@@ -2446,6 +2473,7 @@ export default function App() {
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
+    openBuilder,
     // DT131: a recipe onto a plate that has foods asks first; Add puts its foods next to yours, without the recipe's link
     openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan" }) => {
       const cook = !!opts?.cook;
@@ -2684,7 +2712,8 @@ export default function App() {
         const f = s.feedback.find((x) => x.id === id); if (!f || f.recipeId) return s;
         // DT312.14 (0.3.201): a dish saved from its meal's page is the recipe the Eat page kept: the foods that are in it, with
         // their parts; a food marked optional stays in the recipe's optional list (the card's meal carries that list)
-        const meal: Meal = f.ask?.recipe ? { ...structuredClone(f.ask.recipe), id: uid(), savedAt: new Date().toISOString() } : { ...structuredClone(f.meal), items: structuredClone(f.meal.items.filter((i) => !i.optional)), id: uid(), savedAt: new Date().toISOString(), from: undefined };
+        // DT364 B: a meal cooked from a draft carries no Draft into the recipe it is saved as
+        const meal: Meal = f.ask?.recipe ? { ...structuredClone(f.ask.recipe), id: uid(), savedAt: new Date().toISOString(), draft: undefined } : { ...structuredClone(f.meal), items: structuredClone(f.meal.items.filter((i) => !i.optional)), id: uid(), savedAt: new Date().toISOString(), from: undefined, draft: undefined };
         return { ...s, meals: [meal, ...s.meals], feedback: s.feedback.map((x) => (x.id === id ? { ...x, recipeId: meal.id } : x)) };
       });
       notify(w("app.savedInMyRecipes"));

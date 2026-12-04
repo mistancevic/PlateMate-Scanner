@@ -214,8 +214,6 @@ export function RecipesScreen(p: AppApi) {
   const dishes = useMemo(() => { return dishesOf(state.feedback, state.meals); }, [state.feedback, state.meals]);
   const [dishOpen, setDishOpen] = useState<string | null>(null);
   const [dishQ, setDishQ] = useState("");
-  // Recipe builder for a dish: a draft that lives here until Save; Cancel leaves it and nothing is written
-  const [builder, setBuilder] = useState<Meal | null>(null);
   const othersOf = (made: string | null) => Boolean(made && made !== ME);
   const setBar = (f: Filters) => { setBarState(f); const lst = f.madeBy === ME ? "mine" : othersOf(f.madeBy) ? "others" : list; if (lst !== list) setListState(lst); if (f.madeBy !== bar.madeBy || lst !== list) toUrl(f.madeBy, lst); };
   const setList = (lst: List) => { setDishOpen(null); setListState(lst); setBarState((f) => ({ ...f, madeBy: null })); toUrl(null, lst); };
@@ -237,7 +235,10 @@ export function RecipesScreen(p: AppApi) {
     const vid = (m.steps?.length ?? 0) > 0 && allStepPics(m, m.steps!) ? stepPicOf(m, m.steps![m.steps!.length - 1])!.src : null;
     const st = isCoach ? pubState(m.id, Boolean(m.publish)) : null;
     return (
-      <button type="button" className="card recipe-tile" key={m.id} onClick={() => setOpenId(m.id)} aria-label={w("recipes.open", { title: m.title })}>
+      <button type="button" className={`card recipe-tile${m.draft ? " recipe-tile-draft" : ""}`} key={m.id} onClick={() => (m.draft ? p.openBuilder(m, { door: "draft" }) : setOpenId(m.id))} aria-label={m.draft ? w("recipes.openDraft", { title: m.title }) : w("recipes.open", { title: m.title })}>
+        {/* DT364 B (0.3.219, board Stories320, DT364.7a): a draft: Draft in the top right corner of its picture; the whole
+            card opens it on the Plate, one place to go */}
+        {m.draft && <span className="tile-draft-tag">{w("recipes.draft")}</span>}
         {/* DT254 (0.3.105, board Stories187; Coach Milan 13:06): a recipe with a steps video has ▶ in the middle of its cover */}
         {vid
           ? <span className="recipe-tile-cover"><img src={photo ?? vid} alt="" />{coverIsDrawn(m) && own[0] === photo && <span className="tile-drawn">{w("recipes.drawnByChef")}</span>}<span className="tile-play" aria-hidden="true">▶</span></span>
@@ -247,10 +248,10 @@ export function RecipesScreen(p: AppApi) {
         <div className="recipe-tile-body">
           <div className="card-top"><b className="tile-name">{recipeName(m, p.state.meals)}</b><ChevronRight size={20} className="tile-go" /></div>
           {/* R21 (0.2.49, board RS20): a tile says what one portion is; the foods are on the recipe's page */}
-          <small>{(() => { const o = portionOf(m); return o ? w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n }) : wn("recipes.nFoods", m.items.length); })()}{rating ? ` · ${rating}` : ""}{n ? ` · ${wn("recipes.madeTimes", n)}` : ""}</small>
+          {m.draft ? <small className="tile-draft-line">{wn("recipes.nFoods", m.items.length)}, {wn("recipes.nSteps", (m.steps ?? []).length)} · {w("recipes.finishOnPlate")}</small> : <small>{(() => { const o = portionOf(m); return o ? w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n }) : wn("recipes.nFoods", m.items.length); })()}{rating ? ` · ${rating}` : ""}{n ? ` · ${wn("recipes.madeTimes", n)}` : ""}</small>}
           {/* DT202 (0.3.75): From the kitchen, or On paper */}
           {/* DT346 (0.3.210): Meal or Recipe first, then From the kitchen or On paper, side by side */}
-          {(() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</small><small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small></span>; })()}
+          {!m.draft && (() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</small><small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small></span>; })()}
           {m.idea && <small className="tile-state">{m.idea.from === "photo" ? w("recipes.anIdeaFromAPhoto") : w("recipes.chefSIdea")}</small>}
           {m.members && <small className="tile-state live">{m.members.named ? w("recipes.sharedWithMembers") : w("recipes.sharedWithMembersNoName")}</small>}
           {st && <small className={`tile-state ${st}`}>{st === "live" ? w("recipes.liveOnChefmealanCom") : st === "down" ? w("recipes.takenDown") : st === "waiting" ? w("recipes.waitingFor", { who: approver }) : st === "back" ? w("recipes.sentBackBy", { who: approver }) : w("recipes.draft")}</small>}
@@ -338,17 +339,14 @@ export function RecipesScreen(p: AppApi) {
     takeDown={() => { fetch(`/api/members/${encodeURIComponent(member.id)}`, { method: "DELETE" }).then(() => { setMemberOpen(null); loadMembers(true); p.notify(w("recipes.takenDownForEveryMember")); }).catch(() => {}); }} />;
   if (servedOpen && !opened) return <ServedOne p={p} id={servedOpen} back={() => setServedOpen(null)} />;
   if (menuOpen && !opened && (p.state.servedMenus ?? []).some((m) => m.visit === menuOpen)) return <ServedMenu p={p} visit={menuOpen} back={() => setMenuOpen(null)} />;
-  // DT346.6b (0.3.211): Recipe builder for a dish of My meals. Save to My recipes writes one recipe, with the dish's key; the
-  // meals I ate are not touched. Cancel goes back to the dish.
-  if (builder) {
-    const d = dishes.find((x) => { return x.key === builder.fromMeal?.key; });
-    return <RecipePage key={builder.id} meal={builder} cards={[]} foods={state.foods} cook={false} state={null} pub={null} approver={approver} direct={cook.direct}
-      builder={{ line: d ? wn("recipes.builderFromMeal", d.n) : w("recipes.builderFromMealOnce"), save: w("recipes.saveToMyRecipes") }}
-      onPatch={(patch) => { const m = { ...builder, ...patch, id: builder.id, savedAt: new Date().toISOString() } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setBuilder(null); setDishOpen(null); setOpenId(m.id); }}
-      onRename={(t) => setBuilder((b) => (b ? { ...b, title: t } : b))} onMakeIt={() => {}} onPublish={() => {}} onDelete={null} close={() => setBuilder(null)} />;
-  }
+  // DT364 B (0.3.219): Recipe builder for a dish of My meals is the Plate now (Prep steps below); the page in edit is gone
   const dishShown = dishOpen && !opened ? dishes.find((x) => { return x.key === dishOpen; }) ?? null : null;
-  if (dishShown) return <DishPage p={p} d={dishShown} back={() => setDishOpen(null)} prep={() => setBuilder(draftOfDish(dishShown, uid(), new Date().toISOString()))} />;
+  // DT364 B (0.3.219, board Stories320, DT364.5b): Prep steps opens the Plate as Recipe builder with the dish's foods and photo;
+  // a dish that has a draft opens its draft
+  if (dishShown) return <DishPage p={p} d={dishShown} back={() => setDishOpen(null)} prep={() => { const dr = state.meals.find((m) => m.draft && m.fromMeal?.key === dishShown.key);
+    if (dr) { p.openBuilder(dr, { door: "draft" }); return; }
+    const ph = dishShown.cards.find((f) => f.photo)?.photo;
+    p.openBuilder({ ...draftOfDish(dishShown, uid(), new Date().toISOString()), ...(ph ? { photo: ph } : {}) }, { door: "prep", dish: { key: dishShown.key, title: dishShown.title, n: dishShown.n } }); }} />;
   // DT346.6c: a recipe made from a dish of My meals says so, and leads back to the dish
   const fromDishOf = (m: Meal) => { const k = m.fromMeal?.key; const d = k ? dishes.find((x) => x.key === k) : null;
     return d ? { label: wn("recipe.fromMyMeal", d.n, { title: d.title }), open: () => { setOpenId(null); setListState("meals"); toUrl(null, "meals"); setDishOpen(d.key); } } : null; };

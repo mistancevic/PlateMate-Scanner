@@ -52,7 +52,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const closeMore = async (p) => { const x = p.locator(".add-more-top button").first(); if (await x.count()) { await x.click(); await p.waitForTimeout(300); } };
   const setMeal = async (p, meal) => { await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); await p.locator(".meal-line-open .pcal-row").filter({ hasText: new RegExp("^\\s*(✓\\s*)?" + meal) }).first().click(); await p.waitForTimeout(600); };
   // the Plate's main step: the one filled, pinned button
-  const mainStep = (p) => p.locator(".plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary").first();
+  // changed by DT364 B (0.3.219): a plate with steps is a recipe; its end is Save to My recipes and Prepare it › (.rb-prepare)
+  const mainStep = (p) => p.locator(".plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary, .plate-end-recipe .rb-prepare").first();
   const box = (p, loc) => loc.evaluate((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e), nav = document.querySelector("nav").getBoundingClientRect(); return { h: Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom), radius: parseFloat(cs.borderTopLeftRadius), pos: cs.position, weight: cs.fontWeight, left: Math.round(r.left), navTop: Math.round(nav.top), filled: e.classList.contains("pill-primary") }; });
   const gone = async (p) => { const t = await body(p); return await p.locator(".phase-bar").count() === 0 && !/How do you want to eat it|Lock it and cook|Prepare it(?! ›)|Make it this way|Cooked\. Next: Eat|Eat: how was it/.test(t); }; // DT346 (0.3.210): Prepare it › is the main step again
   const buttonsOnly = async (p) => { const x = p.getByRole("button", { name: "Buttons only" }); if (await x.count()) { await x.first().click(); await p.waitForTimeout(400); } };
@@ -139,9 +140,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       ok(bb.pos === "fixed" && tb <= bb.top, `DT312 AC3: the field I type the steps in comes into view clear of the pinned button (its end at ${tb}, the button from ${bb.top})`); }
     await tap(p, "Keep my steps");
     const stepsCard = p.locator(".plate-steps");
-    ok(/Fry the salmon for 3 minutes on each side\./.test(await stepsCard.innerText()) && await stepsCard.getByRole("button", { name: "Change the steps" }).count() === 1 && await stepsCard.getByRole("button", { name: /Show all 4/ }).count() === 1 && /\/plate/.test(p.url()) && await gone(p), "DT312 AC5: Write my own, Keep my steps: the step shows in the Plate's Steps card, with Change the steps and Show all");
-    await stepsCard.getByRole("button", { name: /Show all 4/ }).click(); await p.waitForTimeout(300);
-    ok(/Salt at the table\./.test(await stepsCard.innerText()), "DT312 AC5: Show all shows the four steps in place");
+    // changed by DT364 B (0.3.219): kept steps make the plate a recipe; the Steps card shows them all in the steps editor
+    ok(/Fry the salmon for 3 minutes on each side\./.test(await stepsCard.innerText()) && await stepsCard.locator(".st-field").count() === 4 && /Salt at the table\./.test(await stepsCard.innerText()) && /\/plate/.test(p.url()) && await gone(p), "DT312 AC5, changed by DT364 B: Write my own, Keep my steps: the four steps show in the Plate's Steps card, in the steps editor");
     await mainStep(p).click(); await p.waitForTimeout(1300);
     ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && await gone(p), "DT312 AC6: the same cook on Get it ready for a new dish");
     await buttonsOnly(p); await toEnd(p); await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
@@ -152,7 +152,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(/Which meal was it\?/.test(await body(p)) && await p.locator(".open-which .pcal-row").count() >= 3 && (await st(p)).feedback.length === 0, "DT312 AC11, B177 AC8: I ate it asks Which meal was it? in its line, before it logs");
     await p.locator(".open-which .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(2200);
     s = await st(p); f = s.feedback.find((x) => x.status === "eaten");
-    ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && !f.recipeId && s.meals.length === 2, "DT312 AC11: a tap on Lunch logs it as lunch; nothing is saved in My recipes by itself");
+    ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && (!f.recipeId || s.meals.some((m) => m.id === f.recipeId && m.draft)) && s.meals.filter((m) => !m.draft).length === 2 && s.meals.filter((m) => m.draft).length === 1, "DT312 AC11, changed by DT364 B: a tap on Lunch logs it as lunch; nothing is saved in My recipes by itself: the steps I wrote wait there as a Draft");
     await p.reload(); await p.waitForTimeout(1800); s = await st(p);
     ok(!/could not be read/.test(await body(p)) && s.feedback.filter((x) => x.status === "eaten").length === 1 && s.feedback[0].taste === "" && await p.locator(".meal-how").count() === 1, "B178 AC5: logged from the strip with Which meal was it?, the app closed and opened: no red message, the meal is there");
     await p.locator(".meal-how").first().click(); await p.waitForTimeout(900);
@@ -161,7 +161,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await p.locator(".pm-makes input").count() === 2 && /It makes/.test(await p.locator(".pm-makes").innerText()), "DT312 AC15: with It makes N");
     await p.locator(".pm-makes input").first().fill("2"); await p.getByRole("button", { name: "Good", exact: true }).click(); await p.locator(".pm-save-changes").click(); await p.waitForTimeout(1300);
     s = await st(p); const kept = s.meals.find((m) => !["m-burek", "m-om"].includes(m.id));
-    ok(!!kept && kept.makes?.n === 2 && kept.items.length === 2 && (kept.steps ?? []).length === 4, "DT312 AC15: Save: the dish is in My recipes, it makes 2, with the steps written on the Plate");
+    ok(!!kept && kept.makes?.n === 2 && kept.items.length === 2 && (kept.steps ?? []).length === 4 && !kept.draft && s.meals.length === 3, "DT312 AC15, DT364 B: Save: the dish is in My recipes once (its Draft taken off), it makes 2, with the steps written on the Plate");
     await p.context().close();
 
     // ---- AC2, AC12: skyr and a banana, nothing to cook ----

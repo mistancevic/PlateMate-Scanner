@@ -20,7 +20,8 @@ import { Picture, pictureOfRecipe } from "./MealPicture";
 import type { AppApi } from "../screens/api";
 
 // the recipe a logged meal came from, as Today finds it
-export const recipeOfEaten = (f: Feedback, meals: Meal[]) => meals.find((m) => m.id === f.recipeId) ?? meals.find((m) => m.id === f.meal?.id || (!!f.meal?.title && m.title === f.meal.title)) ?? null;
+// DT364 B (0.3.219): a draft is not a recipe yet: a meal of it can still be saved, and the draft then goes
+export const recipeOfEaten = (f: Feedback, meals0: Meal[]) => { const meals = meals0.filter((m) => !m.draft); return meals.find((m) => m.id === f.recipeId) ?? meals.find((m) => m.id === f.meal?.id || (!!f.meal?.title && m.title === f.meal.title)) ?? null; };
 const isPic = (x: unknown): x is string => typeof x === "string" && /^(data:image\/|https:\/\/|blob:|\/)/.test(x);
 
 // DT282 (0.3.135, board Stories209; Coach Milan 11 November 21:40, Go): the same page opens a cook from the recipe's Your
@@ -64,12 +65,22 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
         const base = structuredClone(f.ask.recipe), id = uid();
         const items = f.ask.changed || k.drinkIn ? base.items : base.items.filter((i) => !(f.ask!.drinks ?? []).includes(i.food.name));
         const weight = items.reduce((n, i) => n + i.grams, 0);
-        const kept: Meal = f.ask.changed ? { ...base, id, savedAt: now } : { ...base, id, savedAt: now, items, portion: makes ? Math.round(weight / makes.n) : weight, ...(makes ? { makes } : {}) };
-        p.setState((s0) => ({ ...s0, meals: [kept, ...s0.meals], feedback: s0.feedback.map((x) => (x.id === f.id ? { ...x, recipeId: id } : x)) }));
+        const kept: Meal = f.ask.changed ? { ...base, id, savedAt: now, draft: undefined } : { ...base, id, savedAt: now, draft: undefined, items, portion: makes ? Math.round(weight / makes.n) : weight, ...(makes ? { makes } : {}) };
+        p.setState((s0) => ({ ...s0, meals: [kept, ...s0.meals.filter((m) => !(m.draft && m.title === kept.title))], feedback: s0.feedback.map((x) => (x.id === f.id ? { ...x, recipeId: id } : x)) }));
         p.notify(w("app.savedInMyRecipes"));
       } else {
-        p.saveCardAsRecipe(f.id);
-        if (makes) p.setState((s0) => { const rid = s0.feedback.find((x) => x.id === f.id)?.recipeId; return rid ? { ...s0, meals: s0.meals.map((m) => (m.id === rid ? { ...m, makes } : m)) } : s0; });
+        // DT364 B (0.3.219): a meal cooked from a draft (the plate's recipe not saved yet): Yes, save it takes Draft off that
+        // recipe, so it is kept once
+        const dr = f.recipeId ? p.state.meals.find((m) => m.id === f.recipeId && m.draft) : undefined;
+        // what the cooked meal knows and the draft does not (Chef Mealan's kitchen, who made it, the herbs) joins the recipe
+        const extra = !dr ? {} : Object.fromEntries((["kitchen", "byChef", "cooking", "stepsKitchen", "stepMarks", "moves", "stepParts", "way", "kind", "goodFor"] as const).filter((k) => f.meal[k] !== undefined && dr[k] === undefined).map((k) => [k, structuredClone(f.meal[k])]));
+        if (dr) { p.setState((s0) => ({ ...s0, meals: s0.meals.map((m) => (m.id === dr.id ? { ...m, ...extra, draft: undefined, ...(makes ? { makes } : {}) } : m)), ...(s0.draftId === dr.id ? { draftId: undefined } : {}) })); p.notify(w("app.savedInMyRecipes")); }
+        else {
+          p.saveCardAsRecipe(f.id);
+          if (makes) p.setState((s0) => { const rid = s0.feedback.find((x) => x.id === f.id)?.recipeId; return rid ? { ...s0, meals: s0.meals.map((m) => (m.id === rid ? { ...m, makes } : m)) } : s0; });
+        }
+        // the plate's draft of the same dish has done its job once I kept it: it leaves My recipes, so the dish is there once
+        p.setState((s0) => ({ ...s0, meals: s0.meals.filter((m) => !(m.draft && m.title === f.meal.title)), ...(s0.draftId && s0.meals.some((m) => m.id === s0.draftId && m.draft && m.title === f.meal.title) ? { draftId: undefined } : {}) }));
       }
     }
     if (after?.tried && f.ask?.tried) { const t = { kind: f.ask.tried.kind, what: f.ask.tried.what, result: after.tried }, rid = f.ask.tried.recipeId;

@@ -8,6 +8,8 @@ export type Tab = "home" | "journey" | "plan" | "me" | "clients" | "meal" | "che
 export type SameAsk = { earlier: import("../pilot").Feedback; update: () => void; both: () => void; kind?: "slot" };
 // B146 (0.3.152): holds is what a photo read, as a list in words; with it the question shows as a screen of its own
 export type PlateAsk = { kind: "photo" | "recipe" | "slot" | "food" | "chat" | "said"; what: string; image?: string; holds?: string; apply: (how: "add" | "new" | "photo") => void;
+  // DT364 B (0.3.219): a door to Recipe builder only starts a new plate; Add to my plate is not offered
+  only?: "new";
   // B152 (0.3.216, board Stories318): the photo's foods that are on the plate already. all: every one; fresh: the new ones in
   // words (mixed salad), freshN how many; sameN: how many are the same; kcal against of: the photo against the plate, n portions
   same?: { all: boolean; fresh: string; freshN: number; sameN: number; kcal: number; of: number; n: number | null };
@@ -271,6 +273,8 @@ export interface AppApi {
   landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => void;
   // R5 (0.2.42): Today opens the recipe a meal came from, with no line
   openRecipePage: (id: string) => void;
+  // DT364 B (0.3.219): Edit recipe, Prep steps and a draft's card open the Plate as Recipe builder
+  openBuilder: (m: import("../pilot").Meal, b: import("../plateRecipe").Builder) => void;
   // Chef Mealan's pictures (0.2.18, board IM, IM11): the day's count, the recipe being drawn, Draw a picture
   cover: { count: { used: number; limit: number } | null; drawing: string | null; draw: (meal: Meal) => void; refresh: () => void };
   fill: (date: string, slotId: string, meal: import("../planned").PlannedMeal | null) => void;

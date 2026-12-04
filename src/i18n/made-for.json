@@ -5915,6 +5915,26 @@
     "screen.plate.tapAgainToTakeOff": {"en":"A tap on the chosen meal again takes it off.","area":"The Plate","where":"The Plate","release":"0.3.218"},
     "screen.plate.takeOff": {"en":"Take {meal} off","area":"The Plate","where":"The Plate","release":"0.3.218"},
     "screen.plate.addAFoodToSee": {"en":"Add a food to see its PD and numbers","area":"The Plate","where":"The Plate","release":"0.3.218"},
-    "screen.open.finishIt": {"en":"Finish it ›","area":"Words used across the app","where":"Across the app","release":"0.3.218"}
+    "screen.open.finishIt": {"en":"Finish it ›","area":"Words used across the app","where":"Across the app","release":"0.3.218"},
+    "screen.plate.newOnlyQ": {"en":"Start a new plate for it?","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.newOnlyHelp": {"en":"It opens on a plate of its own, to change its foods, servings and steps.","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.makes": {"en":"Makes","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.howManyItMakes": {"en":"How many servings it makes","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.eachServing": {"en":"Each serving: {kcal} kcal · {protein} g protein","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.writeTheFirstStep": {"en":"Write the first step","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.writeStepN": {"en":"Write step {n}","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.addAStep": {"en":"+ Add a step","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.draftTheSteps": {"en":"Draft the steps","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.recipeUpdatedOnPlate": {"en":"{title} is updated in My recipes.","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.saveAsANewOne": {"en":"Save as a new one","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.savedAsNewOne": {"en":"{name} is a new recipe in My recipes. {title} stays as it was.","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.saveWaitsForAFood": {"en":"Save waits for a food.","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.doorEdit": {"en":"From My recipes: {title}. Change what you like; Save asks to update it or to keep a new one.","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.doorPrep": {"en":"From my meal {title}, eaten once. Write its steps and how many servings it makes.|From my meal {title}, eaten {n} times. Write its steps and how many servings it makes.","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.doorDraft": {"en":"Your draft from My recipes. Finish it, then Save to My recipes.","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.plate.changeThePhoto": {"en":"Change the photo","area":"The Plate","where":"The Plate","release":"0.3.219"},
+    "screen.recipes.nSteps": {"en":"{n} step|{n} steps","area":"Recipes","where":"Recipes","release":"0.3.219"},
+    "screen.recipes.finishOnPlate": {"en":"Finish it on the Plate","area":"Recipes","where":"Recipes","release":"0.3.219"},
+    "screen.recipes.openDraft": {"en":"Open the draft {title} on the Plate","area":"Recipes","where":"Recipes","release":"0.3.219"}
   }
 }

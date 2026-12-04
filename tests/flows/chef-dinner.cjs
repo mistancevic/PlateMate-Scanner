@@ -98,8 +98,8 @@ const STEPS = { steps: [
   let t = await text(page);
   ok(await page.getByRole("button", { name: "Prepare it ›" }).count() === 1 && !/How do you want to eat it/.test(t), "DT89, DT312: a dinner you cook ends with Prepare it ›, not the bowl ways");
   ok(asked && asked.items.length === 5 && asked.items[4].name === "Penne, dry" && JSON.stringify(asked.cooking) === JSON.stringify(["dried oregano", "salt and pepper"]), "DT89, DT91: Chef Mealan was asked for the steps of the five foods, with the herbs");
-  await page.locator(".plate-steps").getByRole("button", { name: /Show all 4/ }).click(); await page.waitForTimeout(300);
-  const steps = await page.locator(".plate-steps .rp-steps li").allTextContents();
+  // changed by DT364 B (0.3.219): Chef Mealan's steps make the plate a recipe; the Steps card shows them all in the steps editor
+  const steps = await page.locator(".plate-steps .st-field").allTextContents();
   ok(steps.length === 4 && /cook \d+ g penne for 11 minutes/.test(steps[0]) && /150 g chicken breast/i.test(steps[2]), "DT89: four steps, at the plate's amounts: " + steps[0] + " / " + steps[2]);
   await CE.start(page); await CE.toEnd(page);
   // DT90: As the steps say; Save keeps the steps, the kitchen and who made it
