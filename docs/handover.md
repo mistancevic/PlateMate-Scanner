@@ -87,7 +87,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 09:20 (DT364: PD card as it is, menu top right; photo question)
+## State, 4 December 2026, 09:45 (DT364 redrawn: taps in orange, effects in blue, photo square, New recipe for recipe building)
+
+- Coach Milan 09:31 on Stories320: the tapped place and the tap's effect were outlined wrong; Maintain · PD still in a title line (7a); Go on › unclear; no tap shown on Edit recipe (4a); no photo on 4b and 5b though the recipe and the dish have one; 6b must meet the UX of building a recipe. He also asked if the PD card's line "High, above your plan" breaking over two lines is new: it is from before, main 0.3.216 does it too.
+- Redrawn (Stories320, h 7025; next board at y 223222; canvas 1796373713-f09d). New pictures n2a to n7b from shotDT364.cjs runs n2 to n7 (helpers TAPS/tapOn, PHOTO, SAY, UNSET2, STEPS2; open() takes plate "meal:<title>"; a "Not now" goal screen is closed). 4a is Lazy Burek's page cut between its photo and Edit recipe (n4a.png joined in python from n4a-full.png). 4b is Lazy Burek on the Plate, 5b Skyr oats with its photo. 6b New recipe: photo square and Name your recipe, Foods with search and three foods, Steps with Makes and the first step, Save off until a name and a food; no PD card and no Meal and day until the first food. 7a: Finish recipe ›. Rows 2, 3, 7 then 4, 5, 6. AC1 to AC11.
+- Rule written in docs/ticket-form.md (part 3): orange on the tapped place, blue only for what the tap did.
+- dist was rebuilt from main (it was a 3 December build).
+- DT363 (Stories319): 2b is now n6b.
+- Both boards wait for his look, then Go. No model change, no code before. pm217 still parked.
+
+## Before that, 4 December 2026, 09:20 (DT364: PD card as it is, menu top right; photo question), superseded where it differs
 
 - Coach Milan 09:13: the PD card design was broken, with mess added for no reason; the menu floated instead of staying top right. Fixed on Stories320 (h 6237; canvas 1796372160-af8d): no Plan line, no One portion line; with Makes 4 only the card's label reads One portion of 4 and its three numbers are one portion's. NOREF now keeps the menu at the right. AC1 to AC9.
 - He asked where a photo or video of the meal goes: there is no placeholder on the Plate today (a photo joins only as Chef Mealan's line after a scan, or at the end of cooking). Asked him, not drawn yet.
