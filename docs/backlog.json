@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.0",
     "0.3.219",
     "0.3.218",
     "0.3.217",
@@ -171,7 +172,9 @@
       "id": "DT363",
       "title": "Recipe builder is hard to reach: Recipes as one list, full width search, Source in Filters, + Add a recipe under the search, and a long press menu",
       "epic": "plate",
-      "state": "now",
+      "state": "done",
+      "version": "0.4.0",
+      "built": "0.4.0 (merge bc491240cf), Go 19:10: product model 2.0 (R8). Recipes is one list, newest first: my recipes, others' and my meals; a dish saved as a recipe shows once, as the recipe; drafts marked Draft, only to me. The search is full width; the filter icon beside it opens Source (All, My recipes, Others, My meals, with their numbers), Sort, then Kitchen, Meal, PD, For me; its label says how many are on (a Made by from an address counts). + Add a recipe under the search and a long press on Recipes from any tab open New recipe, Screenshot, Link. New recipe opens the Plate as an empty Recipe builder (Name your recipe, Foods, Save waits for a name and a food). My meals as a Source stays as before: every dish, most eaten first, Has a recipe on the ones with one. The Served group stays above the list. The search's clear button sits left of the filter icon. B164's Show all from members went with the groups.",
       "board": "Stories319",
       "where": "Page 6",
       "why": "Coach Milan 2 December 2026, 09:59: What about Recipe builder? When that will come? 10:00: It is complex to reach Recipe builder. 10:02: Yes (record it, brainstorm after B152). We can add shortcut quick access by making long press on My Recipes button on the bottom menu. Feature like quick access to camera for scanning.",

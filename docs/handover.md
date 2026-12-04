@@ -32,7 +32,7 @@ How we work:
 - How a release is organized is yours to decide and to tell me: one release or more, the level of checks. Ask me only what is mine to decide (28 November 21:15).
 - Every release ships in English, Srpski and German. You translate Srpski and confirm it yourself (gender-neutral where a line counts things); German goes in as Beta.
 - You never start a workflow. I start Preview and Promote. Never say what is on Preview or live.
-- Merge report: it starts with "B165 is merged into main as 0.3.NNN - <commit>" and ends with https://github.com/mistancevic/PlateMate-Scanner/actions/workflows/preview.yml and the line "The last line of the Preview step should say version 0.3.NNN - <commit>".
+- Merge report: it starts with "B165 is merged into main as 0.4.N - <commit>" and ends with https://github.com/mistancevic/PlateMate-Scanner/actions/workflows/preview.yml and the line "The last line of the Preview step should say version 0.4.N - <commit>".
 - Every handover goes to docs/handover.md in the repo and to this Project as claude/chef-mealan-handover-<date>-<what>.md, a new file name each time.
 - Git: add files by name, never git add -A, never git stash. node_modules is a tracked symlink: never commit it. Tags are local; keep docs/versions.md.
 
@@ -64,7 +64,7 @@ After protection: DT346, to be redrawn on the model we agreed on 28 November (al
 - Flow per ticket: Brainstorm, Draw (board on the canvas), Go, build, checks, merge into main, merge report.
 - Checks are agreed before code: Light, Middle or Full (Middle was called Area until 23 November, Coach Milan 08:37).
 - You never start a workflow. Coach Milan starts Preview and Promote.
-- Every merge report starts with "X is merged into main as 0.3.NNN - <commit>" and ends with https://github.com/mistancevic/PlateMate-Scanner/actions/workflows/preview.yml and "The last line of the Preview step should say version 0.3.NNN - <commit>".
+- Every merge report starts with "X is merged into main as 0.4.N - <commit>" and ends with https://github.com/mistancevic/PlateMate-Scanner/actions/workflows/preview.yml and "The last line of the Preview step should say version 0.4.N - <commit>".
 - Never say what is on Preview or live.
 - Coach Milan may share his screen: no tester names or contact details in replies, say "a tester". Testers are never named in this public repo.
 - A ticket keeps its scope. Nothing drawn goes away unless Coach Milan says. Move means move.
@@ -87,7 +87,19 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 19:10 (DT364 B merged as 0.3.219; next DT363 as 0.4.0)
+## State, 4 December 2026, 21:30 (DT363 merged as 0.4.0; the series ends; next DT366)
+
+- DT363 is merged into main as 0.4.0 (merge bc491240cf, tag v0.4.0 local, branch pm400 pushed). Go 19:10 ("Dt363. Go"). Product model 2.0 applied at its start (R8: a recipe can start empty; + Add a recipe and a long press on Recipes), also in the Project note claude/chef-mealan-product-model.md. Coach Milan 13:28: 0.4.0 because it brings the new core of the Plate and Recipe builder.
+- Code: src/components/RecipeAddMenu.tsx (New recipe, Screenshot, Link; under the row or above the Recipes icon). src/components/RecipeBar.tsx rewritten: the search full width, the filter icon (.rb-filter-icon, its label says how many are on, Made by included), one panel (#rb-filters): Source (.rb-source), Sort (.rb-sort), Kitchen, Meal, PD, For me; + Add a recipe (.rb-add) under the search when the panel is closed. src/screens/RecipesScreen.tsx: one list (section.rc-group.rc-one), list = all | mine | others | meals (?list= kept), dishes of My meals as rows; in All a dish with a recipe is left out; My meals keeps every dish, sorted Most made. App.tsx: the long press on Recipes (500 ms, data-nav on the nav buttons), startRecipe; New recipe = openBuilder(empty, door "new"). JourneyScreen: the empty template (Name your recipe, Foods, Search a food to add, Save waits for a name and a food). myMeals.recipeOfDish also finds a recipe by the meal's id or name, as PastMeal.recipeOfEaten does.
+- Words: 14 new screen lines (recipes.newRecipe, recipes.addScreenshot, recipes.addLink, plate.arrNewRecipe, recipe.nameYourRecipe, plate.doorNew, plate.foods, plate.searchAFoodToAdd, plate.saveWaitsNameFood, recipebar.searchRecipesAndMeals, recipebar.sortAndFilters, recipebar.sortAndFiltersN, rf.source, rf.sourceAll). Srpski confirmed by Claude, German Beta.
+- Checks Full: 860 unit tests (src/dt363.test.ts, 3, with an account in memory and a second phone), the build, 264 of 264 walkthroughs (QA run docs/qa/runs/0.4.0.json; covers-and-members and recipes-one reran alone with MERGE=1, built and deutsch after the last built facts). New walkthrough tests/flows/recipes-one.cjs (PORT 3638; AC1 to AC8, 390 and 360 px). New helper tests/flows/source.cjs (the filter panel). 13 walkthroughs moved off the list chips, the Sort and Filters chips and the count line, each marked "changed by DT363 (0.4.0)".
+- Found and fixed on the way: the search's clear button sat under the filter icon (could not be tapped); the Served group had moved below the list (back above, as DT268); a dish cooked from a recipe showed next to that recipe in All (the cook keeps no recipeId; found by name now).
+- Language tables: release-pack.json of 0.4.0 in both (Srpski 1796416044-a4ce, Deutsch 1796416046-f799), app-sr.json in Srpski. Kanban published (canvas 1796416042-6896).
+- Not changed: Edit recipe and Write my own still open the recipe page's edit (DT366). B164's Show all from members is gone with the groups. back.ts drops ?made= from the address on load (older than DT363; the filter stays for that load).
+- Not shown by the checks: whether people find the long press on Recipes; the filter icon's count read aloud by a screen reader in Srpski and German.
+- Next: DT366 (DT83's swap on the Plate, then the recipe page's edit retires).
+
+## Before that, 4 December 2026, 19:10 (DT364 B merged as 0.3.219; next DT363 as 0.4.0)
 
 - DT364 B is merged into main as 0.3.219 (merge ceb40d1812, tag v0.3.219 local, branch pm219 pushed). Go 15:24 ("Next. Go"). Product model 1.9 applied at its start (the Plate, Recipe builder, R6, R9), also in the Project note claude/chef-mealan-product-model.md.
 - Coach Milan 18:16 (AskUserQuestion): keep the recipe page's edit mode for now. Edit recipe and Write my own on a recipe's page still open the page's edit; DT83's swap (journey invariant, recipe-swap.cjs) lives there. New ticket DT366 moves it onto the Plate, then retires the page's edit (DT364 AC7's Edit recipe door). The model says so in the Recipe builder line and the log.
