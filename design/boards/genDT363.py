@@ -53,11 +53,12 @@ M1 = [("a", "My recipes", "draft", "Add a recipe: Use a screenshot, Paste a link
   ("b", "My meals", "draft", "The way to Recipe builder today: the third list, then a dish."),
   ("c", "A dish I ate", "draft", "Prep steps ›: opens Recipe builder with its foods."),
   ("d", "Recipe builder", "draft", "The only door in main. The page is cut: Steps and Save follow below.")]
-N2 = [("a", "My recipes: Add a recipe", "changed", N + "one row of three tiles, icon above the word, as in the camera menu, no line of explanation: New recipe, Screenshot, Link. The first recipe shows above the fold."),
-  ("b", "Recipe builder, empty", "changed", N + "an empty plate built to write a recipe: the photo square and Name your recipe, Foods, Steps with Makes [ ] portions, Save to My recipes, as DT364.6b draws it. Save to My recipes once it has a name and a food; with a food and no Save, it waits in My recipes as a Draft (DT364.6).")]
-N5 = [("a", "Any tab: hold Recipes", "changed", N + "a small menu above Recipes, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. X or a tap outside closes it. A short tap opens Recipes as now."),
-  ("b", "Recipe builder, empty", "same", "No change: New recipe in the menu opens the same empty Recipe builder as DT363.2b (DT364.4b).")]
-how = ("Top line, in main, 0.3.216: DT363.1 the one way into Recipe builder. Below, the new flow whole: DT363.2 Add a recipe as one row of three; DT363.3 the long press on Recipes opens the same three in a small menu. The screens are the real app; the new parts are drawn into the real pages, with a blue outline.")
+N2 = [("a", "My recipes: the top", "changed", N + "one row under the lists: the search, with sort and filters in it, and + Add. No count, no Add a recipe card, no line. The first recipe's picture shows near the top. Orange: the tap on + Add."),
+  ("b", "+ Add: three tiles", "changed", N + "a small menu under + Add, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. Screenshot and Link do what they do now. Orange: the tap on New recipe."),
+  ("c", "Recipe builder, empty", "changed", N + "an empty plate built to write a recipe: Name your recipe, Add a photo, Foods, Steps with Makes [ ] portions, Save to My recipes once it has a name and a food; as DT364.6c.")]
+N5 = [("a", "Any tab: hold Recipes", "changed", N + "a small menu above Recipes, as the Plate's camera menu: Add a recipe, New recipe, Screenshot, Link, X. X or a tap outside closes it. A short tap opens Recipes as now. Orange: the tap on New recipe."),
+  ("b", "Recipe builder, empty", "same", "No change: the same empty Recipe builder as DT363.2c.")]
+how = ("Top line, in main, 0.3.216: DT363.1 the one way into Recipe builder. Below, the new flow whole: DT363.2 the top of My recipes, with + Add and its three tiles; DT363.3 the long press on Recipes opens the same three in a small menu. The screens are the real app; the new parts are drawn into the real pages, with a blue outline.")
 words = ("2 December 2026, 09:59: What about Recipe builder? When that will come? 10:00: It is complex to reach Recipe builder. 10:02: We can add shortcut quick access by making long press on My Recipes button on the bottom menu. Feature like quick access to camera for scanning. 23:35: Then we need to change that to fit into this case. 23:36: How do we differentiate between the other possibilities. 23:37: Do we need a button on My Recipes as well? 23:38: Yes. Should we draw it? 3 December, 07:59: No. New Recipe is from empty template. Others are already prepared from different starting points and are managed there. 08:13: Recipe Builder should reuse everything what is possible from the Plate. UX wise above the fold is taken with so many things so the first recipe is barely visible. 08:18: Long press. I would not open directly to the screen. I think it is better to have submenu, the same functionality as the Camera opening for the Plate. 08:20: First draw.")
 parts = [("Ticket", f"{ID}. This board is the ticket: everything about it is here. On the canvas page Kanban it is one short card with the label Board: {ID}, canvas Page 6."),
   ("How to read this board", f"<b>As a prototype, left to right; each arrow is a tap.</b> {how}"),
@@ -80,8 +81,9 @@ def row2(i0, y, rid, text, sub, screens, taps, lead=None):
 y = 30; band(y, f"In main, {MAIN}: the flow as it is"); y += 64
 yA = row2(0, y, 1, "The one way into Recipe builder", "three taps, from a meal I ate", list(zip(["63-1a", "63-3a", "63-3b", "63-3ct"], M1)), ["I tap<br>My meals", "I tap<br>a dish", "I tap<br>Prep steps"])
 y = yA + 70; band(y, "New: the flow whole"); y += 64
-yB = row2(0, y, 2, "Add a recipe: one row of three", "New recipe opens an empty Recipe builder", list(zip(["63-4a", "63-5a"], N2)), ["I tap<br>New recipe"])
-yC = row2(2, y, 3, "A long press on Recipes", "the same three, from any tab", list(zip(["63-8a", "63-5a"], N5)), ["I tap<br>New recipe"])
+yB = row2(0, y, 2, "+ Add in My recipes", "a compact top; New recipe opens an empty Recipe builder", list(zip(["q2a", "q2b", "63-5a"], N2)), ["I tap<br>+ Add", "I tap<br>New recipe"])
+y = yB + 70
+yC = row2(0, y, 3, "A long press on Recipes", "the same three, from any tab", list(zip(["q3a", "63-5a"], N5)), ["I tap<br>New recipe"])
 yD = 0
 W = X(4) - G + 40
 y = max(yC, yD, 30 + HT.get("card", 3000)) + 80

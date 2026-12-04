@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 09:45 (DT364 redrawn: taps in orange, effects in blue, photo square, New recipe for recipe building)
+## State, 4 December 2026, 10:10 (DT363 compact top with + Add; DT364 photo as on a recipe, PD card whole, Draft in the corner)
+
+- Coach Milan 09:56 to 09:58: the photo square took the title's space, place it as on the recipe page (1a); the PD card always says the same, portion numbers elsewhere; fix the PD line in this package (yes); too much above the fold in My recipes; Draft in the card's corner and one destination. Then: Yes, and draw DT363's new top in DT364 too.
+- DT364 (Stories320, y 216761, h 7737; canvas 1796375095-a587): the photo under the name and its line, across the page (with a photo) or one slim row Add a photo; the PD card always the whole plate, its sentence on one line across the card; Each portion: ... under Makes in the Steps card; 7a: Draft in the top right corner of the card's picture, line 4 foods, 3 steps · Finish it on the Plate, the whole card opens it on the Plate (no button); 6 now n6a top with + Add, n6m the menu, n6b New recipe. AC1 to AC11.
+- DT363 (Stories319, h 4837): the top of My recipes is one row under the lists: the search (sort and filters inside) and + Add; no count, no Add a recipe card, no What I kept line. + Add opens the three tiles in a small menu. Rows: 2 (q2a, q2b, 63-5a = n6b), 3 the long press (q3a). AC1 and AC2 rewritten.
+- shotDT364.cjs: PHOTO (full width), PDL, TOPR, ADDMENU, DRAFTCARD, STEPS2 each; runs n2 to n7, q3. DT363 pictures q2a, q2b, q3a are copied into rs363.
+- Both wait for his look, then Go. No model change, no code before. pm217 still parked.
+
+## Before that, 4 December 2026, 09:45 (DT364 redrawn: taps in orange, effects in blue, photo square, New recipe for recipe building), superseded where it differs
 
 - Coach Milan 09:31 on Stories320: the tapped place and the tap's effect were outlined wrong; Maintain · PD still in a title line (7a); Go on › unclear; no tap shown on Edit recipe (4a); no photo on 4b and 5b though the recipe and the dish have one; 6b must meet the UX of building a recipe. He also asked if the PD card's line "High, above your plan" breaking over two lines is new: it is from before, main 0.3.216 does it too.
 - Redrawn (Stories320, h 7025; next board at y 223222; canvas 1796373713-f09d). New pictures n2a to n7b from shotDT364.cjs runs n2 to n7 (helpers TAPS/tapOn, PHOTO, SAY, UNSET2, STEPS2; open() takes plate "meal:<title>"; a "Not now" goal screen is closed). 4a is Lazy Burek's page cut between its photo and Edit recipe (n4a.png joined in python from n4a-full.png). 4b is Lazy Burek on the Plate, 5b Skyr oats with its photo. 6b New recipe: photo square and Name your recipe, Foods with search and three foods, Steps with Makes and the first step, Save off until a name and a food; no PD card and no Meal and day until the first food. 7a: Finish recipe ›. Rows 2, 3, 7 then 4, 5, 6. AC1 to AC11.
