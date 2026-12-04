@@ -7,6 +7,7 @@
 // waits on the photo screen too, and Read the plate reads it.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): Just looking and the X are gone. The last row of the calendar says No meal selected (just-looking.cjs taps it); a photo read with no meal selected is a photo of yours with no meal, and nothing is logged. Don't count it (not-counted.cjs) makes it the kept plate with the idea's buttons.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: Just looking is the last row of the calendar behind the pencil (just-looking.cjs), in place of the chip under What is it for; a meal is tapped in that calendar, and with a meal set the X clears it first.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -66,13 +67,13 @@ const READ = { dish: "Schnitzel with roasted potatoes", foods: [
     await page.locator(".camera-ui input[type=file]").setInputFiles({ name: "plate.jpg", mimeType: "image/jpeg", buffer: withExif("2026:10:29 19:40:00") }); await page.waitForTimeout(1200);
     ok(await page.locator(".pa-screen").count() === 1 && await page.locator(".pa-chip").count() === 0, "DT305: the photo waits on the photo screen, with no chips");
     await require("./just-looking.cjs")(page);
-    ok(await page.locator(".pa-screen").count() === 1 && /No meal selected/.test(await text(".plan-line")), "DT305, changed by B150: No meal selected behind the pencil, while the photo waits");
+    ok(await page.locator(".pa-screen").count() === 1 && /Choose a meal and a day/.test(await text(".plan-line")), "DT305, changed by B150: No meal selected behind the pencil, while the photo waits");
     await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(1800);
     const s0 = await st();
-    ok(s0.photo && s0.photo.who !== "idea" && !s0.pick && !s0.photo.meal && !/Adding Wednesday's lunch/.test(await text(".step-head")) && /No meal selected/.test(await text(".plan-line")) && s0.feedback.length === before, "B150: the plate leaves Wednesday's lunch; the line says No meal selected; nothing logged");
+    ok(s0.photo && s0.photo.who !== "idea" && !s0.pick && !s0.photo.meal && !/Adding Wednesday's lunch/.test(await text(".step-head")) && /Choose a meal and a day/.test(await text(".plan-line")) && s0.feedback.length === before, "B150: the plate leaves Wednesday's lunch; the line says No meal selected; nothing logged");
     await require("./not-counted.cjs")(page);
     const s1 = await st();
-    ok(s1.photo?.who === "idea" && s1.pick === "exploring" && /No meal selected/.test(await text(".plan-line")), "B150: Don't count it keeps the plate out of the day; the line still says No meal selected");
+    ok(s1.photo?.who === "idea" && s1.pick === "exploring" && /Choose a meal and a day/.test(await text(".plan-line")), "B150: Don't count it keeps the plate out of the day; the line still says No meal selected");
     const pl = await text(".mp-big-say"); ok(/A photo with no meal selected\. 2 foods read/.test(pl), "the photo line says A photo with no meal selected: " + pl.slice(0, 80));
     const say = await text(".mp-say");
     ok(await page.locator(".mp-say").getByRole("button", { name: "Save as an idea" }).count() === 1 && await page.locator(".mp-say").getByRole("button", { name: "Put it in my plan" }).count() === 1, "the idea's buttons show: " + say.slice(0, 160));
@@ -99,7 +100,7 @@ const READ = { dish: "Schnitzel with roasted potatoes", foods: [
     // changed by B150 (0.3.160): no X on the line; the row No meal selected, behind the pencil, takes the meal off
     ok(await page.locator(".meal-line .plan-line-x").count() === 0 && await page.locator(".meal-line .plan-line-pen").count() === 1, "0.3.65, changed by B150: on Adding Wednesday's lunch the meal line has its pencil and no X");
     await require("./just-looking.cjs")(page); await page.waitForTimeout(300);
-    ok(!/Adding Wednesday's lunch/.test(await text(".step-head")) && !(await st()).pick && /No meal selected/.test(await text(".plan-line")), "0.3.65, changed by B150: No meal selected leaves Wednesday's lunch");
+    ok(!/Adding Wednesday's lunch/.test(await text(".step-head")) && !(await st()).pick && /Choose a meal and a day/.test(await text(".plan-line")), "0.3.65, changed by B150: No meal selected leaves Wednesday's lunch");
     await ctx.close();
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }

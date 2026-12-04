@@ -7,6 +7,7 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by B168 (0.3.193): the recipe page's PD card is the whole recipe as written; one serving is in the Nutrition table
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it is no page of its own: what you make, what you eat and the line about a changed dish are on the Plate. Every cook ends on Today, where I ate it › logs the meal; the changed dish is saved from How was it? › on its card. RP4's ending on the recipe's page is gone.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the PD card's line always takes the card's whole width, under its columns, so it stands between Protein and the letters.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -81,7 +82,7 @@ const U = "http://127.0.0.1:3217";
   const ro = await text(".rq-readout");
   // changed by DT113 (0.2.94): the four letters sit under the readout, so it ends with against your day
   // Changed by story DT129 (0.2.109): the letters on one line, › to open the numbers
-  ok(/The whole recipe/.test(ro) && /PD/.test(ro) && / g\s*[Ff][+?-]?[Cc][+?-]?[Ff]i[+?-]?[Pp][+?-]?\s*›$/.test(ro.trim()), `RP2: the readout above the table, the whole recipe, then the four letters (${ro})`);
+  ok(/The whole recipe/.test(ro) && /PD/.test(ro) && / g\s*\S[^›]*?[Ff][+?-]?[Cc][+?-]?[Ff]i[+?-]?[Pp][+?-]?\s*›$/.test(ro.trim()), `RP2: the readout above the table, the whole recipe, then its line across the card (DT364 A), then the four letters (${ro})`);
   const th = await text(".nt-card .nt-th");
   ok(/1 SLICE\s*\d+ g/.test(th) && /ALL 12\s*1,131 g/.test(th), `RP2: each column says its weight (${th})`);
   ok(await page.locator(".nt-card .nt-pd").count() === 0, "RP2: PD is no row of the table");

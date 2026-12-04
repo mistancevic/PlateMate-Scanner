@@ -6,6 +6,7 @@
 // Changed by story DT305 (0.3.151, boards Stories230 and Stories231; Coach Milan 16 November 2026, Go 11:35): a photo waits on
 // the photo screen, which has no chips, and Read the plate reads it. Just looking is chosen behind the pencil of the meal
 // line. After a read of your own meal the read shows alone; Change the foods opens the plate.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -81,7 +82,7 @@ const cook = { id: "c-1", startedAt: "2026-11-02T11:20:00", title: "Vanilla prot
     await ctx.close();
     // ---- DT224 (0.3.60, board Stories165): an empty Plate starts with What are you craving?; Craft, Make, Eat once it holds something ----
     ({ ctx, page } = await open({ ...seed, items: [] }, "/plate"));
-    ok(await page.locator(".phase-bar").count() === 0 && /Nothing on your plate yet\./.test(await page.locator(".plate-empty-pic").textContent()), "DT224: an empty Plate: no Craft, Make, Eat (DT308, 0.3.154: it says Nothing on your plate yet)");
+    ok(await page.locator(".phase-bar").count() === 0 && /Add a food to see its PD and numbers/.test(await page.locator(".pd-empty").textContent()), "DT224: an empty Plate: no Craft, Make, Eat (DT308, 0.3.154: it says Nothing on your plate yet)");
     await (await require("./more.cjs")(page)).fill("skyr"); await page.waitForTimeout(400);
     await page.locator(".rows .row-food", { hasText: "Skyr" }).first().getByRole("button", { name: "Add" }).click(); await page.waitForTimeout(600);
     ok(await page.locator(".phase-bar").count() === 0, "DT230: a food on the Plate: still no bar, the Plate is Craft on paper");

@@ -50,7 +50,7 @@ export function plateMealLine(given: PlateMealLineIn) {
         <div className="meal-line-text" onClick={() => setLineOpen((v) => !v)}>
           <span className="meal-line-title">{w("plate.mealAndDay")}</span>
           {set ? <><b className="meal-line-meal">{mealName(set.name)}</b><span className="meal-line-day">{mealDayText(set.date, set.time)}</span></>
-            : <b className="meal-line-unset">{w("plate.mealNotSet")}</b>}
+            : <><b className="meal-line-unset">{w("plate.chooseMealAndDay")}</b><small className="meal-line-none">{w("plate.nothingCountsUntil")}</small></>}
           {small && <small className="meal-line-small">{small}</small>}
         </div>
         {lineOpen
@@ -61,7 +61,7 @@ export function plateMealLine(given: PlateMealLineIn) {
       {calendar}
       {/* DT274 (0.3.122, board Stories203): what each choice does, as it was under What is it for */}
       {live ? <div className="live-says"><p className="small live-line" role="status">{live.line}</p>{live.held}</div>
-        : <p className="small for-say"><b>{w("make.forExploringHead")}</b> {w("make.forExploring")}<br /><b>{w("make.forMealHead")}</b> {w("make.forMeal")}</p>}
+        : <p className="small for-say"><b>{w("make.forMealHead")}</b> {w("make.forMeal")} {w("plate.tapAgainToTakeOff")}</p>}
       <div className="meal-line-ask">
       {/* R22 (0.2.50, board RS21): What is it? in place of Meal or Dessert; a small thing is a Snack, in the calendar */}
       <p className="label">{w("make.whatIsIt")}</p>

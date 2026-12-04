@@ -5,6 +5,7 @@
 // recipe's page. With a meal set with the pencil beforehand nothing is asked: it logs to that meal as before.
 // The checks name the rows of the build brief (D11 to D13).
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it, Prep, Make and Eat are gone. The Plate ends with Eat it ›, which leads to Today; the meal is asked by I ate it › (Which meal was it?), the moment the app writes into the day; I stay on Today; the taste, the note and Save in My recipes are on the meal's page (How was it? ›).
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const PORT = "3565";
 const CE = require("./cook-eat.cjs");
@@ -14,7 +15,7 @@ const CE = require("./cook-eat.cjs");
   // so the meal is asked there: Which meal was it?, the same calendar, on today, with the guess from the clock marked.
   // ---- D11: no meal set, Eat it, then I ate it
   let p = await h.open();
-  ok(/^No meal selected$/.test(await h.line(p)), "D11, given: foods on the plate, no meal set");
+  ok(/^Choose a meal and a day\b/.test(await h.line(p)), "D11, given: foods on the plate, no meal set");
   await CE.start(p);
   ok(await p.locator(".pcal").count() === 0 && (await h.st(p)).feedback.length === 0 && /Ready to eat/.test(await h.body(p)), "D11: Eat it › leads to Today: no meal was asked on the way, nothing is logged");
   await p.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await p.waitForTimeout(1500);

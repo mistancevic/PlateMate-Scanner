@@ -8,6 +8,7 @@
 // Changed by B177 (0.3.214, board Stories314; product model 1.5, R9; Coach Milan, Go 1 December 2026, 13:22): the pencil
 // only sets Lunch; nothing is logged until I ate it. Eat it › leads to Today with the plate waiting for Lunch; I ate it logs
 // it in Lunch, once. A day gone by is eaten by Put it in ..., eaten. With no meal set, I ate it asks in its line on Today.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const PORT = "3572";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -49,7 +50,7 @@ const PORT = "3572";
   ok(await again.count() === 1, "AC9: the eaten Lunch opened from Today has its button to cook it again");
   await again.click(); await p.waitForTimeout(900);
   s = await h.st(p);
-  ok(s.items.length === 3 && !s.recorded && (await eaten(p)).length === 1 && /No meal selected/.test(await h.line(p)), "AC9: the foods are on the Plate as a new plate with no meal set, and Lunch stays as logged");
+  ok(s.items.length === 3 && !s.recorded && (await eaten(p)).length === 1 && /Choose a meal and a day/.test(await h.line(p)), "AC9: the foods are on the Plate as a new plate with no meal set, and Lunch stays as logged");
   await p.context().close();
   // ---- AC5: a portion. changed by DT312: A portion was a chip on the Eat page; on the meal's page it is Half of it, and It makes 2
   p = await toToday(false);

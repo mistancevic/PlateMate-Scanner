@@ -2916,11 +2916,9 @@ export default function App() {
         {/* B177 (0.3.214, board Stories314): the Plate's status as a document, beside its name: Draft or Saved */}
         {!menuSection && tab === "journey" && view === "me" && (() => { const st = plateStatus(state, !!recordNow); return <span className={`plate-status ${st}`} role="status">{w(st === "draft" ? "plate.statusDraft" : "plate.statusSaved")}</span>; })()}
         {/* DT232 (0.3.72): while the app is viewed as Coach or User, the header says so and leads back, on every page */}
-        {view !== "me" ? <button className="ref view-as" onClick={() => setViewAs("me")}>{w("app.viewAsBack", { who: viewWord(view) })}</button>
-        : tab !== "home" && <button className="ref" onClick={() => setGoalsOpen(true)} aria-label={w("app.editDailyReference")}>
-          {menuSection === "goal" ? w("app.pdToday", { pd: pdText(dayPd) }) : <>{goal?.band ? goalName(goal.band).split(" · ")[0] : w("app.kcalG", { kcal: fmt(state.goals.calories, 0), g: fmt(state.goals.protein) })} · {w("app.pdToday", { pd: pdText(dayPd) })}</>}
-        </button>}
-        <button className="icon menu-button" aria-label={w("app.menu")} onClick={() => setMenuSection(menuSection ? null : "list")}><Menu size={22} /></button>
+        {/* DT364 A (0.3.218, board Stories320.8, Coach Milan 4 December 2026): the title line holds where you are, Draft or Saved, and the menu; Your daily reference moved into the menu, under Me */}
+        {view !== "me" && <button className="ref view-as" onClick={() => setViewAs("me")}>{w("app.viewAsBack", { who: viewWord(view) })}</button>}
+        <button className="icon menu-button" style={{ marginLeft: "auto" }} aria-label={w("app.menu")} onClick={() => setMenuSection(menuSection ? null : "list")}><Menu size={22} /></button>
       </header>
       <main>
         {error && (

@@ -4,6 +4,7 @@
 // of Continue on the Plate opens the Plate with + Add more to your plate open. 4: with a meal set, Save in My recipes is a tick
 // in a row of its own, then Cancel on the left and Done on the right; Cancel logs nothing and takes the meal off.
 // Point 5, the pot, is in pot-photo.cjs. The checks name the acceptance criteria of the board (DT307 1 AC1 to 4 AC4).
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const PORT = "3578";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -64,5 +65,5 @@ const PORT = "3578";
   await p.context().close();
   p = await toEat(); await p.locator(".rv-eat .pa-opt").filter({ hasText: "All of it" }).click(); await p.locator(".rv-cancel").click(); await p.waitForTimeout(700);
   s = await h.st(p);
-  ok(s.feedback.length === 0 && /^No meal selected/.test(await h.line(p)) && await p.locator(".read-view .plate-end").count() === 1 && await p.locator(".rv-eat").count() === 0 && s.items.length === 2, "DT307 4 AC4: Cancel: nothing is logged, the meal is off the meal line, and the read ends with What do you do with it? again");
+  ok(s.feedback.length === 0 && /^Choose a meal and a day/.test(await h.line(p)) && await p.locator(".read-view .plate-end").count() === 1 && await p.locator(".rv-eat").count() === 0 && s.items.length === 2, "DT307 4 AC4: Cancel: nothing is logged, the meal is off the meal line, and the read ends with What do you do with it? again");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

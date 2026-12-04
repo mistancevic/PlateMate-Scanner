@@ -37,8 +37,8 @@ seed.meals = []; seed.items = []; seed.feedback = [];
   // the same day's target, the same number: Plan for today and the top bar both name today
   const head = await txt(".plan-head .plan-row");
   const planToday = (head.match(/of PD ([\d.]+), today's target/) || [])[1];
-  const bar = await txt("header .ref");
-  ok(!!planToday && new RegExp(`PD ${planToday.replace(".", "\\.")} today`).test(bar), `today's target is one number, named today, on Plan and in the top bar: Plan ${planToday}, bar "${bar}"`);
+  // changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the top bar no longer shows the goal; Your daily reference is in the menu
+  ok(!!planToday && await page.locator("header .ref:not(.view-as)").count() === 0, `today's target is named today on Plan, and the top bar has no goal line: Plan ${planToday}`);
 
   // tomorrow, slot by slot
   await page.evaluate(() => { const on = [...document.querySelectorAll(".day-strip .choice")].findIndex((c) => c.classList.contains("on")); document.querySelectorAll(".day-strip .choice")[on + 1].click(); });

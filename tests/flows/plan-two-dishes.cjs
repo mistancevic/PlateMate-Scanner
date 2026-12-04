@@ -11,6 +11,7 @@
 // block: Replace it, or Add as another dish. Until you answer, the plate is one more dish, so nothing is lost; there is no
 // Cancel, No meal selected takes the plate out again. The plate stays on the Plate, and no message is needed. What reads
 // the plan afterwards (Plan, Today, the shopping list) is as it was.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const start = require("./plate157.cjs");
 const PORT = "3563";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -22,11 +23,11 @@ const PORT = "3563";
   ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast", "Given: Monday's lunch holds Rice & Chicken breast, planned with the pencil");
   await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
   await empty(p);
-  ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast" && /^No meal selected$/.test(await h.line(p)), "Given: the plate is emptied; Monday's lunch stays planned, and the new plate has no meal set");
+  ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast" && /^Choose a meal and a day\b/.test(await h.line(p)), "Given: the plate is emptied; Monday's lunch stays planned, and the new plate has no meal set");
   for (const n of ["Skyr", "Oats", "Banana"]) await h.addFood(p, n); await h.closeMore(p);
   // ---- D3: the row says what it holds
   await pen(p); await mon(p);
-  ok((await h.rows(p, ".meal-line-open")).join(" | ") === "Breakfast 07:30 · nothing planned | Lunch 13:45 · planned: Rice & Chicken breast | Dinner 20:00 · nothing planned | ✓ No meal selected", "D3: the meal's row says what it holds: planned: Rice & Chicken breast");
+  ok((await h.rows(p, ".meal-line-open")).join(" | ") === "Breakfast 07:30 · nothing planned | Lunch 13:45 · planned: Rice & Chicken breast | Dinner 20:00 · nothing planned", "D3: the meal's row says what it holds: planned: Rice & Chicken breast");
   // ---- D4, changed by B151: the question stands in the pencil's block
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
   const ask = p.locator(".meal-line-open .live-held");
@@ -34,7 +35,7 @@ const PORT = "3563";
   ok(await ask.locator(".pill-primary").count() === 1 && /Add as another dish/.test(await ask.locator(".pill-primary").innerText()), "D4: Add as another dish is the main button");
   ok(await ask.locator("button").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44)), "D4: the answers are 44 high");
   // ---- D7, changed by B151: no Cancel; No meal selected takes the plate out again
-  await p.locator(".meal-line-open .pcal-looking").click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off").click(); await p.waitForTimeout(600);
   let m = (await h.plan(p))["2026-11-16"].lunch;
   ok(m.title === "Rice & Chicken breast" && !m.dishes && (await h.st(p)).items.length === 3 && await p.locator(".live-held").count() === 0, "D7, changed by B151: No meal selected: Monday's lunch is as it was, and the plate keeps its foods");
   // ---- D5: Add as another dish
@@ -80,7 +81,7 @@ const PORT = "3563";
   m = (await h.plan(p))["2026-11-16"].lunch; s = await h.st(p);
   ok(m.title === "Skyr, Oats & Banana" && !m.dishes, "D6: Replace it: the plate takes its place");
   ok(s.meals.some((x) => x.title === "Rice & Chicken breast"), "D6: the meal that was there leaves the plan and stays in My recipes");
-  await p.locator(".meal-line-open .pcal-looking").click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off").click(); await p.waitForTimeout(600);
   ok((await h.plan(p))["2026-11-16"].lunch.title === "Rice & Chicken breast", "D6, changed by B151: No meal selected after Replace it puts back what the meal held");
   await p.context().close();
 

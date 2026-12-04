@@ -2061,7 +2061,11 @@ export function JourneyScreen(p: AppApi) {
   const endShown = !liveOn && step === "in" && items.length > 0 && !(imported && rec) && state.photo?.who !== "idea" && p.pick !== "exploring" && !p.recordNow && (!p.filling || p.filling.by === "line") && !mpSay;
   const canScale = pd !== null && pdRef !== null && !tooBig;
   // DT349 (board B168 and DT349): the Plate's card is PdCard, the same component a recipe page uses (design rule D14)
-  const readoutEl = items.length > 0 ? (
+  // DT364 A (0.3.218, board Stories320.6c): an empty plate shows the PD card complete in grey; its line takes you to the food search
+  const toSearch = () => { setMoreOpen(true); window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('input.plate-search'); box?.scrollIntoView({ behavior: "smooth", block: "center" }); box?.focus({ preventScroll: true }); }, 60); };
+  const readoutEl = items.length === 0 ? (
+    <PdCard fit="none" pd={null} kcal={null} grams={null} protein={null} title={w("plate.thisPlate")} line="" empty={{ label: w("plate.addAFoodToSee"), go: toSearch }} />
+  ) : items.length > 0 ? (
     <PdCard fit={p.fitPd(pd)} pd={pd} kcal={t.calories ?? 0} grams={t.weight ?? 0} protein={t.protein ?? 0}
       title={imported && pmode === "whole" && !way && (rec?.makes?.n ?? 1) >= 2 ? w("make.theWholeRecipe") : mealSlot ? mealName(mealSlot.name) : madeBy || (imported && mealNeed) ? w("plate.thisMeal", { meal: mealW }) : unset ? w("plate.thisPlate") : w("plate.asItStands")}
       /* DT93, rule 3: a plate far over the meal says so; DT338 AC4: above On plan the words say the band */
@@ -2203,7 +2207,8 @@ export function JourneyScreen(p: AppApi) {
         {/* DT318 (0.3.160): Chef Mealan's checks (how much, what it is, which one), shared with the read: PlateChecks.tsx */}
         {plateChecks({ items, memberFoods: p.memberFoods, region: p.region, setState, state, uid, updateItem })}
         {/* DT308 (0.3.154): the empty plate has no heading; the small plate with its line says what the page is */}
-        {(items.length > 0 || !!state.photo) && <div className="card-top"><span>{w("plate.onThePlate")}</span>{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}{items.length === 0 && <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />}</div>}
+        {/* DT364 A (0.3.218): the card's title stays, empty or not, so nothing pops in */}
+        {<div className="card-top"><span>{w("plate.onThePlate")}</span>{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}{items.length === 0 && !!state.photo && <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />}</div>}
         {/* DT176 (0.3.19, board Stories124): Travel mode on: the Plate says where it serves you, and what the kitchen there allows */}
         {p.travel && <small className="travel-plate-note">{placeName(p.travel.place)}, {kitchenName(p.travel.kitchen).toLowerCase()}: {p.travel.kitchen === "hotel" ? w("make.chefMealanSuggestsWhatYou") : p.travel.kitchen === "flat" ? w("make.chefMealanCooksWithA") : w("make.chefMealanCooksAsAt")} {w("plate.searchFindsThere")}</small>}
         {imported && rec && !way && rec.makes && (
@@ -2247,12 +2252,7 @@ export function JourneyScreen(p: AppApi) {
         {/* DT308 (0.3.154, board Stories236, DT308.0c; Coach Milan 17 November 09:11 to 09:28): the empty plate is a small picture
             of the state, not a button. Under it one title, Add to your plate, and three tiles in one row, each an icon and a short
             name: Recipe photo, Recipe link, and Photo or scan on the right, where the thumb is. Then From the list. */}
-        {items.length === 0 && (
-          <div className="plate-empty-pic">
-            <svg width="84" height="84" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" fill="#fff" stroke="#c9d6ee" strokeWidth="4" /><circle cx="66" cy="66" r="44" fill="#f4f7fd" stroke="#dbe4f4" strokeWidth="3" /></svg>
-            <span className="plate-empty">{w("plate.nothingYours")}</span>
-          </div>
-        )}
+        {/* DT364 A (0.3.218): the grey PD card above takes the place of the small picture of an empty plate */}
         {items.length === 0 && <b className="ways-head">{w("plate.addToYourPlate")}</b>}
         {items.length === 0 && addTiles}
         {/* DT308 Release 2 (0.3.155): with foods on the plate the old row of Manual, Scan, Photo of my meal and Say what you have

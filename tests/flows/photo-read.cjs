@@ -14,6 +14,8 @@
 // Changed by B150 and DT318 (0.3.160, boards B150 and DT318; Coach Milan 19 November 01:00, Go): an empty title says Untitled plate; under the title: Chef Mealan named it from your photo; a tap on a meal keeps edit mode open and the X closes it; a photo's meal is logged at the meal's time; a tap on a food marks it for Chef Mealan, and Change the foods is named Continue on the Plate.
 // Changed by story DT307 (0.3.163, board DT307; Coach Milan, Go 19 November 11:36): + Add more stands left of Continue on the Plate, so Continue on the Plate is tapped by its own name (.rv-continue)
 // Changed by story DT307 (0.3.163, board DT307; Coach Milan, Go 19 November 11:36): the read ends with Back to the photo; with a meal set, Save in My recipes is a tick in a row of its own, then Cancel and Done
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -65,14 +67,14 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     // ---- 1. to be informed: the Plate, the camera, the photo screen, the read, Done ----
     let { ctx, page } = await open();
     // Changed by story DT308 (0.3.154, board Stories236): What are you craving? and Find ideas are gone from the page; Photo or scan opens the camera
-    ok(/Nothing on your plate yet\./.test(await txt(page, ".plate-empty-pic")) && await page.locator(".crave-find").count() === 0 && (await txt(page, ".mp-button")).trim() === "Photo or scan", "a: the empty Plate, with Photo or scan");
+    ok(/Add a food to see its PD and numbers/.test(await txt(page, ".pd-empty")) && await page.locator(".crave-find").count() === 0 && (await txt(page, ".mp-button")).trim() === "Photo or scan", "a: the empty Plate, with Photo or scan");
     await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
     await page.locator("#camera-shutter-button").click(); await page.waitForTimeout(600);
     await page.locator(".cam-analyze").click(); await page.waitForTimeout(1500);
     ok(sent.length === 0 && await page.locator(".camera-ui").count() === 0 && await page.locator(".pa-screen").count() === 1, "b to c: a photo you take waits on the photo screen; nothing is read yet");
     const title = page.locator(".step-head input.title-input");
     ok(await page.locator(".step-head h2").count() === 0 && await title.inputValue() === "" && await title.getAttribute("placeholder") === "Untitled plate", "c: the meal's title takes the place of the question: still empty; changed by B150: it says Untitled plate");
-    ok(/^No meal selected$/.test(await line(page)) && await page.locator(".plan-line-pen").count() === 1, "c: changed by DT308.1: the meal line says No meal selected, with its pencil");
+    ok(/^Choose a meal and a day\b/.test(await line(page)) && await page.locator(".plan-line-pen").count() === 1, "c: changed by DT308.1: the meal line says No meal selected, with its pencil");
     let t = await txt(page, ".pa-screen");
     ok(/A photo taken now\./.test(t) && !/Whose plate/.test(t) && await page.locator(".pa-screen .pa-chip").count() === 0 && await page.locator(".pa-dish").count() === 0, "c: Chef Mealan says where the photo is from and asks nothing: no Ate at, Eating now, Just looking, no dish row");
     // Changed by story DT308 Release 2 (0.3.155, board Stories236, DT308.2): the photo screen is one card with the photo on top, as wide as the card
@@ -80,14 +82,14 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ok(img.width >= cardBox.width - 4 && img.height >= 200 && img.y - cardBox.y < 4 && rm.height >= 44 && rm.y > img.y + img.height && (await page.locator(".pa-remove").textContent()).trim() === "Remove the photo" && /pill-danger-line/.test(await page.locator(".pa-remove").getAttribute("class")), "c: one card, the photo on top as wide as the card; Remove the photo under it, 44 px, with the red border");
     ok(/Anything Chef Mealan should know\?/.test(t) && await page.locator(".pa-screen textarea").getAttribute("placeholder") === "What is in it, how it was cooked. You can leave it empty.", "c: one box: Anything Chef Mealan should know?, with grey text that says what goes in it");
     ok(await page.locator("main .pill-primary:visible").count() === 1 && (await page.locator(".pa-go .pill").allTextContents()).join("|").trim() === "Read the plate", "c: Read the plate, alone, the one filled button");
-    ok(await page.locator(".crave-card, .ways, .plate-empty-pic, .all-foods").count() === 0 && !/Quick picks/.test(await txt(page)), "c: nothing else is on the screen: no ideas card, no empty plate, no ways to add, no Quick picks");
+    ok(await page.locator(".crave-card, .ways, .pd-empty, .all-foods").count() === 0 && !/Quick picks/.test(await txt(page)), "c: nothing else is on the screen: no ideas card, no empty plate, no ways to add, no Quick picks");
     await toRead(page, YOU);
     ok(sent.length === 1 && sent[0].note === YOU && sent[0].course === "main" && sent[0].share === undefined, "Read the plate reads, with your words and Chef Mealan's guess of the dish: " + JSON.stringify(sent[0]));
     let st = await store(page);
     ok(st.photo.view === "read" && st.items.length === 2 && await page.locator(".read-view").count() === 1 && await title.inputValue() === "Pancakes with raspberries" && /Chef Mealan named it from your photo\./.test(await txt(page, ".step-head")), "d (changed by B150: under the title, Chef Mealan named it from your photo): the read alone, the title filled in: Pancakes with raspberries");
     t = await txt(page, ".read-view");
     ok(/Pancakes ~180 g/.test(t) && /Raspberries ~30 g/.test(t) && await page.locator(".read-view .readout").count() === 1 && t.includes("You said: " + YOU) && /Chef Mealan:/.test(t), "d: the photo's foods, always the result, what you said, and his word");
-    ok(/^No meal selected$/.test(await line(page)) && /What do you do with it\? Save it Plan it Ate it Back to the photo$/.test(t.trim()) && await page.locator(".rv-eat, .rv-go").count() === 0, "d: changed by DT308.4: no meal is guessed, so the read ends with What do you do with it? Save it, Plan it, Ate it");
+    ok(/^Choose a meal and a day\b/.test(await line(page)) && /What do you do with it\? Save it Plan it Ate it Back to the photo$/.test(t.trim()) && await page.locator(".rv-eat, .rv-go").count() === 0, "d: changed by DT308.4: no meal is guessed, so the read ends with What do you do with it? Save it, Plan it, Ate it");
     await ateIt(page);
     t = await txt(page, ".read-view");
     ok(/^Dinner \w+, \d+ \w+, 20:00$/.test(await line(page)) && /Main dish of your dinner/.test(t), "d: Ate it, then the marked meal: the dinner is set in the line, and his guess of the dish says Main dish of your dinner");
@@ -101,7 +103,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ok(await page.locator(".mp-say, .ways, .gate-card, .mp-again-link, .card-top").count() === 0 && !/Fit to my target|Quick picks|Empty plate/.test(await txt(page)), "d: nothing else: no plate tools, no Fit to my target, no Quick picks");
     await page.locator(".rv-done").click(); await page.waitForTimeout(900);
     st = await store(page);
-    ok(st.items.length === 0 && !st.photo && st.feedback.length === 0 && st.meals.length === 0 && /Nothing on your plate yet\./.test(await txt(page, ".plate-empty-pic")) && /\/plate$/.test(page.url()), "e: Done with nothing chosen keeps nothing: back on the empty Plate");
+    ok(st.items.length === 0 && !st.photo && st.feedback.length === 0 && st.meals.length === 0 && /Add a food to see its PD and numbers/.test(await txt(page, ".pd-empty")) && /\/plate$/.test(page.url()), "e: Done with nothing chosen keeps nothing: back on the empty Plate");
     await ctx.close();
 
     // ---- 2. to keep it: Save in My recipes ----
@@ -169,9 +171,9 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
 
     // ---- 6. a past day: a photo from yesterday fills in the meal line ----
     ({ ctx, page } = await open(photoAt(new Date("2026-11-15T19:40:00"))));
-    ok(/A photo from yesterday, 19:40, from Your photos\./.test(await txt(page, ".pa-screen")) && /^No meal selected$/.test(await line(page)), "changed by DT308.5: a photo from yesterday does not fill in the meal line: No meal selected");
+    ok(/A photo from yesterday, 19:40, from Your photos\./.test(await txt(page, ".pa-screen")) && /^Choose a meal and a day\b/.test(await line(page)), "changed by DT308.5: a photo from yesterday does not fill in the meal line: No meal selected");
     await toRead(page);
-    ok(await page.locator(".read-view").count() === 1 && await page.locator(".chef-ask").count() === 0 && /^No meal selected$/.test(await line(page)) && await page.locator(".rv-chef").count() === 0, "the read, with no page asking about an old plate in front of it; still no meal set");
+    ok(await page.locator(".read-view").count() === 1 && await page.locator(".chef-ask").count() === 0 && /^Choose a meal and a day\b/.test(await line(page)) && await page.locator(".rv-chef").count() === 0, "the read, with no page asking about an old plate in front of it; still no meal set");
     await page.locator(".read-view .pe-ate").click(); await page.waitForTimeout(300);
     ok(/Which meal\? From the photo, Sunday 19:40:/.test(await txt(page, ".read-view .plate-end")) && (await page.locator(".read-view .pcal-day.on").innerText()).trim() === "Sun 15" && /Dinner/.test(await page.locator(".read-view .pcal-row.on").innerText()), "Ate it: the calendar opens on the photo's day, yesterday, with the guess from the photo's time marked: Dinner");
     await page.locator(".read-view .pcal-row.on").click(); await page.waitForTimeout(500);

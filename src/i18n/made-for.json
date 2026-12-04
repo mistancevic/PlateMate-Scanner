@@ -5909,6 +5909,12 @@
     "screen.plate.photoWhatQ": {"en":"What do you do with the photo?","area":"The Plate","where":"The Plate","release":"0.3.216"},
     "screen.plate.usePhoto": {"en":"Use the photo for my plate","area":"The Plate","where":"The Plate","release":"0.3.216"},
     "screen.plate.usePhotoHelpAll": {"en":"Use the photo: your foods and amounts stay as they are, and the photo goes with your plate. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"},
-    "screen.plate.usePhotoHelpSome": {"en":"Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.|Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"}
+    "screen.plate.usePhotoHelpSome": {"en":"Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.|Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"},
+    "screen.plate.chooseMealAndDay": {"en":"Choose a meal and a day","area":"The Plate","where":"The Plate","release":"0.3.218"},
+    "screen.plate.nothingCountsUntil": {"en":"Nothing counts until you choose.","area":"The Plate","where":"The Plate","release":"0.3.218"},
+    "screen.plate.tapAgainToTakeOff": {"en":"A tap on the chosen meal again takes it off.","area":"The Plate","where":"The Plate","release":"0.3.218"},
+    "screen.plate.takeOff": {"en":"Take {meal} off","area":"The Plate","where":"The Plate","release":"0.3.218"},
+    "screen.plate.addAFoodToSee": {"en":"Add a food to see its PD and numbers","area":"The Plate","where":"The Plate","release":"0.3.218"},
+    "screen.open.finishIt": {"en":"Finish it ›","area":"Words used across the app","where":"Across the app","release":"0.3.218"}
   }
 }

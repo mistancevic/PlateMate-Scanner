@@ -257,6 +257,8 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
         <div className="menu-head"><h2>{w("menu.menu")}</h2><button className="link" onClick={close}>{w("menu.close")}</button></div>
         <div className="menu-list">
           <button className="menu-row" onClick={() => setSection("me")}><span className="menu-icon"><User size={20} /></span><b>{w("menu.me")}</b><ChevronRight size={18} /></button>
+          {/* DT364 A (0.3.218): the title line's Maintain · PD was the one door to the daily reference; it is here now */}
+          <button className="menu-row menu-ref" onClick={() => { close(); p.setGoalsOpen(true); }}><span className="menu-icon"><Target size={20} /></span><b>{w("app.yourDailyReference")}</b><ChevronRight size={18} /></button>
           {/* DT260 (0.3.114, board Stories195): How to; 0.3.116 (Coach Milan 8 November 17:11): under Me, which is the starting point */}
           <HowToRow open={() => setSection("howto")} />
           {/* Foods lives here from 0.2.0 (X0): the library, reached day to day from the Plate's search and Quick picks */}

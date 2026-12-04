@@ -10,6 +10,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters. no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by B167 (0.3.191): the third step names the chicken as on its pack since B163 (0.3.189), Chicken breast; the check reads it in any case.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it (the Prep page) is gone: Chef Mealan's steps are asked for in the Plate's Steps card; the dinner is cooked in the one cook, logged with I ate it › on Today, and saved in My recipes from How was it? › on its card; Save stays on Today.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -63,7 +64,7 @@ const STEPS = { steps: [
   // DT87: the button says what it does; on an empty plate a line says why it waits
   const fit = page.getByRole("button", { name: "Fit to my target" });
   // Changed by story DT308 (0.3.154, board Stories236): the empty Plate has no Fit to my target; it comes with the first food
-  ok(await fit.count() === 0 && /Nothing on your plate yet\./.test(await text(page, ".plate-card")), "DT308: the empty plate has no Fit to my target yet");
+  ok(await fit.count() === 0 && /Add a food to see its PD and numbers/.test(await text(page, ".plate-card")), "DT308: the empty plate has no Fit to my target yet");
   ok(await page.getByRole("button", { name: /^Make it an? \w+$/ }).count() === 0, "DT87: no Make it a dinner");
   await (await require("./more.cjs")(page)).fill("Chicken breast"); await page.waitForTimeout(400);
   await page.locator(".row-food").filter({ hasText: "Chicken breast, cooked" }).getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);

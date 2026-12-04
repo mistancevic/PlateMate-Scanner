@@ -9,6 +9,7 @@
 // Changed by DT318 (0.3.160, board DT318; Coach Milan 19 November 01:00, Go): the link Wrong foods? Help Chef Mealan read it is gone; the form opens with one more photo of the same plate, behind ＋ Photo (one-more-photo.cjs).
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): Just looking and No meal selected are one state, and a photo read with no meal selected is a photo of yours. A plate is kept as Served with Don't count it (not-counted.cjs): it starts as not counted, someone else's, with Main picked by hand, and a tap on Mine makes it mine. Scan another plate reads the dish as before.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -258,7 +259,7 @@ const READS = [
     ok(s.photo?.who === "idea" && !!s.photo?.served && await page.locator(".sv-plate").count() === 1, "a plate kept as Served");
     await page.locator(".plan-line-pen").click(); await page.waitForTimeout(300);
     const say = await text(".for-say");
-    ok(/No meal selected: nothing is logged until you select a meal\. With Don't count it a photo's plate is kept in Recipes, under Served\./.test(say) && /A meal \(Breakfast, Lunch, Dinner\): your meal\. It counts in your day when you tap Eat it or I ate it\. If it was under Served, it leaves Served\./.test(say) && await page.locator(".for-hint").count() === 0, "the pencil's sheet says what each choice does (changed by B150: No meal selected, and Don't count it keeps a photo's plate)");
+    ok(/A meal \(Breakfast, Lunch, Dinner\): your meal\. It counts in your day when you tap Eat it or I ate it\. If it was under Served, it leaves Served\. A tap on the chosen meal again takes it off\./.test(say) && await page.locator(".for-hint").count() === 0, "the pencil's sheet says what each choice does (changed by B150: No meal selected, and Don't count it keeps a photo's plate)");
     // back to a meal: your meal again, out of Served
     await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(600);
     await page.locator(".meal-line .plan-line-close").click(); await page.waitForTimeout(300); // changed by B150: the X closes edit mode

@@ -9,6 +9,7 @@
 // recipes and + Add at the bottom. + Add closes the chat and the dish is on your plate; the idea is kept in My recipes then,
 // or on Save in My recipes, never by itself. Foods you have: one card, Your foods, with + Add, then Chef Mealan's ideas with
 // them; nothing lands before your tap. Replaces the walkthrough craving-search (R17, DT301), whose card is gone.
+// Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -73,7 +74,7 @@ const SHOTS = process.env.SHOTS || "";
     // his icon opens his chat over the Plate
     await fab.click(); await page.waitForTimeout(500);
     const sheet = page.locator(".pc-sheet");
-    ok(await sheet.count() === 1 && await page.locator(".talk-overlay").count() === 0 && (await sheet.locator(".pc-head b").textContent()) === "Chef Mealan" && await page.locator(".plate-empty-pic").count() === 1, "DT308.3: his round icon opens his chat over the Plate; the Plate stays under it");
+    ok(await sheet.count() === 1 && await page.locator(".talk-overlay").count() === 0 && (await sheet.locator(".pc-head b").textContent()) === "Chef Mealan" && await page.locator(".pd-empty").count() === 1, "DT308.3: his round icon opens his chat over the Plate; the Plate stays under it");
     ok(await sheet.locator(".pc-input input").getAttribute("placeholder") === "Type or say what you crave or have" && await sheet.locator(".pc-input input").count() === 1 && await sheet.locator(".choice, .chip, .moments").count() === 0, "DT308.3: one field, Type or say what you crave or have, and no choices to make first");
     const sb = await sheet.boundingBox(), xb = await sheet.locator(".pc-head .icon").boundingBox();
     ok(sb.y > 60 && Math.round(sb.y + sb.height) === 844 && xb.width >= 44 && xb.height >= 44 && await sheet.locator(".pc-head .icon").getAttribute("aria-label") === "Close", "DT308.3: the chat is a sheet from the bottom, with an X of at least 44 px that says Close");

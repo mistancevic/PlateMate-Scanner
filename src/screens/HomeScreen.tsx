@@ -312,7 +312,7 @@ export function HomeScreen(p: AppApi) {
       {/* DT260 (board Stories195; Coach Milan 09:16): new ways, below the title and below the goal */}
       <OpenBlock n={openN}>
         {openCook && <CookOpenLine p={p} rows={mealRows} ask={ckAsk && ck ? { ate: ateIt, notAfterAll, notYet: () => p.setState((s) => (s.cook ? { ...s, cook: { ...s.cook, eatAsked: ymd(new Date()) } } : s)), line: w(ck.ready ? "today.readySinceNothing" : "today.cookedAtNothing", { time: new Date(ck.cookedAt!).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) }) } : null} />}
-        {draftOpen && <OpenLine cls="open-draft" kind={w("open.draftOnPlate")} title={draftTitle} go={{ label: w("strip.goOn"), on: () => setTab("journey") }} x={{ label: w("open.emptyThePlate"), on: () => setEmptyAsk(!emptyAsk) }}
+        {draftOpen && <OpenLine cls="open-draft" kind={w("open.draftOnPlate")} title={draftTitle} go={{ label: w("open.finishIt"), on: () => setTab("journey") }} x={{ label: w("open.emptyThePlate"), on: () => setEmptyAsk(!emptyAsk) }}
           extra={emptyAsk ? <div className="button-row"><button type="button" className="pill pill-small cs-end-it" onClick={emptyDraft}>{w("plate.emptyConfirm")}</button><button type="button" className="link cs-keep" onClick={() => setEmptyAsk(false)}>{w("strip.keep")}</button></div> : null} />}
         {missedSlots.map((sl) => { const m = held[sl.id]; return (
           <OpenLine key={sl.id} cls="open-missed" kind={w("open.timePassed", { meal: mealName(sl.name), time: sl.time })} title={m.title} sub={w("open.didYouHaveIt")}

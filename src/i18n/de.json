@@ -23640,6 +23640,30 @@
     "plate.usePhotoHelpSome": {
       "text": "Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommt dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.|Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommen dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.",
       "checked": true
+    },
+    "plate.chooseMealAndDay": {
+      "text": "Mahlzeit und Tag wählen",
+      "checked": true
+    },
+    "plate.nothingCountsUntil": {
+      "text": "Nichts zählt, bis du wählst.",
+      "checked": true
+    },
+    "plate.tapAgainToTakeOff": {
+      "text": "Ein weiteres Tippen auf die gewählte Mahlzeit nimmt sie wieder heraus.",
+      "checked": true
+    },
+    "plate.takeOff": {
+      "text": "{meal} herausnehmen",
+      "checked": true
+    },
+    "plate.addAFoodToSee": {
+      "text": "Füge ein Lebensmittel hinzu, um PD und Werte zu sehen",
+      "checked": true
+    },
+    "open.finishIt": {
+      "text": "Fertigstellen ›",
+      "checked": true
     }
   }
 }
