@@ -51,7 +51,7 @@ const PORT = "3345", B = `http://127.0.0.1:${PORT}`;
     await page.getByRole("button", { name: "Write my own" }).click(); await page.waitForTimeout(200);
     await page.getByLabel("Your steps, one per line").fill("Whisk 104 g eggs and 100 g milk and 35 g flour until smooth.\nHeat a pan and cook thin crêpes, 2 minutes a side.\nSpread 180 g quark and 81 g banana on top and roll them up.");
     await page.getByRole("button", { name: "Keep my steps" }).click(); await page.waitForTimeout(400);
-    ok(/Whisk 104 g eggs/.test(await page.locator(".plate-steps").textContent()) && await page.locator(".plate-steps").getByRole("button", { name: "Change the steps" }).count() === 1, "DT312: the steps I kept show in the Plate's Steps card, with Change the steps (the two lines of the Prep page, DT220, went with it)");
+    ok(/Whisk 104 g eggs/.test(await page.locator(".plate-steps").textContent()) && await page.locator(".plate-steps .st-field").count() === 3, "DT312, changed by DT364 B: the steps I kept show in the Plate's Steps card, in the steps editor (the two lines of the Prep page, DT220, went with it)");
     await page.getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
     let r = (await store(page)).meals.find((m) => m.id === "m-cr");
     ok(r.steps.length === 3 && /Whisk 104 g eggs/.test(r.steps[0]) && !r.way, "Prepare it keeps the new steps with the recipe, as Lock it and cook did; the bowl way is gone");

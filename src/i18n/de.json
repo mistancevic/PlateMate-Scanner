@@ -23664,6 +23664,86 @@
     "open.finishIt": {
       "text": "Fertigstellen ›",
       "checked": true
+    },
+    "plate.newOnlyQ": {
+      "text": "Dafür einen neuen Teller beginnen?",
+      "checked": true
+    },
+    "plate.newOnlyHelp": {
+      "text": "Es öffnet sich auf einem eigenen Teller, um Lebensmittel, Portionen und Schritte zu ändern.",
+      "checked": true
+    },
+    "plate.makes": {
+      "text": "Ergibt",
+      "checked": true
+    },
+    "plate.howManyItMakes": {
+      "text": "Wie viele Portionen es ergibt",
+      "checked": true
+    },
+    "plate.eachServing": {
+      "text": "Jede Portion: {kcal} kcal · {protein} g Protein",
+      "checked": true
+    },
+    "plate.writeTheFirstStep": {
+      "text": "Schreib den ersten Schritt",
+      "checked": true
+    },
+    "plate.writeStepN": {
+      "text": "Schreib Schritt {n}",
+      "checked": true
+    },
+    "plate.addAStep": {
+      "text": "+ Schritt hinzufügen",
+      "checked": true
+    },
+    "plate.draftTheSteps": {
+      "text": "Schritte entwerfen",
+      "checked": true
+    },
+    "plate.recipeUpdatedOnPlate": {
+      "text": "{title} ist in Meine Rezepte aktualisiert.",
+      "checked": true
+    },
+    "plate.saveAsANewOne": {
+      "text": "Als neues speichern",
+      "checked": true
+    },
+    "plate.savedAsNewOne": {
+      "text": "{name} ist ein neues Rezept in Meine Rezepte. {title} bleibt, wie es war.",
+      "checked": true
+    },
+    "plate.saveWaitsForAFood": {
+      "text": "Speichern wartet auf ein Lebensmittel.",
+      "checked": true
+    },
+    "plate.doorEdit": {
+      "text": "Aus Meine Rezepte: {title}. Ändere, was du magst; Speichern fragt, ob es aktualisiert oder als neues behalten wird.",
+      "checked": true
+    },
+    "plate.doorPrep": {
+      "text": "Aus meiner Mahlzeit {title}, {n}-mal gegessen. Schreib die Schritte und wie viele Portionen es ergibt.|Aus meiner Mahlzeit {title}, {n}-mal gegessen. Schreib die Schritte und wie viele Portionen es ergibt.",
+      "checked": true
+    },
+    "plate.doorDraft": {
+      "text": "Dein Entwurf aus Meine Rezepte. Mach ihn fertig, dann In Meine Rezepte speichern.",
+      "checked": true
+    },
+    "plate.changeThePhoto": {
+      "text": "Foto ändern",
+      "checked": true
+    },
+    "recipes.nSteps": {
+      "text": "{n} Schritt|{n} Schritte",
+      "checked": true
+    },
+    "recipes.finishOnPlate": {
+      "text": "Auf dem Teller fertig machen",
+      "checked": true
+    },
+    "recipes.openDraft": {
+      "text": "Entwurf {title} auf dem Teller öffnen",
+      "checked": true
     }
   }
 }

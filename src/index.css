@@ -3918,3 +3918,19 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 .readout .pd-line.pd-short { margin: 8px 0 0; }
 .meal-line-none { display: block; flex-basis: 100%; margin-top: 2px; color: var(--muted); font-weight: 700; }
 .pcal-off { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+/* DT364 B (0.3.219, board Stories320): the Plate as Recipe builder. Makes [ ] portions at the top of the Steps card, each
+   portion's numbers under it, the step being written, the recipe's end; the draft's card in My recipes; the plate's photo (D15) */
+.plate-steps .ps-makes { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; margin: 8px 0 6px; font-weight: 700; }
+.plate-steps .ps-makes input { width: 64px; min-height: 44px; text-align: center; border: 1px solid var(--line); border-radius: var(--r-control); font: inherit; font-weight: 700; background: var(--surface); }
+.plate-steps .ps-each { display: block; margin: 0 0 6px; }
+.plate-steps .ps-step-new { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.plate-steps .ps-step-new > span { font-weight: 800; min-width: 18px; }
+.plate-steps .ps-step-new input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-control); font: inherit; background: var(--surface); }
+.plate-end.plate-end-recipe { display: flex; flex-direction: column; gap: 8px; margin: 16px 0 8px; }
+.plate-end-recipe .rb-save-waits { text-align: center; }
+.recipe-tile.recipe-tile-draft { position: relative; }
+.recipe-tile .tile-draft-tag { position: absolute; top: 10px; right: 10px; z-index: 1; background: var(--close-soft); color: var(--close-text); font-weight: 800; font-size: var(--fs-small); border-radius: var(--r-chip); padding: 4px 12px; pointer-events: none; }
+.recipe-tile .tile-draft-line { display: block; }
+.plate-own-photo { margin: 10px 0 4px; }
+.plate-own-photo .plate-photo-shown { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; min-height: 0; }
+.plate-own-photo .photo-shown { margin: 0; }

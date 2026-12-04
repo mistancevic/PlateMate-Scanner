@@ -6557,5 +6557,31 @@
   "plate.usePhotoHelpSome": {
     "one": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.",
     "other": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods."
-  }
+  },
+  "plate.newOnlyQ": "Start a new plate for it?",
+  "plate.newOnlyHelp": "It opens on a plate of its own, to change its foods, servings and steps.",
+  "plate.makes": "Makes",
+  "plate.howManyItMakes": "How many servings it makes",
+  "plate.eachServing": "Each serving: {kcal} kcal · {protein} g protein",
+  "plate.writeTheFirstStep": "Write the first step",
+  "plate.writeStepN": "Write step {n}",
+  "plate.addAStep": "+ Add a step",
+  "plate.draftTheSteps": "Draft the steps",
+  "plate.recipeUpdatedOnPlate": "{title} is updated in My recipes.",
+  "plate.saveAsANewOne": "Save as a new one",
+  "plate.savedAsNewOne": "{name} is a new recipe in My recipes. {title} stays as it was.",
+  "plate.saveWaitsForAFood": "Save waits for a food.",
+  "plate.doorEdit": "From My recipes: {title}. Change what you like; Save asks to update it or to keep a new one.",
+  "plate.doorPrep": {
+    "one": "From my meal {title}, eaten once. Write its steps and how many servings it makes.",
+    "other": "From my meal {title}, eaten {n} times. Write its steps and how many servings it makes."
+  },
+  "plate.doorDraft": "Your draft from My recipes. Finish it, then Save to My recipes.",
+  "plate.changeThePhoto": "Change the photo",
+  "recipes.nSteps": {
+    "one": "{n} step",
+    "other": "{n} steps"
+  },
+  "recipes.finishOnPlate": "Finish it on the Plate",
+  "recipes.openDraft": "Open the draft {title} on the Plate"
 }

@@ -76,21 +76,21 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     await p.locator(".dish-tile").first().click(); await sleep(900);
     ok(/Eaten 3 times, the last today/.test(await text(p, ".pm-when")) && /My meals/.test(await text(p, ".pm-back")), "DT346.6a: the dish's page says how often, with the way back to My meals");
     ok(await p.locator(".dish-prep-steps").innerText() === "Prep steps ›" && /Opens Recipe builder/.test(await text(p, ".dish-prep small")) && await p.locator(".rq-eats .re-row").count() === 3, "DT346 AC5: Prep steps ›, the line under it, and every time I ate it");
-    await p.locator(".dish-prep-steps").click(); await sleep(900);
-    ok(await text(p, ".rq-editing") === "Recipe builder" && /From my meal, eaten 3 times/.test(await text(p, ".rq-builder-line")), "DT346 AC5: Recipe builder opens, and says where the foods came from");
-    const grams = await p.locator(".rq-grams input").evaluateAll((xs) => xs.map((x) => x.value));
-    ok(grams.join(",") === "60,200", "DT346 AC5: the foods and amounts are filled in: " + grams.join(","));
-    ok(await p.locator(".rq-nopic, .rq-thumbs").count() === 0, "Recipe builder for a dish has no photos to add yet");
-    await p.getByRole("button", { name: "Cancel" }).click(); await sleep(700);
+    // changed by DT364 B (0.3.219, board Stories320, DT364.5b): Prep steps opens the Plate as Recipe builder, with the dish's
+    // foods, its line and the Steps card open; nothing is written to My recipes before a step; Save to My recipes on the Plate
+    await p.locator(".dish-prep-steps").click(); await sleep(1200);
+    ok(/\/plate/.test(p.url()) && /From my meal Skyr oats, eaten 3 times\. Write its steps and how many servings it makes\./.test(await text(p, "main")), "DT346 AC5, changed by DT364 B: Prep steps opens the Plate as Recipe builder, and says where the foods came from");
     let st = await stored(p);
-    ok(st.meals.length === 2 && /Prep steps/.test(await text(p, ".dish-prep")), "DT346 AC5: Cancel goes back to the dish, and nothing is written");
+    const grams = st.items.map((i) => i.grams);
+    ok(grams.join(",") === "60,200", "DT346 AC5: the foods and amounts are filled in: " + grams.join(","));
+    ok(st.meals.length === 2 && await p.locator(".plate-steps .st-field").count() === 1, "DT346 AC5, changed by DT364 B: before a step nothing is written to My recipes; the first step waits to be written");
     // ---- AC5: Save to My recipes makes one recipe ----
-    await p.locator(".dish-prep-steps").click(); await sleep(900);
-    await p.locator(".rq-steps .st-field").first().click(); await p.keyboard.type("Stir the oats into the skyr."); await sleep(300);
-    await p.getByRole("button", { name: "Save to My recipes" }).click(); await sleep(1200);
+    await p.locator(".plate-steps .st-field").first().click(); await p.keyboard.type("Stir the oats into the skyr."); await p.locator(".ps-makes input").click(); await sleep(800);
+    await p.locator(".plate-end-recipe .rb-save").click(); await sleep(1200);
     st = await stored(p);
     const made = st.meals.filter((m) => m.fromMeal);
-    ok(made.length === 1 && st.meals.length === 3 && made[0].steps.length === 1 && made[0].title === "Skyr oats" && made[0].items.length === 2, "DT346 AC5: Save to My recipes makes one recipe, with its step and the dish's foods");
+    ok(made.length === 1 && st.meals.length === 3 && !made[0].draft && made[0].steps.length === 1 && made[0].title === "Skyr oats" && made[0].items.length === 2, "DT346 AC5: Save to My recipes makes one recipe, with its step and the dish's foods");
+    await p.locator(".plate-end-open").click(); await sleep(1200);
     ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && /^Mine\. From my meal Skyr oats, eaten 3 times ›$/.test(await text(p, ".rq-from-meal")), "DT346.6c: the recipe opens, says Recipe and where it came from");
     whole(st, seed, "after Save to My recipes");
     kept = JSON.stringify(st); await ctx.close();

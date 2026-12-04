@@ -64,7 +64,7 @@ export function ShortHelp({ p, list, date, slot, label, title, missing, onUsed }
       const r = await fetch("/api/short", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         slot: label, missing: named, target,
         meal: { title, foods: portion.items.map((i) => ({ name: i.food.name, grams: Math.round(i.grams), calories: i.food.calories, protein: i.food.protein, fats: i.food.fats, carbs: i.food.carbs })) },
-        candidates: p.state.meals.slice(0, 40).map((m) => { const pm = fromMeal(m, "mine"); return { id: m.id, title: m.title, kcal: pm.kcal, protein: pm.protein, uses: m.items.map((i) => i.food.name) }; }),
+        candidates: p.state.meals.filter((m) => !m.draft).slice(0, 40).map((m) => { const pm = fromMeal(m, "mine"); return { id: m.id, title: m.title, kcal: pm.kcal, protein: pm.protein, uses: m.items.map((i) => i.food.name) }; }),
         library: p.state.foods.slice(0, 30).map((f) => ({ name: f.name, calories: f.calories, protein: f.protein })),
         goal: p.goal?.band, region: p.region, kitchens: p.personal.kitchens ?? [], taste: tasteForChef(p.personal) }) });
       const d = await r.json().catch(() => ({}));

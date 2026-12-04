@@ -103,7 +103,7 @@ export function OutScreen(p: AppApi & { toPlate: () => void; close: () => void; 
         ? [...(state.items.length ? [w("out.swapAFoodOnMyPlate"), w("out.makeMyPlateA", { meal: mealV1 }), w("out.makeMyPlateASnack")] : []), w("out.whatGoesWithThis"), w("out.betterMatchForMyTarget"), w("out.imOutWhatDoITake")]
         : [w("out.noIdeaInspireMe"), w("out.imOutWhatDoITake"), w("out.hotelBreakfastBuffet"), w("out.planFoodForATrip"), w("out.italianTonightIWantDessert")];
   // Fill a day: from My recipes and the starters, the same picking as the tip; a turn with the rows and one button that acts
-  const choices: PlannedMeal[] = [...state.meals.map((m) => fromMeal(m, m.from === "coach" ? "coach" : "mine")), ...STARTERS];
+  const choices: PlannedMeal[] = [...state.meals.filter((m) => !m.draft).map((m) => fromMeal(m, m.from === "coach" ? "coach" : "mine")), ...STARTERS];
   const target = numbers ? density(numbers.protein, numbers.kcal) : pdRef;
   const fillNow = () => {
     const reads = carryReads(state.meals, state.feedback);
@@ -208,7 +208,7 @@ export function OutScreen(p: AppApi & { toPlate: () => void; close: () => void; 
   const dayRows = (): DaySlot[] => slots.map((x) => ({ name: x.name, time: x.time, meal: held[x.id]?.title ?? null, kcal: held[x.id]?.kcal ?? null,
     state: !held[x.id] ? "empty" : planDate === ymd(new Date()) && eatenIds.has(x.id) ? "eaten" : held[x.id]?.skipped ? "skipped" : "planned" }));
   // the swap's candidates: My recipes and Coach's recipes, then Chef Mealan's starters; each with an id Chef Mealan can name
-  const swapChoices = () => [...state.meals.map((m) => ({ id: m.id, meal: fromMeal(m, m.from === "coach" ? "coach" : "mine") })), ...STARTERS.map((m, k) => ({ id: `starter-${k}`, meal: m }))];
+  const swapChoices = () => [...state.meals.filter((m) => !m.draft).map((m) => ({ id: m.id, meal: fromMeal(m, m.from === "coach" ? "coach" : "mine") })), ...STARTERS.map((m, k) => ({ id: `starter-${k}`, meal: m }))];
   async function answerHere(msg: string, it: ReturnType<typeof intentOf>) {
     const you: Turn = { role: "you", text: msg };
     if (it.kind === "plate") {

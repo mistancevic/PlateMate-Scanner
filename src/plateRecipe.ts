@@ -1,0 +1,148 @@
+// DT364 B (0.3.219, board Stories320; Coach Milan, Go 4 December 2026, 13:03 and 15:24; product model 1.9, the Plate and
+// Recipe builder): a plate grows by what is added. Steps written make it a recipe, and Makes [ ] portions comes with them.
+// Recipe builder is the Plate while it has steps. Four doors open it with the Steps card open: Edit recipe (a recipe of
+// mine), Prep steps (a dish of My meals), a draft's card in My recipes, and New recipe (DT363). Everything here is plain
+// state in, state out, so the unit tests read it without a screen.
+import type { Ingredient, Meal, PilotState } from "./pilot";
+import { aggregate } from "./pilot";
+import { recipePhotosOf, withRecipePhotos } from "./photos";
+import { w } from "./words";
+
+// the name a plate takes when none was typed: its foods (moved here from the Plate screen, one place for both)
+export const autoTitleOf = (its: Ingredient[]) => { const n = its.map((i) => i.food.name.split(",")[0].trim()); return n.length <= 1 ? n[0] ?? w("meal.meal") : `${n.slice(0, -1).join(", ")} & ${n[n.length - 1]}`; };
+
+export type Door = "edit" | "prep" | "draft";
+// which door opened the Plate: edit names the recipe of mine; prep the dish of My meals (its key, name and how many
+// times it was eaten, for the door's line); draft the draft in My recipes
+// base: the recipe as it stood on the Plate once the Plate had settled it (a counted food such as eggs is shown as whole
+// eggs), so a change is only what I change
+export type Builder = { door: Door; recipeId?: string; dish?: { key: string; title: string; n: number }; base?: string };
+
+export const hasPlateSteps = (s: Pick<PilotState, "steps">) => (s.steps ?? []).some((x) => x.trim().length > 0);
+const weightOf = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
+const clean = (items: Ingredient[]) => structuredClone(items).filter((i) => i.grams > 0).map((i) => ({ ...i, est: undefined, locked: false }));
+const stepsOf = (s: Pick<PilotState, "steps">) => (s.steps ?? []).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 30);
+const titleOf = (s: Pick<PilotState, "title">, auto: string) => (s.title && s.title !== "DaaM" && s.title.trim() ? s.title.trim().slice(0, 60) : auto);
+
+// each portion's numbers: the whole plate divided by Makes
+export function eachPortion(items: Ingredient[], makes: PilotState["makes"]): { kcal: number; protein: number } | null {
+  const n = makes?.n ?? 0;
+  if (!(n >= 1)) return null;
+  const t = aggregate(items);
+  if (t.calories === null || t.weight <= 0) return null;
+  return { kcal: Math.round(t.calories / n), protein: Math.round((t.protein ?? 0) / n) };
+}
+
+// the recipe as the plate stands: foods, steps, Makes, the plate's photo. null while the plate has no food with grams
+// (a recipe with no foods cannot be kept: its portion would be 0)
+export function recipeOfPlate(s: PilotState, base: Partial<Meal> & { id: string; savedAt: string }, auto: string): Meal | null {
+  const items = clean(s.items), total = weightOf(items);
+  if (!items.length || total <= 0) return null;
+  const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
+  const photo = s.platePhoto ? withRecipePhotos([s.platePhoto, ...recipePhotosOf(base as Meal).filter((x) => x !== s.platePhoto)]) : {};
+  return { ...base, title: titleOf(s, auto), items, steps: stepsOf(s), makes, portion: makes ? Math.max(1, Math.round(total / makes.n)) : total, ...photo } as Meal;
+}
+
+// A plate with steps that is not a recipe of mine being edited keeps a draft in My recipes (R9, added in DT364): it is made
+// at the first step with a food on the plate, follows the plate, and stays when a new plate starts. Nothing removes it but
+// the cook; Save to My recipes takes Draft off.
+export function syncDraft(s0: PilotState, now: string, newId: () => string, auto: string): PilotState {
+  if (!hasPlateSteps(s0)) return s0;
+  // R6: a recipe's portion on the Plate (its foods carry the dish) is for that cooking: no draft
+  if (s0.items.some((i) => i.dish)) return s0;
+  const s = bindMine(s0);
+  if (s.builder?.door === "edit") return s;
+  // the plate's draft; one of the same name when the plate lost its link (a cook takes the plate away and gives it back)
+  const at = (s.draftId ? s.meals.find((m) => m.id === s.draftId) : undefined) ?? s.meals.find((m) => m.draft && m.title === titleOf(s, auto));
+  if (at && !at.draft) return s; // saved already: changes ask as R4 says
+  const id = at?.id ?? newId();
+  const next = recipeOfPlate(s, { ...(at ?? {}), id, savedAt: at?.savedAt ?? now, ...(s.builder?.dish ? { fromMeal: { key: s.builder.dish.key, title: s.builder.dish.title } } : {}) } as Meal, auto);
+  if (!next) return s;
+  const draft: Meal = { ...next, draft: true };
+  if (at && sameRecipe(at, draft)) return s.draftId === id ? s : { ...s, draftId: id };
+  return { ...s, draftId: id, meals: at ? s.meals.map((m) => (m.id === id ? draft : m)) : [draft, ...s.meals] };
+}
+
+// R6 (product model 1.9): a plate that is a recipe of mine, whole, under its name (Put it on the Plate, or the name I gave
+// it), with steps written: saving asks as R4 says, so the plate edits that recipe; no draft is made beside it
+export function bindMine(s: PilotState): PilotState {
+  if (s.builder || !s.title) return s;
+  const r = s.meals.find((m) => !m.draft && !m.from && !m.memberOf && m.title === s.title);
+  return r ? { ...s, builder: { door: "edit", recipeId: r.id, base: recipeSig(r) } } : s;
+}
+
+// what the recipe is made of, for "changed or not": the name, the foods and grams, the steps, Makes, the cover
+export const recipeSig = (m: Pick<Meal, "title" | "items" | "steps" | "makes"> & Partial<Meal>) =>
+  JSON.stringify([m.title, m.items.filter((i) => i.grams > 0).map((i) => [i.food.id, Math.round(i.grams)]), (m.steps ?? []).map((x) => x.trim()).filter(Boolean), m.makes ? [m.makes.n, m.makes.unit] : null, recipePhotosOf(m as Meal)[0] ?? null]);
+export const sameRecipe = (a: Meal, b: Meal) => recipeSig(a) === recipeSig(b);
+
+// Save to My recipes: the draft becomes a recipe (Draft taken off), or a new recipe is made; the plate then edits it
+export function saveToMine(s: PilotState, now: string, newId: () => string, auto: string): { state: PilotState; id: string } | null {
+  const at = s.draftId ? s.meals.find((m) => m.id === s.draftId) : undefined;
+  const id = at?.id ?? newId();
+  const m = recipeOfPlate(s, { ...(at ?? {}), id, savedAt: now, ...(s.builder?.dish ? { fromMeal: { key: s.builder.dish.key, title: s.builder.dish.title } } : {}) } as Meal, auto);
+  if (!m) return null;
+  const { draft: _d, ...kept } = m;
+  const meals = at ? s.meals.map((x) => (x.id === id ? (kept as Meal) : x)) : [kept as Meal, ...s.meals];
+  return { id, state: { ...s, meals, draftId: undefined, builder: { door: "edit", recipeId: id } } };
+}
+
+// the recipe of mine the plate edits, and whether the plate differs from it
+export function editedRecipe(s: PilotState): Meal | null {
+  if (s.builder?.door !== "edit" || !s.builder.recipeId) return null;
+  return s.meals.find((m) => m.id === s.builder!.recipeId && !m.draft) ?? null;
+}
+export function plateChanged(s: PilotState, auto: string): boolean {
+  const r = editedRecipe(s); if (!r) return false;
+  const now = recipeOfPlate(s, r, auto);
+  return !!now && (s.builder?.base ? recipeSig(now) !== s.builder.base : !sameRecipe(r, now));
+}
+// the base, once: the recipe as the plate shows it now
+export function withBase(s: PilotState, auto: string): PilotState {
+  const r = editedRecipe(s); if (!r || !s.builder || s.builder.base) return s;
+  const now = recipeOfPlate(s, r, auto);
+  return now ? { ...s, builder: { ...s.builder, base: recipeSig(now) } } : s;
+}
+// R4: Update my recipe changes it; its other parts (where it came from, sharing, the cook's marks) stay
+export function updateMine(s: PilotState, auto: string): PilotState {
+  const r = editedRecipe(s); if (!r) return s;
+  const m = recipeOfPlate(s, r, auto); if (!m) return s;
+  const stepsSame = JSON.stringify(r.steps ?? []) === JSON.stringify(m.steps ?? []);
+  const upd: Meal = { ...m, ...(stepsSame ? {} : { stepMarks: undefined, moves: undefined, stepParts: undefined, stepsFor: undefined }) };
+  return { ...s, meals: s.meals.map((x) => (x.id === r.id ? upd : x)), builder: { ...s.builder!, base: recipeSig(upd) } };
+}
+// R4: Save as a new one: a new recipe, based on the one I edited; the one I edited stays as it is
+export function saveAsNewOne(s: PilotState, now: string, newId: () => string, name: string, auto: string): { state: PilotState; id: string } | null {
+  const r = editedRecipe(s); if (!r) return null;
+  const id = newId();
+  const m = recipeOfPlate({ ...s, title: name }, { id, savedAt: now, basedOn: { id: r.id, title: r.title }, ...(r.kind ? { kind: r.kind } : {}) } as Meal, auto);
+  if (!m) return null;
+  return { id, state: { ...s, title: name, meals: [m, ...s.meals], builder: { door: "edit", recipeId: id } } };
+}
+
+// A door opens the Plate with the recipe whole: its foods as the recipe keeps them (the whole pot), its steps, Makes and
+// photo. The plate before has been kept or emptied by the one question (AC10) before this is called.
+export function plateOfRecipe(s: PilotState, m: Meal, b: Builder, newId: () => string): PilotState {
+  // each food keeps its id, so the foods named in the steps ([[i:id|...]]) stay the foods on the plate; every amount is one I
+  // can change (the Plate does not round a recipe's amounts while it is open as Recipe builder)
+  const items = m.items.map((i) => ({ ...structuredClone(i), id: i.id || newId(), locked: false, dish: undefined }));
+  const photo = recipePhotosOf(m)[0];
+  return {
+    ...s, items, title: m.title, portion: null, steps: [...(m.steps ?? [])], makes: m.makes ? { ...m.makes } : undefined,
+    platePhoto: typeof photo === "string" && photo.startsWith("data:") ? photo : undefined, builder: b, draftId: m.draft ? m.id : undefined,
+    pick: null, fromRecipe: undefined, openRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined,
+    photo: undefined, savedPlate: undefined, plannedAt: undefined, recorded: undefined, course: undefined, cooking: undefined, cookingFor: undefined, plateAt: undefined,
+  };
+}
+
+// A new plate (the foods and the name gone): the recipe's parts of the plate go with it. The draft stays in My recipes.
+export function newPlateParts(prev: PilotState, s: PilotState): PilotState {
+  const was = prev.items.length > 0 || (prev.title ?? "").trim().length > 0;
+  const blank = s.items.length === 0 && !(s.title ?? "").trim();
+  if (!was || !blank) return s;
+  if (s.steps === undefined && s.makes === undefined && s.platePhoto === undefined && s.builder === undefined && s.draftId === undefined) return s;
+  return { ...s, steps: undefined, makes: undefined, platePhoto: undefined, builder: undefined, draftId: undefined };
+}
+
+// A draft is private: never shared, never shown to a coach or members, not counted as made or saved (AC6)
+export const notDraft = <T extends { draft?: boolean }>(m: T) => !m.draft;

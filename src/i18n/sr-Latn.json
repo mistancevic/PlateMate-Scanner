@@ -23664,6 +23664,86 @@
     "open.finishIt": {
       "text": "Završi ›",
       "checked": true
+    },
+    "plate.newOnlyQ": {
+      "text": "Da počneš nov tanjir za to?",
+      "checked": true
+    },
+    "plate.newOnlyHelp": {
+      "text": "Otvara se na svom tanjiru, da promeniš namirnice, porcije i korake.",
+      "checked": true
+    },
+    "plate.makes": {
+      "text": "Daje",
+      "checked": true
+    },
+    "plate.howManyItMakes": {
+      "text": "Za koliko porcija je",
+      "checked": true
+    },
+    "plate.eachServing": {
+      "text": "Svaka porcija: {kcal} kcal · {protein} g proteina",
+      "checked": true
+    },
+    "plate.writeTheFirstStep": {
+      "text": "Napiši prvi korak",
+      "checked": true
+    },
+    "plate.writeStepN": {
+      "text": "Napiši korak {n}",
+      "checked": true
+    },
+    "plate.addAStep": {
+      "text": "+ Dodaj korak",
+      "checked": true
+    },
+    "plate.draftTheSteps": {
+      "text": "Predloži korake",
+      "checked": true
+    },
+    "plate.recipeUpdatedOnPlate": {
+      "text": "{title} je ažuriran u Mojim receptima.",
+      "checked": true
+    },
+    "plate.saveAsANewOne": {
+      "text": "Sačuvaj kao nov",
+      "checked": true
+    },
+    "plate.savedAsNewOne": {
+      "text": "{name} je nov recept u Mojim receptima. {title} ostaje kakav je bio.",
+      "checked": true
+    },
+    "plate.saveWaitsForAFood": {
+      "text": "Čuvanje čeka namirnicu.",
+      "checked": true
+    },
+    "plate.doorEdit": {
+      "text": "Iz Mojih recepata: {title}. Promeni šta želiš; Sačuvaj pita da ga ažuriraš ili da sačuvaš nov.",
+      "checked": true
+    },
+    "plate.doorPrep": {
+      "text": "Iz mog obroka {title}, pojedeno {n} put. Napiši korake i za koliko porcija je.|Iz mog obroka {title}, pojedeno {n} puta. Napiši korake i za koliko porcija je.|Iz mog obroka {title}, pojedeno {n} puta. Napiši korake i za koliko porcija je.",
+      "checked": true
+    },
+    "plate.doorDraft": {
+      "text": "Tvoj nacrt iz Mojih recepata. Završi ga, pa Sačuvaj u Moje recepte.",
+      "checked": true
+    },
+    "plate.changeThePhoto": {
+      "text": "Promeni fotografiju",
+      "checked": true
+    },
+    "recipes.nSteps": {
+      "text": "{n} korak|{n} koraka|{n} koraka",
+      "checked": true
+    },
+    "recipes.finishOnPlate": {
+      "text": "Završi ga na Tanjiru",
+      "checked": true
+    },
+    "recipes.openDraft": {
+      "text": "Otvori nacrt {title} na Tanjiru",
+      "checked": true
     }
   }
 }

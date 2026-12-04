@@ -81,7 +81,7 @@ export function PlateChef({ p, need, target, close }: { p: AppApi; need: number 
     if (!words.length) return [];
     const ok = (m: Meal) => !m.items.some((i) => blockedByAllergy(i.food, allergies));
     const card = (key: string, title: string, x: { kcal: number; protein: number }, ref: Ref, photo?: string): Card => ({ key, title, kcal: x.kcal, protein: x.protein, ref, ...(photo ? { photo } : {}) });
-    const mine = state.meals.filter((m) => m.from !== "coach" && ok(m) && matchesCraving(words, recipeHay(m))).map((m) => card(`m:${m.id}`, recipeName(m, state.meals), fromMeal(m, "mine"), { kind: "mine", meal: m }, m.photo));
+    const mine = state.meals.filter((m) => m.from !== "coach" && !m.draft && ok(m) && matchesCraving(words, recipeHay(m))).map((m) => card(`m:${m.id}`, recipeName(m, state.meals), fromMeal(m, "mine"), { kind: "mine", meal: m }, m.photo));
     const coach = state.meals.filter((m) => m.from === "coach" && ok(m) && matchesCraving(words, recipeHay(m))).map((m) => card(`c:${m.id}`, m.title, fromMeal(m, "coach"), { kind: "coach", meal: m }, m.photo));
     const all: SharedRecipe[] = await fetch("/api/members").then((r) => (r.ok ? r.json() : { recipes: [] })).then((d) => (Array.isArray(d.recipes) ? d.recipes : [])).catch(() => []);
     const mem = membersFor(all.filter((r) => !r.mine), { target, kitchens: p.personal.kitchens ?? [], allergies })
