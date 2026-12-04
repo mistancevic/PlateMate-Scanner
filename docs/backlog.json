@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.3.219",
     "0.3.218",
     "0.3.217",
     "0.3.216",
@@ -134,8 +135,9 @@
       "id": "DT364",
       "title": "The Plate grows by what is added: foods, a meal with a meal and day, a recipe with steps and portions",
       "epic": "plate",
-      "state": "now",
-      "built": "0.3.218 DT364 A (merge f58c649210): Your daily reference in the menu under Me, the title line without the goal; the meal line Choose a meal and a day with Nothing counts until you choose.; No meal selected gone, a tap on the chosen meal again takes it off; an empty plate shows On your plate and the PD card in grey with + Add a food to see its PD and numbers; the PD line across the card; Today says Finish it ›. Next: DT364 B (0.3.219) builds recipes on the Plate.",
+      "state": "done",
+      "version": "0.3.219",
+      "built": "0.3.218 DT364 A (merge f58c649210): Your daily reference in the menu under Me, the title line without the goal; the meal line Choose a meal and a day with Nothing counts until you choose.; No meal selected gone, a tap on the chosen meal again takes it off; an empty plate shows On your plate and the PD card in grey with + Add a food to see its PD and numbers; the PD line across the card; Today says Finish it ›. 0.3.219 DT364 B (merge ceb40d1812): a plate with steps is a recipe (Makes, each serving, the steps editor on the Plate); Save to My recipes and Prepare it, or Update my recipe and Save as a new one (R4); drafts in My recipes, private; Prep steps and a draft's card open the Plate; a door with foods asks first; the Plate's photo becomes the recipe's. Not in it: Edit recipe and Write my own keep the page's edit (Coach Milan 4 December 18:16, DT366); New recipe comes with DT363.",
       "board": "Stories320",
       "where": "Page 6",
       "why": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. 08:16 to 08:22: its own ticket, before DT363.",
@@ -154,6 +156,16 @@
       "why": "Coach Milan 4 December 2026, 10:25: is the Add a photo aligned across the screens, in place and shape; the design system should clarify it, and the photo's sizes. 10:34: Draw it so I can see it and judge it.",
       "found": "Main, 0.3.216: five places draw a photo in five sizes, three shapes and four corner sizes; docs/rules/design.md has no photo rule.",
       "open": ["Proposed D15: the photo right under the title and its line; with a photo full width, 4:3, filled, corners 20; with none one row 48 high, dashed, corners 14, Add a photo; cards 150 high with or without a photo. Checks Middle.", "Design rules: proposed change on its board, written in docs/rules/design.md at Go only."]
+    },
+    {
+      "id": "DT366",
+      "title": "DT83's swap on the Plate, then the recipe page's edit retires: Edit recipe and Write my own open the Plate",
+      "epic": "plate",
+      "state": "next",
+      "where": "Page 6",
+      "why": "Coach Milan 4 December 2026, 18:16, on DT364 B: keep the recipe page's edit for now. Its swap is the journey invariant of DT83 (recipe-swap.cjs: never rewrite these lines to fit a change): the same energy or the same weight with their grams, one line on what changed for one portion with Undo, amber past a fifth, Add right after a Remove asks about the removed food's place, the steps follow the swap.",
+      "found": "0.3.219: the Plate's swap ranks foods for the plan; it has no same energy or same weight choice, no change line, no Undo of the last change and no Add after Remove question. The Plate's Steps card already has the recipe's steps editor (chips, a step between steps).",
+      "open": ["Draw the board: DT83's swap and change line in the Plate's foods while it is Recipe builder; then Edit recipe and Write my own open the Plate (DT364 AC7), and the page's edit code goes."]
     },
     {
       "id": "DT363",
