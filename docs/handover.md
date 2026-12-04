@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 12:12 (DT363 redrawn: Recipes one list, full width search, Source in Filters, + Add a recipe row)
+## State, 4 December 2026, 12:25 (DT364: the plain PD card on an empty plate)
+
+- Coach Milan 12:15 to 12:19: on an empty plate, a plain placeholder in the PD card's place that invites to add a food, then the coloured card; back when the last food goes. Yes, draw.
+- DT364 (Stories320, y 217891, w 3680, h 6745; canvas 1796383400-a533): row 6 is now five screens: 6a Recipes top, 6b the menu, 6c New recipe empty with the plain card (dashed, 236 high, corners 20, PD and numbers as dashes, Add a food to see its PD and numbers, a tap goes to the search), 6d Skyr added: the card in colour, nothing moves, Meal and day comes; 6e the last food removed: plain again, name, photo row, Makes and steps kept, Save off. Proposed 10, AC9 The empty plate, a design detail: PdCard's empty state (D14). The board is 9 columns wide now; the story card is 520 wide (SX 580).
+- DT363 2c is the same empty screen (63-5a = n6b).
+- shotDT364.cjs: pdSize, PDEMPTY, EMPTYRB, run n6x (n6b, n6d, n6e).
+
+## Before that, 4 December 2026, 12:12 (DT363 redrawn: Recipes one list, full width search, Source in Filters, + Add a recipe row), still true
 
 - Coach Milan 11:59 to 12:06: the three chips pre-filter the search; option 1 chosen: one list, everything by default, Source in Filters. + Add stays in the screen (the title line keeps its job), its own row under the search, the look of Add a photo, not fixed (the long press on Recipes reaches it from anywhere). Then: Draw it.
 - DT363 (Stories319, h 5793; canvas 1796382565-d85d): 2a one list (a meal card among the recipes), search full width without its card, + Add a recipe row; 2b the menu under the row; 2c empty Recipe builder; 3 the long press; 4 new: Source in Filters (4a the filter icon, 4b the panel: Source All 5, My recipes 2, Others 0, My meals 3; Sort Newest, Most made; then the groups of now). AC1 to AC8. DT364 n6a, n6m, n7a use the same top.

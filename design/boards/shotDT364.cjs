@@ -324,5 +324,35 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     p = await open("/my-recipes"); await NOREF(p); await TOPR(p, false); await p.evaluate((OUT) => { document.querySelectorAll(".recipe-tile-blank").forEach((e) => { e.style.height = "150px"; e.style.cssText += ";" + OUT + ";border-radius:0;outline-offset:-3px"; }); }, OUT);
     await TAG(p, ".recipe-tile-blank", "No photo: 150 high, as a card photo", 0); await shot(p, "d2g", false); await p.context().close(); });
   await run("64-25", async () => { const p = await open("/plate", "bowl"); await PHOTO(p, null, false); console.log("PH", await p.evaluate(() => { const e = document.querySelector(".plate-photo"); const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return [r.height, cs.minHeight, cs.padding, cs.height, e.className]; })); await p.context().close(); });
+  // Coach Milan 12:18 to 12:19: an empty plate shows a plain PD card, the same size and place, that asks for a food; the first food fills it in colour; with the last food removed it is plain again
+  const pdSize = async () => { const q = await open("/plate", "bowl"); const r = await q.evaluate(() => { const e = document.querySelector(".pd-card"); const cs = getComputedStyle(e); return { h: Math.round(e.getBoundingClientRect().height), r: cs.borderRadius }; }); await q.context().close(); return r; };
+  const PDEMPTY = (p, size, mark) => p.evaluate(([size, mark, OUT]) => { const card = document.querySelector(".plate-card"); const d = document.createElement("section"); d.className = "readout pd-empty";
+    d.style.cssText = `box-sizing:border-box;min-height:${size.h}px;border-radius:${size.r};border:2px dashed #9fb6dd;background:#f3f6fc;color:#7d8aa5;padding:18px 20px 16px;margin:0 0 14px;display:flex;flex-direction:column;gap:8px;` + (mark ? OUT : "");
+    d.innerHTML = `<div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px"><span>PD</span><span>This plate</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between"><b style="font-size:72px;line-height:1;color:#c3cde0">–</b><div style="display:grid;grid-template-columns:auto auto auto;gap:4px 10px;font-weight:700;font-size:15px;text-align:right"><span>Energy</span><b>–</b><span>kcal</span><span>Weight</span><b>–</b><span>g</span><span>Protein</span><b>–</b><span>g</span></div></div>
+      <button type="button" class="pd-empty-go" style="display:block;width:100%;min-height:44px;border:0;background:transparent;color:#2a72d9;font:inherit;font-weight:800;font-size:15px;text-align:center;line-height:1.35"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="display:inline-block;vertical-align:-2px;margin-right:6px"><path d="M12 5v14M5 12h14"/></svg>Add a food to see its PD and numbers</button>`;
+    card.insertBefore(d, card.firstChild); }, [size, mark, OUT]);
+  const EMPTYRB = (p, o) => p.evaluate(([o, OUT]) => { const q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
+    const t = q(".title-input"); t.placeholder = "Name your recipe"; if (o.name) { const c = t.cloneNode(true); c.setAttribute("value", o.name); c.value = o.name; t.replaceWith(c); }
+    const lead = document.createElement("p"); lead.className = "muted small"; lead.textContent = "New recipe. Name it, add its foods, then how many portions it makes and the steps."; q(".step-head").insertBefore(lead, q(".plate-photo"));
+    q(".plan-line.meal-line")?.remove();
+    q(".plate-empty-pic")?.remove(); q(".plate-card > .ways-head:not(.ways-head-second)")?.remove(); q(".plate-card > .ways.ways-tiles")?.remove();
+    const fh = q(".ways-head-second"); if (fh) fh.textContent = "Foods"; const si = q("input.plate-search"); if (si) si.placeholder = "Search a food to add";
+    all(".from-list .macro-group").forEach((e) => e.remove()); all(".from-list .rows > .row").forEach((r, k) => { if (k > 2) r.remove(); });
+    if (o.mark) q(".from-list").style.cssText += ";border-radius:14px;" + OUT;
+    const st = document.createElement("section"); st.className = "card mk-card plate-steps"; q(".plate-card").insertAdjacentElement("afterend", st); }, [o, OUT]);
+  await run("n6x", async () => { const size = await pdSize(); console.log("PD size", JSON.stringify(size));
+    let p = await open("/plate", "none"); await NOREF(p); await PHOTO(p, null, false); await EMPTYRB(p, { mark: false }); await PDEMPTY(p, size, true);
+    await STEPS2(p, { mark: false, ends: ["Save to My recipes"], off: "Save waits for a name and a food." }); console.log("tap", await tapOn(p, ".from-list .rows > .row button")); await shot(p, "n6b"); await p.context().close();
+    p = await open("/plate", "none"); await p.locator(".from-list .rows > .row").filter({ hasText: "Skyr, natural" }).locator("button").first().click(); await sleep(1200);
+    await NOREF(p); await UNSET2(p); await LOOK(p); await PHOTO(p, null, false); await PDL(p, false);
+    await p.evaluate(([OUT]) => { const t = document.querySelector(".title-input"); const c = t.cloneNode(true); c.setAttribute("value", "Skyr bowl"); c.value = "Skyr bowl"; t.replaceWith(c);
+      const pd = document.querySelector(".pd-card"); if (pd) pd.style.cssText += ";" + OUT; }, [OUT]);
+    await STEPS2(p, { mark: false, steps: ["Stir the skyr smooth."], ends: ["Save to My recipes"] }); await p.evaluate((TAPS) => { [...document.querySelectorAll("main button")].find((b) => /^Added\./.test(b.parentElement?.innerText || "") && /close|×|✕/i.test((b.getAttribute("aria-label") || "") + b.innerText))?.click();
+      [...document.querySelectorAll("main *")].filter((e) => /^Added\. Set the amount you actually have\./.test((e.innerText || "").trim()) && e.getBoundingClientRect().height < 90).forEach((e) => e.remove());
+      const inp = [...document.querySelectorAll("main input")].find((i) => i.value === "250"); const row = inp && (inp.closest(".plate-item, .item-row, [class*=row]") || inp.parentElement.parentElement); if (row) row.style.cssText += ";" + TAPS + ";outline-offset:-4px"; }, TAPS);
+    await CUT(p); await shot(p, "n6d"); await p.context().close();
+    p = await open("/plate", "none"); await NOREF(p); await PHOTO(p, null, false); await EMPTYRB(p, { name: "Skyr bowl", mark: true }); await PDEMPTY(p, size, true);
+    await STEPS2(p, { mark: false, steps: ["Stir the skyr smooth."], ends: ["Save to My recipes"], off: "Save waits for a name and a food." }); await shot(p, "n6e"); await p.context().close(); });
   await server.kill(); await b.close();
 })();
