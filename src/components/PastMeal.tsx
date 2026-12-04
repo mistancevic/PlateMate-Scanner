@@ -8,6 +8,7 @@ import { w, wn, mealName, dateText } from "../words";
 import { amountChoices, type CardChange } from "../pastMeal";
 import { sameFoods, diffLine, newNameFor } from "../recipeDiff";
 import { ChefLine } from "./ChefLine";
+import { PhotoShown } from "./Photo";
 import { wx } from "../wx";
 import { mealsOf, foodsChanged, setRecipeAsk } from "../recipeChange";
 import { countOf } from "../recipeDelete";
@@ -87,7 +88,7 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
       <small className="pm-when">{when ?? <>{slot ? `${mealName(slot)}, ` : ""}{new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</>}</small>
       {/* DT346.8b and DT346.8c (0.3.211): a meal in its day points at its recipe, or at the meal I saved; the meal is untouched */}
       {!recipe && p && r && <button type="button" className="link pm-recipe-link" onClick={() => p.openRecipePage(r.id)}>{hasSteps(r) ? w("pastmeal.hasRecipe", { title: r.title }) : w("pastmeal.savedAsMeal")}</button>}
-      {big ? <img className="pm-photo" src={big} alt={w("plan.photoOf", { title: f.meal.title })} /> : <div className="pm-nophoto"><Picture src={null} /><small>{w("plan.noPhoto")}</small></div>}
+      {big ? <PhotoShown className="pm-photo-wrap" imgClass="pm-photo" src={big} alt={w("plan.photoOf", { title: f.meal.title })} /> : <div className="pm-nophoto"><Picture src={null} /><small>{w("plan.noPhoto")}</small></div>}
       {all.length > 1 && <div className="pm-more">{all.map((src, i) => (
         <button type="button" key={i} className={`pm-thumb${i === at ? " on" : ""}`} aria-label={w("plan.photoN", { n: i + 1 })} aria-pressed={i === at} onClick={() => setAt(i)}><img src={src} alt="" /></button>
       ))}</div>}

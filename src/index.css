@@ -1079,7 +1079,7 @@ button.choice, .plan button.choice, .today-plan button.choice { display: inline-
 .rph-empty { padding: 26px 14px; border-radius: var(--r-control); background: var(--tint); color: var(--muted); font-weight: 700; text-align: center; margin-bottom: 10px; }
 .publish-photo.rph-add { flex-direction: column; gap: 2px; font-size: var(--fs-caps); font-weight: 900; } .rph-actions { margin-top: 10px; } .rph-from { display: block; margin-top: 14px; margin-bottom: 6px; }
 .rph-offer { position: relative; } .rph-plus { position: absolute; right: 4px; bottom: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: var(--surface); display: grid; place-items: center; }
-.recipe-tile-blank { height: 90px; display: flex; align-items: center; justify-content: center; color: var(--muted); background: var(--tint); }
+.recipe-tile-blank { height: 150px; display: flex; align-items: center; justify-content: center; color: var(--muted); background: var(--tint); }
 .recipe-tile-body { padding: 12px 14px; } .recipe-tile-body > small { display: block; margin-top: 2px; } .recipe-tile .pub-state { font-weight: 900; }
 /* Today's meals (Y1, 10 October 2026): the card with its photo, Save in My recipes and Share with Coach */
 .log-card.with-photo { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; } .log-card .log-photo { width: 56px; height: 56px; border-radius: var(--r-control); object-fit: cover; grid-row: 1 / span 3; }
@@ -1416,7 +1416,9 @@ button.recipe-tile { display: block; width: 100%; text-align: left; font: inheri
 .rq { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
 .rq-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; font-weight: 900; }
 .rq-hero { position: relative; margin: 0; } .rq-hero img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-card); display: block; }
-.rq-hero-empty { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-card); border: 2px dashed var(--line); background: var(--tint); color: var(--brand-text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 900; cursor: pointer; }
+/* D15 (DT365): one Photo component. No photo: one row 48 high, dashed, corners 14, the camera and words centred. A photo: full width, 4:3, filled, corners 20 */
+.photo-add-row { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; min-height: 48px; padding: 0 14px; box-sizing: border-box; border-radius: var(--r-control); border: 2px dashed var(--line); background: var(--tint); color: var(--brand-text); font: inherit; font-weight: 900; cursor: pointer; aspect-ratio: auto; }
+.photo-shown { position: relative; margin: 0; } .photo-shown img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; max-height: none; object-fit: cover; border-radius: var(--r-card); }
 .rq-thumbs { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; } .rq-thumb { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; }
 .rq-thumbs .publish-photo { width: 72px; height: 72px; }
 .rq-cover-tag { position: absolute; left: 4px; top: 54px; background: var(--brand); color: var(--surface); font-size: var(--fs-caps); font-weight: 900; border-radius: var(--r-tag); padding: 1px 5px; pointer-events: none; }
@@ -1512,7 +1514,7 @@ button.recipe-tile { display: block; width: 100%; text-align: left; font: inheri
 .past-plate.past-eaten > .pill { flex: none; min-height: 44px; }
 .card.plan-day.past-meal { display: flex; flex-direction: column; gap: 8px; padding: 8px 16px 16px; } .past-meal h3 { margin: 0; } .past-meal .pm-back { align-self: flex-start; min-height: 44px; }
 .past-meal .pm-when { color: var(--muted); font-weight: 600; }
-.past-meal .pm-photo { width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--r-control); background: var(--surface); display: block; }
+.past-meal .pm-photo-wrap { margin: 0 0 4px; } .past-meal .pm-photo { width: 100%; aspect-ratio: 4 / 3; height: auto; max-height: none; object-fit: cover; border-radius: var(--r-card); background: var(--surface); display: block; }
 .past-meal .pm-nophoto { display: flex; align-items: center; gap: 10px; color: var(--muted); }
 .past-meal .pm-more { display: flex; gap: 8px; overflow-x: auto; } .past-meal .pm-thumb { padding: 0; border: 2px solid transparent; border-radius: var(--r-control); background: none; flex: none; min-width: 64px; min-height: 64px; }
 .past-meal .pm-thumb.on { border-color: var(--brand); } .past-meal .pm-thumb img { width: 64px; height: 64px; object-fit: cover; border-radius: calc(var(--r-control) - 2px); display: block; }
