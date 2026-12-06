@@ -23804,6 +23804,26 @@
     "plate.takeOffPlate": {
       "text": "{name} vom Teller nehmen",
       "checked": true
+    },
+    "plate.addNFoods": {
+      "text": "{n} Lebensmittel hinzufügen|{n} Lebensmittel hinzufügen",
+      "checked": true
+    },
+    "plate.nTicked": {
+      "text": "{n} markiert. Noch ist nichts auf dem Teller.|{n} markiert. Noch ist nichts auf dem Teller.",
+      "checked": true
+    },
+    "plate.tickThenAdd": {
+      "text": "Markiere die Lebensmittel und füge sie zusammen hinzu.",
+      "checked": true
+    },
+    "plate.tickTheFoodsToAdd": {
+      "text": "Lebensmittel zum Hinzufügen markieren",
+      "checked": true
+    },
+    "plate.tickFood": {
+      "text": "{name} markieren",
+      "checked": true
     }
   }
 }

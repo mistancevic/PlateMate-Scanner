@@ -91,6 +91,17 @@
   "plate.add": "Add",
   "plate.onPlate": "On plate",
   "plate.takeOffPlate": "Take {name} off the plate",
+  "plate.addNFoods": {
+    "one": "Add {n} food",
+    "other": "Add {n} foods"
+  },
+  "plate.nTicked": {
+    "one": "{n} ticked. Nothing is on the plate yet.",
+    "other": "{n} ticked. Nothing is on the plate yet."
+  },
+  "plate.tickThenAdd": "Tick the foods, then add them together.",
+  "plate.tickTheFoodsToAdd": "Tick the foods to add",
+  "plate.tickFood": "Tick {name}",
   "plate.seeAll": {
     "one": "See all {n} food",
     "other": "See all {n} foods"

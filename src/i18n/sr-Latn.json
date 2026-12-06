@@ -23804,6 +23804,26 @@
     "plate.takeOffPlate": {
       "text": "Skloni {name} sa tanjira",
       "checked": true
+    },
+    "plate.addNFoods": {
+      "text": "Dodaj {n} namirnicu|Dodaj {n} namirnice|Dodaj {n} namirnica",
+      "checked": true
+    },
+    "plate.nTicked": {
+      "text": "Označeno: {n}. Na tanjiru još nema ničega.|Označeno: {n}. Na tanjiru još nema ničega.|Označeno: {n}. Na tanjiru još nema ničega.",
+      "checked": true
+    },
+    "plate.tickThenAdd": {
+      "text": "Označi namirnice, pa ih dodaj zajedno.",
+      "checked": true
+    },
+    "plate.tickTheFoodsToAdd": {
+      "text": "Označi namirnice za dodavanje",
+      "checked": true
+    },
+    "plate.tickFood": {
+      "text": "Označi {name}",
+      "checked": true
     }
   }
 }

@@ -3953,3 +3953,13 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .rb-top .rb-panel { margin-top: 10px; }
 .rb-top .clear-field .rb-search { padding-right: 96px; }
 .rb-top .clear-field .clear-x { right: 52px; }
+
+/* DT368 (0.4.2, finding F1, way 2): a hold on + Add turns the list into a selection; the box is 28, its tap area 44 */
+.row-food .row-add { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.pick-box { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pick-box span { width: 28px; height: 28px; box-sizing: border-box; border-radius: 8px; border: 2px solid var(--brand); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; color: #fff; background: transparent; }
+.pick-box.on span { background: var(--brand); }
+.pick-line { display: block; margin: 6px 0 2px; font-weight: 700; }
+.pick-bar { display: flex; gap: 8px; align-items: center; margin: 10px 0 4px; }
+.pick-bar .pick-cancel { flex: none; }
+.pick-bar .pick-add { flex: 1; position: static; box-shadow: none; }
