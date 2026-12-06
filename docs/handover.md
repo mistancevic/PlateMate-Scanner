@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 6 December 2026, 13:10 (finding F1 opened as DT367 and DT368; waiting for the Go)
+## State, 6 December 2026, 15:10 (DT367 merged as 0.4.1; next DT368 as 0.4.2)
+
+- DT367 is merged into main as 0.4.1 (merge b2665ebf2a, tag v0.4.1 local, branch pm401 pushed). Go 13:08 ("Yes. Go.") for DT367 and DT368 with their checks.
+- Code: JourneyScreen.tsx. listBlock always shows the nine (macro) when the search is empty; the row has data-food; ✓ On plate is a button (aria plate.takeOffPlate) calling takeOff (canned.lastOnPlate, the one added last); + Add calls addFromList (moreOpen true, then p.add). keepRow and a useLayoutEffect on the plate's count scroll the page so the row tapped stays in place. The hooks stand by moreOpen, above the early return of Chef Mealan's ideas (a first try put them below it and the ideas crashed; found by the first full run, fixed before the second).
+- Words: plate.takeOffPlate (Take {name} off the plate). Srpski confirmed by Claude, German Beta.
+- Checks Full: 861 unit tests (src/dt367.test.ts), the build, 265 of 265 walkthroughs (QA run docs/qa/runs/0.4.1.json; plate-landing and plate-parts reran with MERGE=1 after their change). New walkthrough tests/flows/next-food.cjs (PORT 3639; AC1 to AC8; the F1 metric: Skyr, Oats, Nutella in 3 taps, fails above). Changed: plate-landing (✕ folds before DT308.7's folded checks; the open block shows the nine), plate-parts (the open block after + Add).
+- Next: DT368 as 0.4.2 on pm402, checks Middle.
+
+## Before that, 6 December 2026, 13:10 (finding F1 opened as DT367 and DT368; waiting for the Go)
 
 - Main is 0.4.0 (403bf98fe6), no code since. The Navigator chat found F1 in scenario 1 (Project note claude/chef-mealan-navigator-to-build-f1.md; board F1, file NavF1.dc.html, canvas page Testing Navigator, x 0, y 7791). Coach Milan approved both ways as drawn, 12:53 and 12:58; the coding steps and the releases are the build chat's.
 - Opened: DT367 (way 1, the list stays after + Add, 0.4.1, checks Full) and DT368 (way 2, a hold on + Add selects, 0.4.2, checks Middle). Both state next, before DT366. Their agreement blocks are at the bottom of board F1 (design/boards/agreeF1.py adds them to the board as published; ticketDT367.json, ticketDT368.json; board now h 7557, canvas 1796558761-7cf5). Kanban cards say Board: F1 (genKanban reads boardName).

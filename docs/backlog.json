@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.1",
     "0.4.0",
     "0.3.219",
     "0.3.218",
@@ -162,26 +163,28 @@
       "id": "DT367",
       "title": "The next food from the list is one tap: the list stays after + Add (finding F1, way 1)",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.1",
+      "built": "0.4.1 (merge b2665ebf2a), Go 13:08: after + Add the block with the tiles, the search and the list stays open; the row says ✓ On plate (a button, Take X off the plate for a screen reader) and a tap takes the food off again, the one added last; the row tapped stays where it was on the screen; ✕ folds, + Add more to your plate opens the block with the list; the search filters the list in place and keeps its words after an Add. F1 metric: three foods, 3 taps, no typing (next-food.cjs). Checks Full, 265 of 265.",
       "where": "page Testing Navigator",
       "board": "NavF1",
       "boardName": "F1",
       "why": "Finding F1 of Navigator scenario 1 in 0.4.0: the first food is one tap in the list, then the list is gone, and the next food needs + Add more to your plate, the search and typing. Metric: taps for three foods from the list, 7 and typing twice now, target 1 tap a food. Coach Milan approved way 1 as drawn on 6 December 2026, 12:53 and 12:58.",
       "open": [
-        "Agreement on board F1: AC1 to AC8, release 0.4.1, checks Full. Waits for the Go."
+        "Agreement on board F1: AC1 to AC8, release 0.4.1, checks Full. Go 6 December 2026, 13:08."
       ]
     },
     {
       "id": "DT368",
       "title": "A long press on + Add selects several foods from the list (finding F1, way 2)",
       "epic": "plate",
-      "state": "next",
+      "state": "now",
       "where": "page Testing Navigator",
       "board": "NavF1",
       "boardName": "F1",
       "why": "Finding F1, way 2, on top of DT367: a hold on + Add turns the list into a selection, one button adds the ticked foods together. Nothing on the screen announces the hold; the Navigator (DT362) will. Coach Milan approved it as drawn on 6 December 2026, 12:53 and 12:58.",
       "open": [
-        "Agreement on board F1: AC1 to AC8, release 0.4.2, checks Middle. Waits for the Go."
+        "Agreement on board F1: AC1 to AC8, release 0.4.2, checks Middle. Go 6 December 2026, 13:08."
       ]
     },
     {
