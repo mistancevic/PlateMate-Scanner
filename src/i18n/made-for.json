@@ -5949,6 +5949,7 @@
     "screen.recipebar.sortAndFilters": {"en":"Sort and filters","area":"Words used across the app","where":"Across the app","release":"0.4.0"},
     "screen.recipebar.sortAndFiltersN": {"en":"Sort and filters, {n} on","area":"Words used across the app","where":"Across the app","release":"0.4.0"},
     "screen.rf.source": {"en":"Source","area":"Recipes","where":"Recipes","release":"0.4.0"},
-    "screen.rf.sourceAll": {"en":"All","area":"Recipes","where":"Recipes","release":"0.4.0"}
+    "screen.rf.sourceAll": {"en":"All","area":"Recipes","where":"Recipes","release":"0.4.0"},
+    "screen.plate.takeOffPlate": {"en":"Take {name} off the plate","area":"The Plate","where":"The Plate","release":"0.4.1"}
   }
 }

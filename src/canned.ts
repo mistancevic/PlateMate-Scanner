@@ -67,3 +67,7 @@ export function packLine(f: Pick<Food, "pack" | "name">): string | null {
   if (p.per === "whole") return `${inWhat} ${w("foods.packWhole", { liquid: liquidWord(p.liquid), net: p.net })}`;
   return `${inWhat} ${w("foods.packUnknown")}`;
 }
+
+// DT367 (0.4.1, finding F1): ✓ On plate takes the food off again; with the same food on the plate twice, the one added last
+export const lastOnPlate = <T extends { id: string; food: { id: string } }>(items: T[], foodId: string): T | undefined =>
+  [...items].reverse().find((i) => libraryId(i.food.id) === foodId);

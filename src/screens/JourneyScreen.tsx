@@ -14,7 +14,7 @@ import { say } from "../chefScript";
 import { ThinkingCard } from "../components/ThinkingCard";
 import { carriedLists } from "../carry";
 import { tasteForReq } from "../tasteChips";
-import { useState, useEffect, useRef, Fragment } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, Fragment } from "react";
 import { tempsIn } from "../units";
 import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Image as ImageIcon, Link as LinkIcon, Mic, TriangleAlert, X } from "lucide-react";
 import { photoAdvice, ideaAdvice, aboutKcal, kcalRange, mealsOn, foodOfRead } from "../mealPhoto";
@@ -39,7 +39,7 @@ import { fromMeal, plannedPortion, withDish, type PlannedMeal } from "../planned
 import { showPlanOn } from "./PlanScreen";
 import { plateEnd } from "./PlateEnd";
 import type { Meal, Food, Ingredient, PlateOpt, StepMark, Feedback } from "../pilot";
-import { canOil, isDrained, libraryId, oilChoices, oilFood } from "../canned";
+import { canOil, isDrained, libraryId, lastOnPlate, oilChoices, oilFood } from "../canned";
 import { ownPhotosOf } from "../covers";
 import { isLooseRef, recipePhotosOf, withRecipePhotos } from "../photos";
 import { pairItems, partsOf, optAt, optToItem, itemToOpt, canLeaveOut, leanFood } from "../parts";
@@ -622,6 +622,14 @@ export function JourneyScreen(p: AppApi) {
   // food sits right under the last food and opens the search there: your foods first, then the basic foods sold where you shop
   // DT308 Release 2 (0.3.155, board Stories238, DT308.7): + Add more to your plate opens the tiles and the list in place
   const [moreOpen, setMoreOpen] = useState(false);
+  // DT367 (0.4.1, finding F1): the row tapped in the list stays where it was on the screen after + Add or ✓ On plate
+  // (hooks stand here, before the early returns of the ideas and the other steps)
+  const keepRow = useRef<{ id: string; top: number } | null>(null);
+  const rowTop = (id: string) => document.querySelector(`.row-food[data-food="${CSS.escape(id)}"]`)?.getBoundingClientRect().top ?? null;
+  useLayoutEffect(() => {
+    const k = keepRow.current; if (!k) return; keepRow.current = null;
+    const now = rowTop(k.id); if (now !== null && Math.abs(now - k.top) > 1) window.scrollBy(0, now - k.top);
+  }, [state.items.length]);
   // 0.3.157 (DT308.1): the calendar behind the pencil: the day it shows, and More (the date field)
   const [lineDay, setLineDay] = useState<string | null>(null);
   const [lineMore, setLineMore] = useState(false);
@@ -1668,22 +1676,27 @@ export function JourneyScreen(p: AppApi) {
             <button type="button" className="pill pill-small mp-button" onClick={() => { setMoreOpen(false); if (p.ai.on) p.mealCamera(); else { setMode("label"); setCamera(true); } }}><Camera size={24} /> {w("plate.photoOrScan")}</button>
           </div>
   );
+  // DT367 (0.4.1, finding F1): + Add keeps the list open and the row tapped where it was; ✓ On plate takes the food off again
+  const holdRow = (id: string) => { const top = rowTop(id); keepRow.current = top === null ? null : { id, top }; window.setTimeout(() => { if (keepRow.current?.id === id) keepRow.current = null; }, 1500); };
+  const addFromList = (f: typeof state.foods[number]) => { holdRow(f.id); setMoreOpen(true); add(f); };
+  const takeOff = (foodId: string) => { const it = lastOnPlate(items, foodId); if (!it) return; holdRow(foodId); remove(it.id); };
   const listBlock = (empty: boolean) => (<>
         <b className="ways-head ways-head-second">{newEmpty ? w("plate.foods") : w("plate.fromTheList")}</b>
         <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={w("plate.searchAll")} placeholder={newEmpty ? w("plate.searchAFoodToAdd") : w("plate.searchAll")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
         <div className="rows">
           {/* R9 (0.2.33, boards RS4 and RS5): while a recipe is on the plate, only foods that go with the dish; one line names what was held back */}
           {heldBack.length > 0 && plateTasteOf && <small className="muted held-back">{heldBackLine(plateTasteOf, heldBack)}</small>}
-          {(q.trim() ? found : empty ? macro.flatMap((g) => g.foods) : []).map((f) => {
-              const head = !q.trim() && empty ? macro.find((g) => g.foods[0] === f) : null;
+          {/* DT367 (0.4.1, finding F1, board F1): the list is there on an empty plate and on a plate with foods; the search filters it in place */}
+          {(q.trim() ? found : macro.flatMap((g) => g.foods)).map((f) => {
+              const head = !q.trim() ? macro.find((g) => g.foods[0] === f) : null;
               const inList = items.some((i) => libraryId(i.food.id) === f.id);
               const why = q.trim() ? null : quick.why.get(f.id);
               return (<Fragment key={f.id}>
                 {head && <small className="macro-group">{w(head.key === "protein" ? "plate.macroProtein" : head.key === "carbs" ? "plate.macroCarbs" : "plate.macroFat")}</small>}
-                <div className="row row-food">
+                <div className="row row-food" data-food={f.id}>
                   <span className="thumb thumb-sm">{f.photo ? <img src={f.photo} alt="" /> : (f.icon || iconFor(f.name))}</span>
                   <div className="row-text"><b>{f.favorite && <span className="fav-mark" aria-label={w("make.favourite")}>★ </span>}{foodName(f)}</b><small>{f.brand ? `${f.brand} · ` : ""}{pdText(density(f.protein, f.calories))}{why === "often" ? " · often" : ""}</small></div>
-                  <button className={`pill pill-small${inList ? " pill-done" : ""}`} disabled={inList} onClick={() => add(f)}>{inList ? w("plate.onPlate") : <><Plus size={14} /> {w("plate.add")}</>}</button>
+                  <button className={`pill pill-small${inList ? " pill-done" : ""}`} aria-label={inList ? w("plate.takeOffPlate", { name: foodName(f) }) : undefined} onClick={() => (inList ? takeOff(f.id) : addFromList(f))}>{inList ? <>✓ {w("plate.onPlate")}</> : <><Plus size={14} /> {w("plate.add")}</>}</button>
                 </div>
               </Fragment>);
             })}

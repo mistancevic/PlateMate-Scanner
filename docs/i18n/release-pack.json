@@ -1,6 +1,6 @@
 {
-  "release": "0.4.0",
-  "at": "2026-12-04T18:23:59.246Z",
+  "release": "0.4.1",
+  "at": "2026-12-06T12:11:13.585Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -56687,6 +56687,25 @@
       "release": "0.4.0",
       "order": 900013,
       "at": "2026-12-04T18:23:59.246Z"
+    },
+    {
+      "id": "screen.plate.takeOffPlate",
+      "kind": "screen",
+      "key": "plate.takeOffPlate",
+      "en": "Take {name} off the plate",
+      "forms": "plain",
+      "slots": [
+        "name"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Skloni {name} sa tanjira",
+      "de": "{name} vom Teller nehmen",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.1",
+      "order": 900000,
+      "at": "2026-12-06T12:11:13.585Z"
     }
   ]
 }

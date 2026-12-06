@@ -79,7 +79,8 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     // a food from the list: on the plate, and the plate keeps its look with foods
     await page.locator(".from-list .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-    ok(st.items.length === 1 && await page.locator(".pd-empty, .ways-three, .from-list").count() === 0 && /Empty plate/.test(await main()) && await page.getByRole("button", { name: "Fit to my target" }).count() >= 1, "+ Add on a food puts it on the plate; with a food the plate keeps its look, with Fit to my target");
+    // changed by DT367 (0.4.1, finding F1): the list stays open after + Add, inside + Add more to your plate; the empty plate's look is gone
+    ok(st.items.length === 1 && await page.locator(".pd-empty").count() === 0 && await page.locator(".ways-three").count() === await page.locator(".add-more .ways-three").count() && await page.locator(".add-more .from-list").count() === 1 && /Empty plate/.test(await main()) && await page.getByRole("button", { name: "Fit to my target" }).count() >= 1, "+ Add on a food puts it on the plate; with a food the plate keeps its look, with Fit to my target");
     // in Serbian and German
     for (const [lang, a1, a2, a3] of [["sr-Latn", "Naziv obroka", "Dodaj na svoj tanjir | Sa liste", "Slika recepta | Link recepta | Slika ili skeniranje"], ["de", "Titel der Mahlzeit", "Auf deinen Teller legen | Aus der Liste", "Rezeptfoto | Rezeptlink | Foto oder Scan"]]) {
       await page.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, lang);

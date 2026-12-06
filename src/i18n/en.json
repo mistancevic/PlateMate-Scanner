@@ -90,6 +90,7 @@
   "plate.addOneFirst": "Add one food first. Chef Mealan builds the {meal} around it.",
   "plate.add": "Add",
   "plate.onPlate": "On plate",
+  "plate.takeOffPlate": "Take {name} off the plate",
   "plate.seeAll": {
     "one": "See all {n} food",
     "other": "See all {n} foods"
