@@ -39,7 +39,7 @@ import { fromMeal, plannedPortion, withDish, type PlannedMeal } from "../planned
 import { showPlanOn } from "./PlanScreen";
 import { plateEnd } from "./PlateEnd";
 import type { Meal, Food, Ingredient, PlateOpt, StepMark, Feedback } from "../pilot";
-import { canOil, isDrained, libraryId, lastOnPlate, oilChoices, oilFood } from "../canned";
+import { canOil, isDrained, libraryId, lastOnPlate, pickToggle, oilChoices, oilFood } from "../canned";
 import { ownPhotosOf } from "../covers";
 import { isLooseRef, recipePhotosOf, withRecipePhotos } from "../photos";
 import { pairItems, partsOf, optAt, optToItem, itemToOpt, canLeaveOut, leanFood } from "../parts";
@@ -625,6 +625,9 @@ export function JourneyScreen(p: AppApi) {
   // DT367 (0.4.1, finding F1): the row tapped in the list stays where it was on the screen after + Add or ✓ On plate
   // (hooks stand here, before the early returns of the ideas and the other steps)
   const keepRow = useRef<{ id: string; top: number } | null>(null);
+  // DT368 (0.4.2, finding F1, way 2): a hold of half a second on + Add turns the list into a selection; the food ids in tick order
+  const [picks, setPicks] = useState<string[] | null>(null);
+  const holdT = useRef<number | null>(null), heldAt = useRef(0), downAt = useRef(0);
   const rowTop = (id: string) => document.querySelector(`.row-food[data-food="${CSS.escape(id)}"]`)?.getBoundingClientRect().top ?? null;
   useLayoutEffect(() => {
     const k = keepRow.current; if (!k) return; keepRow.current = null;
@@ -1679,10 +1682,25 @@ export function JourneyScreen(p: AppApi) {
   // DT367 (0.4.1, finding F1): + Add keeps the list open and the row tapped where it was; ✓ On plate takes the food off again
   const holdRow = (id: string) => { const top = rowTop(id); keepRow.current = top === null ? null : { id, top }; window.setTimeout(() => { if (keepRow.current?.id === id) keepRow.current = null; }, 1500); };
   const addFromList = (f: typeof state.foods[number]) => { holdRow(f.id); setMoreOpen(true); add(f); };
+  const stopHold = () => { if (holdT.current !== null) { window.clearTimeout(holdT.current); holdT.current = null; } };
+  const holdProps = (foodId: string) => ({
+    onPointerDown: () => { downAt.current = Date.now(); stopHold(); holdT.current = window.setTimeout(() => { holdT.current = null; heldAt.current = Date.now(); setPicks([foodId]); }, 500); },
+    onPointerUp: stopHold, onPointerLeave: stopHold, onPointerCancel: stopHold,
+    onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault(),
+  });
+  // the click that ends a hold is not a tap: its press began before the hold fired
+  const afterHold = () => heldAt.current > 0 && downAt.current <= heldAt.current && Date.now() - heldAt.current < 2000;
+  const togglePick = (foodId: string) => { if (afterHold()) return; setPicks((x) => (x ? pickToggle(x, foodId) : x)); };
+  const addPicks = () => {
+    const ids = picks ?? [], fs = ids.map((id) => state.foods.find((f) => f.id === id)).filter((f): f is typeof state.foods[number] => !!f);
+    if (!fs.length) return;
+    holdRow(fs[fs.length - 1].id); setPicks(null); setMoreOpen(true); for (const f of fs) add(f);
+  };
   const takeOff = (foodId: string) => { const it = lastOnPlate(items, foodId); if (!it) return; holdRow(foodId); remove(it.id); };
   const listBlock = (empty: boolean) => (<>
         <b className="ways-head ways-head-second">{newEmpty ? w("plate.foods") : w("plate.fromTheList")}</b>
         <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={w("plate.searchAll")} placeholder={newEmpty ? w("plate.searchAFoodToAdd") : w("plate.searchAll")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
+        {picks && <small className="muted pick-line">{picks.length ? wn("plate.nTicked", picks.length) : w("plate.tickThenAdd")}</small>}
         <div className="rows">
           {/* R9 (0.2.33, boards RS4 and RS5): while a recipe is on the plate, only foods that go with the dish; one line names what was held back */}
           {heldBack.length > 0 && plateTasteOf && <small className="muted held-back">{heldBackLine(plateTasteOf, heldBack)}</small>}
@@ -1696,7 +1714,11 @@ export function JourneyScreen(p: AppApi) {
                 <div className="row row-food" data-food={f.id}>
                   <span className="thumb thumb-sm">{f.photo ? <img src={f.photo} alt="" /> : (f.icon || iconFor(f.name))}</span>
                   <div className="row-text"><b>{f.favorite && <span className="fav-mark" aria-label={w("make.favourite")}>★ </span>}{foodName(f)}</b><small>{f.brand ? `${f.brand} · ` : ""}{pdText(density(f.protein, f.calories))}{why === "often" ? " · often" : ""}</small></div>
-                  <button className={`pill pill-small${inList ? " pill-done" : ""}`} aria-label={inList ? w("plate.takeOffPlate", { name: foodName(f) }) : undefined} onClick={() => (inList ? takeOff(f.id) : addFromList(f))}>{inList ? <>✓ {w("plate.onPlate")}</> : <><Plus size={14} /> {w("plate.add")}</>}</button>
+                  {picks && !inList ? (
+                    <button type="button" role="checkbox" aria-checked={picks.includes(f.id)} aria-label={w("plate.tickFood", { name: foodName(f) })} className={`pick-box${picks.includes(f.id) ? " on" : ""}`} onPointerDown={() => { downAt.current = Date.now(); }} onClick={() => togglePick(f.id)}><span aria-hidden="true">{picks.includes(f.id) ? "✓" : ""}</span></button>
+                  ) : (
+                    <button className={`pill pill-small row-add${inList ? " pill-done" : ""}`} aria-label={inList ? w("plate.takeOffPlate", { name: foodName(f) }) : undefined} {...(inList ? {} : holdProps(f.id))} onClick={() => { if (afterHold()) return; if (inList) takeOff(f.id); else addFromList(f); }}>{inList ? <>✓ {w("plate.onPlate")}</> : <><Plus size={14} /> {w("plate.add")}</>}</button>
+                  )}
                 </div>
               </Fragment>);
             })}
@@ -1711,6 +1733,8 @@ export function JourneyScreen(p: AppApi) {
           ))}
           {state.foods.length === 0 && <small>{w("make.noSavedFoodsYetScan")}</small>}
         </div>
+        {picks && <div className="pick-bar"><button type="button" className="pill pill-small pick-cancel" onClick={() => setPicks(null)}>{w("make.cancel")}</button>
+          <button type="button" className="pill pill-wide pill-primary pick-add" disabled={!picks.length} onClick={addPicks}>{picks.length ? wn("plate.addNFoods", picks.length) : w("plate.tickTheFoodsToAdd")}</button></div>}
         <div className="button-row list-ends">
           <button type="button" className="pill pill-small" onClick={() => setTab("foods")}>{w("plate.seeAllFoods")}</button>
           <button type="button" className="pill pill-small" onClick={() => blank()}><Plus size={14} /> {w("plate.addManually")}</button>
@@ -2504,7 +2528,7 @@ export function JourneyScreen(p: AppApi) {
             {items.length > 0 && !partsMode && <small className="muted swipe-line">{w("plate.swipe")}</small>}
             {items.length > 0 && !partsMode && (moreOpen ? (
               <div className="add-more" role="group" aria-label={w("plate.addMore")}>
-                <div className="add-more-top"><b>{w("plate.addMore")}</b><button type="button" className="icon" aria-label={w("plate.close")} onClick={() => { setMoreOpen(false); setQ(""); }}><X size={22} /></button></div>
+                <div className="add-more-top"><b>{w("plate.addMore")}</b><button type="button" className="icon" aria-label={w("plate.close")} onClick={() => { setMoreOpen(false); setQ(""); setPicks(null); }}><X size={22} /></button></div>
                 {addTiles}
                 <div className="from-list">{listBlock(false)}</div>
               </div>

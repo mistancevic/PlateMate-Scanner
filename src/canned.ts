@@ -71,3 +71,6 @@ export function packLine(f: Pick<Food, "pack" | "name">): string | null {
 // DT367 (0.4.1, finding F1): ✓ On plate takes the food off again; with the same food on the plate twice, the one added last
 export const lastOnPlate = <T extends { id: string; food: { id: string } }>(items: T[], foodId: string): T | undefined =>
   [...items].reverse().find((i) => libraryId(i.food.id) === foodId);
+
+// DT368 (0.4.2, finding F1, way 2): a tap ticks a food, a second tap unticks it; the order of ticking is the order onto the plate
+export const pickToggle = (picks: string[], foodId: string): string[] => (picks.includes(foodId) ? picks.filter((i) => i !== foodId) : [...picks, foodId]);

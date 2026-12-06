@@ -1,6 +1,6 @@
 {
-  "release": "0.4.1",
-  "at": "2026-12-06T12:11:13.585Z",
+  "release": "0.4.2",
+  "at": "2026-12-06T13:25:14.777Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -56706,6 +56706,97 @@
       "release": "0.4.1",
       "order": 900000,
       "at": "2026-12-06T12:11:13.585Z"
+    },
+    {
+      "id": "screen.plate.addNFoods",
+      "kind": "screen",
+      "key": "plate.addNFoods",
+      "en": "Add {n} food|Add {n} foods",
+      "forms": "count",
+      "slots": [
+        "n"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Dodaj {n} namirnicu|Dodaj {n} namirnice|Dodaj {n} namirnica",
+      "de": "{n} Lebensmittel hinzufügen|{n} Lebensmittel hinzufügen",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.2",
+      "order": 900000,
+      "at": "2026-12-06T13:25:14.777Z"
+    },
+    {
+      "id": "screen.plate.nTicked",
+      "kind": "screen",
+      "key": "plate.nTicked",
+      "en": "{n} ticked. Nothing is on the plate yet.|{n} ticked. Nothing is on the plate yet.",
+      "forms": "count",
+      "slots": [
+        "n"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Označeno: {n}. Na tanjiru još nema ničega.|Označeno: {n}. Na tanjiru još nema ničega.|Označeno: {n}. Na tanjiru još nema ničega.",
+      "de": "{n} markiert. Noch ist nichts auf dem Teller.|{n} markiert. Noch ist nichts auf dem Teller.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.2",
+      "order": 900001,
+      "at": "2026-12-06T13:25:14.777Z"
+    },
+    {
+      "id": "screen.plate.tickThenAdd",
+      "kind": "screen",
+      "key": "plate.tickThenAdd",
+      "en": "Tick the foods, then add them together.",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Označi namirnice, pa ih dodaj zajedno.",
+      "de": "Markiere die Lebensmittel und füge sie zusammen hinzu.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.2",
+      "order": 900002,
+      "at": "2026-12-06T13:25:14.777Z"
+    },
+    {
+      "id": "screen.plate.tickTheFoodsToAdd",
+      "kind": "screen",
+      "key": "plate.tickTheFoodsToAdd",
+      "en": "Tick the foods to add",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Označi namirnice za dodavanje",
+      "de": "Lebensmittel zum Hinzufügen markieren",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.2",
+      "order": 900003,
+      "at": "2026-12-06T13:25:14.777Z"
+    },
+    {
+      "id": "screen.plate.tickFood",
+      "kind": "screen",
+      "key": "plate.tickFood",
+      "en": "Tick {name}",
+      "forms": "plain",
+      "slots": [
+        "name"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Označi {name}",
+      "de": "{name} markieren",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.2",
+      "order": 900004,
+      "at": "2026-12-06T13:25:14.777Z"
     }
   ]
 }
