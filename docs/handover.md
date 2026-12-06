@@ -87,7 +87,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 6 December 2026, 14:25 (DT367 merged as 0.4.1; next DT368 as 0.4.2)
+## State, 6 December 2026, 15:10 (DT368 merged as 0.4.2; finding F1 built both ways; next DT366)
+
+- DT368 is merged into main as 0.4.2 (merge 7eb49aa743, tag v0.4.2 local, branch pm402 pushed). Go 13:08 with DT367. Finding F1 is built both ways; the Navigator chat counts the taps on Preview and closes F1 in its findings note.
+- Code: JourneyScreen.tsx, by the hooks of DT367: picks (food ids in tick order), holdT, heldAt, downAt. holdProps on + Add (pointer down starts 500 ms, up, leave or cancel stops; context menu prevented); afterHold drops the click of the press that started the hold. In the selection a row not on the plate has .pick-box (role checkbox), the line .pick-line above the rows, .pick-bar (Cancel, Add N foods) after them; addPicks adds in tick order and keeps the last row in place. canned.pickToggle. CSS at the end of index.css.
+- Words: plate.addNFoods, plate.nTicked, plate.tickThenAdd, plate.tickTheFoodsToAdd, plate.tickFood. Srpski confirmed by Claude, German Beta.
+- Checks Middle, as agreed: 862 unit tests (src/dt368.test.ts), the build, 75 walkthroughs (every walkthrough of the Plate's add block, select-foods, deutsch, built), all pass; QA run docs/qa/runs/0.4.2.json marked reduced with the reason. New walkthrough tests/flows/select-foods.cjs (PORT 3640; AC1 to AC8; a hold by mouse and by touch through the browser's input).
+- Today merged one Full (0.4.1) and one Middle (0.4.2): a full run at the end of the day is due (ticket form, Checks 6), proposed in the report.
+- Coach Milan asked 14:40 how the nine foods are chosen: macroPicks in src/quick.ts, three per macro (protein, carbs, fat by energy share), favourites, then most eaten in 42 days, then the library's order newest first; ingredients and foods not sold here left out. Not part of F1.
+- Next: DT366.
+
+## Before that, 6 December 2026, 14:25 (DT367 merged as 0.4.1; next DT368 as 0.4.2)
 
 - DT367 is merged into main as 0.4.1 (merge b2665ebf2a, tag v0.4.1 local, branch pm401 pushed). Go 13:08 ("Yes. Go.") for DT367 and DT368 with their checks.
 - Code: JourneyScreen.tsx. listBlock always shows the nine (macro) when the search is empty; the row has data-food; ✓ On plate is a button (aria plate.takeOffPlate) calling takeOff (canned.lastOnPlate, the one added last); + Add calls addFromList (moreOpen true, then p.add). keepRow and a useLayoutEffect on the plate's count scroll the page so the row tapped stays in place. The hooks stand by moreOpen, above the early return of Chef Mealan's ideas (a first try put them below it and the ideas crashed; found by the first full run, fixed before the second).

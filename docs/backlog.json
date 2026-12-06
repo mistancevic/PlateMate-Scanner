@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.2",
     "0.4.1",
     "0.4.0",
     "0.3.219",
@@ -178,7 +179,9 @@
       "id": "DT368",
       "title": "A long press on + Add selects several foods from the list (finding F1, way 2)",
       "epic": "plate",
-      "state": "now",
+      "state": "done",
+      "version": "0.4.2",
+      "built": "0.4.2 (merge 7eb49aa743), Go 13:08: a hold of half a second on + Add turns the list into a selection: tick boxes (a checkbox, 28 drawn, 44 to tap), the held food ticked, nothing on the plate; the line N ticked. Nothing is on the plate yet. above the rows; Cancel and Add N foods after them (grey Tick the foods to add with none). Add N foods puts them on together in the order ticked; the list of DT367 stays open with ✓ On plate. A food on the plate keeps ✓ On plate; ✕ leaves the selection; the hold opens no phone menu. F1 metric for this way: a hold and 3 taps (select-foods.cjs, mouse and touch). Checks Middle, 75 of 75.",
       "where": "page Testing Navigator",
       "board": "NavF1",
       "boardName": "F1",
