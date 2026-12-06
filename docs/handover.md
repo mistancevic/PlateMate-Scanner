@@ -87,7 +87,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 6 December 2026, 15:10 (DT367 merged as 0.4.1; next DT368 as 0.4.2)
+## State, 6 December 2026, 14:25 (DT367 merged as 0.4.1; next DT368 as 0.4.2)
 
 - DT367 is merged into main as 0.4.1 (merge b2665ebf2a, tag v0.4.1 local, branch pm401 pushed). Go 13:08 ("Yes. Go.") for DT367 and DT368 with their checks.
 - Code: JourneyScreen.tsx. listBlock always shows the nine (macro) when the search is empty; the row has data-food; ✓ On plate is a button (aria plate.takeOffPlate) calling takeOff (canned.lastOnPlate, the one added last); + Add calls addFromList (moreOpen true, then p.add). keepRow and a useLayoutEffect on the plate's count scroll the page so the row tapped stays in place. The hooks stand by moreOpen, above the early return of Chef Mealan's ideas (a first try put them below it and the ideas crashed; found by the first full run, fixed before the second).
