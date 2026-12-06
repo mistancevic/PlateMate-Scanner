@@ -95,7 +95,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 - Checks Middle, as agreed: 862 unit tests (src/dt368.test.ts), the build, 75 walkthroughs (every walkthrough of the Plate's add block, select-foods, deutsch, built), all pass; QA run docs/qa/runs/0.4.2.json marked reduced with the reason. New walkthrough tests/flows/select-foods.cjs (PORT 3640; AC1 to AC8; a hold by mouse and by touch through the browser's input).
 - The full run of the day (Coach Milan 15:23, "Yes. Run it."): 266 of 266 on 0.4.2; docs/qa/runs/0.4.2.json is now that full run, not the reduced one. no-tester-names failed once inside it and passed alone after: scripts/flows-page.cjs builds the Walkthroughs page from the newest run record, and while that was the reduced record (75 walkthroughs) the invented example names it looks for were not in it. Its check that no tester is named passed both times. After a reduced release, rerun no-tester-names once a full record is written.
 - Coach Milan asked 14:40 how the nine foods are chosen: macroPicks in src/quick.ts, three per macro (protein, carbs, fat by energy share), favourites, then most eaten in 42 days, then the library's order newest first; ingredients and foods not sold here left out. Not part of F1.
-- Next: DT366.
+- Next (Coach Milan 16:07: "we are in the UX findings fix"): the Navigator findings of scenario 1, one by one in the order of the flow. F2 is next (step 3: the pencil sets the meal, and the page grows from 1,287 to 2,324 px). The Navigator chat draws its board with a metric; the build chat opens the ticket on his word. DT366 waits until the findings are done.
 
 ## Before that, 6 December 2026, 14:25 (DT367 merged as 0.4.1; next DT368 as 0.4.2)
 
