@@ -23800,6 +23800,10 @@
     "rf.sourceAll": {
       "text": "Alle",
       "checked": true
+    },
+    "plate.takeOffPlate": {
+      "text": "{name} vom Teller nehmen",
+      "checked": true
     }
   }
 }

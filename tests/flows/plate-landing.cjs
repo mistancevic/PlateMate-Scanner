@@ -57,6 +57,9 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     await page.goto(U + "/plate"); await page.waitForTimeout(1500);
     // from the list onto the landing
     await find("Skyr");
+    // changed by DT367 (0.4.1, finding F1): after + Add the block stays open with the list; ✕ folds it into the plate with foods drawn by DT308.7
+    ok(await card.locator(".add-more .row-food").count() >= 1 && await card.locator(".add-more-open").count() === 0, "DT367 AC1: after + Add the block stays open");
+    await card.locator(".add-more-top .icon").click(); await page.waitForTimeout(400);
     ok((await card.locator(".card-top span").first().textContent()) === "On your plate" && !/Empty plate/.test(await card.locator(".card-top").textContent()) && /Empty plate/.test(await card.locator(".plate-acts").textContent()), "DT308.7, changed by DT311 (0.3.157): the card's top says only On your plate; Empty plate stands in the row above the foods");
     const order = [await top(".plate-card .readout"), await top(".plate-card .fit-top"), await top(".plate-card .rows .row-food, .plate-card .rows .swipe-fg"), await top(".plate-card .swipe-line"), await top(".plate-card .add-more-open")];
     ok(order.every((y, i) => i === 0 || y > order[i - 1]), "DT308.7: the order: the result, Fit to my target, the foods, the swipe line, + Add more to your plate (changed by DT312: the main step is pinned at the bottom of the screen, so it has no place in the order): " + order.map(Math.round).join(", "));
@@ -75,7 +78,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     ok(await more.count() === 1 && (await more.locator(".add-more-top b").textContent()) === "Add more to your plate" && xb.width >= 44 && xb.height >= 44 && await more.locator(".add-more-top .icon").getAttribute("aria-label") === "Close" && await card.locator(".add-more-open").count() === 0, "DT308.7: it opens in place, with its title and an X of at least 44 px that says Close");
     const tiles = (await more.locator(".ways-three > *").allInnerTexts()).map((x) => x.trim());
     const ends = (await more.locator(".list-ends button").allInnerTexts()).map((x) => x.trim());
-    ok(tiles.join(" | ") === "Recipe photo | Recipe link | Photo or scan" && (await more.locator(".ways-head").allInnerTexts()).join() === "From the list" && await more.getByLabel("Search all foods").count() === 1 && ends.join(" | ") === "See all foods | Add manually" && await more.locator(".row-food").count() === 0, "DT308.7: the same three tiles, then From the list: the search, See all foods, Add manually; no foods until you search");
+    ok(tiles.join(" | ") === "Recipe photo | Recipe link | Photo or scan" && (await more.locator(".ways-head").allInnerTexts()).join() === "From the list" && await more.getByLabel("Search all foods").count() === 1 && ends.join(" | ") === "See all foods | Add manually" && await more.locator(".row-food").count() === 9, "DT308.7, changed by DT367 AC6 (0.4.1): the same three tiles, then From the list: the search, the list of nine, See all foods, Add manually");
     await more.getByLabel("Search all foods").fill("Rice"); await page.waitForTimeout(400);
     await more.locator(".row-food").filter({ hasText: "Rice, cooked" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     ok((await st()).items.length === 2 && await card.locator(".add-more").count() === 1, "DT308.7: + Add on a food puts it on the plate at once; the list stays open for the next one");

@@ -23800,6 +23800,10 @@
     "rf.sourceAll": {
       "text": "Sve",
       "checked": true
+    },
+    "plate.takeOffPlate": {
+      "text": "Skloni {name} sa tanjira",
+      "checked": true
     }
   }
 }
