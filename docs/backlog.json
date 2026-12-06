@@ -198,7 +198,7 @@
       "where": "Page 6",
       "why": "Coach Milan 4 December 2026, 18:16, on DT364 B: keep the recipe page's edit for now. Its swap is the journey invariant of DT83 (recipe-swap.cjs: never rewrite these lines to fit a change): the same energy or the same weight with their grams, one line on what changed for one portion with Undo, amber past a fifth, Add right after a Remove asks about the removed food's place, the steps follow the swap.",
       "found": "0.3.219: the Plate's swap ranks foods for the plan; it has no same energy or same weight choice, no change line, no Undo of the last change and no Add after Remove question. The Plate's Steps card already has the recipe's steps editor (chips, a step between steps).",
-      "open": ["Draw the board: DT83's swap and change line in the Plate's foods while it is Recipe builder; then Edit recipe and Write my own open the Plate (DT364 AC7), and the page's edit code goes."]
+      "open": ["Draw the board: DT83's swap and change line in the Plate's foods while it is Recipe builder; then Edit recipe and Write my own open the Plate (DT364 AC7), and the page's edit code goes.", "Coach Milan 6 December 2026, 16:09 to 16:11: take the Navigator findings into account. F1 (built in 0.4.1 and 0.4.2): ✓ On plate in the list is a take-off, and DT83's Add right after a Remove question must not break the one-tap flow or the hold selection; decide on the board whether a take-off from the list asks. F12 (open): the dish's sheet on the Plate, with Swap, is the same sheet F12 changes. F9 (open): the change line after a swap uses the Plate's own PD, one number. On the board: F1 and F12 in Already works, must not change; F9 in Design details."]
     },
     {
       "id": "DT363",
