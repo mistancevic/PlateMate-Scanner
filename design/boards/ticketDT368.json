@@ -1,0 +1,32 @@
+{
+  "id": "DT368",
+  "title": "A long press on + Add selects several foods from the list (finding F1, way 2)",
+  "short": "Way 2 of finding F1, long press then select (F1.3), on top of DT367. Release 0.4.2",
+  "rel": "Way 2 approved by Coach Milan on 6 December 2026, 12:53 and 12:58; the agreement waits for his Go",
+  "story": "When I know the foods I want, I want to pick several from the list and put them on the plate together, so that a plate of many foods is quick.",
+  "ac": [
+    {"id": "AC1", "title": "A hold starts a selection", "text": "Given the list is open, when I hold + Add on Skyr for half a second, then every + Add becomes a tick box, Skyr is ticked, nothing is on the plate yet, and one button says Add 1 food, next to Cancel"},
+    {"id": "AC2", "title": "Tick and untick", "text": "Given the selection with Skyr ticked, when I tap Oats and Nutella, then both are ticked and the button says Add 3 foods; a second tap on Nutella unticks it and the button says Add 2 foods"},
+    {"id": "AC3", "title": "Add them together (F1 metric)", "text": "Given Skyr, Oats and Nutella ticked, when I tap Add 3 foods, then the three are on the plate together, the list of DT367 stays open, and each of the three says ✓ On plate: a hold and 3 taps"},
+    {"id": "AC4", "title": "Cancel", "text": "Given the selection with foods ticked, when I tap Cancel, then the list is as it was before the hold and nothing is on the plate"},
+    {"id": "AC5", "title": "A tap stays a tap", "text": "Given the list, when I tap + Add without holding, then the food is on the plate at once, as in DT367"},
+    {"id": "AC6", "title": "A food already on the plate", "text": "Given Skyr is on the plate, when I hold + Add on Oats, then Skyr's row keeps ✓ On plate and has no tick box"},
+    {"id": "AC7", "title": "No hint on the screen", "text": "Given the list, when it shows, then nothing on the screen announces the hold"},
+    {"id": "AC8", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the selection shows Add 3 foods and Cancel, then their words fit in their buttons"}
+  ],
+  "checks": "Middle: only a hold enters the new state, and a tap works as in 0.4.1. No stored data changes. Unit tests, the build, every walkthrough of the Plate's add block (the ones that add from the list or the search), with a new one (select-foods.cjs: AC1 to AC8 at 390 and 360 px; it counts a hold and 3 taps for the three foods), the German sweep for Add N foods. About 15 minutes. What the checks cannot show: how long a hold feels right on a real phone.",
+  "unchanged": [
+    "Everything DT367 builds: the list stays, ✓ On plate, ✕, + Add more to your plate, the search in place.",
+    "Which foods the list shows, and what + Add puts on the plate.",
+    "A long press anywhere else in the app."
+  ],
+  "details": [
+    "The hold is half a second, as the long press on Recipes (DT363). A hold does not also count as a tap.",
+    "The hold opens no menu of the phone and selects no text.",
+    "With nothing ticked, the button is grey and adds nothing; the selection stays until Cancel.",
+    "The search filters the list in the selection too; ticks are kept while typing.",
+    "The foods go on the plate in the order they were ticked.",
+    "The Navigator (DT362) shows the hold once it is switched on. Nothing in F1 announces it.",
+    "The screens are F1.3a to F1.3d on this board."
+  ]
+}

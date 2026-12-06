@@ -1,0 +1,34 @@
+{
+  "id": "DT367",
+  "title": "The next food from the list is one tap: the list stays after + Add (finding F1, way 1)",
+  "short": "Way 1 of finding F1, the list stays (F1.2). Release 0.4.1",
+  "rel": "Way 1 approved by Coach Milan on 6 December 2026, 12:53 and 12:58; the agreement waits for his Go",
+  "story": "When I build a plate from the list, I want every next food to be one tap, as the first one was, so that adding three foods does not take a search and typing.",
+  "ac": [
+    {"id": "AC1", "title": "The list stays after an Add", "text": "Given an empty Plate with the list of nine foods, when I tap + Add on Skyr, then Skyr is on the plate, the block with the tiles, the search and the same list stays open, and Skyr's row says ✓ On plate"},
+    {"id": "AC2", "title": "The next food is one tap (F1 metric)", "text": "Given Skyr is on the plate and the list is open, when I tap + Add on Oats and then on Nutella, then both are on the plate with no typing: three foods took 3 taps"},
+    {"id": "AC3", "title": "The list does not jump", "text": "Given the list is open, when I tap + Add on a food, then the row I tapped stays where it was on the screen, though the plate above it grew"},
+    {"id": "AC4", "title": "Take it off again", "text": "Given Oats shows ✓ On plate, when I tap ✓ On plate, then Oats is off the plate and its row says + Add again"},
+    {"id": "AC5", "title": "✕ folds the block", "text": "Given the block is open on a plate with foods, when I tap ✕, then it folds into + Add more to your plate"},
+    {"id": "AC6", "title": "+ Add more opens the list", "text": "Given the folded plate, when I tap + Add more to your plate, then the same block opens with the list, as on an empty plate, and the keyboard stays closed"},
+    {"id": "AC7", "title": "The search filters the list in place", "text": "Given the list is open, when I type oat in the search, then the list shows the foods that match in its own place, each with + Add or ✓ On plate, and an Add keeps the words in the search"},
+    {"id": "AC8", "title": "Three languages", "text": "Given Srpski and German at 360 px, when a row says ✓ On plate, then its words fit in the button"}
+  ],
+  "checks": "Full: the Plate's add block is on the path of most walkthroughs (they add a food, then look for + Add more to your plate), so a smaller set cannot tell which ones it touches. No stored data changes: a food goes on and off the plate as it does today. Unit tests, the build, all walkthroughs, with a new one (next-food.cjs: AC1 to AC8 at 390 and 360 px; it counts the taps for Skyr, Oats and Nutella and fails above 3 or on any typing), the German sweep for the new button label. About 45 minutes. What the checks cannot show: how the list feels under a thumb on a real phone.",
+  "unchanged": [
+    "Which foods the list shows: the nine of today, in their groups.",
+    "What + Add puts on the plate, and its amount.",
+    "The three tiles, See all foods and Add manually.",
+    "Swipe to take a food off the plate.",
+    "With a recipe on the plate, the list still holds back the foods that do not go with the dish, with its one line (R9).",
+    "In parts mode the block does not show, as today."
+  ],
+  "details": [
+    "One block on both plates: the tiles, the search, the list. On an empty plate its heading is Add to your plate; on a plate with foods it is Add more to your plate, with ✕.",
+    "✓ On plate becomes a button. Its label for a screen reader says Take Skyr off the plate.",
+    "If a food is on the plate twice, a tap on ✓ On plate takes off the one added last.",
+    "After an Add the page scrolls by the height the plate grew, so the list stays under the finger.",
+    "Nothing puts the cursor in the search: the keyboard opens only on a tap in the search.",
+    "The screens are F1.2a to F1.2d on this board."
+  ]
+}

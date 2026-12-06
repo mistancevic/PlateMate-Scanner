@@ -159,6 +159,32 @@
       "open": ["Proposed D15: the photo right under the title and its line; with a photo full width, 4:3, filled, corners 20; with none one row 48 high, dashed, corners 14, Add a photo; cards 150 high with or without a photo. Checks Middle.", "Design rules: proposed change on its board, written in docs/rules/design.md at Go only."]
     },
     {
+      "id": "DT367",
+      "title": "The next food from the list is one tap: the list stays after + Add (finding F1, way 1)",
+      "epic": "plate",
+      "state": "next",
+      "where": "page Testing Navigator",
+      "board": "NavF1",
+      "boardName": "F1",
+      "why": "Finding F1 of Navigator scenario 1 in 0.4.0: the first food is one tap in the list, then the list is gone, and the next food needs + Add more to your plate, the search and typing. Metric: taps for three foods from the list, 7 and typing twice now, target 1 tap a food. Coach Milan approved way 1 as drawn on 6 December 2026, 12:53 and 12:58.",
+      "open": [
+        "Agreement on board F1: AC1 to AC8, release 0.4.1, checks Full. Waits for the Go."
+      ]
+    },
+    {
+      "id": "DT368",
+      "title": "A long press on + Add selects several foods from the list (finding F1, way 2)",
+      "epic": "plate",
+      "state": "next",
+      "where": "page Testing Navigator",
+      "board": "NavF1",
+      "boardName": "F1",
+      "why": "Finding F1, way 2, on top of DT367: a hold on + Add turns the list into a selection, one button adds the ticked foods together. Nothing on the screen announces the hold; the Navigator (DT362) will. Coach Milan approved it as drawn on 6 December 2026, 12:53 and 12:58.",
+      "open": [
+        "Agreement on board F1: AC1 to AC8, release 0.4.2, checks Middle. Waits for the Go."
+      ]
+    },
+    {
       "id": "DT366",
       "title": "DT83's swap on the Plate, then the recipe page's edit retires: Edit recipe and Write my own open the Plate",
       "epic": "plate",

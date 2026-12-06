@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 4 December 2026, 21:30 (DT363 merged as 0.4.0; the series ends; next DT366)
+## State, 6 December 2026, 13:10 (finding F1 opened as DT367 and DT368; waiting for the Go)
+
+- Main is 0.4.0 (403bf98fe6), no code since. The Navigator chat found F1 in scenario 1 (Project note claude/chef-mealan-navigator-to-build-f1.md; board F1, file NavF1.dc.html, canvas page Testing Navigator, x 0, y 7791). Coach Milan approved both ways as drawn, 12:53 and 12:58; the coding steps and the releases are the build chat's.
+- Opened: DT367 (way 1, the list stays after + Add, 0.4.1, checks Full) and DT368 (way 2, a hold on + Add selects, 0.4.2, checks Middle). Both state next, before DT366. Their agreement blocks are at the bottom of board F1 (design/boards/agreeF1.py adds them to the board as published; ticketDT367.json, ticketDT368.json; board now h 7557, canvas 1796558761-7cf5). Kanban cards say Board: F1 (genKanban reads boardName).
+- The F1 metric: taps for Skyr, Oats and Nutella from an empty plate. 0.4.0: 7 and typing twice. DT367: 3, no typing (next-food.cjs fails above 3). DT368: a hold and 3 taps (select-foods.cjs).
+- Code today: src/screens/JourneyScreen.tsx, listBlock, .from-list, .add-more, .add-more-open, moreOpen; ✓ On plate is the disabled pill-done. The Navigator chat's scripts are on branch nav-f1 (shotF1.cjs, genF1.py); a rerun of genF1.py drops the agreement blocks, so agreeF1.py runs after it.
+- Next: on the Go, DT367 on branch pm401, then DT368 on pm402, then DT366.
+
+## Before that, 4 December 2026, 21:30 (DT363 merged as 0.4.0; the series ends; next DT366)
 
 - DT363 is merged into main as 0.4.0 (merge bc491240cf, tag v0.4.0 local, branch pm400 pushed). Go 19:10 ("Dt363. Go"). Product model 2.0 applied at its start (R8: a recipe can start empty; + Add a recipe and a long press on Recipes), also in the Project note claude/chef-mealan-product-model.md. Coach Milan 13:28: 0.4.0 because it brings the new core of the Plate and Recipe builder.
 - Code: src/components/RecipeAddMenu.tsx (New recipe, Screenshot, Link; under the row or above the Recipes icon). src/components/RecipeBar.tsx rewritten: the search full width, the filter icon (.rb-filter-icon, its label says how many are on, Made by included), one panel (#rb-filters): Source (.rb-source), Sort (.rb-sort), Kitchen, Meal, PD, For me; + Add a recipe (.rb-add) under the search when the panel is closed. src/screens/RecipesScreen.tsx: one list (section.rc-group.rc-one), list = all | mine | others | meals (?list= kept), dishes of My meals as rows; in All a dish with a recipe is left out; My meals keeps every dish, sorted Most made. App.tsx: the long press on Recipes (500 ms, data-nav on the nav buttons), startRecipe; New recipe = openBuilder(empty, door "new"). JourneyScreen: the empty template (Name your recipe, Foods, Search a food to add, Save waits for a name and a food). myMeals.recipeOfDish also finds a recipe by the meal's id or name, as PastMeal.recipeOfEaten does.
