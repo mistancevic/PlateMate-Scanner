@@ -87,7 +87,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 6 December 2026, 15:10 (DT368 merged as 0.4.2; finding F1 built both ways; next DT366)
+## State, 6 December 2026, 15:55 (DT368 merged as 0.4.2; finding F1 built both ways; next DT366)
 
 - DT368 is merged into main as 0.4.2 (merge 7eb49aa743, tag v0.4.2 local, branch pm402 pushed). Go 13:08 with DT367. Finding F1 is built both ways; the Navigator chat counts the taps on Preview and closes F1 in its findings note.
 - Code: JourneyScreen.tsx, by the hooks of DT367: picks (food ids in tick order), holdT, heldAt, downAt. holdProps on + Add (pointer down starts 500 ms, up, leave or cancel stops; context menu prevented); afterHold drops the click of the press that started the hold. In the selection a row not on the plate has .pick-box (role checkbox), the line .pick-line above the rows, .pick-bar (Cancel, Add N foods) after them; addPicks adds in tick order and keeps the last row in place. canned.pickToggle. CSS at the end of index.css.
