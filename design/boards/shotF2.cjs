@@ -1,6 +1,6 @@
 // Finding F2 (Navigator chat, 6 December 2026; Coach Milan 16:20: Draw F2). The pencil of Meal and day opens more than a
 // meal. f2-1*: the app as it is, 0.4.2. f2-2*: new, drawn into the real Plate: the pencil opens only days and meals, a tap
-// on a meal sets it and folds the rows, What is it? and What kind of moment? move into one folded row under the foods.
+// on a meal sets it and folds the rows, What is it? and What kind of moment? move into one folded row right under Meal and day; folded, it says what is set (Any taste · Regular meal).
 // The phone of tests/flows/plate157.cjs. Pictures go to /home/claude/boards/f2.
 const path = require("node:path"), fs = require("node:fs");
 const ROOT = path.resolve(__dirname, "../.."); const start = require(path.join(ROOT, "tests/flows/plate157.cjs"));
@@ -12,9 +12,9 @@ const FIX = "header, .topbar, .bottom-nav, nav { position: static !important; } 
   const shot = async (p, name) => { await fix(p); await p.mouse.move(2, 2); await p.waitForTimeout(350); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${R}/${name}.png`, fullPage: true }); sizes[name] = await p.evaluate(() => [document.documentElement.scrollHeight, Math.round(document.querySelector(".plate-card .rows").getBoundingClientRect().top + scrollY)]); console.log(name, sizes[name]); };
   const plate = async () => { const p = await h.open({ foods: [] }); for (const n of ["Skyr", "Oats", "Nutella"]) { await p.locator(".row-food").filter({ hasText: n }).first().getByRole("button", { name: /Add/ }).click(); await p.waitForTimeout(700); }
     const x = p.locator(".add-more-top button").first(); if (await x.count()) { await x.click(); await p.waitForTimeout(300); } return p; };
-  // the folded row under the foods, after + Add more to your plate; open = the two questions moved there
-  const ROW = (p, ASK) => p.evaluate(([ASK, OUT]) => { document.querySelector("[data-f2row]")?.remove(); const fit = document.querySelector(".plate-card .add-more-open"); const w = document.createElement("div"); w.dataset.f2row = "1"; w.style.cssText = "margin:10px 0 2px;" + OUT;
-    w.innerHTML = `<button type="button" style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line, #d1dcf0);border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left"><span><b>Taste and moment</b><br><small class="muted">Nothing picked: everything is offered</small></span><span style="font-size:20px;font-weight:900;color:var(--brand, #2e7be8)">${ASK ? "⌃" : "⌄"}</span></button>` + (ASK ? `<div class="meal-line-open" style="margin-top:8px;padding:0;border:0;background:none">${ASK}</div>` : ""); fit.after(w); }, [ASK || "", OUT]);
+  // the folded row right under Meal and day (Coach Milan 7 December 09:23: on top, and it says what is set); open = the two questions
+  const ROW = (p, ASK) => p.evaluate(([ASK, OUT]) => { document.querySelector("[data-f2row]")?.remove(); const after = document.querySelector(".meal-line-open") || document.querySelector(".meal-line"); const w = document.createElement("div"); w.dataset.f2row = "1"; w.style.cssText = "margin:0 0 12px;" + OUT;
+    w.innerHTML = `<div class="plan-line meal-line" style="margin:0"><div class="meal-line-text"><span class="meal-line-title">Taste and moment</span><b>Any taste · Regular meal</b></div><button type="button" class="icon" aria-label="Change the taste and the moment" aria-expanded="${ASK ? "true" : "false"}" style="font-size:22px;font-weight:900;color:var(--brand, #2e7be8);background:none;border:0;min-width:44px;min-height:44px">${ASK ? "⌃" : "⌄"}</button></div>` + (ASK ? `<div class="meal-line-open" style="margin-top:6px;padding:0;border:0;background:none">${ASK}</div>` : ""); after.after(w); }, [ASK || "", OUT]);
   try {
     // ---- as it is, 0.4.2
     let p = await plate(); await shot(p, "f2-1a");
