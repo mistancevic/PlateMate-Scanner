@@ -35,15 +35,15 @@ def row(y, rid, text, sub, screens, taps):
 N = "<b>New:</b> "
 S0 = ("a", "q-0", "The Plate opens: the start", "new", N + "an empty plate asks one thing: What is this plate for? Three large choices, by what I am doing. A plate that already has foods skips this and opens where I left it.")
 R1 = [S0,
-  ("b", "q-a1", "I ate: the form", "new", N + "the top line says the job and the meal: I ate, Lunch, the last meal that passed. The pencil changes the meal; the label changes the job. Then the list. No PD card yet: there is nothing to say. I ate it › waits for a food."),
+  ("b", "q-a1", "I ate: the form", "new", N + "under the name stands the job, as one control of three: I ate, Eat now, Plan. I ate is on. Under it Meal and day, as today, already set: Lunch, the last meal that passed. Then the list. No PD card yet: there is nothing to say. I ate it › waits for a food."),
   ("c", "q-a2", "The first food: the PD card", "new", N + "<b>the PD card appears with the first food, at full size.</b> This is its moment: it has something to say. No Fit to my target here: the meal is eaten, the card is the result."),
   ("d", "q-a3", "The second food", "new", "The card follows every food: PD 8.3, 458 kcal, 38 g protein. The list stays under the foods, as built in F1. " + N + "the main step says I ate it ›."),
   ("e", "p-1e", "I ate it ›: eaten", "same", "One tap logs it and I land on Today with the lunch counted. No second tap on Today.")]
 R2 = [S0,
-  ("b", "q-n1", "About to eat or cook: the form", "new", N + "the meal is the next one: Dinner, today, 20:00. The same form, the same list."),
+  ("b", "q-n1", "About to eat or cook: the form", "new", N + "Eat now is on. The meal is the next one: Dinner, today, 20:00. The same form, the same list."),
   ("c", "q-n2", "Two foods: the PD card and Fit", "new", N + "before eating the PD card is a tool, so Fit to my target stands right under it. The main step is Eat it ›, or Prepare it › for a dish with steps. Chef Mealan's card comes under the foods, as today.")]
 R3 = [S0,
-  ("b", "q-p1", "Planning: the day and the meal first", "new", N + "this job starts with the days and the meals, open, and nothing else in them. I pick both, then the list."),
+  ("b", "q-p1", "Planning: the day and the meal first", "new", N + "Plan is on. This job starts with the days and the meals, open, and nothing else in them. I pick both, then the list."),
   ("c", "q-p2", "Two foods: the PD card and Fit", "new", N + "Dinner, Tuesday 17 November. The PD card as in About to eat. Fit to my target belongs under it here too; 0.4.2 does not show it for another day, so this picture has none. The main step says Plan it › and leads to Plan.")]
 TH = 'style="text-align:left;padding:3px 6px;border-bottom:1px solid #c9d3e6;vertical-align:top"'
 TD = 'style="padding:3px 6px;border-bottom:1px solid #e3e8f2;vertical-align:top"'
@@ -58,12 +58,13 @@ metric = (f'<table style="border-collapse:collapse;width:100%;font-size:13px;mar
   f'<tr><td {TD}>The PD card when the plate is empty</td><td {TD}><b>a card of dashes</b></td><td {TD}><b>none</b></td></tr>'
   f'<tr><td {TD}>The PD card with a food</td><td {TD}>full</td><td {TD}><b>full</b></td></tr></table>')
 card = [("What this is", "The Plate with a start: the job first, then the form. For your look. Not a ticket: the build chat opens them on your word."),
-  ("In Coach Milan's words", "7 December 2026, 10:09: The Plate is complex point where we need to resolve so many things and we are now circling around instead of solving it as a UX designer would. Should the Plate become a place where we define the job first and then display the form. Maybe some easy to start point? PD card is the heart of the Plate so I don't want to shrink it but to find the right moment to have it displayed. 10:18: I need to see drawing."),
+  ("In Coach Milan's words", "7 December 2026, 10:09: The Plate is complex point where we need to resolve so many things and we are now circling around instead of solving it as a UX designer would. Should the Plate become a place where we define the job first and then display the form. Maybe some easy to start point? PD card is the heart of the Plate so I don't want to shrink it but to find the right moment to have it displayed. 10:18: I need to see drawing. 11:36: how to get into the job change? It is a mess on the top with that badge drop down close to the title."),
   ("How to read this board", "<b>As a prototype, left to right; each arrow is a tap.</b> Three rows, one for each job, each from the start to its end. Every picture is the phone's screen, 390 x 844: what I see without scrolling. A blue outline marks what is new. The flow as it is in 0.4.2 is row P1.1 on the board P1, above."),
   ("Builds on the product model", "docs/product-model.md, part 4: every way to a meal ends in one of three, for later, to eat now, eaten. Today the Plate asks for that at the end. Here it asks first. R9 changes in one line (M2)."),
   ("1. The start", ""),
   ("One question", "What is this plate for? I ate something. I'm about to eat or cook. I'm planning a meal. One tap, and it sets the meal, the main step and what the PD card is for."),
   ("What the choice decides", jobs),
+  ("Changing the job", "The job stands under the plate's name as one control of three segments, always there. A tap on another segment changes the job: the meal, the main step and Fit follow, my foods stay. The start is the same choice, asked large on an empty plate. Coach Milan, 11:36: the label in the meal line was a mess; it is gone."),
   ("When the start is skipped", "A plate with foods opens where I left it. A button that already says the job skips it too: on Today, Log what you ate, Make it on the Plate, Pick a meal for dinner."),
   ("2. The PD card's moment", ""),
   ("With the first food, at full size", "An empty plate has no PD card. The card appears with the first food and follows every food. Before eating it is a tool and Fit to my target stands with it. After eating it is the result and stands alone. It is never shrunk."),
@@ -74,7 +75,7 @@ card = [("What this is", "The Plate with a start: the job first, then the form. 
   ("M2. One tap to eaten", "In I ate something the main step is I ate it › and logs at once. R9's second tap on Today stays for About to eat or cook."),
   ("5. How the other boards fit", ""),
   ("F1, F2, F4, P1", "F1 is built and stays. F2: the pencil opens only days and meals; Taste and moment goes behind More, saying what is set. F4 is M2. P1's bar at the bottom and its PD line are dropped; its More stays. DT369 waits."),
-  ("Still to decide", "1. The three choices and their words.<br>2. Changing the job on a plate with foods: a tap on the label on top (drawn so).<br>3. Whether About to eat or cook plans the meal at the choice, as R9 does today, or only with the first food.<br>4. What is behind More for each job."),
+  ("Still to decide", "1. The three choices and their words.<br>2. The words of the three segments: I ate, Eat now, Plan (drawn so).<br>3. Whether About to eat or cook plans the meal at the choice, as R9 does today, or only with the first food.<br>4. What is behind More for each job."),
   ("Not shown by the pictures", "More opened (it is P1.3b). Prepare it › for a dish with steps. A plate that opens on its draft.")]
 n0 = len(B.html); storyCard(B, 30, ID, "The Plate with a start: the job first, then the form", card, 540); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
 y = 30; band(y, "New: I ate something"); y += 64
@@ -86,5 +87,5 @@ yB = row(y, 3, "I'm planning a meal", "the day and the meal first", R3, ["I tap<
 LEGEND = ('<div style="display:flex;gap:14px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap">' + "".join(f'<span style="background:{CH[k][0]};color:#fff;border-radius:999px;padding:2px 10px">{CH[k][1]}</span>' for k in ("now", "same", "new"))
   + '<span style="color:#172742">Left: the start, the PD card and the metric. Right: one flow for each job, whole, with a blue outline and a yellow note for what is new. Drawn in English.</span></div>')
 W = X(5) - G + 40; Hc = max(yB, int(os.environ.get("CARD_H", "0")) + 60) + 40
-board(FILE, "P2 The Plate with a start: the job first, then the form", f"Drawn 7 December 2026 by the Navigator chat, for Coach Milan's look. Pictures from the real app, main {VER}; the new flow is drawn into the real Plate. Every picture is the phone screen, 390 x 844. A finding of Navigator scenario 1 (board DT362 Navigator, this page).", B, W, Hc, None)
+board(FILE, "P2 The Plate with a start: the job first, then the form", f"Drawn 7 December 2026 by the Navigator chat, for Coach Milan's look; the top redrawn 11:45 (the job as one control of three segments). Pictures from the real app, main {VER}; the new flow is drawn into the real Plate. Every picture is the phone screen, 390 x 844. A finding of Navigator scenario 1 (board DT362 Navigator, this page).", B, W, Hc, None)
 print("W", W, "Hc", Hc, "H", min(8000, Hc + 230))
