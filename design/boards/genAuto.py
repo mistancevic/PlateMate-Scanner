@@ -37,11 +37,11 @@ N = "<b>New:</b> "
 R1 = [("a", "a-1", "The Plate opens, empty", "new", "From the Chef, A meal (board P5). The tag says Draft. Under Meal and day: Nothing counts until you choose. " + N + "no Save button in the top bar, and no button at the bottom."),
   ("b", "a-2", "Two foods", "new", "Each food is saved the moment I add it. The tag stays Draft: the plate has no place yet."),
   ("c", "a-3", "The pencil: a sheet", "new", "The days and the meals, as on P5. Nothing else is in it."),
-  ("d", "a-4", "Lunch tapped: Saved", "new", N + "the sheet closed and the tag switched to <b>Saved</b> by itself. One line says where the plate is: <b>In your plan. See it there</b>. No Eaten, no Not eaten: the Plate does not say if I ate it. This is the last tap."),
-  ("e", "e-1", "The Plan, if I look", "new", "Eaten or not is kept here. Lunch has passed, so the Plan marked it <b>Eaten 13:45</b>, the meal's time, by its own rule. The row opens the meal, where I can say I did not eat it."),
+  ("d", "a-4", "Lunch tapped: Saved", "new", N + "the sheet closed and the tag switched to <b>Saved</b> by itself. Meal and day says Lunch, Sunday, 15 November, 13:45. Nothing else is added: no line, no link, no word about eating. This is the last tap."),
+  ("e", "e-1", "The Plan, if I look", "new", "By the bottom menu. Eaten or not is kept here. Lunch has passed, so the Plan marked it <b>Eaten 13:45</b>, the meal's time, by its own rule. The row opens the meal, where I can say I did not eat it."),
   ("f", "a-5", "Today, the plan's page for today", "new", "The same meal, the same state. " + N + "13:45 and not 18:00 (F5), and no second I ate it (F4).")]
 R2 = [("a", "a-3", "The same sheet", "new", "The same plate. This time I tap Dinner: 20:00, next. It is ahead."),
-  ("b", "b-1", "Dinner tapped: Saved", "new", N + "the Plate looks the same as for Lunch: Saved, In your plan. Fit to my target shows, since the meal is ahead."),
+  ("b", "b-1", "Dinner tapped: Saved", "new", N + "the Plate looks the same as for Lunch: Saved, with the meal and the day. Fit to my target shows, since the meal is ahead."),
   ("c", "b-2", "Today", "same", "The plan holds it as planned. Dinner waits with Change it and I ate it, as it is in 0.4.2. Eating is said on the meal in the plan.")]
 R3 = [("a", "c-1", "A third food on a saved plate", "new", "The tag stays Saved. " + N + "the banana is in the lunch at once. No Save changes."),
   ("b", "c-3", "The pencil on a saved plate", "new", N + "the sheet has one more line: <b>Take it out of Lunch</b>. Another meal or day moves the plate."),
@@ -58,12 +58,12 @@ rule = table(["Who", "Its question", "Its words"], [
   ["The Plan (Today is its page for today)", "Did it happen?", "Planned, Eaten"]])
 states = table(["The plate", "Tag on the Plate", "The line on the Plate", "In the Plan"], [
   ["Empty, or foods and no meal", "Draft", "Nothing counts until you choose.", "not there"],
-  ["In a meal ahead", "Saved", "In your plan. See it there", "Planned, counts for nothing until I ate it"],
-  ["In a meal that has passed", "Saved", "In your plan. See it there", "Eaten at the meal's time, counts at once"]])
+  ["In a meal ahead", "Saved", "none: Meal and day says it", "Planned, counts for nothing until I ate it"],
+  ["In a meal that has passed", "Saved", "none: Meal and day says it", "Eaten at the meal's time, counts at once"]])
 else_ = table(["Where", "What changes"], [
   ["Top bar", "No Save. The tag switches by itself, both ways."],
   ["The Plate's buttons", "Eat it, I ate it, Put it in, Save changes: all leave. The Plate has no finish button and no word about eating."],
-  ["Meal and day", "It is the switch. One line under it says the plate is in the plan, with the way there. The sheet gets Take it out of the meal."],
+  ["Meal and day", "It is the switch. With a meal set it shows the meal, the day and the pencil, and no line under them. The line Nothing counts until you choose stays for a Draft only. The sheet gets Take it out of the meal."],
   ["The Plan", "It keeps eaten or not, for every meal. A plate put in a passed meal is marked eaten by the Plan, at the meal's time. I did not eat it is on the meal, in the Plan and on Today."],
   ["Today", "The plan's page for today: the same meals, the same state. A planned meal that passes still waits for I ate it: the app never eats for me."],
   ["A meal that already has a dish", "The sheet asks once: add to it or replace it. The only question in the flow, as today."],
@@ -79,17 +79,18 @@ metric = table(["I ate this for lunch, two foods", "As it is", "New"], [
   ["Taps after the last food", "<b>4</b>", "<b>2</b>"],
   ["Finish buttons on the Plate", "<b>4</b> words", "<b>0</b>"],
   ["Words about eating on the Plate", "<b>3</b>: Eat it, I ate it, eaten", "<b>0</b>"],
+  ["Buttons and links on the Plate that leave it", "<b>2</b>", "<b>0</b>"],
   ["Places that keep eaten or not", "<b>2</b>: the Plate and Today", "<b>1</b>: the Plan"],
   ["The time of the lunch in my day", "<b>18:00</b>", "<b>13:45</b>"]], 13)
 card = [("What this is", "The Plate without a Save button and without a word about eating. It saves after every action, and the tag says if the plate has a place. Eaten or not is kept in the Plan. For your look. Not a ticket: the build chat opens them on your word."),
-  ("In Coach Milan's words", "7 December 2026, 14:20: Save as the button in the menu line is ridiculously bad UX. Rather to have Draft switching to Saved and vice versa once something is done. 14:31, on a passed meal counting as eaten at once: Agree. Draw new approach. 14:54, on the first drawing: We have again Eaten, not eaten. Eaten or not I would keep in the plan so there can be calculated against the day and the plan. Maybe on Today but in the end it is about the Plan. Plate, meal, and builders should be clean on the purpose and the job. 14:55: Draw it."),
-  ("How to read this board", "<b>As a prototype, left to right; each arrow is a tap.</b> Every picture is the phone's screen, 390 x 844. A blue outline marks what is new. The Chef and the Plate as the meal builder are on the board P5; the flow as it is in 0.4.2 is row P1.1 on the board P1. Redrawn 14:55: the first drawing had Eaten and Not eaten on the Plate."),
+  ("In Coach Milan's words", "7 December 2026, 14:20: Save as the button in the menu line is ridiculously bad UX. Rather to have Draft switching to Saved and vice versa once something is done. 14:31, on a passed meal counting as eaten at once: Agree. Draw new approach. 14:54, on the first drawing: We have again Eaten, not eaten. Eaten or not I would keep in the plan so there can be calculated against the day and the plan. Maybe on Today but in the end it is about the Plan. Plate, meal, and builders should be clean on the purpose and the job. 14:55: Draw it. 15:01, on the line In your plan, See it there: so it is compressed CTA and turned into link. Why is that? 15:02, to take it out: Yes."),
+  ("How to read this board", "<b>As a prototype, left to right; each arrow is a tap.</b> Every picture is the phone's screen, 390 x 844. A blue outline marks what is new. The Chef and the Plate as the meal builder are on the board P5; the flow as it is in 0.4.2 is row P1.1 on the board P1. Redrawn 14:55 and 15:02: first without Eaten and Not eaten on the Plate, then without the line In your plan."),
   ("Builds on the product model", "docs/product-model.md, R9: everything on the Plate saves in the moment, the bar says Draft or Saved, Planned and Eaten are the meal's words. It changes one sentence of R9: only eaten waits."),
   ("1. The rule", ""),
   ("In one line", "The Plate gives a meal its place. The Plan keeps what happened to it."),
   ("Two jobs, two places", rule),
   ("Three states", states),
-  ("The finish", "There is none to tap. Choosing the meal is the last action. I leave by the bottom menu or by See it there."),
+  ("The finish", "There is none to tap. Choosing the meal is the last action. I leave by the bottom menu. The tag switching to Saved is the answer to my tap."),
   ("Why it is safe", "With no meal the plate is a Draft and is not in the plan, so looking around logs nothing. A plate in a passed meal can be taken back on the meal, in the Plan or on Today. Nothing is lost if the app closes: every action is already saved."),
   ("2. What else has to change", ""),
   ("By place", else_),
@@ -100,11 +101,11 @@ card = [("What this is", "The Plate without a Save button and without a word abo
   ("R9, the sentence to change", "Now: only eaten waits, for a tap on a button the Plate has. New: the Plate has no button for eating. The Plan keeps eaten or not. A plate put in a meal that has passed is marked eaten by the Plan, at the meal's time; a plate in a meal ahead is Planned and waits for I ate it on the meal."),
   ("R9, the tag", "Draft: no meal and day. Saved: in a meal and day, so in the plan. It switches both ways, by itself. This replaces M4 and M5 of the board P4."),
   ("N1 to N3, from the board P5", "Chef, the bottom menu, the doors: they stand."),
-  ("Still to decide", "1. The words of the line: In your plan. See it there.<br>2. On the Plate I do not see that a passed meal counted. The line leads to the Plan in one tap. Enough, or not.<br>3. Where I did not eat it sits on the meal: on its row, or inside the meal once opened (as in 0.4.2).<br>4. A planned meal that passes: it waits for I ate it (drawn so), or the Plan asks.<br>5. The open points of P5: the five starts, sheet or page, the two hats, Today's own buttons, what More holds."),
+  ("Still to decide", "1. Where I did not eat it sits on the meal: on its row, or inside the meal once opened (as in 0.4.2).<br>2. A planned meal that passes: it waits for I ate it (drawn so), or the Plan asks.<br>3. The open points of P5: the five starts, sheet or page, the two hats, Today's own buttons, what More holds."),
   ("Not shown by the pictures", "A meal that already has a dish. A meal opened from the Plan to change, and I did not eat it there. Empty plate on a Saved plate. Today with Lunch tapped first: the Plate opens with Lunch set and the first food makes it Saved.")]
 n0 = len(B.html); storyCard(B, 30, ID, "The Plate saves by itself", card, 540); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
 y = 30; band(y, "New: I ate this for lunch, two foods. 6 taps, no finish button"); y += 64
-y = row(y, 1, "A meal that has passed", "Saved on the Plate, eaten in the Plan", R1, ["+ Add,<br>+ Add", "I tap the<br>pencil", "I tap<br>Lunch", "See it<br>there", "I tap<br>Today"]) + 70
+y = row(y, 1, "A meal that has passed", "Saved on the Plate, eaten in the Plan", R1, ["+ Add,<br>+ Add", "I tap the<br>pencil", "I tap<br>Lunch", "I tap<br>Plan", "I tap<br>Today"]) + 70
 band(y, "New: a meal ahead, and a draft that is never lost"); y += 64
 y0 = y; yA = row(y, 2, "A meal ahead", "Saved on the Plate, planned in the Plan", R2, ["I tap<br>Dinner", "I tap<br>Today"])
 OFF[0] = 4; yA = max(yA, row(y0, 4, "A draft is kept", "no meal yet", R4, ["I tap<br>Chef"])); OFF[0] = 0; y = yA + 70
