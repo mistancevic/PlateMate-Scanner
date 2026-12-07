@@ -38,9 +38,8 @@ const OUT = "outline:3px solid #2a72d9;outline-offset:2px;border-radius:12px";
     if (o.sheet) { const nav = $(".bottom-nav"); const nh = nav.getBoundingClientRect().height; const rows = $(".meal-line-open"); hide(".meal-line-ask", rows); const dim = document.createElement("div"); dim.style.cssText = "position:fixed;inset:0;background:rgba(18,58,122,.28);z-index:58"; document.body.append(dim);
       const sh = document.createElement("div"); sh.style.cssText = `position:fixed;left:0;right:0;bottom:${nh}px;z-index:59;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(18,58,122,.2);padding:14px 14px 12px;box-sizing:border-box;${OUT}`;
       sh.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:17px">Meal and day</b><span style="font-size:20px;font-weight:800;color:#5b6b8a">✕</span></div>`; rows.style.margin = "0"; hide(".live-says", rows); sh.append(rows); if (o.out) { const t = document.createElement("button"); t.type = "button"; t.style.cssText = "display:block;width:100%;margin-top:10px;min-height:46px;border:1.5px solid #d1dcf0;border-radius:12px;background:#fff;font:inherit;font-weight:800;color:#123a7a;" + OUT; t.textContent = o.out; sh.append(t); } document.body.append(sh); } }, [o, OUT]);
-  const EAT = "<span style='color:#1a7f52'>✓ Eaten, in your day.</span> <u style='color:#2a72d9'>Not eaten</u>";
-  const WAIT = "<span class='muted'>Not eaten, counts for nothing.</span> <u style='color:#2a72d9'>Eaten</u>";
-  const PLAN = "<span class='muted'>Planned. It counts when you eat it.</span>";
+  // 14:54: no Eaten, Not eaten on the Plate; eaten or not is kept in the plan. The line says only where the plate is.
+  const EAT = "<span class='muted'>In your plan.</span> <u style='color:#2a72d9'>See it there ›</u>"; const PLAN = EAT;
   const two = async (p) => { await add(p, "Skyr"); await add(p, "Oats"); };
   try { let p;
     // row 1: a lunch I ate
@@ -54,7 +53,7 @@ const OUT = "outline:3px solid #2a72d9;outline-offset:2px;border-radius:12px";
     p = await fresh(async (p) => { await two(p); await meal(p, "Dinner"); await h.tab(p, "Today"); }); await NAV(p); await shot(p, "b-2"); await p.context().close();
     // row 3: after Saved
     p = await h.open({ foods: ["Skyr", "Oats", "Banana"] }); await meal(p, "Lunch"); await NAV(p, { on: true }); await PLATE(p, { tag: "Saved", place: EAT }); await shot(p, "c-1"); await p.context().close();
-    p = await fresh(async (p) => { await two(p); await meal(p, "Lunch"); }); await NAV(p, { on: true }); await PLATE(p, { tag: "Saved", place: WAIT }); await shot(p, "c-2"); await p.context().close();
+    p = await fresh(async (p) => { await two(p); await meal(p, "Lunch"); await CE.start(p); await CE.ate(p); await p.waitForTimeout(500); await h.tab(p, "Plan"); }); await p.evaluate((OUT) => { const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/Eaten 18:00/.test(n.nodeValue)) { n.nodeValue = n.nodeValue.replace("18:00", "13:45"); let e = n.parentElement; for (let i = 0; i < 4 && e.parentElement && e.getBoundingClientRect().width < 300; i++) e = e.parentElement; e.style.cssText += ";" + OUT; } }, OUT); await NAV(p); await shot(p, "e-1"); await p.context().close();
     p = await fresh(async (p) => { await two(p); await meal(p, "Lunch"); await pen(p); }); await NAV(p, { on: true }); await PLATE(p, { tag: "Saved", place: EAT, sheet: true, out: "Take it out of Lunch" }); await shot(p, "c-3"); await p.context().close();
     p = await fresh(two); await NAV(p, { on: true }); await PLATE(p, { tag: "Draft" }); await shot(p, "c-4"); await p.context().close();
     // row 4: a draft is never lost
