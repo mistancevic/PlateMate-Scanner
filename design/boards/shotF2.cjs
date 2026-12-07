@@ -19,14 +19,15 @@ const FIX = "header, .topbar, .bottom-nav, nav { position: static !important; } 
     // ---- as it is, 0.4.2
     let p = await plate(); await shot(p, "f2-1a");
     await p.locator(".plan-line-pen").click(); await p.waitForTimeout(500); await shot(p, "f2-1b");
-    const ASK = await p.evaluate(() => document.querySelector(".meal-line-ask").outerHTML);
+    // the two questions as they move: What kind of moment? is a plain label like What is it?, with no Chef Mealan strip (Coach Milan 7 December 09:28)
+    const ASK = await p.evaluate(() => { const c = document.querySelector(".meal-line-ask").cloneNode(true); const bub = c.querySelector(".chef-line"); const l = document.createElement("p"); l.className = c.querySelector("p.label").className; l.textContent = "What kind of moment?"; l.style.marginTop = "12px"; bub.replaceWith(l); return c.outerHTML; });
     await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(800); await shot(p, "f2-1c");
     const SAYS = await p.evaluate(() => document.querySelector(".live-says").outerHTML);
     await p.locator(".plan-line-close").click(); await p.waitForTimeout(400); await shot(p, "f2-1d");
     console.log("closed line:", await p.locator(".meal-line").innerText());
     await p.context().close();
     // ---- new
-    p = await plate(); await p.locator(".plan-line-pen").click(); await p.waitForTimeout(500);
+    p = await plate(); await ROW(p); await shot(p, "f2-2a"); await p.locator(".plan-line-pen").click(); await p.waitForTimeout(500);
     await p.evaluate((OUT) => { document.querySelector(".meal-line-ask").remove(); document.querySelector(".meal-line-open").style.cssText += ";" + OUT; }, OUT); await ROW(p); await shot(p, "f2-2b");
     await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(800); await p.locator(".plan-line-close").click(); await p.waitForTimeout(400);
     await p.evaluate((OUT) => { document.querySelector(".meal-line").style.cssText += ";" + OUT; }, OUT); await ROW(p); await shot(p, "f2-2c");
