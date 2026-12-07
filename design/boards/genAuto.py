@@ -8,7 +8,7 @@ R = os.environ.get("BOARDS_SHOTS", "/home/claude/boards/auto")
 ASSETS = json.load(open(f"{HERE}/assetsAuto.json")); LOCAL = os.environ.get("LOCAL_PICS"); SIZES = json.load(open(f"{R}/sizes.json"))
 ID = "P6"; FILE = "NavAuto.dc.html"; VER = "0.4.2"
 SX = 600; PW = 260; G = 90; NH = 186
-CH = {"now": ("#53627f", f"As it is, {VER}"), "same": ("#8a97b0", "No change"), "new": ("#2a72d9", "New, drawn for your approval")}
+CH = {"now": ("#53627f", f"As it is, {VER}"), "same": ("#8a97b0", "No change"), "new": ("#2a72d9", "New, drawn for your approval"), "p5": ("#8a97b0", "As on the board P5, without Save")}
 B = Board(); OFF = [0]; X = lambda i: SX + (i + OFF[0]) * (PW + G)
 def shot(i, y, name, sid, title, st, note):
     w, h0 = SIZES[name]; h = round(h0 * PW / w); srcu = f"{LOCAL}/{name}.webp" if LOCAL else ASSETS[name]; bg, label = CH[st]
@@ -34,21 +34,21 @@ def row(y, rid, text, sub, screens, taps):
     return max(ends)
 
 N = "<b>New:</b> "
-R1 = [("a", "a-1", "The Plate opens, empty", "new", "From the Chef, A meal (board P5). The tag says Draft. Under Meal and day: Nothing counts until you choose. " + N + "no Save button in the top bar, and no button at the bottom."),
-  ("b", "a-2", "Two foods", "new", "Each food is saved the moment I add it. The tag stays Draft: the plate has no place yet."),
-  ("c", "a-3", "The pencil: a sheet", "new", "The days and the meals, as on P5. Nothing else is in it."),
-  ("d", "a-4", "Lunch tapped: Saved", "new", N + "the sheet closed and the tag switched to <b>Saved</b> by itself. Meal and day says Lunch, Sunday, 15 November, 13:45. Nothing else is added: no line, no link, no word about eating. This is the last tap."),
-  ("e", "e-1", "The Plan, if I look", "new", "By the bottom menu. Eaten or not is kept here. Lunch has passed, so the Plan marked it <b>Eaten 13:45</b>, the meal's time, by its own rule. The row opens the meal, where I can say I did not eat it."),
-  ("f", "a-5", "Today, the plan's page for today", "new", N + "Today holds two things: the day's numbers and today's meals, each with its state. Lunch says Eaten 13:45 (F5), with no second I ate it (F4). The news, the chef's question and the reminder are gone from here: the dot on Chef says something waits (F15).")]
-R2 = [("a", "a-3", "The same sheet", "new", "The same plate. This time I tap Dinner: 20:00, next. It is ahead."),
-  ("b", "b-1", "Dinner tapped: Saved", "new", N + "the Plate looks the same as for Lunch: Saved, with the meal and the day. Fit to my target shows, since the meal is ahead."),
-  ("c", "b-2", "Today", "new", N + "the same two blocks. Dinner is next and planned, so its row has the one button of the page: I ate it. Eating is said on the meal, in the plan.")]
-R3 = [("a", "c-1", "A third food on a saved plate", "new", "The tag stays Saved. " + N + "the banana is in the lunch at once. No Save changes."),
+R1 = [("a", "a-1", "The Plate opens, empty", "p5", "From the Chef, A meal. The Plate of the board P5, with one thing less: no Save button in the top bar. The tag says Draft, as today. Nothing on this screen is outlined: nothing here is new to look at."),
+  ("b", "a-2", "Two foods", "p5", "Each food is saved the moment I add it. The tag stays Draft: the plate has no place yet. Nothing changes on the screen for it, so nothing is outlined."),
+  ("c", "a-3", "The pencil: a sheet", "p5", "The days and the meals, the sheet of P5."),
+  ("d", "a-4", "Lunch tapped: Saved", "new", N + "the tag switched to <b>Saved</b> by itself. That is the one change on this screen. Meal and day says Lunch, Sunday, 15 November, 13:45, with no line, no link and no word about eating. This is the last tap."),
+  ("e", "e-1", "The Plan, if I look", "new", "By the bottom menu. " + N + "Lunch has passed, so the Plan marked it <b>Eaten 13:45</b>, the meal's time, by its own rule. Eaten or not is kept here."),
+  ("f", "a-5", "Today, the plan's page for today", "new", N + "one block, <b>Today's meals</b>, in place of three. Lunch says Eaten 13:45 (F5), with no second I ate it (F4). The news, the chef's question, the reminder and the other days are not on Today (F15).")]
+R2 = [("a", "a-3", "The same sheet", "p5", "The same plate. This time I tap Dinner: 20:00, next. It is ahead."),
+  ("b", "b-1", "Dinner tapped: Saved", "new", N + "the tag switched to Saved. The Plate looks the same as for Lunch. Fit to my target shows as it does today for a meal ahead."),
+  ("c", "b-2", "Today", "new", N + "Dinner is next and planned, so its row has the one button of the page: <b>I ate it</b>. Eating is said on the meal, in the plan.")]
+R3 = [("a", "c-1", "A third food on a saved plate", "new", N + "the banana is in the lunch the moment I add it. The tag stays Saved. No Save changes."),
   ("b", "c-3", "The pencil on a saved plate", "new", N + "the sheet has one more line: <b>Take it out of Lunch</b>. Another meal or day moves the plate."),
   ("c", "c-4", "Taken out: Draft again", "new", N + "the tag switched back to <b>Draft</b>. The foods stay on the plate. Nothing counts.")]
-R4 = [("a", "d-1", "Today, with a draft open", "new", N + "no Open block on Today. The dot on Chef says something waits. Today stays the numbers and the meals."),
-  ("b", "d-2", "Chef: Go on", "same", "The draft is the Chef's first line, as on P5. Only a Draft shows here: a Saved plate is in the plan."),
-  ("c", "f-1", "Chef, after the lunch", "new", N + "what the chef has for me waits here, not on Today: the question about the lunch (Ask), the news (New), the reminder (To set). Each is one line; a line goes when I open it or it is done.")]
+R4 = [("a", "d-1", "Today, with a draft open", "new", N + "no Open block on Today. A <b>dot on Chef</b> says a draft waits. The dot has this one meaning."),
+  ("b", "d-2", "Chef: Go on", "new", "The Chef's sheet of P5. " + N + "<b>Go on</b> is the only line the Chef ever carries, so the sheet keeps its size and never scrolls."),
+  ("c", "g-1", "The lunch, opened in the Plan", "new", N + "the chef's question is <b>on the meal it is about</b>, with Answer. It is not on Today and not in the Chef. The meal says 13:45, Eaten.")]
 TH = 'style="text-align:left;padding:3px 6px;border-bottom:1px solid #c9d3e6;vertical-align:top"'
 TD = 'style="padding:3px 6px;border-bottom:1px solid #e3e8f2;vertical-align:top"'
 def table(head, rows, fs=12.5):
@@ -69,7 +69,7 @@ else_ = table(["Where", "What changes"], [
   ["Today", "The plan's page for today: the numbers and today's meals, and nothing else (part 3). A planned meal that passes still waits for I ate it: the app never eats for me."],
   ["A meal that already has a dish", "The sheet asks once: add to it or replace it. The only question in the flow, as today."],
   ["Today, Open", "Gone from Today. The draft is the Chef's line Go on."],
-  ["Chef", "It holds what waits: Go on, Ask, New, To set, with a dot on its button. Go on shows for a Draft only. A meal opens the draft if there is one, else an empty plate."],
+  ["Chef", "Fixed size. Its one extra line is Go on, with a dot on the button, for a Draft only. A meal opens the draft if there is one, else an empty plate."],
   ["A meal opened to change", "From Today or Plan it opens Saved. Every change is saved at once."],
   ["Empty plate", "On a Saved plate it takes the meal out of the plan, so it asks Sure? once."],
   ["Prepare it", "Starts from the meal in the Plan or on Today, not from the builder."],
@@ -89,14 +89,14 @@ metric = table(["I ate this for lunch, two foods", "As it is", "New"], [
 todayT = table(["On Today in 0.4.2", "What it is", "Where it goes"], [
   ["My goal and the day's numbers", "the day against the plan", "stays"],
   ["Next meal, What's in the plan, Today's meals", "today's meals, in three blocks", "one block: Today's meals"],
-  ["To set: where you shop", "a reminder", "Chef, a line To set"],
-  ["2 new ways to use Chef Mealan", "news", "Chef, a line New"],
-  ["The blue strip, how it carried you", "the chef's question", "Chef, a line Ask"],
+  ["To set: where you shop", "my setup", "My goal, where the setup is"],
+  ["2 new ways to use Chef Mealan", "learning the app", "behind Show me how"],
+  ["The blue strip, how it carried you", "one meal", "on that meal, when I open it"],
   ["Open, a draft on the Plate", "work I left", "Chef, the line Go on"],
   ["Tomorrow, Earlier", "other days", "the Plan"]])
 card = [("What this is", "The Plate without a Save button and without a word about eating. It saves after every action, and the tag says if the plate has a place. Eaten or not is kept in the Plan. For your look. Not a ticket: the build chat opens them on your word."),
   ("In Coach Milan's words", "7 December 2026, 14:20: Save as the button in the menu line is ridiculously bad UX. Rather to have Draft switching to Saved and vice versa once something is done. 14:31, on a passed meal counting as eaten at once: Agree. Draw new approach. 14:54, on the first drawing: We have again Eaten, not eaten. Eaten or not I would keep in the plan so there can be calculated against the day and the plan. Maybe on Today but in the end it is about the Plan. Plate, meal, and builders should be clean on the purpose and the job. 14:55: Draw it. 15:01, on the line In your plan, See it there: so it is compressed CTA and turned into link. Why is that? 15:02, to take it out: Yes."),
-  ("How to read this board", "<b>As a prototype, left to right; each arrow is a tap.</b> Every picture is the phone's screen, 390 x 844. A blue outline marks what is new. The Chef and the Plate as the meal builder are on the board P5; the flow as it is in 0.4.2 is row P1.1 on the board P1. Redrawn 14:55 and 15:02: first without Eaten and Not eaten on the Plate, then without the line In your plan."),
+  ("How to read this board", "<b>As a prototype, left to right; each arrow is a tap.</b> Every picture is the phone's screen, 390 x 844. A blue outline is only on the part a screen is about: what is new on it or what switched. A screen with no outline has nothing new to look at. The Chef and the Plate as the meal builder are on the board P5; the flow as it is in 0.4.2 is row P1.1 on the board P1. Redrawn 14:55 and 15:02: first without Eaten and Not eaten on the Plate, then without the line In your plan."),
   ("Builds on the product model", "docs/product-model.md, R9: everything on the Plate saves in the moment, the bar says Draft or Saved, Planned and Eaten are the meal's words. It changes one sentence of R9: only eaten waits."),
   ("1. The rule", ""),
   ("In one line", "The Plate gives a meal its place. The Plan keeps what happened to it."),
@@ -107,10 +107,11 @@ card = [("What this is", "The Plate without a Save button and without a word abo
   ("2. What else has to change", ""),
   ("By place", else_),
   ("3. Today (F15)", ""),
-  ("In Coach Milan's words", "15:10: The problem is now with Today screen. It is a salad there. We have several blocks and it feels overwhelming. On top are some news or say notifications but they look the same as other important blocks related to the purpose of the app. Then there is blue stripe with again some circling around CTA and annoying action points. 15:11: Update P6 so it is reflected there."),
+  ("In Coach Milan's words", "15:10: The problem is now with Today screen. It is a salad there. We have several blocks and it feels overwhelming. On top are some news or say notifications but they look the same as other important blocks related to the purpose of the app. Then there is blue stripe with again some circling around CTA and annoying action points. 15:11: Update P6 so it is reflected there. 15:25, on the first drawing: Chef's popup is now filling with everything that Today carried. That may be overwhelming and potentially requires scrolling. 16:03: Redraw. Ensure that outlined buttons and blocks reflect the real job. Not to carry over screens."),
   ("Its one job", "Today is the plan's page for today: the day's numbers, and today's meals with their state. The one button is I ate it, on the meal that waits."),
   ("Block by block", todayT),
-  ("The dot", "The Chef button shows a dot when a line waits in the Chef. One signal, in one place. It never pushes the meals down."),
+  ("The rule", "Each thing lives with its subject, not in a common inbox. The Chef keeps its fixed size: the five starts, Ask, Show me how, and at most one line, Go on."),
+  ("The dot", "The Chef button shows a dot for one reason: a draft waits. It is not a badge for news."),
   ("4. The metric", ""),
   ("The job, counted", metric + '<div style="margin-top:6px">New: Chef, A meal, + Add, + Add, the pencil, Lunch. <b>Target: no finish button, no word about eating on the Plate, one place for eaten or not.</b></div>'),
   ("Findings it closes", "F4: the second I ate it on Today. F5: the lunch logged at 18:00. F15: Today is a salad. F2 moves into the Chef and More (board P5)."),
@@ -118,18 +119,18 @@ card = [("What this is", "The Plate without a Save button and without a word abo
   ("R9, the sentence to change", "Now: only eaten waits, for a tap on a button the Plate has. New: the Plate has no button for eating. The Plan keeps eaten or not. A plate put in a meal that has passed is marked eaten by the Plan, at the meal's time; a plate in a meal ahead is Planned and waits for I ate it on the meal."),
   ("R9, the tag", "Draft: no meal and day. Saved: in a meal and day, so in the plan. It switches both ways, by itself. This replaces M4 and M5 of the board P4."),
   ("N1 to N3, from the board P5", "Chef, the bottom menu, the doors: they stand."),
-  ("Still to decide", "1. Where I did not eat it sits on the meal: on its row, or inside the meal once opened (as in 0.4.2).<br>2. A planned meal that passes: it waits for I ate it (drawn so), or the Plan asks.<br>3. Tomorrow and Earlier leave Today for the Plan (drawn so), or stay under the meals.<br>4. The words of the Chef's lines: Go on, Ask, New, To set.<br>5. The open points of P5: the five starts, sheet or page, the two hats, Today's own buttons, what More holds."),
-  ("Not shown by the pictures", "A meal that already has a dish. A meal opened from the Plan to change, and I did not eat it there. Empty plate on a Saved plate. Today with Lunch tapped first: the Plate opens with Lunch set and the first food makes it Saved.")]
+  ("Still to decide", "1. Where I did not eat it sits on the meal: on its row, or inside the meal once opened (as in 0.4.2).<br>2. A planned meal that passes: it waits for I ate it (drawn so), or the Plan asks.<br>3. Tomorrow and Earlier leave Today for the Plan (drawn so), or stay under the meals.<br>4. The chef's question and the news are quieter now: I see them when I open the meal or Show me how.<br>5. The open points of P5: the five starts, sheet or page, the two hats, Today's own buttons, what More holds."),
+  ("Not shown by the pictures", "The news behind Show me how. The reminder in My goal. A meal that already has a dish. A meal opened from the Plan to change, and I did not eat it there. Empty plate on a Saved plate. Today with Lunch tapped first: the Plate opens with Lunch set and the first food makes it Saved.")]
 n0 = len(B.html); storyCard(B, 30, ID, "The Plate saves by itself", card, 540); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
 y = 30; band(y, "New: I ate this for lunch, two foods. 6 taps, no finish button"); y += 64
 y = row(y, 1, "A meal that has passed", "Saved on the Plate, eaten in the Plan", R1, ["+ Add,<br>+ Add", "I tap the<br>pencil", "I tap<br>Lunch", "I tap<br>Plan", "I tap<br>Today"]) + 70
-band(y, "New: a meal ahead. And Today is clean: what waits is in the Chef"); y += 64
+band(y, "New: a meal ahead. And Today is clean: each thing lives with its subject"); y += 64
 y0 = y; yA = row(y, 2, "A meal ahead", "Saved on the Plate, planned in the Plan", R2, ["I tap<br>Dinner", "I tap<br>Today"])
-OFF[0] = 3; yA = max(yA, row(y0, 4, "What waits is in the Chef", "not on Today", R4, ["I tap<br>Chef", None])); OFF[0] = 0; y = yA + 70
+OFF[0] = 3; yA = max(yA, row(y0, 4, "Each thing lives with its subject", "not on Today, not piled in the Chef", R4, ["I tap<br>Chef", None])); OFF[0] = 0; y = yA + 70
 band(y, "New: after Saved. Every change is saved, and the tag can switch back"); y += 64
 yB = row(y, 3, "Changing a saved plate", "no Save changes", R3, ["I tap the<br>pencil", "Take it out<br>of Lunch"])
 LEGEND = ('<div style="display:flex;gap:14px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap">' + "".join(f'<span style="background:{CH[k][0]};color:#fff;border-radius:999px;padding:2px 10px">{CH[k][1]}</span>' for k in ("now", "same", "new"))
-  + '<span style="color:#172742">Left: the rule, what else changes, Today, the metric. Right: each new flow whole, with a blue outline and a yellow note for what is new. Drawn in English.</span></div>')
-W = X(6) - G + 40; Hc = max(yB, int(os.environ.get("CARD_H", "3724")) + 60) + 40
+  + '<span style="color:#172742">A blue outline is only on the part a screen is about. Left: the rule, what else changes, Today, the metric. Right: each new flow whole, with a blue outline and a yellow note for what is new. Drawn in English.</span></div>')
+W = X(6) - G + 40; Hc = max(yB, int(os.environ.get("CARD_H", "3975")) + 60) + 40
 board(FILE, "P6 The Plate saves by itself", f"Drawn 7 December 2026 by the Navigator chat, for Coach Milan's look. Pictures from the real app, main {VER}; the new flow is drawn into the real Plate and the real Today. Every picture is the phone screen, 390 x 844. A finding of Navigator scenario 1 (board DT362 Navigator, this page).", B, W, Hc, "NavChef.dc.html")
 print("W", W, "Hc", Hc, "H", min(8000, Hc + 230))
