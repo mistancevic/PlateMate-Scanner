@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 6 December 2026, 16:05 (DT368 merged as 0.4.2 at 15:15; the full run of the day passed; next DT366)
+## State, 7 December 2026, 09:30 (finding F2 opened as DT369; waiting for the Go)
+
+- Main is 0.4.2. The Navigator chat drew F2 (Project note claude/chef-mealan-navigator-to-build-f2.md; board F2, file NavF2.dc.html, canvas page Testing Navigator, x 0, y 15468). Coach Milan approved the way F2.2 on 7 December, 09:11.
+- Opened: DT369 (the pencil sets the meal and only that; a tap on a meal folds the rows; What is it? and What kind of moment? move into one folded row, Taste and moment, under the foods), release 0.4.3, checks Full. Its agreement block is at the bottom of board F2 (design/boards/agreeNav.py, a general version of agreeF1.py; ticketDT369.json; board now h 5240).
+- The F2 metric: taps to set Lunch and be back at the foods, 3 in 0.4.2, target 2; the foods' top (.plate-card .rows) moves 644 px while choosing and 656 px until ✕, target 289 and 4. meal-pencil.cjs measures both.
+- Code today: src/screens/PlateMealLine.tsx (plateMealLine: the pencil, .meal-line-open, .meal-line-ask with the two questions); JourneyScreen.tsx setMealFromLine, liveTap, liveAsk (the meal holds a dish: Replace it or Add a dish, AC5), lineOpen.
+- Next: on the Go, DT369 on branch pm403.
+
+## Before that, 6 December 2026, 16:05 (DT368 merged as 0.4.2 at 15:15; the full run of the day passed; next DT366)
 
 - DT368 is merged into main as 0.4.2 (merge 7eb49aa743, tag v0.4.2 local, branch pm402 pushed). Go 13:08 with DT367. Finding F1 is built both ways; the Navigator chat counts the taps on Preview and closes F1 in its findings note.
 - Code: JourneyScreen.tsx, by the hooks of DT367: picks (food ids in tick order), holdT, heldAt, downAt. holdProps on + Add (pointer down starts 500 ms, up, leave or cancel stops; context menu prevented); afterHold drops the click of the press that started the hold. In the selection a row not on the plate has .pick-box (role checkbox), the line .pick-line above the rows, .pick-bar (Cancel, Add N foods) after them; addPicks adds in tick order and keeps the last row in place. canned.pickToggle. CSS at the end of index.css.

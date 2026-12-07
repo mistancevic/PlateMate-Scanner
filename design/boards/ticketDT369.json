@@ -1,0 +1,34 @@
+{
+  "id": "DT369",
+  "title": "The pencil sets the meal and only that: a meal folds the rows; Taste and moment move under the foods (finding F2)",
+  "short": "Finding F2, the way F2.2. Release 0.4.3",
+  "rel": "F2.2 approved by Coach Milan on 7 December 2026, 09:11; the agreement waits for his Go",
+  "story": "When I set the meal for my plate, I want the pencil to set the meal and get out of the way, so that I am back at my foods after two taps.",
+  "ac": [
+    {"id": "AC1", "title": "The pencil opens the meals, and nothing else", "text": "Given a plate with Skyr, Oats and Nutella and no meal set, when I tap the pencil, then the days and the meals open, and What is it? and What kind of moment? are not there"},
+    {"id": "AC2", "title": "A meal sets and folds (F2 metric)", "text": "Given the pencil is open, when I tap Lunch, then Lunch is set, the rows fold by themselves, the meal line says Lunch, Sunday, 15 November, 13:45, and my foods are back in their place: 2 taps, no ✕"},
+    {"id": "AC3", "title": "A day keeps the rows open", "text": "Given the pencil is open, when I tap another day, then the rows stay open with that day's meals"},
+    {"id": "AC4", "title": "The time of a set meal", "text": "Given Lunch is set, when I tap the pencil again, then the rows open with Lunch picked and its time field, and ✕ folds them as today"},
+    {"id": "AC5", "title": "A meal that holds a dish already", "text": "Given Lunch already holds a dish, when I tap Lunch, then the rows stay open with Replace it and Add a dish, and fold after my pick"},
+    {"id": "AC6", "title": "Taste and moment, folded", "text": "Given a plate with foods, with or without a meal set, when I look under + Add more to your plate, then one folded row says Taste and moment and, under it, Nothing picked: everything is offered"},
+    {"id": "AC7", "title": "Taste and moment, opened", "text": "Given the folded row, when I tap it, then What is it? and What kind of moment? open as they are today, and once I pick Savoury and Travel the folded row says them"},
+    {"id": "AC8", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the folded row shows its title and its line, then the words fit"}
+  ],
+  "checks": "Full: the meal line's pencil is on the path of most walkthroughs of the Plate (they tap the pencil, a meal, then ✕, and many pick a moment there), so a smaller set cannot tell which ones it touches. No stored data changes: the meal, its time, the taste and the moment are kept as today. Unit tests, the build, all walkthroughs, with a new one (meal-pencil.cjs: AC1 to AC8 at 390 and 360 px; it counts the taps to set Lunch and measures how far the foods move while choosing and once it is set; it fails above 2 taps or when the foods do not come back), the German sweep for the new words. About 45 minutes. What the checks cannot show: whether people find Taste and moment under the foods.",
+  "unchanged": [
+    "The calendar behind the pencil: the days, the meals, No meal selected, the time field.",
+    "R9: a tap on a meal saves at once: it counts in that meal, or goes into the plan, by the clock.",
+    "What a taste or a moment does: the PD target for the plate, what Chef Mealan offers, Fit to my target.",
+    "The Chef Mealan card and the line about the meal's kcal under the foods.",
+    "The question Breakfast isn't logged today: not part of F2, it is finding F14.",
+    "Fit to my target with no meal set opens the pencil first and goes on once a meal is picked."
+  ],
+  "details": [
+    "A tap on No meal selected, or a second tap on the set meal that takes it off, folds the rows too.",
+    "The line that says what the tap did shows when the pencil is opened again; folded, the meal line's small line says Eaten or Planned, as today.",
+    "Taste and moment is folded each time the Plate opens. Its line says the picks with the words of today's chips; with none, Nothing picked: everything is offered.",
+    "On an empty plate the row stands right after the add block, as on a plate with foods.",
+    "The meal line's small line keeps naming a moment that is not Regular meal, and the taste, as today.",
+    "The screens are F2.2a to F2.2d on this board."
+  ]
+}
