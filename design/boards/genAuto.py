@@ -34,8 +34,8 @@ def row(y, rid, text, sub, screens, taps):
     return max(ends)
 
 N = "<b>New:</b> "
-R1 = [("a", "a-1", "The Plate opens, empty", "p5", "From the Chef, A meal. The Plate of the board P5, with one thing less: no Save button in the top bar. The tag says Draft, as today. Nothing on this screen is outlined: nothing here is new to look at."),
-  ("b", "a-2", "Two foods", "p5", "Each food is saved the moment I add it. The tag stays Draft: the plate has no place yet. Nothing changes on the screen for it, so nothing is outlined."),
+R1 = [("a", "a-1", "The Plate opens, empty", "new", "From the Chef, A meal. " + N + "the empty Plate has the Plate's three parts. The PD card, grey, with plain text in place of the blue link. <b>No foods yet</b>, the place where my foods go. <b>Add to your plate</b>, one box, open: search on top, the list under it. No Save button in the top bar."),
+  ("b", "a-2", "Two foods", "p5", "The same three parts, filled: the PD card, my foods, the box to add more. Each food is saved the moment I add it. The tag stays Draft: the plate has no place yet. Nothing changes on the screen for it, so nothing is outlined."),
   ("c", "a-3", "The pencil: a sheet", "p5", "The days and the meals, the sheet of P5."),
   ("d", "a-4", "Lunch tapped: Saved", "new", N + "the tag switched to <b>Saved</b> by itself. That is the one change on this screen. Meal and day says Lunch, Sunday, 15 November, 13:45, with no line, no link and no word about eating. This is the last tap."),
   ("e", "e-1", "The Plan, if I look", "new", "By the bottom menu. " + N + "Lunch has passed, so the Plan marked it <b>Eaten 13:45</b>, the meal's time, by its own rule. Eaten or not is kept here."),
@@ -63,6 +63,7 @@ states = table(["The plate", "Tag on the Plate", "The line on the Plate", "In th
   ["In a meal that has passed", "Saved", "none: Meal and day says it", "Eaten at the meal's time, counts at once"]])
 else_ = table(["Where", "What changes"], [
   ["Top bar", "No Save. The tag switches by itself, both ways."],
+  ["The empty Plate", "The same three parts as a filled one: the PD card, my foods (No foods yet), one box to add (search and the list). The blue link inside the PD card becomes plain text."],
   ["The Plate's buttons", "Eat it, I ate it, Put it in, Save changes: all leave. The Plate has no finish button and no word about eating."],
   ["Meal and day", "It is the switch. With a meal set it shows the meal, the day and the pencil, and no line under them. The line Nothing counts until you choose stays for a Draft only. The sheet gets Take it out of the meal."],
   ["The Plan", "It keeps eaten or not, for every meal. A plate put in a passed meal is marked eaten by the Plan, at the meal's time. I did not eat it is on the meal, in the Plan and on Today."],
@@ -107,7 +108,7 @@ card = [("What this is", "The Plate without a Save button and without a word abo
   ("2. What else has to change", ""),
   ("By place", else_),
   ("3. Today (F15)", ""),
-  ("In Coach Milan's words", "15:10: The problem is now with Today screen. It is a salad there. We have several blocks and it feels overwhelming. On top are some news or say notifications but they look the same as other important blocks related to the purpose of the app. Then there is blue stripe with again some circling around CTA and annoying action points. 15:11: Update P6 so it is reflected there. 15:25, on the first drawing: Chef's popup is now filling with everything that Today carried. That may be overwhelming and potentially requires scrolling. 16:03: Redraw. Ensure that outlined buttons and blocks reflect the real job. Not to carry over screens."),
+  ("In Coach Milan's words", "15:10: The problem is now with Today screen. It is a salad there. We have several blocks and it feels overwhelming. On top are some news or say notifications but they look the same as other important blocks related to the purpose of the app. Then there is blue stripe with again some circling around CTA and annoying action points. 15:11: Update P6 so it is reflected there. 15:25, on the first drawing: Chef's popup is now filling with everything that Today carried. That may be overwhelming and potentially requires scrolling. 16:03: Redraw. Ensure that outlined buttons and blocks reflect the real job. Not to carry over screens. 8 December, 08:54, on P6.1a: PD card seems fine. Food stripe and the plate seems missing and with it action point to add food from the list or to search for it."),
   ("Its one job", "Today is the plan's page for today: the day's numbers, and today's meals with their state. The one button is I ate it, on the meal that waits."),
   ("Block by block", todayT),
   ("The rule", "Each thing lives with its subject, not in a common inbox. The Chef keeps its fixed size: the five starts, Ask, Show me how, and at most one line, Go on."),
@@ -131,6 +132,6 @@ band(y, "New: after Saved. Every change is saved, and the tag can switch back");
 yB = row(y, 3, "Changing a saved plate", "no Save changes", R3, ["I tap the<br>pencil", "Take it out<br>of Lunch"])
 LEGEND = ('<div style="display:flex;gap:14px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap">' + "".join(f'<span style="background:{CH[k][0]};color:#fff;border-radius:999px;padding:2px 10px">{CH[k][1]}</span>' for k in ("now", "same", "new"))
   + '<span style="color:#172742">A blue outline is only on the part a screen is about. Left: the rule, what else changes, Today, the metric. Right: each new flow whole, with a blue outline and a yellow note for what is new. Drawn in English.</span></div>')
-W = X(6) - G + 40; Hc = max(yB, int(os.environ.get("CARD_H", "3975")) + 60) + 40
+W = X(6) - G + 40; Hc = max(yB, int(os.environ.get("CARD_H", "4079")) + 60) + 40
 board(FILE, "P6 The Plate saves by itself", f"Drawn 7 December 2026 by the Navigator chat, for Coach Milan's look. Pictures from the real app, main {VER}; the new flow is drawn into the real Plate and the real Today. Every picture is the phone screen, 390 x 844. A finding of Navigator scenario 1 (board DT362 Navigator, this page).", B, W, Hc, "NavChef.dc.html")
 print("W", W, "Hc", Hc, "H", min(8000, Hc + 230))
