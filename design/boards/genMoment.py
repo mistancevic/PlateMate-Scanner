@@ -34,12 +34,12 @@ def row(y, rid, text, sub, screens, taps):
     return max(ends)
 
 N = "<b>New:</b> "
-R1 = [("a", "m-1", "A plate with two foods", "p5", "The Plate of the board P6. Nothing about taste or moment is on it."),
-  ("b", "m-2", "The pencil: the sheet", "new", "The days and the meals, as on P6. " + N + "one more line, <b>Moment</b>, and it says Regular meal. I leave it alone."),
-  ("c", "m-3", "Lunch tapped", "p5", "In Plan, as on P6. A regular meal shows no moment on the line. Taps for taste and moment: 0.")]
-R2 = [("a", "m-4", "Moment tapped", "new", N + "the line opens to the seven moments of today's app. I tap <b>Before training</b>, then Dinner."),
-  ("b", "m-5", "Dinner, before training", "new", N + "the line says <b>Dinner, before training</b>. The PD card is real: before training the target is 3, so the same plate now reads High+, far above your plan. That is why the moment belongs with the meal: it decides what the plate is measured against."),
-  ("c", "m-6", "When the plan knows it", "new", "Another day. " + N + "the sheet opens with the moment <b>filled in from the plan</b>: a meal next to the training time, a trip day, a busy day. I can still change it.")]
+R1 = [("a", "n-1", "The Plan, today", "now", "As it is. Dinner is planned. The day says rest day. I tap the pencil of the day."),
+  ("b", "n-2", "The day's sheet", "now", "As it is: the Plan already asks what kind of day this is and when I train. I choose Strength, in the evening, and save."),
+  ("c", "n-3", "The Plan gives the meal its moment", "new", "The training stands in the day, before Dinner. " + N + "so Dinner reads <b>after training</b>. I did not choose it: the Plan knew it from the day. A trip and a busy day do the same for their meals."),
+  ("d", "n-4", "One meal, by hand", "new", "For the one-off case I tap the meal's line. " + N + "a small sheet with the meal's time and its <b>Moment</b>. The day's own moments (Travel, Meeting day) are not here: they are set on the day.")]
+R2 = [("a", "n-5", "The Plate: the pencil", "new", "The sheet of P6, days and meals, nothing added. " + N + "the Dinner row <b>shows</b> what the Plan knows: after training."),
+  ("b", "n-6", "Dinner tapped", "new", N + "the line reads <b>Dinner, after training</b>. The PD card is real: after training the target is at least 7, so the same Skyr and Oats that read High, above your plan now reads <b>fits your plan</b>. The Plate shows the moment and never asks for it.")]
 R3 = [("a", "m-7", "What should I eat now?", "new", "From the Chef. He has to choose food for me and there is no plate to read. " + N + "so <b>he asks</b>: Savoury, Sweet (a DaaM), Either. The line above says what it is for: the meal and the moment."),
   ("b", "m-8", "Fit to my target, one food", "new", "On a plate I built, the foods say if it is savoury or sweet, and nobody asks. " + N + "Fit asks <b>only when the foods do not say it</b>, as here with one food.")]
 TH = 'style="text-align:left;padding:3px 6px;border-bottom:1px solid #c9d3e6;vertical-align:top"'
@@ -51,41 +51,41 @@ what = table(["", "What it changes in the app today", "Can the app know it witho
   ["Moment", "The PD target the plate is judged against (src/moments.ts): before training 3, after training at least 7, travel one lower, celebration and afterwork two lower. A meeting day caps the meal's share of the day's energy.", "Partly: the plan knows a trip, a busy day and the training time."],
   ["Taste", "Which foods the app offers when it swaps or fits: no savoury protein in a sweet dish (src/swaps.ts).", "Mostly: the app already reads sweet or savoury from the foods (src/foodjob.ts), and presets it for a recipe."]])
 where = table(["", "As it is, 0.4.2", "New"], [
-  ["Moment", "seven choices in Meal and day, always open, under the meals", "one line in the Meal and day sheet; it opens to the same seven; filled in from the plan where the plan knows it"],
-  ["Taste", "three choices in Meal and day, always open", "not on the Plate. The chef asks in What should I eat now?, and Fit asks only when the foods do not say it"],
-  ["On the Meal and day line", "the moment is not shown there", "shown when it is not regular: Dinner, before training"]])
+  ["Moment", "seven choices on the Plate, in Meal and day, always open, said again for every plate", "set in the Plan. It comes from the day (training, a trip, a busy day) or is set once on a meal. The Plate only shows it"],
+  ["Taste", "three choices on the Plate, in Meal and day, always open", "not on the Plate. The chef asks in What should I eat now?, and Fit asks only when the foods do not say it"],
+  ["On the Plate", "ten choices", "none. The Meal and day line reads Dinner, after training when the meal has a moment"]])
 metric = table(["", "As it is", "New"], [
-  ["Choices on screen for taste and moment when I open Meal and day", "<b>10</b>", "<b>1</b> line"],
+  ["Choices for taste and moment on the Plate", "<b>10</b>", "<b>0</b>"],
   ["Taps for a regular meal", "<b>0</b>", "<b>0</b>"],
-  ["Taps to set a moment", "<b>1</b>", "<b>2</b>, or 0 when the plan knows it"],
-  ["Questions about taste on a plate I build myself", "<b>1</b> block, always", "<b>0</b>"],
-  ["Places I set the moment", "<b>1</b>", "<b>1</b>, the sheet I open for the meal"]], 13)
+  ["Times I say I train on Tuesdays", "<b>every plate</b>", "<b>once</b>, in the Training week"],
+  ["Taps for a one-off moment", "<b>1</b>, on the Plate", "<b>3</b>: Plan, the meal's line, the moment"],
+  ["Places that hold the moment", "<b>2</b>: the Plate and the Plan's day", "<b>1</b>: the Plan"]], 13)
 card = [("What this is", "Finding F2, drawn a third time, now inside the new Plate of the board P6: where I say what the plate is for. For your look. Not a ticket: the build chat opens them on your word."),
-  ("In Coach Milan's words", "7 December 2026, on the first drawings of F2: moving it down it loses the setting of the meal. By default it was already set Regular meal. And: does this really contribute to the overall UX? I understand that we solved the block for the meal slot and type of meal, what about the overall experience for the page and the job to be done. 8 December, 10:40: review the Plate so nothing is lost. 12:21, on taste and moment having no place: What is your suggestion. 12:23: I need to see it in drawing."),
+  ("In Coach Milan's words", "7 December 2026, on the first drawings of F2: moving it down it loses the setting of the meal. By default it was already set Regular meal. And: does this really contribute to the overall UX? I understand that we solved the block for the meal slot and type of meal, what about the overall experience for the page and the job to be done. 8 December, 10:40: review the Plate so nothing is lost. 12:21, on taste and moment having no place: What is your suggestion. 12:23: I need to see it in drawing. 12:44, on the first drawing (the moment as a line in the Meal and day sheet): It makes sense. Only the question is about the offer of chips. 12:46: With new logic, maybe better place for it is on the Plan selection. Plate and other tools on the screen of the Chef to stay as clean as possible. 12:48: Yes."),
   ("How to read this board", "<b>As a prototype, left to right; each arrow is a tap.</b> Every picture is the phone's screen, 390 x 844. A blue outline is only on the part a screen is about. The Plate, the sheet and the tag In Plan are those of the board P6; the Chef is the board P5."),
   ("Builds on the product model", "docs/product-model.md: the Plate is the door for what I eat; Meal and day says where the plate goes. src/moments.ts: the day's band stays, the moment moves the plate's target."),
   ("1. Two different things", ""),
   ("What each one does", what),
-  ("So", "The moment is about when, and in what situation: the same question as the meal and the day. Taste is about which foods: the plate answers it by itself once it has foods."),
+  ("So", "The moment belongs to the meal&#39;s place in the day, whatever food ends up in it. The Plan owns that place: its time, eaten or not, and its moment. Taste is about which foods: the plate answers it by itself once it has foods."),
   ("2. Where each one goes", ""),
   ("Side by side", where),
-  ("The rule", "Each thing lives with its subject. The moment with the meal and the day. Taste with whoever has to choose food: me, by the foods I add, or the chef, who asks."),
+  ("The rule", "Each thing lives with its subject. The moment with the Plan. Taste with whoever has to choose food: me, by the foods I add, or the chef, who asks. The Plate, and every tool the Chef opens, stays clean."),
   ("3. The metric", ""),
-  ("Counted", metric + '<div style="margin-top:6px"><b>Target: nothing about taste or moment on the Plate, one line in the sheet, and a regular meal costs nothing.</b></div>'),
-  ("The price", "Setting a moment by hand is two taps, where today it is one. A regular meal is the usual case and stays at zero."),
+  ("Counted", metric + '<div style="margin-top:6px"><b>Target: nothing to set about taste or moment on the Plate, and what repeats is said once.</b></div>'),
+  ("The price", "A one-off moment costs three taps and a trip to the Plan, where today it is one tap on the Plate. The regular meal stays at zero, and the repeating case gets cheaper."),
   ("4. What it replaces", ""),
   ("F2 and DT369", "The two earlier drawings of F2 (a row under the foods, then a row on top of the Plate) and the ticket DT369, which has no Go. On your word the build chat rewrites DT369 from this board, or withdraws it."),
   ("In the review of the Plate", "This is row 5 of the six with no place, in the note claude/chef-mealan-navigator-plate-review-0.4.2-against-p6.md."),
-  ("Still to decide", "1. Sweet, a DaaM: may the app read it from the foods, or do you want people to say it on purpose.<br>2. Which moments the plan fills in, and from what: the training time, Trip, Busy day.<br>3. The hint each moment has today (one line under the choice): in the opened line, or gone.<br>4. Fit asking: as drawn, or Fit decides and says what it took.<br>5. Whether the Plan and Today show the moment on the meal's row."),
-  ("Not shown by the pictures", "The moment on a meal in the Plan and on Today. A recipe's What is it? in Recipe builder, which the app presets from the foods today. The chef's suggestion after I answer.")]
+  ("Still to decide", "1. The offer of moments on a meal in the Plan. Drawn: Regular meal, Before training, After training, Celebration at work, Afterwork event. Travel and Meeting day are the day&#39;s. Fewer is possible: one chip, An occasion, in place of the last two.<br>2. How the Plan tells before from after training: by the order in the day (drawn so), or by the clock time when it is set.<br>3. Where the meal&#39;s line is tapped to open the small sheet, and whether Slots and times should hold it.<br>4. Sweet, a DaaM: may the app read it from the foods, or said on purpose.<br>5. Fit asking: as drawn, or Fit decides and says what it took.<br>6. Today: whether its meals show the moment too."),
+  ("Not shown by the pictures", "A trip day and a busy day giving their meals a moment. The moment on Today. A recipe's What is it? in Recipe builder, which the app presets from the foods today. The chef's suggestion after I answer.")]
 n0 = len(B.html); storyCard(B, 30, ID, "Moment and taste", card, 540); B.html[n0] = B.html[n0].replace("<div style=", "<div data-card style=", 1)
-y = 30; band(y, "New: a regular meal costs nothing. And taste: the chef asks, when he has to"); y += 64
-y0 = y; yA = row(y, 1, "A regular meal", "nothing to do", R1, ["I tap the<br>pencil", "I tap<br>Lunch"])
+y = 30; band(y, "New: the moment is set in the Plan, once. And taste: the chef asks, when he has to"); y += 64
+y0 = y; yA = row(y, 1, "In the Plan", "the moment comes from the day, or is set on a meal", R1, ["I tap the<br>day's pencil", "Strength, Evening,<br>Save", "I tap the<br>meal's line"])
 OFF[0] = 4; yA = max(yA, row(y0, 3, "Taste", "asked only where there is nothing to read", R3, [None])); OFF[0] = 0; y = yA + 70
-band(y, "New: a moment that is not regular. It moves the plate's target"); y += 64
-yB = row(y, 2, "A dinner before training", "the moment is part of Meal and day", R2, ["Before training,<br>then Dinner", None])
-LEGEND = ('<div style="display:flex;gap:14px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap">' + "".join(f'<span style="background:{CH[k][0]};color:#fff;border-radius:999px;padding:2px 10px">{CH[k][1]}</span>' for k in ("p5", "new"))
+band(y, "New: on the Plate the moment shows. It is never asked"); y += 64
+yB = row(y, 2, "On the Plate", "it reads what the Plan knows", R2, ["I tap<br>Dinner"])
+LEGEND = ('<div style="display:flex;gap:14px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap">' + "".join(f'<span style="background:{CH[k][0]};color:#fff;border-radius:999px;padding:2px 10px">{CH[k][1]}</span>' for k in ("now", "p5", "new"))
   + '<span style="color:#172742">A blue outline is only on the part a screen is about. Left: what each one does, where it goes, the metric. Right: each new flow whole. Drawn in English.</span></div>')
-W = X(6) - G + 40; Hc = max(yB, int(os.environ.get("CARD_H", "2299")) + 60) + 40
+W = X(6) - G + 40; Hc = max(yB, int(os.environ.get("CARD_H", "2480")) + 60) + 40
 board(FILE, "P7 Moment and taste (F2)", f"Drawn 8 December 2026 by the Navigator chat, for Coach Milan's look. Pictures from the real app, main {VER}; the new parts are drawn into the real Plate and the real Today. Every picture is the phone screen, 390 x 844. Finding F2 of Navigator scenario 1.", B, W, Hc, "NavAuto.dc.html")
 print("W", W, "Hc", Hc, "H", min(8000, Hc + 230))
