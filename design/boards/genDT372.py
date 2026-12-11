@@ -14,7 +14,9 @@ metric = table(["Counted", "As it is, 0.4.2", "New"], [
   ["Some foods of a past meal", "no way on the Plate", "4 taps: From my past meals, the meal, a tick, Add"],
   ["See all foods", "leaves the Plate for Foods", "opens in the box"],
   ["Buttons above the foods", "2: Empty plate, Group into parts", "0: Group into parts on the row of the list, Empty plate under the foods"],
-  ["Buttons side by side on a plate with foods", "2, above the foods", "0: one action per place"]])
+  ["Buttons side by side on a plate with foods", "2, above the foods", "0: one action per place"],
+  ["Controls on one food while grouping", "5: lock, part, Optional, grams, g", "1: the part picker"],
+  ["Things in the head of the grouping mode", "4: Parts, three lines of help, New part, Done as a link", "3: Parts, Done as a button, one line"]])
 card = [
   ("What this is", "Slice C of the redesign, drawn by the Navigator chat on P6 (P6.1a, P6.5, P6.6). Third of four, after A (DT370) and B (DT371), before D (DT373). It builds on the product model 3.0 on DT370's board; no line of its own."),
   ("1. The request", ""),
@@ -46,7 +48,7 @@ y = t.band(y, "New: the empty state, its two ways, and one box for food by food"
 y = t.row(y, 2, "From empty to two foods", "the box stays where it is", [
   ("a", "p6-1a", "The Plate opens, empty", "new", N + "in the PD card's place: a picture, <b>Your plate is empty</b>, one line, and its two ways, one below the other. Under it one box, <b>Add foods</b>, the same on a filled plate. No tiles. (P6.1a)"),
   ("b", "p6-1b", "Two foods", "new", N + "the first food brought the PD card, full size, in the empty state's place. The box stayed open (F1); on a filled plate its first rows are the two ways. (P6.1b)"),
-  ("c", "n-2c", "The box closed", "new", N + "after ✕ the box is one button, <b>+ Add foods</b>. Group into parts is on the row of the list, Empty plate under the foods, Save it to My recipes last (DT372.6 to DT372.8).")],
+  ("c", "n-2c", "The box closed", "new", N + "after ✕ the box is one button, <b>+ Add foods</b>. Group into parts is on the row of the list, Empty plate under the foods, Save it to My recipes last (DT372.6 to DT372.9). The grouping mode is cleaned: one row, one line, one picker per food.")],
   ["+ Add,<br>+ Add", "I tap ✕"])
 y = t.row(y, 3, "From my past meals", "a whole meal, or some of its foods", [
   ("a", "p6-5a", "From my past meals tapped", "new", N + "the box shows <b>my past meals</b>, newest first; the field searches them. All foods takes me back. (P6.5a)"),
@@ -61,15 +63,20 @@ y = t.row(y, 5, "Photo of a meal or a pack", "one camera, as today", [
   ("a", "p6-1a", "The empty Plate", "new", "The empty state's first way. I tap <b>Photo of a meal or a pack</b>."),
   ("b", "n-5b", "The camera", "same", "The camera as the tile Photo or scan opens it today: Group, Barcode, Label, Meal. Its reading goes on as today.")],
   ["I tap<br>Photo of<br>a meal"])
-y = t.row(y, 6, "Group into parts, at the list", "each action with its subject (11 December, 10:43)", [
+y = t.row(y, 6, "Group into parts, at the list: the mode, clean", "each action with its subject; one control per food (11 December, 15:24)", [
   ("a", "n-6a", "A plate with foods", "new", N + "the card reads top down: the PD card, <b>Fit to my target</b> under it (it is about the PD against my target), then the list's own row, <b>Foods · 2</b>, with <b>Group into parts</b>. I tap it."),
-  ("b", "n-6d", "The list in grouping mode", "same", "The same row becomes <b>Parts</b>, with New part and Done, and each food shows its part: the grouping of 0.4.2, opened where I tapped. Done brings Foods · 2 back.")],
-  ["I tap<br>Group<br>into parts"])
-y = t.row(y, 7, "Empty plate, under the foods", "alone, quiet, apart from + Add foods", [
+  ("b", "n-6d", "The grouping mode", "new", N + "the row reads <b>Parts</b> with one button, <b>Done</b>, where Group into parts stood. One line: Choose a part for each food. Each food has one control, its part picker. Fit to my target, + Add foods, Empty plate and Save it to My recipes are hidden until Done. In 0.4.2: a three-line help text, New part as the button, Done as a link, five controls on a food."),
+  ("c", "n-6f", "The picker, open", "new", N + "Skyr is in Base. The picker of Oats lists every choice: No part, the parts I have, <b>New part…</b>, and <b>Optional</b> with its line, Not on the plate until I add it. Nothing else stands on the screen for them.")],
+  ["I tap<br>Group<br>into parts", "I tap<br>the picker<br>of Oats"])
+y = t.row(y, 7, "Done: the list in its parts", "the grouped list stays as in 0.4.2", [
+  ("a", "n-6g", "Both foods have a part", "new", N + "Skyr in Base, Oats in Topping. I tap <b>Done</b>."),
+  ("b", "n-6h", "The list, grouped", "same", "The parts show as in 0.4.2, each with its line, Change and Leave it out. The row of the list reads Foods · 2 again and its button says <b>Parts</b>. Everything hidden is back.")],
+  ["I tap<br>Done"])
+y = t.row(y, 8, "Empty plate, under the foods", "alone, quiet, apart from + Add foods", [
   ("a", "n-6e", "The end of the card", "new", N + "<b>Empty plate</b> alone under a line, after + Add foods. It throws work away, so it is low in weight and away from the main button. I tap it."),
   ("b", "n-6b", "It asks in place", "new", N + "the same spot asks once: <b>Sure? Empty it</b>. A second tap empties the plate; a tap anywhere else takes the question back. Here the plate is Lunch in the Plan, so the meal would go too.")],
   ["I tap<br>Empty<br>plate"])
-y = t.row(y, 8, "Save it to My recipes, after the steps", "the last thing on the Plate", [
+y = t.row(y, 9, "Save it to My recipes, after the steps", "the last thing on the Plate", [
   ("a", "n-6c", "A plate I cook", "new", N + "a plate that is cooked has the <b>Steps</b> card. <b>Save it to My recipes</b> stands after it, an outline button: a recipe is the foods and the steps. With no Steps card it stands after the foods (DT372.6a). The Steps card is drawn in simply; it stays as in 0.4.2.")],
   [])
 rowsEnd = y

@@ -48,25 +48,45 @@
     {
       "id": "AC9",
       "title": "Group into parts, at the list",
-      "text": "Given Skyr and Oats on the plate, when I look between Fit to my target and the foods, then a row says Foods · 2 with Group into parts at its right end, at least 44 px high; a tap opens Parts, New part and Done in that same row with the list under it in grouping mode, as in 0.4.2; with one food or none Group into parts is not there"
+      "text": "Given Skyr and Oats on the plate, when I look between Fit to my target and the foods, then a row says Foods · 2 with Group into parts at its right end, at least 44 px high; with one food or none Group into parts is not there"
     },
     {
       "id": "AC10",
+      "title": "Grouping: one job on the card",
+      "text": "Given that plate, when I tap Group into parts, then that row reads Parts with one button, Done, in the place of Group into parts, and one line, Choose a part for each food; Fit to my target, + Add foods, Empty plate and Save it to My recipes are not shown until Done"
+    },
+    {
+      "id": "AC11",
+      "title": "Grouping: one control per food",
+      "text": "Given the grouping mode, when I look at a food, then it shows its picture, its name and one part picker at least 44 px high; no grams field, no lock, no Optional button, and nothing is cut at the edge at 360 px"
+    },
+    {
+      "id": "AC12",
+      "title": "The picker holds every choice",
+      "text": "Given the grouping mode with a part Base, when I tap the picker of Oats, then it lists No part, Base, New part… and Optional with the line Not on the plate until I add it; New part… asks for a name and sets it; Optional does what the Optional button of 0.4.2 did"
+    },
+    {
+      "id": "AC13",
+      "title": "Done",
+      "text": "Given Skyr in Base and Oats in Topping, when I tap Done, then the list shows the two parts as in 0.4.2, the row reads Foods · 2 with the button Parts, and everything hidden is back; parts set in 0.4.2 are kept as they are"
+    },
+    {
+      "id": "AC14",
       "title": "Empty plate, under the foods",
       "text": "Given that plate, when I look under + Add foods, then Empty plate stands alone at the end of the card, quiet, under a line; a tap asks Sure? Empty it in its place, a second tap empties, and a tap anywhere else takes the question back"
     },
     {
-      "id": "AC11",
+      "id": "AC15",
       "title": "Save it to My recipes, at the end",
       "text": "Given a plate with foods, when I scroll to the end of the Plate, then Save it to My recipes is the last thing on it, after the Steps card when the plate has one, an outline button across the width, and nothing on the Plate is a filled finish button"
     },
     {
-      "id": "AC12",
+      "id": "AC16",
       "title": "Three languages",
-      "text": "Given Srpski and German at 360 px, when the empty state, the two ways, the box, Group into parts, Empty plate and Save it to My recipes show, then every word fits"
+      "text": "Given Srpski and German at 360 px, when the empty state, the two ways, the box, Group into parts, the grouping mode with its picker open, Empty plate and Save it to My recipes show, then every word fits"
     }
   ],
-  "checks": "Full: the Plate's add area is on the path of most walkthroughs (they add foods with the tiles, the list or the search), so a smaller set cannot tell which ones it touches. No stored data changes; adding from a past meal copies its foods, the past meal stays as it is. Unit tests, the build, all walkthroughs, a new one (plate-empty.cjs: AC1 to AC12 at 390 and 360 px, and the metric: ways to add on the first screen of an empty plate, taps to some foods of a past meal), the German sweep for the new words. About 45 minutes.",
+  "checks": "Full: the Plate's add area is on the path of most walkthroughs (they add foods with the tiles, the list or the search), so a smaller set cannot tell which ones it touches. No stored data changes; adding from a past meal copies its foods, the past meal stays as it is. Unit tests, the build, all walkthroughs, a new one (plate-empty.cjs: AC1 to AC16 at 390 and 360 px, and the metric: ways to add on the first screen of an empty plate, taps to some foods of a past meal), the German sweep for the new words. About 45 minutes.",
   "unchanged": [
     "The product model 3.0 (DT370) and the Plate of DT371: the tag, the sheet, no finish button.",
     "The list stays open after + Add, ✓ On plate, and the long press on + Add to pick several (F1, 0.4.1 and 0.4.2).",
@@ -81,10 +101,11 @@
     "One camera for a meal and for a pack: Photo of a meal or a pack opens the camera with its modes, as today.",
     "The box is the same on an empty plate and on a filled one; on a filled plate the two ways are its first rows.",
     "From my past meals: the field says Search my meals; All foods takes the box back to the foods. A meal opened lists its foods with tick boxes and Select all; the button counts: Add 2 foods.",
-    "No More and no row of buttons (Coach Milan, 11 December 10:14 to 10:34): each action stands with its subject. Group into parts acts on the list, so it is on the list's own row, Foods · 2, directly above the foods and under Fit to my target, which belongs to the PD card (Coach Milan, 11 December 10:41). Tapped, the same row becomes Parts with New part and Done, and the list under it is in grouping mode, as in 0.4.2. Empty plate throws work away, so it is last in the card, apart from + Add foods, quiet, and it asks in place. Save it to My recipes ends the recipe, so it is the last thing on the Plate, after the steps; it also stays on the meal's page in the Plan.",
+    "No More and no row of buttons (Coach Milan, 11 December 10:14 to 10:34): each action stands with its subject. Group into parts acts on the list, so it is on the list's own row, Foods · 2, directly above the foods and under Fit to my target, which belongs to the PD card (Coach Milan, 11 December 10:41). Tapped, the same row becomes Parts with Done. Empty plate throws work away, so it is last in the card, apart from + Add foods, quiet, and it asks in place. Save it to My recipes ends the recipe, so it is the last thing on the Plate, after the steps; it also stays on the meal's page in the Plan.",
+    "The grouping mode is cleaned inside this ticket (Coach Milan, 11 December 12:19: a mess; 15:24: inside DT372). In 0.4.2 its head held a three-line help text, New part as the button and Done as a link, and each food held five controls. Now: Parts and Done in one row, Done a real button where Group into parts stood; one line; one picker per food; New part… and Optional are choices in the picker; the rest of the card is hidden until Done. The grouped list after Done, with Change and Leave it out on each part, stays as in 0.4.2. No stored data changes: parts and optional foods are stored as today.",
     "Good practice kept: one action per place; the action next to what it acts on; the one that destroys kept apart from the main one, low in weight, with a confirm in place; every tap target at least 44 px; no filled button on the Plate, so nothing reads as the finish that slice B takes away.",
     "Fit to my target shows for any plate not eaten, a Draft too.",
     "Rejected on the way, not to bring back: a row No foods yet, the word Pick, a row of three buttons, a camera icon in the search field, a barcode in the field.",
-    "The screens are DT372.2a to DT372.8a on this board; several are the Navigator's pictures of P6."
+    "The screens are DT372.2a to DT372.9a on this board; several are the Navigator's pictures of P6."
   ]
 }
