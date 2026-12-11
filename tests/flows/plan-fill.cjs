@@ -162,7 +162,7 @@ seed.items = [];
   await page.getByRole("button", { name: "Create a new meal on the Plate" }).click(); await page.waitForTimeout(500);
   ok(/^Dinner Monday,/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "")), "Create a new meal opens the Plate for the slot");
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(300);
-  await page.getByRole("button", { name: /^Plate$/ }).first().click(); await page.waitForTimeout(300);
+  await require("./chef.cjs").toPlate(page, 0); /* changed by DT370 */ await page.waitForTimeout(300);
   ok(/^Choose a meal and a day\b/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "leaving the Plate drops the slot: No meal selected");
   ok(errs.length === 0, errs.length ? "page errors: " + errs.join(" | ") : "no page errors");
   await b.close(); server.kill();

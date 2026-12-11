@@ -45,7 +45,7 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
   // CW1: Clients, the example clients
   await page.goto("http://127.0.0.1:3197/today?coachdemo"); await page.waitForTimeout(1000);
   // DT210 (0.3.50): Clients is the coach's sixth tab
-  ok((await page.locator(".bottom-nav button > span:last-child").allTextContents()).join(",") === "Today,Plan,Plate,Recipes,Explorer,Clients", "the coach's bar: six tabs, Clients the sixth");
+  ok((await page.locator(".bottom-nav button > span:last-child").allTextContents()).join(",") === "Today,Plan,Chef,Recipes,Explorer,Clients", "the coach's bar: six tabs, Clients the sixth (Chef in the middle since DT370)");
   await page.locator(".bottom-nav button").filter({ hasText: "Clients" }).click(); await page.waitForTimeout(800);
   ok(/Check-ins today/.test(await page.locator("main").textContent()), "Clients starts with Check-ins today");
   const row = page.locator(".cw-row").first();

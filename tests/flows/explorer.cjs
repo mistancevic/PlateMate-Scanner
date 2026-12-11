@@ -33,7 +33,7 @@ const SHOTS = process.env.SHOTS;
   const rows = (await page.locator(".menu-list .menu-row").allTextContents()).map((t) => t.replace(/\s+/g, " ").trim());
   ok(rows.some((r) => /^Foods/.test(r)) && !rows.some((r) => /^Explorer/.test(r)), "DT188: Foods in the menu, Explorer not: " + rows.join(" | "));
   await page.getByRole("button", { name: "Close" }).first().click(); await page.waitForTimeout(300);
-  ok((await page.locator(".bottom-nav button > span:last-child").allTextContents()).join(",") === "Today,Plan,Plate,Recipes,Explorer", "DT188: the bar, Explorer fifth");
+  ok((await page.locator(".bottom-nav button > span:last-child").allTextContents()).join(",") === "Today,Plan,Chef,Recipes,Explorer", "DT188: the bar, Explorer fifth (Chef in the middle since DT370)");
   await page.locator(".bottom-nav button").filter({ hasText: "Explorer" }).click(); await page.waitForTimeout(600);
   ok(await text(page.locator("header h1")) === "Explorer" && await text(page.locator(".ex-h")) === "Not all proteins are equal", "DT151: the page, Not all proteins are equal");
   // DT154 (0.2.135): the families at the top, Protein first, Carbs next

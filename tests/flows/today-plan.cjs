@@ -76,7 +76,7 @@ seed.items = [];
   ok(/✓ Eaten, by the plan/.test(await first.locator(".plan-mark").textContent()) && /^Lunch/.test((await first.locator(".meal-which").textContent()).trim()), "the card is marked By the plan");
   ok(await page.locator(".day-record").count() === 0, "no record yet, a slot is still to come");
   // a meal from outside: the Plate without a slot, saved: extra, Off the plan
-  await page.getByRole("button", { name: /^Plate$/ }).first().click(); await page.waitForTimeout(500);
+  await require("./chef.cjs").toPlate(page, 0); /* changed by DT370 */ await page.waitForTimeout(500);
   ok(/^Choose a meal and a day\b/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "changed by DT308.1: the Plate on its own has no meal set");
   await page.getByRole("button", { name: /^Add$/ }).first().click(); await page.waitForTimeout(300);
   await cook(true);
