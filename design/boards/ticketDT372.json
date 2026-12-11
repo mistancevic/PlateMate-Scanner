@@ -1,0 +1,39 @@
+{
+  "id": "DT372",
+  "title": "The empty Plate and the box Add foods: an empty state with two ways to add a whole meal, one box for food by food (slice C)",
+  "short": "Slice C of the redesign (boards P6.1a, P6.5, P6.6, page Testing Navigator), on top of DT370 and DT371. Release 0.5.2",
+  "rel": "Drawn for Coach Milan's Go, 11 December 2026",
+  "story": "When I start a plate, I want to see that it is empty and how to fill it, a whole meal at once or food by food, so that I put food on it without hunting for the way.",
+  "ac": [
+    {"id": "AC1", "title": "The empty state", "text": "Given an empty Plate, when I look at it, then in the PD card's place it shows a picture, Your plate is empty and Add a food to see its PD and numbers, with Photo of a meal or a pack and From my past meals under it, one below the other, full width"},
+    {"id": "AC2", "title": "The box Add foods", "text": "Given an empty Plate, when I look under the empty state, then one box Add foods holds the field Search foods, my foods by group with + Add, See all foods and Add manually, with no heading over the search"},
+    {"id": "AC3", "title": "The first food", "text": "Given an empty Plate, when I tap + Add on Skyr, then the PD card comes in the empty state's place at full size and the box Add foods stays open where it was"},
+    {"id": "AC4", "title": "A filled plate", "text": "Given Skyr and Oats on the plate and the box closed, when I look under the foods, then the box is one button, + Add foods, and a tap opens the same box, starting with the two ways"},
+    {"id": "AC5", "title": "From my past meals", "text": "Given an empty Plate, when I tap From my past meals, then the box lists my meals, newest first, and its field searches them"},
+    {"id": "AC6", "title": "Some foods of a past meal", "text": "Given the list of my past meals, when I open Skyr, Oats & Banana, tick Skyr and Oats and tap Add 2 foods, then the two are on the plate with their amounts and the plate is a Draft"},
+    {"id": "AC7", "title": "See all foods, in place", "text": "Given the box, when I tap See all foods, then the whole list opens inside the box, each food with + Add, Show fewer closes it, and I am still on the Plate"},
+    {"id": "AC8", "title": "Photo of a meal or a pack", "text": "Given the empty state, when I tap Photo of a meal or a pack, then the camera opens as the tile Photo or scan opens it today"},
+    {"id": "AC9", "title": "More", "text": "Given a plate with foods, when I tap More on the row On your plate, then it holds Save it to My recipes, Group into parts and Empty plate, and Empty plate on a plate In Plan asks Sure? once"},
+    {"id": "AC10", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the empty state, the two ways, the box and More show, then every word fits"}
+  ],
+  "checks": "Full: the Plate's add area is on the path of most walkthroughs (they add foods with the tiles, the list or the search), so a smaller set cannot tell which ones it touches. No stored data changes; adding from a past meal copies its foods, the past meal stays as it is. Unit tests, the build, all walkthroughs, a new one (plate-empty.cjs: AC1 to AC10 at 390 and 360 px, and the metric: ways to add on the first screen of an empty plate, taps to some foods of a past meal), the German sweep for the new words. About 45 minutes.",
+  "unchanged": [
+    "The product model 3.0 (DT370) and the Plate of DT371: the tag, the sheet, no finish button.",
+    "The list stays open after + Add, ✓ On plate, and the long press on + Add to pick several (F1, 0.4.1 and 0.4.2).",
+    "Which foods the box shows first: the three per group of today.",
+    "The Foods page in the Menu, for looking after foods: add by hand, correct, remove.",
+    "The camera, its reading of a meal photo and of a pack.",
+    "Add a photo of the meal, under the meal's name, as today.",
+    "Fit to my target."
+  ],
+  "details": [
+    "Gone from the Plate: the three tiles Recipe photo, Recipe link and Photo or scan. A recipe from a photo or a link starts from the Chef, A recipe (DT370).",
+    "One camera for a meal and for a pack: Photo of a meal or a pack opens the camera with its modes, as today.",
+    "The box is the same on an empty plate and on a filled one; on a filled plate the two ways are its first rows.",
+    "From my past meals: the field says Search my meals; All foods takes the box back to the foods. A meal opened lists its foods with tick boxes and Select all; the button counts: Add 2 foods.",
+    "More holds what the Plate keeps but rarely needs: Save it to My recipes (it also stays on the meal's page in the Plan), Group into parts, Empty plate.",
+    "Fit to my target shows for any plate not eaten, a Draft too.",
+    "Rejected on the way, not to bring back: a row No foods yet, the word Pick, a row of three buttons, a camera icon in the search field, a barcode in the field.",
+    "The screens are DT372.2a to DT372.6b on this board; several are the Navigator's pictures of P6."
+  ]
+}
