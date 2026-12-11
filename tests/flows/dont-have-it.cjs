@@ -15,9 +15,9 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   await page.goto("http://127.0.0.1:3123/"); await page.waitForTimeout(700);
   const plate = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.map((i) => i.food.name));
   const expect = (label, ok, got) => { console.log(ok ? "ok  " : "FAIL", label, got !== undefined ? "-> " + JSON.stringify(got) : ""); if (!ok) process.exitCode = 1; };
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(400);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(400);
   const before = await plate();
-  await page.locator(".chat-fab").click(); await page.waitForTimeout(300);
+  await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(300);
   await page.getByRole("button", { name: /^Close$/ }).last().click(); await page.waitForTimeout(300);
   expect("open and close the helper leaves the plate as it was", JSON.stringify(await plate()) === JSON.stringify(before), await plate());
   const target = before.find((n) => /skyr/i.test(n)) || before[1];

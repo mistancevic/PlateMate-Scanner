@@ -54,7 +54,7 @@ module.exports = async function start(PORT) {
   const line = async (p) => ((await p.locator(".meal-line").innerText()) ?? "").replace(/\s+/g, " ").trim().replace(/^meal and day\s+/i, "");
   const row = (p, meal, scope = "") => p.locator(`${scope} .pcal-row`).filter({ hasText: new RegExp("^\\s*(✓\\s*)?" + meal) }).first();
   const rows = async (p, scope = "") => (await p.locator(`${scope} .pcal-row`).allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
-  const tab = async (p, name) => { await p.locator("nav button").filter({ hasText: name }).click(); await p.waitForTimeout(700); };
+  const tab = async (p, name) => { if (name === "Plate") return require("./chef.cjs").toPlate(p); /* changed by DT370 */ await p.locator("nav button").filter({ hasText: name }).click(); await p.waitForTimeout(700); };
   // the camera from + Add more to your plate; a photo taken now, or an older one from Your photos (Saturday 15:57)
   const toCam = async (p) => { await (await require("./more.cjs")(p, "mp")).click(); await p.waitForTimeout(1500); };
   const OLD = path.join(require("node:os").tmpdir(), `plate-old-${PORT}.jpg`); fs.copyFileSync(path.join(ROOT, "tests/flows/plate.jpg"), OLD); { const d0 = new Date("2026-11-14T15:57:00+01:00"); fs.utimesSync(OLD, d0, d0); }

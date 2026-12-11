@@ -3064,7 +3064,7 @@ export default function App() {
         ))}
       </nav>
       {chefOpen && <ChefSheet draft={chefDot ? draftName(state, w("meal.meal")) : null} once={chefLine} close={() => setChefOpen(false)} pick={chefPick}
-        ask={(q) => { setChefOpen(false); setMenuSection(null); setTalkAsk({ q }); setTalkOpen(true); }} />}
+        ask={(q) => { setChefOpen(false); setTalkAsk({ q }); setTalkOpen(true); }} />}
       {recipeMenu && <RecipeAddMenu close={() => setRecipeMenu(false)} pick={(st) => { setRecipeMenu(false); startRecipe(st); }} />}
       {camMenu && <PlateCamMenu meal={screenProps.ai.on} close={() => setCamMenu(false)} pick={(m) => {
         // DT309: the camera opens in the chosen mode, as the Plate's camera: what it reads lands on the plate. Closing it

@@ -20,7 +20,7 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   await require("./foods.cjs")(page);
   const lastName = await page.evaluate(() => { const f = JSON.parse(localStorage.getItem("platemate-pilot-v1")).foods; return f[f.length - 1].name; });
   await page.locator(".row").filter({ hasText: lastName }).getByRole("button", { name: /Favourite/ }).click(); await page.waitForTimeout(300);
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(400);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(400);
   const picks = await page.locator(".from-list .row-food .row-text b").allTextContents();
   const groups = await page.locator(".from-list .macro-group").count();
   ok(picks.length >= 3 && picks.length <= 9 && groups >= 1 && groups <= 3, `the empty plate shows up to three foods per macro, ${picks.length} out of ${total}`);
@@ -31,6 +31,6 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   await page.getByRole("button", { name: "See all foods" }).click(); await page.waitForTimeout(300);
   ok(await page.getByText(/Find a food/).count() >= 1, "All foods opens Foods");
   console.log(errs.length ? "FAIL page errors: " + errs.join("; ") : "ok   no page errors"); if (errs.length) fail++;
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(300);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await b.close(); server.kill(); process.exitCode = fail ? 1 : 0;
 })();

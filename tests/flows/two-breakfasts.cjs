@@ -72,7 +72,7 @@ const U = "http://127.0.0.1:3266";
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(900);
   const planText = await text();
   ok(/Clean Protein Bar|Quark/.test(planText), "DT110: Plan shows the recipe for tomorrow: " + planText.slice(0, 100));
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(900);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(900);
   // DT112: the x empties the search
   await (await require("./more.cjs")(page)).fill("peanut"); await page.waitForTimeout(300);
   ok(await page.getByRole("button", { name: "Clear the search" }).count() === 1, "DT112: the x shows while the field has text");
@@ -95,8 +95,7 @@ const U = "http://127.0.0.1:3266";
   const rl = (await page.locator(".rq-readout .letters").allTextContents().catch(() => [])).join(" ");
   ok(/^[Ff][+?-]? [Cc][+?-]? [Ff]i[+?-]? [Pp][+?-]?$/.test((rl || "").trim()), "DT113: four letters under the recipe's PD: " + JSON.stringify(rl));
   // DT112: the chat's field
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(700);
-  await page.locator(".chat-fab").first().click(); await page.waitForTimeout(800);
+  await require("./chef.cjs").now(page, 800); /* changed by DT370: Chef, then What should I eat now? */
   const field = page.locator(".chat-input input").first();
   if (await field.count()) {
     await field.fill("peanut"); await page.waitForTimeout(200);
@@ -106,7 +105,7 @@ const U = "http://127.0.0.1:3266";
     // the conversation itself: its field has the x too, and its wait shows its step above the field
     await page.locator(".talk-overlay, .plate-helper, .sheet").first().getByRole("button", { name: /Close|Back|✕/ }).first().click().catch(() => {}); await page.waitForTimeout(400);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(600);
-    await page.locator(".chat-fab").first().click(); await page.waitForTimeout(800);
+    await require("./chef.cjs").ask(page, "What's left today?", 900); /* changed by DT370 */
     const tf = page.locator(".talk-overlay .chat-input input").first();
     await tf.fill("peanut"); await page.waitForTimeout(200);
     ok(await page.locator(".talk-overlay").getByRole("button", { name: "Clear the question" }).count() === 1, "DT112: the x in the conversation's field");

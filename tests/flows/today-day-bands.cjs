@@ -81,8 +81,8 @@ const U = "http://127.0.0.1:3240";
     ok(/18 October/.test(await p2.locator("main").textContent()), "N: Yesterday's row opens that day in Plan");
     await p2.locator("nav button").filter({ hasText: "Today" }).click(); await p2.waitForTimeout(700);
     // ---- a one-portion recipe presets What is it? ----
-    await p2.locator("nav button").filter({ hasText: "Plate" }).click(); await p2.waitForTimeout(700);
-    await p2.locator(".chat-fab").click(); await p2.waitForTimeout(400); await p2.locator(".pc-input input").fill("pudding"); await p2.locator(".pc-input input").press("Enter"); await p2.waitForTimeout(1500); // DT308.3 (0.3.154, board Stories236): the craving is typed in Chef Mealan's chat // DT301 (0.3.149, board Stories223): what you typed shows on Find ideas
+    await require("./chef.cjs").toPlate(p2); await p2.waitForTimeout(700);
+    await require("./chef.cjs").now(p2, 0) /* changed by DT370 */; await p2.waitForTimeout(400); await p2.locator(".pc-input input").fill("pudding"); await p2.locator(".pc-input input").press("Enter"); await p2.waitForTimeout(1500); // DT308.3 (0.3.154, board Stories236): the craving is typed in Chef Mealan's chat // DT301 (0.3.149, board Stories223): what you typed shows on Find ideas
     await p2.locator(".pc-card").filter({ hasText: "pudding" }).first().locator(".pc-add").click(); await p2.waitForTimeout(900);
     ok(/Sweet, a DaaM/.test(await p2.locator(".plan-line").textContent()), "the quark pudding on the Plate: Sweet, a DaaM, preset from its foods");
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);

@@ -42,7 +42,7 @@ const U = "http://127.0.0.1:3228";
   const flourIn = async (re) => (await page.locator(".rp-steps li").filter({ hasText: re }).locator("b.st-amt").filter({ hasText: /flour/ }).first().textContent()).trim();
   try {
     await page.goto(U + "/"); await page.waitForTimeout(900);
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
     await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
     await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);

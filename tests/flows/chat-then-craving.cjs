@@ -13,13 +13,14 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   await page.addInitScript((s) => { if (!localStorage.getItem("seeded")) { localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "recomp", setBy: "you", setAt: new Date().toISOString(), source: "quick" })); localStorage.setItem("seeded", "1"); } }, seed);
   await require("./adult.cjs")(page);
   await page.goto("http://127.0.0.1:3122/"); await page.waitForTimeout(700);
-  const nav = async (t) => { await page.locator("nav button").filter({ hasText: t }).first().click(); await page.waitForTimeout(300); };
-  const fab = async () => { await page.locator(".chat-fab").click(); await page.waitForTimeout(400); };
+  const nav = async (t) => { if (t === "Plate") return require("./chef.cjs").toPlate(page, 300); /* changed by DT370 */ await page.locator("nav button").filter({ hasText: t }).first().click(); await page.waitForTimeout(300); };
+  // changed by DT370: no round button; from Today the Chef's Ask opens the conversation with a line, on the Plate What should I eat now? opens his chat
+  const fab = async () => { if (/\/plate$/.test(page.url())) await require("./chef.cjs").now(page, 400); else await require("./chef.cjs").ask(page, "What's left today?", 600); };
   const h2 = async () => (await page.locator("h2").first().textContent()).trim();
   const expect = (label, got, want) => { const ok = got === want; console.log(ok ? "ok  " : "FAIL", label, "->", got); if (!ok) process.exitCode = 1; };
   expect("bottom bar has five tabs (DT188: Explorer fifth)", String(await page.locator("nav button").count()), "5");
   await fab(); expect("Mealan from Today is the conversation", await page.locator(".talk-overlay h2").textContent(), "Chef Mealan");
-  expect("no floating button while talking", String(await page.locator(".chat-fab").count()), "0");
+  expect("no floating button, no sheet while talking (DT370)", String(await page.locator(".chat-fab, .chef-sheet").count()), "0");
   await page.locator(".talk-overlay").getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(300);
   await nav("Plate");
   expect("the Plate tab opens the plate", String(await page.locator(".plate-card").count()), "1");

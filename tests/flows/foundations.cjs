@@ -75,7 +75,7 @@ const U = "http://127.0.0.1:3243";
     ok(["400", "700", "900"].every((w) => faces.includes(w)), "Nunito is loaded: " + [...new Set(faces)].join(", "));
     const results = [];
     results.push(await audit(page, "Today"));
-    for (const [tab, name] of [["Plan", "Plan"], ["Plate", "Plate"], ["Recipes", "Recipes"]]) { await page.locator("nav button").filter({ hasText: tab }).click(); await page.waitForTimeout(800); results.push(await audit(page, name)); }
+    for (const [tab, name] of [["Plan", "Plan"], ["Plate", "Plate"], ["Recipes", "Recipes"]]) { if (tab === "Plate") await require("./chef.cjs").toPlate(page, 0); else await page.locator("nav button").filter({ hasText: tab }).click(); /* changed by DT370 */ await page.waitForTimeout(800); results.push(await audit(page, name)); }
     await page.locator(".recipe-tile, .recipe-card").filter({ hasText: "Sarma" }).first().click(); await page.waitForTimeout(900);
     results.push(await audit(page, "the recipe page"));
     await page.getByRole("button", { name: "Menu" }).click(); await page.waitForTimeout(500);

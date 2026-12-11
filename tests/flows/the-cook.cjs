@@ -47,7 +47,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     await page.goto(B + "/"); await page.waitForTimeout(900);
     return { ctx, page };
   };
-  const nav = (page, t) => page.locator("nav button").filter({ hasText: t }).first().click();
+  const nav = (page, t) => t === "Plate" ? require("./chef.cjs").toPlate(page, 0) /* changed by DT370 */ : page.locator("nav button").filter({ hasText: t }).first().click();
   const store = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const toRecipe = async (page, t = "Chicken rice bowl") => { await nav(page, "Recipes"); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: t }).first().click(); await page.waitForTimeout(600); };
   try {

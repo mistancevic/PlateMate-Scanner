@@ -54,7 +54,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const text = async (sel = "main") => ((await page.locator(sel).first().textContent()) ?? "").replace(/\s+/g, " ");
   const st = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const pick = async (when) => { await page.locator(".camera-ui input[type=file]").setInputFiles({ name: "plate.jpg", mimeType: "image/jpeg", buffer: withExif(when) }); await page.waitForTimeout(1200); };
-  const toPlate = async () => { await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600); };
+  const toPlate = async () => { await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600); };
   const chips = async () => (await page.locator(".pa-chip").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
 
   const put = async (its, title) => { await page.evaluate(([its, title]) => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = its.map(([id, g], k) => ({ id: "i" + k, food: s.foods.find((f) => f.id === id), grams: g, locked: false })); s.title = title; s.photo = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, [its, title]); await page.reload(); await page.waitForTimeout(1800); };
@@ -70,7 +70,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(1200);
   const rows = await page.locator(".plan-slot-wrap").count();
   ok(rows === 1 && /Meal/.test(await text(".plan-slot-wrap")), "DT134: Plan holds one slot a day, Meal");
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(800);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
   await require("./set-meal.cjs")(page);
   await put([["pasta2", 1000], ["gouda2", 150], ["ts2", 400]], "Pasta with tomato sauce and cheese");
   ok(await page.locator(".gate-big").count() === 0 && !/not a meal yet/.test(await text(".readout")) && /^Meal/.test(await text(".readout")), "DT134: 2,314 kcal is one portion of the one meal, not three lunches");

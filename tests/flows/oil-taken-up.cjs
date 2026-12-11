@@ -33,7 +33,7 @@ const CAP = Math.round((240 + 85 + 563 + 360 + 100 + 31) * 0.15);
   let next = fritters;
   await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(next) }));
   await page.route("**/api/cover", (r) => r.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
-  const read = async (x) => { next = x; await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+  const read = async (x) => { next = x; await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
     await page.getByLabel("Link to a recipe").fill(x.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200); };
   try {
@@ -55,7 +55,7 @@ const CAP = Math.round((240 + 85 + 563 + 360 + 100 + 31) * 0.15);
     const rq = (await page.locator(".rq-food").filter({ hasText: "Vegetable oil" }).textContent()).replace(/\s+/g, " ");
     ok(new RegExp(`1 to 2 quarts \\(1 to 1\\.9 L\\), for frying\\. Counted: ${CAP} g, taken up in frying, an estimate\\.`).test(rq) && /1,380 g/.test(rq), "the recipe page shows the pot as written, and counts what is taken up: " + rq);
     // a splash in a pan: counted in full, no note
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(400);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(400);
     const empty = page.getByRole("button", { name: /Empty plate/ }); if (await empty.count()) { await empty.click(); await page.waitForTimeout(200); const again = page.getByRole("button", { name: /Tap again/ }); if (await again.count()) await again.click(); await page.waitForTimeout(400); }
     await read(pan);
     const panOil = (await page.locator(".in-card .row").filter({ hasText: "Olive oil" }).textContent()).replace(/\s+/g, " ");

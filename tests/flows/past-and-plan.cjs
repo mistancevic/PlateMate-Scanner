@@ -80,7 +80,7 @@ const PORT = "3322", U = `http://127.0.0.1:${PORT}`;
     const lunch = fb.find((f) => f.slot?.slotId === "lunch"), la = new Date(lunch?.createdAt);
     ok(!!lunch && lunch.slot.date === "2026-10-28" && la.getDate() === 28 && la.getHours() === 13 && la.getMinutes() === 45 && !lunch.taste, "added on Wednesday at 13:45, nothing rated");
     // Which day? behind the Plate's pencil
-    await page.goto(U + "/"); await page.waitForTimeout(700); await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(800);
+    await page.goto(U + "/"); await page.waitForTimeout(700); await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
     // changed by DT308.1 (0.3.157): the calendar behind the pencil took the place of Which day?: the days on top, that day's meals
     await page.locator(".plan-line .plan-line-pen").click(); await page.waitForTimeout(300);
     ok(await page.getByRole("radiogroup", { name: "Which day" }).count() === 0 && await page.locator(".meal-line-open .pcal-day").count() >= 4, "your calendar sits behind the pencil: the days on top (Which day? is gone)");

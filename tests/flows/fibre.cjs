@@ -30,7 +30,7 @@ const base = [it(150, food("ch", "Chicken breast, cooked", "", 165, 31, 0, 3.6, 
       localStorage.setItem("chefmealan-safety", JSON.stringify({ situations: [], flags: [], allergies: [], none: true, adultAt: "2026-10-06T09:00:00Z", consentBodyAt: "2026-10-06T09:00:00Z", declaredAt: "2026-10-06T09:00:00Z", aiConfirmedAt: "2026-10-06T09:00:00Z" }));
       localStorage.setItem("seeded", "1"); }, { ...seed, foods: [...seed.foods, oil, bar], meals: [], items });
     await require("./adult.cjs")(p);
-    await p.goto(U + "/"); await p.waitForTimeout(900); await p.locator("nav button").filter({ hasText: /^(Plate)$/ }).click(); await p.waitForTimeout(900);
+    await p.goto(U + "/"); await p.waitForTimeout(900); await require("./chef.cjs").toPlate(p); await p.waitForTimeout(900);
     return p;
   };
   const fibreLetter = async (p) => (await p.locator(".readout-letters .letters").allTextContents())[2];

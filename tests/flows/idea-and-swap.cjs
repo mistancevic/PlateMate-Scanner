@@ -40,7 +40,7 @@ const IDEA = { idea: { title: "Cheesecake cup", why: "Creamy and sweet like chee
     await page.goto(U + "/plate"); await page.waitForTimeout(1500);
     // Changed by story DT308.3 (0.3.154, board Stories236; Coach Milan 17 November 18:41 Go): Chef Mealan is asked through his
     // round icon, in his chat over the Plate. The idea opens short; See the whole recipe opens it as a page, with + Add
-    await page.locator(".chat-fab").click(); await page.waitForTimeout(400);
+    await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(400);
     await page.locator(".pc-input input").fill("cheesecake"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(2300);
     // the wait moves and counts
     const card = page.locator(".thinking-card");

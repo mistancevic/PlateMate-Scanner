@@ -46,7 +46,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const st = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const main = async (p) => ((await p.locator("main").innerText()) ?? "").replace(/\s+/g, " ");
   const body = async (p) => ((await p.locator("body").innerText()) ?? "").replace(/\s+/g, " ");
-  const tab = async (p, name) => { await p.locator("nav button").filter({ hasText: name }).click(); await p.waitForTimeout(900); };
+  const tab = async (p, name) => { if (name === "Plate") return require("./chef.cjs").toPlate(p, 900); /* changed by DT370 */ await p.locator("nav button").filter({ hasText: name }).click(); await p.waitForTimeout(900); };
   const tap = async (p, name) => { await p.getByRole("button", { name }).first().click(); await p.waitForTimeout(1100); };
   const addFood = async (p, n) => { await (await require("./more.cjs")(p)).fill(n); await p.waitForTimeout(500); await p.locator(".row-food").filter({ hasText: n }).first().getByRole("button", { name: /Add/ }).click(); await p.waitForTimeout(700); };
   const closeMore = async (p) => { const x = p.locator(".add-more-top button").first(); if (await x.count()) { await x.click(); await p.waitForTimeout(300); } };

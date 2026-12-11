@@ -39,7 +39,7 @@ const PORT = "3506", U = `http://127.0.0.1:${PORT}`;
   const logOf = (page, ev) => page.evaluate((e) => JSON.parse(localStorage.getItem("chefmealan-log") || "[]").filter((x) => x.event === e), ev);
   try {
     let { ctx, page, asked } = await open();
-    await page.locator(".chat-fab").click(); await page.waitForTimeout(1000);
+    await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(1000);
     const h = page.locator(".helper");
     ok(asked.length === 1 && asked[0].direction === "goal" && asked[0].context && /Lunch/.test(asked[0].context.meal) && typeof asked[0].context.leftKcal === "number", "it opens with the goal, and sends the meal and what is left today: " + JSON.stringify(asked[0] && asked[0].context));
     ok(/Your plate is low on protein/.test(await h.innerText()) && /Lunch, 13:45/.test(await h.locator(".helper-context").innerText()), "the answer for the goal, under the meal and what is left today");
@@ -62,12 +62,12 @@ const PORT = "3506", U = `http://127.0.0.1:${PORT}`;
     await h.getByRole("button", { name: "Close" }).first().click(); await page.waitForTimeout(400);
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = s.items.slice(0, 1); localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
     await page.reload(); await page.waitForTimeout(1500);
-    await page.locator(".chat-fab").click(); await page.waitForTimeout(1000);
+    await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(1000);
     ok(asked[3].direction === "goal" && asked[3].avoid.includes("Turkey breast, cooked") && asked[3].avoid.includes("Shrimp, cooked") && !asked[3].library.slice(0, 3).some((f) => asked[3].avoid.includes(f.name)), "the same dish again: what was said before is sent as not to repeat, and kept out of the foods");
     await ctx.close();
     for (const [lang, width, goal] of [["sr-Latn", 390, "Bolje za moj cilj"], ["de", 360, "Besser für mein Ziel"]]) {
       ({ ctx, page } = await open(lang, width));
-      await page.locator(".chat-fab").click(); await page.waitForTimeout(1000);
+      await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(1000);
       const t = await page.locator(".helper-dirs").innerText();
       ok(t.includes(goal) && !/Another protein|More like this/.test(await page.locator(".helper").innerText()) && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${lang}: the chips in the language, fits ${width} px`);
       await ctx.close();

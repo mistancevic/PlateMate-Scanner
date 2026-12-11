@@ -29,7 +29,7 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
   try {
     await require("./adult.cjs")(page);
     await page.goto("http://127.0.0.1:3223/"); await page.waitForTimeout(1200);
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     const line = async () => (await page.locator(".plan-line .meal-line-text").first().innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "");
     // changed by DT308.1 and DT308.9 (0.3.157): no meal is guessed; the calendar took the place of What is it for
     ok(/^Choose a meal and a day\b/.test(await line()), "nothing picked: the line says No meal selected; no meal is named by the clock: " + await line());
@@ -58,7 +58,7 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     // R5 (Milan 17:23 to 19:00, board RS13): which meal it was is its own line; By the plan is its mark
     const nums = (await page.locator(".log-card .meal-which").first().textContent()).trim() + " · " + (await page.locator(".log-card .plan-mark").first().textContent()).trim();
     ok(/^Dinner\b/.test(nums) && /[Bb]y the plan$/.test(nums), "Today counts it as dinner, by the plan: " + nums);
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     ok(/^Choose a meal and a day\b/.test(await line()), "after saving, a new plate starts with no meal set again: " + await line());
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }

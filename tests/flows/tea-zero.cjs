@@ -66,7 +66,7 @@ const TEA_VALUES = { product_name: "Green tea", brand: "Leaf & Co", barcode: "40
     // AC5: on the Plate with skyr, oats and a banana, energy and protein stay, the weight grows by the tea's grams
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
     const close = page.getByRole("button", { name: "Close" }).first(); if (await close.count()) { await close.click(); await page.waitForTimeout(300); }
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(900);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(900);
     const addFood = async (n) => { await (await require("./more.cjs")(page)).fill(n); await page.waitForTimeout(400); await page.locator(".row-food").filter({ hasText: n }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700); };
     for (const n of ["Skyr", "Oats", "Banana"]) await addFood(n);
     const readout = async () => (await page.locator(".readout").first().innerText()).replace(/\s+/g, " ");

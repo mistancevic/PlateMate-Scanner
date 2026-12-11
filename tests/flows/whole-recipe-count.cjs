@@ -41,7 +41,7 @@ const U = "http://127.0.0.1:3241";
   const cards = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.filter((f) => f.status === "eaten").map((f) => Math.round(f.meal.items.reduce((s, i) => s + (i.food.calories * i.grams) / 100, 0))));
   const CE = require("./cook-eat.cjs"); let whole = 0;
   const toMade = async () => {
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
     await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
     await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);

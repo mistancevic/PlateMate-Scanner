@@ -41,7 +41,7 @@ const PORT = "3312", U = `http://127.0.0.1:${PORT}`;
   // the chat
   page = await open(true);
   await page.goto(U + "/"); await page.waitForTimeout(1300);
-  await page.locator(".chat-fab").click(); await page.waitForTimeout(900);
+  await require("./chef.cjs").ask(page, "What should I eat tonight?", 1200); /* changed by DT370: the Chef's Ask */
   const note = page.locator(".safety-note");
   ok(/One question first, once a year: is any of this true for you\? One tap if none applies\./.test(await note.textContent()) && await note.getByRole("button", { name: "Answer it now" }).count() === 1, "the chat says what it waits for, with Answer it now");
   await note.getByRole("button", { name: "Answer it now" }).click(); await page.waitForTimeout(400);

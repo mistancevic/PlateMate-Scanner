@@ -52,9 +52,8 @@ seed.items = [];
   // the chat is off, the plate works
   await page.getByRole("button", { name: /Back|Close/ }).first().click().catch(() => {}); await page.waitForTimeout(300);
   await page.goto("http://127.0.0.1:3197/"); await page.waitForTimeout(800);
-  await page.locator(".chat-fab").first().click(); await page.waitForTimeout(500);
+  await require("./chef.cjs").ask(page, "No idea, inspire me", 800); /* changed by DT370: the Chef's Ask sends the line */
   ok(await page.locator(".safety-note.off").count() >= 1, "the chat shows Mealan, chef only here, and that it is off");
-  await page.getByRole("button", { name: /No idea, inspire me/ }).click().catch(() => {}); await page.waitForTimeout(400);
   ok(/until your coach confirms/.test(await page.locator(".chat-screen").first().textContent()), "a question gets the fixed line, not the model");
   await page.getByRole("button", { name: /^Close$/ }).first().click().catch(() => {}); await page.waitForTimeout(300);
 
@@ -64,7 +63,7 @@ seed.items = [];
   const chips = await page.locator(".mix-chip").allTextContents();
   ok(chips.every((c) => !/Skyr|Quark|yogurt|Cottage|Whey|Milk/i.test(c)), "no dairy partner for someone avoiding milk: " + (chips.length ? chips.join(" | ").slice(0, 60) : "no mix offered"));
   await page.locator(".sheet-backdrop").first().click({ position: { x: 5, y: 5 } }).catch(() => {}); await page.waitForTimeout(200);
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(300);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await (await require("./more.cjs")(page, "manual")).click(); await page.waitForTimeout(400);
   const sheet = page.locator(".modal").last();
   await sheet.locator("input").first().fill("Molke Drink");

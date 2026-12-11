@@ -28,7 +28,7 @@ const tuna = { success: true, product_name: "Thunfisch in Olivenöl", brand: "Ri
   try {
     await require("./adult.cjs")(page);
     await page.goto("http://127.0.0.1:3250/"); await page.waitForTimeout(800);
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
 
     // + Add on a food the pack sells as one piece
     await (await require("./more.cjs")(page)).fill("pudding"); await page.waitForTimeout(300);

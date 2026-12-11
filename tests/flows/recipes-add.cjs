@@ -54,7 +54,7 @@ const U = "http://127.0.0.1:3232";
     ok(st.meals.some((m) => m.title === "Homemade apple fritters" && m.stated?.kcal === 390) && st.items.length === 0, "saved in My recipes, with what it says; nothing on the Plate");
     ok(/Homemade apple fritters/.test(await page.locator(".rq").first().textContent()) && /Saved in My recipes/.test(await page.locator(".rq-landed").textContent()) && await page.locator(".rq-landed").getByRole("button", { name: "Recipes" }).count() === 1, "Save opens the recipe's page, in Recipes, with the way back to Recipes");
     // the Plate has the same block: the same table, its own last step
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
     await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
     ok(await page.locator(".in-card .nt-card").count() === 1 && await page.getByRole("button", { name: "Put it on my plate" }).count() === 1, "the Plate's read: the same Nutrition table, and Put it on my plate");

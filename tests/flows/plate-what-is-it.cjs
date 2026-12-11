@@ -51,7 +51,7 @@ const U = "http://127.0.0.1:3239";
     await page.getByRole("button", { name: /Close/ }).first().click().catch(() => {}); await page.waitForTimeout(300);
 
     // ---- the Plate: What is it? ----
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(800);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
     await page.getByRole("button", { name: "Change what this plate is" }).click(); await page.waitForTimeout(400);
     const what = page.getByRole("radiogroup", { name: "What is it?" });
     ok(await what.getByRole("button").allTextContents().then((t) => t.join("|")) === "Savoury|Sweet, a DaaM|Both", "What is it?: Savoury, Sweet, a DaaM, Both");
@@ -75,7 +75,7 @@ const U = "http://127.0.0.1:3239";
     ok(/Savoury and sweet$/.test((await line()).trim()), "Both: the line says Savoury and sweet");
     await search.fill("Chicken"); await page.waitForTimeout(300);
     await page.locator(".rows .row-food").filter({ hasText: "Chicken" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(600);
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     await (await require("./more.cjs")(page)).fill("Vanilla ice"); await page.waitForTimeout(300);
     await page.locator(".rows .row-food").filter({ hasText: "Vanilla ice cream" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(600);
     const parts = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.map((i) => `${i.food.name}:${i.part}`));
@@ -85,11 +85,11 @@ const U = "http://127.0.0.1:3239";
     await page.locator(".plate-empty-link").click(); await page.waitForTimeout(200); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(600);
     // Changed by story DT301 (0.3.149, board Stories223): the dishes and foods show on Find ideas, which asks Chef Mealan too
     // Changed by story DT308.3 (0.3.154, board Stories236): the craving is typed in Chef Mealan's chat, through his round icon
-    await page.locator(".chat-fab").click(); await page.waitForTimeout(400); await page.locator(".pc-input input").fill("chocolate daam"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
+    await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(400); await page.locator(".pc-input input").fill("chocolate daam"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
     await page.locator(".pc-card .pc-add").first().click(); await page.waitForTimeout(900);
     ok(/Sweet, a DaaM/.test(await page.locator(".plan-line").textContent()), "chocolate daam, his idea taken: the plate is a DaaM");
     await page.locator(".plate-empty-link").click(); await page.waitForTimeout(200); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(600);
-    await page.locator(".chat-fab").click(); await page.waitForTimeout(400); await page.locator(".pc-input input").fill("tiramisu"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
+    await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(400); await page.locator(".pc-input input").fill("tiramisu"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
     const t = asked[asked.length - 1]?.tastes;
     ok(t && JSON.stringify(t.likes) === JSON.stringify(["Vanilla", "Chocolate"]) && JSON.stringify(t.rather_not) === JSON.stringify(["Sour", "Spicy"]) && t.own_words === "keep the chocolate flavour", "Chef Mealan is asked with the chips and your words: " + JSON.stringify(t));
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);

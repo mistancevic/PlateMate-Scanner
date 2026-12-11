@@ -66,8 +66,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
   // ---- AC7: Chef Mealan's idea from the chat
   p = await h.open({});
   await p.route("**/api/out", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ reply: "A rice bowl with chicken fits your day.", recognised: [{ name: "Rice, cooked", calories: 130, protein: 2.7, fats: 0.3, carbs: 28, fiber: 0.4 }, { name: "Chicken breast, grilled", calories: 165, protein: 31, fats: 3.6, carbs: 0, fiber: 0 }], picks: [{ name: "Rice, cooked", grams: 150 }, { name: "Chicken breast, grilled", grams: 180 }], skip: [], named: [] }) }));
-  await h.tab(p, "Today"); await p.locator(".chat-fab").click(); await p.waitForTimeout(1000);
-  { const inp = p.locator(".talk-overlay textarea, .talk-overlay input").first(); await inp.fill("a dinner with rice and chicken"); await inp.press("Enter"); await p.waitForTimeout(2500); }
+  await h.tab(p, "Today"); await require("./chef.cjs").ask(p, "a dinner with rice and chicken", 3500); /* changed by DT370: the Chef's Ask, from Today */
   await p.getByRole("button", { name: "Work on it with Chef Mealan" }).last().click(); await p.waitForTimeout(1000);
   q = await asked(p);
   ok(/Your plate is not empty It already has Skyr, Oats & Banana, and new foods arrive/.test(q.m) && /The idea from the chat has 2 foods\./.test(q.m) && q.go === "Add to my plate | Start a new plate" && q.back === "Back to the chat" && (await h.st(p)).items.length === 3, "DT313 AC7: the idea from the chat: the same screen, with Back to the chat; nothing has landed");

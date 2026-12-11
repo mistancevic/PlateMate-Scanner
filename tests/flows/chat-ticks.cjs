@@ -95,7 +95,7 @@ const ANSWER = { reply: "Low-fat quark and an apple go well with your protein ba
   ok(await page.locator(".talk-overlay").count() === 0 && /\/plan/.test(page.url()), "DT153: Back to the plan closes the chat on the Plan");
   // from Today: Close
   await page.goto(U + "/today"); await page.waitForTimeout(1200);
-  await page.locator(".chat-fab").click(); await page.waitForTimeout(500);
+  await require("./chef.cjs").ask(page, "What's left today?", 700); /* changed by DT370: the Chef's Ask, from Today */
   ok(await text(page.locator(".talk-overlay .chat-head")) === "Chef MealanClose", "DT153: from Today the head says Close");
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();
