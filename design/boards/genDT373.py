@@ -18,7 +18,7 @@ blocks = table(["On Today in 0.4.2", "Where it goes"], [
   ["To set: where you shop", "Me, where it already shows"],
   ["2 new ways to use Chef Mealan", "How to, behind Show me how in the Chef's sheet"],
   ["The blue strip: Eaten 18:00, the Chef asks how it carried you", "the meal, opened in the Plan (F16's words)"],
-  ["Open: a draft on the Plate", "the Chef: the dot and Go on (DT370)"],
+  ["Open: a draft on the Plate", "the Chef: the dot and the tag Draft on A meal (DT370)"],
   ["Next: dinner, What's in the plan, Today's meals", "one block: Today's meals"],
   ["Tomorrow, Earlier", "the Plan (proposed)"]])
 card = [
@@ -31,12 +31,12 @@ card = [
   ("2. The solution and the decision", ""),
   ("Now, main 0.4.2", "Nine kinds of block, DT373.1a."),
   ("Proposed: block by block", blocks),
-  ("The rule", "Each thing lives with its subject, not in a common inbox. The Chef keeps its fixed size: the starts, Ask, Show me how and at most Go on."),
+  ("The rule", "Each thing lives with its subject, not in a common inbox. The Chef keeps its fixed size: the starts, Ask and Show me how, nothing more."),
   ("Looked at, not chosen", "Moving Today's items into the Chef's sheet: it fills and scrolls (15:25). A news badge on the Chef's dot: the dot has one meaning, a plate left open."),
   ("Decision", "Board P6, part 3, 7 December 2026 16:03 (redrawn) and 8 December. Passed to the build chat on 11 December, 08:13."),
   ("Still to decide, with the Go", "1. Tomorrow and Earlier: they leave Today for the Plan (drawn so), or stay under the meals.<br>2. F16, the Chef's question with its new words, How do you feel after it?: built here (proposed).<br>3. How was it? on an eaten meal's row on Today: goes with the strip, the question is on the meal opened (proposed)."),
   ("3. Product model", ""),
-  ("Builds on", "The model 3.0 on DT370's board: Today, the Plan's page for today: the day's numbers and today's meals. R9's strip: a draft shows as Go on in the Chef. No line of its own."),
+  ("Builds on", "The model 3.0 on DT370's board: Today, the Plan's page for today: the day's numbers and today's meals. R9's strip: a draft shows in the Chef: the dot, and the tag Draft on A meal. No line of its own."),
   ("4. The metric", ""),
   ("Counted on the screens", metric),
   ("Target", "Today on one screen: the day's numbers and today's meals. today-clean.cjs counts every row."),

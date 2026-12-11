@@ -15,16 +15,16 @@ model = table(["Line of the model", "Text now", "New text"], [
   ["R8, the bottom menu", "No empty New recipe button and no Kitchen item in the bottom menu (as changed in 2.0: New recipe is an empty template)", "Today, Plan, Chef, Recipes, Explorer. The Plate is a tool the Chef opens. (DT370)"],
   ["R9, the tag", "Draft, or Saved once a tap puts it somewhere", "Draft, or In Plan. It switches both ways by itself. No Save button. (DT371)"],
   ["R9, eaten", "Only eaten waits, for a tap on a button the Plate has", "The Plate has no button for eating. The Plan keeps eaten or not. A plate put in a meal that has passed is marked eaten by the Plan, at the meal's time. (DT371)"],
-  ["R9, the strip", "A draft with foods shows a strip on Today", "A draft shows as Go on in the Chef, with a dot on the Chef button. (DT370, the strip goes in DT373)"],
+  ["R9, the strip", "A draft with foods shows a strip on Today", "A draft shows in the Chef: a dot on the Chef button, and the tag Draft on the tile A meal. (DT370, the strip goes in DT373)"],
   ["The word Saved", "Kept somewhere: in a day, in the plan, or in My recipes", "On the Plate the tag says In Plan. Saved stays for what is kept in My recipes."],
   ["Words to add", "none", "Coach: the role responsible for the Goal and the Plan; in the app Coach, method by Coach Milan. Goal: what I aim at; it gives the day's targets. Plan: what knows my situation: days, meals, times, training, trips, eaten or not. Today: the Plan's page for today. Chef: the role of the kitchen and the food itself; the middle button, its screen is Chef Mealan. Draft, In Plan: the Plate's tag. Explorer: the Coach's shelf. Recipes, added: the Chef's shelf, the formulas for the Plate."]])
 metric = table(["Counted", "As it is, 0.4.2", "New"], [
   ["Buttons floating over a page", "1, the round button", "0"],
   ["A start for every tool, on every screen", "no", "yes, the sheet"],
   ["Taps from Today to an empty Plate", "1, Plate", "2, Chef and A meal; 1 with a long press on Chef"],
-  ["Taps to a plate left open, from Today", "1, Finish it", "2, Chef and Go on; 1 with a long press on Chef"],
-  ["Taps to a plate left open, from Plan, Recipes or Explorer", "1, Plate", "2, Chef and Go on; 1 with a long press on Chef"],
-  ["Lines in the sheet besides the starts, Ask and Show me how", "no sheet", "at most 1, Go on"]])
+  ["Taps to a plate left open, from Today", "1, Finish it", "2, Chef and A meal; 1 with a long press on Chef"],
+  ["Taps to a plate left open, from Plan, Recipes or Explorer", "1, Plate", "2, Chef and A meal; 1 with a long press on Chef"],
+  ["Lines in the sheet besides the starts, Ask and Show me how", "no sheet", "0: a plate left open shows as the tag Draft on A meal"]])
 card = [
   ("What this is", "Slice A of the redesign the Navigator chat drew on P5 (Chef, the hub) and P6 (the Plate saves by itself), page Testing Navigator. The first of four tickets: A (this one), then B (DT371), C (DT372), D (DT373). It carries the product model's change for all four."),
   ("1. The request", ""),
@@ -34,9 +34,9 @@ card = [
   ("In Coach Milan's words", "7 December 2026, 14:08: Plate was perfect solution for the meal. Now maybe this hub is something else and should open different tool and flow. 14:16, on Chef: Yes. Better. 14:19: Chef on the button, Chef Mealan on the screen: Yes. Draw. The sheet must not fill up or scroll. 11 December, 08:13: Yes, to passing slices A to D to the build chat."),
   ("2. The solution and the decision", ""),
   ("Now, main 0.4.2", "Today, Plan, Plate, Recipes, Explorer. The round button Chef Mealan over every page. A plate left open: the strip Open on Today."),
-  ("Proposed", "Today, Plan, Chef, Recipes, Explorer. Chef opens a sheet, Chef Mealan: five starts, Ask, Show me how, and Go on for a plate left open, with a dot on Chef. The Plate is the tool for a meal, opened from the Chef. No round button."),
+  ("Proposed", "Today, Plan, Chef, Recipes, Explorer. Chef opens a sheet, Chef Mealan: five starts, Ask, Show me how. A plate left open: a dot on Chef and the tag Draft on the tile A meal (11 December, 10:26: no line Go on). The Plate is the tool for a meal, opened from the Chef. No round button."),
   ("Looked at, not chosen", "Kitchen as the name: scanning a pack or planning a trip is not kitchen work. Start: not about meals or nutrition (his word, 14:15). The Chef as a page: a sheet keeps my place. Today's items listed in the sheet: it fills and scrolls (P6, 7 December 15:25)."),
-  ("Added 11 December 2026, 09:31", "Two things, with Coach Milan's Yes. A long press on Chef opens the Plate at once (DT370.6), so the Plate stays one press away for those who use it every day. And the sheet says once where the Plate went: The Plate is here now, under A meal (DT370.7). His word on the testers: they wait for the new version, changes are welcome."),
+  ("Added 11 December 2026, 09:31", "Two things, with Coach Milan's Yes. A long press on Chef opens the Plate at once (DT370.6), so the Plate stays one press away for those who use it every day. And the sheet says once where the Plate went: The Plate is here now, under A meal (DT370.7). 10:26, with his Yes: no line Go on; a plate left open shows as the tag Draft on the tile A meal (DT370.4b). His word on the testers: they wait for the new version, changes are welcome."),
   ("Decision", "Board P5, 7 December 2026, 14:19 (Draw); P6 wins where the two differ (no Save). Passed to the build chat on 11 December, 08:13."),
   ("Still to decide, with the Go", "1. The five starts and their words, as drawn (in Design details).<br>2. The hat on Chef and the brand mark at the top left: both stay (drawn so).<br>3. A recipe opens the menu Add a recipe over the screen I am on.<br>4. The releases: A as 0.4.3 with the model 3.0, then B 0.4.4, C 0.4.5, D 0.4.6."),
   ("3. Product model: proposed change", ""),
@@ -65,11 +65,11 @@ y = t.row(y, 3, "As it is: Open on Today", "1 tap from Today; from elsewhere, Pl
   ("a", "a-3a", "Today with a draft", "now", "The strip <b>Open · 1</b>: Draft on the Plate, Skyr &amp; Oats, Finish it ›. From any other screen, Plate in the menu opens it."),
   ("b", "a-3b", "The Plate, the draft", "now", "The plate as I left it.")],
   ["I tap<br>Finish it"])
-y = t.row(y, 4, "New: the dot, then Go on", "2 taps from any screen", [
+y = t.row(y, 4, "New: the dot, then A meal with the tag Draft", "2 taps from any screen", [
   ("a", "n-4a", "A dot on Chef", "new", N + "a <b>dot</b> on Chef says a plate waits, on every screen. It has this one meaning. The strip Open stays on Today until DT373."),
-  ("b", "n-4b", "Chef tapped: Go on", "new", N + "the sheet's first line is <b>Go on</b>, with the plate's name. It is the only line the sheet ever adds, so it keeps its size."),
-  ("c", "n-4c", "Go on: the Plate, the draft", "same", "The same plate as Finish it opens. A meal in the sheet opens it too: one plate at a time, as today.")],
-  ["I tap<br>Chef", "I tap<br>Go on"])
+  ("b", "n-4b", "Chef tapped: Draft on A meal", "new", N + "the tile <b>A meal</b> carries the tag <b>Draft</b>, the tag of the Plate, and the plate's name. No line Go on: one door, one word, and the sheet is as high as always."),
+  ("c", "n-4c", "A meal: the Plate, the draft", "same", "The same plate as Finish it opens: one plate at a time, as today.")],
+  ["I tap<br>Chef", "I tap<br>A meal"])
 y = t.band(y, "The other starts open what opens them today")
 y = t.row(y, 5, "Each start, from the sheet", "each screen opens from DT370.5a, not from the one before it: no arrows", [
   ("a", "n-2b", "The sheet", "new", N + "the five starts, Ask Chef Mealan and Show me how, the same sheet as DT370.2b."),
@@ -85,7 +85,7 @@ y = t.row(y, 6, "A long press on Chef: the Plate at once", "1 press from any scr
   ("b", "n-2c", "The Plate", "same", "The Plate opens at once: the plate left open, or an empty one. Nothing on the screen explains the long press; the Navigator does, later.")],
   ["I hold<br>Chef"])
 y = t.row(y, 7, "Said once", "the first time the sheet opens", [
-  ("a", "n-7a", "The sheet, the first time", "new", N + "one line under What do you want to do?: <b>The Plate is here now, under A meal.</b> It shows once and never again. A new account never sees it. With Go on under it the sheet still fits 360 by 740.")],
+  ("a", "n-7a", "The sheet, the first time", "new", N + "one line under What do you want to do?: <b>The Plate is here now, under A meal.</b> It shows once and never again. A new account never sees it. With the tag Draft on A meal the sheet still fits 360 by 740.")],
   [])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "6000")); agreeH = int(os.environ.get("AGREE_H", "1300"))

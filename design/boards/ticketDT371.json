@@ -17,7 +17,7 @@
   "checks": "Full, with an account in memory: it changes when a meal counts as eaten and saves an eaten meal at every change, so stored data is touched, and the Plate is on the path of most walkthroughs. No release may delete, hide or overwrite stored data: meals eaten before 0.4.4 keep their time and their foods. Unit tests, the build, all walkthroughs, a new one (plate-saves.cjs: AC1 to AC8 at 390 and 360 px, the app opened again after each write, and the metric: taps to an eaten lunch, words about eating on the Plate), the German sweep. About 45 minutes.",
   "unchanged": [
     "The product model 3.0, written with DT370's Go: R9's tag and eaten as its block says.",
-    "Chef in the menu and Go on (DT370).",
+    "Chef in the menu and the tag Draft on A meal (DT370).",
     "The add area of the Plate as in 0.4.2: slice C (DT372) changes it.",
     "A meal that already holds a dish asks once: Replace it, or Add a dish.",
     "I ate it on a planned meal, in the Plan and on Today.",

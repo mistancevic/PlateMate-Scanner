@@ -11,7 +11,7 @@
     {"id": "AC4", "title": "The reminder with its subject", "text": "Given where I shop not set, when I open Today, then To set: where you shop is not there, and Me still shows it"},
     {"id": "AC5", "title": "The news behind Show me how", "text": "Given 2 new ways in How to, when I open Today, then no card tells of them, and Show me how in the Chef's sheet opens How to with them"},
     {"id": "AC6", "title": "The Chef's question on the meal (F16)", "text": "Given Lunch eaten 30 minutes ago, when I open Today, then no strip asks about it, and Lunch opened in the Plan asks How do you feel after it? with Answer"},
-    {"id": "AC7", "title": "No strip Open", "text": "Given a plate left open, when I open Today, then the strip Open is not there, and Chef carries its dot and Go on (DT370)"},
+    {"id": "AC7", "title": "No strip Open", "text": "Given a plate left open, when I open Today, then the strip Open is not there, and Chef carries its dot and the tag Draft on A meal (DT370)"},
     {"id": "AC8", "title": "Other days in the Plan", "text": "Given Today, when I look under today's meals, then Tomorrow and Earlier are not there, and the Plan shows those days"},
     {"id": "AC9", "title": "One screen", "text": "Given Lunch eaten, when Today opens on a phone 390 by 844, then the whole page fits the screen"},
     {"id": "AC10", "title": "Three languages", "text": "Given Srpski and German at 360 px, when Today shows, then every word fits"}
@@ -21,7 +21,7 @@
     "My goal and the day's numbers, as today.",
     "I ate it on a planned meal, and I did not eat it inside the meal.",
     "Me, How to and the Plan as they are: each already holds its thing.",
-    "Chef's dot and Go on (DT370); the Plate of DT371 and DT372.",
+    "Chef's dot and the tag Draft on A meal (DT370); the Plate of DT371 and DT372.",
     "What the Chef's question keeps: the answer and when it was given."
   ],
   "details": [
