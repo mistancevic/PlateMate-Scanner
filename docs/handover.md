@@ -87,7 +87,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 11 December 2026, 18:35 (DT370 merged as 0.4.3; DT371 waits for its Go)
+## State, 11 December 2026, 19:20 (DT374 merged as 0.4.4; DT371 waits for its Go)
+
+- Coach Milan 18:52: Go on DT374. Built as 0.4.4: ChefSheet's Ask is a button (.chef-askbar, data-start="ask"); chefPick "ask" opens the conversation over the page (talkAsk null, the page's questions) and puts the cursor in its field. tests/flows/chef.cjs: open (the door) and ask (the door, then a line typed in the conversation). chat-kinds and chef-context check Today's questions and Plan's Fill today again, through the door. New tests/flows/chef-ask.cjs (PORT 3642, 19 checks).
+- Checks Middle: 865 unit tests, the build, 72 of 72 walkthroughs (every one that goes through the Chef's sheet or the conversation, and built.cjs; QA run docs/qa/runs/0.4.4.json, reduced). No new words.
+- Due: the end-of-day full run (0.4.4 was a lighter run). no-tester-names reads the newest record, so run it alone after the full record.
+- Next: DT371 (slice B, 0.4.5, Full with an account in memory) after its own Go. Read docs/plan-slices-a-to-d.md, part 3.
+
+## Before that, 11 December 2026, 18:35 (DT370 merged as 0.4.3; DT371 waits for its Go)
 
 - Coach Milan, 17:09, on Opus: "Go. Build it based on the plan for coding." Read as the Go on DT370 only, since the plan says one Go per slice. Ask for the Go on DT371 before coding slice B.
 - **Product model 3.0** is in docs/product-model.md and the Project note claude/chef-mealan-product-model.md: R10 (the Coach and the Chef), the idea line, R8 (the bar Today, Plan, Chef, Recipes, Explorer), R9 (the tag Draft or In Plan, no button for eating, a planned meal never counts, the draft in the Chef), Saved, the words. It describes slices B to D too; the code has slice A only. The word list's entry "The Plate" still says a chosen meal "counts toward my day" (2.0 text, not in the block): to align when slice B lands. DT369 is closed (withdrawn).
