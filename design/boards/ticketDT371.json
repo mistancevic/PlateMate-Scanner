@@ -1,0 +1,38 @@
+{
+  "id": "DT371",
+  "title": "The Plate saves by itself: no Save and no word about eating; the tag Draft or In Plan; the pencil sets a meal (slice B)",
+  "short": "Slice B of the redesign (board P6, page Testing Navigator), on top of DT370. Release 0.5.1",
+  "rel": "Drawn for Coach Milan's Go, 11 December 2026",
+  "story": "When I put a meal on the Plate, I want to say which meal it is and be done, so that the app keeps it where it belongs without my telling it twice that I ate it.",
+  "ac": [
+    {"id": "AC1", "title": "No finish button", "text": "Given a plate with Skyr and Oats, when I look at the Plate, then there is no Save, no Save changes, no Eat it, no I ate it and nothing pinned at the bottom"},
+    {"id": "AC2", "title": "Draft", "text": "Given that plate in no meal, when I look at the top bar and Meal and day, then the tag says Draft and the line says Nothing counts until you choose"},
+    {"id": "AC3", "title": "A meal that has passed (F4, F5)", "text": "Given that plate at 18:00, when I tap the pencil and then Lunch at 13:45, then the sheet closes, the tag says In Plan, Meal and day says Lunch, Sunday, 15 November, 13:45 with no line under it, and the Plan shows Lunch eaten at 13:45 with Skyr & Oats"},
+    {"id": "AC4", "title": "A meal ahead", "text": "Given that plate at 18:00, when I tap the pencil and then Dinner at 20:00, then the tag says In Plan and the Plan shows Dinner planned, counting for nothing until I ate it"},
+    {"id": "AC5", "title": "Undo in place", "text": "Given the plate In Plan in Lunch, when I tap the pencil and Lunch again, then the tag says Draft, Lunch is empty in the Plan and the foods stay on the plate"},
+    {"id": "AC6", "title": "A change saves at once", "text": "Given the plate In Plan in Lunch, when I add a banana, then Lunch in the Plan holds the banana at once and the tag stays In Plan"},
+    {"id": "AC7", "title": "The time is shown", "text": "Given the sheet on a plate in Lunch, when I look at Lunch's row, then it shows 13:45 as text and nothing on the Plate changes it"},
+    {"id": "AC8", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the tag and the sheet show, then Draft, In Plan and every meal row fit"}
+  ],
+  "checks": "Full, with an account in memory: it changes when a meal counts as eaten and saves an eaten meal at every change, so stored data is touched, and the Plate is on the path of most walkthroughs. No release may delete, hide or overwrite stored data: meals eaten before 0.5.1 keep their time and their foods. Unit tests, the build, all walkthroughs, a new one (plate-saves.cjs: AC1 to AC8 at 390 and 360 px, the app opened again after each write, and the metric: taps to an eaten lunch, words about eating on the Plate), the German sweep. About 45 minutes.",
+  "unchanged": [
+    "The product model 3.0, written with DT370's Go: R9's tag and eaten as its block says.",
+    "Chef in the menu and Go on (DT370).",
+    "The add area of the Plate as in 0.4.2: slice C (DT372) changes it.",
+    "A meal that already holds a dish asks once: Replace it, or Add a dish.",
+    "I ate it on a planned meal, in the Plan and on Today.",
+    "Fit to my target on a plate in a meal ahead.",
+    "What is it? and What kind of moment? stay under the meals in the sheet; slice E moves them.",
+    "Recipe builder keeps its own end: Save to My recipes, Update my recipe, Save as a new one."
+  ],
+  "details": [
+    "The sheet holds the days, then Breakfast, Lunch, Dinner and Snack, each with its time and state. A tap on a day keeps it open; a tap on a meal sets it and closes it: the last tap.",
+    "The tag switches by itself both ways: Draft with no meal, In Plan with one. Saved is no longer a word of the Plate.",
+    "A plate put into a meal whose time has passed is eaten at the meal's own time, at once (13:45, not 18:00). The Plan marks it.",
+    "The time of a meal is changed in the Plan, not on the Plate.",
+    "A meal opened from Today or the Plan to change opens In Plan; every change is saved at once.",
+    "Empty plate on a plate In Plan takes the meal out of the plan, so it asks Sure? once.",
+    "DT369 (finding F2) is answered by this sheet for the meal; its rest moves with slice E. Proposed: withdraw it with this Go.",
+    "The screens are DT371.2a to DT371.5a on this board; DT371.2d is the Navigator's picture P6.1e."
+  ]
+}
