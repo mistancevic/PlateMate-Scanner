@@ -1,0 +1,39 @@
+{
+  "id": "DT370",
+  "title": "Chef in the bottom menu: one sheet opens every tool; the Plate leaves the menu (slice A)",
+  "short": "Slice A of the redesign (boards P5 and P6, page Testing Navigator). Release 0.5.0, with the product model 3.0",
+  "rel": "Drawn for Coach Milan's Go, 11 December 2026",
+  "story": "When I open the app, I want one place where every job starts, on every screen, so that I find the tool for what I want to do and come back to what I left open.",
+  "ac": [
+    {"id": "AC1", "title": "Chef in the middle", "text": "Given any screen with the bottom menu, when I look at it, then it reads Today, Plan, Chef, Recipes, Explorer, Chef has the hat, and no round button floats over the screen"},
+    {"id": "AC2", "title": "The Chef's sheet", "text": "Given Today, when I tap Chef, then a sheet Chef Mealan, What do you want to do? opens over Today with A meal, Camera, A recipe, Plan, What should I eat now?, the field Ask Chef Mealan and Show me how ›"},
+    {"id": "AC3", "title": "A meal", "text": "Given the sheet and no plate left open, when I tap A meal, then the Plate opens empty and Chef is the open item of the menu"},
+    {"id": "AC4", "title": "The dot", "text": "Given Skyr and Oats on a plate in no meal, when I look at the menu on any screen, then Chef has a dot"},
+    {"id": "AC5", "title": "Go on", "text": "Given that plate, when I tap Chef, then the first line of the sheet is Go on, Skyr & Oats, a draft on the Plate, and a tap on it opens that plate"},
+    {"id": "AC6", "title": "A meal with a plate left open", "text": "Given that plate, when I tap A meal, then the Plate opens with Skyr and Oats on it, as Go on does"},
+    {"id": "AC7", "title": "The other starts", "text": "Given the sheet, when I tap Camera, A recipe, Plan or What should I eat now?, send a line in Ask Chef Mealan, or tap Show me how, then each opens what opens it today: the Plate's camera, the menu Add a recipe of Recipes, Plan, Chef Mealan's chat on the Plate, the conversation with that line, How to"},
+    {"id": "AC8", "title": "A fixed size", "text": "Given a plate left open, when the sheet opens on a phone 360 by 740, then it holds the five starts, Ask, Show me how and one line Go on, and it does not scroll"},
+    {"id": "AC9", "title": "Close", "text": "Given the sheet over Plan, when I tap ✕, outside the sheet or Back, then it closes and Plan is as I left it"},
+    {"id": "AC10", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the menu and the sheet show, then every word fits in its button"}
+  ],
+  "checks": "Full: the bottom menu is shared code, and nearly every walkthrough reaches the Plate through the menu's Plate or through the round button, so a smaller set cannot tell which ones it touches. No stored data changes. Unit tests, the build, all walkthroughs (their helper that taps Plate taps Chef, then A meal), a new one (chef-hub.cjs: AC1 to AC10 at 390 and 360 px, and the metric: no button floats over any screen, every tool one tap from the sheet), the German sweep for the new words. About 45 minutes. What the checks cannot show: whether people find the Plate behind Chef.",
+  "unchanged": [
+    "The Plate itself, as in 0.4.2: slices B and C change it (DT371, DT372).",
+    "The strip Open on Today stays until slice D (DT373) takes it off; Go on carries the same plate.",
+    "Today, Plan, Recipes and Explorer, and the long press on Recipes (DT363).",
+    "Chef Mealan's chat and its answers, on the Plate and in the conversation.",
+    "The address /plate opens the Plate.",
+    "A coach's sixth item, Clients, at the right."
+  ],
+  "details": [
+    "Chef is the open item of the menu while the sheet shows and while a tool it opened shows (the Plate, the camera).",
+    "The dot has one meaning: a plate with foods in no meal, the same condition as the strip Open on Today. No news, no counts.",
+    "Go on names the plate as Today's strip does: its name, else its foods.",
+    "The sheet is a sheet over the screen I am on, not a page. It closes by ✕, by a tap outside it and by Back.",
+    "The hat on Chef is the chef's hat of the round button; the brand mark at the top left stays as it is.",
+    "A recipe opens the same menu as + Add a recipe (New recipe, Screenshot, Link), over the screen, without leaving it.",
+    "The words: A meal, Build it on the Plate; Camera, A meal, or a pack to scan; A recipe, New, from a photo, from a link; Plan, A meal, a day, a trip; What should I eat now?, Chef Mealan suggests a meal; Ask Chef Mealan…; Show me how ›; Go on.",
+    "For a coach with Clients, Chef stands where Plate stands today.",
+    "The screens are DT370.2a to DT370.5f on this board; the sheet is the one of P5 and P6."
+  ]
+}

@@ -176,6 +176,19 @@
       ]
     },
     {
+      "id": "DT370",
+      "title": "Chef in the bottom menu: one sheet opens every tool; the Plate leaves the menu (slice A)",
+      "epic": "chef",
+      "state": "next",
+      "where": "Page 6",
+      "board": "Stories322",
+      "story": "When I open the app, I want one place where every job starts, on every screen, so that I find the tool for what I want to do and come back to what I left open.",
+      "why": "Slice A of the redesign the Navigator chat drew on P5 and P6 (note claude/chef-mealan-navigator-to-build-slices-a-to-d.md, Coach Milan 11 December 2026, 08:13). The Plate had become the hub of several flows and Chef Mealan floats as a round button; the Chef button in the middle of the menu opens one sheet with every start. Its board carries the product model's change for slices A to D (3.0: R10, R8, R9, the words).",
+      "open": [
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.5.0 with the model 3.0, checks Full. Still to decide with the Go: the five starts and their words; the hat and the brand mark; A recipe opens the menu Add a recipe; the releases."
+      ]
+    },
+    {
       "id": "DT369",
       "title": "The pencil sets the meal and only that: a meal folds the rows; Taste and moment move under the foods (finding F2)",
       "epic": "plate",
