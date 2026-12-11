@@ -97,13 +97,13 @@ const PORT = "3195", B = `http://127.0.0.1:${PORT}`;
     await page.goto(B + "/"); await page.waitForTimeout(900);
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
     await page.reload(); await page.waitForTimeout(900);
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(800);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
     if (await page.getByRole("button", { name: /Empty plate/ }).count()) { await page.getByRole("button", { name: /Empty plate/ }).click(); await page.waitForTimeout(400); const yes = page.getByRole("button", { name: /^(Empty it|Yes|Empty)/ }); if (await yes.count()) { await yes.first().click(); await page.waitForTimeout(400); } }
     // Changed by story DT308.3b (0.3.154, board Stories236; Coach Milan 17 November 18:41 Go): the tile Say what you have is gone
     // from the empty Plate; you say your foods in Chef Mealan's chat, through his round icon. Tap the microphone, say them,
     // tap it again: they are sent. He answers with one card, Your foods; + Add puts them on the plate.
     ok(await page.getByRole("button", { name: "Say what you have" }).count() === 0, "an empty Plate has no Say what you have tile any more");
-    await page.locator(".chat-fab").click(); await page.waitForTimeout(400);
+    await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(400);
     const mic = page.locator(".pc-sheet .pc-mic");
     ok(await mic.count() === 1 && await mic.getAttribute("aria-pressed") === "false", "Chef Mealan's chat has a microphone");
     await mic.click(); await page.waitForTimeout(300);

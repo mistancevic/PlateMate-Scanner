@@ -75,9 +75,9 @@ const PORT = "3197", B = `http://127.0.0.1:${PORT}`;
     ok(await page.locator(".weigh-paused").count() === 1 && /Paused while you travel in Belgrade/.test(await page.locator(".weigh-paused").textContent()), "weigh-in paused");
     ok((await page.evaluate(() => localStorage.getItem("chefmealan-region"))) === "munich", "home stays Munich");
     // every tab: the banner
-    for (const t of ["Today", "Plan", "Plate", "Recipes"]) { await page.locator("nav button").filter({ hasText: t }).click(); await page.waitForTimeout(500); ok(await page.locator(".travel-banner").count() === 1 && /Travel mode · Belgrade/.test(await page.locator(".travel-banner").textContent()) && /Hotel, no kitchen · since today/.test(await page.locator(".travel-banner").textContent()), `${t}: the travel banner`); }
+    for (const t of ["Today", "Plan", "Plate", "Recipes"]) { if (t === "Plate") await require("./chef.cjs").toPlate(page, 0); else await page.locator("nav button").filter({ hasText: t }).click(); /* changed by DT370 */ await page.waitForTimeout(500); ok(await page.locator(".travel-banner").count() === 1 && /Travel mode · Belgrade/.test(await page.locator(".travel-banner").textContent()) && /Hotel, no kitchen · since today/.test(await page.locator(".travel-banner").textContent()), `${t}: the travel banner`); }
     // the Plate says where it serves you; Chef Mealan is told with every food request
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     ok(/Belgrade, hotel, no kitchen: Chef Mealan suggests what you can buy and eat as it is/.test(await page.locator(".travel-plate-note").first().textContent()), "the Plate says where it serves you and what the kitchen allows");
     let sent = null;
     await page.route("**/api/swap", (r) => { sent = JSON.parse(r.request().postData() || "{}"); r.fulfill({ status: 200, contentType: "application/json", body: "{\"options\":[]}" }); });

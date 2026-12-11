@@ -28,7 +28,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   await page.goto("http://127.0.0.1:3194/"); await page.waitForTimeout(900);
   const txt = async (sel) => ((await page.locator(sel).first().textContent()) ?? "").replace(/\s+/g, " ");
   const store = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "sarma"));
-  const nav = async (t) => { await page.locator("nav button").filter({ hasText: t }).click(); await page.waitForTimeout(700); };
+  const nav = async (t) => { if (t === "Plate") return require("./chef.cjs").toPlate(page); /* changed by DT370 */ await page.locator("nav button").filter({ hasText: t }).click(); await page.waitForTimeout(700); };
   // two lunches of it
   await nav("Plan");
   for (const k of [1, 2]) {

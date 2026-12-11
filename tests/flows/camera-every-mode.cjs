@@ -20,7 +20,7 @@ seed.items = [];
   await page.addInitScript((s) => { localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "recomp", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" })); localStorage.setItem("chefmealan-camera-auto", "manual"); }, seed);
   await require("./adult.cjs")(page);
   await page.goto("http://127.0.0.1:3199/"); await page.waitForTimeout(800);
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(400);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(400);
   await (await require("./more.cjs")(page, "scan")).click(); await page.waitForTimeout(2500);
 
   // Label: two shots stage, nothing sent, Analyze 2 sends both as one label scan

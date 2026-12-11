@@ -89,7 +89,7 @@ const U = "http://127.0.0.1:3242";
     if (await rc.locator(".letters-row").count()) { await rc.locator(".letters-row").click(); await page.waitForTimeout(400);
       ok(await rc.locator(".nt").count() === 0 && await page.locator(".rq-readout + .nt").count() === 1, "I: the recipe's numbers open under the card, not inside it");
       await rc.locator(".letters-row").click(); await page.waitForTimeout(300); }
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(800);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
     const f0 = await filled(page);
     ok(f0.length <= 1 && !f0.some((t) => /Add/.test(t)), "A: on the Plate no Add in the food list is filled: " + f0.join(", "));
     // ---- E: Back on a Plate step, top left above the step bar, and where it goes ----

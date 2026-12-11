@@ -97,7 +97,7 @@ const BIG = { dish: "Schnitzel with fries", foods: [
   ok(s3.items.length === 0 && !s3.photo && /Today/.test(await text("header, .topbar, main")), "DT127: the plate is empty and the photo gone; back on Today");
   // the restaurant plate: one portion (changed by DT133, 0.2.113: portions, not half)
   read = BIG;
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
   ok(await page.locator(".mp-button").count() === 1, "DT127: the Plate has Photo of my meal next to Manual and Scan");
   await snap(".mp-button");
   // DT247 (0.3.96, board Stories183): a second photo minutes after the lunch asks once; here it is more of that lunch
@@ -114,7 +114,7 @@ const BIG = { dish: "Schnitzel with fries", foods: [
   ok(half.length === 2 && half.some((f) => f.status === "eaten" && f.meal.items[0].grams === 150) && half.some((f) => f.status === "prepared" && /the other portion$/.test(f.meal.title)), "DT133: one portion logged as eaten, the other portion kept on Today");
   // Not mine clears it
   read = READ;
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
   await snap(".mp-button");
   // DT247: again minutes after a meal: it asks once; its own snack this time
   await page.locator(".dish-ask .ca-go button").filter({ hasText: "Its own snack" }).click(); await page.waitForTimeout(400); if (await page.locator(".rv-change .rv-continue").count()) { await page.locator(".rv-change .rv-continue").click(); await page.waitForTimeout(600); }

@@ -34,7 +34,7 @@ const oneList = { url: "https://example.com/bowl/", recipe: { title: "Skyr bowl"
     await require("./adult.cjs")(page);
     const B = "http://127.0.0.1:3220";
     await page.goto(B + "/"); await page.waitForTimeout(900);
-    const read = async (x) => { next = x; await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+    const read = async (x) => { next = x; await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
       await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
       await page.getByLabel("Link to a recipe").fill(x.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200); };
     const heads = (sel) => page.locator(`${sel} .pt-h`).evaluateAll((l) => l.map((e) => e.innerText.replace(/\s+/g, " ").trim()));

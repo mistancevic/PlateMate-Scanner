@@ -67,7 +67,7 @@ const SHOTS = process.env.SHOTS || "";
   const tall = (loc) => loc.evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44));
   try {
     const page = await open();
-    const fab = page.locator(".chat-fab");
+    const fab = { click: () => require("./chef.cjs").now(page, 0) }; /* changed by DT370: the round button is Chef, then What should I eat now? */
     // the empty Plate: his field is gone from the page
     const main = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, " ");
     ok(await page.locator(".crave").count() === 0 && !/What are you craving|Find ideas/.test(main) && await page.getByRole("button", { name: "Say what you have" }).count() === 0, "DT308.3: on the empty Plate, What are you craving?, his field, Find ideas and Say what you have are gone");
@@ -144,7 +144,7 @@ const SHOTS = process.env.SHOTS || "";
 
     // one of your own recipes from the chat
     const p2 = await open(); crave = []; said = [];
-    await p2.locator(".chat-fab").click(); await p2.waitForTimeout(400);
+    await require("./chef.cjs").now(p2, 0) /* changed by DT370 */; await p2.waitForTimeout(400);
     await ask(p2, "chocolate"); await p2.waitForTimeout(1500);
     await cardOf(p2, "Chocolate banana oat bowl").locator(".pc-add").click(); await p2.waitForTimeout(900);
     s = await st(p2);
@@ -153,7 +153,7 @@ const SHOTS = process.env.SHOTS || "";
 
     // DT308.3b: the foods you have
     const p3 = await open(); crave = []; said = [];
-    await p3.locator(".chat-fab").click(); await p3.waitForTimeout(400);
+    await require("./chef.cjs").now(p3, 0) /* changed by DT370 */; await p3.waitForTimeout(400);
     await ask(p3, "chicken breast, rice"); await p3.waitForTimeout(1500);
     const g3 = await groups(p3);
     ok(g3.join(" | ") === "Your foods | Chef Mealan's ideas with them", "DT308.3b: he read your words as foods: Your foods, then Chef Mealan's ideas with them: " + g3.join(" | "));
@@ -169,7 +169,7 @@ const SHOTS = process.env.SHOTS || "";
     // in Serbian and German
     for (const [lang, field, ideas, foods] of [["sr-Latn", "Upiši ili reci šta ti se jede ili šta imaš", "Ideje od Chef Mealana sa njima", "Tvoje namirnice"], ["de", "Tipp oder sag, worauf du Lust hast oder was du hast", "Ideen von Chef Mealan damit", "Deine Lebensmittel"]]) {
       const q = await open(lang);
-      await q.locator(".chat-fab").click(); await q.waitForTimeout(400);
+      await require("./chef.cjs").now(q, 0) /* changed by DT370 */; await q.waitForTimeout(400);
       const ph = await q.locator(".pc-input input").getAttribute("placeholder");
       await ask(q, "chicken breast, rice"); await q.waitForTimeout(1500);
       const gg = await groups(q);

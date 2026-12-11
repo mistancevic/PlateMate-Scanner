@@ -24,7 +24,7 @@ seed.foods = [flip("fa", "Protein Flips Salt & Vinegar Flavour", "", undefined),
   console.log("after merge:", foods.length, foods.map((f) => [f.name, f.brand, f.barcode]));
   // the barcode now opens the existing card
   await page.locator(".sheet-backdrop").first().click({ position: { x: 5, y: 5 } }).catch(() => {}); await page.waitForTimeout(200);
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(300);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await (await require("./more.cjs")(page, "scan")).click(); await page.waitForTimeout(1500);
   await page.getByRole("button", { name: /^Barcode$/ }).click(); await page.waitForTimeout(300);
   await page.locator('input[aria-label^="Type t"]').fill("4260345270123"); await page.keyboard.press("Enter"); await page.waitForTimeout(800);

@@ -4,6 +4,8 @@
 // else happens. A short tap on Plate still opens the Plate. The camera's own row of modes has the same order. The Plate icon
 // is a plate that is also a shutter, between a fork and a knife. Closing the camera without a photo brings you back to
 // where you held the button.
+// Changed by DT370 (0.4.3, board Stories322): Plate left the bottom menu. The menu of the camera opens from Camera in the Chef's
+// sheet (Chef, then Camera); a long press on Chef opens the Plate. The checks of DT309 on the menu itself stay.
 // HOWTO: scanAnywhere. DT329 (0.3.166, board DT329): How to's Scan a pack from any screen teaches this long press.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -52,28 +54,30 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const text = async (sel = "main") => ((await page.locator(sel).first().textContent()) ?? "").replace(/\s+/g, " ");
   const st = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const pick = async (when) => { await page.locator(".camera-ui input[type=file]").setInputFiles({ name: "plate.jpg", mimeType: "image/jpeg", buffer: withExif(when) }); await page.waitForTimeout(1200); };
-  const toPlate = async () => { await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600); };
+  const toPlate = async () => { await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600); };
   const chips = async () => (await page.locator(".pa-chip").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
 
-  const plateBtn = () => page.locator("nav.bottom-nav button").filter({ hasText: "Plate" });
-  const hold = async (ms) => { const bx = await plateBtn().boundingBox(); await page.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); await page.waitForTimeout(400); };
+  const plateBtn = () => page.locator('nav.bottom-nav [data-nav="chef"]');
+  // DT370: ms of 700 opens the camera's menu from the Chef's sheet; a short ms is a long press on Chef, which opens the Plate
+  const hold = async (ms) => { if (ms >= 500) { await require("./chef.cjs").camera(page, 400); return; } return require("./chef.cjs").hold(page, 500); };
+  const holdOld = async (ms) => { const bx = await plateBtn().boundingBox(); await page.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); await page.waitForTimeout(400); };
   const onToday = async () => await page.locator("nav.bottom-nav button.active").textContent();
   await page.goto(U + "/"); await page.waitForTimeout(1500);
   await page.locator("nav.bottom-nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(600);
 
   // the icon
-  ok(await plateBtn().locator("svg.plate-icon").count() === 1 && await plateBtn().locator("svg.plate-icon circle").count() === 3 && await plateBtn().locator("svg.plate-icon path").count() === 3 && (await plateBtn().textContent()).trim() === "Plate", "DT309: the Plate icon is a plate with a shutter, a fork and a knife; the word stays Plate");
+  ok(await plateBtn().locator("svg").count() >= 1 && (await plateBtn().textContent()).trim() === "Chef", "DT370: the middle of the bar is Chef, with the hat (the Plate icon of DT309 left the bar)");
 
   // a long press opens the menu, and nothing else
   await hold(700);
   const menu = page.locator(".plate-cam-menu");
-  ok(await menu.count() === 1 && /Today/.test(await onToday()) && await page.locator(".camera-modal").count() === 0, "DT309: a long press on Plate opens the menu; the Plate and the camera stay closed");
+  ok(await menu.count() === 1 && /Today/.test(await onToday()) && await page.locator(".camera-modal").count() === 0, "DT309, DT370: Camera in the Chef's sheet opens the menu; the Plate and the camera stay closed");
   const names = (await menu.locator(".plate-cam-mode").allTextContents()).map((s) => s.trim());
   ok(names.join() === "Group,Barcode,Label,Meal" && (await menu.locator(".plate-cam-top b").textContent()) === "Open the camera" && await menu.locator(".plate-cam-mode svg").count() === 4, "DT309: Open the camera, with Group, Barcode, Label, Meal from left to right, each with its icon: " + names.join());
   const xb = await menu.locator(".plate-cam-x").boundingBox(), sizes = await menu.locator(".plate-cam-mode").evaluateAll((xs) => xs.map((x) => x.getBoundingClientRect().height));
   ok(xb.width >= 44 && xb.height >= 44 && sizes.every((h) => h >= 44) && await menu.locator(".plate-cam-x").getAttribute("aria-label") === "Close", "DT309: the X and the modes are at least 44 px; the X says Close");
   const mb = await menu.boundingBox(), pb = await plateBtn().boundingBox();
-  ok(mb.y + mb.height <= pb.y + 12 && Math.abs((mb.x + mb.width / 2) - (pb.x + pb.width / 2)) < 30, "DT309: the menu sits above the Plate icon");
+  ok(mb.y + mb.height <= pb.y + 12 && Math.abs((mb.x + mb.width / 2) - (pb.x + pb.width / 2)) < 30, "DT309, DT370: the menu sits above Chef, in the middle");
 
   // 0.3.155 (Coach Milan 17 November 20:30: the long press selected the word Open on his phone): nothing in the menu can be selected
   ok(await page.locator(".plate-cam-back").evaluate((x) => getComputedStyle(x).userSelect) === "none" && await page.locator(".plate-cam-top b").evaluate((x) => getComputedStyle(x).userSelect) === "none", "0.3.155: the menu and the layer behind it cannot be selected by the press");
@@ -86,7 +90,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
 
   // a short tap still opens the Plate
   await hold(120);
-  ok(await page.locator(".plate-cam-menu").count() === 0 && /Plate/.test(await onToday()), "DT309: a short tap on Plate opens the Plate, as always");
+  ok(await page.locator(".plate-cam-menu").count() === 0 && /Chef/.test(await onToday()) && /\/plate$/.test(page.url()), "DT370 AC10: a long press on Chef opens the Plate at once");
   await page.locator("nav.bottom-nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(500);
 
   // a mode opens the camera in that mode, in the same order as the menu
@@ -108,12 +112,12 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await page.locator(".plate-cam-menu .plate-cam-mode").filter({ hasText: "Meal" }).click(); await page.waitForTimeout(1500);
   await page.locator("#camera-shutter-button").click(); await page.waitForTimeout(700);
   await page.locator(".cam-analyze").click(); await page.waitForTimeout(1500);
-  ok(await page.locator(".pa-screen").count() === 1 && /Plate/.test(await onToday()) && sent.length === 0, "DT309: a photo taken this way waits on the Plate's photo screen, as from Photo of my meal");
+  ok(await page.locator(".pa-screen").count() === 1 && /Chef/.test(await onToday()) && sent.length === 0, "DT309: a photo taken this way waits on the Plate's photo screen, as from Photo of my meal");
 
   // in Serbian and German
   for (const [lang, title, list] of [["sr-Latn", "Otvori kameru", "Grupa,Bar kod,Deklaracija,Obrok"], ["de", "Kamera öffnen", "Gruppe,Barcode,Etikett,Mahlzeit"]]) {
     await page.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await page.goto(U + "/"); await page.waitForTimeout(1500);
-    const pb2 = await page.locator("nav.bottom-nav button").nth(2).boundingBox(); await page.mouse.move(pb2.x + pb2.width / 2, pb2.y + pb2.height / 2); await page.mouse.down(); await page.waitForTimeout(700); await page.mouse.up(); await page.waitForTimeout(400);
+    await require("./chef.cjs").camera(page, 400); /* changed by DT370 */
     const got = (await page.locator(".plate-cam-menu .plate-cam-mode").allTextContents()).map((s) => s.trim()).join();
     ok((await page.locator(".plate-cam-top b").textContent().catch(() => "")) === title && got === list, `DT309: the menu in ${lang}: ${title}; ${got}`);
   }

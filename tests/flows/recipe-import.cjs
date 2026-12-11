@@ -159,7 +159,7 @@ const U = "http://127.0.0.1:3209";
 
   // IM7: an Instagram link: the real server refuses it, with the next step
   await page.unroute("**/api/recipe/read");
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
   await page.locator(".plate-card").getByRole("button", { name: "Link" }).click();
   await page.locator(".in-card input").fill("https://www.instagram.com/p/abc123/");
   await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);

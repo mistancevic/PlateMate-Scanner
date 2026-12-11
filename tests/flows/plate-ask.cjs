@@ -65,7 +65,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const text = async (sel = "main") => ((await page.locator(sel).first().textContent()) ?? "").replace(/\s+/g, " ");
   const st = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const pick = async (when) => { await page.locator(".camera-ui input[type=file]").setInputFiles({ name: "plate.jpg", mimeType: "image/jpeg", buffer: withExif(when) }); await page.waitForTimeout(1200); };
-  const toPlate = async () => { await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600); };
+  const toPlate = async () => { await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600); };
   const chips = async () => (await page.locator(".pa-chip").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
 
   const typed = async () => { await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = (re) => s.foods.find((x) => re.test(x.name));
@@ -122,7 +122,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await page.locator(".ask-back").click(); await page.waitForTimeout(600);
   s = await st();
   ok(s.items.length === 2 && s.title === "Eggs and oats" && await page.locator(".plate-ask").count() === 0, "DT131, as DT313 changed it: Back to the recipe: nothing changes");
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
   // an empty plate: no question
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1500);
   await shoot();

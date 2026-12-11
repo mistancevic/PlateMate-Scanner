@@ -12,7 +12,7 @@ const seed = JSON.parse(fs.readFileSync(require("node:path").resolve(__dirname, 
   await page.addInitScript((s) => { localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "recomp", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" })); localStorage.setItem("chefmealan-camera-auto", "manual"); /* the auto shot has its own walkthrough; here the shutter counts */ }, seed);
   await require("./adult.cjs")(page);
   await page.goto("http://127.0.0.1:3180/"); await page.waitForTimeout(800);
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(400);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(400);
   await (await require("./more.cjs")(page, "scan")).click(); await page.waitForTimeout(2500);
   // JOURNEY INVARIANT (Milan, 4 October 2026): Scan opens the single-product camera, Label, where several sides of one product stage
   // and go as one read; Several products is the explicit choice, never the default, whatever mode was used before. Never rewrite these lines to fit a change.

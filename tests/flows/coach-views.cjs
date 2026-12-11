@@ -36,7 +36,7 @@ const PORT = "3340", U = `http://127.0.0.1:${PORT}`;
   await require("./adult.cjs")(page);
   // 1. the bar for everyone: five tabs, Explorer fifth; the menu without Explorer
   await page.goto(U + "/"); await page.waitForTimeout(1200);
-  ok(await bar() === "Today,Plan,Plate,Recipes,Explorer", "the client's bar: Today, Plan, Plate, Recipes, Explorer: " + await bar());
+  ok(await bar() === "Today,Plan,Chef,Recipes,Explorer", "the client's bar: Today, Plan, Chef, Recipes, Explorer (DT370): " + await bar());
   const hs = await page.locator(".bottom-nav button").evaluateAll((xs) => xs.map((x) => Math.round(x.getBoundingClientRect().height)));
   ok(hs.length === 5 && hs.every((h) => h >= 44), "five tabs, 44 px or more: " + hs.join(","));
   await page.getByRole("button", { name: "Menu" }).first().click(); await page.waitForTimeout(400);
@@ -71,7 +71,7 @@ const PORT = "3340", U = `http://127.0.0.1:${PORT}`;
   await an.getByRole("button", { name: "Got it" }).click(); await page.waitForTimeout(400);
   // 4. DT210 (0.3.50, board Stories157): no switch; the coach's bar has six tabs, Clients the sixth; a client's page has tabs
   await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1200);
-  ok(await page.getByRole("radiogroup", { name: "Which view" }).count() === 0 && await bar() === "Today,Plan,Plate,Recipes,Explorer,Clients", "the coach: no switch, six tabs, Clients the sixth: " + await bar());
+  ok(await page.getByRole("radiogroup", { name: "Which view" }).count() === 0 && await bar() === "Today,Plan,Chef,Recipes,Explorer,Clients", "the coach: no switch, six tabs, Clients the sixth: " + await bar());
   const ws = await page.locator(".bottom-nav button").evaluateAll((xs) => xs.map((x) => Math.round(x.getBoundingClientRect().width)));
   ok(ws.length === 6 && ws.every((w) => w >= 44), "six tabs, each 44 px or more wide: " + ws.join(","));
   await page.locator(".bottom-nav button").filter({ hasText: "Clients" }).click(); await page.waitForTimeout(800);

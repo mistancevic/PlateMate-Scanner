@@ -54,7 +54,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
   const reopen = async (p, url) => { await p.goto(U + url); await sleep(1600); };
   const main = async (p) => (await p.locator("main").innerText()).replace(/\s+/g, " ");
   const stepsCard = (p) => p.locator(".plate-steps");
-  const tab = async (p, name) => { await p.locator("nav button").filter({ hasText: name }).click(); await sleep(900); };
+  const tab = async (p, name) => { if (name === "Plate") return require("./chef.cjs").toPlate(p, 900); /* changed by DT370 */ await p.locator("nav button").filter({ hasText: name }).click(); await sleep(900); };
   try {
     // ---- AC4: steps on a plate with foods make it a recipe ----
     let { ctx, p } = await open("/plate", { plate: bowl });

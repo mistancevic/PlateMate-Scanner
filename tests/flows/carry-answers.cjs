@@ -91,9 +91,9 @@ const U = "http://127.0.0.1:3237";
     await page.getByRole("dialog").getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(400);
 
     // ---- Chef Mealan's ideas get the two lists ----
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(800);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
     // Changed by story DT308.3 (0.3.154, board Stories236): Chef Mealan is asked through his round icon, in his chat over the Plate
-    await page.locator(".chat-fab").click(); await page.waitForTimeout(400); await page.locator(".pc-input input").fill("tiramisu"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
+    await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(400); await page.locator(".pc-input input").fill("tiramisu"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
     ok(asked.length === 1 && JSON.stringify(asked[0].carried) === JSON.stringify({ light: ["DaaM good protein crêpes"], heavy: ["Sarma"] }), "the craving's idea is asked with the lists: light, the crêpes; heavy, Sarma");
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);
   } catch (e) { ok(false, "ran to the end: " + e.message.split("\n")[0]); }

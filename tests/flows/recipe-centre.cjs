@@ -48,7 +48,7 @@ const U = "http://127.0.0.1:3217";
   await page.route("**/api/steps", (r) => { asks.push(JSON.parse(r.request().postData() || "{}")); r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ steps: ["Mix {1} and {2}; press into a tin.", "Beat {3} with {4} until smooth.", "Spread on the crust and chill 6 hours."], marks: [{ kind: "same", why: "" }, { kind: "same", why: "" }, { kind: "same", why: "" }] }) }); });
   const text = (sel) => page.locator(sel).first().textContent().then((t) => t.replace(/\s+/g, " "));
   const shot = async (name, sel) => { if (!process.env.SHOTS) return; await page.evaluate(() => document.querySelectorAll(".chat-fab, .bottom-nav, .toast").forEach((x) => (x.style.display = "none"))); await page.locator(sel).first().screenshot({ path: path.join(process.env.SHOTS, `${name}.png`) }); await page.evaluate(() => document.querySelectorAll(".chat-fab, .bottom-nav").forEach((x) => (x.style.display = ""))); };
-  const nav = async (name) => { await page.locator("nav button").filter({ hasText: name }).click(); await page.waitForTimeout(700); };
+  const nav = async (name) => { if (name === "Plate") return require("./chef.cjs").toPlate(page); /* changed by DT370 */ await page.locator("nav button").filter({ hasText: name }).click(); await page.waitForTimeout(700); };
 
   // RP5: Today has no camera; the Plate: Manual, then Scan
   await page.goto(U + "/"); await page.waitForTimeout(1500);

@@ -62,7 +62,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const text = async (sel = "main") => ((await page.locator(sel).first().textContent()) ?? "").replace(/\s+/g, " ");
   const st = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const pick = async (when) => { await page.locator(".camera-ui input[type=file]").setInputFiles({ name: "plate.jpg", mimeType: "image/jpeg", buffer: withExif(when) }); await page.waitForTimeout(1200); };
-  const toPlate = async () => { await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600); };
+  const toPlate = async () => { await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600); };
   const chips = async () => (await page.locator(".pa-chip").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
 
   // the Plate's Photo of my meal opens the meal camera (DT138: no longer on Today)

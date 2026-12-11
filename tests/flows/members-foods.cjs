@@ -91,7 +91,7 @@ const U = "http://127.0.0.1:3267";
   const prod = await page.evaluate(async () => (await fetch("/api/product/3850102001234")).json());
   ok(prod.members === true && prod.product_name === "Tuna in brine, drained" && prod.source === "Members' foods · checked by a member" && prod.updatedAt === undefined && prod.calories === 105, "DT115: a barcode a member checked answers from the catalogue: " + prod.source);
   // the swap list on the Plate: the same tuna in another state leads, with the difference per can
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(900);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(900);
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.foods.push({ ...s.foods.find((f) => f.name === "Tuna in water, drained"), id: "sr-tuna", name: "Tunjevina u maslinovom ulju", brand: "Eva", barcode: undefined, aliases: ["tuna", "thunfisch"] }); localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
   await page.reload(); await page.waitForTimeout(1500);
   await (await require("./more.cjs")(page)).fill("tuna"); await page.waitForTimeout(500);

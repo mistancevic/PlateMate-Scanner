@@ -45,7 +45,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
   await page.route("**/api/members/foods**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, foods: [] }) }));
   const text = async (sel = "main") => ((await page.locator(sel).first().textContent()) ?? "").replace(/\s+/g, " ");
   const st = () => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-  const toPlate = async () => { await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600); };
+  const toPlate = async () => { await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600); };
   const chips = async () => (await page.locator(".pa-chip").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
 
 
@@ -101,7 +101,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     ok(await page.locator(".plate-card .add-more-open").count() === 1, "DT308.7: a recipe on the plate has + Add more to your plate too");
     // DT310: a chosen chip is light blue with a dark blue border and a tick
     await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Tap again to empty/ }).click(); await page.waitForTimeout(500);
-    await page.locator("nav.bottom-nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(600);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     await page.locator(".mp-button").click(); await page.waitForTimeout(1500);
     await page.locator("#camera-shutter-button").click(); await page.waitForTimeout(700);
     await page.locator(".cam-analyze").click(); await page.waitForTimeout(1500);

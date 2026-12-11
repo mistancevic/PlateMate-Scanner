@@ -61,7 +61,7 @@ const READS = [
     const file = { name: "plate.jpg", mimeType: "image/jpeg", buffer: PLATE };
     // ---- 1. a photo read as Exploring is kept as Served ----
     await page.goto(U + "/"); await page.waitForTimeout(900);
-    await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(800);
+    await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
     await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
     await page.locator(".camera-ui input[type=file]").setInputFiles(file); await page.waitForTimeout(1200);
     await require("./just-looking.cjs")(page);

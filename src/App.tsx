@@ -24,7 +24,8 @@ const backInFront = (): Promise<void> => new Promise((done) => {
   const t = window.setInterval(() => { if (ok()) { window.clearInterval(t); done(); } }, 500);
   window.setTimeout(() => { window.clearInterval(t); done(); }, 120000);
 });
-import { plateStatus } from "./plateStatus";
+import { plateStatus, draftWaits, draftName, chefOnce, chefOnceKey } from "./plateStatus";
+import { ChefSheet, type ChefStart } from "./components/ChefSheet";
 import { CookStrip } from "./components/CookStrip";
 import { startMark, startWait } from "./startTimes";
 import { wholeOnPlate } from "./counted";
@@ -335,8 +336,11 @@ export default function App() {
     [servedGo, setServedGo] = useState<string | null>(null),
     [mixQuestion, setMixQuestion] = useState<string | null>(null),
     [camera, setCamera] = useState(false),
-    // DT309 (0.3.153): the small menu a long press on Plate opens
+    // DT309 (0.3.153): the small menu of the camera; DT370 (0.4.3): opened by Camera in the Chef's sheet
     [camMenu, setCamMenu] = useState(false),
+    // DT370 (0.4.3, board Stories322): the Chef's sheet over the screen I am on, and its once line (AC11)
+    [chefOpen, setChefOpen] = useState(false),
+    [chefLine, setChefLine] = useState(false),
     // DT130 (0.2.110): a photo picked from Your photos in the meal camera, waiting on the Plate for whose plate and when
     [photoAsk, setPhotoAsk] = useState<{ image: string; at: string; taken?: boolean; more?: string[]; saved?: boolean; note?: string } | null>(null),
     // DT219 (0.3.58): the last photo read found no foods; nothing landed on the Plate
@@ -404,12 +408,13 @@ export default function App() {
   // the menu page on top, and moving between pages (M6): a page already walked goes back to it; up from a page opened
   // straight (the goal from Today) swaps it for its parent; anything else is one step further
   const menuSection: MenuSection | null = menuTrail.length ? menuTrail[menuTrail.length - 1] : null;
-  // DT309: a press of half a second on Plate opens the menu; the tap that ends such a press does not also open the Plate
+  // DT309: a press of half a second opens a menu; the tap that ends such a press does nothing more. DT370 (0.4.3): on Chef
+  // the press opens the Plate at once (AC10): the plate left open, or an empty one
   const holdRef = useRef<{ t: ReturnType<typeof setTimeout> | null; fired: boolean }>({ t: null, fired: false });
   const camBack = useRef<Tab | null>(null);
   const holdEnd = () => { if (holdRef.current.t) { clearTimeout(holdRef.current.t); holdRef.current.t = null; } };
   const plateHold = {
-    onPointerDown: () => { holdEnd(); holdRef.current.fired = false; holdRef.current.t = setTimeout(() => { holdRef.current.t = null; holdRef.current.fired = true; setCamMenu(true); }, 500); },
+    onPointerDown: () => { holdEnd(); holdRef.current.fired = false; holdRef.current.t = setTimeout(() => { holdRef.current.t = null; holdRef.current.fired = true; setChefOpen(false); setMenuSection(null); setTalkOpen(false); setTab("journey"); }, 500); },
     onPointerUp: holdEnd, onPointerLeave: holdEnd, onPointerCancel: holdEnd,
     onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault(),
   };
@@ -2863,12 +2868,30 @@ export default function App() {
       />
     ),
   };
+  const chefDot = draftWaits(state, !!recordNow);
+  const openChef = () => {
+    const k = chefOnceKey(user?.uid ?? ""); let seen = true; try { seen = !!localStorage.getItem(k); localStorage.setItem(k, "1"); } catch {}
+    setChefLine(chefOnce(seen, state)); setChefOpen(true);
+  };
+  // AC7: each start opens what opens it today
+  const chefPick = (st: ChefStart) => {
+    setChefOpen(false);
+    if (st === "recipe") { setRecipeMenu(true); return; }
+    if (st === "camera") { setCamMenu(true); return; }
+    setMenuSection(null); setTalkOpen(false);
+    if (st === "howto") { setMenuSection("howto"); return; }
+    if (st === "plan") { setFilling(null); setTab("plan"); return; }
+    setTab("journey");
+    if (st === "now") setMealanAsk((n) => n + 1);
+  };
   const NAV: { id: Tab; label: string; icon: ReactNode }[] = [
     // the bar (0.2.0, canvas X0 and H, 11 October 2026): Today eats and counts, Plan decides, Plate makes, Recipes keeps; Me and Foods in the top menu
     // 0.2.121: a client sees how many things from the coach wait on Today (notes without Got it, recipes sent)
     { id: "home", label: w("tab.today"), icon: <span className="nav-icon"><Home size={20} />{shownProf.role !== "coach" && fromCoach > 0 && <span className="badge">{fromCoach}</span>}</span> },
     { id: "plan", label: w("tab.plan"), icon: <CalendarDays size={20} /> },
-    { id: "journey" as Tab, label: w("tab.plate"), icon: <PlateIcon /> },
+    // DT370 (0.4.3, board Stories322; model 3.0, R8): Chef in the middle, with the hat; it opens the Chef's sheet. The Plate is a
+    // tool the Chef opens. The dot: a plate with foods in no meal, the condition of Today's strip (AC4)
+    { id: "journey" as Tab, label: w("tab.chef"), icon: <span className="nav-icon chef-icon"><Mark size={18} />{chefDot && <span className="chef-dot" aria-label={w("chef.draftWaits")} />}</span> },
     { id: "recipes", label: w("tab.recipes"), icon: <ChefHat size={20} /> },
     // DT188: Explorer is the fifth tab, for everyone; Foods and Me stay in the menu
     { id: "explorer", label: w("tab.explorer"), icon: <Microscope size={20} /> },
@@ -2995,14 +3018,7 @@ export default function App() {
         {!menuSection && !talkOpen && tab === "journey" && <JourneyScreen key={plateKey} {...screenProps} />}
         {!menuSection && !talkOpen && tab === "explorer" && <div className="explorer-tab">{/* 0.3.58 (Coach Milan 2 November 18:30): no cook strip on Explorer */}<ExplorerScreen {...screenProps} /></div>}
         {talkOpen && <div className="talk-overlay"><OutScreen {...screenProps} tab={tab} ask={talkAsk} clearAsk={() => setTalkAsk(null)} turns={talkTurns} setTurns={(f) => setTalkTurns(f)} close={() => setTalkOpen(false)} toPlate={() => { setTalkOpen(false); setMenuSection(null); setStep("in"); setTab("journey"); }} /></div>}
-        {!talkOpen && (
-          <button className="chat-fab" aria-label={w("app.chefMealan")} onClick={() => {
-            // one door: on a plate with food it answers about the plate; anywhere else it's the conversation
-            // DT308.3 (0.3.154): on the empty Plate his chat opens over the Plate; the Plate decides
-            if (!menuSection && tab === "journey" && (step === "in" || step === "recipe") && (state.items.length > 0 || step === "in")) setMealanAsk((n) => n + 1);
-            else setTalkOpen(true);
-          }}><Mark size={30} color="var(--surface)" /></button>
-        )}
+        {/* DT370 (0.4.3): no round button; Chef in the bottom menu opens every start (What should I eat now?, Ask Chef Mealan) */}
         {!menuSection && !talkOpen && tab === "me" && <MeScreen {...screenProps} />}
         {!menuSection && !talkOpen && tab === "clients" && <ClientsScreen {...screenProps} />}
         {!menuSection && !talkOpen && tab === "meal" && <MealScreen {...screenProps} />}
@@ -3034,17 +3050,21 @@ export default function App() {
         {NAV.map((n) => (
           <button
             key={n.id}
-            className={!menuSection && (tab === n.id || (n.id === "journey" && (tab === "meal" || tab === "chef"))) ? "active" : ""}
-            aria-current={!menuSection && tab === n.id ? "page" : undefined}
-            data-nav={n.id}
+            className={(n.id === "journey" && chefOpen) || (!chefOpen && !menuSection && (tab === n.id || (n.id === "journey" && (tab === "meal" || tab === "chef")))) ? "active" : ""}
+            aria-current={!chefOpen && !menuSection && tab === n.id ? "page" : undefined}
+            data-nav={n.id === "journey" ? "chef" : n.id}
             {...(n.id === "journey" ? plateHold : n.id === "recipes" ? recipesHold : {})}
-            onClick={() => { if ((n.id === "journey" || n.id === "recipes") && holdRef.current.fired) { holdRef.current.fired = false; return; } if (n.id === "recipes" && tab === "recipes") setRecipesHome((k) => k + 1); setMenuSection(null); setTalkOpen(false); if (n.id !== "journey") setFilling(null); setTab(n.id); }}
+            onClick={() => { if ((n.id === "journey" || n.id === "recipes") && holdRef.current.fired) { holdRef.current.fired = false; return; }
+              if (n.id === "journey") { if (chefOpen) setChefOpen(false); else openChef(); return; }
+              setChefOpen(false); if (n.id === "recipes" && tab === "recipes") setRecipesHome((k) => k + 1); setMenuSection(null); setTalkOpen(false); setFilling(null); setTab(n.id); }}
           >
             {n.icon}
             <span>{n.label}</span>
           </button>
         ))}
       </nav>
+      {chefOpen && <ChefSheet draft={chefDot ? draftName(state, w("meal.meal")) : null} once={chefLine} close={() => setChefOpen(false)} pick={chefPick}
+        ask={(q) => { setChefOpen(false); setTalkAsk({ q }); setTalkOpen(true); }} />}
       {recipeMenu && <RecipeAddMenu close={() => setRecipeMenu(false)} pick={(st) => { setRecipeMenu(false); startRecipe(st); }} />}
       {camMenu && <PlateCamMenu meal={screenProps.ai.on} close={() => setCamMenu(false)} pick={(m) => {
         // DT309: the camera opens in the chosen mode, as the Plate's camera: what it reads lands on the plate. Closing it

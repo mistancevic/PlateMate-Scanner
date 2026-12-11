@@ -41,7 +41,7 @@ const PORT = "3303", U = `http://127.0.0.1:${PORT}`;
   await page.reload(); await page.waitForTimeout(1500);
   ok(/^Breakfast/.test(await readout()), "after a reload: still breakfast: " + (await readout()).slice(0, 30));
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(800);
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(1000);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(1000);
   ok(/^Breakfast/.test(await readout()), "after Plan and back: still breakfast");
   ok(!/dinner/i.test((await page.locator("main").textContent()) || ""), "nothing on the Plate speaks of dinner");
   await require("./just-looking.cjs")(page);

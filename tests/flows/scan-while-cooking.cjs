@@ -35,7 +35,7 @@ const PORT = "3395", U = `http://127.0.0.1:${PORT}`;
     await page.goto(U + "/"); await page.waitForTimeout(900);
     return { ctx, page };
   };
-  const nav = (page, t) => page.locator("nav button").filter({ hasText: t }).first().click();
+  const nav = (page, t) => t === "Plate" ? require("./chef.cjs").toPlate(page, 0) /* changed by DT370 */ : page.locator("nav button").filter({ hasText: t }).first().click();
   const store = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const main = (page) => page.locator("main").textContent();
   const scanSkyr = async (page) => {

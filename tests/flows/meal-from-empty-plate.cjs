@@ -27,7 +27,7 @@ seed.items = [];
   const shot = async (n) => page.screenshot({ path: `/tmp/f2-${n}.png`, fullPage: true });
   const click = async (text) => { await page.getByRole("button", { name: text }).first().click({ timeout: 4000 }); await page.waitForTimeout(400); };
   const step = async (name, fn) => { try { await fn(); console.log("ok  ", name); } catch (e) { console.log("FAIL", name, "->", e.message.split("\n")[0]); await shot("fail-" + name.replace(/\W+/g, "_")); } };
-  await step("plate", async () => { await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(400); });
+  await step("plate", async () => { await require("./chef.cjs").toPlate(page); await page.waitForTimeout(400); });
   await step("add first food", async () => { await page.locator(".row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
   await step("add second food", async () => { await (await require("./more.cjs")(page)).fill("Rice"); await page.waitForTimeout(300); await page.locator(".add-more .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); }); // DT308 Release 2 (0.3.155): under + Add more to your plate
   await shot("1-plate");

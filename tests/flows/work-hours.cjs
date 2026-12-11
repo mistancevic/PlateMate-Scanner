@@ -94,8 +94,7 @@ const PORT = "3319", U = `http://127.0.0.1:${PORT}`;
     ok(pe.plan[2].kind === "strength" && pe.plan[2].when === "evening" && pe.plan[1].kind === "rest", "Move Tuesday to Wednesday keeps its time");
     // the chat knows the work hours
     await page.goto(U + "/"); await page.waitForTimeout(1200);
-    await page.locator(".chat-fab").first().click(); await page.waitForTimeout(800);
-    await page.locator(".talk-overlay .chat-input input").first().fill("When should I eat today?"); await page.locator(".talk-overlay .chat-input").getByRole("button", { name: "Send" }).click(); await page.waitForTimeout(1200);
+    await require("./chef.cjs").ask(page, "When should I eat today?", 1200); /* changed by DT370: the Chef's Ask */
     ok(outBody && outBody.work && outBody.work.from === "16:00" && outBody.work.to === "23:00", "the chat is sent the work hours: " + JSON.stringify(outBody?.work));
     // Me says the hours
     await page.goto(U + "/me"); await page.waitForTimeout(1000);

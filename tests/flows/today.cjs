@@ -64,7 +64,7 @@ seed.feedback = [card("eaten", 0, "Skyr bowl"), card("prepared", 0, "Evening sky
   const dayPd = (await page.locator(".plan-row b").first().textContent()).trim();
   const nums = (await page.locator(".plan-row b").allTextContents()).map((x) => Number(x.replace(/,/g, "")));
   ok(Math.abs(nums[0] - Math.round((nums[2] / nums[1]) * 1000) / 10) <= 0.1, `the day's PD is protein over calories: ${nums[2]} g in ${nums[1]} kcal is ${nums[0]}`);
-  await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(300);
+  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await require("./line.cjs")(page); await page.getByRole("button", { name: /^Before training$/ }).first().click().catch(() => {}); await page.waitForTimeout(200);
   const plateHint = await page.locator(".moment-hint").textContent().catch(() => "");
   await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(300);

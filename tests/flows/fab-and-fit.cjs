@@ -22,13 +22,13 @@ const U = "http://127.0.0.1:3202";
   await require("./adult.cjs")(page);
   // the floating Chef Mealan on a menu page
   await page.goto(U + "/me/goal"); await page.waitForTimeout(1300);
-  ok(await page.locator(".chat-fab").isVisible(), "the floating Chef Mealan shows on a menu page");
-  await page.locator(".chat-fab").click(); await page.waitForTimeout(700);
+  ok(await page.locator('nav [data-nav="chef"]').isVisible() && await page.locator(".chat-fab").count() === 0, "DT370: Chef shows in the bar on a menu page, and no round button");
+  await require("./chef.cjs").ask(page, "What's left today?", 900); /* changed by DT370 */
   ok(await page.locator(".talk-overlay").isVisible(), "a tap opens the conversation over the page");
   ok(!(await page.locator(".menu-title").isVisible()), "the menu page waits underneath");
   await page.goBack(); await page.waitForTimeout(700);
   ok(await page.locator(".talk-overlay").count() === 0 && /Goal/.test(await page.locator(".menu-title").textContent()), "Back closes the conversation and the Goal page is there again");
-  ok(await page.locator(".chat-fab").isVisible(), "and the floating Chef Mealan with it");
+  ok(await page.locator('nav [data-nav="chef"]').isVisible(), "and Chef in the bar with it (DT370)");
   // Fit on a plate already above the target
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
   await require("./set-meal.cjs")(page);

@@ -39,7 +39,7 @@ const tacos = { url: "https://example.com/chicken-tacos/", recipe: { title: "Chi
     await page.goto("http://127.0.0.1:3221/"); await page.waitForTimeout(900);
     return page;
   };
-  const read = async (page, x) => { page.next = x; await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+  const read = async (page, x) => { page.next = x; await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
     await page.getByLabel("Link to a recipe").fill(x.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
     await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200); };
@@ -72,7 +72,7 @@ const tacos = { url: "https://example.com/chicken-tacos/", recipe: { title: "Chi
     // DT125: your copy of the basic food and the table's row are one food, so one row
     ok(await offered(page, "Cottage cheese") === 1 && (await page.locator(".row-basic").filter({ hasText: "Cottage cheese" }).count()) === 0, "cottage cheese is offered for the tacos, once: your copy, the basic food folded into it");
     // a plate of your own: Nutella alone
-    page = await open(); await page.locator("nav button").filter({ hasText: "Plate" }).click(); await page.waitForTimeout(500);
+    page = await open(); await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     await page.locator(".row-food").filter({ hasText: "Nutella" }).getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     const tip = page.locator(".chef-tip");
     ok(await tip.count() === 1, "Chef Mealan's tip shows under your own plate");
