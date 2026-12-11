@@ -87,7 +87,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 11 December 2026, 08:50 (slices A to D drawn as DT370 to DT373; waiting for the Go)
+## State, 11 December 2026, 17:10 (the boards of DT370 to DT373 are settled with him; the build plan is written; he switches the model to code; still no Go typed)
+
+- No code is written. Main holds 0.4.2 as the app; everything since is boards and docs.
+- **Read docs/plan-slices-a-to-d.md first.** It is the plan for the coding: the order (A 0.4.3, B 0.4.4, C 0.4.5, D 0.4.6, each Full), the product model 3.0 before any code, where in the code each slice lands, the stored-data risk of slice B, and the steps of a release.
+- **The Go.** He has not typed Go on DT370. His "For dt370." at 15:58 was not read as one. Ask once before coding. Each slice needs its own Go.
+- **How he wants to work (16:57).** He is overwhelmed by back and forth. One thing pointed at, one thing changed. Say first if more should change. After each change, say what changed and what did not. No new label without proposing it first. Brainstorm before drawing.
+- What was settled today on the boards, in his words and with his Yes, is in the dated lines under "Before that" below: releases stay in 0.4; a planned meal never counts, only intake; the long press on Chef and the line said once (DT370); no line Go on, the tag Draft on the tile A meal (DT370); DT372's actions each with their subject, the clean grouping mode, no buttons on a part, Edit parts, the words Save it to My recipes kept.
+- The canvas is at version 1797005021-e0ae. Read project/canvas.json from the page before publishing it.
+
+## Before that, 11 December 2026, 08:50 (slices A to D drawn as DT370 to DT373; waiting for the Go)
 
 - Main is 0.4.2, no app code since 6 December. Coach Milan 11 December, 08:24: read claude/chef-mealan-navigator-to-build-slices-a-to-d.md (the Navigator chat's redesign, boards P5 and P6 on the page Testing Navigator); draw slice A with the product model block, then B, C and D, one ticket each. Draw is for the design, Go is for code (his word, 08:19).
 - Drawn on Page 6, in Next on the Kanban (canvas 1796975202-b054):
