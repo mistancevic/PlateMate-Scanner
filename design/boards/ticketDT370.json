@@ -1,7 +1,7 @@
 {
   "id": "DT370",
   "title": "Chef in the bottom menu: one sheet opens every tool; the Plate leaves the menu (slice A)",
-  "short": "Slice A of the redesign (boards P5 and P6, page Testing Navigator). Release 0.5.0, with the product model 3.0",
+  "short": "Slice A of the redesign (boards P5 and P6, page Testing Navigator). Release 0.4.3, with the product model 3.0",
   "rel": "Drawn for Coach Milan's Go, 11 December 2026",
   "story": "When I open the app, I want one place where every job starts, on every screen, so that I find the tool for what I want to do and come back to what I left open.",
   "ac": [

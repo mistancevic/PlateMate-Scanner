@@ -69,7 +69,7 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "6000")); agreeH = int(os.environ.get("AGREE_H", "1300"))
 W = t.X(6) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.5.1. The points in Still to decide are drawn as proposed.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.4. The points in Still to decide are drawn as proposed.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT371 The Plate saves by itself: no Save, no word about eating (slice B)",
   "Drawn 11 December 2026 by the build chat, for Coach Milan's Go. Slice B of the Navigator's note (board P6, page Testing Navigator). Pictures from the real app, main 0.4.2, with the change drawn into the real Plate; every picture is the phone's screen, 390 x 844. The menu shows Chef, as DT370 makes it. Kanban: Next.",

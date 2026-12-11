@@ -185,7 +185,7 @@
       "story": "When I open Today, I want to see how my day stands and what I eat today, and nothing else, so that the page tells me where I am at a glance.",
       "why": "Slice D of the redesign (board P6 part 3 of the Navigator chat; finding F15, Today is a salad). Today holds nine kinds of block; news and reminders look like the blocks that matter. Today becomes the Plan's page for today (model 3.0): the day's numbers and today's meals; the rest goes to its subject.",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.5.3, checks Full. Still to decide with the Go: Tomorrow and Earlier; F16 built here; How was it? on an eaten meal's row."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.4.6, checks Full. Still to decide with the Go: Tomorrow and Earlier; F16 built here; How was it? on an eaten meal's row."
       ]
     },
     {
@@ -198,7 +198,7 @@
       "story": "When I start a plate, I want to see that it is empty and how to fill it, a whole meal at once or food by food, so that I put food on it without hunting for the way.",
       "why": "Slice C of the redesign (boards P6.1a, P6.5 and P6.6 of the Navigator chat). An empty plate does not say that food is needed nor how to bring it; three tiles for other tools stand first; See all foods leaves the Plate; a past meal cannot be put on the plate again.",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.5.2, checks Full. Still to decide with the Go: the five with no place in P6 (photo of the meal, Empty plate, Group into parts, Save it to My recipes, Fit to my target on a Draft) and the empty state in place of the grey PD card."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.4.5, checks Full. Still to decide with the Go: the five with no place in P6 (photo of the meal, Empty plate, Group into parts, Save it to My recipes, Fit to my target on a Draft) and the empty state in place of the grey PD card."
       ]
     },
     {
@@ -211,7 +211,7 @@
       "story": "When I put a meal on the Plate, I want to say which meal it is and be done, so that the app keeps it where it belongs without my telling it twice that I ate it.",
       "why": "Slice B of the redesign (board P6 of the Navigator chat). The Plate asks twice whether I ate (F4) and logs at the time of the tap (F5); a Save and the words Eat it and I ate it sit on a builder whose job is to say what the meal is. Builds on the product model 3.0 on DT370's board (R9).",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC8, release 0.5.1, checks Full with an account in memory. Still to decide with the Go: a planned meal that passes; where I skipped it sits; Prepare it on a recipe plate; withdraw DT369."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC8, release 0.4.4, checks Full with an account in memory. Still to decide with the Go: a planned meal that passes; where I skipped it sits; Prepare it on a recipe plate; withdraw DT369."
       ]
     },
     {
@@ -224,7 +224,7 @@
       "story": "When I open the app, I want one place where every job starts, on every screen, so that I find the tool for what I want to do and come back to what I left open.",
       "why": "Slice A of the redesign the Navigator chat drew on P5 and P6 (note claude/chef-mealan-navigator-to-build-slices-a-to-d.md, Coach Milan 11 December 2026, 08:13). The Plate had become the hub of several flows and Chef Mealan floats as a round button; the Chef button in the middle of the menu opens one sheet with every start. Its board carries the product model's change for slices A to D (3.0: R10, R8, R9, the words).",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.5.0 with the model 3.0, checks Full. Still to decide with the Go: the five starts and their words; the hat and the brand mark; A recipe opens the menu Add a recipe; the releases."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.4.3 with the model 3.0, checks Full. Still to decide with the Go: the five starts and their words; the hat and the brand mark; A recipe opens the menu Add a recipe; the releases."
       ]
     },
     {

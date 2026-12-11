@@ -37,7 +37,7 @@ card = [
   ("Proposed", "Today, Plan, Chef, Recipes, Explorer. Chef opens a sheet, Chef Mealan: five starts, Ask, Show me how, and Go on for a plate left open, with a dot on Chef. The Plate is the tool for a meal, opened from the Chef. No round button."),
   ("Looked at, not chosen", "Kitchen as the name: scanning a pack or planning a trip is not kitchen work. Start: not about meals or nutrition (his word, 14:15). The Chef as a page: a sheet keeps my place. Today's items listed in the sheet: it fills and scrolls (P6, 7 December 15:25)."),
   ("Decision", "Board P5, 7 December 2026, 14:19 (Draw); P6 wins where the two differ (no Save). Passed to the build chat on 11 December, 08:13."),
-  ("Still to decide, with the Go", "1. The five starts and their words, as drawn (in Design details).<br>2. The hat on Chef and the brand mark at the top left: both stay (drawn so).<br>3. A recipe opens the menu Add a recipe over the screen I am on.<br>4. The releases: A as 0.5.0 with the model 3.0, then B 0.5.1, C 0.5.2, D 0.5.3."),
+  ("Still to decide, with the Go", "1. The five starts and their words, as drawn (in Design details).<br>2. The hat on Chef and the brand mark at the top left: both stay (drawn so).<br>3. A recipe opens the menu Add a recipe over the screen I am on.<br>4. The releases: A as 0.4.3 with the model 3.0, then B 0.4.4, C 0.4.5, D 0.4.6."),
   ("3. Product model: proposed change", ""),
   ("The block, for slices A to D", model),
   ("How it gets written", "With the Go on this board the build chat writes docs/product-model.md as version 3.0, every line of the block at once, and code starts after that. The boards of DT371 to DT373 build on it. Not in the block: the word Moment, which slice E replaces by events of the day."),
@@ -82,7 +82,7 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "6000")); agreeH = int(os.environ.get("AGREE_H", "1300"))
 W = t.X(6) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.5.0. Empty of decisions until the Go: the points in Still to decide are drawn as proposed.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.3. Empty of decisions until the Go: the points in Still to decide are drawn as proposed.</div>')
 end = t.agreement(ya + 70, W - 76, {**tk, "details": tk["details"]}, agreeH)
 Hc = end + 40
 write(t, sys.argv[1], "DT370 Chef in the bottom menu: one sheet opens every tool (slice A)",
