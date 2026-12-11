@@ -185,7 +185,7 @@
       "story": "When I open Today, I want to see how my day stands and what I eat today, and nothing else, so that the page tells me where I am at a glance.",
       "why": "Slice D of the redesign (board P6 part 3 of the Navigator chat; finding F15, Today is a salad). Today holds nine kinds of block; news and reminders look like the blocks that matter. Today becomes the Plan's page for today (model 3.0): the day's numbers and today's meals; the rest goes to its subject.",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.4.6, checks Full. Still to decide with the Go: Tomorrow and Earlier; F16 built here; How was it? on an eaten meal's row."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.4.7, checks Full. Still to decide with the Go: Tomorrow and Earlier; F16 built here; How was it? on an eaten meal's row."
       ]
     },
     {
@@ -198,7 +198,7 @@
       "story": "When I start a plate, I want to see that it is empty and how to fill it, a whole meal at once or food by food, so that I put food on it without hunting for the way.",
       "why": "Slice C of the redesign (boards P6.1a, P6.5 and P6.6 of the Navigator chat). An empty plate does not say that food is needed nor how to bring it; three tiles for other tools stand first; See all foods leaves the Plate; a past meal cannot be put on the plate again.",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC16, release 0.4.5, checks Full. Redrawn 11 December 10:34 at his word: no More and no row of buttons, each action with its subject: Group into parts on the list's own row, Foods · 2, under Fit to my target (AC9, his word 10:41 and Yes 10:43), Empty plate under the foods (AC14), Save it to My recipes after the steps, last on the Plate (AC15); DT372.6 to DT372.9. 15:24, his word Inside DT372: the grouping mode is cleaned in this ticket (AC10 to AC13): Parts and Done in one row, one line, one picker per food with New part and Optional as choices, the rest of the card hidden until Done. The ticket has AC1 to AC16. Still to decide with the Go: the five with no place in P6 (photo of the meal, Empty plate, Group into parts, Save it to My recipes, Fit to my target on a Draft) and the empty state in place of the grey PD card."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC16, release 0.4.6, checks Full. Redrawn 11 December 10:34 at his word: no More and no row of buttons, each action with its subject: Group into parts on the list's own row, Foods · 2, under Fit to my target (AC9, his word 10:41 and Yes 10:43), Empty plate under the foods (AC14), Save it to My recipes after the steps, last on the Plate (AC15); DT372.6 to DT372.9. 15:24, his word Inside DT372: the grouping mode is cleaned in this ticket (AC10 to AC13): Parts and Done in one row, one line, one picker per food with New part and Optional as choices, the rest of the card hidden until Done. The ticket has AC1 to AC16. Still to decide with the Go: the five with no place in P6 (photo of the meal, Empty plate, Group into parts, Save it to My recipes, Fit to my target on a Draft) and the empty state in place of the grey PD card."
       ]
     },
     {
@@ -211,7 +211,21 @@
       "story": "When I put a meal on the Plate, I want to say which meal it is and be done, so that the app keeps it where it belongs without my telling it twice that I ate it.",
       "why": "Slice B of the redesign (board P6 of the Navigator chat). The Plate asks twice whether I ate (F4) and logs at the time of the tap (F5); a Save and the words Eat it and I ate it sit on a builder whose job is to say what the meal is. Builds on the product model 3.0 on DT370's board (R9).",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC8, release 0.4.4, checks Full with an account in memory. Still to decide with the Go: a planned meal that passes; where I skipped it sits; Prepare it on a recipe plate; withdraw DT369."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC8, release 0.4.5, checks Full with an account in memory. Still to decide with the Go: a planned meal that passes; where I skipped it sits; Prepare it on a recipe plate; withdraw DT369."
+      ]
+    },
+    {
+      "id": "DT374",
+      "title": "The Ask field in the Chef's sheet opens the conversation, with the page's ready-made questions",
+      "epic": "chef",
+      "state": "next",
+      "where": "Page 6",
+      "board": "Stories322",
+      "boardName": "DT370",
+      "story": "When I want to ask Chef Mealan something, I want the ready-made questions of the page I am on, so that a common question is one tap and I can still type my own.",
+      "why": "After 0.4.3 the empty conversation with its questions (Today: Swap dinner for something lighter, What's left today?; Plan: Fill today) had no door from Today: the round button was gone and Ask sent a line first. Coach Milan 11 December 18:34 asked for a take, 18:35 Draw it. Drawn on DT370's board, rows DT370.8 and DT370.9, with its own agreement.",
+      "open": [
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC6, release 0.4.4, checks Middle. Slices B, C, D move to 0.4.5, 0.4.6, 0.4.7."
       ]
     },
     {

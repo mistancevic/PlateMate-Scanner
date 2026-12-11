@@ -1,7 +1,7 @@
 {
   "id": "DT371",
   "title": "The Plate saves by itself: no Save and no word about eating; the tag Draft or In Plan; the pencil sets a meal (slice B)",
-  "short": "Slice B of the redesign (board P6, page Testing Navigator), on top of DT370. Release 0.4.4",
+  "short": "Slice B of the redesign (board P6, page Testing Navigator), on top of DT370. Release 0.4.5",
   "rel": "Drawn for Coach Milan's Go, 11 December 2026",
   "story": "When I put a meal on the Plate, I want to say which meal it is and be done, so that the app keeps it where it belongs without my telling it twice that I ate it.",
   "ac": [
@@ -14,7 +14,7 @@
     {"id": "AC7", "title": "The time is shown", "text": "Given the sheet on a plate in Lunch, when I look at Lunch's row, then it shows 13:45 as text and nothing on the Plate changes it"},
     {"id": "AC8", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the tag and the sheet show, then Draft, In Plan and every meal row fit"}
   ],
-  "checks": "Full, with an account in memory: it changes when a meal counts as eaten and saves an eaten meal at every change, so stored data is touched, and the Plate is on the path of most walkthroughs. No release may delete, hide or overwrite stored data: meals eaten before 0.4.4 keep their time and their foods. Unit tests, the build, all walkthroughs, a new one (plate-saves.cjs: AC1 to AC8 at 390 and 360 px, the app opened again after each write, and the metric: taps to an eaten lunch, words about eating on the Plate), the German sweep. About 45 minutes.",
+  "checks": "Full, with an account in memory: it changes when a meal counts as eaten and saves an eaten meal at every change, so stored data is touched, and the Plate is on the path of most walkthroughs. No release may delete, hide or overwrite stored data: meals eaten before 0.4.5 keep their time and their foods. Unit tests, the build, all walkthroughs, a new one (plate-saves.cjs: AC1 to AC8 at 390 and 360 px, the app opened again after each write, and the metric: taps to an eaten lunch, words about eating on the Plate), the German sweep. About 45 minutes.",
   "unchanged": [
     "The product model 3.0, written with DT370's Go: R9's tag and eaten as its block says.",
     "Chef in the menu and the tag Draft on A meal (DT370).",

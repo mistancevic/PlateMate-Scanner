@@ -1,7 +1,7 @@
 {
   "id": "DT372",
   "title": "The empty Plate and the box Add foods: an empty state with two ways to add a whole meal, one box for food by food (slice C)",
-  "short": "Slice C of the redesign (boards P6.1a, P6.5, P6.6, page Testing Navigator), on top of DT370 and DT371. Release 0.4.5",
+  "short": "Slice C of the redesign (boards P6.1a, P6.5, P6.6, page Testing Navigator), on top of DT370 and DT371. Release 0.4.6",
   "rel": "Drawn for Coach Milan's Go, 11 December 2026",
   "story": "When I start a plate, I want to see that it is empty and how to fill it, a whole meal at once or food by food, so that I put food on it without hunting for the way.",
   "ac": [

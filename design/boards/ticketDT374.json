@@ -1,0 +1,52 @@
+{
+  "id": "DT374",
+  "title": "The Ask field in the Chef's sheet opens the conversation, with the page's ready-made questions",
+  "short": "Ask opens the conversation",
+  "rel": "0.4.4",
+  "story": "When I want to ask Chef Mealan something, I want the ready-made questions of the page I am on, so that a common question is one tap and I can still type my own.",
+  "ac": [
+    {
+      "id": "AC1",
+      "title": "A tap on Ask",
+      "text": "Given the Chef's sheet over Today, when I tap the field Ask Chef Mealan, then the sheet closes and the conversation opens over Today, empty, with the cursor in its field and Today's questions: Swap dinner for something lighter, What's left today?, I'm out, what do I take?"
+    },
+    {
+      "id": "AC2",
+      "title": "From Plan",
+      "text": "Given the sheet over Plan, when I tap Ask Chef Mealan, then the conversation opens with Plan's questions, Fill today first, and its head says Back to the plan"
+    },
+    {
+      "id": "AC3",
+      "title": "From any page",
+      "text": "Given the sheet over Recipes, Explorer, the Plate or a page of the menu, when I tap Ask Chef Mealan, then the conversation opens with that page's questions, as the round button of 0.4.2 opened it there"
+    },
+    {
+      "id": "AC4",
+      "title": "Typing",
+      "text": "Given the conversation opened this way, when I type a question and send it, then it is answered as a question typed in the conversation; nothing is typed in the sheet itself"
+    },
+    {
+      "id": "AC5",
+      "title": "Back",
+      "text": "Given the conversation opened this way, when I tap Close or Back, then I am on the page I was on, and the sheet is closed"
+    },
+    {
+      "id": "AC6",
+      "title": "The same sheet",
+      "text": "Given the sheet, when I look at it, then it holds the same five starts, Ask Chef Mealan and Show me how, the same height, and does not scroll at 360 by 740, in the three languages"
+    }
+  ],
+  "checks": "Middle: one door in the Chef's sheet changes; no stored data. Unit tests, the build, the walkthroughs that open the conversation (chef-hub, chat-kinds, chef-context, chat-then-craving, chat-ticks, fab-and-fit, one-question, safety, safety-setup, two-breakfasts, work-hours and the others that use tests/flows/chef.cjs ask) and a new one (chef-ask.cjs: AC1 to AC6 at 390 and 360). No new words, so no German sweep. About 15 minutes.",
+  "unchanged": [
+    "The sheet of DT370: its starts, its size, the dot and the tag Draft on A meal, the long press on Chef.",
+    "The conversation itself: its head, its questions, its field, its answers, as the round button opened it in 0.4.2.",
+    "Fill the open slots with Chef Mealan on Plan.",
+    "Explorer's chips, which open the conversation with their own line."
+  ],
+  "details": [
+    "The field in the sheet is a door, not a field: it shows Ask Chef Mealan… and the send arrow, and a tap anywhere on it opens the conversation. This is how many apps open their search.",
+    "The conversation opens with the page underneath as its page: its questions and its head are that page's, as the round button gave them in 0.4.2 (Today: Close; Plan: Back to the plan).",
+    "Coach Milan, 11 December 2026, 18:34 to 18:35: asked for a take on the lost questions, then Draw it. The release moves slice B to 0.4.5, C to 0.4.6, D to 0.4.7.",
+    "The screens are DT370.8a to DT370.9b on DT370's board; the conversation pictures are 0.4.2's, the round button hidden and the bar as 0.4.3 shows it."
+  ]
+}

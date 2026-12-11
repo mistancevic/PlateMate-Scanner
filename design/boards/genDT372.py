@@ -84,7 +84,7 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "6000")); agreeH = int(os.environ.get("AGREE_H", "1300"))
 W = t.X(6) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.5. The points in Still to decide are drawn as proposed.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.6. The points in Still to decide are drawn as proposed.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT372 The empty Plate and the box Add foods (slice C)",
   "Drawn 11 December 2026 by the build chat, for Coach Milan's Go. Slice C of the Navigator's note (boards P6.1a, P6.5 and P6.6, page Testing Navigator). Pictures from the real app, main 0.4.2, with the change drawn into the real Plate, and the Navigator's pictures of P6 where they show it; every picture is the phone's screen, 390 x 844 (DT372.2c is taller, to the box). The menu shows Chef (DT370), the tag Draft (DT371). Kanban: Next.",

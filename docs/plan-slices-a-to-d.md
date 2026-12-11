@@ -12,9 +12,10 @@ Written 11 December 2026, 17:10, by the build chat, at Coach Milan's word: "Prep
 | Slice | Ticket | Release | Branch | Checks | New walkthrough |
 |---|---|---|---|---|---|
 | A, Chef in the bottom menu | DT370 | 0.4.3 | pm403 | Full | tests/flows/chef-hub.cjs |
-| B, the Plate saves by itself | DT371 | 0.4.4 | pm404 | Full, with an account in memory | tests/flows/plate-saves.cjs |
-| C, the empty Plate, Add foods, parts | DT372 | 0.4.5 | pm405 | Full | tests/flows/plate-empty.cjs |
-| D, Today clean (F15, F16) | DT373 | 0.4.6 | pm406 | Full | tests/flows/today-clean.cjs |
+| Ask opens the conversation (after A, 11 December 18:35) | DT374 | 0.4.4 | pm404 | Middle | tests/flows/chef-ask.cjs |
+| B, the Plate saves by itself | DT371 | 0.4.5 | pm405 | Full, with an account in memory | tests/flows/plate-saves.cjs |
+| C, the empty Plate, Add foods, parts | DT372 | 0.4.6 | pm406 | Full | tests/flows/plate-empty.cjs |
+| D, Today clean (F15, F16) | DT373 | 0.4.7 | pm407 | Full | tests/flows/today-clean.cjs |
 
 ## 1. With the Go on DT370, first: the product model 3.0
 
@@ -51,7 +52,7 @@ No code before this is written and committed.
 - Walkthroughs: every flow that taps "Plate" in the nav breaks. The helper is `tab(p, name)` in tests/flows/plate157.cjs (line 57, it clicks `nav button` by text). Change the helper so "Plate" means Chef, then A meal (or the long press), and search the other flows for their own nav taps and for `.chat-fab`. Expect many edits; mark them "changed by DT370".
 - New: tests/flows/chef-hub.cjs with its own PORT, AC1 to AC12 at 390 and 360, and the metric (no floating button on any screen; every tool one tap from the sheet; the Plate one long press from any screen).
 
-## 3. Slice B, DT371, 0.4.4
+## 3. Slice B, DT371, 0.4.5
 
 **What the person gets.** No Save, no Save changes, no Eat it, no I ate it on the Plate, nothing pinned at the bottom. The tag says Draft or In Plan. The pencil on Meal and day sets the meal; tapping the same meal again undoes it.
 
@@ -66,13 +67,13 @@ No code before this is written and committed.
 
 **Stored data. This is the risky slice.**
 - It changes when a meal counts as eaten and it writes an eaten meal at every change.
-- Meals eaten before 0.4.4 keep their time and their foods. No release may delete, hide or overwrite stored data.
+- Meals eaten before 0.4.5 keep their time and their foods. No release may delete, hide or overwrite stored data.
 - Checks are Full with an account in memory: load a stored account from before the change, run the flows, open the app again after each write, and compare what is stored.
 - Unit tests for each write path: into a passed meal, into a meal ahead, undo, a change on a plate In Plan, a meal that already holds a dish (it asks once: Replace it, or Add a dish).
 
 **Not in this slice.** Prepare it leaves the Plate (it starts from the meal in the Plan or on Today). What is it? and What kind of moment? stay in the sheet until slice E.
 
-## 4. Slice C, DT372, 0.4.5
+## 4. Slice C, DT372, 0.4.6
 
 **What the person gets.** An empty Plate with an empty state and two ways to add a whole meal, one box Add foods for food by food, a clean grouping mode, and each action with its subject.
 
@@ -92,7 +93,7 @@ No code before this is written and committed.
 - New labels agreed with him: Foods · n, Edit parts, Choose a part for each food, New part…, Not on the plate until I add it, Sure? Empty it, Your plate is empty, From my past meals, Add foods. Any other new label: propose it first.
 - The words guard test counts JSX-looking text. Avoid JSX comments and arrow functions that read like text.
 
-## 5. Slice D, DT373, 0.4.6
+## 5. Slice D, DT373, 0.4.7
 
 **What the person gets.** Today shows My goal with the day's numbers and one block, Today's meals. Everything else moves to its subject.
 
@@ -129,5 +130,5 @@ No code before this is written and committed.
 ## 8. What the checks cannot show
 
 - Whether people find the long press, and whether the Chef in the middle reads as the way to the Plate. The metric for A after release: taps from Today to the first food on the plate, no more than in 0.4.2 with the long press.
-- Whether people trust a Plate with no Save. Watch the first testers on 0.4.4.
+- Whether people trust a Plate with no Save. Watch the first testers on 0.4.5.
 - Whether anyone misses Change and Leave it out on a part. The app logs `parts` with how: "change" and "leave"; the counts are on the server.

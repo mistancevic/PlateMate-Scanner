@@ -87,12 +87,27 @@ y = t.row(y, 6, "A long press on Chef: the Plate at once", "1 press from any scr
 y = t.row(y, 7, "Said once", "the first time the sheet opens", [
   ("a", "n-7a", "The sheet, the first time", "new", N + "one line under What do you want to do?: <b>The Plate is here now, under A meal.</b> It shows once and never again. A new account never sees it. With the tag Draft on A meal the sheet still fits 360 by 740.")],
   [])
+y = t.band(y, "DT374, after 0.4.3 (11 December, 18:35): the Ask field opens the conversation, with the page's ready-made questions")
+y = t.row(y, 8, "From Today: Ask is a door", "Today's questions one tap away again; typing stays", [
+  ("a", "n-8a", "The sheet over Today", "same", "The sheet of 0.4.3, as it is. I tap the field <b>Ask Chef Mealan…</b>."),
+  ("b", "n-8b", "The conversation, empty", "new", N + "the sheet closes and the conversation opens over Today, empty, the cursor in its field, with <b>Today's questions</b>: Swap dinner for something lighter, What's left today?, I'm out, what do I take?. One tap asks one; or I type. This is the conversation the round button opened in 0.4.2.")],
+  ["I tap<br>Ask"])
+y = t.row(y, 9, "From Plan: Fill today is back", "the same door, Plan's questions", [
+  ("a", "n-8c", "The sheet over Plan", "same", "The same sheet over Plan. I tap <b>Ask Chef Mealan…</b>."),
+  ("b", "n-8d", "The conversation, Plan's", "new", N + "the conversation opens with Plan's questions, <b>Fill today</b> first, and its head says Back to the plan. In 0.4.3 these had no door from the Chef's sheet.")],
+  ["I tap<br>Ask"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "6000")); agreeH = int(os.environ.get("AGREE_H", "1300"))
 W = t.X(6) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.3. Empty of decisions until the Go: the points in Still to decide are drawn as proposed.</div>')
 end = t.agreement(ya + 70, W - 76, {**tk, "details": tk["details"]}, agreeH)
+# DT374 (11 December, 18:35): its own agreement, under DT370's, for release 0.4.4
+tk2 = json.load(open(os.path.join(os.path.dirname(__file__), "ticketDT374.json")))
+agreeH2 = int(os.environ.get("AGREE_H2", "900"))
+yb = end + 60
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{yb}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">DT374, the agreement: what gets built, release 0.4.4. The rows DT370.8 and DT370.9 above.</div>')
+end = t.agreement(yb + 70, W - 76, {**tk2, "details": tk2["details"]}, agreeH2)
 Hc = end + 40
 write(t, sys.argv[1], "DT370 Chef in the bottom menu: one sheet opens every tool (slice A)",
   "Drawn 11 December 2026 by the build chat, for Coach Milan's Go. Slice A of the Navigator's note (boards P5 and P6, page Testing Navigator). Pictures from the real app, main 0.4.2, the new menu and the Chef's sheet drawn into the real pages; every picture is the phone's screen, 390 x 844. Kanban: Next.",
