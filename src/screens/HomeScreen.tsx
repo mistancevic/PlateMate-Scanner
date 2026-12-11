@@ -10,7 +10,7 @@ import { CookStrip } from "../components/CookStrip";
 import { OpenBlock, OpenLine, CookOpenLine, cookIsOpen, type MealRow } from "../components/OpenBlock";
 import { calRows } from "../plateCal";
 import { calStateText } from "./PlateCalendar";
-import { draftWaits } from "../plateStatus";
+import { draftName, draftWaits } from "../plateStatus";
 import { travelOn, placeName as placeNameOf } from "../travel";
 import { SetupRow } from "../components/SetupRow";
 import { Fragment, useEffect, useState } from "react";
@@ -216,11 +216,10 @@ export function HomeScreen(p: AppApi) {
   // is left of a batch (the cards moved here). Each stands once: where it stood before, it is not any more.
   const openCook = cookIsOpen(p, !!ckSlot);
   const missedSlots = hasPlanToday ? slots.filter((sl) => !rec.done && rec.open.includes(sl) && held[sl.id] && !held[sl.id].skipped && sl.id !== next?.id && toMin(sl.time) <= nowMin) : [];
-  const foodHead = (i: { food: { name: string } }) => { return i.food.name.split(",")[0].trim(); };
   // B177 (0.3.214, board Stories314): a plate in Draft with foods on it waits here too, to finish it or to empty it
   const draftOpen = draftWaits(state, !!p.recordNow);
   const [emptyAsk, setEmptyAsk] = useState(false);
-  const draftTitle = (state.title || "").trim() && state.title !== "DaaM" ? state.title.trim() : (() => { const n = state.items.map(foodHead); return n.length > 1 ? `${n.slice(0, -1).join(", ")} & ${n[n.length - 1]}` : n[0] ?? w("meal.meal"); })();
+  const draftTitle = draftName(state, w("meal.meal"));
   const emptyDraft = () => { setEmptyAsk(false); p.setPick(null); if (p.filling?.by === "line") p.setFilling(null); p.setState((s) => ({ ...s, items: [], portion: null, title: "", fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, photo: undefined })); };
   // B177: Which meal was it? for a dish cooked with no meal: today's meals, as the pencil shows them, and Snack
   const eatenToday: Record<string, string[]> = {};

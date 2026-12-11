@@ -3963,3 +3963,29 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .pick-bar { display: flex; gap: 8px; align-items: center; margin: 10px 0 4px; }
 .pick-bar .pick-cancel { flex: none; }
 .pick-bar .pick-add { flex: 1; position: static; box-shadow: none; }
+
+/* DT370 (0.4.3, board Stories322): Chef in the bottom menu and its sheet over the screen; the bar stays above the shade */
+.chef-icon { line-height: 0; }
+.chef-dot { position: absolute; top: -3px; right: -5px; width: 9px; height: 9px; border-radius: 50%; background: #e8590c; border: 1.5px solid var(--surface); }
+.chef-back { position: fixed; inset: 0; z-index: 39; background: rgba(var(--ink-rgb), 0.3); }
+.chef-sheet { position: fixed; left: 0; right: 0; bottom: calc(69px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 640px; background: var(--base, #f4f7fd); border-radius: 20px 20px 0 0; box-shadow: 0 -4px 18px rgba(var(--ink-rgb), 0.22); padding: 14px; box-sizing: border-box; }
+.chef-top { display: flex; justify-content: space-between; align-items: center; }
+.chef-name { display: flex; align-items: center; gap: 8px; color: var(--brand-text); }
+.chef-name b { font-size: 19px; }
+.chef-x { min-width: 44px; min-height: 44px; margin: -8px -8px -8px 0; color: var(--muted); }
+.chef-q { margin: 0 0 10px; font-size: var(--fs-body); }
+.chef-once { margin: 0 0 10px; padding: 6px 10px; border-radius: 10px; background: var(--tint); color: var(--brand-text); font-size: var(--fs-body); font-weight: 700; }
+.chef-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chef-tile { display: block; width: 100%; min-height: 70px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left; color: inherit; font: inherit; }
+.chef-tile b { font-size: 15.5px; color: var(--brand-text); }
+.chef-tile small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.chef-tile .plate-status { margin-left: 6px; vertical-align: 1px; }
+.chef-tile.has-draft { border-color: var(--brand); }
+.chef-tile.has-draft small { color: var(--ink); font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chef-tile.wide { grid-column: 1 / -1; min-height: 58px; }
+.chef-askbar { display: flex; align-items: center; gap: 4px; margin: 12px 0 6px; padding: 0 4px 0 14px; min-height: 46px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); }
+.chef-askbar input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; padding: 10px 0; outline: none; }
+.chef-askbar .icon { min-width: 44px; min-height: 44px; color: var(--brand); }
+.chef-askbar .icon:disabled { color: var(--muted); }
+.chef-how { font-weight: 800; padding: 10px 0 2px; min-height: 44px; }
+@media (min-width: 920px) { .chef-sheet { left: 118px; right: auto; bottom: auto; top: 50%; transform: translateY(-50%); width: 420px; border-radius: 20px; } }

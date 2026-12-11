@@ -23824,6 +23824,66 @@
     "plate.tickFood": {
       "text": "{name} markieren",
       "checked": true
+    },
+    "tab.chef": {
+      "text": "Chef",
+      "checked": true
+    },
+    "chef.draftWaits": {
+      "text": "Ein Teller wartet auf dem Teller",
+      "checked": true
+    },
+    "chef.whatDoYouWant": {
+      "text": "Was möchtest du tun?",
+      "checked": true
+    },
+    "chef.plateIsHere": {
+      "text": "Der Teller ist jetzt hier, unter Mahlzeit.",
+      "checked": true
+    },
+    "chef.aMeal": {
+      "text": "Mahlzeit",
+      "checked": true
+    },
+    "chef.aMealSub": {
+      "text": "Stell sie auf dem Teller zusammen",
+      "checked": true
+    },
+    "chef.camera": {
+      "text": "Kamera",
+      "checked": true
+    },
+    "chef.cameraSub": {
+      "text": "Eine Mahlzeit oder eine Packung zum Scannen",
+      "checked": true
+    },
+    "chef.aRecipe": {
+      "text": "Ein Rezept",
+      "checked": true
+    },
+    "chef.aRecipeSub": {
+      "text": "Neu, aus einem Foto, aus einem Link",
+      "checked": true
+    },
+    "chef.planSub": {
+      "text": "Eine Mahlzeit, ein Tag, eine Reise",
+      "checked": true
+    },
+    "chef.whatNow": {
+      "text": "Was soll ich jetzt essen?",
+      "checked": true
+    },
+    "chef.whatNowSub": {
+      "text": "Chef Mealan schlägt eine Mahlzeit vor",
+      "checked": true
+    },
+    "chef.ask": {
+      "text": "Frag Chef Mealan…",
+      "checked": true
+    },
+    "chef.showMeHow": {
+      "text": "Zeig mir, wie ›",
+      "checked": true
     }
   }
 }

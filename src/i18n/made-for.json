@@ -5955,6 +5955,21 @@
     "screen.plate.nTicked": {"en":"{n} ticked. Nothing is on the plate yet.|{n} ticked. Nothing is on the plate yet.","area":"The Plate","where":"The Plate","release":"0.4.2"},
     "screen.plate.tickThenAdd": {"en":"Tick the foods, then add them together.","area":"The Plate","where":"The Plate","release":"0.4.2"},
     "screen.plate.tickTheFoodsToAdd": {"en":"Tick the foods to add","area":"The Plate","where":"The Plate","release":"0.4.2"},
-    "screen.plate.tickFood": {"en":"Tick {name}","area":"The Plate","where":"The Plate","release":"0.4.2"}
+    "screen.plate.tickFood": {"en":"Tick {name}","area":"The Plate","where":"The Plate","release":"0.4.2"},
+    "screen.tab.chef": {"en":"Chef","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.draftWaits": {"en":"A plate waits on the Plate","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.whatDoYouWant": {"en":"What do you want to do?","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.plateIsHere": {"en":"The Plate is here now, under A meal.","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.aMeal": {"en":"A meal","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.aMealSub": {"en":"Build it on the Plate","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.camera": {"en":"Camera","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.cameraSub": {"en":"A meal, or a pack to scan","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.aRecipe": {"en":"A recipe","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.aRecipeSub": {"en":"New, from a photo, from a link","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.planSub": {"en":"A meal, a day, a trip","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.whatNow": {"en":"What should I eat now?","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.whatNowSub": {"en":"Chef Mealan suggests a meal","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.ask": {"en":"Ask Chef Mealan…","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.chef.showMeHow": {"en":"Show me how ›","area":"Words used across the app","where":"Across the app","release":"0.4.3"}
   }
 }

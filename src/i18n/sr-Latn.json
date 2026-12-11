@@ -23824,6 +23824,66 @@
     "plate.tickFood": {
       "text": "Označi {name}",
       "checked": true
+    },
+    "tab.chef": {
+      "text": "Chef",
+      "checked": true
+    },
+    "chef.draftWaits": {
+      "text": "Tanjir čeka na Tanjiru",
+      "checked": true
+    },
+    "chef.whatDoYouWant": {
+      "text": "Šta želiš da uradiš?",
+      "checked": true
+    },
+    "chef.plateIsHere": {
+      "text": "Tanjir je sada ovde, pod Obrok.",
+      "checked": true
+    },
+    "chef.aMeal": {
+      "text": "Obrok",
+      "checked": true
+    },
+    "chef.aMealSub": {
+      "text": "Složi ga na Tanjiru",
+      "checked": true
+    },
+    "chef.camera": {
+      "text": "Kamera",
+      "checked": true
+    },
+    "chef.cameraSub": {
+      "text": "Obrok, ili pakovanje za skeniranje",
+      "checked": true
+    },
+    "chef.aRecipe": {
+      "text": "Recept",
+      "checked": true
+    },
+    "chef.aRecipeSub": {
+      "text": "Nov, sa slike, sa linka",
+      "checked": true
+    },
+    "chef.planSub": {
+      "text": "Obrok, dan, putovanje",
+      "checked": true
+    },
+    "chef.whatNow": {
+      "text": "Šta da jedem sada?",
+      "checked": true
+    },
+    "chef.whatNowSub": {
+      "text": "Chef Mealan predlaže obrok",
+      "checked": true
+    },
+    "chef.ask": {
+      "text": "Pitaj Chef Mealana…",
+      "checked": true
+    },
+    "chef.showMeHow": {
+      "text": "Pokaži mi kako ›",
+      "checked": true
     }
   }
 }
