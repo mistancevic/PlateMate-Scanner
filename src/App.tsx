@@ -2978,8 +2978,8 @@ export default function App() {
           <Mark size={28} color="var(--brand)" />
         </button>
         <h1>{menuSection ? (ME_PAGES.includes(menuSection) ? w("menu.me") : w("app.menu")) : TITLES[tab]}</h1>
-        {/* B177 (0.3.214, board Stories314): the Plate's status as a document, beside its name: Draft or Saved */}
-        {!menuSection && tab === "journey" && view === "me" && (() => { const st = plateStatus(state, !!recordNow); return <span className={`plate-status ${st}`} role="status">{w(st === "draft" ? "plate.statusDraft" : "plate.statusSaved")}</span>; })()}
+        {/* B177 (0.3.214): the Plate's status beside its name. DT371 (0.4.5, product model 3.0, R9): Draft or In Plan */}
+        {!menuSection && tab === "journey" && view === "me" && (() => { const st = plateStatus(state, !!recordNow); return <span className={`plate-status ${st}`} role="status">{w(st === "draft" ? "plate.statusDraft" : "plate.statusInPlan")}</span>; })()}
         {/* DT232 (0.3.72): while the app is viewed as Coach or User, the header says so and leads back, on every page */}
         {/* DT364 A (0.3.218, board Stories320.8, Coach Milan 4 December 2026): the title line holds where you are, Draft or Saved, and the menu; Your daily reference moved into the menu, under Me */}
         {view !== "me" && <button className="ref view-as" onClick={() => setViewAs("me")}>{w("app.viewAsBack", { who: viewWord(view) })}</button>}

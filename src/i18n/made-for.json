@@ -5970,6 +5970,7 @@
     "screen.chef.whatNow": {"en":"What should I eat now?","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
     "screen.chef.whatNowSub": {"en":"Chef Mealan suggests a meal","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
     "screen.chef.ask": {"en":"Ask Chef Mealan…","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
-    "screen.chef.showMeHow": {"en":"Show me how ›","area":"Words used across the app","where":"Across the app","release":"0.4.3"}
+    "screen.chef.showMeHow": {"en":"Show me how ›","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
+    "screen.plate.statusInPlan": {"en":"In Plan","area":"The Plate","where":"The Plate","release":"0.4.5"}
   }
 }

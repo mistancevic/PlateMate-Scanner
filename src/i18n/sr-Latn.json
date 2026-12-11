@@ -23884,6 +23884,10 @@
     "chef.showMeHow": {
       "text": "Pokaži mi kako ›",
       "checked": true
+    },
+    "plate.statusInPlan": {
+      "text": "U planu",
+      "checked": true
     }
   }
 }

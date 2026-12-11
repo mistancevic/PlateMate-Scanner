@@ -6568,6 +6568,7 @@
   "open.fromYourBatch": "From your batch",
   "plate.statusDraft": "Draft",
   "plate.statusSaved": "Saved",
+  "plate.statusInPlan": "In Plan",
   "plate.liveDraft": "Set for {slot}. It counts once you eat it.",
   "open.draftOnPlate": "Draft on the Plate",
   "open.emptyThePlate": "Empty the plate",

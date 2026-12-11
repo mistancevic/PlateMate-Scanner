@@ -3896,7 +3896,7 @@ section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.
 /* B177 (0.3.214, board Stories314): the Plate's status beside Plate in the bar; the goal line gives way and ends with ... */
 .plate-status { flex: none; display: inline-block; padding: 2px 8px; border-radius: var(--r-chip); font-size: var(--fs-small); font-weight: 700; white-space: nowrap; }
 .plate-status.draft { background: var(--close-soft); color: var(--close-text); }
-.plate-status.saved { background: var(--good-soft); color: var(--good-text); }
+.plate-status.saved, .plate-status.inplan { background: var(--good-soft); color: var(--good-text); }
 .plan-cook-ask { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 12px; }
 .plan-cook-ask .button-row { margin-top: 6px; }
 .plan-slot-cooked { align-items: center; gap: 10px; }
@@ -3987,3 +3987,12 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .chef-askbar svg { color: var(--brand); flex: none; }
 .chef-how { font-weight: 800; padding: 10px 0 2px; min-height: 44px; }
 @media (min-width: 920px) { .chef-sheet { left: 118px; right: auto; bottom: auto; top: 50%; transform: translateY(-50%); width: 420px; border-radius: 20px; } }
+
+/* DT371 (0.4.5, board Stories323): the pencil of a plate you build yourself opens Meal and day as a sheet over the Plate */
+.meal-sheet-back { position: fixed; inset: 0; z-index: 39; background: rgba(var(--ink-rgb), 0.3); }
+.meal-sheet { position: fixed; left: 0; right: 0; top: 76px; bottom: calc(69px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 640px; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-radius: 20px 20px 0 0; box-shadow: 0 -4px 18px rgba(var(--ink-rgb), 0.22); padding: 14px 14px 18px; box-sizing: border-box; }
+.meal-sheet .meal-line-open { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.meal-sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.meal-sheet-top b { font-size: 17px; color: var(--brand-text); }
+.meal-sheet-top .plan-line-close { min-width: 44px; min-height: 44px; margin: -8px -8px -8px 0; color: var(--muted); }
+@media (min-width: 920px) { .meal-sheet { left: 118px; right: auto; top: 50%; bottom: auto; transform: translateY(-50%); width: 460px; max-height: 80vh; border-radius: 20px; } }
