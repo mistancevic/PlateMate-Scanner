@@ -21,9 +21,9 @@ model = table(["Line of the model", "Text now", "New text"], [
 metric = table(["Counted", "As it is, 0.4.2", "New"], [
   ["Buttons floating over a page", "1, the round button", "0"],
   ["A start for every tool, on every screen", "no", "yes, the sheet"],
-  ["Taps from Today to an empty Plate", "1, Plate", "2, Chef and A meal"],
-  ["Taps to a plate left open, from Today", "1, Finish it", "2, Chef and Go on"],
-  ["Taps to a plate left open, from Plan, Recipes or Explorer", "1, Plate", "2, Chef and Go on"],
+  ["Taps from Today to an empty Plate", "1, Plate", "2, Chef and A meal; 1 with a long press on Chef"],
+  ["Taps to a plate left open, from Today", "1, Finish it", "2, Chef and Go on; 1 with a long press on Chef"],
+  ["Taps to a plate left open, from Plan, Recipes or Explorer", "1, Plate", "2, Chef and Go on; 1 with a long press on Chef"],
   ["Lines in the sheet besides the starts, Ask and Show me how", "no sheet", "at most 1, Go on"]])
 card = [
   ("What this is", "Slice A of the redesign the Navigator chat drew on P5 (Chef, the hub) and P6 (the Plate saves by itself), page Testing Navigator. The first of four tickets: A (this one), then B (DT371), C (DT372), D (DT373). It carries the product model's change for all four."),
@@ -36,6 +36,7 @@ card = [
   ("Now, main 0.4.2", "Today, Plan, Plate, Recipes, Explorer. The round button Chef Mealan over every page. A plate left open: the strip Open on Today."),
   ("Proposed", "Today, Plan, Chef, Recipes, Explorer. Chef opens a sheet, Chef Mealan: five starts, Ask, Show me how, and Go on for a plate left open, with a dot on Chef. The Plate is the tool for a meal, opened from the Chef. No round button."),
   ("Looked at, not chosen", "Kitchen as the name: scanning a pack or planning a trip is not kitchen work. Start: not about meals or nutrition (his word, 14:15). The Chef as a page: a sheet keeps my place. Today's items listed in the sheet: it fills and scrolls (P6, 7 December 15:25)."),
+  ("Added 11 December 2026, 09:31", "Two things, with Coach Milan's Yes. A long press on Chef opens the Plate at once (DT370.6), so the Plate stays one press away for those who use it every day. And the sheet says once where the Plate went: The Plate is here now, under A meal (DT370.7). His word on the testers: they wait for the new version, changes are welcome."),
   ("Decision", "Board P5, 7 December 2026, 14:19 (Draw); P6 wins where the two differ (no Save). Passed to the build chat on 11 December, 08:13."),
   ("Still to decide, with the Go", "1. The five starts and their words, as drawn (in Design details).<br>2. The hat on Chef and the brand mark at the top left: both stay (drawn so).<br>3. A recipe opens the menu Add a recipe over the screen I am on.<br>4. The releases: A as 0.4.3 with the model 3.0, then B 0.4.4, C 0.4.5, D 0.4.6."),
   ("3. Product model: proposed change", ""),
@@ -43,7 +44,7 @@ card = [
   ("How it gets written", "With the Go on this board the build chat writes docs/product-model.md as version 3.0, every line of the block at once, and code starts after that. The boards of DT371 to DT373 build on it. Not in the block: the word Moment, which slice E replaces by events of the day."),
   ("4. The metric", ""),
   ("Counted on the screens", metric),
-  ("Target", "One start for every tool, on every screen, and nothing floating over a page. The Chef costs one tap at the start: that is its price, counted. chef-hub.cjs counts every row."),
+  ("Target", "One start for every tool, on every screen, and nothing floating over a page. The Chef costs one tap at the start: that is its price, counted. A long press on Chef takes it back for the Plate: no more taps than in 0.4.2. chef-hub.cjs counts every row."),
   ("Not shown by the pictures", "Show me how tapped (How to, as today). Back closing the sheet. A coach's menu with Clients. The sheet in Srpski and German.")]
 t.card("Chef in the bottom menu, one sheet for every start", card)
 y = 30
@@ -77,6 +78,14 @@ y = t.row(y, 5, "Each start, from the sheet", "each screen opens from DT370.5a, 
   ("d", "n-5plan", "Plan", "same", "The Plan, as Plan in the menu opens it."),
   ("e", "n-5now", "What should I eat now?", "same", "Chef Mealan's chat on the Plate, as the round button opens it there today: I say a dish or a craving, he fits it to my day."),
   ("f", "n-5ask", "Ask Chef Mealan", "same", "The conversation, as the round button opens it today, with the line I sent.")],
+  [])
+y = t.band(y, "Added 11 December, 09:31: a long press on Chef, and one line said once")
+y = t.row(y, 6, "A long press on Chef: the Plate at once", "1 press from any screen, as Plate in the menu of 0.4.2", [
+  ("a", "n-2a", "I hold Chef", "new", N + "I hold <b>Chef</b> for half a second. No sheet opens. A short tap opens the sheet, as in DT370.2."),
+  ("b", "n-2c", "The Plate", "same", "The Plate opens at once: the plate left open, or an empty one. Nothing on the screen explains the long press; the Navigator does, later.")],
+  ["I hold<br>Chef"])
+y = t.row(y, 7, "Said once", "the first time the sheet opens", [
+  ("a", "n-7a", "The sheet, the first time", "new", N + "one line under What do you want to do?: <b>The Plate is here now, under A meal.</b> It shows once and never again. A new account never sees it. With Go on under it the sheet still fits 360 by 740.")],
   [])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "6000")); agreeH = int(os.environ.get("AGREE_H", "1300"))

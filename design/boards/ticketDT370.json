@@ -5,18 +5,68 @@
   "rel": "Drawn for Coach Milan's Go, 11 December 2026",
   "story": "When I open the app, I want one place where every job starts, on every screen, so that I find the tool for what I want to do and come back to what I left open.",
   "ac": [
-    {"id": "AC1", "title": "Chef in the middle", "text": "Given any screen with the bottom menu, when I look at it, then it reads Today, Plan, Chef, Recipes, Explorer, Chef has the hat, and no round button floats over the screen"},
-    {"id": "AC2", "title": "The Chef's sheet", "text": "Given Today, when I tap Chef, then a sheet Chef Mealan, What do you want to do? opens over Today with A meal, Camera, A recipe, Plan, What should I eat now?, the field Ask Chef Mealan and Show me how ›"},
-    {"id": "AC3", "title": "A meal", "text": "Given the sheet and no plate left open, when I tap A meal, then the Plate opens empty and Chef is the open item of the menu"},
-    {"id": "AC4", "title": "The dot", "text": "Given Skyr and Oats on a plate in no meal, when I look at the menu on any screen, then Chef has a dot"},
-    {"id": "AC5", "title": "Go on", "text": "Given that plate, when I tap Chef, then the first line of the sheet is Go on, Skyr & Oats, a draft on the Plate, and a tap on it opens that plate"},
-    {"id": "AC6", "title": "A meal with a plate left open", "text": "Given that plate, when I tap A meal, then the Plate opens with Skyr and Oats on it, as Go on does"},
-    {"id": "AC7", "title": "The other starts", "text": "Given the sheet, when I tap Camera, A recipe, Plan or What should I eat now?, send a line in Ask Chef Mealan, or tap Show me how, then each opens what opens it today: the Plate's camera, the menu Add a recipe of Recipes, Plan, Chef Mealan's chat on the Plate, the conversation with that line, How to"},
-    {"id": "AC8", "title": "A fixed size", "text": "Given a plate left open, when the sheet opens on a phone 360 by 740, then it holds the five starts, Ask, Show me how and one line Go on, and it does not scroll"},
-    {"id": "AC9", "title": "Close", "text": "Given the sheet over Plan, when I tap ✕, outside the sheet or Back, then it closes and Plan is as I left it"},
-    {"id": "AC10", "title": "Three languages", "text": "Given Srpski and German at 360 px, when the menu and the sheet show, then every word fits in its button"}
+    {
+      "id": "AC1",
+      "title": "Chef in the middle",
+      "text": "Given any screen with the bottom menu, when I look at it, then it reads Today, Plan, Chef, Recipes, Explorer, Chef has the hat, and no round button floats over the screen"
+    },
+    {
+      "id": "AC2",
+      "title": "The Chef's sheet",
+      "text": "Given Today, when I tap Chef, then a sheet Chef Mealan, What do you want to do? opens over Today with A meal, Camera, A recipe, Plan, What should I eat now?, the field Ask Chef Mealan and Show me how ›"
+    },
+    {
+      "id": "AC3",
+      "title": "A meal",
+      "text": "Given the sheet and no plate left open, when I tap A meal, then the Plate opens empty and Chef is the open item of the menu"
+    },
+    {
+      "id": "AC4",
+      "title": "The dot",
+      "text": "Given Skyr and Oats on a plate in no meal, when I look at the menu on any screen, then Chef has a dot"
+    },
+    {
+      "id": "AC5",
+      "title": "Go on",
+      "text": "Given that plate, when I tap Chef, then the first line of the sheet is Go on, Skyr & Oats, a draft on the Plate, and a tap on it opens that plate"
+    },
+    {
+      "id": "AC6",
+      "title": "A meal with a plate left open",
+      "text": "Given that plate, when I tap A meal, then the Plate opens with Skyr and Oats on it, as Go on does"
+    },
+    {
+      "id": "AC7",
+      "title": "The other starts",
+      "text": "Given the sheet, when I tap Camera, A recipe, Plan or What should I eat now?, send a line in Ask Chef Mealan, or tap Show me how, then each opens what opens it today: the Plate's camera, the menu Add a recipe of Recipes, Plan, Chef Mealan's chat on the Plate, the conversation with that line, How to"
+    },
+    {
+      "id": "AC8",
+      "title": "A fixed size",
+      "text": "Given a plate left open, when the sheet opens on a phone 360 by 740, then it holds the five starts, Ask, Show me how and one line Go on, and it does not scroll"
+    },
+    {
+      "id": "AC9",
+      "title": "Close",
+      "text": "Given the sheet over Plan, when I tap ✕, outside the sheet or Back, then it closes and Plan is as I left it"
+    },
+    {
+      "id": "AC10",
+      "title": "A long press on Chef",
+      "text": "Given any screen with the bottom menu, when I hold Chef for half a second, then the Plate opens at once with no sheet: the plate left open, or an empty one"
+    },
+    {
+      "id": "AC11",
+      "title": "Said once",
+      "text": "Given an account that used 0.4.2, when the sheet opens for the first time, then one line under What do you want to do? says The Plate is here now, under A meal; when it opens again, the line is gone; a new account never sees it"
+    },
+    {
+      "id": "AC12",
+      "title": "Three languages",
+      "text": "Given Srpski and German at 360 px, when the menu and the sheet show, with the line of AC11 and Go on, then every word fits and the sheet does not scroll"
+    }
   ],
-  "checks": "Full: the bottom menu is shared code, and nearly every walkthrough reaches the Plate through the menu's Plate or through the round button, so a smaller set cannot tell which ones it touches. No stored data changes. Unit tests, the build, all walkthroughs (their helper that taps Plate taps Chef, then A meal), a new one (chef-hub.cjs: AC1 to AC10 at 390 and 360 px, and the metric: no button floats over any screen, every tool one tap from the sheet), the German sweep for the new words. About 45 minutes. What the checks cannot show: whether people find the Plate behind Chef.",
+  "checks": "Full: the bottom menu is shared code, and nearly every walkthrough reaches the Plate through the menu's Plate or through the round button, so a smaller set cannot tell which ones it touches. No stored data changes. Unit tests, the build, all walkthroughs (their helper that taps Plate taps Chef, then A meal), a new one (chef-hub.cjs: AC1 to AC12 at 390 and 360 px, and the metric: no button floats over any screen, every tool one tap from the sheet, the Plate one long press from any screen), the German sweep for the new words. About 45 minutes. What the checks cannot show: whether people find the Plate behind Chef.",
   "unchanged": [
     "The Plate itself, as in 0.4.2: slices B and C change it (DT371, DT372).",
     "The strip Open on Today stays until slice D (DT373) takes it off; Go on carries the same plate.",
@@ -34,6 +84,8 @@
     "A recipe opens the same menu as + Add a recipe (New recipe, Screenshot, Link), over the screen, without leaving it.",
     "The words: A meal, Build it on the Plate; Camera, A meal, or a pack to scan; A recipe, New, from a photo, from a link; Plan, A meal, a day, a trip; What should I eat now?, Chef Mealan suggests a meal; Ask Chef Mealan…; Show me how ›; Go on.",
     "For a coach with Clients, Chef stands where Plate stands today.",
-    "The screens are DT370.2a to DT370.5f on this board; the sheet is the one of P5 and P6."
+    "A long press on Chef (500 ms, as on a food row since 0.4.2) opens the Plate at once: the plate left open, else an empty one. A short tap still opens the sheet. The app does not explain it; the Navigator does, later.",
+    "The line The Plate is here now, under A meal shows once, the first time the sheet opens, and only for an account that existed before 0.4.3. It is text, not a button, and it goes when the sheet closes.",
+    "The screens are DT370.2a to DT370.7a on this board; the sheet is the one of P5 and P6."
   ]
 }
