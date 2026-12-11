@@ -13,7 +13,7 @@ metric = table(["Counted", "As it is, 0.4.2", "New"], [
   ["Foods to add on the first screen", "0: the list starts under the tiles", "2, in the box"],
   ["Some foods of a past meal", "no way on the Plate", "4 taps: From my past meals, the meal, a tick, Add"],
   ["See all foods", "leaves the Plate for Foods", "opens in the box"],
-  ["Rarely used buttons on the plate's face", "2: Empty plate, Group into parts", "0: in More"]])
+  ["Buttons above the foods", "2: Empty plate, Group into parts", "0: they stand under the foods, with Save it to My recipes"]])
 card = [
   ("What this is", "Slice C of the redesign, drawn by the Navigator chat on P6 (P6.1a, P6.5, P6.6). Third of four, after A (DT370) and B (DT371), before D (DT373). It builds on the product model 3.0 on DT370's board; no line of its own."),
   ("1. The request", ""),
@@ -23,10 +23,10 @@ card = [
   ("In Coach Milan's words", "8 December 2026, 08:54: Food stripe and the plate seems missing and with it action point to add food from the list or to search for it. 09:11: I want better UX here and visually clear that food is needed there. So cta as well. 09:17, on past meals: recalling in the search area meals and their list of foods, and from there select all or individual. 09:57: Photo of my meal and meal selection are rather the place just below the Empty Plate placeholder and search is the block with preselected displayed food list. 10:40: Yes."),
   ("2. The solution and the decision", ""),
   ("Now, main 0.4.2", "A grey PD card, then three tiles (Recipe photo, Recipe link, Photo or scan), then From the list with the search and the foods. See all foods opens the Foods page."),
-  ("Proposed", "An empty state in the PD card's place: a picture, Your plate is empty, one line, and two ways for a whole meal: Photo of a meal or a pack, From my past meals. Under it one box, Add foods: the search, my foods by group, See all foods in place, Add manually. On a filled plate the box is + Add foods. Empty plate, Group into parts and Save it to My recipes move into More."),
+  ("Proposed", "An empty state in the PD card's place: a picture, Your plate is empty, one line, and two ways for a whole meal: Photo of a meal or a pack, From my past meals. Under it one box, Add foods: the search, my foods by group, See all foods in place, Add manually. On a filled plate the box is + Add foods. Save it to My recipes, Group into parts and Empty plate stand under the foods, after + Add foods (11 December, 10:19: no More)."),
   ("Looked at, not chosen", "A row No foods yet; the word Pick; a row of three buttons (translations, length); a camera icon inside the search field; a barcode in the field beside a photo row; a heading over the search; one button Add food opening a sheet of ways (one tap more on every meal)."),
   ("Decision", "Board P6, 8 December 2026, 09:42 to 10:40. Passed to the build chat on 11 December, 08:13."),
-  ("Still to decide, with the Go", "The five with no place in P6, as the note proposes and as drawn:<br>1. Add a photo of the meal: under the meal's name, as today.<br>2. Empty plate: in More on the row On your plate, with Sure? when the plate is In Plan.<br>3. Group into parts: in the same More.<br>4. Save it to My recipes: in the same More; it stays on the meal's page in the Plan too.<br>5. Fit to my target on a Draft: shown for any plate not eaten.<br>6. The PD card on an empty plate is no longer grey: the empty state takes its place (your word on 7 December was grey when empty)."),
+  ("Still to decide, with the Go", "The five with no place in P6, as the note proposes and as drawn:<br>1. Add a photo of the meal: under the meal's name, as today.<br>2. Empty plate: under the foods, last, with Sure? when the plate is In Plan (settled 11 December, 10:19).<br>3. Group into parts: under the foods, beside it (settled).<br>4. Save it to My recipes: under the foods, across, an outline button; it stays on the meal's page in the Plan too (settled). Its words: Save it to My recipes as drawn, or Make it a recipe.<br>5. Fit to my target on a Draft: shown for any plate not eaten.<br>6. The PD card on an empty plate is no longer grey: the empty state takes its place (your word on 7 December was grey when empty)."),
   ("3. Product model", ""),
   ("Builds on", "The model 3.0 on DT370's board. The Plate is the Chef's tool for a meal; a recipe from a photo or a link starts from the Chef. No line of its own."),
   ("4. The metric", ""),
@@ -45,7 +45,7 @@ y = t.band(y, "New: the empty state, its two ways, and one box for food by food"
 y = t.row(y, 2, "From empty to two foods", "the box stays where it is", [
   ("a", "p6-1a", "The Plate opens, empty", "new", N + "in the PD card's place: a picture, <b>Your plate is empty</b>, one line, and its two ways, one below the other. Under it one box, <b>Add foods</b>, the same on a filled plate. No tiles. (P6.1a)"),
   ("b", "p6-1b", "Two foods", "new", N + "the first food brought the PD card, full size, in the empty state's place. The box stayed open (F1); on a filled plate its first rows are the two ways. (P6.1b)"),
-  ("c", "n-2c", "The box closed", "new", N + "after ✕ the box is one button, <b>+ Add foods</b>. More on the row On your plate holds what the plate rarely needs (DT372.6).")],
+  ("c", "n-2c", "The box closed", "new", N + "after ✕ the box is one button, <b>+ Add foods</b>. Under it stand Save it to My recipes, Group into parts and Empty plate (DT372.6).")],
   ["+ Add,<br>+ Add", "I tap ✕"])
 y = t.row(y, 3, "From my past meals", "a whole meal, or some of its foods", [
   ("a", "p6-5a", "From my past meals tapped", "new", N + "the box shows <b>my past meals</b>, newest first; the field searches them. All foods takes me back. (P6.5a)"),
@@ -60,10 +60,10 @@ y = t.row(y, 5, "Photo of a meal or a pack", "one camera, as today", [
   ("a", "p6-1a", "The empty Plate", "new", "The empty state's first way. I tap <b>Photo of a meal or a pack</b>."),
   ("b", "n-5b", "The camera", "same", "The camera as the tile Photo or scan opens it today: Group, Barcode, Label, Meal. Its reading goes on as today.")],
   ["I tap<br>Photo of<br>a meal"])
-y = t.row(y, 6, "More, on the row On your plate", "what the plate keeps but rarely needs", [
-  ("a", "n-6a", "A plate with foods", "new", N + "<b>⋯ More</b> on the row On your plate. Empty plate and Group into parts are no longer on the plate's face. I tap More."),
-  ("b", "n-6b", "More open", "new", N + "<b>Save it to My recipes</b>, <b>Group into parts</b>, <b>Empty plate</b>. Empty plate asks Sure? once when the plate is In Plan.")],
-  ["I tap<br>More"])
+y = t.row(y, 6, "Under the foods: three buttons, no More", "where they are expected: below the plate and its list (11 December, 10:19)", [
+  ("a", "n-6a", "A plate with foods", "new", N + "under + Add foods: <b>Save it to My recipes</b> across, an outline button; then <b>Group into parts</b> and <b>Empty plate</b>. In the flow, not pinned. The row above the foods of 0.4.2 is gone. I tap Empty plate."),
+  ("b", "n-6b", "Empty plate on a plate In Plan", "new", N + "the plate is Lunch in the Plan, so the button asks once: <b>Sure? Empty it</b>. A tap anywhere else takes the question back. It asks on a Draft too, as today.")],
+  ["I tap<br>Empty<br>plate"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "6000")); agreeH = int(os.environ.get("AGREE_H", "1300"))
 W = t.X(6) - 90 + 40 + 36
