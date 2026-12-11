@@ -176,6 +176,19 @@
       ]
     },
     {
+      "id": "DT373",
+      "title": "Today, clean: the day's numbers and today's meals, and each other thing with its subject (slice D, finding F15)",
+      "epic": "home",
+      "state": "next",
+      "where": "Page 6",
+      "board": "Stories325",
+      "story": "When I open Today, I want to see how my day stands and what I eat today, and nothing else, so that the page tells me where I am at a glance.",
+      "why": "Slice D of the redesign (board P6 part 3 of the Navigator chat; finding F15, Today is a salad). Today holds nine kinds of block; news and reminders look like the blocks that matter. Today becomes the Plan's page for today (model 3.0): the day's numbers and today's meals; the rest goes to its subject.",
+      "open": [
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC10, release 0.5.3, checks Full. Still to decide with the Go: Tomorrow and Earlier; F16 built here; How was it? on an eaten meal's row."
+      ]
+    },
+    {
       "id": "DT372",
       "title": "The empty Plate and the box Add foods: an empty state with two ways to add a whole meal, one box for food by food (slice C)",
       "epic": "plate",

@@ -87,7 +87,19 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 7 December 2026, 09:30 (finding F2 opened as DT369; waiting for the Go)
+## State, 11 December 2026, 08:50 (slices A to D drawn as DT370 to DT373; waiting for the Go)
+
+- Main is 0.4.2, no app code since 6 December. Coach Milan 11 December, 08:24: read claude/chef-mealan-navigator-to-build-slices-a-to-d.md (the Navigator chat's redesign, boards P5 and P6 on the page Testing Navigator); draw slice A with the product model block, then B, C and D, one ticket each. Draw is for the design, Go is for code (his word, 08:19).
+- Drawn on Page 6, in Next on the Kanban (canvas 1796975202-b054):
+  - DT370, slice A, Chef in the bottom menu (board Stories322): Today, Plan, Chef, Recipes, Explorer; one sheet Chef Mealan with five starts, Ask, Show me how; Go on and a dot for a plate left open; no round button. Release 0.5.0. It carries the product model block for all four: version 3.0, R10 (the Coach and the Chef), part 1, R8, R9 (the tag, eaten, the strip), the word Saved, the words to add. The model is written with the Go on this board, before any code.
+  - DT371, slice B, the Plate saves by itself (Stories323): no Save, no word about eating, the tag Draft or In Plan, the pencil as a sheet (a meal is the last tap), a passed meal eaten at its own time, the meal tapped again takes the plate out. Release 0.5.1, checks Full with an account in memory (it changes when a meal counts as eaten).
+  - DT372, slice C, the empty Plate and the box Add foods (Stories324): the empty state with Photo of a meal or a pack and From my past meals, one box Add foods, See all foods in place, More on the row On your plate. Release 0.5.2.
+  - DT373, slice D, Today clean (Stories325; F15, and F16's words built here): the day's numbers and today's meals; the rest with its subject. Release 0.5.3.
+- Each board: the card (request, decision, Still to decide with proposals, metric), the flow as it is in 0.4.2, the new flows, the agreement (ACs, checks Full, must not change, design details). Pictures: real 0.4.2 pages with the change drawn in (design/boards/shotDT370.cjs to shotDT373.cjs, the Navigator's NAV and SHEET helpers of shotChef.cjs and shotAuto.cjs, branch nav-plate), and the Navigator's own P5 and P6 pictures by their asset url where they show the change. Generators: genNavTicket.py, genDT370.py to genDT373.py; ticketDT370.json to ticketDT373.json.
+- Open with the Go: DT369 (F2) is answered by DT371's sheet and slice E; proposed withdrawn. F3 waits for his choice. F16 is built in DT373.
+- Next: Coach Milan's Go on DT370 (the model 3.0 first), then the code of A, B, C, D in that order.
+
+## Before that, 7 December 2026, 09:30 (finding F2 opened as DT369; waiting for the Go)
 
 - Main is 0.4.2. The Navigator chat drew F2 (Project note claude/chef-mealan-navigator-to-build-f2.md; board F2, file NavF2.dc.html, canvas page Testing Navigator, x 0, y 15468). Coach Milan approved the way F2.2 on 7 December, 09:11.
 - Opened: DT369 (the pencil sets the meal and only that; a tap on a meal folds the rows; What is it? and What kind of moment? move into one folded row, Taste and moment, under the foods), release 0.4.3, checks Full. Its agreement block is at the bottom of board F2 (design/boards/agreeNav.py, a general version of agreeF1.py; ticketDT369.json; board now h 5240).

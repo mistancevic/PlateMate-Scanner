@@ -1,0 +1,35 @@
+{
+  "id": "DT373",
+  "title": "Today, clean: the day's numbers and today's meals, and each other thing with its subject (slice D, finding F15)",
+  "short": "Slice D of the redesign (board P6, part 3, page Testing Navigator; finding F15), on top of DT370 to DT372. Release 0.5.3",
+  "rel": "Drawn for Coach Milan's Go, 11 December 2026",
+  "story": "When I open Today, I want to see how my day stands and what I eat today, and nothing else, so that the page tells me where I am at a glance.",
+  "ac": [
+    {"id": "AC1", "title": "Two blocks", "text": "Given Lunch eaten and Dinner ahead, when I open Today, then it shows My goal with the day's numbers and one block, Today's meals, and nothing else"},
+    {"id": "AC2", "title": "One block for the meals", "text": "Given that day, when I look at Today's meals, then Breakfast, Lunch and Dinner are rows of one block: Lunch says Eaten 13:45 with its numbers, Dinner says next"},
+    {"id": "AC3", "title": "A planned meal waits", "text": "Given Dinner planned with Skyr & Oats, when I look at Today, then Dinner's row holds I ate it, the one button of the page"},
+    {"id": "AC4", "title": "The reminder with its subject", "text": "Given where I shop not set, when I open Today, then To set: where you shop is not there, and Me still shows it"},
+    {"id": "AC5", "title": "The news behind Show me how", "text": "Given 2 new ways in How to, when I open Today, then no card tells of them, and Show me how in the Chef's sheet opens How to with them"},
+    {"id": "AC6", "title": "The Chef's question on the meal (F16)", "text": "Given Lunch eaten 30 minutes ago, when I open Today, then no strip asks about it, and Lunch opened in the Plan asks How do you feel after it? with Answer"},
+    {"id": "AC7", "title": "No strip Open", "text": "Given a plate left open, when I open Today, then the strip Open is not there, and Chef carries its dot and Go on (DT370)"},
+    {"id": "AC8", "title": "Other days in the Plan", "text": "Given Today, when I look under today's meals, then Tomorrow and Earlier are not there, and the Plan shows those days"},
+    {"id": "AC9", "title": "One screen", "text": "Given Lunch eaten, when Today opens on a phone 390 by 844, then the whole page fits the screen"},
+    {"id": "AC10", "title": "Three languages", "text": "Given Srpski and German at 360 px, when Today shows, then every word fits"}
+  ],
+  "checks": "Full: Today is where most walkthroughs start and many read its blocks (the strip Open, the cards, I ate it), so a smaller set cannot tell which ones it touches. No stored data changes: an answer to the Chef's question is kept as today. Unit tests, the build, all walkthroughs, a new one (today-clean.cjs: AC1 to AC10 at 390 and 360 px, and the metric: kinds of block on Today, blocks asking for a tap not about today's meals, the page's height), the German sweep. About 45 minutes.",
+  "unchanged": [
+    "My goal and the day's numbers, as today.",
+    "I ate it on a planned meal, and I did not eat it inside the meal.",
+    "Me, How to and the Plan as they are: each already holds its thing.",
+    "Chef's dot and Go on (DT370); the Plate of DT371 and DT372.",
+    "What the Chef's question keeps: the answer and when it was given."
+  ],
+  "details": [
+    "Today is the Plan's page for today (model 3.0): two blocks, the day's numbers and today's meals.",
+    "Gone from Today: To set cards, 2 new ways to use Chef Mealan, the blue strip with the Chef's question, the strip Open, Next and What's in the plan as blocks of their own, Tomorrow, Earlier.",
+    "Each meal is a row: its slot and time, its dish or Pick a meal, its state (Eaten 13:45, Planned, next). A tap opens the meal, as today.",
+    "The Chef's question uses F16's words, How do you feel after it?, in place of How did it carry you?; F16 is built here.",
+    "The dot on Chef has one meaning, a plate left open: it is not a badge for news.",
+    "The screens are DT373.1a to DT373.3d on this board; several are the Navigator's pictures of P6."
+  ]
+}
