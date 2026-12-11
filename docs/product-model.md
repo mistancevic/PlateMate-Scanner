@@ -6,11 +6,13 @@ What the product is made of: the things, their names and the rules between them.
 - Every ticket says which line here it builds on. A ticket that needs a change here proposes the new text on its board, in a block Product model: proposed change. This page changes only with Coach Milan's Go on that board, and code starts after that (rule of 3 December 2026).
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 2.0, 4 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364; R8 changed in DT363 (Go 4 December).
+Version 3.0, 11 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364; R8 changed in DT363 (Go 4 December). 3.0: the Coach and the Chef (R10), the bottom menu (R8), the Plate's tag and eating (R9), from the block on DT370's board for slices A to D (Go 11 December 2026, 17:09).
 
 ## 1. The idea
 
 Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and eating on the go count for the day and the goals, and they are inspiration for what I make myself.
+
+The Coach sets the goal and keeps the plan. The Chef makes the food.
 
 ## 2. The words
 
@@ -23,7 +25,15 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 | Prep steps | Writing the steps. The button on a meal with no steps says Prep steps, and it opens Recipe builder. |
 | The Plate | Where I build and calculate a meal for a day. A plate grows by what is added. Foods: the numbers. A meal and a day chosen: it counts toward my day; with none chosen nothing counts (Choose a meal and a day; No meal selected left the sheet). Steps written: it is a recipe (R1, R3), and Makes [ ] portions comes with the steps, with each portion's numbers; the PD card stays the whole plate, and the meal's helpers judge one portion. |
 | Recipes | The one place for what is kept. Three lists: My recipes, Others, My meals. |
-| Saved | Kept somewhere: in a day, in the plan, or in My recipes. Kept for the future means in My recipes. Nothing in between. |
+| Saved | Kept in My recipes. On the Plate the tag says In Plan, not Saved (3.0). |
+| Coach | The role responsible for the Goal and the Plan. In the app: Coach, method by Coach Milan. |
+| Goal | What I aim at. It gives the day's targets. |
+| Plan | What knows my situation: days, meals, times, training, trips, eaten or not. |
+| Today | The Plan's page for today. |
+| Chef | The role of the kitchen and the food itself. The middle button of the bottom menu; its screen is Chef Mealan. |
+| Draft, In Plan | The Plate's tag. Draft: in no meal. In Plan: in a meal of the Plan. |
+| Explorer | The Coach's shelf. |
+| Recipes, added | Also the Chef's shelf: the formulas for the Plate. |
 | Recipe builder | The Plate while it has steps: its Steps card holds the portions and the steps, and the end is Save to My recipes, or for a recipe of mine Update my recipe or Save as a new one (R4). New recipe (DT363), Prep steps, Edit recipe and a draft's card open the Plate with the Steps card open. (Before DT364: the page of a recipe in My recipes in edit.) For now Edit recipe and Write my own on a recipe's page keep that page's own edit, until DT83's swap (the same energy or the same weight, the change line, Undo) is on the Plate. |
 
 ## 3. The rules
@@ -35,8 +45,9 @@ Chef Mealan is about cooking and meal prep. Eating out, eating as a guest and ea
 - R5. A recipe from others stays as written. Save to mine makes my copy, and my edits touch only my copy.
 - R6. A recipe on the Plate is opened into its foods. A change there is for that cooking. The recipe stays. Once the plate has steps, saving asks as R4 says.
 - R7. Every recipe says in one line whose it is and where it came from: the Plate, a link, a screenshot, another recipe, or one of my meals.
-- R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. A meal ahead goes into the plan at once, as Planned; planned counts for nothing. Only eaten waits: a meal counts in its day and in the goal's numbers only after a tap on a button the Plate already has (Eat it ›, or Prepare it › and then I ate it). The bar at the top of the Plate says the plate's status, as a document, and only that: Draft from the first opening, empty too; Saved once a tap puts it somewhere: in a day, in the plan or in My recipes. Planned and Eaten are the meal's words and stay on the meal line. A draft with foods on it shows a strip on Today, to finish it or empty it, so nothing floats around unseen. No button changes its words for this. (Changed in B177, 1 December 2026; drawn on that board.) A recipe not saved yet is kept in My recipes marked Draft, with a draft's card. It stays Draft until Save to My recipes. Nothing removes it but the cook.
-- R8. No Kitchen item in the bottom menu. A recipe can start empty: New recipe opens Recipe builder as an empty template. + Add a recipe, a row under the search in Recipes, opens New recipe, Screenshot, Link in a small menu; a long press on Recipes in the bottom menu opens the same three in a small menu, from any tab. The other starts stay where they are managed: a meal I ate and the Plate. Once it has a food, it waits in My recipes as a Draft until Save to My recipes (R9, DT364). (Changed in DT363, 4 December 2026.)
+- R9. Everything on the Plate saves in the moment: its foods, its meal, its day and its time. There is no Save button and no button for eating on the Plate. The tag at the top says Draft or In Plan, and it switches both ways by itself: a plate in no meal is a Draft and counts for nothing; a plate put into a meal is In Plan. A planned meal never counts against the day; only intake does. A meal ahead is planned and counts for nothing until I ate it, in the Plan or on Today; a planned meal whose time passes stays planned and waits, it never counts by itself. A plate put into a meal that has passed is me reporting what I ate: the Plan marks it eaten at the meal's time. The Plan keeps eaten or not. A draft shows in the Chef: a dot on the Chef button and the tag Draft on the tile A meal (the strip on Today goes in DT373). (Changed in B177, 1 December 2026; changed in 3.0, 11 December 2026, DT370 and DT371.) A recipe not saved yet is kept in My recipes marked Draft, with a draft's card. It stays Draft until Save to My recipes. Nothing removes it but the cook.
+- R8. The bottom menu is Today, Plan, Chef, Recipes, Explorer. The Plate is a tool the Chef opens: Chef opens a sheet with every start, and a long press on Chef opens the Plate (DT370, 3.0). No Kitchen item in the bottom menu. A recipe can start empty: New recipe opens Recipe builder as an empty template. + Add a recipe, a row under the search in Recipes, opens New recipe, Screenshot, Link in a small menu; a long press on Recipes in the bottom menu opens the same three in a small menu, from any tab. The other starts stay where they are managed: a meal I ate and the Plate. Once it has a food, it waits in My recipes as a Draft until Save to My recipes (R9, DT364). (Changed in DT363, 4 December 2026.)
+- R10. Two roles, one direction. The Coach is responsible for the Goal and the Plan, so that nutrition is long term success and short term goal achievement. The Goal gives the day's target; the Plan adapts it for one meal from what it knows of the day. The Chef is the kitchen and the food itself: he makes food to the target he is handed and never asks about the situation. With no plan the Chef cooks to the Goal's target; a plate in no meal is a Draft and is judged against the day's target. Explorer is the Coach's shelf and Recipes is the Chef's. The Chef reads Explorer, so that a meal and a recipe match the goal, the nutritional and the culinary. (3.0, DT370.)
 
 ## 4. The ways to a meal
 
@@ -107,4 +118,6 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 4 Dec 2026, 13:03 and 15:24 | DT364 (board Stories320, Go): a plate grows by what is added; Recipe builder is the Plate while it has steps, with Makes [ ] portions and each portion's numbers; four doors open it; R6 and R9 added to (saving with steps asks as R4 says; a recipe not saved yet is a Draft in My recipes). Applied at the start of DT364 B, 0.3.219. | Coach Milan |
 | 4 Dec 2026, 18:16 | DT364 B: Edit recipe and Write my own keep the recipe page's own edit for now; the journey invariant of DT83 (a food in a recipe swapped by the same energy or the same weight) lives there. A ticket of its own moves it onto the Plate, then the page's edit goes. | Coach Milan |
 | 4 Dec 2026, 13:03 and 19:10 | DT363 (board Stories319, Go): R8 changed: a recipe can start empty; + Add a recipe under the search and a long press on Recipes open New recipe, Screenshot, Link. Recipe builder's doors add New recipe. Applied at the start of DT363, 0.4.0. | Coach Milan |
+| 11 Dec 2026, 09:21 | A planned meal never counts against the day; only intake does. That is why there are reminders and check points. R9. | Coach Milan |
+| 11 Dec 2026, 17:09 | 3.0 (DT370 board Stories322, Go): R10 the Coach and the Chef; the idea line; R8 the bottom menu Today, Plan, Chef, Recipes, Explorer; R9 the tag Draft or In Plan, no button for eating, the draft in the Chef; Saved is kept in My recipes; the words Coach, Goal, Plan, Today, Chef, Draft, In Plan, Explorer, Recipes. Applied at the start of DT370, 0.4.3. Moment is not in it (slice E). | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |

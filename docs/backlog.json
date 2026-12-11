@@ -231,11 +231,11 @@
       "id": "DT369",
       "title": "The pencil sets the meal and only that: a meal folds the rows; Taste and moment move under the foods (finding F2)",
       "epic": "plate",
-      "state": "next",
+      "state": "closed",
       "where": "page Testing Navigator",
       "board": "NavF2",
       "boardName": "F2",
-      "why": "Finding F2 of Navigator scenario 1 (step 3), measured on 0.4.2: the pencil of Meal and day also opens What is it? and What kind of moment?, and stays open after a meal until ✕; setting Lunch is 250 px of a block of 640 and the foods go off the screen. Metric: taps to set the meal and be back at the foods, 3 now, target 2; the foods move 644 px while choosing and 656 px until ✕, target 289 and 4. Coach Milan approved the way F2.2 on 7 December 2026, 09:11.",
+      "why": "Withdrawn 11 December 2026, 17:09, with the Go on DT370: DT371 (the pencil sets the meal, undo in place) and slice E (Taste and moment) answer F2. Finding F2 of Navigator scenario 1 (step 3), measured on 0.4.2: the pencil of Meal and day also opens What is it? and What kind of moment?, and stays open after a meal until ✕; setting Lunch is 250 px of a block of 640 and the foods go off the screen. Metric: taps to set the meal and be back at the foods, 3 now, target 2; the foods move 644 px while choosing and 656 px until ✕, target 289 and 4. Coach Milan approved the way F2.2 on 7 December 2026, 09:11.",
       "open": [
         "Agreement on board F2: AC1 to AC8, release 0.4.3, checks Full. Waits for the Go."
       ]
