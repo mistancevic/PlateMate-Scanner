@@ -2,20 +2,19 @@
 // bottom menu opens this sheet over the screen I am on. Five starts, Ask Chef Mealan and Show me how; nothing else, so it
 // never grows and never scrolls. A plate left open shows as the tag Draft on the tile A meal, with the plate's name (no
 // line Go on, 10:26). The line about the Plate shows once, to an account that used 0.4.2 (AC11).
-import { useState } from "react";
+// DT374 (0.4.4, rows DT370.8 and DT370.9; Coach Milan, Go 11 December 2026, 18:52): Ask Chef Mealan is a door, not a field:
+// a tap opens the conversation empty, with the questions of the page underneath, as the round button of 0.4.2 did.
 import { X, SendHorizontal } from "lucide-react";
 import { Mark } from "./Mark";
 import { useBack } from "../back";
 import { w } from "../words";
 
-export type ChefStart = "meal" | "camera" | "recipe" | "plan" | "now" | "howto";
+export type ChefStart = "meal" | "camera" | "recipe" | "plan" | "now" | "howto" | "ask";
 
-export function ChefSheet({ draft, once, pick, ask, close }: {
-  draft: string | null; once: boolean; pick: (s: ChefStart) => void; ask: (q: string) => void; close: () => void;
+export function ChefSheet({ draft, once, pick, close }: {
+  draft: string | null; once: boolean; pick: (s: ChefStart) => void; close: () => void;
 }) {
   useBack(true, close);
-  const [q, setQ] = useState("");
-  const send = () => { const t = q.trim(); if (t) ask(t); };
   const tile = (s: ChefStart, title: string, sub: string, cls = "") => (
     <button type="button" className={`chef-tile ${cls}`} data-start={s} onClick={() => pick(s)}>
       <b>{title}</b>{s === "meal" && draft !== null && <span className="plate-status draft">{w("plate.statusDraft")}</span>}
@@ -38,10 +37,7 @@ export function ChefSheet({ draft, once, pick, ask, close }: {
           {tile("plan", w("tab.plan"), w("chef.planSub"))}
           {tile("now", w("chef.whatNow"), w("chef.whatNowSub"), "wide")}
         </div>
-        <form className="chef-askbar" onSubmit={(e) => { e.preventDefault(); send(); }}>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={w("chef.ask")} aria-label={w("chef.ask")} enterKeyHint="send" />
-          <button type="submit" className="icon" aria-label={w("out.send")} disabled={!q.trim()}><SendHorizontal size={20} /></button>
-        </form>
+        <button type="button" className="chef-askbar" data-start="ask" onClick={() => pick("ask")}><span>{w("chef.ask")}</span><SendHorizontal size={20} aria-hidden="true" /></button>
         <button type="button" className="link chef-how" onClick={() => pick("howto")}>{w("chef.showMeHow")}</button>
       </div>
     </div>
