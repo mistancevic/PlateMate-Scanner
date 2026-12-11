@@ -71,7 +71,7 @@ y = t.row(y, 6, "Group into parts, at the list: the mode, clean", "each action w
   ["I tap<br>Group<br>into parts", "I tap<br>the picker<br>of Oats"])
 y = t.row(y, 7, "Done: the list in its parts", "no buttons on a part (11 December, 16:57)", [
   ("a", "n-6g", "Both foods have a part", "new", N + "Skyr in Base, Oats in Topping. I tap <b>Done</b>."),
-  ("b", "n-6h", "The list, grouped", "new", N + "a part's head shows its name and its line, and no button. Change and Leave it out of 0.4.2 are gone: they sounded like Swap and Remove on the swipe. Fit to my target stays the one button for fitting. The row of the list reads Foods · 2 again and its button says <b>Parts</b>. Everything hidden is back.")],
+  ("b", "n-6h", "The list, grouped", "new", N + "a part's head shows its name and its line, and no button. Change and Leave it out of 0.4.2 are gone: they sounded like Swap and Remove on the swipe. Fit to my target stays the one button for fitting. The row of the list reads Foods · 2 again and its button says <b>Edit parts</b> (Parts in 0.4.2): it opens the grouping mode again. Everything hidden is back.")],
   ["I tap<br>Done"])
 y = t.row(y, 8, "Empty plate, under the foods", "alone, quiet, apart from + Add foods", [
   ("a", "n-6e", "The end of the card", "new", N + "<b>Empty plate</b> alone under a line, after + Add foods. It throws work away, so it is low in weight and away from the main button. I tap it."),

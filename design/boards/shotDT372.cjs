@@ -146,7 +146,7 @@ const OUT = "outline:3px solid #2a72d9;outline-offset:2px;border-radius:12px";
       await ACTS(p, { n: 2 });
       // 11 December, 15:54 (his word: a mess with buttons, space wise, and one is a button, the other a link): the head of a part, clean.
       // 16:57 (his word after the brainstorm): the head of a part has no buttons: its name and its line. Change and Leave it out go.
-      await p.evaluate(([OUT]) => { document.querySelectorAll(".plate-card .pt-h:not(.pt-mode)").forEach((hd, k) => { hd.style.cssText += ";display:block;padding:16px 2px 10px";
+      await p.evaluate(([OUT]) => { const po = document.querySelector(".plate-card .pt-open"); if (po) po.textContent = "Edit parts"; document.querySelectorAll(".plate-card .pt-h:not(.pt-mode)").forEach((hd, k) => { hd.style.cssText += ";display:block;padding:16px 2px 10px";
         const sp = hd.querySelector("span"); sp.style.cssText += ";display:flex;flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap"; const sm = sp.querySelector("small"); if (sm) sm.style.cssText += ";white-space:nowrap";
         const acts = hd.querySelector(".pt-acts"); if (acts) acts.style.display = "none"; if (k === 0) hd.style.cssText += ";" + OUT + ";outline-offset:-2px;border-radius:10px"; }); }, [OUT]);
       await p.setViewportSize({ width: 390, height: 1470 }); await shot(p, "n-6h"); await p.context().close(); } catch (e) { console.log("n-6h failed", String(e).slice(0, 300)); }

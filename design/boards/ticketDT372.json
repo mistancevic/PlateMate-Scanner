@@ -68,7 +68,7 @@
     {
       "id": "AC13",
       "title": "Done",
-      "text": "Given Skyr in Base and Oats in Topping, when I tap Done, then the list shows the two parts, the row reads Foods · 2 with the button Parts, and everything hidden is back; a part's head shows its name and its line and no button; a part left out in 0.4.2 still shows Put it back, and after that its head has no button either; parts set in 0.4.2 are kept as they are"
+      "text": "Given Skyr in Base and Oats in Topping, when I tap Done, then the list shows the two parts, the row reads Foods · 2 with the button Edit parts, which opens the grouping mode again, and everything hidden is back; a part's head shows its name and its line and no button; a part left out in 0.4.2 still shows Put it back, and after that its head has no button either; parts set in 0.4.2 are kept as they are"
     },
     {
       "id": "AC14",
@@ -107,6 +107,7 @@
     "Fit to my target shows for any plate not eaten, a Draft too.",
     "Rejected on the way, not to bring back: a row No foods yet, the word Pick, a row of three buttons, a camera icon in the search field, a barcode in the field.",
     "The screens are DT372.2a to DT372.9a on this board; several are the Navigator's pictures of P6.",
-    "The words on the recipe button stay Save it to My recipes (Coach Milan, 11 December 15:58: Keep)."
+    "The words on the recipe button stay Save it to My recipes (Coach Milan, 11 December 15:58: Keep).",
+    "On a plate that has parts the button on the row of the list reads Edit parts (Coach Milan, 11 December 17:02: Exactly). In 0.4.2 it read Parts, which did not say what the tap does. With no parts it stays Group into parts."
   ]
 }
