@@ -91,7 +91,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 
 - Coach Milan 18:52: Go on DT374. Built as 0.4.4: ChefSheet's Ask is a button (.chef-askbar, data-start="ask"); chefPick "ask" opens the conversation over the page (talkAsk null, the page's questions) and puts the cursor in its field. tests/flows/chef.cjs: open (the door) and ask (the door, then a line typed in the conversation). chat-kinds and chef-context check Today's questions and Plan's Fill today again, through the door. New tests/flows/chef-ask.cjs (PORT 3642, 19 checks).
 - Checks Middle: 865 unit tests, the build, 72 of 72 walkthroughs (every one that goes through the Chef's sheet or the conversation, and built.cjs; QA run docs/qa/runs/0.4.4.json, reduced). No new words.
-- Due: the end-of-day full run (0.4.4 was a lighter run). no-tester-names reads the newest record, so run it alone after the full record.
+- End-of-day full run on 0.4.4 (2a9a568), 11 December 22:19 to 23:00, at his Yes: 267 of 268 in 41 minutes; no-tester-names failed only because it read the reduced record, and passed alone with MERGE=1 after the full record was written. docs/qa/runs/0.4.4.json is now the full run, 268 of 268.
 - Next: DT371 (slice B, 0.4.5, Full with an account in memory) after its own Go. Read docs/plan-slices-a-to-d.md, part 3.
 
 ## Before that, 11 December 2026, 18:35 (DT370 merged as 0.4.3; DT371 waits for its Go)
