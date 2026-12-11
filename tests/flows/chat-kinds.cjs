@@ -25,15 +25,14 @@ const planned = { [today]: { breakfast: { title: "Oats, skyr and banana", kcal: 
     localStorage.setItem("seeded", "1"); }, [seed, planned]);
   await require("./adult.cjs")(page);
   await page.goto(U + "/today"); await page.waitForTimeout(1300);
-  // Changed by DT370 (0.4.3): no round button. From Today the conversation opens from the Chef's Ask, with a line sent, so
-  // the start chips of an empty conversation on Today are not shown on this way (told to Coach Milan in the merge report)
-  await require("./chef.cjs").sheet(page);
-  ok(await page.locator(".chef-sheet .chef-askbar input").count() === 1, "DT370: from Today the conversation starts in the Chef's Ask");
-
+  // Changed by DT370 and DT374 (0.4.4): no round button; Chef, then Ask Chef Mealan opens the empty conversation over Today
+  await require("./chef.cjs").open(page);
+  const chips = await page.locator(".chips-start button").allTextContents();
+  ok(/^Swap (breakfast|lunch|dinner) for something lighter\|What's left today\?\|Move dinner to after training\|I'm out, what do I take\?$/.test(chips.join("|")), "Today's chips: the next meal to swap, and only what the chat can do: " + chips.join(" | "));
   const send = async (q) => { await page.locator(".chat-input input").first().fill(q); await page.getByRole("button", { name: "Send" }).click(); await page.waitForTimeout(700); };
   const last = async () => (await page.locator(".bubble.mealan").last().textContent()).replace(/\s+/g, " ");
   // 1. from the app's data
-  await page.locator(".chef-sheet .chef-askbar input").fill("What is on my plate?"); await page.locator(".chef-sheet .chef-askbar input").press("Enter"); await page.waitForTimeout(900);
+  await send("What is on my plate?");
   ok((await last()) === "FROM YOUR PLATEChicken breast, cooked, 200 g and cottage cheese (Hüttenkäse), 150 g. 477 kcal and 80 g protein: PD 16.8, against your 6.4.", "1. the plate, from the app's data: " + await last());
   await send("What's left today?");
   ok(/^FROM YOUR DAYNothing eaten yet today\. Left: 2,800 kcal and 180 g protein\.$/.test(await last()), "1. what is left of the day: " + await last());

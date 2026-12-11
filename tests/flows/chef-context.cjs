@@ -27,20 +27,24 @@ seed.items = [];
   // Today keeps the day; scanning lives on the Plate (0.2.25, RP5)
   ok(await page.locator(".scan-why").count() === 0, "RP5: Today has no Scan; it lives on the Plate");
   // the chat from Today knows the day
-  // Changed by DT370 (0.4.3): no round button; from Today the conversation opens from the Chef's Ask, with a line sent
-  await require("./chef.cjs").ask(page, "What's left today?", 900);
+  // Changed by DT370 and DT374 (0.4.4): no round button; Chef, then Ask Chef Mealan opens the empty conversation
+  await require("./chef.cjs").open(page);
   const head = await page.locator(".chat-screen .head p").first().textContent();
   ok(/1 of 1 slot to come/.test(head), "from Today the chat says what is to come: " + head);
-  // DT370: the start chips of an empty conversation are not on this way (a line is sent first); told to Coach Milan
+  const chipsToday = await page.locator(".chips-start .pill").allTextContents();
+  // 0.2.8 (board CH, CH6): a chip only offers what the chat can do: swap the next planned meal, what is left, ideas
+  ok(/^Swap \w+ for something lighter$/.test(chipsToday[0]) && chipsToday.includes("What's left today?") && chipsToday.includes("I'm out, what do I take?"), "Today's chips: " + chipsToday.join(" | "));
   ok(await page.getByRole("button", { name: /Say it|Listening/ }).count() === (await page.evaluate(() => Boolean(window.SpeechRecognition || window.webkitSpeechRecognition)) ? 1 : 0), "the mic shows when the browser can listen");
   await page.getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(300);
   // Plan: two slots open, the Fill button and the chat about the day
   await page.getByRole("button", { name: /^Plan$/ }).first().click(); await page.waitForTimeout(500);
   ok(await page.getByRole("button", { name: /Fill the open slots with Chef Mealan/ }).count() === 1, "Plan offers Fill the open slots");
-  // Changed by DT370 (0.4.3): no round button on Plan; Fill the open slots with Chef Mealan opens the chat and fills the day
-  await page.getByRole("button", { name: /Fill the open slots with Chef Mealan/ }).click(); await page.waitForTimeout(800);
+  // Changed by DT370 and DT374 (0.4.4): Chef, then Ask Chef Mealan, over Plan
+  await require("./chef.cjs").open(page);
   const headPlan = await page.locator(".chat-screen .head p").first().textContent();
   ok(/About today: 2 slots open, training in the evening/.test(headPlan), "from Plan the chat says what the day needs: " + headPlan);
+  ok((await page.locator(".chips-start .pill").allTextContents()).includes("Fill today"), "the first chip fills the day");
+  await page.getByRole("button", { name: "Fill today", exact: true }).click(); await page.waitForTimeout(600);
   const fill = page.locator(".fill-rows");
   // DT287 (0.3.142, board Stories215): each open slot has two or three choices with why; one is picked
   ok(await fill.count() === 1 && await fill.locator(".fill-slot").count() === 2 && await fill.locator(".fill-choice.on").count() === 2, "two slots filled, one pick each");

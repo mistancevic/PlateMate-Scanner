@@ -2878,6 +2878,8 @@ export default function App() {
     setChefOpen(false);
     if (st === "recipe") { setRecipeMenu(true); return; }
     if (st === "camera") { setCamMenu(true); return; }
+    // DT374 (0.4.4): the conversation over the page I am on, empty, with that page's questions, the cursor in its field
+    if (st === "ask") { setTalkAsk(null); setTalkOpen(true); window.setTimeout(() => (document.querySelector(".talk-overlay .chat-input input") as HTMLInputElement | null)?.focus(), 60); return; }
     setMenuSection(null); setTalkOpen(false);
     if (st === "howto") { setMenuSection("howto"); return; }
     if (st === "plan") { setFilling(null); setTab("plan"); return; }
@@ -3063,8 +3065,7 @@ export default function App() {
           </button>
         ))}
       </nav>
-      {chefOpen && <ChefSheet draft={chefDot ? draftName(state, w("meal.meal")) : null} once={chefLine} close={() => setChefOpen(false)} pick={chefPick}
-        ask={(q) => { setChefOpen(false); setTalkAsk({ q }); setTalkOpen(true); }} />}
+      {chefOpen && <ChefSheet draft={chefDot ? draftName(state, w("meal.meal")) : null} once={chefLine} close={() => setChefOpen(false)} pick={chefPick} />}
       {recipeMenu && <RecipeAddMenu close={() => setRecipeMenu(false)} pick={(st) => { setRecipeMenu(false); startRecipe(st); }} />}
       {camMenu && <PlateCamMenu meal={screenProps.ai.on} close={() => setCamMenu(false)} pick={(m) => {
         // DT309: the camera opens in the chosen mode, as the Plate's camera: what it reads lands on the plate. Closing it

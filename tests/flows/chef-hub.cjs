@@ -27,7 +27,7 @@ const chef = require("./chef.cjs");
     const tiles = (await sh.locator(".chef-tile b").allInnerTexts()).map((s) => s.trim());
     ok(await sh.count() === 1 && /Chef Mealan/.test(await sh.innerText()) && /What do you want to do\?/.test(await sh.innerText()), "AC2: the sheet Chef Mealan, What do you want to do?, over Today");
     ok(tiles.join("|") === "A meal|Camera|A recipe|Plan|What should I eat now?", "AC2: A meal, Camera, A recipe, Plan, What should I eat now?: " + tiles.join("|"));
-    ok(await sh.locator(".chef-askbar input").getAttribute("placeholder") === "Ask Chef Mealan…" && await sh.getByRole("button", { name: "Show me how ›" }).count() === 1, "AC2: the field Ask Chef Mealan and Show me how ›");
+    ok((await sh.locator(".chef-askbar").innerText()).trim() === "Ask Chef Mealan…" && await sh.getByRole("button", { name: "Show me how ›" }).count() === 1, "AC2: the field Ask Chef Mealan and Show me how ›");
     ok(/\/today$/.test(p.url()) || /\/$/.test(p.url()), "AC2: the sheet is over Today, the page stays: " + p.url());
     ok(/Chef/.test(await p.locator(`${NAVSEL} button.active`).innerText()), "Chef is the open item while the sheet shows");
     // AC11 for a new account: no line
@@ -74,7 +74,7 @@ const chef = require("./chef.cjs");
     ok(/\/plate$/.test(p.url()) && await p.locator(".helper, .pc-sheet").count() >= 1, "AC7: What should I eat now? opens Chef Mealan's chat on the Plate");
     await p.goto(h.U + "/today"); await p.waitForTimeout(1200);
     await chef.ask(p, "What's left today?", 900);
-    ok(await p.locator(".talk-overlay").count() === 1 && /What's left today\?/.test(await p.locator(".talk-overlay").innerText()), "AC7: a line in Ask Chef Mealan opens the conversation with that line");
+    ok(await p.locator(".talk-overlay").count() === 1 && /What's left today\?/.test(await p.locator(".talk-overlay").innerText()), "AC7, DT374: Ask Chef Mealan opens the conversation; a line typed there is asked");
     await p.goBack(); await p.waitForTimeout(500);
     await chef.sheet(p); await p.locator(".chef-sheet .chef-how").click(); await p.waitForTimeout(700);
     ok(/How to/.test(await p.locator(".menu-title").innerText().catch(() => "")), "AC7: Show me how opens How to");
