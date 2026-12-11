@@ -145,11 +145,10 @@ const OUT = "outline:3px solid #2a72d9;outline-offset:2px;border-radius:12px";
       await p.locator(".pt-acts .link").click(); await p.waitForTimeout(600); await NAV(p, { on: true }); await PLATE(p, { tag: "Draft", fit: true }); await p.evaluate(() => document.querySelectorAll(".plate-own-photo").forEach((e) => { e.style.display = ""; }));
       await ACTS(p, { n: 2 });
       // 11 December, 15:54 (his word: a mess with buttons, space wise, and one is a button, the other a link): the head of a part, clean.
-      // Line 1: the name and its line, the whole width. Line 2: the two actions, the same kind of button, the same size.
+      // 16:57 (his word after the brainstorm): the head of a part has no buttons: its name and its line. Change and Leave it out go.
       await p.evaluate(([OUT]) => { document.querySelectorAll(".plate-card .pt-h:not(.pt-mode)").forEach((hd, k) => { hd.style.cssText += ";display:block;padding:16px 2px 10px";
         const sp = hd.querySelector("span"); sp.style.cssText += ";display:flex;flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap"; const sm = sp.querySelector("small"); if (sm) sm.style.cssText += ";white-space:nowrap";
-        const acts = hd.querySelector(".pt-acts"); if (!acts) return; acts.style.cssText += ";display:flex;gap:8px;margin-top:10px;justify-content:flex-start" + (k === 0 ? ";" + OUT + ";outline-offset:5px;border-radius:999px;width:max-content" : "");
-        acts.querySelectorAll("button").forEach((b) => { if (b.textContent.trim() === "Change") b.textContent = "Change foods"; b.className = "pill pill-small pill-action"; b.style.cssText += ";min-height:44px;padding:0 16px;font-size:14px;font-weight:800;text-decoration:none"; }); }); }, [OUT]);
+        const acts = hd.querySelector(".pt-acts"); if (acts) acts.style.display = "none"; if (k === 0) hd.style.cssText += ";" + OUT + ";outline-offset:-2px;border-radius:10px"; }); }, [OUT]);
       await p.setViewportSize({ width: 390, height: 1470 }); await shot(p, "n-6h"); await p.context().close(); } catch (e) { console.log("n-6h failed", String(e).slice(0, 300)); }
     // DT372.6d probe: the real grouping mode of 0.4.2
     if (process.env.ONLY === "probe") { p = await fresh(two); await h.closeMore(p); await p.locator(".pt-open").click(); await p.waitForTimeout(700); await p.setViewportSize({ width: 390, height: 1300 }); await p.screenshot({ path: R + "/probe.png" }); console.log(await p.evaluate(() => document.querySelector(".plate-card .rows").children[0].outerHTML.replace(/<svg[\s\S]*?<\/svg>/g, "<svg/>").slice(0, 2600))); await p.context().close(); h.kill(); process.exit(0); }
