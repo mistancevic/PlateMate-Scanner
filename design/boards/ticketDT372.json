@@ -48,7 +48,7 @@
     {
       "id": "AC9",
       "title": "Group into parts, at the list",
-      "text": "Given Skyr and Oats on the plate, when I look at the row On your plate, then Group into parts stands at its right end, at least 44 px high; with one food or none it is not there, and no row of buttons stands above the foods"
+      "text": "Given Skyr and Oats on the plate, when I look between Fit to my target and the foods, then a row says Foods · 2 with Group into parts at its right end, at least 44 px high; a tap opens Parts, New part and Done in that same row with the list under it in grouping mode, as in 0.4.2; with one food or none Group into parts is not there"
     },
     {
       "id": "AC10",
@@ -81,10 +81,10 @@
     "One camera for a meal and for a pack: Photo of a meal or a pack opens the camera with its modes, as today.",
     "The box is the same on an empty plate and on a filled one; on a filled plate the two ways are its first rows.",
     "From my past meals: the field says Search my meals; All foods takes the box back to the foods. A meal opened lists its foods with tick boxes and Select all; the button counts: Add 2 foods.",
-    "No More and no row of buttons (Coach Milan, 11 December 10:14 to 10:34): each action stands with its subject. Group into parts acts on the list, so it is on the row On your plate. Empty plate throws work away, so it is last in the card, apart from + Add foods, quiet, and it asks in place. Save it to My recipes ends the recipe, so it is the last thing on the Plate, after the steps; it also stays on the meal's page in the Plan.",
+    "No More and no row of buttons (Coach Milan, 11 December 10:14 to 10:34): each action stands with its subject. Group into parts acts on the list, so it is on the list's own row, Foods · 2, directly above the foods and under Fit to my target, which belongs to the PD card (Coach Milan, 11 December 10:41). Tapped, the same row becomes Parts with New part and Done, and the list under it is in grouping mode, as in 0.4.2. Empty plate throws work away, so it is last in the card, apart from + Add foods, quiet, and it asks in place. Save it to My recipes ends the recipe, so it is the last thing on the Plate, after the steps; it also stays on the meal's page in the Plan.",
     "Good practice kept: one action per place; the action next to what it acts on; the one that destroys kept apart from the main one, low in weight, with a confirm in place; every tap target at least 44 px; no filled button on the Plate, so nothing reads as the finish that slice B takes away.",
     "Fit to my target shows for any plate not eaten, a Draft too.",
     "Rejected on the way, not to bring back: a row No foods yet, the word Pick, a row of three buttons, a camera icon in the search field, a barcode in the field.",
-    "The screens are DT372.2a to DT372.6c on this board; several are the Navigator's pictures of P6."
+    "The screens are DT372.2a to DT372.8a on this board; several are the Navigator's pictures of P6."
   ]
 }
