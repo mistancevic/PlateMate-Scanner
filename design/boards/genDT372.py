@@ -16,7 +16,8 @@ metric = table(["Counted", "As it is, 0.4.2", "New"], [
   ["Buttons above the foods", "2: Empty plate, Group into parts", "0: Group into parts on the row of the list, Empty plate under the foods"],
   ["Buttons side by side on a plate with foods", "2, above the foods", "0: one action per place"],
   ["Controls on one food while grouping", "5: lock, part, Optional, grams, g", "1: the part picker"],
-  ["Things in the head of the grouping mode", "4: Parts, three lines of help, New part, Done as a link", "3: Parts, Done as a button, one line"]])
+  ["Things in the head of the grouping mode", "4: Parts, three lines of help, New part, Done as a link", "3: Parts, Done as a button, one line"],
+  ["Kinds of control in the head of a part", "2: a button and a link", "1: two buttons of the same kind and size"]])
 card = [
   ("What this is", "Slice C of the redesign, drawn by the Navigator chat on P6 (P6.1a, P6.5, P6.6). Third of four, after A (DT370) and B (DT371), before D (DT373). It builds on the product model 3.0 on DT370's board; no line of its own."),
   ("1. The request", ""),
@@ -68,9 +69,9 @@ y = t.row(y, 6, "Group into parts, at the list: the mode, clean", "each action w
   ("b", "n-6d", "The grouping mode", "new", N + "the row reads <b>Parts</b> with one button, <b>Done</b>, where Group into parts stood. One line: Choose a part for each food. Each food has one control, its part picker. Fit to my target, + Add foods, Empty plate and Save it to My recipes are hidden until Done. In 0.4.2: a three-line help text, New part as the button, Done as a link, five controls on a food."),
   ("c", "n-6f", "The picker, open", "new", N + "Skyr is in Base. The picker of Oats lists every choice: No part, the parts I have, <b>New part…</b>, and <b>Optional</b> with its line, Not on the plate until I add it. Nothing else stands on the screen for them.")],
   ["I tap<br>Group<br>into parts", "I tap<br>the picker<br>of Oats"])
-y = t.row(y, 7, "Done: the list in its parts", "the grouped list stays as in 0.4.2", [
+y = t.row(y, 7, "Done: the list in its parts", "the head of a part, clean (11 December, 15:54)", [
   ("a", "n-6g", "Both foods have a part", "new", N + "Skyr in Base, Oats in Topping. I tap <b>Done</b>."),
-  ("b", "n-6h", "The list, grouped", "same", "The parts show as in 0.4.2, each with its line, Change and Leave it out. The row of the list reads Foods · 2 again and its button says <b>Parts</b>. Everything hidden is back.")],
+  ("b", "n-6h", "The list, grouped", "new", N + "the head of a part: its name and its line across the width, then <b>Change</b> and <b>Leave it out</b> as two buttons of the same kind and size. In 0.4.2 they stood beside a wrapped line, one a button and one a link. The row of the list reads Foods · 2 again and its button says <b>Parts</b>. Everything hidden is back.")],
   ["I tap<br>Done"])
 y = t.row(y, 8, "Empty plate, under the foods", "alone, quiet, apart from + Add foods", [
   ("a", "n-6e", "The end of the card", "new", N + "<b>Empty plate</b> alone under a line, after + Add foods. It throws work away, so it is low in weight and away from the main button. I tap it."),
