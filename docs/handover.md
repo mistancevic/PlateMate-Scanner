@@ -87,7 +87,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 11 December 2026, 17:10 (the boards of DT370 to DT373 are settled with him; the build plan is written; he switches the model to code; still no Go typed)
+## State, 11 December 2026, 18:35 (DT370 merged as 0.4.3; DT371 waits for its Go)
+
+- Coach Milan, 17:09, on Opus: "Go. Build it based on the plan for coding." Read as the Go on DT370 only, since the plan says one Go per slice. Ask for the Go on DT371 before coding slice B.
+- **Product model 3.0** is in docs/product-model.md and the Project note claude/chef-mealan-product-model.md: R10 (the Coach and the Chef), the idea line, R8 (the bar Today, Plan, Chef, Recipes, Explorer), R9 (the tag Draft or In Plan, no button for eating, a planned meal never counts, the draft in the Chef), Saved, the words. It describes slices B to D too; the code has slice A only. The word list's entry "The Plate" still says a chosen meal "counts toward my day" (2.0 text, not in the block): to align when slice B lands. DT369 is closed (withdrawn).
+- **0.4.3 (DT370):** src/components/ChefSheet.tsx (the sheet; useBack closes it on Back), App.tsx (NAV item id journey, label Chef, data-nav="chef", the hat and the dot; a short tap opens the sheet, a second tap closes it; plateHold now opens the Plate at once; chefPick: meal and now go to the Plate, now also asks Mealan; camera opens PlateCamMenu; recipe opens RecipeAddMenu above Recipes; plan; howto opens the menu How to; Ask sends the line to the conversation over the page, the menu page stays under it). The round button .chat-fab is gone. src/plateStatus.ts: draftName (shared with Today's strip), chefOnce and chefOnceKey (the once line: localStorage per uid, shown on the first opening only if the account has meals or eaten cards). CSS .chef-* at the end of index.css (.chef-askbar: .chef-ask was taken).
+- **Walkthroughs:** tests/flows/chef.cjs is the helper (toPlate, now, ask, camera, recipe, hold, sheet); every tap on Plate in the bar and on the round button goes through it ("changed by DT370"). plate-hold.cjs now checks the camera's menu from Camera in the sheet and the long press on Chef. New tests/flows/chef-hub.cjs (PORT 3641, 43 checks, AC1 to AC12 at 390 and 360, three languages, the metric).
+- Checks Full: 865 unit tests (src/dt370.test.ts, 3), the build, 267 of 267 walkthroughs (41 minutes; chef-context, coach-week, coach-views, explorer, plan-fill and today-plan still read the old bar or the round button, fixed and rerun with MERGE=1: passed), deutsch.cjs and no-tester-names alone after the record, built.cjs after built facts. QA run docs/qa/runs/0.4.3.json. Language tables republished.
+- **Told him in the merge report, open:** the empty conversation with its start chips (Today: Swap the next meal, What's left today?; Plan: Fill today) has no door from Today any more; the Chef's Ask opens the conversation with a line already sent. Plan keeps Fill the open slots with Chef Mealan. His answer decides whether anything changes.
+- Next: DT371 (slice B, 0.4.4, Full with an account in memory) after his Go. Read docs/plan-slices-a-to-d.md, part 3.
+
+## Before that, 11 December 2026, 17:10 (the boards of DT370 to DT373 are settled with him; the build plan is written; he switches the model to code; still no Go typed)
 
 - No code is written. Main holds 0.4.2 as the app; everything since is boards and docs.
 - **Read docs/plan-slices-a-to-d.md first.** It is the plan for the coding: the order (A 0.4.3, B 0.4.4, C 0.4.5, D 0.4.6, each Full), the product model 3.0 before any code, where in the code each slice lands, the stored-data risk of slice B, and the steps of a release.
