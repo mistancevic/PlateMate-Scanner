@@ -117,8 +117,9 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   const yog = seed.foods.find((f) => /Skyr/.test(f.name)), nut = seed.foods.find((f) => /Nutella/.test(f.name));
   const p6 = await open({ ...seed, items: [{ id: "y", grams: 200, locked: false, food: yog }, { id: "n", grams: 15, locked: false, food: nut }], title: "" });
   await p6.goto(U + "/plate"); await p6.waitForTimeout(1300);
-  // changed by DT312 (0.3.201; Coach Milan 27 November 15:44: the three ways go away): a mix of ready foods ends with Eat it ›
-  ok((await require("./cook-eat.cjs").mainStep(p6).innerText()).trim() === "Eat it ›" && await require("./cook-eat.cjs").start(p6) === "today" && !/How do you want to eat it\?/.test(await text(p6, "body")) && /Ready to eat/.test(await text(p6, "body")), "DT312: a mix of ready foods ends with Eat it ›, which leads to Today: Ready to eat; no How do you want to eat it?");
+  // changed by DT312 (0.3.201; Coach Milan 27 November 15:44: the three ways go away), and by DT371 (0.4.5): a mix of ready
+  // foods has nothing to cook, so it has no main step: no Eat it, no How do you want to eat it?; the pencil eats it in its meal
+  ok(await p6.getByRole("button", { name: /^(Prepare it|Eat it) ›$/ }).count() === 0 && !/How do you want to eat it\?/.test(await text(p6, "body")) && await p6.locator(".meal-line .plan-line-pen").count() === 1, "DT371: a mix of ready foods has no main step and no How do you want to eat it?; the pencil sets its meal");
   await p6.close();
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();
