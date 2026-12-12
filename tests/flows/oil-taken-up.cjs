@@ -6,6 +6,7 @@
 // recipe page show the pot as the amount, and the counted oil as the small line; the steps are in cook-with-the-pot.cjs.
 // Changed by story R16 (Milan 21:08, board RS15): the read's one-portion numbers are in the PD block, not a small line.
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -34,8 +35,7 @@ const CAP = Math.round((240 + 85 + 563 + 360 + 100 + 31) * 0.15);
   await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(next) }));
   await page.route("**/api/cover", (r) => r.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
   const read = async (x) => { next = x; await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(x.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200); };
+    await require("./recipe-in.cjs")(page, { link: x.url, read: true }); };
   try {
     await require("./adult.cjs")(page);
     await page.goto("http://127.0.0.1:3224/"); await page.waitForTimeout(900);
@@ -47,7 +47,7 @@ const CAP = Math.round((240 + 85 + 563 + 360 + 100 + 31) * 0.15);
     ok(/an estimate, 15% of the fried food/.test(await page.locator(".in-fry").textContent()), "a line under the foods says the oil counted is an estimate, and where it comes from");
     const one = Number((await page.locator(".in-card .rq-readout .rd-rows").textContent()).match(/([\d,]+) kcal/)[1].replace(",", ""));
     ok(one > 400 && one < 750, "one fritter is no longer 1,486 kcal: " + one);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200);
     const plateOil = page.locator(".plate-card .row").filter({ hasText: "Vegetable oil" });
     ok(/An estimate: taken up in frying/.test(await plateOil.textContent()), "the plate says the oil is an estimate, first");
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);

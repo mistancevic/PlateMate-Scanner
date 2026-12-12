@@ -4,6 +4,7 @@
 // Never rewrite these lines to fit a change.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): each step names its own food with its own amount in the Plate's Steps card, for the whole recipe and for just your plate; How to make it is no page of its own.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -43,9 +44,8 @@ const U = "http://127.0.0.1:3228";
   try {
     await page.goto(U + "/"); await page.waitForTimeout(900);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs")(page, { link: fritters.url, read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200);
     await require("./set-meal.cjs")(page);
     // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
     await page.locator(".in-portion").getByRole("button", { name: "Sized for your lunch" }).click(); await page.waitForTimeout(500);

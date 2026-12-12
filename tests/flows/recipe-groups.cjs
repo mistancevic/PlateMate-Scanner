@@ -3,6 +3,7 @@
 // many foods, kcal and PD; a recipe without groups is one list. On the plate, a part whose last food is taken off stays
 // where it was, says No foods left in this part, and offers + Add a food to it; the next food put on the plate goes into
 // it. Never rewrite these lines to fit a change.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -35,8 +36,7 @@ const oneList = { url: "https://example.com/bowl/", recipe: { title: "Skyr bowl"
     const B = "http://127.0.0.1:3220";
     await page.goto(B + "/"); await page.waitForTimeout(900);
     const read = async (x) => { next = x; await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-      await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-      await page.getByLabel("Link to a recipe").fill(x.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200); };
+      await require("./recipe-in.cjs")(page, { link: x.url, read: true }); };
     const heads = (sel) => page.locator(`${sel} .pt-h`).evaluateAll((l) => l.map((e) => e.innerText.replace(/\s+/g, " ").trim()));
     await read(fritters);
     const h = await heads(".in-card");
@@ -49,7 +49,7 @@ const oneList = { url: "https://example.com/bowl/", recipe: { title: "Skyr bowl"
     ok((await page.locator(".in-card .pt-h").count()) === 0 && (await page.locator(".in-card .row").count()) === 2, "a recipe without groups is one list");
     await page.locator(".in-card").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(400);
     await read(fritters);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200);
     ok((await heads(".plate-card")).some((x) => /^Glaze/.test(x)), "the plate has the Glaze part");
     // take the Glaze foods off, one by one, with a swipe to the right
     const glaze = () => page.locator(".plate-card .pt-group").filter({ has: page.locator('[aria-label="Part: Glaze"]') });
