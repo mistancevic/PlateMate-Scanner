@@ -23888,6 +23888,66 @@
     "plate.statusInPlan": {
       "text": "U planu",
       "checked": true
+    },
+    "plate.yourPlateIsEmpty": {
+      "text": "Tanjir je prazan",
+      "checked": true
+    },
+    "plate.mealOrPack": {
+      "text": "Slika obroka ili pakovanja",
+      "checked": true
+    },
+    "plate.fromPastMeals": {
+      "text": "Iz mojih ranijih obroka",
+      "checked": true
+    },
+    "plate.addFoods": {
+      "text": "Dodaj namirnice",
+      "checked": true
+    },
+    "plate.searchFoods": {
+      "text": "Pretraži namirnice",
+      "checked": true
+    },
+    "plate.searchMyMeals": {
+      "text": "Pretraži moje obroke",
+      "checked": true
+    },
+    "plate.allFoods": {
+      "text": "Sve namirnice",
+      "checked": true
+    },
+    "plate.selectAll": {
+      "text": "Označi sve",
+      "checked": true
+    },
+    "plate.showFewer": {
+      "text": "Prikaži manje",
+      "checked": true
+    },
+    "plate.foodsRow": {
+      "text": "Namirnice · {n}",
+      "checked": true
+    },
+    "plate.editParts": {
+      "text": "Uredi delove",
+      "checked": true
+    },
+    "plate.choosePart": {
+      "text": "Izaberi deo za svaku namirnicu",
+      "checked": true
+    },
+    "plate.newPartMenu": {
+      "text": "Novi deo…",
+      "checked": true
+    },
+    "plate.notOnPlateUntil": {
+      "text": "Nije na tanjiru dok ga ne dodam",
+      "checked": true
+    },
+    "plate.sureEmptyIt": {
+      "text": "Sigurno? Isprazni",
+      "checked": true
     }
   }
 }

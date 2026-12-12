@@ -35,9 +35,10 @@ export function macroOf(f: Pick<Food, "protein" | "carbs" | "fats">): MacroKey {
   const p = (f.protein ?? 0) * 4, c = (f.carbs ?? 0) * 4, fa = (f.fats ?? 0) * 9;
   return p >= c && p >= fa ? "protein" : c >= fa ? "carbs" : "fat";
 }
-export function macroPicks(foods0: Food[], feedback: Feedback[], now = Date.now()): { key: MacroKey; foods: Food[] }[] {
+// DT372 (0.4.6, AC7): each, how many per group; See all foods opens the whole list in place
+export function macroPicks(foods0: Food[], feedback: Feedback[], now = Date.now(), each = MACRO_EACH): { key: MacroKey; foods: Food[] }[] {
   const foods = foods0.filter((f) => !isIngredient(f));
   const used = usageCounts(feedback, now);
   const rank = (f: Food) => (f.favorite ? 1e6 : 0) + (used.get(f.id) ?? 0);
-  return (["protein", "carbs", "fat"] as MacroKey[]).map((key) => ({ key, foods: foods.map((f, i) => ({ f, i })).filter((x) => macroOf(x.f) === key).sort((a, b) => rank(b.f) - rank(a.f) || a.i - b.i).slice(0, MACRO_EACH).map((x) => x.f) })).filter((g) => g.foods.length > 0);
+  return (["protein", "carbs", "fat"] as MacroKey[]).map((key) => ({ key, foods: foods.map((f, i) => ({ f, i })).filter((x) => macroOf(x.f) === key).sort((a, b) => rank(b.f) - rank(a.f) || a.i - b.i).slice(0, each).map((x) => x.f) })).filter((g) => g.foods.length > 0);
 }

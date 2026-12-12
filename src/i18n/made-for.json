@@ -5971,6 +5971,21 @@
     "screen.chef.whatNowSub": {"en":"Chef Mealan suggests a meal","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
     "screen.chef.ask": {"en":"Ask Chef Mealan…","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
     "screen.chef.showMeHow": {"en":"Show me how ›","area":"Words used across the app","where":"Across the app","release":"0.4.3"},
-    "screen.plate.statusInPlan": {"en":"In Plan","area":"The Plate","where":"The Plate","release":"0.4.5"}
+    "screen.plate.statusInPlan": {"en":"In Plan","area":"The Plate","where":"The Plate","release":"0.4.5"},
+    "screen.plate.yourPlateIsEmpty": {"en":"Your plate is empty","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.mealOrPack": {"en":"Photo of a meal or a pack","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.fromPastMeals": {"en":"From my past meals","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.addFoods": {"en":"Add foods","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.searchFoods": {"en":"Search foods","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.searchMyMeals": {"en":"Search my meals","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.allFoods": {"en":"All foods","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.selectAll": {"en":"Select all","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.showFewer": {"en":"Show fewer","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.foodsRow": {"en":"Foods · {n}","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.editParts": {"en":"Edit parts","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.choosePart": {"en":"Choose a part for each food","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.newPartMenu": {"en":"New part…","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.notOnPlateUntil": {"en":"Not on the plate until I add it","area":"The Plate","where":"The Plate","release":"0.4.6"},
+    "screen.plate.sureEmptyIt": {"en":"Sure? Empty it","area":"The Plate","where":"The Plate","release":"0.4.6"}
   }
 }

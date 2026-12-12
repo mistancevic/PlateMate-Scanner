@@ -38,3 +38,12 @@ test("DT308: a macro with no food of yours is left out; cooking foods are not pi
   const got = macroPicks([food("Skyr", { protein: 11, carbs: 4, fats: 0.2 }), food("Olive oil", { protein: 0, carbs: 0, fats: 100 })], []);
   assert.deepEqual(got.map((g) => g.key), ["protein"]);
 });
+// DT372 (0.4.6, board Stories324, AC7): See all foods opens the whole list in place, in the same groups and order
+test("DT372 AC7: See all foods lists every food of each group, the first three as before", () => {
+  const P = { protein: 20, carbs: 1, fats: 1 };
+  const foods = ["p1", "p2", "p3", "p4", "p5"].map((id) => food(id, P));
+  const three = macroPicks(foods, []), all = macroPicks(foods, [], Date.now(), 9999);
+  assert.equal(three[0].foods.length, 3);
+  assert.equal(all[0].foods.length, 5);
+  assert.deepEqual(all[0].foods.slice(0, 3).map((f) => f.id), three[0].foods.map((f) => f.id));
+});
