@@ -42,7 +42,7 @@ y = t.row(y, 1, "A pack's barcode on the Plate", "the message blames the databas
   ["I tap Photo of<br>a meal or a pack", "I tap Use the<br>code only"])
 y = t.band(y, "New: not in the database yet; one tap to the label", 3)
 y = t.row(y, 2, "The same pack", "1 tap from the message to the label", [
-  ("a", "n-2a", "Not in the database yet", "new", N + "the message says <b>Not in the database yet.</b> with one button, <b>Photograph the label</b>."),
+  ("a", "n-2a", "Not in the database yet", "new", N + "the message says <b>Not in the database yet.</b> with one button, <b>Photograph the label</b>, on the right: the main step sits on the right (Coach Milan 19:03)."),
   ("b", "n-2b", "Label, the code kept", "new", N + "the camera opens on <b>Label</b>. A line says <b>Barcode 4260345270999 · kept with this food</b>. The food read from the label keeps it.")],
   ["I tap<br>Photograph<br>the label"])
 y = t.band(y, "New: Open Food Facts is busy (its read limit)", 3)

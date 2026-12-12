@@ -5,11 +5,31 @@
   "rel": "Drawn for Coach Milan's Go, 12 December 2026",
   "story": "When I scan a pack the database does not know, I want to be told so and to go straight to reading its label, so that I still get the food in.",
   "ac": [
-    {"id": "AC1", "title": "Not in the database", "text": "Given a barcode Open Food Facts does not know (it answers 404, product not found), when I use the code only, then the message says Not in the database yet., with one button, Photograph the label"},
-    {"id": "AC2", "title": "The next step", "text": "Given that message, when I tap Photograph the label, then the camera opens on Label and says Barcode 4260345270999 · kept with this food; the food read from the label keeps that barcode"},
-    {"id": "AC3", "title": "Busy", "text": "Given Open Food Facts past its read limit (it answers 429 or 503), when I use the code only, then the message says The database is busy. Try again in a minute, or photograph the label., with Photograph the label"},
-    {"id": "AC4", "title": "One question per code", "text": "Given a barcode looked up in the last 24 hours, when anyone looks it up again, then our server answers from what it kept and does not ask Open Food Facts"},
-    {"id": "AC5", "title": "Three languages", "text": "Given Srpski and German at 360 px, when each message shows, then its words and its button fit"}
+    {
+      "id": "AC1",
+      "title": "Not in the database",
+      "text": "Given a barcode Open Food Facts does not know (it answers 404, product not found), when I use the code only, then the message says Not in the database yet., with one button, Photograph the label"
+    },
+    {
+      "id": "AC2",
+      "title": "The next step",
+      "text": "Given that message, when I tap Photograph the label, then the camera opens on Label and says Barcode 4260345270999 · kept with this food; the food read from the label keeps that barcode"
+    },
+    {
+      "id": "AC3",
+      "title": "Busy",
+      "text": "Given Open Food Facts past its read limit (it answers 429 or 503), when I use the code only, then the message says The database is busy. Try again in a minute, or photograph the label., with Photograph the label"
+    },
+    {
+      "id": "AC4",
+      "title": "One question per code",
+      "text": "Given a barcode looked up in the last 24 hours, when anyone looks it up again, then our server answers from what it kept and does not ask Open Food Facts"
+    },
+    {
+      "id": "AC5",
+      "title": "Three languages",
+      "text": "Given Srpski and German at 360 px, when each message shows, then its words and its button fit"
+    }
   ],
   "checks": "Middle: the server's product lookup and the camera's barcode step, nothing stored. Unit tests (the server's answer for 404, 429, 503, 500 and 200, with Open Food Facts faked), the build, a new walkthrough (barcode-answers.cjs: AC1 to AC5 at 390 and 360, with the server's Open Food Facts faked), the walkthroughs of the camera and of Foods (scan-to-card, can-on-plate, camera-every-mode, database-photos, find-then-add, members-foods, tea-zero), the German sweep. About 15 minutes.",
   "unchanged": [
@@ -21,6 +41,7 @@
   "details": [
     "Server, /api/product/:barcode: Open Food Facts' 404 with status 0 is Not in the database (404 to the app, kind missing); 429 and 503 are Busy (503 to the app, kind busy); any other error stays Unavailable.",
     "The app shows the message by its kind, with Photograph the label for missing and busy. The button opens the camera on Label with the code kept; the label read goes in with that barcode.",
+    "Photograph the label sits on the right, under the message's words: the main step on the right (Coach Milan, 12 December 2026, 19:03).",
     "The server keeps each barcode's answer, found or not found, for 24 hours, so the same pack asks Open Food Facts once (its limit: 15 product reads a minute per address; our server is one address for every phone).",
     "New words, proposed: Not in the database yet. / Photograph the label / The database is busy. Try again in a minute, or photograph the label. / Barcode {code} · kept with this food.",
     "The same messages on Foods, Add a food, Barcode: the same server answer and the same toast.",
