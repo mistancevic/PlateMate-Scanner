@@ -77,7 +77,9 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
         if (dr) { p.setState((s0) => ({ ...s0, meals: s0.meals.map((m) => (m.id === dr.id ? { ...m, ...extra, draft: undefined, ...(makes ? { makes } : {}) } : m)), ...(s0.draftId === dr.id ? { draftId: undefined } : {}) })); p.notify(w("app.savedInMyRecipes")); }
         else {
           p.saveCardAsRecipe(f.id);
-          if (makes) p.setState((s0) => { const rid = s0.feedback.find((x) => x.id === f.id)?.recipeId; return rid ? { ...s0, meals: s0.meals.map((m) => (m.id === rid ? { ...m, makes } : m)) } : s0; });
+          // DT371 (0.4.5): a dish that makes several keeps the whole of it, as it was logged, even when I ate a portion of it
+          const whole = structuredClone(f.meal.items.filter((i) => !i.optional)), wholeG = whole.reduce((n, i) => n + i.grams, 0);
+          if (makes) p.setState((s0) => { const rid = s0.feedback.find((x) => x.id === f.id)?.recipeId; return rid ? { ...s0, meals: s0.meals.map((m) => (m.id === rid ? { ...m, makes, items: whole, portion: Math.round(wholeG / makes.n) } : m)) } : s0; });
         }
         // the plate's draft of the same dish has done its job once I kept it: it leaves My recipes, so the dish is there once
         p.setState((s0) => ({ ...s0, meals: s0.meals.filter((m) => !(m.draft && m.title === f.meal.title)), ...(s0.draftId && s0.meals.some((m) => m.id === s0.draftId && m.draft && m.title === f.meal.title) ? { draftId: undefined } : {}) }));
@@ -172,6 +174,9 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
   // Save in My recipes: a dish that is no recipe yet. A dish Chef Mealan changed is kept as the whole recipe it is now.
   const keepAsk = f.ask?.recipe && !f.recipeId ? f.ask.recipe : null, changedDish = keepAsk && f.ask?.changed ? keepAsk : null;
   const canKeep = !!keepAsk || !r;
+  // DT371 (0.4.5): a plate eaten with the pencil has no cook, so nothing set ask.recipe. The meal as logged is the whole dish,
+  // so All of it or A portion is still asked when it makes more than one, as after a cook.
+  const wholeDish = keepAsk ?? (!r && !f.recipeId ? f.meal : null);
   const choices = amountChoices(f, r);
   const [amount, setAmount] = useState<string>("logged");
   const [taste, setTaste] = useState(f.taste || "");
@@ -192,7 +197,7 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
     const ateKcal = ateT?.calories ?? 0;
     if (!bigOk && ateItems && ateN > 1 && (ateKcal > BIG_MEAL || (dayKcal !== null && ateKcal > dayKcal))) { setBigAsk(true); return; }
     const nMakes = canKeep && keepIt && makesOpen && !changedDish ? Math.max(2, Math.min(100, Math.round(Number(makesN) || 2))) : 0;
-    const amt = nMakes && ateOne && keepAsk ? { items: keepAsk.items.map((i) => ({ ...i, id: uid(), grams: i.grams / nMakes })) } : ateItems ? (Math.abs(ateItems.reduce((a, i) => a + i.grams, 0) - loggedG) >= 1 ? { items: ateItems } : {}) : c && c.key !== "logged" ? { items: c.items } : {};
+    const amt = nMakes && ateOne && wholeDish ? { items: wholeDish.items.map((i) => ({ ...i, id: uid(), grams: i.grams / nMakes })) } : ateItems ? (Math.abs(ateItems.reduce((a, i) => a + i.grams, 0) - loggedG) >= 1 ? { items: ateItems } : {}) : c && c.key !== "logged" ? { items: c.items } : {};
     save({ ...amt, taste, notes: notes.trim(), ...(photo !== f.photo && photo ? { photo } : {}) },
       { ...(changedFrom ? { recipe: { choice, name: newName.trim() || `${changedFrom.title}, changed` } } : {}),
         ...(canKeep && keepIt ? { keep: { makes: makesOpen && !changedDish ? Math.max(2, Math.min(100, Math.round(Number(makesN) || 2))) : null, unit: makesUnit, drinkIn } } : {}),
@@ -284,7 +289,7 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
               <small>{w("make.itMakes")}</small>
               <input inputMode="numeric" aria-label={w("make.howManyItMakes")} value={makesN} onChange={(e) => setMakesN(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))} />
               <input aria-label={w("make.ofWhat")} placeholder={w("plate.portionsWord")} value={makesUnit} maxLength={24} onChange={(e) => setMakesUnit(e.target.value)} />
-              {keepAsk && <div className="reasons">
+              {wholeDish && <div className="reasons">
                 <button type="button" className={`choice ${!ateOne ? "on" : ""}`} aria-pressed={!ateOne} onClick={() => setAteOne(false)}>{w("make.allOfIt")}</button>
                 <button type="button" className={`choice ${ateOne ? "on" : ""}`} aria-pressed={ateOne} onClick={() => setAteOne(true)}>{w("make.aPortion")}</button>
               </div>}
