@@ -202,16 +202,30 @@
       ]
     },
     {
+      "id": "DT375",
+      "title": "Prepare it starts from the meal in the Plan and on Today",
+      "epic": "plate",
+      "state": "later",
+      "where": "Page 6",
+      "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is and the Plate stays a place to say what the meal is.",
+      "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
+      "open": [
+        "To brainstorm and draw. Then decide whether Prepare it leaves the Plate."
+      ]
+    },
+    {
       "id": "DT371",
       "title": "The Plate saves by itself: no Save and no word about eating; the tag Draft or In Plan; the pencil sets a meal (slice B)",
       "epic": "plate",
-      "state": "next",
+      "state": "progress",
+      "version": "0.4.5",
       "where": "Page 6",
       "board": "Stories323",
       "story": "When I put a meal on the Plate, I want to say which meal it is and be done, so that the app keeps it where it belongs without my telling it twice that I ate it.",
       "why": "Slice B of the redesign (board P6 of the Navigator chat). The Plate asks twice whether I ate (F4) and logs at the time of the tap (F5); a Save and the words Eat it and I ate it sit on a builder whose job is to say what the meal is. Builds on the product model 3.0 on DT370's board (R9).",
       "open": [
-        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC8, release 0.4.5, checks Full with an account in memory. Still to decide with the Go: a planned meal that passes; where I skipped it sits; Prepare it on a recipe plate; withdraw DT369."
+        "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC8, release 0.4.5, checks Full with an account in memory. Still to decide with the Go: a planned meal that passes; where I skipped it sits; Prepare it on a recipe plate; withdraw DT369.",
+        "Go 12 December 2026, 00:06. Branch pm405. 08:14 with his Yes: Prepare it stays on the Plate for a plate that needs cooking, as a normal button that is not pinned; its start from the meal in the Plan and on Today is DT375."
       ]
     },
     {
