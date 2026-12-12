@@ -8,6 +8,8 @@
 // 0.3.157 (DT308, the meal model, and DT311; Coach Milan, Go 18 November 11:14), changed by the stories: Empty plate stands in the row above the foods, and the card's top says only On your plate (DT311). The read ends with What do you do with it?, three white choices; Ate it and the marked meal bring Did you eat it? back, whose chips this walkthrough looks at (DT308.4).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it under + Add more to your plate is the Plate's main step now: Eat it › or Prepare it ›, filled and pinned above the tab bar.
+// Changed by DT372 (0.4.6, board Stories324): + Add more to your plate is + Add foods, the box Add foods starts with the two ways
+// (no tiles), its search is Search foods; Empty plate stands at the end of the card and asks Sure? Empty it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -60,7 +62,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     // changed by DT367 (0.4.1, finding F1): after + Add the block stays open with the list; ✕ folds it into the plate with foods drawn by DT308.7
     ok(await card.locator(".add-more .row-food").count() >= 1 && await card.locator(".add-more-open").count() === 0, "DT367 AC1: after + Add the block stays open");
     await card.locator(".add-more-top .icon").click(); await page.waitForTimeout(400);
-    ok((await card.locator(".card-top span").first().textContent()) === "On your plate" && !/Empty plate/.test(await card.locator(".card-top").textContent()) && /Empty plate/.test(await card.locator(".plate-acts").textContent()), "DT308.7, changed by DT311 (0.3.157): the card's top says only On your plate; Empty plate stands in the row above the foods");
+    ok((await card.locator(".card-top span").first().textContent()) === "On your plate" && !/Empty plate/.test(await card.locator(".card-top").textContent()) && /Empty plate/.test(await card.locator(".plate-empty-end").textContent()), "DT308.7: the card's top says only On your plate; changed by DT372: Empty plate stands alone at the end of the card");
     const order = [await top(".plate-card .readout"), await top(".plate-card .fit-top"), await top(".plate-card .rows .row-food, .plate-card .rows .swipe-fg"), await top(".plate-card .swipe-line"), await top(".plate-card .add-more-open")];
     ok(order.every((y, i) => i === 0 || y > order[i - 1]), "DT308.7: the order: the result, Fit to my target, the foods, the swipe line, + Add more to your plate (changed by DT312: the main step is pinned at the bottom of the screen, so it has no place in the order): " + order.map(Math.round).join(", "));
     const fitBtn = card.locator(".fit-top");
@@ -70,27 +72,27 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     const m1 = await mainText();
     ok(await page.getByRole("button", { name: /^(Manual|Scan|Photo of my meal|Say what you have|\+ Add a food)$/ }).count() === 0 && !/Quick picks|From all your foods/.test(m1) && await page.locator(".plate-search").count() === 0, "DT308.7: gone from the plate with foods: Manual, Scan, Photo of my meal, Say what you have, + Add a food, Quick picks");
     const ab = await card.locator(".add-more-open").boundingBox();
-    ok((await card.locator(".add-more-open").textContent()).trim() === "+ Add more to your plate" && ab.height >= 44 && await page.locator(".prepare-it").count() === 0, "DT308.7: + Add more to your plate as wide as the card; changed by DT371: skyr needs no cooking, so there is no main step and nothing pinned above the tab bar");
+    ok((await card.locator(".add-more-open").textContent()).trim() === "+ Add foods" && ab.height >= 44 && await page.locator(".prepare-it").count() === 0, "DT308.7: + Add more to your plate as wide as the card; changed by DT371: skyr needs no cooking, so there is no main step and nothing pinned above the tab bar");
     // + Add more to your plate opens the tiles and the list in place
     await card.locator(".add-more-open").click(); await page.waitForTimeout(400);
     const more = card.locator(".add-more");
     const xb = await more.locator(".add-more-top .icon").boundingBox();
-    ok(await more.count() === 1 && (await more.locator(".add-more-top b").textContent()) === "Add more to your plate" && xb.width >= 44 && xb.height >= 44 && await more.locator(".add-more-top .icon").getAttribute("aria-label") === "Close" && await card.locator(".add-more-open").count() === 0, "DT308.7: it opens in place, with its title and an X of at least 44 px that says Close");
-    const tiles = (await more.locator(".ways-three > *").allInnerTexts()).map((x) => x.trim());
+    ok(await more.count() === 1 && (await more.locator(".add-more-top b").textContent()) === "Add foods" && xb.width >= 44 && xb.height >= 44 && await more.locator(".add-more-top .icon").getAttribute("aria-label") === "Close" && await card.locator(".add-more-open").count() === 0, "DT308.7: it opens in place, with its title and an X of at least 44 px that says Close");
+    const tiles = (await more.locator(".add-ways .pill").allInnerTexts()).map((x) => x.trim());
     const ends = (await more.locator(".list-ends button").allInnerTexts()).map((x) => x.trim());
-    ok(tiles.join(" | ") === "Recipe photo | Recipe link | Photo or scan" && (await more.locator(".ways-head").allInnerTexts()).join() === "From the list" && await more.getByLabel("Search all foods").count() === 1 && ends.join(" | ") === "See all foods | Add manually" && await more.locator(".row-food").count() === 9, "DT308.7, changed by DT367 AC6 (0.4.1): the same three tiles, then From the list: the search, the list of nine, See all foods, Add manually");
-    await more.getByLabel("Search all foods").fill("Rice"); await page.waitForTimeout(400);
+    ok(tiles.join(" | ") === "Photo of a meal or a pack | From my past meals" && await more.locator(".ways-head").count() === 0 && await more.getByLabel("Search foods").count() === 1 && ends.join(" | ") === "See all foods | Add manually" && await more.locator(".row-food").count() === 9, "changed by DT372 (AC4): the box Add foods starts with the two ways, then the search, the list of nine, See all foods, Add manually");
+    await more.getByLabel("Search foods").fill("Rice"); await page.waitForTimeout(400);
     await more.locator(".row-food").filter({ hasText: "Rice, cooked" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     ok((await st()).items.length === 2 && await card.locator(".add-more").count() === 1, "DT308.7: + Add on a food puts it on the plate at once; the list stays open for the next one");
     await more.locator(".add-more-top .icon").click(); await page.waitForTimeout(300);
     ok(await card.locator(".add-more").count() === 0 && await card.locator(".add-more-open").count() === 1, "DT308.7: the X closes it again");
     // a plate that misses the target: Fit is the one solid blue button, with the hat
-    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Tap again to empty/ }).click(); await page.waitForTimeout(500);
+    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Sure\? Empty it/ }).click(); await page.waitForTimeout(500);
     await find("Nutella");
     const fit2 = page.locator(".plate-card .fit-top");
     ok(/under your/.test(await page.locator(".plate-card .readout").first().textContent()) && /pill-primary/.test(await fit2.getAttribute("class")) && await fit2.locator("svg").count() === 1 && await fit2.evaluate((x) => getComputedStyle(x).backgroundColor) === "rgb(42, 114, 217)" && await fit2.evaluate((x) => getComputedStyle(x).color) === "rgb(255, 255, 255)", "DT310.3: the plate misses your target: Fit to my target is solid blue with white words, with Chef Mealan's hat");
     // a dish from your recipes: one row with its name and weight, its foods under it
-    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Tap again to empty/ }).click(); await page.waitForTimeout(500);
+    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Sure\? Empty it/ }).click(); await page.waitForTimeout(500);
     await page.locator("nav.bottom-nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile").filter({ hasText: "Oat bowl with banana" }).click(); await page.waitForTimeout(600);
     await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(900);
@@ -100,7 +102,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     ok(fr.y >= db.y + db.height - 1 && fr.x > db.x, "DT308.3: the foods are under the dish's row, set in from it");
     ok(await page.locator(".plate-card .add-more-open").count() === 1, "DT308.7: a recipe on the plate has + Add more to your plate too");
     // DT310: a chosen chip is light blue with a dark blue border and a tick
-    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Tap again to empty/ }).click(); await page.waitForTimeout(500);
+    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Sure\? Empty it/ }).click(); await page.waitForTimeout(500);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     await page.locator(".mp-button").click(); await page.waitForTimeout(1500);
     await page.locator("#camera-shutter-button").click(); await page.waitForTimeout(700);
@@ -119,7 +121,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     const after = await look(page.locator(".rv-eat .pa-opt.on"));
     ok(after.bg === "rgb(218, 230, 251)" && after.border === "rgb(42, 114, 217)" && /✓/.test(after.tick) && await page.locator(".rv-eat .pa-opt.on").count() === 1, "DT310.1: chosen, it is light blue with a dark blue border and a tick: " + JSON.stringify(after));
     // in Serbian and German
-    for (const [lang, a1, a2] of [["sr-Latn", "Na tvom tanjiru", "+ Dodaj još na svoj tanjir"], ["de", "Auf deinem Teller", "+ Mehr auf deinen Teller legen"]]) {
+    for (const [lang, a1, a2] of [["sr-Latn", "Na tvom tanjiru", "+ Dodaj namirnice"], ["de", "Auf deinem Teller", "+ Lebensmittel hinzufügen"]]) {
       await page.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = s.items.slice(0, 1); s.photo = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, lang);
       await page.goto(U + "/plate"); await page.waitForTimeout(1400);
       const got = [await page.locator(".plate-card .card-top span").first().textContent(), ((await page.locator(".plate-card .add-more-open").textContent().catch(() => "")) ?? "").trim()];
