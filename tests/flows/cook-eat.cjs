@@ -7,7 +7,7 @@
 //   cooked(page)        Cooked ›, to Today
 //   ate(page, meal)     on any page: I ate it › (the meal's place on Today, or the strip). With no meal set it taps the marked
 //                       meal in Which meal was it?, or the one named. Gives the meal tapped, or null when nothing was asked
-//   how(page, o)        How was it? › on the newest logged meal's card, then o.taste ("Good", "DaaM good", "Not really"),
+//   how(page, o)        How was it? on the newest logged meal (its row on Today, then Change it), then o.taste ("Good", "DaaM good", "Not really"),
 //                       o.note, o.more (portions more), o.keep (Save in My recipes; a number sets It makes), o.recipe
 //                       ("Update my recipe", "Save as a new recipe", "Only this time"), o.unit (of what it makes), o.tried
 //                       ("It worked", "It was OK", "It didn't work"), and Save. o.open: stop on the open page
@@ -80,8 +80,27 @@ async function ate(page, meal) {
   await row.click(); await wait(page, 2200);
   return said;
 }
+// changed by DT373 (0.4.7, board Stories325): How was it? left the meal's row on Today; it is on the meal, opened from its
+// row: the newest eaten row (by its time), then Change it, which asks How was it? for a meal not answered yet
+async function openNewest(page) {
+  if (!(await page.locator(".today-meals").count())) { await page.locator('nav [data-nav="home"]').click(); await wait(page, 1200); }
+  // the newest meal eaten today that has no taste yet, as How was it? › stood on those cards only, newest first
+  const want = await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1") || "{}"); const d = new Date(), k = (t) => { const z = new Date(t); return z.getFullYear() === d.getFullYear() && z.getMonth() === d.getMonth() && z.getDate() === d.getDate(); };
+    const es = (x.feedback || []).filter((f) => f.status === "eaten" && k(f.createdAt)); const pick = (es.filter((f) => !f.taste).length ? es.filter((f) => !f.taste) : es).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))[0];
+    if (!pick) return null; const z = new Date(pick.createdAt); return { title: pick.meal.title, time: `${String(z.getHours()).padStart(2, "0")}:${String(z.getMinutes()).padStart(2, "0")}` }; });
+  const rows = page.locator(".today-meals .today-row.is-eaten");
+  const seen = await rows.evaluateAll((rs) => rs.map((r) => ({ title: (r.querySelector(".today-row-text > b")?.textContent || "").trim(), sub: r.querySelector(".today-row-sub")?.textContent || "" })));
+  // rows of one meal are in the order they were eaten, so the last that matches is the newest (a clock held still gives two the same time)
+  let k = want ? seen.findLastIndex((x) => x.title === want.title && x.sub.includes(want.time)) : -1;
+  if (k < 0 && want) k = seen.findLastIndex((x) => x.title === want.title);
+  if (k < 0) k = 0;
+  await rows.nth(k).locator(".today-row-text").click(); await wait(page, 900);
+}
 async function how(page, o = {}) {
-  await page.locator(".meal-how").first().click(); await wait(page, 900);
+  // a meal page already open (Go on opens the meal it asks about) is left for Today, then the newest meal is opened
+  if (await page.locator(".past-meal .pm-back").count()) { await page.locator(".past-meal .pm-back").first().click(); await wait(page, 700); }
+  await openNewest(page);
+  await page.locator(".past-meal .pm-change").click(); await wait(page, 900);
   if (o.open) return;
   for (let i = 0; i < (o.more || 0); i++) { await page.getByRole("button", { name: "One more", exact: true }).click(); await wait(page, 200); }
   if (o.taste) await page.locator(".pm-form").getByRole("button", { name: o.taste, exact: true }).click();
@@ -98,4 +117,4 @@ async function all(page, o = {}) {
   if (o.taste || o.note || o.keep || o.recipe || o.more || o.tried) await how(page, o);
   return meal;
 }
-module.exports = { start, toEnd, cooked, ate, how, all, mainStep };
+module.exports = { start, toEnd, cooked, ate, how, all, mainStep, openNewest };

@@ -16,8 +16,10 @@ const path = require("node:path");
   // the way out
   ok(await page.getByRole("button", { name: "Not now" }).count() === 1, "the first screen has Not now");
   await page.getByRole("button", { name: "Not now" }).click(); await page.waitForTimeout(500);
-  // DT208 (0.3.49): Today says what is still to set, in one row under the goal
-  ok((await page.evaluate(() => localStorage.getItem("chefmealan-goal"))) === null && /^To set: .*goal/.test((await page.locator(".setup-line").textContent()).trim()), "Not now saves nothing; Today says To set, the goal among them");
+  // DT208 (0.3.49): what is still to set, in one row under the goal; changed by DT373 (0.4.7, AC4): on Me, not on Today
+  await page.locator("header .menu-button").click(); await page.waitForTimeout(500); await page.locator(".menu-list .menu-row").first().click(); await page.waitForTimeout(800);
+  ok((await page.evaluate(() => localStorage.getItem("chefmealan-goal"))) === null && /^To set: .*goal/.test((await page.locator(".setup-line").textContent()).trim()), "Not now saves nothing; Me says To set, the goal among them");
+  await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
   await require("./goal-open.cjs")(page);
   // Calculate for me
   ok(await page.getByRole("button", { name: "Calculate for me" }).count() === 1 && await page.getByText("Work it out for me").count() === 0, "Calculate for me, not Work it out");

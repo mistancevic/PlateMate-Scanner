@@ -1,52 +1,39 @@
 import { ChefLine } from "../components/ChefLine";
 import { useMetricsOwner } from "./MenuScreen";
 import { healthFromToday } from "../health";
-import { HowToToday } from "../components/HowTo";
-import { w, wn, mealV, mealName, dateText, dateV, enOnly, phoneLoc, numLocale } from "../words";
-import { locOf } from "../lang";
+import { w, mealV, mealName, dateText, numLocale } from "../words";
 import { say } from "../chefScript";
 import { stepAt as stepAtCook, eatAskDue, giveEatAnswer } from "../cooking";
-import { CookStrip } from "../components/CookStrip";
-import { OpenBlock, OpenLine, CookOpenLine, cookIsOpen, type MealRow } from "../components/OpenBlock";
+import { OpenLine, CookOpenLine, cookIsOpen, type MealRow } from "../components/OpenBlock";
 import { calRows } from "../plateCal";
 import { calStateText } from "./PlateCalendar";
-import { draftName, draftWaits } from "../plateStatus";
-import { travelOn, placeName as placeNameOf } from "../travel";
-import { SetupRow } from "../components/SetupRow";
-import { Fragment, useEffect, useState } from "react";
-import { Camera, ChevronRight, Check, Pencil, Plus, Utensils } from "lucide-react";
-import { aggregate, density } from "../pilot";
-import { fmt, fixed, pdText, pdVal, pdTag, pdRange } from "../ui";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { ChevronRight, Check, Pencil } from "lucide-react";
+import { density } from "../pilot";
+import { fmt, pdVal, pdTag } from "../ui";
 import { COACH_NAME } from "../components/Mark";
-import { bandOf, goalName } from "../goal";
-import { DAY_TYPES, dayModeOf, dayNameAny, hasPlan, isMinor, lifestyleOf } from "../personal";
+import { goalName } from "../goal";
+import { DAY_TYPES, dayModeOf, hasPlan, isMinor, lifestyleOf } from "../personal";
 import { planLine, schoolLine, studyLine, loadOf, LOAD_DAY, weekdaysOf, dayKindOf, type PlanDay } from "../plan";
 import { DayEditor } from "../components/DayEditor";
-import { dayLog, loggedLine, daysAgo, dayLabel } from "../today";
-import { X } from "lucide-react";
+import { dayLog } from "../today";
 import { unreadNote, REASONS, suggestTitle, waitingWords, cardWhen } from "../coachNotes";
 import { needOf } from "../planned";
 import { withTimeOn } from "../slots";
 import type { AppApi, Filling } from "./api";
-import { Picture, pictureOfRecipe } from "../components/MealPicture";
-import { PlanRow } from "../components/PlanRow";
 import { showPlanOn } from "./PlanScreen";
 import { KnowCard, ReadyCard } from "../components/Measured";
-import { slotsOf, slotsOn, rowsOf, trainingWhen, trainingShown, toMin, workHoursOf } from "../slots";
+import { slotsOf, slotsOn, rowsOf, toMin, workHoursOf } from "../slots";
 import { closedSlots, WINDOW } from "../makeMeal";
 import { answersFor } from "../unlogged";
-import { dayFor, getDay } from "../personal";
 import { ymd } from "../plan";
-import { fitOf, type PlannedMeal } from "../planned";
-import { dayRecord, planLine as planDayLine } from "../record";
+import { type PlannedMeal } from "../planned";
+import { dayRecord } from "../record";
 import { log } from "../log";
+import { hhmm } from "../photoAsk";
 import { closeDays, openedToday } from "../metrics";
-import { coverIsDrawn, ownPhotosOf } from "../covers";
-import { recipePhotosOf } from "../photos";
 import { PastMeal } from "../components/PastMeal";
 import { NotCountedRow } from "../components/Served";
-import { CARRY_WORDS, momentOf } from "../carry";
-import { resizeImageBase64 } from "../utils/image";
 import type { Feedback, Meal } from "../pilot";
 
 // DT357 (0.3.207): the link shows for the account the server names as the owner, and for nobody else
@@ -54,10 +41,12 @@ function AsideLogLink({ open }: { open: () => void }) {
   return useMetricsOwner(true) ? <button type="button" className="link aside-log" onClick={open}>{w("aside.openLog")}</button> : null;
 }
 
+// the Go on that opened its meal once (back from the meal stays on Today)
+let carryOpened = 0;
+
 export function HomeScreen(p: AppApi) {
   // to the measured burn's card on Me, Goal (FT3, FT4)
   const toBurn = () => { p.openMenu("goal"); setTimeout(() => document.querySelector(".ft-burn")?.scrollIntoView({ block: "center" }), 350); };
-  const [shareFor, setShareFor] = useState<string | null>(null);
   // B139 (0.3.141, board Stories214): a meal logged here keeps Undo while you stay on Today; Change or delete opens the meal
   const [justLogged, setJustLogged] = useState<string[]>([]);
   const logged = (id: string | null | void) => { if (id) setJustLogged((xs) => [...xs, id]); };
@@ -70,18 +59,17 @@ export function HomeScreen(p: AppApi) {
   // the 30 minute check (Y1 column 13): the card shows once Today is open 30 minutes or more after the meal
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
-  const carryDue = (f: { createdAt: string; carry?: unknown; status: string }) => f.status === "eaten" && !f.carry && now - new Date(f.createdAt).getTime() >= 30 * 60_000;
-  const carryLeft = (f: { createdAt: string }) => Math.max(1, Math.ceil((new Date(f.createdAt).getTime() + 30 * 60_000 - now) / 60_000));
   // DT218 (0.3.58): Go on scrolls to the meal's card with the question
+  // DT373 (0.4.7, AC6): the question is on the meal now, so Go on opens the meal, with the question on it
   useEffect(() => {
-    if (!p.carryNow) return;
-    const t = window.setTimeout(() => document.querySelector(`[data-carry="${p.carryNow!.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    if (!p.carryNow || carryOpened === p.carryNow.at) return;
+    carryOpened = p.carryNow.at; setMealOpen(p.carryNow.id);
+    const t = window.setTimeout(() => document.querySelector(`[data-carry="${p.carryNow!.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 160);
     return () => clearTimeout(t);
   }, [p.carryNow]);
-  const { state, setTab, setStep, pdRef, setCamera, setMode, clientName, goal } = p;
+  const { state, setTab, clientName, goal } = p;
   const bandName = goal?.band ? goalName(goal.band) : null;
   const byCoach = goal?.setBy === "coach";
-  const setBy = byCoach ? `Coach ${(goal?.coachName || p.profile.coachName || COACH_NAME).split(" ")[0]}` : "you";
   const today = dayLog(state.feedback, new Date());
   // the day against the plan (0.2.3): today's slots, what they hold, what is eaten, what came from outside
   const key = ymd(new Date());
@@ -94,7 +82,6 @@ export function HomeScreen(p: AppApi) {
     closeDays({ today: new Date(), ymd, slots, planned: p.planned, logged: (d) => dayLog(state.feedback, d).logged, target: (d) => p.numbersFor(d), log: (e, data) => log(e, data) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  const hasPlanToday = Object.keys(held).length > 0 || rec.eaten.length > 0;
   // R5 (0.2.42, Milan 17:23 to 19:00, board RS13): Today is the day against the plan. On top, today against the goal; under it,
   // by time and importance: what comes next, the batch, the plan, today's meals newest first, the last two days.
   const dayT = sumOf(today.logged.flatMap((f) => f.meal.items));
@@ -121,7 +108,6 @@ export function HomeScreen(p: AppApi) {
       <button type="button" className="pill pill-small pill-primary" onClick={ateIt}>{w("strip.iAteIt")}</button>
     </div>
   </div>) : null;
-  const left = Math.round(kT - dayT.kcal), pLeft = Math.max(0, Math.round(pT - dayT.protein));
   // which meal a meal was: its slot, the meal it was logged as (a snack, or the meal the plate was sized for), else the meal
   // nearest its time within two hours, else a snack
   const whichOf = (f: Feedback) => {
@@ -130,28 +116,16 @@ export function HomeScreen(p: AppApi) {
     const d = new Date(f.createdAt), t = d.getHours() * 60 + d.getMinutes();
     return slots.filter((s) => Math.abs(t - toMin(s.time)) <= 120).sort((x, y) => Math.abs(t - toMin(x.time)) - Math.abs(t - toMin(y.time)))[0]?.name ?? "Snack";
   };
-  const newest = [...today.logged].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-  // R20: the moment a meal was eaten in, kept with the answer: the meal, a training or rest day, before or after training
-  const [changingCarry, setChangingCarry] = useState<string | null>(null);
-  const todayPlan = dayFor(p.personal, new Date())?.day ?? getDay(p.personal, new Date()).plan ?? null;
-  const carryMoment = (f: Feedback) => { const w = trainingWhen(todayPlan); return momentOf(whichOf(f), new Date(f.createdAt), todayPlan ? { kind: todayPlan.kind, time: w && w.sort !== "23:59" ? w.sort : null } : null); };
-  const makeNext = () => { if (!next) return; if (held[next.id] && !held[next.id].skipped) { eatFrom(next.id); return; } p.setPick(`meal:${next.id}`); setStep("in"); setTab("journey"); };
-  const logMeal = () => { p.setPick(null); setStep("in"); setTab("journey"); };
-  // I ate one asks which meal it is (Q2): the meals still to come, and a snack; the meal by the clock is picked
   const [asking, setAsking] = useState<string | null>(null);
   const [asWhich, setAsWhich] = useState<string>("snack");
   const askFor = (id: string) => { setAsking(id); setAsWhich(next && nowMin >= toMin(next.time) - WINDOW.before ? next.id : "snack"); };
   const asSlot = openSlots.find((s) => s.id === asWhich);
-  const unit = p.personal.pdUnit === "pct" ? "pct" : "pd";
-  const SOURCE: Record<PlannedMeal["source"], string> = { mine: w("today.srcMine"), coach: w("today.srcCoach"), starter: w("today.srcStarter"), plate: w("today.srcPlate") };
   const eatFrom = (slotId: string) => {
     const slot = slots.find((x) => x.id === slotId)!, m = held[slotId];
     const f: Filling = { date: key, slotId, name: slot.name, time: slot.time, dayName: "today", mealId: m.mealId, mode: "eat" };
     p.fillOnPlate(f, m.items ? { id: m.mealId ?? "", title: m.title, items: m.items, portion: m.portion ?? 0, savedAt: "" } : null, m.title);
   };
   // R16: the next slot's planned meal, and a meal kept for later today (a batch's rest is not Today's)
-  const nextHeld = next && held[next.id] && !held[next.id].skipped ? held[next.id] : null;
-  const nextRecipe = nextHeld?.mealId ? state.meals.find((m) => m.id === nextHeld.mealId) ?? null : null;
   const kept = today.prepared.filter((f) => !((f.left ?? 0) > 0));
   // R19 (0.2.47, board RS18): one rule for meals. A tap shows the meal (its page, with the slot on top); actions are buttons
   // and swipes. A planned meal without a recipe (a starter) opens the Plate, where Chef Mealan makes it.
@@ -160,34 +134,8 @@ export function HomeScreen(p: AppApi) {
     const r = recipeOf(m); if (r) p.openMeal(r.id, { tab: "home", slot: { date, slotId: sl.id, name: sl.name, time: sl.time } }); else orElse();
   };
   const swapOn = (date: string, slotId: string) => { showPlanOn(date, slotId); setTab("plan"); };
-  // tomorrow, for the line once today is done
-  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-  const tTraining = dayFor(p.personal, tomorrow)?.day ?? getDay(p.personal, tomorrow).plan ?? null;
-  const tWhen = trainingWhen(tTraining); void rowsOf;
-  const tHeld = Object.keys(p.planned[ymd(tomorrow)] ?? {}).length;
-  // R18 (0.2.46, Milan 23:22, board RS17): the plan card says which day it is; tomorrow has the same card, under today's
-  // meals; when tomorrow is planned you are asked to check it, not to plan it; both open Plan on tomorrow
-  const tKey = ymd(tomorrow), tPlan = p.planned[tKey] ?? {};
-  const tSlots = slotsOn(lifestyleOf(p.personal), p.personal.timesOn, tKey);
-  const toTomorrow = () => { showPlanOn(tKey); setTab("plan"); };
+  void rowsOf;
   const longDate = (d: Date) => dateText(d, { weekday: "long", month: "long", day: "numeric" }, "en");
-  const tWeekday = dateV(tomorrow, { weekday: "long" }, "en");
-  // the day went by the plan only when no slot of today is still to come (still open, as Next counts it)
-  const emptyAhead = rec.empty.filter((s) => openSlots.includes(s));
-  const dayDone = rec.done && emptyAhead.length === 0;
-  // DT143 (0.3.38, board Stories146; Anna's blind runs): Earlier starts on the person's first day: the welcome tap, the
-  // first goal, the first meal logged or the first day planned, whichever came first; nothing before it
-  const firstDay = [p.safety.adultAt, p.goal?.setAt, ...p.goalLog.map((g) => g.at)].filter((x): x is string => !!x).map((x) => ymd(new Date(x)))
-    .concat(state.feedback.map((f) => ymd(new Date(f.createdAt))), Object.keys(p.planned)).sort()[0] ?? null;
-  const past = [1, 2].map((n) => dayLog(state.feedback, daysAgo(n))).filter((d) => !firstDay || ymd(d.day) >= firstDay);
-  // DT143: while today is empty (nothing planned, nothing eaten, nothing kept), one card with its three ways
-  const emptyDay = !!next && !hasPlanToday && today.logged.length === 0 && kept.length === 0;
-  const isFirstDay = !!firstDay && firstDay >= key;
-  // 0.2.57 (board DS6, L): what is left, inside the Next card; once the day is done, tomorrow's first planned meal
-  const leftLine = next
-    ? (left > 150 ? w("today.left", { kcal: fmt(left, 0), protein: fmt(pLeft, 0) }) : w("today.atKcal", { meal: mealV(next.name, true) }))
-    : today.logged.length ? (left >= 0 ? w("today.kcalLeftSnack", { kcal: fmt(left, 0) }) : w("today.kcalOver", { kcal: fmt(-left, 0) })) : w("today.nothingLoggedToday");
-  const tFirst = (() => { for (const sl of tSlots) { const m = tPlan[sl.id]; if (m && !m.skipped) return { sl, m }; } return null; })();
   const follow = dayModeOf(p.personal) === "each";
   // The day pills show while the day is still assumed, and again after Change, until a pill is tapped.
   const [changing, setChanging] = useState(false);
@@ -215,19 +163,56 @@ export function HomeScreen(p: AppApi) {
   // meals whose time passed and are not answered (the question moved here from What's in the plan), by their time, then what
   // is left of a batch (the cards moved here). Each stands once: where it stood before, it is not any more.
   const openCook = cookIsOpen(p, !!ckSlot);
-  const missedSlots = hasPlanToday ? slots.filter((sl) => !rec.done && rec.open.includes(sl) && held[sl.id] && !held[sl.id].skipped && sl.id !== next?.id && toMin(sl.time) <= nowMin) : [];
-  // B177 (0.3.214, board Stories314): a plate in Draft with foods on it waits here too, to finish it or to empty it
-  const draftOpen = draftWaits(state, !!p.recordNow);
-  const [emptyAsk, setEmptyAsk] = useState(false);
-  const draftTitle = draftName(state, w("meal.meal"));
-  const emptyDraft = () => { setEmptyAsk(false); p.setPick(null); if (p.filling?.by === "line") p.setFilling(null); p.setState((s) => ({ ...s, items: [], portion: null, title: "", fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, photo: undefined })); };
   // B177: Which meal was it? for a dish cooked with no meal: today's meals, as the pencil shows them, and Snack
   const eatenToday: Record<string, string[]> = {};
   for (const f of state.feedback) if (f.status === "eaten" && f.slot?.date === key) (eatenToday[f.slot.slotId] ??= []).push(f.meal.title);
   const mealRows: MealRow[] = calRows({ date: key, now: new Date(now), slots, eaten: eatenToday, planned: held, mode: "ate" }).filter((r) => !r.off).map((r) => ({ pick: r.id ? `meal:${r.id}` : "snack", name: mealName(r.name), state: calStateText(r), done: r.state === "eaten" }));
   // the clock's guess is marked, as the Plate's calendar marked it: the meal that is now, or next
   { const g = mealRows.find((r) => /now|next/.test(r.state)) ?? null; if (g) g.guess = true; }
-  const openN = (openCook ? 1 : 0) + (draftOpen ? 1 : 0) + missedSlots.length + kept.length;
+  // DT373 (0.4.7, board Stories325, DT373.2; AC2, AC3): today's meals as rows of one block, in the order of the day
+  // the clock as the slots show it, 13:45, in every language
+  const hm = (iso: string) => { return hhmm(new Date(iso)); };
+  const eatenIn: Record<string, Feedback[]> = {}; const extras: Feedback[] = [];
+  for (const f of [...today.logged].sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1))) { if (f.slot?.date === key && slots.some((x) => x.id === f.slot!.slotId)) (eatenIn[f.slot.slotId] ??= []).push(f); else extras.push(f); }
+  const goRow = (e: { target: EventTarget; currentTarget: EventTarget }, open: () => void) => { if ((e.target as HTMLElement).closest("button,a,input,label")) return; open(); };
+  const row = (o: { k: string; label: string; title: string; pick?: boolean; sub?: ReactNode; cls?: string; open: () => void; act?: ReactNode; aria: string }) => (
+    <div key={o.k} className={`today-row${o.cls ? ` ${o.cls}` : ""}`} role="button" tabIndex={0} aria-label={o.aria} onClick={(e) => goRow(e, o.open)} onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); o.open(); } }}>
+      <div className="today-row-text"><small className="today-row-label">{o.label}</small><b className={o.pick ? "today-row-pick" : undefined}>{o.title}</b>{o.sub ? <small className="today-row-sub">{o.sub}</small> : null}</div>
+      {o.act ?? <ChevronRight size={18} className="today-row-go" aria-hidden="true" />}
+    </div>);
+  const nums = (items: Feedback["meal"]["items"]) => { const a = sumOf(items); return w("today.kcalProtein", { kcal: fmt(a.kcal, 0), protein: fmt(a.protein, 0) }); };
+  const eatenRow = (f: Feedback, label: string) => row({ k: f.id, label, title: f.meal.title, cls: "is-eaten", aria: `${label}: ${f.meal.title}`, open: () => setMealOpen(f.id),
+    sub: <span className="fit-ok"><Check size={13} aria-hidden="true" /> {w("cook.eatenAt", { time: hm(f.createdAt) })} · {nums(f.meal.items)}</span>,
+    act: justLogged.includes(f.id) ? <button type="button" className="pill pill-small meal-undo" onClick={() => { p.deleteCard(f.id); setJustLogged((xs) => xs.filter((x) => x !== f.id)); p.notify(w("today.undone", { title: f.meal.title })); }}>{w("today.undo")}</button>
+      : p.ateBack?.cardId === f.id ? <button type="button" className="pill pill-small meal-undo" onClick={() => p.undoAte()}>{w("today.undo")}</button> : undefined });
+  const mealRows2 = (<>
+    {slots.map((sl) => {
+      const isNext = next?.id === sl.id, label = `${mealName(sl.name)}, ${sl.time}${isNext ? ` · ${w("cal.next")}` : ""}`;
+      const ate = eatenIn[sl.id] ?? [];
+      // a meal of today being cooked, or cooked, keeps its place; a plate eaten at the tap and cooked is that meal once
+      if (ck && ckSlot?.id === sl.id) {
+        const at = stepAtCook(ck), others = ate.filter((f) => f.meal.title !== ck.title);
+        const cookRow = row({ k: sl.id + "-cook", label, title: ck.title, cls: "is-next is-cook next-cook", aria: `${label}: ${ck.title}`, open: () => p.goOnCook(),
+          sub: ck.stage === "eat" ? w(ck.ready ? "cook.readyToEat" : "today.cookedReady") : at ? w("today.cookingStep", { k: at.k, n: at.n }) : w("today.cookingNow"),
+          act: eatAsk ? undefined : <button type="button" className="pill pill-small pill-primary today-row-act" onClick={() => (ck.stage === "eat" ? ateIt() : p.goOnCook())}>{w(ck.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</button> });
+        return <Fragment key={sl.id}>{others.map((f) => eatenRow(f, label))}{cookRow}</Fragment>;
+      }
+      if (ate.length) return <Fragment key={sl.id}>{ate.map((f) => eatenRow(f, label))}</Fragment>;
+      const m = held[sl.id];
+      if (m && m.skipped) return row({ k: sl.id, label, title: m.title, cls: "is-skipped plan-slot-skipped", aria: `${label}: ${m.title}`, open: () => openSlotMeal(key, sl, m, () => eatFrom(sl.id)),
+        sub: <span className="skipped-mark">{w("today.skippedOnPurpose")}</span>, act: <button type="button" className="pill pill-small pill-action plan-skip on" onClick={() => p.fill(key, sl.id, { ...m, skipped: undefined })}>{w("today.undo")}</button> });
+      if (m) {
+        // AC3: a planned meal that is next, or whose time passed, holds I ate it
+        const due = isNext || toMin(sl.time) <= nowMin;
+        return row({ k: sl.id, label, title: m.title, cls: `is-planned${isNext ? " is-next" : ""}`, aria: `${label}: ${m.title}`, open: () => openSlotMeal(key, sl, m, () => eatFrom(sl.id)),
+          sub: `${w("plate.livePlanned")} · ${w("today.kcalProtein", { kcal: fmt(m.kcal, 0), protein: fmt(m.protein, 0) })}`,
+          act: due && m.items?.length ? <button type="button" className="pill pill-small pill-primary today-row-act" aria-label={`${w("today.iAteIt")}, ${m.title}`} onClick={() => logged(p.logPlanned(m, { date: key, slotId: sl.id, name: sl.name, time: sl.time }))}>{w("today.iAteIt")}</button> : undefined });
+      }
+      return row({ k: sl.id, label, title: w("today.pickAMeal"), pick: true, cls: isNext ? "is-next" : undefined, aria: `${label}: ${w("today.pickAMeal")}`, open: () => swapOn(key, sl.id) });
+    })}
+    {extras.map((f) => eatenRow(f, `${mealName(whichOf(f))}, ${hm(f.createdAt)}`))}
+    {ck && ckSlot && eatAsk}
+  </>);
   if (openedMeal) {
     return <PastMeal p={p} f={openedMeal} day={w("tab.today")} slot={openedMeal.slot?.name ? mealName(openedMeal.slot.name) : undefined} start={howOpen ? "change" : undefined} back={() => { setMealOpen(null); setHowOpen(false); }}
       onChange={(ch) => p.changeCard(openedMeal.id, ch)} onDelete={() => { p.deleteCard(openedMeal.id, true); setMealOpen(null); }} />;
@@ -256,8 +241,7 @@ export function HomeScreen(p: AppApi) {
           <small>{clientName ? w("today.clientGoal", { name: clientName }) : w("today.myGoal")}{byCoach ? w("today.setByCoach", { coach: (goal?.coachName || p.profile.coachName || COACH_NAME).split(" ")[0] }) : ""}</small>
           <button className="plan-goal-name" onClick={() => p.openMenu("goal")} aria-label={w("today.openMyGoal")}>{bandName || w("today.myGoal")} <ChevronRight size={22} /></button>
         </div>
-        {/* DT208 (0.3.49): one row under the goal, in place of Today so far, against your goal */}
-        <SetupRow p={p} done={w("today.fullySetTarget")} />
+        {/* DT373 (0.4.7, board Stories325, AC4): To set: where you shop is no longer repeated here; Me shows it on the goal card */}
         <div className="plan-row">
           <div><b>{dayT.kcal > 0 ? pdVal(density(dayT.protein, dayT.kcal)) : "0"}</b><small>{pdTag() === "PD" ? w("today.ofPd", { pd: pdVal(p.dayPd) }) : w("today.ofTag", { v: pdVal(p.dayPd), tag: pdTag() })}</small></div>
           <div><b>{fmt(dayT.kcal, 0)}</b><small>{!follow ? w("today.ofKcal", { kcal: fmt(kT, 0) }) : p.day.source === "assumed" ? w("today.ofKcalWeek", { kcal: fmt(kT, 0) }) : w("today.ofKcalToday", { kcal: fmt(kT, 0) })}</small></div>
@@ -308,42 +292,6 @@ export function HomeScreen(p: AppApi) {
         {/* 0.2.57 (board DS6, I, Milan 10:21 to 10:46): no day part. The day header has the date; Maintain › opens Goal; one set
             of numbers every day has nothing to say here. Where training and rest days differ, the kind of day stays, without the date. */}
       </section>
-      {/* DT260 (board Stories195; Coach Milan 09:16): new ways, below the title and below the goal */}
-      <OpenBlock n={openN}>
-        {openCook && <CookOpenLine p={p} rows={mealRows} ask={ckAsk && ck ? { ate: ateIt, notAfterAll, notYet: () => p.setState((s) => (s.cook ? { ...s, cook: { ...s.cook, eatAsked: ymd(new Date()) } } : s)), line: w(ck.ready ? "today.readySinceNothing" : "today.cookedAtNothing", { time: new Date(ck.cookedAt!).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) }) } : null} />}
-        {draftOpen && <OpenLine cls="open-draft" kind={w("open.draftOnPlate")} title={draftTitle} go={{ label: w("open.finishIt"), on: () => setTab("journey") }} x={{ label: w("open.emptyThePlate"), on: () => setEmptyAsk(!emptyAsk) }}
-          extra={emptyAsk ? <div className="button-row"><button type="button" className="pill pill-small cs-end-it" onClick={emptyDraft}>{w("plate.emptyConfirm")}</button><button type="button" className="link cs-keep" onClick={() => setEmptyAsk(false)}>{w("strip.keep")}</button></div> : null} />}
-        {missedSlots.map((sl) => { const m = held[sl.id]; return (
-          <OpenLine key={sl.id} cls="open-missed" kind={w("open.timePassed", { meal: mealName(sl.name), time: sl.time })} title={m.title} sub={w("open.didYouHaveIt")}
-            go={m.items?.length ? { label: w("today.iAteIt"), aria: `${w("today.iAteIt")}, ${m.title}`, on: () => logged(p.logPlanned(m, { date: key, slotId: sl.id, name: sl.name, time: sl.time })) } : { label: w("open.makeIt"), on: () => eatFrom(sl.id) }}
-            x={{ label: w("today.skippedIt"), on: () => p.fill(key, sl.id, { ...m, skipped: true }) }} />
-        ); })}
-        {kept.map((f) => {
-          const a = sumOf(f.meal.items), r = recipeOfCard(f, state.meals), many = (f.left ?? 0) > 0;
-          return (
-            <OpenLine key={f.id} cls="open-batch" kind={many ? `${w("open.fromYourBatch")} · ${w("today.nLeft", { n: f.left ?? 0 })}` : w("open.fromYourBatch")} title={f.meal.title}
-              sub={<>{many ? w("today.eachOne", { what: f.leftOf ?? w("today.portion") }) : ""}{w("today.kcalProtein", { kcal: fmt(a.kcal, 0), protein: fmt(a.protein, 0) })}{r && <> · <button className="link in-inline" onClick={() => p.openMeal(r.id, { tab: "home" })}>{w("today.openTheRecipe")}</button></>}</>}
-              go={asking === f.id
-                ? { label: w("today.logIt"), on: () => { p.settleCard(f.id, "eaten", asSlot ? { slot: { date: key, slotId: asSlot.id, name: asSlot.name, time: asSlot.time } } : { which: "Snack" }); setAsking(null); } }
-                : { label: many ? w("today.iAteOne") : w("today.iAteIt"), on: () => askFor(f.id) }}
-              x={{ label: many ? w("today.remove") : w("today.notToday"), on: () => { setAsking(null); p.settleCard(f.id, "not-used"); } }}
-              extra={asking === f.id ? (
-                <div className="which-meal">
-                  <ChefLine text={say("whichMeal")} />
-                  <div className="moments" role="radiogroup" aria-label={w("today.whichMealIsIt")}>
-                    {openSlots.map((sl) => <button key={sl.id} className={`choice ${asWhich === sl.id ? "on" : ""}`} aria-pressed={asWhich === sl.id} onClick={() => setAsWhich(sl.id)}>{mealName(sl.name)}, {sl.time}</button>)}
-                    <button className={`choice ${asWhich === "snack" ? "on" : ""}`} aria-pressed={asWhich === "snack"} onClick={() => setAsWhich("snack")}>{mealName("Snack")}</button>
-                  </div>
-                  <small className="muted">{asSlot ? w("today.countsAs", { meal: mealV(asSlot.name, true) }) : w("today.itCountsAsASnack")}</small>
-                </div>
-              ) : null} />
-          );
-        })}
-      </OpenBlock>
-      {!clientName && <HowToToday open={() => p.openMenu("howto")} />}
-      {/* DT214 v2 (0.3.53, board Stories162): the strip under the My goal block; since DT361 only for what Open does not hold,
-          the note after a meal (Chef Mealan asks how it carried you) */}
-      {!ckSlot && !openCook && <CookStrip p={p} />}
       {/* DT189 (0.3.31): the strip in words instead of a number on an icon; it opens Clients on the list */}
       {p.isCoach && p.waiting.length > 0 && (
         <button className="strip strip-button" onClick={() => setTab("clients")}>{waitingWords(p.waiting)}</button>
@@ -370,225 +318,44 @@ export function HomeScreen(p: AppApi) {
           </section>
         );
       })()}
-      {/* What's in the plan (0.2.0, canvas S and H): the day's meals as rows once the Plan holds them (0.2.2); until then one row, Go to Plan. Then Scan, blue, the camera for what the plan is not. */}
-      {/* The first two weeks (0.2.7, board FT): FT1 while the burn is being measured, FT2 once on the day it is ready */}
       {p.measured?.ready && p.measured.start && !p.measuredSeen && <ReadyCard m={p.measured} formulaKcal={p.formulaKcal} seeGoal={() => { p.seeMeasured(); toBurn(); }} gotIt={p.seeMeasured} />}
-      {/* R5: what comes next, the one main action; 0.2.57 (board DS6, L, Milan 10:53 to 11:02): Next is always one card, its
-          heading inside, the line inside; before a meal, the meal; nothing planned, its two ways; the day done, tomorrow's first meal */}
-      {/* DT127 (0.2.108, board Stories75): at the table, one tap: a photo of the meal, read onto the Plate with the three gates;
-          DT130 (0.2.110): the tap opens the meal camera, with Your photos */}
-      {/* DT138 (0.2.122; Milan 28 October 16:02 and 16:09): Today is about the day and its reports, so the Photo of my meal card
-          is gone from here. Foods are added on the Plate (Photo of my meal is there) and on Foods. */}
-      <section className={`next-meal${ckSlot && next?.id === ckSlot.id ? " next-is-cook" : ""}`}>
-        {ck && ckSlot && (() => { const at = stepAtCook(ck); return (
-          <div className="card next-planned next-cook">
-            <p className="label next-head">{mealName(ckSlot.name)}, {ckSlot.time}</p>
-            {/* B174 (0.3.209, board B174.2d): the photo of the meal taken in the cook, else the recipe's picture (rule R16), else the blank tile */}
-            <Picture src={ck.ui?.final || pictureOfRecipe(state.meals.find((m) => m.id === (ck.recipeId ?? ck.plateRecipeId)) ?? null)} />
-            <div className="next-planned-text"><b>{ck.title}</b><small>{ck.stage === "eat" ? w(ck.ready ? "cook.readyToEat" : "today.cookedReady") : at ? w("today.cookingStep", { k: at.k, n: at.n }) : w("today.cookingNow")}</small></div>
-            {eatAsk ?? <div className="button-row next-planned-acts">
-              <button type="button" className="pill pill-small pill-primary" onClick={() => (ck.stage === "eat" ? ateIt() : p.goOnCook())}>{w(ck.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</button>
-            </div>}
-          </div>); })()}
-        {next && nextHeld
-          ? <div className="card next-planned" role="button" tabIndex={0} aria-label={w("today.seeMeal", { title: nextHeld.title })}
-              onClick={(e) => { if ((e.target as HTMLElement).closest(".button-row")) return; openSlotMeal(key, next, nextHeld, makeNext); }}
-              onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); openSlotMeal(key, next, nextHeld, makeNext); } }}>
-              <p className="label next-head">{w("today.nextHead", { meal: mealV(next.name, true), time: next.time })}</p>
-              <Picture src={pictureOfRecipe(nextRecipe)} />
-              <div className="next-planned-text"><b>{nextHeld.title}</b><small>{w("today.asPlanned", { kcal: fmt(nextHeld.kcal, 0), protein: fmt(nextHeld.protein, 0), pd: pdText(density(nextHeld.protein, nextHeld.kcal)) })}</small></div>
-              <ChevronRight size={20} className="next-planned-go" />
-              <small className="next-line">{leftLine}</small>
-              <div className="button-row next-planned-acts">
-                {nextHeld.items?.length
-                  ? <>{/* B139 (0.3.141, board Stories214): Change it on the left, I ate it on the right; no ✓ on a button still to tap */}
-                    <button type="button" className="pill pill-small" onClick={() => eatFrom(next.id)}>{w("today.changeIt")}</button>
-                    <button type="button" className="pill pill-small pill-primary" onClick={() => logged(p.logPlanned(nextHeld, { date: key, slotId: next.id, name: next.name, time: next.time }))}>{w("today.iAteIt")}</button></>
-                  : <button type="button" className="pill pill-small pill-primary" onClick={makeNext}>{w("today.makeItOnThePlate")}</button>}
-              </div>
-            </div>
-          : next && emptyDay
-            ? <div className="card next-planned next-open next-empty">
-                <p className="label next-head">{isFirstDay ? w("today.yourFirstDay") : w("today.headToday")}</p>
-                <div className="next-planned-text"><b>{w("today.nothingPlannedOrEatenYet")}</b><small>{w("today.nextAt", { meal: mealV(next.name), time: next.time, kcal: fmt(left, 0), protein: fmt(pLeft, 0) })}</small></div>
-                <div className="button-row next-planned-acts">
-                  <button type="button" className="pill pill-small pill-primary" onClick={() => swapOn(key, next.id)}>{w("today.pickFor", { meal: mealV(next.name, true) })}</button>
-                  <button type="button" className="pill pill-small" onClick={() => { showPlanOn(key); setTab("plan"); }}>{w("today.planTheDay")}</button>
-                  <button type="button" className="pill pill-small" onClick={logMeal}>{w("today.logWhatYouAte")}</button>
-                </div>
-              </div>
-          : next
-            // 0.2.54, design system rule D (board DS2): Today has no wide button. A next meal with nothing planned is a card, with its two ways
-            ? <div className="card next-planned next-open">
-                <p className="label next-head">{w("today.nextHead", { meal: mealV(next.name, true), time: next.time })}</p>
-                <div className="next-planned-text"><b>{w("today.nothingPlannedYet")}</b><small>{w("today.pickOneOfYourMeals")}</small></div>
-                <small className="next-line">{leftLine}</small>
-                <div className="button-row next-planned-acts">
-                  <button type="button" className="pill pill-small pill-primary" onClick={() => swapOn(key, next.id)}>{w("today.pickAMeal")}</button>
-                  <button type="button" className="pill pill-small" onClick={makeNext}>{w("today.makeItOnThePlate")}</button>
-                </div>
-              </div>
-            : <div className="card next-planned next-open next-done">
-                <p className="label next-head">{w("today.nextTomorrow")}</p>
-                {tFirst
-                  ? <PlanRow className="plan-row-link plan-slot-row" label={`${mealName(tFirst.sl.name)}, ${tFirst.sl.time}`} title={tFirst.m.title} photo={pictureOfRecipe(recipeOf(tFirst.m))}
-                      ariaLabel={w("today.slotTomorrow", { meal: mealV(tFirst.sl.name), title: tFirst.m.title })} sub={<>{SOURCE[tFirst.m.source]}</>}
-                      onOpen={() => openSlotMeal(tKey, tFirst.sl, tFirst.m, toTomorrow)} onSwap={() => swapOn(tKey, tFirst.sl.id)} onRight={() => p.fill(tKey, tFirst.sl.id, { ...tFirst.m, skipped: true })} rightLabel={w("today.skip")} swapName={w("today.swapTomorrow", { meal: mealV(tFirst.sl.name, true) })} rightName={w("today.skipTomorrow", { meal: mealV(tFirst.sl.name, true) })} />
-                  : <div className="next-planned-text"><b>{w("today.nothingPlannedForTomorrowYet")}</b><small>{w("today.setMealsWait", { day: tWeekday })}</small></div>}
-                <small className="next-line">{leftLine}</small>
-                <div className="button-row next-planned-acts">
-                  <button type="button" className="pill pill-small pill-primary" onClick={toTomorrow}>{tHeld ? w("today.checkTomorrow") : w("today.planTomorrow")}</button>
-                </div>
-              </div>}
-      </section>
-      {/* R16: what is left of a batch, and a meal kept for later today, are lines in Open since DT361 (0.3.213) */}
-      {inbox}
-      {!emptyDay && <section className="card cooking">
-        <p className="card-head">{w("today.whatSInThePlan")}</p>
-        {!hasPlanToday && (
-          <button className="menu-row plan-row-link" onClick={() => setTab("plan")}>
-            <div className="menu-row-text"><small>{w("today.nothingPlannedSoFar")}</small><b>{w("today.goToPlan")}</b><small>{w("today.setTheDaySMeals")}</small></div><ChevronRight size={18} />
-          </button>
-        )}
-        {hasPlanToday && rec.done && !dayDone && <small className="muted plan-eaten">{w("today.eatenByPlan", { meals: rec.eaten.map((f) => mealName(f.slot!.name)).join(", ") })}</small>}
-        {dayDone && (
-          <button className="menu-row plan-row-link" onClick={() => setTab("plan")}>
-            <div className="menu-row-text"><small>{rec.skipped.length ? w("today.eatenSkipped", { eaten: rec.byPlan, skipped: rec.skipped.length }) : wn("today.allEaten", rec.planned)}</small><b>{rec.extras.length ? w("today.wentMostly") : w("today.wentByPlan")}</b></div><ChevronRight size={18} />
-          </button>
-        )}
-        {/* 0.2.6 (canvas board CW, CW7): each planned meal can be skipped on purpose; a skipped one stays with Undo until midnight */}
-        {hasPlanToday && slots.filter((sl) => (!rec.done && rec.open.includes(sl)) || rec.skipped.includes(sl)).map((sl) => {
-          const m = held[sl.id];
-          if (m.skipped) return (
-            <div key={sl.id} className="menu-row plan-row-link plan-slot-row plan-slot-skipped">
-              <div className="menu-row-text"><small>{sl.name}, {sl.time}</small><b>{m.title}</b><small className="skipped-mark">{w("today.skippedOnPurpose")}</small></div>
-              <button type="button" className="pill pill-small pill-action plan-skip on" onClick={() => p.fill(key, sl.id, { ...m, skipped: undefined })}>{w("today.undo")}</button>
-            </div>
-          );
-          const fit = fitOf(m, p.dayPd, unit);
-          // R24 (0.2.51): a planned meal whose time has passed asked under its row; since DT361 it asks in Open
+      {/* DT373 (0.4.7, board Stories325; slice D; Coach Milan, Go 12 December 2026, 14:48): Today is the Plan's page for today,
+          two blocks: the day's numbers and today's meals. Each meal is a row: its slot and time, its dish or Pick a meal, its
+          state (Eaten 13:45, Planned, next). A tap opens the meal. A planned meal that is next, or whose time passed, holds I ate
+          it, the one button of the page. Gone from Today: the cards To set and the new ways, the strip with the Chef's question
+          (the meal opened asks it, F16), the strip Open (the Chef carries the draft), Next and What's in the plan as blocks of
+          their own, Tomorrow and Earlier (the Plan shows those days). A cook and what is left of a batch are rows of the block */}
+      <section className="card meals-card today-meals" aria-label={w("today.todaySMeals")}>
+        <p className="card-head">{w("today.todaySMeals")}</p>
+        {mealRows2}
+        {openCook && <CookOpenLine p={p} rows={mealRows} ask={ckAsk && ck ? { ate: ateIt, notAfterAll, notYet: () => p.setState((s) => (s.cook ? { ...s, cook: { ...s.cook, eatAsked: ymd(new Date()) } } : s)), line: w(ck.ready ? "today.readySinceNothing" : "today.cookedAtNothing", { time: new Date(ck.cookedAt!).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) }) } : null} />}
+        {kept.map((f) => {
+          const a = sumOf(f.meal.items), r = recipeOfCard(f, state.meals), many = (f.left ?? 0) > 0;
           return (
-            <Fragment key={sl.id}>
-            <PlanRow className="plan-row-link plan-slot-row" label={`${mealName(sl.name)}, ${sl.time}`} title={m.title} photo={pictureOfRecipe(recipeOf(m))}
-              ariaLabel={w("today.slotAt", { meal: mealV(sl.name), time: sl.time, title: m.title })}
-              sub={<>{SOURCE[m.source]}{fit.state === "fits" ? <span className="fit-ok"> · {w("today.fits")}</span> : fit.state === "close" ? <span className="fit-close"> · {fit.text}</span> : fit.state === "under" ? <span className="fit-under"> · {fit.text}</span> : null}</>}
-              onOpen={() => openSlotMeal(key, sl, m, () => eatFrom(sl.id))} onSwap={() => swapOn(key, sl.id)} onRight={() => p.fill(key, sl.id, { ...m, skipped: true })} rightLabel={w("today.skip")} swapName={w("today.swapMeal", { meal: mealV(sl.name, true) })} rightName={w("today.skipOnPurpose", { meal: mealV(sl.name, true) })} />
-            </Fragment>
+            <OpenLine key={f.id} cls="open-batch" kind={many ? `${w("open.fromYourBatch")} · ${w("today.nLeft", { n: f.left ?? 0 })}` : w("open.fromYourBatch")} title={f.meal.title}
+              sub={<>{many ? w("today.eachOne", { what: f.leftOf ?? w("today.portion") }) : ""}{w("today.kcalProtein", { kcal: fmt(a.kcal, 0), protein: fmt(a.protein, 0) })}{r && <> · <button className="link in-inline" onClick={() => p.openMeal(r.id, { tab: "home" })}>{w("today.openTheRecipe")}</button></>}</>}
+              go={asking === f.id
+                ? { label: w("today.logIt"), on: () => { p.settleCard(f.id, "eaten", asSlot ? { slot: { date: key, slotId: asSlot.id, name: asSlot.name, time: asSlot.time } } : { which: "Snack" }); setAsking(null); } }
+                : { label: many ? w("today.iAteOne") : w("today.iAteIt"), on: () => askFor(f.id) }}
+              x={{ label: many ? w("today.remove") : w("today.notToday"), on: () => { setAsking(null); p.settleCard(f.id, "not-used"); } }}
+              extra={asking === f.id ? (
+                <div className="which-meal">
+                  <ChefLine text={say("whichMeal")} />
+                  <div className="moments" role="radiogroup" aria-label={w("today.whichMealIsIt")}>
+                    {openSlots.map((sl) => <button key={sl.id} className={`choice ${asWhich === sl.id ? "on" : ""}`} aria-pressed={asWhich === sl.id} onClick={() => setAsWhich(sl.id)}>{mealName(sl.name)}, {sl.time}</button>)}
+                    <button className={`choice ${asWhich === "snack" ? "on" : ""}`} aria-pressed={asWhich === "snack"} onClick={() => setAsWhich("snack")}>{mealName("Snack")}</button>
+                  </div>
+                  <small className="muted">{asSlot ? w("today.countsAs", { meal: mealV(asSlot.name, true) }) : w("today.itCountsAsASnack")}</small>
+                </div>
+              ) : null} />
           );
         })}
-        {hasPlanToday && !dayDone && rec.empty.length > 0 && (
-          <button className="menu-row plan-row-link" onClick={() => setTab("plan")}>
-            <div className="menu-row-text"><small>{rec.empty.map((x) => mealName(x.name)).join(", ")}</small><b>{w("today.pickAMeal")}</b><small>{wn("today.slotsOpen", rec.empty.length)} · {w("today.goToPlan")}</small></div><ChevronRight size={18} />
-          </button>
-        )}
-      </section>}
-      {/* 0.2.57 (board DS6, K): no record box; the plan card's row says how the day went, Today's meals says the extras */}
-      {!emptyDay && <section className="card meals-card" aria-label={w("today.todaySMeals")}>
-      <p className="card-head">{w("today.todaySMeals")}</p>
-      <p className="small logged-line">{hasPlanToday ? planDayLine({ ...rec, done: dayDone }, p.todayKcal) : loggedLine(today, true)}</p>
-      {newest.map((f) => {
-        const a = sumOf(f.meal.items), r = recipeOfCard(f, state.meals);
-        return [
-          <div className="log-card meal-row with-photo log-card-open" key={f.id} onClick={(e) => { if ((e.target as HTMLElement).closest("button,input,a,label,textarea")) return; setMealOpen(f.id); }}>
-            <Picture src={f.photo ?? pictureOfRecipe(r)} />
-            <div className="card-top"><span>{f.meal.title}</span><small>{new Date(f.createdAt).toLocaleTimeString(phoneLoc(), { hour: "2-digit", minute: "2-digit" })}</small></div>
-            <small className="meal-which"><b>{mealName(whichOf(f))}</b>{r && <> · <button className="link in-inline" onClick={() => p.openMeal(r.id, { tab: "home" })}>{w("today.openTheRecipe")}</button></>}</small>
-            <small className="log-nums">{w("today.kcalProtein", { kcal: fmt(a.kcal, 0), protein: fmt(a.protein, 0) })}{a.gap ? "" : w("today.fatCarbs", { fat: fmt(a.fats, 0), carbs: fmt(a.carbs, 0) })} · {pdText(density(a.protein, a.kcal))}</small>
-            {hasPlanToday && (f.slot
-              ? <small className="plan-mark fit-ok">{w("today.eatenByThePlan")}</small>
-              : <small className="plan-mark fit-under">{rec.open.length && f.id === today.logged[today.logged.length - 1]?.id ? w("today.offPlanLean") : w("today.offPlan")}</small>)}
-            <div className="button-row meal-row-acts">
-              {justLogged.includes(f.id) && <button type="button" className="pill pill-small meal-undo" onClick={() => { p.deleteCard(f.id); setJustLogged((xs) => xs.filter((x) => x !== f.id)); p.notify(w("today.undone", { title: f.meal.title })); }}>{w("today.undo")}</button>}
-              {/* DT308.11 (0.3.157, board Stories242, frame j): a plate logged with Ate it: Undo puts it back on the Plate */}
-              {!justLogged.includes(f.id) && p.ateBack?.cardId === f.id && <button type="button" className="pill pill-small meal-undo" onClick={() => p.undoAte()}>{w("today.undo")}</button>}
-              <button type="button" className="pill pill-small meal-change" onClick={() => setMealOpen(f.id)}>{w("today.changeOrDelete")}</button>
-              {f.status === "eaten" && !f.taste && <button type="button" className="pill pill-small pill-primary meal-how" onClick={() => { setHowOpen(true); setMealOpen(f.id); }}>{w("today.howWasIt")}</button>}
-            </div>
-            {(!r || p.profile.coachId) && (
-              <div className="button-row log-actions">
-                {!r && <button className="pill pill-small" onClick={() => p.saveCardAsRecipe(f.id)}>{w("today.saveInMyRecipes")}</button>}
-            {p.profile.coachId && (f.shared
-                  ? <span className="pill pill-small pill-done"><Check size={14} /> {w("today.shared")}</span>
-                  : shareFor === f.id
-                    ? <>{([["look", w("today.lookAtThis")], ["ok", w("today.wasThisOk")], ["help", w("today.helpMeNextTime")]] as const).map(([k, l]) => (
-                        <button key={k} className="pill pill-small" onClick={() => { p.shareCard(f.id, k); setShareFor(null); }}>{l}</button>
-                      ))}<button className="link" onClick={() => setShareFor(null)}>{w("today.cancel")}</button></>
-                    : <button className="pill pill-small" onClick={() => setShareFor(f.id)}>{w("today.shareWith", { coach: p.coachLabel })}</button>)}
-              </div>
-            )}
-            <CoverAsk f={f} recipe={r} p={p} />
-            {/* R20 (0.2.48, board RS19): the question on the meal's own card, full width under the photo and the numbers; the
-                answer stays on it, with Change for a wrong tap */}
-            {(carryDue(f) || changingCarry === f.id || (p.carryNow?.id === f.id && !f.carry))
-              ? <div className="carry-in" data-carry={f.id} aria-label={w("today.howCarry", { title: f.meal.title })}>
-                  {/* DT211 v8 (0.3.53): the last question of the conversation, as Chef Mealan's line */}
-                  {/* DT218 (0.3.58): opened early by Go on, it says when he would have asked */}
-                  <ChefLine className="carry-q" text={carryDue(f) || f.carry ? say("carryLater") : say("carryNow", carryLeft(f))} />
-                  <div className="carry-acts">
-                    {(["light", "fine", "heavy"] as const).map((k) => (
-                      <button key={k} type="button" className={`choice${f.carry?.how === k ? " on" : ""}`} onClick={() => { p.setCarry(f.id, k, carryMoment(f)); setChangingCarry(null); }}>{CARRY_WORDS[k]}</button>
-                    ))}
-                  </div>
-                  {p.state.cook?.cardId === f.id && <small className="muted carry-closes">{w("today.yourAnswerClosesTheCook")}</small>}
-                </div>
-              : f.carry && <small className="carry-in carry-done">{w("today.carriedYou")} <b>{CARRY_WORDS[f.carry.how]}</b> · <button type="button" className="link in-inline" onClick={() => setChangingCarry(f.id)}>{w("today.change")}</button></small>}
-          </div>,
-        ];
-      })}
-      <NotCountedRow p={p} day={new Date()} />
-      <div className="button-row meals-acts"><button type="button" className="pill pill-small" onClick={logMeal}><Plus size={14} /> {w("today.logAMeal")}</button></div>
-      </section>}
+        <NotCountedRow p={p} day={new Date()} />
+      </section>
+      {/* R16: a recipe the coach sent waits under the meals */}
+      {inbox}
       {/* R5: Getting to know you is about logging; R24: it stays with today */}
       {p.measured?.phase && <KnowCard m={p.measured} openGoal={toBurn} />}
-      {/* R18: tomorrow, the same card; its rows and its button open Plan on tomorrow; R24: under its own band */}
-      <DayBand day={w("today.headTomorrow")} date={longDate(tomorrow)} />
-      <section className="card tomorrow-plan" aria-label={w("today.tomorrowSPlan")}>
-        <p className="card-head">{w("today.whatSInThePlan")}</p>
-        {tWhen && (() => { const t = trainingShown(tTraining) ?? tWhen.phrase; return <small className="muted plan-when">{t.charAt(0).toUpperCase() + t.slice(1)}</small>; })()}
-        {tHeld > 0 && tSlots.map((sl) => {
-          const m = tPlan[sl.id];
-          const fit = m ? fitOf(m, p.dayPd, unit) : null;
-          if (m && !m.skipped) return (
-            <PlanRow key={sl.id} className="plan-row-link plan-slot-row" label={`${mealName(sl.name)}, ${sl.time}`} title={m.title} photo={pictureOfRecipe(recipeOf(m))}
-              ariaLabel={w("today.slotTomorrow", { meal: mealV(sl.name), title: m.title })}
-              sub={<>{SOURCE[m.source]}{fit?.state === "fits" ? <span className="fit-ok"> · {w("today.fits")}</span> : fit?.state === "close" ? <span className="fit-close"> · {fit.text}</span> : fit?.state === "under" ? <span className="fit-under"> · {fit.text}</span> : null}</>}
-              onOpen={() => openSlotMeal(tKey, sl, m, toTomorrow)} onSwap={() => swapOn(tKey, sl.id)} onRight={() => p.fill(tKey, sl.id, { ...m, skipped: true })} rightLabel={w("today.skip")} swapName={w("today.swapTomorrow", { meal: mealV(sl.name, true) })} rightName={w("today.skipTomorrow", { meal: mealV(sl.name, true) })} />
-          );
-          return (
-            <button key={sl.id} type="button" className="menu-row plan-row-link plan-slot-row" aria-label={w("today.slotTomorrow", { meal: mealV(sl.name), title: m ? m.title : w("today.pickAMealLow") })} onClick={() => (m ? toTomorrow() : swapOn(tKey, sl.id))}>
-              <div className="menu-row-text"><small>{sl.name}, {sl.time}</small>{m ? <b>{m.title}</b> : <b className="plan-pick">{w("today.pickAMeal")}</b>}
-                <small>{!m ? w("today.oneSlotOpen") : w("today.skippedOnPurpose")}</small></div>
-              <ChevronRight size={18} />
-            </button>
-          );
-        })}
-        <button type="button" className="menu-row plan-row-link" onClick={toTomorrow}>
-          <div className="menu-row-text"><b>{tHeld ? w("today.checkTomorrow") : w("today.planTomorrow")}</b><small>{tHeld ? w("today.plannedOf", { n: Math.min(tHeld, tSlots.length), of: tSlots.length, day: tWeekday }) : w("today.nothingSoFar", { day: tWeekday })}</small></div><ChevronRight size={18} />
-        </button>
-      </section>
-      {/* 0.2.57 (board DS7, N, Milan 11:26): Earlier keeps its name; two day cards, the same component, each with its exact day;
-          the row opens that day in Plan, its meals against its plan; older days are in Plan */}
-      {past.length > 0 && <>
-      <DayBand day={w("today.headEarlier")} date={past.length === 1 ? w("today.yesterdayLow") : w("today.lastTwoDays")} />
-      <div className="days" aria-label={w("today.theLastTwoDays")}>
-        {past.map((d) => {
-          const dk = ymd(d.day), dHeld = p.planned[dk];
-          const dRec = dHeld && Object.keys(dHeld).length ? dayRecord(slotsOn(lifestyleOf(p.personal), p.personal.timesOn, dk), dHeld, d.logged, dk) : null;
-          const head = w(dayLabel(d.day) === "Yesterday" ? "today.yesterdayDate" : "today.date", { date: (l) => d.day.toLocaleDateString(locOf(l), { weekday: "long", day: "numeric", month: "long" }) });
-          return (
-            <section className="card day-card" key={dk} aria-label={head}>
-              <p className="card-head">{head}</p>
-              {/* DT176 (0.3.19): a day spent travelling says so */}
-              {(() => { const tr = travelOn(dk, p.personal.trips, p.travel); return tr ? <small className="travel-day">🧳 {w("today.travelling", { place: placeNameOf(tr.place) })}</small> : null; })()}
-              <button type="button" className="menu-row plan-row-link" onClick={() => { showPlanOn(dk); setTab("plan"); }}>
-                <div className="menu-row-text"><small>{d.dayType ? dayNameAny(d.dayType) : w("today.noKindOfDayWas")}</small><b>{dRec ? planDayLine({ ...dRec, done: true }, p.numbersFor(d.day)?.kcal ?? null) : loggedLine(d, false)}</b><small>{w("today.seeTheDayAgainstIts")}</small></div><ChevronRight size={18} />
-              </button>
-              <NotCountedRow p={p} day={d.day} />
-            </section>
-          );
-        })}
-        <p className="older-link"><button type="button" className="link" onClick={() => setTab("plan")}>{w("today.olderDaysAreInPlan")}</button></p>
-      </div></>}
     </>
   );
 }
@@ -606,41 +373,6 @@ function sumOf(items: Feedback["meal"]["items"]) {
 
 // The recipe a meal card is of: saved from the card, or the same recipe made again
 const recipeOfCard = (f: Feedback, meals: Meal[]) => meals.find((m) => m.id === f.recipeId) ?? meals.find((m) => m.id === f.meal?.id || (!!f.meal?.title && m.title === f.meal.title)) ?? null;
-// The photo ask (0.2.11, canvas board CO, CO1b and CO1c): you eat a recipe whose cover is drawn, and the card asks once, while
-// the plate is in front of you. Not now ends it for this meal. With a photo: Use as cover, or Keep it just for me; a plate
-// photo becomes the cover only when you say so.
-function CoverAsk({ f, recipe, p }: { f: Feedback; recipe: Meal | null; p: AppApi }) {
-  const [busy, setBusy] = useState(false);
-  if (!recipe || f.status !== "eaten" || f.coverAsk || !coverIsDrawn(recipe) || ownPhotosOf(recipe).length) return null;
-  if (f.photo) return (
-    <div className="cover-ask">
-      <small className="cover-ask-q">{w("today.useAsCoverOf", { title: recipe.title })}</small>
-      <div className="button-row">
-        <button className="pill pill-small pill-primary" onClick={() => p.useCardAsCover(f.id, recipe.id)}>{w("today.useAsCover")}</button>
-        <button className="pill pill-small" onClick={() => p.setCoverAsk(f.id, "kept")}>{w("today.keepItJustForMe")}</button>
-      </div>
-      <small className="muted">{w("today.justForYouItStays")}</small>
-    </div>
-  );
-  const take = async (file: File | undefined) => {
-    if (!file) return;
-    setBusy(true);
-    try {
-      const raw = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(file); });
-      p.setCardPhoto(f.id, await resizeImageBase64(raw, 1080, 1080).catch(() => raw));
-    } finally { setBusy(false); }
-  };
-  return (
-    <div className="cover-ask">
-      <div className="cover-ask-row"><img src={recipePhotosOf(recipe)[0]} alt="" /><small className="cover-ask-q">{w("today.coverByChef")}</small></div>
-      <div className="button-row">
-        <label className={`pill pill-small pill-primary${busy ? " disabled" : ""}`}>{w("today.takeAPhoto")}<input type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const x = e.target.files?.[0]; e.target.value = ""; void take(x); }} /></label>
-        <button className="link" onClick={() => p.setCoverAsk(f.id, "later")}>{w("today.notNow")}</button>
-      </div>
-    </div>
-  );
-}
-
 // DT188 (0.3.30, board Stories137, Milan 16:26): a coach's suggestion is a card with Accept and Not now. Accept does only what
 // the client could have done alone: a planned snack on Plan for this week (the Lifestyle default stays the client's own), or
 // an Explorer page opened. Not now carries a reason, cheap to give: one of four chips, or a line; a plain Not now goes too.

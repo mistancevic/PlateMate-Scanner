@@ -27,10 +27,13 @@ const SAFE = { situations: [], flags: [], allergies: [], none: true, adultAt: "2
     let page = await open({ dayMode: "same", sex: "female", birthYear: 1990, weightKg: 68, kitchens: ["Balkan"], lifestyle: { weekdays: "work", hours: "fixed", move: "sitting", meals: 3 } }, null);
     await page.goto(U + "/today"); await page.waitForTimeout(1500);
     const nn = page.getByRole("button", { name: "Not now" }); if (await nn.count()) { await nn.first().click(); await page.waitForTimeout(600); }
-    const row = page.locator("section.plan .setup-line");
-    ok((await row.textContent()).trim() === "To set: height, goal, training week", "Today: To set: height, goal, training week: " + (await row.textContent()).trim());
+    // changed by DT373 (0.4.7, board Stories325, AC4; Coach Milan's Go, 12 December 2026, 14:48): To set left Today; Me shows it
+    ok(await page.locator("section.plan .setup-line, section.plan .setup-done").count() === 0, "DT373: Today has no To set row");
     ok(await page.locator(".strip-button").filter({ hasText: "Set your goal" }).count() === 0 && !/Today so far, against your goal/.test(await page.locator("section.plan").textContent()), "no strip Set your goal, no Today so far line");
     ok(/^of PD /.test((await page.locator("section.plan .plan-row small").first().textContent()).trim()), "the PD number says of PD");
+    await require("./me.cjs")(page);
+    const row = page.locator("section.plan .setup-line");
+    ok((await row.textContent()).trim() === "To set: height, goal, training week", "Me: To set: height, goal, training week: " + (await row.textContent()).trim());
     await row.click(); await page.waitForTimeout(1200);
     ok(url(page) === "/me/profile" && await page.evaluate(() => document.activeElement?.closest("#pf-height") !== null), "a tap opens Profile on the height: " + url(page));
     // Profile: leaving the height empty says so; under Next, what is still needed
@@ -49,7 +52,7 @@ const SAFE = { situations: [], flags: [], allergies: [], none: true, adultAt: "2
     // nothing missing
     page = await open({ dayMode: "same", sex: "male", birthYear: 1981, heightCm: 182, weightKg: 95, kitchens: ["Balkan"], plan: Array(7).fill({ work: true, kind: "rest" }), lifestyle: { weekdays: "work", hours: "fixed", move: "sitting", meals: 3 } }, { band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "exact" });
     await page.goto(U + "/today"); await page.waitForTimeout(1500);
-    ok((await page.locator("section.plan .setup-done").textContent()).trim() === "✓ Profile and plan fully set. Target today:" && await page.locator("section.plan .setup-line").count() === 0, "all set: Profile and plan fully set. Target today:");
+    ok(await page.locator("section.plan .setup-done, section.plan .setup-line").count() === 0, "all set: Today says nothing about the setup (DT373: Me does)");
     await page.goto(U + "/me"); await page.waitForTimeout(1300);
     ok(await page.locator(".me-todo").count() === 0 && (await page.locator(".plan .setup-done").textContent()).trim() === "✓ Profile and plan fully set", "Me: no To do, Profile and plan fully set");
     await page.context().close();

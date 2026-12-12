@@ -56,8 +56,8 @@ export const CHEF = {
   howTaste: () => "And how did it taste?",
   didTryWork: (kind: "change" | "side") => (kind === "change" ? "Did the swap work?" : "Did the side work?"),
   remember: () => "Anything you want to remember about it?",
-  carryLater: () => "About 30 minutes on: how did it carry you?",
-  carryNow: (min: number) => `How did it carry you? Answer now, or in ${n(min, "minute")}, when I ask.`,
+  carryLater: () => "About 30 minutes on: how do you feel after it?",
+  carryNow: (min: number) => `How do you feel after it? Answer now, or in ${n(min, "minute")}, when I ask.`,
   // ---- the day ----
   whichMeal: () => "Which meal is it?",
   whatDay: () => "What kind of day is it?",

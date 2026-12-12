@@ -5,6 +5,10 @@ const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
 const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "utf8"));
+// changed by DT373 (0.4.7, board Stories325): Today's rows open the meal; skip on purpose is inside the meal, so the snack has
+// its recipe here
+{ const F = (re) => seed.foods.find((x) => re.test(x.name)); const its = [[/^Cottage|^Quark|^Skyr/, 200], [/^Apple|^Banana/, 150]].map(([re, g], k) => ({ id: "cc" + k, food: F(re), grams: g, locked: true })).filter((i) => i.food);
+  seed.meals = [...(seed.meals || []), { id: "m-cc", title: "Cottage cheese and apple", items: its, portion: its.reduce((n, i) => n + i.grams, 0), savedAt: "2026-10-01T08:00:00Z" }]; }
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 (async () => {
   const server = spawn(process.execPath, ["dist/server.cjs"], { cwd: path.resolve(__dirname, "../.."), env: { ...process.env, NODE_ENV: "production", PORT: "3197" }, stdio: ["ignore", "pipe", "pipe"] });
@@ -23,20 +27,21 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
     localStorage.setItem("platemate-pilot-v1", JSON.stringify(s));
     localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "fatloss", setBy: "coach", coachName: "Milan", setAt: "2026-09-28T08:00:00Z", source: "coach" }));
     localStorage.setItem("chefmealan-personal", JSON.stringify({ sex: "female", birthYear: 1985, heightCm: 168, weightKg: 78, dayMode: "each", plan: Array(7).fill({ work: true, kind: "rest" }), lifestyle: { weekdays: "work", hours: "fixed", move: "sitting", meals: 4 } }));
-    localStorage.setItem("chefmealan-planned", JSON.stringify({ [today]: { breakfast: { title: "Oats, skyr and banana", kcal: 472, protein: 36, source: "mine" }, lunch: { title: "Sarma with skyr", kcal: 602, protein: 68, source: "mine" }, snack: { title: "Cottage cheese and apple", kcal: 230, protein: 24, source: "starter" }, dinner: { title: "Chicken, rice and greens", kcal: 640, protein: 52, source: "coach" } } }));
+    localStorage.setItem("chefmealan-planned", JSON.stringify({ [today]: { breakfast: { title: "Oats, skyr and banana", kcal: 472, protein: 36, source: "mine" }, lunch: { title: "Sarma with skyr", kcal: 602, protein: 68, source: "mine" }, snack: { title: "Cottage cheese and apple", kcal: 230, protein: 24, source: "starter", mealId: "m-cc" }, dinner: { title: "Chicken, rice and greens", kcal: 640, protein: 52, source: "coach" } } }));
     localStorage.setItem("chefmealan-coach", JSON.stringify({ checkinDay: 4, notes: [{ at, by: "coach", name: "Milan", verdict: "approved", text: "Good week. Keep the skyr on the side at lunch." }] }));
     localStorage.setItem("chefmealan-safety", JSON.stringify({ situations: [], allergies: [], flags: [], consentBodyAt: "2026-10-05T10:00:00Z", consentBy: "self", none: true, declaredAt: "2026-10-05T10:00:00Z", adultAt: "2026-10-05T09:00:00Z" }));
   }, [seed, today, noteAt.toISOString()]);
   await require("./adult.cjs")(page);
   await page.goto("http://127.0.0.1:3197/today"); await page.waitForTimeout(1200);
   // CW7: skip on purpose
-  const snack = page.locator(".plan-slot-row").filter({ hasText: "Cottage cheese" });
-  // Changed by story R19 (Milan 06:04 to 06:41, board RS18): Skip left the row; a swipe to the right skips, as on the Plate
-  await require("./swipe.cjs")(page, snack, "right");
+  const snack = page.locator(".today-row").filter({ hasText: "Cottage cheese" });
+  // Changed by DT373 (0.4.7): the row opens the meal; Skip it today is there, and the row says Skipped on purpose, with Undo
+  await snack.locator(".today-row-text").click(); await page.waitForTimeout(800);
+  await page.locator(".rq-slot").getByRole("button", { name: "Skip it today" }).click(); await page.waitForTimeout(700);
   ok(/Skipped on purpose/.test(await snack.textContent()) && await snack.getByRole("button", { name: "Undo" }).count() === 1, "Skip: the row says Skipped on purpose, with Undo");
   ok(await page.evaluate((t) => JSON.parse(localStorage.getItem("chefmealan-planned"))[t].snack.skipped === true, today), "the skip is kept with the plan");
   await snack.getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(300);
-  ok(!/Skipped on purpose/.test(await page.locator(".plan-slot-row").filter({ hasText: "Cottage cheese" }).textContent()), "Undo brings the meal back");
+  ok(!/Skipped on purpose/.test(await page.locator(".today-row").filter({ hasText: "Cottage cheese" }).textContent()), "Undo brings the meal back");
   // CW5: the coach's note, once
   const note = page.locator(".coach-week-note");
   ok(await note.count() === 1 && /Your week: approved/.test(await note.textContent()) && /Coach Milan/.test(await note.textContent()), "Today shows the coach's note");

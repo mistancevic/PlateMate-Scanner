@@ -63,7 +63,7 @@ const PORT = "3563";
   await h.tab(p, "Today");
   body = await h.body(p);
   ok(/Rice & Chicken breast \+ Skyr, Oats & Banana/.test(body), "D5: Today shows the meal with both dishes");
-  await p.getByRole("button", { name: /^I ate it$/ }).first().click(); await p.waitForTimeout(800);
+  await p.locator(".today-row").filter({ hasText: /^Lunch/ }).getByRole("button", { name: /^I ate it/ }).first().click(); await p.waitForTimeout(800); // changed by DT373: the meal's row
   let s = await h.st(p);
   ok(s.feedback.length === 1 && s.feedback[0].meal.items.length === 5 && s.feedback[0].slot?.slotId === "lunch", "D5: I ate it on Today logs both dishes' foods as that lunch");
   // a dish taken out again on Plan

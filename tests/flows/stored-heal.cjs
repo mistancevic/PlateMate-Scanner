@@ -47,7 +47,7 @@ const C = require("./cook-eat.cjs");
     ok(!/could not be read/.test(await body()), "B178 AC2: the app opens on that copy with no red message");
     await p.waitForTimeout(1800);
     let t = await body(), s = await st();
-    ok(!/could not be read/.test(t) && /Lazy Burek/.test(t) && /Feta omelette/.test(t) && await p.locator(".meal-how").count() === 3, "B178 AC2: Today shows the three meals, each with How was it? ›");
+    ok(!/could not be read/.test(t) && /Lazy Burek/.test(t) && /Feta omelette/.test(t) && await p.locator(".today-meals .today-row.is-eaten").count() === 3, "B178 AC2: Today shows the three meals, each a row (DT373) ›");
     ok(s.feedback.length === 3 && s.feedback.every((f) => f.taste === "") && s.meals.length === 2 && s.foods.length === stored.foods.length, `B178 AC2: nothing is lost: 3 meals, 2 recipes and ${stored.foods.length} foods, and each meal now has the empty taste`);
     // AC3: the phone saves again: one more meal, then the app closed and opened
     await p.goto(U + "/my-recipes/m-om"); await p.waitForTimeout(1500); await p.getByRole("button", { name: "Put it on the Plate" }).first().click(); await p.waitForTimeout(1100);
@@ -56,7 +56,7 @@ const C = require("./cook-eat.cjs");
     s = await st();
     ok(s.feedback.length === 4 && s.feedback[0].slot?.slotId === "lunch" && s.feedback[0].taste === "", "B178 AC3: one more meal, cooked and logged with I ate it ›, is stored with the empty taste");
     await p.reload(); await p.waitForTimeout(2000); t = await body(); s = await st();
-    ok(!/could not be read/.test(t) && s.feedback.length === 4 && await p.locator(".meal-how").count() === 4, "B178 AC3: the app closed and opened: no red message, and the four meals are there");
+    ok(!/could not be read/.test(t) && s.feedback.length === 4 && await p.locator(".today-meals .today-row.is-eaten").count() === 4, "B178 AC3: the app closed and opened: no red message, and the four meals are there");
     await ctx.close();
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); }

@@ -18,11 +18,11 @@
       "checked": true
     },
     "carryLater": {
-      "text": "Etwa 30 Minuten später: Wie ist es dir bekommen?",
+      "text": "Etwa 30 Minuten später: Wie fühlst du dich danach?",
       "checked": true
     },
     "carryNow": {
-      "text": "Wie ist es dir bekommen? Antworte jetzt oder in {minutes}, wenn ich frage.",
+      "text": "Wie fühlst du dich danach? Antworte jetzt oder in {minutes}, wenn ich frage.",
       "checked": true
     },
     "didTryWork": {
@@ -2562,7 +2562,7 @@
       "checked": true
     },
     "carry.howItCarriesYou": {
-      "text": "Wie es dir bekommt",
+      "text": "Wie du dich danach fühlst",
       "checked": true
     },
     "carry.heavyForYou": {
@@ -2794,11 +2794,11 @@
       "checked": true
     },
     "today.howCarry": {
-      "text": "Wie ist dir {title} bekommen?",
+      "text": "Wie fühlst du dich nach {title}?",
       "checked": true
     },
     "today.carriedYou": {
-      "text": "So ist es dir bekommen:",
+      "text": "Du hast dich gefühlt:",
       "checked": true
     },
     "today.pickAMealLow": {
@@ -5822,11 +5822,11 @@
       "checked": true
     },
     "cook.asksIn": {
-      "text": "Chef Mealan fragt in {m} Min., wie es dir bekommen ist",
+      "text": "Chef Mealan fragt in {m} Min., wie du dich fühlst",
       "checked": true
     },
     "cook.asks": {
-      "text": "Chef Mealan fragt, wie es dir bekommen ist",
+      "text": "Chef Mealan fragt, wie du dich danach fühlst",
       "checked": true
     },
     "cook.stepsTicked": {
@@ -12550,7 +12550,7 @@
       "checked": true
     },
     "yourcooks.carriedYou": {
-      "text": "So ist es dir bekommen:",
+      "text": "Du hast dich gefühlt:",
       "checked": true
     },
     "yourcooks.today": {
@@ -12586,7 +12586,7 @@
       "checked": true
     },
     "yourcooks.carriedYouHow": {
-      "text": "so ist es dir bekommen: {how}",
+      "text": "du hast dich gefühlt: {how}",
       "checked": true
     },
     "yourcooks.fewer": {
@@ -23947,6 +23947,14 @@
     },
     "plate.sureEmptyIt": {
       "text": "Sicher? Leeren",
+      "checked": true
+    },
+    "pastmeal.chefAsks": {
+      "text": "Chef Mealan fragt",
+      "checked": true
+    },
+    "pastmeal.howFeel": {
+      "text": "Wie fühlst du dich danach?",
       "checked": true
     }
   }

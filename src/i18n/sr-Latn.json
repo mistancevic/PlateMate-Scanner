@@ -82,11 +82,11 @@
       "checked": true
     },
     "carryLater": {
-      "text": "Prošlo je oko 30 minuta: kako ti je prijalo?",
+      "text": "Prošlo je oko 30 minuta: kako se osećaš posle obroka?",
       "checked": true
     },
     "carryNow": {
-      "text": "Kako ti je prijalo? Odgovori sada, ili za {minutes}, kad te pitam.",
+      "text": "Kako se osećaš posle obroka? Odgovori sada, ili za {minutes}, kad te pitam.",
       "checked": true
     },
     "whichMeal": {
@@ -7490,7 +7490,7 @@
       "checked": true
     },
     "carry.howItCarriesYou": {
-      "text": "Kako ti prija",
+      "text": "Kako se osećaš posle obroka",
       "checked": true
     },
     "carry.heavyForYou": {
@@ -7730,11 +7730,11 @@
       "checked": true
     },
     "today.howCarry": {
-      "text": "{title}: kako ti je prijalo?",
+      "text": "{title}: kako se osećaš posle obroka?",
       "checked": true
     },
     "today.carriedYou": {
-      "text": "Kako ti je prijalo:",
+      "text": "Tvoj osećaj:",
       "checked": true
     },
     "today.pickAMealLow": {
@@ -10278,11 +10278,11 @@
       "checked": true
     },
     "cook.asksIn": {
-      "text": "Chef Mealan pita kako ti je prijalo za {m} min",
+      "text": "Chef Mealan pita kako se osećaš za {m} min",
       "checked": true
     },
     "cook.asks": {
-      "text": "Chef Mealan pita kako ti je prijalo",
+      "text": "Chef Mealan pita kako se osećaš posle obroka",
       "checked": true
     },
     "cook.stepsTicked": {
@@ -12550,7 +12550,7 @@
       "checked": true
     },
     "yourcooks.carriedYou": {
-      "text": "Kako ti je prijalo:",
+      "text": "Tvoj osećaj:",
       "checked": true
     },
     "yourcooks.today": {
@@ -12586,7 +12586,7 @@
       "checked": true
     },
     "yourcooks.carriedYouHow": {
-      "text": "kako ti je prijalo: {how}",
+      "text": "tvoj osećaj: {how}",
       "checked": true
     },
     "yourcooks.fewer": {
@@ -23947,6 +23947,14 @@
     },
     "plate.sureEmptyIt": {
       "text": "Sigurno? Isprazni",
+      "checked": true
+    },
+    "pastmeal.chefAsks": {
+      "text": "Chef Mealan pita",
+      "checked": true
+    },
+    "pastmeal.howFeel": {
+      "text": "Kako se osećaš posle obroka?",
       "checked": true
     }
   }

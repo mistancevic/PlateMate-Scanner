@@ -66,8 +66,10 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     await require("./cook-eat.cjs").how(page, { taste: "Good" }); await page.waitForTimeout(600);
     if (!/today/.test(page.url())) { await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(600); }
     // R5 (Milan 17:23 to 19:00, board RS13): which meal it was is its own line; By the plan is its mark
-    const nums = (await page.locator(".log-card .meal-which").first().textContent()).trim() + " · " + (await page.locator(".log-card .plan-mark").first().textContent()).trim();
-    ok(/^Dinner\b/.test(nums) && /[Bb]y the plan$/.test(nums), "Today counts it as dinner, by the plan: " + nums);
+    // changed by DT373 (0.4.7): the meal is the Dinner row of Today's meals, Eaten
+    if (await page.locator(".past-meal .pm-back").count()) { await page.locator(".past-meal .pm-back").first().click(); await page.waitForTimeout(600); }
+    const nums = ((await page.locator(".today-meals .today-row.is-eaten").first().innerText()) || "").replace(/\s+/g, " ").trim();
+    ok(/^Dinner\b/.test(nums) && /Eaten/.test(nums) && (await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.find((f) => f.status === "eaten")?.slot?.slotId)) === "dinner", "Today counts it as dinner: " + nums);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     // changed by DT371: the plate eaten on Today is no longer the plan's, and no meal is set on it (its foods stay; slice C)
     { const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); ok(!st.plannedAt && !(st.recorded && st.recorded.live) && !st.pick, "after I ate it on Today, the plate on the Plate has no meal set again"); }

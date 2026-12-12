@@ -43,7 +43,12 @@ const U = "http://127.0.0.1:3225";
     return page;
   };
   const state = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-  const cardOf = (page, title) => page.locator(".log-card").filter({ hasText: title }).filter({ hasNot: page.locator(".left-tag") }).filter({ hasNotText: "I ate one" });
+  // changed by DT373 (0.4.7, board Stories325): a meal eaten today is a row of Today's meals; its recipe is on the meal, opened
+  // from the row (the cards on Today had the link and Save in My recipes)
+  const cardOf = (page, title) => page.locator(".today-meals .today-row.is-eaten").filter({ hasText: title });
+  const onMeal = async (page, row) => { await row.locator(".today-row-text").click(); await page.waitForTimeout(700);
+    const pm = page.locator(".past-meal"); const r = { link: await pm.locator(".pm-recipe-link").count(), save: await pm.locator(".pm-save").count() };
+    await pm.locator(".pm-back").first().click(); await page.waitForTimeout(600); return r; };
   try {
     // ---- the whole cheesecake made, one slice eaten, 7 for later ----
     const page = await open(seed);
@@ -61,19 +66,19 @@ const U = "http://127.0.0.1:3225";
     ok(!!recipe && !st.feedback.some((f) => f.status === "prepared"), "R16: the cheesecake is in My recipes; no card waits for the 7 left");
     // R16: a slice for the next meal goes in through the plan
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
-    const nextName = ((await page.locator("p.label").filter({ hasText: /^Next: / }).first().textContent()) ?? "").replace(/^Next: /, "").split(",")[0].trim();
+    const nextName = ((await page.locator(".today-row.is-next .today-row-label").first().textContent()) ?? "").split(",")[0].trim();
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
     await page.locator(".plan-slot").filter({ hasText: new RegExp(nextName, "i") }).first().click(); await page.waitForTimeout(500);
     await page.locator(".pick-row").filter({ hasText: "Protein cheesecake" }).first().click(); await page.waitForTimeout(500);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
-    ok(/Protein cheesecake/.test(await page.locator(".next-planned").textContent()) && await page.getByRole("button", { name: "I ate it", exact: true }).count() === 1, "R16: Today's next meal is the planned slice, with I ate it");
-    await page.getByRole("button", { name: "I ate it", exact: true }).click(); await page.waitForTimeout(600);
+    ok(/Protein cheesecake/.test(await page.locator(".today-row.is-next").textContent()) && await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).count() === 1, "R16: Today's next meal is the planned slice, with I ate it");
+    await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
     st = await state(page);
     const eaten = st.feedback.filter((f) => f.status === "eaten" && f.meal.title === "Protein cheesecake");
     ok(eaten.length === 2 && eaten.every((f) => f.recipeId === recipe.id), "I ate it logs a slice linked to the cheesecake");
     const cards = cardOf(page, "Protein cheesecake");
-    const n = [await cards.count(), await cards.getByRole("button", { name: /Open the recipe/ }).count(), await cards.getByRole("button", { name: "Save in My recipes" }).count()];
-    ok(n[0] === 2 && n[1] === 2 && await cards.getByRole("button", { name: "Save in My recipes" }).count() === 0, "both cheesecake meals on Today say In My recipes; no Save in My recipes " + JSON.stringify(n));
+    const n = [await cards.count(), JSON.stringify(await onMeal(page, cards.nth(0))), JSON.stringify(await onMeal(page, cards.nth(1)))];
+    ok(n[0] === 2 && n.slice(1).every((x) => x === JSON.stringify({ link: 1, save: 0 })), "both cheesecake meals, opened from Today, link their recipe; no Save in My recipes " + JSON.stringify(n));
     ok(st.meals.filter((m) => m.title === "Protein cheesecake").length === 1, "no one-slice copy in My recipes");
     await page.context().close();
 
@@ -83,8 +88,8 @@ const U = "http://127.0.0.1:3225";
     const mine = { ...old, id: "own1", meal: { ...old.meal, id: "plate1", title: "My lunch bowl" } };
     const p2 = await open({ ...seed, meals: st.meals, feedback: [old, mine] });
     await p2.goto(U + "/"); await p2.waitForTimeout(1200);
-    ok(await cardOf(p2, "Protein cheesecake").getByRole("button", { name: /Open the recipe/ }).count() === 1, "a card from before finds its recipe by name: In My recipes");
-    ok(await cardOf(p2, "My lunch bowl").getByRole("button", { name: "Save in My recipes" }).count() === 1, "a plate that is no recipe can still be saved from Today");
+    ok((await onMeal(p2, cardOf(p2, "Protein cheesecake").first())).link === 1, "a card from before finds its recipe by name: In My recipes");
+    ok((await onMeal(p2, cardOf(p2, "My lunch bowl").first())).save === 1, "a plate that is no recipe can still be saved from its meal");
     await p2.context().close();
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));

@@ -54,7 +54,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(s.feedback.length === 2 && s.feedback.every((f) => f.id !== "k2") && s.meals.length === 2 && s.foods.length === s0.foods.length, `DT358 AC1: one of three meals has a status the app does not know: the other 2 meals, the 2 recipes and the ${s0.foods.length} foods load`);
     ok(a.length === 1 && a[0].k === "cards/k2" && a[0].data.status === "cooked" && a[0].data.meal.title === "Feta omelette", "DT358 AC1: the one meal is kept aside on the phone, as it was stored");
     ok(!RED.test(t) && await p.locator(".error, .toast-error").count() === 0, "DT358 AC1: no red message");
-    ok(/Lazy Burek/.test(t) && await p.locator(".meal-how").count() === 2, "DT358 AC1: Today shows the two meals that were read");
+    ok(/Lazy Burek/.test(t) && await p.locator(".today-meals .today-row.is-eaten").count() === 2, "DT358 AC1: Today shows the two meals that were read (DT373: as rows)");
     const ct = (await c.innerText().catch(() => "")).replace(/\s+/g, " ");
     ok(await c.count() === 1 && /^One meal on this phone could not be read/.test(ct) && /Nothing was deleted\. That meal is kept aside on this phone for 30 days, and everything else is here\. Your account is untouched\./.test(ct), `DT358 AC2: the card says it in plain words (${ct.slice(0, 90)})`);
     const btns = await c.getByRole("button").allInnerTexts();

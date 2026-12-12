@@ -47,36 +47,24 @@ const U = "http://127.0.0.1:3235";
   const text = (page, sel) => page.locator(sel).first().textContent().then((t) => t.replace(/\s+/g, " "));
   const at = async (page, t) => { await page.clock.setFixedTime(new Date(t)); await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(300); await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(500); };
   try {
+    // changed by DT373 (0.4.7, board Stories325, AC8; Coach Milan's Go, 12 December 2026, 14:48): Today is today's page of the
+    // Plan. Tomorrow and its band left Today: the Plan's days row opens tomorrow. Today's meals are rows of one block.
     const page = await open({ "2026-10-19": { breakfast: planned(crepes, "mine") }, "2026-10-20": { breakfast: planned(crepes, "mine"), lunch: planned(pudding, "coach") } });
     await page.goto(U + "/"); await page.waitForTimeout(1300);
     ok(/^TodayMonday, October 19$/.test((await page.locator(".day-band").first().textContent()).trim()), "Today says which day, in its band: Today, Monday, October 19");
-    const tm = await text(page, ".tomorrow-plan");
-    ok(/^TomorrowTuesday, October 20$/.test((await page.locator(".day-band").nth(1).textContent()).trim()) && /Breakfast, 07:30 ?DaaM good protein crêpes/.test(tm) && /Lunch, 13:45 ?Chocolate quark pudding/.test(tm) && /Dinner, 20:00 ?Pick a meal ?One slot open/.test(tm), "the Tomorrow card: its slots and meals, an open slot as Pick a meal: " + tm.slice(0, 160));
-    ok(/Check tomorrow ?2 of 3 planned · Plan, Tuesday/.test(tm), "tomorrow is planned: Check tomorrow");
-    ok(await page.evaluate(() => { const meals = document.querySelector(".meals-card"), t = document.querySelector(".tomorrow-plan"); return !!meals && !!t && Boolean(meals.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING); }), "the Tomorrow card sits under today's meals");
-    // 10:00, breakfast eaten: lunch and dinner still to come, so the day has not gone by the plan yet
-    await page.getByRole("button", { name: "I ate it", exact: true }).click(); await page.waitForTimeout(600);
+    ok(await page.locator(".day-band").count() === 1 && await page.locator(".tomorrow-plan").count() === 0 && !/Tomorrow/.test(await text(page, "main")), "DT373: no Tomorrow band and no Tomorrow card on Today");
+    // 10:00, breakfast eaten: lunch and dinner still to come
+    await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
     await at(page, "2026-10-19T10:00:00");
-    let today = await text(page, "section.cooking");
-    ok(/Breakfast eaten, by the plan\./.test(today) && /Lunch, Dinner ?Pick a meal/.test(today) && !/went/.test(today), "10:00: Breakfast eaten, by the plan; the open slots; not Today went by the plan");
-    ok(await page.locator(".day-record").count() === 0 && /1 of 1 by the plan so far/.test(await text(page, ".logged-line")), "no record yet; the line says so far");
-    // 23:00, the day is done
+    const rows = (await page.locator(".today-meals .today-row").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
+    ok(rows.length === 3 && /^Breakfast, 07:30 DaaM good protein crêpes .*Eaten/.test(rows[0]) && /^Lunch, 13:45 · next Pick a meal/.test(rows[1]) && /^Dinner, 20:00 Pick a meal/.test(rows[2]), "10:00: Breakfast eaten; Lunch next and Dinner, Pick a meal: " + rows.join(" | "));
+    // 23:00, the day is done: no wide button; tomorrow is in the Plan
     await at(page, "2026-10-19T23:00:00");
-    today = await text(page, "section.cooking");
-    ok(/Today went by the plan/.test(today) && !/Tomorrow is/.test(today) && await page.locator(".day-record").count() === 0, "23:00: Today went by the plan, said once, in the plan card; the small tomorrow line is gone");
-    ok(await page.locator(".next-meal .pill-wide").count() === 0 && await page.locator(".tomorrow-plan").getByRole("button", { name: /Check tomorrow/ }).count() === 1, "no wide button; the Tomorrow card: Check tomorrow");
-    await page.locator(".tomorrow-plan").getByRole("button", { name: /Check tomorrow/ }).click(); await page.waitForTimeout(700);
-    ok(/Tuesday, 20 October/.test(await text(page, "main")) && /Chocolate quark pudding/.test(await text(page, "main")), "it opens Plan on Tuesday");
+    ok(await page.locator("main .pill-wide").count() === 0, "23:00: no wide button on Today");
+    await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
+    await page.locator("button").filter({ hasText: /^\s*Tue 20\s*$/ }).first().click(); await page.waitForTimeout(700);
+    ok(/Tuesday, 20 October/.test(await text(page, "main")) && /Chocolate quark pudding/.test(await text(page, "main")) && /DaaM good protein crêpes/.test(await text(page, "main")), "the Plan's days row opens Tuesday, with its meals");
     await page.context().close();
-    // nothing planned for tomorrow
-    const p2 = await open({ "2026-10-19": { breakfast: planned(crepes, "mine") } });
-    await p2.goto(U + "/"); await p2.waitForTimeout(1300);
-    ok(/^TomorrowTuesday, October 20$/.test((await p2.locator(".day-band").nth(1).textContent()).trim()) && /Plan tomorrow ?Nothing planned so far · Set Tuesday's meals/.test(await text(p2, ".tomorrow-plan")) && await p2.locator(".tomorrow-plan .plan-slot-row").count() === 0, "nothing planned tomorrow: Plan tomorrow, no slots");
-    await at(p2, "2026-10-19T23:00:00");
-    ok(await p2.locator(".next-meal .pill-wide").count() === 0 && await p2.locator(".tomorrow-plan").getByRole("button", { name: /Plan tomorrow/ }).count() === 1, "no wide button; the Tomorrow card says Plan tomorrow");
-    await p2.locator(".tomorrow-plan").getByRole("button", { name: /Plan tomorrow/ }).click(); await p2.waitForTimeout(700);
-    ok(/Tuesday, 20 October/.test(await text(p2, "main")), "Plan tomorrow opens Plan on Tuesday");
-    await p2.context().close();
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   await b.close(); server.kill();

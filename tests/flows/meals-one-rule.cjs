@@ -44,39 +44,28 @@ const U = "http://127.0.0.1:3236";
   try {
     const page = await open({ "2026-10-19": { breakfast: planned(crepes, "mine"), lunch: planned(pudding, "coach") }, "2026-10-20": { breakfast: planned(crepes, "mine"), lunch: planned(pudding, "coach") } });
     await page.goto(U + "/"); await page.waitForTimeout(1300);
-    // the next meal is a card: its buttons on it; a tap shows the meal, with its slot on top, and the way back
-    const card = page.locator(".next-planned");
-    ok(await card.getByRole("button", { name: "I ate it" }).count() === 1 && await card.getByRole("button", { name: "Change it", exact: true }).count() === 1 && await page.locator(".next-meal > .pill-wide").count() === 0, "the next meal's card carries I ate it and Change it; no wide button under it");
-    await card.locator(".next-planned-text b").click(); await page.waitForTimeout(800);
-    ok(/Breakfast, 07:30 · by the plan · today/.test(await text(page, ".rq-slot")) && await page.getByRole("button", { name: /Today$/ }).first().count() === 1 && /DaaM good protein crêpes/.test(await text(page, "main")), "a tap on the card shows the meal, its slot on top, ‹ Today");
+    // changed by DT373 (0.4.7, board Stories325; Coach Milan's Go, 12 December 2026, 14:48): Today's meals are rows of one
+    // block. The next meal's row holds I ate it; a tap on a row shows the meal, with its slot on top and ‹ Today. Skip and Swap
+    // are the Plan's (its swipes, below); tomorrow is the Plan's.
+    const card = page.locator(".today-row.is-next");
+    ok(await card.getByRole("button", { name: /^I ate it/ }).count() === 1 && await page.locator("main .pill-wide").count() === 0, "the next meal's row carries I ate it; no wide button on Today");
+    await card.locator(".today-row-text").click(); await page.waitForTimeout(800);
+    ok(/Breakfast, 07:30 · by the plan · today/.test(await text(page, ".rq-slot")) && await page.getByRole("button", { name: /Today$/ }).first().count() === 1 && /DaaM good protein crêpes/.test(await text(page, "main")), "a tap on the row shows the meal, its slot on top, ‹ Today");
     await page.locator(".rq-back").click(); await page.waitForTimeout(600);
-    ok(/Next: breakfast/.test(await text(page, "main")), "‹ Today goes back to Today");
-    // today's rows: photo, the slot in the line, the title; swipe actions also reachable as buttons
-    const row = page.getByRole("button", { name: /Breakfast at 07:30, DaaM good protein crêpes/ });
-    ok(await page.locator("section.cooking .plan-meal-row .meal-thumb").count() === 2 && await page.locator("section.cooking .plan-skip").count() === 0, "today's planned rows have their photo; Skip is not on the row");
-    ok(await page.getByRole("button", { name: "Skip lunch on purpose", exact: true }).count() === 1 && await page.getByRole("button", { name: "Swap lunch", exact: true }).count() === 1, "a swipe's actions are also buttons a screen reader reaches");
-    await row.click(); await page.waitForTimeout(800);
+    ok(/^Breakfast, 07:30 · next/.test(await text(page, ".today-row.is-next .today-row-label")), "‹ Today goes back to Today");
+    ok(/^Lunch, 13:45/.test(await text(page, ".today-row.is-planned:not(.is-next) .today-row-label")), "today's rows: the slot and its time in the line");
+    await card.locator(".today-row-text").click(); await page.waitForTimeout(800);
     await page.locator(".rq-slot").getByRole("button", { name: "I ate it" }).click(); await page.waitForTimeout(800);
-    ok(/1 of 2 by the plan so far/.test(await text(page, ".logged-line")), "the row shows the meal; I ate it there logs it by the plan and comes back to Today");
-    // B139 (0.3.141): today's meals: a tap on the card opens the meal eaten; Open the recipe shows the recipe
-    await page.locator(".log-card-open .card-top span").first().click(); await page.waitForTimeout(800);
+    ok(/Eaten/.test(await text(page, ".today-row.is-eaten")) && /DaaM good protein crêpes/.test(await text(page, ".today-row.is-eaten")), "the row shows the meal; I ate it there logs it by the plan and comes back to Today");
+    // B139 (0.3.141): today's meals: a tap opens the meal eaten; its recipe is linked there
+    await page.locator(".today-row.is-eaten .today-row-text").first().click(); await page.waitForTimeout(800);
     ok(/DaaM good protein crêpes/.test(await text(page, ".past-meal")) && /Today/.test(await text(page, ".past-meal .pm-back")) && await page.locator(".past-meal .pm-change").count() === 1, "a meal eaten: a tap opens the meal, ‹ Today, Change it");
-    await page.locator(".past-meal .pm-back").click(); await page.waitForTimeout(600);
-    await page.locator(".log-card-open").first().getByRole("button", { name: "Open the recipe ›" }).click(); await page.waitForTimeout(800);
-    ok(/DaaM good protein crêpes/.test(await text(page, "main")) && /Today/.test(await text(page, ".rq-back")) && await page.locator(".rq-slot").count() === 0, "Open the recipe shows its recipe, ‹ Today, no slot");
-    await page.locator(".rq-back").click(); await page.waitForTimeout(600);
-    // a swipe right skips; it never opens the meal
-    await swipe(page, page.getByRole("button", { name: /Lunch at 13:45, Chocolate quark pudding/ }), "right");
-    ok(/Skipped on purpose/.test(await text(page, "section.cooking")) && /Next:/.test(await text(page, "main")), "swipe right skips lunch, and Today stays");
-    // tomorrow: the meal with Swap it and Empty the slot; Empty goes back to Today
-    await page.getByRole("button", { name: /Lunch tomorrow, Chocolate quark pudding/ }).click(); await page.waitForTimeout(800);
-    ok(/Tuesday's lunch, 13:45 · in the plan/.test(await text(page, ".rq-slot")) && await page.locator(".rq-slot").getByRole("button", { name: "Swap it" }).count() === 1, "tomorrow's meal shows its slot: Swap it, Empty the slot");
-    await page.locator(".rq-slot").getByRole("button", { name: "Empty the slot" }).click(); await page.waitForTimeout(700);
-    ok(/Lunch, 13:45 ?Pick a meal/.test(await text(page, ".tomorrow-plan")), "Empty the slot: back on Today, tomorrow's lunch is open");
-    // a swipe left swaps: Plan on that day, Pick a meal open for the slot
-    await swipe(page, page.getByRole("button", { name: /Breakfast tomorrow, DaaM good protein crêpes/ }), "left");
-    ok(await page.locator(".pick-sheet").count() === 1 && /Breakfast, 07:30/.test(await text(page, ".pick-sheet")) && /Tuesday, 20 October/.test(await text(page, "main")), "swipe left: Plan on Tuesday, Pick a meal open for breakfast");
-    await page.locator(".pick-sheet").getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(300);
+    await page.locator(".past-meal .pm-recipe-link").click(); await page.waitForTimeout(800);
+    ok(/DaaM good protein crêpes/.test(await text(page, "main")) && await page.locator(".rq-slot").count() === 0, "its recipe link shows the recipe, no slot");
+    // tomorrow: in the Plan, on Tuesday
+    await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
+    await page.locator("button").filter({ hasText: /^\s*Tue 20\s*$/ }).first().click(); await page.waitForTimeout(700);
+    ok(/Tuesday, 20 October/.test(await text(page, "main")), "tomorrow is in the Plan: Tuesday, 20 October");
     // Plan: the time in the line; a tap shows the meal, ‹ Plan; a swipe right empties
     ok(await page.locator(".plan-slot .plan-time").count() === 0 && /Breakfast, 07:30/.test(await text(page, ".plan-slot-set")), "Plan: the slot's time is in its line, no column");
     await page.locator(".plan-slot-set").first().click(); await page.waitForTimeout(800);
@@ -84,7 +73,7 @@ const U = "http://127.0.0.1:3236";
     await page.locator(".rq-back").click(); await page.waitForTimeout(600);
     await swipe(page, page.locator(".plan-slot-set").first(), "right");
     // Changed by story SL2 (Milan 16:03 to 16:11, board SL2): the open slots are in the day's line in the head card at the top
-    ok(await page.locator(".plan-slot-set").count() === 0 && /3 slots open/.test(await text(page, ".plan-head .plan-day-head small")), "swipe right on Plan empties the slot");
+    ok(await page.locator(".plan-slot-set").count() === 1 && /2 slots open/.test(await text(page, ".plan-head .plan-day-head small")), "swipe right on Plan empties the slot (changed by DT373: Tuesday's lunch stays, it is no longer emptied from Today)");
     await page.context().close();
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));

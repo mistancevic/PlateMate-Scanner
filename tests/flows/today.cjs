@@ -16,18 +16,18 @@ seed.feedback = [card("eaten", 0, "Skyr bowl"), card("prepared", 0, "Evening sky
   await page.addInitScript((s) => { if (!localStorage.getItem("seeded")) { localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "recomp", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" })); localStorage.setItem("chefmealan-personal", JSON.stringify({ dayMode: "each", sex: "male", birthYear: 1981, heightCm: 182, weightKg: 95, life: "desk" })); localStorage.setItem("seeded", "1"); } }, seed);
   await require("./adult.cjs")(page);
   await page.goto("http://127.0.0.1:3193/"); await page.waitForTimeout(900);
-  const line = await page.locator(".logged-line").textContent();
-  ok(/1 meal logged, 189 kcal and 33 g protein so far/.test(line), "logged line is information: " + line.trim());
+  // changed by DT373 (0.4.7, board Stories325): the meals eaten are rows of Today's meals, each with its numbers
+  const eatenRows = async () => (await page.locator(".today-meals .today-row.is-eaten").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
+  const line = (await eatenRows()).join(" | ");
+  ok(/Skyr bowl .*189 kcal · 33 g protein/.test(line) && (await eatenRows()).length === 1, "the meal eaten is a row with its numbers: " + line);
   // R5 (Milan 17:23 to 19:00, board RS13): the batch sits under what comes next, as a way to eat it; I ate it asks which meal it is, then Log it
   // DT361 (0.3.213): the kept meal is a line in Open, From your batch
-  ok(await page.getByText(/from your batch$/i).count() === 1, "a prepared card waits, in Open");
+  ok(await page.locator(".today-meals").getByText(/from your batch$/i).count() === 1, "a prepared card waits, in Today's meals (DT373)");
   await page.getByRole("button", { name: /I ate it/ }).click(); await page.waitForTimeout(300);
   await page.getByRole("button", { name: "Log it" }).click(); await page.waitForTimeout(300);
-  ok(/2 meals logged, 378 kcal/.test(await page.locator(".logged-line").textContent()), "I ate it moves it into the log");
-  // Changed by story DS7 N (Milan 11:26, board DS7): each of the last two days is its own card, with its exact day
-  const rows = await page.locator(".days .day-card").allTextContents();
-  ok(rows.length === 2 && /Yesterday/.test(rows[0]) && /Moderate/.test(rows[0]) && /2 meals logged/.test(rows[0]), "yesterday: a training day, 2 meals logged");
-  ok(/Nothing logged/.test(rows[1]), "two days ago: nothing logged, said plainly");
+  ok((await eatenRows()).length === 2 && /Evening skyr/.test((await eatenRows()).join(" ")), "I ate it moves it into the log: two meals eaten");
+  // changed by DT373 (0.4.7, AC8): the last days are the Plan's; Today has no Earlier
+  ok(await page.locator(".days .day-card").count() === 0 && !/Earlier|Yesterday/.test(await page.locator("main").innerText()), "the last days are not on Today (DT373)");
   // JOURNEY (approved design, 6 October 2026): without a Training week Today asks, with Rest, Light, Moderate, Hard and a link
   // to the plan; with a plan Today reads it, and Change today's plan changes this date only.
   ok(/kcal, week's average/.test(await page.locator(".plan-row").textContent()), "until the day is known, the calories are the week's average");
@@ -70,8 +70,8 @@ seed.feedback = [card("eaten", 0, "Skyr bowl"), card("prepared", 0, "Evening sky
   await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(300);
   ok(/Target for this plate: PD 3/.test(plateHint) && (await page.locator(".plan-row b").first().textContent()).trim() === dayPd, `Before training sets the plate to PD 3; Today still shows the day's ${dayPd}`);
   await page.goto("http://127.0.0.1:3193/"); await page.waitForTimeout(600);
-  const actions = await page.locator("main").evaluate((m) => Array.from(m.querySelectorAll(".pill-tall, .inbox")).map((e) => e.className.includes("inbox") ? "inbox" : "action"));
-  ok(actions.slice(0, 3).every((x) => x === "action"), "the three actions sit directly under the plan");
+  // changed by DT373: under the plan, Today's meals, nothing else
+  ok(await page.locator("main .pill-tall").count() === 0 && await page.locator(".today-meals").count() === 1, "Today's meals sit directly under the plan (DT373)");
   await page.screenshot({ path: "/tmp/today.png", fullPage: true });
   console.log(errs.length ? "FAIL page errors: " + errs.join("; ") : "ok   no page errors"); if (errs.length) fail++;
   await b.close(); server.kill(); process.exitCode = fail ? 1 : 0;

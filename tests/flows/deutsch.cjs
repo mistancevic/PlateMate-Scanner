@@ -48,14 +48,10 @@ const cut = () => [...document.querySelectorAll("button, .pill")].filter((e) => 
     // Today in German: the three buttons, each on one line, the main one alone on its row
     await page.goto(U + "/today"); await page.waitForTimeout(1200);
     ok(/Heute/.test(await page.locator("nav, .bottom-nav").first().textContent()), "the bar is in German: Heute");
-    const acts = page.locator(".next-planned-acts .pill");
-    if (await acts.count() === 3) {
-      const r = await acts.evaluateAll((es) => es.map((e) => { const q = e.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(e); const tops = new Set([...rg.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top))); return { top: Math.round(q.top), w: Math.round(q.width), lines: tops.size, t: e.textContent.trim() }; }));
-      ok(r.every((x) => x.lines === 1), "each Today button stays on one line: " + r.map((x) => `${x.t} (${x.lines})`).join(", "));
-      // DT289 (0.3.143): the main button comes last, on its own row; the other two share the row above
-      ok(r[0].top > r[1].top && r[1].top === r[2].top, "the main button takes its own row, after the other two");
-      ok(/Mittagessen|Frühstück|Abendessen|Snack/.test(r[0].t), "the meal keeps its capital: " + r[0].t);
-    } else ok(false, "Today shows the three buttons of an empty day");
+    // changed by DT373 (0.4.7, board Stories325): Today's meals are rows; Next and its three buttons are gone
+    const r = await page.locator(".today-meals .today-row").evaluateAll((es) => es.map((e) => ({ t: (e.querySelector(".today-row-label")?.textContent || "").trim(), fits: e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth + 1 })));
+    ok(r.length >= 3 && r.every((x) => x.fits), "Today's meals in German: every row fits: " + r.map((x) => x.t).join(", "));
+    ok(/^(Frühstück|Mittagessen|Abendessen|Snack)/.test(r[0]?.t ?? "") && /Heutige Mahlzeiten/.test(await page.locator(".today-meals").innerText()), "the block is Heutige Mahlzeiten; the meal keeps its capital: " + (r[0]?.t ?? ""));
     ok((await page.evaluate(cut)).length === 0, "no button is cut on Today");
     // the Plate: Fit and Prepare, never cut
     await page.goto(U + "/plate"); await page.waitForTimeout(1200);
@@ -74,10 +70,10 @@ const cut = () => [...document.querySelectorAll("button, .pill")].filter((e) => 
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${r} at 360 px: nothing scrolls sideways`);
     }
     await page.context().close();
-    // English does not move: Today's buttons share one row
+    // English does not move: Today's rows in English
     page = await open(390, null); await page.goto(U + "/today"); await page.waitForTimeout(1000);
-    const en = await page.locator(".next-planned-acts .pill").evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().top)));
-    ok(en.length === 3 && new Set(en).size === 1, "in English Today's three buttons stay on one row");
+    const en = (await page.locator(".today-meals .today-row-label").allInnerTexts()).map((t) => t.split(",")[0]);
+    ok(en.slice(0, 3).join("|") === "Breakfast|Lunch|Dinner", "in English Today's rows say Breakfast, Lunch, Dinner: " + en.join("|"));
     await page.context().close();
   } finally { await b.close(); server.kill(); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));

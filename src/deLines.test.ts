@@ -51,7 +51,7 @@ test("Deutsch: Chef Mealan's lines and the safety answers", async () => {
   setLang("de");
   try {
     assert.equal(say("howTaste"), de.chef.howTaste.text);
-    assert.equal(say("carryNow", 30), "Wie ist es dir bekommen? Antworte jetzt oder in 30 Minuten, wenn ich frage.");
+    assert.equal(say("carryNow", 30), "Wie fühlst du dich danach? Antworte jetzt oder in 30 Minuten, wenn ich frage.");
     assert.equal(fixedLine("diabetes"), de.safety.diabetes.text);
   } finally { setLang("en"); }
   assert.equal(say("howTaste"), CHEF.howTaste());

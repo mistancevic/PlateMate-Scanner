@@ -42,11 +42,12 @@ const cook = { id: "c-1", startedAt: "2026-11-02T11:20:00", title: "Vanilla prot
   const store = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   try {
     // ---- DT218: the ✕ ends the cook without the last answer ----
-    let { ctx, page } = await open({ ...seed, feedback: [card], cook });
+    // changed by DT373 (0.4.7, board Stories325): the strip after eating left Today; the Plate keeps it, with its ✕
+    let { ctx, page } = await open({ ...seed, feedback: [card], cook }, "/plate");
     ok(/Eaten 11:58 · Vanilla protein crepes/.test(await page.locator(".cook-strip, .open-cook").textContent()) && await page.locator(".cook-strip .cs-end, .open-cook .open-x").count() === 1, "after eating: the strip with its ✕");
     await page.locator(".cook-strip .cs-end, .open-cook .open-x").click(); await page.waitForTimeout(500);
     let st = await store(page);
-    ok(!st.cook && st.feedback.length === 1 && st.feedback[0].id === "fb-1" && !st.feedback[0].carry && await page.locator(".cook-strip, .open-cook").count() === 0, "✕: the cook ends without the last answer; the meal's card stays");
+    ok(!st.cook && st.feedback.length === 1 && st.feedback[0].id === "fb-1" && !st.feedback[0].carry && await page.locator(".cook-strip, .open-cook").count() === 0, "✕: the cook ends without the last answer; the meal stays");
     await ctx.close();
     // ---- 0.3.64 (Coach Milan 22:39): while cooking, the strip's ✕ asks: Save for later, or End it ----
     const cooking = { ...cook, stage: "make", cardId: undefined, eatenAt: undefined, plate: { items: [{ id: "i9", grams: 150, locked: false, food: skyr }], title: "Vanilla protein crepes" }, ui: { ticks: ["s0"] } };

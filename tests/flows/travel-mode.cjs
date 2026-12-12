@@ -95,7 +95,12 @@ const PORT = "3197", B = `http://127.0.0.1:${PORT}`;
     await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("chefmealan-personal")); p.travel.since = "2026-10-27T08:00:00.000Z"; localStorage.setItem("chefmealan-personal", JSON.stringify(p)); });
     await page.goto(B + "/"); await page.waitForTimeout(1000);
     ok(/since Tuesday/.test(await page.locator(".travel-banner").textContent()), "the banner says since Tuesday");
-    ok(/Travelling · Belgrade/.test(await page.locator(".day-card").first().textContent()), "an earlier day says Travelling · Belgrade");
+    // changed by DT373 (0.4.7, AC8): the earlier days are the Plan's; yesterday, in the Plan, says it was a day travelling
+    const yesterday = async () => { await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
+      const k = await page.locator(".day-strip button").evaluateAll((bs) => bs.findIndex((b) => b.classList.contains("is-today")));
+      if (k > 0) await page.locator(".day-strip button").nth(k - 1).click(); else { await page.getByRole("button", { name: "Week before" }).click(); await page.waitForTimeout(400); await page.locator(".day-strip button").last().click(); }
+      await page.waitForTimeout(700); return (await page.locator(".plan-past .plan-day-head").first().textContent()) ?? ""; };
+    ok(/Travelling · Belgrade/.test(await yesterday()), "an earlier day, in the Plan, says Travelling · Belgrade");
     // Your summary says so
     await me(); await page.locator(".menu-row").filter({ hasText: "Your summary" }).click(); await page.waitForTimeout(500);
     ok(/Travel mode/.test(await page.textContent("body")) && /Belgrade · Hotel, no kitchen/.test(await page.textContent("body")), "Your summary shows Travel mode");
@@ -111,7 +116,7 @@ const PORT = "3197", B = `http://127.0.0.1:${PORT}`;
     await page.locator(".travel-card").getByRole("button", { name: "OK" }).click(); await page.waitForTimeout(300);
     ok(await page.getByRole("button", { name: "Turn on" }).count() === 1, "OK: the card is back to Turn on");
     await page.goto(B + "/"); await page.waitForTimeout(900);
-    ok(/Travelling · Belgrade/.test(await page.locator(".day-card").first().textContent()), "the trip's days stay marked");
+    ok(/Travelling · Belgrade/.test(await yesterday()), "the trip's days stay marked, in the Plan");
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   } catch (e) { console.log("FAIL " + e.message); fail++; }
   await b.close(); server.kill();

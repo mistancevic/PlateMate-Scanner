@@ -84,8 +84,10 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     ok(st.meals.find((m) => m.id === "m-bowl").stepPicMeta?.[1]?.by === "me", "the step photo is the recipe's step photo, the step had none");
     // ---- 3. leave: the Plate is free, the strip says where it stands ----
     await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1200);
-    ok(/Cooking now(\s·\s)?Chicken rice bowl · step 3 of 4/.test(await page.locator(".cook-strip, .open-cook").textContent()), "DT312: closing the cook leads to Today: Cooking now, the dish, the step");
-    const goal = await page.locator("section.plan").boundingBox(), strip = await page.locator(".cook-strip, .open-cook").boundingBox();
+    // changed by DT373 (0.4.7, board Stories325): on Today the cook is in Today's meals: its meal's row, or its line
+    const onToday = ".cook-strip, .open-cook, .today-row.next-cook";
+    ok(/Cooking now(\s·\s)?Chicken rice bowl · step 3 of 4|Chicken rice bowl\s*Cooking now · step 3 of 4/.test(await page.locator(onToday).first().textContent()), "DT312: closing the cook leads to Today: Cooking now, the dish, the step");
+    const goal = await page.locator("section.plan").boundingBox(), strip = await page.locator(onToday).first().boundingBox();
     ok(strip.y > goal.y + goal.height - 1, "the strip sits under the My goal block, never above the title");
     await nav(page, "Plate"); await page.waitForTimeout(700);
     st = await store(page);
@@ -125,21 +127,26 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     st = await store(page);
     ok(st.cook && st.cook.stage === "carry" && st.cook.cardId === st.feedback[0].id && st.feedback[0].photoSteps?.[0] === 1, "eaten: the cook waits for the last question; the card keeps the step's photo with its step");
     await nav(page, "Today"); await page.waitForTimeout(600);
-    ok(/Eaten 12:\d\d · Chicken rice bowl · Chef Mealan asks how it carried you in \d+ min/.test(await page.locator(".cook-strip, .open-cook").textContent()), "the strip says when Chef Mealan asks");
+    // changed by DT373 (0.4.7, board Stories325; F16): the blue strip with the Chef's question left Today; the Plate keeps it
+    ok(await page.locator(".cook-strip, .open-cook").count() === 0 && await page.locator(".today-meals .today-row.is-eaten").count() === 1, "DT373: after eating, no strip on Today; the meal is its row");
     // ---- DT218 (0.3.58, board Stories164): Go on opens the question on the meal's card at once; a ✕ on the strip; none on Explorer ----
     await nav(page, "Plate"); await page.waitForTimeout(500);
+    ok(/Eaten 12:\d\d · Chicken rice bowl · Chef Mealan asks how you feel in \d+ min/.test(await page.locator(".cook-strip").textContent()), "the Plate's strip says when Chef Mealan asks, in F16's words");
     const xb = await page.locator(".cook-strip .cs-end, .open-cook .open-x").boundingBox();
     ok(xb && xb.width >= 44 && xb.height >= 44, "DT218: after eating the strip has a ✕, 44 px");
     await page.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await page.waitForTimeout(900);
-    ok(/Today/.test(await page.locator("h1, .app-title, header").first().textContent()) && /How did it carry you\? Answer now, or in \d+ minutes, when I ask\./.test(await page.locator(".carry-in").first().textContent()), "DT218: Go on lands on Today with the question open on the meal's card");
+    ok(/Today/.test(await page.locator("h1, .app-title, header").first().textContent()) && /How do you feel after it\?/.test(await page.locator(".pm-chef-ask").first().textContent()), "DT218, DT373: Go on lands on the meal, opened from Today, with the question on it");
+    await page.locator(".past-meal .pm-back").first().click(); await page.waitForTimeout(500);
     await nav(page, "Explorer"); await page.waitForTimeout(500);
     ok(await page.locator(".cook-strip, .open-cook").count() === 0, "no strip on Explorer (Coach Milan 18:30)");
     await nav(page, "Today"); await page.waitForTimeout(500);
     // ---- 7. 30 minutes on ----
     await page.clock.fastForward("31:00"); await page.reload(); await page.waitForTimeout(1200);
-    ok(/About 30 minutes on: how did it carry you\?/.test(await page.locator(".carry-in").first().textContent()), "30 minutes on: his line on the meal's card");
-    ok(/Your answer closes the cook/.test(await page.locator(".carry-in").first().textContent()), "the answer closes the cook, it says so");
-    await page.locator(".carry-acts button").first().click(); await page.waitForTimeout(500);
+    await page.locator(".today-meals .today-row.is-eaten .today-row-text").first().click(); await page.waitForTimeout(800);
+    ok(/How do you feel after it\?/.test(await page.locator(".pm-chef-ask").first().textContent()), "30 minutes on: the question on the meal, in F16's words");
+    ok(/Your answer closes the cook/.test(await page.locator(".pm-chef-ask").first().textContent()), "the answer closes the cook, it says so");
+    await page.locator(".pm-chef-ask").getByRole("button", { name: "Answer ›" }).click(); await page.waitForTimeout(300);
+    await page.locator(".pm-chef-ask .carry-acts button").first().click(); await page.waitForTimeout(500);
     st = await store(page);
     ok(!st.cook && st.feedback[0].carry?.how === "light" && await page.locator(".cook-strip, .open-cook").count() === 0, "answered: the strip goes, the card keeps it all");
     await toRecipe(page);
@@ -147,7 +154,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     // DT225 v2: every time you ate it, at the end of the recipe, under its buttons
     const log = page.locator(".rq-eats"), logText = (await log.textContent()).replace(/\s+/g, " ");
     const editY = (await page.getByRole("button", { name: "Edit recipe" }).boundingBox()).y, logY = (await log.boundingBox()).y;
-    ok(/Every time you ate it/.test(logText) && /Only you see this\./.test(logText) && /Today, 12:\d\d · cooked/.test(logText) && /DaaM good/.test(logText) && /carried you: light and awake/.test(logText) && /“I felt so energized\.”/.test(logText) && logY > editY, "DT225: the row of this meal, under Edit recipe: " + logText.slice(0, 200));
+    ok(/Every time you ate it/.test(logText) && /Only you see this\./.test(logText) && /Today, 12:\d\d · cooked/.test(logText) && /DaaM good/.test(logText) && /you felt: light and awake/.test(logText) /* F16 (DT373) */ && /“I felt so energized\.”/.test(logText) && logY > editY, "DT225: the row of this meal, under Edit recipe: " + logText.slice(0, 200));
     await ctx.close();
     // ---- 8. a plate from yesterday asks, alone; Save for later; Continue ----
     const PLATE = { items: [{ id: "a", food: items[0].food, grams: 170, locked: false }, { id: "b", food: peas, grams: 150, locked: false }, { id: "c", food: items[1].food, grams: 80, locked: false }], title: "", plateAt: "2026-11-01T13:11:00" };

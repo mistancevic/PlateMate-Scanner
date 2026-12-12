@@ -69,6 +69,9 @@ const U = "http://127.0.0.1:3243";
     page.on("request", (r) => /font|woff/.test(r.url()) && fontReq.push(r.url()));
     await page.reload(); await page.waitForTimeout(1500);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(700);
+    // changed by DT373 (0.4.7): Today is two blocks and may show no text of weight 400, so the face is asked for, as any page
+    // with body text asks for it; what is checked stays the same: Nunito's faces are served by the app
+    await page.evaluate(() => Promise.all(["400 16px Nunito", "700 16px Nunito", "900 16px Nunito"].map((f) => document.fonts.load(f))));
     await page.evaluate(() => document.fonts.ready);
     const faces = await page.evaluate(() => [...document.fonts].filter((f) => f.family.replace(/"/g, "") === "Nunito" && f.status === "loaded").map((f) => f.weight));
     ok(fontReq.length > 0 && fontReq.every((u) => u.startsWith(U)) && !fontReq.some((u) => /google/.test(u)), "the font comes from the app's own address, never Google: " + fontReq.length + " files");

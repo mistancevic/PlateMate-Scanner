@@ -164,7 +164,9 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
 
   // CO1b and CO1c: the meal card on Today asks for a photo of the plate
   await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(700);
-  const card = page.locator(".log-card:not(.carry-card)").filter({ hasText: "Šopska" });
+  // changed by DT373 (0.4.7, board Stories325): the photo ask moved with the meal's card from Today to the meal, opened from its row
+  await page.locator(".today-row").filter({ hasText: "Šopska" }).first().locator(".today-row-text").click(); await page.waitForTimeout(800);
+  const card = page.locator(".past-meal");
   ok(/The cover of this recipe is a picture by Chef Mealan\. Take a photo of your plate\? It can become the cover\./.test(await card.textContent()), "CO1b: the meal card asks once for a photo of the plate");
   await card.locator('input[type="file"]').setInputFiles(path.join(ROOT, "tests/flows/front.jpg")); await page.waitForTimeout(900);
   ok(/Use this photo as the cover of Šopska plate with rye bread\?/.test(await card.textContent()), "CO1c: with the photo: Use as cover, or Keep it just for me");

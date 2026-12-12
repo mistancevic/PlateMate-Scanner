@@ -69,10 +69,11 @@ const U = "http://127.0.0.1:3238";
 
     // ---- 3. Today: I ate it, the same number; the record keeps its line ----
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(700);
-    await page.locator(".next-planned").getByRole("button", { name: /I ate it/ }).click(); await page.waitForTimeout(700);
-    const meal = (await page.locator(".log-card").filter({ hasText: "fritters" }).first().textContent()) ?? "";
+    // changed by DT373 (0.4.7): the next meal's row holds I ate it; the meal eaten is a row with its numbers
+    await page.locator(".today-row.is-next").getByRole("button", { name: /I ate it/ }).click(); await page.waitForTimeout(700);
+    const meal = (await page.locator(".today-row.is-eaten").filter({ hasText: "fritters" }).first().textContent()) ?? "";
     ok(meal.includes(`${N} kcal`), `Today, I ate it on the dinner planned before 0.2.49: ${N} kcal, not ${old}`);
-    ok(await page.locator(".day-record").count() === 0 && /Today went by the plan/.test(await page.locator("section.cooking").textContent()) && /1 of 1 by the plan/.test(await page.locator(".logged-line").textContent()), "the day's record is the plan card's row and Today's meals' line: 1 of 1 by the plan");
+    ok(await page.locator(".day-record").count() === 0 && await page.locator(".today-meals .today-row.is-eaten").count() === 1, "the day's record: one meal eaten, a row of Today's meals (DT373: the plan card's line is gone)");
 
     // ---- 4. after day 14 ----
     const know = page.locator(".ft-know");

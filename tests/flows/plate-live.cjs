@@ -75,7 +75,7 @@ const PORT = "3571";
     await pen(q); await h.row(q, "Dinner", ".meal-line-open").click(); await q.waitForTimeout(600); await closeMeal(q);
     await q.clock.fastForward("02:31:00"); await q.waitForTimeout(400);
     await h.tab(q, "Today");
-    ok(/dinner, 20:00 Skyr, Oats & Banana/i.test(await h.body(q)) && await q.getByRole("button", { name: "I ate it" }).count() >= 1, "AC3: past 20:00, Today has the planned Dinner with I ate it, as for any planned meal");
+    ok(/dinner, 20:00( · next)? Skyr, Oats & Banana/i.test(await h.body(q)) /* changed by DT373: the row may say next */ && await q.getByRole("button", { name: "I ate it" }).count() >= 1, "AC3: past 20:00, Today has the planned Dinner with I ate it, as for any planned meal");
     ok(await (async () => { await h.tab(q, "Plate"); const t = await status(q); await h.tab(q, "Today"); return t; })() === "In Plan", "AC3, R9: the clock alone changes nothing: a planned meal never counts by itself; still In Plan");
     ok((await eaten(q)).length === 0, "AC3, R9: nothing is eaten until I say so");
     await q.getByRole("button", { name: "I ate it" }).first().click(); await q.waitForTimeout(900);

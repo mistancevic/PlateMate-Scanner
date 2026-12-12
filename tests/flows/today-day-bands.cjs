@@ -49,36 +49,36 @@ const U = "http://127.0.0.1:3240";
     return page;
   };
   try {
-    // ---- 13:00: the bands, their order; breakfast has passed, lunch is next ----
+    // changed by DT373 (0.4.7, board Stories325; Coach Milan's Go, 12 December 2026, 14:48): Today is one day, its band and two
+    // blocks, My goal and Today's meals. Tomorrow and Earlier are the Plan's. A planned meal whose time has passed holds I ate
+    // it on its row; I skipped it is inside the meal, opened from the row.
+    // ---- 13:00: the band; breakfast has passed, lunch is next ----
     const page = await open("2026-10-19T11:00:00Z");
     const bands = await page.locator(".day-band").allTextContents();
-    ok(JSON.stringify(bands) === JSON.stringify(["TodayMonday, October 19", "TomorrowTuesday, October 20", "Earlierthe last two days"]), "three bands: " + bands.join(" | "));
+    ok(JSON.stringify(bands) === JSON.stringify(["TodayMonday, October 19"]), "one band, Today: " + bands.join(" | "));
     ok(await page.locator(".plan-day").count() === 0, "no small blue day line inside the cards");
     const st = await page.locator(".day-band").first().evaluate((e) => { const c = getComputedStyle(e); return { pos: c.position, bg: c.backgroundColor, line: c.borderBottomColor, w: c.borderBottomWidth }; });
     ok(st.pos !== "sticky" && st.bg === "rgba(0, 0, 0, 0)" && st.line === "rgb(42, 114, 217)" && st.w === "3px", "the day is a header, not a button: no fill, a blue line under it, in the page");
-    const order = await page.evaluate(() => { const at = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().top + scrollY : -1; }; const bs = [...document.querySelectorAll(".day-band")].map((e) => e.getBoundingClientRect().top + scrollY); return { today: bs[0], plan: at("section.cooking"), know: at(".ft-know"), tomorrow: bs[1], tCard: at(".tomorrow-plan"), earlier: bs[2], days: at(".days .day-card") }; });
-    ok(order.today < order.plan && order.plan < order.know && order.know < order.tomorrow && order.tomorrow < order.tCard && order.tCard < order.earlier && order.earlier < order.days, "Today (plan, Getting to know you), then Tomorrow, then Earlier (the last few days)");
-    const asks = page.locator(".missed-ask, .open-missed");
-    ok(await asks.count() === 1 && /Breakfast, 07:30 · time passed.*Did you have it\?/.test(await asks.first().textContent()), "breakfast, 07:30, has passed: Did you have it?, in Open (DT361); lunch, the next meal, does not ask");
-    ok((await asks.first().locator(".open-go").innerText()).trim() === "I ate it" && await asks.first().getByRole("button", { name: "Skipped it" }).count() === 1, "DT361: one button, I ate it, and ✕ for Skipped it");
-    await asks.first().getByRole("button", { name: /I ate it/ }).click(); await page.waitForTimeout(600);
+    const order = await page.evaluate(() => { const at = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().top + scrollY : -1; }; return { band: at(".day-band"), plan: at("section.plan"), meals: at(".today-meals") }; });
+    ok(order.band < order.plan && order.plan < order.meals, "Today's band, then My goal, then Today's meals");
+    const bRow = page.locator(".today-row").filter({ hasText: /^Breakfast, 07:30/ }).first();
+    ok(/DaaM good protein crêpes/.test(await bRow.innerText()) && await bRow.getByRole("button", { name: /^I ate it/ }).count() === 1 && await page.locator(".missed-ask, .open-missed").count() === 0, "breakfast, 07:30, has passed: its row holds I ate it; no question of its own");
+    await bRow.getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
     const log = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.map((f) => `${f.meal.title}:${f.slot?.slotId}`));
-    ok(log.includes("DaaM good protein crêpes:breakfast") && await page.locator(".missed-ask, .open-missed").count() === 0, "I ate it logs breakfast as planned; the question goes");
-    // ---- 21:40: dinner has passed; Skipped it closes it on purpose ----
+    ok(log.includes("DaaM good protein crêpes:breakfast") && /Eaten/.test(await page.locator(".today-row").filter({ hasText: /^Breakfast/ }).first().innerText()), "I ate it logs breakfast as planned; its row says Eaten");
+    // ---- 21:40: dinner has passed; Skip it today, inside the meal, closes it on purpose ----
     const p2 = await open("2026-10-19T19:40:00Z");
-    const a2 = p2.locator(".missed-ask, .open-missed");
-    ok(await a2.count() === 3, "21:40: breakfast, lunch and dinner ask");
-    await p2.locator(".missed-ask, .open-missed").filter({ hasText: "20:00" }).getByRole("button", { name: "Skipped it" }).click(); await p2.waitForTimeout(500);
-    ok(/Skipped on purpose/.test(await p2.locator(".plan-slot-skipped").first().textContent()) && await p2.locator(".missed-ask, .open-missed").count() === 2, "Skipped it: dinner is skipped on purpose, with Undo");
-    // ---- DS6 L and M, DS7 N: Next stays a card when the day is done; the three cards; the two day cards open that day ----
-    const nx = p2.locator(".next-meal .next-planned").first();
-    ok(await nx.count() === 1 && /Next: /.test(await nx.textContent()) && await nx.locator(".button-row button").count() >= 1, "L: Next is a card with its heading inside and its buttons, at 21:40 too: " + (await nx.textContent()).replace(/\s+/g, " ").slice(0, 80));
-    ok(await p2.locator(".meals-card .card-head").filter({ hasText: "Today's meals" }).count() === 1 && await p2.locator(".meals-card").getByRole("button", { name: /Log a meal/ }).count() === 1 && await p2.locator("section.cooking .card-head").count() === 1, "M: What's in the plan and Today's meals have their heading inside; Log a meal is the meals card's button");
-    const dc = p2.locator(".days .day-card");
-    ok(await dc.count() === 2 && /^Yesterday, Sunday 18 October/.test((await dc.first().locator(".card-head").textContent()).trim()) && /^Saturday 17 October/.test((await dc.nth(1).locator(".card-head").textContent()).trim()), "N: two day cards, each with its exact day");
-    ok(await p2.locator(".days").getByRole("button", { name: /Older days are in Plan/ }).count() === 1, "N: older days are one link to Plan");
-    await dc.first().locator(".plan-row-link").click(); await p2.waitForTimeout(800);
-    ok(/18 October/.test(await p2.locator("main").textContent()), "N: Yesterday's row opens that day in Plan");
+    ok(await p2.locator(".today-row.is-planned .today-row-act").count() === 3, "21:40: breakfast, lunch and dinner each hold I ate it");
+    await p2.locator(".today-row").filter({ hasText: /^Dinner, 20:00/ }).locator(".today-row-text").click(); await p2.waitForTimeout(800);
+    await p2.locator(".rq-slot").getByRole("button", { name: "Skip it today" }).click(); await p2.waitForTimeout(700);
+    const dRow = p2.locator(".today-row").filter({ hasText: /^Dinner, 20:00/ }).first();
+    ok(/Skipped on purpose/.test(await dRow.innerText()) && await dRow.getByRole("button", { name: "Undo" }).count() === 1 && await p2.locator(".today-row.is-planned .today-row-act").count() === 2, "Skip it today: dinner is skipped on purpose, with Undo");
+    // ---- DS6 M, changed by DT373: one block, Today's meals, its heading inside; no Next card, no day cards ----
+    ok(await p2.locator(".today-meals .card-head").filter({ hasText: "Today's meals" }).count() === 1 && await p2.locator(".next-meal, .days .day-card, section.cooking").count() === 0, "M, DT373: one block, Today's meals, its heading inside; no Next, no What's in the plan, no day cards");
+    await p2.locator("nav button").filter({ hasText: "Plan" }).click(); await p2.waitForTimeout(700);
+    await p2.getByRole("button", { name: "Week before" }).click(); await p2.waitForTimeout(500);
+    await p2.locator(".day-strip button").filter({ hasText: /Sun 18/ }).first().click(); await p2.waitForTimeout(700);
+    ok(/18 October/.test(await p2.locator("main").textContent()), "N, DT373: yesterday is in the Plan's days row");
     await p2.locator("nav button").filter({ hasText: "Today" }).click(); await p2.waitForTimeout(700);
     // ---- a one-portion recipe presets What is it? ----
     await require("./chef.cjs").toPlate(p2); await p2.waitForTimeout(700);

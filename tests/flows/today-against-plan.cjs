@@ -61,33 +61,35 @@ const open = async (state, at = "2026-10-18T12:20:00") => {
     // changed by DT312 (0.3.201): the one cook, Cooked ›, I ate it › on Today (the marked meal), How was it? › for the taste
     await require("./cook-eat.cjs").all(page, { taste: "DaaM good" }); await page.waitForTimeout(700);
     await at("2026-10-18T16:00:00");
+    // changed by DT373 (0.4.7, board Stories325, AC1 and AC4; Coach Milan's Go, 12 December 2026, 14:48): Today is My goal
+    // with the day's numbers and Today's meals. To set is on Me; what comes next is the next meal's row; a meal eaten is a
+    // row with which meal, its numbers and when, and opens the meal, where its recipe is linked.
     const goal = await text("section.plan");
-    ok(/To set: |Profile and plan fully set\. Target today:/.test(goal) && /of 2,800 kcal/.test(goal) && /of 180 g protein/.test(goal) && /\d+\+ ?of \d+ g fat/.test(goal) && !/at least/.test(goal) && /Why the \+: .+ (has|have) no (fat or carbs|fat|carbs) value, so .+ counted without (it|them)\. The real numbers are higher\./.test(goal), "the goal card: today against it, fat and carbs with a plus and a note naming the food when a food has no value: " + goal.slice(0, 200));
+    ok(!/To set: /.test(goal) && /of 2,800 kcal/.test(goal) && /of 180 g protein/.test(goal) && /\d+\+ ?of \d+ g fat/.test(goal) && !/at least/.test(goal) && /Why the \+: .+ (has|have) no (fat or carbs|fat|carbs) value, so .+ counted without (it|them)\. The real numbers are higher\./.test(goal), "the goal card: today against it, fat and carbs with a plus and a note naming the food when a food has no value: " + goal.slice(0, 200));
     ok(/Why the \+: .*Digestive biscuits/.test(await text(".macro-gap")), "the note names the food with no value: " + (await text(".macro-gap")));
-    const next = await text(".next-meal");
-    ok(/^Next: /.test(await page.locator("p.label").filter({ hasText: /^Next: / }).first().textContent()) && /Nothing planned yet/.test(next) && /Pick a meal/.test(next) && /Make it on the Plate/.test(next) && /left for today/.test(next) && /Log a meal/.test(await text(".meals-card")), "what comes next: the next meal, Pick a meal or Make it on the Plate, what is left for today; Log a meal in Today's meals: " + next);
-    const meal = page.locator(".log-card").filter({ hasText: "Protein cheesecake" }).filter({ has: page.locator(".meal-which") }).first();
+    const nextRow = page.locator(".today-row.is-next").first();
+    ok(/Pick a meal/.test(await nextRow.innerText()) && await page.locator("main .pill-wide").count() === 0, "what comes next: the next meal's row, Pick a meal; no wide button");
+    const meal = page.locator(".today-row.is-eaten").filter({ hasText: "Protein cheesecake" }).first();
     const mt = (await meal.textContent()).replace(/\s+/g, " ");
-    ok(/Open the recipe/.test(mt) && /kcal · \d+ g protein/.test(mt) && !/Digestive biscuits/.test(mt) && !/In My recipes/.test(mt), "a meal: which meal, its numbers, its recipe; no foods: " + mt);
-    ok(await page.locator(".log-card .left-tag").count() === 0 && !/from your batch/.test(await text("main")), "R16: no batch block: the 7 slices left are not Today's");
-    // R16: the next meal planned with the cheesecake shows in what comes next; I ate it logs it
-    const nextName = ((await page.locator("p.label").filter({ hasText: /^Next: / }).first().textContent()) ?? "").replace(/^Next: /, "").split(",")[0].trim();
+    ok(/kcal · \d+ g protein/.test(mt) && /Eaten \d\d:\d\d/.test(mt) && !/Digestive biscuits/.test(mt), "a meal: which meal, its numbers, when; no foods: " + mt);
+    ok(!/from your batch/.test(await text("main")), "R16: no batch block: the 7 slices left are not Today's");
+    // R16: the next meal planned with the cheesecake shows as the next row; I ate it logs it
+    const nextName = ((await nextRow.locator(".today-row-label").textContent()) ?? "").split(",")[0].trim();
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
     await page.locator(".plan-slot").filter({ hasText: new RegExp(nextName, "i") }).first().click(); await page.waitForTimeout(500);
     await page.locator(".pick-row").filter({ hasText: "Protein cheesecake" }).first().click(); await page.waitForTimeout(500);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
     // Changed by story DT79 (board DT79): the cheesecake makes 8 slices, so it comes in the slices that fit dinner, over 1,000 kcal
-    const planned = await text(".next-planned");
-    ok(/Protein cheesecake/.test(planned) && /As planned · [\d,]+ kcal · \d+ g protein/.test(planned) && await page.locator(".next-planned .log-photo").count() === 1, "R16: what comes next is the planned meal, with its picture and numbers: " + planned);
-    // Changed by story R19 (board RS18): the planned meal's two buttons sit on its card: I ate it, Change it
-    ok(await page.locator(".next-planned").getByRole("button", { name: "Change it", exact: true }).count() === 1, "R16: Change it, the Plate, is a tap away, on the card");
-    await page.getByRole("button", { name: "I ate it", exact: true }).click(); await page.waitForTimeout(600);
-    const first = (await page.locator(".log-card").filter({ has: page.locator(".meal-which") }).first().textContent()).replace(/\s+/g, " ");
-    ok(new RegExp(nextName, "i").test(await page.locator(".log-card .meal-which").first().textContent()) && /[Bb]y the plan/.test(first), "the newest meal comes first and says which meal: " + first.slice(0, 80));
-    await page.locator(".log-card .meal-which").first().getByRole("button", { name: /Open the recipe/ }).click(); await page.waitForTimeout(800);
-    ok(/Protein cheesecake/.test(await text(".rq")) && await page.locator(".rq-landed").count() === 0, "Open the recipe opens its page, with no saved line");
+    const planned = await text(".today-row.is-next");
+    ok(/Protein cheesecake/.test(planned) && /Planned · [\d,]+ kcal · \d+ g protein/.test(planned), "R16: what comes next is the planned meal, with its numbers: " + planned);
+    await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
+    const eatenNext = page.locator(".today-row.is-eaten").filter({ hasText: new RegExp("^" + nextName, "i") }).first();
+    ok(/Protein cheesecake/.test(await eatenNext.innerText()), "I ate it logs it in its meal's row: " + (await eatenNext.innerText()).replace(/\s+/g, " ").slice(0, 80));
+    await eatenNext.locator(".today-row-text").click(); await page.waitForTimeout(800);
+    await page.locator(".past-meal .pm-recipe-link").click(); await page.waitForTimeout(800);
+    ok(/Protein cheesecake/.test(await text(".rq")) && await page.locator(".rq-landed").count() === 0, "its recipe link opens its page, with no saved line");
     await at("2026-10-18T23:30:00");
-    ok(/Next: tomorrow/.test(await text("main")) && await page.locator(".tomorrow-plan").getByRole("button", { name: /Plan tomorrow/ }).count() === 1 && await page.locator(".next-meal .pill-wide").count() === 0 && !/from your batch/.test(await text("main")), "late in the day, what comes next is tomorrow: the Tomorrow card says Plan tomorrow, no wide button, and no batch");
+    ok(await page.locator(".tomorrow-plan").count() === 0 && await page.locator("main .pill-wide").count() === 0 && !/from your batch/.test(await text("main")), "late in the day: no wide button and no Tomorrow on Today; tomorrow is the Plan's");
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   await b.close(); server.kill();

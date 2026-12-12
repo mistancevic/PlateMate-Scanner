@@ -89,7 +89,7 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   // the next day: Today still shows no batch; the cake reaches a day through the plan (batch-linked walks that)
   const p3 = await open({ ...st }, "2026-10-18T09:00:00");
   await p3.goto(U + "/"); await p3.waitForTimeout(1200);
-  ok(await p3.locator(".left-tag").count() === 0 && !/from your batch/.test(await text(p3, "main")) && !/Protein cheesecake/.test(await text(p3, ".next-meal")), "R16: the next day, nothing from the cake waits on Today");
+  ok(await p3.locator(".left-tag").count() === 0 && !/from your batch/.test(await text(p3, "main")) && !/Protein cheesecake/.test(await text(p3, ".today-meals")), "R16: the next day, nothing from the cake waits on Today (DT373: Today's meals)");
   await p3.close();
 
   // ---- the cookie: makes 2, so just yours first ----

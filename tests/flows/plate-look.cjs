@@ -96,10 +96,9 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     ok(/^Choose a meal and a day/.test(await line(p)) && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && s.items.length === 1, "AC3: a tap on Dinner again takes it off; the food stays: " + await line(p));
     await ctx.close();
 
-    // ---- AC6: Today says Finish it ›
+    // ---- AC6, changed by DT373 (0.4.7, board Stories325, AC7): no draft line on Today; Chef carries its dot (DT370)
     ({ ctx, p } = await open("/today", { foods: true }));
-    const draft = p.locator(".open-line").filter({ hasText: "Draft on the Plate" }).first();
-    ok(await draft.count() === 1 && (await draft.locator(".open-go").innerText()).trim() === "Finish it ›", "AC6: the draft line on Today says Finish it ›");
+    ok(await p.locator(".open-line").filter({ hasText: "Draft on the Plate" }).count() === 0 && await p.locator('nav [data-nav="chef"] .chef-dot').count() === 1, "AC6, DT373: no draft line on Today; Chef carries its dot");
     await ctx.close();
 
     // ---- AC7: Srpski and German at 360 px

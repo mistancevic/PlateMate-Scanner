@@ -110,13 +110,13 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     await ctx.close();
     // ---- AC7 and AC11: a meal in its day ----
     ({ ctx, p } = await open("/today"));
-    await p.locator(".log-card-open").filter({ hasText: "Skyr oats" }).first().locator("b").first().click(); await sleep(900);
+    await p.locator(".today-row").filter({ hasText: "Skyr oats" }).first().locator(".today-row-text").click(); await sleep(900); // changed by DT373: the meal's row
     ok(/^Has a recipe: Skyr oats ›$/.test(await text(p, ".pm-recipe-link")), "DT346 AC7: a meal I ate that has a recipe says so, with the recipe's name");
     await p.locator(".pm-recipe-link").click(); await sleep(1200);
     ok(/\/my-recipes\//.test(p.url()) && await text(p, ".rq-mark .tile-kind") === "Recipe", "DT346 AC7: a tap opens the recipe");
     await ctx.close();
     ({ ctx, p } = await open("/today"));
-    await p.locator(".log-card-open").filter({ hasText: "Chicken rice bowl" }).first().locator("b").first().click(); await sleep(900);
+    await p.locator(".today-row").filter({ hasText: "Chicken rice bowl" }).first().locator(".today-row-text").click(); await sleep(900); // changed by DT373: the meal's row
     if (await p.locator(".past-meal").count()) {
       ok(/^Saved in My recipes, as a meal ›$/.test(await text(p, ".pm-recipe-link")), "DT346 AC11: a meal I saved with no steps says Saved in My recipes, as a meal");
       await p.locator(".pm-recipe-link").click(); await sleep(1200);

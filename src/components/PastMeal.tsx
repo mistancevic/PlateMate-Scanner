@@ -18,6 +18,14 @@ import { tasteWord } from "./YourCooks";
 import { pdText, fmt } from "../ui";
 import { Picture, pictureOfRecipe } from "./MealPicture";
 import type { AppApi } from "../screens/api";
+import { coverIsDrawn, ownPhotosOf } from "../covers";
+import { recipePhotosOf } from "../photos";
+import { CARRY_WORDS, momentOf, type CarryHow } from "../carry";
+import { dayFor, getDay, lifestyleOf } from "../personal";
+import { ymd } from "../plan";
+import { trainingWhen, slotsOn, toMin } from "../slots";
+import { Check } from "lucide-react";
+import { Mark } from "./Mark";
 
 // the recipe a logged meal came from, as Today finds it
 // DT364 B (0.3.219): a draft is not a recipe yet: a meal of it can still be saved, and the draft then goes
@@ -114,6 +122,7 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
           onChange(ch); afterSave(ch, after);
           setMode("view"); back(); }} /> : <>
       <div className="pm-foods">{f.meal.items.map((it) => <div key={it.id} className="pm-food"><span>{it.food.name}</span><b>{Math.round(it.grams)} g</b></div>)}</div>
+      {p && !actions && <ChefAsks p={p} f={f} />}
       {words && f.notes?.trim() && <p className="pm-words"><b>{w("yourcooks.yourWords")}</b> {f.notes.trim()}</p>}
       {actions ? actions(all[at] ?? null) : <div className="button-row pm-actions">
         <button type="button" className="pill pill-small pill-primary pm-again" onClick={again}>{/* DT346.8 (0.3.210; Coach Milan 14:58): Prepare it when the recipe has steps, else the Plate again */}{r && hasSteps(r) ? w("plan.cookAgain") : w("plan.onThePlateAgain")}</button>
@@ -301,3 +310,82 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
     </div>
   );
 }
+
+// DT373 (0.4.7, board Stories325, DT373.3c; AC6; finding F16): the Chef's question after a meal stands on the meal it is
+// about, with Answer, from 30 minutes after it was eaten (or at once, when Go on asked for it). The words are F16's: How do
+// you feel after it? The answer and its time are kept as before (setCarry), with the meal's moment. Answered, the meal says
+// You felt, with Change. Moved here from Today with it: the photo ask of a drawn cover, and Share with my coach.
+// which meal a meal was, as Today said it: its slot, the meal it was logged as, else the meal nearest its time within two
+// hours, else a snack (R20: the moment is kept with the answer)
+function whichMeal(p: AppApi, f: Feedback): string {
+  if (f.slot?.name) return f.slot.name;
+  if (f.which) return f.which;
+  const d = new Date(f.createdAt), t = d.getHours() * 60 + d.getMinutes();
+  const slots = slotsOn(lifestyleOf(p.personal), p.personal.timesOn, ymd(d));
+  return slots.filter((x) => 120 >= Math.abs(t - toMin(x.time))).sort((x, y) => Math.abs(t - toMin(x.time)) - Math.abs(t - toMin(y.time)))[0]?.name ?? "Snack";
+}
+function ChefAsks({ p, f }: { p: AppApi; f: Feedback }) {
+  const [open, setOpen] = useState(false), [changing, setChanging] = useState(false), [shareOpen, setShareOpen] = useState(false);
+  const r = recipeOfEaten(f, p.state.meals);
+  const due = Date.now() - new Date(f.createdAt).getTime() >= 30 * 60_000 || (p.carryNow?.id === f.id);
+  const moment = () => { const d = new Date(f.createdAt), dp = dayFor(p.personal, d)?.day ?? getDay(p.personal, d).plan ?? null, tw = trainingWhen(dp);
+    return momentOf(whichMeal(p, f), d, dp ? { kind: dp.kind, time: tw && tw.sort !== "23:59" ? tw.sort : null } : null); };
+  const answer = (k: CarryHow) => { p.setCarry(f.id, k, moment()); setOpen(false); setChanging(false); };
+  const ask = f.status === "eaten" && ((!f.carry && due) || changing);
+  return (<>
+    {ask && <div className="pm-chef-ask carry-in" data-carry={f.id} role="group" aria-label={w("today.howCarry", { title: f.meal.title })}>
+      <div className="pm-chef-row">
+        <span className="pm-chef-mark" aria-hidden="true"><Mark size={26} /></span>
+        <span className="pm-chef-text"><small>{w("pastmeal.chefAsks")}</small><b>{w("pastmeal.howFeel")}</b></span>
+        {!(open || changing) && <button type="button" className="pill pill-primary pm-answer" onClick={() => setOpen(true)}>{w("cardanswer.answer")} ›</button>}
+      </div>
+      {(open || changing) && <div className="carry-acts">{(["light", "fine", "heavy"] as const).map((k) => (
+        <button key={k} type="button" className={`choice${f.carry?.how === k ? " on" : ""}`} onClick={() => answer(k)}>{CARRY_WORDS[k]}</button>))}</div>}
+      {p.state.cook?.cardId === f.id && <small className="muted carry-closes">{w("today.yourAnswerClosesTheCook")}</small>}
+    </div>}
+    {!ask && f.carry && <small className="carry-in carry-done">{w("today.carriedYou")} <b>{CARRY_WORDS[f.carry.how]}</b> · <button type="button" className="link in-inline" onClick={() => setChanging(true)}>{w("today.change")}</button></small>}
+    <CoverAsk f={f} recipe={r} p={p} />
+    {p.profile.coachId && <div className="button-row log-actions pm-share">
+      {f.shared ? <span className="pill pill-small pill-done"><Check size={14} /> {w("today.shared")}</span>
+        : shareOpen ? <>{([["look", w("today.lookAtThis")], ["ok", w("today.wasThisOk")], ["help", w("today.helpMeNextTime")]] as const).map(([k, l]) => (
+            <button key={k} type="button" className="pill pill-small" onClick={() => { p.shareCard(f.id, k); setShareOpen(false); }}>{l}</button>))}<button type="button" className="link" onClick={() => setShareOpen(false)}>{w("today.cancel")}</button></>
+        : <button type="button" className="pill pill-small" onClick={() => setShareOpen(true)}>{w("today.shareWith", { coach: p.coachLabel })}</button>}
+    </div>}
+  </>);
+}
+
+// The photo ask (0.2.11, canvas board CO, CO1b and CO1c): you eat a recipe whose cover is drawn, and the card asks once, while
+// the plate is in front of you. Not now ends it for this meal. With a photo: Use as cover, or Keep it just for me; a plate
+// photo becomes the cover only when you say so.
+function CoverAsk({ f, recipe, p }: { f: Feedback; recipe: Meal | null; p: AppApi }) {
+  const [busy, setBusy] = useState(false);
+  if (!recipe || f.status !== "eaten" || f.coverAsk || !coverIsDrawn(recipe) || ownPhotosOf(recipe).length) return null;
+  if (f.photo) return (
+    <div className="cover-ask">
+      <small className="cover-ask-q">{w("today.useAsCoverOf", { title: recipe.title })}</small>
+      <div className="button-row">
+        <button className="pill pill-small pill-primary" onClick={() => p.useCardAsCover(f.id, recipe.id)}>{w("today.useAsCover")}</button>
+        <button className="pill pill-small" onClick={() => p.setCoverAsk(f.id, "kept")}>{w("today.keepItJustForMe")}</button>
+      </div>
+      <small className="muted">{w("today.justForYouItStays")}</small>
+    </div>
+  );
+  const take = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const raw = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(file); });
+      p.setCardPhoto(f.id, await resizeImageBase64(raw, 1080, 1080).catch(() => raw));
+    } finally { setBusy(false); }
+  };
+  return (
+    <div className="cover-ask">
+      <div className="cover-ask-row"><img src={recipePhotosOf(recipe)[0]} alt="" /><small className="cover-ask-q">{w("today.coverByChef")}</small></div>
+      <div className="button-row">
+        <label className={`pill pill-small pill-primary${busy ? " disabled" : ""}`}>{w("today.takeAPhoto")}<input type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const x = e.target.files?.[0]; e.target.value = ""; void take(x); }} /></label>
+        <button className="link" onClick={() => p.setCoverAsk(f.id, "later")}>{w("today.notNow")}</button>
+      </div>
+    </div>
+  );
+}
+
