@@ -64,7 +64,7 @@ export function plateCal(given: PlateCalIn) {
                   {looking ? <button type="button" className="pcal-off" aria-label={w("plate.takeOff", { meal: mealName(r.name) })} onClick={looking.tap}><b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b></button> : <b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b>}
                   <input className="pcal-time" type="time" aria-label={w("cal.timeOf", { meal: mealName(r.name) })} value={r.time} onChange={(e) => { const v = e.target.value; if (/^\d{2}:\d{2}$/.test(v)) timeEdit(day, r.id!, v); }} />
                 </div>
-              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} disabled={r.off} onClick={() => (on && looking ? looking.tap() : onPick(day, r))}>
+              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} aria-label={on && looking ? w("plate.takeOff", { meal: mealName(r.name) }) : undefined} disabled={r.off} onClick={() => (on && looking ? looking.tap() : onPick(day, r))}>
               <b>{on && <span aria-hidden="true">✓ </span>}{mealName(r.name)}</b><span>{on && !timeEdit && r.time ? r.time : calStateText(r)}</span>
             </button>}
             {under && under.id === r.id && under.node}

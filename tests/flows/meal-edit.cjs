@@ -7,6 +7,8 @@
 // holds two days is repaired when the app opens. The words Just looking are gone; a plate with no name says Untitled plate.
 // The checks name the acceptance criteria of the board (B150 AC1 to AC17).
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const fs = require("node:fs"), path = require("node:path");
 const PORT = "3571";
@@ -46,7 +48,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   ok((await ref.innerText()).trim() === "The photo was saved on Saturday, 15:57. When it was taken is not known.", "B150 AC3: a photo with no time of its own: The photo was saved on Saturday, 15:57. When it was taken is not known.");
   await ref.click(); await p.waitForTimeout(300);
   ok(await p.locator(open + " .pcal").count() === 1 && await ln(p) === "Choose a meal and a day Nothing counts until you choose.", "B150 AC3: a tap on the line does nothing");
-  await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(400);
+  await closeMeal(p); await p.waitForTimeout(400);
   ok(await p.locator(open).count() === 0 && await ln(p) === "Choose a meal and a day Nothing counts until you choose." && (await h.st(p)).photo && !(await h.st(p)).photo.meal, "B150 AC2: a tap on the X closes edit mode and changes nothing");
   // ---- AC4: a meal is set and saved at once
   await edit(p); await h.row(p, "Dinner", open).click(); await p.waitForTimeout(700);
@@ -64,7 +66,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   ok(pers.timesOn && Object.keys(pers.timesOn).join() === "2026-11-14" && pers.timesOn["2026-11-14"].dinner === "19:30" && !(pers.lifestyle.slotTimes && pers.lifestyle.slotTimes.dinner), "B150 AC6: the time is kept for Saturday 14 November only; Slots and times is as it was");
   await p.locator(open + " .pcal-day").filter({ hasText: "Sat 14" }).click(); await p.waitForTimeout(400);
   // ---- AC7: closed, the line keeps the meal and the pencil
-  await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(500);
+  await closeMeal(p); await p.waitForTimeout(500);
   ok(await p.locator(open).count() === 0 && await ln(p) === "Dinner Saturday, 14 November, 19:30" && await p.locator(pen).count() === 1 && await p.locator(".plan-line-x").count() === 0, "B150 AC7: closed with the X: the line shows Dinner, Saturday, 14 November, 19:30 with the pencil");
   ok(/Did you eat it\?/.test(await h.main(p)) && await p.locator(".rv-done").count() === 1, "B150 AC7: the rest of the page is as it is today: Did you eat it?, and Done");
   await edit(p);
@@ -76,7 +78,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   // reads the dinner alone: the planned Chicken rice bowl is gone and the dinner is not open
   await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600);
   ok(await ln(p) === "Dinner Saturday, 14 November, 19:30", "the time set for Saturday's dinner is still 19:30 when Dinner is set again");
-  await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(400);
+  await closeMeal(p); await p.waitForTimeout(400);
   await p.locator(".rv-eat .pa-opt").first().click(); await p.waitForTimeout(300); await p.locator(".rv-done").click(); await p.waitForTimeout(1500);
   let e = await eaten(p);
   ok(e.length === 1 && e[0].slot.date === "2026-11-14" && e[0].slot.slotId === "dinner" && day(e[0].createdAt) === "2026-11-14" && hm(e[0].createdAt) === "19:30", "B150 AC8: logged as eaten: one record, Saturday's dinner, on Saturday at 19:30");
@@ -89,7 +91,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   p = await h.open({ foods: [], planned }); await h.toPhoto(p, true); await h.readIt(p); await edit(p);
   await p.locator(open + " .pcal-day").filter({ hasText: "Sun 15" }).click(); await p.waitForTimeout(400); await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600);
   ok(/^Dinner Sunday, 15 November/.test(await ln(p)), "B150 AC10: Sun 15, today, then Dinner: the line says Dinner, Sunday, 15 November");
-  await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(400);
+  await closeMeal(p); await p.waitForTimeout(400);
   await p.locator(".rv-eat .pa-opt").first().click(); await p.waitForTimeout(300); await p.locator(".rv-done").click(); await p.waitForTimeout(1500);
   e = await eaten(p);
   ok(e.length === 1 && e[0].slot.date === "2026-11-15" && e[0].slot.slotId === "dinner" && day(e[0].createdAt) === "2026-11-15", "B150 AC10: logged as eaten: today's dinner, on today, and Saturday holds nothing of it");
@@ -103,7 +105,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   // ---- AC12: the record that holds two days is repaired when the app opens
   // the record as 0.3.159 made it: a real record of Saturday's dinner, given Sunday's dinner as its meal, then the app opens
   p = await h.open({ foods: [], planned }); await h.toPhoto(p, true); await h.readIt(p); await edit(p);
-  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600); await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(400);
+  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600); await closeMeal(p); await p.waitForTimeout(400);
   await p.locator(".rv-eat .pa-opt").first().click(); await p.waitForTimeout(300); await p.locator(".rv-done").click(); await p.waitForTimeout(1500);
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); for (const f of s.feedback) if (f.status === "eaten") f.slot.date = "2026-11-15"; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
   e = await eaten(p);
@@ -123,7 +125,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   p = await h.open({ foods: [], seed: (sd) => { sd.items = [{ id: "p1", food: F(sd, "Chicken"), grams: 180, locked: false, fromPhoto: true, est: { low: 140, high: 240 } }]; sd.title = "Grilled chicken"; sd.photo = { image: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", at: "2026-11-14T15:57:00+01:00", who: "ate", view: "read", namedAs: "Grilled chicken" }; } });
   await edit(p);
   ok((await p.locator(open + " .pcal-ref").innerText()).trim() === "The photo was taken on Saturday, 15:57.", "B150 AC3: a photo that carries its own time: The photo was taken on Saturday, 15:57.");
-  await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(300);
+  await closeMeal(p); await p.waitForTimeout(300);
   // ---- AC17: the line goes when I rename the plate
   ok((await p.locator(".step-head p").innerText()).trim() === "Chef Mealan named it from your photo.", "the plate still has the name Chef Mealan gave it, and the line says so");
   await p.locator(".step-head input.title-input").fill("My Saturday chicken"); await p.locator(".step-head input.title-input").blur(); await p.waitForTimeout(400);

@@ -11,6 +11,8 @@
 // day, in ink; the pencil is always there and is the X that closes while edit mode is open; a tap on a meal keeps edit mode
 // open; the row No meal selected, marked while no meal is set, took the place of Just looking and of the X that cleared.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3561";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -38,38 +40,42 @@ const PORT = "3561";
   ok(await p.locator(".meal-line-open .moment-row .choice.on").innerText().then((t) => /Before training/.test(t)) && await p.locator(".meal-line-open .pcal").count() === 1, "A5: Before training is chosen with a tick, and the calendar stays open");
   await p.locator(".meal-line-open .taste-row .choice").filter({ hasText: "Savoury" }).click(); await p.waitForTimeout(300);
   ok(await p.locator(".meal-line-open .taste-row .choice.on").count() === 1 && await p.locator(".meal-line-open .pcal").count() === 1, "A5: a taste chip is chosen and the calendar stays open");
-  // ---- A6: the pencil again closes it with no meal set
-  await p.locator(".plan-line-pen").click(); await p.waitForTimeout(300);
-  ok(await p.locator(".meal-line-open").count() === 0 && /^Choose a meal and a day/.test(await h.line(p)) && !(await h.st(p)).pick, "A6, changed by B150: the X in the pencil's place: closed, no meal set");
+  // ---- A6: closed with no meal set (changed by DT371: the sheet's ✕)
+  await closeMeal(p);
+  ok(await p.locator(".meal-line-open").count() === 0 && /^Choose a meal and a day/.test(await h.line(p)) && !(await h.st(p)).pick, "A6, changed by DT371: the sheet's ✕: closed, no meal set");
   ok(/Before training/.test(await h.line(p)), "A5: a moment chosen with no meal set holds for the plate: the line names it");
   // ---- A4: a tap on a meal sets meal and day
   await p.locator(".plan-line-pen").click(); await p.waitForTimeout(300);
   await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(500);
-  ok(await p.locator(".meal-line-open .pcal").count() === 1, "A4, changed by B150: a tap on Dinner: edit mode stays open");
-  ok(/^Dinner Sunday, 15 November, 20:00 Planned · Before training/.test(await h.line(p)), "A4: the line says the meal, then day, date and time, changed by B151: then Planned (20:00 is still ahead), and the moment: " + await h.line(p));
-  ok(await p.locator(".meal-line .plan-line-x").count() === 0 && await p.locator(".meal-line .plan-line-close").count() === 1, "A4, changed by B150: no X that clears the meal; the X in the pencil's place only closes");
+  ok(await p.locator(".meal-line-open .pcal").count() === 0, "A4, changed by DT371: a tap on Dinner is the last tap: the sheet closes");
+  ok(/^Dinner Sunday, 15 November, 20:00 Before training/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: the line says the meal, then day, date and time, and the moment; changed by DT371: the tag says In Plan (20:00 is still ahead): " + await h.line(p));
+  ok(await p.locator(".meal-line .plan-line-x").count() === 0 && await p.locator(".meal-line .plan-line-close").count() === 0 && await p.locator(".meal-line .plan-line-pen").count() === 1, "A4, changed by DT371: no X on the line; the pencil opens the sheet again");
   // ---- A8: the plate works for that meal as in 0.3.156
   ok(/Dinner/.test(await p.locator(".readout-top").innerText()) && (await h.st(p)).pick === "meal:dinner", "A8: the result is for the dinner, as in 0.3.156");
-  // ---- A7, changed by B150: the row No meal selected clears
-  await p.locator(".meal-line-open .pcal-off").click(); await p.waitForTimeout(400);
+  // ---- A7, changed by B150: the row No meal selected clears (changed by DT371: the pencil opens the sheet, the chosen row takes it off)
+  await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(400);
   s = await h.st(p);
   ok(/^Choose a meal and a day Nothing counts until you choose\.( Savoury)?$/.test(await h.line(p).then((t) => t.replace(/ · /g, " "))) && !s.pick, "A7, changed by B150: the row No meal selected: no meal is set again: " + await h.line(p));
+  await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300);
   ok(/Regular meal/.test(await p.locator(".meal-line-open .moment-row .choice.on").innerText()), "A7: the moment is Regular meal again");
   // ---- A4: a meal of another day
   await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await p.waitForTimeout(300);
   rows = await h.rows(p, ".meal-line-open");
   ok(rows.join(" | ") === "Breakfast 07:30 · nothing planned | Lunch 13:45 · nothing planned | Dinner 20:00 · nothing planned", "A3: Monday's meals as they stand in the plan; no Snack row on a coming day with no snack among its meals: " + rows.join(" | "));
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(500);
-  ok(/^Lunch Monday, 16 November, 13:45 Planned/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)), "A4: Monday's lunch is set; changed by B151: the line says Planned: " + await h.line(p));
+  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: Monday's lunch is set; changed by DT371: the tag says In Plan: " + await h.line(p));
   ok(await p.getByRole("button", { name: /^Put it in/ }).count() === 0, "D2: the button Put it in Monday's lunch no longer exists");
-  await p.locator(".meal-line-open .pcal-off").click(); await p.waitForTimeout(400);
+  await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300); await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await p.waitForTimeout(300);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(400);
   ok(/^Choose a meal and a day/.test(await h.line(p)) && !(await h.st(p)).pick, "A7, changed by B150: the row No meal selected clears a meal of another day too");
   // the last row, changed by B150: No meal selected took the place of Just looking; it is marked while no meal is set
   ok(await p.locator(".meal-line-open .pcal-looking").count() === 0 && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && !/Just looking/.test(await h.body(p)), "A3, changed by B150: the last row says No meal selected and is marked; nothing says Just looking");
-  // More: another day
+  // More: another day (DT371: the sheet closed when the meal came off, so the pencil opens it)
+  await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300);
   await p.locator(".meal-line-open .pcal-more").click(); await p.waitForTimeout(200); await p.locator(".meal-line-open .pcal-date").fill("2026-11-20"); await p.waitForTimeout(400);
   ok((await p.locator(".meal-line-open .pcal-day.on:not(.pcal-more)").innerText()).trim() === "Fri 20", "A3: More: another day joins the days and its meals show");
-  await p.locator(".plan-line-pen").click(); await p.waitForTimeout(200);
+  await closeMeal(p);
   await p.context().close();
 
   // ---- B1, B2: Fit to my target with no meal set
@@ -89,7 +95,7 @@ const PORT = "3561";
   ok(/Undo/.test(notes[1]), "B2: under it what Fit did, with Undo: " + notes[1]);
   ok(/^Choose a meal and a day\b/.test(await h.line(p)), "A2, changed by B150: after Fit the line still says No meal selected");
   // with a meal set, Fit says nothing about no meal (A8)
-  await p.locator(".plan-line-pen").click(); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(500); await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(300);
+  await p.locator(".plan-line-pen").click(); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(500); await closeMeal(p); await p.waitForTimeout(300);
   await p.locator(".fit-top").click(); await p.waitForTimeout(1200);
   ok(await p.locator(".fit-aim").count() === 0, "A8: with a meal set, Fit works for that meal as in 0.3.156: no line about no meal");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

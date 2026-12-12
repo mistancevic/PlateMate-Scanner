@@ -7,6 +7,8 @@
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; Just looking and the X that took the meal off are gone (the row No meal selected does it); a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a plate kept as it is goes by the Plate's main step to Today, where I ate it › logs it as the meal set; the Prep, Make and Eat pages are gone.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -41,12 +43,12 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     ok(await page.locator(".meal-line-open .pcal-row.on").count() === 0 && await page.locator(".meal-line-open .pcal-looking").count() === 0, "changed by DT364 A: no row is marked and there is no row No meal selected: no meal is a guess");
     ok(await page.locator(".chef-line").filter({ hasText: "What kind of moment?" }).count() === 1 && await page.locator("p.label").filter({ hasText: "When is this for?" }).count() === 0, "the moment's question reads What kind of moment?, in Chef Mealan's line (DT213)");
     ok(await page.locator(".plan-line-done").count() === 0 && await page.locator(".plan-line-close.on").count() === 1, "changed by B150: while the calendar is open the pencil is an X; no Done");
-    await page.locator(".plan-line-close").click(); await page.waitForTimeout(300);
+    await closeMeal(page); await page.waitForTimeout(300);
     ok(await page.locator(".meal-line-open").count() === 0 && /^Choose a meal and a day\b/.test(await line()) && !/Make it a/.test(await page.locator("main").textContent()), "the X closes it with no meal set: not sized for a meal, and nothing offers to make it a meal");
     await page.locator(".plan-line-pen").click(); await page.waitForTimeout(300);
     await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(300);
     ok(await page.locator(".meal-line-open").count() === 1 && await page.locator(".plan-line-x").count() === 0, "changed by B150: the tap sets the meal and keeps edit mode open; no X that takes the meal off");
-    await page.locator(".plan-line-close").click(); await page.waitForTimeout(300);
+    await closeMeal(page); await page.waitForTimeout(300);
     ok(/^Dinner\s+\w+, \d+ \w+, \d\d:\d\d$/.test(await line()), "Dinner: the line says the meal, the day, date and time: " + await line());
     ok(await page.locator(".meal-line-open").count() === 0 && await page.locator(".plan-line-pen").count() === 1, "closed, the line keeps its pencil");
     // a plate for dinner, kept as it is, counts as dinner on Today

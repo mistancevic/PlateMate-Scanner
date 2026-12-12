@@ -5,8 +5,13 @@
 // this; Don't count it does that after the read (not-counted.cjs).
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): No meal selected is gone. A tap on the chosen meal
 // again takes it off, so this taps the chosen meal's name (.pcal-off) when a meal is set, then closes edit mode.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap,
+// and the chosen row is the one that takes the meal off; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 module.exports = async (page) => {
   if (!(await page.locator(".meal-line-open").count())) { await page.locator(".meal-line .plan-line-pen").click(); await page.waitForTimeout(300); }
-  if (await page.locator(".meal-line-open .pcal-off").count()) { await page.locator(".meal-line-open .pcal-off").first().click(); await page.waitForTimeout(400); }
-  await page.locator(".meal-line .plan-line-close").click(); await page.waitForTimeout(300);
+  // DT371: on a plate you build the chosen row itself takes the meal off (its name says Take Dinner off), and the sheet closes
+  const off = page.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on");
+  if (await off.count()) { await off.first().click(); await page.waitForTimeout(400); }
+  await closeMeal(page); await page.waitForTimeout(300);
 };

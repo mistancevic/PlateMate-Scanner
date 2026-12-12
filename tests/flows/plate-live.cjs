@@ -12,6 +12,8 @@
 // the bar says Draft. A meal ahead still goes into the plan at the tap, and the bar says Saved. A day gone by is eaten by Put
 // it in ..., eaten. The question Replace it or Add as another dish stays for a planned meal; an eaten one is asked when eaten.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3571";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -37,7 +39,7 @@ const PORT = "3571";
   ok(await p.locator(".meal-line-open").count() === 1 && await p.locator(".live-held").count() === 0, "AC1: nothing is asked, and edit mode stays open");
   ok((await eaten(p)).length === 0 && (await h.st(p)).items.length === 3 && await status(p) === "Draft", "B177 AC1: nothing is logged; the plate stays on the Plate, a draft");
   // ---- AC7, changed by B177: the top line has no Eaten; changes stay on the Plate
-  await p.locator(".plan-line-close").click(); await p.waitForTimeout(400);
+  await closeMeal(p); await p.waitForTimeout(400);
   ok(/Lunch Sunday, 15 November, 13:45/.test(await h.line(p)) && !/Eaten/.test(await h.line(p)), "B177: the top line says Lunch and its day, not Eaten");
   ok(await p.locator(".recorded-line").count() === 0, "AC7: there is no second line under it");
   end = p.locator(".plate-end");
@@ -49,7 +51,7 @@ const PORT = "3571";
   await h.tab(p, "Plate");
   // ---- AC8: taking it back
   await pen(p);
-  await p.locator(".pcal-off").click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(600);
   ok(await says(p) === "Nothing counts. You are just looking.", "AC8, B177: No meal selected: nothing counts");
   ok((await eaten(p)).length === 0 && (await h.st(p)).items.length === 4, "AC8: nothing logged, the plate still on the Plate");
   // ---- AC2: a meal still ahead is a plan
@@ -58,7 +60,7 @@ const PORT = "3571";
   let plan = await h.plan(p);
   ok((await eaten(p)).length === 0 && plan["2026-11-15"]?.dinner?.source === "plate" && plan["2026-11-15"].dinner.items.length === 4, "AC2: nothing counts, and the plate is today's Dinner in the plan");
   ok((await h.st(p)).meals.length === 0, "AC2: nothing was saved to My recipes on the way");
-  await p.locator(".plan-line-close").click(); await p.waitForTimeout(400);
+  await closeMeal(p); await p.waitForTimeout(400);
   ok(/Dinner Sunday, 15 November, 20:00 Planned/.test(await h.line(p)) && await status(p) === "Saved", "AC2: the top line says Planned; B177: the bar says Saved");
   ok(/^(Eat it|Prepare it) › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC10, DT312: a planned plate: the main step");
   // a change on the Plate is in the plan as it stands
@@ -72,7 +74,7 @@ const PORT = "3571";
   {
     // past 20:00 Today's own card for the planned Dinner has I ate it; the answer logs it, and the Plate is free again
     const q = await h.open();
-    await pen(q); await h.row(q, "Dinner", ".meal-line-open").click(); await q.waitForTimeout(600); await q.locator(".plan-line-close").click();
+    await pen(q); await h.row(q, "Dinner", ".meal-line-open").click(); await q.waitForTimeout(600); await closeMeal(q);
     await q.clock.fastForward("02:31:00"); await q.waitForTimeout(400);
     await h.tab(q, "Today");
     ok(/dinner, 20:00 Skyr, Oats & Banana/i.test(await h.body(q)) && await q.getByRole("button", { name: "I ate it" }).count() >= 1, "AC3: past 20:00, Today has the planned Dinner with I ate it, as for any planned meal");
@@ -101,7 +103,7 @@ const PORT = "3571";
   ok(await says(p) === "Set for Saturday's Dinner. It counts once you eat it.", "B177: Saturday and Dinner: the line says it counts once I eat it");
   plan = await h.plan(p);
   ok((await eaten(p)).length === 0 && !plan["2026-11-16"]?.lunch, "B177: nothing logged yet, and Monday's Lunch is free again");
-  await p.locator(".plan-line-close").click(); await p.waitForTimeout(400);
+  await closeMeal(p); await p.waitForTimeout(400);
   const putIn = p.locator(".plate-end .prepare-it");
   ok(/^Put it in Saturday's dinner, eaten$/i.test((await putIn.innerText()).trim()), "B177 AC3: a draft for a day gone by is eaten by Put it in Saturday's dinner, eaten: " + (await putIn.innerText()).trim());
   await putIn.click(); await p.waitForTimeout(1200);
@@ -116,14 +118,14 @@ const PORT = "3571";
   ok(await held.count() === 1 && /^Dinner already holds Lentil soup\./.test((await held.innerText()).replace(/\s+/g, " ").trim()), "AC9: a planned Dinner that holds Lentil soup asks too");
   plan = await h.plan(p);
   ok(plan["2026-11-15"].dinner.dishes?.length === 2, "AC9: until I say otherwise the plate is one more dish in the planned Dinner");
-  await p.locator(".pcal-off").click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(600);
   plan = await h.plan(p);
   ok(plan["2026-11-15"].dinner.title === "Lentil soup" && !plan["2026-11-15"].dinner.dishes, "AC8: No meal selected takes the plate out of the plan; Lentil soup is Dinner again");
   // ---- the meal first, the foods after, changed by B177: the first food logs nothing; the plate is a draft for Lunch
   p = await h.open({ foods: [] });
   await pen(p);
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(500);
-  await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
+  await closeMeal(p); await p.waitForTimeout(300);
   await h.addFood(p, "Skyr"); await h.closeMore(p); await p.waitForTimeout(700);
   ok((await eaten(p)).length === 0 && /Lunch/.test(await h.line(p)), "B177: the first food on a plate set for Lunch: nothing logged, still set for Lunch");
   // ---- an emptied plate is a new plate: no meal is set

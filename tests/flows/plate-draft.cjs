@@ -5,6 +5,8 @@
 // their words. AC6: a draft is a line in Open, Go on › and ✕. AC7, AC8: a dish cooked with no meal is a line in Open, and I ate
 // it asks which meal in the line. AC9: Plan asks once. AC11: what was logged before stays. German: Entwurf.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const CE = require("./cook-eat.cjs");
 const PORT = "3573";
@@ -16,7 +18,7 @@ const PORT = "3573";
   // ---- AC2, AC1: Draft from the first opening; Lunch, its time passed, is set and nothing is logged
   let p = await h.open();
   ok(await status(p) === "Draft", "AC2: the bar says Draft beside Plate from the first opening");
-  await pen(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
+  await pen(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p); await p.waitForTimeout(300);
   ok((await eaten(p)).length === 0 && /^Lunch/.test(await h.line(p)) && await status(p) === "Draft", "AC1: Lunch set at 18:00 (it was at 13:45): nothing logged, the plate a draft");
   await reopen(p);
   ok((await eaten(p)).length === 0 && /^Lunch/.test(await h.line(p)) && await status(p) === "Draft", "AC1: the app closed and opened: still set for Lunch, still nothing logged");
@@ -39,7 +41,7 @@ const PORT = "3573";
   await p.context().close();
   // ---- AC4: a meal ahead is planned at the tap; the bar says Saved
   p = await h.open();
-  await pen(p); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700); await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
+  await pen(p); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p); await p.waitForTimeout(300);
   let plan = await h.plan(p);
   ok((await eaten(p)).length === 0 && plan["2026-11-15"]?.dinner?.items?.length === 3 && /Planned/.test(await h.line(p)) && await status(p) === "Saved", "AC4: Dinner (20:00): in the plan at the tap, the meal line says Planned, the bar says Saved; nothing counts");
   await reopen(p);

@@ -9,6 +9,8 @@
 // only sets Lunch; nothing is logged until I ate it. Eat it › leads to Today with the plate waiting for Lunch; I ate it logs
 // it in Lunch, once. A day gone by is eaten by Put it in ..., eaten. With no meal set, I ate it asks in its line on Today.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3572";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -22,7 +24,7 @@ const PORT = "3572";
   const toToday = async (check) => {
     const p = await h.open({ time: "2026-11-15T13:50:00+01:00" });
     await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400);
-    await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
+    await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p); await p.waitForTimeout(300);
     if (check) {
       const e = await eaten(p);
       ok(e.length === 0 && (await p.locator(".plate-status").innerText()).trim() === "Draft", "Given, B177 AC1: it is 13:50 and the pencil set the plate for today's Lunch; nothing is logged, it is a draft");
@@ -88,7 +90,7 @@ const PORT = "3572";
   p = await h.open({ time: "2026-11-15T13:50:00+01:00" });
   await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400);
   await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Sat 14" }).click(); await p.waitForTimeout(400);
-  await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700); await p.locator(".plan-line-close").click(); await p.waitForTimeout(300);
+  await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p); await p.waitForTimeout(300);
   // B177: a day gone by is eaten by Put it in Saturday's dinner, eaten, at that meal's time
   ok(/^Put it in Saturday's dinner, eaten Save it to My recipes$/i.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "B177 AC3: a plate set for Saturday's Dinner ends with Put it in Saturday's dinner, eaten");
   await p.locator(".plate-end .prepare-it").click(); await p.waitForTimeout(1500);
