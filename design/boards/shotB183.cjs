@@ -70,10 +70,10 @@ const planned = { [DAY]: { dinner: { title: "Lazy Burek", kcal: 566, protein: 33
       const line = document.createElement("div"); line.style.cssText = "flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 14px 12px";
       const nums = document.createElement("span"); nums.className = sub.className; nums.textContent = sub.textContent.replace(/^[^·]*·\s*/, ""); sub.remove();
       act.style.margin = "0"; line.append(nums, act); r.append(line); }));
-    p = await open(); await ORDER(p); await SIZE(p, pics, 150, "all"); await STATE(p);
-    await p.evaluate((OUT) => document.querySelectorAll(".today-meals .today-row").forEach((r) => { if (r.querySelector("[data-pic]")) r.style.cssText += ";" + OUT; }), OUT);
-    await tall(p, "n-2a", 390); await p.context().close();
-    p = await open(360, "de"); await ORDER(p, false); await SIZE(p, pics, 150, "all"); await STATE(p); await tall(p, "n-2b", 360); await p.context().close();
+    // Coach Milan 22:34 to 22:37: the cards were too much; back to the first drawing: the 44 px picture on each row, and the
+    // order of the day. STATE and the big cards stay in this file for B183.3 and for later.
+    p = await open(); await PICS(p, pics); await ORDER(p); await shot(p, "n-2a"); await p.context().close();
+    p = await open(360, "de"); await PICS(p, pics, false); await ORDER(p, false); await shot(p, "n-2b"); await p.context().close();
     // the three sizes, each the whole page
     for (const [name, size, big] of [["o-3a", 80, ""], ["o-3b", 0, "all"], ["o-3c", 80, "next"]]) {
       p = await open(); await ORDER(p, false); await SIZE(p, pics, size, big); await p.waitForTimeout(300);

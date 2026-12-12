@@ -1,64 +1,63 @@
 {
   "id": "B183",
-  "title": "Today's meals have no pictures: each meal is the Recipes card again, in the order of the day",
-  "short": "Fix: today's meals as the Recipes card, with their pictures, in the order of the day. Release 0.4.9",
+  "title": "Today's meals have no pictures: each meal's row shows its photo again, in the order of the day",
+  "short": "Fix: the pictures on Today's rows, lost with DT373, and the rows in the order of the day. Release 0.4.9",
   "rel": "Drawn for Coach Milan's Go, 12 December 2026",
   "story": "When I look at today's meals, I want to see each one as a picture, so that I recognise it at a glance and want to eat it.",
   "ac": [
     {
       "id": "AC1",
       "title": "My own photo",
-      "text": "Given Lunch eaten with a photo I took of it, when I look at Today's meals, then Lunch is a card with my photo across it, 150 px high, as the cards on Recipes"
+      "text": "Given Lunch eaten with a photo I took of it, when I look at Today's meals, then Lunch's row shows my photo, 44 px, left of its words"
     },
     {
       "id": "AC2",
       "title": "The recipe's picture",
-      "text": "Given Lunch eaten from Chicken rice bowl with no photo of my own, when I look at Today's meals, then its card shows the recipe's photo, or its cover with Drawn by Chef Mealan, as on Recipes"
+      "text": "Given Lunch eaten from Chicken rice bowl with no photo of my own, when I look at Today's meals, then its row shows the recipe's photo, or its cover drawn by Chef Mealan"
     },
     {
       "id": "AC3",
       "title": "A planned meal",
-      "text": "Given Dinner planned with Lazy Burek and due (next, or its time passed), when I look at Today's meals, then Dinner's card shows Lazy Burek's picture, Dinner, 20:00 · next and the dish across the card, and its last line: 549 kcal · 23 g protein, with I ate it on the right in place of the word Planned"
+      "text": "Given Dinner planned with Lazy Burek, when I look at Today's meals, then Dinner's row shows Lazy Burek's picture, and I ate it stays on the right"
     },
     {
       "id": "AC4",
       "title": "A cook",
-      "text": "Given Lunch being cooked, when I look at Today's meals, then its card shows the photo taken in the cook, else the recipe's picture (B174)"
+      "text": "Given Lunch being cooked, when I look at Today's meals, then its row shows the photo taken in the cook, else the recipe's picture (B174)"
     },
     {
       "id": "AC5",
       "title": "No picture",
-      "text": "Given a Snack eaten with no photo and no recipe picture, when I look at Today's meals, then its card shows the knife-and-fork picture, as Recipes does"
+      "text": "Given a Snack eaten with no photo and no recipe picture, when I look at Today's meals, then its row shows the knife-and-fork tile, as the Plan and Recipes do"
     },
     {
       "id": "AC6",
       "title": "Nothing chosen",
-      "text": "Given Breakfast with Pick a meal, when I look at Today's meals, then it stays a slim row with no picture"
+      "text": "Given Breakfast with Pick a meal, when I look at Today's meals, then its row has no tile"
     },
     {
       "id": "AC7",
       "title": "The order of the day",
-      "text": "Given a Snack eaten at 10:30, outside the day's meals, when I look at Today's meals, then its card stands at 10:30, between Breakfast (07:30) and Lunch (13:45), not at the end"
+      "text": "Given a Snack eaten at 10:30, outside the day's meals, when I look at Today's meals, then its row stands at 10:30, between Breakfast (07:30) and Lunch (13:45), not at the end"
     },
     {
       "id": "AC8",
       "title": "Three languages",
-      "text": "Given Srpski and German at 360 px, when Today shows, then every card and its words fit"
+      "text": "Given Srpski and German at 360 px, when Today shows, then every row with its picture fits"
     }
   ],
   "checks": "Light: one screen, Today; nothing in what the app does or stores changes. Unit tests, the build, a new walkthrough (today-pictures.cjs: AC1 to AC8 at 390 and 360), and the walkthroughs that open Today's rows (today-clean, ate-it-undo, cook-card-photo, meal-photo, served, today-plan, today-day-bands, today-open, today). About 10 minutes.",
   "unchanged": [
-    "Today's rows' words as DT373 built them: the meal and its time, the dish or Pick a meal, Planned or Eaten, I ate it, a tap opens the meal.",
+    "Today's rows as DT373 built them: their size, the meal and its time, the dish or Pick a meal, Planned or Eaten, I ate it, a tap opens the meal.",
     "The meal, opened, shows all its photos.",
-    "The Recipes cards and the Plan's rows: as today."
+    "The Plan's rows and the Recipes cards: as today."
   ],
   "details": [
-    "One meal card in the app (Coach Milan, 12 December 2026, 22:13 and 22:14): today's meals use the Recipes card: the picture across the card, 150 px high, its label Drawn by Chef Mealan on a drawn cover, the words under it. What Today says is its own: the meal and its time, the dish, Planned or Eaten with the numbers, and I ate it on the right. Recipes' tags (Recipe, Meal, From the kitchen) and eaten once are not on Today.",
-    "The card's last line is the meal's state (Coach Milan, 22:20 and 22:21): Eaten with its time and numbers; Planned with its numbers; or, when the planned meal is due (the next, or its time passed), its numbers with I ate it on the right in place of Planned. The meal and its time and the dish keep the card's full width above it; no arrow on a card with I ate it.",
-    "The picture: the meal's own photo, else the recipe's photo or its drawn cover (pictureOfRecipe), else the knife-and-fork picture. A cook: the photo taken in the cook, else the recipe's picture.",
-    "Pick a meal stays a slim row: no meal, so no card.",
-    "The order (Coach Milan, 21:42): every card and row by its time; a meal of the day by its meal's time, a meal eaten outside them by the time it was eaten.",
-    "Today grows: with 4 meals, 1,462 px at 390 (one screen is 844); it scrolls.",
-    "The screens are B183.1a to B183.3c on this board; B183.3 shows the three sizes looked at."
+    "The picture is the one rule the Plan and Recipes use (Picture, small: 44 px, rounded): the meal's own photo, else the recipe's photo or its drawn cover (pictureOfRecipe), else the knife-and-fork tile. A cook: the photo taken in the cook, else the recipe's picture.",
+    "The tile sits left of the row's words; I ate it and the arrow stay on the right. The rows keep their size (Coach Milan, 12 December 2026, 22:34).",
+    "The order (Coach Milan, 21:42): every row by its time; a meal of the day by its meal's time, a meal eaten outside them by the time it was eaten. Today, DT373 puts those at the end of the block.",
+    "Today with 4 meals: 982 px at 390 (927 px now).",
+    "Bigger pictures were looked at (B183.3) and the Recipes card on Today drawn (21:50 to 22:21); left for now (22:34): the scrolling costs more than a picture shown for a while.",
+    "The screens are B183.1a to B183.3c on this board."
   ]
 }
