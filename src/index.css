@@ -4064,3 +4064,11 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .today-row-sub svg { display: inline; vertical-align: -2px; }
 .carry-done { display: block; margin: 10px 0; color: var(--muted); }
 .pm-share { margin-top: 10px; }
+
+/* B182 (0.4.8, board Stories326): a message box: the words and the ✕ on the first row, the ✕ in the top right corner beside the
+   first line; a next step alone on its own row, on the right, its right edge on the ✕'s; the same padding all round */
+.notice.toast { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 12px; align-items: start; padding: 14px 14px 14px 16px; }
+.notice.toast .toast-words { padding-top: 2px; }
+.notice.toast .toast-x { align-self: start; margin: 0; }
+.notice.toast .toast-act { grid-column: 1 / -1; justify-self: end; margin: 0; min-height: 44px; }
+.cam-say.cam-kept { background: #fff; color: var(--navy); font-weight: 800; }

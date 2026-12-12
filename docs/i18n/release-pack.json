@@ -1,6 +1,6 @@
 {
-  "release": "0.4.7",
-  "at": "2026-12-12T14:18:56.592Z",
+  "release": "0.4.8",
+  "at": "2026-12-12T18:34:24.304Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -57497,6 +57497,93 @@
       "release": "0.4.7",
       "order": 900001,
       "at": "2026-12-12T14:18:56.592Z"
+    },
+    {
+      "id": "screen.camera.keptCode",
+      "kind": "screen",
+      "key": "camera.keptCode",
+      "en": "Barcode {code} · kept with this food",
+      "forms": "plain",
+      "slots": [
+        "code"
+      ],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Bar kod {code} · ostaje uz ovu namirnicu",
+      "de": "Barcode {code} · bleibt bei diesem Lebensmittel",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.8",
+      "order": 900000,
+      "at": "2026-12-12T18:34:24.304Z"
+    },
+    {
+      "id": "screen.barcode.notInDatabase",
+      "kind": "screen",
+      "key": "barcode.notInDatabase",
+      "en": "Not in the Open Food Facts database yet.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Još nije u bazi Open Food Facts.",
+      "de": "Noch nicht in der Open-Food-Facts-Datenbank.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.8",
+      "order": 900001,
+      "at": "2026-12-12T18:34:24.304Z"
+    },
+    {
+      "id": "screen.barcode.databaseBusy",
+      "kind": "screen",
+      "key": "barcode.databaseBusy",
+      "en": "The Open Food Facts database is busy. Try again in a minute, or photograph the label.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Baza Open Food Facts je zauzeta. Pokušaj ponovo za minut, ili fotografiši deklaraciju.",
+      "de": "Die Open-Food-Facts-Datenbank ist ausgelastet. Versuch es in einer Minute noch einmal oder fotografiere das Etikett.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.8",
+      "order": 900002,
+      "at": "2026-12-12T18:34:24.304Z"
+    },
+    {
+      "id": "screen.barcode.databaseDown",
+      "kind": "screen",
+      "key": "barcode.databaseDown",
+      "en": "The Open Food Facts database is not available. Try a label photo or manual entry.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Baza Open Food Facts nije dostupna. Fotografiši deklaraciju ili unesi vrednosti ručno.",
+      "de": "Die Open-Food-Facts-Datenbank ist nicht erreichbar. Fotografiere das Etikett oder gib die Werte von Hand ein.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.8",
+      "order": 900003,
+      "at": "2026-12-12T18:34:24.304Z"
+    },
+    {
+      "id": "screen.barcode.photographLabel",
+      "kind": "screen",
+      "key": "barcode.photographLabel",
+      "en": "Photograph the label",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "sr": "Fotografiši deklaraciju",
+      "de": "Etikett fotografieren",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.8",
+      "order": 900004,
+      "at": "2026-12-12T18:34:24.304Z"
     }
   ]
 }

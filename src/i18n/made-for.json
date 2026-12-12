@@ -5988,6 +5988,11 @@
     "screen.plate.notOnPlateUntil": {"en":"Not on the plate until I add it","area":"The Plate","where":"The Plate","release":"0.4.6"},
     "screen.plate.sureEmptyIt": {"en":"Sure? Empty it","area":"The Plate","where":"The Plate","release":"0.4.6"},
     "screen.pastmeal.chefAsks": {"en":"Chef Mealan asks","area":"Words used across the app","where":"Across the app","release":"0.4.7"},
-    "screen.pastmeal.howFeel": {"en":"How do you feel after it?","area":"Words used across the app","where":"Across the app","release":"0.4.7"}
+    "screen.pastmeal.howFeel": {"en":"How do you feel after it?","area":"Words used across the app","where":"Across the app","release":"0.4.7"},
+    "screen.camera.keptCode": {"en":"Barcode {code} · kept with this food","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
+    "screen.barcode.notInDatabase": {"en":"Not in the Open Food Facts database yet.","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
+    "screen.barcode.databaseBusy": {"en":"The Open Food Facts database is busy. Try again in a minute, or photograph the label.","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
+    "screen.barcode.databaseDown": {"en":"The Open Food Facts database is not available. Try a label photo or manual entry.","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
+    "screen.barcode.photographLabel": {"en":"Photograph the label","area":"Words used across the app","where":"Across the app","release":"0.4.8"}
   }
 }

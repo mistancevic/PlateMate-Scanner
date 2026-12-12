@@ -36,6 +36,7 @@ import { cleanSignal, takeSignal, closeAlarm, forgetAccount, healthLines, HEALTH
 import { forVisitor, isPreviewHost, slugOf, type PublicRecipe } from "./src/recipes";
 import { coverPrompt, coverVerdict, photoPrompt, COVER_MODELS, TEST_MODELS, PICTURE_PRICE, COVER_DAILY } from "./src/covers";
 import { cleanShared } from "./src/members";
+import { OFF_WORDS, offKind } from "./src/offAnswer";
 import dns from "node:dns";
 import https from "node:https";
 import { linkCheck, isPrivateIp, recipeFromLd, ingredientGroups, pageText, pagePhoto, siteName, cleanRead, cleanSteps, sameWords, checkChange, ROLES, MAX_SHOTS, type ReadError, type Changed } from "./src/recipeIn";
@@ -1226,6 +1227,14 @@ app.get("/api/offphoto", requireUser, requireMember, async (req, res) => {
     res.status(502).json({ error: "The photo could not be fetched." });
   }
 });
+// B182 (0.4.8, board Stories326; Coach Milan, Go 12 December 2026, 19:28): each answer of Open Food Facts has its own kind,
+// and the app its own words and next step. missing: Open Food Facts does not know the barcode (it answers 404, status 0).
+// busy: past its read limits (429, or 503 for its global limits). down: any other error, or no answer in 12 seconds. Each
+// barcode's answer, found or missing, is kept for 24 hours, so one pack asks Open Food Facts once: its limit is 15 product
+// reads a minute per address, and this server is one address for every phone.
+const OFF_KEEP_MS = 24 * 60 * 60 * 1000;
+const offKept = new Map<string, { at: number; status: number; body: any }>();
+const offKeep = (code: string, status: number, body: any) => { if (offKept.size > 5000) offKept.delete(offKept.keys().next().value as string); offKept.set(code, { at: Date.now(), status, body }); };
 app.get("/api/product/:barcode", requireUser, requireMember, async (req, res) => {
   try {
     const barcode = String(req.params.barcode);
@@ -1237,31 +1246,22 @@ app.get("/api/product/:barcode", requireUser, requireMember, async (req, res) =>
       if (m) return res.json({ product_name: m.name, brand: m.brand, barcode, calories: m.calories, protein: m.protein, fats: m.fats, carbs: m.carbs, fiber: m.fiber, table: [], serving: m.serving ?? undefined,
         source: "Members' foods · checked by a member", members: true, seenIn: Object.keys(m.markets ?? {}) });
     } catch {}
-    const response = await fetch(
-      `https://world.openfoodfacts.org/api/v2/product/${barcode}.json?fields=product_name,brands,nutriments,nutrition_data_per,quantity,countries_tags,image_front_url,image_nutrition_url,categories_tags`,
-      {
-        headers: {
-          "User-Agent":
-            "ChefMealan/1.0 (https://chefmealan.com)",
-        },
-        signal: AbortSignal.timeout(12000),
-      },
-    );
-    if (!response.ok)
-      return res
-        .status(502)
-        .json({
-          error:
-            "Product database unavailable. Try a label photo or manual entry.",
-        });
-    const d = await response.json();
-    if (!d.product || d.status === 0)
-      return res
-        .status(404)
-        .json({
-          error:
-            "Product not found. Scan its nutrition label or enter it manually.",
-        });
+    const kept = offKept.get(barcode);
+    let status: number, d: any;
+    if (kept && Date.now() - kept.at < OFF_KEEP_MS) ({ status, body: d } = kept);
+    else {
+      const response = await fetch(
+        `https://world.openfoodfacts.org/api/v2/product/${barcode}.json?fields=product_name,brands,nutriments,nutrition_data_per,quantity,countries_tags,image_front_url,image_nutrition_url,categories_tags`,
+        { headers: { "User-Agent": "ChefMealan/1.0 (https://chefmealan.com)" }, signal: AbortSignal.timeout(12000) },
+      );
+      status = response.status;
+      d = await response.json().catch(() => null);
+    }
+    const kind = offKind(status, d);
+    if (kind === "busy") return res.status(503).json({ error: OFF_WORDS.busy, kind });
+    if (kind === "down") return res.status(502).json({ error: OFF_WORDS.down, kind });
+    if (!kept || Date.now() - kept.at >= OFF_KEEP_MS) offKeep(barcode, status, d);
+    if (kind === "missing") return res.status(404).json({ error: OFF_WORDS.missing, kind });
     const p = d.product,
       n = p.nutriments || {};
     const perVolume = /\bml\b/i.test(p.nutrition_data_per || "");
@@ -1292,12 +1292,7 @@ app.get("/api/product/:barcode", requireUser, requireMember, async (req, res) =>
       notes: `Verify product variant, actual label basis and carbohydrate convention. ${perVolume ? "Volume-based record: enter confirmed per-100-g values." : ""} Markets: ${(p.countries_tags || []).slice(0, 6).join(", ")}`,
     });
   } catch {
-    res
-      .status(502)
-      .json({
-        error:
-          "Lookup failed. You can photograph the label or enter values manually.",
-      });
+    res.status(502).json({ error: OFF_WORDS.down, kind: "down" });
   }
 });
 app.post("/api/chef", requireUser, requireMember, requireAI, async (req, res) => {
