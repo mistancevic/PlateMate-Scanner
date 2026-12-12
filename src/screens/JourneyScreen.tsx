@@ -804,7 +804,9 @@ export function JourneyScreen(p: AppApi) {
   const savedNowId = stateAll.photo?.saved ?? (stateAll.savedPlate && stateAll.savedPlate.sig === savedSig ? stateAll.savedPlate.id : undefined);
   useEffect(() => { const t = stateAll.title && stateAll.title !== "DaaM" ? stateAll.title.trim() : ""; if (!t || !savedNowId) return; const m = stateAll.meals.find((x) => x.id === savedNowId); if (m && m.title !== t) p.renameMeal(savedNowId, t); }, [stateAll.title, savedNowId]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT308.12n: the line about the plate that was there goes with the plate it speaks of: an emptied plate has none
-  useEffect(() => { if (stateAll.oldPlate && stateAll.items.length === 0 && !stateAll.photo && !inFlow) setState((s) => (s.oldPlate ? { ...s, oldPlate: undefined } : s)); }, [stateAll.oldPlate, stateAll.items.length, stateAll.photo, inFlow]); // eslint-disable-line react-hooks/exhaustive-deps
+  // DT372 (0.4.6): not while a recipe with what it makes is opening (openRecipe): its plate is empty for a moment, and the line
+  // with Undo belongs to it (a recipe from a link or a screenshot now comes from Recipes, Put it on the Plate)
+  useEffect(() => { if (stateAll.oldPlate && stateAll.items.length === 0 && !stateAll.photo && !inFlow && !stateAll.openRecipe) setState((s) => (s.oldPlate ? { ...s, oldPlate: undefined } : s)); }, [stateAll.oldPlate, stateAll.items.length, stateAll.photo, inFlow, stateAll.openRecipe]); // eslint-disable-line react-hooks/exhaustive-deps
   // R15 (0.2.41, board RS12): "whole" is the recipe as mapped, where a recipe starts on the plate
   const [pmode, setPmode] = useState<"whole" | "sized" | "recipe">(() => ui0.pmode ?? "sized");
   const [way, setWay] = useState<Way | null>(() => (ui0.way as Way) ?? null);
