@@ -8,6 +8,7 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the bowl is made in the one cook, logged with I ate it › on Today (the marked meal), and saved in My recipes from How was it? › on its card (cook-eat.cjs).
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -61,9 +62,8 @@ const U = "http://127.0.0.1:3211";
       c("Cream cheese, light", g["Cream cheese"], "swap", "cheese", 150, 7.5, { was: "Cream cheese" }), c("Eggs", g["Eggs"], "same", "protein", 155, 13), c("Vanilla whey protein powder", g["Vanilla whey protein powder"], "same", "protein", 390, 78), c("Sweetener", g["Sweetener"], "same", "sweet", 0, 0), c("Raspberries", g["Raspberries"], "same", "fruit", 52, 1.2)] }) });
   });
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-  await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }]);
-  await page.waitForTimeout(500); await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);
-  await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+  await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], read: true });
+  await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
   // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
   await page.locator(".in-portion").getByRole("button", { name: "One slice, as the recipe makes it" }).click(); await page.waitForTimeout(500);
   ok(JSON.stringify(await heads(page)) === JSON.stringify(["Base", "Filling", "Topping"]), `IM15: the plate in the recipe's parts (${await heads(page)})`);
