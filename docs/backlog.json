@@ -163,7 +163,7 @@
       "id": "B183",
       "title": "Today's meals have no pictures: each meal is the Recipes card again, in the order of the day",
       "epic": "plate",
-      "state": "next",
+      "state": "later",
       "board": "Stories327",
       "where": "Page 6",
       "why": "Coach Milan 12 December 2026, 18:34, on DT373's merge report: we need photos where ever is possible; photos and videos are an important part of deciding to take a meal.",
@@ -173,7 +173,8 @@
         "21:41: What do we do with your finding? 21:42, Yes: the order of the day joins B183 as AC7 (a meal eaten outside the day's meals stands at the time it was eaten); languages are AC8. Redrawn.",
         "21:50: the photos look too small. Options said: A 80 px tiles, B a photo card for each meal, C the next meal as a photo card and 80 px tiles for the rest (build chat's take: C). 21:51: Draw all three options. Drawn as B183.3a to 3c; the size waits for his choice.",
         "22:09: not the mix (C). 22:13: B would match the meal card on Recipes. 22:14, Yes: each of today's meals is the Recipes card (picture 150 px high, Drawn by Chef Mealan on a cover; Today's own words and I ate it; no Recipes tags); Pick a meal stays a slim row. Redrawn as B183.2a and 2b; AC1 to AC8 rewritten.",
-        "22:19: the button breaks the card. Options said: its own row at the bottom, on the picture, none. 22:20: either the status of that meal or the CTA. 22:21, Yes: the card's last line is the meal's state; when due, its numbers with I ate it on the right in place of Planned. Redrawn."
+        "22:19: the button breaks the card. Options said: its own row at the bottom, on the picture, none. 22:20: either the status of that meal or the CTA. 22:21, Yes: the card's last line is the meal's state; when due, its numbers with I ate it on the right in place of Planned. Redrawn.",
+        "22:27: it seems very costly. 22:28: the cost of the length to scroll for info that is only shown for a while. A sideways strip of cards was said, not drawn. 22:34: Let's leave it for now. It is too much. We proceed with the card design we have in the code; no changes on the size. Parked (later); the board stays as drawn."
       ]
     },
     {
