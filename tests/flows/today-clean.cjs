@@ -48,9 +48,13 @@ const DAY = "2026-11-15";
     const other = await p.evaluate(() => [...document.querySelectorAll("main section.card, main .card")].filter((e) => !e.parentElement.closest(".card, section.plan") && !e.matches("section.plan, .today-meals") && e.querySelector("button")).length);
     ok(other === 0, `DT373 metric: kinds of block on Today ${cards.length} (0.4.6: up to 9); blocks asking for a tap not about today's meals: ${other}` + at);
     if (W === 390) {
-      // ---- AC9: one screen
+      // ---- AC9: one screen. Changed by B183 (0.4.9): the 44 px pictures wrap the Eaten line to two lines, so the page
+      // grows by 27 px, to 871. Coach Milan, 12 December 2026, about 23:10: accept the 27 px. Without the pictures it still fits.
       const hgt = await p.evaluate(() => document.documentElement.scrollHeight);
-      ok(hgt <= 844, `DT373 AC9 and metric: with lunch eaten Today fits 390 by 844: the page is ${hgt} px` + at);
+      await p.addStyleTag({ content: ".today-row > .meal-thumb{display:none !important}" });
+      const bare = await p.evaluate(() => document.documentElement.scrollHeight);
+      await p.addStyleTag({ content: ".today-row > .meal-thumb{display:block !important}" });
+      ok(bare <= 844 && hgt <= 871, `DT373 AC9, changed by B183: with lunch eaten Today is ${bare} px without the pictures (fits 844) and ${hgt} px with them (at most 871, accepted)` + at);
     }
     ok(await fits(p, ".today-row, .today-row-text > *"), "DT373: every row fits" + at);
     // AC3: I ate it logs Dinner as planned; the row says Eaten

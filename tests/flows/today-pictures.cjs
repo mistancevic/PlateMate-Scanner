@@ -7,7 +7,10 @@ const start = require("./plate157.cjs");
 const PORT = "3647";
 const DAY = "2026-11-15";
 const jpg = (f) => "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, f)).toString("base64");
-const MINE = jpg("plate.jpg"), POT = jpg("pot.jpg");
+const MINE = jpg("plate.jpg");
+// A recipe's photo is stored as a link (rule S1: no photo as text in what is saved); the walkthrough answers the link.
+const POT = "https://photos.chefmealan.test/lentil-pot.jpg", POT_BYTES = fs.readFileSync(path.join(__dirname, "pot.jpg"));
+const served = (p) => p.context().route("https://photos.chefmealan.test/**", (r) => r.fulfill({ status: 200, contentType: "image/jpeg", body: POT_BYTES }));
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
   const item = (sd, n, g, k) => ({ id: "i" + k + n, food: F(sd, n), grams: g, locked: false });
@@ -27,7 +30,7 @@ const MINE = jpg("plate.jpg"), POT = jpg("pot.jpg");
     const at = ` (${W} px)`;
     const p = await h.open({ foods: [], seed, planned: planned() });
     if (W === 360) await p.setViewportSize({ width: 360, height: 740 });
-    await p.goto(h.U + "/today"); await p.waitForTimeout(1300);
+    await served(p); await p.goto(h.U + "/today"); await p.waitForTimeout(1300);
     const r = await rows(p);
     ok(r.map((x) => x.label.split(",")[0]).join("|") === "Breakfast|Snack|Lunch|Dinner", "B183 AC7: the order of the day: Breakfast, the Snack at 10:30, Lunch, Dinner: " + r.map((x) => x.label).join(" | ") + at);
     const by = (n) => r.find((x) => x.label.startsWith(n)) || {};
@@ -44,14 +47,14 @@ const MINE = jpg("plate.jpg"), POT = jpg("pot.jpg");
     const seed2 = (sd) => { seed(sd); const l = sd.feedback.find((f) => f.id === "f-lunch"); delete l.photo; l.recipeId = "m-bowl"; };
     const p2 = await h.open({ foods: [], seed: seed2, planned: planned() });
     if (W === 360) await p2.setViewportSize({ width: 360, height: 740 });
-    await p2.goto(h.U + "/today"); await p2.waitForTimeout(1300);
+    await served(p2); await p2.goto(h.U + "/today"); await p2.waitForTimeout(1300);
     ok((await rows(p2)).find((x) => x.label.startsWith("Lunch"))?.src === POT, "B183 AC2: no photo of my own: the recipe's picture" + at);
     await p2.context().close();
   }
   for (const lang of ["sr-Latn", "de"]) {
     const p = await h.open({ foods: [], seed, planned: planned() });
     await p.setViewportSize({ width: 360, height: 740 });
-    await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.goto(h.U + "/today"); await p.waitForTimeout(1300);
+    await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await served(p); await p.goto(h.U + "/today"); await p.waitForTimeout(1300);
     const r = await rows(p);
     ok(r.length === 4 && r.every((x) => x.fits) && r.filter((x) => x.w === 44).length === 3, `B183 AC8: ${lang} at 360 px: four rows, three pictures, everything fits`);
     await p.context().close();
