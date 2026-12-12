@@ -31,7 +31,7 @@
     "A plate put into a meal whose time has passed is eaten at the meal's own time, at once (13:45, not 18:00). The Plan marks it.",
     "The time of a meal is changed in the Plan, not on the Plate.",
     "A meal opened from Today or the Plan to change opens In Plan; every change is saved at once.",
-    "Empty plate on a plate In Plan takes the meal out of the plan, so it asks Sure? once.",
+    "Empty plate on a plate In Plan empties only the plate; the meal stays in the Plan (Coach Milan, 12 December 14:25).",
     "DT369 (finding F2) is answered by this sheet for the meal; its rest moves with slice E. Proposed: withdraw it with this Go.",
     "The screens are DT371.2a to DT371.5a on this board; DT371.2d is the Navigator's picture P6.1e."
   ]
