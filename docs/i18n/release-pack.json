@@ -1,6 +1,6 @@
 {
   "release": "0.4.6",
-  "at": "2026-12-12T10:20:31.198Z",
+  "at": "2026-12-12T11:27:26.459Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -46449,24 +46449,6 @@
       "at": "2026-11-17T18:49:56.963Z"
     },
     {
-      "id": "screen.howto.photoLog.s1",
-      "kind": "screen",
-      "key": "howto.photoLog.s1",
-      "en": "On the Plate, tap Photo or scan.",
-      "forms": "plain",
-      "slots": [],
-      "area": "Words used across the app",
-      "where": "Across the app",
-      "enBefore": "On the Plate, tap Photo of my meal.",
-      "sr": "Na Tanjiru dodirni Slika ili skeniranje.",
-      "de": "Tipp auf dem Teller auf Foto oder Scan.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.154",
-      "order": 900003,
-      "at": "2026-11-17T18:49:56.963Z"
-    },
-    {
       "id": "screen.plate.mealTitle",
       "kind": "screen",
       "key": "plate.mealTitle",
@@ -46917,23 +46899,6 @@
       "beta": true,
       "release": "0.3.154",
       "order": 900029,
-      "at": "2026-11-17T18:49:56.963Z"
-    },
-    {
-      "id": "screen.recipein.aRecipePageFromAPhoto",
-      "kind": "screen",
-      "key": "recipein.aRecipePageFromAPhoto",
-      "en": "A recipe page from a website. Instagram and TikTok links need a login, so they don't open for us: tap Recipe photo there.",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Strana s receptom sa sajta. Linkovi sa Instagrama i TikToka traže prijavu, pa nam se ne otvaraju: tamo dodirni Slika recepta.",
-      "de": "Eine Rezeptseite von einer Website. Links von Instagram und TikTok brauchen eine Anmeldung, deshalb öffnen sie sich bei uns nicht: Tipp dort auf Rezeptfoto.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.154",
-      "order": 900030,
       "at": "2026-11-17T18:49:56.963Z"
     },
     {
@@ -57326,6 +57291,42 @@
       "release": "0.4.6",
       "order": 900014,
       "at": "2026-12-12T10:20:31.198Z"
+    },
+    {
+      "id": "screen.howto.photoLog.s1",
+      "kind": "screen",
+      "key": "howto.photoLog.s1",
+      "en": "On the Plate, tap Photo of a meal or a pack.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Words used across the app",
+      "where": "Across the app",
+      "enBefore": "On the Plate, tap Photo or scan.",
+      "sr": "Na Tanjiru dodirni Slika obroka ili pakovanja.",
+      "de": "Tipp auf dem Teller auf Foto einer Mahlzeit oder Packung.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.6",
+      "order": 900000,
+      "at": "2026-12-12T11:27:26.459Z"
+    },
+    {
+      "id": "screen.recipein.aRecipePageFromAPhoto",
+      "kind": "screen",
+      "key": "recipein.aRecipePageFromAPhoto",
+      "en": "A recipe page from a website. Instagram and TikTok links need a login, so they don't open for us: tap Screenshot there.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Recipes",
+      "where": "Recipes",
+      "enBefore": "A recipe page from a website. Instagram and TikTok links need a login, so they don't open for us: tap Recipe photo there.",
+      "sr": "Strana s receptom sa sajta. Linkovi sa Instagrama i TikToka traže prijavu, pa nam se ne otvaraju: tamo dodirni Snimak ekrana.",
+      "de": "Eine Rezeptseite von einer Website. Links von Instagram und TikTok brauchen eine Anmeldung, deshalb öffnen sie sich bei uns nicht: Tipp dort auf Screenshot.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.6",
+      "order": 900001,
+      "at": "2026-12-12T11:27:26.459Z"
     }
   ]
 }

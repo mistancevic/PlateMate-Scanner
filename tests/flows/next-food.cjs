@@ -82,7 +82,7 @@ const PORT = "3639", U = `http://127.0.0.1:${PORT}`;
     ok(await p.locator(".add-more .row-food").count() === 9, "AC7: with the search empty, the nine are back");
     // the plate empties: the empty plate's list, as before
     for (const n of ["Skyr", "Oats", "Nutella"]) { await row(p, n).locator("button").click(); await sleep(500); }
-    ok((await onPlate(p)).length === 0 && await p.locator(".from-list .row-food").count() === 9 && await p.locator(".add-more").count() === 0, "taking the last food off gives the empty Plate with its list");
+    ok((await onPlate(p)).length === 0 && await p.locator(".from-list .row-food").count() === 9 && await p.locator(".plate-empty-state").count() === 1 && await p.locator(".add-more.add-box").count() === 1, "taking the last food off gives the empty Plate with its list (changed by DT372: the empty state, and the list in the box Add foods)");
     await ctx.close();
     // ---- AC8
     for (const lang of ["sr-Latn", "de"]) {

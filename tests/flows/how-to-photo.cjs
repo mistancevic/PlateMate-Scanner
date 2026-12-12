@@ -17,7 +17,7 @@ const PORT = "3575";
   // follow the steps on a photo with no meal set
   await p.reload(); await p.waitForTimeout(1200); await h.tab(p, "Plate");
   const has = async (name) => (await p.getByRole("button", { name, exact: true }).count()) > 0;
-  ok(/tap Photo or scan/.test(steps[0]) && (await p.getByRole("button", { name: /Photo or scan/ }).count()) > 0, "DT315 AC1, step 1: Photo or scan is on the Plate");
+  ok(/tap Photo of a meal or a pack/.test(steps[0]) && (await p.getByRole("button", { name: /Photo of a meal or a pack/ }).count()) > 0, "DT315 AC1, step 1: Photo of a meal or a pack is on the Plate (changed by DT372: it was Photo or scan)");
   await h.toCam(p); await p.locator("#camera-shutter-button").click(); await p.waitForTimeout(700);
   ok(/Use this photo/.test(steps[1]) && await has("Use this photo"), "DT315 AC1, step 2: Use this photo is on the camera after the photo is taken");
   await p.locator(".cam-analyze").click(); await p.waitForTimeout(1500);
