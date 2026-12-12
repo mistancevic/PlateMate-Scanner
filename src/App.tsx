@@ -371,6 +371,10 @@ export default function App() {
     [busy, setBusy] = useState(""),
     [message, setMessage] = useState(""),
     [error, setError] = useState(""),
+    // B182 (0.4.8): a barcode Open Food Facts does not know, or answered busy: its message offers Photograph the label, which
+    // opens the camera on Label with the code kept for the food the label gives
+    [labelAsk, setLabelAsk] = useState<{ said: string; code: string } | null>(null),
+    [keptCode, setKeptCode] = useState<string | null>(null),
     // DT358: what was set aside at the open or at a read of the account; the card on Today shows what is not seen yet
     [asideList, setAsideState] = useState<AsideEntry[]>(currentAside),
     [binList, setBinState] = useState<BinEntry[]>(currentBin), [binBack, setBinBack] = useState<{ title: string; shots: number; photos: number } | null>(null),
@@ -1221,7 +1225,8 @@ export default function App() {
     const data = await res
       .json()
       .catch(() => ({ error: w("app.theServerReturnedAnUnreadable") }));
-    if (!res.ok) throw new Error(data.error || w("app.requestFailed"));
+    // B182 (0.4.8): the server names what went wrong (kind); the app says it in its own words
+    if (!res.ok) { const e = new Error(data.error || w("app.requestFailed")) as Error & { kind?: string }; e.kind = data.kind; throw e; }
     return data;
   }
   useEffect(() => {
@@ -1526,7 +1531,12 @@ export default function App() {
         );
       }
     } catch (e: any) {
-      if (run === runRef.current) { setError(e.message); setEditTitle(""); }
+      if (run === runRef.current) {
+        // B182 (0.4.8, board Stories326): Open Food Facts' answer in our words; missing and busy offer Photograph the label
+        const k = e?.kind as string | undefined, said = k === "missing" ? w("barcode.notInDatabase") : k === "busy" ? w("barcode.databaseBusy") : k === "down" ? w("barcode.databaseDown") : e.message;
+        setError(said); setEditTitle("");
+        setLabelAsk(k === "missing" || k === "busy" ? { said, code: code.trim() } : null);
+      }
     } finally {
       if (run === runRef.current) setBusy("");
     }
@@ -2986,16 +2996,21 @@ export default function App() {
         <button className="icon menu-button" style={{ marginLeft: "auto" }} aria-label={w("app.menu")} onClick={() => setMenuSection(menuSection ? null : "list")}><Menu size={22} /></button>
       </header>
       <main>
+        {/* B182 (0.4.8, board Stories326): the words and the ✕ on the first row, the ✕ in the top right corner; a next step
+            alone on its own row, on the right */}
         {error && (
           <div className="notice toast" role="alert">
-            {error}
+            <span className="toast-words">{error}</span>
             <button
-              className="icon"
+              className="icon toast-x"
               aria-label={w("app.dismissError")}
-              onClick={() => setError("")}
+              onClick={() => { setError(""); setLabelAsk(null); }}
             >
               <X size={16} />
             </button>
+            {labelAsk && labelAsk.said === error && (
+              <button type="button" className="pill pill-small pill-primary toast-act" onClick={() => { const c = labelAsk.code; setError(""); setLabelAsk(null); setKeptCode(c); setMode("label"); setCamera(true); }}>{w("barcode.photographLabel")}</button>
+            )}
           </div>
         )}
         {message && (
@@ -3078,7 +3093,8 @@ export default function App() {
           <CameraView
             scannerMode={mode}
             onModeChange={setMode}
-            onCapture={(x) => scan(x)}
+            onCapture={(x) => { const c = mode === "label" ? keptCode : null; setKeptCode(null); scan(x, false, c ?? undefined); }}
+            keptCode={keptCode}
             meal={screenProps.ai.on}
             onMeal={(image, at, more, saved) => {
               setCamera(false);
@@ -3091,7 +3107,7 @@ export default function App() {
             onBarcodeWithPhotos={(c, x) => lookupWithPhotos(c, x)}
             addTo={tab === "journey" ? "plate" : "foods"}
             knownCodes={state.foods.map((f) => f.barcode).filter((x): x is string => Boolean(x))}
-            onCancel={() => { setCamera(false); const b = camBack.current; camBack.current = null; if (b) setTab(b); }}
+            onCancel={() => { setCamera(false); setKeptCode(null); const b = camBack.current; camBack.current = null; if (b) setTab(b); }}
             onOpenCart={() => {
               camBack.current = null;
               setCamera(false);

@@ -23956,6 +23956,26 @@
     "pastmeal.howFeel": {
       "text": "Wie fühlst du dich danach?",
       "checked": true
+    },
+    "camera.keptCode": {
+      "text": "Barcode {code} · bleibt bei diesem Lebensmittel",
+      "checked": true
+    },
+    "barcode.notInDatabase": {
+      "text": "Noch nicht in der Open-Food-Facts-Datenbank.",
+      "checked": true
+    },
+    "barcode.databaseBusy": {
+      "text": "Die Open-Food-Facts-Datenbank ist ausgelastet. Versuch es in einer Minute noch einmal oder fotografiere das Etikett.",
+      "checked": true
+    },
+    "barcode.databaseDown": {
+      "text": "Die Open-Food-Facts-Datenbank ist nicht erreichbar. Fotografiere das Etikett oder gib die Werte von Hand ein.",
+      "checked": true
+    },
+    "barcode.photographLabel": {
+      "text": "Etikett fotografieren",
+      "checked": true
     }
   }
 }

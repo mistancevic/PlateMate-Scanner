@@ -14,6 +14,8 @@ import { exifTime } from "../photoAsk";
 
 interface CameraViewProps {
   key?: string;
+  // B182 (0.4.8): a barcode not found, kept with the food read from the label
+  keptCode?: string | null;
   error?: string | null;
   mode?: ScannerMode;
   scannerMode?: ScannerMode;
@@ -54,6 +56,7 @@ export function CameraView({
   targetMissingItemName,
   meal = false,
   onMeal,
+  keptCode = null,
 }: CameraViewProps) {
   const scannerMode = propScannerMode || mode || "label";
   useBack(true, onCancel);
@@ -308,6 +311,8 @@ export function CameraView({
           </span>
         )}
         {targetMissingItemName && <span className="cam-say cam-missing">Scanning for: {targetMissingItemName}</span>}
+        {/* B182 (0.4.8, board Stories326, B182.2b): Photograph the label kept the barcode Open Food Facts does not know */}
+        {keptCode && scannerMode === "label" && <span className="cam-say cam-kept" role="status">{w("camera.keptCode", { code: keptCode })}</span>}
         <AnimatePresence>
           {toastMessage && (
             <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="cam-say cam-toast">{toastMessage}</motion.span>

@@ -23956,6 +23956,26 @@
     "pastmeal.howFeel": {
       "text": "Kako se osećaš posle obroka?",
       "checked": true
+    },
+    "camera.keptCode": {
+      "text": "Bar kod {code} · ostaje uz ovu namirnicu",
+      "checked": true
+    },
+    "barcode.notInDatabase": {
+      "text": "Još nije u bazi Open Food Facts.",
+      "checked": true
+    },
+    "barcode.databaseBusy": {
+      "text": "Baza Open Food Facts je zauzeta. Pokušaj ponovo za minut, ili fotografiši deklaraciju.",
+      "checked": true
+    },
+    "barcode.databaseDown": {
+      "text": "Baza Open Food Facts nije dostupna. Fotografiši deklaraciju ili unesi vrednosti ručno.",
+      "checked": true
+    },
+    "barcode.photographLabel": {
+      "text": "Fotografiši deklaraciju",
+      "checked": true
     }
   }
 }
