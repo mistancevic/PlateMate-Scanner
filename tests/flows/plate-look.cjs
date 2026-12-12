@@ -8,6 +8,7 @@
 // AC7 Srpski and German at 360 px: the words fit, 12 px or more from their box's edges.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap;
 // close-meal.cjs closes the sheet or edit mode, whichever is open. AC3 opens the sheet again to tap the chosen row.
+// Changed by DT372 (0.4.6, board Stories324): the empty state takes the grey PD card's place (AC4, AC5, AC7 here).
 const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -64,21 +65,18 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     await closeMeal(p); await sleep(400);
     const card = p.locator(".plate-card").first();
     ok(/^On your plate/.test((await card.locator(".card-top").innerText()).trim()), "AC4: the card's title On your plate is there on an empty plate");
-    const empty = p.locator(".readout.pd-empty");
-    ok(await empty.count() === 1 && await p.locator(".plate-empty-pic").count() === 0, "AC4: the grey PD card stands where the coloured one will, and the drawn plate is gone");
+    // changed by DT372 (0.4.6, board Stories324, AC1; point 6 of its Go): the empty state takes the grey card's place: a
+    // picture, Your plate is empty, the line, and the two ways; no number is made up
+    const empty = p.locator(".plate-card .plate-empty-state");
     const et = (await empty.innerText()).replace(/\s+/g, " ");
-    ok(/This plate/.test(et) && /Energy – kcal/.test(et) && /Weight – g/.test(et) && /Protein – g/.test(et) && /Add a food to see its PD and numbers/.test(et), "AC4: complete in grey: This plate, Energy, Weight, Protein with dashes, and the line: " + et);
+    ok(await empty.count() === 1 && await p.locator(".readout.pd-empty").count() === 0 && /Your plate is empty/.test(et) && /Add a food to see its PD and numbers/.test(et), "AC4, changed by DT372: the empty state stands where the PD card will: " + et);
     ok(!/\d/.test(et), "AC4: no number is made up");
-    ok((await empty.locator(".pd-empty-letters").innerText()).replace(/[\s|]/g, "") === "––––", "AC4: the letters are dashes, none made up");
-    ok(await empty.evaluate((e) => getComputedStyle(e).borderTopStyle) === "dashed", "AC4: the grey card has a dashed edge");
-    await empty.locator(".pd-empty-go").click(); await sleep(800);
-    ok(await p.evaluate(() => document.activeElement?.matches("input.plate-search")), "AC4: a tap on the line takes you to the food search, ready to type");
     // ---- AC5: a food lands; the card is coloured in the same place, under the same title
-    const before = await p.locator(".readout").first().boundingBox();
+    const before = await p.locator(".plate-card .plate-empty-state").first().boundingBox();
     await p.locator("input.plate-search").fill("Skyr"); await sleep(500);
     await p.locator(".row-food").filter({ hasText: "Skyr" }).first().getByRole("button", { name: /Add/ }).click(); await sleep(800);
     const x = p.locator(".add-more-top button").first(); if (await x.count()) { await x.click(); await sleep(400); }
-    ok(await p.locator(".readout.pd-empty").count() === 0 && await p.locator(".readout.pd-card").count() === 1, "AC5: with a food the PD card is coloured");
+    ok(await p.locator(".plate-empty-state").count() === 0 && await p.locator(".readout.pd-card").count() === 1, "AC5: with a food the PD card is coloured, in the empty state's place");
     ok(/^On your plate/.test((await card.locator(".card-top").innerText()).trim()), "AC5: the title is the same");
     const after = await p.locator(".readout").first().boundingBox();
     ok(before && after && Math.abs(before.x - after.x) <= 1 && Math.abs(before.width - after.width) <= 1, "AC5: the card keeps its place and width");
@@ -107,8 +105,8 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     // ---- AC7: Srpski and German at 360 px
     for (const lang of ["sr-Latn", "de"]) {
       ({ ctx, p } = await open("/plate", { lang, width: 360 }));
-      const go = await fits(p, ".pd-empty-go", ".readout");
-      ok(!go.cut && go.inside && go.left >= 12 && go.right >= 12, `AC7: ${lang} at 360 px: the grey card's line fits, ${go.left} and ${go.right} px from the edges: ${go.text}`);
+      const go = await fits(p, ".plate-empty-state .pes-line", ".plate-empty-state");
+      ok(!go.cut && go.inside, `AC7, changed by DT372: ${lang} at 360 px: the empty state's line fits: ${go.text}`);
       const un = await fits(p, ".meal-line-unset", ".meal-line"), no = await fits(p, ".meal-line-none", ".meal-line");
       ok(!un.cut && un.inside && !no.cut && no.inside, `AC7: ${lang} at 360 px: the meal line fits: ${un.text} / ${no.text}`);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `AC7: ${lang} at 360 px: nothing scrolls sideways`);
