@@ -217,7 +217,7 @@
       "id": "DT371",
       "title": "The Plate saves by itself: no Save and no word about eating; the tag Draft or In Plan; the pencil sets a meal (slice B)",
       "epic": "plate",
-      "state": "progress",
+      "state": "done",
       "version": "0.4.5",
       "where": "Page 6",
       "board": "Stories323",
@@ -226,7 +226,8 @@
       "open": [
         "Drawn 11 December 2026 for Coach Milan's Go: AC1 to AC8, release 0.4.5, checks Full with an account in memory. Still to decide with the Go: a planned meal that passes; where I skipped it sits; Prepare it on a recipe plate; withdraw DT369.",
         "Go 12 December 2026, 00:06. Branch pm405. 08:14 with his Yes: Prepare it stays on the Plate for a plate that needs cooking, as a normal button that is not pinned; its start from the meal in the Plan and on Today is DT375.",
-        "08:44: Empty plate keeps the eaten meal until slice C (DT372) redraws Empty plate; the board's line Empty plate on a plate In Plan takes the meal out of the plan moves to slice C."
+        "08:44: Empty plate keeps the eaten meal until slice C (DT372) redraws Empty plate; the board's line Empty plate on a plate In Plan takes the meal out of the plan moves to slice C.",
+        "Merged 12 December 2026 as 0.4.5: Full run 269 of 269 with an account in memory. Found in the build and fixed: the chosen row says Take Dinner off to a screen reader; a plate eaten with the pencil still offers All of it or A portion on its page, and its recipe keeps the whole dish."
       ]
     },
     {
