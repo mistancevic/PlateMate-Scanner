@@ -53,31 +53,38 @@ const U = "http://127.0.0.1:3237";
     await page.goto(U + "/"); await page.waitForTimeout(1500);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(700);
 
-    // ---- Today: the question on the meal's own card, full width; the answer stays on it ----
-    const sarmaCard = page.locator(".log-card").filter({ has: page.locator(".card-top", { hasText: "Sarma" }) }).first();
-    const crepesCard = page.locator(".log-card").filter({ has: page.locator(".card-top", { hasText: "crêpes" }) }).first();
-    ok(await page.locator(".carry-card").count() === 0, "no second card for the question");
-    const q = sarmaCard.locator(".carry-in");
-    ok(/About 30 minutes on: how did it carry you\?/.test(await q.textContent()) && await q.getByRole("button").count() === 3, "Sarma's card asks How did it carry you?, with three answers");
-    const cb = await sarmaCard.boundingBox(), qb = await q.boundingBox(), pb = await sarmaCard.locator(".log-photo, .meal-thumb, img, .recipe-tile-blank").first().boundingBox();
-    const rowTops = await q.getByRole("button").evaluateAll((bs) => bs.map((x) => Math.round(x.getBoundingClientRect().top)));
-    ok(pb && qb.x <= pb.x + 1 && qb.width > cb.width - 60 && new Set(rowTops).size === 1, "the answers take the card's full width, under the photo, in one row");
-    ok(/Carried you: Light and awake/.test(await crepesCard.textContent()), "breakfast's card keeps its answer: Carried you: Light and awake");
+    // ---- the meal: the question on the meal it is about; the answer stays on it ----
+    // changed by DT373 (0.4.7, board Stories325, DT373.3c; finding F16; Coach Milan's Go, 12 December 2026, 14:48): the
+    // question left the meal's card on Today for the meal itself, opened from its row, with Answer; its words are F16's,
+    // How do you feel after it?, and the answer reads You felt. What is kept with an answer is as before.
+    const rowOf2 = (re) => page.locator(".today-meals .today-row.is-eaten").filter({ hasText: re }).first();
+    const openMeal = async (re) => { if (await page.locator(".past-meal").count()) { await page.locator(".pm-back").first().click(); await page.waitForTimeout(600); } await rowOf2(re).locator(".today-row-text").click(); await page.waitForTimeout(800); };
+    ok(await page.locator(".carry-card, .today-meals .carry-in").count() === 0, "no card and no row on Today asks it");
+    await openMeal(/crêpes/);
+    ok(/You felt: Light and awake/.test(await page.locator(".past-meal").textContent()) && await page.locator(".pm-chef-ask").count() === 0, "breakfast keeps its answer: You felt: Light and awake");
+    await openMeal(/Sarma/);
+    const q = page.locator(".pm-chef-ask");
+    ok(/How do you feel after it\?/.test(await q.textContent()) && await q.getByRole("button", { name: "Answer ›" }).count() === 1, "Sarma asks How do you feel after it?, with Answer");
+    await q.getByRole("button", { name: "Answer ›" }).click(); await page.waitForTimeout(300);
+    const qb = await q.boundingBox(), pb = await page.locator(".past-meal").boundingBox();
+    const rowTops = await q.locator(".carry-acts button").evaluateAll((bs) => bs.map((x) => Math.round(x.getBoundingClientRect().top)));
+    ok(rowTops.length === 3 && qb.width > pb.width - 60 && new Set(rowTops).size === 1, "Answer gives three answers, in one row, the meal's full width");
     await q.getByRole("button", { name: "Heavy, tired" }).click(); await page.waitForTimeout(500);
-    ok(/Carried you: Heavy, tired/.test(await sarmaCard.textContent()) && await sarmaCard.locator(".carry-acts").count() === 0, "the answer replaces the question on the card");
+    const pm = page.locator(".past-meal");
+    ok(/You felt: Heavy, tired/.test(await pm.textContent()) && await pm.locator(".carry-acts").count() === 0, "the answer replaces the question on the meal");
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.find((f) => f.meal.title === "Sarma" && f.createdAt.startsWith("2026-10-19")).carry);
     ok(saved?.how === "heavy" && saved.moment?.meal === "Lunch" && saved.moment?.day === "training" && saved.moment?.training === "before" && typeof saved.sig === "string", "the answer keeps its moment: lunch, a training day, before training; and the recipe's foods as they were");
-    await sarmaCard.getByRole("button", { name: "Change", exact: true }).click(); await page.waitForTimeout(300);
-    ok(await sarmaCard.locator(".carry-acts button").count() === 3, "Change brings the three answers back");
-    await sarmaCard.locator(".carry-acts").getByRole("button", { name: "Fine" }).click(); await page.waitForTimeout(400);
-    ok(/Carried you: Fine/.test(await sarmaCard.textContent()), "a wrong tap is fixed: Carried you: Fine");
+    await pm.locator(".carry-done").getByRole("button", { name: "Change", exact: true }).click(); await page.waitForTimeout(300);
+    ok(await pm.locator(".carry-acts button").count() === 3, "Change brings the three answers back");
+    await pm.locator(".carry-acts").getByRole("button", { name: "Fine" }).click(); await page.waitForTimeout(400);
+    ok(/You felt: Fine/.test(await pm.textContent()), "a wrong tap is fixed: You felt: Fine");
 
     // ---- the meal's page: every answer with its moment; the read; before the change ----
-    // B139 (0.3.141): a tap on the card opens the meal eaten; the recipe is behind Open the recipe ›
-    await sarmaCard.getByRole("button", { name: "Open the recipe ›" }).click(); await page.waitForTimeout(900);
+    // B139 (0.3.141): the meal eaten links its recipe
+    await pm.locator(".pm-recipe-link").click(); await page.waitForTimeout(900);
     const block = page.locator(".rq-carry");
     const bt = (await block.textContent()) ?? "";
-    ok(/How it carries you/.test(bt) && /eaten 5 times/.test(bt), "the meal's page: How it carries you, eaten 5 times");
+    ok(/How you feel after it/.test(bt) && /eaten 5 times/.test(bt), "the meal's page: How you feel after it, eaten 5 times");
     ok(/Fine: Today's lunch, before training/.test(bt) && /Heavy, tired: Saturday's dinner, rest day/.test(bt) && /Heavy, tired: Thursday's dinner, after training/.test(bt), "each answer with its moment");
     ok((bt.match(/before you changed the foods/g) ?? []).length === 2, "the two answers from before the foods changed are marked");
     ok(/Heavy for you/.test(bt) && /leaves you heavy, tired/.test(bt), "two heavy that count, more than light: Heavy for you, and Chef Mealan's read");

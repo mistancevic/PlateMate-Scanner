@@ -48,15 +48,14 @@ const PORT = "3318", U = `http://127.0.0.1:${PORT}`;
     // DT146: the toast shows at the top, under the title bar
     const tb = await page.locator(".toast").first().boundingBox().catch(() => null);
     ok(tb && tb.y < 140, "DT146: the toast shows at the top: y " + (tb && Math.round(tb.y)));
-    // DT143: her first day, one card, three ways; no Earlier
+    // changed by DT373 (0.4.7, board Stories325; Coach Milan's Go, 12 December 2026, 14:48): Today is two blocks, My goal and
+    // Today's meals, on the first day too. An empty day is three rows, Pick a meal; no Tomorrow, no Earlier on Today.
     let t = await txt();
-    const card = page.locator(".next-empty");
-    ok(await card.count() === 1 && /Your first day/.test(await card.innerText()) && /Nothing planned or eaten yet today/.test(await card.innerText()), "DT143: one card on her first day: Your first day, nothing planned or eaten");
-    const acts = (await card.getByRole("button").allTextContents()).join("|");
-    ok(acts === "Pick a meal for lunch|Plan the day|Log what you ate", "DT143: its three ways: " + acts);
-    ok(await page.locator("section.meals-card").count() === 0 && !/Nothing planned so far Go to Plan/.test(t) && (await page.locator(".tomorrow-plan").count()) === 1, "DT143: no empty plan card, no empty meals card; Tomorrow stays");
+    const rows = (await page.locator(".today-meals .today-row").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
+    ok(rows.length >= 3 && rows.every((r) => /Pick a meal/.test(r)), "DT143, DT373: her first day: Today's meals, every meal Pick a meal: " + rows.join(" | "));
+    ok(await page.locator(".next-empty, .tomorrow-plan").count() === 0 && !/Tomorrow/.test(t), "DT373: no first-day card and no Tomorrow on Today");
     ok(!/Earlier/.test(t) && !/Saturday 31 October/.test(t), "DT143: no Earlier on her first day");
-    await card.getByRole("button", { name: "Plan the day" }).click(); await page.waitForTimeout(800);
+    await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(800);
     // DT144 and DT146 on Plan
     t = await txt();
     ok(/of 2,050 kcal today/.test(t) && /a planned day fits from 1,850 to 2,250/.test(t), "DT144: Plan says today's kcal target and the range in words: " + (t.match(/of [\d,]+ kcal[^.]{0,60}/) || [""])[0]);
@@ -64,14 +63,13 @@ const PORT = "3318", U = `http://127.0.0.1:${PORT}`;
     // DT144: Me's Goal row
     await page.goto(U + "/me"); await page.waitForTimeout(1200);
     ok(/1,950 kcal on an average day, 115 g protein every day/.test(await txt()), "DT144: Me's Goal row says average day and protein every day");
-    // DT143: day two, Earlier shows yesterday only; a planned meal brings the usual cards back
+    // DT143, changed by DT373: day two: Earlier is in the Plan; Today is today's meals, Pick a meal opens the Plan
     await page.clock.setFixedTime(new Date("2026-11-03T11:00:00"));
     await page.goto(U + "/"); await page.waitForTimeout(1500);
     t = await txt();
-    ok(/Earlier yesterday/.test(t) && /Yesterday, Monday 2 November/.test(t) && !/Sunday 1 November/.test(t), "DT143: day two: Earlier shows yesterday only");
-    ok(await page.locator(".next-empty").count() === 1 && /^Today$/.test((await page.locator(".next-empty .next-head").innerText()).trim()), "DT143: an empty day after the first says Today");
-    await page.locator(".next-empty").getByRole("button", { name: "Log what you ate" }).click(); await page.waitForTimeout(600);
-    ok(/\/plate|journey/.test(page.url()) || await page.locator(".plate, .journey").count() > 0, "DT143: Log what you ate opens the Plate");
+    ok(!/Earlier/.test(t) && await page.locator(".today-meals .today-row").count() >= 3, "DT373: day two: no Earlier on Today; Today's meals");
+    await page.locator(".today-meals .today-row").first().click(); await page.waitForTimeout(800);
+    ok(/\/plan/.test(page.url()), "DT373: Pick a meal opens the Plan: " + page.url());
   } catch (e) { ok(false, "walkthrough error: " + e.message); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   await b.close(); server.kill();

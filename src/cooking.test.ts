@@ -33,7 +33,7 @@ test("DT214: the strip says the dish and the step; after eating, when Chef Meala
   assert.deepEqual(c.stripWords(cook), { lead: "Cooking now", rest: "Protein Pancake · step 3 of 5" });
   const eaten = new Date("2026-11-02T12:40:00");
   const after = { ...cook, stage: "carry" as const, eatenAt: eaten.toISOString() };
-  assert.deepEqual(c.stripWords(after, new Date(eaten.getTime() + 12 * 60000)), { lead: "Eaten 12:40", rest: "Protein Pancake · Chef Mealan asks how it carried you in 18 min" });
+  assert.deepEqual(c.stripWords(after, new Date(eaten.getTime() + 12 * 60000)), { lead: "Eaten 12:40", rest: "Protein Pancake · Chef Mealan asks how you feel in 18 min" });
   assert.equal(c.resumeLine({ ...cook, ui: { ticks: ["s0", "s1", "s2"], stepPhotos: { "0": "a", "1": "b" } } }), "You were cooking Protein Pancake: 3 of 5 steps ticked, 2 photos. Go on where you left off?");
 });
 

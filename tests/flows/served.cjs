@@ -221,7 +221,11 @@ const READS = [
     ok(s.feedback.length === 1 && s.served.find((x) => /Meatballs/.test(x.name)).mine === false && !!s.served.find((x) => /Meatballs/.test(x.name)).eatenAt && /In your day/.test(await text(".sv-eaten")), "an eaten plate said to be someone else's: the meal stays in your day");
     await page.locator(".sv-one").getByRole("radio", { name: "Mine" }).click(); await page.waitForTimeout(300);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(900);
-    ok(/Meatballs, mine/.test(await text(".meals-card")) && /^(data:image|blob:)/.test((await page.locator(".meals-card img.log-photo").first().getAttribute("src")) ?? ""), "Today shows the meal with its photo");
+    // changed by DT373 (0.4.7): Today's rows have no picture; the meal, opened from its row, shows its photo
+    ok(/Meatballs, mine/.test(await text(".today-meals")), "Today shows the meal, Meatballs, mine");
+    await page.locator(".today-row").filter({ hasText: "Meatballs, mine" }).first().locator(".today-row-text").click(); await page.waitForTimeout(800);
+    ok(/^(data:image|blob:)/.test((await page.locator(".past-meal img").first().getAttribute("src")) ?? ""), "the meal, opened from Today, shows its photo");
+    await page.locator(".past-meal .pm-back").first().click(); await page.waitForTimeout(600);
     // ---- 7. Put it on the Plate; Remove ----
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(800);
     await page.locator(".sv-row").filter({ hasText: "Goran's quesadilla" }).click(); await page.waitForTimeout(400);

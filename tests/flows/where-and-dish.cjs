@@ -38,7 +38,7 @@ seed.items = [];
   await require("./adult.cjs")(page);
   await page.goto("http://127.0.0.1:3194/"); await page.waitForTimeout(900);
   // the dish: lunch opens the Plate with sarma as one row, 1 of 8
-  await page.getByRole("button", { name: /Lunch at .*Sarma/ }).click(); await page.waitForTimeout(600);
+  await page.locator(".today-row").filter({ hasText: /^Lunch, .*Sarma/ }).first().locator(".today-row-text").click(); await page.waitForTimeout(600); // changed by DT373: the meal's row
   if (await page.locator(".rq-slot").count()) { await page.locator(".rq-slot").getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(600); }
   ok(await page.locator(".dish-row").count() === 1 && /1 of 8/.test(await page.locator(".dish-portions").textContent()), "the recipe is one row, 1 of 8 portions");
   ok(/^Lunch\s/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")) && !/A dish/.test(await page.locator(".plan-line").innerText()) && await page.locator(".plan-line .plan-line-x").count() === 0, "changed by DT308.1 and B150: the line says the meal and its day, with no X; it no longer names A dish (the dish is a row of the plate)");

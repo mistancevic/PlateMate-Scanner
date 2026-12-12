@@ -36,7 +36,7 @@ const CE = require("./cook-eat.cjs");
   ok(!!card && card.slot?.slotId === "dinner" && card.slot.date === "2026-11-15", "D12: logged: the meal on Today for the dinner I tapped");
   ok(card && Math.round(card.meal.items.reduce((n, i) => n + i.grams, 0)) === whole && !card.taste, `D12: with the plate as it was (${whole} g); the taste is asked after, by How was it? ›`);
   ok(s.meals.length === 0 && s.items.length === 0, "D12, DT312: nothing is saved in My recipes by itself, and the Plate is empty again");
-  ok(!/(^|\D)0 of 2,200 kcal/.test(await h.body(p)) && await p.locator(".meal-how").count() === 1, "D12: I am on Today, which counts the meal eaten, with How was it? ›");
+  ok(!/(^|\D)0 of 2,200 kcal/.test(await h.body(p)) && await p.locator(".today-meals .today-row.is-eaten").count() === 1, "D12: I am on Today, which counts the meal eaten, in its row (DT373: How was it? is on the meal)");
   await CE.how(p, { taste: "Good", note: "With cinnamon", keep: true });
   s = await h.st(p); const c2 = s.feedback.find((f) => f.status === "eaten");
   ok(c2.taste === "Good" && c2.notes === "With cinnamon" && s.meals.length === 1 && c2.recipeId === s.meals[0].id && s.meals[0].items.length === 2, "D12: How was it? ›: the taste and the note are on the meal, and Save in My recipes makes the plate a recipe the meal points at");

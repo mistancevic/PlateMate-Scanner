@@ -93,7 +93,10 @@ const BIG = { dish: "Schnitzel with fries", foods: [
   const card = s3.feedback.find((f) => f.status === "eaten");
   ok(card && card.meal.title === "Grilled chicken with rice and salad" && card.slot && /lunch/i.test(card.slot.name) && !card.meal.items.some((i) => i.est), "DT127: Ate it logs the plate as eaten, as lunch; the estimate marks do not travel");
   // the photos live in their own store, not in the saved state: the card on Today shows it
-  ok(await page.locator(".card").filter({ hasText: "Grilled chicken with rice and salad" }).locator("img").count() >= 1, "DT127: the card on Today carries the photo");
+  // changed by DT373 (0.4.7, board Stories325): Today's meals are rows with no picture; the photo is on the meal, opened from its row
+  await page.locator(".today-row").filter({ hasText: "Grilled chicken with rice and salad" }).locator(".today-row-text").click(); await page.waitForTimeout(800);
+  ok(await page.locator(".past-meal img").count() >= 1, "DT127, DT373: the meal, opened from its row on Today, carries the photo");
+  await page.locator(".past-meal .pm-back").first().click(); await page.waitForTimeout(600);
   ok(s3.items.length === 0 && !s3.photo && /Today/.test(await text("header, .topbar, main")), "DT127: the plate is empty and the photo gone; back on Today");
   // the restaurant plate: one portion (changed by DT133, 0.2.113: portions, not half)
   read = BIG;

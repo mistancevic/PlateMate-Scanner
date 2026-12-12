@@ -1,7 +1,7 @@
 // B139 (0.3.141, board Stories214; Coach Milan 12 November 14:02 to 14:41, Go 14:45): a ✓ only on what is done. Next on Today:
 // Change it on the left, I ate it on the right, no ✓. After I ate it the meal is in Today's meals with ✓ Eaten, by the plan,
 // and on its card Undo (while you stay on Today) and Change or delete ›, which opens the meal with Change it and a red-border
-// Delete this meal. Serbian and German.
+// Delete this meal. Serbian and German. Changed by DT373 (0.4.7): the rows of Today's meals hold it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -30,39 +30,40 @@ const PORT = "3505", U = `http://127.0.0.1:${PORT}`;
   };
   const cards = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback);
   try {
+    // changed by DT373 (0.4.7, board Stories325): Next and its card are rows of Today's meals now; the next meal's row holds
+    // I ate it, and the row opens the meal (Change or delete was the card's way to it)
     let { ctx, page } = await open();
-    const acts = page.locator(".next-planned-acts button");
-    const names = (await acts.allInnerTexts()).map((x) => x.trim());
-    ok(names.join(" | ") === "Change it | I ate it", "Next: Change it on the left, I ate it on the right: " + names.join(" | "));
-    const ate = page.locator(".next-planned-acts").getByRole("button", { name: "I ate it" });
+    const lunchRow = () => page.locator(".today-meals .today-row").filter({ hasText: /^Lunch/ }).first();
+    const ate = lunchRow().getByRole("button", { name: /^I ate it/ });
+    ok(await ate.count() === 1 && /Lunch, \d\d:\d\d · next/.test(await lunchRow().innerText()), "Next: the lunch's row says next and holds I ate it");
     ok(await ate.locator("svg").count() === 0, "I ate it has no ✓");
     ok(await page.locator("button.pill-primary").filter({ hasText: /I ate/ }).evaluateAll((xs) => xs.every((x) => !x.querySelector("svg"))), "no I ate it button on Today carries a ✓");
     await ate.click(); await page.waitForTimeout(800);
-    const row = page.locator(".meals-card .log-card").first();
-    ok((await row.locator(".plan-mark").innerText()).trim() === "✓ Eaten, by the plan", "the meal says ✓ Eaten, by the plan");
-    ok(await row.getByRole("button", { name: "Undo" }).count() === 1 && await row.getByRole("button", { name: "Change or delete ›" }).count() === 1, "on its card: Undo and Change or delete ›");
-    ok(await row.locator(".meal-row-acts button").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "both are 44 px or more");
+    const row = lunchRow();
+    ok(/Sarma with skyr/.test(await row.innerText()) && /Eaten 12:40/.test((await row.locator(".today-row-sub").innerText()).trim()), "the meal says ✓ Eaten 12:40");
+    ok(await row.getByRole("button", { name: "Undo" }).count() === 1, "on its row: Undo");
+    ok(await row.getByRole("button", { name: "Undo" }).evaluate((x) => x.getBoundingClientRect().height >= 32), "Undo is a button you can tap");
     await row.getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(800);
-    ok((await cards(page)).length === 0 && /Next: lunch/i.test(await page.locator("main").innerText()), "Undo: nothing logged, lunch is next again");
-    await page.locator(".next-planned-acts").getByRole("button", { name: "I ate it" }).click(); await page.waitForTimeout(800);
+    ok((await cards(page)).length === 0 && await lunchRow().getByRole("button", { name: /^I ate it/ }).count() === 1, "Undo: nothing logged, lunch is next again");
+    await lunchRow().getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(800);
     await page.locator("nav button").filter({ hasText: /^Plan$/ }).click(); await page.waitForTimeout(600);
     await page.locator("nav button").filter({ hasText: /^Today$/ }).click(); await page.waitForTimeout(800);
-    const row2 = page.locator(".meals-card .log-card").first();
-    ok(await row2.getByRole("button", { name: "Undo" }).count() === 0 && await row2.getByRole("button", { name: "Change or delete ›" }).count() === 1, "back on Today later: no Undo, Change or delete stays");
-    await row2.getByRole("button", { name: "Change or delete ›" }).click(); await page.waitForTimeout(700);
+    const row2 = lunchRow();
+    ok(await row2.getByRole("button", { name: "Undo" }).count() === 0 && /Eaten/.test(await row2.innerText()), "back on Today later: no Undo; the row says Eaten");
+    await row2.click(); await page.waitForTimeout(700);
     const pm = page.locator(".past-meal");
-    ok(/Sarma with skyr/.test(await pm.innerText()) && (await pm.locator(".pm-back").innerText()).trim() === "‹ Today" && await pm.getByRole("button", { name: "Change it" }).count() === 1, "it opens the meal: ‹ Today, Change it");
+    ok(/Sarma with skyr/.test(await pm.innerText()) && (await pm.locator(".pm-back").innerText()).trim() === "‹ Today" && await pm.getByRole("button", { name: "Change it" }).count() === 1, "the row opens the meal: ‹ Today, Change it");
     const del = pm.getByRole("button", { name: "Delete this meal" });
     ok(await del.evaluate((x) => x.classList.contains("pill") && getComputedStyle(x).borderTopWidth !== "0px" && x.getBoundingClientRect().height >= 44), "Delete this meal is a button with a border, 44 px or more");
     await del.click(); await page.waitForTimeout(200);
     await pm.getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(800);
-    ok((await cards(page)).length === 0 && await page.locator(".past-meal").count() === 0 && /Next: lunch/i.test(await page.locator("main").innerText()), "deleted: back on Today, lunch is next again");
+    ok((await cards(page)).length === 0 && await page.locator(".past-meal").count() === 0 && await lunchRow().getByRole("button", { name: /^I ate it/ }).count() === 1, "deleted: back on Today, lunch is next again");
     await ctx.close();
-    for (const [lang, width, tag, re] of [["sr-Latn", 390, "✓ Pojedeno, po planu", /Izmeni ili obriši/], ["de", 360, "✓ Gegessen, nach Plan", /Ändern oder löschen/]]) {
+    for (const [lang, width, re] of [["sr-Latn", 390, /Pojedeno u 12:40/], ["de", 360, /Gegessen um 12:40/]]) {
       ({ ctx, page } = await open(lang, width));
-      await page.locator(".next-planned-acts button.pill-primary").click(); await page.waitForTimeout(800);
-      const r = page.locator(".meals-card .log-card").first();
-      ok((await r.locator(".plan-mark").innerText()).trim() === tag && re.test(await r.innerText()) && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${lang}: ${tag}, the buttons in the language, fits ${width} px`);
+      await page.locator(".today-row.is-next .today-row-act").click(); await page.waitForTimeout(800);
+      const r = page.locator(".today-meals .today-row.is-eaten").first();
+      ok(re.test(await r.innerText()) && await r.locator("button.meal-undo").count() === 1 && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${lang}: ${re.source} with Undo, fits ${width} px`);
       await ctx.close();
     }
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }

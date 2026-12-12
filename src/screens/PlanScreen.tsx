@@ -1,4 +1,5 @@
 import { dec, numLocale, w, wn, wIn, mealV, mealName, dateV, dateText, dateIn, type Val, type WordKey } from "../words";
+import { travelOn, placeName as placeNameOf } from "../travel";
 import { hasSteps } from "../recipeMark";
 import { getLang, locOf } from "../lang";
 import { shelfName } from "../reference";
@@ -326,6 +327,8 @@ function PastDay({ p, date, dayKey, line, slots, numbers }: { p: AppApi; date: D
       <div className="plan-day-head">
         <b>{w("plan.date", { date: (l) => (l === "en" ? `${WEEKDAY_OF(date)}, ${date.getDate()} ${MONTH(date)}` : date.toLocaleDateString(locOf(l), { weekday: "long", day: "numeric", month: "long" })) })}</b>
         <small>{line}</small>
+        {/* DT176 (0.3.19), moved by DT373 (0.4.7): Earlier left Today for the Plan, and a day spent travelling still says so */}
+        {(() => { const tr = travelOn(dayKey, p.personal.trips, p.travel); return tr ? <small className="travel-day">🧳 {w("today.travelling", { place: placeNameOf(tr.place) })}</small> : null; })()}
       </div>
       <NotCountedRow p={p} day={date} />
       {log.logged.length ? (

@@ -49,9 +49,10 @@ const PORT = "3572";
   ok(e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && e[0].taste === "DaaM good" && grams(e[0].meal.items) === whole, "AC4, changed by DT371: Lunch holds the plate once, at 13:45, the meal's time, with the taste given on its page");
   ok(s.meals.length === 1 && e[0].recipeId === s.meals[0].id, "AC8: Yes, save it: the recipe is in My recipes, as for any meal");
   await h.tab(p, "Today");
-  ok(/1 of 1 by the plan so far/.test(await h.body(p)) && await kcal(p) === before, `AC4: Today counts one meal by the plan, and the day's kcal did not move when I said I ate it: ${before} kcal`);
+  // changed by DT373 (0.4.7): the plan's line is gone with What's in the plan; Lunch's row says Eaten, once
+  ok(await p.locator(".today-meals .today-row.is-eaten").count() === 1 && /^Lunch/.test(await p.locator(".today-meals .today-row.is-eaten").innerText()) && await kcal(p) === before, `AC4: Today has Lunch eaten once, and the day's kcal did not move when I said I ate it: ${before} kcal`);
   // ---- AC9: the same foods another time, from the eaten meal
-  await p.getByRole("button", { name: /Change or delete/ }).first().click(); await p.waitForTimeout(700);
+  await p.locator(".today-meals .today-row.is-eaten .today-row-text").first().click(); await p.waitForTimeout(700);
   const again = p.locator(".pm-again");
   ok(await again.count() === 1, "AC9: the eaten Lunch opened from Today has its button to cook it again");
   await again.click(); await p.waitForTimeout(900);

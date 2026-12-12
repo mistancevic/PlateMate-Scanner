@@ -21,13 +21,15 @@ const PORT = "3573";
   let p = await h.open();
   ok(await status(p) === "Draft", "AC2: the bar says Draft beside Plate from the first opening");
   ok(/^Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC5, changed by DT371: no Eat it; the end keeps Save it to My recipes: " + (await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim());
-  // ---- AC6: the draft on Today, Finish it ›
+  // ---- AC6, changed by DT373 (0.4.7, board Stories325, AC7; Coach Milan's Go, 12 December 2026, 14:48): no line on Today for
+  // a draft; Chef carries its dot and the tag Draft on A meal (DT370), and A meal opens the Plate as I left it
   await h.tab(p, "Today");
-  let line = p.locator(".open-draft");
-  ok(await line.count() === 1 && /Draft on the Plate/.test(await line.innerText()) && /Skyr, Oats & Banana/.test(await line.innerText()) && await line.locator(".open-go").innerText() === "Finish it ›" && await line.locator(".open-x").count() === 1, "AC6: Today has the draft in Open: Draft on the Plate, its name, Finish it › and ✕");
+  ok(await p.locator(".open-draft, .open-block").count() === 0 && await p.locator('nav [data-nav="chef"] .chef-dot').count() === 1, "AC6, DT373: no draft line on Today; Chef carries its dot");
   ok((await eaten(p)).length === 0, "AC6: the day's numbers have not moved");
-  await line.locator(".open-go").click(); await p.waitForTimeout(800);
-  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3, "AC6: Finish it › opens the Plate as I left it");
+  await require("./chef.cjs").sheet(p);
+  ok(/Draft/.test(await p.locator('.chef-sheet .chef-tile[data-start="meal"]').innerText()), "AC6, DT373: A meal carries the tag Draft");
+  await p.locator('.chef-sheet .chef-tile[data-start="meal"]').click(); await p.waitForTimeout(800);
+  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3, "AC6: A meal opens the Plate as I left it");
   // ---- AC1 and AC3, changed by DT371 (0.4.5, board Stories323; product model 3.0, R9): Lunch, its time passed, is eaten
   // at the tap, once, at the meal's time; there is no Eat it and no I ate it on the Plate. plate-saves.cjs checks the rest.
   await pen(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p);
@@ -44,15 +46,12 @@ const PORT = "3573";
   await reopen(p);
   ok((await h.plan(p))["2026-11-15"]?.dinner?.items?.length === 3 && await status(p) === "In Plan", "AC4: closed and opened: still planned, still In Plan");
   await p.context().close();
-  // ---- AC6: ✕ empties the draft, after Tap again to empty
+  // ---- AC6, changed by DT373: Today has no line to empty the draft; it stays on the Plate until I empty it there
   p = await h.open();
   await h.tab(p, "Today");
-  await p.locator(".open-draft .open-x").click(); await p.waitForTimeout(300);
-  ok(await p.locator(".open-draft").getByRole("button", { name: "Tap again to empty" }).count() === 1 && (await h.st(p)).items.length === 3, "AC6: ✕ asks first: Tap again to empty; nothing is gone yet");
-  await p.locator(".open-draft").getByRole("button", { name: "Tap again to empty" }).click(); await p.waitForTimeout(700);
-  ok((await h.st(p)).items.length === 0 && await p.locator(".open-block").count() === 0 && (await eaten(p)).length === 0, "AC6: the plate is empty; nothing is open; nothing was logged");
+  ok(await p.locator(".open-draft").count() === 0 && (await h.st(p)).items.length === 3 && (await eaten(p)).length === 0, "AC6, DT373: nothing on Today empties the draft; the plate keeps its foods; nothing was logged");
   await reopen(p);
-  ok((await h.st(p)).items.length === 0 && await p.locator(".open-block").count() === 0, "AC6: closed and opened: still empty");
+  ok((await h.st(p)).items.length === 3 && await p.locator(".open-block").count() === 0, "AC6: closed and opened: the same");
   await p.context().close();
   // ---- AC7, AC8: cooked with no meal: a line in Open; I ate it asks which meal in the line
   p = await h.open({ foods: ["Egg"] });

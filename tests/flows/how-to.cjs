@@ -1,6 +1,7 @@
 // DT260 (0.3.114, board Stories195; Coach Milan 8 November 08:53 to 09:22, Go): How to. The Menu's first row with the count;
 // the list by part of the day with New; one situation with its steps, Try it, Tried it and Didn't work with a line that goes
-// to Coach Milan; the card on Today below the title and the goal, Not now until the next release.
+// to Coach Milan; the card on Today below the title and the goal, Not now until the next release. Changed by DT373 (0.4.7):
+// no card on Today; Show me how in the Chef's sheet opens How to.
 // Changed by story DT329 (0.3.166, board DT329; Coach Milan, Go 19 November 18:55): nine situations, the words of doing (Do it now,
 // I did it, Done, 1 of 9 done), and I did it asks How did it go? before it counts
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the title line has no goal and no PD; Your daily reference is the menu's row under Me.
@@ -31,16 +32,12 @@ const PORT = "3488", U = `http://127.0.0.1:${PORT}`;
         // DT272 (0.3.124): New is 14 days from the day a way came; the clock here is 10 November 2026, so the two of 7 November are new
     const NEW = [["handsFree", "Cook hands free"], ["otherLang", "A recipe in another language"]];
     const newN = (n) => (n ? ` · ${n} new` : "");
-    ok(await page.locator(".howto-today").count() === (NEW.length ? 1 : 0), NEW.length ? "a card on Today after a release with new ways" : "nothing new in the last 20 releases: no card on Today");
-    if (NEW.length) {
-    const below = await page.evaluate(() => { const g = document.querySelector("section.plan").getBoundingClientRect(), c = document.querySelector(".howto-today").getBoundingClientRect(); return c.top >= g.bottom - 1; });
-    ok(below, "the card sits below the goal");
-    ok(new RegExp(`^${NEW.length} new way${NEW.length === 1 ? "" : "s"} to use Chef Mealan`).test(await text(".howto-today b")), "it names how many: " + await text(".howto-today b"));
-    ok((await text(".howto-today p")) === NEW.map((x) => x[1]).join(". ") + ".", "and which: " + await text(".howto-today p"));
-    // 2. See how opens How to
-    await page.locator(".ht-see").click(); await page.waitForTimeout(600);
-    } else { await page.locator("header .menu-button").click(); await page.waitForTimeout(500); await page.locator(".howto-row").click(); await page.waitForTimeout(500); }
-    ok(await text(".menu-title") === "How to", "See how opens How to");
+    // changed by DT373 (0.4.7, board Stories325, AC5; Coach Milan's Go, 12 December 2026, 14:48): no card on Today tells of the
+    // new ways; Show me how in the Chef's sheet opens How to, where New marks them
+    ok(await page.locator(".howto-today").count() === 0 && !/new ways? to use Chef Mealan/.test(await page.locator("main").innerText()), "DT373: no card on Today tells of the new ways");
+    // 2. Show me how opens How to
+    await require("./chef.cjs").sheet(page); await page.locator(".chef-sheet .chef-how").click(); await page.waitForTimeout(600);
+    ok(await text(".menu-title") === "How to", "Show me how opens How to");
     ok(/Beta: 0 of 9 done/.test(await text(".ht-beta")), "the beta count");
     ok(/Coach Milan sees what you did/.test(await text(".ht-beta")), "it says Coach Milan sees what you did");
     const groups = await page.locator(".ht-group .label").allInnerTexts();
@@ -81,12 +78,9 @@ const PORT = "3488", U = `http://127.0.0.1:${PORT}`;
     await page.locator(".ht-eatNow").click(); await page.waitForTimeout(300);
     await page.locator(".ht-try").click(); await page.waitForTimeout(700);
     ok(/\/plate$/.test(page.url()) && await page.locator(".menu-title").count() === 0, "Try it for What should I eat now? opens the Plate: " + page.url());
-    // 5. Not now: gone until the next release
+    // 5. changed by DT373: Today has no card, so no Not now; Today stays without one
     await page.goto(U + "/today"); await page.waitForTimeout(1000);
-    if (NEW.length) { await page.locator(".ht-later").click(); await page.waitForTimeout(300); }
-    ok(await page.locator(".howto-today").count() === 0, "Not now closes the card");
-    await page.reload(); await page.waitForTimeout(1200);
-    ok(await page.locator(".howto-today").count() === 0, "and it stays closed in this release");
+    ok(await page.locator(".howto-today").count() === 0, "DT373: Today stays without a card about How to");
     // 6. in Srpski and German, no sideways scroll
     for (const l of ["sr-Latn", "de"]) {
       await page.evaluate((l) => localStorage.setItem("chefmealan-lang", l), l);

@@ -57,16 +57,17 @@ const U = "http://127.0.0.1:3242";
   try {
     // ---- B and C on Today, 13:00 ----
     const page = await open("2026-10-19T11:00:00Z");
-    const card = page.locator(".next-planned").first(), cb = await card.boundingBox();
-    const nb = await row(card.locator(".next-planned-acts button"));
-    ok(nb.length === 2 && nb[0][1] === nb[1][1] && Math.abs(nb[0][2] - nb[1][2]) <= 2 && nb[0][0] - cb.x <= 16 && cb.x + cb.width - (nb[1][0] + nb[1][2]) <= 16, "B: I ate it and Change it share one row, the card's full width, equal widths");
-    const ask = page.locator(".missed-ask, .open-missed").first(), ab = await ask.boundingBox(), mb = await row(ask.getByRole("button"));
-    // DT289 (0.3.143): the main one on the right; the row still runs edge to edge
-    const mx = [...mb].sort((a, b) => a[0] - b[0]);
-    // DT361 (0.3.213): the question is a line in Open: one button and ✕ on one row, at the line's right edge
-    ok(mb.length === 2 && Math.abs(mb[0][1] - mb[1][1]) <= 8 && ab.x + ab.width - (mx[1][0] + mx[1][2]) <= 4, "B, DT361: Did you have it? in Open: I ate it and ✕, one row, at the right edge");
-    const carry = page.locator(".carry-acts button");
-    ok(await carry.count() === 3 && (await carry.evaluateAll((bs) => bs.every((b) => b.classList.contains("choice") && !b.classList.contains("pill")))), "C: How did it carry you? answers are chips");
+    // changed by DT373 (0.4.7, board Stories325; Coach Milan's Go, 12 December 2026, 14:48): Next, its card and Did you have
+    // it? are rows of Today's meals. A row holds one button, at its right edge; How do you feel after it? is on the meal.
+    const nr = page.locator(".today-row.is-next").first(), cb = await nr.boundingBox();
+    const nb = await row(nr.locator("button"));
+    ok(nb.length === 1 && cb.x + cb.width - (nb[0][0] + nb[0][2]) <= 16, "B, DT373: the next meal's row holds one button, I ate it, at its right edge");
+    const pr = page.locator(".today-row.is-planned").filter({ hasText: /^Breakfast/ }).first(), ab = await pr.boundingBox(), mb = await row(pr.locator("button"));
+    ok(mb.length === 1 && ab.x + ab.width - (mb[0][0] + mb[0][2]) <= 16, "B, DT373: a planned meal whose time passed holds I ate it, one button, at the row's right edge");
+    await page.locator(".today-row.is-eaten").filter({ hasText: "crêpes" }).locator(".today-row-text").click(); await page.waitForTimeout(800);
+    await page.locator(".pm-chef-ask").getByRole("button", { name: "Answer ›" }).click(); await page.waitForTimeout(300);
+    const carry = page.locator(".pm-chef-ask .carry-acts button");
+    ok(await carry.count() === 3 && (await carry.evaluateAll((bs) => bs.every((b) => b.classList.contains("choice") && !b.classList.contains("pill")))), "C: How do you feel after it? answers are chips");
     // ---- A: the recipe page has one filled button, Make it; the Plate's food list adds are outlined ----
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile, .recipe-card").filter({ hasText: "Sarma" }).first().click(); await page.waitForTimeout(900);
@@ -106,17 +107,17 @@ const U = "http://127.0.0.1:3242";
     ok(await page.locator(".step-head .phase-bar").count() === 0 && await page.getByRole("button", { name: /^Eat it ›$/ }).count() === 0 && await page.getByRole("button", { name: /^Prepare it ›$/ }).count() <= 1 && await page.locator(".prepare-it.pill-primary:not(.in-flow)").count() === 0, "E, DT312: the Plate has no step bar; changed by DT371: no Eat it, and nothing pinned at the bottom (Prepare it ›, for a plate to cook, stays in the flow)");
     { const bks = await page.locator("main .back-top").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x))); ok(bks.every((x) => x < 60), "E: a Back on the Plate sits top left: " + JSON.stringify(bks)); }
     ok(await page.locator("main .back:not(.back-top)").count() === 0, "E: no Back at the bottom of the step");
-    // ---- D: Today has no wide button; a next meal with nothing planned is a card ----
+    // ---- D: Today has no wide button; a meal with nothing planned is a row, Pick a meal ----
+    // changed by DT373 (0.4.7, board Stories325): tomorrow is the Plan's; a meal with nothing planned is a row of Today's
+    // meals that says Pick a meal and opens the Plan on that meal
     const p2 = await open("2026-10-19T19:40:00Z");
-    ok(await p2.locator(".next-meal .pill-wide").count() === 0, "D: in the evening Today has no wide button");
-    ok(/Check tomorrow/.test(await p2.locator(".tomorrow-plan").textContent()), "D: the Tomorrow card still opens tomorrow's plan");
+    ok(await p2.locator("main .pill-wide").count() === 0, "D: in the evening Today has no wide button");
+    ok(await p2.locator(".tomorrow-plan").count() === 0 && !/Tomorrow/.test(await p2.locator("main").textContent()), "D, DT373: tomorrow is in the Plan, not on Today");
     const p3 = await open("2026-10-19T09:30:00Z", { "2026-10-19": { breakfast: PLAN["2026-10-19"].breakfast }, "2026-10-20": PLAN["2026-10-20"] });
-    const open3 = p3.locator(".next-open");
-    ok(await open3.count() === 1 && /Nothing planned yet/.test(await open3.textContent()) && await p3.locator(".next-meal .pill-wide").count() === 0, "D: lunch with nothing planned is a card, not a wide button");
-    ok(JSON.stringify((await open3.getByRole("button").allTextContents()).map((t) => t.trim())) === JSON.stringify(["Pick a meal", "Make it on the Plate"]), "D: Pick a meal, Make it on the Plate");
-    await open3.getByRole("button", { name: "Make it on the Plate" }).click(); await p3.waitForTimeout(900);
-    // changed by DT372 (0.4.6, AC1): the empty Plate says Your plate is empty, with its two ways and the box Add foods
-    ok(/Your plate is empty/.test(await p3.locator("main").textContent()) && /lunch/i.test(await p3.locator("main").textContent()), "D: Make it on the Plate opens the empty Plate for lunch");
+    const open3 = p3.locator(".today-row").filter({ hasText: /^Lunch/ }).first();
+    ok(/Pick a meal/.test(await open3.textContent()) && await p3.locator("main .pill-wide").count() === 0, "D: lunch with nothing planned is a row, Pick a meal, not a wide button");
+    await open3.click(); await p3.waitForTimeout(900);
+    ok(/\/plan/.test(p3.url()), "D, DT373: Pick a meal opens the Plan on lunch: " + p3.url());
     // ---- F: a food of yours with no fat or carbs: the plus, the note names it, and its name opens it in Foods ----
     const p5 = await open("2026-10-19T11:00:00Z");
     await p5.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = { ...s.foods[0], id: "bar1", name: "Protein bar", calories: 380, protein: 30, fats: null, carbs: null };

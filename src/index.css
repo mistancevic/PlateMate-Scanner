@@ -3796,7 +3796,7 @@ main:has(> .plate-card .prepare-it.pill-primary:not(.in-flow)) :is(input, textar
 .eat-ask { display: flex; flex-direction: column; gap: 10px; flex-basis: 100%; margin-top: 10px; }
 .eat-ask-card { margin: 12px 0; }
 .eat-ask-card .eat-ask { margin-top: 0; }
-section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.eat-ask-card .button-row.eat-ask-acts > .pill.pill-small { min-height: 44px; flex: 1 1 0; }
+section.today-meals .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.next-meal .eat-ask .button-row.eat-ask-acts > .pill.pill-small, section.eat-ask-card .button-row.eat-ask-acts > .pill.pill-small { min-height: 44px; flex: 1 1 0; }
 
 /* DT312.14: the Eat page's questions on the meal's page */
 .pm-portions { display: flex; flex-direction: column; gap: 10px; }
@@ -4034,3 +4034,33 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .past-foods { padding: 0 0 10px 12px; border-bottom: 1px solid var(--line); }
 .past-foods .past-all { min-height: 44px; padding: 0 4px; }
 .past-foods .past-add { margin-top: 8px; }
+
+/* DT373 (0.4.7, board Stories325, DT373.2a): Today's meals, one block, one row per meal of the day. The row's label is
+   the meal and its time; the title is what is in it, or Pick a meal; the line under it says Planned or Eaten. The next
+   meal is outlined. A row opens the meal; the button on the right is the one thing to do now. */
+.today-meals { display: grid; gap: 8px; }
+.today-meals > h2, .today-meals > h3 { margin: 0 0 2px; }
+.today-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; min-height: 56px; }
+.today-row:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.today-row.is-next { border: 2px solid var(--brand); padding: 9px 11px; }
+.today-row-text { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.today-row-label { color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
+.today-row-text > b { font-size: var(--fs-card); color: var(--ink); overflow-wrap: anywhere; }
+.today-row-text > b.today-row-pick { color: var(--brand-text); }
+.today-row-sub { color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
+.today-row-sub .fit-ok, .today-row-sub.is-eaten { color: var(--top); }
+.today-row-go { color: var(--muted); flex: none; }
+.today-row-act, .today-row .meal-undo, .today-row .plan-skip { flex: none; white-space: nowrap; min-height: 44px; }
+.today-row.is-skipped .today-row-text > b { color: var(--muted); text-decoration: line-through; }
+/* the Chef's question and the coach share on the meal's page (DT373.3c, F16) */
+.pm-chef-ask { display: grid; gap: 10px; margin: 14px 0; padding: 12px 12px 12px 14px; border: 2px solid var(--brand); border-radius: var(--r-control); background: var(--tint); }
+.pm-chef-row { display: flex; align-items: center; gap: 10px; }
+.pm-chef-mark { color: var(--navy); flex: none; display: inline-flex; }
+.pm-chef-text { display: grid; flex: 1; min-width: 0; }
+.pm-chef-text small { color: var(--navy); font-weight: 800; }
+.pm-chef-text b { color: var(--ink); font-size: var(--fs-card); }
+.pm-chef-ask .carry-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pm-answer { flex: none; }
+.today-row-sub svg { display: inline; vertical-align: -2px; }
+.carry-done { display: block; margin: 10px 0; color: var(--muted); }
+.pm-share { margin-top: 10px; }

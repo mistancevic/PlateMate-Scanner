@@ -2,6 +2,9 @@
 // Go 30 November 09:10): the cooked meal's card on Today has the picture a planned meal's card has (rule R16).
 // AC1: the recipe's photo when I took none. AC2: my own photo of the meal first. AC3: the blank tile for a dish with no
 // picture. AC4: a cook left in the middle shows the recipe's photo too. Each case closes and opens the app before Today.
+// Changed by DT373 (0.4.7, board Stories325, DT373.2a; Coach Milan's Go, 12 December 2026, 14:48): Today's meals are rows
+// with no picture, as drawn. The cooked lunch's row says the dish and where the cook is; my own photo of the meal stays
+// with the meal, shown when the eaten lunch is opened.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -36,34 +39,35 @@ seed.meals = [
   };
   const toEnd = async (p) => { for (let i = 0; i < 25 && !(await p.locator(".cook-to-eat").count()); i++) { const s1 = p.getByRole("button", { name: /Step 1 ›/ }).first(); if (await s1.count()) await s1.click(); else await p.locator(".cook-mode").getByRole("button", { name: /^Next ›|^Done/ }).first().click(); await sleep(300); } };
   const today = async (p) => { await p.goto(`${U}/today`); await sleep(1500); };
-  const pic = (p) => p.locator(".next-cook").evaluate((c) => { const i = c.querySelector("img.log-photo"); return { img: i ? i.getAttribute("src") : null, blank: !!c.querySelector(".recipe-tile-blank"), text: c.innerText.replace(/\s+/g, " ") }; });
+  const pic = (p) => p.locator(".today-row.next-cook").evaluate((c) => { const i = c.querySelector("img.log-photo"); return { img: i ? i.getAttribute("src") : null, blank: !!c.querySelector(".recipe-tile-blank"), text: c.innerText.replace(/\s+/g, " ") }; });
   try {
     // ---- AC1 ----
     let { ctx, p } = await start("m-pic"); await toEnd(p); await p.locator(".cook-to-eat").click(); await sleep(1200); await today(p);
     let x = await pic(p);
-    ok(x.img === PHOTO && /Cooked, ready to eat/.test(x.text), "B174 AC1: after Cooked ›, lunch's card on Today shows the recipe's photo left of the name");
-    const left = await p.locator(".next-cook").evaluate((c) => { const i = c.querySelector("img.log-photo").getBoundingClientRect(), t = c.querySelector(".next-planned-text").getBoundingClientRect(); return { w: Math.round(i.width), left: i.right <= t.left + 1 }; });
-    ok(left.w === 56 && left.left, `the picture is 56 px, left of the name, as on a planned meal's card (${left.w} px)`);
+    ok(x.img === null && /^Lunch, .* (Cooked, ready to eat|Ready to eat)/.test(x.text), "B174 AC1, changed by DT373: after Cooked ›, lunch's row on Today says the dish and Ready to eat, with no picture: " + x.text.slice(0, 80));
     await ctx.close();
     // ---- AC2 ----
     ({ ctx, p } = await start("m-pic")); await toEnd(p);
     await p.locator(".cook-meal-take").click(); await p.locator(".pp-camera input").setInputFiles(path.resolve(__dirname, "plate.jpg")); await sleep(1200);
     const mine = await p.locator(".cook-meal-shot img").getAttribute("src");
     await p.locator(".cook-to-eat").click(); await sleep(1200); await today(p);
-    x = await pic(p);
-    ok(!!mine && x.img === mine && x.img !== PHOTO, "B174 AC2: with a photo of my meal taken on the cook's last screen, the card shows mine, not the recipe's");
+    await p.locator(".today-row.next-cook .today-row-act").click(); await sleep(1500);
+    const asked = p.locator(".eat-ask, .open-which"); if (await asked.count()) { await asked.locator(".pcal-row").first().click(); await sleep(1500); }
+    await p.locator(".today-meals .today-row.is-eaten .today-row-text").first().click(); await sleep(900);
+    const shown = await p.locator(".past-meal img").evaluateAll((is) => is.map((i) => i.getAttribute("src")));
+    ok(!!mine && shown.includes(mine) && !shown.includes(PHOTO), "B174 AC2, changed by DT373: a photo of my meal taken on the cook's last screen stays with the meal: the eaten lunch shows mine, not the recipe's");
     await ctx.close();
     // ---- AC3 ----
     ({ ctx, p } = await start("m-bare")); await toEnd(p); await p.locator(".cook-to-eat").click(); await sleep(1200); await today(p);
     x = await pic(p);
-    ok(x.img === null && x.blank, "B174 AC3: a dish with no picture shows the blank tile, as a planned meal with none does");
+    ok(x.img === null && !x.blank && /Ready to eat|Cooked/.test(x.text), "B174 AC3, changed by DT373: a dish with no picture: the row as every row, no tile");
     await ctx.close();
     // ---- AC4 ----
     ({ ctx, p } = await start("m-pic"));
     await p.getByRole("button", { name: /Step 1 ›/ }).first().click(); await sleep(300); await p.locator(".cook-mode").getByRole("button", { name: /^Next ›/ }).first().click(); await sleep(300);
     await today(p);
     x = await pic(p);
-    ok(x.img === PHOTO && /Cooking|step/i.test(x.text), "B174 AC4: a cook left on step 2 shows the recipe's photo on its card too: " + x.text.slice(0, 80));
+    ok(x.img === null && /Cooking|step/i.test(x.text), "B174 AC4, changed by DT373: a cook left on step 2: the row says where the cook is: " + x.text.slice(0, 80));
     await ctx.close();
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.slice(0, 2).join(" | ") : ""}`);
   } catch (e) { ok(false, "walkthrough error: " + e.message); }
