@@ -152,7 +152,8 @@
       "story": "When I scan a pack the database does not know, I want to be told so and to go straight to reading its label, so that I still get the food in.",
       "open": [
         "Opened 12 December 2026, 18:45 at his word (Yes. Bug ticket for the barcode issue). Reproduced; the cause is in server.ts, /api/product/:barcode, before the not found branch. Next: the proposal, then the board, then the Go.",
-        "Proposal said 18:48; Coach Milan 18:54: Draw it. Drawn as board B182 (Stories326, canvas Page 6): AC1 to AC5, release 0.4.8, checks Middle. Waits for the Go. New words proposed: Not in the database yet. / Photograph the label / The database is busy. Try again in a minute, or photograph the label. / Barcode {code} · kept with this food."
+        "Proposal said 18:48; Coach Milan 18:54: Draw it. Drawn as board B182 (Stories326, canvas Page 6): AC1 to AC5, release 0.4.8, checks Middle. Waits for the Go. New words proposed: Not in the database yet. / Photograph the label / The database is busy. Try again in a minute, or photograph the label. / Barcode {code} · kept with this food.",
+        "19:03: Photograph the label on the right. 19:11, Yes: the three messages name Open Food Facts in full (Not in Open Food Facts yet. / Open Food Facts is busy. Try again in a minute, or photograph the label. / Open Food Facts is not available. Try a label photo or manual entry.). AC1 to AC6; redrawn."
       ]
     },
     {

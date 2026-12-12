@@ -35,7 +35,7 @@ const mode = (m) => fs.writeFileSync("/tmp/offmode", m);
     await toCode(p); await mark(p, "button", TAP, "Use the code only"); await shot(p, "a-1b");
     await useCode(p); await shot(p, "a-1c"); await p.context().close();
     // ---- B182.2 new: not in the database yet; Photograph the label opens the camera on Label with the code kept
-    p = await open(); await toCode(p); await useCode(p); await NEWMSG(p, "Not in the database yet.", "Photograph the label");
+    p = await open(); await toCode(p); await useCode(p); await NEWMSG(p, "Not in Open Food Facts yet.", "Photograph the label");
     await p.evaluate(() => { const b = [...document.querySelectorAll(".notice.toast button")].find((x) => x.textContent === "Photograph the label"); if (b) b.style.cssText += ";outline:3px solid #f0a81c;outline-offset:2px"; });
     await shot(p, "n-2a");
     await p.locator(".way-photo").first().click(); await p.waitForTimeout(1800); await p.getByRole("button", { name: /^Label$/ }).click(); await p.waitForTimeout(600);
@@ -43,9 +43,9 @@ const mode = (m) => fs.writeFileSync("/tmp/offmode", m);
       const n = document.createElement("div"); n.textContent = `Barcode ${CODE} · kept with this food`; n.style.cssText = "position:fixed;left:16px;right:16px;top:206px;z-index:99;background:#fff;color:#123a7a;font-weight:800;font-size:14px;border-radius:12px;padding:8px 12px;text-align:center;" + OUT; document.body.append(n); }, [CODE, OUT]);
     await shot(p, "n-2b"); await p.context().close();
     // ---- B182.3 new: the database busy (its read limit)
-    mode("429"); p = await open(); await toCode(p); await useCode(p); await NEWMSG(p, "The database is busy. Try again in a minute, or photograph the label.", "Photograph the label"); await shot(p, "n-3a"); await p.context().close();
-    // ---- B182.4 no change: the database really down
-    mode("500"); p = await open(); await toCode(p); await useCode(p); await shot(p, "s-4a"); await p.context().close();
+    mode("429"); p = await open(); await toCode(p); await useCode(p); await NEWMSG(p, "Open Food Facts is busy. Try again in a minute, or photograph the label.", "Photograph the label"); await shot(p, "n-3a"); await p.context().close();
+    // ---- B182.4 new words: Open Food Facts really down (Coach Milan 19:11: name it)
+    mode("500"); p = await open(); await toCode(p); await useCode(p); await NEWMSG(p, "Open Food Facts is not available. Try a label photo or manual entry."); await shot(p, "n-4a"); await p.context().close();
   } catch (e) { console.log("ERR", e.message.slice(0, 500)); }
   mode("404"); await b.close(); server.kill(); process.exit(0);
 })();
