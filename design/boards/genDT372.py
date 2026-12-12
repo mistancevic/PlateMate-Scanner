@@ -75,7 +75,7 @@ y = t.row(y, 7, "Done: the list in its parts", "no buttons on a part (11 Decembe
   ["I tap<br>Done"])
 y = t.row(y, 8, "Empty plate, under the foods", "alone, quiet, apart from + Add foods", [
   ("a", "n-6e", "The end of the card", "new", N + "<b>Empty plate</b> alone under a line, after + Add foods. It throws work away, so it is low in weight and away from the main button. I tap it."),
-  ("b", "n-6b", "It asks in place", "new", N + "the same spot asks once: <b>Sure? Empty it</b>. A second tap empties the plate; a tap anywhere else takes the question back. Here the plate is Lunch in the Plan, so the meal would go too.")],
+  ("b", "n-6b", "It asks in place", "new", N + "the same spot asks once: <b>Sure? Empty it</b>. A second tap empties the plate; a tap anywhere else takes the question back. Here the plate is in Lunch: only the plate empties; Lunch stays in the Plan.")],
   ["I tap<br>Empty<br>plate"])
 y = t.row(y, 9, "Save it to My recipes, after the steps", "the last thing on the Plate", [
   ("a", "n-6c", "A plate I cook", "new", N + "a plate that is cooked has the <b>Steps</b> card. <b>Save it to My recipes</b> stands after it, an outline button: a recipe is the foods and the steps. With no Steps card it stands after the foods (DT372.6a). The Steps card is drawn in simply; it stays as in 0.4.2.")],
