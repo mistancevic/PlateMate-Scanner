@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.9",
     "0.4.8",
     "0.4.7",
     "0.4.6",
@@ -163,12 +164,14 @@
       "id": "B183",
       "title": "Today's meals have no pictures: each meal's row shows its photo again, in the order of the day",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.9",
       "board": "Stories327",
       "where": "Page 6",
       "why": "Coach Milan 12 December 2026, 18:34, on DT373's merge report: we need photos where ever is possible; photos and videos are an important part of deciding to take a meal.",
       "story": "When I look at today's meals, I want to see each one as a picture, so that I recognise it at a glance and want to eat it.",
       "open": [
+        "Built as 0.4.9 after the Go at 22:39. With the 44 px pictures the Eaten line wraps to two lines beside the picture, so Today with lunch eaten is 871 px, 27 px over one screen (DT373 AC9: 844). Coach Milan, about 23:10: accept the 27 px; today-clean.cjs checks 844 without the pictures and at most 871 with them.",
         "DT373 (0.4.7) built Today's rows without pictures because its board drew them so; nobody decided it, and the build did not ask (said to him 18:36). 18:36: Yes, draw the photos first as their own ticket. 19:52: Go, read as: draw it. Drawn as board B183 (Stories327, canvas Page 6): AC1 to AC7, release 0.4.9, checks Light. Waits for the Go. Seen while drawing: a Snack eaten at 10:30 stands after Dinner, not in the order of the day.",
         "21:41: What do we do with your finding? 21:42, Yes: the order of the day joins B183 as AC7 (a meal eaten outside the day's meals stands at the time it was eaten); languages are AC8. Redrawn.",
         "21:50: the photos look too small. Options said: A 80 px tiles, B a photo card for each meal, C the next meal as a photo card and 80 px tiles for the rest (build chat's take: C). 21:51: Draw all three options. Drawn as B183.3a to 3c; the size waits for his choice.",
