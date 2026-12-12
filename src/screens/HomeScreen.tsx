@@ -30,9 +30,10 @@ import { ymd } from "../plan";
 import { type PlannedMeal } from "../planned";
 import { dayRecord } from "../record";
 import { log } from "../log";
+import { Picture, pictureOfRecipe } from "../components/MealPicture";
 import { hhmm } from "../photoAsk";
 import { closeDays, openedToday } from "../metrics";
-import { PastMeal } from "../components/PastMeal";
+import { PastMeal, recipeOfEaten } from "../components/PastMeal";
 import { NotCountedRow } from "../components/Served";
 import type { Feedback, Meal } from "../pilot";
 
@@ -175,42 +176,52 @@ export function HomeScreen(p: AppApi) {
   const eatenIn: Record<string, Feedback[]> = {}; const extras: Feedback[] = [];
   for (const f of [...today.logged].sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1))) { if (f.slot?.date === key && slots.some((x) => x.id === f.slot!.slotId)) (eatenIn[f.slot.slotId] ??= []).push(f); else extras.push(f); }
   const goRow = (e: { target: EventTarget; currentTarget: EventTarget }, open: () => void) => { if ((e.target as HTMLElement).closest("button,a,input,label")) return; open(); };
-  const row = (o: { k: string; label: string; title: string; pick?: boolean; sub?: ReactNode; cls?: string; open: () => void; act?: ReactNode; aria: string }) => (
+  // B183 (0.4.9, board Stories327; Coach Milan, Go 12 December 2026, 22:39): each row with a meal shows its picture, 44 px,
+  // left of its words, by the rule the Plan and Recipes use: the meal's own photo, else the recipe's photo or its drawn
+  // cover, else the knife-and-fork tile (pic null). Pick a meal has no tile (pic left out).
+  const row = (o: { k: string; label: string; title: string; pick?: boolean; sub?: ReactNode; cls?: string; open: () => void; act?: ReactNode; aria: string; pic?: string | null }) => (
     <div key={o.k} className={`today-row${o.cls ? ` ${o.cls}` : ""}`} role="button" tabIndex={0} aria-label={o.aria} onClick={(e) => goRow(e, o.open)} onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); o.open(); } }}>
+      {o.pic !== undefined && <Picture src={o.pic} small />}
       <div className="today-row-text"><small className="today-row-label">{o.label}</small><b className={o.pick ? "today-row-pick" : undefined}>{o.title}</b>{o.sub ? <small className="today-row-sub">{o.sub}</small> : null}</div>
       {o.act ?? <ChevronRight size={18} className="today-row-go" aria-hidden="true" />}
     </div>);
   const nums = (items: Feedback["meal"]["items"]) => { const a = sumOf(items); return w("today.kcalProtein", { kcal: fmt(a.kcal, 0), protein: fmt(a.protein, 0) }); };
+  const recipePic = (id?: string | null) => pictureOfRecipe(id ? state.meals.find((x) => x.id === id) ?? null : null);
   const eatenRow = (f: Feedback, label: string) => row({ k: f.id, label, title: f.meal.title, cls: "is-eaten", aria: `${label}: ${f.meal.title}`, open: () => setMealOpen(f.id),
+    pic: f.photo ?? pictureOfRecipe(recipeOfEaten(f, state.meals)),
     sub: <span className="fit-ok"><Check size={13} aria-hidden="true" /> {w("cook.eatenAt", { time: hm(f.createdAt) })} · {nums(f.meal.items)}</span>,
     act: justLogged.includes(f.id) ? <button type="button" className="pill pill-small meal-undo" onClick={() => { p.deleteCard(f.id); setJustLogged((xs) => xs.filter((x) => x !== f.id)); p.notify(w("today.undone", { title: f.meal.title })); }}>{w("today.undo")}</button>
       : p.ateBack?.cardId === f.id ? <button type="button" className="pill pill-small meal-undo" onClick={() => p.undoAte()}>{w("today.undo")}</button> : undefined });
-  const mealRows2 = (<>
-    {slots.map((sl) => {
+  // B183 AC7 (Coach Milan 21:42): the rows in the order of the day: a meal of the day at its meal's time, a meal eaten outside
+  // them at the time it was eaten (DT373 put those at the end)
+  const slotRows = slots.map((sl) => ({ at: toMin(sl.time), node: (() => {
       const isNext = next?.id === sl.id, label = `${mealName(sl.name)}, ${sl.time}${isNext ? ` · ${w("cal.next")}` : ""}`;
       const ate = eatenIn[sl.id] ?? [];
       // a meal of today being cooked, or cooked, keeps its place; a plate eaten at the tap and cooked is that meal once
       if (ck && ckSlot?.id === sl.id) {
         const at = stepAtCook(ck), others = ate.filter((f) => f.meal.title !== ck.title);
         const cookRow = row({ k: sl.id + "-cook", label, title: ck.title, cls: "is-next is-cook next-cook", aria: `${label}: ${ck.title}`, open: () => p.goOnCook(),
+          pic: ck.ui?.final || recipePic(ck.recipeId ?? ck.plateRecipeId), /* B174: the photo taken in the cook, else the recipe's */
           sub: ck.stage === "eat" ? w(ck.ready ? "cook.readyToEat" : "today.cookedReady") : at ? w("today.cookingStep", { k: at.k, n: at.n }) : w("today.cookingNow"),
           act: eatAsk ? undefined : <button type="button" className="pill pill-small pill-primary today-row-act" onClick={() => (ck.stage === "eat" ? ateIt() : p.goOnCook())}>{w(ck.stage === "eat" ? "strip.iAteIt" : "strip.goOn")}</button> });
         return <Fragment key={sl.id}>{others.map((f) => eatenRow(f, label))}{cookRow}</Fragment>;
       }
       if (ate.length) return <Fragment key={sl.id}>{ate.map((f) => eatenRow(f, label))}</Fragment>;
       const m = held[sl.id];
-      if (m && m.skipped) return row({ k: sl.id, label, title: m.title, cls: "is-skipped plan-slot-skipped", aria: `${label}: ${m.title}`, open: () => openSlotMeal(key, sl, m, () => eatFrom(sl.id)),
+      if (m && m.skipped) return row({ k: sl.id, label, title: m.title, cls: "is-skipped plan-slot-skipped", aria: `${label}: ${m.title}`, open: () => openSlotMeal(key, sl, m, () => eatFrom(sl.id)), pic: recipePic(m.mealId),
         sub: <span className="skipped-mark">{w("today.skippedOnPurpose")}</span>, act: <button type="button" className="pill pill-small pill-action plan-skip on" onClick={() => p.fill(key, sl.id, { ...m, skipped: undefined })}>{w("today.undo")}</button> });
       if (m) {
         // AC3: a planned meal that is next, or whose time passed, holds I ate it
         const due = isNext || toMin(sl.time) <= nowMin;
-        return row({ k: sl.id, label, title: m.title, cls: `is-planned${isNext ? " is-next" : ""}`, aria: `${label}: ${m.title}`, open: () => openSlotMeal(key, sl, m, () => eatFrom(sl.id)),
+        return row({ k: sl.id, label, title: m.title, cls: `is-planned${isNext ? " is-next" : ""}`, aria: `${label}: ${m.title}`, open: () => openSlotMeal(key, sl, m, () => eatFrom(sl.id)), pic: recipePic(m.mealId),
           sub: `${w("plate.livePlanned")} · ${w("today.kcalProtein", { kcal: fmt(m.kcal, 0), protein: fmt(m.protein, 0) })}`,
           act: due && m.items?.length ? <button type="button" className="pill pill-small pill-primary today-row-act" aria-label={`${w("today.iAteIt")}, ${m.title}`} onClick={() => logged(p.logPlanned(m, { date: key, slotId: sl.id, name: sl.name, time: sl.time }))}>{w("today.iAteIt")}</button> : undefined });
       }
       return row({ k: sl.id, label, title: w("today.pickAMeal"), pick: true, cls: isNext ? "is-next" : undefined, aria: `${label}: ${w("today.pickAMeal")}`, open: () => swapOn(key, sl.id) });
-    })}
-    {extras.map((f) => eatenRow(f, `${mealName(whichOf(f))}, ${hm(f.createdAt)}`))}
+  })() }));
+  const extraRows = extras.map((f) => { const d = new Date(f.createdAt); return { at: d.getHours() * 60 + d.getMinutes(), node: eatenRow(f, `${mealName(whichOf(f))}, ${hm(f.createdAt)}`) }; });
+  const mealRows2 = (<>
+    {[...slotRows, ...extraRows].sort((a, b) => a.at - b.at).map((x) => x.node)}
     {ck && ckSlot && eatAsk}
   </>);
   if (openedMeal) {
