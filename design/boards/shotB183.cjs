@@ -1,7 +1,7 @@
 // B183 (build chat, 12 December 2026): the meals' pictures on Today's rows. a-*: the app as it is, main 0.4.8 (DT373's rows,
 // no picture). n-*: new, drawn into the real Today: each row with a meal carries its picture, as the Plan's rows and the
 // Recipes tiles do: my own photo of the meal, else the recipe's photo or its drawn cover, else the knife-and-fork tile; a meal
-// not chosen yet (Pick a meal) has none. The photos are the walkthroughs' test photos. Blue: what is new.
+// not chosen yet (Pick a meal) has none. AC8: a meal eaten outside the day's meals stands at its time. The photos are the walkthroughs' test photos. Blue: what is new.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process"); const fs = require("node:fs"), path = require("node:path");
 const ROOT = path.resolve(__dirname, "../.."); const R = process.env.BOARDS_SHOTS || "/home/claude/boards/b183"; fs.mkdirSync(R, { recursive: true });
@@ -34,16 +34,25 @@ const planned = { [DAY]: { dinner: { title: "Lazy Burek", kcal: 566, protein: 33
       else { tile = document.createElement("div"); tile.className = "recipe-tile-blank"; tile.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>'; tile.style.cssText = "width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:#dae6fb;color:#53627f"; }
       r.insertBefore(tile, r.firstChild); if (mark) tile.style.cssText += ";" + OUT; });
   }, [pics, OUT, mark]);
+  // AC8 (Coach Milan 21:42): a meal eaten outside the day's meals takes its place by its time, not at the end
+  const ORDER = (p, mark = true) => p.evaluate(([OUT, mark]) => {
+    const rows = [...document.querySelectorAll(".today-meals .today-row")];
+    const at = (r) => { const m = (r.querySelector(".today-row-label")?.textContent || "").match(/(\d\d):(\d\d)/); return m ? +m[1] * 60 + +m[2] : 9999; };
+    const host = rows[0].parentElement, sorted = [...rows].sort((a, b) => at(a) - at(b));
+    const moved = sorted.filter((r, i) => r !== rows[i]);
+    const after = rows[rows.length - 1].nextSibling; sorted.forEach((r) => host.insertBefore(r, after));
+    if (mark) rows.filter((r) => /Snack/.test(r.textContent)).forEach((r) => { r.style.cssText += ";" + OUT; });
+    return moved.length; }, [OUT, mark]);
   try { let p;
     // ---- B183.1 as it is, main 0.4.8
     p = await open(); await shot(p, "a-1a"); console.log("as it is", await p.evaluate(() => document.documentElement.scrollHeight)); await p.context().close();
     // ---- B183.2 new: the rows with their pictures
     const pics = { "Chicken rice bowl": img("plate.jpg"), "Lazy Burek": img("pot.jpg"), "Skyr oats with blueberries": null };
-    p = await open(); await PICS(p, pics); await shot(p, "n-2a");
+    p = await open(); await PICS(p, pics); await ORDER(p); await shot(p, "n-2a");
     console.log("height", await p.evaluate(() => document.documentElement.scrollHeight));
     await p.context().close();
     // the same at 360 px in German
-    p = await open(360, "de"); await PICS(p, pics, false); await shot(p, "n-2b"); await p.context().close();
+    p = await open(360, "de"); await PICS(p, pics, false); await ORDER(p, false); await shot(p, "n-2b"); await p.context().close();
   } catch (e) { console.log("ERR", e.message.slice(0, 400)); }
   await b.close(); server.kill(); process.exit(0);
 })();
