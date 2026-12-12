@@ -135,6 +135,24 @@
       "open": "[\"Proposed: the list stays open after the first food, the same list under the plate's foods, with its X to close; + Add more to your plate only once it is closed. To draw.\", \"The same holds in Recipe builder if it becomes the Plate (DT364).\"]"
     },
     {
+      "id": "B182",
+      "title": "A barcode Open Food Facts does not know says the database is unavailable",
+      "epic": "trust",
+      "state": "next",
+      "why": "Coach Milan 12 December 2026, on his phone: a scanned barcode gave Product database unavailable. Try a label photo or manual entry.",
+      "opportunity": {
+        "from": "Coach Milan 12 December 2026, 18:36 and 18:40, on his phone, with a screenshot: reading a barcode came back with an error.",
+        "job": "Scan a pack and get its food, or know at once what to do instead.",
+        "kind": "Could not do it, a bug: the message blames the database when the product is only missing from it.",
+        "why_now": "Every scan of a product Open Food Facts lacks ends this way, and the message sends the person away from the next step."
+      },
+      "problem": "Our server reads every answer of Open Food Facts that is not 200 as the database being down. Open Food Facts answers 404 for a barcode it does not know, and 429 or 503 when its read limits are passed (15 product reads a minute per address; our server is one address for every phone). Each ends as Product database unavailable. Reproduced 12 December 2026 on main (0.4.7) with the server's answers faked: 404, status 0, product not found, and 429 Too Many Requests, both give 502 and that message on Foods, Add a food, Barcode.",
+      "story": "When I scan a pack the database does not know, I want to be told so and to go straight to reading its label, so that I still get the food in.",
+      "open": [
+        "Opened 12 December 2026, 18:45 at his word (Yes. Bug ticket for the barcode issue). Reproduced; the cause is in server.ts, /api/product/:barcode, before the not found branch. Next: the proposal, then the board, then the Go."
+      ]
+    },
+    {
       "id": "DT364",
       "title": "The Plate grows by what is added: foods, a meal with a meal and day, a recipe with steps and portions",
       "epic": "plate",
