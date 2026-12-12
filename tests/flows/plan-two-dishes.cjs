@@ -37,7 +37,7 @@ const PORT = "3563";
   ok(await ask.locator(".pill-primary").count() === 1 && /Add as another dish/.test(await ask.locator(".pill-primary").innerText()), "D4: Add as another dish is the main button");
   ok(await ask.locator("button").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44)), "D4: the answers are 44 high");
   // ---- D7, changed by B151: no Cancel; No meal selected takes the plate out again
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(600);
   let m = (await h.plan(p))["2026-11-16"].lunch;
   ok(m.title === "Rice & Chicken breast" && !m.dishes && (await h.st(p)).items.length === 3 && await p.locator(".live-held").count() === 0, "D7, changed by B151: No meal selected: Monday's lunch is as it was, and the plate keeps its foods");
   // ---- D5: Add as another dish (changed by DT371: taking the meal off closed the sheet, so the pencil opens it again)
@@ -83,7 +83,7 @@ const PORT = "3563";
   m = (await h.plan(p))["2026-11-16"].lunch; s = await h.st(p);
   ok(m.title === "Skyr, Oats & Banana" && !m.dishes, "D6: Replace it: the plate takes its place");
   ok(s.meals.some((x) => x.title === "Rice & Chicken breast"), "D6: the meal that was there leaves the plan and stays in My recipes");
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(600);
   ok((await h.plan(p))["2026-11-16"].lunch.title === "Rice & Chicken breast", "D6, changed by B151: No meal selected after Replace it puts back what the meal held");
   await p.context().close();
 

@@ -89,7 +89,7 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).first().click(); await sleep(800);
     // changed by DT371 (0.4.5): the tap closes the sheet; the pencil opens it again on the chosen row
     await p.locator(".meal-line .plan-line-pen").click(); await sleep(500);
-    const offRow = p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on");
+    const offRow = p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on");
     ok(/^Dinner/.test(await line(p)) && await offRow.count() === 1, "AC3: Dinner is chosen: " + await line(p));
     const offLabel = await offRow.first().getAttribute("aria-label");
     ok(offLabel === "Take Dinner off", "AC3: the chosen meal's name says Take Dinner off to a screen reader");

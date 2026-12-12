@@ -54,7 +54,7 @@ const PORT = "3561";
   ok(/Dinner/.test(await p.locator(".readout-top").innerText()) && (await h.st(p)).pick === "meal:dinner", "A8: the result is for the dinner, as in 0.3.156");
   // ---- A7, changed by B150: the row No meal selected clears (changed by DT371: the pencil opens the sheet, the chosen row takes it off)
   await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300);
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(400);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(400);
   s = await h.st(p);
   ok(/^Choose a meal and a day Nothing counts until you choose\.( Savoury)?$/.test(await h.line(p).then((t) => t.replace(/ · /g, " "))) && !s.pick, "A7, changed by B150: the row No meal selected: no meal is set again: " + await h.line(p));
   await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300);
@@ -67,7 +67,7 @@ const PORT = "3561";
   ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: Monday's lunch is set; changed by DT371: the tag says In Plan: " + await h.line(p));
   ok(await p.getByRole("button", { name: /^Put it in/ }).count() === 0, "D2: the button Put it in Monday's lunch no longer exists");
   await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300); await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await p.waitForTimeout(300);
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(400);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(400);
   ok(/^Choose a meal and a day/.test(await h.line(p)) && !(await h.st(p)).pick, "A7, changed by B150: the row No meal selected clears a meal of another day too");
   // the last row, changed by B150: No meal selected took the place of Just looking; it is marked while no meal is set
   ok(await p.locator(".meal-line-open .pcal-looking").count() === 0 && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && !/Just looking/.test(await h.body(p)), "A3, changed by B150: the last row says No meal selected and is marked; nothing says Just looking");

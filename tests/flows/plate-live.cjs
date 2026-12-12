@@ -54,7 +54,7 @@ const PORT = "3571";
   await h.tab(p, "Plate");
   // ---- AC8: taking it back, in the same place, the opposite way
   await pen(p);
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(700);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(700);
   ok(!(await sheetOpen(p)) && (await eaten(p)).length === 0 && (await h.st(p)).items.length === 4 && await status(p) === "Draft" && /Choose a meal and a day/.test(await h.line(p)), "AC8: Lunch tapped again: nothing is logged, the plate stays on the Plate, a Draft, the sheet closed");
   // ---- AC2: a meal still ahead is a plan
   await pen(p); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700);
@@ -107,7 +107,7 @@ const PORT = "3571";
   ok(await sheetOpen(p) && await held.count() === 1 && /^Dinner already holds Lentil soup\./.test((await held.innerText()).replace(/\s+/g, " ").trim()), "AC9: a planned Dinner that holds Lentil soup asks, and the sheet stays open for the answer");
   plan = await h.plan(p);
   ok(plan["2026-11-15"].dinner.dishes?.length === 2, "AC9: until I say otherwise the plate is one more dish in the planned Dinner");
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on").first().click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(600);
   plan = await h.plan(p);
   ok(plan["2026-11-15"].dinner.title === "Lentil soup" && !plan["2026-11-15"].dinner.dishes, "AC8: Dinner tapped again takes the plate out of the plan; Lentil soup is Dinner again");
   await p.context().close();

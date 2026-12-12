@@ -11,7 +11,7 @@ const closeMeal = require("./close-meal.cjs");
 module.exports = async (page) => {
   if (!(await page.locator(".meal-line-open").count())) { await page.locator(".meal-line .plan-line-pen").click(); await page.waitForTimeout(300); }
   // DT371: on a plate you build the chosen row itself takes the meal off (its name says Take Dinner off), and the sheet closes
-  const off = page.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-row.on");
+  const off = page.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on");
   if (await off.count()) { await off.first().click(); await page.waitForTimeout(400); }
   await closeMeal(page); await page.waitForTimeout(300);
 };
