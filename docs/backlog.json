@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.8",
     "0.4.7",
     "0.4.6",
     "0.4.5",
@@ -121,8 +122,7 @@
     "0.3.152",
     "0.3.151",
     "0.3.150",
-    "0.3.149",
-    "0.3.148"
+    "0.3.149"
   ],
   "tickets": [
     {
@@ -138,7 +138,8 @@
       "id": "B182",
       "title": "A barcode Open Food Facts does not know says the database is unavailable",
       "epic": "trust",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.8",
       "board": "Stories326",
       "where": "Page 6",
       "why": "Coach Milan 12 December 2026, on his phone: a scanned barcode gave Product database unavailable. Try a label photo or manual entry.",
@@ -154,7 +155,8 @@
         "Opened 12 December 2026, 18:45 at his word (Yes. Bug ticket for the barcode issue). Reproduced; the cause is in server.ts, /api/product/:barcode, before the not found branch. Next: the proposal, then the board, then the Go.",
         "Proposal said 18:48; Coach Milan 18:54: Draw it. Drawn as board B182 (Stories326, canvas Page 6): AC1 to AC5, release 0.4.8, checks Middle. Waits for the Go. New words proposed: Not in the database yet. / Photograph the label / The database is busy. Try again in a minute, or photograph the label. / Barcode {code} · kept with this food.",
         "19:03: Photograph the label on the right. 19:11, Yes: the three messages name Open Food Facts in full (Not in Open Food Facts yet. / Open Food Facts is busy. Try again in a minute, or photograph the label. / Open Food Facts is not available. Try a label photo or manual entry.). AC1 to AC6; redrawn.",
-        "19:14: the ✕ in the top right corner. 19:16: add database (OFF is confusing); the button and the ✕ looked bad. 19:21, Draw so I can see: redrawn with the words and the ✕ on the first row and the button alone on its own row, on the right. Words now: Not in the Open Food Facts database yet. / The Open Food Facts database is busy. Try again in a minute, or photograph the label. / The Open Food Facts database is not available. Try a label photo or manual entry."
+        "19:14: the ✕ in the top right corner. 19:16: add database (OFF is confusing); the button and the ✕ looked bad. 19:21, Draw so I can see: redrawn with the words and the ✕ on the first row and the button alone on its own row, on the right. Words now: Not in the Open Food Facts database yet. / The Open Food Facts database is busy. Try again in a minute, or photograph the label. / The Open Food Facts database is not available. Try a label photo or manual entry.",
+        "Go 12 December 2026, 19:28. Branch pm408, merged as 0.4.8: checks Middle, 872 unit tests, 14 of 14 walkthroughs (new barcode-answers.cjs)."
       ]
     },
     {
