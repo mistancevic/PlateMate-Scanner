@@ -27,7 +27,7 @@ card = [
   ("Now, main 0.4.7", "One message for every failed lookup: Product database unavailable. Try a label photo or manual entry. To read the label I close it, open the camera again and switch to Label."),
   ("Proposed", "Three answers, three messages, each naming Open Food Facts (Coach Milan 19:11). Not found: Not in Open Food Facts yet., with Photograph the label. Busy: Open Food Facts is busy. Try again in a minute, or photograph the label., with the same button. A real outage: Open Food Facts is not available. Try a label photo or manual entry. The button opens the camera on Label with the barcode kept. Our server keeps each barcode's answer for 24 hours, so one pack asks Open Food Facts once."),
   ("Looked at, not chosen", "The short name OFF: nobody outside the code knows it, and the data's licence asks us to name the source; Open Food Facts in full. Open Food Facts' newest API (v3): the same limits, a bigger change. Asking Open Food Facts from each phone: its limit is then per phone, but the lookup leaves our server's checks and Members' foods. Reading the label at once, with no button: it opens the camera without being asked."),
-  ("Decision", "Coach Milan, 18:54: Draw it. 19:03: the button on the right. 19:11: Yes, name Open Food Facts in the three messages. The Go comes on this board."),
+  ("Decision", "Coach Milan, 18:54: Draw it. 19:03: the button on the right. 19:11: Yes, name Open Food Facts in the three messages. 19:14: the ✕ in the top right corner. The Go comes on this board."),
   ("3. The metric", ""),
   ("Counted", metric),
   ("Not shown by the pictures", "Foods, Add a food, Barcode: the same messages. Srpski and German at 360 px. The server's memory of a barcode for 24 hours (AC4)."),

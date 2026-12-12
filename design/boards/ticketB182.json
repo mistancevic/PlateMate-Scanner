@@ -46,6 +46,7 @@
     "Server, /api/product/:barcode: Open Food Facts' 404 with status 0 is Not in the database (404 to the app, kind missing); 429 and 503 are Busy (503 to the app, kind busy); any other error, or none in 12 seconds, is Down (502 to the app, kind down).",
     "The app shows the message by its kind, with Photograph the label for missing and busy. The button opens the camera on Label with the code kept; the label read goes in with that barcode.",
     "Photograph the label sits on the right, under the message's words: the main step on the right (Coach Milan, 12 December 2026, 19:03).",
+    "The ✕ sits in the top right corner, beside the first line, in every message of this kind (the toast is one component; Coach Milan, 12 December 2026, 19:14).",
     "The server keeps each barcode's answer, found or not found, for 24 hours, so the same pack asks Open Food Facts once (its limit: 15 product reads a minute per address; our server is one address for every phone).",
     "New words, proposed and named with Open Food Facts (Coach Milan 19:11): Not in Open Food Facts yet. / Photograph the label / Open Food Facts is busy. Try again in a minute, or photograph the label. / Open Food Facts is not available. Try a label photo or manual entry. / Barcode {code} · kept with this food.",
     "The same messages on Foods, Add a food, Barcode: the same server answer and the same toast.",

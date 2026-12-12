@@ -28,7 +28,8 @@ const mode = (m) => fs.writeFileSync("/tmp/offmode", m);
   // the new message, drawn into the real toast: its words and, when given, one button, on the right (the main step on the right, DT289)
   const NEWMSG = (p, text, btn) => p.evaluate(([text, btn, OUT]) => { const t = document.querySelector(".notice.toast"); if (!t) return false; t.firstChild.textContent = text;
     if (btn) { const bt = document.createElement("button"); bt.className = "pill pill-small pill-primary"; bt.textContent = btn; bt.style.cssText = "display:block;margin:10px 0 0 auto"; const wrap = document.createElement("div"); wrap.style.cssText = "flex:1;display:flex;flex-direction:column"; wrap.append(t.firstChild.cloneNode(true), bt); t.firstChild.replaceWith(wrap); }
-    t.style.cssText += ";" + OUT; return true; }, [text, btn, OUT]);
+    // the ✕ in the top right corner, beside the first line (Coach Milan 19:14), not in the middle of the message's height
+    t.style.cssText += ";align-items:flex-start;" + OUT; const x = t.querySelector(":scope > button.icon"); if (x) x.style.cssText += ";align-self:flex-start;margin-top:-2px"; return true; }, [text, btn, OUT]);
   try { let p;
     // ---- B182.1 as it is: Photo of a meal or a pack, Barcode, the code, Use the code only: the database is unavailable
     p = await open(); await mark(p, ".way-photo", TAP); await shot(p, "a-1a"); await unmark(p);
