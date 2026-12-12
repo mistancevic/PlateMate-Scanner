@@ -154,9 +154,8 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     // changed by DT308.1 (0.3.157): the calendar behind the pencil: tomorrow, then its dinner; the tap closes it (no Done)
     await page.locator(".meal-line-open .pcal-day", { hasText: /^Tue 17$/ }).click(); await page.waitForTimeout(400);
     await page.locator(".meal-line-open .pcal-row", { hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(500);
-    ok(await page.locator(".meal-line-open").count() === 1, "changed by B150: the tap sets the meal and edit mode stays open");
-    await closeMeal(page); await page.waitForTimeout(300);
-    ok(await page.locator(".meal-line-open").count() === 0 && /^Dinner Tuesday, 17 November, 20:00 Goes into your plan\.$/.test(await line(page)), "behind the pencil: a tap on tomorrow's dinner sets it; the X closes the calendar");
+    // changed by DT371 (0.4.5, board Stories323): Meal and day is a sheet here too, and the tap on a meal is the last tap
+    ok(await page.locator(".meal-line-open").count() === 0 && /^Dinner Tuesday, 17 November, 20:00$/.test(await line(page)), "behind the pencil: a tap on tomorrow's dinner sets it and closes the sheet: " + await line(page));
     ok(await page.locator(".pa-screen").count() === 1, "the photo waits while you set the day and the meal");
     await toRead(page);
     t = await txt(page, ".read-view");

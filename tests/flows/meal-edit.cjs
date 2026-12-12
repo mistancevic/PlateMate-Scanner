@@ -120,7 +120,12 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   p = await h.open({ foods: ["Skyr", "Oats"] }); await edit(p);
   ok(await p.locator(open + " .pcal").count() === 1 && (await p.locator(open + " .pcal-day.on").innerText()).trim() === "Sun 15, today" && await p.locator(open + " .pcal-ref").count() === 0, "B150 AC13: a plate with no photo: edit mode opens on today, with no line about a photo");
   await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600);
-  ok(/^Dinner Sunday, 15 November, 20:00/.test(await ln(p)) && await p.locator(open + " .pcal-row.on .pcal-time").count() === 1, "B150 AC13: everything else is the same: Dinner is set at once, with its time as a field");
+  // changed by DT371 (0.4.5, board Stories323, AC7): on a plate without a photo the tap closes the sheet, and the time of a
+  // meal is changed in the Plan, not on the Plate: the row shows it as text
+  ok(/^Dinner Sunday, 15 November, 20:00/.test(await ln(p)) && await p.locator(open).count() === 0, "B150 AC13, changed by DT371: Dinner is set at once, and the sheet closes");
+  await edit(p);
+  ok(await p.locator(open + " .pcal-row.on .pcal-time").count() === 0 && /20:00/.test(await p.locator(open + " .pcal-row.on").innerText()), "DT371 AC7: on a plate without a photo the time shows as text, with no field");
+  await closeMeal(p);
   // ---- AC3: a photo that carries its own time
   p = await h.open({ foods: [], seed: (sd) => { sd.items = [{ id: "p1", food: F(sd, "Chicken"), grams: 180, locked: false, fromPhoto: true, est: { low: 140, high: 240 } }]; sd.title = "Grilled chicken"; sd.photo = { image: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", at: "2026-11-14T15:57:00+01:00", who: "ate", view: "read", namedAs: "Grilled chicken" }; } });
   await edit(p);

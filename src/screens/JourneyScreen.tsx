@@ -758,14 +758,15 @@ export function JourneyScreen(p: AppApi) {
     // B151: the tap is the whole decision. The plate counts in that meal or goes into the plan, by the clock.
     // DT371 (0.4.5): it is the last tap: the sheet closes, unless the meal holds a dish and asks Replace it or Add a dish
     const asks = liveTap(date, r.id ? calInfo(date).slots.find((x) => x.id === r.id) ?? null : null);
-    if (!asks && liveBase) { setLineOpen(false); setLineMore(false); setLineDay(null); }
+    // only where Meal and day is the sheet (liveOn); a photo waiting to be read keeps edit mode under the line (B150)
+    if (!asks && liveOn) { setLineOpen(false); setLineMore(false); setLineDay(null); }
   };
   // the row No meal selected: the meal and the day are off again; the moment is Regular meal again. Edit mode stays open.
   const clearMeal = () => {
     // B151 AC8: No meal selected takes the plate out of the meal, or out of the plan, again
     if (liveRec || livePlan) { liveUndo(); setLiveBack(true); } setLiveAsk(null);
     // DT371 AC5: the chosen meal tapped again is undone in the same place, and the sheet closes: the plate is a Draft again
-    if (liveBase) { setLineOpen(false); setLineMore(false); setLineDay(null); }
+    if (liveOn) { setLineOpen(false); setLineMore(false); setLineDay(null); }
     if (p.filling) p.setFilling(null); if (p.pick) p.setPick(null);
     if (state.photo?.meal) setState((s) => (s.photo ? { ...s, photo: { ...s.photo, meal: undefined } } : s));
     p.setMoment("regular");
@@ -2248,7 +2249,7 @@ export function JourneyScreen(p: AppApi) {
         {laterBlock}
         {/* the meal line with everything behind its pencil (0.3.156: in PlateMealLine.tsx); its state stays here and is handed in */}
         {plateMealLine({ calendar: lineOpen ? plateCal({ mode: "line", day: lineDayNow, setDay: setLineDay, more: lineMore, setMore: setLineMore, now: new Date(), today: todayKey, infoOf: calInfo, onPick: setMealFromLine,
-            marked: lineMarked, refLine: photoRef, timeEdit: liveBase ? undefined : setMealTime, looking: { on: !mealSet, tap: clearMeal } }) : null,
+            marked: lineMarked, refLine: photoRef, timeEdit: liveOn ? undefined : setMealTime, looking: { on: !mealSet, tap: clearMeal } }) : null,
           lineOpen, p, pdRef, pickTaste, set: p.pick === "exploring" && !p.filling ? null : mealSet, live: liveLine !== null ? { is: liveSet ? liveIs : null, line: liveLine, held: liveHeld } : undefined, setLineOpen: (v) => { setLineOpen(v); setLineMore(false); setLineDay(null); }, shownTaste, tasteHint })}
         {/* DT308.12n (0.3.157): the one line about the plate that was there, under the meal line */}
         {oldLine}

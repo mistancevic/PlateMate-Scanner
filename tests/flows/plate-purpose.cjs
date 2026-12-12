@@ -42,12 +42,12 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     ok(rows.join("|") === "Breakfast|Lunch|Dinner|Snack" && await page.locator(".for-row").count() === 0, "the whole line opens your calendar: today's meals, a snack and No meal selected: " + rows.join(", "));
     ok(await page.locator(".meal-line-open .pcal-row.on").count() === 0 && await page.locator(".meal-line-open .pcal-looking").count() === 0, "changed by DT364 A: no row is marked and there is no row No meal selected: no meal is a guess");
     ok(await page.locator(".chef-line").filter({ hasText: "What kind of moment?" }).count() === 1 && await page.locator("p.label").filter({ hasText: "When is this for?" }).count() === 0, "the moment's question reads What kind of moment?, in Chef Mealan's line (DT213)");
-    ok(await page.locator(".plan-line-done").count() === 0 && await page.locator(".plan-line-close.on").count() === 1, "changed by B150: while the calendar is open the pencil is an X; no Done");
+    ok(await page.locator(".plan-line-done").count() === 0 && await page.locator(".meal-sheet-top .plan-line-close").count() === 1, "changed by DT371: the calendar is a sheet with its ✕ in its head; no Done");
     await closeMeal(page); await page.waitForTimeout(300);
     ok(await page.locator(".meal-line-open").count() === 0 && /^Choose a meal and a day\b/.test(await line()) && !/Make it a/.test(await page.locator("main").textContent()), "the X closes it with no meal set: not sized for a meal, and nothing offers to make it a meal");
     await page.locator(".plan-line-pen").click(); await page.waitForTimeout(300);
     await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(300);
-    ok(await page.locator(".meal-line-open").count() === 1 && await page.locator(".plan-line-x").count() === 0, "changed by B150: the tap sets the meal and keeps edit mode open; no X that takes the meal off");
+    ok(await page.locator(".meal-line-open").count() === 0 && await page.locator(".plan-line-x").count() === 0, "changed by DT371: the tap sets the meal and closes the sheet; no X that takes the meal off");
     await closeMeal(page); await page.waitForTimeout(300);
     ok(/^Dinner\s+\w+, \d+ \w+, \d\d:\d\d$/.test(await line()), "Dinner: the line says the meal, the day, date and time: " + await line());
     ok(await page.locator(".meal-line-open").count() === 0 && await page.locator(".plan-line-pen").count() === 1, "closed, the line keeps its pencil");
@@ -55,13 +55,22 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     await page.locator(".row-food").filter({ hasText: "Skyr, natural" }).getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(500);
     ok(await page.getByRole("button", { name: "Fit to my target" }).count() === 1 && /Dinner is about/.test(await page.locator(".plate-card").textContent()), "the plate is sized for dinner: Dinner is about, Fit to my target");
     // changed by DT312 (0.3.201): the Plate's main step, then I ate it › on Today, then How was it? › for the taste (cook-eat.cjs)
-    await require("./cook-eat.cjs").all(page, { taste: "Good" }); await page.waitForTimeout(600);
+    // changed by DT371 (product model 3.0, R9): at 12:30 Dinner is ahead, so the plate is planned; a planned meal counts only
+    // once I say I ate it on Today. The clock moves to 20:30 while Today shows, and Today's I ate it eats it
+    { const x = page.locator(".add-more-top button").first(); if (await x.count()) { await x.click(); await page.waitForTimeout(300); } }
+    await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(600);
+    await page.clock.setFixedTime(new Date("2026-10-18T20:30:00"));
+    await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(400);
+    await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
+    await page.locator("main").getByRole("button", { name: /^I ate it/ }).first().click(); await page.waitForTimeout(1500);
+    await require("./cook-eat.cjs").how(page, { taste: "Good" }); await page.waitForTimeout(600);
     if (!/today/.test(page.url())) { await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(600); }
     // R5 (Milan 17:23 to 19:00, board RS13): which meal it was is its own line; By the plan is its mark
     const nums = (await page.locator(".log-card .meal-which").first().textContent()).trim() + " · " + (await page.locator(".log-card .plan-mark").first().textContent()).trim();
     ok(/^Dinner\b/.test(nums) && /[Bb]y the plan$/.test(nums), "Today counts it as dinner, by the plan: " + nums);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
-    ok(/^Choose a meal and a day\b/.test(await line()), "after saving, a new plate starts with no meal set again: " + await line());
+    // changed by DT371: the plate eaten on Today is no longer the plan's, and no meal is set on it (its foods stay; slice C)
+    { const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); ok(!st.plannedAt && !(st.recorded && st.recorded.live) && !st.pick, "after I ate it on Today, the plate on the Plate has no meal set again"); }
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   await b.close(); server.kill();
