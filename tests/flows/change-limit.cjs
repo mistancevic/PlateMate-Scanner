@@ -2,6 +2,7 @@
 // After 20 seconds the slow line shows with Stop; Stop ends it, the plate stays as it was, and the app says Stopped. Nothing
 // changed. At one minute in all it ends by itself and says Chef Mealan took too long. A refresh never leaves it running.
 // Never rewrite these lines to fit a change.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -29,9 +30,8 @@ const fritters = { url: "https://sallysbakingaddiction.com/homemade-apple-fritte
     await require("./adult.cjs")(page);
     await page.goto("http://127.0.0.1:3222/"); await page.clock.runFor(1500);
     await require("./chef.cjs").toPlate(page); await page.clock.runFor(500);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.clock.runFor(300);
-    await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.clock.runFor(1500);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.clock.runFor(1500);
+    await require("./recipe-in.cjs")(page, { link: fritters.url, read: true, tick: (ms) => page.clock.runFor(ms) });
+    await require("./recipe-in.cjs").toPlate(page, { tick: (ms) => page.clock.runFor(ms) }); await page.clock.runFor(1500);
     return page;
   };
   const toast = (page) => page.locator(".toast").textContent().catch(() => "");

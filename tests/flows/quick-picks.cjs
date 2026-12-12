@@ -29,7 +29,8 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   ok(await page.locator(".from-list .macro-group").count() === 0 && (await page.locator(".from-list .row-food .row-text b").allTextContents()).some((n) => n.includes(lastName)), "typing searches all foods");
   await (await require("./more.cjs")(page)).fill(""); await page.waitForTimeout(200);
   await page.getByRole("button", { name: "See all foods" }).click(); await page.waitForTimeout(300);
-  ok(await page.getByText(/Find a food/).count() >= 1, "All foods opens Foods");
+  // changed by DT372 (0.4.6, AC7): See all foods opens the whole list in place, inside the box; I stay on the Plate
+  ok(/\/plate$/.test(page.url()) && await page.getByRole("button", { name: "Show fewer" }).count() === 1, "See all foods opens the whole list in place (changed by DT372)");
   console.log(errs.length ? "FAIL page errors: " + errs.join("; ") : "ok   no page errors"); if (errs.length) fail++;
   await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await b.close(); server.kill(); process.exitCode = fail ? 1 : 0;

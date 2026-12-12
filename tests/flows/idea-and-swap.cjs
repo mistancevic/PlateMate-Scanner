@@ -64,7 +64,7 @@ const IDEA = { idea: { title: "Cheesecake cup", why: "Creamy and sweet like chee
     const under = await page.evaluate(() => { const rows = document.querySelector(".plate-card .rows"); const add = document.querySelector(".add-more-open"); return !!rows && !!add && rows.compareDocumentPosition(add) & 4 && add.getBoundingClientRect().top - rows.getBoundingClientRect().bottom < 80; });
     ok(!!under, "+ Add more to your plate sits right under the last food"); // DT308 Release 2 (0.3.155): was + Add a food
     await page.locator(".add-more-open").click(); await page.waitForTimeout(300);
-    await page.getByLabel("Search all foods").fill("yog"); await page.waitForTimeout(500);
+    await page.getByLabel(/^Search (all )?foods$/).fill("yog"); await page.waitForTimeout(500);
     const here = page.locator(".add-more");
     ok(/Greek yogurt 2%/.test(await here.textContent()) && await here.getByRole("button", { name: "Take it" }).count() === 0, "the search opens there, with your foods; no Take it");
     const basic = here.locator(".row-basic").first();

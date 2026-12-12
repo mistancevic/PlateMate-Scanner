@@ -2,6 +2,7 @@
 // with the same block as the Plate (Screenshot and Link). The read shows the Nutrition table after the foods, on both screens,
 // with what the recipe says once, at the top. On Recipes it ends with Save in My recipes, which opens the recipe's page in
 // Recipes and puts nothing on the Plate. Never rewrite these lines to fit a change.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -53,11 +54,12 @@ const U = "http://127.0.0.1:3232";
     const st = await state();
     ok(st.meals.some((m) => m.title === "Homemade apple fritters" && m.stated?.kcal === 390) && st.items.length === 0, "saved in My recipes, with what it says; nothing on the Plate");
     ok(/Homemade apple fritters/.test(await page.locator(".rq").first().textContent()) && /Saved in My recipes/.test(await page.locator(".rq-landed").textContent()) && await page.locator(".rq-landed").getByRole("button", { name: "Recipes" }).count() === 1, "Save opens the recipe's page, in Recipes, with the way back to Recipes");
-    // the Plate has the same block: the same table, its own last step
+    // changed by DT372 (0.4.6, board Stories324): the Plate no longer reads recipes (its tiles are gone); the Chef's A recipe opens
+    // this same read on Recipes, so a recipe is read in one place only
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
-    ok(await page.locator(".in-card .nt-card").count() === 1 && await page.getByRole("button", { name: "Put it on my plate" }).count() === 1, "the Plate's read: the same Nutrition table, and Put it on my plate");
+    ok(await page.locator(".plate-card").getByRole("button", { name: /Recipe link|Recipe photo/ }).count() === 0, "DT372: the Plate has no Recipe link or Recipe photo any more");
+    await require("./recipe-in.cjs")(page, { link: fritters.url, read: true });
+    ok(await page.locator(".in-card .nt-card").count() === 1 && await page.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).count() === 1, "DT372: the Chef's A recipe opens the same read, with the Nutrition table and Save in My recipes");
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   await b.close(); server.kill();

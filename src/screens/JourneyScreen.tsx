@@ -16,7 +16,9 @@ import { carriedLists } from "../carry";
 import { tasteForReq } from "../tasteChips";
 import { useState, useEffect, useLayoutEffect, useRef, Fragment } from "react";
 import { tempsIn } from "../units";
-import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Image as ImageIcon, Link as LinkIcon, Mic, TriangleAlert, X } from "lucide-react";
+import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Mic, TriangleAlert, X, History } from "lucide-react";
+import { PartPicker } from "../components/PartPicker";
+import { PastMealsBox } from "../components/PastMealsBox";
 import { photoAdvice, ideaAdvice, aboutKcal, kcalRange, mealsOn, foodOfRead } from "../mealPhoto";
 import { dishWord } from "../components/PhotoAsk";
 import { hhmm } from "../photoAsk";
@@ -186,6 +188,9 @@ export function JourneyScreen(p: AppApi) {
   // DT214 (0.3.53): what Make and Eat collected lives with the cook, so leaving the Plate or closing the app loses nothing
   const ui0: CookUi = state.cook?.inView ? state.cook.ui ?? {} : {};
   const [q, setQ] = useState("");
+  // DT372 (0.4.6, AC5, AC7): the box Add foods shows the foods or my past meals; See all foods opens the whole list in place
+  const [boxView, setBoxView] = useState<"foods" | "past">("foods");
+  const [allList, setAllList] = useState(false);
   // the amounts before Fit: a mover that comes back unchanged means the plate was already above the target (0.2.7+r2)
   const [fitBefore, setFitBefore] = useState<Record<string, number> | null>(null);
   const [lineOpen, setLineOpen] = useState(false);
@@ -595,7 +600,7 @@ export function JourneyScreen(p: AppApi) {
   }
   const quick = quickPicks(state.foods.filter(p.inPlace), state.feedback);
   // DT308: three of your foods for each macro, the most used first
-  const macro = macroPicks(state.foods.filter(p.inPlace), state.feedback);
+  const macro = macroPicks(state.foods.filter(p.inPlace), state.feedback, Date.now(), allList ? 9999 : undefined);
   // DT115 (0.2.97): the swap list reaches the members' catalogue after your own foods: the same food in another state leads
   // (tuna in water for tuna in olive oil), only foods seen in your market or with a barcode (the same tin everywhere)
   const [swapMf, setSwapMf] = useState<{ id: string; foods: Food[] }>({ id: "", foods: [] });
@@ -799,7 +804,9 @@ export function JourneyScreen(p: AppApi) {
   const savedNowId = stateAll.photo?.saved ?? (stateAll.savedPlate && stateAll.savedPlate.sig === savedSig ? stateAll.savedPlate.id : undefined);
   useEffect(() => { const t = stateAll.title && stateAll.title !== "DaaM" ? stateAll.title.trim() : ""; if (!t || !savedNowId) return; const m = stateAll.meals.find((x) => x.id === savedNowId); if (m && m.title !== t) p.renameMeal(savedNowId, t); }, [stateAll.title, savedNowId]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT308.12n: the line about the plate that was there goes with the plate it speaks of: an emptied plate has none
-  useEffect(() => { if (stateAll.oldPlate && stateAll.items.length === 0 && !stateAll.photo && !inFlow) setState((s) => (s.oldPlate ? { ...s, oldPlate: undefined } : s)); }, [stateAll.oldPlate, stateAll.items.length, stateAll.photo, inFlow]); // eslint-disable-line react-hooks/exhaustive-deps
+  // DT372 (0.4.6): not while a recipe with what it makes is opening (openRecipe): its plate is empty for a moment, and the line
+  // with Undo belongs to it (a recipe from a link or a screenshot now comes from Recipes, Put it on the Plate)
+  useEffect(() => { if (stateAll.oldPlate && stateAll.items.length === 0 && !stateAll.photo && !inFlow && !stateAll.openRecipe) setState((s) => (s.oldPlate ? { ...s, oldPlate: undefined } : s)); }, [stateAll.oldPlate, stateAll.items.length, stateAll.photo, inFlow, stateAll.openRecipe]); // eslint-disable-line react-hooks/exhaustive-deps
   // R15 (0.2.41, board RS12): "whole" is the recipe as mapped, where a recipe starts on the plate
   const [pmode, setPmode] = useState<"whole" | "sized" | "recipe">(() => ui0.pmode ?? "sized");
   const [way, setWay] = useState<Way | null>(() => (ui0.way as Way) ?? null);
@@ -945,10 +952,6 @@ export function JourneyScreen(p: AppApi) {
     setMoreOpen(true);
     window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('input.plate-search'); box?.scrollIntoView({ behavior: "smooth", block: "center" }); box?.focus({ preventScroll: true }); }, 60);
   };
-  const PartChip = ({ value, onPick }: { value: string; onPick: (v: string) => void }) => {
-    const all = [...new Set([...plateParts, ...newParts, ...(value ? [value] : [])])];
-    return <select className="pt-chip pt-select" aria-label={w("plate.part")} value={value} onChange={(e) => onPick(e.target.value)}><option value="">{w("plate.noPart")}</option>{all.map((x) => <option key={x} value={x}>{x}</option>)}</select>;
-  };
   const mealNeed = share && share.kcal >= 150 && p.kind !== "dessert" ? share.kcal : null;
   chefHere.current = p.ai.on && step === "in" && !p.filling && !imported && items.length === 0 && !inFlow && !p.photoAsk && !state.photo;
   // DT243: a recipe's own unit (pancakes) stays as written, one of it by its trailing s; portions are the app's words, in count lines
@@ -1009,6 +1012,12 @@ export function JourneyScreen(p: AppApi) {
     if (on) { const it = items.find((i) => i.id === id); if (!it) return; setState((s) => ({ ...s, items: s.items.filter((i) => i.id !== id), optional: [...(s.optional ?? []), itemToOpt({ ...it, food: leanFood(it.food) })], portion: null })); }
     else { const o = opts.find((x) => x.id === id); if (!o) return; setState((s) => ({ ...s, items: [...s.items, { ...optToItem(o), optional: undefined }], optional: (s.optional ?? []).filter((x) => x.id !== id), portion: null })); }
   }
+  // DT372 (0.4.6, AC12): a part chosen in the picker; an optional food given a part goes on the plate in that part
+  const pickPart = (id: string, part: string) => {
+    const o = opts.find((x) => x.id === id);
+    if (!o) { setPartOf(id, part); return; }
+    setState((s) => ({ ...s, items: [...s.items, { ...optToItem(o), optional: undefined, part: part || undefined }], optional: (s.optional ?? []).filter((x) => x.id !== id), portion: null }));
+  };
   const habits = (() => {
     const n = new Map<string, number>();
     for (const fb of state.feedback.slice(0, 40)) for (const i of fb.meal?.items ?? []) n.set(i.food.name, (n.get(i.food.name) ?? 0) + 1);
@@ -1683,13 +1692,6 @@ export function JourneyScreen(p: AppApi) {
   // DT308 (0.3.154): the food list. On an empty plate it stands in the card under From the list; with foods on the plate it is Quick picks, as before
   // DT308 Release 2 (0.3.155): with foods on the plate the list lives inside + Add more to your plate: the search, what it
   // finds, See all foods and Add manually; the three foods per macro are for the empty plate
-  const addTiles = (
-          <div className="ways ways-tiles ways-three">
-            <label className="pill pill-small"><ImageIcon size={24} /> {w("plate.recipePhoto")}<input type="file" accept="image/*" multiple hidden onChange={(e) => { void recipeIn.addShots(e.target.files); e.target.value = ""; }} /></label>
-            <button type="button" className="pill pill-small" onClick={() => recipeIn.setInFlow({ kind: "link", url: "" })}><LinkIcon size={24} /> {w("plate.recipeLink")}</button>
-            <button type="button" className="pill pill-small mp-button" onClick={() => { setMoreOpen(false); if (p.ai.on) p.mealCamera(); else { setMode("label"); setCamera(true); } }}><Camera size={24} /> {w("plate.photoOrScan")}</button>
-          </div>
-  );
   // DT367 (0.4.1, finding F1): + Add keeps the list open and the row tapped where it was; ✓ On plate takes the food off again
   const holdRow = (id: string) => { const top = rowTop(id); keepRow.current = top === null ? null : { id, top }; window.setTimeout(() => { if (keepRow.current?.id === id) keepRow.current = null; }, 1500); };
   const addFromList = (f: typeof state.foods[number]) => { holdRow(f.id); setMoreOpen(true); add(f); };
@@ -1708,9 +1710,24 @@ export function JourneyScreen(p: AppApi) {
     holdRow(fs[fs.length - 1].id); setPicks(null); setMoreOpen(true); for (const f of fs) add(f);
   };
   const takeOff = (foodId: string) => { const it = lastOnPlate(items, foodId); if (!it) return; holdRow(foodId); remove(it.id); };
+  // DT372 (0.4.6, board Stories324): the two ways to a whole meal, in the empty state and as the first rows of the box Add
+  // foods on a filled plate. Photo of a meal or a pack opens the camera as the tile Photo or scan did (AC8); From my past
+  // meals turns the box to my meals (AC5)
+  const openPhoto = () => { setMoreOpen(false); if (p.ai.on) p.mealCamera(); else { setMode("label"); setCamera(true); } };
+  const pastMeals = (() => { const seen = new Set<string>(); return state.feedback.filter((f) => f.status === "eaten" && (f.meal?.items?.length ?? 0) > 0).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .filter((f) => { const k = f.meal.title.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); })();
+  const pastDay = (iso: string) => { const d = new Date(iso); return dayIn(getLang(), d) ?? d.toLocaleDateString(locOf(getLang()), { day: "numeric", month: "long" }); };
+  // AC6: some foods of a past meal are copied onto the plate with their amounts; the past meal stays as it is
+  const addCopies = (its: Ingredient[]) => { if (!its.length) return;
+    setState((s) => ({ ...s, items: [...s.items, ...its.map((i) => ({ ...structuredClone(i), id: uid(), locked: false, part: undefined, dish: undefined, optional: undefined, from: undefined }))], portion: null }));
+    setBoxView("foods"); setMoreOpen(true); };
+  const wayButtons = (<div className="add-ways">
+      <button type="button" className="pill pill-wide pill-action way-photo mp-button" onClick={openPhoto}><Camera size={20} aria-hidden="true" /> {w("plate.mealOrPack")}</button>
+      <button type="button" className="pill pill-wide pill-action way-past" onClick={() => { setMoreOpen(true); setBoxView("past"); }}><History size={20} aria-hidden="true" /> {w("plate.fromPastMeals")}</button>
+    </div>);
   const listBlock = (empty: boolean) => (<>
-        <b className="ways-head ways-head-second">{newEmpty ? w("plate.foods") : w("plate.fromTheList")}</b>
-        <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={w("plate.searchAll")} placeholder={newEmpty ? w("plate.searchAFoodToAdd") : w("plate.searchAll")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
+        {newEmpty && <b className="ways-head ways-head-second">{w("plate.foods")}</b>}
+        <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={newEmpty ? w("plate.searchAll") : w("plate.searchFoods")} placeholder={newEmpty ? w("plate.searchAFoodToAdd") : w("plate.searchFoods")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
         {picks && <small className="muted pick-line">{picks.length ? wn("plate.nTicked", picks.length) : w("plate.tickThenAdd")}</small>}
         <div className="rows">
           {/* R9 (0.2.33, boards RS4 and RS5): while a recipe is on the plate, only foods that go with the dish; one line names what was held back */}
@@ -1747,10 +1764,16 @@ export function JourneyScreen(p: AppApi) {
         {picks && <div className="pick-bar"><button type="button" className="pill pill-small pick-cancel" onClick={() => setPicks(null)}>{w("make.cancel")}</button>
           <button type="button" className="pill pill-wide pill-primary pick-add" disabled={!picks.length} onClick={addPicks}>{picks.length ? wn("plate.addNFoods", picks.length) : w("plate.tickTheFoodsToAdd")}</button></div>}
         <div className="button-row list-ends">
-          <button type="button" className="pill pill-small" onClick={() => setTab("foods")}>{w("plate.seeAllFoods")}</button>
+          {/* DT372 (0.4.6, AC7): See all foods opens the whole list in place; Show fewer closes it; I stay on the Plate */}
+          {newEmpty ? <button type="button" className="pill pill-small" onClick={() => setTab("foods")}>{w("plate.seeAllFoods")}</button>
+            : <button type="button" className="pill pill-small see-all" aria-expanded={allList} onClick={() => setAllList(!allList)}>{allList ? w("plate.showFewer") : w("plate.seeAllFoods")}</button>}
           <button type="button" className="pill pill-small" onClick={() => blank()}><Plus size={14} /> {w("plate.addManually")}</button>
         </div>
   </>);
+  // DT372: the box Add foods: my past meals, or the two ways (on a filled plate) and the foods
+  const boxBody = (withWays: boolean) => boxView === "past"
+    ? <PastMealsBox meals={pastMeals} dayOf={pastDay} onAdd={addCopies} onAllFoods={() => setBoxView("foods")} />
+    : <>{withWays && wayButtons}<div className="from-list">{listBlock(false)}</div></>;
   // DT307.1 (0.3.163, board DT307): Back to the photo, at the top of the read and once more at its end
   const backToPhoto = (cls: string) => <button type="button" className={`link ask-back ${cls}`} onClick={p.backToPhoto}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>;
   // DT307.1 (0.3.163, board DT307; Coach Milan 16 November, Go 18 November 19:13): one light row above the title
@@ -2201,7 +2224,16 @@ export function JourneyScreen(p: AppApi) {
   // DT349 (board B168 and DT349): the Plate's card is PdCard, the same component a recipe page uses (design rule D14)
   // DT364 A (0.3.218, board Stories320.6c): an empty plate shows the PD card complete in grey; its line takes you to the food search
   const toSearch = () => { setMoreOpen(true); window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('input.plate-search'); box?.scrollIntoView({ behavior: "smooth", block: "center" }); box?.focus({ preventScroll: true }); }, 60); };
-  const readoutEl = items.length === 0 ? (
+  // DT372 (0.4.6, board Stories324, DT372.2a; AC1; point 6 of its Go): an empty plate of my own shows the empty state in the PD
+  // card's place: a picture, Your plate is empty, one line, and the two ways one below the other. A photo's plate keeps the grey card
+  const plainEmpty = items.length === 0 && step === "in" && !newEmpty && !state.photo && !photoScreen;
+  const readoutEl = items.length === 0 ? (plainEmpty ? (
+    <div className="plate-empty-state">
+      <svg width="84" height="84" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" fill="#fff" stroke="#c9d6ee" strokeWidth="4" /><circle cx="66" cy="66" r="44" fill="#f4f7fd" stroke="#dbe4f4" strokeWidth="3" /></svg>
+      <b className="pes-title">{w("plate.yourPlateIsEmpty")}</b>
+      <small className="pes-line">{w("plate.addAFoodToSee")}</small>
+      {wayButtons}
+    </div>) :
     <PdCard fit="none" pd={null} kcal={null} grams={null} protein={null} title={w("plate.thisPlate")} line="" empty={{ label: w("plate.addAFoodToSee"), go: toSearch }} />
   ) : items.length > 0 ? (
     <PdCard fit={p.fitPd(pd)} pd={pd} kcal={t.calories ?? 0} grams={t.weight ?? 0} protein={t.protein ?? 0}
@@ -2393,7 +2425,7 @@ export function JourneyScreen(p: AppApi) {
         {items.length > 0 && numbersOpen && p.rates && <NumbersTable n={numbersOfTotals(t)} rates={p.rates} extra={extrasText(items)} weight={t.weight ?? null} day={dayNums} plan={planNow} />}
         {/* DT308.7 and DT310.3 (0.3.155): Fit to my target directly under the result: solid blue with Chef Mealan's hat when the
             plate misses your target, white with a blue border when it fits */}
-        {plainWays && items.length > 0 && <button className={`pill pill-wide fit-top${fitsTarget ? " pill-action" : " pill-primary"}`} onClick={makeAMeal}><ChefHat size={18} className="hat" /> {fit ? w("plate.fitAgain") : w("plate.fit")}</button>}
+        {plainWays && items.length > 0 && !partsMode && <button className={`pill pill-wide fit-top${fitsTarget ? " pill-action" : " pill-primary"}`} onClick={makeAMeal}><ChefHat size={18} className="hat" /> {fit ? w("plate.fitAgain") : w("plate.fit")}</button>}
         {/* B152 (0.3.216, board Stories318): the photo that went with the plate shows, with how much of it the photo is */}
         {joinedPhoto && items.length > 0 && (() => { const text = photoLine(joinedPhoto.part); return <ChefLine className="photo-on-plate" image={joinedPhoto.image} text={text} side={<button type="button" className="pill pill-small pill-danger-line pa-keep" onClick={() => setState((s) => ({ ...s, photo: undefined }))}>{w("plate.dropPhoto")}</button>} />; })()}
         {/* DT301 (0.3.149, board Stories223): an empty plate shows a plate with Nothing on the plate yet, and the four ways as
@@ -2402,15 +2434,17 @@ export function JourneyScreen(p: AppApi) {
             of the state, not a button. Under it one title, Add to your plate, and three tiles in one row, each an icon and a short
             name: Recipe photo, Recipe link, and Photo or scan on the right, where the thumb is. Then From the list. */}
         {/* DT364 A (0.3.218): the grey PD card above takes the place of the small picture of an empty plate */}
-        {items.length === 0 && !newEmpty && <b className="ways-head">{w("plate.addToYourPlate")}</b>}
-        {items.length === 0 && !newEmpty && addTiles}
+        {/* DT372 (0.4.6): the three tiles left the Plate; a recipe from a photo or a link starts from the Chef, A recipe (DT370) */}
         {/* DT308 Release 2 (0.3.155): with foods on the plate the old row of Manual, Scan, Photo of my meal and Say what you have
             is gone; the same three tiles and the list open under + Add more to your plate */}
         {chefOpen && <PlateChef p={p} need={mealNeed} target={pdRef} close={() => setChefOpen(false)} />}
         {/* Start from a recipe (0.2.16, board IM, IM1): only on an empty plate, because a recipe fills the plate */}
         {/* DT308: From the list, inside the card of an empty plate: the search of all foods, three of your foods for each
             macro, then See all foods and + Add manually */}
-        {items.length === 0 && <div className="from-list">{listBlock(true)}</div>}
+        {/* DT372 (0.4.6, AC2): under the empty state one box, Add foods, with no heading over its search; the same box as on a filled plate */}
+        {items.length === 0 && (plainEmpty
+          ? <div className="add-more add-box" role="group" aria-label={w("plate.addFoods")}><div className="add-more-top"><b>{w("plate.addFoods")}</b></div>{boxBody(false)}</div>
+          : <div className="from-list">{listBlock(true)}</div>)}
         {items.length + opts.length > 0 && (() => {
           // the plate's rows (0.2.19): in the dish's parts when it has them (IM15, IM18b), optional foods inside their part
           // DT82: the oil of a can sits with the can's row, set there; a can swapped for something else lets it stand alone
@@ -2432,7 +2466,15 @@ export function JourneyScreen(p: AppApi) {
             const oil = items.find((x) => x.from === i.id), k = aggregate([i, ...(oil ? [oil] : [])]).calories, n = Math.round((i.grams / (i.food.serving?.grams || i.grams)) * 10) / 10;
             return <div className="can-head" aria-label={w("plate.theCan", { can: i.food.pack.can })}><b>{i.food.pack.can}</b><small>{fmt(n, n % 1 ? 1 : 0)} {i.food.serving?.name ? (n === 1 ? i.food.serving.name : `${i.food.serving.name}s`) : w(n === 1 ? "plate.canWord" : "plate.cansWord")} · {w("plate.kcalInNumbers", { kcal: fmt(k, 0) })}</small></div>;
           };
-          const itemRow = (i: Ingredient) => heldOil(i) ? null : (
+          // DT372 (0.4.6, AC11, AC12): in the grouping mode a food has one control, its part picker: no grams, no lock, no Optional button
+          const pickerParts = [...new Set([...plateParts, ...newParts])];
+          const pickRow = (id: string, food: Ingredient["food"], name: string, part: string, optional: boolean) => (
+            <div className="row pt-row" key={id}>
+              <span className="thumb">{food.photo ? <img src={food.photo} alt="" /> : (food.icon || iconFor(name))}</span>
+              <div className="row-text"><b>{name}</b></div>
+              <PartPicker food={name} value={part} optional={optional} parts={pickerParts} onPart={(v) => pickPart(id, v)} onOptional={() => { if (!optional) setOptional(id, true); }} />
+            </div>);
+          const itemRow = (i: Ingredient) => heldOil(i) ? null : partsMode ? pickRow(i.id, i.food, cookName(foodName(i.food)).short, i.part ?? "", false) : (
               <Fragment key={i.id}>
               {canHead(i)}
               <SwipeRow onRemove={() => remove(i.id)} onSwap={() => setSwapId(i.id)}>
@@ -2444,8 +2486,7 @@ export function JourneyScreen(p: AppApi) {
                   <button className="name-link" onClick={() => setCardId(i.id)}>{cookName(foodName(i.food)).short}</button>
                   {/* DT88, DT91: how to weigh it, on its own line under the name: weigh it cooked, about 200 g raw */}
                   {!partsMode && weighLine(i.food.name) && <small className="weigh">{weighLine(i.food.name)}{rawHint(i.food.name, i.grams) ? `, ${rawHint(i.food.name, i.grams)}` : ""}</small>}
-                  {partsMode ? <small className="pt-chips"><PartChip value={i.part ?? ""} onPick={(v) => setPartOf(i.id, v)} /> <button type="button" className="pt-chip off" aria-pressed={false} onClick={() => setOptional(i.id, true)}>{w("plate.optional")}</button></small>
-                    : i.optional ? <small className="pt-wrap">{w("plate.optionalAdded")} <button className="link pt-inline" onClick={() => leaveOpt(i.id)}>{w("make.leaveItOut")}</button></small>
+                  {i.optional ? <small className="pt-wrap">{w("plate.optionalAdded")} <button className="link pt-inline" onClick={() => leaveOpt(i.id)}>{w("make.leaveItOut")}</button></small>
                     : i.fry ? <small>{takenUpShort()}</small>
                     : <small>{p.rates && i.food.calories ? <><span className="letters">{lettersOf(i.food, p.rates).join(" ")}</span> · </> : null}{i.food.calories === 0 ? w("plate.noEnergy") : pdText(density(i.food.protein, i.food.calories))} · {imported ? w("plate.amountYours") : i.locked ? w("plate.amountStays") : w("plate.amountChef")}</small>}
                 </div>
@@ -2472,7 +2513,7 @@ export function JourneyScreen(p: AppApi) {
               </Fragment>
           );
           const optRow = (o: PlateOpt) => partsMode
-            ? <div className="pt-opt" key={o.id}><span className="thumb thumb-sm">{o.food.icon || iconFor(o.name)}</span><span className="pt-opt-text"><b>{o.name}</b><small className="pt-chips"><PartChip value={o.part ?? ""} onPick={(v) => setPartOf(o.id, v)} /> <button type="button" className="pt-chip" aria-pressed={true} onClick={() => setOptional(o.id, false)}>{w("plate.optionalOn")}</button></small></span><b className="pt-opt-g">{fmt(o.grams, 0)} g</b></div>
+            ? pickRow(o.id, o.food, o.name, o.part ?? "", true)
             : <div className="pt-opt" key={o.id}><span className="thumb thumb-sm">{o.food.icon || iconFor(o.name)}</span><span className="pt-opt-text"><b>{o.name}</b><small>{o.note || (o.written ? w("plate.writtenOnRecipe", { written: o.written }) : w("plate.optionalLow"))}</small></span><b className="pt-opt-g">{fmt(o.grams, 0)} g</b><button className="pill pill-small" aria-label={w("plate.addName", { name: o.name })} onClick={() => addOpt(o)}>{w("plate.plusAdd")}</button></div>;
           const PartHead = ({ part }: { part: string }) => {
             const left = leftOut.find((l) => l.part === part);
@@ -2483,10 +2524,9 @@ export function JourneyScreen(p: AppApi) {
             return (
               <div className="pt-h" aria-label={w("plate.partAria", { part })}>
                 <span><b>{changed ? w("plate.partChanged", { part }) : part}</b><small>{nOpt ? wn("plate.foodsOptional", its.length, { opt: nOpt }) : wn("plate.foodsN", its.length)} · {w("plate.kcalN", { kcal: fmt(k, 0) })}{pdp !== null && k > 0 ? ` · ${pdText(pdp)}` : ""}{changed ? ` · ${triedNote(way)}` : ""}</small></span>
-                <span className="pt-acts">{changed ? <button className="link" onClick={backToOriginal}>{w("make.backToTheOriginal")}</button> : <>
-                  {p.ai.on && pdRef !== null && its.length > 0 && <button className="pill pill-small pill-action" disabled={!!wayBusy || !!way} onClick={() => void changePart(part)}>{wayBusy === part ? w("make.changingIt") : w("plate.change")}</button>}
-                  {canLeaveOut(items, part) && <button className="link" onClick={() => leavePart(part)}>{w("make.leaveItOut")}</button>}
-                </>}</span>
+                {/* DT372 (0.4.6, AC13; Coach Milan 11 December 16:57): a part's head has no button. Change and Leave it out of
+                    0.4.2 went: they sounded like Swap and Remove on the swipe. A part left out in 0.4.2 keeps Put it back */}
+                {changed && <span className="pt-acts"><button className="link" onClick={backToOriginal}>{w("make.backToTheOriginal")}</button></span>}
               </div>
             );
           };
@@ -2511,17 +2551,15 @@ export function JourneyScreen(p: AppApi) {
                 </div>
               </div>
             )}
-            {!dishes && (partsMode
-              ? <div className="pt-h pt-mode"><span><b>{w("make.parts")}</b><small>{w("make.tapAFoodSPart")}</small></span><span className="pt-acts">
-                  {naming === null ? <button className="pill pill-small pill-action" onClick={() => setNaming("")}>{w("make.newPart")}</button> : <input className="pt-new" autoFocus aria-label={w("make.nameOfTheNewPart")} placeholder={w("plate.partPlaceholder")} value={naming} onChange={(e) => setNaming(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { const v = naming.trim().slice(0, 30); if (v) setNewParts((l) => [...l, v.charAt(0).toUpperCase() + v.slice(1)]); setNaming(null); } }} onBlur={() => setNaming(null)} />}
-                  <button className="link" onClick={() => { if (plateParts.length) log("parts", { how: "set" }); setPartsMode(false); setNaming(null); setNewParts([]); }}>{w("make.done")}</button></span></div>
-              : null)}
-            {/* DT311 (0.3.157, board Stories246; Go 18 November 11:14): one row above the foods. Empty plate on the left, always in
-                the same place; Group into parts on the right when the plate shows it, on one line with room around its words */}
-            {items.length > 0 && <div className="plate-acts">
-              <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />
-              {!dishes && !partsMode && items.length + opts.length >= 2 && <button className="pill pill-small pill-action pt-open" onClick={() => setPartsMode(true)}>{plateParts.length ? w("plate.parts") : w("plate.groupIntoParts")}</button>}
-            </div>}
+            {/* DT372 (0.4.6, board Stories324, DT372.6 and 7; AC9, AC10, AC13): the list's own row, Foods · 2, directly above
+                the foods and under Fit to my target. Group into parts at its right end from the second food on; Edit parts once the
+                plate has parts. Tapped, the row reads Parts with one button, Done, in the same place, and one line under it */}
+            {items.length > 0 && (partsMode
+              ? <div className="foods-row pt-mode-row"><b className="foods-row-h">{w("make.parts")}</b>
+                  <button type="button" className="pill pill-small pill-action pt-done" onClick={() => { if (plateParts.length) log("parts", { how: "set" }); setPartsMode(false); setNaming(null); setNewParts([]); }}>{w("make.done")}</button></div>
+              : <div className="foods-row"><b className="foods-row-h">{w("plate.foodsRow", { n: items.length })}</b>
+                  {!dishes && items.length + opts.length >= 2 && <button type="button" className="pill pill-small pill-action pt-open" onClick={() => setPartsMode(true)}>{plateParts.length ? w("plate.editParts") : w("plate.groupIntoParts")}</button>}</div>)}
+            {partsMode && <small className="muted pt-line">{w("plate.choosePart")}</small>}
             {/* DT308 Release 2 (0.3.155, board Stories236, DT308.3): a dish is one row with its name and weight; its foods stand under it */}
             {dishTitle && !dishes && !grouped && !partsMode && <div className="dish-one"><b>{dishTitle}</b><small>{fmt(items.reduce((n, i) => n + i.grams, 0), 0)} g</small></div>}
             <div className={`rows${dishTitle && !dishes && !grouped && !partsMode ? " dish-foods" : ""}`}>
@@ -2537,18 +2575,17 @@ export function JourneyScreen(p: AppApi) {
                 </>}
             </div>
             {items.length > 0 && !partsMode && <small className="muted swipe-line">{w("plate.swipe")}</small>}
+            {/* DT372 (0.4.6, AC4): on a filled plate the box is one button, + Add foods; open, its first rows are the two ways */}
             {items.length > 0 && !partsMode && (moreOpen ? (
-              <div className="add-more" role="group" aria-label={w("plate.addMore")}>
-                <div className="add-more-top"><b>{w("plate.addMore")}</b><button type="button" className="icon" aria-label={w("plate.close")} onClick={() => { setMoreOpen(false); setQ(""); setPicks(null); }}><X size={22} /></button></div>
-                {addTiles}
-                <div className="from-list">{listBlock(false)}</div>
+              <div className="add-more" role="group" aria-label={w("plate.addFoods")}>
+                <div className="add-more-top"><b>{w("plate.addFoods")}</b><button type="button" className="icon" aria-label={w("plate.close")} onClick={() => { setMoreOpen(false); setQ(""); setPicks(null); setBoxView("foods"); setAllList(false); }}><X size={22} /></button></div>
+                {boxBody(true)}
               </div>
-            ) : <button type="button" className="pill pill-wide pill-action add-more-open" onClick={() => { setQ(""); setMoreOpen(true); }}>+ {w("plate.addMore")}</button>)}
+            ) : <button type="button" className="pill pill-wide pill-action add-more-open" onClick={() => { setQ(""); setBoxView("foods"); setMoreOpen(true); }}>+ {w("plate.addFoods")}</button>)}
             {/* DT308.7: Prepare it stands right under + Add more to your plate */}
             {!stepsOn && !state.builder && !liveOn && plainWays && items.length > 0 && !partsMode && !(finishedDish && (!p.filling || p.filling.mode === "eat")) && <button className={`pill pill-wide prepare-it${p.filling && p.filling.mode !== "eat" ? "" : " pill-primary"}`} onClick={keepAsIs}>{p.filling && p.filling.mode !== "eat" ? (fit ? w("plate.putItIn", { slot: slotV(p.filling) }) : w("plate.keepAsIs")) : w(readyNow() ? "plate.eatIt" : "plate.startCooking")}</button>}
             {/* DT308.11 (0.3.157, board Stories242): the plate ends with What do you do with it? */}
             {endShown && !partsMode && !stepsOn && !state.builder && endEl}
-            {liveEndShown && !partsMode && !stepsOn && !state.builder && liveEndEl}
             {/* IM12: a dish without parts: its optional foods in one list under the foods */}
             {!grouped && !partsMode && opts.length > 0 && (
               <div className="pt-optlist" aria-label={w("make.optionalNotOnThePlate")}>
@@ -2557,6 +2594,9 @@ export function JourneyScreen(p: AppApi) {
                 <small className="muted">{rec ? w("make.leftOutOfTheNumbers") : w("make.leftOutOfTheNumbers2")} {w("plate.addPutsOne")}</small>
               </div>
             )}
+            {/* DT372 (0.4.6, board Stories324, DT372.8; AC14): Empty plate throws work away, so it stands alone at the end of the
+                card, under a line, quiet, apart from + Add foods. It asks in place, Sure? Empty it; a tap anywhere else takes it back */}
+            {items.length > 0 && !partsMode && <div className="plate-empty-end"><ConfirmButton outside className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.sureEmptyIt")} onConfirm={emptyPlate} /></div>}
           </>);
         })()}
         {/* DT91 (0.2.88): the herbs and spices of Chef Mealan's dinner, under the foods, not counted */}
@@ -2653,6 +2693,9 @@ export function JourneyScreen(p: AppApi) {
             </>)}
           </section>
         )}
+        {/* DT372 (0.4.6, board Stories324, DT372.9; AC15): Save it to My recipes ends the recipe, so it is the last thing on the
+            Plate, after the Steps card when there is one, an outline button; Prepare it, for a plate to cook, stands with it */}
+        {liveEndShown && !partsMode && !stepsOn && !state.builder && liveEndEl}
         {/* DT127: under the gates, one line what to do with the plate in front of you, by code, and the buttons, the advice first */}
         {/* DT268 (0.3.118, board Stories201): an Exploring plate is kept as Served; its name, its dish, the next plate */}
         {state.photo && state.photo.who === "idea" && state.photo.served && items.length > 0 && <ServedOnPlate p={p} items={items} title={state.title && state.title !== "DaaM" ? state.title : autoTitle(items)} done={clearPlate} />}

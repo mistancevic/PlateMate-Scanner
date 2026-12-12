@@ -57,7 +57,7 @@ const U = "http://127.0.0.1:3239";
     ok(await what.getByRole("button").allTextContents().then((t) => t.join("|")) === "Savoury|Sweet, a DaaM|Both", "What is it?: Savoury, Sweet, a DaaM, Both");
     ok(await page.getByRole("radiogroup", { name: "Kind of plate" }).count() === 0 && await page.locator("main button", { hasText: /^Dessert$/ }).count() === 0, "Meal or Dessert is gone; a small thing is a Snack");
     ok(/Nothing picked: everything is offered/.test(await page.locator(".taste-hint").textContent()), "nothing picked: everything is offered");
-    const search = page.getByLabel(/^Search all (my )?foods$/);
+    const search = page.getByLabel(/^Search (all (my )?)?foods$/);
     const shown = async (q) => { await search.fill(q); await page.waitForTimeout(300); return page.locator(".rows .row-food").filter({ hasText: q }).count(); };
     ok(await shown("Nutella") > 0, "nothing picked: Nutella is offered");
     await what.getByRole("button", { name: "Savoury" }).click(); await page.waitForTimeout(300);

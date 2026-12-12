@@ -3,6 +3,7 @@
 // recipe's own numbers sit under ours. A sweetener with no energy and carbohydrate (erythritol) is a real food, counted as
 // polyols: read from a recipe, it never makes the stored data unreadable.
 // changed by B168 (0.3.193): the recipe page's PD card is the whole recipe as written; one serving is in the Nutrition table
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -46,9 +47,8 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   const readIn = async (page, rd) => {
     await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(rd) }));
     await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-    await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }]);
-    await page.waitForTimeout(500); await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+    await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
     await page.unroute("**/api/recipe/read");
   };
   const openRecipe = async (page, title) => { await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700); await page.getByText(title, { exact: true }).last().click(); await page.waitForTimeout(900); };

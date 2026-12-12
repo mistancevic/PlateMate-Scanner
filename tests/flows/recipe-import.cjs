@@ -10,6 +10,8 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs). no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters. Changed by DT311 too: Empty plate stands in the row above the foods, not at the top of the card.
 // changed by DT349 (0.3.193, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, whole grams
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the pizza is cooked in the one cook and logged with I ate it › on Today; Did the side work? is asked on the meal's page (How was it? ›); the cook ends on Today, so the recipe's page is opened from Recipes.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; screenshots and links come in
+// from the Chef, A recipe, are read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -71,11 +73,13 @@ const U = "http://127.0.0.1:3209";
   let t = await card();
   // Changed by story DT301 (0.3.149, board Stories223): the second part reads Have a recipe? Start from it; the buttons Use a screenshot, Paste a link
   // Changed by story DT308 (0.3.154, board Stories236): one heading, Add to your plate; the recipe's tiles are Recipe photo and Recipe link
-  ok(/Add to your plate/.test(t) && await page.locator(".plate-card").getByText("Recipe photo").count() === 1 && await page.locator(".plate-card").getByRole("button", { name: "Recipe link" }).count() === 1, "IM1: an empty plate: Add to your plate, with Recipe photo and Recipe link");
+  // Changed by DT372 (0.4.6, board Stories324): the tiles left the Plate; a recipe from screenshots or a link starts from the Chef, A recipe
+  ok(/Your plate is empty/.test(t) && await page.locator(".plate-card").getByText("Recipe photo").count() === 0 && await page.locator(".plate-card").getByRole("button", { name: "Recipe link" }).count() === 0, "IM1, changed by DT372: an empty plate: Your plate is empty, and no Recipe photo or Recipe link");
   ok(!/Empty plate/.test(t), "IM1: no Empty plate on an empty plate");
 
   // IM2: two screenshots, read in order
-  await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }, { name: "b.png", mimeType: "image/png", buffer: PNG }]);
+  await require("./chef.cjs").recipe(page); // DT372: the Chef, A recipe, Screenshot
+  await page.locator(".recipe-add-menu .ra-shot input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }, { name: "b.png", mimeType: "image/png", buffer: PNG }]);
   await page.waitForTimeout(800);
   t = await card();
   ok(/A recipe from screenshots/.test(t) && /2 pictures, read in this order/.test(t) && await page.locator(".in-thumb img").count() === 2, "IM2: the two pictures, in order, with Read them");
@@ -92,7 +96,7 @@ const U = "http://127.0.0.1:3209";
   ok(/The whole recipe: 2,330 kcal/.test(await card()), "0.2.17: Add it puts it into the numbers");
   await page.getByRole("button", { name: "Leave it out" }).click(); await page.waitForTimeout(200);
   ok(/2 balls on the recipe · converted/.test(t) && /no amount on the recipe · guessed/.test(t) && /500 g on the recipe/.test(t), "IM3: every line says where its amount came from");
-  await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(900);
+  await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(900);
   await require("./set-meal.cjs")(page);
   // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
   await page.locator(".in-portion").getByRole("button", { name: "Sized for your dinner" }).click(); await page.waitForTimeout(500);
@@ -103,7 +107,7 @@ const U = "http://127.0.0.1:3209";
   ok(JSON.stringify(await grams()) === JSON.stringify([210, 83, 105, 8, 2]), `IM4: sized for dinner: every food scaled the same way (${await grams()})`);
   ok(/Sized for your dinner/.test(t) && /One pizza, as the recipe makes it/.test(t) && /One pizza is 1,121 kcal\. Your dinner is about 933\. Sized for it: 84% of one pizza\./.test(t), "IM4: two portions to pick from, with what each is");
   ok(/4\.2/.test(await page.locator(".plate-card .readout").textContent()), "IM4: PD 4.2, said in the readout (4.1 for the whole recipe; the amounts to the gram)");
-  ok(/Empty plate/.test(await page.locator(".plate-card .plate-acts").textContent()) && !/Empty plate/.test(await page.locator(".plate-card .card-top").textContent()) && await page.locator(".plate-card .ways .ways-empty").count() === 0, "IM1b, changed by DT311 (0.3.157): Empty plate stands in the row above the foods, out of the row that adds foods");
+  ok(/Empty plate/.test(await page.locator(".plate-card .plate-empty-end").textContent()) && !/Empty plate/.test(await page.locator(".plate-card .card-top").textContent()) && await page.locator(".plate-card .ways .ways-empty").count() === 0, "IM1b, changed by DT372: Empty plate stands alone at the end of the card, apart from what adds foods");
   ok(/Under your PD 6\.4\. Make it as it is, or fit it one of two ways:/.test(t), "IM4: under the target: two ways to fit it (wording of board PF, A6, 0.2.35)");
   let s = await st();
   const m = s.meals[0];
@@ -159,8 +163,7 @@ const U = "http://127.0.0.1:3209";
 
   // IM7: an Instagram link: the real server refuses it, with the next step
   await page.unroute("**/api/recipe/read");
-  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
-  await page.locator(".plate-card").getByRole("button", { name: "Link" }).click();
+  await require("./chef.cjs").recipe(page); await page.locator(".recipe-add-menu .ra-link").click(); await page.waitForTimeout(500); // DT372: the Chef, A recipe, Link
   await page.locator(".in-card input").fill("https://www.instagram.com/p/abc123/");
   await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);
   t = await card();

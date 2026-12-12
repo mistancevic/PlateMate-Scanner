@@ -1,6 +1,7 @@
 // Counted foods (0.2.24, canvas board CT, CT1 to CT5; Milan 17 October 2026, 16:20 to 16:34). Eggs are counted by size, not
 // grams: the read card says 2 eggs, L · 122 g; your slice says ¼ egg; the recipe page counts them. On your own plate eggs
 // move one at a time with − and +, and the size changes the grams. A banana is counted by size too, or weighed.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -43,13 +44,12 @@ const U = "http://127.0.0.1:3216";
   const page = await open(seed);
   await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(read) }));
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-  await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }]);
-  await page.waitForTimeout(500); await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(900);
+  await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], read: true });
   const eggRead = page.locator(".in-card .row").filter({ hasText: "Eggs" });
   let t = (await eggRead.textContent()).replace(/\s+/g, " ");
   ok(/2 large on the recipe · counted, size L/.test(t) && /2 eggs/.test(t) && /L · 122 g/.test(t), `CT1: the read card counts the eggs: 2 eggs, L · 122 g (${t})`);
   await shot(page, "ct1", page.locator(".in-card .rows"));
-  await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+  await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
   const one = page.getByRole("button", { name: /One slice, as the recipe makes it/ }); if (await one.count()) { await one.click(); await page.waitForTimeout(500); }
   t = (await row(page, "Eggs").textContent()).replace(/\s+/g, " ");
   ok(/¼ egg/.test(t) && /L · 15 g/.test(t), `CT3: one slice is ¼ egg, L · 15 g (${t})`);

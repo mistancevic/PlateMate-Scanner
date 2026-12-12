@@ -7,6 +7,7 @@
 // Today; to eat them on other days, the recipe goes on Plan.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it is no page of its own. For a recipe, What you make, the original steps, Chef Mealan's way and the amounts for the whole recipe or just your plate are on the Plate; the slice is cooked in the one cook and logged with I ate it › on Today. Your own bowl in parts opens the cook on Get it ready in place of the checklist of parts. A mix of ready foods ends with Eat it ›; the three ways to eat it are gone.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -50,9 +51,8 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   const readIn = async (page, rd, pick) => {
     await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(rd) }));
     await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-    await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }]);
-    await page.waitForTimeout(500); await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+    await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
     // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
     if (pick) { await page.locator(".in-portion").getByRole("button", { name: pick }).click(); await page.waitForTimeout(500); }
     await page.unroute("**/api/recipe/read");

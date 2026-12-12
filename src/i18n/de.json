@@ -20334,7 +20334,7 @@
       "checked": true
     },
     "howto.photoLog.s1": {
-      "text": "Tipp auf dem Teller auf Foto oder Scan.",
+      "text": "Tipp auf dem Teller auf Foto einer Mahlzeit oder Packung.",
       "checked": true
     },
     "howto.photoLog.s2": {
@@ -21918,7 +21918,7 @@
       "checked": true
     },
     "recipein.aRecipePageFromAPhoto": {
-      "text": "Eine Rezeptseite von einer Website. Links von Instagram und TikTok brauchen eine Anmeldung, deshalb öffnen sie sich bei uns nicht: Tipp dort auf Rezeptfoto.",
+      "text": "Eine Rezeptseite von einer Website. Links von Instagram und TikTok brauchen eine Anmeldung, deshalb öffnen sie sich bei uns nicht: Tipp dort auf Screenshot.",
       "checked": true
     },
     "plate.addMore": {
@@ -23887,6 +23887,66 @@
     },
     "plate.statusInPlan": {
       "text": "Im Plan",
+      "checked": true
+    },
+    "plate.yourPlateIsEmpty": {
+      "text": "Dein Teller ist leer",
+      "checked": true
+    },
+    "plate.mealOrPack": {
+      "text": "Foto einer Mahlzeit oder Packung",
+      "checked": true
+    },
+    "plate.fromPastMeals": {
+      "text": "Aus meinen früheren Mahlzeiten",
+      "checked": true
+    },
+    "plate.addFoods": {
+      "text": "Lebensmittel hinzufügen",
+      "checked": true
+    },
+    "plate.searchFoods": {
+      "text": "Lebensmittel suchen",
+      "checked": true
+    },
+    "plate.searchMyMeals": {
+      "text": "Meine Mahlzeiten suchen",
+      "checked": true
+    },
+    "plate.allFoods": {
+      "text": "Alle Lebensmittel",
+      "checked": true
+    },
+    "plate.selectAll": {
+      "text": "Alle markieren",
+      "checked": true
+    },
+    "plate.showFewer": {
+      "text": "Weniger zeigen",
+      "checked": true
+    },
+    "plate.foodsRow": {
+      "text": "Lebensmittel · {n}",
+      "checked": true
+    },
+    "plate.editParts": {
+      "text": "Teile bearbeiten",
+      "checked": true
+    },
+    "plate.choosePart": {
+      "text": "Wähle für jedes Lebensmittel einen Teil",
+      "checked": true
+    },
+    "plate.newPartMenu": {
+      "text": "Neuer Teil…",
+      "checked": true
+    },
+    "plate.notOnPlateUntil": {
+      "text": "Nicht auf dem Teller, bis ich es hinzufüge",
+      "checked": true
+    },
+    "plate.sureEmptyIt": {
+      "text": "Sicher? Leeren",
       "checked": true
     }
   }

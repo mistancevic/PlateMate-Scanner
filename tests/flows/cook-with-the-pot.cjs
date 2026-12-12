@@ -4,6 +4,7 @@
 // from the pot; the recipe page's steps say the same. What you make and eat still counts what the food takes up, an estimate.
 // Never rewrite these lines to fit a change.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it (the Prep page) is gone. What you make, the steps and Chef Mealan's way are on the Plate, with the same rule: the whole recipe heats the pot as the recipe writes it, just your plate keeps the pot, and what you make counts what is taken up.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -44,9 +45,8 @@ const U = "http://127.0.0.1:3227";
   try {
     await page.goto(U + "/"); await page.waitForTimeout(900);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs")(page, { link: fritters.url, read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200);
     // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
     await page.locator(".in-portion").getByRole("button", { name: "One fritter, as the recipe makes it" }).click(); await page.waitForTimeout(500);
     ok(/An estimate: taken up in frying/.test(await text(".plate-card .row:has-text('Vegetable oil')")), "the plate counts what is taken up, an estimate");

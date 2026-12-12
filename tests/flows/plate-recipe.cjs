@@ -89,7 +89,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(/3 foods, 3 steps · Finish it on the Plate/.test(await tile.innerText()), "AC6: its line: 3 foods, 3 steps · Finish it on the Plate");
     await shot(p, "draft-card");
     // a new plate does not remove it
-    await tab(p, "Plate"); await p.getByRole("button", { name: /Empty plate/ }).first().click(); await sleep(300); await p.getByRole("button", { name: /Tap again to empty/ }).first().click(); await sleep(900);
+    await tab(p, "Plate"); await p.getByRole("button", { name: /Empty plate/ }).first().click(); await sleep(300); await p.getByRole("button", { name: /Sure\? Empty it|Tap again to empty/ }).first().click(); await sleep(900);
     s = await st(p);
     ok(s.items.length === 0 && !s.steps && !s.draftId && s.meals.filter((m) => m.draft).length === 1, "AC6: a new plate does not remove the draft; the plate lets go of its steps");
     ok(await p.locator(".ps-makes").count() === 0 && await p.locator(".plate-end-recipe").count() === 0, "AC6: the new plate is not a recipe");

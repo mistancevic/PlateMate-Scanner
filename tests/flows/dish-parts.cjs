@@ -8,6 +8,7 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the bowl is made in the one cook, logged with I ate it › on Today (the marked meal), and saved in My recipes from How was it? › on its card (cook-eat.cjs).
+// Changed by DT372 (0.4.6, board Stories324): Leave it out and Change left the part's head (IM16b and IM16 are checked as gone); the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -61,9 +62,8 @@ const U = "http://127.0.0.1:3211";
       c("Cream cheese, light", g["Cream cheese"], "swap", "cheese", 150, 7.5, { was: "Cream cheese" }), c("Eggs", g["Eggs"], "same", "protein", 155, 13), c("Vanilla whey protein powder", g["Vanilla whey protein powder"], "same", "protein", 390, 78), c("Sweetener", g["Sweetener"], "same", "sweet", 0, 0), c("Raspberries", g["Raspberries"], "same", "fruit", 52, 1.2)] }) });
   });
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-  await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }]);
-  await page.waitForTimeout(500); await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);
-  await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+  await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], read: true });
+  await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
   // R15 (Milan 15:55 to 16:16, board RS12): the plate now starts with the whole recipe; this journey picks the portion it had.
   await page.locator(".in-portion").getByRole("button", { name: "One slice, as the recipe makes it" }).click(); await page.waitForTimeout(500);
   ok(JSON.stringify(await heads(page)) === JSON.stringify(["Base", "Filling", "Topping"]), `IM15: the plate in the recipe's parts (${await heads(page)})`);
@@ -71,21 +71,11 @@ const U = "http://127.0.0.1:3211";
   ok(/1 food, 1 optional/.test(top) && /Dark chocolate/.test(await text(page, ".plate-card .rows")) && await page.getByRole("button", { name: "Add Dark chocolate" }).count() === 1 && await page.locator(".pt-optlist").count() === 0, "IM15: the optional chocolate sits inside the topping, with + Add");
   const k0 = await kcalOf(page);
   ok(k0 === 284, `IM15: one slice, 284 kcal (${k0})`);
-  // IM16b: Leave it out on the base, then Put it back
-  await page.locator('.plate-card [aria-label="Part: Base"]').getByRole("button", { name: "Leave it out" }).click(); await page.waitForTimeout(400);
-  ok(JSON.stringify(await heads(page)) === JSON.stringify(["Base, left out", "Filling", "Topping"]) && await kcalOf(page) === 175 && !/Digestive biscuits/.test(await text(page, ".plate-card .rows")), `IM16b: the base left out with its numbers: 175 kcal (${await kcalOf(page)})`);
-  ok(await page.locator('.plate-card [aria-label="Part: Filling"]').getByRole("button", { name: "Leave it out" }).count() === 1, "IM16b: the filling can still go");
-  await page.locator('.plate-card [aria-label="Part: Filling"]').getByRole("button", { name: "Leave it out" }).click(); await page.waitForTimeout(300);
-  ok(await page.locator('.plate-card [aria-label="Part: Topping"]').getByRole("button", { name: "Leave it out" }).count() === 0, "IM16b: the last part with foods can't be left out");
-  await page.getByRole("button", { name: "Put it back" }).first().click(); await page.getByRole("button", { name: "Put it back" }).first().click(); await page.waitForTimeout(400);
-  ok(JSON.stringify(await heads(page)) === JSON.stringify(["Base", "Filling", "Topping"]) && await kcalOf(page) === k0, "IM16b: Put it back brings both back, as they were");
-  // IM16: Change on the filling
-  await page.locator('.plate-card [aria-label="Part: Filling"]').getByRole("button", { name: "Change" }).click(); await page.waitForTimeout(900);
-  ok(fit && fit.part === "Filling" && fit.items.every((i) => i.part) && fit.servings === 1, "IM16: Chef Mealan gets the part to change and every food's part, at this plate's grams");
-  ok((await heads(page))[1] === "Filling, changed" && /Cream cheese, light/.test(await text(page, ".plate-card .rows")) && /chill the cake overnight/.test(await text(page, ".plate-card .rows")) && await kcalOf(page) === 237, `IM16: the filling changed, with its note: 237 kcal (${await kcalOf(page)})`);
-  ok(/Digestive biscuits/.test(await text(page, '.plate-card .pt-group:first-child')) && (await heads(page))[0] === "Base", "IM16: the base stays as the recipe makes it");
-  await page.getByRole("button", { name: "Back to the original" }).first().click(); await page.waitForTimeout(400);
-  ok(await kcalOf(page) === k0 && (await heads(page))[1] === "Filling", "IM16: Back to the original undoes it");
+  // Changed by DT372 (0.4.6, AC13; Coach Milan 11 December 16:57): a part's head has no button. Leave it out and Change on a
+  // part (IM16b, IM16) are gone from the Plate: they sounded like Remove and Swap on the swipe. Fit to my target stays the one
+  // button for fitting; a food kept off the plate is Optional in its part picker. A part left out before keeps Put it back
+  // (plate-empty.cjs).
+  ok(await page.locator(".plate-card .pt-group .pt-h").evaluateAll((hs) => hs.every((x) => x.querySelectorAll("button").length === 0)), "DT372 AC13: no button on a part's head: no Leave it out, no Change");
   // + Add inside a part: one slice's share
   await page.getByRole("button", { name: "Add Dark chocolate" }).click(); await page.waitForTimeout(400);
   ok(/Dark chocolate/.test(await text(page, '.plate-card .pt-group:nth-child(3)')) && /optional, added/.test(await text(page, ".plate-card .rows")) && await kcalOf(page) === 301, `IM12b: the chocolate in the topping, 3 g: 301 kcal (${await kcalOf(page)})`);
@@ -111,10 +101,14 @@ const U = "http://127.0.0.1:3211";
   await p2.goto(U + "/plate"); await p2.waitForTimeout(1300);
   const all = await kcalOf(p2);
   await p2.getByRole("button", { name: "Group into parts" }).click(); await p2.waitForTimeout(300);
-  for (const name of ["Rice", "Chicken", "Toppings"]) { await p2.getByRole("button", { name: "New part" }).click(); await p2.getByLabel("Name of the new part").fill(name); await p2.getByLabel("Name of the new part").press("Enter"); await p2.waitForTimeout(150); }
+  // changed by DT372 (0.4.6, AC11, AC12): each food has one part picker; New part… names a part and sets it; Optional is a choice in it
+  const pickPart = async (k, part) => { const r = p2.locator(".plate-card .pt-row").nth(k); await r.locator(".pp-button").click(); await p2.waitForTimeout(150);
+    const opt = r.getByRole("menuitemradio", { name: new RegExp("^" + part) });
+    if (await opt.count()) await opt.click(); else { await r.getByRole("menuitemradio", { name: /New part/ }).click(); await r.locator(".pp-new").fill(part); await r.locator(".pp-new").press("Enter"); }
+    await p2.waitForTimeout(200); };
   const pick = ["Rice", "Chicken", "Chicken", "Toppings", "Toppings"];
-  for (let k = 0; k < 5; k++) { await p2.locator(".plate-card .rows select.pt-select").nth(k).selectOption(pick[k]); await p2.waitForTimeout(120); }
-  await p2.locator(".plate-card .rows .swipe").nth(4).getByRole("button", { name: "Optional" }).click(); await p2.waitForTimeout(300);
+  for (let k = 0; k < 5; k++) await pickPart(k, pick[k]);
+  await pickPart(4, "Optional"); await p2.waitForTimeout(300);
   ok(await kcalOf(p2) === Math.round(all - 30 * 1.93), `IM18: Optional takes the sour cream out of the numbers (${await kcalOf(p2)})`);
   await p2.getByRole("button", { name: "Done" }).click(); await p2.waitForTimeout(400);
   ok(JSON.stringify(await heads(p2)) === JSON.stringify(["Rice", "Chicken", "Toppings"]) && /1 food, 1 optional/.test(await text(p2, '.plate-card [aria-label="Part: Toppings"]')) && await p2.getByRole("button", { name: "Add Sour cream" }).count() === 1, `IM18b: your bowl in its parts, the sour cream optional in Toppings (${await heads(p2)})`);

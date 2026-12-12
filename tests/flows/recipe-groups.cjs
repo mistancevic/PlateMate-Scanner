@@ -3,6 +3,7 @@
 // many foods, kcal and PD; a recipe without groups is one list. On the plate, a part whose last food is taken off stays
 // where it was, says No foods left in this part, and offers + Add a food to it; the next food put on the plate goes into
 // it. Never rewrite these lines to fit a change.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -35,21 +36,20 @@ const oneList = { url: "https://example.com/bowl/", recipe: { title: "Skyr bowl"
     const B = "http://127.0.0.1:3220";
     await page.goto(B + "/"); await page.waitForTimeout(900);
     const read = async (x) => { next = x; await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-      await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-      await page.getByLabel("Link to a recipe").fill(x.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200); };
+      await require("./recipe-in.cjs")(page, { link: x.url, read: true }); };
     const heads = (sel) => page.locator(`${sel} .pt-h`).evaluateAll((l) => l.map((e) => e.innerText.replace(/\s+/g, " ").trim()));
     await read(fritters);
     const h = await heads(".in-card");
     ok(h.length === 4 && /^Dough/.test(h[0]) && /^Filling/.test(h[1]) && /^For shaping and frying/.test(h[2]) && /^Glaze/.test(h[3]), "the read shows the recipe's four groups, in its order: " + h.join(" | "));
     ok(/^Dough 3 foods · [\d,]+ kcal · PD [\d.]+/.test(h[0]), "a group heading has its foods, kcal and PD, as on the plate: " + h[0]);
     ok((await page.locator(".in-card .pt-group").nth(3).locator(".row").count()) === 2, "each food sits under its own group");
-    ok(await page.getByRole("button", { name: "Put it on my plate" }).count() === 1, "the read still ends with Put it on my plate");
+    ok(await page.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).count() === 1, "the read still ends with its last step (changed by DT372: read on Recipes, Save in My recipes)");
     await page.locator(".in-card").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(400);
     await read(oneList);
     ok((await page.locator(".in-card .pt-h").count()) === 0 && (await page.locator(".in-card .row").count()) === 2, "a recipe without groups is one list");
     await page.locator(".in-card").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(400);
     await read(fritters);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200);
     ok((await heads(".plate-card")).some((x) => /^Glaze/.test(x)), "the plate has the Glaze part");
     // take the Glaze foods off, one by one, with a swipe to the right
     const glaze = () => page.locator(".plate-card .pt-group").filter({ has: page.locator('[aria-label="Part: Glaze"]') });
@@ -66,8 +66,8 @@ const oneList = { url: "https://example.com/bowl/", recipe: { title: "Skyr bowl"
     const add = glaze().getByRole("button", { name: "+ Add a food to Glaze" });
     ok(await add.count() === 1, "it offers + Add a food to Glaze");
     await add.click(); await page.waitForTimeout(500);
-    ok(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")) === "Search all foods", "the tap goes to the foods to pick from"); // DT308 Release 2 (0.3.155): the search opens under + Add more to your plate
-    await page.getByLabel("Search all foods").fill("Skyr"); await page.waitForTimeout(400);
+    ok(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")) === "Search foods", "the tap goes to the foods to pick from (changed by DT372: the box Add foods, Search foods)"); // DT308 Release 2 (0.3.155): the search opens under + Add more to your plate
+    await page.getByLabel(/^Search (all )?foods$/).fill("Skyr"); await page.waitForTimeout(400);
     const pick = page.locator(".row").filter({ hasText: "Skyr, natural" }).getByRole("button", { name: /Add/ }).first();
     await pick.click(); await page.waitForTimeout(700);
     const g2 = await glaze().textContent();

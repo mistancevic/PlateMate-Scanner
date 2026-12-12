@@ -4,6 +4,7 @@
 // Plate, in place of a small line. On the recipe page the PD block sits under Where it came from. The Nutrition table has one
 // set of columns for the whole card: every number sits under its heading and none leaves the card. Never rewrite these lines
 // to fit a change.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -55,15 +56,13 @@ const U = "http://127.0.0.1:3233";
     const page = await open(seed);
     await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(read) }));
     await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(read.url);
-    await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(1000);
+    await require("./recipe-in.cjs")(page, { link: read.url, read: true, wait: 1000 });
     ok(await page.locator(".in-card .in-picture").getAttribute("src") === PHOTO && await page.locator(".in-card .in-picture").evaluate((i) => i.naturalWidth > 0), "the read shows the page's photo of the dish on top");
     ok(await before(page, ".in-card .in-picture", ".in-card .rq-readout") && /One fritter/.test(await page.locator(".in-card .rq-readout").textContent()) && /PD/.test(await page.locator(".in-card .rq-readout").textContent()), "then where it came from, then the PD block for one fritter");
     ok(!/One fritter: \d/.test(await page.locator(".in-card").textContent()), "the small PD line is gone");
     ok(/Sally's Baking Addiction/.test(await page.locator(".in-card").textContent()) && !/&#039;/.test(await page.locator(".in-card").textContent()), "where it came from reads as letters");
     const readFit = await tableFits(page, ".in-card"); ok(readFit === "ok", "the read's Nutrition table: numbers line up, none leaves the card " + readFit);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
     const recipe = st.meals.find((m) => /Apple Fritters/.test(m.title));
     ok(recipe?.source?.photo === PHOTO, "the recipe keeps the page's photo with where it came from, for you only");
@@ -77,8 +76,7 @@ const U = "http://127.0.0.1:3233";
     const p2 = await open(seed);
     await p2.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ recipe: read.recipe }) }));
     await p2.goto(U + "/plate"); await p2.waitForTimeout(1300);
-    await p2.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: ICON }]);
-    await p2.waitForTimeout(600); await p2.getByRole("button", { name: "Read it" }).click(); await p2.waitForTimeout(900);
+    await require("./recipe-in.cjs")(p2, { files: [{ name: "a.png", mimeType: "image/png", buffer: ICON }], read: true });
     ok(/^data:image\//.test(await p2.locator(".in-card .in-picture").getAttribute("src")), "from screenshots, the first screenshot is the picture");
     await p2.context().close();
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }

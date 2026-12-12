@@ -5,6 +5,7 @@
 // over the whole day, is asked once before it is logged; nothing is blocked. Never rewrite these lines to fit a change.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): I ate it › on Today logs one of the pieces at once; how many were eaten, what is left and the question for a big meal are on the meal's page (How was it? ›), where the Eat page had them. The landing line on the recipe's page is gone.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -42,9 +43,8 @@ const U = "http://127.0.0.1:3241";
   const CE = require("./cook-eat.cjs"); let whole = 0;
   const toMade = async () => {
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs")(page, { link: fritters.url, read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200);
     // changed by DT312 (0.3.201): the one cook, Cooked ›, I ate it › on Today, which logs one of them; how many you ate is
     // asked on the meal's page, How was it? ›
     whole = Number((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.reduce((s, i) => s + (i.food.calories * i.grams) / 100, 0))).toFixed(0));

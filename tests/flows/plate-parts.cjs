@@ -7,6 +7,8 @@
 // link, and its line names the tile by its words. With a food on the plate, the plate keeps its 0.3.152 look.
 // Replaces the walkthrough of DT301 (0.3.149, board Stories223), whose four tiles and second heading are gone.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
+// Changed by DT372 (0.4.6, board Stories324; Coach Milan, Go 12 December 2026, 11:08): the empty Plate is the empty state in the
+// PD card's place, with Photo of a meal or a pack and From my past meals, then one box, Add foods. The tiles are gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -36,58 +38,49 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     ok(await title.count() === 1 && await title.inputValue() === "" && await title.getAttribute("placeholder") === "Meal title" && await pen.getAttribute("aria-label") === "Edit the title" && pb.width >= 44 && pb.height >= 44, "the top says Meal title in grey, with a pencil of at least 44 px; no name is guessed");
     await pen.click(); await page.waitForTimeout(200);
     ok(await title.evaluate((x) => document.activeElement === x), "the pencil opens the title to type");
-    // the card
-    ok(await card.locator(".plate-empty-pic").count() === 0 && await card.locator(".pd-empty").count() === 1 && /On your plate/.test(await card.innerText()) && /Add a food to see its PD and numbers/.test(await card.locator(".pd-empty").innerText()), "changed by DT364 A: the empty plate shows the grey PD card under On your plate, with Add a food to see its PD and numbers");
-    const heads = await card.locator(".ways-head").allInnerTexts();
-    ok(heads.join(" | ") === "Add to your plate | From the list", "two parts, each under its heading: " + heads.join(" | "));
-    const tiles = card.locator(".ways.ways-three > *");
-    const words = (await tiles.allInnerTexts()).map((x) => x.trim());
-    ok(words.join("|") === "Recipe photo|Recipe link|Photo or scan", "Add to your plate: three tiles, Photo or scan on the right: " + words.join(", "));
-    const boxes = await tiles.evaluateAll((xs) => xs.map((x) => { const r = x.getBoundingClientRect(), i = x.querySelector("svg").getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), h: Math.round(r.height), iconAbove: i.top < r.top + r.height / 2 }; }));
-    ok(boxes[0].y === boxes[1].y && boxes[1].y === boxes[2].y && boxes[0].x < boxes[1].x && boxes[1].x < boxes[2].x, "one row of three");
-    ok(boxes.every((x) => x.h >= 76 && x.iconAbove), "each tile 76 px or more, the icon above the word");
+    // the card, changed by DT372 (0.4.6, board Stories324, AC1 to AC8; Coach Milan, Go 12 December 11:08): the empty state in the
+    // PD card's place with the two ways, then one box, Add foods. The three tiles are gone; a recipe starts from the Chef
+    const es = card.locator(".plate-empty-state");
+    ok(await es.count() === 1 && /On your plate/.test(await card.innerText()) && /Your plate is empty/.test(await es.innerText()) && /Add a food to see its PD and numbers/.test(await es.innerText()), "changed by DT372: the empty plate shows the empty state under On your plate");
+    ok(await card.locator(".ways-head, .ways-three").count() === 0 && (await es.locator(".add-ways .pill").allInnerTexts()).map((x) => x.trim()).join(" | ") === "Photo of a meal or a pack | From my past meals", "changed by DT372: no heading and no tiles; the two ways: Photo of a meal or a pack, From my past meals");
     const m = await main();
-    ok(!/What are you craving|Find ideas|Fit to my target|Empty plate|Quick picks/.test(m) && await page.getByRole("button", { name: /^(Manual|Scan|Photo of my meal|Say what you have)$/ }).count() === 0 && await page.locator(".crave").count() === 0, "gone from the empty Plate: What are you craving?, his field, Manual, Scan, Photo of my meal, Say what you have, Fit to my target");
-    // From the list
-    const list = card.locator(".from-list");
-    ok(await list.getByLabel("Search all foods").count() === 1 && await list.locator("input.plate-search").getAttribute("placeholder") === "Search all foods", "From the list: Search all foods");
+    ok(!/What are you craving|Find ideas|Fit to my target|Empty plate|Quick picks|Recipe photo|Recipe link/.test(m) && await page.getByRole("button", { name: /^(Manual|Scan|Photo of my meal|Say what you have)$/ }).count() === 0 && await page.locator(".crave").count() === 0, "gone from the empty Plate: What are you craving?, Chef Mealan's field, Fit to my target, Empty plate, the old tiles");
+    // the box Add foods (it was From the list)
+    const list = card.locator(".add-box .from-list");
+    ok(await list.getByLabel("Search foods").count() === 1 && await list.locator("input.plate-search").getAttribute("placeholder") === "Search foods", "changed by DT372: the box Add foods: Search foods");
     const groups = await list.locator(".macro-group").allInnerTexts();
     const per = await list.evaluate((x) => { const out = []; for (const e of x.querySelectorAll(".rows > *")) { if (e.classList.contains("macro-group")) out.push(0); else if (e.classList.contains("row-food") && out.length) out[out.length - 1]++; } return out; });
     ok(groups.join(" | ") === "Protein | Carbs | Fat" && per.every((n) => n >= 1 && n <= 3), "three of your foods each for Protein, Carbs and Fat: " + groups.join(" | ") + " (" + per.join(", ") + ")");
     const ends = (await list.locator(".list-ends button").allInnerTexts()).map((x) => x.trim());
     ok(ends.join(" | ") === "See all foods | Add manually" && await list.locator(".list-ends button").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "then See all foods and Add manually, each at least 44 px: " + ends.join(" | "));
-    const order = await card.evaluate((x) => [".pd-empty", ".ways-three", ".from-list"].map((s) => x.querySelector(s).getBoundingClientRect().top));
-    ok(order[0] < order[1] && order[1] < order[2], "the order: the empty plate, Add to your plate, From the list");
+    const order = await card.evaluate((x) => [".plate-empty-state", ".add-box"].map((s) => x.querySelector(s).getBoundingClientRect().top));
+    ok(order[0] < order[1], "the order: the empty state, then the box Add foods");
     // Add manually opens the sheet for a food the list does not have
     await list.getByRole("button", { name: "Add manually" }).click(); await page.waitForTimeout(500);
     ok(await page.locator(".sheet-backdrop h2, [role=dialog] h2").filter({ hasText: "Manual" }).count() === 1, "Add manually opens the sheet for a food of your own");
     await page.keyboard.press("Escape"); await page.waitForTimeout(200);
     if (await page.locator(".sheet-backdrop").count()) { await page.locator(".sheet-backdrop").first().click({ position: { x: 10, y: 10 } }); await page.waitForTimeout(300); }
-    // See all foods opens Foods
+    // See all foods, changed by DT372 (AC7): the whole list in place; I stay on the Plate
     await page.goto(U + "/plate"); await page.waitForTimeout(1200);
-    await page.locator(".from-list").getByRole("button", { name: "See all foods" }).click(); await page.waitForTimeout(600);
-    ok(/\/foods$/.test(page.url()) || /My foods|Foods/.test(await page.locator(".topbar, header").first().innerText()), "See all foods opens Foods");
+    await page.locator(".add-box .from-list").getByRole("button", { name: "See all foods" }).click(); await page.waitForTimeout(600);
+    ok(/\/plate$/.test(page.url()) && await page.locator(".add-box").getByRole("button", { name: "Show fewer" }).count() === 1, "changed by DT372: See all foods opens the whole list in place");
     await page.goto(U + "/plate"); await page.waitForTimeout(1200);
-    // Recipe link opens the box for the link
-    await page.locator(".plate-card").first().getByRole("button", { name: "Recipe link" }).click(); await page.waitForTimeout(500);
-    ok(await page.getByLabel("Link to a recipe").count() === 1 && /tap Recipe photo there/.test(await main()), "Recipe link opens the box for the link; its line names the tile by its words");
-    await page.getByRole("button", { name: "Cancel" }).first().click(); await page.waitForTimeout(400);
-    // Photo or scan opens the camera
-    await page.locator(".plate-card").first().getByRole("button", { name: "Photo or scan" }).click(); await page.waitForTimeout(1500);
-    ok(await page.locator(".camera-modal").count() === 1 && (await page.locator(".cam-modes button[aria-pressed=true]").textContent()) === "Meal", "Photo or scan opens the camera, in Meal mode");
+    // Photo of a meal or a pack opens the camera (it was Photo or scan)
+    await page.locator(".plate-card").first().getByRole("button", { name: "Photo of a meal or a pack" }).click(); await page.waitForTimeout(1500);
+    ok(await page.locator(".camera-modal").count() === 1 && (await page.locator(".cam-modes button[aria-pressed=true]").textContent()) === "Meal", "Photo of a meal or a pack opens the camera, in Meal mode");
     await page.locator(".cam-round").first().click(); await page.waitForTimeout(500);
     // a food from the list: on the plate, and the plate keeps its look with foods
-    await page.locator(".from-list .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
+    await page.locator(".add-box .from-list .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-    // changed by DT367 (0.4.1, finding F1): the list stays open after + Add, inside + Add more to your plate; the empty plate's look is gone
-    ok(st.items.length === 1 && await page.locator(".pd-empty").count() === 0 && await page.locator(".ways-three").count() === await page.locator(".add-more .ways-three").count() && await page.locator(".add-more .from-list").count() === 1 && /Empty plate/.test(await main()) && await page.getByRole("button", { name: "Fit to my target" }).count() >= 1, "+ Add on a food puts it on the plate; with a food the plate keeps its look, with Fit to my target");
+    // changed by DT367 (0.4.1, finding F1): the list stays open after + Add; changed by DT372: in the box Add foods, whose first rows are the two ways
+    ok(st.items.length === 1 && await page.locator(".plate-empty-state").count() === 0 && await page.locator(".add-more .add-ways").count() === 1 && await page.locator(".add-more .from-list").count() === 1 && /Empty plate/.test(await main()), "a food from the list is on the plate; the box stays open, with the two ways first; Empty plate is there");
     // in Serbian and German
-    for (const [lang, a1, a2, a3] of [["sr-Latn", "Naziv obroka", "Dodaj na svoj tanjir | Sa liste", "Slika recepta | Link recepta | Slika ili skeniranje"], ["de", "Titel der Mahlzeit", "Auf deinen Teller legen | Aus der Liste", "Rezeptfoto | Rezeptlink | Foto oder Scan"]]) {
+    for (const [lang, a1, a2] of [["sr-Latn", "Naziv obroka", "Slika obroka ili pakovanja | Iz mojih ranijih obroka"], ["de", "Titel der Mahlzeit", "Foto einer Mahlzeit oder Packung | Aus meinen früheren Mahlzeiten"]]) {
       await page.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, lang);
       await page.goto(U + "/plate"); await page.waitForTimeout(1300);
       const c2 = page.locator(".plate-card").first();
-      const got = [await page.locator(".title-row .title-input").getAttribute("placeholder"), (await c2.locator(".ways-head").allInnerTexts()).join(" | "), (await c2.locator(".ways.ways-three > *").allInnerTexts()).map((x) => x.trim()).join(" | ")];
-      ok(got[0] === a1 && got[1] === a2 && got[2] === a3, `the empty Plate in ${lang}: ${got.join("; ")}`);
+      const got = [await page.locator(".title-row .title-input").getAttribute("placeholder"), (await c2.locator(".plate-empty-state .add-ways .pill").allInnerTexts()).map((x) => x.trim()).join(" | ")];
+      ok(got[0] === a1 && got[1] === a2, `the empty Plate in ${lang}: ${got.join("; ")}`);
     }
     await ctx.close();
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }

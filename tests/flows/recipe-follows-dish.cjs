@@ -3,6 +3,7 @@
 // both, and a food the dish's taste rejects is not offered, with one line saying why. The food goes into the part you add
 // it to. Chef Mealan's own offers follow the rule on any plate; on a plate of your own, what you search for and add stays
 // yours. Never rewrite these lines to fit a change.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -40,9 +41,8 @@ const tacos = { url: "https://example.com/chicken-tacos/", recipe: { title: "Chi
     return page;
   };
   const read = async (page, x) => { page.next = x; await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(x.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200); };
+    await require("./recipe-in.cjs")(page, { link: x.url, read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200); };
   const search = async (page, q) => { await (await require("./more.cjs")(page)).fill(q); await page.waitForTimeout(400); };
   const offered = (page, name) => page.locator(".row-food").filter({ hasText: name }).count();
   const line = (page) => page.locator(".held-back").textContent().catch(() => "");

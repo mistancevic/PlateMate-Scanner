@@ -3996,3 +3996,41 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .meal-sheet-top b { font-size: 17px; color: var(--brand-text); }
 .meal-sheet-top .plan-line-close { min-width: 44px; min-height: 44px; margin: -8px -8px -8px 0; color: var(--muted); }
 @media (min-width: 920px) { .meal-sheet { left: 118px; right: auto; top: 50%; bottom: auto; transform: translateY(-50%); width: 460px; max-height: 80vh; border-radius: 20px; } }
+
+/* DT372 (0.4.6, board Stories324): the empty state, the box Add foods, the Foods row, the grouping mode, Empty plate at the end */
+.plate-empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px 0 4px; }
+.plate-empty-state .pes-title { font-size: var(--fs-card); margin-top: 4px; }
+.plate-empty-state .pes-line { color: var(--muted); margin-bottom: 6px; }
+.plate-empty-state .add-ways { align-self: stretch; }
+.add-ways { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; }
+.add-ways .pill.pill-wide { margin: 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.add-box .add-more-top { min-height: 44px; }
+.add-more .from-list .rows { margin-top: 4px; }
+.see-all[aria-expanded="true"] { background: var(--tint); }
+.foods-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; margin: 10px 0 2px; border-bottom: 1px solid var(--line); }
+.foods-row .foods-row-h { font-size: var(--fs-card); }
+.foods-row .pt-open, .foods-row .pt-done { flex: none; display: inline-flex; align-items: center; margin: 0 0 0 auto; min-height: 44px; padding: 0 16px; white-space: nowrap; }
+.pt-line { display: block; margin: 6px 0 2px; }
+.pt-row { gap: 10px; }
+.pt-row .row-text { min-width: 0; flex: 1; }
+.pt-row .row-text b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.part-picker { position: relative; flex: none; max-width: 48%; }
+.part-picker .pp-button { min-height: 44px; min-width: 120px; max-width: 100%; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 10px 0 14px; border: 1.5px solid var(--line); border-radius: var(--r-control); background: var(--surface); font: inherit; font-weight: 600; color: var(--ink, inherit); cursor: pointer; }
+.part-picker .pp-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.part-picker .pp-button.is-opt { border-style: dashed; color: var(--muted); }
+.part-picker .pp-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 230px; max-width: 80vw; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 8px 24px rgba(20, 40, 80, .16); padding: 4px 0; }
+.part-picker .pp-opt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.part-picker .pp-opt.on { color: var(--brand); }
+.part-picker .pp-tick { width: 18px; flex: none; display: flex; }
+.part-picker .pp-text { display: flex; flex-direction: column; }
+.part-picker .pp-text small { color: var(--muted); font-weight: 400; }
+.part-picker .pp-new { margin: 4px 12px; width: calc(100% - 24px); min-height: 44px; box-sizing: border-box; }
+.plate-empty-end { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; display: flex; }
+.plate-empty-end .plate-empty-link { min-height: 44px; padding: 0 4px; margin-left: -4px; color: var(--muted); }
+.plate-empty-end .plate-empty-link.armed { color: #fff; padding: 0 14px; margin-left: 0; }
+.past-box .past-rows { margin-top: 4px; }
+.past-row { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; text-align: left; color: inherit; cursor: pointer; }
+.past-meal.on .past-row { border-bottom: 0; }
+.past-foods { padding: 0 0 10px 12px; border-bottom: 1px solid var(--line); }
+.past-foods .past-all { min-height: 44px; padding: 0 4px; }
+.past-foods .past-add { margin-top: 8px; }

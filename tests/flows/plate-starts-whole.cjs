@@ -6,6 +6,7 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): What you make is on the Plate, so the whole recipe on the plate says there that all of it is made; How to make it is no page of its own.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -44,9 +45,8 @@ const U = "http://127.0.0.1:3229";
   try {
     await page.goto(U + "/"); await page.waitForTimeout(900);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
-    await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-    await page.getByLabel("Link to a recipe").fill(fritters.url); await page.getByRole("button", { name: /^Read/ }).first().click(); await page.waitForTimeout(1200);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs")(page, { link: fritters.url, read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1200);
     let c = await card(), line = await text(".in-portion");
     ok((await chipOn()).includes("The whole recipe") && /^The whole recipe/.test(c.title) && c.kcal > 6000, "from a link, the plate starts with the whole recipe, and the card says so: " + JSON.stringify(c));
     ok(/The whole recipe, as you mapped it: 12 fritters\./.test(line) && /Pick what you eat\./.test(line) && !/Next, on How to make it/.test(line), "the line: the whole recipe as mapped, pick what you eat: " + line);

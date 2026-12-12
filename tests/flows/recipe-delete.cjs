@@ -1,6 +1,7 @@
 // Deleting a recipe (0.2.22, canvas board Parts02, IM22 to IM22c; Milan 17 October 2026, 14:28 and 14:34). Delete recipe says
 // what goes, what others still see, and what stays, before anything goes. Ticked: the Members share is taken back and the
 // live page goes down with its content. Unticked: the page stays live. The foods stay: a food holds nothing personal.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -39,9 +40,8 @@ const U = "http://127.0.0.1:3214";
   const readIn = async (rd) => {
     await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(rd) }));
     await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-    await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }]);
-    await page.waitForTimeout(500); await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);
-    await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+    await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], read: true });
+    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
     await page.unroute("**/api/recipe/read");
   };
   const openRecipe = async (title) => { await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(800); await page.getByText(title, { exact: true }).last().click(); await page.waitForTimeout(900); };
