@@ -4,6 +4,8 @@
 // (IM9); what he cooks with, and a plain "can't" when there is no sensible way (IM10, IM10b); one picture try when kept,
 // then Draw a picture with the day's count, no retries overnight (IM11, IM11b). Then °F, lb and ft and in on Profile (UN).
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the
+// Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -46,10 +48,7 @@ const U = "http://127.0.0.1:3210";
 
   // the cookie comes in, two of three optional foods left out on the read card
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-  await page.locator(".plate-card label").filter({ hasText: /Recipe photo|Screenshot/ }).locator("input").setInputFiles([{ name: "a.png", mimeType: "image/png", buffer: PNG }]);
-  await page.waitForTimeout(600);
-  await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(800);
-  await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1200);
+  await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], wait: 800 }); await page.waitForTimeout(1200);
   let s = await st();
   const m = s.meals[0];
   ok(m.optional?.length === 3 && m.optional.map((o) => o.name).join(",") === "Vanilla extract,Extra chocolate chips,Chocolate chunks" && m.items.length === 5, "IM8: the three optional foods stay with the recipe, out of its foods");

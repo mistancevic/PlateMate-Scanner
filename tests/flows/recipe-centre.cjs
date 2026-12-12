@@ -8,6 +8,8 @@
 // changed by B168 (0.3.193): the recipe page's PD card is the whole recipe as written; one serving is in the Nutrition table
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it is no page of its own: what you make, what you eat and the line about a changed dish are on the Plate. Every cook ends on Today, where I ate it › logs the meal; the changed dish is saved from How was it? › on its card. RP4's ending on the recipe's page is gone.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the PD card's line always takes the card's whole width, under its columns, so it stands between Protein and the letters.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the
+// Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -54,19 +56,17 @@ const U = "http://127.0.0.1:3217";
   await page.goto(U + "/"); await page.waitForTimeout(1500);
   ok(await page.getByRole("button", { name: /Scan food/ }).count() === 0 && !/Does it fit my numbers\?/.test(await text("main")), "RP5: Today has no Scan food");
   await nav("Plate");
-  const ways = (await page.locator(".plate-card .ways button").allTextContents()).map((x) => x.trim());
-  // Changed by story DT308 (0.3.154, board Stories236): the empty Plate's tiles are Recipe photo, Recipe link, and Photo or scan on the right
-  ok(ways.join(" | ") === "Recipe link | Photo or scan" && /Recipe photo/.test(await text(".plate-card .ways")), `RP5b: Recipe photo, Recipe link, and Photo or scan on the right (${ways.join(" | ")})`);
+  const ways = (await page.locator(".plate-card .add-ways .pill").allTextContents()).map((x) => x.trim());
+  // Changed by DT372 (0.4.6, board Stories324): the empty Plate's two ways are Photo of a meal or a pack and From my past meals; no tiles
+  ok(ways.join(" | ") === "Photo of a meal or a pack | From my past meals", `RP5b, changed by DT372: the empty Plate's two ways (${ways.join(" | ")})`);
   await shot("rp5b", ".plate-card");
 
   // RP1: the original is the steps
-  await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-  await page.getByLabel("Link to a recipe").fill(URL_);
-  await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(900);
+  await require("./recipe-in.cjs")(page, { link: URL_, read: true, wait: 900 });
   // RP1 (Milan 19:43): the steps show with the foods, right after the read
   ok(/As the page writes them, for the whole recipe/.test(await text(".in-card .in-steps")) && await page.locator(".in-card .in-steps .rp-orig li").count() === 4 && /it’s helpful/.test(await text(".in-card .in-steps")), "RP1: the read card shows the steps with the foods");
   await shot("rp1-read", ".in-card");
-  await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+  await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
   ok(await page.locator(".in-steps-plate .rp-orig li").count() === 4, "RP1: the Plate shows the recipe's steps to review before Make it");
   await shot("rp1-plate", ".in-steps-plate");
   await nav("Recipes");
