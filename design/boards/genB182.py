@@ -10,9 +10,9 @@ t = T("B182", json.load(open(f"{HERE}/assetsB182.json")), json.load(open(f"{HERE
 tk = json.load(open(f"{HERE}/ticketB182.json"))
 N = "<b>New:</b> "
 metric = table(["What Open Food Facts answered", "As it is, 0.4.7", "New"], [
-  ["404, product not found", "Product database unavailable", "Not in Open Food Facts yet., Photograph the label"],
-  ["429 or 503, past its read limit", "Product database unavailable", "Open Food Facts is busy…, Photograph the label"],
-  ["Any other error", "Product database unavailable", "Open Food Facts is not available"],
+  ["404, product not found", "Product database unavailable", "Not in the Open Food Facts database yet., Photograph the label"],
+  ["429 or 503, past its read limit", "Product database unavailable", "The Open Food Facts database is busy…, Photograph the label"],
+  ["Any other error", "Product database unavailable", "The Open Food Facts database is not available"],
   ["Taps from the message to reading the label", "3: ✕, Photo of a meal or a pack, Label", "1: Photograph the label"],
   ["Questions to Open Food Facts for one pack in a day", "one at every scan", "1"]])
 card = [
@@ -25,9 +25,9 @@ card = [
   ("Reproduced", "12 December 2026 on main 0.4.7, its server with Open Food Facts' answers faked: 404 with status 0 (product not found) and 429 (Too Many Requests) both give 502 and Product database unavailable, on the Plate (B182.1c) and on Foods, Add a food, Barcode. The cause: server.ts, /api/product/:barcode, checks for an error before it checks for not found."),
   ("2. The solution and the decision", ""),
   ("Now, main 0.4.7", "One message for every failed lookup: Product database unavailable. Try a label photo or manual entry. To read the label I close it, open the camera again and switch to Label."),
-  ("Proposed", "Three answers, three messages, each naming Open Food Facts (Coach Milan 19:11). Not found: Not in Open Food Facts yet., with Photograph the label. Busy: Open Food Facts is busy. Try again in a minute, or photograph the label., with the same button. A real outage: Open Food Facts is not available. Try a label photo or manual entry. The button opens the camera on Label with the barcode kept. Our server keeps each barcode's answer for 24 hours, so one pack asks Open Food Facts once."),
+  ("Proposed", "Three answers, three messages, each naming Open Food Facts (Coach Milan 19:11). Not found: Not in the Open Food Facts database yet., with Photograph the label. Busy: The Open Food Facts database is busy. Try again in a minute, or photograph the label., with the same button. A real outage: The Open Food Facts database is not available. Try a label photo or manual entry. The button opens the camera on Label with the barcode kept. Our server keeps each barcode's answer for 24 hours, so one pack asks Open Food Facts once."),
   ("Looked at, not chosen", "The short name OFF: nobody outside the code knows it, and the data's licence asks us to name the source; Open Food Facts in full. Open Food Facts' newest API (v3): the same limits, a bigger change. Asking Open Food Facts from each phone: its limit is then per phone, but the lookup leaves our server's checks and Members' foods. Reading the label at once, with no button: it opens the camera without being asked."),
-  ("Decision", "Coach Milan, 18:54: Draw it. 19:03: the button on the right. 19:11: Yes, name Open Food Facts in the three messages. 19:14: the ✕ in the top right corner. The Go comes on this board."),
+  ("Decision", "Coach Milan, 18:54: Draw it. 19:03: the button on the right. 19:11: Yes, name Open Food Facts in the three messages. 19:14: the ✕ in the top right corner. 19:16: add database, OFF is confusing; the button and the ✕ looked bad: the layout redrawn (19:21: Draw so I can see). The Go comes on this board."),
   ("3. The metric", ""),
   ("Counted", metric),
   ("Not shown by the pictures", "Foods, Add a food, Barcode: the same messages. Srpski and German at 360 px. The server's memory of a barcode for 24 hours (AC4)."),
@@ -40,17 +40,17 @@ y = t.row(y, 1, "A pack's barcode on the Plate", "the message blames the databas
   ("b", "a-1b", "Barcode: the code read", "now", "The camera on Barcode read 4260345270999. I tap <b>Use the code only</b>."),
   ("c", "a-1c", "Product database unavailable", "now", "Open Food Facts answered 404, product not found. The message says the database is unavailable. To read the label: ✕, the camera again, Label.")],
   ["I tap Photo of<br>a meal or a pack", "I tap Use the<br>code only"])
-y = t.band(y, "New: not in Open Food Facts yet; one tap to the label", 3)
+y = t.band(y, "New: not in the Open Food Facts database yet; one tap to the label", 3)
 y = t.row(y, 2, "The same pack", "1 tap from the message to the label", [
-  ("a", "n-2a", "Not in Open Food Facts yet", "new", N + "the message says <b>Not in Open Food Facts yet.</b> with one button, <b>Photograph the label</b>, on the right: the main step sits on the right (Coach Milan 19:03)."),
+  ("a", "n-2a", "Not in the database yet", "new", N + "the message says <b>Not in the Open Food Facts database yet.</b> with one button, <b>Photograph the label</b>: the words and the ✕ on the first row, the button alone on its own row, its right edge on the ✕\'s right edge."),
   ("b", "n-2b", "Label, the code kept", "new", N + "the camera opens on <b>Label</b>. A line says <b>Barcode 4260345270999 · kept with this food</b>. The food read from the label keeps it.")],
   ["I tap<br>Photograph<br>the label"])
 y = t.band(y, "New: Open Food Facts is busy (its read limit)", 3)
 y = t.row(y, 3, "Past the read limit", "429 or 503", [
-  ("a", "n-3a", "Open Food Facts is busy", "new", N + "<b>Open Food Facts is busy. Try again in a minute, or photograph the label.</b> With Photograph the label, as in B182.2a.")], [])
+  ("a", "n-3a", "The database is busy", "new", N + "<b>The Open Food Facts database is busy. Try again in a minute, or photograph the label.</b> With Photograph the label, as in B182.2a.")], [])
 y = t.band(y, "New words: Open Food Facts really down", 3)
 y = t.row(y, 4, "Any other error", "the same step, the source named", [
-  ("a", "n-4a", "Open Food Facts is not available", "new", N + "an outage, a timeout or a server error: <b>Open Food Facts is not available. Try a label photo or manual entry.</b> Today it says Product database unavailable.")], [])
+  ("a", "n-4a", "The database is not available", "new", N + "an outage, a timeout or a server error: <b>The Open Food Facts database is not available. Try a label photo or manual entry.</b> Today it says Product database unavailable.")], [])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "2600")); agreeH = int(os.environ.get("AGREE_H", "1100"))
 W = t.X(6) - 90 + 40 + 36

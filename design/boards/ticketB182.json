@@ -8,7 +8,7 @@
     {
       "id": "AC1",
       "title": "Not in the database",
-      "text": "Given a barcode Open Food Facts does not know (it answers 404, product not found), when I use the code only, then the message says Not in Open Food Facts yet., with one button on the right, Photograph the label"
+      "text": "Given a barcode Open Food Facts does not know (it answers 404, product not found), when I use the code only, then the message says Not in the Open Food Facts database yet., with one button on the right, Photograph the label"
     },
     {
       "id": "AC2",
@@ -18,12 +18,12 @@
     {
       "id": "AC3",
       "title": "Busy",
-      "text": "Given Open Food Facts past its read limit (it answers 429 or 503), when I use the code only, then the message says Open Food Facts is busy. Try again in a minute, or photograph the label., with Photograph the label"
+      "text": "Given Open Food Facts past its read limit (it answers 429 or 503), when I use the code only, then the message says The Open Food Facts database is busy. Try again in a minute, or photograph the label., with Photograph the label"
     },
     {
       "id": "AC4",
       "title": "Down",
-      "text": "Given Open Food Facts down or failing (any other error, or no answer in 12 seconds), when I use the code only, then the message says Open Food Facts is not available. Try a label photo or manual entry."
+      "text": "Given Open Food Facts down or failing (any other error, or no answer in 12 seconds), when I use the code only, then the message says The Open Food Facts database is not available. Try a label photo or manual entry."
     },
     {
       "id": "AC5",
@@ -45,10 +45,9 @@
   "details": [
     "Server, /api/product/:barcode: Open Food Facts' 404 with status 0 is Not in the database (404 to the app, kind missing); 429 and 503 are Busy (503 to the app, kind busy); any other error, or none in 12 seconds, is Down (502 to the app, kind down).",
     "The app shows the message by its kind, with Photograph the label for missing and busy. The button opens the camera on Label with the code kept; the label read goes in with that barcode.",
-    "Photograph the label sits on the right, under the message's words: the main step on the right (Coach Milan, 12 December 2026, 19:03).",
-    "The ✕ sits in the top right corner, beside the first line, in every message of this kind (the toast is one component; Coach Milan, 12 December 2026, 19:14).",
+    "The message's layout (Coach Milan, 12 December 2026, 19:03 to 19:21): the words and the ✕ on the first row, the ✕ in the top right corner beside the first line; Photograph the label alone on its own row, on the right, its right edge on the ✕'s right edge; the same padding all round. The message box is one component, so every message of this kind gets the ✕ in that place.",
     "The server keeps each barcode's answer, found or not found, for 24 hours, so the same pack asks Open Food Facts once (its limit: 15 product reads a minute per address; our server is one address for every phone).",
-    "New words, proposed and named with Open Food Facts (Coach Milan 19:11): Not in Open Food Facts yet. / Photograph the label / Open Food Facts is busy. Try again in a minute, or photograph the label. / Open Food Facts is not available. Try a label photo or manual entry. / Barcode {code} · kept with this food.",
+    "New words, proposed, with Open Food Facts and database named (Coach Milan 19:11 and 19:16): Not in the Open Food Facts database yet. / Photograph the label / The Open Food Facts database is busy. Try again in a minute, or photograph the label. / The Open Food Facts database is not available. Try a label photo or manual entry. / Barcode {code} · kept with this food.",
     "The same messages on Foods, Add a food, Barcode: the same server answer and the same toast.",
     "The screens are B182.1a to B182.4a on this board."
   ]
