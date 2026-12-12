@@ -73,6 +73,7 @@ const U = "http://127.0.0.1:3239";
     // ---- Both: a main and a sweet finish ----
     await what.getByRole("button", { name: "Both" }).click(); await page.waitForTimeout(300);
     ok(/Savoury and sweet$/.test((await line()).trim()), "Both: the line says Savoury and sweet");
+    await require("./close-meal.cjs")(page); // DT371 (0.4.5): What is it? sits in the Meal and day sheet; it closes before the foods
     await search.fill("Chicken"); await page.waitForTimeout(300);
     await page.locator(".rows .row-food").filter({ hasText: "Chicken" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(600);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
