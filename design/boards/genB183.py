@@ -1,0 +1,48 @@
+# B183 (build chat, 12 December 2026): the pictures on Today's rows, lost with DT373. Pictures from shotB183.cjs: the real
+# Today of main 0.4.8, and the same page with the pictures drawn into its rows.
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import genNavTicket as GN
+from genNavTicket import T, table, legend, write
+GN.CH["now"] = ("#53627f", "As it is, main 0.4.8")
+HERE = os.path.dirname(os.path.abspath(__file__))
+t = T("B183", json.load(open(f"{HERE}/assetsB183.json")), json.load(open(f"{HERE}/sizesB183.json")))
+tk = json.load(open(f"{HERE}/ticketB183.json"))
+N = "<b>New:</b> "
+metric = table(["Today with 4 meals, lunch eaten", "As it is, 0.4.8", "New"], [
+  ["Rows with a meal that show its picture", "0 of 3", "3 of 3 (2 photos, 1 tile)"],
+  ["Page height at 390 px", "927 px", "982 px"]])
+card = [
+  ("What this is", "A fix, at Coach Milan's word, 12 December 2026. Release 0.4.9."),
+  ("1. The request", ""),
+  ("Opportunity", "Coach Milan, 12 December 2026, 18:34, reading DT373's merge report: not sure who and when it was decided to remove photos. We need photos where ever is possible because photos and videos are important part in the journey of one to decide if they will take it or not. The job: see today's meals and want to eat them. What stood in the way: a bug of the build: DT373's board drew the rows without pictures, and the build followed it without asking."),
+  ("Problem", "Today's rows show words only. A meal I photographed, a recipe with its photo or its drawn cover: none shows on Today, though the Plan and Recipes show them."),
+  ("Story", tk["story"]),
+  ("In Coach Milan's words", "18:34: We need photos where ever is possible. 18:36: Yes (draw the photos first, as their own ticket). 19:52: Go (read as: draw it)."),
+  ("2. The solution and the decision", ""),
+  ("Now, main 0.4.8", "Each row: the meal and its time, the dish, Planned or Eaten. No picture; the meal, opened, shows its photos."),
+  ("Proposed", "Each row with a meal shows its picture, 44 px, left of the words: my own photo, else the recipe's photo or its drawn cover, else the knife-and-fork tile. Pick a meal has no tile. The same rule the Plan's rows and the Recipes tiles use."),
+  ("Looked at, not chosen", "A big picture on each row: Today would be twice as tall. No tile for a meal with no picture: the rows would not line up."),
+  ("Decision", "The Go comes on this board."),
+  ("3. The metric", ""),
+  ("Counted", metric),
+  ("Not shown by the pictures", "A cook in progress (AC4). The meal's own photo comes from the meal; the pictures here are the walkthroughs' test photos."),
+]
+t.card("Today's meals with their pictures", card)
+y = 30
+y = t.band(y, "The app as it is, main 0.4.8: Today's rows, no pictures", 2)
+y = t.row(y, 1, "Today, 14:00, lunch eaten, dinner planned", "words only", [
+  ("a", "a-1a", "Today's meals", "now", "Lunch eaten, Dinner planned, a Snack eaten: words only. The Plan and Recipes show the same meals with their pictures.")], [])
+y = t.band(y, "New: each meal's row with its picture", 2)
+y = t.row(y, 2, "The same day", "a picture on every row with a meal", [
+  ("a", "n-2a", "Today's meals, with pictures", "new", N + "Lunch: my photo of it. Dinner: Lazy Burek's photo, I ate it on the right. Snack: no picture, the knife-and-fork tile. Breakfast, Pick a meal: no tile."),
+  ("b", "n-2b", "German, 360 px", "new", N + "the same rows in German at 360 px: each picture and its words fit.")], [])
+rowsEnd = y
+cardH = int(os.environ.get("CARD_H", "1500")); agreeH = int(os.environ.get("AGREE_H", "900"))
+W = t.X(6) - 90 + 40 + 36
+ya = max(rowsEnd, 30 + cardH + 60)
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.9. Drawn for Coach Milan\'s Go.</div>')
+end = t.agreement(ya + 70, W - 76, tk, agreeH)
+write(t, sys.argv[1], "B183 Today's meals have no pictures: each meal's row shows its photo again",
+  "Drawn 12 December 2026 by the build chat, for Coach Milan's Go. Pictures from the real app, main 0.4.8; the pictures drawn into the real rows, with the walkthroughs' test photos.",
+  W, end + 40, legend("Left: the request, the decision, the metric. Right: the flow as it is, then the new one. Bottom: the agreement. Drawn in English."))

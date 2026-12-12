@@ -1,0 +1,28 @@
+{
+  "id": "B183",
+  "title": "Today's meals have no pictures: each meal's row shows its photo again",
+  "short": "Fix: the pictures on Today's rows, lost with DT373. Release 0.4.9",
+  "rel": "Drawn for Coach Milan's Go, 12 December 2026",
+  "story": "When I look at today's meals, I want to see each one as a picture, so that I recognise it at a glance and want to eat it.",
+  "ac": [
+    {"id": "AC1", "title": "My own photo", "text": "Given Lunch eaten with a photo I took of it, when I look at Today's meals, then Lunch's row shows my photo, 44 px, left of its words"},
+    {"id": "AC2", "title": "The recipe's picture", "text": "Given Lunch eaten from Chicken rice bowl with no photo of my own, when I look at Today's meals, then its row shows the recipe's photo, or its cover drawn by Chef Mealan"},
+    {"id": "AC3", "title": "A planned meal", "text": "Given Dinner planned with Lazy Burek, when I look at Today's meals, then Dinner's row shows Lazy Burek's picture, and I ate it stays on the right"},
+    {"id": "AC4", "title": "A cook", "text": "Given Lunch being cooked, when I look at Today's meals, then its row shows the photo taken in the cook, else the recipe's picture (B174)"},
+    {"id": "AC5", "title": "No picture", "text": "Given a Snack eaten with no photo and no recipe picture, when I look at Today's meals, then its row shows the knife-and-fork tile, as the Plan and Recipes do"},
+    {"id": "AC6", "title": "Nothing chosen", "text": "Given Breakfast with Pick a meal, when I look at Today's meals, then its row has no tile"},
+    {"id": "AC7", "title": "Three languages", "text": "Given Srpski and German at 360 px, when Today shows, then every row with its picture fits"}
+  ],
+  "checks": "Light: one screen, Today; nothing in what the app does or stores changes. Unit tests, the build, a new walkthrough (today-pictures.cjs: AC1 to AC7 at 390 and 360), and the walkthroughs that open Today's rows (today-clean, ate-it-undo, cook-card-photo, meal-photo, served, today-plan, today-day-bands, today-open, today). About 10 minutes.",
+  "unchanged": [
+    "Today's rows as DT373 built them: the meal and its time, its dish or Pick a meal, Planned or Eaten, I ate it, a tap opens the meal.",
+    "The meal, opened, shows all its photos.",
+    "The Plan's rows and the Recipes tiles: the same pictures, as today."
+  ],
+  "details": [
+    "The picture is the one rule the Plan and Recipes use (Picture, small: 44 px, rounded): the meal's own photo, else the recipe's photo or its drawn cover (pictureOfRecipe), else the knife-and-fork tile. A cook: the photo taken in the cook, else the recipe's picture.",
+    "The tile sits left of the row's words; I ate it and the arrow stay on the right.",
+    "Seen while drawing, not changed here: a meal eaten with no meal of the day (a Snack at 10:30) stands at the end of the block, after Dinner, not in the order of the day.",
+    "The screens are B183.1a to B183.2b on this board."
+  ]
+}

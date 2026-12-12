@@ -160,6 +160,19 @@
       ]
     },
     {
+      "id": "B183",
+      "title": "Today's meals have no pictures: each meal's row shows its photo again",
+      "epic": "plate",
+      "state": "next",
+      "board": "Stories327",
+      "where": "Page 6",
+      "why": "Coach Milan 12 December 2026, 18:34, on DT373's merge report: we need photos where ever is possible; photos and videos are an important part of deciding to take a meal.",
+      "story": "When I look at today's meals, I want to see each one as a picture, so that I recognise it at a glance and want to eat it.",
+      "open": [
+        "DT373 (0.4.7) built Today's rows without pictures because its board drew them so; nobody decided it, and the build did not ask (said to him 18:36). 18:36: Yes, draw the photos first as their own ticket. 19:52: Go, read as: draw it. Drawn as board B183 (Stories327, canvas Page 6): AC1 to AC7, release 0.4.9, checks Light. Waits for the Go. Seen while drawing: a Snack eaten at 10:30 stands after Dinner, not in the order of the day."
+      ]
+    },
+    {
       "id": "DT364",
       "title": "The Plate grows by what is added: foods, a meal with a meal and day, a recipe with steps and portions",
       "epic": "plate",
