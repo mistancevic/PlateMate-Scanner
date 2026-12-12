@@ -18,7 +18,7 @@
     {
       "id": "AC3",
       "title": "A planned meal",
-      "text": "Given Dinner planned with Lazy Burek, when I look at Today's meals, then Dinner's card shows Lazy Burek's picture; under it Dinner, 20:00 · next, the dish, Planned with its numbers, and I ate it on the right"
+      "text": "Given Dinner planned with Lazy Burek and due (next, or its time passed), when I look at Today's meals, then Dinner's card shows Lazy Burek's picture, Dinner, 20:00 · next and the dish across the card, and its last line: 549 kcal · 23 g protein, with I ate it on the right in place of the word Planned"
     },
     {
       "id": "AC4",
@@ -54,10 +54,11 @@
   ],
   "details": [
     "One meal card in the app (Coach Milan, 12 December 2026, 22:13 and 22:14): today's meals use the Recipes card: the picture across the card, 150 px high, its label Drawn by Chef Mealan on a drawn cover, the words under it. What Today says is its own: the meal and its time, the dish, Planned or Eaten with the numbers, and I ate it on the right. Recipes' tags (Recipe, Meal, From the kitchen) and eaten once are not on Today.",
+    "The card's last line is the meal's state (Coach Milan, 22:20 and 22:21): Eaten with its time and numbers; Planned with its numbers; or, when the planned meal is due (the next, or its time passed), its numbers with I ate it on the right in place of Planned. The meal and its time and the dish keep the card's full width above it; no arrow on a card with I ate it.",
     "The picture: the meal's own photo, else the recipe's photo or its drawn cover (pictureOfRecipe), else the knife-and-fork picture. A cook: the photo taken in the cook, else the recipe's picture.",
     "Pick a meal stays a slim row: no meal, so no card.",
     "The order (Coach Milan, 21:42): every card and row by its time; a meal of the day by its meal's time, a meal eaten outside them by the time it was eaten.",
-    "Today grows: with 4 meals, 1,421 px at 390 (one screen is 844); it scrolls.",
+    "Today grows: with 4 meals, 1,462 px at 390 (one screen is 844); it scrolls.",
     "The screens are B183.1a to B183.3c on this board; B183.3 shows the three sizes looked at."
   ]
 }

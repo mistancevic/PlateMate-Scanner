@@ -12,7 +12,7 @@ tk = json.load(open(f"{HERE}/ticketB183.json"))
 N = "<b>New:</b> "
 metric = table(["Today with 4 meals, lunch eaten", "As it is, 0.4.8", "New"], [
   ["Meals that show their picture", "0 of 3", "3 of 3, as the Recipes card (2 photos, 1 knife and fork)"],
-  ["Page height at 390 px", "927 px", "1,421 px (looked at: A 1,006, B 1,445, C 1,162)"],
+  ["Page height at 390 px", "927 px", "1,462 px (looked at: A 1,006, B 1,445, C 1,162)"],
   ["A Snack eaten at 10:30 stands", "after Dinner, last", "between Breakfast and Lunch"]])
 card = [
   ("What this is", "A fix, at Coach Milan's word, 12 December 2026. Release 0.4.9."),
@@ -20,12 +20,12 @@ card = [
   ("Opportunity", "Coach Milan, 12 December 2026, 18:34, reading DT373's merge report: not sure who and when it was decided to remove photos. We need photos where ever is possible because photos and videos are important part in the journey of one to decide if they will take it or not. The job: see today's meals and want to eat them. What stood in the way: a bug of the build: DT373's board drew the rows without pictures, and the build followed it without asking."),
   ("Problem", "Today's rows show words only, and a meal eaten outside the day's meals stands at the end of the block, after Dinner, not at its time. A meal I photographed, a recipe with its photo or its drawn cover: none shows on Today, though the Plan and Recipes show them."),
   ("Story", tk["story"]),
-  ("In Coach Milan's words", "18:34: We need photos where ever is possible. 18:36: Yes (draw the photos first). 19:52: Go (read as: draw it). 21:42: Yes (the order of the day in B183). 21:50: I have an impression of photos that are too small. 22:09: I dont like the mix as I find it confusing. 22:13: B version would match general meal card design. The same as on the Recipes page."),
+  ("In Coach Milan's words", "18:34: We need photos where ever is possible. 18:36: Yes (draw the photos first). 19:52: Go (read as: draw it). 21:42: Yes (the order of the day in B183). 21:50: I have an impression of photos that are too small. 22:09: I dont like the mix as I find it confusing. 22:13: B version would match general meal card design. The same as on the Recipes page. 22:19: What can we do with cta in the card? It is breaking the design. 22:20: So we need either the status of that meal or to solve it with cta."),
   ("2. The solution and the decision", ""),
   ("Now, main 0.4.8", "Each row: the meal and its time, the dish, Planned or Eaten. No picture; the meal, opened, shows its photos."),
-  ("Proposed", "Each meal is the Recipes card: its picture across the card, 150 px high, then the meal and its time, the dish, Planned or Eaten with the numbers, and I ate it on the right. The picture: my own photo, else the recipe's photo or its drawn cover, else the knife and fork. Pick a meal stays a slim row. Every card in the order of the day: a meal eaten outside the day's meals at the time it was eaten."),
+  ("Proposed", "Each meal is the Recipes card: its picture across the card, 150 px high, then the meal and its time and the dish across the card, and its last line, the meal's state: Eaten, Planned, or, when due, its numbers with I ate it on the right in place of Planned. The picture: my own photo, else the recipe's photo or its drawn cover, else the knife and fork. Pick a meal stays a slim row. Every card in the order of the day: a meal eaten outside the day's meals at the time it was eaten."),
   ("Looked at, not chosen", "44 px tiles, first drawn: too small (21:50). A, 80 px tiles on every row: still small. C, the next meal as a card and tiles for the rest: the mix is confusing (22:09). Tags of the Recipes card on Today: they help choose a recipe, not follow the day."),
-  ("Decision", "Coach Milan, 22:09: not the mix. 22:13: B would match the meal card on Recipes. 22:14: Yes, the Recipes card on Today. The Go comes on this board."),
+  ("Decision", "Coach Milan, 22:09: not the mix. 22:13: B would match the meal card on Recipes. 22:14: Yes, the Recipes card on Today. 22:19: the button breaks the card. 22:20: either the status of that meal or the CTA. 22:21: Yes. The Go comes on this board."),
   ("3. The metric", ""),
   ("Counted", metric),
   ("Not shown by the pictures", "A cook in progress (AC4). The meal's own photo comes from the meal; the pictures here are the walkthroughs' test photos."),
@@ -37,7 +37,7 @@ y = t.row(y, 1, "Today, 14:00, lunch eaten, dinner planned", "words only", [
   ("a", "a-1a", "Today's meals", "now", "Lunch eaten, Dinner planned, a Snack eaten at 10:30: words only. The Snack stands last, after Dinner. The Plan and Recipes show the same meals with their pictures.")], [])
 y = t.band(y, "New: each meal as the Recipes card, in the order of the day", 2)
 y = t.row(y, 2, "The same day", "a picture on every row with a meal", [
-  ("a", "n-2a", "Today's meals as the Recipes card", "new", N + "each meal is the Recipes card, its picture 150 px high. Snack at 10:30, between Breakfast and Lunch: the knife and fork. Lunch: my photo. Dinner: Lazy Burek, I ate it on the right. Breakfast, Pick a meal: a slim row. The whole page."),
+  ("a", "n-2a", "Today's meals as the Recipes card", "new", N + "each meal is the Recipes card, its picture 150 px high. Snack at 10:30, between Breakfast and Lunch: the knife and fork. Lunch: my photo. Dinner, due: its last line is 549 kcal · 23 g protein with I ate it on the right, in place of Planned. Breakfast, Pick a meal: a slim row. The whole page."),
   ("b", "n-2b", "German, 360 px", "new", N + "the same cards in German at 360 px: each picture and its words fit. The whole page.")], [])
 y = t.band(y, "Looked at: three sizes (21:51). Chosen: B, as the Recipes card (22:14), drawn above in B183.2", 3)
 y = t.row(y, 3, "Three sizes", "B chosen", [

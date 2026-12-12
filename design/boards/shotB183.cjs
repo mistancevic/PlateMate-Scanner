@@ -62,10 +62,18 @@ const planned = { [DAY]: { dinner: { title: "Lazy Burek", kcal: 566, protein: 33
     // the new screens (Coach Milan 22:13, 22:14): each meal as the Recipes card: its picture across the card, 150 px high,
     // then the meal and its time, the dish, Planned or Eaten, and I ate it on the right; Pick a meal stays a slim row
     const tall = async (p, name, W) => { const h = await p.evaluate(() => document.documentElement.scrollHeight); console.log(name, h); await p.setViewportSize({ width: W, height: h }); await p.waitForTimeout(400); await shot(p, name); };
-    p = await open(); await ORDER(p); await SIZE(p, pics, 150, "all");
+    // the card's last line is the meal's state (Coach Milan 22:20, 22:21): Eaten, Planned, or, when it is due, its numbers
+    // with I ate it on the right in place of the word Planned; the title and the time keep the card's full width above it
+    const STATE = (p) => p.evaluate(() => document.querySelectorAll(".today-meals .today-row").forEach((r) => {
+      const act = r.querySelector(".today-row-act"); if (!act) return; const text = r.querySelector(".today-row-text"), sub = text.querySelector(".today-row-sub"), go = r.querySelector(".today-row-go");
+      if (go) go.remove(); text.style.cssText += ";flex:1 1 100%;margin:12px 14px 0";
+      const line = document.createElement("div"); line.style.cssText = "flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 14px 12px";
+      const nums = document.createElement("span"); nums.className = sub.className; nums.textContent = sub.textContent.replace(/^[^·]*·\s*/, ""); sub.remove();
+      act.style.margin = "0"; line.append(nums, act); r.append(line); }));
+    p = await open(); await ORDER(p); await SIZE(p, pics, 150, "all"); await STATE(p);
     await p.evaluate((OUT) => document.querySelectorAll(".today-meals .today-row").forEach((r) => { if (r.querySelector("[data-pic]")) r.style.cssText += ";" + OUT; }), OUT);
     await tall(p, "n-2a", 390); await p.context().close();
-    p = await open(360, "de"); await ORDER(p, false); await SIZE(p, pics, 150, "all"); await tall(p, "n-2b", 360); await p.context().close();
+    p = await open(360, "de"); await ORDER(p, false); await SIZE(p, pics, 150, "all"); await STATE(p); await tall(p, "n-2b", 360); await p.context().close();
     // the three sizes, each the whole page
     for (const [name, size, big] of [["o-3a", 80, ""], ["o-3b", 0, "all"], ["o-3c", 80, "next"]]) {
       p = await open(); await ORDER(p, false); await SIZE(p, pics, size, big); await p.waitForTimeout(300);
