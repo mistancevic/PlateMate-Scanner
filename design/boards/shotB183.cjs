@@ -43,6 +43,17 @@ const planned = { [DAY]: { dinner: { title: "Lazy Burek", kcal: 566, protein: 33
     const after = rows[rows.length - 1].nextSibling; sorted.forEach((r) => host.insertBefore(r, after));
     if (mark) rows.filter((r) => /Snack/.test(r.textContent)).forEach((r) => { r.style.cssText += ";" + OUT; });
     return moved.length; }, [OUT, mark]);
+  // the three sizes to choose from (Coach Milan 21:50: the photos look too small; 21:51: draw all three options). size: the
+  // tile in px for every row; big: which rows get the photo across the block's width, 160 px high, the words under it
+  const SIZE = (p, pics, size, big) => p.evaluate(([pics, size, big]) => {
+    const icon = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
+    const tileOf = (src, css) => { let t; if (src) { t = document.createElement("img"); t.src = src; t.alt = ""; } else { t = document.createElement("div"); t.innerHTML = icon; t.style.cssText = "display:flex;align-items:center;justify-content:center;background:#dae6fb;color:#53627f"; } t.style.cssText += ";object-fit:cover;flex:none;" + css; return t; };
+    document.querySelectorAll(".today-meals .today-row").forEach((r) => { const t = (r.querySelector(".today-row-text > b")?.textContent || "").trim(); if (!(t in pics)) return;
+      const wide = big === "all" || (big === "next" && r.classList.contains("is-next"));
+      if (wide) { r.style.cssText += ";flex-wrap:wrap;padding:0;overflow:hidden"; const tile = tileOf(pics[t], "width:100%;height:160px;border-radius:0"); tile.style.order = "-1"; r.insertBefore(tile, r.firstChild);
+        r.querySelectorAll(":scope > :not(img):not(div:first-child)").forEach((e) => { e.style.margin = "10px 12px 12px"; }); r.querySelector(".today-row-text").style.cssText += ";margin:10px 0 12px 12px"; }
+      else r.insertBefore(tileOf(pics[t], `width:${size}px;height:${size}px;border-radius:12px`), r.firstChild); });
+  }, [pics, size, big]);
   try { let p;
     // ---- B183.1 as it is, main 0.4.8
     p = await open(); await shot(p, "a-1a"); console.log("as it is", await p.evaluate(() => document.documentElement.scrollHeight)); await p.context().close();
@@ -51,6 +62,11 @@ const planned = { [DAY]: { dinner: { title: "Lazy Burek", kcal: 566, protein: 33
     p = await open(); await PICS(p, pics); await ORDER(p); await shot(p, "n-2a");
     console.log("height", await p.evaluate(() => document.documentElement.scrollHeight));
     await p.context().close();
+    // the three sizes, each the whole page
+    for (const [name, size, big] of [["o-3a", 80, ""], ["o-3b", 0, "all"], ["o-3c", 80, "next"]]) {
+      p = await open(); await ORDER(p, false); await SIZE(p, pics, size, big); await p.waitForTimeout(300);
+      const h = await p.evaluate(() => document.documentElement.scrollHeight); console.log(name, h);
+      await p.setViewportSize({ width: 390, height: h }); await p.waitForTimeout(400); await shot(p, name); await p.context().close(); }
     // the same at 360 px in German
     p = await open(360, "de"); await PICS(p, pics, false); await ORDER(p, false); await shot(p, "n-2b"); await p.context().close();
   } catch (e) { console.log("ERR", e.message.slice(0, 400)); }

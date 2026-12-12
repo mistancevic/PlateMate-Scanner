@@ -5,13 +5,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
 from genNavTicket import T, table, legend, write
 GN.CH["now"] = ("#53627f", "As it is, main 0.4.8")
+GN.CH["option"] = ("#b26a00", "Option, to choose")
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("B183", json.load(open(f"{HERE}/assetsB183.json")), json.load(open(f"{HERE}/sizesB183.json")))
 tk = json.load(open(f"{HERE}/ticketB183.json"))
 N = "<b>New:</b> "
 metric = table(["Today with 4 meals, lunch eaten", "As it is, 0.4.8", "New"], [
   ["Rows with a meal that show its picture", "0 of 3", "3 of 3 (2 photos, 1 tile)"],
-  ["Page height at 390 px", "927 px", "982 px"],
+  ["Page height at 390 px", "927 px", "982 px (44 px tiles); A 1,006, B 1,445, C 1,162"],
   ["A Snack eaten at 10:30 stands", "after Dinner, last", "between Breakfast and Lunch"]])
 card = [
   ("What this is", "A fix, at Coach Milan's word, 12 December 2026. Release 0.4.9."),
@@ -24,7 +25,7 @@ card = [
   ("Now, main 0.4.8", "Each row: the meal and its time, the dish, Planned or Eaten. No picture; the meal, opened, shows its photos."),
   ("Proposed", "Each row with a meal shows its picture, 44 px, left of the words: my own photo, else the recipe's photo or its drawn cover, else the knife-and-fork tile. Pick a meal has no tile. The same rule the Plan's rows and the Recipes tiles use. Every row in the order of the day: a meal eaten outside the day's meals at the time it was eaten."),
   ("Looked at, not chosen", "A big picture on each row: Today would be twice as tall. No tile for a meal with no picture: the rows would not line up."),
-  ("Decision", "The Go comes on this board."),
+  ("Decision", "To choose: the size of the pictures, A, B or C (B183.3). Build chat's take: C. Then the Go on this board."),
   ("3. The metric", ""),
   ("Counted", metric),
   ("Not shown by the pictures", "A cook in progress (AC4). The meal's own photo comes from the meal; the pictures here are the walkthroughs' test photos."),
@@ -38,6 +39,11 @@ y = t.band(y, "New: each meal's row with its picture, in the order of the day", 
 y = t.row(y, 2, "The same day", "a picture on every row with a meal", [
   ("a", "n-2a", "Today's meals, with pictures", "new", N + "the Snack at 10:30 stands between Breakfast and Lunch. Lunch: my photo of it. Dinner: Lazy Burek's photo, I ate it on the right. Snack: no picture, the knife-and-fork tile. Breakfast, Pick a meal: no tile."),
   ("b", "n-2b", "German, 360 px", "new", N + "the same rows in German at 360 px: each picture and its words fit.")], [])
+y = t.band(y, "To choose: how big the pictures are (Coach Milan 21:50: too small; 21:51: draw all three options). Each is the whole page.", 3)
+y = t.row(y, 3, "Three sizes", "choose one", [
+  ("a", "o-3a", "A. Bigger tiles", "option", "<b>Option A:</b> an 80 px tile on every row with a meal. Each meal the same weight. Today: 1,006 px (one screen is 844)."),
+  ("b", "o-3b", "B. A photo card for each meal", "option", "<b>Option B:</b> the photo across the block, 160 px high, the words under it, for every meal. The most photo; the day is harder to scan. Today: 1,445 px."),
+  ("c", "o-3c", "C. The next meal big, the rest as tiles", "option", "<b>Option C:</b> the next meal (Dinner, with I ate it) as a photo card, 160 px high; the other meals with 80 px tiles. The biggest photo where I decide to eat it. Today: 1,162 px.")], [])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1500")); agreeH = int(os.environ.get("AGREE_H", "900"))
 W = t.X(6) - 90 + 40 + 36
