@@ -7,6 +7,7 @@
 // says they go on Plan, not on Today.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the Prep page is gone: the steps for the changed dish are drafted in the Plate's Steps card; the dish is cooked in the one cook and logged with I ate it › on Today; Save your changed dish and Did the swap work? are asked on the meal's page (How was it? ›); after Save I stay on Today, so the recipe is opened from Recipes.
+// Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -55,15 +56,13 @@ const U = "http://127.0.0.1:3215";
     marks: [{ kind: "same", why: "" }, { kind: "same", why: "" }, { kind: "adapted", why: "your change, light cream cheese" }, { kind: "added", why: "your change, the whey" }, { kind: "adapted", why: "overnight, not 6 to 8 hours" }],
     parts: ["Crust", "Filling", "Filling", "Filling", "Filling"] }) }); });
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
-  await page.locator(".plate-card").getByRole("button", { name: "Link" }).click(); await page.waitForTimeout(300);
-  await page.getByLabel("Link to a recipe").fill(URL_);
-  await page.getByRole("button", { name: "Read it" }).click(); await page.waitForTimeout(1500);
+  await require("./recipe-in.cjs")(page, { link: URL_, read: true, wait: 1500 });
   ok(await page.locator(".in-slow").count() === 0, "IM23d: no slow line in the first 20 seconds");
   await page.waitForTimeout(19500);
   ok(/This page takes longer than most\. Chef Mealan keeps reading: up to two minutes\./.test(await text(".in-card")), "IM23d: after 20 seconds the card says it takes longer");
   await shot("im23d", ".in-card");
   await page.waitForTimeout(1500);
-  await page.getByRole("button", { name: "Put it on my plate" }).click(); await page.waitForTimeout(1300);
+  await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
   const orig = (await st()).meals.find((m) => m.title === "No-bake cheesecake");
 
   // IM23: Change the dish, then How to make it drafts the steps for the changed foods
