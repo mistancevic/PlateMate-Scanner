@@ -69,7 +69,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     // ---- 1. to be informed: the Plate, the camera, the photo screen, the read, Done ----
     let { ctx, page } = await open();
     // Changed by story DT308 (0.3.154, board Stories236): What are you craving? and Find ideas are gone from the page; Photo or scan opens the camera
-    ok(/Add a food to see its PD and numbers/.test(await txt(page, ".pd-empty")) && await page.locator(".crave-find").count() === 0 && (await txt(page, ".mp-button")).trim() === "Photo or scan", "a: the empty Plate, with Photo or scan");
+    ok(/Add a food to see its PD and numbers/.test(await txt(page, ".plate-empty-state")) && await page.locator(".crave-find").count() === 0 && (await txt(page, ".mp-button")).trim() === "Photo of a meal or a pack", "a: the empty Plate, with Photo of a meal or a pack (changed by DT372: it was Photo or scan)");
     await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
     await page.locator("#camera-shutter-button").click(); await page.waitForTimeout(600);
     await page.locator(".cam-analyze").click(); await page.waitForTimeout(1500);
@@ -84,7 +84,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ok(img.width >= cardBox.width - 4 && img.height >= 200 && img.y - cardBox.y < 4 && rm.height >= 44 && rm.y > img.y + img.height && (await page.locator(".pa-remove").textContent()).trim() === "Remove the photo" && /pill-danger-line/.test(await page.locator(".pa-remove").getAttribute("class")), "c: one card, the photo on top as wide as the card; Remove the photo under it, 44 px, with the red border");
     ok(/Anything Chef Mealan should know\?/.test(t) && await page.locator(".pa-screen textarea").getAttribute("placeholder") === "What is in it, how it was cooked. You can leave it empty.", "c: one box: Anything Chef Mealan should know?, with grey text that says what goes in it");
     ok(await page.locator("main .pill-primary:visible").count() === 1 && (await page.locator(".pa-go .pill").allTextContents()).join("|").trim() === "Read the plate", "c: Read the plate, alone, the one filled button");
-    ok(await page.locator(".crave-card, .ways, .pd-empty, .all-foods").count() === 0 && !/Quick picks/.test(await txt(page)), "c: nothing else is on the screen: no ideas card, no empty plate, no ways to add, no Quick picks");
+    ok(await page.locator(".crave-card, .ways, .pd-empty, .plate-empty-state, .add-ways, .all-foods").count() === 0 && !/Quick picks/.test(await txt(page)), "c: nothing else is on the screen: no ideas card, no empty plate, no ways to add, no Quick picks");
     await toRead(page, YOU);
     ok(sent.length === 1 && sent[0].note === YOU && sent[0].course === "main" && sent[0].share === undefined, "Read the plate reads, with your words and Chef Mealan's guess of the dish: " + JSON.stringify(sent[0]));
     let st = await store(page);
@@ -105,7 +105,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ok(await page.locator(".mp-say, .ways, .gate-card, .mp-again-link, .card-top").count() === 0 && !/Fit to my target|Quick picks|Empty plate/.test(await txt(page)), "d: nothing else: no plate tools, no Fit to my target, no Quick picks");
     await page.locator(".rv-done").click(); await page.waitForTimeout(900);
     st = await store(page);
-    ok(st.items.length === 0 && !st.photo && st.feedback.length === 0 && st.meals.length === 0 && /Add a food to see its PD and numbers/.test(await txt(page, ".pd-empty")) && /\/plate$/.test(page.url()), "e: Done with nothing chosen keeps nothing: back on the empty Plate");
+    ok(st.items.length === 0 && !st.photo && st.feedback.length === 0 && st.meals.length === 0 && /Add a food to see its PD and numbers/.test(await txt(page, ".plate-empty-state")) && /\/plate$/.test(page.url()), "e: Done with nothing chosen keeps nothing: back on the empty Plate");
     await ctx.close();
 
     // ---- 2. to keep it: Save in My recipes ----

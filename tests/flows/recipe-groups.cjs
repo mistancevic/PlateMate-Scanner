@@ -67,7 +67,7 @@ const oneList = { url: "https://example.com/bowl/", recipe: { title: "Skyr bowl"
     ok(await add.count() === 1, "it offers + Add a food to Glaze");
     await add.click(); await page.waitForTimeout(500);
     ok(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")) === "Search all foods", "the tap goes to the foods to pick from"); // DT308 Release 2 (0.3.155): the search opens under + Add more to your plate
-    await page.getByLabel("Search all foods").fill("Skyr"); await page.waitForTimeout(400);
+    await page.getByLabel(/^Search (all )?foods$/).fill("Skyr"); await page.waitForTimeout(400);
     const pick = page.locator(".row").filter({ hasText: "Skyr, natural" }).getByRole("button", { name: /Add/ }).first();
     await pick.click(); await page.waitForTimeout(700);
     const g2 = await glaze().textContent();

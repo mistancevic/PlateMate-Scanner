@@ -101,16 +101,19 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   await p.context().close();
 
   // ---- E10, E11: a recipe by Recipe link
-  const toRead = async (q) => { await q.locator(".add-more-open").click(); await q.waitForTimeout(300); await q.locator(".add-more").getByRole("button", { name: "Recipe link" }).click(); await q.waitForTimeout(500); await q.locator("main input[type=url]").fill("https://www.kitchenstories.com/en/recipes/margherita-pizza"); await q.getByRole("button", { name: "Read it" }).click(); await q.waitForTimeout(1500); };
+  // changed by DT372 (0.4.6, board Stories324): the tile Recipe link left the Plate; the recipe comes in from the Chef, A recipe, and
+  // is read on Recipes (recipe-in.cjs); Save in My recipes, then Put it on the Plate, asks the question on a plate with foods
+  const toRead = async (q) => { await require("./recipe-in.cjs")(q, { link: "https://www.kitchenstories.com/en/recipes/margherita-pizza", read: true }); };
+  const put = async (q) => { await q.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).click(); await q.waitForTimeout(1200); await q.getByRole("button", { name: "Put it on the Plate" }).first().click(); await q.waitForTimeout(800); };
   p = await h.open(); await toRead(p);
-  await p.getByRole("button", { name: "Put it on my plate" }).click(); await p.waitForTimeout(800);
+  await put(p);
   m = await h.main(p);
-  ok(/Your plate is not empty It already has Skyr, Oats & Banana, and the recipe brings its own foods/.test(m) && /The recipe is Margherita pizza: 5 foods, for 2 pizzas\./.test(m) && /Add it to your plate, or start a new plate\?/.test(m) && await p.locator(".plate-ask-photo").count() === 1 && await p.locator(".plate-ask-head .warn-title").count() === 1, "E10: Put it on my plate: the same question in the same look");
+  ok(/Your plate is not empty It already has Skyr, Oats & Banana, and the recipe brings its own foods/.test(m) && /The recipe is Margherita pizza(, from My recipes)?: 5 foods/.test(m) && /Add it to your plate, or start a new plate\?/.test(m) && await p.locator(".plate-ask-photo").count() === 1 && await p.locator(".plate-ask-head .warn-title").count() === 1, "E10: Put it on my plate: the same question in the same look");
   ok(/Start a new plate: only the recipe\. Skyr, Oats & Banana is saved in My recipes, so nothing is lost\.$/.test(m.trim()) && (await h.st(p)).items.length === 3, "E10: its last line says the old plate is saved in My recipes; nothing has landed yet");
   ok(/Back to the recipe/.test(await p.locator(".ask-back").innerText()), "E10: with Back to the recipe");
   await p.locator(".ask-back").click(); await p.waitForTimeout(500);
-  ok(/Margherita pizza/.test(await h.main(p)) && await p.getByRole("button", { name: "Put it on my plate" }).count() === 1 && (await h.st(p)).items.length === 3, "E10: Back returns to what was read, with nothing changed");
-  await p.getByRole("button", { name: "Put it on my plate" }).click(); await p.waitForTimeout(600);
+  ok(/Margherita pizza/.test(await h.main(p)) && await p.getByRole("button", { name: "Put it on the Plate" }).count() >= 1 && (await h.st(p)).items.length === 3, "E10, changed by DT372: Back returns to the recipe's page, with nothing changed");
+  await p.getByRole("button", { name: "Put it on the Plate" }).first().click(); await p.waitForTimeout(600);
   await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1200);
   s = await h.st(p);
   ok(names(s).startsWith("Skyr, Oats, Banana, ") && s.items.filter((i) => i.dish).length === 5 && s.items.filter((i) => !i.dish).length === 3, "E11: my foods stay; the recipe's five foods joined: " + names(s));
@@ -119,7 +122,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   await p.context().close();
   // ---- E12: Start a new plate with a recipe
   p = await h.open(); await toRead(p);
-  await p.getByRole("button", { name: "Put it on my plate" }).click(); await p.waitForTimeout(600);
+  await put(p);
   await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
   s = await h.st(p);
   ok(s.items.length === 5 && s.items.every((i) => !/Skyr|Oats|Banana/.test(i.food.name)) && s.meals.some((x) => x.title === "Skyr, Oats & Banana") && !s.pick, "E12: only the recipe is on the plate; the old plate is saved in My recipes; no meal set");

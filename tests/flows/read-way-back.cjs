@@ -45,7 +45,7 @@ const PORT = "3578";
   ok(row.join("|") === "+ Add more|Continue on the Plate", "+ Add more stands left of Continue on the Plate: " + row.join("|"));
   await p.locator(".rv-change .rv-add-more").click(); await p.waitForTimeout(800);
   ok(await p.locator(".read-view").count() === 0 && (await h.st(p)).items.length === 2 && await p.locator(".add-more-top").count() === 1, "DT307 3 AC1: + Add more: the Plate with the photo's foods on it and + Add more to your plate already open");
-  await p.getByLabel(/^Search all (my )?foods$/).fill("Banana"); await p.waitForTimeout(500); await p.locator(".row-food").filter({ hasText: "Banana" }).first().getByRole("button", { name: /Add/ }).click(); await p.waitForTimeout(700);
+  await p.getByLabel(/^Search (all (my )?)?foods$/).fill("Banana"); await p.waitForTimeout(500); await p.locator(".row-food").filter({ hasText: "Banana" }).first().getByRole("button", { name: /Add/ }).click(); await p.waitForTimeout(700);
   const its = (await h.st(p)).items, ban = its.find((i) => /Banana/.test(i.food.name));
   ok(its.length === 3 && !!ban && !ban.est && its.filter((i) => i.est).length === 2, "DT307 3 AC2: the food joins the photo's foods, without the ~ of an estimate");
   await p.context().close();
