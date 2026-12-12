@@ -161,7 +161,7 @@
     },
     {
       "id": "B183",
-      "title": "Today's meals have no pictures: each meal's row shows its photo again, in the order of the day",
+      "title": "Today's meals have no pictures: each meal is the Recipes card again, in the order of the day",
       "epic": "plate",
       "state": "next",
       "board": "Stories327",
@@ -171,7 +171,8 @@
       "open": [
         "DT373 (0.4.7) built Today's rows without pictures because its board drew them so; nobody decided it, and the build did not ask (said to him 18:36). 18:36: Yes, draw the photos first as their own ticket. 19:52: Go, read as: draw it. Drawn as board B183 (Stories327, canvas Page 6): AC1 to AC7, release 0.4.9, checks Light. Waits for the Go. Seen while drawing: a Snack eaten at 10:30 stands after Dinner, not in the order of the day.",
         "21:41: What do we do with your finding? 21:42, Yes: the order of the day joins B183 as AC7 (a meal eaten outside the day's meals stands at the time it was eaten); languages are AC8. Redrawn.",
-        "21:50: the photos look too small. Options said: A 80 px tiles, B a photo card for each meal, C the next meal as a photo card and 80 px tiles for the rest (build chat's take: C). 21:51: Draw all three options. Drawn as B183.3a to 3c; the size waits for his choice."
+        "21:50: the photos look too small. Options said: A 80 px tiles, B a photo card for each meal, C the next meal as a photo card and 80 px tiles for the rest (build chat's take: C). 21:51: Draw all three options. Drawn as B183.3a to 3c; the size waits for his choice.",
+        "22:09: not the mix (C). 22:13: B would match the meal card on Recipes. 22:14, Yes: each of today's meals is the Recipes card (picture 150 px high, Drawn by Chef Mealan on a cover; Today's own words and I ate it; no Recipes tags); Pick a meal stays a slim row. Redrawn as B183.2a and 2b; AC1 to AC8 rewritten."
       ]
     },
     {
