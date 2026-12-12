@@ -98,6 +98,7 @@ const PORT = "3640", U = `http://127.0.0.1:${PORT}`;
       const cdp = await ctxT.newCDPSession(q);
       await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await sleep(700); await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await sleep(500);
       ok(await boxes(q).count() === 9 && (await ticked(q)).join() === "Skyr, natural" && (await onPlate(q)).length === 0, "AC1 by touch: a finger held on + Add starts the selection, Skyr ticked, nothing on the plate");
+      await row(q, "Oats").evaluate((e) => e.scrollIntoView({ block: "center" })); await sleep(250); // DT372: the empty state stands above the list now
       await q.touchscreen.tap(...await row(q, "Oats").locator(".pick-box").boundingBox().then((r) => [r.x + r.width / 2, r.y + r.height / 2])); await sleep(400);
       ok((await ticked(q)).join() === "Skyr, natural,Oats", "AC2 by touch: a tap ticks Oats");
       await ctxT.close(); }

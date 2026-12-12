@@ -2224,7 +2224,7 @@ export function JourneyScreen(p: AppApi) {
   const toSearch = () => { setMoreOpen(true); window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('input.plate-search'); box?.scrollIntoView({ behavior: "smooth", block: "center" }); box?.focus({ preventScroll: true }); }, 60); };
   // DT372 (0.4.6, board Stories324, DT372.2a; AC1; point 6 of its Go): an empty plate of my own shows the empty state in the PD
   // card's place: a picture, Your plate is empty, one line, and the two ways one below the other. A photo's plate keeps the grey card
-  const plainEmpty = items.length === 0 && step === "in" && !newEmpty && !state.photo && !photoScreen && !p.filling;
+  const plainEmpty = items.length === 0 && step === "in" && !newEmpty && !state.photo && !photoScreen;
   const readoutEl = items.length === 0 ? (plainEmpty ? (
     <div className="plate-empty-state">
       <svg width="84" height="84" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" fill="#fff" stroke="#c9d6ee" strokeWidth="4" /><circle cx="66" cy="66" r="44" fill="#f4f7fd" stroke="#dbe4f4" strokeWidth="3" /></svg>
