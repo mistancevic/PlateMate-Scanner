@@ -48,6 +48,7 @@ seed.items = [];
   // the moment changes the mix: before training is snack-sized and never cooks
   await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await require("./line.cjs")(page); await page.getByRole("button", { name: "Before training" }).click(); await page.waitForTimeout(200);
+  await require("./close-meal.cjs")(page); // DT371 (0.4.5): Meal and day is a sheet over the Plate; it closes before the foods
   await page.locator(".name-link", { hasText: "Nutella" }).first().click(); await page.waitForTimeout(400);
   const before = await page.locator(".mix-chip").allTextContents();
   ok(before.length >= 1 && before.every((c) => Number(c.match(/(\d+) kcal/)[1]) <= 300), "before training: every mix under the snack line");
@@ -64,6 +65,7 @@ seed.items = [];
   // the review sheet is the scan result: Type it a biscuit, Mix it shows before saving; a chip saves it and makes the plate
   await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await require("./line.cjs")(page); await page.getByRole("button", { name: "Regular meal" }).click(); await page.waitForTimeout(200);
+  await require("./close-meal.cjs")(page); // DT371: the sheet closes before Empty plate
   await page.getByRole("button", { name: /Empty plate/ }).click().catch(() => {}); await page.getByRole("button", { name: /Tap again to empty/ }).click().catch(() => {}); await page.waitForTimeout(300);
   await (await require("./more.cjs")(page, "manual")).click(); await page.waitForTimeout(400);
   const sheet = page.locator(".modal").last();

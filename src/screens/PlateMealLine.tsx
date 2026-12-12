@@ -6,7 +6,12 @@
 // What kind of moment?, as they were. Just looking and the X that removed the meal are gone.
 // 0.3.156: a plain function the Plate screen calls while it draws: whether the line is open, the day shown and every other
 // piece of state stay in the Plate screen and are handed in, so nothing resets when the line opens or closes.
+// DT371 (0.4.5, board Stories323; Coach Milan, Go 12 December 2026, 00:06): for a plate you build yourself the pencil opens a
+// sheet over the Plate: Meal and day, ✕, the days and the meals, then What is it? and What kind of moment? (slice E moves them).
+// A tap on a meal is the last tap: the sheet closes, unless the meal holds a dish and asks. Under Meal and day no line about
+// eating: the tag at the top says Draft or In Plan.
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { useBack } from "../back";
 import { Pencil, X } from "lucide-react";
 import { w, mealName } from "../words";
 import { getLang, locOf } from "../lang";
@@ -42,8 +47,8 @@ export const mealDayText = (date: string, time: string | null) => {
 
 export function plateMealLine(given: PlateMealLineIn) {
   const { calendar, lineOpen, p, pdRef, pickTaste, set, live, setLineOpen, shownTaste, tasteHint } = given;
-  const liveWord = live?.is === "eaten" ? w("plate.liveEaten") : live?.is === "planned" ? w("plate.livePlanned") : "";
-  const small = [liveWord, p.moment !== "regular" ? momentOf(p.moment).name : "", shownTaste ? PLATE_TASTE_LINE[shownTaste] : "", set?.plan && !live?.is ? w("plate.goesIntoPlan") : ""].filter(Boolean).join(" · ");
+  const small = [p.moment !== "regular" ? momentOf(p.moment).name : "", shownTaste ? PLATE_TASTE_LINE[shownTaste] : "", set?.plan && !live ? w("plate.goesIntoPlan") : ""].filter(Boolean).join(" · ");
+  const asSheet = !!live;
   return (
     <>
       <div className={`plan-line meal-line${set ? " is-set" : ""}${lineOpen ? " is-open" : ""}`}>
@@ -53,14 +58,17 @@ export function plateMealLine(given: PlateMealLineIn) {
             : <><b className="meal-line-unset">{w("plate.chooseMealAndDay")}</b><small className="meal-line-none">{w("plate.nothingCountsUntil")}</small></>}
           {small && <small className="meal-line-small">{small}</small>}
         </div>
-        {lineOpen
+        {lineOpen && !asSheet
           ? <button type="button" className="icon plan-line-pen plan-line-close on" aria-label={w("plate.closeMealEdit")} aria-expanded={true} onClick={() => setLineOpen(false)}><X size={22} /></button>
           : <button type="button" className="icon plan-line-pen" aria-label={w("make.changeWhatThisPlateIs")} aria-expanded={false} onClick={() => setLineOpen(true)}><Pencil size={20} /></button>}
       </div>
-      {lineOpen && (<div className="meal-line-open">
+      {lineOpen && (() => { const body = (<div className="meal-line-open">
+      {asSheet && <div className="meal-sheet-top"><b>{w("plate.mealAndDay")}</b>
+        <button type="button" className="icon plan-line-close" aria-label={w("plate.closeMealEdit")} onClick={() => setLineOpen(false)}><X size={22} /></button></div>}
       {calendar}
-      {/* DT274 (0.3.122, board Stories203): what each choice does, as it was under What is it for */}
-      {live ? <div className="live-says"><p className="small live-line" role="status">{live.line}</p>{live.held}</div>
+      {/* DT274 (0.3.122, board Stories203): what each choice does, as it was under What is it for. DT371: on the sheet only the
+          question of a meal that holds a dish */}
+      {live ? (live.held ? <div className="live-says">{live.held}</div> : null)
         : <p className="small for-say"><b>{w("make.forMealHead")}</b> {w("make.forMeal")} {w("plate.tapAgainToTakeOff")}</p>}
       <div className="meal-line-ask">
       {/* R22 (0.2.50, board RS21): What is it? in place of Meal or Dessert; a small thing is a Snack, in the calendar */}
@@ -90,7 +98,14 @@ export function plateMealLine(given: PlateMealLineIn) {
         </>
       )}
       </div>
-      </div>)}
+      </div>);
+      return asSheet ? <MealSheet close={() => setLineOpen(false)}>{body}</MealSheet> : body; })()}
     </>
   );
+}
+
+// DT371: the sheet over the Plate; Back and a tap outside close it, as the ✕ does
+function MealSheet({ close, children }: { close: () => void; children: ReactNode }) {
+  useBack(true, close);
+  return <div className="meal-sheet-back" onClick={close}><div className="meal-sheet" role="dialog" aria-label={w("plate.mealAndDay")} onClick={(e) => e.stopPropagation()}>{children}</div></div>;
 }

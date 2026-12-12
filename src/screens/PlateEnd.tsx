@@ -17,7 +17,8 @@ export type PlateEndIn = {
   // plan, so there is no question, no Plan it and no Ate it: Prepare it (null when the
   // plate has its own button to prepare it) and Save it to My recipes as the last step
   // B154 (0.3.172): Prepare it says the same on every plate; Prepare it again is gone
-  live?: { prepare: (() => void) | null; label: string };
+  // DT371 (0.4.5): inFlow, Prepare it stands in the page, not pinned at the bottom
+  live?: { prepare: (() => void) | null; label: string; inFlow?: boolean };
   // DT346.9 (0.3.210, board Stories313; Coach Milan 17:06: not clear where I am after the save): I stay on the Plate; the line
   // says it was saved as a meal when it has no steps, and a link opens it in My recipes
   asMeal?: boolean; openSaved?: () => void;
@@ -32,7 +33,7 @@ export function plateEnd(given: PlateEndIn) {
   const as = savedAs ? w("plate.savedAs", { title: "\u0001" }).split("\u0001") : null;
   if (live) return (
     <div className="plate-end plate-end-live">
-      {live.prepare && <button type="button" className="pill pill-wide pill-primary prepare-it" onClick={live.prepare}>{live.label}</button>}
+      {live.prepare && <button type="button" className={`pill pill-wide pill-primary prepare-it${live.inFlow ? " in-flow" : ""}`} onClick={live.prepare}>{live.label}</button>}
       <button type="button" className="pill pill-wide pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveToMyRecipes")}</button>
       {after}
       {saved && as && <small className="plate-end-saved">{as[0]}<b>{savedAs}</b>{as[1] ?? ""}</small>}

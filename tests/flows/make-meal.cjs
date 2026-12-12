@@ -38,7 +38,7 @@ const answer = { options: [
   // CH1: the plate says what it is for and what it aims at
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
   await require("./set-meal.cjs")(page);
-  ok(await page.getByRole("button", { name: "Fit to my target" }).count() === 1 && await page.getByRole("button", { name: /^(Prepare it|Eat it) ›$/ }).count() === 1, "CH1, DT87, DT312: Fit to my target, and the Plate's main step");
+  ok(await page.getByRole("button", { name: "Fit to my target" }).count() === 1 && await page.getByRole("button", { name: /^Eat it ›$/ }).count() === 0, "CH1, DT87: Fit to my target; changed by DT371: no Eat it");
   ok(/Lunch is about 933 kcal of your 2,800, at PD 7\.1 or more\. Chef Mealan adds what it needs to land your lunch in its range\./.test(await page.locator(".plate-card").textContent()), "CH1: lunch is about 933 kcal: what is left of the day over the three meals to come");
   // CH2: PD above the target, half a lunch: maths cannot make it a meal, so Chef Mealan
   await page.getByRole("button", { name: "Fit to my target" }).click(); await page.waitForTimeout(900);
@@ -61,7 +61,7 @@ const answer = { options: [
   await page.getByRole("button", { name: "Other ideas" }).click(); await page.waitForTimeout(900);
   ok(calls === 2 && asked.plate.length === 2 && asked.avoid.includes("Šopska plate with bread"), "Other ideas: from the plate as it was, and not the same ideas again");
   await page.getByRole("button", { name: "Keep it as it is", exact: true }).click(); await page.waitForTimeout(600);
-  ok(await page.locator(".mm-card").count() === 0 && await page.locator(".cook-mode").count() === 0 && await page.getByRole("button", { name: /^(Prepare it|Eat it) ›$/ }).count() === 1, "Keep it as it is closes the ideas; DT312: it stays on the Plate, whose main step is there (it led on to the Prep page before)");
+  ok(await page.locator(".mm-card").count() === 0 && await page.locator(".cook-mode").count() === 0 && await page.locator(".plate-end").count() === 1, "Keep it as it is closes the ideas; it stays on the Plate, which ends as before (it led on to the Prep page before)");
   // CH4: the kitchens you cook
   await page.goto(U + "/me/shop"); await page.waitForTimeout(1100);
   ok(/Where I shop and cook/.test(await page.locator(".menu-title").textContent()) && await page.getByRole("group", { name: "The kitchens you cook" }).locator(".choice.on").count() === 3, "CH4: Where I shop and cook, with the three kitchens picked");

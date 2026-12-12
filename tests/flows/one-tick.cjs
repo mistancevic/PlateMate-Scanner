@@ -2,6 +2,8 @@
 // draws. The tick that was written into the words is gone: on the pot question of the photo screen, on Good for of a
 // recipe's page, and, found while building, on Did you eat it? of the read (the same chip, the same two ticks).
 // The checks name the acceptance criteria of the board (B149 AC1, AC2) and the third place (AC3).
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3573";
 const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
@@ -21,7 +23,7 @@ const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
   p = await h.open({ foods: [] }); await h.toPhoto(p, false);
   await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300);
   await p.locator(".meal-line-open .pcal-row").filter({ hasText: "Dinner" }).first().click(); await p.waitForTimeout(400);
-  await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(300);
+  await closeMeal(p); await p.waitForTimeout(300);
   await h.readIt(p);
   await p.locator(".rv-eat .pa-opt").filter({ hasText: "All of it" }).click(); await p.waitForTimeout(300);
   t = await ticks(p, ".rv-eat .pa-opt.on");

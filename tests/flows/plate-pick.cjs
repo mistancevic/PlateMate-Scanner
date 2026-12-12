@@ -3,6 +3,8 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: at 21:30 the Plate no longer picks dinner by the clock. It says No meal selected until breakfast is tapped in the calendar behind the pencil; X clears it, and the clock picks nothing.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -36,7 +38,7 @@ const PORT = "3303", U = `http://127.0.0.1:${PORT}`;
   await page.getByRole("button", { name: "Change what this plate is" }).click(); await page.waitForTimeout(200);
   await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Breakfast/ }).click(); await page.waitForTimeout(300);
   // changed by B150: the tap keeps edit mode open; the X in the pencil's place closes it
-  await page.locator(".meal-line .plan-line-close").click(); await page.waitForTimeout(300);
+  await closeMeal(page); await page.waitForTimeout(300);
   ok(/^Breakfast/.test(await readout()) && /^Breakfast\s+Tuesday, 27 October, 07:00$/.test((await page.locator(".meal-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "")), "picked in the calendar: breakfast; changed by B177: at 21:30 a breakfast of 07:00 is only set, so the line has no Eaten");
   await page.reload(); await page.waitForTimeout(1500);
   ok(/^Breakfast/.test(await readout()), "after a reload: still breakfast: " + (await readout()).slice(0, 30));

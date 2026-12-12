@@ -5,6 +5,8 @@
 // it? on Chef Mealan's card, then Done; with no meal selected his card has no buttons, so a meal of today is set first, in the
 // meal line, the way a person does: the pencil, today, a meal, the X. A plate of several portions keeps its own button (DT133).
 // Changed by story DT307 (0.3.163): Continue on the Plate is tapped by its own name.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 module.exports = async (page) => {
   if (await page.locator(".sv-plate").count()) return;
   const ask = page.locator(".dish-not-counted");
@@ -22,7 +24,7 @@ module.exports = async (page) => {
     const today = page.locator(".meal-line-open .pcal-day").filter({ hasText: "today" });
     if (await today.count() && !(await today.first().getAttribute("class")).includes(" on")) { await today.first().click(); await page.waitForTimeout(300); }
     await page.locator(".meal-line-open .pcal-row:not(.pcal-looking):not([disabled])").first().click(); await page.waitForTimeout(400);
-    await page.locator(".meal-line .plan-line-close").click(); await page.waitForTimeout(400);
+    await closeMeal(page); await page.waitForTimeout(400);
   }
   await page.locator(".mp-eat .pa-opt").filter({ hasText: "Don't count it" }).click(); await page.waitForTimeout(200);
   await page.locator(".mp-done").click(); await page.waitForTimeout(600);

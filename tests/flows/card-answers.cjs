@@ -4,10 +4,12 @@
 // Half logs half and keeps the other half on Today; Don't count it keeps the plate as Served, not counted. With no meal
 // selected his card is his word alone (Coach Milan 19 November 11:36: Add a food and Don't count it leave it too), and the
 // page ends with What do you do with it?. The checks name the acceptance criteria of the board (DT306 AC1 to AC5).
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3579";
 (async () => { const h = await start(PORT); const { ok } = h; try {
-  const toCard = async (meal) => { const p = await h.open({ foods: [] }); await h.toPhoto(p, false); if (meal) { await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300); await h.row(p, meal, ".meal-line-open").click(); await p.waitForTimeout(400); await p.locator(".meal-line .plan-line-close").click(); await p.waitForTimeout(300); }
+  const toCard = async (meal) => { const p = await h.open({ foods: [] }); await h.toPhoto(p, false); if (meal) { await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300); await h.row(p, meal, ".meal-line-open").click(); await p.waitForTimeout(400); await closeMeal(p); await p.waitForTimeout(300); }
     await h.readIt(p); await p.locator(".rv-change .rv-continue").click(); await p.waitForTimeout(800); return p; };
   let p = await toCard("Dinner");
   const opts = (await p.locator(".mp-say .mp-eat .pa-opt").allInnerTexts()).map((x) => x.trim());

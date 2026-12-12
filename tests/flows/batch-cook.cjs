@@ -111,10 +111,12 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   await page.locator(".add-more .row-food").first().getByRole("button", { name: "Add", exact: true }).click(); await page.waitForTimeout(300);
   for (const inp of await page.locator('input[aria-label^="Grams of"]').all()) { await inp.fill("900"); }
   await page.waitForTimeout(300);
-  await require("./set-meal.cjs")(page);
   // changed by DT312: a big plate eaten is logged by I ate it ›; on the meal's page you say what it makes, and that you ate a
   // portion of it. The Plate's guess of how many meals it is (DT81) was on the Eat page and is not asked any more.
-  await CE.all(page); await CE.how(page, { open: true });
+  // changed by DT371 (0.4.5): the pencil eats it; Snack, which is now, so the walkthrough does not hang on the clock. Its own
+  // name, so the meal is not read as the recipe of the same foods saved above (a meal carries a recipe by its name)
+  { const t = page.locator(".title-input").first(); await t.fill("Big chicken and rice"); await t.blur(); await page.waitForTimeout(300); }
+  await CE.all(page, { meal: "Snack" }); await CE.how(page, { open: true });
   await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
   await page.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click(); await page.getByRole("button", { name: "It makes more than one" }).click(); await page.waitForTimeout(200);
   const big = page.getByRole("group", { name: "What it makes" }), guess = "3";

@@ -6,6 +6,9 @@
 // AC5 with a food the card is coloured, in the same place, under the same title; its line runs the card's whole width.
 // AC6 Today says Finish it › on a draft.
 // AC7 Srpski and German at 360 px: the words fit, 12 px or more from their box's edges.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap;
+// close-meal.cjs closes the sheet or edit mode, whichever is open. AC3 opens the sheet again to tap the chosen row.
+const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -58,7 +61,7 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     ok(await line(p) === "Choose a meal and a day Nothing counts until you choose.", "AC2: the line says Choose a meal and a day, Nothing counts until you choose.: " + await line(p));
     await p.locator(".meal-line .plan-line-pen").click(); await sleep(500);
     ok(await p.locator(".meal-line-open .pcal-looking").count() === 0 && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && !/No meal selected/.test(await p.locator(".meal-line-open").innerText()), "AC3: there is no row No meal selected, and no row is marked");
-    await p.locator(".meal-line .plan-line-close").click(); await sleep(400);
+    await closeMeal(p); await sleep(400);
     const card = p.locator(".plate-card").first();
     ok(/^On your plate/.test((await card.locator(".card-top").innerText()).trim()), "AC4: the card's title On your plate is there on an empty plate");
     const empty = p.locator(".readout.pd-empty");
@@ -84,10 +87,13 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     // ---- AC3: a tap on the chosen meal again takes it off
     await p.locator(".meal-line .plan-line-pen").click(); await sleep(500);
     await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).first().click(); await sleep(800);
-    ok(/^Dinner/.test(await line(p)) && await p.locator(".meal-line-open .pcal-off").count() === 1, "AC3: Dinner is chosen: " + await line(p));
-    const offLabel = await p.locator(".pcal-off").getAttribute("aria-label");
+    // changed by DT371 (0.4.5): the tap closes the sheet; the pencil opens it again on the chosen row
+    await p.locator(".meal-line .plan-line-pen").click(); await sleep(500);
+    const offRow = p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on");
+    ok(/^Dinner/.test(await line(p)) && await offRow.count() === 1, "AC3: Dinner is chosen: " + await line(p));
+    const offLabel = await offRow.first().getAttribute("aria-label");
     ok(offLabel === "Take Dinner off", "AC3: the chosen meal's name says Take Dinner off to a screen reader");
-    await p.locator(".meal-line-open .pcal-off").click(); await sleep(800);
+    await offRow.first().click(); await sleep(800);
     const s = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
     ok(/^Choose a meal and a day/.test(await line(p)) && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && s.items.length === 1, "AC3: a tap on Dinner again takes it off; the food stays: " + await line(p));
     await ctx.close();

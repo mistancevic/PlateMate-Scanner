@@ -1,6 +1,6 @@
 {
-  "release": "0.4.3",
-  "at": "2026-12-11T16:18:28.916Z",
+  "release": "0.4.5",
+  "at": "2026-12-11T23:12:52.476Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -57052,6 +57052,23 @@
       "release": "0.4.3",
       "order": 900014,
       "at": "2026-12-11T16:18:28.916Z"
+    },
+    {
+      "id": "screen.plate.statusInPlan",
+      "kind": "screen",
+      "key": "plate.statusInPlan",
+      "en": "In Plan",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "U planu",
+      "de": "Im Plan",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.5",
+      "order": 900000,
+      "at": "2026-12-11T23:12:52.476Z"
     }
   ]
 }

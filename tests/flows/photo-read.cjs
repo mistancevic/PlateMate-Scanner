@@ -16,6 +16,8 @@
 // Changed by story DT307 (0.3.163, board DT307; Coach Milan, Go 19 November 11:36): the read ends with Back to the photo; with a meal set, Save in My recipes is a tick in a row of its own, then Cancel and Done
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -152,9 +154,8 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     // changed by DT308.1 (0.3.157): the calendar behind the pencil: tomorrow, then its dinner; the tap closes it (no Done)
     await page.locator(".meal-line-open .pcal-day", { hasText: /^Tue 17$/ }).click(); await page.waitForTimeout(400);
     await page.locator(".meal-line-open .pcal-row", { hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(500);
-    ok(await page.locator(".meal-line-open").count() === 1, "changed by B150: the tap sets the meal and edit mode stays open");
-    await page.locator(".meal-line .plan-line-close").click(); await page.waitForTimeout(300);
-    ok(await page.locator(".meal-line-open").count() === 0 && /^Dinner Tuesday, 17 November, 20:00 Goes into your plan\.$/.test(await line(page)), "behind the pencil: a tap on tomorrow's dinner sets it; the X closes the calendar");
+    // changed by DT371 (0.4.5, board Stories323): Meal and day is a sheet here too, and the tap on a meal is the last tap
+    ok(await page.locator(".meal-line-open").count() === 0 && /^Dinner Tuesday, 17 November, 20:00$/.test(await line(page)), "behind the pencil: a tap on tomorrow's dinner sets it and closes the sheet: " + await line(page));
     ok(await page.locator(".pa-screen").count() === 1, "the photo waits while you set the day and the meal");
     await toRead(page);
     t = await txt(page, ".read-view");

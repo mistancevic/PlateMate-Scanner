@@ -30,7 +30,8 @@ export type PlateCalIn = {
   looking?: { on: boolean; tap: () => void };
   // B150: one line above the days, a reference that cannot be changed: when the photo was taken, or saved
   refLine?: string;
-  // B150: the time of the marked meal is a field: the meal's time in the calendar, for this meal on this day
+  // B150: the time of the marked meal is a field: the meal's time in the calendar, for this meal on this day. DT371 (0.4.5):
+  // not for a plate you build yourself: its time is text, changed in the Plan
   timeEdit?: (date: string, id: string, time: string) => void;
 };
 const dayLabel = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(locOf(getLang()), { weekday: "short", day: "numeric" }).replace(",", "");
@@ -63,8 +64,8 @@ export function plateCal(given: PlateCalIn) {
                   {looking ? <button type="button" className="pcal-off" aria-label={w("plate.takeOff", { meal: mealName(r.name) })} onClick={looking.tap}><b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b></button> : <b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b>}
                   <input className="pcal-time" type="time" aria-label={w("cal.timeOf", { meal: mealName(r.name) })} value={r.time} onChange={(e) => { const v = e.target.value; if (/^\d{2}:\d{2}$/.test(v)) timeEdit(day, r.id!, v); }} />
                 </div>
-              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} disabled={r.off} onClick={() => (on && looking ? looking.tap() : onPick(day, r))}>
-              <b>{on && <span aria-hidden="true">✓ </span>}{mealName(r.name)}</b><span>{calStateText(r)}</span>
+              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} aria-label={on && looking ? w("plate.takeOff", { meal: mealName(r.name) }) : undefined} disabled={r.off} onClick={() => (on && looking ? looking.tap() : onPick(day, r))}>
+              <b>{on && <span aria-hidden="true">✓ </span>}{mealName(r.name)}</b><span>{on && !timeEdit && looking && r.time ? r.time : calStateText(r)}</span>
             </button>}
             {under && under.id === r.id && under.node}
           </Fragment>); })}

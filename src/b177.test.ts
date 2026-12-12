@@ -33,7 +33,7 @@ test("B177 AC11: a meal the pencil logged before this release stays, on this pho
   a.sync("2026-12-01T10:00:00");
   const b = phone(acc, base()); b.sync("2026-12-01T10:00:30");
   assert.deepEqual(b.s.feedback.map((f: any) => [f.id, f.slot.slotId]), [["old-1", "lunch"]]);
-  assert.equal(plateStatus(a.s, true), "saved", "the plate opened from that meal says Saved");
+  assert.equal(plateStatus(a.s, true), "inplan", "the plate opened from that meal says In Plan (DT371)");
 });
 
 test("B177 AC1: a plate set for Lunch, its time passed, is a draft and sends no meal to the account", () => {

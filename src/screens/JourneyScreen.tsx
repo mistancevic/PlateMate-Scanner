@@ -755,13 +755,18 @@ export function JourneyScreen(p: AppApi) {
     if (date === todayKey) { if (p.filling) p.setFilling(null); p.setPick(r.id ? `meal:${r.id}` : "snack"); }
     else { const sl = calInfo(date).slots.find((x) => x.id === r.id); if (!sl) return; if (p.pick) p.setPick(null); p.setFilling({ ...fillingOn(date, sl), by: "line" }); }
     setLineDay(date);
-    // B151: the tap is the whole decision. The plate counts in that meal or goes into the plan, by the clock
-    liveTap(date, r.id ? calInfo(date).slots.find((x) => x.id === r.id) ?? null : null);
+    // B151: the tap is the whole decision. The plate counts in that meal or goes into the plan, by the clock.
+    // DT371 (0.4.5): it is the last tap: the sheet closes, unless the meal holds a dish and asks Replace it or Add a dish
+    const asks = liveTap(date, r.id ? calInfo(date).slots.find((x) => x.id === r.id) ?? null : null);
+    // only where Meal and day is the sheet (liveOn); a photo waiting to be read keeps edit mode under the line (B150)
+    if (!asks && liveOn) { setLineOpen(false); setLineMore(false); setLineDay(null); }
   };
   // the row No meal selected: the meal and the day are off again; the moment is Regular meal again. Edit mode stays open.
   const clearMeal = () => {
     // B151 AC8: No meal selected takes the plate out of the meal, or out of the plan, again
     if (liveRec || livePlan) { liveUndo(); setLiveBack(true); } setLiveAsk(null);
+    // DT371 AC5: the chosen meal tapped again is undone in the same place, and the sheet closes: the plate is a Draft again
+    if (liveOn) { setLineOpen(false); setLineMore(false); setLineDay(null); }
     if (p.filling) p.setFilling(null); if (p.pick) p.setPick(null);
     if (state.photo?.meal) setState((s) => (s.photo ? { ...s, photo: { ...s.photo, meal: undefined } } : s));
     p.setMoment("regular");
@@ -1559,10 +1564,14 @@ export function JourneyScreen(p: AppApi) {
     liveUndo();
     if (!items.length) return;
     const st = liveStatus({ date, time: sl ? time ?? sl.time : null }, todayKey, minutesOf(new Date()));
-    // B177 (0.3.214, board Stories314; product model 1.5, R9): only eaten waits. A meal whose time passed, or Snack, is set and
-    // nothing is logged: the plate stays a draft until a tap that eats it (Eat it ›, or Prepare it › and then I ate it).
-    if (st === "eaten") return;
-    if (st === "planned" && sl) {
+    // DT371 (0.4.5, board Stories323; product model 3.0, R9; Coach Milan, Go 12 December 00:06): a plate put into a meal
+    // that has passed is me reporting what I ate: it is eaten at once, at the meal's own time (13:45, not the time of the tap).
+    // A meal ahead is planned and counts for nothing until I ate it. (B177's wait for Eat it › is gone with Eat it.)
+    if (st === "eaten") {
+      if (how === "replace" && sl) { const gone = dishesOf(state.feedback, date, sl.id, liveRec?.cardId).map((f) => f.id); setState((s) => gone.reduce((x, id) => deleteCardIn(x, id), s)); }
+      const at = sl ? atMeal(date, time ?? sl.time) : new Date().toISOString();
+      p.liveLog({ id: uid(), title: liveTitle(), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() }, sl ? { date, slotId: sl.id, name: sl.name, time: time ?? sl.time } : null, at);
+    } else if (st === "planned" && sl) {
       const was = livePlan && livePlan.date === date && livePlan.slotId === sl.id ? livePlan.was : p.planned[date]?.[sl.id] ?? null;
       const add = how !== "replace" && !!was && !was.skipped;
       p.fill(date, sl.id, add ? withDish(was!, liveMine()) : liveMine());
@@ -1570,18 +1579,20 @@ export function JourneyScreen(p: AppApi) {
       setState((s) => ({ ...s, plannedAt: at }));
     }
   };
-  const liveTap = (date: string, sl: Slot | null) => {
+  // DT371: returns whether a question waits (the meal already holds a dish): then the sheet stays open for it
+  const liveTap = (date: string, sl: Slot | null): boolean => {
     setLiveBack(false);
-    if (!liveBase) { setLiveAsk(null); return; }
+    if (!liveBase) { setLiveAsk(null); return false; }
     const st = liveStatus({ date, time: sl ? sl.time : null }, todayKey, minutesOf(new Date()));
     // the same meal tapped again: it stands as it is
-    if (liveRec && st === "eaten" && liveRec.slot?.date === date && (liveRec.slot?.slotId ?? null) === (sl?.id ?? null) && (sl || !liveRec.slot)) return;
-    if (livePlan && st === "planned" && sl && livePlan.date === date && livePlan.slotId === sl.id) return;
-    // B177: a meal that has passed is only set, so nothing is asked here; a meal already eaten is asked about when the plate is
-    // eaten (B167). A meal ahead that holds a dish still asks: Replace it, or Add as another dish.
-    const held = !sl || !items.length || st === "eaten" ? "" : (() => { const m = p.planned[date]?.[sl.id]; return m && !m.skipped ? m.title : ""; })();
+    if (liveRec && st === "eaten" && liveRec.slot?.date === date && (liveRec.slot?.slotId ?? null) === (sl?.id ?? null) && (sl || !liveRec.slot)) return false;
+    if (livePlan && st === "planned" && sl && livePlan.date === date && livePlan.slotId === sl.id) return false;
+    // DT371: a meal that holds a dish asks once, Replace it or Add a dish: eaten dishes for a meal that has passed (as B151
+    // did), the plan's dish for a meal ahead
+    const held = !sl || !items.length ? "" : st === "eaten" ? dishesOf(state.feedback, date, sl.id, liveRec?.cardId).map((f) => f.meal.title).join(", ") : (() => { const m = p.planned[date]?.[sl.id]; return m && !m.skipped ? m.title : ""; })();
     liveCommit(date, sl, sl ? sl.time : null, "add");
     setLiveAsk(held && sl ? { date, id: sl.id, holds: held } : null);
+    return !!(held && sl);
   };
   const livePlanAte = livePlan ? dishesOf(state.feedback, livePlan.date, livePlan.slotId, null).length : 0;
   const liveSig = `${items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|")}~${items.length ? liveTitle() : ""}`;
@@ -1992,7 +2003,6 @@ export function JourneyScreen(p: AppApi) {
   // the line under the meals: what the tap did. What holds comes first; with nothing on the plate yet, what it will do
   const liveSays: LiveStatus | null = liveSet ? liveIs ?? liveStatus({ date: liveSet.date, time: liveSlot ? liveSet.time : null }, todayKey, minutesOf(new Date())) : null;
   const liveWhere: Val = (l) => { if (!liveSet) return ""; const f = liveSlot ? fillingOn(liveSet.date, liveSlot) : { ...fillingOn(todayKey, { id: "snack", name: "Snack", time: "12:00" } as Slot) }; return l === "en" ? `${f.dayName === "today" ? "today's" : `${f.dayName}'s`} ${f.name}` : (slotV(f) as (x: typeof l) => string | null)(l); };
-  const liveDraftPast = liveOn && !!liveSet && !liveIs && !!p.filling && p.filling.date < todayKey && items.length > 0;
   const liveLine = !liveOn ? null : !liveSet ? w(liveBack ? "plate.liveBack" : "plate.liveLooking") : liveSays === "planned" ? w("plate.livePlan", { slot: liveWhere }) : liveIs === "eaten" ? w("plate.liveCounts", { slot: liveWhere }) : w("plate.liveDraft", { slot: liveWhere });
   const liveHeld = liveAsk && liveSet && liveSlot && liveAsk.date === liveSet.date && liveAsk.id === liveSlot.id && items.length > 0 ? (() => {
     const txt = w("plate.liveHolds", { meal: mealV(liveSlot.name), title: "\u0001" }).split("\u0001"), a = liveAsk, sl = liveSlot;
@@ -2147,8 +2157,9 @@ export function JourneyScreen(p: AppApi) {
   // B151: the end of a plate you build yourself has no question: Prepare it (or Prepare it again), and Save it to My recipes
   const liveEndShown = liveOn && step === "in" && items.length > 0;
   const liveEndEl = plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {}, ...savedLink,
-    // B177: a draft for a day gone by is eaten by Put it in {slot}, eaten, at that meal's time; no cook on another day
-    live: liveDraftPast ? { prepare: addPast, label: w("plate.putItInEaten", { slot: slotV(p.filling!) }) } : { prepare: madeBy && items.length > 0 ? null : livePrepare, label: w(readyNow() ? "plate.eatIt" : "plate.startCooking") } });
+    // DT371 (0.4.5, AC1): nothing to finish and nothing pinned. Eat it › is gone: the pencil puts the plate in its meal. A
+    // plate that needs cooking keeps Prepare it ›, in the flow of the page, not pinned (the start of cooking, DT312)
+    live: { prepare: madeBy && items.length > 0 ? null : readyNow() ? null : livePrepare, label: w("plate.startCooking"), inFlow: true } });
   // DT364 B (0.3.219, board Stories320, DT364.3b and DT364.4b): a plate with steps is a recipe, and its end is the recipe's:
   // Save to My recipes and Prepare it ›; for a recipe of mine changed on the Plate, Update my recipe or Save as a new one (R4)
   const recipeEndEl = (() => {
@@ -2238,7 +2249,7 @@ export function JourneyScreen(p: AppApi) {
         {laterBlock}
         {/* the meal line with everything behind its pencil (0.3.156: in PlateMealLine.tsx); its state stays here and is handed in */}
         {plateMealLine({ calendar: lineOpen ? plateCal({ mode: "line", day: lineDayNow, setDay: setLineDay, more: lineMore, setMore: setLineMore, now: new Date(), today: todayKey, infoOf: calInfo, onPick: setMealFromLine,
-            marked: lineMarked, refLine: photoRef, timeEdit: setMealTime, looking: { on: !mealSet, tap: clearMeal } }) : null,
+            marked: lineMarked, refLine: photoRef, timeEdit: liveOn ? undefined : setMealTime, looking: { on: !mealSet, tap: clearMeal } }) : null,
           lineOpen, p, pdRef, pickTaste, set: p.pick === "exploring" && !p.filling ? null : mealSet, live: liveLine !== null ? { is: liveSet ? liveIs : null, line: liveLine, held: liveHeld } : undefined, setLineOpen: (v) => { setLineOpen(v); setLineMore(false); setLineDay(null); }, shownTaste, tasteHint })}
         {/* DT308.12n (0.3.157): the one line about the plate that was there, under the meal line */}
         {oldLine}

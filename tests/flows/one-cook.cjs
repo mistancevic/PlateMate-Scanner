@@ -137,7 +137,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.getByLabel(/Your steps/).fill("Fry the salmon for 3 minutes on each side.\nScramble the eggs next to it.\nPut both on a warm plate.\nSalt at the table.");
     { const ta = p.getByLabel(/Your steps/); await p.mouse.wheel(0, -3000); await p.waitForTimeout(200); await ta.focus(); await ta.evaluate((e) => e.scrollIntoView({ block: "nearest" })); await p.waitForTimeout(300);
       const tb = await ta.evaluate((e) => Math.round(e.getBoundingClientRect().bottom)), bb = await box(p, mainStep(p));
-      ok(bb.pos === "fixed" && tb <= bb.top, `DT312 AC3: the field I type the steps in comes into view clear of the pinned button (its end at ${tb}, the button from ${bb.top})`); }
+      ok(bb.pos !== "fixed", `DT312 AC3, changed by DT371 (Coach Milan 12 December 08:14): Prepare it › for a new dish sits in the flow, not pinned, so nothing covers the field I type the steps in (its end at ${tb})`); }
     await tap(p, "Keep my steps");
     const stepsCard = p.locator(".plate-steps");
     // changed by DT364 B (0.3.219): kept steps make the plate a recipe; the Steps card shows them all in the steps editor
@@ -166,11 +166,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // ---- AC2, AC12: skyr and a banana, nothing to cook ----
     p = await open("/plate"); await addFood(p, "Skyr"); await addFood(p, "Banana"); await closeMore(p);
-    ms = mainStep(p);
-    ok((await ms.innerText()).trim() === "Eat it ›" && (await box(p, ms)).filled && await p.locator(".plate-steps").count() === 0, "DT312 AC2: nothing to cook and no steps (skyr and a banana): the one filled button says Eat it ›");
-    await ms.click(); await p.waitForTimeout(1700);
-    strip = p.locator(".cook-strip, .open-cook");
-    ok(await p.locator(".cook-mode").count() === 0 && await strip.count() === 1 && /Ready to eat/.test(await strip.innerText()) && /I ate it/.test(await strip.innerText()) && await gone(p) && /Your day|Today/.test(await body(p)), "DT312 AC12, B177: Eat it › leads to Today with Ready to eat and I ate it ›, with no cook between");
+    // changed by DT371 (0.4.5, board Stories323, AC1): nothing to cook, so there is no main step and no Eat it; the pencil
+    // eats it in its meal (plate-saves.cjs)
+    ok(await mainStep(p).count() === 0 && !/Eat it/.test(await body(p)) && await p.locator(".plate-steps").count() === 0 && await p.locator(".meal-line .plan-line-pen").count() === 1, "DT312 AC2, AC12, changed by DT371: nothing to cook and no steps (skyr and a banana): no main step, no Eat it; the pencil sets its meal");
     await p.context().close();
 
     // ---- AC15: Feta omelette changed for one plate ----
@@ -233,7 +231,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       ok(!EN.test(endT) && !EN.test(cardT) && askT.length > 20 && !EN.test(askT) && !EN.test(pageT), `DT312 AC18, ${lang}: no new English line on the cook's end, Today's card, the waiting question or the meal's page: ` + askT.replace(/\s+/g, " ").slice(0, 90));
       await p.context().close();
       p = await open("/plate"); await p.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const st0 = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const sk = st0.foods.find((f) => /Skyr/.test(f.name)); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...st0, items: [{ id: "sk1", food: sk, grams: 200, locked: false }], title: "" })); }, lang); await p.reload(); await p.waitForTimeout(1800);
-      ok((await mainStep(p).innerText()).trim() === x.eat, `DT312 AC18, ${lang}: Eat it › is in the language: ` + (await mainStep(p).innerText()).trim());
+      ok(await mainStep(p).count() === 0 && await p.locator(".plate-status").count() === 1, `DT312 AC18, changed by DT371, ${lang}: a plate ready to eat has no Eat it in any language`);
       await p.context().close();
     }
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));

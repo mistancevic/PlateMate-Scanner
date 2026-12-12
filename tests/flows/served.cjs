@@ -10,6 +10,8 @@
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): Just looking and No meal selected are one state, and a photo read with no meal selected is a photo of yours. A plate is kept as Served with Don't count it (not-counted.cjs): it starts as not counted, someone else's, with Main picked by hand, and a tap on Mine makes it mine. Scan another plate reads the dish as before.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -263,7 +265,7 @@ const READS = [
     ok(/A meal \(Breakfast, Lunch, Dinner\): your meal\. It counts in your day when you tap Eat it or I ate it\. If it was under Served, it leaves Served\. A tap on the chosen meal again takes it off\./.test(say) && await page.locator(".for-hint").count() === 0, "the pencil's sheet says what each choice does (changed by B150: No meal selected, and Don't count it keeps a photo's plate)");
     // back to a meal: your meal again, out of Served
     await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(600);
-    await page.locator(".meal-line .plan-line-close").click(); await page.waitForTimeout(300); // changed by B150: the X closes edit mode
+    await closeMeal(page); await page.waitForTimeout(300); // changed by B150: the X closes edit mode
     s = await st();
     ok(s.photo && s.photo.who !== "idea" && !s.photo.served && s.served.length === n274 - 1 && s.feedback.length === fb274 && s.items.length > 0, "the pencil on Dinner: your meal again, out of Served, the foods stay, nothing logged");
     ok(await page.locator(".sv-plate").count() === 0 && /Did you eat it\?/.test(await text("main")) && await page.locator(".rv-done").count() === 1 && await page.getByRole("button", { name: "Save as an idea" }).count() === 0, "the Served card is gone and the meal's read asks Did you eat it? (changed by B150 and DT318: the photo was read as yours, so its read shows)");

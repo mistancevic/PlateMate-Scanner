@@ -48,7 +48,7 @@ seed.items = [];
   });
   await step("add first food again", async () => { await page.locator(".row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
   await step("add second food again", async () => { await (await require("./more.cjs")(page)).fill("Oats"); await page.waitForTimeout(300); await page.locator(".add-more .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
-  await step("moment afterwork", async () => { await require("./line.cjs")(page); await click(/Afterwork event/i); });
+  await step("moment afterwork", async () => { await require("./line.cjs")(page); await click(/Afterwork event/i); await require("./close-meal.cjs")(page); }); // DT371: the sheet closes before the plate's buttons
   await step("ask", () => click(/^(Fit to my target|Make it an? \w+)$/i));
   await shot("2-recipe");
   // 0.2.88 (DT93, DT94): Fit works in place on the Plate
@@ -58,14 +58,17 @@ seed.items = [];
   // went and ends with Cooked ›. On Today the meal waits; I ate it › logs it at once (which meal, when none was set); then
   // How was it? › on its card asks how much was eaten and how it tasted, with Save in My recipes, saved.
   const CE = require("./cook-eat.cjs");
+  // Changed by DT371 (0.4.5, board Stories323): a plate ready to eat has no main step; the pencil eats it in its meal (CE.ate),
+  // so it does not wait on Today. A plate to cook keeps Prepare it ›, and waits on Today after the cook as before.
+  let where = null;
   await step("the Plate's main step", async () => {
     if (await page.getByRole("button", { name: /^Prepare it$|Lock the recipe/ }).count()) throw new Error("the old Prepare it is still on the Plate"); // DT346: Prepare it › is the main step
-    const where = await CE.start(page);
+    where = await CE.start(page);
     if (await page.locator(".way").count() || /How do you want to eat it/.test(await page.locator("body").innerText())) throw new Error("the ways to eat it are still asked");
     if (await page.locator(".phase-bar").count()) throw new Error("the Prep, Make, Eat bar is still there");
     if (where === "cook") { await CE.toEnd(page); if (!/How did the cooking go\?/.test(await page.locator(".cook-mode").innerText())) throw new Error("How did the cooking go? is missing on the cook's last screen"); await CE.cooked(page); }
   });
-  await step("the meal waits on Today", async () => { if (!/Ready to eat|Cooked, ready to eat/.test(await page.locator("body").innerText())) throw new Error("Today does not say the meal is ready to eat"); if ((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.length)) !== 0) throw new Error("it was logged before I ate it"); });
+  if (where !== "plate") await step("the meal waits on Today", async () => { if (!/Ready to eat|Cooked, ready to eat/.test(await page.locator("body").innerText())) throw new Error("Today does not say the meal is ready to eat"); if ((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.length)) !== 0) throw new Error("it was logged before I ate it"); });
   await step("I ate it", async () => { await CE.ate(page); if ((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.filter((f) => f.status === "eaten").length)) !== 1) throw new Error("the meal is not logged"); });
   await step("How was it?", async () => { await CE.how(page, { open: true }); if ((await page.locator(".pm-form-title").innerText()).trim() !== "How was it?") throw new Error("the meal's page does not ask How was it?"); if (!/How much did you eat\?/.test(await page.locator(".pm-form").innerText()) || !/Save in My recipes/.test(await page.locator(".pm-form").innerText())) throw new Error("how much, or Save in My recipes, is missing"); });
   await step("rate", () => page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click());

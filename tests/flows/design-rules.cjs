@@ -103,7 +103,7 @@ const U = "http://127.0.0.1:3242";
     if (await pc.count()) { await pdCardOk(pc, "the Plate"); ok(await pc.locator(".nt").count() === 0, "I: no numbers inside the Plate's card"); }
     // changed by DT312 (0.3.201, board DT312): the step pages with the Prep, Make, Eat bar are gone, so rule E has no step bar
     // to sit above. The Plate's main step opens the cook or Today, never a step page; where a Back still stands it is top left.
-    ok(await page.locator(".step-head .phase-bar").count() === 0 && await page.getByRole("button", { name: /^(Prepare it|Eat it) ›$/ }).count() === 1, "E, DT312: the Plate has no step bar; it ends with its one main step");
+    ok(await page.locator(".step-head .phase-bar").count() === 0 && await page.getByRole("button", { name: /^Eat it ›$/ }).count() === 0 && await page.getByRole("button", { name: /^Prepare it ›$/ }).count() <= 1 && await page.locator(".prepare-it.pill-primary:not(.in-flow)").count() === 0, "E, DT312: the Plate has no step bar; changed by DT371: no Eat it, and nothing pinned at the bottom (Prepare it ›, for a plate to cook, stays in the flow)");
     { const bks = await page.locator("main .back-top").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x))); ok(bks.every((x) => x < 60), "E: a Back on the Plate sits top left: " + JSON.stringify(bks)); }
     ok(await page.locator("main .back:not(.back-top)").count() === 0, "E: no Back at the bottom of the step");
     // ---- D: Today has no wide button; a next meal with nothing planned is a card ----
