@@ -87,11 +87,14 @@ async function openNewest(page) {
   // the newest meal eaten today that has no taste yet, as How was it? › stood on those cards only, newest first
   const want = await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1") || "{}"); const d = new Date(), k = (t) => { const z = new Date(t); return z.getFullYear() === d.getFullYear() && z.getMonth() === d.getMonth() && z.getDate() === d.getDate(); };
     const es = (x.feedback || []).filter((f) => f.status === "eaten" && k(f.createdAt)); const pick = (es.filter((f) => !f.taste).length ? es.filter((f) => !f.taste) : es).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))[0];
-    if (!pick) return null; const z = new Date(pick.createdAt); return { title: pick.meal.title, time: `${String(z.getHours()).padStart(2, "0")}:${String(z.getMinutes()).padStart(2, "0")}` }; });
+    if (!pick) return null; const z = new Date(pick.createdAt); return { title: pick.meal.title, time: `${String(z.getHours()).padStart(2, "0")}:${String(z.getMinutes()).padStart(2, "0")}`, kcal: Math.round((pick.meal.items || []).reduce((s, i) => s + (i.food.calories * i.grams) / 100, 0)).toLocaleString("en") + " kcal" }; });
   const rows = page.locator(".today-meals .today-row.is-eaten");
   const seen = await rows.evaluateAll((rs) => rs.map((r) => ({ title: (r.querySelector(".today-row-text > b")?.textContent || "").trim(), sub: r.querySelector(".today-row-sub")?.textContent || "" })));
-  // rows of one meal are in the order they were eaten, so the last that matches is the newest (a clock held still gives two the same time)
-  let k = want ? seen.findLastIndex((x) => x.title === want.title && x.sub.includes(want.time)) : -1;
+  // rows of one meal are in the order they were eaten, so the last that matches is the newest (a clock held still gives two the same time).
+  // Changed by B183 (0.4.9): a meal of the day stands at its meal's time and a meal eaten outside them at the time it was eaten, so
+  // two meals eaten the same minute can stand either way round; the one with the newest meal's kcal is taken first.
+  let k = want ? seen.findLastIndex((x) => x.title === want.title && x.sub.includes(want.time) && x.sub.includes(want.kcal)) : -1;
+  if (k < 0 && want) k = seen.findLastIndex((x) => x.title === want.title && x.sub.includes(want.time));
   if (k < 0 && want) k = seen.findLastIndex((x) => x.title === want.title);
   if (k < 0) k = 0;
   await rows.nth(k).locator(".today-row-text").click(); await wait(page, 900);
