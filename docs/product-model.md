@@ -6,7 +6,7 @@ What the product is made of: the things, their names and the rules between them.
 - Every ticket says which line here it builds on. A ticket that needs a change here proposes the new text on its board, in a block Product model: proposed change. This page changes only with Coach Milan's Go on that board, and code starts after that (rule of 3 December 2026).
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 3.0, 11 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364; R8 changed in DT363 (Go 4 December). 3.0: the Coach and the Chef (R10), the bottom menu (R8), the Plate's tag and eating (R9), from the block on DT370's board for slices A to D (Go 11 December 2026, 17:09).
+Version 3.1, 13 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364; R8 changed in DT363 (Go 4 December). 3.0: the Coach and the Chef (R10), the bottom menu (R8), the Plate's tag and eating (R9), from the block on DT370's board for slices A to D (Go 11 December 2026, 17:09). 3.1: Recipe builder takes DT83's swap; Edit recipe and Write my own open the Plate (DT366, Go 13 December 2026, 00:53).
 
 ## 1. The idea
 
@@ -34,7 +34,7 @@ The Coach sets the goal and keeps the plan. The Chef makes the food.
 | Draft, In Plan | The Plate's tag. Draft: in no meal. In Plan: in a meal of the Plan. |
 | Explorer | The Coach's shelf. |
 | Recipes, added | Also the Chef's shelf: the formulas for the Plate. |
-| Recipe builder | The Plate while it has steps: its Steps card holds the portions and the steps, and the end is Save to My recipes, or for a recipe of mine Update my recipe or Save as a new one (R4). New recipe (DT363), Prep steps, Edit recipe and a draft's card open the Plate with the Steps card open. (Before DT364: the page of a recipe in My recipes in edit.) For now Edit recipe and Write my own on a recipe's page keep that page's own edit, until DT83's swap (the same energy or the same weight, the change line, Undo) is on the Plate. |
+| Recipe builder | The Plate while it has steps: its Steps card holds the portions and the steps, and the end is Save to My recipes, or for a recipe of mine Update my recipe or Save as a new one (R4). New recipe (DT363), Prep steps, Edit recipe, Write my own and a draft's card open the Plate with the Steps card open. (Before DT366: the page of a recipe in My recipes in edit.) In Recipe builder a food swapped takes the old one's place by the same energy or the same weight, one line says what changed for one portion, with Undo, and Add right after a Remove asks about the removed food's place (DT83). |
 
 ## 3. The rules
 
@@ -121,4 +121,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 11 Dec 2026, 09:21 | A planned meal never counts against the day; only intake does. That is why there are reminders and check points. R9. | Coach Milan |
 | 11 Dec 2026, 17:09 | 3.0 (DT370 board Stories322, Go): R10 the Coach and the Chef; the idea line; R8 the bottom menu Today, Plan, Chef, Recipes, Explorer; R9 the tag Draft or In Plan, no button for eating, the draft in the Chef; Saved is kept in My recipes; the words Coach, Goal, Plan, Today, Chef, Draft, In Plan, Explorer, Recipes. Applied at the start of DT370, 0.4.3. Moment is not in it (slice E). | Coach Milan |
 | 12 Dec 2026 | With DT371 (0.4.5): the word The Plate says what R9 says (In Plan, eaten at the meal's time, a planned meal counts once eaten, Draft). No rule changed. | Claude |
+| 13 Dec 2026, 00:53 | 3.1 (DT366 board Stories328, Go): Recipe builder takes DT83's swap (the same energy or the same weight, the line for one portion with Undo, Add after a Remove asks); Edit recipe and Write my own open the Plate; the recipe page's own edit goes. | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |
