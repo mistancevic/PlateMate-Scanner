@@ -1,0 +1,101 @@
+{
+ "id": "DT366",
+ "title": "DT83's swap on the Plate, then the recipe page's edit retires: Edit recipe and Write my own open the Plate",
+ "short": "Edit recipe and Write my own open the Plate as Recipe builder; DT83's swap, change line, Undo and question move onto the Plate, and the recipe page's own edit goes. Release 0.4.10",
+ "rel": "Drawn for Coach Milan's Go, 13 December 2026",
+ "story": "When I change a recipe of mine, I want to swap a food and see what it does to one portion, so that the recipe stays the one I meant.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Edit recipe opens the Plate",
+   "text": "Given Sarma in My recipes, when I tap Edit recipe on its page, then the Plate opens as Recipe builder with Sarma's foods, its steps and Makes 8 sarmas, under the line From My recipes: Sarma"
+  },
+  {
+   "id": "AC2",
+   "title": "Swap searches every food",
+   "text": "Given the Plate as Recipe builder with Sarma, when I swipe Rice, cooked left, then Swap Rice, cooked for opens with Search my foods, and raw rice finds Rice, white, raw"
+  },
+  {
+   "id": "AC3",
+   "title": "The same energy first for the same food",
+   "text": "Given Swap Rice, cooked for, when I pick Rice, white, raw, then it offers The same energy: 105 g Rice, white, raw first and The same weight: 300 g Rice, white, raw second"
+  },
+  {
+   "id": "AC4",
+   "title": "The same weight first for another food",
+   "text": "Given Swap Beef mince for, when I pick Chicken breast, cooked, then The same weight: 500 g comes first, with A different food"
+  },
+  {
+   "id": "AC5",
+   "title": "The change line",
+   "text": "Given The same energy picked, when the Plate shows the foods, then one line over them says Out: Rice, cooked, 300 g. In: Rice, white, raw, 105 g. and One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6.6 to 6.5., with Undo"
+  },
+  {
+   "id": "AC6",
+   "title": "Undo",
+   "text": "Given the change line, when I tap Undo, then Rice, cooked is back at 300 g, in the steps too, and the line goes"
+  },
+  {
+   "id": "AC7",
+   "title": "The steps follow",
+   "text": "Given the swap, when I look at the Steps card, then step 2 names 105 g rice where it named 300 g rice"
+  },
+  {
+   "id": "AC8",
+   "title": "Amber past a fifth",
+   "text": "Given chicken for beef mince, when I set the chicken to 1000 g, then the line turns amber and says More than a fifth apart"
+  },
+  {
+   "id": "AC9",
+   "title": "Add right after a Remove",
+   "text": "Given Onion swiped off, when I tap + Add on Oats in the list, then the oats are on the plate at once, the list stays open, and under the oats: In place of Onion, raw, 150 g, removed just now? with The same energy, The same weight and No, a food of its own"
+  },
+  {
+   "id": "AC10",
+   "title": "A food of its own",
+   "text": "Given the oats added, when I tap No, a food of its own, then their grams are empty, and Update my recipe says Set the grams of Oats, or remove it."
+  },
+  {
+   "id": "AC11",
+   "title": "A take-off from the list",
+   "text": "Given Rice, cooked taken off with ✓ On plate in the list, when I tap + Add on Rice, brown, raw, then the same question shows under the brown rice"
+  },
+  {
+   "id": "AC12",
+   "title": "Write my own",
+   "text": "Given Chicken rice bowl with no steps, when I tap Write my own, then the Plate opens as Recipe builder with the Steps card open on step 1"
+  },
+  {
+   "id": "AC13",
+   "title": "The page's edit is gone",
+   "text": "Given any recipe of mine, when I open its page, then it has no Recipe builder of its own: Edit recipe and Write my own open the Plate"
+  },
+  {
+   "id": "AC14",
+   "title": "Stored",
+   "text": "Given Sarma changed on the Plate and Update my recipe tapped, when the app is closed and opened, then Sarma has Rice, white, raw 105 g and its step 2 says 105 g rice"
+  },
+  {
+   "id": "AC15",
+   "title": "Srpski and German",
+   "text": "Given Srpski or German at 360 px, when the swap's choices and the change line show on the Plate, then every word fits"
+  }
+ ],
+ "checks": "Full: the plate and recipe model, two screens (the Plate and the recipe page) and stored recipes change, and a journey invariant moves. Unit tests, the build, a new walkthrough (plate-swap.cjs: AC1 to AC15 at 390 and 360, the app closed and opened after Update my recipe), all walkthroughs. No new words, so no German sweep; the words move. About 50 minutes.",
+ "unchanged": [
+  "DT83's journey invariant: the header lines of tests/flows/recipe-swap.cjs stay word for word; its steps move from the page to the Plate.",
+  "F1: + Add is one tap, the list stays open, the row stays where it was, a hold of half a second selects (DT367, DT368).",
+  "F12: the dish's sheet on the Plate, with Swap, as it is.",
+  "A plate with no steps: Swap keeps the list for the plan, the same kind first, sold where you shop.",
+  "R4: for a recipe of mine changed, Update my recipe or Save as a new one. Prep steps, a draft's card and New recipe open the Plate as today.",
+  "The recipe page as you read it: photo, PD, servings, foods, nutrition, steps, Prepare it, What do you do with it, Good for, members, Delete."
+ ],
+ "details": [
+  "The edit door is in the code since DT364 B (src/plateRecipe.ts, door edit, with its line plate.doorEdit): Edit recipe calls it. Write my own is the same door, the Steps card open.",
+  "The DT83 parts move from RecipePage.tsx into one component used by the Plate: the search, the In place of box, the change line with Undo, the steps following. The page's edit code goes.",
+  "While the Plate is Recipe builder (it has steps, or a door opened it), Swap is the DT83 search over every food, raw ones too. The Plate's list for the plan leaves ingredients out (C6), so it offers nothing for a sarma's rice (DT366.3d).",
+  "F9: the change line's PD is the Plate's own PD, one number per side, as on the Plate's card.",
+  "The question after a Remove waits under the added food; it never stops + Add. A Remove is a swipe right or a take-off with ✓ On plate; the next Add asks, once.",
+  "No new words: every word drawn is the recipe page's (recipe.*) or the Plate's."
+ ]
+}

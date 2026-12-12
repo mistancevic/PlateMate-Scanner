@@ -87,7 +87,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 12 December 2026, 23:20 (B183 merged as 0.4.9)
+## State, 13 December 2026, 00:40 (DT366 drawn, waiting for its Go)
+
+- Coach Milan 00:20: Go, with no board for any next ticket; asked which to draw, he chose DT366. Drawn as board Stories328 on canvas Page 6 (y 275857, h 19781), canvas 1797118828-4157; Kanban republished. Pictures from design/boards/shotDT366.cjs (run with node --import tsx, job a then n; it needs dist/server.cjs), board from genDT366.py, ticketDT366.json, assetsDT366.json, sizesDT366.json.
+- As it is (main 0.4.9): DT366.1 and DT366.2 the recipe page's own edit with DT83 (swap by the same energy or the same weight, the change line, Undo, Add after Remove asks); DT366.3 the Plate as Recipe builder from a draft: its swap is the plan's list, which leaves ingredients out (C6, fitsPlate in src/mixtip.ts), so for a sarma's rice it lists nothing; DT366.4 Write my own on the page.
+- New: Edit recipe and Write my own open the Plate by the edit door already in src/plateRecipe.ts; in Recipe builder, Swap is DT83's search and choice, the change line sits over the foods with the Plate's PD (F9) and Undo; Add after a Remove asks under the added food and never stops + Add (F1); a take-off with ✓ On plate counts as a Remove. German 360 checked (DT366.5g, 5h). No new words.
+- Product model change proposed on the board: the Recipe builder line (3.0 to 3.1). Checks proposed: Full. Release 0.4.10. 15 ACs.
+- Next: his look at DT366 and his Go. Then DT375, slice E, F3.
+
+## Before that, 12 December 2026, 23:20 (B183 merged as 0.4.9)
 
 - Coach Milan 18:34, on DT373's merge report: we need photos wherever possible. Opened as B183, drawn as board Stories327 (canvas Page 6, y 271103). 21:42: the order of the day joins B183 (AC7). 21:50 to 22:34: bigger pictures looked at (A 80 px tiles, B a photo card for each meal, C a mix, then the Recipes card on Today) and left for now: the length to scroll costs more than a picture shown for a while. 22:37: back to the first drawing. Go 22:39.
 - **0.4.9 (B183)** merged into main as 31cbc56 (merge), branch pm409 (b7ec9eb). src/screens/HomeScreen.tsx: row() takes pic and shows Picture small (.meal-thumb, 44 px) left of the words: an eaten meal's own photo, else pictureOfRecipe(recipeOfEaten); a cook's ui.final, else its recipe's picture; a planned or skipped meal its recipe's picture; else the knife-and-fork tile. Pick a meal has no tile. The slots' rows and the extras (meals eaten outside the day's meals) are sorted by time, so a Snack eaten at 10:30 stands between Breakfast and Lunch. No new words; nothing stored changes.
