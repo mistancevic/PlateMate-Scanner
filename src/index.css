@@ -3786,11 +3786,11 @@ section.read-view .button-row.rv-go.rv-end > .rv-done { min-width: 150px; }
 section.next-meal .next-cook .button-row.next-planned-acts > .pill.pill-small { min-height: 44px; }
 
 /* DT312 (Coach Milan 27 November 2026, 17:06): the Plate's main step stays in view, pinned above the tab bar, beside Chef Mealan's button */
-.plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary { position: fixed; z-index: 29; left: max(16px, calc((100vw - 640px) / 2 + 16px)); right: calc(max(16px, calc((100vw - 640px) / 2 + 16px)) + 66px); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: auto; height: 48px; box-shadow: var(--shadow-float); }
-main:has(> .plate-card .prepare-it.pill-primary), main:has(> .plate-card > .ways-out-col > .pill-primary) { padding-bottom: 150px; }
+.plate-card > .plate-end > .prepare-it.pill-primary:not(.in-flow), .plate-card > .ways-out-col > .pill-primary { position: fixed; z-index: 29; left: max(16px, calc((100vw - 640px) / 2 + 16px)); right: calc(max(16px, calc((100vw - 640px) / 2 + 16px)) + 66px); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: auto; height: 48px; box-shadow: var(--shadow-float); }
+main:has(> .plate-card .prepare-it.pill-primary:not(.in-flow)), main:has(> .plate-card > .ways-out-col > .pill-primary) { padding-bottom: 150px; }
 /* DT312: a field I type in is brought into view clear of the pinned step, so the button never covers it (the button stays
    where it is: a button that moved when the field lost the focus would be missed by the tap) */
-main:has(> .plate-card .prepare-it.pill-primary) :is(input, textarea), main:has(> .plate-card > .ways-out-col > .pill-primary) :is(input, textarea) { scroll-margin-bottom: 150px; }
+main:has(> .plate-card .prepare-it.pill-primary:not(.in-flow)) :is(input, textarea), main:has(> .plate-card > .ways-out-col > .pill-primary) :is(input, textarea) { scroll-margin-bottom: 150px; }
 
 /* DT312.13: Chef Mealan's one question for a cooked meal that waits */
 .eat-ask { display: flex; flex-direction: column; gap: 10px; flex-basis: 100%; margin-top: 10px; }

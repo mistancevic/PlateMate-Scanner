@@ -2156,9 +2156,9 @@ export function JourneyScreen(p: AppApi) {
   // B151: the end of a plate you build yourself has no question: Prepare it (or Prepare it again), and Save it to My recipes
   const liveEndShown = liveOn && step === "in" && items.length > 0;
   const liveEndEl = plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {}, ...savedLink,
-    // DT371 (0.4.5, AC1): nothing to finish and nothing pinned: no Eat it ›, no Prepare it ›. The pencil put it in its meal;
-    // preparing starts from the meal in the Plan or on Today
-    live: { prepare: null, label: "" } });
+    // DT371 (0.4.5, AC1): nothing to finish and nothing pinned. Eat it › is gone: the pencil puts the plate in its meal. A
+    // plate that needs cooking keeps Prepare it ›, in the flow of the page, not pinned (the start of cooking, DT312)
+    live: { prepare: madeBy && items.length > 0 ? null : readyNow() ? null : livePrepare, label: w("plate.startCooking"), inFlow: true } });
   // DT364 B (0.3.219, board Stories320, DT364.3b and DT364.4b): a plate with steps is a recipe, and its end is the recipe's:
   // Save to My recipes and Prepare it ›; for a recipe of mine changed on the Plate, Update my recipe or Save as a new one (R4)
   const recipeEndEl = (() => {
