@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.11",
     "0.4.10",
     "0.4.9",
     "0.4.8",
@@ -343,7 +344,8 @@
       "id": "DT377",
       "title": "The bottom menu: Today, Plan, Plate, Recipes, Explorer, Chef; the Plate is one tap again",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.11",
       "board": "Stories329",
       "where": "Page 6",
       "why": "Coach Milan 13 December 2026, 11:16: with Chef in place of Plate there is one more tap to get into any action; a cost and a behavioral change for the testers, who liked the direct Plate.",
@@ -353,7 +355,8 @@
         "Redrawn 13 December, 16:00 (his word 15:55): option 2 is the step back to 0.4.2, the version on production: the round button talks to the Chef, the Chef's sheet goes; a row with 0.4.2 itself added.",
         "Redrawn 13 December, 16:50 (his word 16:46): no sheet in either option, the Chef opens the conversation; a hold on Plate: the camera, New recipe, From my past meals; a hold on the Chef: three quick starts.",
         "Decided 13 December, 17:04: the hold on Plate is three tiles, Barcode, Label, New recipe.",
-        "Chosen 13 December, 17:10: option 1, and the Chef's three quick starts (What should I eat now?, What's left today?, Show me how). The board is the agreement for option 1, 12 ACs. Prepared for coding: claude/chef-mealan-to-build-dt377.md. Waiting for his Go; R8 (3.2) is written with the Go."
+        "Chosen 13 December, 17:10: option 1, and the Chef's three quick starts (What should I eat now?, What's left today?, Show me how). The board is the agreement for option 1, 12 ACs. Prepared for coding: claude/chef-mealan-to-build-dt377.md. Waiting for his Go; R8 (3.2) is written with the Go.",
+        "Go 13 December 2026, 17:32. Built as 0.4.11 (merge 1ea1dc1). Product model 3.2 (R8) written first. The Chef's sheet (DT370, DT374) is gone. On the empty Plate a tap on Chef opens his sheet on the Plate, as the round button of 0.4.2 did (DT308.3). The small line under Clients is the existing Waiting for you ({n}); Show me how is chef.showMeHow without its ›. Checks Full: 870 unit tests, the build, 275 of 275 walkthroughs (bottom-menu.cjs new)."
       ]
     },
     {
