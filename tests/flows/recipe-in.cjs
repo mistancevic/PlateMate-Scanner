@@ -9,8 +9,8 @@ async function toPlate(page, o) {
   await page.getByRole("button", { name: "Put it on the Plate" }).first().click(); await pause(page, o, 1500);
 }
 async function recipeIn(page, o) {
-  await require("./chef.cjs").sheet(page); await pause(page, o, 400);
-  await page.locator('.chef-sheet .chef-tile[data-start="recipe"]').click(); await pause(page, o, 700);
+  // changed by DT377 (0.4.11): the Chef's sheet is gone; a hold on Recipes opens Add a recipe (DT363)
+  await require("./chef.cjs").recipe(page, 700);
   const add = page.locator(".recipe-add-menu");
   if (o.link) {
     await add.locator(".ra-link").click(); await pause(page, o, 500);

@@ -256,6 +256,9 @@ export function MenuScreen(p: AppApi & { section: MenuSection; setSection: (s: M
       <>
         <div className="menu-head"><h2>{w("menu.menu")}</h2><button className="link" onClick={close}>{w("menu.close")}</button></div>
         <div className="menu-list">
+          {/* DT377 (0.4.11, board Stories329; model 3.2, R8): a coach's Clients left the bottom menu; it is the first row here,
+              with what waits as its small line. A tap opens the Clients screen as before. */}
+          {p.isCoach && <button className="menu-row clients-row" onClick={() => p.setTab("clients")}><span className="menu-icon"><Users size={20} /></span><span className="menu-row-text"><b>{w("tab.clients")}</b>{p.newShared > 0 && <small>{w("coach.waitingForYouN", { n: p.newShared })}</small>}</span><ChevronRight size={18} /></button>}
           <button className="menu-row" onClick={() => setSection("me")}><span className="menu-icon"><User size={20} /></span><b>{w("menu.me")}</b><ChevronRight size={18} /></button>
           {/* DT364 A (0.3.218): the title line's Maintain · PD was the one door to the daily reference; it is here now */}
           <button className="menu-row menu-ref" onClick={() => { close(); p.setGoalsOpen(true); }}><span className="menu-icon"><Target size={20} /></span><b>{w("app.yourDailyReference")}</b><ChevronRight size={18} /></button>

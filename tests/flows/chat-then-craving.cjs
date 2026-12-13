@@ -18,7 +18,7 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   const fab = async () => { if (/\/plate$/.test(page.url())) await require("./chef.cjs").now(page, 400); else await require("./chef.cjs").ask(page, "What's left today?", 600); };
   const h2 = async () => (await page.locator("h2").first().textContent()).trim();
   const expect = (label, got, want) => { const ok = got === want; console.log(ok ? "ok  " : "FAIL", label, "->", got); if (!ok) process.exitCode = 1; };
-  expect("bottom bar has five tabs (DT188: Explorer fifth)", String(await page.locator("nav button").count()), "5");
+  expect("bottom bar has six items (DT188: Explorer fifth; DT377: Chef sixth)", String(await page.locator("nav button").count()), "6");
   await fab(); expect("Mealan from Today is the conversation", await page.locator(".talk-overlay h2").textContent(), "Chef Mealan");
   expect("no floating button, no sheet while talking (DT370)", String(await page.locator(".chat-fab, .chef-sheet").count()), "0");
   await page.locator(".talk-overlay").getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(300);

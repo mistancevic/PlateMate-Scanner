@@ -25,11 +25,12 @@ const PORT = "3396", U = `http://127.0.0.1:${PORT}`;
     await page.goto(U + "/today"); await page.waitForTimeout(1200);
     const menu = async () => { if (!(await page.locator(".menu-list").count())) { await page.locator("header .menu-button").click(); await page.waitForTimeout(500); } };
     const row = (t) => page.locator(".menu-row").filter({ hasText: t });
-    const navHas = async (t) => (await page.locator("nav button").filter({ hasText: t }).count()) > 0;
+    // changed by DT377 (0.4.11): a coach's Clients left the bottom menu; it is the first row of the menu ☰
+    const navHas = async (t) => { if (!(await page.locator(".menu-list").count())) await page.locator("header .menu-button").click(); if (!(await page.locator(".menu-list").count())) await page.locator("header .menu-button").click(); await page.waitForTimeout(300); return (await page.locator(".menu-row.clients-row").filter({ hasText: t }).count()) > 0 && (await page.locator("nav button").filter({ hasText: t }).count()) === 0; };
     await menu();
     // DT357 (0.3.206): the owner's pages are under one row, Owner; Dev data opens from there
     const own = page.locator(".menu-row.owner-row"), dev = page.locator(".menu-row.owner-dev");
-    ok(await own.count() === 1 && await navHas("Clients"), "as Me: Owner in the Menu, Clients in the bar");
+    ok(await own.count() === 1 && await navHas("Clients"), "as Me: Owner in the Menu, Clients in the menu ☰ (DT377)");
     await own.click(); await page.waitForTimeout(400);
     ok(await page.locator(".menu-row.owner-metrics").count() === 1 && await page.locator(".menu-row.owner-admin").count() === 1, "as Me: Metrics and Admin on the Owner page");
     await dev.click(); await page.waitForTimeout(400);
@@ -38,7 +39,7 @@ const PORT = "3396", U = `http://127.0.0.1:${PORT}`;
     // ---- User ----
     await box.getByRole("button", { name: "User" }).click(); await page.waitForTimeout(500);
     ok(/^As User · Back to me$/.test((await page.locator("header .view-as").textContent()).trim()), "the header says As User · Back to me");
-    ok(!(await navHas("Clients")), "as User: no Clients in the bar");
+    ok(!(await navHas("Clients")), "as User: no Clients in the menu ☰");
     await page.locator("header .menu-button").click(); await page.waitForTimeout(300);
     await menu();
     ok(await own.count() === 0 && await row("Metrics").count() === 0 && await row("Running costs").count() === 0 && await row("Share Chef Mealan").count() === 0 && await row("Admin").count() === 0, "as User: no Owner (DT357 AC4), no Metrics, Running costs, Share or Admin");

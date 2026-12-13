@@ -74,7 +74,7 @@ const PORT = "3340", U = `http://127.0.0.1:${PORT}`;
   ok(await page.getByRole("radiogroup", { name: "Which view" }).count() === 0 && await bar() === "Today,Plan,Chef,Recipes,Explorer,Clients", "the coach: no switch, six tabs, Clients the sixth: " + await bar());
   const ws = await page.locator(".bottom-nav button").evaluateAll((xs) => xs.map((x) => Math.round(x.getBoundingClientRect().width)));
   ok(ws.length === 6 && ws.every((w) => w >= 44), "six tabs, each 44 px or more wide: " + ws.join(","));
-  await page.locator(".bottom-nav button").filter({ hasText: "Clients" }).click(); await page.waitForTimeout(800);
+  await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
   ok(await text(page.locator("header h1")) === "Clients", "Clients, its own tab");
   await page.locator(".cw-row").first().click(); await page.waitForTimeout(600);
   const tabs = await page.locator(".cp-tabs [role=tab]").allTextContents();

@@ -36,7 +36,8 @@ const PORT = "3488", U = `http://127.0.0.1:${PORT}`;
     // new ways; Show me how in the Chef's sheet opens How to, where New marks them
     ok(await page.locator(".howto-today").count() === 0 && !/new ways? to use Chef Mealan/.test(await page.locator("main").innerText()), "DT373: no card on Today tells of the new ways");
     // 2. Show me how opens How to
-    await require("./chef.cjs").sheet(page); await page.locator(".chef-sheet .chef-how").click(); await page.waitForTimeout(600);
+    // changed by DT377 (0.4.11): Show me how is a tile of the hold on Chef
+    await require("./chef.cjs").howto(page, 600);
     ok(await text(".menu-title") === "How to", "Show me how opens How to");
     ok(/Beta: 0 of 9 done/.test(await text(".ht-beta")), "the beta count");
     ok(/Coach Milan sees what you did/.test(await text(".ht-beta")), "it says Coach Milan sees what you did");

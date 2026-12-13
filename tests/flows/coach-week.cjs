@@ -51,7 +51,7 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
   await page.goto("http://127.0.0.1:3197/today?coachdemo"); await page.waitForTimeout(1000);
   // DT210 (0.3.50): Clients is the coach's sixth tab
   ok((await page.locator(".bottom-nav button > span:last-child").allTextContents()).join(",") === "Today,Plan,Chef,Recipes,Explorer,Clients", "the coach's bar: six tabs, Clients the sixth (Chef in the middle since DT370)");
-  await page.locator(".bottom-nav button").filter({ hasText: "Clients" }).click(); await page.waitForTimeout(800);
+  await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
   ok(/Check-ins today/.test(await page.locator("main").textContent()), "Clients starts with Check-ins today");
   const row = page.locator(".cw-row").first();
   // Changed by story DT302 (0.3.150, board Stories224; Coach Milan 14 November 17:29 to 19:25, Go 15 November 19:22): the bars are
