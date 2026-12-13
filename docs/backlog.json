@@ -340,6 +340,20 @@
       ]
     },
     {
+      "id": "DT377",
+      "title": "The bottom menu: the Plate is one tap again; where the Chef lives (two options)",
+      "epic": "plate",
+      "state": "next",
+      "board": "Stories329",
+      "where": "Page 6",
+      "why": "Coach Milan 13 December 2026, 11:16: with Chef in place of Plate there is one more tap to get into any action; a cost and a behavioral change for the testers, who liked the direct Plate.",
+      "story": "When I want to build or log a meal, I want the Plate one tap away on every screen, so that the thing I do most costs the least.",
+      "open": [
+        "Drawn 13 December 2026, 12:30 to 13:00, as board Stories329 on canvas Page 6, two options: 1. Today, Plan, Plate, Recipes, Explorer, Chef for everyone, nothing floating, a coach's Clients in the menu; 2. the Plate in the middle, Clients stays, the Chef as the round button of 0.4.2. R8 changes with the Go. The build chat's take: option 1. Waiting for his choice and Go.",
+        "To decide with the Go: what a long press on Plate holds (drawn as Camera and New recipe)."
+      ]
+    },
+    {
       "id": "DT376",
       "title": "The Plate's Makes names what the recipe makes: Makes 8 sarmas",
       "epic": "plate",

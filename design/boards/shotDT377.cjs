@@ -1,0 +1,77 @@
+// DT377 (build chat, 13 December 2026): the bottom menu: the Plate back as one tap, and where the Chef lives.
+// a-*: the app as it is, main 0.4.10 (Chef in the middle; the Plate is two taps away). n-2*: option 1, drawn into the real
+// app: Today, Plan, Plate, Recipes, Explorer, Chef; nothing floats; a coach's Clients moves into the menu ☰. n-3*: option 2:
+// the Plate in the middle, Clients stays, the Chef as the round button of 0.4.2 over the page. Orange: the place tapped.
+// Blue: what is new. Run: node design/boards/shotDT377.cjs
+const { chromium } = require("playwright");
+const { spawn } = require("node:child_process"); const fs = require("node:fs"), path = require("node:path");
+const ROOT = path.resolve(__dirname, "../.."); const R = process.env.BOARDS_SHOTS || "/home/claude/boards/dt377"; fs.mkdirSync(R, { recursive: true });
+const S = require(path.join(__dirname, "seedDT346n.cjs"));
+const OUT = "outline:3px solid #2a72d9;outline-offset:1px;border-radius:12px", TAP = "outline:3px solid #f0a81c;outline-offset:1px;border-radius:12px";
+const NOTE = "outline:3px solid #2a72d9;outline-offset:3px;border-radius:12px;background:#fff8d6;padding:8px 10px;margin:12px 0;font-size:14px;line-height:1.45;color:#172742;font-family:Nunito,system-ui,sans-serif;font-weight:400;text-align:left;display:block";
+const img = (f) => "data:image/jpeg;base64," + fs.readFileSync(path.join(ROOT, "tests/flows", f)).toString("base64");
+const DAY = "2026-12-01", T = "2026-12-01T14:00:00+01:00";
+const lunch = { id: "f-l", meal: JSON.parse(JSON.stringify(S.bowl)), recipeId: "m-bowl", photo: img("plate.jpg"), status: "eaten", taste: "", notes: "", createdAt: `${DAY}T13:20:00+01:00`, ate: "all", slot: { date: DAY, slotId: "lunch", name: "Lunch", time: "13:45" } };
+const burek = S.state.meals.find((m) => m.id === "m-burek");
+const planned = { [DAY]: { dinner: { title: "Lazy Burek", kcal: 566, protein: 33, source: "mine", mealId: "m-burek", items: burek.items, portion: burek.portion } } };
+const PLATE = '<svg class="plate-icon" width="42" height="26" viewBox="0 0 39 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3v5a2.4 2.4 0 0 0 4.8 0V3"/><path d="M4.4 3v18"/><circle cx="19.5" cy="12" r="8.4"/><circle cx="19.5" cy="12" r="3.6"/><circle cx="24.3" cy="7.2" r=".9" fill="currentColor" stroke="none"/><path d="M36.5 21V3c-2.4 1.3-3.2 3.8-3.2 7v3.2h3.2"/></svg>';
+(async () => {
+  const PORT = "3728", U = `http://127.0.0.1:${PORT}`;
+  const server = spawn(process.execPath, ["dist/server.cjs"], { cwd: ROOT, env: { ...process.env, NODE_ENV: "production", PORT, GEMINI_API_KEY: "" }, stdio: "ignore" });
+  await new Promise((r) => setTimeout(r, 2500));
+  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  const open = async (at = "/today", { W = 390, lang, items = false } = {}) => { const ctx = await b.newContext({ viewport: { width: W, height: 844 }, timezoneId: "Europe/Berlin", locale: "en-GB" }); const p = await ctx.newPage();
+    await p.clock.setFixedTime(new Date(T)); await p.addInitScript(S.init, { ...S.state, feedback: [lunch], items: items ? JSON.parse(JSON.stringify(S.bowl.items)).map((i) => ({ ...i, locked: false })) : [] });
+    await p.addInitScript((pl) => localStorage.setItem("chefmealan-planned", JSON.stringify(pl)), planned);
+    if (lang) await p.addInitScript((l) => localStorage.setItem("chefmealan-lang", l), lang);
+    await p.route("**/api/cover", (r) => r.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
+    await require(path.join(ROOT, "tests/flows/adult.cjs"))(p);
+    await p.goto(U + at); await p.waitForTimeout(1800); await p.addStyleTag({ content: "*{user-select:none!important}" }); return p; };
+  const shot = async (p, name) => { await p.screenshot({ path: `${R}/${name}.png` }); console.log(name); };
+  const css = (loc, c) => loc.first().evaluate((e, c) => { e.style.cssText += ";" + c; }, c);
+  // option 1: the Chef's place takes the Plate; the Chef goes to the right end; a coach's Clients leaves the bar
+  const NAV1 = (p, mark = true) => p.evaluate(([PLATE, OUT, mark]) => { const nav = document.querySelector("nav.bottom-nav"), chef = nav.querySelector('[data-nav="chef"]');
+    const lab = document.documentElement.lang === "de" ? "Teller" : "Plate"; const c2 = chef.cloneNode(true); c2.dataset.nav = "chef2"; c2.classList.remove("active");
+    chef.innerHTML = PLATE + `<span>${lab}</span>`; chef.dataset.nav = "plate"; nav.querySelector('[data-nav="clients"]')?.remove(); nav.appendChild(c2); nav.classList.add("six");
+    if (mark) { chef.style.cssText += ";" + OUT; c2.style.cssText += ";" + OUT; } }, [PLATE, OUT, mark]);
+  // option 2: the Chef's place takes the Plate; the Chef is the round button over the page, as in 0.4.2
+  const NAV2 = (p, mark = true) => p.evaluate(([PLATE, OUT, mark]) => { const nav = document.querySelector("nav.bottom-nav"), chef = nav.querySelector('[data-nav="chef"]');
+    const m = chef.querySelector("svg").cloneNode(true); m.setAttribute("width", "30"); m.setAttribute("height", "30"); m.style.color = "#fff"; m.querySelectorAll("*").forEach((e) => { for (const a of ["fill", "stroke"]) { const v = e.getAttribute(a); if (v && v !== "none") e.setAttribute(a, "#fff"); } });
+    chef.innerHTML = PLATE + "<span>Plate</span>"; chef.dataset.nav = "plate";
+    const f = document.createElement("button"); f.className = "chat-fab"; f.appendChild(m); document.querySelector("main").appendChild(f);
+    if (mark) { chef.style.cssText += ";" + OUT; f.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; } }, [PLATE, OUT, mark]);
+  const active = (p, which) => p.evaluate((which) => document.querySelectorAll("nav.bottom-nav button").forEach((x) => x.classList.toggle("active", x.dataset.nav === which)), which);
+  try { let p;
+    // ---- DT377.1 as it is: the Plate is two taps away
+    p = await open(); await css(p.locator('nav [data-nav="chef"]'), TAP); await shot(p, "a-1a");
+    await p.locator('nav [data-nav="chef"]').evaluate((e) => { e.style.outline = ""; }); await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(700);
+    await css(p.locator('.chef-tile[data-start="meal"]'), TAP); await shot(p, "a-1b");
+    await p.locator('.chef-tile[data-start="meal"]').click(); await p.waitForTimeout(1200); await shot(p, "a-1c"); await p.context().close();
+    p = await open("/today?coachdemo"); await css(p.locator('nav [data-nav="clients"]'), "outline:3px solid #53627f;outline-offset:1px;border-radius:12px"); await shot(p, "a-1d");
+    console.log("coach nav", await p.locator("nav.bottom-nav button").allInnerTexts()); await p.context().close();
+    // ---- DT377.2 option 1
+    p = await open(); await NAV1(p); await css(p.locator('nav [data-nav="plate"]'), TAP); await shot(p, "n-2a"); await p.context().close();
+    p = await open("/plate"); await NAV1(p, false); await active(p, "plate"); await css(p.locator('nav [data-nav="chef2"]'), TAP); await shot(p, "n-2b");
+    await p.context().close();
+    p = await open(); await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(700); await NAV1(p, false); await active(p, "chef2"); await p.evaluate(() => document.querySelector(".chef-once")?.remove()); await shot(p, "n-2c"); await p.context().close();
+    p = await open("/today?coachdemo"); await p.locator(".menu-button").click(); await p.waitForTimeout(700); await NAV1(p, false);
+    fs.writeFileSync(`${R}/menu.html`, await p.locator("main").innerHTML());
+    await p.evaluate(([OUT, NOTE]) => { const row = document.querySelector("main .menu-row"); if (!row) return; const c = row.cloneNode(true); const t = c.querySelector(".menu-row-text") || c; const bEl = t.querySelector("b"), sm = t.querySelector("small");
+      if (bEl) bEl.textContent = "Clients"; if (sm) sm.textContent = "2 things wait"; const ic = c.querySelector(".menu-icon"); if (ic) ic.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+      c.style.cssText += ";" + OUT; row.parentElement.insertBefore(c, row);
+      const n = document.createElement("div"); n.style.cssText = NOTE; n.innerHTML = "<b>New, a coach only:</b> Clients is the first row of the menu ☰, with what waits. The ☰ button carries the count."; row.parentElement.insertBefore(n, row);
+      const mb = document.querySelector(".menu-button"); mb.style.position = "relative"; const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = "2"; bd.style.cssText = "position:absolute;top:-2px;right:-4px"; mb.appendChild(bd); mb.style.cssText += ";" + OUT; }, [OUT, NOTE]);
+    await shot(p, "n-2d"); await p.context().close();
+    p = await open("/today", { W: 360, lang: "de" }); await NAV1(p);
+    console.log("de fit", JSON.stringify(await p.evaluate(() => [...document.querySelectorAll("nav.bottom-nav button")].map((x) => [x.textContent.trim(), x.querySelector("span:last-child").scrollWidth <= x.clientWidth + 1]))));
+    await shot(p, "n-2e"); await p.context().close();
+    // ---- DT377.3 option 2
+    p = await open(); await NAV2(p); await css(p.locator('nav [data-nav="plate"]'), TAP); await shot(p, "n-3a"); await p.context().close();
+    p = await open("/plate", { items: true }); await p.getByRole("button", { name: /Add foods/ }).first().click(); await p.waitForTimeout(800);
+    await p.locator(".row-food .row-add").nth(2).evaluate((e) => e.scrollIntoView({ block: "end" })); await p.evaluate(() => window.scrollBy(0, 150)); await p.waitForTimeout(300);
+    await NAV2(p, false); await active(p, "plate"); await css(p.locator(".chat-fab"), "outline:3px solid #2a72d9;outline-offset:2px"); await shot(p, "n-3b"); await p.context().close();
+    p = await open(); await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(700); await NAV2(p, false); await p.evaluate(() => { document.querySelector(".chat-fab").remove(); document.querySelector(".chef-once")?.remove(); }); await shot(p, "n-3c"); await p.context().close();
+    p = await open("/today?coachdemo"); await NAV2(p, false); await shot(p, "n-3d"); await p.context().close();
+  } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
+  await b.close(); server.kill(); process.exit(0);
+})();
