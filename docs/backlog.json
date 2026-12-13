@@ -364,11 +364,13 @@
       "title": "The Plate's Makes names what the recipe makes: Makes 8 sarmas",
       "epic": "plate",
       "state": "next",
+      "board": "Stories330",
       "where": "Page 6",
       "why": "Coach Milan 13 December 2026, at DT366's build: merge as drawn, and a ticket for the unit. The recipe page's own edit named what a recipe makes (DT80, Of what); with DT366 that edit is gone, and the Plate's Makes takes the number only.",
       "found": "0.4.10: Makes [ ] on the Plate's Steps card keeps the recipe's unit; a recipe with none makes servings (portions stored). recipe-makes.cjs checks servings since DT366.",
       "open": [
-        "Draw first: Makes [8] [sarmas] on the Plate's Steps card, its words at 390 and 360 px in the three languages."
+        "Draw first: Makes [8] [sarmas] on the Plate's Steps card, its words at 390 and 360 px in the three languages.",
+        "Drawn 13 December 2026, 18:55 to 19:40 (his word: Yes, 18:54), as board Stories330 on canvas Page 6: Makes [8] [sarmas], a word field after the number; empty it says servings; the line 1 of 8 sarmas (one new line, plate.eachOf); product model 3.3 proposed for the word The Plate. 9 ACs, checks Full, release 0.4.12. Waits for the Go."
       ]
     },
     {
