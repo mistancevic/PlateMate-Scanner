@@ -20,7 +20,7 @@ export function PlateIcon() {
     </svg>
   );
 }
-const ICON: Record<CamMode, ReactElement> = {
+export const CAM_ICON: Record<CamMode, ReactElement> = {
   group: <svg {...S} aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>,
   barcode: <svg {...S} aria-hidden="true"><path d="M3 5v14" /><path d="M8 5v14" /><path d="M12 5v14" /><path d="M17 5v14" /><path d="M21 5v14" /></svg>,
   label: <svg {...S} aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5" /><path d="M5 8h14" strokeWidth="2.6" /><path d="M8 12h8" /><path d="M5 15h14" /><path d="M8 18h8" /></svg>,
@@ -38,7 +38,7 @@ export function PlateCamMenu({ meal, pick, close }: { meal: boolean; pick: (m: C
           <button type="button" className="icon plate-cam-x" aria-label={w("plate.close")} onClick={close}><X size={22} /></button>
         </div>
         <div className="plate-cam-modes" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }}>
-          {modes.map((m) => <button key={m} type="button" className="pill pill-small plate-cam-mode" onClick={() => pick(m)}>{ICON[m]}<span>{w(NAME[m])}</span></button>)}
+          {modes.map((m) => <button key={m} type="button" className="pill pill-small plate-cam-mode" onClick={() => pick(m)}>{CAM_ICON[m]}<span>{w(NAME[m])}</span></button>)}
         </div>
       </div>
     </div>

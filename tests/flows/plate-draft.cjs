@@ -24,12 +24,11 @@ const PORT = "3573";
   // ---- AC6, changed by DT373 (0.4.7, board Stories325, AC7; Coach Milan's Go, 12 December 2026, 14:48): no line on Today for
   // a draft; Chef carries its dot and the tag Draft on A meal (DT370), and A meal opens the Plate as I left it
   await h.tab(p, "Today");
-  ok(await p.locator(".open-draft, .open-block").count() === 0 && await p.locator('nav [data-nav="chef"] .chef-dot').count() === 1, "AC6, DT373: no draft line on Today; Chef carries its dot");
+  // changed by DT377 (0.4.11, AC10): the dot stands on Plate; a tap on Plate opens the plate as I left it; the sheet is gone
+  ok(await p.locator(".open-draft, .open-block").count() === 0 && await p.locator('nav [data-nav="plate"] .chef-dot').count() === 1, "AC6, DT373, DT377: no draft line on Today; Plate carries its dot");
   ok((await eaten(p)).length === 0, "AC6: the day's numbers have not moved");
-  await require("./chef.cjs").sheet(p);
-  ok(/Draft/.test(await p.locator('.chef-sheet .chef-tile[data-start="meal"]').innerText()), "AC6, DT373: A meal carries the tag Draft");
-  await p.locator('.chef-sheet .chef-tile[data-start="meal"]').click(); await p.waitForTimeout(800);
-  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3, "AC6: A meal opens the Plate as I left it");
+  await require("./chef.cjs").toPlate(p, 800);
+  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3 && await status(p) === "Draft", "AC6, DT377: Plate opens the plate as I left it, Draft");
   // ---- AC1 and AC3, changed by DT371 (0.4.5, board Stories323; product model 3.0, R9): Lunch, its time passed, is eaten
   // at the tap, once, at the meal's time; there is no Eat it and no I ate it on the Plate. plate-saves.cjs checks the rest.
   await pen(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p);

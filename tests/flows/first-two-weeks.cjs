@@ -53,7 +53,9 @@ const personal = (w) => ({ sex: "male", birthYear: 1981, heightCm: 182, weightKg
     await require(path.join(ROOT, "tests/flows/adult.cjs"))(page);
     return { ctx, page };
   }
-  const go = async (page, p) => { await page.goto(U + p); await page.waitForTimeout(1400); await page.evaluate(() => document.querySelectorAll(".toast").forEach((x) => x.remove())); };
+  // changed by DT377 (0.4.11): a toast is hidden, not taken out of the page; React still holds it, and taking it out made the
+  // page fail later ("removeChild") on the way to Clients through the menu ☰
+  const go = async (page, p) => { await page.goto(U + p); await page.waitForTimeout(1400); await page.evaluate(() => document.querySelectorAll(".toast").forEach((x) => (x.style.display = "none"))); };
   const hide = (page) => page.evaluate(() => document.querySelectorAll(".chat-fab, .bottom-nav").forEach((x) => (x.style.display = "none")));
   const markHnw = (page) => page.evaluate(() => { const l = [...document.querySelectorAll("p.label")].find((x) => x.textContent === "How your numbers work"); l.id = "hnw"; });
 
@@ -136,7 +138,7 @@ const personal = (w) => ({ sex: "male", birthYear: 1981, heightCm: 182, weightKg
       localStorage.setItem("chefmealan-personal", JSON.stringify({ sex: "male", birthYear: 1981, heightCm: 182, weightKg: 95, plan: Array(7).fill({ work: true, kind: "rest" }), lifestyle: { meals: 3 } }));
       localStorage.setItem("seeded", "1"); }, seed);
     await require(path.join(ROOT, "tests/flows/adult.cjs"))(page);
-    await go(page, "/today?coachdemo"); await page.locator(".bottom-nav button").filter({ hasText: "Clients" }).click(); await page.waitForTimeout(800);
+    await go(page, "/today?coachdemo"); await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
     const lena = page.locator(".cw-row").filter({ hasText: "Lena" });
     const lt = await lena.textContent();
     ok(/first two weeks, day 6 of 14/.test(lt) && /4 full days · 2 weigh-ins · ready 23 Oct/.test(lt) && await lena.locator(".db-cell").count() === 14 && await lena.locator(".db-row").count() === 2, "FT6: Lena in her first two weeks: her fourteen days, in two rows of seven (DT302, 0.3.150, board Stories224)");

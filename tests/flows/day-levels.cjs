@@ -29,7 +29,7 @@ const PORT = "3607", U = `http://127.0.0.1:${PORT}`;
     // the coach
     let page = await open(true);
     await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1500);
-    await page.locator(".bottom-nav button").last().click(); await page.waitForTimeout(1200);
+    await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
     const c = await cards(page), nina = c.find((x) => x.name === "Nina"), lena = c.find((x) => x.name === "Lena"), sara = c.find((x) => x.name === "Sara");
     ok(nina && nina.lv.join(" ") === "full full active active* todo todo todo", "DT340 AC1: Nina's week: full, full, active, today active, days to come dashed: " + nina?.lv.join(" "));
     ok(sara && sara.lv.slice(0, 4).join(" ") === "empty empty empty empty*", "DT340 AC1: Sara's days, the app not opened: " + sara?.lv.join(" "));
@@ -45,7 +45,7 @@ const PORT = "3607", U = `http://127.0.0.1:${PORT}`;
     // without the third client, the example coach is as before: two clients, nobody quiet
     page = await open(false);
     await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1500);
-    await page.locator(".bottom-nav button").last().click(); await page.waitForTimeout(1200);
+    await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
     ok((await cards(page)).length === 2 && await page.locator(".waiting .menu-row").filter({ hasText: "Quiet for" }).count() === 0, "the example coach without Sara: two clients, nobody quiet");
     await page.context().close();
     // the client

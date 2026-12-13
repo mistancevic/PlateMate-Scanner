@@ -22,7 +22,7 @@ const PORT = "3611", U = `http://127.0.0.1:${PORT}`;
       localStorage.setItem("chefmealan-coach-demo-quiet", "1"); if (recorded) localStorage.setItem("chefmealan-coach-demo-recorded", recorded); localStorage.setItem("seeded", "1"); }, [seed, recorded]);
     await require("./adult.cjs")(page);
     await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1500);
-    await page.locator(".bottom-nav button").last().click(); await page.waitForTimeout(1200);
+    await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
     return page;
   };
   const card = (page, name) => page.evaluate((name) => { const c = [...document.querySelectorAll("div.client-row:not(.cw-today)")].find((x) => x.querySelector(".client-head b").textContent.trim() === name);

@@ -60,7 +60,7 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   ok(/sees 8 of 11 parts, kept up to date/.test(await page.locator(".sum-foot").textContent()), "the summary says how much the coach sees");
   // the coach's side (example clients, ?coachdemo): what changed on the row and at the top of the page, the shared parts below
   await page.goto(U + "today?coachdemo"); await page.waitForTimeout(1000);
-  await page.locator(".bottom-nav button").filter({ hasText: "Clients" }).click(); await page.waitForTimeout(800);
+  await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
   const dav = page.locator(".cw-row", { hasText: "Nina" }).first();
   ok(/Profile: 2 changes since you looked/.test(await dav.textContent()), "Clients marks a client whose shared profile changed");
   await dav.click(); await page.waitForTimeout(600);

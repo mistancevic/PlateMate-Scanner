@@ -20,7 +20,7 @@ const PORT = "3511", U = `http://127.0.0.1:${PORT}`;
       if (lang !== "en") localStorage.setItem("chefmealan-lang", lang); localStorage.setItem("seeded", "1"); }, { s: seed, lang });
     await require("./adult.cjs")(page);
     await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1500);
-    await page.locator(".bottom-nav button").last().click(); await page.waitForTimeout(1000);
+    await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
     return { ctx, page };
   };
   const t = async (l) => ((await l.count()) ? (await l.first().innerText()).replace(/\s+/g, " ").trim() : "");

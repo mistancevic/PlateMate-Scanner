@@ -91,18 +91,17 @@ const DAY = "2026-11-15";
     // ---- AC4: To set is not on Today; Me still shows it
     await p.goto(U + "/me"); await p.waitForTimeout(1000);
     ok(await p.locator(".setup-line, .setup-done").count() === 1, "DT373 AC4: Me still shows what is to set, or that all is set" + at);
-    // ---- AC5: Show me how in the Chef's sheet opens How to
+    // ---- AC5, changed by DT377 (0.4.11): Show me how, a tile of the hold on Chef, opens How to
     await toToday(p);
-    await require("./chef.cjs").sheet(p); await p.locator(".chef-sheet .chef-how").click(); await p.waitForTimeout(700);
-    ok(/How to/.test(await p.locator(".menu-title").innerText().catch(() => "")), "DT373 AC5: Show me how in the Chef's sheet opens How to" + at);
+    await require("./chef.cjs").howto(p, 700);
+    ok(/How to/.test(await p.locator(".menu-title").innerText().catch(() => "")), "DT373 AC5, DT377 AC9: Show me how opens How to" + at);
     await p.context().close();
     // ---- AC7: a plate left open
     p = await h.open({ foods: ["Skyr"], seed, planned: planned() });
     if (W === 360) { await p.setViewportSize({ width: 360, height: 740 }); }
     await toToday(p);
-    ok(await p.locator(".open-block, .open-line").count() === 0 && await p.locator('nav [data-nav="chef"] .chef-dot').count() === 1, "DT373 AC7: no strip Open; Chef carries its dot" + at);
-    await require("./chef.cjs").sheet(p);
-    ok(/Draft/.test(await p.locator('.chef-sheet .chef-tile[data-start="meal"]').innerText().catch(() => "")), "DT373 AC7: A meal carries the tag Draft (DT370)" + at);
+    // changed by DT377 (0.4.11, AC10): the dot stands on Plate; the sheet and its tile A meal are gone
+    ok(await p.locator(".open-block, .open-line").count() === 0 && await p.locator('nav [data-nav="plate"] .chef-dot').count() === 1 && await p.locator('nav [data-nav="chef"] .chef-dot').count() === 0, "DT373 AC7, DT377 AC10: no strip Open; Plate carries the dot" + at);
     await p.context().close();
   }
   // ---- AC10: Srpski and German at 360 px
