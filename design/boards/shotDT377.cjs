@@ -55,12 +55,14 @@ const PLATE = '<svg class="plate-icon" width="42" height="26" viewBox="0 0 39 24
       await b.close(); server.kill(); process.exit(0);
     }
     // ---- DT377.1 as it is: the Plate is two taps away
+    if (process.argv[2] !== "d") {
     p = await open(); await css(p.locator('nav [data-nav="chef"]'), TAP); await shot(p, "a-1a");
     await p.locator('nav [data-nav="chef"]').evaluate((e) => { e.style.outline = ""; }); await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(700);
     await css(p.locator('.chef-tile[data-start="meal"]'), TAP); await shot(p, "a-1b");
     await p.locator('.chef-tile[data-start="meal"]').click(); await p.waitForTimeout(1200); await shot(p, "a-1c"); await p.context().close();
     p = await open("/today?coachdemo"); await css(p.locator('nav [data-nav="clients"]'), "outline:3px solid #53627f;outline-offset:1px;border-radius:12px"); await shot(p, "a-1d");
     console.log("coach nav", await p.locator("nav.bottom-nav button").allInnerTexts()); await p.context().close();
+    }
     const noFab = (p) => p.evaluate(() => document.querySelector(".chat-fab")?.remove());
     // 13 December, 16:46: neither option has the sheet. The Chef (in the menu, or the round button) opens the conversation,
     // as on production. A hold on Plate: the camera's modes, and under them New recipe and From my past meals. A hold on the
@@ -71,10 +73,10 @@ const PLATE = '<svg class="plate-icon" width="42" height="26" viewBox="0 0 39 24
       left: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>',
       how: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.700 1.300 1.500 1.500 2.500"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>' };
     const sheetTo = async (p, start) => { await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(600); await p.locator(`[data-start="${start}"]`).click(); await p.waitForTimeout(900); };
-    // the hold on Plate: the camera's menu of today, with a second row
-    const plateMenu = (p) => p.evaluate(([IC, OUT]) => { const m = document.querySelector(".plate-cam-menu"), row = m.querySelector(".plate-cam-modes"); const r2 = row.cloneNode(false); r2.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))"; r2.style.marginTop = "8px";
-      for (const [ic, t] of [[IC.plus, "New recipe"], [IC.past, "From my past meals"]]) { const b = row.querySelector("button").cloneNode(false); b.innerHTML = ic + `<span>${t}</span>`; r2.appendChild(b); }
-      row.insertAdjacentElement("afterend", r2); r2.style.cssText += ";" + OUT; }, [IC, OUT]);
+    // the hold on Plate (Coach Milan, 13 December, 17:04): three tiles in one row: Barcode, Label, New recipe
+    const plateMenu = (p) => p.evaluate(([IC, OUT]) => { const m = document.querySelector(".plate-cam-menu"), row = m.querySelector(".plate-cam-modes"); m.querySelector(".plate-cam-top b").textContent = "Plate";
+      [...row.querySelectorAll("button")].forEach((b) => { if (!/Barcode|Label/.test(b.textContent)) b.remove(); });
+      const b = row.querySelector("button").cloneNode(false); b.innerHTML = IC.plus + "<span>New recipe</span>"; row.appendChild(b); row.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))"; m.style.cssText += ";" + OUT; }, [IC, OUT]);
     // the hold on the Chef: the small menu of Recipes, with the Chef's three quick starts, standing over where the Chef is
     const chefMenu = (p, sel) => p.evaluate(([IC, OUT, sel]) => { const m = document.querySelector(".recipe-add-menu"); m.querySelector(".plate-cam-top b").textContent = "Chef Mealan";
       const row = m.querySelector(".plate-cam-modes"), proto = row.querySelector("button"); row.innerHTML = "";
@@ -84,12 +86,14 @@ const PLATE = '<svg class="plate-icon" width="42" height="26" viewBox="0 0 39 24
       if (sel === ".chat-fab") m.style.bottom = (innerHeight - at.top + 14) + "px"; m.style.cssText += ";" + OUT; }, [IC, OUT, sel]);
     for (const [N, nav, chefSel, k] of [[3, NAV1, 'nav [data-nav="chef2"]', "2"], [4, NAV2, ".chat-fab", "3"]]) {
       const one = N === 3;
+      if (process.argv[2] === "d") { p = await open("/plate", { items: true }); await sheetTo(p, "camera"); await nav(p, false); await active(p, "plate"); await plateMenu(p); await shot(p, `n-${k}d`); await p.context().close(); continue; }
       p = await open(); await nav(p); await css(p.locator(chefSel), one ? TAP : "outline:3px solid #f0a81c;outline-offset:2px"); await shot(p, `n-${k}a`); await p.context().close();
       p = await open(); await sheetTo(p, "ask"); await nav(p, false); await noFab(p); await active(p, one ? "chef2" : "home"); await shot(p, `n-${k}b`); await p.context().close();
       p = await open("/plate", { items: true }); await nav(p, false); await active(p, "plate"); await css(p.locator('nav [data-nav="plate"]'), TAP); await shot(p, `n-${k}c`); await p.context().close();
       p = await open("/plate", { items: true }); await sheetTo(p, "camera"); await nav(p, false); await active(p, "plate"); await plateMenu(p); await shot(p, `n-${k}d`); await p.context().close();
       p = await open(); await sheetTo(p, "recipe"); await nav(p, false); await active(p, "home"); await chefMenu(p, chefSel); await shot(p, `n-${k}e`); await p.context().close();
     }
+    if (process.argv[2] === "d") { await b.close(); server.kill(); process.exit(0); }
     // option 1: a coach's Clients in the menu ☰; German at 360 px. Option 2: a coach keeps Clients
     p = await open("/today?coachdemo"); await p.locator(".menu-button").click(); await p.waitForTimeout(700); await NAV1(p, false);
     await p.evaluate(([OUT, NOTE]) => { const row = document.querySelector("main .menu-row"); if (!row) return; const c = row.cloneNode(true); const t = c.querySelector(".menu-row-text") || c; const bEl = t.querySelector("b"), sm = t.querySelector("small");

@@ -23,12 +23,12 @@
   {
    "id": "AC4",
    "title": "Both: a hold on Plate",
-   "text": "Given any screen, when I hold Plate for half a second, then a small menu opens above it: Open the camera with Group, Barcode, Label, Meal, and under them New recipe and From my past meals"
+   "text": "Given any screen, when I hold Plate for half a second, then a small menu opens above it with three tiles: Barcode, Label, New recipe"
   },
   {
    "id": "AC5",
-   "title": "Both: New recipe from the hold",
-   "text": "Given the hold menu on Plate, when I tap New recipe, then the Plate opens as Recipe builder, empty, as New recipe does today"
+   "title": "Both: the three tiles",
+   "text": "Given the hold menu on Plate, when I tap Barcode or Label, then the camera opens in that mode; when I tap New recipe, then the Plate opens as Recipe builder, empty, as New recipe does today"
   },
   {
    "id": "AC6",
@@ -68,12 +68,12 @@
   "The conversation with Chef Mealan and its suggestions for the page.",
   "A coach's Clients screen and its count of what waits; only its door moves (option 1).",
   "Today, Plan, Recipes, Explorer: their places, left to right.",
-  "Show me how in the menu ☰ (How to); the Plate's own Photo of a meal or a pack and From my past meals."
+  "Show me how in the menu ☰ (How to); the Plate's own Photo of a meal or a pack and From my past meals, where Group and Meal stay."
  ],
  "details": [
   "Coach Milan, 16:46: the same starting position as on live in both options, so no sheet menu: the Plate is back and all the setup is there. The Chef's sheet (DT370, DT374) goes, with its once line.",
   "The Plate takes back its icon of 0.4.2 (the plate with fork and knife) and its word Plate. In option 1 the Chef keeps the hat in the menu; the dot for a plate left as Draft moves to Plate.",
-  "The hold on Plate is the camera's menu of 0.4.2 with a second row. To decide with the Go: the third shortcut, drawn as From my past meals.",
+  "The hold on Plate, Coach Milan 17:04: two quick ones for the camera, Barcode and Label, and New recipe as the third; Group and Meal are on the Plate's page anyway (Photo of a meal or a pack). Its title is drawn as Plate.",
   "The hold on the Chef is new. Its three starts are drawn from what exists: What should I eat now? (the sheet's tile), What's left today? (a suggestion of the conversation), Show me how. To decide with the Go: which three.",
   "Option 1: the six-item menu is the one a coach has today, so the widths fit at 360 px in the three languages (drawn in German).",
   "Option 2: the round button is the one of 0.4.2. On 0.4.2 it stands on I ate it and on Eat it (DT377.2a, DT377.2e). To keep AC10, each page gets room at its end and the button steps aside while the page scrolls; each new screen has to be checked for it.",
