@@ -1,82 +1,87 @@
 {
  "id": "DT377",
- "title": "The bottom menu: the Plate is one tap again; where the Chef lives (two options)",
- "short": "The Plate back in the bottom menu as one tap. The Chef opens the conversation, as on 0.4.2: from the menu (option 1) or from the round button (option 2). No sheet of starts. A hold on Plate and a hold on the Chef open a small menu each. Release 0.4.11",
- "rel": "Drawn for Coach Milan's choice, 13 December 2026; not agreed until an option is chosen and he says Go",
+ "title": "The bottom menu: Today, Plan, Plate, Recipes, Explorer, Chef; the Plate is one tap again",
+ "short": "The Plate is back in the middle of the bottom menu, one tap. The Chef is the sixth item, on the right, and opens the conversation, as on 0.4.2; his sheet of starts goes. A hold on Plate: Barcode, Label, New recipe. A hold on Chef: three quick starts. A coach's Clients moves into the menu ☰. Release 0.4.11",
+ "rel": "Option 1 chosen by Coach Milan, 13 December 2026, 17:10; waiting for his Go",
  "story": "When I want to build or log a meal, I want the Plate one tap away on every screen, so that the thing I do most costs the least.",
  "ac": [
   {
    "id": "AC1",
-   "title": "Both: the Plate, one tap",
-   "text": "Given any screen, when I tap Plate in the bottom menu, then the Plate opens, with the plate I left on it"
+   "title": "The menu",
+   "text": "Given a tester or a coach, when I look at the bottom menu on any screen, then it is Today, Plan, Plate, Recipes, Explorer, Chef, and nothing floats over the page"
   },
   {
    "id": "AC2",
-   "title": "Both: the Chef talks",
-   "text": "Given any screen, when I tap the Chef, then the conversation with Chef Mealan opens over it, with that page's suggestions and the field to ask; on a plate with foods, his suggestions for that plate, as on 0.4.2"
+   "title": "The Plate, one tap",
+   "text": "Given any screen, when I tap Plate, then the Plate opens, with the plate I left on it"
   },
   {
    "id": "AC3",
-   "title": "Both: no sheet of starts",
-   "text": "Given any screen, when I tap the Chef, then no sheet with A meal, Camera, A recipe, Plan opens: each has its own door"
+   "title": "The Chef talks",
+   "text": "Given any screen but a plate with foods, when I tap Chef, then the conversation with Chef Mealan opens over it, with that page's suggestions and the field to ask"
   },
   {
    "id": "AC4",
-   "title": "Both: a hold on Plate",
-   "text": "Given any screen, when I hold Plate for half a second, then a small menu opens above it with three tiles: Barcode, Label, New recipe"
+   "title": "The Chef, about this plate",
+   "text": "Given the Plate with foods on it, when I tap Chef, then his suggestions for this plate open, as the round button did on 0.4.2"
   },
   {
    "id": "AC5",
-   "title": "Both: the three tiles",
-   "text": "Given the hold menu on Plate, when I tap Barcode or Label, then the camera opens in that mode; when I tap New recipe, then the Plate opens as Recipe builder, empty, as New recipe does today"
+   "title": "No sheet of starts",
+   "text": "Given any screen, when I tap Chef, then no sheet with A meal, Camera, A recipe, Plan opens, and no line The Plate is here now, under A meal"
   },
   {
    "id": "AC6",
-   "title": "Both: a hold on the Chef",
-   "text": "Given any screen, when I hold the Chef for half a second, then a small menu opens above him: What should I eat now?, What's left today?, Show me how"
+   "title": "A hold on Plate",
+   "text": "Given any screen, when I hold Plate for half a second, then a small menu named Plate opens above it with three tiles: Barcode, Label, New recipe"
   },
   {
    "id": "AC7",
-   "title": "Option 1: six items, always",
-   "text": "Given a tester or a coach, when I look at the bottom menu, then it is Today, Plan, Plate, Recipes, Explorer, Chef, the same on every screen, and nothing floats over a page"
+   "title": "The three tiles",
+   "text": "Given the hold menu on Plate, when I tap Barcode or Label, then the camera opens in that mode; when I tap New recipe, then the Plate opens as Recipe builder, empty"
   },
   {
    "id": "AC8",
-   "title": "Option 1: Clients, for a coach",
-   "text": "Given a coach with 2 things waiting, when I open the menu ☰, then Clients is its first row with what waits, and the ☰ button carries the count 2"
+   "title": "A hold on Chef",
+   "text": "Given any screen, when I hold Chef for half a second, then a small menu named Chef Mealan opens above it with three tiles: What should I eat now?, What's left today?, Show me how"
   },
   {
    "id": "AC9",
-   "title": "Option 2: the menu and the round button of 0.4.2",
-   "text": "Given a tester, when I look at any screen, then the menu is Today, Plan, Plate, Recipes, Explorer, and the Chef's round button stands above it on the right; a coach has Clients as the sixth item"
+   "title": "The Chef's three",
+   "text": "Given the hold menu on Chef, when I tap What should I eat now?, then it opens what that start opens today; What's left today? opens the conversation with that question asked; Show me how opens How to"
   },
   {
    "id": "AC10",
-   "title": "Option 2: nothing under the button",
-   "text": "Given Today with Dinner next, or the Plate with Eat it, when the page stands still, then no button of the page is under the round button"
+   "title": "A plate that waits",
+   "text": "Given a plate with foods in no meal, when I look at the bottom menu, then the dot stands on Plate"
   },
   {
    "id": "AC11",
-   "title": "Both: Srpski and German",
+   "title": "Clients, for a coach",
+   "text": "Given a coach with 2 things waiting, when I look at any screen, then the ☰ button carries the count 2; when I open the menu ☰, then Clients is its first row with what waits, and a tap opens Clients"
+  },
+  {
+   "id": "AC12",
+   "title": "Srpski and German",
    "text": "Given Srpski or German at 360 px, when I look at the bottom menu and the two hold menus, then every word fits"
   }
  ],
- "checks": "Full: navigation is shared by every screen. Unit tests, the build, a new walkthrough (bottom-menu.cjs: the chosen option's criteria at 390 and 360), all walkthroughs; about 60 of them open the Plate through the Chef's sheet and move back to one tap. No new words: every word drawn exists in the app. About 50 minutes.",
+ "checks": "Full: navigation is shared by every screen. Unit tests, the build, a new walkthrough (bottom-menu.cjs: AC1 to AC12 at 390 and 360), all walkthroughs; 88 of them name the Chef's sheet and move to Plate or to the conversation. The German sweep if a word changes; as drawn every word exists. About 50 minutes.",
  "unchanged": [
-  "The Plate itself, its tag Draft or In Plan, and everything it does.",
+  "The Plate itself, its tag Draft or In Plan, and everything it does; Photo of a meal or a pack and From my past meals on its page, where Group and Meal stay.",
   "A long press on Recipes: New recipe, Screenshot, Link.",
   "The conversation with Chef Mealan and its suggestions for the page.",
-  "A coach's Clients screen and its count of what waits; only its door moves (option 1).",
+  "A coach's Clients screen and its count of what waits; only its door moves.",
   "Today, Plan, Recipes, Explorer: their places, left to right.",
-  "Show me how in the menu ☰ (How to); the Plate's own Photo of a meal or a pack and From my past meals, where Group and Meal stay."
+  "How to in the menu ☰. Nothing stored changes."
  ],
  "details": [
-  "Coach Milan, 16:46: the same starting position as on live in both options, so no sheet menu: the Plate is back and all the setup is there. The Chef's sheet (DT370, DT374) goes, with its once line.",
-  "The Plate takes back its icon of 0.4.2 (the plate with fork and knife) and its word Plate. In option 1 the Chef keeps the hat in the menu; the dot for a plate left as Draft moves to Plate.",
-  "The hold on Plate, Coach Milan 17:04: two quick ones for the camera, Barcode and Label, and New recipe as the third; Group and Meal are on the Plate's page anyway (Photo of a meal or a pack). Its title is drawn as Plate.",
-  "The hold on the Chef is new. Its three starts are drawn from what exists: What should I eat now? (the sheet's tile), What's left today? (a suggestion of the conversation), Show me how. To decide with the Go: which three.",
-  "Option 1: the six-item menu is the one a coach has today, so the widths fit at 360 px in the three languages (drawn in German).",
-  "Option 2: the round button is the one of 0.4.2. On 0.4.2 it stands on I ate it and on Eat it (DT377.2a, DT377.2e). To keep AC10, each page gets room at its end and the button steps aside while the page scrolls; each new screen has to be checked for it.",
-  "R8 changes with the Go; the text for each option is in the card."
+  "Coach Milan, 13 December: 16:46 no sheet menu, the same starting position as on live; 17:04 the hold on Plate is Barcode, Label, New recipe; 17:10 option 1 and the Chef's three are a good choice.",
+  "The Chef's sheet (DT370 0.4.3, DT374 0.4.4) goes: src/components/ChefSheet.tsx, its once line, the tests of dt370.test.ts that are about the sheet.",
+  "The Plate takes back its icon of 0.4.2 (PlateIcon, in src/components/PlateCamMenu.tsx) and its word Plate (tab.plate). The Chef keeps the hat (Mark) and the word Chef (tab.chef).",
+  "A tap on Chef is the round button's rule of 0.4.2: on a plate with foods, his suggestions for the plate; anywhere else, the conversation over the page.",
+  "Both hold menus are the small menu of Recipes' long press (plate-cam-menu), with the arrow on their item. Titles: Plate and Chef Mealan.",
+  "The six-item menu is the one a coach has today (.bottom-nav.six), so the widths fit at 360 px in the three languages (drawn in German).",
+  "R8 changes with the Go; its new text is in the card."
  ]
 }

@@ -341,7 +341,7 @@
     },
     {
       "id": "DT377",
-      "title": "The bottom menu: the Plate is one tap again; where the Chef lives (two options)",
+      "title": "The bottom menu: Today, Plan, Plate, Recipes, Explorer, Chef; the Plate is one tap again",
       "epic": "plate",
       "state": "next",
       "board": "Stories329",
@@ -353,7 +353,7 @@
         "Redrawn 13 December, 16:00 (his word 15:55): option 2 is the step back to 0.4.2, the version on production: the round button talks to the Chef, the Chef's sheet goes; a row with 0.4.2 itself added.",
         "Redrawn 13 December, 16:50 (his word 16:46): no sheet in either option, the Chef opens the conversation; a hold on Plate: the camera, New recipe, From my past meals; a hold on the Chef: three quick starts.",
         "Decided 13 December, 17:04: the hold on Plate is three tiles, Barcode, Label, New recipe.",
-        "To decide with the Go: the option (the build chat's take: option 1); the Chef's three quick starts."
+        "Chosen 13 December, 17:10: option 1, and the Chef's three quick starts (What should I eat now?, What's left today?, Show me how). The board is the agreement for option 1, 12 ACs. Prepared for coding: claude/chef-mealan-to-build-dt377.md. Waiting for his Go; R8 (3.2) is written with the Go."
       ]
     },
     {
