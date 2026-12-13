@@ -49,8 +49,9 @@ const card = { id: "c1", meal: { ...sandwich }, recipeId: "m-s", status: "eaten"
     const amounts = await page.locator(".rq-food").allTextContents();
     ok(amounts.some((t) => /Roggen Vollkornbrot\s*2 pieces/.test(t)) && !amounts.some((t) => /1s\b/.test(t)), "(3) a piece with no name says 2 pieces, not 2 1s: " + amounts.join(" | ").slice(0, 120));
     // (4) Edit: eggs counted
-    await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(400);
-    const eggRow = page.locator(".rq-food").filter({ hasText: "Eggs" });
+    // Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate, where eggs are counted as on any plate
+    await require("./edit-on-plate.cjs").edit(page);
+    const eggRow = page.locator(".swipe").filter({ hasText: "Eggs" }).first();
     ok(await eggRow.locator(".ct-step").count() === 1 && /4 eggs/.test(await eggRow.textContent()) && await eggRow.locator("input").count() === 0, "(4) in Edit, eggs are counted: 4 eggs, with − and +");
     await eggRow.locator(".ct-step button").last().click(); await page.waitForTimeout(200);
     ok(/5 eggs/.test(await eggRow.textContent()), "(4) + makes it 5 eggs");

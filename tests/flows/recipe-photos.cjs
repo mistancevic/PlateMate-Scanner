@@ -72,42 +72,46 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   // Changed by DT280 (0.3.132): the cover is chosen in the gallery: the picked photo, Make it the cover
   await page.locator(".rq-gal-pick").getByRole("button", { name: "Make it the cover" }).click(); await page.waitForTimeout(300);
   ok(await page.locator(".rq-hero img").getAttribute("src") === second && /Cover/.test(await page.locator(".rq-hero").textContent()), "DT280: Make it the cover: the picked photo is the cover");
-  // R11: Edit recipe: chicken 80 to 100 g; the numbers follow; Cancel leaves the recipe as it was; Save changes keeps it
-  await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(200);
-  ok(await page.locator(".rq-editing").count() === 1, "R11: Editing the recipe");
-  await page.getByLabel("Grams of Chicken breast, cooked").fill("100"); await page.waitForTimeout(150);
-  ok(/Energy\s*398\s*kcal/.test(await page.locator(".rq-readout").textContent()) && /Protein\s*50\s*g/.test(await page.locator(".rq-readout").textContent()) && /12\.6/.test(await page.locator(".rq-readout").textContent()), "R11: the numbers follow as you type: 398 kcal, 50 g protein, PD 12.6");
-  await page.getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(200);
-  ok((await meal("m-emc")).items.find((i) => i.id === "c").grams === 80, "R11: Cancel leaves the recipe as it was");
-  await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(200);
-  await page.getByLabel("Grams of Chicken breast, cooked").fill("100");
-  await page.getByRole("button", { name: "Remove Milk 1.5%" }).click();
-  await page.getByRole("button", { name: "Add a food" }).click(); await page.getByLabel("Search my foods").fill("skyr"); await page.waitForTimeout(150);
-  await page.locator(".rq-find-row").first().click(); await page.waitForTimeout(150);
+  // R11: Edit recipe: chicken 80 to 100 g; the numbers follow; Cancel leaves the recipe as it was; Save changes keeps it.
+  // Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate as Recipe builder; the recipe stays as it was
+  // until Update my recipe; Remove is a swipe right, Add the Plate's list. The live page's line was the page's edit's, gone.
+  const E = require("./edit-on-plate.cjs"), U = "http://127.0.0.1:3186";
+  await E.edit(page);
+  ok(/\/plate/.test(page.url()) && (await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).builder?.door)) === "edit", "R11, changed by DT366: Edit recipe opens the Plate as Recipe builder");
+  await E.grams(page, "Chicken breast", 100);
+  { const t = (await page.locator("main").textContent()).replace(/\s+/g, " ");
+    ok(/Energy\s*398\s*kcal/.test(t) && /Protein\s*50\s*g/.test(t) && /12[.,]6/.test(t), "R11: the numbers follow as you type: 398 kcal, 50 g protein, PD 12.6"); }
+  ok((await meal("m-emc")).items.find((i) => i.id === "c").grams === 80, "R11, changed by DT366: the recipe stays as it was until Update my recipe");
+  await E.swipe(page, "Milk", 120);
+  await page.getByRole("button", { name: /Add foods/ }).first().click(); await page.waitForTimeout(600);
+  { const q = page.getByPlaceholder("Search foods"); if (await q.count()) { await q.first().fill("skyr"); await page.waitForTimeout(500); } }
+  await page.locator(".row-food").filter({ hasText: "Skyr" }).first().locator(".row-add").click(); await page.waitForTimeout(600);
   // Changed by story DT83 (Milan 23 October 2026): an Add right after a Remove asks whether the new food takes the removed
   // one's place; a food of its own asks for its grams instead of putting in 100 g
-  await page.getByRole("button", { name: "No, a food of its own" }).click(); await page.waitForTimeout(150);
-  await page.getByLabel("Grams of Skyr, natural").fill("100"); await page.waitForTimeout(150);
+  await page.getByRole("button", { name: "No, a food of its own" }).click(); await page.waitForTimeout(300);
+  await E.grams(page, "Skyr", 100);
   // R13 (0.2.5+r16, board S4): one field per step, Enter starts the next; the foods as chips with their amounts
   await page.getByRole("textbox", { name: "Step 1" }).fill("Whisk "); await page.getByRole("button", { name: /^Put 120 g Eggs/ }).click(); await page.waitForTimeout(150);
   await page.getByRole("textbox", { name: "Step 1" }).press("End");
   await page.getByRole("textbox", { name: "Step 1" }).press("Enter"); await page.waitForTimeout(150);
   await page.getByRole("textbox", { name: "Step 2" }).type("Fold in "); await page.getByRole("button", { name: /^Put 100 g Chicken/ }).click(); await page.waitForTimeout(150);
-  ok(/100 g chicken breast/.test(await page.getByRole("textbox", { name: "Step 2" }).textContent()) && /Skyr, natural is not in any step yet/.test(await page.locator(".st-note").textContent()), "R13a: a tap on a food puts it in the step with its amount; a food in no step is named: " + (await page.getByRole("textbox", { name: "Step 2" }).textContent()) + " | " + (await page.locator(".st-note").allTextContents()).join("/"));
+  ok(/100 g chicken breast/.test(await page.getByRole("textbox", { name: "Step 2" }).textContent()) && /Skyr, natural is not in any step yet/.test(await page.locator(".st-note").textContent()), "R13a: a tap on a food puts it in the step with its amount; a food in no step is named: " + (await page.getByRole("textbox", { name: "Step 2" }).textContent()));
   await page.getByRole("textbox", { name: "Step 2" }).press("End"); await page.getByRole("textbox", { name: "Step 2" }).type("and cook slowly.");
-  await page.getByRole("button", { name: /^Add a step after step \d+$/ }).click(); /* DT348 (0.3.197): its label says where */ await page.waitForTimeout(150);
+  await page.getByRole("button", { name: /^Add a step after step \d+$/ }).last().click(); await page.waitForTimeout(150);
   await page.getByRole("textbox", { name: "Step 3" }).type("Serve with "); await page.getByRole("button", { name: /^Put 100 g Skyr/ }).click(); await page.waitForTimeout(150);
   ok(/Every food is in a step/.test(await page.locator(".st-note").textContent()), "R13a: every food in a step says so");
-  await page.getByLabel("Grams of Chicken breast, cooked").fill("120"); await page.waitForTimeout(200);
+  await E.grams(page, "Chicken breast", 120);
   ok(/120 g chicken breast/.test(await page.getByRole("textbox", { name: "Step 2" }).textContent()), "R13b: the amount in the step follows the foods: 120 g");
-  await page.getByLabel("Grams of Chicken breast, cooked").fill("100"); await page.waitForTimeout(200);
-  ok(/Live on chefmealan\.com: the live page changes only with Change live page/.test(await page.locator(".rq").textContent()), "R11: a live recipe says the live page changes only with Change live page");
-  await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(300);
+  await E.grams(page, "Chicken breast", 100);
+  await E.save(page);
+  await page.goto(U + "/my-recipes/m-emc"); await page.waitForTimeout(1300);
   const m1 = await meal("m-emc");
   ok(m1.items.map((i) => `${i.food.name}:${i.grams}`).join(",") === "Eggs:120,Chicken breast, cooked:100,Skyr, natural:100" && m1.steps.length === 3 && /\[\[i:c\|chicken breast\]\]/.test(m1.steps[1]) && m1.portion === 320, "R11: Save changes keeps the foods, the grams and the steps: " + m1.items.map((i) => `${i.food.name} ${i.grams}`).join(", "));
   ok(/Whisk 2 eggs \(L\)/.test(await page.locator(".rq-steps").textContent()) && /Fold in 100 g chicken breast and cook slowly\./.test(await page.locator(".rq-steps").textContent()), "R13: the steps read with the amounts on the recipe's page: " + (await page.locator(".rq-steps").textContent()));
   // R10: Make it puts the recipe on the Plate and leaves the recipe as it is
   await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(600);
+  // (DT366: the Plate still holds the recipe from Edit recipe, so it asks first; a new plate)
+  { const n = page.getByRole("button", { name: "Start a new plate" }); if (await n.count()) { await n.first().click(); await page.waitForTimeout(900); } }
   ok(new URL(page.url()).pathname === "/plate" && await page.getByRole("button", { name: /^(Fit to my target|Make it an? \w+)$/ }).count() === 1, "R10: Make it opens the recipe on the Plate");
   ok(JSON.stringify((await meal("m-emc")).items) === JSON.stringify(m1.items), "R10: Make it leaves the recipe as it is");
   // the photos stay after a reload, the cover first; the oats are offered their plate photo

@@ -3,6 +3,9 @@
 // changed asks once for all the meals from it today or yesterday; Update gives each the new foods at the share it had; Keep
 // leaves them; older meals are not asked and one line says how many keep their foods; a change of the steps alone asks
 // nothing; Save as a new recipe keeps this one as it is. The clock is Monday 23 November 2026, 19:00.
+// Changed by DT366 (0.4.10, board Stories328; Coach Milan's Go, 13 December 2026, 00:53): Edit recipe opens the Plate; the
+// change is made there and Update my recipe keeps it at once (DT364's way); the recipe's page then asks once about the
+// meals of today and yesterday. Save as a new recipe is Save as a new one. The Plate's Update says no line about older meals.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -37,15 +40,18 @@ const PORT = "3612", U = `http://127.0.0.1:${PORT}`;
   };
   const st = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const grams = (c) => c.meal.items.map((i) => `${i.food.id}${Math.round(i.grams)}`).join(" ");
-  const cheese = async (page, g) => { await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(400); const f = page.getByLabel("Grams of Grainy cream cheese", { exact: true }); await f.fill(String(g)); await f.blur(); await page.waitForTimeout(200); };
+  const E = require("./edit-on-plate.cjs");
+  const cheese = async (page, g) => { await E.edit(page); await E.grams(page, "Grainy cream cheese", g); };
+  // Update my recipe on the Plate, then the recipe's page, where the question waits
+  const update = async (page) => { await E.save(page); await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1300); };
   try {
     // AC1, AC2: tonight's dinner, asked once, Update it
     let page = await open([DINNER]);
     await cheese(page, 250);
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(500);
+    await update(page);
     const ask = page.locator(".recipe-ask");
     ok(/The meal of Monday,? 23 November, 18:00 was made from this recipe\. Was it made this way\?/.test(await ask.innerText()), "AC1: asked once: " + (await ask.innerText()).split("\n")[0]);
-    ok((await st(page)).meals[0].items[0].grams === 500, "AC1: nothing saved before the answer");
+    ok((await st(page)).meals[0].items[0].grams === 250 && grams((await st(page)).feedback[0]) === "q125 p94 s1 e31", "AC1, changed by DT366: Update my recipe keeps the recipe; the meal waits for the answer");
     await page.getByRole("button", { name: "Update it" }).click(); await page.waitForTimeout(600);
     let s = await st(page);
     ok(s.meals[0].items[0].grams === 250 && grams(s.feedback[0]) === "q63 p94 s1 e31", "AC2: the recipe is saved; the dinner takes the new foods at its share: " + grams(s.feedback[0]));
@@ -54,7 +60,7 @@ const PORT = "3612", U = `http://127.0.0.1:${PORT}`;
     // AC3, and once for all: lunch and dinner, Keep them as they were
     page = await open([LUNCH, DINNER]);
     await cheese(page, 250);
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(500);
+    await update(page);
     ok(/The meals of Monday,? 23 November, 13:00 and Monday,? 23 November, 18:00 were made from this recipe\. Were they made this way\?/.test(await page.locator(".recipe-ask").innerText()), "once for all: " + (await page.locator(".recipe-ask").innerText()).split("\n")[0]);
     await page.getByRole("button", { name: "Keep them as they were" }).click(); await page.waitForTimeout(600);
     s = await st(page);
@@ -64,23 +70,22 @@ const PORT = "3612", U = `http://127.0.0.1:${PORT}`;
     // AC4: Friday, not asked
     page = await open([FRIDAY]);
     await cheese(page, 250);
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(600);
+    await update(page);
     s = await st(page);
     ok(await page.locator(".recipe-ask").count() === 0 && s.meals[0].items[0].grams === 250 && grams(s.feedback[0]) === "q125 p94 s1 e31", "AC4: an older meal is not asked about and keeps its foods");
-    ok(/^1 meal eaten before keeps its foods/.test(await page.locator(".recipe-saved-line").innerText()), "AC4: one line: " + await page.locator(".recipe-saved-line").innerText());
     await page.context().close();
     // AC5: the steps alone ask nothing
     page = await open([DINNER]);
-    await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(400);
-    const step = page.locator(".rq-steps textarea, .rq-step textarea, .rq-steps input").first();
-    if (await step.count()) { await step.fill("Mix the cheese, the salt and the eggs."); await step.blur(); }
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(500);
-    ok(await page.locator(".recipe-ask").count() === 0 && await page.getByRole("button", { name: "Edit recipe" }).count() === 1, "AC5: a change of the steps alone asks nothing");
+    await E.edit(page);
+    const step = page.getByRole("textbox", { name: "Step 1" });
+    await step.click(); await page.keyboard.press("End"); await page.keyboard.type(" Well."); await page.waitForTimeout(300);
+    await update(page);
+    ok(await page.locator(".recipe-ask").count() === 0 && /Well\./.test((await st(page)).meals[0].steps[0]) && await page.getByRole("button", { name: "Edit recipe" }).count() === 1, "AC5: a change of the steps alone asks nothing");
     await page.context().close();
     // AC6: Save as a new recipe
     page = await open([DINNER]);
     await cheese(page, 250);
-    await page.getByRole("button", { name: "Save as a new recipe" }).click(); await page.waitForTimeout(800);
+    await page.locator(".rb-save-new").click(); await page.waitForTimeout(800); await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1200);
     s = await st(page);
     const fresh = s.meals.find((m) => m.id !== "m-pie"), first = s.meals.find((m) => m.id === "m-pie");
     ok(s.meals.length === 2 && fresh && fresh.items[0].grams === 250 && first.items[0].grams === 500 && grams(s.feedback[0]) === "q125 p94 s1 e31" && await page.locator(".recipe-ask").count() === 0, "AC6: a new recipe with the change; the first stays; no meal asked about: " + (fresh?.title ?? ""));
