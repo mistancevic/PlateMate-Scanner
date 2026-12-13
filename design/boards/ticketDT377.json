@@ -1,7 +1,7 @@
 {
  "id": "DT377",
  "title": "The bottom menu: the Plate is one tap again; where the Chef lives (two options)",
- "short": "The Plate back in the bottom menu as one tap, and the Chef either in the menu too (option 1) or as the round button over the page (option 2). Release 0.4.11",
+ "short": "The Plate back in the bottom menu as one tap, and the Chef either in the menu too with his sheet (option 1) or, as on 0.4.2, the round button that talks to him (option 2). Release 0.4.11",
  "rel": "Drawn for Coach Milan's choice, 13 December 2026; not agreed until an option is chosen and he says Go",
  "story": "When I want to build or log a meal, I want the Plate one tap away on every screen, so that the thing I do most costs the least.",
  "ac": [
@@ -12,17 +12,17 @@
   },
   {
    "id": "AC2",
-   "title": "Both: the Chef's sheet",
-   "text": "Given any screen, when I tap the Chef, then the Chef's sheet opens over it with the same starts as today"
+   "title": "Option 1: the Chef's sheet",
+   "text": "Given any screen, when I tap Chef in the bottom menu, then the Chef's sheet opens over it with the same starts as today"
   },
   {
    "id": "AC3",
    "title": "Both: a long press on Plate",
-   "text": "Given any screen, when I hold Plate for half a second, then a small menu opens above it: Camera and New recipe"
+   "text": "Given any screen, when I hold Plate for half a second, then Open the camera opens above it: Group, Barcode, Label, Meal, as on 0.4.2"
   },
   {
    "id": "AC4",
-   "title": "Both: the once line goes",
+   "title": "Option 1: the once line goes",
    "text": "Given an account that used 0.4.10, when the Chef's sheet opens, then it has no line The Plate is here now, under A meal"
   },
   {
@@ -37,8 +37,13 @@
   },
   {
    "id": "AC7",
-   "title": "Option 2: five items and the round button",
+   "title": "Option 2: the menu and the round button of 0.4.2",
    "text": "Given a tester, when I look at any screen, then the menu is Today, Plan, Plate, Recipes, Explorer, and the Chef's round button stands above it on the right; a coach has Clients as the sixth item"
+  },
+  {
+   "id": "AC7b",
+   "title": "Option 2: the button talks to the Chef",
+   "text": "Given any screen, when I tap the round button, then the conversation with Chef Mealan opens over it, with that page's suggestions and the field to ask; there is no sheet of starts"
   },
   {
    "id": "AC8",
@@ -53,18 +58,18 @@
  ],
  "checks": "Full: navigation is shared by every screen. Unit tests, the build, a new walkthrough (bottom-menu.cjs: the chosen option's criteria at 390 and 360), all walkthroughs; about 60 of them open the Plate through Chef and move back to one tap. New words: none in option 1 or 2 (Plate, Chef, Clients exist). About 50 minutes.",
  "unchanged": [
-  "The Chef's sheet: its five starts, Ask Chef Mealan, Show me how.",
   "The Plate itself, its tag Draft or In Plan, and everything it does.",
   "A long press on Recipes: New recipe, Screenshot, Link.",
   "A coach's Clients screen and its count of what waits; only its door moves (option 1).",
-  "Today, Plan, Recipes, Explorer: their places, left to right."
+  "Today, Plan, Recipes, Explorer: their places, left to right.",
+  "The conversation with Chef Mealan and its suggestions for the page."
  ],
  "details": [
-  "The Plate takes back its icon of 0.4.2 (the plate with fork and knife) and its word Plate; the Chef keeps the hat and the dot for a plate left as Draft.",
-  "The Chef's sheet keeps the tile A meal: the sheet lists every start, so it stays complete; the once line of 0.4.3 goes.",
-  "Option 1: the six-item menu is the one a coach has today, so the widths are known to fit at 360 px in the three languages (drawn in German).",
-  "Option 2: the round button is the one of 0.4.2 (56 px, above the menu, right). It stands over the right side, where the calls to action are (rule of 12 December). To keep AC8, every page gets 72 px of room at its end and the button hides while the page scrolls; each new screen has to be checked for it.",
-  "A long press on Chef opened the Plate (DT370); with the Plate back in the menu that goes, and the long press moves to Plate (AC3). To decide with the Go: which shortcuts it holds.",
+  "The Plate takes back its icon of 0.4.2 (the plate with fork and knife) and its word Plate.",
+  "Option 1: the Chef keeps the hat, the dot for a plate left as Draft and his sheet; the sheet keeps the tile A meal, so it stays complete; the once line of 0.4.3 goes. The six-item menu is the one a coach has today, so the widths fit at 360 px in the three languages (drawn in German).",
+  "Option 2 is the step back to 0.4.2, the version on production: the Chef's sheet (DT370, DT374) goes. Its starts keep the doors they had: A meal is Plate; Camera is a long press on Plate and the Plate's own Photo of a meal or a pack; A recipe is Recipes and its long press; Plan is Plan; What should I eat now is a suggestion in the conversation; Show me how stays in the menu ☰ (How to).",
+  "Option 2: the round button is the one of 0.4.2 (56 px, above the menu, right). On 0.4.2 it stands on I ate it and on Eat it (DT377.2a, DT377.2e); on today's screens it stands on I ate it (DT377.4a). To keep AC8, every page gets room at its end and the button steps aside while the page scrolls; each new screen has to be checked for it.",
+  "A long press on Chef opened the Plate (DT370); that goes. To decide with the Go: whether the long press on Plate also holds New recipe.",
   "R8 changes with the Go; the text for each option is in the card."
  ]
 }
