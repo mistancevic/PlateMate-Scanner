@@ -491,6 +491,7 @@ export function JourneyScreen(p: AppApi) {
   const dtRemoved = useRef<{ item: Ingredient; at: number } | null>(null);
   const dtPrev = useRef<{ items: Ingredient[]; steps: string[] }>({ items: state.items, steps: state.steps ?? [] });
   const dtOwn = useRef(false);
+  const dtFollows = useRef(false);
   const dtReset = () => { setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); dtRemoved.current = null; };
   // a new plate or another recipe on it starts with no line
   useEffect(() => { dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.recipeId, state.draftId]);
@@ -532,6 +533,7 @@ export function JourneyScreen(p: AppApi) {
     log("swap", { way, kind: mode === "swap" ? "plate" : "after-remove", how: mode });
     const steps2 = followSteps(steps, old.id, next);
     setDtFollowed(followedLine(steps, steps2, food.name, old.food.name));
+    if (steps2.some((x, j) => x !== steps[j])) dtFollows.current = true;
     if (mode === "swap") dtChange(state.items.map((i) => (i.id === old.id ? next : i)), steps2);
     else { const rest = state.items.filter((i) => i.id !== newId); dtChange([...rest.slice(0, dtPick.at), next, ...rest.slice(dtPick.at)], steps2); }
     setDtPick(null); setSwapId(null);
@@ -1515,7 +1517,10 @@ export function JourneyScreen(p: AppApi) {
     const st = state.steps ?? [], had = stepsBefore.current.length > 0; stepsBefore.current = st;
     if (JSON.stringify(st) !== stepsFromEd.current) { stepsFromEd.current = JSON.stringify(st); setStepsEdKey((k) => k + 1); }
     const real = st.filter((x) => x.trim());
-    if (real.length && (!plateSteps || JSON.stringify(plateSteps.steps) !== JSON.stringify(real))) setPlateSteps({ steps: real, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) });
+    // DT366: steps that only followed a swap keep the foods they were written for, so DT150's line still says the foods
+    // changed, with Redraft for these foods or Keep them (a recipe opened by a door never asks, as before)
+    if (real.length && plateSteps && dtFollows.current) { dtFollows.current = false; setPlateSteps({ ...plateSteps, steps: real }); }
+    else if (real.length && (!plateSteps || JSON.stringify(plateSteps.steps) !== JSON.stringify(real))) setPlateSteps({ steps: real, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) });
     else if (!real.length && had && plateSteps) setPlateSteps(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.steps]);

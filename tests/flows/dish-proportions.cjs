@@ -77,7 +77,11 @@ const PORT = "3323", U = `http://127.0.0.1:${PORT}`;
     await page.mouse.move(x0, y0); await page.mouse.down();
     for (let k = 1; k <= 10; k++) await page.mouse.move(x0 - k * 11, y0);
     await page.mouse.up(); await page.waitForTimeout(800);
-    await page.locator(".sheet .row-button").filter({ hasText: "Greek yogurt" }).first().click(); await page.waitForTimeout(700);
+    // Changed by DT366 (0.4.10, board Stories328): a plate with steps is Recipe builder, so Swap is DT83's: the search, then
+    // the same energy or the same weight
+    await page.locator(".sheet .rq-find input").fill("greek"); await page.waitForTimeout(400);
+    await page.locator(".sheet .rq-find-row").filter({ hasText: "Greek yogurt" }).first().click(); await page.waitForTimeout(400);
+    await page.locator(".sheet .rq-swap button.pill").first().click(); await page.waitForTimeout(700);
     const stale = page.locator(".steps-stale");
     ok(await stale.count() === 1 && /Quark.* out/.test(await stale.textContent()) && /Greek yogurt/.test(await stale.textContent()), "the steps say the foods changed: " + (await stale.textContent()));
     ok(await page.getByRole("button", { name: "Redraft for these foods" }).count() === 1 && await page.getByRole("button", { name: "Keep them" }).count() === 1, "Redraft for these foods, or Keep them");
