@@ -30,7 +30,7 @@ The Coach sets the goal and keeps the plan. The Chef makes the food.
 | Goal | What I aim at. It gives the day's targets. |
 | Plan | What knows my situation: days, meals, times, training, trips, eaten or not. |
 | Today | The Plan's page for today. |
-| Chef | The role of the kitchen and the food itself. The middle button of the bottom menu; its screen is Chef Mealan. |
+| Chef | The role of the kitchen and the food itself. The last item of the bottom menu, on the right; its screen is Chef Mealan. |
 | Draft, In Plan | The Plate's tag. Draft: in no meal. In Plan: in a meal of the Plan. |
 | Explorer | The Coach's shelf. |
 | Recipes, added | Also the Chef's shelf: the formulas for the Plate. |
@@ -123,4 +123,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 12 Dec 2026 | With DT371 (0.4.5): the word The Plate says what R9 says (In Plan, eaten at the meal's time, a planned meal counts once eaten, Draft). No rule changed. | Claude |
 | 13 Dec 2026, 00:53 | 3.1 (DT366 board Stories328, Go): Recipe builder takes DT83's swap (the same energy or the same weight, the line for one portion with Undo, Add after a Remove asks); Edit recipe and Write my own open the Plate; the recipe page's own edit goes. | Coach Milan |
 | 13 Dec 2026, 17:32 | 3.2 (DT377 board Stories329, Go): R8 the bottom menu is Today, Plan, Plate, Recipes, Explorer, Chef for everyone, nothing floating; Plate opens the Plate, a long press opens Barcode, Label, New recipe; Chef opens the conversation, a long press opens his quick starts; the Chef's sheet of starts goes; a coach's Clients is the first row of the menu ☰. | Coach Milan |
+| 13 Dec 2026, 18:49 | 3.2, the word Chef: the last item of the bottom menu, on the right (it said the middle button; DT377 moved it). | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |
