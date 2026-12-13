@@ -61,29 +61,45 @@ const PLATE = '<svg class="plate-icon" width="42" height="26" viewBox="0 0 39 24
     await p.locator('.chef-tile[data-start="meal"]').click(); await p.waitForTimeout(1200); await shot(p, "a-1c"); await p.context().close();
     p = await open("/today?coachdemo"); await css(p.locator('nav [data-nav="clients"]'), "outline:3px solid #53627f;outline-offset:1px;border-radius:12px"); await shot(p, "a-1d");
     console.log("coach nav", await p.locator("nav.bottom-nav button").allInnerTexts()); await p.context().close();
-    // ---- DT377.2 option 1
-    p = await open(); await NAV1(p); await css(p.locator('nav [data-nav="plate"]'), TAP); await shot(p, "n-2a"); await p.context().close();
-    p = await open("/plate"); await NAV1(p, false); await active(p, "plate"); await css(p.locator('nav [data-nav="chef2"]'), TAP); await shot(p, "n-2b");
-    await p.context().close();
-    p = await open(); await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(700); await NAV1(p, false); await active(p, "chef2"); await p.evaluate(() => document.querySelector(".chef-once")?.remove()); await shot(p, "n-2c"); await p.context().close();
+    const noFab = (p) => p.evaluate(() => document.querySelector(".chat-fab")?.remove());
+    // 13 December, 16:46: neither option has the sheet. The Chef (in the menu, or the round button) opens the conversation,
+    // as on production. A hold on Plate: the camera's modes, and under them New recipe and From my past meals. A hold on the
+    // Chef: three of his quick starts. All words exist in the app.
+    const IC = { plus: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+      past: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>',
+      eat: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+      left: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>',
+      how: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.700 1.300 1.500 1.500 2.500"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>' };
+    const sheetTo = async (p, start) => { await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(600); await p.locator(`[data-start="${start}"]`).click(); await p.waitForTimeout(900); };
+    // the hold on Plate: the camera's menu of today, with a second row
+    const plateMenu = (p) => p.evaluate(([IC, OUT]) => { const m = document.querySelector(".plate-cam-menu"), row = m.querySelector(".plate-cam-modes"); const r2 = row.cloneNode(false); r2.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))"; r2.style.marginTop = "8px";
+      for (const [ic, t] of [[IC.plus, "New recipe"], [IC.past, "From my past meals"]]) { const b = row.querySelector("button").cloneNode(false); b.innerHTML = ic + `<span>${t}</span>`; r2.appendChild(b); }
+      row.insertAdjacentElement("afterend", r2); r2.style.cssText += ";" + OUT; }, [IC, OUT]);
+    // the hold on the Chef: the small menu of Recipes, with the Chef's three quick starts, standing over where the Chef is
+    const chefMenu = (p, sel) => p.evaluate(([IC, OUT, sel]) => { const m = document.querySelector(".recipe-add-menu"); m.querySelector(".plate-cam-top b").textContent = "Chef Mealan";
+      const row = m.querySelector(".plate-cam-modes"), proto = row.querySelector("button"); row.innerHTML = "";
+      for (const [ic, t] of [[IC.eat, "What should I eat now?"], [IC.left, "What's left today?"], [IC.how, "Show me how"]]) { const b = proto.cloneNode(false); b.innerHTML = ic + `<span>${t}</span>`; row.appendChild(b); }
+      const at = document.querySelector(sel).getBoundingClientRect(), mw = m.getBoundingClientRect().width, c = at.left + at.width / 2, left = Math.max(12, Math.min(innerWidth - mw - 12, c - mw / 2));
+      m.style.left = left + "px"; m.style.transform = "none"; const a = m.querySelector(".ra-arrow"); if (a) a.style.left = (c - left) + "px";
+      if (sel === ".chat-fab") m.style.bottom = (innerHeight - at.top + 14) + "px"; m.style.cssText += ";" + OUT; }, [IC, OUT, sel]);
+    for (const [N, nav, chefSel, k] of [[3, NAV1, 'nav [data-nav="chef2"]', "2"], [4, NAV2, ".chat-fab", "3"]]) {
+      const one = N === 3;
+      p = await open(); await nav(p); await css(p.locator(chefSel), one ? TAP : "outline:3px solid #f0a81c;outline-offset:2px"); await shot(p, `n-${k}a`); await p.context().close();
+      p = await open(); await sheetTo(p, "ask"); await nav(p, false); await noFab(p); await active(p, one ? "chef2" : "home"); await shot(p, `n-${k}b`); await p.context().close();
+      p = await open("/plate", { items: true }); await nav(p, false); await active(p, "plate"); await css(p.locator('nav [data-nav="plate"]'), TAP); await shot(p, `n-${k}c`); await p.context().close();
+      p = await open("/plate", { items: true }); await sheetTo(p, "camera"); await nav(p, false); await active(p, "plate"); await plateMenu(p); await shot(p, `n-${k}d`); await p.context().close();
+      p = await open(); await sheetTo(p, "recipe"); await nav(p, false); await active(p, "home"); await chefMenu(p, chefSel); await shot(p, `n-${k}e`); await p.context().close();
+    }
+    // option 1: a coach's Clients in the menu ☰; German at 360 px. Option 2: a coach keeps Clients
     p = await open("/today?coachdemo"); await p.locator(".menu-button").click(); await p.waitForTimeout(700); await NAV1(p, false);
-    fs.writeFileSync(`${R}/menu.html`, await p.locator("main").innerHTML());
     await p.evaluate(([OUT, NOTE]) => { const row = document.querySelector("main .menu-row"); if (!row) return; const c = row.cloneNode(true); const t = c.querySelector(".menu-row-text") || c; const bEl = t.querySelector("b"), sm = t.querySelector("small");
       if (bEl) bEl.textContent = "Clients"; if (sm) sm.textContent = "2 things wait"; const ic = c.querySelector(".menu-icon"); if (ic) ic.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
       c.style.cssText += ";" + OUT; row.parentElement.insertBefore(c, row);
       const n = document.createElement("div"); n.style.cssText = NOTE; n.innerHTML = "<b>New, a coach only:</b> Clients is the first row of the menu ☰, with what waits. The ☰ button carries the count."; row.parentElement.insertBefore(n, row);
       const mb = document.querySelector(".menu-button"); mb.style.position = "relative"; const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = "2"; bd.style.cssText = "position:absolute;top:-2px;right:-4px"; mb.appendChild(bd); mb.style.cssText += ";" + OUT; }, [OUT, NOTE]);
-    await shot(p, "n-2d"); await p.context().close();
-    p = await open("/today", { W: 360, lang: "de" }); await NAV1(p);
-    console.log("de fit", JSON.stringify(await p.evaluate(() => [...document.querySelectorAll("nav.bottom-nav button")].map((x) => [x.textContent.trim(), x.querySelector("span:last-child").scrollWidth <= x.clientWidth + 1]))));
-    await shot(p, "n-2e"); await p.context().close();
-    // ---- DT377.4 option 2: the menu and the round button of 0.4.2 on today's screens; the button talks to the Chef; no sheet
-    const noFab = (p) => p.evaluate(() => document.querySelector(".chat-fab")?.remove());
-    p = await open(); await NAV2(p); await css(p.locator(".chat-fab"), "outline:3px solid #f0a81c;outline-offset:2px"); await shot(p, "n-3a"); await p.context().close();
-    p = await open(); await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(600); await p.locator('[data-start="ask"]').click(); await p.waitForTimeout(1000); await NAV2(p, false); await noFab(p); await active(p, "home"); await shot(p, "n-3b"); await p.context().close();
-    p = await open("/plate", { items: true }); await NAV2(p, false); await active(p, "plate"); await css(p.locator(".chat-fab"), "outline:3px solid #2a72d9;outline-offset:2px"); await shot(p, "n-3c"); await p.context().close();
-    p = await open("/plate", { items: true }); await p.locator('nav [data-nav="chef"]').click(); await p.waitForTimeout(600); await p.locator('[data-start="camera"]').click(); await p.waitForTimeout(800); await NAV2(p, false); await active(p, "plate"); await shot(p, "n-3d"); await p.context().close();
-    p = await open("/today?coachdemo"); await NAV2(p, false); await shot(p, "n-3e"); await p.context().close();
+    await shot(p, "n-2f"); await p.context().close();
+    p = await open("/today", { W: 360, lang: "de" }); await NAV1(p); await shot(p, "n-2g"); await p.context().close();
+    p = await open("/today?coachdemo"); await NAV2(p, false); await shot(p, "n-3f"); await p.context().close();
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   await b.close(); server.kill(); process.exit(0);
 })();
