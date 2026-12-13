@@ -105,6 +105,7 @@ import { autoTitleOf, canSaveNew, eachPortion, editedRecipe, hasPlateSteps, plat
 import { PhotoAdd, PhotoShown } from "../components/Photo";
 import { StepsEditor } from "../components/StepsEditor";
 import { ONE, unitWord } from "../recipeWords";
+import { FoodFind, InPlaceOf, ChangeLine, followSteps, followedLine, placed } from "../components/RecipeSwap";
 
 // Make it a meal (0.2.9, canvas board CH, CH1 to CH3): an idea from Chef Mealan, checked and with the app's grams
 // DT91 (0.2.88): cooking: the herbs and spices the dish uses, not counted; failed: the ideas that missed the range, with why
@@ -476,6 +477,69 @@ export function JourneyScreen(p: AppApi) {
   const [cardId, setCardId] = useState<string | null>(null);
   const TASTE = { daam: "DaaM good", good: "Good", no: "Not really" } as const;
   const items = state.items;
+  // DT366 (0.4.10, board Stories328; Coach Milan, Go 13 December 2026, 00:53; product model 3.1): while the Plate is Recipe
+  // builder, DT83 as the recipe page had it: Swap searches every food and asks the same energy or the same weight; one line
+  // over the foods says what changed for one portion, with Undo; Add right after a Remove asks, under the food added, about
+  // the removed food's place (it never stops + Add: F1). A take-off with ✓ On plate is a Remove too.
+  const dtOn = !!state.builder || (hasPlateSteps(state) && !state.items.some((i) => !!i.dish));
+  const [dtPick, setDtPick] = useState<{ food: Food; old: Ingredient; at: number; mode: "swap" | "after-remove"; newId?: string } | null>(null);
+  const [dtUndo, setDtUndo] = useState<{ items: Ingredient[]; steps: string[] }[]>([]);
+  const [dtBase, setDtBase] = useState<Ingredient[] | null>(null);
+  const [dtFollowed, setDtFollowed] = useState<string | null>(null);
+  const [dtFresh, setDtFresh] = useState<string[]>([]);
+  const [dtNeed, setDtNeed] = useState<string | null>(null);
+  const dtRemoved = useRef<{ item: Ingredient; at: number } | null>(null);
+  const dtPrev = useRef<{ items: Ingredient[]; steps: string[] }>({ items: state.items, steps: state.steps ?? [] });
+  const dtOwn = useRef(false);
+  const dtFollows = useRef(false);
+  const dtReset = () => { setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); dtRemoved.current = null; };
+  // a new plate or another recipe on it starts with no line
+  useEffect(() => { dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.recipeId, state.draftId]);
+  // a Remove, and the Add right after it, seen on the plate's foods whichever way they came (swipe, ✓ On plate, + Add, a hold)
+  useEffect(() => {
+    const prev = dtPrev.current, now = state.items; dtPrev.current = { items: now, steps: state.steps ?? [] };
+    if (dtOwn.current) { dtOwn.current = false; return; }
+    if (!dtOn) { dtRemoved.current = null; return; }
+    const ids = now.map((i) => i.id), was = prev.items.map((i) => i.id);
+    const gone = prev.items.filter((i) => !ids.includes(i.id) && !i.from), came = now.filter((i) => !was.includes(i.id) && !i.from);
+    if (!gone.length && !came.length) return;
+    if (gone.length === 1 && !came.length) {
+      dtRemoved.current = { item: gone[0], at: was.indexOf(gone[0].id) };
+      setDtUndo((u) => [...u, prev]); setDtBase((b) => b ?? prev.items); setDtPick(null); return;
+    }
+    if (came.length && !gone.length && dtRemoved.current && now.length < 60) {
+      const r = dtRemoved.current; dtRemoved.current = null;
+      setDtUndo((u) => [...u, prev]); setDtPick({ food: came[0].food, old: r.item, at: r.at, mode: "after-remove", newId: came[0].id }); return;
+    }
+    dtRemoved.current = null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.items]);
+  const dtChange = (items2: Ingredient[], steps2?: string[]) => {
+    setDtUndo((u) => [...u, { items: state.items, steps: state.steps ?? [] }]); setDtBase((b) => b ?? state.items); setDtNeed(null);
+    dtOwn.current = true; setState((s) => ({ ...s, items: items2, portion: null, ...(steps2 ? { steps: steps2 } : {}) }));
+  };
+  const dtBack = () => {
+    const last = dtUndo[dtUndo.length - 1]; if (!last) return;
+    dtOwn.current = true; setState((s) => ({ ...s, items: last.items, steps: last.steps, portion: null }));
+    const rest = dtUndo.slice(0, -1); setDtUndo(rest); if (!rest.length) setDtBase(null);
+    setDtFollowed(null); setDtPick(null); setDtNeed(null); dtRemoved.current = null;
+  };
+  // the choice made: the food takes the old one's place, in the steps too; or, after a Remove, a food of its own, no grams
+  const dtPlace = (way: import("../swap").SwapWay | "new") => {
+    if (!dtPick) return;
+    const { food, old, mode, newId } = dtPick, steps = state.steps ?? [];
+    if (way === "new") { if (newId) { setDtFresh((f) => [...f, newId]); dtOwn.current = true; setState((s) => ({ ...s, items: s.items.map((i) => (i.id === newId ? { ...i, grams: 0 } : i)), portion: null })); } setDtPick(null); return; }
+    const next = placed(old, food, way, mode === "swap" ? uid() : newId ?? uid());
+    log("swap", { way, kind: mode === "swap" ? "plate" : "after-remove", how: mode });
+    const steps2 = followSteps(steps, old.id, next);
+    setDtFollowed(followedLine(steps, steps2, food.name, old.food.name));
+    if (steps2.some((x, j) => x !== steps[j])) dtFollows.current = true;
+    if (mode === "swap") dtChange(state.items.map((i) => (i.id === old.id ? next : i)), steps2);
+    else { const rest = state.items.filter((i) => i.id !== newId); dtChange([...rest.slice(0, dtPick.at), next, ...rest.slice(dtPick.at)], steps2); }
+    setDtPick(null); setSwapId(null);
+  };
+  // a food of its own waits for its grams before the recipe is kept
+  const dtWaits = () => { const it = state.items.find((i) => dtFresh.includes(i.id) && !(i.grams > 0)); if (it) { setDtNeed(it.food.name); return true; } return false; };
   const t = aggregate(items);
   const pd = density(t.protein, t.calories);
   const n = STEPS.indexOf(step as (typeof STEPS)[number]) + 1;
@@ -899,7 +963,17 @@ export function JourneyScreen(p: AppApi) {
     </button>
   );
   const sameKind = swapCandidates.filter((x) => (x.kind ?? 0) <= 1), otherKinds = swapCandidates.filter((x) => (x.kind ?? 0) > 1);
-  const swapPanel = swapId && (
+  const swapPanel = swapId && dtOn ? (
+    <div className="sheet-backdrop" onClick={() => { setSwapId(null); setDtPick(null); }}>
+      <div className="sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="card-top"><span>{w("plate.swapFor", { food: swapGone?.food.name ?? "" })}</span><button className="link" onClick={() => { setSwapId(null); setDtPick(null); }}>{w("make.cancel")}</button></div>
+        {dtPick && dtPick.mode === "swap"
+          ? <InPlaceOf old={dtPick.old} food={dtPick.food} mode="swap" onPlace={dtPlace} onCancel={() => setDtPick(null)} />
+          : <FoodFind foods={state.foods} items={items} title={w("recipe.swapFor", { food: swapGone?.food.name ?? "" })} newId={uid}
+              onPick={(f) => { const at = items.findIndex((i) => i.id === swapId); if (at >= 0) setDtPick({ food: f, old: items[at], at, mode: "swap" }); }} onClose={() => setSwapId(null)} />}
+      </div>
+    </div>
+  ) : swapId && (
     <div className="sheet-backdrop" onClick={() => setSwapId(null)}>
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
         <div className="card-top"><span>{w("plate.swapFor", { food: swapGone?.food.name ?? "" })}</span><button className="link" onClick={() => setSwapId(null)}>{w("make.cancel")}</button></div>
@@ -1443,7 +1517,10 @@ export function JourneyScreen(p: AppApi) {
     const st = state.steps ?? [], had = stepsBefore.current.length > 0; stepsBefore.current = st;
     if (JSON.stringify(st) !== stepsFromEd.current) { stepsFromEd.current = JSON.stringify(st); setStepsEdKey((k) => k + 1); }
     const real = st.filter((x) => x.trim());
-    if (real.length && (!plateSteps || JSON.stringify(plateSteps.steps) !== JSON.stringify(real))) setPlateSteps({ steps: real, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) });
+    // DT366: steps that only followed a swap keep the foods they were written for, so DT150's line still says the foods
+    // changed, with Redraft for these foods or Keep them (a recipe opened by a door never asks, as before)
+    if (real.length && plateSteps && dtFollows.current) { dtFollows.current = false; setPlateSteps({ ...plateSteps, steps: real }); }
+    else if (real.length && (!plateSteps || JSON.stringify(plateSteps.steps) !== JSON.stringify(real))) setPlateSteps({ steps: real, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) });
     else if (!real.length && had && plateSteps) setPlateSteps(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.steps]);
@@ -2189,14 +2266,17 @@ export function JourneyScreen(p: AppApi) {
     if (!(stepsOn || state.builder) || step !== "in" || p.filling || partsMode) return null;
     const auto = autoTitle(items), mine = editedRecipe(state), changed = mine ? plateChanged(state, auto) : false;
     const canSave = state.builder?.door === "new" ? canSaveNew(state) : items.some((i) => i.grams > 0);
+    const need = dtNeed ? <small className="rq-need" role="alert">{w("recipe.setTheGramsOf", { food: dtNeed })}</small> : null;
     const prep = items.length > 0 && stepsOn && !madeBy ? <button type="button" className="pill pill-wide prepare-it rb-prepare" onClick={livePrepare}>{w("plate.startCooking")}</button> : null;
     if (mine && changed) return (
       <div className="plate-end plate-end-recipe">
+        {need}
         <button type="button" className="pill pill-wide pill-primary rb-update" disabled={!canSave} onClick={() => {
+          if (dtWaits()) return;
           // B160: meals logged from it today or yesterday are asked about once, on the recipe's page
           if (foodsChanged(mine.items, items)) { const { recent } = mealsOf(mine, state.feedback); if (recent.length) askOnRecipe({ recipeId: mine.id, before: structuredClone(mine.items), ids: recent.map((f) => f.id) }); }
-          setState((x) => updateMine(x, autoTitle(x.items))); notify(w("plate.recipeUpdatedOnPlate", { title: mine.title })); }}>{w("make.updateMyRecipe")}</button>
-        <button type="button" className="pill pill-wide rb-save-new" disabled={!canSave} onClick={() => { const name = newNameFor(mine.title, mine.items, items, state.meals.map((m) => m.title));
+          setState((x) => updateMine(x, autoTitle(x.items))); dtReset(); notify(w("plate.recipeUpdatedOnPlate", { title: mine.title })); }}>{w("make.updateMyRecipe")}</button>
+        <button type="button" className="pill pill-wide rb-save-new" disabled={!canSave} onClick={() => { if (dtWaits()) return; const name = newNameFor(mine.title, mine.items, items, state.meals.map((m) => m.title)); dtReset();
           setState((x) => saveAsNewOne(x, new Date().toISOString(), uid, name, autoTitle(x.items))?.state ?? x); notify(w("plate.savedAsNewOne", { name, title: mine.title })); }}>{w("plate.saveAsANewOne")}</button>
         {prep}
       </div>);
@@ -2208,7 +2288,8 @@ export function JourneyScreen(p: AppApi) {
       </div>);
     return (
       <div className="plate-end plate-end-recipe">
-        <button type="button" className="pill pill-wide pill-primary pe-save rb-save" disabled={!canSave} onClick={() => setState((x) => { const r = saveToMine(x, new Date().toISOString(), uid, autoTitle(x.items)); return r ? { ...r.state, savedPlate: { id: r.id, sig: x.items.map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|") } } : x; })}>{w("recipes.saveToMyRecipes")}</button>
+        {need}
+        <button type="button" className="pill pill-wide pill-primary pe-save rb-save" disabled={!canSave} onClick={() => !dtWaits() && setState((x) => { const r = saveToMine(x, new Date().toISOString(), uid, autoTitle(x.items)); return r ? { ...r.state, savedPlate: { id: r.id, sig: x.items.map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|") } } : x; })}>{w("recipes.saveToMyRecipes")}</button>
         {!canSave && <small className="muted center rb-save-waits">{w(state.builder?.door === "new" ? "plate.saveWaitsNameFood" : "plate.saveWaitsForAFood")}</small>}
         {prep}
       </div>);
@@ -2510,6 +2591,7 @@ export function JourneyScreen(p: AppApi) {
               {!imported && !stepsOn && !i.optional && !i.fry && !i.fromPhoto && portionLine(i.food, i.grams, mealX) && <small className="gate-line">{portionLine(i.food, i.grams, mealX)}</small>}
               {sizeOpen === i.id && countedOf(i) && <SizePicker item={i} onGrams={(g, c) => { setTouched((t) => new Set(t).add(i.id)); updateItem(i.id, { grams: g, count: c }); }} />}
               {oilRow(i)}
+              {dtPick?.mode === "after-remove" && dtPick.newId === i.id && <InPlaceOf old={dtPick.old} food={dtPick.food} mode="after-remove" onPlace={dtPlace} onCancel={() => setDtPick(null)} />}
               </Fragment>
           );
           const optRow = (o: PlateOpt) => partsMode
@@ -2560,6 +2642,7 @@ export function JourneyScreen(p: AppApi) {
               : <div className="foods-row"><b className="foods-row-h">{w("plate.foodsRow", { n: items.length })}</b>
                   {!dishes && items.length + opts.length >= 2 && <button type="button" className="pill pill-small pill-action pt-open" onClick={() => setPartsMode(true)}>{plateParts.length ? w("plate.editParts") : w("plate.groupIntoParts")}</button>}</div>)}
             {partsMode && <small className="muted pt-line">{w("plate.choosePart")}</small>}
+            {dtOn && dtBase && !partsMode && <ChangeLine before={dtBase} after={items} serves={state.makes?.n ?? 1} oneWord={state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion")} followed={dtFollowed} onUndo={dtUndo.length ? dtBack : null} />}
             {/* DT308 Release 2 (0.3.155, board Stories236, DT308.3): a dish is one row with its name and weight; its foods stand under it */}
             {dishTitle && !dishes && !grouped && !partsMode && <div className="dish-one"><b>{dishTitle}</b><small>{fmt(items.reduce((n, i) => n + i.grams, 0), 0)} g</small></div>}
             <div className={`rows${dishTitle && !dishes && !grouped && !partsMode ? " dish-foods" : ""}`}>

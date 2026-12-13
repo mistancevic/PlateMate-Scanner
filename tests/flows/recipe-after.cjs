@@ -89,14 +89,18 @@ const U = "http://127.0.0.1:3210";
   ok(await cw.count() === 1 && (await cw.locator(".choice.on").allTextContents()).join(",") === "Oven,Stovetop,Microwave", "IM10: What you cook with: oven, stovetop and microwave on at the start");
   await cw.getByRole("button", { name: "Oven" }).click(); await cw.getByRole("button", { name: "Air fryer" }).click(); await page.waitForTimeout(300);
   ok(JSON.stringify((await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-personal")))).equipment) === JSON.stringify(["stovetop", "microwave", "airfryer"]), "IM10: kept as picked");
-  // Edit recipe and Save changes with the steps as they are: the marks stay
+  // Edit recipe and Save changes with the steps as they are: the marks stay. Changed by DT366 (0.4.10): Edit recipe opens the
+  // Plate; with nothing changed its end says Saved in My recipes, and the recipe keeps its marks
+  // (the plate is emptied first: with the cookie's portion on it, Start a new plate would keep that portion as a meal)
+  await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1")); x.items = []; localStorage.setItem("platemate-pilot-v1", JSON.stringify(x)); });
   await page.goto(U + "/plate"); await page.waitForTimeout(900); await openRecipe();
-  await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(300);
-  await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(400);
+  await require("./edit-on-plate.cjs").edit(page);
+  ok(/\/plate/.test(page.url()) && await page.locator(".pe-save").filter({ hasText: "Saved in My recipes" }).count() === 1, "DT366: Edit recipe opens the Plate; nothing changed, Saved in My recipes");
   s = await st();
   ok(s.meals[0].stepMarks?.length === 5 && s.meals[0].portion === Math.round(s.meals[0].items.reduce((n, i) => n + i.grams, 0) / 2), "IM9: saving the recipe with the same steps keeps the marks, and its 2 servings");
   // the same recipe without steps, to draft again for a kitchen with no oven
-  await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1")); x.meals[0].steps = []; delete x.meals[0].stepMarks; localStorage.setItem("platemate-pilot-v1", JSON.stringify(x)); });
+  // (and the plate as it was before Edit recipe opened it: empty; changed by DT366)
+  await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1")); x.meals[0].steps = []; delete x.meals[0].stepMarks; x.items = []; delete x.builder; delete x.steps; delete x.makes; localStorage.setItem("platemate-pilot-v1", JSON.stringify(x)); });
   await page.goto(U + "/plate"); await page.waitForTimeout(900); await openRecipe();
   stepsAnswer = { cannot: "This needs an oven; the air fryer would burn the top before the middle is done." };
   const before = steps.length;

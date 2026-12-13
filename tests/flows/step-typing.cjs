@@ -2,6 +2,7 @@
 // space at the end of a step dropped the cursor. The keyboard builds each word in a draft (composition); nothing is read while
 // a word is built, the steps go up a moment after the last key or when the field is left. Typed here with the browser's own
 // keyboard commands, a space then a word built letter by letter: the cursor stays, the word is kept, Save changes keeps it.
+// Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; the same steps editor is there; Update my recipe keeps it.
 const { chromium, devices } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -25,7 +26,7 @@ const PORT = "3615", U = `http://127.0.0.1:${PORT}`;
   await page.route("**/api/cover", (r) => r.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
   try {
     await page.goto(U + "/my-recipes/m-burek"); await page.waitForTimeout(1500);
-    await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(500);
+    await require("./edit-on-plate.cjs").edit(page);
     const f = page.getByRole("textbox", { name: "Step 2" }); await f.tap(); await page.waitForTimeout(200);
     await page.evaluate(() => { const el = document.querySelector('[aria-label="Step 2"]'); const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
     const cdp = await ctx.newCDPSession(page);
@@ -37,9 +38,9 @@ const PORT = "3615", U = `http://127.0.0.1:${PORT}`;
     ok(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")) === "Step 2", "B161 AC1: words built by the keyboard, the cursor stays");
     ok(/375 g Frischer Blätterteig on the tray\.$/.test((await f.innerText()).trim()), "B161 AC1: the step holds the new words: " + (await f.innerText()).trim());
     ok(await page.locator(".st-chip.used").count() === 1, "B161 AC3: the food's button keeps its tick");
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(700);
+    await page.waitForTimeout(900); await require("./edit-on-plate.cjs").save(page);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals[0].steps[1]);
-    ok(st === "Put baking paper and lay out [[i:b|frischer blätterteig]] on the tray.", "B161 AC2: Save changes keeps it: " + st);
+    ok(st === "Put baking paper and lay out [[i:b|frischer blätterteig]] on the tray.", "B161 AC2: Update my recipe keeps it: " + st);
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message); }
   await b.close(); server.kill();

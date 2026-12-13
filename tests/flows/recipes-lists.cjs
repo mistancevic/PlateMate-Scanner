@@ -66,16 +66,15 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     ok(/With steps this meal becomes a recipe/.test(await text(p, ".rq-steps")) && /(Both open|Opens) Recipe builder/.test(await text(p, ".rq-both-builder")), "DT346 AC12: the Steps card says its buttons open Recipe builder");
     ok(await p.locator(".rq-start button").isDisabled() && /^Prepare it/.test(await text(p, ".rq-start button")), "DT346 AC10: Prepare it, grey while there are no steps");
     ok(/Opens Recipe builder/.test(await p.locator(".rq-under").filter({ hasText: "Recipe builder" }).first().innerText()), "DT346 AC12: the line under Edit recipe says it opens Recipe builder");
-    await p.getByRole("button", { name: "Write my own" }).click(); await sleep(900);
-    ok(await text(p, ".rq-editing") === "Recipe builder", "DT346 AC12: Write my own opens the page with the tag Recipe builder");
-    const sw = await p.locator(".rq-food").first().evaluate((r) => { const s = r.querySelector(".rq-swap"), x = [...r.querySelectorAll(".rq-x")].pop(); const a = s.getBoundingClientRect(), c = x.getBoundingClientRect(); return { round: parseFloat(getComputedStyle(s).borderRadius) >= a.width / 2 - 0.5, same: Math.abs(a.width - c.width) < 1 && Math.abs(a.height - c.height) < 1, beside: Math.abs(a.top - c.top) < 2 && a.right <= c.left, label: s.getAttribute("aria-label"), old: !!r.querySelector(".rq-swap-link") }; });
-    ok(sw.round && sw.same && sw.beside && /^Swap /.test(sw.label) && !sw.old, "Swap is a round button the size of the X, left of it, with its label for a screen reader");
-    ok(await p.locator(".rq-becomes-line").count() === 0, "no line about becoming a recipe before a step is written");
-    const field = p.locator(".rq-steps .st-field").first(); await field.click(); await p.keyboard.type("Cook the rice."); await sleep(300);
-    ok(/When you save, this meal becomes a recipe/.test(await text(p, ".rq-becomes-line")), "DT346 AC3: with a step written, the line above Save says the save makes it a recipe");
-    await p.getByRole("button", { name: "Save changes" }).click(); await sleep(900);
+    // Changed by DT366 (0.4.10, board Stories328): Write my own opens the Plate as Recipe builder, the Steps card open; the
+    // page's own edit (its tag, its round Swap, its line above Save) is gone; Update my recipe makes the meal a recipe
+    await require("./edit-on-plate.cjs").edit(p, "Write my own");
+    ok(/\/plate/.test(p.url()) && (await stored(p)).builder?.door === "edit", "DT346 AC12, changed by DT366: Write my own opens the Plate as Recipe builder");
+    const field = p.getByRole("textbox", { name: "Step 1" }); await field.click(); await p.keyboard.type("Cook the rice."); await sleep(900);
+    await require("./edit-on-plate.cjs").save(p);
+    await p.goto(U + "/my-recipes/m-bowl"); await sleep(1300);
     const keep = p.getByRole("button", { name: /Keep them|Keep it/ }); if (await keep.count()) { await keep.first().click(); await sleep(600); }
-    ok(/Chicken rice bowl is a recipe now/.test(await text(p, ".rq-became")) && await text(p, ".rq-mark .tile-kind") === "Recipe", "DT346 AC3: after the save the page says it is a recipe now, and its mark is Recipe");
+    ok(await text(p, ".rq-mark .tile-kind") === "Recipe", "DT346 AC3, changed by DT366: after Update my recipe its mark is Recipe");
     ok(!(await p.locator(".rq-start button").isDisabled()), "DT346 AC3: Prepare it is open");
     let st = await stored(p);
     ok(st.meals.filter((m) => m.title === "Chicken rice bowl").length === 1 && st.meals.find((m) => m.id === "m-bowl").steps.length === 1, "one item, not two: the same recipe has its step");
@@ -91,10 +90,11 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     ({ ctx, p } = await open("/my-recipes/m-burek"));
     ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && await text(p, ".rq-start button") === "Prepare it ›" && /^Prepare it reads the steps/.test(await text(p, ".rq-start small")) === false, "DT346 AC10: a recipe with steps says Prepare it ›");
     ok(/Then Prepare it\. The recipe stays as it is/.test(await text(p, ".rq-actions")), "DT346 AC10: the line under Put it on the Plate names Prepare it");
-    await p.getByRole("button", { name: "Edit recipe" }).click(); await sleep(800);
-    ok(await text(p, ".rq-editing") === "Recipe builder" && await p.locator(".rq-becomes-line").count() === 0, "DT346 AC12: Edit recipe opens Recipe builder; a recipe already has steps, so no line about becoming one");
-    await p.getByRole("button", { name: "Cancel" }).click(); await sleep(600);
+    await require("./edit-on-plate.cjs").edit(p);
+    ok(/\/plate/.test(p.url()) && (await stored(p)).builder?.door === "edit", "DT346 AC12, changed by DT366: Edit recipe opens the Plate as Recipe builder");
+    await p.goto(U + "/my-recipes/m-burek"); await sleep(1300);
     await p.getByRole("button", { name: "Put it on the Plate" }).click(); await sleep(1200);
+    { const n = p.getByRole("button", { name: "Start a new plate" }); if (await n.count()) { await n.first().click(); await sleep(1200); } }
     ok(await p.getByRole("button", { name: "Prepare it ›" }).count() >= 1 && await p.getByRole("button", { name: /Start cooking/ }).count() === 0, "DT346 AC10: on the Plate, Prepare it › where it said Start cooking ›");
     await ctx.close();
     // ---- AC10: a meal's page, Prepare it where it said Cook again ----

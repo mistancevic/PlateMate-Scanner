@@ -119,10 +119,11 @@ const PORT = "3196", B = `http://127.0.0.1:${PORT}`;
     await page.locator(".rq-gal-pick .rq-gal-del").click(); await page.waitForTimeout(150); await page.locator(".rq-gal-pick .rq-gal-del").click(); await page.waitForTimeout(500);
     ok(await page.locator(".rq-step-wide img").count() === 5 && await page.locator(".rq-video").count() === 0, "a picture removed: five left, the cover is a photo again until the sixth");
     // a step rewritten loses its picture; the others follow their words
-    await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(400);
+    // Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; Update my recipe keeps the step
+    await require("./edit-on-plate.cjs").edit(page);
     const f1 = page.getByRole("textbox", { name: "Step 1", exact: true });
-    await f1.click(); await page.keyboard.press("End"); await page.keyboard.type(" Drain well."); await page.waitForTimeout(200);
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(600);
+    await f1.click(); await page.keyboard.press("End"); await page.keyboard.type(" Drain well."); await page.waitForTimeout(900);
+    await require("./edit-on-plate.cjs").save(page); await toRecipe();
     ok(await page.locator(".rq-step-wide img").count() === 4 && await page.getByRole("button", { name: "Change or remove the photo of step 1" }).count() === 0 && await page.getByRole("button", { name: "Change or remove the photo of step 3" }).count() === 0, "step 1 rewritten: its picture goes; the other four stay with their steps");
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   } catch (e) { console.log("FAIL " + e.message); fail++; }

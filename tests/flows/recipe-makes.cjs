@@ -2,6 +2,9 @@
 // about what it makes, so the Plate divides it by weight into portions. Edit recipe, Makes 8 sarma: the page counts one sarma,
 // a lunch already planned turns into the sarmas that keep its kcal, Plan counts in sarmas, and the page says what the plan takes.
 // changed by B168 (0.3.193): the recipe page's PD card is the whole recipe as written; one serving is in the Nutrition table
+// Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; Makes [ ] on its Steps card takes the number and
+// keeps the recipe's unit, so a recipe with no unit makes servings (Coach Milan 13 December 2026: merge as drawn; naming the
+// unit, sarmas, on the Plate is a ticket of its own). The search for a food without a label is the Plate's Swap.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -39,23 +42,28 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", po
   // Edit recipe: Makes 8 sarma
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
-  await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(400);
-  ok(await page.getByRole("group", { name: "What the recipe makes" }).count() === 1, "Edit recipe asks what it makes");
-  // Changed by story DT81 (Milan 23 October 15:51): Add a food finds foods without a label, words in any order
-  await page.getByRole("button", { name: "Add a food" }).click(); await page.waitForTimeout(200);
-  await page.getByLabel("Search my foods").fill("raw rice"); await page.waitForTimeout(300);
-  ok(await page.locator(".rq-find-row", { hasText: "Rice, white, raw" }).count() === 1 && /a food without a label/.test(await txt(".rq-find")), "Add a food: raw rice finds Rice, white, raw, a food without a label");
-  await page.getByRole("button", { name: "Close the search" }).click(); await page.waitForTimeout(200);
-  await page.getByLabel("How many it makes").fill("8"); await page.getByLabel("Of what").fill("sarma");
-  await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(800);
+  const E = require("./edit-on-plate.cjs");
+  await E.edit(page);
+  ok(/\/plate/.test(page.url()) && await page.getByLabel("How many servings it makes").count() === 1, "Edit recipe opens the Plate, which asks what it makes");
+  // Changed by story DT81 (Milan 23 October 15:51): the search finds foods without a label, words in any order
+  await E.swipe(page, "Rice", -120);
+  await page.locator(".sheet .rq-find input").fill("raw rice"); await page.waitForTimeout(300);
+  ok(await page.locator(".sheet .rq-find-row", { hasText: "Rice, white, raw" }).count() === 1 && /a food without a label/.test(await txt(".sheet .rq-find")), "the search: raw rice finds Rice, white, raw, a food without a label");
+  await page.locator(".sheet").getByRole("button", { name: "Close the search" }).click(); await page.waitForTimeout(300);
+  await page.getByLabel("How many servings it makes").fill("8"); await page.waitForTimeout(600);
+  await E.save(page);
+  await page.goto("http://127.0.0.1:3195/my-recipes"); await page.waitForTimeout(900);
+  await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
   const pageText = await txt(".rq");
-  ok(/The whole recipe makes 8 sarmas · one sarma \d+ kcal/.test(pageText) && /1 SARMA/.test(pageText), "the page: Makes 8 sarmas, and one sarma's numbers in the Nutrition table: " + pageText.slice(0, 200));
-  ok(/^8 sarmas: \d+ on \w+ lunch\. \d+ sarmas? left\./.test(await txt(".rq-planned")), "the page says what the plan takes: " + await txt(".rq-planned"));
+  ok(/The whole recipe makes 8 servings · one serving \d+ kcal/.test(pageText) && /1 SERVING/.test(pageText), "the page: Makes 8 servings, and one serving's numbers in the Nutrition table: " + pageText.slice(0, 200));
+  ok(/^8 (servings|portions): \d+ on \w+ lunch\. \d+ (servings?|portions?) left\./.test(await txt(".rq-planned")), "the page says what the plan takes: " + await txt(".rq-planned"));
   // Plan: the lunch is now in sarmas, about the same kcal
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
+  // (the app was opened again on the way back from the Plate, so the Plan starts on today: tomorrow, as above)
+  await page.evaluate(() => { const c = [...document.querySelectorAll(".day-strip .choice")]; c[c.findIndex((x) => x.classList.contains("is-today")) + 1].click(); }); await page.waitForTimeout(400);
   const after = await txt(".plan-slot-wrap .plan-pieces");
   const kcalAfter = num((await txt(".plan-slot-wrap:has(.plan-pieces)")).match(/([\d,]+) kcal/)[1]);
-  ok(/\d+ sarmas?/.test(after) && /of the 8 it makes/.test(after), "after: Plan counts in sarmas: " + after);
+  ok(/\d+ (servings?|portions?)/.test(after) && /of the 8 it makes/.test(after), "after: Plan counts in the 8 it makes: " + after);
   ok(Math.abs(kcalAfter - kcalBefore) / kcalBefore <= 0.15, `the lunch keeps about its kcal: ${kcalBefore} before, ${kcalAfter} after`);
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();

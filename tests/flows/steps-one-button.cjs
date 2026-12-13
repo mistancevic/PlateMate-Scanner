@@ -32,15 +32,16 @@ const PORT = "3620", U = `http://127.0.0.1:${PORT}`;
   const layout = (p, sel) => p.evaluate((sel) => { const st = document.querySelector(sel); const els = [...st.querySelectorAll(".st-row, button.st-step, button.st-between")].filter((e, i, a) => a.indexOf(e) === i).sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top);
     return els.map((e, i) => { const r = e.getBoundingClientRect(), n = els[i + 1]; return { step: e.classList.contains("st-row"), text: e.textContent.trim(), label: e.getAttribute("aria-label") || "", h: Math.round(r.height), corner: getComputedStyle(e).borderTopLeftRadius, gap: n ? Math.round(n.getBoundingClientRect().top - r.bottom) : null }; }); }, sel);
   try {
+    // Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; the same steps editor is its Steps card
     let p = await open(null);
-    await p.getByRole("button", { name: "Edit recipe", exact: true }).click(); await p.waitForTimeout(900);
-    let L = await layout(p, "section.rq-steps .st"); const btns = L.filter((x) => !x.step);
-    ok(btns.length === 2 && btns.every((x) => x.text === "+ Add a step" && x.h >= 44 && x.corner === "14px") && !/Step here/.test(await p.locator("section.rq-steps").innerText()), "DT348 AC1: + Add a step under step 1 and step 2, the same outlined button, 44 px, 14 px corners; no + Step here: " + JSON.stringify(btns.map((x) => [x.text, x.h, x.corner])));
+    await require("./edit-on-plate.cjs").edit(p);
+    let L = await layout(p, "section.plate-steps .st"); const btns = L.filter((x) => !x.step);
+    ok(btns.length === 2 && btns.every((x) => x.text === "+ Add a step" && x.h >= 44 && x.corner === "14px") && !/Step here/.test(await p.locator("section.plate-steps").innerText()), "DT348 AC1: + Add a step under step 1 and step 2, the same outlined button, 44 px, 14 px corners; no + Step here: " + JSON.stringify(btns.map((x) => [x.text, x.h, x.corner])));
     ok(L.slice(0, -1).every((x) => x.gap === 8), "DT348 AC1: 8 px above and below each button: " + L.map((x) => x.gap).join(", "));
     ok(JSON.stringify(btns.map((x) => x.label)) === JSON.stringify(["Add a step between step 1 and step 2", "Add a step after step 2"]), "DT348 AC3: the labels say where: " + btns.map((x) => x.label).join(" | "));
     await p.getByRole("button", { name: "Add a step after step 2" }).click(); await p.waitForTimeout(400);
     const focus = await p.evaluate(() => document.activeElement?.getAttribute("aria-label"));
-    L = await layout(p, "section.rq-steps .st");
+    L = await layout(p, "section.plate-steps .st");
     ok(focus === "Step 3" && L.filter((x) => x.step).length === 3 && JSON.stringify(L.filter((x) => !x.step).map((x) => x.label)) === JSON.stringify(["Add a step between step 1 and step 2", "Add a step between step 2 and step 3", "Add a step after step 3"]), "DT348 AC2: step 3 opens with the cursor in it; + Add a step between 2 and 3 and under 3: " + focus);
     await p.context().close();
     // AC4: the publish sheet, the same editor
@@ -52,8 +53,8 @@ const PORT = "3620", U = `http://127.0.0.1:${PORT}`;
     // AC5: Srpski and German
     for (const [lang, edit] of [["sr-Latn", "Uredi recept"], ["de", "Rezept bearbeiten"]]) {
       p = await open(lang);
-      await p.getByRole("button", { name: edit, exact: true }).click(); await p.waitForTimeout(900);
-      L = await layout(p, "section.rq-steps .st"); const lb = L.filter((x) => !x.step);
+      await require("./edit-on-plate.cjs").edit(p, edit);
+      L = await layout(p, "section.plate-steps .st"); const lb = L.filter((x) => !x.step);
       ok(lb.length === 2 && lb[0].text === lb[1].text && lb[0].text.startsWith("+ ") && !/Add a step/.test(lb.map((x) => x.label).join(" ")) && /2/.test(lb[1].label), `DT348 AC5 ${lang}: the same words on both buttons, labels in ${lang}: ${lb[0].text} | ${lb.map((x) => x.label).join(" | ")}`);
       await p.context().close();
     }

@@ -6,9 +6,13 @@
 // of its own asks for its grams and the recipe is not saved without them. The steps follow a swap (Milan 21:56): the food
 // that takes another's place takes its place in the steps, and Undo takes that back too. Never rewrite these lines to fit
 // a change.
+// Moved by DT366 (0.4.10, board Stories328; Coach Milan's Go, 13 December 2026, 00:53): the recipe's own edit is the Plate
+// as Recipe builder now. Edit recipe opens it; Swap is a swipe left on the food; Remove a swipe right; + Add foods the list;
+// Save changes is Update my recipe. The lines above stand as they were.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
+const E = require("./edit-on-plate.cjs");
 const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "utf8"));
 seed.items = []; seed.feedback = [];
 const ref = (id, name, kcal, protein, fats, carbs) => ({ id, name, brand: "", basis: "100g", calories: kcal, protein, fats, carbs, fiber: 0, readyToEat: false, source: "Reference table", notes: "", reviewedAt: "2026-10-01T08:00:00Z" });
@@ -17,6 +21,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   items: [[ref("cab", "Cabbage, raw", 25, 1.3, 0.1, 3.3), 800], [ref("min", "Beef mince, 15 % fat, raw", 215, 18.6, 15, 0), 500], [seed.foods.find((x) => x.name === "Rice, cooked"), 300], [ref("oni", "Onion, raw", 40, 1.1, 0.1, 7.6), 150]].map(([food, g], i) => ({ id: "s" + i, food, grams: g, locked: true })),
   steps: ["Soften the [[i:s0|cabbage]] leaves in hot water.", "Mix the [[i:s1|beef mince]] with the [[i:s2|rice]] and the [[i:s3|onion]].", "Roll the leaves around the filling and simmer for an hour."] }];
 (async () => {
+  const U = "http://127.0.0.1:3247";
   const server = spawn(process.execPath, ["dist/server.cjs"], { cwd: path.resolve(__dirname, "../.."), env: { ...process.env, NODE_ENV: "production", PORT: "3247", GEMINI_API_KEY: "" }, stdio: "ignore" });
   await new Promise((r) => setTimeout(r, 2500));
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
@@ -28,60 +33,62 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
     localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "profile" }));
     localStorage.setItem("seeded", "1"); } }, seed);
   const txt = async (sel) => ((await page.locator(sel).first().textContent()) ?? "").replace(/\s+/g, " ");
-  const grams = (name) => page.getByLabel(`Grams of ${name}`).inputValue();
+  const grams = (name) => E.gramsField(page, name).inputValue();
+  const sheet = page.locator(".sheet");
   try {
     await require("./adult.cjs")(page);
-    await page.goto("http://127.0.0.1:3247/"); await page.waitForTimeout(900);
+    await page.goto(U + "/"); await page.waitForTimeout(900);
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
-    await page.getByRole("button", { name: "Edit recipe" }).click(); await page.waitForTimeout(400);
+    await E.edit(page);
     ok(await page.locator(".rq-change").count() === 0, "nothing changed yet, no line");
 
     // cooked rice to raw rice: the same energy first
-    await page.getByRole("button", { name: "Swap Rice, cooked" }).click(); await page.waitForTimeout(200);
+    await E.swipe(page, "Rice", -120);
     ok(/Swap Rice, cooked for:/.test(await txt(".rq-find")), "the search says what it swaps");
-    await page.getByLabel("Search my foods").fill("raw rice"); await page.waitForTimeout(300);
-    await page.locator(".rq-find-row", { hasText: "Rice, white, raw" }).click(); await page.waitForTimeout(300);
+    await sheet.getByLabel("Search my foods").fill("raw rice"); await page.waitForTimeout(300);
+    await sheet.locator(".rq-find-row", { hasText: "Rice, white, raw" }).click(); await page.waitForTimeout(300);
     const box = page.getByRole("group", { name: "In place of Rice, cooked" });
     const ways = await box.getByRole("button").allTextContents();
     ok(/^The same energy: 105 g Rice, white, raw$/.test(ways[0]) && /^The same weight: 300 g Rice, white, raw$/.test(ways[1]), "raw for cooked: the same energy first, both with grams: " + ways.join(" | "));
     ok(/The same food, raw or cooked/.test(await box.textContent()), "it says why");
-    await box.getByRole("button", { name: /^The same energy/ }).click(); await page.waitForTimeout(300);
-    ok(await grams("Rice, white, raw") === "105" && await page.getByLabel("Grams of Rice, cooked").count() === 0, "raw rice takes its place, 105 g");
+    await box.getByRole("button", { name: /^The same energy/ }).click(); await page.waitForTimeout(500);
+    ok(await grams("Rice, white") === "105" && !(await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.some((i) => i.food.name === "Rice, cooked"))), "raw rice takes its place, 105 g");
     const step2 = async () => ((await page.getByRole("textbox", { name: "Step 2" }).textContent()) ?? "").replace(/\s+/g, " ");
     ok(/105 g rice/.test(await step2()) && !/300 g rice/.test(await step2()), "the steps follow: step 2 names the raw rice, 105 g: " + await step2());
     ok(!/not in any step/.test(await txt(".st")), "no food is left out of the steps");
     ok(/The steps follow: one step names Rice, white, raw where it named Rice, cooked\./.test(await txt(".rq-change")), "the line says the steps followed");
     let line = await txt(".rq-change");
     ok(/Out: Rice, cooked, 300 g\. In: Rice, white, raw, 105 g\./.test(line) && /One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6\.6 to 6\.5\./.test(line), "the line says what changed for one sarma: " + line);
-    await page.locator(".rq-change").getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(300);
-    ok(await grams("Rice, cooked") === "300" && await page.locator(".rq-change").count() === 0 && /300 g rice/i.test(await step2()), "Undo takes it back, in the steps too"); // B163 (0.3.189): the seed's rice is a label food, so its capital stays
+    await page.locator(".rq-change").getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(500);
+    ok(await grams("Rice") === "300" && await page.locator(".rq-change").count() === 0 && /300 g rice/i.test(await step2()), "Undo takes it back, in the steps too");
 
     // a different food: the same weight first; more than a fifth apart turns the line amber
-    await page.getByRole("button", { name: "Swap Beef mince, 15 % fat, raw" }).click(); await page.waitForTimeout(200);
-    await page.getByLabel("Search my foods").fill("chicken"); await page.waitForTimeout(300);
-    await page.locator(".rq-find-row", { hasText: "Chicken breast, cooked" }).first().click(); await page.waitForTimeout(300);
+    await E.swipe(page, "Beef mince", -120);
+    await sheet.getByLabel("Search my foods").fill("chicken"); await page.waitForTimeout(300);
+    await sheet.locator(".rq-find-row", { hasText: "Chicken breast, cooked" }).first().click(); await page.waitForTimeout(300);
     const box2 = page.getByRole("group", { name: "In place of Beef mince, 15 % fat, raw" });
     ok(/^The same weight: 500 g Chicken breast, cooked$/.test((await box2.getByRole("button").allTextContents())[0]) && /A different food/.test(await box2.textContent()), "a different food: the same weight first");
-    await box2.getByRole("button", { name: /^The same weight/ }).click(); await page.waitForTimeout(300);
+    await box2.getByRole("button", { name: /^The same weight/ }).click(); await page.waitForTimeout(500);
     ok(await page.locator(".rq-change-big").count() === 0, "within a fifth: not amber");
-    await page.getByLabel("Grams of Chicken breast, cooked").fill("1000"); await page.waitForTimeout(300);
+    await E.grams(page, "Chicken breast", 1000);
     ok(await page.locator(".rq-change-big").count() === 1 && /More than a fifth apart/.test(await txt(".rq-change")), "more than a fifth apart: amber, and it says to check");
-    await page.getByLabel("Grams of Chicken breast, cooked").fill("500"); await page.waitForTimeout(200);
+    await E.grams(page, "Chicken breast", 500);
 
     // Remove, then Add: in place of it, or a food of its own with its grams
-    await page.getByRole("button", { name: "Remove Onion, raw" }).click(); await page.waitForTimeout(200);
-    await page.getByRole("button", { name: "Add a food" }).click(); await page.getByLabel("Search my foods").fill("oats"); await page.waitForTimeout(300);
-    await page.locator(".rq-find-row", { hasText: "Oats" }).first().click(); await page.waitForTimeout(300);
+    await E.swipe(page, "Onion", 120);
+    await page.getByRole("button", { name: /Add foods/ }).first().click(); await page.waitForTimeout(600);
+    const find = page.getByPlaceholder("Search foods"); if (await find.count()) { await find.first().fill("oats"); await page.waitForTimeout(500); }
+    await page.locator(".row-food").filter({ hasText: "Oats" }).first().locator(".row-add").click(); await page.waitForTimeout(700);
     const box3 = page.getByRole("group", { name: "In place of Onion, raw" });
     ok(/removed just now\?/.test(await box3.textContent()) && await box3.getByRole("button", { name: "No, a food of its own" }).count() === 1, "Add after Remove asks if it takes the onion's place");
-    await box3.getByRole("button", { name: "No, a food of its own" }).click(); await page.waitForTimeout(300);
-    ok(/onion is in a step but no longer in the recipe\./.test(await txt(".st")), "a removed food still named in a step is said: " + await txt(".st-note"));
+    await box3.getByRole("button", { name: "No, a food of its own" }).click(); await page.waitForTimeout(400);
+    ok(/onion is in a step but no longer in the recipe\./i.test(await txt(".st")), "a removed food still named in a step is said: " + (await txt(".st")).slice(-160));
     ok(await grams("Oats") === "", "a food of its own comes without grams, not 100 g");
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(300);
-    ok(/Set the grams of Oats, or remove it\./.test(await txt(".rq-need")) && await page.locator(".rq-editing").count() === 1, "Save waits for the grams");
-    await page.getByLabel("Grams of Oats").fill("40"); await page.waitForTimeout(200);
-    await page.getByRole("button", { name: "Save changes" }).click(); await page.waitForTimeout(600);
+    await E.save(page);
+    ok(/Set the grams of Oats, or remove it\./.test(await txt("main")) && /\/plate/.test(page.url()), "Save waits for the grams");
+    await E.grams(page, "Oats", 40);
+    await E.save(page);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "sarma").items.map((i) => `${i.food.name} ${i.grams}`));
     ok(saved.join(" | ") === "Cabbage, raw 800 | Chicken breast, cooked 500 | Rice, cooked 300 | Oats 40", "saved in place: " + saved.join(" | "));
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
