@@ -32,10 +32,10 @@ const PORT = "3504", U = `http://127.0.0.1:${PORT}`;
       if (lang !== "en") localStorage.setItem("chefmealan-lang", lang); localStorage.setItem("seeded", "1"); }, { s: seed, lang });
     await require("./adult.cjs")(page);
     await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1500);
-    await page.locator(".bottom-nav button").last().click(); await page.waitForTimeout(1000);
+    await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
     return { ctx, page, calls };
   };
-  const badge = (page) => page.locator(".bottom-nav button").last().locator(".badge").innerText().then(Number).catch(() => 0);
+  const badge = (page) => page.locator("header .menu-button .badge") /* changed by DT377: the count is on ☰ */.innerText().then(Number).catch(() => 0);
   const count = async (page) => Number(((await page.locator("section.card.waiting > b").first().innerText()).match(/\((\d+)\)/) || [])[1]);
   try {
     let { ctx, page, calls } = await open();

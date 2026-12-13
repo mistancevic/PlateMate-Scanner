@@ -25,7 +25,7 @@ const SARA = { uid: "c3", name: "Sara Novak", email: "sara.novak@example.com", v
       localStorage.setItem("chefmealan-coach-demo-invite", "1"); if (kept) localStorage.setItem("chefmealan-joined-demo", JSON.stringify(kept)); localStorage.setItem("seeded", "1"); }, [seed, kept]);
     await require("./adult.cjs")(page);
     await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1500);
-    await page.locator(".bottom-nav button").last().click(); await page.waitForTimeout(1000);
+    await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
     return { page, asked };
   };
   const third = async (page) => { const c = page.locator("div.client-row:not(.cw-today)").last(); return { name: (await c.locator(".client-head b").first().innerText()).trim(), email: (await c.locator(".client-email").count()) ? (await c.locator(".client-email").innerText()).trim() : "" }; };

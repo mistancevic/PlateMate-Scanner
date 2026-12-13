@@ -36,9 +36,9 @@ const PORT = "3340", U = `http://127.0.0.1:${PORT}`;
   await require("./adult.cjs")(page);
   // 1. the bar for everyone: five tabs, Explorer fifth; the menu without Explorer
   await page.goto(U + "/"); await page.waitForTimeout(1200);
-  ok(await bar() === "Today,Plan,Chef,Recipes,Explorer", "the client's bar: Today, Plan, Chef, Recipes, Explorer (DT370): " + await bar());
+  ok(await bar() === "Today,Plan,Plate,Recipes,Explorer,Chef", "the client's bar: Today, Plan, Plate, Recipes, Explorer, Chef (DT377): " + await bar());
   const hs = await page.locator(".bottom-nav button").evaluateAll((xs) => xs.map((x) => Math.round(x.getBoundingClientRect().height)));
-  ok(hs.length === 5 && hs.every((h) => h >= 44), "five tabs, 44 px or more: " + hs.join(","));
+  ok(hs.length === 6 && hs.every((h) => h >= 44), "six items (DT377), 44 px or more: " + hs.join(","));
   await page.getByRole("button", { name: "Menu" }).first().click(); await page.waitForTimeout(400);
   const rows = (await page.locator(".menu-list .menu-row").allTextContents()).map((t) => t.replace(/\s+/g, " ").trim());
   ok(rows.some((r) => /^Foods/.test(r)) && rows.some((r) => /^Me/.test(r)) && !rows.some((r) => /^Explorer/.test(r)) && !rows.some((r) => /^Admin/.test(r)), "the menu: Foods and Me stay, Explorer left, no Admin for a client");
@@ -71,7 +71,7 @@ const PORT = "3340", U = `http://127.0.0.1:${PORT}`;
   await an.getByRole("button", { name: "Got it" }).click(); await page.waitForTimeout(400);
   // 4. DT210 (0.3.50, board Stories157): no switch; the coach's bar has six tabs, Clients the sixth; a client's page has tabs
   await page.goto(U + "/today?coachdemo"); await page.waitForTimeout(1200);
-  ok(await page.getByRole("radiogroup", { name: "Which view" }).count() === 0 && await bar() === "Today,Plan,Chef,Recipes,Explorer,Clients", "the coach: no switch, six tabs, Clients the sixth: " + await bar());
+  ok(await page.getByRole("radiogroup", { name: "Which view" }).count() === 0 && await bar() === "Today,Plan,Plate,Recipes,Explorer,Chef", "changed by DT377, the same six for the coach; the coach: no switch, six tabs, Clients the sixth: " + await bar());
   const ws = await page.locator(".bottom-nav button").evaluateAll((xs) => xs.map((x) => Math.round(x.getBoundingClientRect().width)));
   ok(ws.length === 6 && ws.every((w) => w >= 44), "six tabs, each 44 px or more wide: " + ws.join(","));
   await require("./chef.cjs").clients(page); /* changed by DT377: Clients is the first row of the menu ☰ */
@@ -107,8 +107,9 @@ const PORT = "3340", U = `http://127.0.0.1:${PORT}`;
   const wl = page.getByRole("region", { name: "Waiting for you" }).or(page.locator(".waiting"));
   const nWait = await page.locator(".waiting .menu-row").count();
   ok(await wl.count() >= 1 && nWait >= 2 && /Waiting for you \(\d+\)/.test(await text(page.locator(".waiting b").first())), "Clients opens with Waiting for you, one row per thing: " + nWait);
-  const badge = await page.locator(".bottom-nav .badge").first().textContent();
-  ok(/Waiting for you \(/.test(await text(page.locator(".waiting b").first())) && (await text(page.locator(".waiting b").first())).includes(`(${badge})`), "the badge on Clients is the list's count: " + badge);
+  // changed by DT377: the count of what waits is on the ☰ button
+  const badge = await page.locator("header .menu-button .badge").first().textContent();
+  ok(/Waiting for you \(/.test(await text(page.locator(".waiting b").first())) && (await text(page.locator(".waiting b").first())).includes(`(${badge})`), "the badge on ☰ is the list's count: " + badge);
   // a shared card's row (on a client's check-in day a check-in row comes first, and opens the Week)
   const firstRow = page.locator(".waiting .menu-row").filter({ hasText: /shared with you/ }).first();
   const rowText = await text(firstRow);

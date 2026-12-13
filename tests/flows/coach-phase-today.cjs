@@ -26,7 +26,7 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
       localStorage.setItem("seeded", "1"); }, [seed, stale]);
     await require("./adult.cjs")(p);
     await p.goto(U + "/today?coachdemo"); await p.waitForTimeout(1500);
-    await p.locator(".bottom-nav button").last().click(); await p.waitForTimeout(1200);
+    await require("./chef.cjs").clients(p); /* changed by DT377: Clients is the first row of the menu ☰ */
     return { p, ctx };
   };
   // DT340 (0.3.182): the squares carry the day's level; read as before: green full, today outlined, still to come, any other day gone by

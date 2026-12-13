@@ -53,7 +53,9 @@ const personal = (w) => ({ sex: "male", birthYear: 1981, heightCm: 182, weightKg
     await require(path.join(ROOT, "tests/flows/adult.cjs"))(page);
     return { ctx, page };
   }
-  const go = async (page, p) => { await page.goto(U + p); await page.waitForTimeout(1400); await page.evaluate(() => document.querySelectorAll(".toast").forEach((x) => x.remove())); };
+  // changed by DT377 (0.4.11): a toast is hidden, not taken out of the page; React still holds it, and taking it out made the
+  // page fail later ("removeChild") on the way to Clients through the menu ☰
+  const go = async (page, p) => { await page.goto(U + p); await page.waitForTimeout(1400); await page.evaluate(() => document.querySelectorAll(".toast").forEach((x) => (x.style.display = "none"))); };
   const hide = (page) => page.evaluate(() => document.querySelectorAll(".chat-fab, .bottom-nav").forEach((x) => (x.style.display = "none")));
   const markHnw = (page) => page.evaluate(() => { const l = [...document.querySelectorAll("p.label")].find((x) => x.textContent === "How your numbers work"); l.id = "hnw"; });
 
