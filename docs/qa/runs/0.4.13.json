@@ -1,0 +1,2017 @@
+{
+ "version": "0.4.13",
+ "commit": "58a9ea0d",
+ "at": "2026-12-14T23:00:10.984Z",
+ "minutes": 3,
+ "flows": [
+  {
+   "file": "bottom-menu.cjs",
+   "about": "Story DT377 (0.4.11, board Stories329; Coach Milan, Go 13 December 2026, 17:32; product model 3.2, R8): the bottom menu is Today, Plan, Plate, Recipes, Explorer, Chef, the same for everyone, and nothing floats over a page. Plate opens the Plate in one tap, with the plate left on it; a plate with foods in no meal puts the dot on Plate. Chef opens the conversation with Chef Mealan over the page, or on the Plate with foods his suggestions for the plate, as the round button of 0.4.2 did; the Chef's sheet of starts is gone. A hold on Plate opens Plate: Barcode, Label, New recipe. A hold on Chef opens Chef Mealan: What should I eat now?, What's left today?, Show me how. A coach's Clients is the first row of the menu ☰, with what waits, and the ☰ button carries the count. AC1 to AC12 at 390 and 360 px; Srpski and German at 360 px. Nothing stored changes: the plate's foods are there after the app closes and opens.",
+   "pass": true,
+   "seconds": 124,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: the bottom menu reads Today,Plan,Plate,Recipes,Explorer,Chef (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Plate has its plate, Chef the hat (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: nothing floats over Today, Plan, Recipes, Explorer; the menu fits (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: a tap on Chef opens no sheet of starts (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the conversation opens over Today, with its questions and the field: What is planned today? | What's left today? | I'm out, what do I take? (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: Chef is the open item while the conversation shows (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: a second tap on Chef closes it where it opened (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: from Plan, Plan's questions: Fill today | Make it a vegetarian day | Lunch from what I have at home | Something quick for dinner (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: one tap on Plate opens the Plate (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC4: on the Plate with Skyr and Oats, Chef opens his suggestions for this plate (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on home (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on plan (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on recipes (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on explorer (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: after the app closes and opens, Plate opens with Skyr and Oats on it (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a hold on Plate opens the small menu Plate; Recipes stays under it (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: three tiles, Barcode, Label, New recipe: Barcode|Label|New recipe (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: it stands above Plate, every word fits (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a tap outside closes it, nothing else happens (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Barcode opens the camera in Barcode mode (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: closing the camera brings me back to Recipes (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Label opens the camera in Label mode (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: New recipe with foods on the plate: the Plate asks first; Skyr and Oats stay (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: a hold on Chef opens the small menu Chef Mealan, not the conversation (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: What should I eat now?, What's left today?, Show me how: What should I eat now?|What's left today?|Show me how (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: it stands above Chef, every word fits (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: the X closes it, nothing else happens (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What's left today? opens the conversation with that question asked (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: Show me how opens How to (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What should I eat now? opens the Plate with Chef Mealan, as that start did (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: New recipe opens the Plate as Recipe builder, empty: door new (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's ☰ carries no count (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's menu ☰ has no Clients (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC11: a coach has the same six, no Clients in the bottom menu: Today,Plan,Plate,Recipes,Explorer,Chef (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the ☰ button carries the count, 7 (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: Clients is the first row of the menu ☰, with what waits: Clients Waiting for you (7) (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tap opens Clients (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the bottom menu reads Today,Plan,Plate,Recipes,Explorer,Chef (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Plate has its plate, Chef the hat (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: nothing floats over Today, Plan, Recipes, Explorer; the menu fits (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: a tap on Chef opens no sheet of starts (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the conversation opens over Today, with its questions and the field: What is planned today? | What's left today? | I'm out, what do I take? (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: Chef is the open item while the conversation shows (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: a second tap on Chef closes it where it opened (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: from Plan, Plan's questions: Fill today | Make it a vegetarian day | Lunch from what I have at home | Something quick for dinner (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: one tap on Plate opens the Plate (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC4: on the Plate with Skyr and Oats, Chef opens his suggestions for this plate (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on home (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on plan (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on recipes (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on explorer (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: after the app closes and opens, Plate opens with Skyr and Oats on it (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a hold on Plate opens the small menu Plate; Recipes stays under it (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: three tiles, Barcode, Label, New recipe: Barcode|Label|New recipe (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: it stands above Plate, every word fits (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a tap outside closes it, nothing else happens (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Barcode opens the camera in Barcode mode (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: closing the camera brings me back to Recipes (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Label opens the camera in Label mode (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: New recipe with foods on the plate: the Plate asks first; Skyr and Oats stay (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: a hold on Chef opens the small menu Chef Mealan, not the conversation (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: What should I eat now?, What's left today?, Show me how: What should I eat now?|What's left today?|Show me how (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: it stands above Chef, every word fits (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: the X closes it, nothing else happens (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What's left today? opens the conversation with that question asked (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: Show me how opens How to (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What should I eat now? opens the Plate with Chef Mealan, as that start did (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: New recipe opens the Plate as Recipe builder, empty: door new (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's ☰ carries no count (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's menu ☰ has no Clients (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC11: a coach has the same six, no Clients in the bottom menu: Today,Plan,Plate,Recipes,Explorer,Chef (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the ☰ button carries the count, 7 (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: Clients is the first row of the menu ☰, with what waits: Clients Waiting for you (7) (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tap opens Clients (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: the bottom menu fits at 360: Danas,Plan,Tanjir,Recepti,Istraživač,Chef"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: the hold on Plate fits: Bar kod|Deklaracija|Nov recept"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: the hold on Chef fits: Šta da jedem sada?|Šta je ostalo za danas?|Pokaži mi kako"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: Clients in the menu ☰ fits, and the ☰ count stands inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: the bottom menu fits at 360: Heute,Plan,Teller,Rezepte,Entdecken,Chef"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: the hold on Plate fits: Barcode|Etikett|Neues Rezept"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: the hold on Chef fits: Was soll ich jetzt essen?|Was ist heute noch übrig?|Zeig mir, wie"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: Clients in the menu ☰ fits, and the ☰ count stands inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "save check: 192 account writes from 8 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "built.cjs",
+   "about": "/built and the scroll fix (0.2.5+r9, canvas board B, 12 October 2026; BP1, 0.3.51, board Stories160): How Chef Mealan is built opens for anyone; the blueprint answers a tap and walks a craving; the Worth Building loops (B8: PlateMate, Chef Mealan's six cards, loop 3 with the preview step); the books with the cover, the notify box inside its frame on a phone; the product role first. Every tab and Plate step opens at the top.",
+   "pass": true,
+   "seconds": 9,
+   "checks": [
+    {
+     "ok": true,
+     "text": "desktop: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.13 today 466 releases since 2 October, about 6 a day 875 · 277 unit tests · browser walkthroughs 105 eval cases 9 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the graph is scaled to its box (0 outside)"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "desktop: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "desktop: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "desktop: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.13 today 466 releases since 2 October, about 6 a day 875 · 277 unit tests · browser walkthroughs 105 eval cases 9 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, on a phone the system stands in a column"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "phone: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "phone: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "phone: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "phone: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "phone: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "phone: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "phone: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "phone: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.13 today 466 releases since 2 October, about 6 a day 875 · 277 unit tests · browser walkthroughs 105 eval cases 9 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, on a phone the system stands in a column"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "small phone: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "small phone: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "small phone: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.13 today 466 releases since 2 October, about 6 a day 875 · 277 unit tests · browser walkthroughs 105 eval cases 9 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the graph is scaled to its box (0 outside)"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "tablet: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "tablet: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "tablet: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "the book sign-up checks the email and the book (400, 400)"
+    },
+    {
+     "ok": true,
+     "text": "HP12: a request with a wrong mobile number is refused (400)"
+    },
+    {
+     "ok": true,
+     "text": "a tab opens at the top (Today was at 243, Plan at 0)"
+    },
+    {
+     "ok": true,
+     "text": "back on Today, Today opens at the top"
+    },
+    {
+     "ok": true,
+     "text": "save check: 40 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "camera-every-mode.cjs",
+   "about": "0.1.84: the camera's modes read Barcode, Label, Group (canvas board C2, approved by Milan 7 October 2026); only the locators changed JOURNEY INVARIANT: several photos in every mode. The mode decides how a picture is read, never how many can be taken. Label: two shots stage, nothing is sent until Analyze 2. Barcode: the code is read, the camera stays open, a photo stages, Analyze sends the code plus the photo; Use the code only sends the code alone. Never rewrite these lines to fit a change.",
+   "pass": true,
+   "seconds": 22,
+   "checks": [
+    {
+     "ok": true,
+     "text": "label: the first shot is staged, not sent"
+    },
+    {
+     "ok": true,
+     "text": "label: two photos in the strip"
+    },
+    {
+     "ok": true,
+     "text": "label: Analyze 2 sits next to the shutter"
+    },
+    {
+     "ok": true,
+     "text": "label: Analyze sends both photos as one label scan"
+    },
+    {
+     "ok": true,
+     "text": "barcode: the camera stays open after the code is read"
+    },
+    {
+     "ok": true,
+     "text": "barcode: it says the code was read and asks for the pack's photos"
+    },
+    {
+     "ok": true,
+     "text": "barcode: nothing is looked up until Analyze or Use the code only"
+    },
+    {
+     "ok": true,
+     "text": "barcode: a photo stages"
+    },
+    {
+     "ok": true,
+     "text": "barcode: Analyze looks the code up"
+    },
+    {
+     "ok": true,
+     "text": "barcode: and sends the photo with the code"
+    },
+    {
+     "ok": true,
+     "text": "barcode: Use the code only looks up without a photo"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "chef-ask.cjs",
+   "about": "Changed by DT377 (0.4.11): the door is a tap on Chef in the bottom menu; the sheet is gone. Story DT374 (0.4.4, rows DT370.8 and DT370.9 of board Stories322; Coach Milan, Go 11 December 2026, 18:52): Ask Chef Mealan in the Chef's sheet is a door. A tap closes the sheet and opens the conversation over the page I am on, empty, the cursor in its field, with that page's questions, as the round button of 0.4.2 did. AC1 to AC6 at 390 and 360 px.",
+   "pass": true,
+   "seconds": 25,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1, DT377 AC3: a tap on Chef opens the conversation, empty, no sheet"
+    },
+    {
+     "ok": true,
+     "text": "AC1: with its field to ask"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Today's questions: Swap dinner for something lighter | What's left today? | I'm out, what do I take?"
+    },
+    {
+     "ok": true,
+     "text": "AC4: a question typed there is answered as in the conversation"
+    },
+    {
+     "ok": true,
+     "text": "AC5: Close: back on Today"
+    },
+    {
+     "ok": true,
+     "text": "AC2: from Plan, Fill today first and Back to the plan: Fill today | Make it a vegetarian day | Lunch from what I have at home | Something quick for dinner"
+    },
+    {
+     "ok": true,
+     "text": "AC5: Back: Plan again"
+    },
+    {
+     "ok": true,
+     "text": "AC3: from Recipes the conversation opens with its questions: No idea, inspire me | I'm out, what do I take? | Hotel breakfast buffet | Plan food for a trip | Italian tonight, I want dessert"
+    },
+    {
+     "ok": true,
+     "text": "AC3: from Explorer the conversation opens with its questions: No idea, inspire me | I'm out, what do I take? | Hotel breakfast buffet | Plan food for a trip | Italian tonight, I want dessert"
+    },
+    {
+     "ok": true,
+     "text": "AC3: on the empty Plate a tap on Chef opens him over the Plate, as the round button of 0.4.2 did (DT308.3)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: from a page of the menu too"
+    },
+    {
+     "ok": true,
+     "text": "AC5: Back: the Goal page is there again"
+    },
+    {
+     "ok": true,
+     "text": "AC1 en: a tap on Chef opens the conversation with its questions"
+    },
+    {
+     "ok": true,
+     "text": "AC1 sr-Latn: a tap on Chef opens the conversation with its questions"
+    },
+    {
+     "ok": true,
+     "text": "AC1 de: a tap on Chef opens the conversation with its questions"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "chef-hub.cjs",
+   "about": "Story DT370 (0.4.3, board Stories322; Coach Milan, Go 11 December 2026, 17:09; product model 3.0, R8 and R9): Chef in the bottom menu, nothing floats over a page, the dot of a plate that waits. Rewritten by DT377 (0.4.11, board Stories329; Coach Milan, Go 13 December 2026, 17:32; model 3.2, R8): the Chef's sheet, its tiles, its line The Plate is here now and the long press that opened the Plate are gone. What is left of DT370: Chef with the hat in the bottom menu, nothing floating, the dot of a plate with foods in no meal (it stands on Plate now), and What should I eat now? (a tile of the hold on Chef). bottom-menu.cjs checks DT377's own criteria.",
+   "pass": true,
+   "seconds": 27,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT370 AC1, changed by DT377: Chef has the hat; the bar reads Today,Plan,Plate,Recipes,Explorer,Chef"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC1: no round button floats over the screen"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC4: an empty plate puts no dot in the bar"
+    },
+    {
+     "ok": true,
+     "text": "DT377: Chef opens no sheet; the conversation opens"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC4, DT377 AC10: Plate has the dot on Today"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC4, DT377 AC10: Plate has the dot on Plan"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC4, DT377 AC10: Plate has the dot on Recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC4, DT377 AC10: Plate has the dot on Explorer"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC6, DT377 AC2: Plate opens the plate with Skyr and Oats on it"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC7, DT377 AC9: What should I eat now? opens Chef Mealan's chat on the Plate"
+    },
+    {
+     "ok": true,
+     "text": "metric en: buttons floating over a page, 0"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC12 en: the bar's words fit: Today,Plan,Plate,Recipes,Explorer,Chef"
+    },
+    {
+     "ok": true,
+     "text": "metric sr-Latn: buttons floating over a page, 0"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC12 sr-Latn: the bar's words fit: Danas,Plan,Tanjir,Recepti,Istraživač,Chef"
+    },
+    {
+     "ok": true,
+     "text": "metric de: buttons floating over a page, 0"
+    },
+    {
+     "ok": true,
+     "text": "DT370 AC12 de: the bar's words fit: Heute,Plan,Teller,Rezepte,Entdecken,Chef"
+    }
+   ]
+  },
+  {
+   "file": "home-languages.cjs",
+   "about": "DT236 v3 (0.3.93, boards Stories177 and Stories180; Coach Milan 5 November 11:36, Go): the home page in English, Srpski and Deutsch (Beta). chefmealan.com stays English; /sr and /de carry their own language, title and search line; the switch in the header shows the language that is on and opens all three; a phone in Serbian or German sees the box once; the choice is the app's too. The header fits on a phone in every language. The clips stay English (Coach Milan 11:26).",
+   "pass": true,
+   "seconds": 17,
+   "checks": [
+    {
+     "ok": true,
+     "text": "/de says lang=de, with its German title"
+    },
+    {
+     "ok": true,
+     "text": "/sr says lang=sr-Latn"
+    },
+    {
+     "ok": true,
+     "text": "chefmealan.com stays English and names the three addresses"
+    },
+    {
+     "ok": true,
+     "text": "an English phone sees no box"
+    },
+    {
+     "ok": true,
+     "text": "the switch shows EN"
+    },
+    {
+     "ok": true,
+     "text": "the switch is 44 px"
+    },
+    {
+     "ok": true,
+     "text": "it opens English, Srpski (latinica), Deutsch (Beta): ✓English · Srpski (latinica) · Deutsch (Beta)"
+    },
+    {
+     "ok": true,
+     "text": "Deutsch goes to chefmealan.com/de"
+    },
+    {
+     "ok": true,
+     "text": "the page is in German: Lebe deinen Ernährungsplan, Tag für Tag."
+    },
+    {
+     "ok": true,
+     "text": "the app takes the same choice"
+    },
+    {
+     "ok": true,
+     "text": "in German the header fits a 390 px phone"
+    },
+    {
+     "ok": true,
+     "text": "the clips stay as they are"
+    },
+    {
+     "ok": true,
+     "text": "in German the languages block still names English, Srpski, Deutsch · Beta"
+    },
+    {
+     "ok": true,
+     "text": "a German phone sees the box above the English page"
+    },
+    {
+     "ok": true,
+     "text": "Auf Deutsch opens /de, the box goes"
+    },
+    {
+     "ok": true,
+     "text": "chefmealan.com opens the German page for this phone from now on"
+    },
+    {
+     "ok": true,
+     "text": "a Serbian phone sees the box in Srpski"
+    },
+    {
+     "ok": true,
+     "text": "Continue in English: English stays, the box does not come back"
+    },
+    {
+     "ok": true,
+     "text": "English: the header fits a 360 px phone"
+    },
+    {
+     "ok": true,
+     "text": "English: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "Srpski: the header fits a 360 px phone"
+    },
+    {
+     "ok": true,
+     "text": "Srpski: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "German: the header fits a 360 px phone"
+    },
+    {
+     "ok": true,
+     "text": "German: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 6 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    }
+   ]
+  },
+  {
+   "file": "home-page.cjs",
+   "about": "HP3 (0.3.42, board Stories147; Coach Milan 1 November 10:48 to 13:24 Go): the home page for individuals and coaches. The top bar on one line (Chef Mealan, Coaches, Sign in on a phone); the beta box with the spots left from the number set under Clients, the commitment and the waiting list one link away; two ways in; Cook it, Your day, Explorer, the coach section with Get a coach code; two more trust lines; the beta form and the waiting list, separate; at 0 spots the waiting list comes first. HP5 1d (0.3.46): the first screen is the photo carousel with the button on it; the calculator under it. Local runs have no sign-in, so ?home shows the home page. Changed by story DT328 (0.3.165, board DT328; Coach Milan, Go 19 November 17:16): Start from anything shows four ways in again",
+   "pass": true,
+   "seconds": 27,
+   "checks": [
+    {
+     "ok": true,
+     "text": "only the first photo loads with the page: curry-m.webp"
+    },
+    {
+     "ok": true,
+     "text": "the top bar on a phone: Coaches, the language, Sign in, one line: Coaches, EN, Sign in, 64 px"
+    },
+    {
+     "ok": true,
+     "text": "the beta box on the photo: the button, 12 spots, the commitment, the waiting list link, whose cooking"
+    },
+    {
+     "ok": true,
+     "text": "the button and its lines on the first screen, no sideways scroll: {\"b\":728.828125,\"own\":824,\"sw\":390}"
+    },
+    {
+     "ok": true,
+     "text": "the calculator under the photo: Try it here, the title, one line"
+    },
+    {
+     "ok": true,
+     "text": "the waiting-list link is 44 px to tap and keeps the line height: {\"tap\":44,\"lines\":2,\"h\":41,\"lh\":20.3}"
+    },
+    {
+     "ok": true,
+     "text": "five photos, the curry first"
+    },
+    {
+     "ok": true,
+     "text": "the curry loads with the page: curry-m.webp, meatballs-m.webp, quesadilla-m.webp, waffle-m.webp, squares-m.webp"
+    },
+    {
+     "ok": true,
+     "text": "a tap on the third dot shows the quesadilla"
+    },
+    {
+     "ok": true,
+     "text": "the other photos load after the page"
+    },
+    {
+     "ok": true,
+     "text": "the carousel moves on by itself"
+    },
+    {
+     "ok": true,
+     "text": "four ways in: A barcode, A label, A few packs at once, A photo of your meal"
+    },
+    {
+     "ok": true,
+     "text": "the section: Cook it, hands free"
+    },
+    {
+     "ok": true,
+     "text": "the section: Your day as it really goes"
+    },
+    {
+     "ok": true,
+     "text": "the section: Know why, not only what"
+    },
+    {
+     "ok": true,
+     "text": "the section: Coach your clients' real days"
+    },
+    {
+     "ok": true,
+     "text": "the section: Join the beta, free"
+    },
+    {
+     "ok": true,
+     "text": "the section: The waiting list"
+    },
+    {
+     "ok": true,
+     "text": "the cook clip is on the page and served"
+    },
+    {
+     "ok": true,
+     "text": "the situation clip is on the page and served"
+    },
+    {
+     "ok": true,
+     "text": "the explorer clip is on the page and served"
+    },
+    {
+     "ok": true,
+     "text": "the coach clip is on the page and served"
+    },
+    {
+     "ok": true,
+     "text": "who it is for, and the disclaimer, separate"
+    },
+    {
+     "ok": true,
+     "text": "Milan's line from the book cover"
+    },
+    {
+     "ok": true,
+     "text": "the new sections' labels: Cook, Explorer · Situations, Explorer · The body and nutrients, In your language"
+    },
+    {
+     "ok": true,
+     "text": "the languages as chips, 15 px, not buttons: English, Srpski, Deutsch · Beta"
+    },
+    {
+     "ok": true,
+     "text": "In your language: the title, four lines, the Beta note"
+    },
+    {
+     "ok": true,
+     "text": "the languages clip and its poster are on the page and served as a video and an image"
+    },
+    {
+     "ok": true,
+     "text": "two more trust lines"
+    },
+    {
+     "ok": true,
+     "text": "Coaches scrolls to the coach section: y 0"
+    },
+    {
+     "ok": true,
+     "text": "Get a coach code: the beta form with I am a coach picked"
+    },
+    {
+     "ok": true,
+     "text": "the waiting list needs the tick, and says so"
+    },
+    {
+     "ok": true,
+     "text": "joined: the line says it"
+    },
+    {
+     "ok": true,
+     "text": "the waiting list holds the email and which fits: {\"waiting\":[{\"id\":\"07a0a464fe3954d579bc1bc6c5d32dc7\",\"email\":\"lena@example.com\",\"who\":\"self\",\"createdAt\":\"2026-12-14T22:58:20.469Z\"}]}"
+    },
+    {
+     "ok": true,
+     "text": "the privacy notice names the waiting list"
+    },
+    {
+     "ok": true,
+     "text": "0 spots: the main button is the waiting list"
+    },
+    {
+     "ok": true,
+     "text": "0 spots: the waiting list first, then the next beta round: The waiting list, The next beta round"
+    },
+    {
+     "ok": true,
+     "text": "reduce motion: the curry only, no dots: curry-m.webp"
+    },
+    {
+     "ok": true,
+     "text": "a computer: the large curry, full width, the words at the left, the button on the first screen: curry-l.webp {\"w\":1366,\"x\":183,\"b\":537.921875}"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 12 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "home-ways.cjs",
+   "about": "Story DT328 (0.3.165, board DT328; Coach Milan 19 November 16:40 to 17:16, Go 17:16 for B): label and group come back on the home page. Start from anything shows four ways in, as the camera has them: A barcode, A label, A few packs at once, A photo of your meal. Two by two on a phone, four in a row on a computer. The label video is one photo of the nutrition table (Coach Milan 17:03: a label scan is the nutrition label), the group video the fronts and then the backs. The checks name the acceptance criteria of the board (DT328 AC1 to AC7).",
+   "pass": true,
+   "seconds": 10,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT328 AC1: four ways in, in the camera's order: A barcode, A label, A few packs at once, A photo of your meal"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC1: each way has its own video"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC4: each title and line are the words of the board"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC4: the barcode's line no longer speaks for the label: The pack's code, read by the camera. Its values come from the food database. You check them."
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC4: the lead names the four ways"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC5: on a phone the four ways sit two by two"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC5: each video as wide as its column, at most 172 px with its frame: 168 of 168, 168 of 168, 168 of 168, 168 of 168"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC5: the section is no taller than before: 1227 px (was 1,382)"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC6: on a computer the four ways sit in one row"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC7: /sr?home shows the four ways in its language: Bar kod, Deklaracija, Nekoliko pakovanja odjednom, Slika tvog obroka"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC7: /de?home shows the four ways in its language: Ein Barcode, Eine Nährwerttabelle, Mehrere Packungen auf einmal, Ein Foto deiner Mahlzeit"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC2: the label video takes one photo, the nutrition table with the name above it"
+    },
+    {
+     "ok": true,
+     "text": "DT328 AC3: the group video takes the fronts, then the backs, and reads the values from the tables"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 16 account writes from 4 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "how-to.cjs",
+   "about": "DT260 (0.3.114, board Stories195; Coach Milan 8 November 08:53 to 09:22, Go): How to. The Menu's first row with the count; the list by part of the day with New; one situation with its steps, Try it, Tried it and Didn't work with a line that goes to Coach Milan; the card on Today below the title and the goal, Not now until the next release. Changed by DT373 (0.4.7): no card on Today; Show me how in the Chef's sheet opens How to. Changed by story DT329 (0.3.166, board DT329; Coach Milan, Go 19 November 18:55): nine situations, the words of doing (Do it now, I did it, Done, 1 of 9 done), and I did it asks How did it go? before it counts Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the title line has no goal and no PD; Your daily reference is the menu's row under Me.",
+   "pass": true,
+   "seconds": 19,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT373: no card on Today tells of the new ways"
+    },
+    {
+     "ok": true,
+     "text": "Show me how opens How to"
+    },
+    {
+     "ok": true,
+     "text": "the beta count"
+    },
+    {
+     "ok": true,
+     "text": "it says Coach Milan sees what you did"
+    },
+    {
+     "ok": true,
+     "text": "three parts of the day: Every day|Recipes and cooking|Your week"
+    },
+    {
+     "ok": true,
+     "text": "nine situations"
+    },
+    {
+     "ok": true,
+     "text": "New on the new ones only"
+    },
+    {
+     "ok": true,
+     "text": "the situation opens"
+    },
+    {
+     "ok": true,
+     "text": "four steps"
+    },
+    {
+     "ok": true,
+     "text": "step 1 names the button, by its words since DT301 (0.3.149): 1 Open Recipes. Under Add a recipe, tap Use a screenshot."
+    },
+    {
+     "ok": true,
+     "text": "every button at least 44 px: "
+    },
+    {
+     "ok": true,
+     "text": "I did it is on"
+    },
+    {
+     "ok": true,
+     "text": "it goes to Coach Milan: [{\"id\":\"screenshot\",\"s\":\"tried\",\"r\":4,\"v\":\"0.4.13\"}]"
+    },
+    {
+     "ok": true,
+     "text": "the list counts it"
+    },
+    {
+     "ok": true,
+     "text": "Didn't work asks what happened"
+    },
+    {
+     "ok": true,
+     "text": "Send waits for a line"
+    },
+    {
+     "ok": true,
+     "text": "the note goes to Coach Milan"
+    },
+    {
+     "ok": true,
+     "text": "the note stays under the situation"
+    },
+    {
+     "ok": true,
+     "text": "the coach's list holds both: {\"screenshot\":{\"s\":\"tried\",\"at\":\"2026-12-14T22:58:19.885Z\",\"r\":4,\"v\":\"0.4.13\"},\"busyDay\":{\"s\":\"didnt\",\"at\":\"2026-12-14T22:58:21.373Z\",\"note\":\"Step 1: I have no Google account.\",\"v\":\"0.4.13\"}}"
+    },
+    {
+     "ok": true,
+     "text": "Try it for A busy day opens Google Calendar: http://127.0.0.1:3419/me/calendar"
+    },
+    {
+     "ok": true,
+     "text": "the Menu's third row, under Me and Your daily reference (0.3.116, changed by DT364 A): How to 1 of 9 done · 2 new"
+    },
+    {
+     "ok": true,
+     "text": "Try it for What should I eat now? opens the Plate: http://127.0.0.1:3419/plate"
+    },
+    {
+     "ok": true,
+     "text": "DT373: Today stays without a card about How to"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: How to fits the width"
+    },
+    {
+     "ok": true,
+     "text": "sr-Latn: How to in the language"
+    },
+    {
+     "ok": true,
+     "text": "de: How to fits the width"
+    },
+    {
+     "ok": true,
+     "text": "de: How to in the language"
+    },
+    {
+     "ok": true,
+     "text": "on 5 December nothing is new: no card on Today"
+    },
+    {
+     "ok": true,
+     "text": "the Menu's row has no new count: How to 1 of 9 done"
+    },
+    {
+     "ok": true,
+     "text": "no New badge in the list; the nine ways stay"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "install.cjs",
+   "about": "Story DT378 (0.4.13, board Stories331; Coach Milan, Go 14 December 2026, 23:48): Chef Mealan installs as an app. A web app manifest: Chrome offers Install app; installed, the app opens full screen from the start (display standalone); a long press on its icon offers Plate (/plate), Barcode (/today?camera=barcode) and Chef (/today?chef), in English, Srpski and German. What no run can show: the install itself and Android's long-press menu (Coach Milan on his phone, on Preview). This run checks what Chrome reads (Chrome's own installability check, through DevTools) and where each shortcut lands.",
+   "pass": true,
+   "seconds": 18,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: /manifest.webmanifest is served as a manifest: application/manifest+json"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the page names its manifest"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC2: Chef Mealan, standalone, from /today"
+    },
+    {
+     "ok": true,
+     "text": "AC1: icon /icon-192.png is there, 192x192, any"
+    },
+    {
+     "ok": true,
+     "text": "AC1: icon /icon-512.png is there, 512x512, any"
+    },
+    {
+     "ok": true,
+     "text": "AC1: icon /icon-maskable-512.png is there, 512x512, maskable"
+    },
+    {
+     "ok": true,
+     "text": "AC1: icon /shortcut-plate-96.png is there, 96x96"
+    },
+    {
+     "ok": true,
+     "text": "AC1: icon /shortcut-barcode-96.png is there, 96x96"
+    },
+    {
+     "ok": true,
+     "text": "AC1: icon /shortcut-chef-96.png is there, 96x96"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Chrome's own check finds nothing that stops Install app: none"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Chrome parses the manifest with no error: "
+    },
+    {
+     "ok": true,
+     "text": "AC7: the shortcuts: Plate/Tanjir/Tanjir/Teller//plate | Barcode/Bar kod/Bar kod/Barcode//today?camera=barcode | Chef/Chef/Chef/Chef//today?chef"
+    },
+    {
+     "ok": true,
+     "text": "AC3: /plate opens the Plate with Skyr and Oats on it"
+    },
+    {
+     "ok": true,
+     "text": "AC4: /today?camera=barcode opens the camera in Barcode mode"
+    },
+    {
+     "ok": true,
+     "text": "AC4: the address is cleaned: http://127.0.0.1:3656/plate"
+    },
+    {
+     "ok": true,
+     "text": "AC4: closing it without a scan leaves me on Today"
+    },
+    {
+     "ok": true,
+     "text": "AC4: a reload does not open the camera again"
+    },
+    {
+     "ok": true,
+     "text": "AC5: /today?chef opens the conversation over Today; the address is cleaned: http://127.0.0.1:3656/today"
+    },
+    {
+     "ok": true,
+     "text": "AC5: Close leaves me on Today"
+    },
+    {
+     "ok": true,
+     "text": "AC6: the plate is as I left it"
+    },
+    {
+     "ok": true,
+     "text": "AC8: the home page opens as before"
+    },
+    {
+     "ok": true,
+     "text": "save check: 28 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "next-food.cjs",
+   "about": "DT367 (0.4.1, finding F1, board F1 on the canvas page Testing Navigator; Coach Milan, Go 6 December 2026, 13:08): the list stays after + Add. The F1 metric: taps for Skyr, Oats and Nutella from an empty plate, 7 and typing twice in 0.4.0; here 3 and no typing. This walkthrough fails above 3. AC1 after + Add on Skyr the block with the tiles, the search and the same list stays open; Skyr's row says ✓ On plate. AC2 Oats and Nutella are one tap each, no typing: three foods, 3 taps. AC3 the row tapped stays where it was on the screen. AC4 a tap on ✓ On plate takes the food off; its row says + Add again. AC5 ✕ folds the block into + Add more to your plate. AC6 + Add more to your plate opens the same block with the list; the keyboard stays closed. AC7 typing filters the list in place; an Add keeps the words in the search. AC8 Srpski and German at 360 px: ✓ On plate fits in its button.",
+   "pass": true,
+   "seconds": 18,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the empty Plate shows the list of nine foods (9)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Skyr is on the plate"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the block with the tiles, the search and the same nine stays open"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Skyr's row says ✓ On plate: ✓ On plate"
+    },
+    {
+     "ok": true,
+     "text": "AC2: Oats and Nutella are on the plate, nothing typed"
+    },
+    {
+     "ok": true,
+     "text": "AC2, the F1 metric: three foods from the list took 3 taps (target 1 a food; 0.4.0 took 7 and typing twice)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the row tapped stays where it was on the screen: [[\"Skyr\",394,394],[\"Oats\",393,393],[\"Nutella\",393,393]]"
+    },
+    {
+     "ok": true,
+     "text": "AC4: a tap on ✓ On plate takes Oats off; its row says + Add again"
+    },
+    {
+     "ok": true,
+     "text": "AC4: the list does not jump when a food comes off either: [[\"Oats\",393,393]]"
+    },
+    {
+     "ok": true,
+     "text": "AC4: ✓ On plate says what it does to a screen reader"
+    },
+    {
+     "ok": true,
+     "text": "AC5: ✕ folds the block into + Add more to your plate"
+    },
+    {
+     "ok": true,
+     "text": "AC6: + Add more to your plate opens the same block, with the list"
+    },
+    {
+     "ok": true,
+     "text": "AC6: the keyboard stays closed: nothing is in the search"
+    },
+    {
+     "ok": true,
+     "text": "AC7: oat filters the list in its place: Oats, Oats, rolled"
+    },
+    {
+     "ok": true,
+     "text": "AC7: an Add keeps the words in the search; Oats says ✓ On plate"
+    },
+    {
+     "ok": true,
+     "text": "AC7: with the search empty, the nine are back"
+    },
+    {
+     "ok": true,
+     "text": "taking the last food off gives the empty Plate with its list (changed by DT372: the empty state, and the list in the box Add foods)"
+    },
+    {
+     "ok": true,
+     "text": "AC8 sr-Latn: ✓ On plate fits in its button at 360 px (✓ Na tanjiru, 36 high)"
+    },
+    {
+     "ok": true,
+     "text": "AC8 de: ✓ On plate fits in its button at 360 px (✓ Auf dem Teller, 36 high)"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 72 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "plate-draft.cjs",
+   "about": "B177 (0.3.214, board Stories314; product model 1.5, R9; Coach Milan, Go 1 December 2026, 13:22): only eaten waits. The phone's clock: Sunday 15 November 2026, 18:00; Lunch was at 13:45, Dinner is at 20:00. After every write the app is closed and opened. AC1: setting a meal that passed logs nothing. AC2: the bar says Draft from the first opening, Saved once the plate is somewhere. AC3: Eat it ›, then I ate it, logs the meal once. AC4: a meal ahead is planned at the tap. AC5: the buttons keep their words. AC6: a draft is a line in Open, Go on › and ✕. AC7, AC8: a dish cooked with no meal is a line in Open, and I ate it asks which meal in the line. AC9: Plan asks once. AC11: what was logged before stays. German: Entwurf. Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›. Changed by DT371 (0.4.5, board Stories323; product model 3.0, R9): Meal and day is a sheet that closes by itself after a tap; a meal that passed is eaten at the tap, at its time; a meal ahead is planned; the tag says Draft or In Plan; there is no Eat it. AC1, AC3, AC4 and AC5 check that; AC6 to AC11 are as they were.",
+   "pass": true,
+   "seconds": 68,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC2: the bar says Draft beside Plate from the first opening"
+    },
+    {
+     "ok": true,
+     "text": "AC5, changed by DT371: no Eat it; the end keeps Save it to My recipes: Save it to My recipes"
+    },
+    {
+     "ok": true,
+     "text": "AC6, DT373, DT377: no draft line on Today; Plate carries its dot"
+    },
+    {
+     "ok": true,
+     "text": "AC6: the day's numbers have not moved"
+    },
+    {
+     "ok": true,
+     "text": "AC6, DT377: Plate opens the plate as I left it, Draft"
+    },
+    {
+     "ok": true,
+     "text": "AC1, changed by DT371: Lunch set at 18:00 (it was at 13:45) is eaten at 13:45, once, with every food; the tag says In Plan"
+    },
+    {
+     "ok": true,
+     "text": "AC3, changed by DT371: the app closed and opened: Lunch holds it once, still In Plan"
+    },
+    {
+     "ok": true,
+     "text": "AC4: Dinner (20:00): in the plan at the tap; changed by DT371: the tag says In Plan; nothing counts"
+    },
+    {
+     "ok": true,
+     "text": "AC4: closed and opened: still planned, still In Plan"
+    },
+    {
+     "ok": true,
+     "text": "AC6, DT373: nothing on Today empties the draft; the plate keeps its foods; nothing was logged"
+    },
+    {
+     "ok": true,
+     "text": "AC6: closed and opened: the same"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Today: the dish cooked with no meal is a line in Open, Cooked at · no meal yet, with I ate it; no strip"
+    },
+    {
+     "ok": true,
+     "text": "AC8: I ate it asks Which meal was it? in the line; nothing logged yet"
+    },
+    {
+     "ok": true,
+     "text": "AC8: a tap on Dinner logs it there, once; the line leaves"
+    },
+    {
+     "ok": true,
+     "text": "AC8: closed and opened: Dinner holds it once"
+    },
+    {
+     "ok": true,
+     "text": "AC9: Plan asks: You cooked Skyr bowl today at 17:40. Is this that dinner?"
+    },
+    {
+     "ok": true,
+     "text": "AC9: Yes: the cooked dish is the dinner; nothing is planned a second time; the slot shows it, ready to eat"
+    },
+    {
+     "ok": true,
+     "text": "AC9: closed and opened: still the dinner, nothing planned twice"
+    },
+    {
+     "ok": true,
+     "text": "AC9: Today has it in its meal's place, not in Open"
+    },
+    {
+     "ok": true,
+     "text": "AC9: No: it is planned a second time; the cooked dish keeps no meal"
+    },
+    {
+     "ok": true,
+     "text": "AC9: it asks once: not again"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the meal logged before is there, as it was, after the app is closed and opened"
+    },
+    {
+     "ok": true,
+     "text": "German: the bar says Entwurf"
+    },
+    {
+     "ok": true,
+     "text": "save check: 197 account writes from 8 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "plate-hold.cjs",
+   "about": "Story DT309 (0.3.153, board Stories239; Coach Milan 17 November 2026, 09:25 to 14:06, Go 14:12): a long press on Plate in the bottom bar opens a small menu above the icon, not the camera: Group, Barcode, Label, Meal, from left to right, and an X. A tap on a mode opens the camera in that mode, as the Plate's camera. The X, or a tap outside, closes the menu and nothing else happens. A short tap on Plate still opens the Plate. The camera's own row of modes has the same order. The Plate icon is a plate that is also a shutter, between a fork and a knife. Closing the camera without a photo brings you back to where you held the button. Changed by DT370 (0.4.3, board Stories322): Plate left the bottom menu. The menu of the camera opens from Camera in the Chef's sheet (Chef, then Camera); a long press on Chef opens the Plate. The checks of DT309 on the menu itself stay. Changed by DT377 (0.4.11, board Stories329; model 3.2, R8): Plate is in the bottom menu again, one tap. A hold on Plate opens the small menu Plate: Barcode, Label, New recipe (Group and Meal are on the Plate's page). The checks of DT309 on the menu stay. HOWTO: scanAnywhere. DT329 (0.3.166, board DT329): How to's Scan a pack from any screen teaches this long press.",
+   "pass": true,
+   "seconds": 27,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT309, DT377: Plate in the bar, with the plate between a fork and a knife"
+    },
+    {
+     "ok": true,
+     "text": "DT309, DT377: a long press on Plate opens the menu; the Plate and the camera stay closed"
+    },
+    {
+     "ok": true,
+     "text": "DT377 AC6: Plate, with Barcode, Label, New recipe, each with its icon: Barcode,Label,New recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT309: the X and the tiles are at least 44 px; the X says Close"
+    },
+    {
+     "ok": true,
+     "text": "DT309, DT377: the menu sits above Plate"
+    },
+    {
+     "ok": true,
+     "text": "0.3.155: the menu and the layer behind it cannot be selected by the press"
+    },
+    {
+     "ok": true,
+     "text": "DT309: the X closes the menu and nothing else happens"
+    },
+    {
+     "ok": true,
+     "text": "DT309: a tap outside the menu closes it too"
+    },
+    {
+     "ok": true,
+     "text": "DT377 AC2: a tap on Plate opens the Plate"
+    },
+    {
+     "ok": true,
+     "text": "DT309, DT377 AC7: Barcode opens the camera in Barcode mode"
+    },
+    {
+     "ok": true,
+     "text": "DT309: the camera's own row of modes has the same order: Group,Barcode,Label,Meal"
+    },
+    {
+     "ok": true,
+     "text": "DT309: closing the camera without a photo brings you back to Today"
+    },
+    {
+     "ok": true,
+     "text": "DT309, DT377 AC7: Label opens the camera in Label mode"
+    },
+    {
+     "ok": true,
+     "text": "DT309: a photo taken this way waits on the Plate's photo screen, as from Photo of my meal"
+    },
+    {
+     "ok": true,
+     "text": "DT377 AC12: the menu in sr-Latn: Tanjir; Bar kod,Deklaracija,Nov recept"
+    },
+    {
+     "ok": true,
+     "text": "DT377 AC12: the menu in de: Teller; Barcode,Etikett,Neues Rezept"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "today-clean.cjs",
+   "about": "DT373 (0.4.7, board Stories325; slice D; finding F15 and F16; Coach Milan, Go 12 December 2026, 14:46, the three open points as drawn, 14:48). Today is the Plan's page for today: My goal with the day's numbers, and one block, Today's meals. AC1 two blocks and nothing else. AC2 Breakfast, Lunch and Dinner are rows of one block: Lunch says Eaten 13:45 with its numbers, Dinner says next. AC3 a planned Dinner holds I ate it, the one button of the page. AC4 To set is not on Today; Me still shows it. AC5 no card tells of the new ways; Show me how in the Chef's sheet opens How to. AC6 no strip asks about the lunch; the lunch, opened from Today and from the Plan, asks How do you feel after it? with Answer (F16). AC7 a plate left open: no strip Open; Chef has its dot. AC8 Tomorrow and Earlier are not on Today; the Plan shows those days. AC9 the page fits 390 by 844. AC10 Srpski and German at 360 px. The metric: kinds of block on Today, blocks asking for a tap that are not about today's meals, the page's height. Checks at 390 and at 360 px.",
+   "pass": true,
+   "seconds": 54,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT373 AC1: My goal and Today's meals, nothing else: plan / card meals-card today-meals (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC1: no strip Open, no Next, no What's in the plan, no Tomorrow, no Earlier (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC1: the block is titled Today's meals (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC2: Breakfast, Lunch Eaten 13:45 with its numbers, Dinner next: Breakfast, 07:30 Pick a meal | Lunch, 13:45 Eggs on toast Eaten 13:45 · 279 kcal · 23 g protein | Dinner, 20:00 · next Skyr & Oats Planned · 458 kcal · 38 g protein I ate it (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC2: Dinner is the row outlined as next (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC3: Dinner's row holds I ate it, the one button under My goal: [\"I ate it\"] (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 metric: kinds of block on Today 2 (0.4.6: up to 9); blocks asking for a tap not about today's meals: 0 (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC9, changed by B183: with lunch eaten Today is 844 px without the pictures (fits 844) and 871 px with them (at most 871, accepted) (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373: every row fits (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC3: I ate it logs Dinner as planned (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC3: Dinner's row says Eaten 18:00 (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: the lunch opened from Today asks How do you feel after it? with Answer (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6, F16: the words How did it carry you are gone (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: the question fits (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: Answer shows the three answers: Light and awake / Fine / Heavy, tired (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: the answer is kept with when it was given, as before: {\"how\":\"light\",\"at\":\"2026-11-15T17:00:05.288Z\",\"moment\":{\"meal\":\"Lunch\",\"day\":\"rest\"}} (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: answered, the meal says You felt:, with Change (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC8: the Plan's days row holds tomorrow and the earlier days (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC8: Tomorrow and Earlier are not on Today (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC4: Me still shows what is to set, or that all is set (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC5, DT377 AC9: Show me how opens How to (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC7, DT377 AC10: no strip Open; Plate carries the dot (390 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC1: My goal and Today's meals, nothing else: plan / card meals-card today-meals (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC1: no strip Open, no Next, no What's in the plan, no Tomorrow, no Earlier (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC1: the block is titled Today's meals (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC2: Breakfast, Lunch Eaten 13:45 with its numbers, Dinner next: Breakfast, 07:30 Pick a meal | Lunch, 13:45 Eggs on toast Eaten 13:45 · 279 kcal · 23 g protein | Dinner, 20:00 · next Skyr & Oats Planned · 458 kcal · 38 g protein I ate it (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC2: Dinner is the row outlined as next (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC3: Dinner's row holds I ate it, the one button under My goal: [\"I ate it\"] (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 metric: kinds of block on Today 2 (0.4.6: up to 9); blocks asking for a tap not about today's meals: 0 (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373: every row fits (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC3: I ate it logs Dinner as planned (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC3: Dinner's row says Eaten 18:00 (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: the lunch opened from Today asks How do you feel after it? with Answer (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6, F16: the words How did it carry you are gone (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: the question fits (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC8: the Plan's days row holds tomorrow and the earlier days (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC6: the lunch opened in the Plan asks How do you feel after it? (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC8: Tomorrow and Earlier are not on Today (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC4: Me still shows what is to set, or that all is set (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC5, DT377 AC9: Show me how opens How to (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC7, DT377 AC10: no strip Open; Plate carries the dot (360 px)"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: sr-Latn Today's meals, three rows: Današnji obroci"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: every word fits in sr-Latn at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: no English left on Today in sr-Latn"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: the Chef's question fits in sr-Latn at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: de Today's meals, three rows: Heutige Mahlzeiten"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: every word fits in de at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: no English left on Today in de"
+    },
+    {
+     "ok": true,
+     "text": "DT373 AC10: the Chef's question fits in de at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "save check: 177 account writes from 7 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  }
+ ],
+ "reduced": "Light: DT378 adds the manifest and two addresses; nothing stored changes"
+}
