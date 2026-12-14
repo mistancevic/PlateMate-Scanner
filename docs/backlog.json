@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.13",
     "0.4.12",
     "0.4.11",
     "0.4.10",
@@ -346,12 +347,14 @@
       "id": "DT378",
       "title": "Chef Mealan installs as an app: full screen from the start, shortcuts on its icon",
       "epic": "ops",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.13",
       "board": "Stories331",
       "where": "Page 6",
       "why": "Coach Milan 14 December 2026, 23:10 to 23:28: are we able to create a widget for Android; whatever is possible; the live app is on his home screen as an icon and shortcut, and since a recent change it is full screen only after a scroll. Found: chefmealan.com has never had a web app manifest, so Chrome keeps the icon as a plain shortcut and opens it in its own frame.",
       "open": [
-        "Drawn 14 December 2026, 23:30 to 23:50, as board Stories331 on canvas Page 6: as it is on his phone (his screenshots), new: installed, full screen from the start, a long press on the icon with Plate, Barcode, Chef (drawn: Android's own menu). 8 ACs, checks Light, release 0.4.13. A real widget with live numbers needs a native app: looked at, not chosen. Waits for the Go."
+        "Drawn 14 December 2026, 23:30 to 23:50, as board Stories331 on canvas Page 6: as it is on his phone (his screenshots), new: installed, full screen from the start, a long press on the icon with Plate, Barcode, Chef (drawn: Android's own menu). 8 ACs, checks Light, release 0.4.13. A real widget with live numbers needs a native app: looked at, not chosen. Waits for the Go.",
+        "Go 14 December 2026, 23:48. Built as 0.4.13 (merge af1713c03b): public/manifest.webmanifest (id /, start_url /today, standalone, #EEF3FC, icons 192, 512 and a maskable 512, shortcuts Plate /plate, Barcode /today?camera=barcode, Chef /today?chef, names in Srpski and German through name_localized), its link in index.html, the shortcut icons from the bottom menu's, App.tsx reads ?camera=barcode and ?chef at the first render and cleans the address. Checks Light: 875 unit tests, the build, 14 of 14 walkthroughs (install.cjs new, 22 checks, Chrome's own installability check through DevTools). Not shown by any run: the install and Android's long-press menu."
       ]
     },
     {
