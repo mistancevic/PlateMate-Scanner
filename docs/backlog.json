@@ -343,6 +343,18 @@
       ]
     },
     {
+      "id": "DT378",
+      "title": "Chef Mealan installs as an app: full screen from the start, shortcuts on its icon",
+      "epic": "ops",
+      "state": "next",
+      "board": "Stories331",
+      "where": "Page 6",
+      "why": "Coach Milan 14 December 2026, 23:10 to 23:28: are we able to create a widget for Android; whatever is possible; the live app is on his home screen as an icon and shortcut, and since a recent change it is full screen only after a scroll. Found: chefmealan.com has never had a web app manifest, so Chrome keeps the icon as a plain shortcut and opens it in its own frame.",
+      "open": [
+        "Drawn 14 December 2026, 23:30 to 23:50, as board Stories331 on canvas Page 6: as it is on his phone (his screenshots), new: installed, full screen from the start, a long press on the icon with Plate, Barcode, Chef (drawn: Android's own menu). 8 ACs, checks Light, release 0.4.13. A real widget with live numbers needs a native app: looked at, not chosen. Waits for the Go."
+      ]
+    },
+    {
       "id": "DT377",
       "title": "The bottom menu: Today, Plan, Plate, Recipes, Explorer, Chef; the Plate is one tap again",
       "epic": "plate",
