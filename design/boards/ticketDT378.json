@@ -2,7 +2,7 @@
  "id": "DT378",
  "title": "Chef Mealan installs as an app: full screen from the start, shortcuts on its icon",
  "short": "A web app manifest: the icon on the home screen opens the app full screen from the start, and a long press on it offers Plate, Barcode, Chef. Nothing stored changes. Release 0.4.13",
- "rel": "Drawn 14 December 2026; waiting for Coach Milan's Go",
+ "rel": "Go 14 December 2026, 23:48; built as 0.4.13",
  "story": "When I open Chef Mealan from my home screen, I want it to open as an app, whole, and to jump straight to what I do most, so that it feels like my app and not a web page.",
  "ac": [
   {
@@ -56,7 +56,7 @@
  "details": [
   "Coach Milan, 14 December 2026: 23:10 are we able to create a widget for Android; 23:22 whatever is possible; I already have the live app on the home screen as an icon and shortcut; a recent change: no more full screen from the start, only after the scroll; 23:28 Yes, draw it.",
   "Found: the app has never had a web app manifest (main and its history back to September). Chrome keeps such an icon as a plain shortcut and opens it in its own frame: the name, the address and ⋮ on top, gone only after a scroll (DT378.1b, 1c, his phone). Our code did not change this; the change he saw is most likely Chrome's.",
-  "The manifest: name Chef Mealan, short_name Chef Mealan, start_url /today, scope /, display standalone, theme and background #EEF3FC, icons 192 and 512 (the ones there; a maskable one with a safe margin, so Android does not cut the toque), shortcuts Plate (/plate), Barcode (/plate?camera=barcode, new), Chef (/today?chef, new), each with its icon from the bottom menu.",
+  "The manifest: name Chef Mealan, short_name Chef Mealan, start_url /today, scope /, display standalone, theme and background #EEF3FC, icons 192 and 512 (the ones there; a maskable one with a safe margin, so Android does not cut the toque), shortcuts Plate (/plate), Barcode (/today?camera=barcode, new: closing the camera leaves me on Today), Chef (/today?chef, new), each with its icon from the bottom menu.",
   "The shortcuts' words: Plate, Barcode, Chef, in English; Tanjir, Bar kod, Chef in Srpski; Teller, Barcode, Chef in German. No new line in the app: they are the bottom menu's and the camera's words, given to the manifest in its own languages (Chrome 148 and later).",
   "Once for each person: remove the old icon, then Chrome's menu, Install app. A shortcut does not turn into an installed app by itself. How to (the menu) gets no new page in this ticket.",
   "Looked at, not chosen: a real widget with live numbers (kcal left, the next meal). Android widgets need a native app (Play Store, signing, a way for the widget to read the account). A project of its own, after pricing and OP8.",

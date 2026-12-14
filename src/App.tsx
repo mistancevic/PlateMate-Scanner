@@ -2899,6 +2899,22 @@ export default function App() {
     camBack.current = tab === "journey" && !menuSection ? null : tab;
     setTalkOpen(false); setMenuSection(null); setTab("journey"); setMode(m); setCamera(true);
   };
+  // DT378 (0.4.13, board Stories331): the installed app's icon offers Plate (/plate), Barcode (/today?camera=barcode) and Chef
+  // (/today?chef). Read at the first render, before the app rewrites its address; acted on once; the address is cleaned so
+  // Back and a reload do not open them again.
+  const shortcut = useRef<"barcode" | "chef" | null | undefined>(undefined);
+  if (shortcut.current === undefined) {
+    const q = typeof location !== "undefined" ? new URLSearchParams(location.search) : new URLSearchParams();
+    shortcut.current = q.get("camera") === "barcode" ? "barcode" : q.has("chef") ? "chef" : null;
+  }
+  useEffect(() => {
+    const sc = shortcut.current; if (!sc) return;
+    shortcut.current = null;
+    const q = new URLSearchParams(location.search); q.delete("camera"); q.delete("chef");
+    history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : ""));
+    if (sc === "barcode") camAt("barcode");
+    else { setTalkAsk(null); setTalkOpen(true); }
+  });
   const plateTiles = [
     { id: "barcode", icon: CAM_ICON.barcode, label: w("camera.modeBarcode"), pick: () => { setHoldMenu(null); camAt("barcode"); } },
     { id: "label", icon: CAM_ICON.label, label: w("camera.modeLabel"), pick: () => { setHoldMenu(null); camAt("label"); } },

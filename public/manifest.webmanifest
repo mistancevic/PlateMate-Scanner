@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "Chef Mealan",
+  "short_name": "Chef Mealan",
+  "description": "Chef Mealan plans your meals with you and finds the meal that still fits your numbers.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EEF3FC",
+  "theme_color": "#EEF3FC",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plate",
+      "name_localized": { "sr": "Tanjir", "sr-Latn": "Tanjir", "de": "Teller" },
+      "url": "/plate",
+      "icons": [{ "src": "/shortcut-plate-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Barcode",
+      "name_localized": { "sr": "Bar kod", "sr-Latn": "Bar kod", "de": "Barcode" },
+      "url": "/today?camera=barcode",
+      "icons": [{ "src": "/shortcut-barcode-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Chef",
+      "name_localized": { "sr": "Chef", "sr-Latn": "Chef", "de": "Chef" },
+      "url": "/today?chef",
+      "icons": [{ "src": "/shortcut-chef-96.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ]
+}

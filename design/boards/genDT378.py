@@ -12,7 +12,7 @@ t = T("DT378", json.load(open(f"{HERE}/assetsDT378.json")), json.load(open(f"{HE
 tk = json.load(open(f"{HERE}/ticketDT378.json"))
 words = table(["Shortcut", "English", "Srpski", "German", "Opens"], [
   ["1", "Plate", "Tanjir", "Teller", "/plate"],
-  ["2", "Barcode", "Bar kod", "Barcode", "/plate?camera=barcode (new)"],
+  ["2", "Barcode", "Bar kod", "Barcode", "/today?camera=barcode (new)"],
   ["3", "Chef", "Chef", "Chef", "/today?chef (new)"]])
 card = [
   ("What this is", "A ticket opened at Coach Milan's word, 14 December 2026, after he asked for an Android widget. Release 0.4.13."),
@@ -25,7 +25,7 @@ card = [
   ("Now", "His home screen holds the icon (DT378.1a). A tap opens Today under Chrome's bar: Chef Mealan, chefmealan.com, ⋮ (1b). After a scroll the bar is gone (1c)."),
   ("Proposed", "A web app manifest. Chrome then offers Install app: the icon opens the app full screen from the start (DT378.2), and a long press on it offers Plate, Barcode and Chef (DT378.3 to 5), the same doors as the bottom menu and its holds. Once for each person: remove the old icon and install from Chrome's menu."),
   ("Looked at, not chosen", "A real widget with live numbers on the home screen: Android widgets need a native app (Play Store, signing, a safe way for the widget to read the account). A project of its own, after pricing and OP8."),
-  ("Decision", "Waiting for Coach Milan's Go."),
+  ("Decision", "Coach Milan, Go 14 December 2026, 23:48. Built as 0.4.13."),
   ("3. Product model", "No change: the bottom menu (R8) and its doors stay; the icon only opens them."),
   ("4. Words", ""),
   ("The shortcuts", words),
@@ -59,7 +59,7 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1700")); agreeH = int(os.environ.get("AGREE_H", "1000"))
 W = t.X(3) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.13. Waiting for Coach Milan\'s Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.13. Go 14 December 2026, 23:48; built.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT378 Chef Mealan installs as an app: full screen from the start, shortcuts on its icon",
   "Drawn 14 December 2026 by the build chat. As it is: Coach Milan's phone. New: the real app, main 0.4.12; the icon's long-press menu drawn. Kanban: Next.",
