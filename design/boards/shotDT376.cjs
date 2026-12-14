@@ -96,6 +96,34 @@ const WORD = ([value, ph, out, tap, times]) => { const row = document.querySelec
       await note(p.locator(".ps-makes"), "<b>New:</b> the word field, empty. Nothing typed: the recipe makes servings, as today.");
       await shot(p, "n-4b", true); await p.context().close();
     }
+    if (job === "g") {
+      // ---- 14 December 2026, 09:25 (Coach Milan: a serving is specific to the person's goal; draw it): no word field. Makes
+      // stays the cook's count. One calculated line, For your goal, on the recipe's page and on the Steps card: the whole
+      // recipe over my meal's share of my day (mealShare with nothing eaten: 2,000 kcal over three meals is 667 kcal; the
+      // sarma's 1,725 kcal is 3 of them, 1,750 g / 3 is about 585 g). Someone with 2,800 kcal a day: 933 kcal, 2, 875 g.
+      const LINE = ([text, OUT, sel]) => { const a = [...document.querySelectorAll(sel)].find((e) => /makes|ergibt|daje|serving|Portion|porcij/i.test(e.textContent)) || document.querySelector(sel);
+        const d = a.cloneNode(false); d.textContent = text; d.style.cssText += ";display:block;margin-top:6px;" + OUT + ";padding:2px 6px"; a.insertAdjacentElement("afterend", d); return true; };
+      const goal = (kcal, protein) => { const st = stateWith("portions"); st.goals = { ...st.goals, calories: kcal, protein, fats: Math.round(kcal * 0.3 / 9), carbs: Math.round(kcal * 0.45 / 4) }; return st; };
+      p = await open(goal(2000, 140), "/my-recipes"); await toEdit(p);
+      await p.evaluate(LINE, ["For your goal: 3 servings, about 585 g each", OUT, ".rq-label"]);
+      await note(p.locator(".rq-label").last(), "<b>New:</b> calculated from my goal, never typed. My day is about 2,000 kcal, a meal about 667 kcal: the whole recipe gives me 3. The recipe still makes 8, as its cook wrote.");
+      await mark(p.getByRole("button", { name: "Edit recipe" }), TAP); await shot(p, "g-2a", true); await p.context().close();
+      p = await open(goal(2000, 140), "/my-recipes"); await toEdit(p);
+      await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1200);
+      await p.evaluate(LINE, ["For your goal: 3 servings, about 585 g each", OUT, ".ps-each"]);
+      await note(p.locator(".ps-each").last(), "<b>New:</b> the same line under Makes. Makes [8] servings stays as it is: no new field.");
+      await shot(p, "g-2b", true); await p.context().close();
+      p = await open(goal(2800, 180), "/my-recipes"); await toEdit(p);
+      await p.evaluate(LINE, ["For your goal: 2 servings, about 875 g each", OUT, ".rq-label"]);
+      await note(p.locator(".rq-label").last(), "<b>New:</b> the same recipe for someone whose day is about 2,800 kcal: 2 servings. Nothing in the recipe changed.");
+      await shot(p, "g-3a", true); await p.context().close();
+      for (const [lang, k, line] of [["de", "4a", "Für dein Ziel: 3 Portionen, je etwa 585 g"], ["sr-Latn", "4b", "Za tvoj cilj: 3 porcije, oko 585 g svaka"]]) {
+        p = await open(goal(2000, 140), "/my-recipes", 360, lang); await toEdit(p);
+        await p.evaluate(LINE, [line, OUT, ".rq-label"]);
+        console.log(lang, "fits at 360:", await p.locator(".rq-label").last().evaluate((e) => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth + 1));
+        await shot(p, `g-${k}`, true); await p.context().close();
+      }
+    }
     if (job === "x") {
       // ---- DT376.3 new: Edit recipe on the sarma; Makes [8] × [ ]; typed sarma; Update my recipe; the page
       p = await open(stateWith("portions"), "/my-recipes"); await toEdit(p);

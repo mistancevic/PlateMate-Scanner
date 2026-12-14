@@ -361,7 +361,7 @@
     },
     {
       "id": "DT376",
-      "title": "The Plate's Makes names what the recipe makes: Makes 8 sarmas",
+      "title": "A recipe says what it gives me for my goal: For your goal, 3 servings (was: the Plate's Makes names what the recipe makes)",
       "epic": "plate",
       "state": "next",
       "board": "Stories330",
@@ -371,7 +371,8 @@
       "open": [
         "Draw first: Makes [8] [sarmas] on the Plate's Steps card, its words at 390 and 360 px in the three languages.",
         "Drawn 13 December 2026, 18:55 to 19:40 (his word: Yes, 18:54), as board Stories330 on canvas Page 6: Makes [8] [sarmas], a word field after the number; empty it says servings; the line 1 of 8 sarmas (one new line, plate.eachOf); product model 3.3 proposed for the word The Plate. 9 ACs, checks Full, release 0.4.12. Waits for the Go.",
-        "Redrawn 14 December 2026, 08:55 to 09:30 (his words 08:52: a word typed after a number may mislead plural with singular; 08:55: draw it, universal, not much time): Makes [8] × [sarma], the word for one; the line 1 sarma, the same for every recipe (1 serving); the page 8 × sarma. Three new lines. The first drawing stays on the board as looked at, not chosen (DT376.6). Waits for the Go."
+        "Redrawn 14 December 2026, 08:55 to 09:30 (his words 08:52: a word typed after a number may mislead plural with singular; 08:55: draw it, universal, not much time): Makes [8] × [sarma], the word for one; the line 1 sarma, the same for every recipe (1 serving); the page 8 × sarma. Three new lines. The first drawing stays on the board as looked at, not chosen (DT376.6). Waits for the Go.",
+        "Turned 14 December 2026, 09:02 to 09:25 (his words: why the word sarma; general wording and calculations; a serving may be 1.5; chicken soup; it should be specific to the person's goal, 8 servings for your goal, different for someone else, without complexity; Draw it). Redrawn 09:25 to 09:50: no word field; Makes stays the cook's count; one calculated line on the recipe's page and the Steps card, For your goal: 3 servings, about 585 g each (mealShare with nothing eaten, and yourPortions, R12); nothing stored. One new line, recipe.forYourGoal. Product model 3.3 proposed (6. Who handles what, the row Table). 8 ACs, checks Middle. Both word-field drawings stay on the board as looked at, not chosen (DT376.5 to DT376.7). Waits for the Go."
       ]
     },
     {

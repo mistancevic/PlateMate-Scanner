@@ -9,59 +9,60 @@ GN.CH["new"] = ("#2a72d9", "New, drawn for your approval")
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT376", json.load(open(f"{HERE}/assetsDT376.json")), json.load(open(f"{HERE}/sizesDT376.json")))
 tk = json.load(open(f"{HERE}/ticketDT376.json"))
-model = table(["The Plate", "Text"], [
-  ["Now (3.2)", "... Steps written: it is a recipe (R1, R3), and Makes [ ] portions comes with the steps, with each portion's numbers; ..."],
-  ["Proposed (3.3)", "... Steps written: it is a recipe (R1, R3), and Makes [ ] × [ ] comes with the steps: how many, and the word for one, servings or my own word (sarma), kept as I typed it in every language; with each portion's numbers; ..."]])
+model = table(["6. Who handles what, the row Table", "Meal, on the Plate", "Recipe"], [
+  ["Now (3.2)", "My portion, my numbers", "How many portions it makes"],
+  ["Proposed (3.3)", "My portion, my numbers", "How many portions it makes: the cook's count, the same for everyone. For my goal the app calculates how many it gives me and how big one is; that is shown, never stored"]])
 lines = table(["Line", "English", "Srpski (confirmed by Claude)", "German (Beta)"], [
-  ["plate.oneOf (new, in place of Each serving)", "1 {one}: {kcal} kcal · {protein} g protein", "1 {one}: {kcal} kcal · {protein} g proteina", "1 {one}: {kcal} kcal · {protein} g Protein"],
-  ["recipe.wholeMakesX (new, my own word)", "The whole recipe makes {n} × {one} · 1 {one} {kcal} kcal", "Ceo recept daje {n} × {one} · 1 {one} {kcal} kcal", "Das ganze Rezept ergibt {n} × {one} · 1 {one} {kcal} kcal"],
-  ["recipe.servingsX (new, my own word)", "{n} × {one}", "{n} × {one}", "{n} × {one}"]])
+  ["recipe.forYourGoal (new)", "For your goal: {n} servings, about {grams} g each", "Za tvoj cilj: {n} porcije, oko {grams} g svaka", "Für dein Ziel: {n} Portionen, je etwa {grams} g"]])
 card = [
-  ("What this is", "A ticket opened at the build of DT366, at Coach Milan's word, 13 December 2026. Release 0.4.12."),
+  ("What this is", "A ticket opened at the build of DT366 for the Plate's Makes; turned on 14 December 2026, at Coach Milan's word, from a word of one's own to what a recipe gives me for my goal. Release 0.4.12."),
   ("1. The request", ""),
-  ("Opportunity", "<b>Where it comes from:</b> Coach Milan, 13 December 2026, at the build of DT366: merge as drawn, and a ticket for the unit. <b>The job:</b> write down what a dish makes in the cook's own word. <b>What stood in the way:</b> could not do it, the feature is missing: the recipe page's edit had Of what (DT80); DT366 retired that edit, and the Plate's Makes takes the number only. <b>Why now:</b> every recipe written in Recipe builder since DT364 makes servings."),
-  ("Problem", "A sarma recipe says it makes 8 servings. Nothing on the Plate lets me say sarmas."),
+  ("Opportunity", "<b>Where it comes from:</b> Coach Milan's own look at the first two drawings, 14 December 2026. <b>The job:</b> know what a recipe gives me. <b>What stood in the way:</b> did not understand it: 8 servings is the cook's count; my serving follows my goal, and a typed word (sarmas) fits one dish and not a soup. <b>Why now:</b> before a word field is built that would not hold for most recipes."),
+  ("Problem", "A recipe says it makes 8 servings. That is not 8 for me: for my goal a meal may be four sarmas. For a soup there is no word to count at all."),
   ("Story", tk["story"]),
-  ("In Coach Milan's words", "13 December, at DT366's build: merge as drawn; naming the unit is a ticket of its own. 18:52: brainstorm DT376, and suggest your idea. 18:54: Yes, draw it. 14 December, 08:52: if I type 1 after 8, there is only the manual word, which may mislead plural with singular. 08:55: Draw it. I don't want to spend much time here. This should be somehow universal."),
+  ("In Coach Milan's words", "14 December, 09:02: why do we need the wording sarma; we need general wording and calculations; maybe a serving is 1.5; if I cook chicken soup, what is it then. 09:15: it should be specific to the person's goal: 8 servings for your goal, but different for someone else; how do we point that out and not bring complexity. 09:25: Draw it."),
   ("2. The solution and the decision", ""),
-  ("Now, main 0.4.11", "Makes [8] servings on the Steps card: the number is a field, the word is fixed. A recipe keeps the word it has (DT376.1b). A new recipe makes servings (DT376.2b)."),
-  ("Proposed", "Makes [8] × [sarma]: the number, ×, and a field for the word for one. Empty, it says serving in light grey. A typed word is the cook's own and stays as typed in every language (DT243). With ×, no number makes the word wrong: 1 × sarma, 8 × sarma, 12 × sarma. The line under it: 1 sarma: 216 kcal · 14 g protein, the same line for every recipe (1 serving). The page: The whole recipe makes 8 × sarma (DT376.3)."),
-  ("Looked at, not chosen", "Makes [8] [sarmas] with 1 of 8 sarmas (drawn 13 December, DT376.6): the word must agree with the number, and the app cannot change a word I typed; 8 to 1 leaves 1 sarmas (Coach Milan, 14 December 08:52). A choice of Servings, Pieces and My own word: one more tap. Adding an s, as Of what did: wrong in Srpski and German."),
+  ("Now, main 0.4.11", "The page: The whole recipe makes 8 servings · one serving 216 kcal. The Plate: Makes [8] servings, Each serving: 216 kcal · 14 g protein (DT376.1)."),
+  ("Proposed", "Two numbers that never mix. Makes 8 is the cook's fact, stored, the same for everyone. Under it one calculated line: For your goal: 3 servings, about 585 g each (DT376.2). Someone with a bigger day reads 2 servings, about 875 g each (DT376.3). No field, nothing to set, nothing stored. A soup works the same: the serving is a weight."),
+  ("How it is calculated", "My day's target over my day's meals gives a meal: 2,000 kcal over three meals is about 667 kcal. The whole recipe, 1,725 kcal, is 3 of them; 1,750 g over 3 is about 585 g. The app has both parts already (a meal's share of the day; the whole recipe in my portions, R12)."),
+  ("Looked at, not chosen", "A word field: Makes [8] × [sarma] (DT376.5, DT376.6) and Makes [8] [sarmas] (DT376.7). A typed word fits one dish, must agree with the number, and says nothing about my goal."),
   ("Decision", "Waiting for Coach Milan's Go."),
   ("3. Product model: proposed change", ""),
-  ("The word The Plate", model),
+  ("Who handles what", model),
   ("4. Words", ""),
-  ("Three new lines", lines),
+  ("One new line", lines),
 ]
-t.card("The Plate's Makes names what the recipe makes", card)
+t.card("A recipe says what it gives me for my goal", card)
 y = 30
-y = t.band(y, "The app as it is, main 0.4.11: Makes takes the number; the word is fixed", 4)
+y = t.band(y, "The app as it is, main 0.4.11: a recipe makes 8 servings, the cook's count, for everyone", 4)
 y = t.row(y, 1, "Edit recipe", "a sarma that makes 8 servings", [
-  ("a", "a-1a", "The sarma's page", "now", "The whole recipe makes 8 servings. Edit recipe opens the Plate as Recipe builder (DT366)."),
-  ("b", "a-1b", "The Plate, Steps", "now", "Makes [8] servings (grey outline): the number is a field; servings is not. No place to say sarmas.")],
+  ("a", "a-1a", "The sarma's page", "now", "The whole recipe makes 8 servings · one serving 216 kcal. Nothing says what it gives me."),
+  ("b", "a-1b", "The Plate, Steps", "now", "Makes [8] servings. Each serving: 216 kcal · 14 g protein.")],
   ["Edit recipe"])
-y = t.row(y, 2, "New recipe", "from the hold on Recipes", [
-  ("a", "a-2a", "Add a recipe", "now", "A hold on Recipes: New recipe, Screenshot, Link."),
-  ("b", "a-2b", "The Plate, empty", "now", "Makes [ ] servings: the word is fixed.")],
-  ["New recipe"])
-y = t.band(y, "New: Makes [8] × [sarma], the word for one", 4)
-y = t.row(y, 3, "Edit recipe", "the sarma gets its own word", [
-  ("a", "a-1a", "The sarma's page", "same", "As it is: The whole recipe makes 8 servings."),
-  ("b", "x-3b", "The Plate, Steps", "new", "<b>New:</b> Makes [8] × [ ]: a field for the word for one. Empty, it says serving in light grey. The line: 1 serving."),
-  ("c", "x-3c", "sarma typed", "new", "<b>New:</b> sarma, as I typed it. The line: 1 sarma: 216 kcal · 14 g protein. Update my recipe and Save as a new one show (R4)."),
-  ("d", "x-3d", "The page after", "new", "<b>New:</b> The whole recipe makes 8 × sarma · 1 sarma 216 kcal; Servings, 8 × sarma.")],
-  ["Edit recipe", "the word field", "Update my recipe"])
-y = t.row(y, 4, "New recipe", "nothing typed", [
-  ("a", "a-2a", "Add a recipe", "same", "As it is."),
-  ("b", "x-4b", "The Plate, empty", "new", "<b>New:</b> Makes [ ] × [ ], serving in light grey. Nothing typed: the recipe makes servings, as today.")],
-  ["New recipe"])
-y = t.row(y, 5, "German and Srpski, 360 px", "the word as typed; the row fits", [
-  ("a", "x-5a", "German", "new", "Ergibt [8] × [Sarma]. 1 Sarma: 216 kcal · 14 g Protein. The row fits at 360 px."),
-  ("b", "x-5b", "Srpski", "new", "Daje [8] × [sarma]. 1 sarma: 216 kcal · 14 g proteina. The row fits at 360 px.")],
+y = t.band(y, "New: For your goal, one calculated line", 4)
+y = t.row(y, 2, "My goal", "a day of about 2,000 kcal, three meals", [
+  ("a", "g-2a", "The sarma's page", "new", "<b>New:</b> For your goal: 3 servings, about 585 g each. Calculated, never typed. The recipe still makes 8."),
+  ("b", "g-2b", "The Plate, Steps", "new", "<b>New:</b> the same line under Each serving. Makes [8] servings stays: no new field.")],
+  ["Edit recipe"])
+y = t.row(y, 3, "Someone else's goal", "a day of about 2,800 kcal", [
+  ("a", "g-3a", "The sarma's page", "new", "<b>New:</b> For your goal: 2 servings, about 875 g each. The same recipe; nothing in it changed.")],
   [])
-y = t.band(y, "Looked at, not chosen (drawn 13 December): Makes [8] [sarmas], 1 of 8 sarmas. The word must agree with the number", 4)
-y = t.row(y, 6, "The first drawing", "kept, not chosen", [
-  ("a", "n-3c", "sarmas typed", "now", "Makes [8] [sarmas], 1 of 8 sarmas. Change 8 to 1 and it reads 1 sarmas (Coach Milan, 14 December 08:52)."),
+y = t.row(y, 4, "German and Srpski, 360 px", "the line fits", [
+  ("a", "g-4a", "German", "new", "Für dein Ziel: 3 Portionen, je etwa 585 g."),
+  ("b", "g-4b", "Srpski", "new", "Za tvoj cilj: 3 porcije, oko 585 g svaka.")],
+  [])
+y = t.band(y, "Looked at, not chosen: a word of one's own for what the recipe makes (drawn 13 and 14 December)", 4)
+y = t.row(y, 5, "Makes [8] × [sarma]", "the word for one; drawn 14 December", [
+  ("a", "x-3b", "The Plate, Steps", "now", "Makes [8] × [ ]: a field for the word for one."),
+  ("b", "x-3c", "sarma typed", "now", "1 sarma: 216 kcal. A word fits one dish; a soup has none."),
+  ("c", "x-3d", "The page after", "now", "The whole recipe makes 8 × sarma.")],
+  ["the word field", "Update my recipe"])
+y = t.row(y, 6, "New recipe with the word field", "drawn 14 December", [
+  ("a", "a-2a", "Add a recipe", "now", "As it is: New recipe, from the hold on Recipes."),
+  ("b", "x-4b", "The Plate, empty", "now", "Makes [ ] × [ ], the word field empty.")],
+  ["New recipe"])
+y = t.row(y, 7, "Makes [8] [sarmas]", "drawn 13 December", [
+  ("a", "n-3c", "sarmas typed", "now", "1 of 8 sarmas. Change 8 to 1 and it reads 1 sarmas."),
   ("b", "n-5b", "Srpski", "now", "Daje [8] [sarmi]. The plural fits only this number.")],
   [])
 rowsEnd = y
@@ -70,6 +71,6 @@ W = t.X(4) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.12. Waiting for Coach Milan\'s Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
-write(t, sys.argv[1], "DT376 The Plate's Makes names what the recipe makes: Makes 8 × sarma",
-  "Drawn 13 December 2026, redrawn 14 December 2026 by the build chat. Pictures from the real app, main 0.4.11; the word field and × drawn into it. Kanban: Next.",
+write(t, sys.argv[1], "DT376 A recipe says what it gives me for my goal: For your goal, 3 servings",
+  "Drawn 13 December 2026, redrawn 14 December 2026 by the build chat. Pictures from the real app, main 0.4.11; the line drawn into it. Kanban: Next.",
   W, end + 40, legend("Left: the request, the decision, the product model, the words. Right: the app as it is, then the new flow. Bottom: the agreement."))

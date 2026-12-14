@@ -1,69 +1,65 @@
 {
  "id": "DT376",
- "title": "The Plate's Makes names what the recipe makes: Makes 8 × sarma",
- "short": "On the Plate's Steps card, Makes [8] × [sarma]: a field for the word for one. Empty, it is serving, the app's word. A word I type is mine, kept as typed in every language; the line under it says 1 sarma. Release 0.4.12",
- "rel": "Drawn 13 December 2026, redrawn 14 December 2026 (×, the word for one); waiting for Coach Milan's Go",
- "story": "When I write down how a dish is made, I want to say what it makes in my own word, so that the recipe reads the way I cook it: 8 sarmas, not 8 servings.",
+ "title": "A recipe says what it gives me for my goal: For your goal, 3 servings",
+ "short": "One calculated line on a recipe's page and on the Plate's Steps card: For your goal: 3 servings, about 585 g each. Makes stays the cook's count; no new field; nothing stored. Release 0.4.12",
+ "rel": "Drawn 13 December 2026, redrawn 14 December 2026 (For your goal); waiting for Coach Milan's Go",
+ "story": "When I look at a recipe, I want to know what it gives me for my goal, so that I can plan and cook it without calculating, whatever the dish is and whoever wrote it.",
  "ac": [
   {
    "id": "AC1",
-   "title": "The word for one",
-   "text": "Given the Plate as Recipe builder with the sarma's steps, when I look at the Steps card, then it reads Makes [8] × [ ]: the number, ×, and a field for the word for one, in one row"
+   "title": "On the recipe's page",
+   "text": "Given my day is about 2,000 kcal over three meals, and a sarma recipe of 1,725 kcal and 1,750 g that makes 8 servings, when I open its page, then under The whole recipe makes 8 servings it says For your goal: 3 servings, about 585 g each"
   },
   {
    "id": "AC2",
-   "title": "Nothing typed",
-   "text": "Given the word field empty, when I look at it, then it shows serving in light grey, in my language, the line under it says 1 serving: 216 kcal · 14 g protein, and the recipe makes servings, as today"
+   "title": "On the Plate",
+   "text": "Given the same recipe open on the Plate as Recipe builder, when I look at the Steps card, then the same line stands under Each serving, and it follows the foods as I change them"
   },
   {
    "id": "AC3",
-   "title": "My own word",
-   "text": "Given Makes 8, when I type sarma, then the line under the row says 1 sarma: 216 kcal · 14 g protein"
+   "title": "Someone else's goal",
+   "text": "Given the same recipe and a day of about 2,800 kcal, when that person opens the page, then it says For your goal: 2 servings, about 875 g each, and the recipe still makes 8 servings"
   },
   {
    "id": "AC4",
-   "title": "Any number reads right",
-   "text": "Given sarma typed, when I change 8 to 1 or to 12, then the row reads 1 × sarma or 12 × sarma, and the line still says 1 sarma"
+   "title": "Makes stays the cook's",
+   "text": "Given the line shows, when I look at Makes, The whole recipe makes and Servings, then they are as today: the cook's count, nothing new to type"
   },
   {
    "id": "AC5",
-   "title": "Kept only when I say so",
-   "text": "Given a recipe of mine that makes 8 servings, when I type sarma on the Plate, then Update my recipe and Save as a new one show, and the saved recipe still says servings until I tap one of them (R4)"
+   "title": "One serving",
+   "text": "Given a recipe of 600 kcal and a meal of about 667 kcal, when I open its page, then it says For your goal: 1 serving, about 480 g, with the recipe's own weight"
   },
   {
    "id": "AC6",
-   "title": "After Update my recipe",
-   "text": "Given sarma typed, when I tap Update my recipe, then the recipe page says The whole recipe makes 8 × sarma · 1 sarma 216 kcal, and Servings says 8 × sarma; after the app closes and opens it still does"
+   "title": "No goal, no line",
+   "text": "Given no goal set, when I open a recipe, then the line is not there and the page is as today"
   },
   {
    "id": "AC7",
-   "title": "As I typed it",
-   "text": "Given a recipe that makes 8 × sarma, when the app is in Srpski or German, then the field, the line and the page say sarma as I typed it: no added s, no translation"
+   "title": "Nothing stored",
+   "text": "Given the line shows, when the app closes and opens, or my goal changes, then the recipe is unchanged and the line follows my goal"
   },
   {
    "id": "AC8",
-   "title": "A word the recipe has",
-   "text": "Given a recipe read by Chef Mealan as 12 pieces, or one saved before as 8 sarmas, when Edit recipe opens the Plate, then the field shows piece in my language, or sarmas as it was typed then, and nothing changes until I change it"
-  },
-  {
-   "id": "AC9",
    "title": "Srpski and German",
-   "text": "Given Srpski or German at 360 px, when I look at the Makes row, its line and the page, then every word fits"
+   "text": "Given Srpski or German at 360 px, when I open the page and the Steps card, then the line fits: Za tvoj cilj: 3 porcije, oko 585 g svaka; Für dein Ziel: 3 Portionen, je etwa 585 g"
   }
  ],
- "checks": "Full: the word is stored in the recipe (data first). Unit tests, the build, a new walkthrough (makes-word.cjs: AC1 to AC9 at 390 and 360, the app closed and opened after Update my recipe, an account in memory), all walkthroughs, the German sweep (three new lines). About 50 minutes.",
+ "checks": "Middle: Recipes and the Plate; a calculated line, nothing stored changes. Unit tests (the calculation), the build, a new walkthrough (for-your-goal.cjs: AC1 to AC8 at 390 and 360, the app closed and opened), the walkthroughs of Recipes and the Plate, the German sweep (one new line). About 20 minutes.",
  "unchanged": [
-  "The number field of Makes, and each portion's numbers.",
-  "Update my recipe, Save as a new one, Save to My recipes: when they show and what they keep (R4).",
-  "A recipe's page, its Servings card and The whole recipe makes line: they already name the recipe's word.",
-  "Recipes read by Chef Mealan that say servings or pieces: they keep the app's word, shown in my language.",
-  "Nothing stored changes until I tap Update my recipe, Save as a new one or Save to My recipes."
+  "Makes on the Plate, The whole recipe makes and the Servings card on the page: the cook's count.",
+  "A recipe's own word (pieces, sarmas) where it has one.",
+  "What you make on the Plate, for a recipe put into a meal: it already counts the whole recipe in that meal's size (R12).",
+  "Fit to my target, and what I log: my portion (R2).",
+  "Nothing stored changes."
  ],
  "details": [
-  "Coach Milan, 13 December 2026: 18:52 brainstorm DT376, and suggest your idea; 18:54 Yes, draw it. 14 December: 08:52 a word typed after a number can be plural or singular and mislead; 08:55 draw it, universal, and do not spend much time here.",
-  "The word field is the number field's twin, 120 px at 390 and 100 px at 360, with × between them; aria-label What it makes (make.whatItMakes). Its light grey word is the app's serving in the app's language (recipe.unit.portions for one).",
-  "Stored as typed, trimmed: the word for one. Empty stores portions, the app's word, which the app writes in its own forms (8 servings, 1 serving) in every language. A word saved before DT376 (Of what, DT80, plural) shows as it is, 8 × sarmas, until the cook changes it.",
-  "Three new lines: plate.oneOf 1 {one}: {kcal} kcal · {protein} g protein (for every recipe, servings too); recipe.wholeMakesX The whole recipe makes {n} × {one} · 1 {one} {kcal} kcal; recipe.servingsX {n} × {one}. Srpski and German in the card.",
-  "The board's new screens are the real app, 0.4.11, with the field, × and the lines drawn in; DT376.3d is the real recipe page with its two lines drawn as ×."
+  "Coach Milan, 14 December 2026: 09:02 why the word sarma; general wording and calculations; a serving may be 1.5; what about chicken soup. 09:15 it should be specific to the person's goal: 8 servings for your goal, different for someone else; point that out without complexity. 09:25 Draw it.",
+  "The calculation exists: a meal's share of the day (mealShare, makeMeal.ts) with nothing eaten, and the whole recipe counted in it (yourPortions, R12). n is the whole recipe's kcal over that share, rounded, at least 1; the weight is the recipe's weight over n, rounded to 5 g.",
+  "The meal is a full meal of my day (not a snack). The day is today's numbers.",
+  "The weight is the foods' as listed, mostly raw; water counts only if it is on the plate.",
+  "One new line, recipe.forYourGoal, with its forms for 1 and more. English: For your goal: {n} servings, about {grams} g each (1 serving, about {grams} g). Srpski: Za tvoj cilj: {n} porcije, oko {grams} g svaka (1 porcija, oko {grams} g; 5 and more: porcija). German, Beta: Für dein Ziel: {n} Portionen, je etwa {grams} g (1 Portion, etwa {grams} g).",
+  "The board's new screens are the real app, 0.4.11, with the line drawn in; its numbers are calculated with the app's own mealShare."
  ]
 }
