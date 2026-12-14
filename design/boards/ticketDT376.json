@@ -1,57 +1,57 @@
 {
  "id": "DT376",
- "title": "The Plate's Makes names what the recipe makes: Makes 8 sarmas",
- "short": "On the Plate's Steps card, a field for the word after the number: Makes [8] [sarmas]. Empty, it is servings, the app's word. A word I type is mine, kept as typed in every language; the line under it says 1 of 8 sarmas. Release 0.4.12",
- "rel": "Drawn 13 December 2026; waiting for Coach Milan's Go",
+ "title": "The Plate's Makes names what the recipe makes: Makes 8 × sarma",
+ "short": "On the Plate's Steps card, Makes [8] × [sarma]: a field for the word for one. Empty, it is serving, the app's word. A word I type is mine, kept as typed in every language; the line under it says 1 sarma. Release 0.4.12",
+ "rel": "Drawn 13 December 2026, redrawn 14 December 2026 (×, the word for one); waiting for Coach Milan's Go",
  "story": "When I write down how a dish is made, I want to say what it makes in my own word, so that the recipe reads the way I cook it: 8 sarmas, not 8 servings.",
  "ac": [
   {
    "id": "AC1",
-   "title": "A field for the word",
-   "text": "Given the Plate as Recipe builder with the sarma's steps, when I look at the Steps card, then it reads Makes [8] [ ]: a field for the number and a field for the word, in one row"
+   "title": "The word for one",
+   "text": "Given the Plate as Recipe builder with the sarma's steps, when I look at the Steps card, then it reads Makes [8] × [ ]: the number, ×, and a field for the word for one, in one row"
   },
   {
    "id": "AC2",
    "title": "Nothing typed",
-   "text": "Given the word field empty, when I look at it, then it shows servings in light grey, in my language, and the recipe makes servings, as today"
+   "text": "Given the word field empty, when I look at it, then it shows serving in light grey, in my language, the line under it says 1 serving: 216 kcal · 14 g protein, and the recipe makes servings, as today"
   },
   {
    "id": "AC3",
    "title": "My own word",
-   "text": "Given Makes 8, when I type sarmas, then the line under the row says 1 of 8 sarmas: 216 kcal · 14 g protein"
+   "text": "Given Makes 8, when I type sarma, then the line under the row says 1 sarma: 216 kcal · 14 g protein"
   },
   {
    "id": "AC4",
-   "title": "Kept only when I say so",
-   "text": "Given a recipe of mine that makes 8 servings, when I type sarmas on the Plate, then Update my recipe and Save as a new one show, and the saved recipe still says servings until I tap one of them (R4)"
+   "title": "Any number reads right",
+   "text": "Given sarma typed, when I change 8 to 1 or to 12, then the row reads 1 × sarma or 12 × sarma, and the line still says 1 sarma"
   },
   {
    "id": "AC5",
-   "title": "After Update my recipe",
-   "text": "Given sarmas typed, when I tap Update my recipe, then the recipe page says The whole recipe makes 8 sarmas, and it still does after the app closes and opens"
+   "title": "Kept only when I say so",
+   "text": "Given a recipe of mine that makes 8 servings, when I type sarma on the Plate, then Update my recipe and Save as a new one show, and the saved recipe still says servings until I tap one of them (R4)"
   },
   {
    "id": "AC6",
-   "title": "As I typed it",
-   "text": "Given a recipe that makes 8 sarmas, when the app is in Srpski or German, then the field, the line and the page say sarmas as I typed it: no added s, no translation"
+   "title": "After Update my recipe",
+   "text": "Given sarma typed, when I tap Update my recipe, then the recipe page says The whole recipe makes 8 × sarma · 1 sarma 216 kcal, and Servings says 8 × sarma; after the app closes and opens it still does"
   },
   {
    "id": "AC7",
-   "title": "A word the recipe has",
-   "text": "Given a recipe read by Chef Mealan as 12 pieces, or one saved as 8 sarmas, when Edit recipe opens the Plate, then the field shows pieces in my language, or sarmas, and nothing changes until I change it"
+   "title": "As I typed it",
+   "text": "Given a recipe that makes 8 × sarma, when the app is in Srpski or German, then the field, the line and the page say sarma as I typed it: no added s, no translation"
   },
   {
    "id": "AC8",
-   "title": "Back to servings",
-   "text": "Given sarmas in the field, when I empty it, then it shows servings in light grey and the line under it is Each serving again"
+   "title": "A word the recipe has",
+   "text": "Given a recipe read by Chef Mealan as 12 pieces, or one saved before as 8 sarmas, when Edit recipe opens the Plate, then the field shows piece in my language, or sarmas as it was typed then, and nothing changes until I change it"
   },
   {
    "id": "AC9",
    "title": "Srpski and German",
-   "text": "Given Srpski or German at 360 px, when I look at the Makes row and its line, then every word fits"
+   "text": "Given Srpski or German at 360 px, when I look at the Makes row, its line and the page, then every word fits"
   }
  ],
- "checks": "Full: the word is stored in the recipe (data first). Unit tests, the build, a new walkthrough (makes-word.cjs: AC1 to AC9 at 390 and 360, the app closed and opened after Update my recipe, an account in memory), all walkthroughs, the German sweep (one new line). About 50 minutes.",
+ "checks": "Full: the word is stored in the recipe (data first). Unit tests, the build, a new walkthrough (makes-word.cjs: AC1 to AC9 at 390 and 360, the app closed and opened after Update my recipe, an account in memory), all walkthroughs, the German sweep (three new lines). About 50 minutes.",
  "unchanged": [
   "The number field of Makes, and each portion's numbers.",
   "Update my recipe, Save as a new one, Save to My recipes: when they show and what they keep (R4).",
@@ -60,11 +60,10 @@
   "Nothing stored changes until I tap Update my recipe, Save as a new one or Save to My recipes."
  ],
  "details": [
-  "Coach Milan, 13 December 2026: 18:52 brainstorm DT376, suggest your idea; 18:54 Yes, draw it.",
-  "The word field is the number field's twin, about 128 px wide at 390 and 360, aria-label What it makes (make.whatItMakes). Its light grey word is the app's servings in the app's language (recipe.unit.portions).",
-  "Saved as typed, trimmed. Empty saves portions, the app's word. servings and pieces read by Chef Mealan show in my language; once I type over them the word is mine.",
-  "One new line, plate.eachOf: 1 of {n} {unit}: {kcal} kcal · {protein} g protein. Srpski: 1 od {n} {unit}: {kcal} kcal · {protein} g proteina (no he or she, no one-form of a word I typed). German, Beta: 1 von {n} {unit}: {kcal} kcal · {protein} g Protein.",
-  "The line keeps Each serving while the recipe makes servings (plate.eachServing, no change).",
-  "The board's new screens are the real app, 0.4.11, with the word field and the line drawn in; DT376.3d is the real recipe page with the sarma saved as 8 sarmas."
+  "Coach Milan, 13 December 2026: 18:52 brainstorm DT376, and suggest your idea; 18:54 Yes, draw it. 14 December: 08:52 a word typed after a number can be plural or singular and mislead; 08:55 draw it, universal, and do not spend much time here.",
+  "The word field is the number field's twin, 120 px at 390 and 100 px at 360, with × between them; aria-label What it makes (make.whatItMakes). Its light grey word is the app's serving in the app's language (recipe.unit.portions for one).",
+  "Stored as typed, trimmed: the word for one. Empty stores portions, the app's word, which the app writes in its own forms (8 servings, 1 serving) in every language. A word saved before DT376 (Of what, DT80, plural) shows as it is, 8 × sarmas, until the cook changes it.",
+  "Three new lines: plate.oneOf 1 {one}: {kcal} kcal · {protein} g protein (for every recipe, servings too); recipe.wholeMakesX The whole recipe makes {n} × {one} · 1 {one} {kcal} kcal; recipe.servingsX {n} × {one}. Srpski and German in the card.",
+  "The board's new screens are the real app, 0.4.11, with the field, × and the lines drawn in; DT376.3d is the real recipe page with its two lines drawn as ×."
  ]
 }

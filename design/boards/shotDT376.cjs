@@ -1,4 +1,7 @@
-// DT376 (build chat, 13 December 2026): the Plate's Makes names what the recipe makes: Makes [8] [sarmas].
+// DT376 (build chat, 13 December 2026): the Plate's Makes names what the recipe makes. Redrawn 14 December 2026 at Coach
+// Milan's word (08:52: a word typed after a number can be plural or singular and mislead; 08:55: draw it, universal): the
+// field takes the word for one, and the row is Makes [8] × [sarma]; the line under it is 1 sarma. The first drawing (job n,
+// Makes [8] [sarmas], 1 of 8 sarmas) is kept on the board as looked at, not chosen; job x draws the new one.
 // a-*: the app as it is, main 0.4.11. DT376.1: Edit recipe on a sarma that makes 8 servings; the Steps card's Makes takes
 // the number only. DT376.2: New recipe; Makes [ ] servings, the word fixed.
 // n-*: new, drawn into the real Plate: a word field after the number (empty: servings, the app's word, light grey), the line
@@ -22,8 +25,9 @@ const SEED = (s) => { if (localStorage.getItem("seeded")) return; localStorage.s
   localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "profile" }));
   localStorage.setItem("chefmealan-region", "munich"); localStorage.setItem("seeded", "1"); };
 // the new Makes row, drawn into the real one: a field for the word after the number, as the number's own field
-const WORD = ([value, ph, out, tap]) => { const row = document.querySelector(".ps-makes"); const num = row.querySelector("input"); const sp = row.querySelectorAll("span")[1];
-  const f = num.cloneNode(true); f.removeAttribute("inputmode"); f.value = value; f.placeholder = ph; f.style.width = "128px"; f.style.textAlign = "left"; f.style.paddingLeft = "12px";
+const WORD = ([value, ph, out, tap, times]) => { const row = document.querySelector(".ps-makes"); const num = row.querySelector("input"); const sp = row.querySelectorAll("span")[1];
+  if (times) { const x = document.createElement("span"); x.textContent = "×"; x.style.cssText = "font-weight:800;margin:0 2px"; sp.insertAdjacentElement("beforebegin", x); }
+  const f = num.cloneNode(true); f.removeAttribute("inputmode"); f.value = value; f.placeholder = ph; f.style.width = (window.innerWidth < 380 ? "100px" : "120px"); f.style.textAlign = "left"; f.style.paddingLeft = "12px";
   if (out) f.style.cssText += ";" + out; if (tap) f.style.cssText += ";" + tap; sp.replaceWith(f); return true; };
 (async () => {
   const PORT = "3727", U = `http://127.0.0.1:${PORT}`;
@@ -91,6 +95,47 @@ const WORD = ([value, ph, out, tap]) => { const row = document.querySelector(".p
       await p.evaluate(WORD, ["", "servings", OUT, ""]);
       await note(p.locator(".ps-makes"), "<b>New:</b> the word field, empty. Nothing typed: the recipe makes servings, as today.");
       await shot(p, "n-4b", true); await p.context().close();
+    }
+    if (job === "x") {
+      // ---- DT376.3 new: Edit recipe on the sarma; Makes [8] × [ ]; typed sarma; Update my recipe; the page
+      p = await open(stateWith("portions"), "/my-recipes"); await toEdit(p);
+      await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1200);
+      { const g = p.locator('input[aria-label*="Cabbage"], .row-food input').first(); await g.fill("801"); await g.press("Tab"); await p.waitForTimeout(600); }
+      const END = await p.evaluate(() => { const u = [...document.querySelectorAll("button")].find((x) => /^Update my recipe/.test(x.textContent.trim())); return u ? u.parentElement.outerHTML : ""; });
+      await p.context().close();
+      p = await open(stateWith("portions"), "/my-recipes"); await toEdit(p);
+      await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1200);
+      await p.evaluate(WORD, ["", "serving", "", TAP, true]);
+      await eachLine(p, "1 serving");
+      await note(p.locator(".ps-makes"), "<b>New:</b> Makes [8] × [ ]: the word for one. Empty, it says serving in light grey, and the recipe makes servings, as today. The line under it: 1 serving.");
+      await shot(p, "x-3b", true); await p.context().close();
+      p = await open(stateWith("portions"), "/my-recipes"); await toEdit(p);
+      await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1200);
+      await p.evaluate(WORD, ["sarma", "serving", OUT, "", true]);
+      await eachLine(p, "1 sarma");
+      await note(p.locator(".ps-each"), "<b>New:</b> sarma, the word for one, as I typed it, in every language. With ×, no number makes it wrong: 8 × sarma, 1 × sarma. Update my recipe keeps it (R4).");
+      await p.evaluate((html) => { const s = [...document.querySelectorAll("button")].find((x) => /Saved in My recipes/.test(x.textContent)); s.parentElement.outerHTML = html; }, END);
+      await mark(p.getByRole("button", { name: "Update my recipe" }), TAP);
+      await shot(p, "x-3c", true); await p.context().close();
+      // the page after Update my recipe: the real page, its two lines with the word drawn as ×
+      p = await open(stateWith("sarma"), "/my-recipes"); await toEdit(p);
+      await p.evaluate(([OUT]) => { for (const e of document.querySelectorAll(".rq-label, .rq-serv, .serv-total, main *")) { if (e.children.length) continue; const t0 = e.textContent;
+          const t1 = t0.replace(/makes 8 sarmas?/, "makes 8 × sarma").replace(/one sarma/, "1 sarma").replace(/^8 sarmas?$/, "8 × sarma").replace(/^8 sarmas?:/, "8 × sarma:");
+          if (t1 !== t0) { e.textContent = t1; e.style.cssText += ";" + OUT; } } }, [OUT]);
+      await shot(p, "x-3d", true); await p.context().close();
+      // ---- DT376.4 new: New recipe; the word field empty
+      p = await open(stateWith("portions"), "/today"); await holdRecipes(p); await p.locator(".recipe-add-menu .ra-new").click(); await p.waitForTimeout(1200);
+      await p.evaluate(WORD, ["", "serving", OUT, "", true]);
+      await note(p.locator(".ps-makes"), "<b>New:</b> Makes [ ] × [ ], both empty. Nothing typed: the recipe makes servings, as today.");
+      await shot(p, "x-4b", true); await p.context().close();
+      for (const [lang, k, value, ph, line, edit] of [["de", "5a", "Sarma", "Portion", "1 Sarma", "Rezept bearbeiten"], ["sr-Latn", "5b", "sarma", "porcija", "1 sarma", "Uredi recept"]]) {
+        p = await open(stateWith("portions"), "/my-recipes", 360, lang); await toEdit(p);
+        await p.locator("button").filter({ hasText: edit }).first().click(); await p.waitForTimeout(1200);
+        await p.evaluate(WORD, [value, ph, OUT, "", true]); await eachLine(p, line);
+        const fit = await p.locator(".ps-makes").evaluate((r) => { const b = r.getBoundingClientRect(); return [...r.children].every((c) => c.getBoundingClientRect().right <= b.right + 0.5 && c.scrollWidth <= c.clientWidth + 1); });
+        console.log(lang, "the row fits at 360:", fit);
+        await shot(p, `x-${k}`, true); await p.context().close();
+      }
     }
     if (job === "n") {
       // ---- DT376.5 new: German and Srpski at 360 px
