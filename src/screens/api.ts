@@ -204,6 +204,8 @@ export interface AppApi {
   setTrip: (t: import("../places").Trip | null) => void;
   setFoodPlaces: (id: string, places: string[]) => void;
   numbersFor: (date: Date) => { kcal: number; protein: number; fats: number; carbs: number } | null;
+  // DT376 (0.4.12): a full meal of my day today, in kcal; null with no goal
+  goalMealKcal: number | null;
   proteinRange: { min: number; max: number } | null;   // DT75: the person's protein range for a day, in g
   // 0.2.5+r20 (canvas board FX, G1b and G2): apply a goal from a date; today applies now, a later date waits on Goal
   applyGoal: (x: Omit<import("../personal").NextGoal, "from" | "at">, from: string) => void;

@@ -23976,6 +23976,10 @@
     "barcode.photographLabel": {
       "text": "Fotografiši deklaraciju",
       "checked": true
+    },
+    "recipe.forYourGoal": {
+      "text": "Za tvoj cilj: {n} porcija, oko {grams} g|Za tvoj cilj: {n} porcije, oko {grams} g svaka|Za tvoj cilj: {n} porcija, oko {grams} g svaka",
+      "checked": true
     }
   }
 }

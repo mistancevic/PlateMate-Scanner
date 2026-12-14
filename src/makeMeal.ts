@@ -20,6 +20,11 @@ export function mealShare(slots: Slot[], slotId: string, day: Nums | null, eaten
   const total = toCome.reduce((n, s) => n + weightOf(s), 0) || 1, share = weightOf(slot) / total;
   return { kcal: Math.round(Math.max(0, day.kcal - eaten.kcal) * share), protein: Math.round(Math.max(0, day.protein - eaten.protein) * share) };
 }
+// DT376 (0.4.12): a full meal of a day, with nothing eaten yet: the day's energy over its meals, a snack counting half
+export function fullMealKcal(slots: Slot[], day: Pick<Nums, "kcal"> | null): number | null {
+  const total = slots.reduce((n, s) => n + weightOf(s), 0);
+  return day && day.kcal > 0 && total > 0 ? Math.round(day.kcal / total) : null;
+}
 // Which meals are done for today (0.2.12, canvas board MS, MS1 and MS2; Milan 16 October 2026, 18:08): eaten for the plan,
 // skipped on purpose, a meal eaten off the plan for the meal nearest its time (from an hour before that meal to an hour and
 // a half after, the window that decides which meal a plate is for), and a meal the person said they skipped. For the size

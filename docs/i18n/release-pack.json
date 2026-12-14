@@ -1,6 +1,6 @@
 {
-  "release": "0.4.8",
-  "at": "2026-12-12T18:34:24.304Z",
+  "release": "0.4.12",
+  "at": "2026-12-14T09:03:34.677Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -57584,6 +57584,26 @@
       "release": "0.4.8",
       "order": 900004,
       "at": "2026-12-12T18:34:24.304Z"
+    },
+    {
+      "id": "screen.recipe.forYourGoal",
+      "kind": "screen",
+      "key": "recipe.forYourGoal",
+      "en": "For your goal: {n} serving, about {grams} g|For your goal: {n} servings, about {grams} g each",
+      "forms": "count",
+      "slots": [
+        "grams",
+        "n"
+      ],
+      "area": "Recipes",
+      "where": "Recipes",
+      "sr": "Za tvoj cilj: {n} porcija, oko {grams} g|Za tvoj cilj: {n} porcije, oko {grams} g svaka|Za tvoj cilj: {n} porcija, oko {grams} g svaka",
+      "de": "Für dein Ziel: {n} Portion, etwa {grams} g|Für dein Ziel: {n} Portionen, je etwa {grams} g",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.12",
+      "order": 900000,
+      "at": "2026-12-14T09:03:34.677Z"
     }
   ]
 }
