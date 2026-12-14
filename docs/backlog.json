@@ -133,10 +133,11 @@
       "id": "B181",
       "title": "The Plate's list of foods goes away after the first food",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.1",
       "why": "Coach Milan 3 December 2026, 09:42: We should bring back list of foods when selected the first food. Because selection of one food doesn't resolve the need for additional food and may confuse users where the list is gone.",
       "found": "Main, 0.3.216, src/screens/JourneyScreen.tsx: an empty plate shows the list of foods in place; once it has a food, the list hides behind + Add more to your plate (moreOpen starts false), so the list is gone after the first tap.",
-      "open": "[\"Proposed: the list stays open after the first food, the same list under the plate's foods, with its X to close; + Add more to your plate only once it is closed. To draw.\", \"The same holds in Recipe builder if it becomes the Plate (DT364).\"]"
+      "open": "[\"Proposed: the list stays open after the first food, the same list under the plate's foods, with its X to close; + Add more to your plate only once it is closed. To draw.\", \"The same holds in Recipe builder if it becomes the Plate (DT364).\", \"Done by DT367 (0.4.1, finding F1, way 1): the list stays after + Add. Checked on main 0.4.12, 14 December 2026: on the Plate and in New recipe the list stays after the first food, the food shows On plate, and the second food is one more tap. next-food.cjs covers it.\"]"
     },
     {
       "id": "B182",

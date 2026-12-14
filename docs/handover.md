@@ -95,6 +95,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 - Coach Milan 10:35: Full run, yes. Full run on 0.4.12 (main b033ede): 276 of 276 walkthroughs in 44 minutes, LANES=3 (docs/qa/runs/0.4.12.json, the full record in place of the Middle one). no-tester-names failed once in the run, as expected: it reads the record kept before the run, which was the Middle one; rerun with MERGE=1 after the full record was written, it passed, 9 of 9.
 - Language tables: release-pack.json of 0.4.12 in both, app-sr.json in Srpski (versions in the Project note). Kanban published with DT376 in Done.
 - With no goal the app shows the goal setup first (Not now closes it); a walkthrough that needs no goal taps Not now and stays on the page.
+- Coach Milan 11:22 to 11:26: asked what is still on the list before promoting to live. Left from the UX change: slice E (moment and taste to the Plan, board P7, five choices open, no ticket), DT375 (not drawn), F3 (two ways drawn, his choice). Claude's view: promote 0.4.12 now, slice E after; check his own stored days, meals and My recipes on Preview first. B181 closed as done by DT367 (0.4.1), checked on 0.4.12 on the Plate and in New recipe.
 - Next: DT375 (to draw), slice E, F3, each after its own Go.
 
 ## Before that, 13 December 2026, 19:10 (DT377 merged as 0.4.11; DT376 drawn three times)
