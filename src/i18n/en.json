@@ -5621,6 +5621,10 @@
   "recipe.rename": "Rename {title}",
   "recipe.byChef": "Chef Mealan's {kitchen} {meal}, around your {around}. Made on {date}.",
   "recipe.wholeMakes": "The whole recipe makes {n} {unit} · one {one} {kcal} kcal",
+  "recipe.forYourGoal": {
+    "one": "For your goal: {n} serving, about {grams} g",
+    "other": "For your goal: {n} servings, about {grams} g each"
+  },
   "recipe.wholeByWeight": "The whole recipe: {n} servings by weight. Edit recipe can say what it makes.",
   "recipe.pictureOfBy": "Picture of {title} by Chef Mealan",
   "recipe.drawnByChef": "Drawn by Chef Mealan",

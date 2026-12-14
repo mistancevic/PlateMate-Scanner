@@ -6,7 +6,7 @@ What the product is made of: the things, their names and the rules between them.
 - Every ticket says which line here it builds on. A ticket that needs a change here proposes the new text on its board, in a block Product model: proposed change. This page changes only with Coach Milan's Go on that board, and code starts after that (rule of 3 December 2026).
 - One page. If it grows past what reads on a phone, it gets cut, not continued.
 
-Version 3.2, 13 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364; R8 changed in DT363 (Go 4 December). 3.0: the Coach and the Chef (R10), the bottom menu (R8), the Plate's tag and eating (R9), from the block on DT370's board for slices A to D (Go 11 December 2026, 17:09). 3.1: Recipe builder takes DT83's swap; Edit recipe and Write my own open the Plate (DT366, Go 13 December 2026, 00:53). 3.2: the bottom menu Today, Plan, Plate, Recipes, Explorer, Chef; the Chef's sheet goes (DT377, Go 13 December 2026, 17:32).
+Version 3.3, 14 December 2026. Agreed in the brainstorm of DT346; R9 changed in B177; the Plate, Recipe builder, R6 and R9 changed in DT364; R8 changed in DT363 (Go 4 December). 3.0: the Coach and the Chef (R10), the bottom menu (R8), the Plate's tag and eating (R9), from the block on DT370's board for slices A to D (Go 11 December 2026, 17:09). 3.1: Recipe builder takes DT83's swap; Edit recipe and Write my own open the Plate (DT366, Go 13 December 2026, 00:53). 3.2: the bottom menu Today, Plan, Plate, Recipes, Explorer, Chef; the Chef's sheet goes (DT377, Go 13 December 2026, 17:32). 3.3: a recipe's Makes is the cook's count; what it gives me for my goal is calculated, never stored (DT376, Go 14 December 2026, 09:58).
 
 ## 1. The idea
 
@@ -77,7 +77,7 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | | Meal, on the Plate | Recipe |
 |---|---|---|
 | Dish | The foods and amounts for one eating | The same dish, kept, with name and portions |
-| Table | My portion, my numbers | How many portions it makes |
+| Table | My portion, my numbers | How many portions it makes: the cook's count, the same for everyone. For my goal the app calculates how many it gives me and how big one is; that is shown, never stored |
 | Preparation steps | None | All of them |
 | Kitchen and cooking | None | Step by step, opened from the dish |
 | Grocery store | Its foods go on the shopping list | Its ingredients go on the list, times portions |
@@ -124,4 +124,5 @@ The Plate is the door for what I eat. Recipes is the door for what I make. A mea
 | 13 Dec 2026, 00:53 | 3.1 (DT366 board Stories328, Go): Recipe builder takes DT83's swap (the same energy or the same weight, the line for one portion with Undo, Add after a Remove asks); Edit recipe and Write my own open the Plate; the recipe page's own edit goes. | Coach Milan |
 | 13 Dec 2026, 17:32 | 3.2 (DT377 board Stories329, Go): R8 the bottom menu is Today, Plan, Plate, Recipes, Explorer, Chef for everyone, nothing floating; Plate opens the Plate, a long press opens Barcode, Label, New recipe; Chef opens the conversation, a long press opens his quick starts; the Chef's sheet of starts goes; a coach's Clients is the first row of the menu ☰. | Coach Milan |
 | 13 Dec 2026, 18:49 | 3.2, the word Chef: the last item of the bottom menu, on the right (it said the middle button; DT377 moved it). | Coach Milan |
+| 14 Dec 2026, 09:58 | 3.3 (DT376 board Stories330, Go): 6. Who handles what, the row Table: a recipe's Makes is the cook's count, the same for everyone; for my goal the app calculates how many portions it gives me and how big one is, shown, never stored. A serving is specific to the person's goal (09:15). | Coach Milan |
 | 30 Nov 2026, 10:45 | This page exists, as the reference for the logic. | Coach Milan |

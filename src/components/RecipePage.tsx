@@ -41,6 +41,7 @@ import { partsOf, byParts } from "../parts";
 import { NutritionCard } from "./NutritionCard";
 import { CarryBlock } from "./CarryBlock";
 import { portionsIn } from "../pilot";
+import { forGoal } from "../portions";
 import { unitWord, unitV, partName, partLowV, ONE } from "../recipeWords";
 
 // The recipe's own page in the app (0.2.5+r11, canvas board S3, R8 to R11, approved 12 October 2026). Photos first: the
@@ -54,7 +55,7 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null }: {
+export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT227 (0.3.61, board Stories167): a draft of this recipe saved for later on the Plate
   saved?: { sub: string; go: () => void } | null;
@@ -92,6 +93,8 @@ export function RecipePage({ onEdit = null, fromDish = null, onSaveNew, onCardCh
   originalFoods?: string[] | null;
   // RP2 (0.2.25): the readout above the Nutrition table, against your target
   pdRef?: number | null; fitPd?: (pd: number | null) => string; rates?: import("../letters").Rates | null;
+  // DT376 (0.4.12): a full meal of my day, in kcal, for the line For your goal
+  mealKcal?: number | null;
   // DT346.6c: the line of origin of a recipe made from a dish of My meals; a tap opens the dish
   fromDish?: { label: string; open: () => void } | null;
 }) {
@@ -255,6 +258,8 @@ export function RecipePage({ onEdit = null, fromDish = null, onSaveNew, onCardCh
       {/* DT81 (Milan 23 October 12:48 to 15:11): what the whole recipe makes is its label, under the name */}
       {makesN ? <small className="rq-label">{w("recipe.wholeMakes", { n: makesN, unit: unitV(meal.makes!.unit, makesN), one: unitV(meal.makes!.unit, 1, ONE.ies), kcal: fmt((aggregate(meal.items).calories ?? 0) / makesN, 0) })}</small>
         : serves > 1 ? <small className="rq-label muted">{w("recipe.wholeByWeight", { n: serves })}</small> : null}
+      {/* DT376 (0.4.12, board Stories330; model 3.3): what the whole recipe gives me for my goal, calculated, never stored */}
+      {(() => { const t = aggregate(meal.items), g = forGoal(t.calories, t.weight, mealKcal); return g ? <small className="rq-label rq-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small> : null; })()}
       {top}
       {/* R8: the photos first; Recipe builder for a dish of My meals has none yet (DT346.6b) */}
       {(<>

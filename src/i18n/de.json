@@ -23976,6 +23976,10 @@
     "barcode.photographLabel": {
       "text": "Etikett fotografieren",
       "checked": true
+    },
+    "recipe.forYourGoal": {
+      "text": "Für dein Ziel: {n} Portion, etwa {grams} g|Für dein Ziel: {n} Portionen, je etwa {grams} g",
+      "checked": true
     }
   }
 }

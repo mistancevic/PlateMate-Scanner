@@ -5993,6 +5993,7 @@
     "screen.barcode.notInDatabase": {"en":"Not in the Open Food Facts database yet.","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
     "screen.barcode.databaseBusy": {"en":"The Open Food Facts database is busy. Try again in a minute, or photograph the label.","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
     "screen.barcode.databaseDown": {"en":"The Open Food Facts database is not available. Try a label photo or manual entry.","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
-    "screen.barcode.photographLabel": {"en":"Photograph the label","area":"Words used across the app","where":"Across the app","release":"0.4.8"}
+    "screen.barcode.photographLabel": {"en":"Photograph the label","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
+    "screen.recipe.forYourGoal": {"en":"For your goal: {n} serving, about {grams} g|For your goal: {n} servings, about {grams} g each","area":"Recipes","where":"Recipes","release":"0.4.12"}
   }
 }

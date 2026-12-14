@@ -57,7 +57,7 @@ import { lineTotal } from "../labeltable";
 import { SwipeRow } from "../components/SwipeRow";
 import { dishTaste, goesInDish, heldBackLine, offerTaste, presetOf, bothPartOf, type PlateTaste } from "../dishTaste";
 import { takenUpShort, capOil } from "../frying";
-import { plural, yourPortions } from "../portions";
+import { plural, yourPortions, forGoal } from "../portions";
 import { rankSwaps } from "../swaps";
 import { PlateHelper } from "../components/PlateHelper";
 import { momentOf } from "../moments";
@@ -2350,6 +2350,8 @@ export function JourneyScreen(p: AppApi) {
       <input inputMode="numeric" aria-label={w("plate.howManyItMakes")} placeholder="4" value={makesN ? String(makesN) : ""} onChange={(e) => { const n = Number(e.target.value.replace(/[^\d]/g, "").slice(0, 3)) || 0; setState((x) => ({ ...x, makes: { n, unit: x.makes?.unit || "portions" } })); }} />
       <span>{unitWord(makesUnit, makesN || 2, ONE.s)}</span></div>
     {each && <small className="muted ps-each">{w("plate.eachServing", { kcal: fmt(each.kcal, 0), protein: fmt(each.protein, 0) })}</small>}
+    {/* DT376 (0.4.12, board Stories330; model 3.3): what this plate, as a whole recipe, gives me for my goal; it follows the foods */}
+    {(() => { const t = aggregate(items), g = forGoal(t.calories, t.weight, p.goalMealKcal); return g ? <small className="muted ps-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small> : null; })()}
   </>);
   if (step === "in" && inQuestion) return (<>{ownHead ? null : inHead}{!p.cookOpenAsk && <CookStrip p={p} />}{inQuestion}</>);
   if (step === "in")

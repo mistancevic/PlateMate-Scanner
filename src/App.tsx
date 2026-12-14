@@ -106,6 +106,7 @@ import { getGoal, clearGoal, saveGoal, bandOf, goalName, goalsForBand, fit as fi
 import { setTodayChange, dayOfLoad, ymd, isoWeek, planLine as planLineOf, type PlanDay } from "./plan";
 import { todayIndex } from "./screens/ClientWeek";
 import { slotsOf, slotsOn } from "./slots";
+import { fullMealKcal } from "./makeMeal";
 import { dayLog } from "./today";
 import { dayLineOf, type DayLine } from "./dayLines";
 import { measure, startOf, daysFromLines, type Measured } from "./measured";
@@ -2134,6 +2135,7 @@ export default function App() {
     setTrip: (t: Trip | null) => { setTrip(t); setTripState(t); },
     setFoodPlaces: (id: string, places: string[]) => setState((s) => ({ ...s, foods: s.foods.map((f) => (f.id === id ? { ...f, places } : f)) })),
     numbersFor: (date: Date) => numbersOfDate(date),
+    goalMealKcal: fullMealKcal(slotsOn(lifestyleOf(personal), personal.timesOn, ymd(new Date())), numbersOfDate(new Date())),
     // DT75: the person's protein range, g per kg times weight, the same every day; null without a profile to calculate it
     proteinRange: (() => { const c = calculate(personalNow, goalNow?.band ?? "maintain", profile.formula ?? null); return c ? { min: c.proteinMin, max: c.proteinMax } : null; })(),
     coachNotes: coachThread.notes, checkinDay: coachThread.checkinDay,
