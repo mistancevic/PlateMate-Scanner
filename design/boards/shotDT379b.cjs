@@ -158,6 +158,18 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
       await p.screenshot({ path: `${R}/${name}.png` }); sizes[name] = [width, width === 390 ? 844 : 740]; console.log(name); await p.context().close();
     }
     }
+    if (want("0")) {
+    // ---- 13:03 model: no plate yet, nothing is asked; a Draft plate, the Plate asks (today's screen); after Start a new plate one line, no buttons
+    const none = () => { const x = plate(); x.items = []; x.title = ""; delete x.plateAt; return x; };
+    let p = await open("/plate", false, none); await toRecipe(p);
+    await p.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await p.waitForTimeout(1500);
+    console.log("asked", await p.locator(".plate-ask-head").count()); await shot(p, "e-5b"); await p.context().close();
+    p = await open(); await toRecipe(p); await p.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await p.waitForTimeout(1000);
+    await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
+    await swap(p, "<b>Chicken and rice</b> is saved in My recipes. This plate holds only the recipe.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> the words of today, in Chef Mealan's white card, with ✕. Open it in My recipes and Undo go from here: my plate is in My recipes, and Empty plate is under the foods.");
+    await shot(p, "e-6d"); await p.context().close();
+    }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));
   await b.close(); server.kill(); process.exit(0);
