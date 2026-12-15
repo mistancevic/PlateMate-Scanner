@@ -15,21 +15,23 @@ answers = table(["The old screen's answer", "Where it is now"], [
   ["Keep working on it", "The plate itself"],
   ["Save for later, Save my plate for later", "Not needed: a Draft waits by itself (R9); a plate before goes to My recipes"],
   ["Start a new plate", "What the door does by itself"],
-  ["Add to my plate", "In the box of the plate before, on the new plate"],
-  ["Back to the recipe, the Plan, the chat, Cancel", "Undo, in the box"]])
+  ["Add to my plate", "Under Chef Mealan's line on the new plate, where adding is an answer"],
+  ["Back to the recipe, the Plan, the chat, Cancel", "Not needed: Empty plate, or Add to my plate"],
+  ["Undo, Open it in My recipes (the box of today)", "Go: one line, ✕, one button at most"]])
 doors = table(["Door, with foods on the Plate", "As it is, 0.4.13", "New"], [
   ["Open the Plate, a plate from earlier", "Did you eat it? (1b)", "The plate as left, one line (2b)"],
-  ["New recipe, Edit recipe, Prep steps", "Your plate is not empty, Start a new plate (5b)", "Recipe builder at once, the box with Undo (6b)"],
-  ["Put it on the Plate, a meal from the Plan, the chat's idea, a recipe from a photo or a link", "Your plate is not empty, Add or Start new (7b)", "The recipe on its own plate, the box with Undo and Add to my plate (8b)"],
-  ["A photo, Read the plate", "A warning, then Your plate is not empty (9a, 9b)", "The photo's own plate, the box (10a, 10b)"],
-  ["Prepare it", "Save my plate for later, Clear my plate (11b)", "Preparing at once, the box with Undo (12b)"],
-  ["A food onto a plate from earlier", "Your plate is not empty, from {when}", "Its own plate, the box (AC14)"],
+  ["New recipe, Edit recipe, Prep steps", "Your plate is not empty, Start a new plate (5b)", "Recipe builder at once, the line, no button (6b)"],
+  ["Put it on the Plate, a meal from the Plan, the chat's idea, a recipe from a photo or a link", "Your plate is not empty, Add or Start new (7b)", "The recipe on its own plate, the line and Add to my plate (8b)"],
+  ["A photo, Read the plate", "A warning, then Your plate is not empty (9a, 9b)", "The photo's own plate, the line and Add to my plate (10a, 10b)"],
+  ["Prepare it", "Save my plate for later, Clear my plate (11b)", "Preparing at once, the line, no button (12b)"],
+  ["A food onto a plate from earlier", "Your plate is not empty, from {when}", "Its own plate, the line and Add to my plate (AC14)"],
   ["A food or words onto a plate of now", "Words ask; a food joins", "Both join (AC14)"]])
 lines = table(["Line", "English", "Srpski (confirmed by Claude)", "German (Beta)"], [
   ["plate.sinceLine (new)", "On your plate since {when}. If you ate it, choose its meal.", "Tanjir od {when}. Ako je pojeden, izaberi njegov obrok.", "Seit {when} auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit."],
+  ["plate.oldSaved (new place)", "{plate} is saved in My recipes.", "as today", "as today"],
   ["plate.addToMine (new place)", "Add to my plate", "as today", "as today"]])
 model = table(["Where", "Now", "Proposed"], [
-  ["R11 (new)", "No rule. Each door asks its own question first (DT131, DT313, B146, DT212, DT314, DT364 B).", "R11. Nothing takes over the screen. A door does what I tapped. With foods on the Plate, a door that brings its own plate opens it at once, and the plate before is saved in My recipes; on the new plate its box has Undo, and Add to my plate where adding is an answer. A food joins a plate of now. A plate from earlier opens as it is, with one line from Chef Mealan. Only a question about what the new thing is may stand before it."],
+  ["R11 (new)", "No rule. Each door asks its own question first (DT131, DT313, B146, DT212, DT314, DT364 B).", "R11. Nothing takes over the screen. A door does what I tapped. With foods on the Plate, a door that brings its own plate opens it at once, and the plate before is saved in My recipes; on the new plate Chef Mealan's line says so, with Add to my plate where adding is an answer. A food joins a plate of now. A plate from earlier opens as it is, with one line from Chef Mealan. Only a question about what the new thing is may stand before it."],
   ["Log", "", "15 Dec 2026: R11 (DT379, board Stories332, Go). Coach Milan."]])
 card = [
   ("What this is", "A ticket opened at Coach Milan's word, 15 December 2026, from his own use of 0.4.13; redrawn at 09:58 for every screen that takes over. Release 0.4.14."),
@@ -39,8 +41,8 @@ card = [
   ("Story", tk["story"]),
   ("In Coach Milan's words", "07:34: this is the screen I referred to earlier as annoying and distracting from the flow. From my perspective it is more an informative screen than part of the process and the flow. 09:52: I had this screen also while starting a new recipe when there was something on the Plate. 09:58: It is about the screen taking over scenarios. Not just one case. Draw it."),
   ("2. The solution and the decision", ""),
-  ("Now, main 0.4.13", "Seven doors ask first (table below; rows 1, 5, 7, 9, 11). The answer Start a new plate already saves the plate before in My recipes and shows a box with Undo on the new plate."),
-  ("Proposed", "One rule: the door does what I tapped, the answer Start a new plate, and the box tells me where my plate went, with Undo there. The old screen's other answer, Add to my plate, moves into the box. A plate from earlier opens as left with one line from Chef Mealan (2b)."),
+  ("Now, main 0.4.13", "Seven doors ask first (table below; rows 1, 5, 7, 9, 11). The answer Start a new plate already saves the plate before in My recipes and shows a box with Open it in My recipes and Undo on the new plate."),
+  ("Proposed", "One rule: the door does what I tapped, the answer Start a new plate. Chef Mealan's line, in his white card, tells me where my plate went: one line, ✕, and one button at most, Add to my plate, the old screen's other answer, only where adding is an answer. Undo goes: my plate waits in My recipes, Empty plate removes what came. A plate from earlier opens as left with one line from Chef Mealan (2b)."),
   ("Every door", doors),
   ("Every answer has its place", answers),
   ("Stays", "Questions about what the new thing is, not about the plate in the way: a photo already a meal of that day, a photo of foods already on the plate (B152), a second photo soon after a meal, a cook still open, a food scanned while cooking."),
@@ -48,7 +50,7 @@ card = [
   ("Decision", "Waiting for Coach Milan's Go."),
   ("3. Product model", model),
   ("4. Words", ""),
-  ("One new line, one word moved", lines),
+  ("One new line, two moved", lines),
 ]
 t.card("Nothing takes over the screen", card)
 y = 30
@@ -80,7 +82,7 @@ y = t.row(y, 5, "Chicken and rice since 12:50, at 13:05", "a plate of now", [
   ["New recipe", "Start a new plate"])
 y = t.row(y, 6, "New", "", [
   ("a", "n-6a", "A long press on Plate", "same", "No change."),
-  ("b", "n-6b", "Recipe builder", "new", "<b>New:</b> at once. The box of today: Chicken and rice is saved in My recipes, Open it in My recipes, Undo.")],
+  ("b", "n-6b", "Recipe builder", "new", "<b>New:</b> at once. Chef Mealan's line: Chicken and rice is saved in My recipes. ✕, no button.")],
   ["New recipe"])
 y = t.band(y, "A recipe onto the Plate. As it is, then new", 4)
 y = t.row(y, 7, "Lentil soup, from Recipes", "as it is", [
@@ -90,7 +92,7 @@ y = t.row(y, 7, "Lentil soup, from Recipes", "as it is", [
   ["Put it on the Plate", "Add to my plate"])
 y = t.row(y, 8, "New", "", [
   ("a", "a-7a", "Lentil soup", "same", "No change."),
-  ("b", "n-8a", "The Plate", "new", "<b>New:</b> Lentil soup on its own plate at once. The box: Undo, and <b>Add to my plate</b> alone on its own row, on the right."),
+  ("b", "n-8a", "The Plate", "new", "<b>New:</b> Lentil soup on its own plate at once. Chef Mealan's line, ✕, and <b>Add to my plate</b> alone on its own row, on the right."),
   ("c", "a-7c", "Add to my plate", "same", "No change: the result of today's Add to my plate. The copy in My recipes is gone.")],
   ["Put it on the Plate", "Add to my plate"])
 y = t.band(y, "A photo onto the Plate. As it is, then new", 4)
@@ -100,7 +102,7 @@ y = t.row(y, 9, "Eggs and oats on the Plate", "as it is", [
   ["Read the plate"])
 y = t.row(y, 10, "New", "", [
   ("a", "n-10a", "The photo", "new", "<b>New:</b> no warning."),
-  ("b", "n-10b", "The Plate", "new", "<b>New:</b> the photo's plate at once. The box: Undo and Add to my plate.")],
+  ("b", "n-10b", "The Plate", "new", "<b>New:</b> the photo's plate at once. Chef Mealan's line, ✕, Add to my plate.")],
   ["Read the plate"])
 y = t.band(y, "Prepare it with foods on the Plate. As it is, then new", 4)
 y = t.row(y, 11, "Lentil soup, from Recipes", "as it is", [
@@ -110,7 +112,7 @@ y = t.row(y, 11, "Lentil soup, from Recipes", "as it is", [
   ["Prepare it", "Save my plate for later"])
 y = t.row(y, 12, "New", "", [
   ("a", "a-11a", "Lentil soup", "same", "No change."),
-  ("b", "n-12a", "Preparing", "new", "<b>New:</b> at once. My plate is in My recipes; the box says so, with Undo.")],
+  ("b", "n-12a", "Preparing", "new", "<b>New:</b> at once. My plate is in My recipes; Chef Mealan's line says so. ✕, no button.")],
   ["Prepare it"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1700")); agreeH = int(os.environ.get("AGREE_H", "1100"))
@@ -119,5 +121,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.14. Waiting for Coach Milan\'s Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT379 Nothing takes over the screen: what I tap happens, the plate before waits in My recipes",
-  "Drawn 15 December 2026 by the build chat, redrawn for every door at 09:58. Pictures from the real app, main 0.4.13, the new parts drawn in and outlined blue; DT379.3a is Coach Milan's phone. Kanban: Next.",
+  "Drawn 15 December 2026 by the build chat, redrawn for every door at 09:58, and at 11:38 with one line and one button at most. Pictures from the real app, main 0.4.13, the new parts drawn in and outlined blue; DT379.3a is Coach Milan's phone. Kanban: Next.",
   W, end + 40, legend("Left: the request, the decision, the words. Right: as it is, then the new flow. Bottom: the agreement."))

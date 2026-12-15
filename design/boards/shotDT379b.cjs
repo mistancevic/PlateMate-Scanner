@@ -1,7 +1,7 @@
 // DT379, redrawn (build chat, 15 December 2026; Coach Milan 09:58: "It is about the screen taking over scenarios. Not just
 // one case."). As it is (main 0.4.13): with foods on the Plate, a door that brings a new plate covers the screen with Your
 // plate is not empty: New recipe, a recipe from Recipes, a photo, Prepare it. New: what was tapped happens; the plate before
-// is saved in My recipes (as Start a new plate does since 0.3.157), and its box on the new plate keeps Undo, with Add to my
+// is saved in My recipes (as Start a new plate does since 0.3.157), and Chef Mealan's line on the new plate says so, with Add to my
 // plate where adding was an answer. The new screens are the real result of Start a new plate (or Save mine), with the box's
 // new parts drawn in. Run: CHROME=/usr/bin/google-chrome node design/boards/shotDT379b.cjs (needs dist/server.cjs).
 const { chromium } = require("playwright");
@@ -45,12 +45,19 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const NAV = (p, id) => p.locator(`nav.bottom-nav [data-nav="${id}"]`);
   const hold = async (p, id) => { const r = await NAV(p, id).boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await p.waitForTimeout(650); await p.mouse.up(); await p.waitForTimeout(400); };
   const toRecipe = async (p) => { await NAV(p, "recipes").click(); await p.waitForTimeout(1200); await p.getByText("Lentil soup").first().click(); await p.waitForTimeout(900); };
-  // Add to my plate, drawn into the box of the plate before, on the right of Undo
-  const addPill = (p) => p.locator(".old-plate-acts").first().evaluate((e, OUT) => { const u = e.querySelector(".old-plate-undo"); const row = document.createElement("div"); row.style.cssText = "display:flex;justify-content:flex-end;margin-top:8px"; const a = u.cloneNode(true); a.textContent = "Add to my plate"; a.style.cssText += ";" + OUT; row.appendChild(a); e.insertAdjacentElement("afterend", row); }, OUT);
-  // the box of the plate before, drawn where the app does not show it yet (an empty Recipe builder, a cook)
-  const box = (loc, where, plateName, line) => loc.first().evaluate((e, [where, plateName, line, OUT]) => { const d = document.createElement("div"); d.className = "warn-box old-plate drawn-box"; d.setAttribute("role", "status"); d.style.cssText = OUT + ";margin:0 0 12px";
-    d.innerHTML = `<div class="old-plate-top"><div class="old-plate-say"><b>${plateName} is saved in My recipes.</b> ${line}</div><button type="button" class="icon old-plate-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="old-plate-acts"><button type="button" class="link old-plate-open">Open it in My recipes ›</button><button type="button" class="pill pill-small old-plate-undo">Undo</button></div>`;
-    e.insertAdjacentElement(where, d); }, [where, plateName, line, OUT]);
+  // Chef Mealan's white card (the app's ChefLine): the line and ✕ on one row, Add to my plate alone on its own row, on the right
+  const chef = (loc, where, text, add) => loc.first().evaluate((e, [where, text, add, OUT]) => { const d = document.createElement("div"); d.className = "bubble mealan chef-line drawn-box";
+    d.style.cssText = OUT + ";margin:0 0 12px";
+    const hat = document.querySelector("header svg, .app-head svg, .top-bar svg"); const tag = document.createElement("span"); tag.className = "bubble-tag tag-chef";
+    if (hat) { const h = hat.cloneNode(true); h.setAttribute("width", "14"); h.setAttribute("height", "14"); tag.appendChild(h); } tag.appendChild(document.createTextNode("CHEF MEALAN"));
+    const row = document.createElement("div"); row.style.cssText = "display:flex;align-items:flex-start;gap:8px";
+    const t = document.createElement("p"); t.style.cssText = "flex:1;margin:0"; t.textContent = text; row.appendChild(t);
+    row.insertAdjacentHTML("beforeend", '<button type="button" class="icon" aria-label="Close" style="flex:none;background:none;border:0;padding:0;color:#53627f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>');
+    d.appendChild(tag); d.appendChild(row);
+    if (add) { const r2 = document.createElement("div"); r2.style.cssText = "display:flex;justify-content:flex-end;margin-top:10px"; r2.innerHTML = '<button type="button" class="pill pill-small add-mine">Add to my plate</button>'; d.appendChild(r2); }
+    e.insertAdjacentElement(where, d); }, [where, text, add, OUT]);
+  // the box of today goes: the card takes its place
+  const swap = async (p, text, add) => { const o = p.locator(".old-plate").first(); await chef(o, "beforebegin", text, add); await o.evaluate((e) => (e.style.display = "none")); };
   const hide = (p, sel) => p.evaluate((sel) => document.querySelectorAll(sel).forEach((e) => (e.style.display = "none")), sel);
   const ONLY = process.env.ONLY || ""; const want = (k) => !ONLY || ONLY.split(",").includes(k);
   try {
@@ -62,11 +69,11 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await mark(p.locator(".plate-ask-head"), GREY); await mark(p.getByRole("button", { name: "Start a new plate" }), TAP); await shot(p, "a-5b"); await unmark(p);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
     await shot(p, "a-5c"); await p.context().close();
-    // ---- DT379.6 new: New recipe opens Recipe builder at once; the plate before is in My recipes, with Undo
+    // ---- DT379.6 new: New recipe opens Recipe builder at once; the plate before is in My recipes, 
     p = await open(); await hold(p, "plate"); await mark(p.locator('.hold-menu[data-hold="plate"] [data-tile="new"]'), TAP); await shot(p, "n-6a", false); await unmark(p);
     await p.locator('.hold-menu[data-hold="plate"] [data-tile="new"]').click(); await p.waitForTimeout(1200); await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await box(p.locator("main .step-head, main h2").first(), "afterend", "Chicken and rice", "");
-    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before Recipe builder. Chicken and rice is saved in My recipes, as Start a new plate does today, and this box says so on Recipe builder, where it was not shown before. Undo puts Chicken and rice back on the Plate. Words as today.");
+    await chef(p.locator("main .step-head, main h2").first(), "afterend", "Chicken and rice is saved in My recipes.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before Recipe builder. Chef Mealan's line says where my plate went: Chicken and rice is saved in My recipes. No button: my plate cannot go into a new recipe. ✕ closes the line.");
     await shot(p, "n-6b"); await p.context().close();
     }
     if (want("7")) {
@@ -80,9 +87,9 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     // ---- DT379.8 new: the recipe is on the Plate; the plate before is in My recipes; Undo, and Add to my plate
     p = await open(); await toRecipe(p); await put().click(); await p.waitForTimeout(1000);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await addPill(p); await mark(p.locator(".old-plate").first(), OUT);
-    await note(p.locator(".old-plate"), "<b>New:</b> no screen before the Plate. The recipe lands on a plate of its own and the box of today says where my plate went, with Undo. <b>Add to my plate</b> (blue) is the other answer of the old screen, moved here: my plate back, with the recipe's foods next to mine.");
-    await mark(p.locator(".old-plate-acts .pill").last(), TAP); await shot(p, "n-8a"); await unmark(p); await p.context().close();
+    await swap(p, "Chicken and rice is saved in My recipes.", true);
+    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before the Plate. Lentil soup lands on a plate of its own. Chef Mealan's line replaces the box of today (Open it in My recipes and Undo go): Chicken and rice is saved in My recipes. <b>Add to my plate</b>, alone on its own row, is the old screen's other answer: my plate back, with Lentil soup next to my foods.");
+    await mark(p.locator(".add-mine"), TAP); await shot(p, "n-8a"); await unmark(p); await p.context().close();
     }
     const shoot = async (p) => { await (await require(path.join(ROOT, "tests/flows/more.cjs"))(p, "mp")).click(); await p.waitForTimeout(1500);  await p.locator("#camera-shutter-button").click(); await p.waitForTimeout(400); if (await p.locator(".cam-analyze").count()) await p.locator(".cam-analyze").click(); await p.waitForTimeout(1500); };
     if (want("9")) {
@@ -99,8 +106,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await shot(p, "n-10a"); await unmark(p);
     await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await addPill(p); await mark(p.locator(".old-plate").first(), OUT);
-    await note(p.locator(".old-plate"), "<b>New:</b> Read the plate puts the photo's foods on a plate of their own. My plate is in My recipes, with Undo. <b>Add to my plate</b> brings the photo's foods onto my plate, as today's Add to my plate does.");
+    await swap(p, "Eggs and oats is saved in My recipes.", true);
+    await note(p.locator(".drawn-box"), "<b>New:</b> Read the plate puts the photo's foods on a plate of their own. Chef Mealan's line: Eggs and oats is saved in My recipes. <b>Add to my plate</b> brings the photo's foods onto my plate, as today's Add to my plate does.");
     await shot(p, "n-10b"); await p.context().close();
     }
     if (want("11")) {
@@ -111,12 +118,12 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await prep().click(); await p.waitForTimeout(1000);
     await mark(p.locator(".chef-ask").first(), GREY); await mark(p.getByRole("button", { name: /^Save my plate/ }), TAP); await shot(p, "a-11b"); await unmark(p);
     await p.getByRole("button", { name: /^Save my plate/ }).click(); await p.waitForTimeout(1200); await shot(p, "a-11c"); await p.context().close();
-    // ---- DT379.12 new: Prepare it starts at once; the plate before in My recipes, with Undo
+    // ---- DT379.12 new: Prepare it starts at once; the plate before in My recipes, 
     p = await open(); await toRecipe(p); await prep().click(); await p.waitForTimeout(1000);
     await p.getByRole("button", { name: /^Save my plate/ }).click(); await p.waitForTimeout(1200);
     await p.locator(".bubble.mealan").first().evaluate((e) => { let c = e; while (c.parentElement && !/card|cook|voice/.test(c.className + "")) c = c.parentElement; (c === document.body ? e : c).setAttribute("data-cardtop", "1"); });
-    await box(p.locator("[data-cardtop]"), "beforebegin", "Chicken and rice", "This plate holds only the recipe.");
-    await note(p.locator(".drawn-box"), "<b>New:</b> Prepare it starts at once. My plate goes to My recipes, the same as every door, not to Saved for later; the box says so, with Undo. No Add to my plate: preparing never adds to a plate (DT212). Clear my plate goes: a plate in My recipes is removed there.");
+    await chef(p.locator("[data-cardtop]"), "beforebegin", "Chicken and rice is saved in My recipes.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> Prepare it starts at once. My plate goes to My recipes, as at every door, not to Saved for later; Chef Mealan's line says so. No button: preparing never adds to a plate (DT212). Clear my plate goes: a plate in My recipes is removed there.");
     await shot(p, "n-12a"); await p.context().close();
     }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
