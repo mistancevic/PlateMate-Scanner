@@ -11,10 +11,13 @@ t = T("B184", json.load(open(f"{HERE}/assetsB184.json")), json.load(open(f"{HERE
 tk = json.load(open(f"{HERE}/ticketB184.json"))
 N = "<b>New:</b> "
 metric = table(["PD and the three on the right", "As it is, 0.4.14", "New"], [
-  ["The Plate, Srpski, 360 px, 13,3", "29 px covered", "13 px free, number 83 px"],
-  ["The Plate, German, 390 px, 14,5, 2.005 kcal", "14 px covered", "26 px free, number 84 px"],
-  ["The Plate, English, 320 px, 13.3", "65 px covered", "13 px free, number 65 px"],
-  ["A recipe's page, 360 px, 14.5, 2,005 kcal", "5 px covered", "13 px free, number 79 px"],
+  ["The Plate, Srpski, 360 px, 13,3", "29 px covered", "12 px free, number 83 px"],
+  ["The Plate, German, 390 px, 14,5, 2.005 kcal", "14 px covered", "12 px free, number 84 px"],
+  ["The Plate, English, 320 px, 13.3", "65 px covered", "12 px free, number 65 px"],
+  ["A recipe's page, 360 px, 14.5, 2,005 kcal", "5 px covered", "12 px free, number 79 px"],
+  ["The Plate, 360 px, one digit, 5,4", "20 px free", "12 px free, number 84 px"],
+  ["The number's top against Energy's", "3 px lower", "level (within 1 px)"],
+  ["The number's foot against Protein's", "5 px lower", "level (within 1 px)"],
   ["The card's height", "218 px", "218 px"]])
 card = [
   ("What this is", "A bug, seen by Coach Milan on board DT379. Release 0.4.15."),
@@ -22,12 +25,12 @@ card = [
   ("Opportunity", "Coach Milan, 15 December 2026, 09:52, on board DT379 in Srpski: 13,3 stands over Energija, Težina and Proteini. Maybe only in languages other than English; check the widest values, 25.0, 23.9, 19.9, 16.9. The job: read what this plate gives me at a glance."),
   ("Problem", "The PD number is always 84 px, and Energy, Weight and Protein never move. With two digits there is no room for both. It is not only Srpski, and not only the widest values: all digits are equally wide, so 10.0 covers as much as 25.0. In English too, on a 360 px phone."),
   ("Story", tk["story"]),
-  ("In Coach Milan's words", "19:26, on the first drawing (C): I dont like it. Dont change the rule (D14). 20:07: Don you havr more options. 20:10: It seems D may work."),
+  ("In Coach Milan's words", "19:26, on the first drawing (C): I dont like it. Dont change the rule (D14). 20:07: Don you havr more options. 20:10: It seems D may work. 20:18: I think it should be aligned on the right side so closer to Energy, Weight, Protein. Check the alignment of the hight of PD number and these three metrics."),
   ("2. The solution", ""),
   ("Now, main 0.4.14", "On the Plate the PD card stands inside the white card, with space around it and 20 px inside on each side. That space is missing for the number."),
-  ("Proposed, D", "On the Plate the PD card goes to the edges of the white card. On a recipe's and a meal's page it is already wide, so it gets 16 px inside in place of 20. The number keeps its size, 83 to 84 px at 360. Only where there is still no room, on a small phone or with four digits of energy, it takes the biggest size that fits."),
-  ("What it costs", "On the Plate the card has straight corners. On the other pages they stay round."),
-  ("Looked at, not proposed", "A, the digit after the comma small. B, one size for every PD. C, the first drawing. E, no digit after the comma from 10 up. F, slimmer digits and smaller names. And the three under the number, which goes against D14. Rows 6 and 7."),
+  ("Proposed, D", "On the Plate the PD card goes to the edges of the white card. On a recipe's and a meal's page it is already wide, so it gets 16 px inside in place of 20. The number keeps its size, 83 to 84 px at 360. Only where there is still no room, on a small phone or with four digits of energy, it takes the biggest size that fits. The number stands on the right of its place, 12 px from the three, and level with them: the top of its digits with Energy, their foot with Protein."),
+  ("What it costs", "On the Plate the card has straight corners. On the other pages they stay round. With one digit there is empty space under the word PD, which stays at the left edge."),
+  ("Looked at, not proposed", "A, the digit after the comma small. B, one size for every PD. C, the first drawing. E, no digit after the comma from 10 up. F, slimmer digits and smaller names. And the three under the number, which goes against D14. D with the number on the left. D with the word PD above the number. Rows 6 and 7."),
   ("Product model", "No change. It builds on the line The Plate: Foods: the numbers."),
   ("3. The metric", ""),
   ("Counted", metric),
@@ -46,11 +49,11 @@ y = t.row(y, 2, "The same card elsewhere", "other languages, phones and pages", 
 y = t.band(y, "New: the PD card goes to the edges of the white card", 4)
 y = t.row(y, 3, "From Today to the Plate", "Srpski, 360 px", [
   ("a", "a-1a", "Today", "same", "No change."),
-  ("b", "d-3b", "The Plate", "new", N + "the card goes from edge to edge, with straight corners. 13,3 keeps its size (83 px) beside Energija, Težina and Proteini. The card is as high as before.")], ["Plate"])
+  ("b", "d-3b", "The Plate", "new", N + "the card goes from edge to edge, with straight corners. 13,3 keeps its size (83 px) 12 px from Energija, Težina and Proteini, and level with them. The card is as high as before.")], ["Plate"])
 y = t.row(y, 4, "The Plate in other languages and sizes", "", [
-  ("a", "d-4a", "German, 390 px", "new", N + "14,5 at 84 px, with 2.005 kcal beside it."),
-  ("b", "d-4b", "English, 320 px", "new", N + "still not enough room on a very small phone, so 13.3 goes down to 65 px. The arrow after the letters stands inside its box."),
-  ("c", "d-4c", "One digit, 360 px", "new", N + "5.4 at 84 px as before, in the wider card.")], [])
+  ("a", "d-4a", "German, 390 px", "new", N + "14,5 at 84 px, beside 2.005 kcal and level with the three."),
+  ("b", "d-4b", "English, 320 px", "new", N + "still not enough room on a very small phone, so 13.3 goes down to 65 px, its middle level with the middle of the three. The arrow after the letters stands inside its box."),
+  ("c", "d-4c", "One digit, 360 px", "new", N + "5.4 at 84 px as before. It stands beside the three, not at the left edge.")], [])
 y = t.row(y, 5, "A recipe's page and a meal's page", "360 px", [
   ("a", "d-5a", "A recipe's page", "new", N + "the card keeps its width and its round corners; a little less space inside. 14.5 at 79 px, because energy has four digits."),
   ("b", "d-5b", "A meal's page", "new", N + "the same. 13,3 at 84 px.")], [])
@@ -60,9 +63,11 @@ y = t.row(y, 6, "Other ways inside rule D14", "Srpski, 360 px", [
   ("b", "o-6b", "A. A small digit after the comma", "option", "13 at 81 px. The digit after the comma is easier to miss."),
   ("c", "o-6c", "E. No digit after the comma from 10 up", "option", "13 at 84 px, but 13,3 reads as 13."),
   ("d", "o-6d", "F. Slimmer digits, smaller names", "option", "13,3 at 76 px. Everything stands closer together.")], [])
-y = t.row(y, 7, "Two more", "Srpski, 360 px", [
+y = t.row(y, 7, "More", "Srpski, 360 px", [
   ("a", "o-7a", "The three under the number", "option", "Against rule D14. The card grows from 218 to 307 px."),
-  ("b", "o-7b", "B. One size for every PD", "option", "5,4 gets as small as 13,3: 63 px.")], [])
+  ("b", "o-7b", "B. One size for every PD", "option", "5,4 gets as small as 13,3: 63 px."),
+  ("c", "o-7c", "D, the number on the left", "option", "As drawn at 20:10. 60 px between 5,4 and the three, and the number stands 3 to 5 px lower than they do."),
+  ("d", "o-7d", "D, the word PD above the number", "option", "PD moves with the number, so it stands at a new place with each number.")], [])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1500")); agreeH = int(os.environ.get("AGREE_H", "900"))
 W = t.X(4) - 90 + 40 + 36
@@ -70,5 +75,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.15. Drawn for Coach Milan\'s Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B184 " + tk["title"],
-  "Drawn 15 December 2026 by the build chat, redrawn 20:10 with way D, for Coach Milan's Go. Pictures from the real app, main 0.4.14; the new card drawn into the real pages.",
+  "Drawn 15 December 2026 by the build chat, redrawn 20:25 (way D, the number beside the three, level with them), for Coach Milan's Go. Pictures from the real app, main 0.4.14; the new card drawn into the real pages.",
   W, end + 40, legend("Left: the request, the solution, the metric. Right: the flow as it is, then the new one. Bottom: the agreement. Blue line around a card: new. Grey line: the card as it is."))
