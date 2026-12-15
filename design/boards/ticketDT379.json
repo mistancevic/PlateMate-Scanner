@@ -73,7 +73,7 @@
   {
    "id": "AC14",
    "title": "A plate in a meal",
-   "text": "Given my plate is In Plan (planned for Lunch, or eaten at Breakfast), when a new plate starts, then it stays in that meal, and the line's last sentence says: It stays in Lunch today, planned, with its 482 kcal and 51 g protein. (checked on 0.4.13)"
+   "text": "Given my plate is In Plan (planned for Lunch, or eaten at Breakfast), when I put a recipe on the Plate, then my plate stays in that meal, and the message's last sentence says: It stays in Lunch today, planned, with its 482 kcal and 51 g protein. (checked on 0.4.13). No Put them together: a plate in a meal is changed from the Plan"
   },
   {
    "id": "AC15",
@@ -118,6 +118,7 @@
   "Coach Milan 15:31, 15:32: does From My recipes in Add foods resolve anything about the screen we are getting rid of? No: Put them together took its job. Moved out to DT380 (it was DT379.9a to 9c); AC11 goes with it.",
   "Coach Milan 15:39: is there a check and confirmation of the scanned foods, to correct what is not right; and say what the camera sees, so I know what will be added. 15:40 Yes: the check is on the photo screen after Read the plate (11b): Chef Mealan's line, the foods as rows with amounts, Add to my plate. Flow 4 moved to DT380 (15:32).",
   "Coach Milan 15:48: flow 5 right. 16:05: Prepare it and what was on the Plate are unrelated for me; preparation should be independent of the Plate. 16:09 Yes: Prepare it starts at once with no screen and no message; my plate is set aside and is back, as left, when preparing closes or the meal is recorded; nothing goes to My recipes or Saved for later. Today the cook runs on the Plate (openOnPlateNow), which is why the plate was involved; that stays inside.",
-  "Coach Milan 16:13: why would I land on the Plate after preparing, and not in Recipes? 16:14 Yes: Close brings me back to the recipe's page, where I started (13c); my plate is seen when I tap Plate (13d)."
+  "Coach Milan 16:13: why would I land on the Plate after preparing, and not in Recipes? 16:14 Yes: Close brings me back to the recipe's page, where I started (13c); my plate is seen when I tap Plate (13d).",
+  "Flow 6 confirmed 16:18. Rows 14 and 15 brought in line with Way B: the messages of row 14 carry Put them together (Srpski Stavi ih zajedno, German Zusammenlegen); a plate in a meal (15a) has no button."
  ]
 }

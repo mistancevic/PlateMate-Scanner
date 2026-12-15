@@ -134,14 +134,14 @@ y = t.row(y, 13, "New: preparing is independent of my plate", "", [
   ("d", "s-13d", "The Plate", "new", "<b>New:</b> my plate as I left it. Nothing went to My recipes or Saved for later.")],
   ["Prepare it", "Close", "Plate"])
 y = t.band(y, "New: the name, the languages, a plate in a meal, no plate yet", 4)
-y = t.row(y, 14, "The line, when my plate has", "no name, a long name; Srpski and German", [
+y = t.row(y, 14, "The message of 8f, when my plate has", "no name, a long name; Srpski and German", [
   ("a", "n-13a", "No name, five foods", "new", "<b>New:</b> Chicken breast, Rice and 3 more."),
   ("b", "n-13b", "A long name", "new", "<b>New:</b> Sunday roast with potatoes…, cut at a word."),
   ("c", "n-13c", "Srpski, 360 px", "new", "Na tvom Tanjiru je bilo: ... Stavljaš Lentil soup na Tanjir, pa je ovo novi tanjir. ..."),
   ("d", "n-13d", "German, 360 px", "new", "Auf deinem Teller war: ... Du hast Lentil soup auf den Teller gelegt, also ist das ein neuer Teller. ...")],
   [])
 y = t.row(y, 15, "My plate was in a meal", "Chicken and rice planned for Lunch", [
-  ("a", "n-13e", "A plate in a meal", "new", "<b>New:</b> It stays in Lunch today, planned, with its 482 kcal and 51 g protein.")],
+  ("a", "n-13e", "A plate in a meal", "new", "<b>New:</b> It stays in Lunch today, planned, with its 482 kcal and 51 g protein. No button: a plate in a meal is changed from the Plan.")],
   [])
 y = t.row(y, 16, "No plate yet", "", [
   ("a", "a-7a", "Lentil soup", "same", "No change."),
