@@ -356,12 +356,12 @@
     },
     {
       "id": "DT379",
-      "title": "A plate from an earlier meal opens as it is: no screen over the Plate",
+      "title": "Nothing takes over the screen: what I tap happens, the plate before waits in My recipes",
       "epic": "plate",
       "state": "next",
       "board": "Stories332",
       "where": "Page 6",
-      "why": "Coach Milan 15 December 2026, 07:34, on his phone with 0.4.13: the screen Did you eat it? over a plate left from earlier is annoying and distracting from the flow, more an informative screen than part of the process. It goes against R9 (3.0): no button for eating on the Plate; a Draft waits.",
+      "why": "Coach Milan 15 December 2026, 07:34, on his phone with 0.4.13: the screen Did you eat it? over a plate left from earlier is annoying and distracting from the flow, more an informative screen than part of the process. It goes against R9 (3.0): no button for eating on the Plate; a Draft waits. 09:52: the same screen came while starting a new recipe with foods on the Plate. 09:58: It is about the screen taking over scenarios. Not just one case. Draw it. Redrawn for every door: a plate from earlier, New recipe, a recipe, a photo, Prepare it, a food; R11 proposed for the product model.",
       "open": [
         "Drawn 15 December 2026, 07:37 to 08:10 (his word: Draw), as board Stories332 on canvas Page 6: as it is (the screen, Keep working on it), new (the plate at once, Draft, one line from Chef Mealan above Meal and day, choosing Lunch ends it), his screenshot of Recipe builder covered, Srpski and German at 360. One new line, plate.sinceLine. 8 ACs, checks Middle, release 0.4.14. Waits for the Go."
       ]

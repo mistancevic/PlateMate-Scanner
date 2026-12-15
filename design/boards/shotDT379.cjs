@@ -34,9 +34,11 @@ const SEED = (s) => { if (localStorage.getItem("seeded")) return; localStorage.s
   const note = (loc, html, where = "afterend") => loc.first().evaluate((e, [html, css, where]) => { const d = document.createElement("div"); d.style.cssText = css; d.innerHTML = html; e.insertAdjacentElement(where, d); }, [html, NOTE, where]);
   const NAV = (p, id) => p.locator(`nav.bottom-nav [data-nav="${id}"]`);
   // the new line, drawn as the Chef's own line above Meal and day
-  const LINE = (p, text, out) => p.locator(".meal-line").first().evaluate((e, [text, OUT, out]) => { const d = document.createElement("div"); d.className = "chef-line-drawn";
-    d.style.cssText = "display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #d7e1f2;border-radius:14px;padding:10px 12px;margin:0 0 12px;font:500 15px/1.4 Nunito,system-ui,sans-serif;color:#172742;" + (out ? OUT : "");
-    d.innerHTML = '<span style="color:#2E7BE8;font-weight:900;font-size:12px;letter-spacing:.06em;white-space:nowrap;padding-top:2px">CHEF MEALAN</span><span>' + text + "</span>"; e.insertAdjacentElement("beforebegin", d); }, [text, OUT, out]);
+  const LINE = (p, text, out) => p.locator(".meal-line").first().evaluate((e, [text, OUT, out]) => { const d = document.createElement("div"); d.className = "bubble mealan chef-line chef-line-drawn";
+    d.style.cssText = "margin:0 0 12px;" + (out ? OUT : "");
+    const hat = document.querySelector("header svg, .app-head svg, .top-bar svg"); const tag = document.createElement("span"); tag.className = "bubble-tag tag-chef";
+    if (hat) { const h = hat.cloneNode(true); h.setAttribute("width", "14"); h.setAttribute("height", "14"); tag.appendChild(h); } tag.appendChild(document.createTextNode("CHEF MEALAN"));
+    const t = document.createElement("p"); t.textContent = text; d.appendChild(tag); d.appendChild(t); e.insertAdjacentElement("beforebegin", d); }, [text, OUT, out]);
   try {
     // ---- DT379.1 as it is: Today with the dot on Plate; the Plate covered by Did you eat it?; Keep working on it
     let p = await open(plate(false));
@@ -49,7 +51,7 @@ const SEED = (s) => { if (localStorage.getItem("seeded")) return; localStorage.s
     // ---- DT379.2 new: Plate opens as left; one quiet line; Meal and day; Lunch; the line is gone
     p = await open(plate(true)); await NAV(p, "plate").click(); await p.waitForTimeout(1200);
     await LINE(p, "On your plate since today, 12:58. If you ate it, choose its meal.", true);
-    await note(p.locator(".chef-line-drawn"), "<b>New:</b> no screen over the Plate. The plate opens as I left it, Draft, with one line from Chef Mealan and no buttons. All four answers of the old screen are on this page: Meal and day (ate it), Empty plate (clear it), the plate itself (keep working).");
+    await note(p.locator(".chef-line-drawn"), "<b>New:</b> no screen over the Plate. The plate opens as I left it, Draft, with one line from Chef Mealan, in his white card, and no buttons. All four answers of the old screen are on this page: Meal and day (ate it), Empty plate (clear it), the plate itself (keep working).");
     await mark(p.locator(".meal-line"), TAP); await shot(p, "n-2b");
     await p.context().close();
     p = await open(plate(true)); await NAV(p, "plate").click(); await p.waitForTimeout(1200);

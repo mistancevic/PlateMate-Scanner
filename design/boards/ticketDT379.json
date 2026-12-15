@@ -1,9 +1,9 @@
 {
  "id": "DT379",
- "title": "A plate from an earlier meal opens as it is: no screen over the Plate",
- "short": "The screen Did you eat it? with Ate it, Save for later, Keep working on it and Clear it goes. A plate from earlier opens as left, Draft, with one line from Chef Mealan above Meal and day. Release 0.4.14",
- "rel": "Drawn 15 December 2026; waiting for Coach Milan's Go",
- "story": "When I come back to a plate I left, I want to see it and go on, so that a question about it does not stand between me and what I came to do.",
+ "title": "Nothing takes over the screen: what I tap happens, the plate before waits in My recipes",
+ "short": "No screen before the Plate. A plate from earlier opens as left, with one line from Chef Mealan. A door that brings a new plate (New recipe, a recipe, a meal from the Plan, the chat's idea, a photo, Prepare it) opens it at once; the plate before is saved in My recipes, and its box keeps Undo, with Add to my plate where adding was an answer. Release 0.4.14",
+ "rel": "Drawn 15 December 2026, redrawn 09:58 for every door; waiting for Coach Milan's Go",
+ "story": "When I tap something, I want it to happen, so that a question about the plate that is there does not stand between me and what I came to do, and I lose nothing.",
  "ac": [
   {
    "id": "AC1",
@@ -37,29 +37,69 @@
   },
   {
    "id": "AC7",
-   "title": "Nothing lost",
-   "text": "Given plates saved for later before 0.4.14, when I open the Plate empty, then they are still listed with Continue; and the plate of AC1 is the same after the app closes and opens"
+   "title": "New recipe opens at once",
+   "text": "Given chicken and rice on the Plate since 12:50, at 13:05, when I hold Plate and tap New recipe, then Recipe builder opens empty, with no Your plate is not empty; the box above it says Chicken and rice is saved in My recipes., with Open it in My recipes and Undo. The same for Edit recipe and Prep steps"
   },
   {
    "id": "AC8",
+   "title": "Undo where it happened",
+   "text": "Given AC7, when I tap Undo, then chicken and rice are on the Plate as they were, and the copy AC7 made in My recipes is gone (today's Undo)"
+  },
+  {
+   "id": "AC9",
+   "title": "A recipe onto my plate",
+   "text": "Given the plate of AC7, when I tap Put it on the Plate on Lentil soup, then the Plate holds only Lentil soup, and the box says Chicken and rice is saved in My recipes. This plate holds only the recipe., with Open it in My recipes and Undo, and Add to my plate alone on its own row, on the right"
+  },
+  {
+   "id": "AC10",
+   "title": "Add to my plate, after",
+   "text": "Given AC9, when I tap Add to my plate, then the Plate holds chicken and rice with Lentil soup next to them as one dish, named Chicken and rice, as today's Add to my plate; the copy in My recipes is gone"
+  },
+  {
+   "id": "AC11",
+   "title": "Every door the same",
+   "text": "Given foods on the Plate, when a meal from the Plan, the chat's idea, or a recipe read from a photo or a link goes on the Plate, then AC9 and AC10 hold, and Back to the recipe, the Plan or the chat is not needed"
+  },
+  {
+   "id": "AC12",
+   "title": "A photo",
+   "text": "Given eggs and oats on the Plate, when I take a photo, then the photo screen has no warning Your plate is not empty; when I tap Read the plate, then the photo's foods are on a plate of their own, and the box says Eggs and oats is saved in My recipes. This plate holds only the photo's foods., with Undo and Add to my plate"
+  },
+  {
+   "id": "AC13",
+   "title": "Prepare it",
+   "text": "Given foods on the Plate, when I tap Prepare it on a recipe, then preparing starts at once; my plate is saved in My recipes, not in Saved for later, and the box says so with Open it in My recipes and Undo; no Add to my plate (preparing never adds to a plate, DT212)"
+  },
+  {
+   "id": "AC14",
+   "title": "A food",
+   "text": "Given a plate from earlier, when a food goes on the Plate (Barcode, Label, the search), then it is on a plate of its own, with the box (This plate holds only the new foods.), Undo and Add to my plate. Given a plate of now, a food or foods said in words join it, as a scanned food does today"
+  },
+  {
+   "id": "AC15",
+   "title": "Nothing lost",
+   "text": "Given plates saved for later before 0.4.14, when I open the Plate empty, then they are still listed with Continue. Every plate before is in My recipes as a Draft, the same after the app closes and opens, and after an account in memory saves and loads it; Undo after the app reopens still puts it back"
+  },
+  {
+   "id": "AC16",
    "title": "Srpski and German",
-   "text": "Given Srpski or German at 360 px, when the line shows, then it fits: Tanjir od danas, 12:58. Ako je pojeden, izaberi njegov obrok. / Seit heute, 12:58 auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit."
+   "text": "Given Srpski or German at 360 px, when the line or the box shows, then it fits, Add to my plate on its own row: Tanjir od danas, 12:58. Ako je pojeden, izaberi njegov obrok. / Seit heute, 12:58 auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit."
   }
  ],
- "checks": "Middle: the Plate; nothing stored changes in form (the line ends by the plate's mark of 0.3.47, plateAsked). Unit tests, the build, a new walkthrough (plate-earlier.cjs: AC1 to AC8 at 390 and 360, the app closed and opened), every walkthrough of the Plate and the 20 that answer the old screen (old-plate-ate, cook-old-ate, same-photo, served, read-end and others: moved to Meal and day, Empty plate or the plate itself), the German sweep (one new line). About 25 minutes.",
+ "checks": "Full: what is stored changes in how it comes (a plate goes into My recipes without a question; Undo takes it out), so a test against an account in memory, and the app closed and opened after each write. Unit tests, the build, a new walkthrough (no-takeover.cjs: AC1 to AC16 at 390 and 360), every walkthrough of the Plate and those that answer the screens that go (plate-ask, plate-has-foods, one-question, served, the-cook, me-plate-fixes, bottom-menu, old-plate-ate, cook-old-ate, read-end and others: moved to the box, Undo and Add to my plate), the German sweep. About 60 minutes.",
  "unchanged": [
   "The plate's foods, its time, its photo, its Draft tag and the dot on Plate.",
-  "Meal and day, and what choosing a meal that has passed does (R9).",
-  "Empty plate under the foods.",
-  "Plates saved for later before this release: listed on the empty Plate with Continue, as today.",
-  "The question on a new photo or a recipe brought onto a plate with foods (Add to this plate or Start a new one): another screen, not this one."
+  "Meal and day, and what choosing a meal that has passed does (R9). Empty plate under the foods.",
+  "The box of the plate before: its words, Open it in My recipes, Undo, ✕ (DT308.12, 0.3.157); new is Add to my plate in it, and the box on Recipe builder and on Prepare it.",
+  "Plates saved for later before this release: listed on the empty Plate with Continue.",
+  "Questions about what the new thing is stay, as they ask about it and not about the plate in the way: a photo already a meal of that day (DT285), a photo of foods already on the plate (B152), a second photo soon after a meal (DT247), a cook still open when a new plate comes (DT240), a food scanned while a cook runs (DT214)."
  ],
  "details": [
-  "Coach Milan, 15 December 2026, 07:34: this is the screen I referred to earlier as annoying and distracting from the flow; it is more an informative screen than part of the process and the flow; what can we do to regulate the UX flow. 07:37: Draw.",
-  "What goes: the section .chef-ask for a plate from an earlier meal in JourneyScreen.tsx (plateIsOld: over 3 hours or another day, in no meal, not yet marked), with Ate it, Save for later, Keep working on it, Clear it and the help line (DT206, DT212, DT314). It goes against R9 (3.0): no button for eating on the Plate; a Draft waits, with the dot on Plate.",
-  "What comes: one line, plate.sinceLine, in Chef Mealan's card above Meal and day: On your plate since {when}. If you ate it, choose its meal. {when} is the day word and time the app has (today, 12:58; yesterday, 13:11; Friday, 13:11). Srpski: Tanjir od {when}. Ako je pojeden, izaberi njegov obrok. (no he or she). German, Beta: Seit {when} auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit.",
-  "The line ends by the mark the plate already has (plateAsked, which Keep working on it set): a change on the plate or a meal chosen sets it.",
-  "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, Recipe builder covered by the same screen.",
-  "The board's new screens are the real Plate, main 0.4.13, with the plate marked, and the line drawn in."
+  "Coach Milan, 15 December 2026, 07:34: this is the screen I referred to earlier as annoying and distracting from the flow; it is more an informative screen than part of the process and the flow; what can we do to regulate the UX flow. 07:37: Draw. 09:52: I had this screen also during the process of starting a new recipe when there was something on the Plate. 09:58: It is about the screen taking over scenarios. Not just one case. Draw it.",
+  "What goes: the section .chef-ask for a plate from an earlier meal (plateIsOld: over 3 hours or another day, in no meal, not yet marked), with Ate it, Save for later, Keep working on it, Clear it (DT206, DT212, DT314). Your plate is not empty for every door (plateAsk: food, said, chat, slot, recipe, New recipe, photo; recipeAsk: a recipe read from a photo or a link; DT131, DT313, B146, DT364 B). Before you cook your plate (cookAsk, DT212 v4): Save my plate for later, Clear my plate, Cancel. The warning on the photo screen before the read (B146).",
+  "What comes: the door does what was tapped, the answer Start a new plate. That answer already saves the plate before in My recipes with no copy when it is there already (parkOld) and shows the box with Undo (undoOld). New in the box: Add to my plate, the old screen's other answer, which puts my plate back with what came added to it (the add of today, for a photo only its new foods). The box also shows on an empty Recipe builder and on Prepare it, where it was not shown.",
+  "One new line, plate.sinceLine, in Chef Mealan's white card, the one he has everywhere in the app (the hat and CHEF MEALAN on top, the text under it), above Meal and day: On your plate since {when}. If you ate it, choose its meal. Srpski: Tanjir od {when}. Ako je pojeden, izaberi njegov obrok. German, Beta: Seit {when} auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit. Add to my plate keeps its words.",
+  "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, Recipe builder covered by the plate-from-earlier screen.",
+  "The board's new screens are the real app, main 0.4.13: the result of Start a new plate (or Save my plate for later), with the new parts drawn in and outlined blue."
  ]
 }
