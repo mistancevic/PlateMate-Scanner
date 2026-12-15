@@ -1,8 +1,8 @@
 {
  "id": "DT379",
  "title": "Nothing takes over the screen: what I tap happens, the plate before waits in My recipes",
- "short": "No screen before the Plate. A plate from earlier opens as left, with one line from Chef Mealan. A door that brings a new plate (New recipe, a recipe, a meal from the Plan, the chat's idea, a photo, Prepare it) opens it at once; the plate before is saved in My recipes, and Chef Mealan's line says so, with Add to my plate only where adding is an answer. Release 0.4.14",
- "rel": "Drawn 15 December 2026, redrawn 09:58 for every door and 11:38 with one line and one button at most; waiting for Coach Milan's Go",
+ "short": "No screen before the Plate. A plate from earlier opens as left, with one line from Chef Mealan. A door that brings a new plate opens it at once; the plate before is saved in My recipes, and Chef Mealan's line says what was there, what I have now and that my day does not change, with Add to my plate only where adding is an answer. Release 0.4.14",
+ "rel": "Drawn 15 December 2026, redrawn 09:58 for every door, 11:38 with one line and one button at most, 11:50 with what was there, what is now and what it changes; waiting for Coach Milan's Go",
  "story": "When I tap something, I want it to happen, so that a question about the plate that is there does not stand between me and what I came to do, and I lose nothing.",
  "ac": [
   {
@@ -38,7 +38,7 @@
   {
    "id": "AC7",
    "title": "New recipe opens at once",
-   "text": "Given chicken and rice on the Plate since 12:50, at 13:05, when I hold Plate and tap New recipe, then Recipe builder opens empty, with no Your plate is not empty; above it Chef Mealan's line, in his white card, says Chicken and rice is saved in My recipes., with ✕ on the same row and no button. The same for Edit recipe and Prep steps"
+   "text": "Given chicken and rice on the Plate since 12:50, at 13:05, when I hold Plate and tap New recipe, then Recipe builder opens empty, with no Your plate is not empty; above it Chef Mealan's line, in his white card: Your plate Chicken and rice is saved in My recipes, and your new recipe starts empty. Your day does not change. ✕ on the same row, no button. Edit recipe and Prep steps: ..., and Lentil soup has a plate of its own."
   },
   {
    "id": "AC8",
@@ -48,7 +48,7 @@
   {
    "id": "AC9",
    "title": "A recipe onto my plate",
-   "text": "Given the plate of AC7, when I tap Put it on the Plate on Lentil soup, then the Plate holds only Lentil soup, and Chef Mealan's line says Chicken and rice is saved in My recipes., with ✕, and Add to my plate alone on its own row, on the right. The box of today, with Open it in My recipes and Undo, is not shown"
+   "text": "Given the plate of AC7, when I tap Put it on the Plate on Lentil soup, then the Plate holds only Lentil soup, and Chef Mealan's line says: Your plate Chicken and rice is saved in My recipes, and Lentil soup has a plate of its own. Your day does not change. ✕, and Add to my plate alone on its own row, on the right. The box of today, with Open it in My recipes and Undo, is not shown"
   },
   {
    "id": "AC10",
@@ -63,12 +63,12 @@
   {
    "id": "AC12",
    "title": "A photo",
-   "text": "Given eggs and oats on the Plate, when I take a photo, then the photo screen has no warning Your plate is not empty; when I tap Read the plate, then the photo's foods are on a plate of their own, and Chef Mealan's line says Eggs and oats is saved in My recipes., with ✕ and Add to my plate"
+   "text": "Given eggs and oats on the Plate, when I take a photo, then the photo screen has no warning Your plate is not empty; when I tap Read the plate, then the photo's foods are on a plate of their own, and Chef Mealan's line says: Your plate Eggs and oats is saved in My recipes, and Grilled chicken with rice and… has a plate of its own. Your day does not change. ✕ and Add to my plate"
   },
   {
    "id": "AC13",
    "title": "Prepare it",
-   "text": "Given foods on the Plate, when I tap Prepare it on a recipe, then preparing starts at once; my plate is saved in My recipes, not in Saved for later, and Chef Mealan's line says so, with ✕ and no button (preparing never adds to a plate, DT212)"
+   "text": "Given foods on the Plate, when I tap Prepare it on a recipe, then preparing starts at once; my plate is saved in My recipes, not in Saved for later, and Chef Mealan's line says: Your plate Chicken and rice is saved in My recipes, and you prepare Lentil soup on its own. Your day does not change. ✕, no button (preparing never adds to a plate, DT212)"
   },
   {
    "id": "AC14",
@@ -83,7 +83,22 @@
   {
    "id": "AC16",
    "title": "Srpski and German",
-   "text": "Given Srpski or German at 360 px, when a line shows, then it fits, Add to my plate on its own row: Tanjir od danas, 12:58. Ako je pojeden, izaberi njegov obrok. / Seit heute, 12:58 auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit."
+   "text": "Given Srpski or German at 360 px, when a line shows, then it fits, Add to my plate on its own row (DT379.4, DT379.13c, 13d)"
+  },
+  {
+   "id": "AC17",
+   "title": "A plate in a meal",
+   "text": "Given chicken and rice In Plan at Breakfast (eaten) or Lunch (planned), when a door brings a new plate, then Chicken and rice stays in that meal, before and after the app reopens, and the line says Your day does not change (as 0.4.13 does, checked 15 December)"
+  },
+  {
+   "id": "AC18",
+   "title": "No name",
+   "text": "Given a plate with no name and five foods, when a door brings a new plate, then the line names it by its first two foods and a count: Chicken breast, Rice and 3 more; the Draft in My recipes gets that name. A plate with one or two foods is named by them, as today. Nothing already saved is renamed"
+  },
+  {
+   "id": "AC19",
+   "title": "A long name",
+   "text": "Given a plate named Sunday roast with potatoes, carrots and gravy, when a door brings a new plate, then the line says Sunday roast with potatoes…: cut at a word, at most 30 characters; the full name stays in My recipes. The same for the new plate's name in the line"
   }
  ],
  "checks": "Full: what is stored changes in how it comes (a plate goes into My recipes without a question; Add to my plate takes it out), so a test against an account in memory, and the app closed and opened after each write. Unit tests, the build, a new walkthrough (no-takeover.cjs: AC1 to AC16 at 390 and 360), every walkthrough of the Plate and those that answer the screens that go (plate-ask, plate-has-foods, one-question, served, the-cook, me-plate-fixes, bottom-menu, old-plate-ate, cook-old-ate, read-end and others: moved to the line and Add to my plate), the German sweep. About 60 minutes.",
@@ -98,8 +113,8 @@
   "Coach Milan, 15 December 2026, 07:34: this is the screen I referred to earlier as annoying and distracting from the flow; it is more an informative screen than part of the process and the flow; what can we do to regulate the UX flow. 07:37: Draw. 09:52: I had this screen also during the process of starting a new recipe when there was something on the Plate. 09:58: It is about the screen taking over scenarios. Not just one case. Draw it.",
   "What goes: the section .chef-ask for a plate from an earlier meal (plateIsOld: over 3 hours or another day, in no meal, not yet marked), with Ate it, Save for later, Keep working on it, Clear it (DT206, DT212, DT314). Your plate is not empty for every door (plateAsk: food, said, chat, slot, recipe, New recipe, photo; recipeAsk: a recipe read from a photo or a link; DT131, DT313, B146, DT364 B). Before you cook your plate (cookAsk, DT212 v4): Save my plate for later, Clear my plate, Cancel. The warning on the photo screen before the read (B146).",
   "What comes: the door does what was tapped, the answer Start a new plate. That answer already saves the plate before in My recipes with no copy when it is there already (parkOld) and shows a box with Open it in My recipes and Undo (undoOld). That box goes. In its place, Chef Mealan's line in his white card, with ✕, and Add to my plate where adding is an answer: the old screen's other answer, which puts my plate back with what came added to it (the add of today). Undo goes: my plate is never lost (it waits in My recipes), Empty plate removes what came, and Add to my plate puts the two together. Coach Milan 11:25: What is the purpose of undo? And again it is a mess with buttons in that space. 11:38: Yes (one line, one button at most).",
-  "One new line, plate.sinceLine, in Chef Mealan's white card, the one he has everywhere in the app (the hat and CHEF MEALAN on top, the text under it), above Meal and day: On your plate since {when}. If you ate it, choose its meal. Srpski: Tanjir od {when}. Ako je pojeden, izaberi njegov obrok. German, Beta: Seit {when} auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit. Add to my plate keeps its words.",
   "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, Recipe builder covered by the plate-from-earlier screen.",
-  "The board's new screens are the real app, main 0.4.13: the result of Start a new plate (or Save my plate for later), with the new parts drawn in and outlined blue."
+  "The board's new screens are the real app, main 0.4.13: the result of Start a new plate (or Save my plate for later), with the new parts drawn in and outlined blue.",
+  "New lines, in Chef Mealan's white card (the hat and CHEF MEALAN on top): plate.sinceLine (a plate from earlier, above Meal and day); plate.beforeSaved with three endings (a door with a dish: {new} has a plate of its own; New recipe: your new recipe starts empty; Prepare it: you prepare {new} on its own), each ending Your day does not change.; plate.shortName {a}, {b} and {n} more. {plate} in bold. Add to my plate keeps its words. Coach Milan 11:47: Messages don't say what was there, what the new situation is and what will cause or impact that. 11:48: Great; what about no title, or a title so long? 11:50: Yes."
  ]
 }

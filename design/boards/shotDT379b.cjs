@@ -29,8 +29,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await new Promise((r) => setTimeout(r, 2500));
   const b = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
   const sizes = JSON.parse(fs.existsSync(`${R}/sizes.json`) ? fs.readFileSync(`${R}/sizes.json`, "utf8") : "{}");
-  const open = async (at = "/plate", eggs = false) => { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "Europe/Berlin", locale: "en-GB", permissions: ["camera"] }); const p = await ctx.newPage();
-    await p.clock.setFixedTime(new Date(T)); await p.addInitScript(SEED, plate(eggs));
+  const open = async (at = "/plate", eggs = false, mk = null, lang = null, width = 390) => { const ctx = await b.newContext({ viewport: { width, height: width === 390 ? 844 : 740 }, timezoneId: "Europe/Berlin", locale: "en-GB", permissions: ["camera"] }); const p = await ctx.newPage();
+    await p.clock.setFixedTime(new Date(T)); await p.addInitScript(SEED, mk ? mk() : plate(eggs)); if (lang) await p.addInitScript((l) => localStorage.setItem("chefmealan-lang", l), lang);
     await p.route("**/api/cover", (r) => r.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
     await p.route("**/api/plate-photo", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(READ) }));
     await p.route("**/api/dish", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ makesIt: true, why: "A plain lunch plate.", around: "", better_as: "" }) }));
@@ -51,10 +51,10 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     const hat = document.querySelector("header svg, .app-head svg, .top-bar svg"); const tag = document.createElement("span"); tag.className = "bubble-tag tag-chef";
     if (hat) { const h = hat.cloneNode(true); h.setAttribute("width", "14"); h.setAttribute("height", "14"); tag.appendChild(h); } tag.appendChild(document.createTextNode("CHEF MEALAN"));
     const row = document.createElement("div"); row.style.cssText = "display:flex;align-items:flex-start;gap:8px";
-    const t = document.createElement("p"); t.style.cssText = "flex:1;margin:0"; t.textContent = text; row.appendChild(t);
+    const t = document.createElement("p"); t.style.cssText = "flex:1;margin:0"; t.innerHTML = text; row.appendChild(t);
     row.insertAdjacentHTML("beforeend", '<button type="button" class="icon" aria-label="Close" style="flex:none;background:none;border:0;padding:0;color:#53627f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>');
     d.appendChild(tag); d.appendChild(row);
-    if (add) { const r2 = document.createElement("div"); r2.style.cssText = "display:flex;justify-content:flex-end;margin-top:10px"; r2.innerHTML = '<button type="button" class="pill pill-small add-mine">Add to my plate</button>'; d.appendChild(r2); }
+    if (add) { const r2 = document.createElement("div"); r2.style.cssText = "display:flex;justify-content:flex-end;margin-top:10px"; r2.innerHTML = '<button type="button" class="pill pill-small add-mine">' + (add === true ? "Add to my plate" : add) + '</button>'; d.appendChild(r2); }
     e.insertAdjacentElement(where, d); }, [where, text, add, OUT]);
   // the box of today goes: the card takes its place
   const swap = async (p, text, add) => { const o = p.locator(".old-plate").first(); await chef(o, "beforebegin", text, add); await o.evaluate((e) => (e.style.display = "none")); };
@@ -72,8 +72,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     // ---- DT379.6 new: New recipe opens Recipe builder at once; the plate before is in My recipes, 
     p = await open(); await hold(p, "plate"); await mark(p.locator('.hold-menu[data-hold="plate"] [data-tile="new"]'), TAP); await shot(p, "n-6a", false); await unmark(p);
     await p.locator('.hold-menu[data-hold="plate"] [data-tile="new"]').click(); await p.waitForTimeout(1200); await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await chef(p.locator("main .step-head, main h2").first(), "afterend", "Chicken and rice is saved in My recipes.", false);
-    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before Recipe builder. Chef Mealan's line says where my plate went: Chicken and rice is saved in My recipes. No button: my plate cannot go into a new recipe. ✕ closes the line.");
+    await chef(p.locator("main .step-head, main h2").first(), "afterend", "Your plate <b>Chicken and rice</b> is saved in My recipes, and your new recipe starts empty. Your day does not change.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before Recipe builder. Chef Mealan's line says what was there, what I have now and what it changes. No button: my plate cannot go into a new recipe. ✕ closes the line. Edit recipe and Prep steps say the recipe's name: and Lentil soup has a plate of its own.");
     await shot(p, "n-6b"); await p.context().close();
     }
     if (want("7")) {
@@ -87,8 +87,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     // ---- DT379.8 new: the recipe is on the Plate; the plate before is in My recipes; Undo, and Add to my plate
     p = await open(); await toRecipe(p); await put().click(); await p.waitForTimeout(1000);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await swap(p, "Chicken and rice is saved in My recipes.", true);
-    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before the Plate. Lentil soup lands on a plate of its own. Chef Mealan's line replaces the box of today (Open it in My recipes and Undo go): Chicken and rice is saved in My recipes. <b>Add to my plate</b>, alone on its own row, is the old screen's other answer: my plate back, with Lentil soup next to my foods.");
+    await swap(p, "Your plate <b>Chicken and rice</b> is saved in My recipes, and Lentil soup has a plate of its own. Your day does not change.", true);
+    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before the Plate. Lentil soup lands on a plate of its own. Chef Mealan's line replaces the box of today (Open it in My recipes and Undo go): what was there, what I have now, and that my day does not change (a plate in a meal stays in that meal, checked on 0.4.13). <b>Add to my plate</b>, alone on its own row, is the old screen's other answer: my plate back, with Lentil soup next to my foods.");
     await mark(p.locator(".add-mine"), TAP); await shot(p, "n-8a"); await unmark(p); await p.context().close();
     }
     const shoot = async (p) => { await (await require(path.join(ROOT, "tests/flows/more.cjs"))(p, "mp")).click(); await p.waitForTimeout(1500);  await p.locator("#camera-shutter-button").click(); await p.waitForTimeout(400); if (await p.locator(".cam-analyze").count()) await p.locator(".cam-analyze").click(); await p.waitForTimeout(1500); };
@@ -106,8 +106,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await shot(p, "n-10a"); await unmark(p);
     await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await swap(p, "Eggs and oats is saved in My recipes.", true);
-    await note(p.locator(".drawn-box"), "<b>New:</b> Read the plate puts the photo's foods on a plate of their own. Chef Mealan's line: Eggs and oats is saved in My recipes. <b>Add to my plate</b> brings the photo's foods onto my plate, as today's Add to my plate does.");
+    await swap(p, "Your plate <b>Eggs and oats</b> is saved in My recipes, and Grilled chicken with rice and… has a plate of its own. Your day does not change.", true);
+    await note(p.locator(".drawn-box"), "<b>New:</b> Read the plate puts the photo's foods on a plate of their own. Chef Mealan's line names both; the photo's long name is cut at a word, at 30 characters. <b>Add to my plate</b> brings the photo's foods onto my plate, as today's Add to my plate does.");
     await shot(p, "n-10b"); await p.context().close();
     }
     if (want("11")) {
@@ -122,9 +122,29 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     p = await open(); await toRecipe(p); await prep().click(); await p.waitForTimeout(1000);
     await p.getByRole("button", { name: /^Save my plate/ }).click(); await p.waitForTimeout(1200);
     await p.locator(".bubble.mealan").first().evaluate((e) => { let c = e; while (c.parentElement && !/card|cook|voice/.test(c.className + "")) c = c.parentElement; (c === document.body ? e : c).setAttribute("data-cardtop", "1"); });
-    await chef(p.locator("[data-cardtop]"), "beforebegin", "Chicken and rice is saved in My recipes.", false);
-    await note(p.locator(".drawn-box"), "<b>New:</b> Prepare it starts at once. My plate goes to My recipes, as at every door, not to Saved for later; Chef Mealan's line says so. No button: preparing never adds to a plate (DT212). Clear my plate goes: a plate in My recipes is removed there.");
+    await chef(p.locator("[data-cardtop]"), "beforebegin", "Your plate <b>Chicken and rice</b> is saved in My recipes, and you prepare Lentil soup on its own. Your day does not change.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> Prepare it starts at once. My plate goes to My recipes, as at every door, not to Saved for later; Chef Mealan's line says so and that my day does not change. No button: preparing never adds to a plate (DT212). Clear my plate goes: a plate in My recipes is removed there.");
     await shot(p, "n-12a"); await p.context().close();
+    }
+    if (want("13")) {
+    // ---- DT379.13 the name in the line: no name, a long name, Srpski and German at 360 px
+    const many = () => { const x = plate(); x.title = ""; x.items = ["Chicken breast", "Rice", "Banana", "Almonds", "Greek yogurt"].map((n, i) => ({ id: "m" + i, food: Fd(new RegExp("^" + n)), grams: [150, 180, 120, 30, 150][i], locked: false })); return x; };
+    const long = () => { const x = plate(); x.title = "Sunday roast with potatoes, carrots and gravy"; return x; };
+    const CASES = [
+      ["n-13a", many, null, 390, "Your plate <b>Chicken breast, Rice and 3 more</b> is saved in My recipes, and Lentil soup has a plate of its own. Your day does not change.", true,
+       "<b>No name:</b> the first two foods and a count. The Draft in My recipes gets the same name, so I find it by what the line said. Today it would be named Chicken breast, Rice, Banana, Almonds & Greek yogurt 2%."],
+      ["n-13b", long, null, 390, "Your plate <b>Sunday roast with potatoes…</b> is saved in My recipes, and Lentil soup has a plate of its own. Your day does not change.", true,
+       "<b>A long name:</b> cut at a word, at 30 characters, with …; the full name stays in My recipes. The same for the new plate's name."],
+      ["n-13c", many, "sr-Latn", 360, "Tvoj tanjir <b>Chicken breast, Rice i još 3</b> je sačuvan u Mojim receptima, a Lentil soup ima svoj tanjir. Tvoj dan se ne menja.", "Dodaj na moj tanjir", "<b>Srpski, 360 px.</b>"],
+      ["n-13d", many, "de", 360, "Dein Teller <b>Chicken breast, Rice und 3 weitere</b> ist in Meine Rezepte gespeichert, und Lentil soup hat einen eigenen Teller. Dein Tag ändert sich nicht.", "Zu meinem Teller hinzufügen", "<b>German, Beta, 360 px.</b>"]];
+    for (const [name, mk, lang, width, text, add, why] of CASES) {
+      const p = await open("/plate", false, mk, lang, width); await toRecipe(p);
+      await p.getByRole("button", { name: /^(Make it|Put it on the Plate|Napravi|Stavi|Leg|Auf den Teller|Mach)/ }).first().click().catch(async () => { await p.locator(".recipe-go .pill, .rp-go .pill").first().click(); }); await p.waitForTimeout(1000);
+      await p.locator(".plate-ask .pill:not(.pill-primary), .pa-go .pill").last().click(); await p.waitForTimeout(1300);
+      await swap(p, text, add); await note(p.locator(".drawn-box"), why);
+      await p.locator(".drawn-box").first().evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 140));
+      await p.screenshot({ path: `${R}/${name}.png` }); sizes[name] = [width, width === 390 ? 844 : 740]; console.log(name); await p.context().close();
+    }
     }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));
