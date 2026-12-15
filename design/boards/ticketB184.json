@@ -1,0 +1,63 @@
+{
+  "id": "B184",
+  "title": "The PD number runs into Energy, Weight and Protein: it takes the size that fits beside them",
+  "short": "Fix: the PD number never covers Energy, Weight and Protein, in any language, on any phone. Release 0.4.15",
+  "rel": "Drawn for Coach Milan's Go, 15 December 2026",
+  "story": "When I look at the PD card, I want to read the PD, the energy, the weight and the protein at a glance, so that I know what this plate gives me.",
+  "ac": [
+    {
+      "id": "AC1",
+      "title": "Two digits, 360 px",
+      "text": "Given a plate with PD 13.3, 831 kcal and 760 g, in Srpski on a 360 px phone, when I open the Plate, then 13,3 and Energija, Težina, Proteini stand side by side with at least 12 px between them"
+    },
+    {
+      "id": "AC2",
+      "title": "The widest values",
+      "text": "Given PD 25.0, 23.9, 19.9 or 16.9, and 1,850 kcal and 1,240 g, when the card shows at 390, 360 or 320 px, then nothing covers anything"
+    },
+    {
+      "id": "AC3",
+      "title": "One digit",
+      "text": "Given PD 5.4 on a 360 px phone, when the card shows, then the number keeps its full size, 84 px"
+    },
+    {
+      "id": "AC4",
+      "title": "The card's height",
+      "text": "Given any PD, when the card shows, then the card is as high as before, and the words, the letters and the buttons under it stand where they stood"
+    },
+    {
+      "id": "AC5",
+      "title": "Every PD card",
+      "text": "Given a recipe's page or a meal's page, when its PD card shows, then the same rule holds there"
+    },
+    {
+      "id": "AC6",
+      "title": "The number changes",
+      "text": "Given the Plate with PD 9.8, when I add a food and it becomes 10.4, then the number takes its new size at once, and also when I change the language or turn the phone"
+    },
+    {
+      "id": "AC7",
+      "title": "The scale",
+      "text": "Given a target, when I tap the PD number, then its scale opens, as before"
+    },
+    {
+      "id": "AC8",
+      "title": "Three languages",
+      "text": "Given English, Srpski and German, when the card shows, then AC1 to AC5 hold in each"
+    }
+  ],
+  "checks": "Light: one component, PdCard; nothing in what the app calculates or stores changes, and no word changes. Unit tests, the build, a new walkthrough (pd-fit.cjs: AC1 to AC8, three languages, 390, 360 and 320 px, the values above), and the walkthroughs that read the PD card (design-rules, plate-look, recipes-one, recipe-servings, member-page, recipe-import, language, plate-flow-run).",
+  "unchanged": [
+    "What the card says and where: PD and the number on the left; the title, Energy, Weight and Protein on the right; the words and the letters under them.",
+    "The PD, how it is calculated, its colors and its letters.",
+    "The empty plate's grey card with its dashes.",
+    "Product model: no change. This ticket builds on its line The Plate, \"Foods: the numbers\"."
+  ],
+  "details": [
+    "The rule: the number is 84 px when it fits beside the rows with 12 px between them. When it does not fit, it takes the biggest size that does. It stands in the middle of its place, so the card keeps its height.",
+    "The sizes: 390 px: 78 to 80, with four digits of energy 71 to 73. 360 px: 63 to 65, with four digits 56 to 58. 320 px: 42 to 45, with four digits 35 to 38; one digit 60 to 64. The rows' numbers stay 15 to 16 px, so PD stays the biggest number on the card.",
+    "Design rule D14 gets one sentence: The number is 84 px, or the biggest size that fits beside Energy, Weight and Protein; it never covers them.",
+    "Seen while drawing, not in this ticket: at 320 px the small arrow after the letters stands outside its box (B184.2c, B184.4c). It is so in 0.4.14 too.",
+    "The screens are B184.1a to B184.5b on this board."
+  ]
+}

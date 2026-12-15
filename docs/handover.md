@@ -46,7 +46,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: B184, the PD card: a two-digit PD runs into Energy, Weight and Protein. It is measured (docs/backlog.json) and waits for its board: draw it, then ask me "Go on B184?".
+Next: B184, the PD card: a two-digit PD runs into Energy, Weight and Protein. It is drawn (board Stories333, canvas Page 6: the number takes the size that fits beside them) and waits for my Go: ask me "Go on B184?" before any code.
 
 Where things stand: main holds 0.4.3 to 0.4.14; I start Preview and Promote. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). Its State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone.
 
@@ -86,7 +86,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 15 December 2026, 19:15 (DT379 merged as 0.4.14)
+## State, 15 December 2026, evening (B184 drawn; waiting for its Go)
+
+- B184 is drawn as board Stories333 on canvas Page 6 (his Yes, 19:10), no app code. Main is still 0.4.14.
+- As it is, 0.4.14: two digits of PD cover Energy, Weight and Protein (Srpski 360 px 29 px, German 390 px with four digits of energy 14 px, English 320 px 65 px, a recipe's page 360 px 5 px).
+- Proposed: the number takes the biggest size that fits beside the rows with 12 px between, 84 px at most; the card keeps its height (218 px). Looked at, not proposed: the rows under the number (307 px, against D14).
+- 8 ACs, checks Light (unit tests, the build, a new walkthrough pd-fit.cjs, the walkthroughs that read the PD card), release 0.4.15. Product model: no change. Design rule D14 gets one sentence, written with the build.
+- Seen while drawing, not in the ticket: at 320 px the arrow after the letters stands outside its box.
+- Board files: design/boards/genB184.py, ticketB184.json, shotB184.cjs. Generate: `python3 design/boards/genB184.py <out>`.
+- Next: "Go on B184?". Then DT380 to draw; DT375, slice E, F3.
+
+## Before that, 15 December 2026, 19:15 (DT379 merged as 0.4.14)
 
 - Go on DT379 at 16:46 ("Go", to the question "Go on DT379?"). Product model 3.4 written first (R11, log row), in the repo and the Project copy; then code on pm414.
 - **0.4.14 (DT379)** merged into main as 982d323f8a, branch pm414. Board Stories332 is marked built.
