@@ -16,8 +16,8 @@ metric = table(["PD and the three on the right", "As it is, 0.4.14", "New"], [
   ["The Plate, English, 320 px, 13.3", "65 px covered", "13 px free, number 65 px"],
   ["A recipe's page, 360 px, 14.5, 2,005 kcal", "5 px covered", "13 px free, number 79 px"],
   ["The Plate, 360 px, a PD under 10, 5,4", "20 px free", "60 px free, number 84 px"],
-  ["The number's top against Energy's", "3 px lower", "level (within 1 px)"],
-  ["The number's foot against Protein's", "5 px lower", "level (within 1 px)"],
+  ["The number's top against Energy's", "4 px lower", "level, within 1 px"],
+  ["The number's foot against Protein's", "6 px lower", "level, within 1 px"],
   ["The card's height", "218 px", "218 px"]])
 card = [
   ("What this is", "A bug, seen by Coach Milan on board DT379. Release 0.4.15."),
@@ -25,10 +25,10 @@ card = [
   ("Opportunity", "Coach Milan, 15 December 2026, 09:52, on board DT379 in Srpski: 13,3 stands over Energija, Težina and Proteini. Maybe only in languages other than English; check the widest values, 25.0, 23.9, 19.9, 16.9. The job: read what this plate gives me at a glance."),
   ("Problem", "The PD number is always 84 px, and Energy, Weight and Protein never move. With two digits there is no room for both. It is not only Srpski, and not only the widest values: all digits are equally wide, so 10.0 covers as much as 25.0. In English too, on a 360 px phone."),
   ("Story", tk["story"]),
-  ("In Coach Milan's words", "19:26, on the first drawing (C): I dont like it. Dont change the rule (D14). 20:07: Don you havr more options. 20:10: It seems D may work. 20:18: I think it should be aligned on the right side so closer to Energy, Weight, Protein. Check the alignment of the hight of PD number and these three metrics. 20:28: Where is the best position? Left as it was before, right as it is in an example, or centered? 20:38: move it to the left."),
+  ("In Coach Milan's words", "19:26, on the first drawing (C): I dont like it. Dont change the rule (D14). 20:07: Don you havr more options. 20:10: It seems D may work. 20:18: I think it should be aligned on the right side so closer to Energy, Weight, Protein. Check the alignment of the hight of PD number and these three metrics. 20:28: Where is the best position? Left as it was before, right as it is in an example, or centered? 20:38: move it to the left. 20:51: But hight is not aligned with the three metrics."),
   ("2. The solution", ""),
   ("Now, main 0.4.14", "On the Plate the PD card stands inside the white card, with space around it and 20 px inside on each side. That space is missing for the number."),
-  ("Proposed, D", "On the Plate the PD card goes to the edges of the white card. On a recipe's and a meal's page it is already wide, so it gets 16 px inside in place of 20. The number keeps its size, 83 to 84 px at 360. Only where there is still no room, on a small phone or with four digits of energy, it takes the biggest size that fits. The number stays on the left, under the word PD, and it is level with the three: the top of its digits with Energy, their foot with Protein."),
+  ("Proposed, D", "On the Plate the PD card goes to the edges of the white card. On a recipe's and a meal's page it is already wide, so it gets 16 px inside in place of 20. The number keeps its size, 83 to 84 px at 360. Only where there is still no room, on a small phone or with four digits of energy, it takes the biggest size that fits. The number stays on the left, under the word PD, and the three are exactly as high as its digits: Energy at the top, Weight in the middle, Protein at the foot, at every size of the number."),
   ("What it costs", "On the Plate the card has straight corners. On the other pages they stay round. With a PD under 10 there are 60 px between the number and the three at 360 px."),
   ("Looked at, not proposed", "A, the digit after the comma small. B, one size for every PD. C, the first drawing. E, no digit after the comma from 10 up. F, slimmer digits and smaller names. And the three under the number, which goes against D14. And D with the number centered or on the right. Rows 6 to 8."),
   ("Product model", "No change. It builds on the line The Plate: Foods: the numbers."),
@@ -49,13 +49,15 @@ y = t.row(y, 2, "The same card elsewhere", "other languages, phones and pages", 
 y = t.band(y, "New: the PD card goes to the edges of the white card", 4)
 y = t.row(y, 3, "From Today to the Plate", "Srpski, 360 px", [
   ("a", "a-1a", "Today", "same", "No change."),
-  ("b", "d-3b", "The Plate", "new", N + "the card goes from edge to edge, with straight corners. 13,3 keeps its size (83 px) beside Energija, Težina and Proteini, and level with them. The card is as high as before.")], ["Plate"])
+  ("b", "d-3b", "The Plate", "new", N + "the card goes from edge to edge, with straight corners. 13,3 keeps its size (83 px) beside Energija, Težina and Proteini, and level with them. The card is as high as before."),
+  ("c", "c-3c", "The height, as it is", "now", "Close up, 5,4. The yellow lines run along the top and the foot of the number. Energija starts 4 px above it, Proteini ends 6 px above its foot."),
+  ("d", "c-3d", "The height, new", "new", N + "Energija starts and Proteini ends where the number does, and Težina is in the middle. Only the tail of the comma hangs below the line.")], ["Plate"])
 y = t.row(y, 4, "The Plate in other languages and sizes", "", [
   ("a", "d-4a", "German, 390 px", "new", N + "14,5 at 84 px, beside 2.005 kcal and level with the three."),
-  ("b", "d-4b", "English, 320 px", "new", N + "still not enough room on a very small phone, so 13.3 goes down to 65 px, its middle level with the middle of the three. The arrow after the letters stands inside its box."),
+  ("b", "d-4b", "English, 320 px", "new", N + "still not enough room on a very small phone, so 13.3 goes down to 65 px, and the three stand closer together, as high as the number. The arrow after the letters stands inside its box."),
   ("c", "d-4c", "A PD under 10, 360 px", "new", N + "5.4 at 84 px, on the left under PD, as before. Now level with the three.")], [])
 y = t.row(y, 5, "A recipe's page and a meal's page", "360 px", [
-  ("a", "d-5a", "A recipe's page", "new", N + "the card keeps its width and its round corners; a little less space inside. 14.5 at 79 px, because energy has four digits."),
+  ("a", "d-5a", "A recipe's page", "new", N + "the card keeps its width and its round corners; a little less space inside. 14.5 at 79 px, because energy has four digits; the three are as high as the number."),
   ("b", "d-5b", "A meal's page", "new", N + "the same. 13,3 at 84 px.")], [])
 y = t.band(y, "Looked at, not proposed", 4)
 y = t.row(y, 6, "Other ways inside rule D14", "Srpski, 360 px", [
@@ -77,5 +79,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.15. Drawn for Coach Milan\'s Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B184 " + tk["title"],
-  "Drawn 15 December 2026 by the build chat, redrawn 20:45 (way D, the number on the left, level with the three), for Coach Milan's Go. Pictures from the real app, main 0.4.14; the new card drawn into the real pages.",
+  "Drawn 15 December 2026 by the build chat, redrawn 21:00 (way D, the number on the left, the three exactly as high as it), for Coach Milan's Go. Pictures from the real app, main 0.4.14; the new card drawn into the real pages.",
   W, end + 40, legend("Left: the request, the solution, the metric. Right: the flow as it is, then the new one. Bottom: the agreement. Blue line around a card: new. Grey line: the card as it is."))
