@@ -4053,7 +4053,7 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .cam-say.cam-kept { background: #fff; color: var(--navy); font-weight: 800; }
 
 /* DT379 (0.4.14, board Stories332): Chef Mealan's message about a plate, and the check of a photo's foods on the photo screen */
-.bubble.mealan.chef-line.plate-note { margin: 0 0 12px; }
+.bubble.mealan.chef-line.plate-note { margin: 0 0 12px; } .bubble.mealan.chef-line.plate-since { margin-top: 10px; }
 .plate-note-row { display: flex; align-items: flex-start; gap: 8px; } .plate-note-row p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .plate-note-row p b { font-weight: 900; }
 .plate-note-x { flex: none; width: 44px; height: 44px; margin: -10px -8px 0 0; display: grid; place-items: center; color: var(--ink); background: none; border: 0; cursor: pointer; }
 .plate-note-go { display: flex; justify-content: flex-end; margin-top: 10px; } .chef-line .plate-note-go .pill { align-self: auto; min-height: 44px; }

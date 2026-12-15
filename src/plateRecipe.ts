@@ -153,7 +153,7 @@ export function newPlateParts(prev: PilotState, s: PilotState): PilotState {
   if (!was || !blank || s.aside) return s;
   if (s.builder?.door === "new") return s; // New recipe is empty by design: the template stays
   // DT379: the message about the plate before goes with the plate it stood on; one written just now stays
-  if (s.oldPlate && s.oldPlate === prev.oldPlate) s = { ...s, oldPlate: undefined };
+  if (s.oldPlate && s.oldPlate.at === prev.oldPlate?.at) s = { ...s, oldPlate: undefined };
   if (s.steps === undefined && s.makes === undefined && s.platePhoto === undefined && s.builder === undefined && s.draftId === undefined) return s;
   return { ...s, steps: undefined, makes: undefined, platePhoto: undefined, builder: undefined, draftId: undefined };
 }

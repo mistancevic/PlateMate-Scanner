@@ -17,8 +17,8 @@ export type InMeal = { name: string; date: string; how: "planned" | "eaten" };
 export type Say = { did: Did; dish?: string; name: string; draft: boolean; kept: boolean; meal?: InMeal & { kcal: number; protein: number } };
 export type KeptPlate = { id: string; title: string; kind: "photo" | "recipe" | "new"; made: boolean; back: PlateSnap & { recipeId?: string | null };
   // DT379: the message; join: what Put them together puts next to my foods; settled: the Plate has settled the new foods'
-  // amounts (eggs as whole eggs), so a change from here on is mine
-  say?: Say; join?: Ingredient[]; settled?: true };
+  // amounts (eggs as whole eggs), so a change from here on is mine; at: when it was written, which tells one message from the next
+  say?: Say; join?: Ingredient[]; settled?: true; at?: string };
 
 const named = (s: Pick<PilotState, "title">) => (s.title && s.title !== "DaaM" ? s.title.trim() : "");
 const foodWord = (i: Ingredient) => i.food.name.split(",")[0].trim();
@@ -84,7 +84,7 @@ export function startNew(s0: PilotState, x: { did: Did; dish?: string; join?: In
     // the first two foods and a count stay whole: the count is the point of them
     name: k.title === nameOfFoods(s1.items) ? k.title : cutName(k.title), draft: k.draft, kept: k.kept,
     ...(x.meal ? { meal: { ...x.meal, kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0) } } : {}) };
-  return { ...withSnap(k.state, EMPTY_PLATE), oldPlate: { id: k.id, title: k.title, kind: x.kind ?? "recipe", made: k.made, back: { ...back, recipeId: x.recipeId ?? null }, say,
+  return { ...withSnap(k.state, EMPTY_PLATE), oldPlate: { id: k.id, title: k.title, kind: x.kind ?? "recipe", made: k.made, back: { ...back, recipeId: x.recipeId ?? null }, at: x.now, say,
     // a plate in a meal is changed from the Plan: it is not put together here (AC14)
     ...(x.join?.length && !x.meal ? { join: structuredClone(x.join) } : {}) } };
 }
@@ -130,7 +130,7 @@ export function endNotes(prev: PilotState, s0: PilotState): PilotState {
   }
   // the message with Put them together goes with the first change of mine (AC10b)
   const o = s.oldPlate;
-  if (o && o === prev.oldPlate && o.say?.did === "dish" && !prev.openRecipe && prev.photo?.view !== "read") {
+  if (o && o.at === prev.oldPlate?.at && o.say?.did === "dish" && !prev.openRecipe && prev.photo?.view !== "read") {
     const settling = !o.settled && idSig(prev) === idSig(s) && mealSig(prev) === mealSig(s) && prev.title === s.title;
     if ((moved || prev.title !== s.title) && !settling) s = { ...s, oldPlate: undefined };
   }
