@@ -38,12 +38,12 @@
   {
    "id": "AC7",
    "title": "New recipe opens at once",
-   "text": "Given chicken and rice on the Plate, when I hold Plate and tap New recipe, then Recipe builder opens empty with no question, and Chef Mealan's line says: You started a new recipe. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein. ✕, no button. Given a plate from earlier (DT379.3a, his phone), the same, with its name. Edit recipe and Prep steps begin: You opened Lentil soup to edit."
+   "text": "Given chicken and rice on the Plate, when I hold Plate and tap New recipe, then Recipe builder opens empty with no question, and Chef Mealan's line says: Chicken and rice was on your Plate. You started a new recipe, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein. ✕, no button. Given a plate from earlier (DT379.3a, his phone), the same, with its name. Edit recipe and Prep steps begin: You opened Lentil soup to edit."
   },
   {
    "id": "AC8",
    "title": "Prepare it starts at once",
-   "text": "Given chicken and rice on the Plate, when I tap Prepare it on Lentil soup, then preparing starts with no question; my plate is saved in My recipes, not in Saved for later, and the line says: You started preparing Lentil soup. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein. ✕, no button"
+   "text": "Given chicken and rice on the Plate, when I tap Prepare it on Lentil soup, then preparing starts with no question; my plate is saved in My recipes, not in Saved for later, and the line says: Chicken and rice was on your Plate. You started preparing Lentil soup, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein. ✕, no button"
   },
   {
    "id": "AC9",
@@ -53,7 +53,7 @@
   {
    "id": "AC10",
    "title": "A recipe from elsewhere",
-   "text": "Given chicken and rice on the Plate, when I tap Put it on the Plate on Lentil soup, then the Plate holds only Lentil soup, with no screen before, and Chef Mealan's line says: You put Lentil soup on the Plate. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein. ✕, no button. The same for a meal from the Plan, the chat's idea and a recipe from a photo or a link"
+   "text": "Given chicken and rice on the Plate, when I tap Put it on the Plate on Lentil soup, then the Plate holds only Lentil soup, with no screen before, and Chef Mealan's line says: Chicken and rice was on your Plate. You put Lentil soup on the Plate, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein. ✕, no button. The same for a meal from the Plan, the chat's idea and a recipe from a photo or a link"
   },
   {
    "id": "AC11",
@@ -111,6 +111,7 @@
   "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, New recipe covered by Did you eat it?.",
   "What comes, all in Chef Mealan's white card: plate.sinceLine (a plate from earlier); the line after a new plate started: plate.did, plate.keptAs, plate.notInMeal or plate.staysInMeal; plate.shortName. One new label: From My recipes, in Add foods.",
   "Coach Milan 13:17: Good; It was not in a meal must be more precise, the meal and the date (now: No meal and day were chosen for it, so it does not count in any day's kcal and protein). 13:20 and 13:21: why is the screen 8b there again; that screen has to go; everything is handled on the screen where the dialog belongs. So Your plate is not empty goes everywhere: from elsewhere a new plate starts, and adding next to my foods is done on the Plate.",
-  "Coach Milan 13:39: are all the cases aligned? Claude's check, 13:45 Fix: a meal photo with foods on the Plate can only start on the Plate (Add foods), so its foods join (row 11); a food always joins (AC16); the list of My recipes drawn (9b); references corrected. Not drawn, by criteria only: a meal from the Plan and the chat's idea (as row 8), Edit recipe and Prep steps (as row 6)."
+  "Coach Milan 13:39: are all the cases aligned? Claude's check, 13:45 Fix: a meal photo with foods on the Plate can only start on the Plate (Add foods), so its foods join (row 11); a food always joins (AC16); the list of My recipes drawn (9b); references corrected. Not drawn, by criteria only: a meal from the Plan and the chat's idea (as row 8), Edit recipe and Prep steps (as row 6).",
+  "Coach Milan 14:49: the line is a message, not an action point: first what was on the Plate, then that a new one started as I asked; should the block have a CTA? Claude: no. 14:50 Yes. The line: {plate} was on your Plate. You started a new recipe, so this is a new plate. {plate} is saved in My recipes as a Draft. Then the sentence on meal and day. ✕, no CTA. Flows 1 and 2 confirmed (13:55, 14:50)."
  ]
 }
