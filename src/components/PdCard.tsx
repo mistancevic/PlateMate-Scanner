@@ -3,11 +3,14 @@
 // (a tap opens its scale, DT338, when there is a target) and the short words against the target; on the right, under the
 // title, Energy, Weight and Protein. A long line takes the full width under both. The letters under them. The numbers are
 // never inside the card: the caller draws them under it (design rule D14).
-import { useState, type ReactNode } from "react";
+// B184 (0.4.15, board Stories333; Coach Milan 15 December 2026, Go 21:02): on the Plate the card goes to the edges of the white
+// card; the number never covers the three, and the three are exactly as high as its digits (src/pdFit.ts)
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { w } from "../words";
 import { fmt, pdVal, pdTag } from "../ui";
 import { PdScale } from "./PdScale";
+import { levelPdCard } from "../pdFit";
 
 export function PdCard({ fit, title, pd, line, kcal, grams, protein, scale, scaleOpen, setScaleOpen, letters, className, label, children, empty }: {
   fit: string; title: ReactNode; pd: number | null; line: ReactNode;
@@ -20,6 +23,18 @@ export function PdCard({ fit, title, pd, line, kcal, grams, protein, scale, scal
   empty?: { label: string; go: () => void };
 }) {
   const [own, setOwn] = useState(false);
+  const cols = useRef<HTMLDivElement>(null);
+  // again when a number or the language changes, when the card gets another width (the phone turned), and when the font arrives
+  const shown = empty ? "" : [pdVal(pd), kcal === null ? "?" : fmt(kcal, 0), grams === null ? "?" : fmt(grams, 0), protein === null ? "?" : fmt(protein, 0), w("plate.energy"), w("plate.weight"), w("plate.protein")].join("|");
+  useLayoutEffect(() => {
+    const el = cols.current; if (!el || !shown) return;
+    levelPdCard(el);
+    let wide = el.clientWidth, live = true;
+    const again = () => { if (live) levelPdCard(el); };
+    const seen = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { if (el.clientWidth !== wide) { wide = el.clientWidth; again(); } });
+    seen?.observe(el); document.fonts?.addEventListener?.("loadingdone", again); void document.fonts?.ready.then(again);
+    return () => { live = false; seen?.disconnect(); document.fonts?.removeEventListener?.("loadingdone", again); };
+  }, [shown]);
   const open = scaleOpen ?? own, flip = () => (setScaleOpen ? setScaleOpen(!open) : setOwn(!open));
   if (empty) return (
     <section className={`readout pd-card pd-empty${className ? ` ${className}` : ""}`} aria-label={label}>
@@ -32,14 +47,15 @@ export function PdCard({ fit, title, pd, line, kcal, grams, protein, scale, scal
       <div className="readout-letters"><div className="letters-row pd-empty-letters" aria-hidden="true"><span className="letters-line">{[0, 1, 2, 3].map((k) => <span key={k} className="letters">–</span>)}</span></div></div>
     </section>
   );
+  const foot = <i className="pd-foot" aria-hidden="true" />;
   return (
     <section className={`readout readout-fit-${fit} pd-card${className ? ` ${className}` : ""}`} aria-label={label}>
       <div className="readout-top"><span>{title}</span><span>{pdTag()}</span></div>
-      <div className="pd-cols">
+      <div className="pd-cols" ref={cols}>
         <div className="pd-num">
-          {scale ? <b className="pd-tap" role="button" tabIndex={0} aria-expanded={open} aria-label={w("plate.pdScaleOpen")} onClick={flip} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }}>{pdVal(pd)}</b> : <b>{pdVal(pd)}</b>}
+          {scale ? <b className="pd-tap" role="button" tabIndex={0} aria-expanded={open} aria-label={w("plate.pdScaleOpen")} onClick={flip} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }}>{pdVal(pd)}{foot}</b> : <b>{pdVal(pd)}{foot}</b>}
         </div>
-        <small className="rd-rows"><span>{w("plate.energy")}</span><b>{kcal === null ? "?" : fmt(kcal, 0)}</b> <span>{w("plate.kcal")}</span><span>{w("plate.weight")}</span><b>{grams === null ? "?" : fmt(grams, 0)}</b> <span>g</span><span>{w("plate.protein")}</span><b>{protein === null ? "?" : fmt(protein, 0)}</b> <span>g</span></small>
+        <small className="rd-rows"><span>{w("plate.energy")}</span><b>{kcal === null ? "?" : fmt(kcal, 0)}{foot}</b> <span>{w("plate.kcal")}</span><span>{w("plate.weight")}</span><b>{grams === null ? "?" : fmt(grams, 0)}</b> <span>g</span><span>{w("plate.protein")}</span><b>{protein === null ? "?" : fmt(protein, 0)}{foot}</b> <span>g</span></small>
       </div>
       {/* DT364 A (0.3.218; Coach Milan 4 December 09:56): the line takes the card's whole width under both columns, on one line */}
       <p className="pd-line pd-short">{line}</p>

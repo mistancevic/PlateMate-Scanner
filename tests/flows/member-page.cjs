@@ -110,6 +110,7 @@ const PORT = "3619", U = `http://127.0.0.1:${PORT}`;
     const card = p.locator(".rq-readout").first();
     const rows = await txt(card.locator(".rd-rows"));
     ok(/The whole recipe/.test(await txt(card.locator(".readout-top"))) && /2,194/.test(rows) && /897/.test(rows) && /93/.test(rows) && /4\.3/.test(await txt(card.locator(".pd-num > b"))), "DT353 AC1: the PD card is the whole recipe: " + rows);
+    { const { look, say, level } = require("./pd-level.cjs"), l = await look(p, card); ok(level(l) && parseFloat(l.radius) > 10, "B184 AC6: a member's recipe: " + say(l)); }
     const g = await p.locator("section.rq-foods .rq-food b").allTextContents();
     ok(JSON.stringify(g.map((x) => x.trim())) === JSON.stringify(["250 g", "122 g", "150 g", "375 g"]) && await p.locator(".mb-yours, .rp-stats").count() === 0, "DT353 AC1: Foods as written, no Your dinner line, no three tiles: " + g.join(", "));
     await card.locator(".letters-row").click(); await p.waitForTimeout(400);

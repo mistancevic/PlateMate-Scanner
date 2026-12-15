@@ -90,6 +90,7 @@ const U = "http://127.0.0.1:3209";
   t = await card();
   ok(/Margherita pizza/.test(t) && /From @account_name on Instagram, read from your 2 screenshots/.test(t), "IM3: the dish, and where it came from, read from the screenshots");
   ok(/Makes\s*−?\s*2\s*\+?\s*pizzas/.test(t) && /on the recipe/.test(t) && /^One pizza/.test(await page.locator(".in-card .rq-readout .readout-top").textContent()) && (await page.locator(".in-card .rq-readout .pd-num > b").textContent()) === "4.1" && /Energy\s*1,121\s*kcal/.test(await page.locator(".in-card .rq-readout .rd-rows").textContent()) && /Protein\s*4[56]\s*g/.test(await page.locator(".in-card .rq-readout .rd-rows").textContent()), "IM3: makes 2 pizzas, one pizza 1,121 kcal, PD 4.1 (R16: in the PD block)");
+  { const { look, say, level } = require("./pd-level.cjs"), l = await look(page, page.locator(".in-card .rq-readout").first()); ok(level(l) && parseFloat(l.radius) > 10, "B184 AC6: a recipe read from a link or screenshots: " + say(l)); }
   ok(/The recipe says: 1,100 kcal · 46 g protein · PD 4\.2 per pizza\. Our estimate agrees\./.test(t), "0.2.17: the recipe's own numbers next to ours");
   ok(/Chili oil/.test(t) && /optional/.test(t) && /Left out: 1 optional, as the recipe's numbers do/.test(t) && /The whole recipe: 2,242 kcal/.test(t), "0.2.17: an optional ingredient is marked and left out of the numbers");
   await page.getByRole("button", { name: "Add it" }).click(); await page.waitForTimeout(200);

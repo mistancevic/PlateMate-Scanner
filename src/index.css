@@ -3752,6 +3752,15 @@ section.read-view .button-row.rv-go.rv-end > .rv-done { min-width: 150px; }
 .pd-cols small.rd-rows { display: inline-grid; grid-template-columns: auto auto auto; column-gap: 5px; row-gap: 2px; align-items: baseline; white-space: nowrap; color: var(--surface); font-size: var(--fs-label); font-weight: 600; line-height: 1.35; }
 .pd-num { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; }
 .pd-num > b { font-size: var(--fs-hero); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* B184 (0.4.15, board Stories333; Coach Milan 15 December 2026, Go 21:02): on the Plate the card goes to the edges of the white
+   card (its 16 px padding), with straight corners; on the other pages it keeps its width and its corners; 16 px inside on all.
+   The number stands on the left, under PD; its size and the height of the three come from src/pdFit.ts. The grey card stays */
+.pd-card:not(.pd-empty) { padding-left: 16px; padding-right: 16px; }
+.plate-card:not(.in-card) .pd-card:not(.pd-empty) { margin-left: -16px; margin-right: -16px; border-radius: 0; }
+.pd-card:not(.pd-empty) .pd-cols { gap: 12px; }
+.pd-card:not(.pd-empty) .pd-num { flex: none; height: calc(var(--fs-hero) * 0.95); justify-content: center; }
+.pd-card:not(.pd-empty) :is(.pd-num > b, .rd-rows) { position: relative; }
+.pd-foot { display: inline-block; width: 0; height: 0; }
 .pd-short { margin-top: 8px; font-size: var(--fs-body); font-weight: 900; line-height: 1.25; }
 .readout .pd-line { margin: 10px 0 0; font-size: var(--fs-body); font-weight: 900; line-height: 1.3; color: var(--surface); }
 /* DT353 (0.3.195): the note on a member's recipe before its actions; Plan it's arrow, ⌄ closed and ⌃ open */
