@@ -344,6 +344,17 @@
       ]
     },
     {
+      "id": "B184",
+      "title": "The PD card: a two-digit PD runs into Energy, Weight and Protein",
+      "epic": "plate",
+      "state": "next",
+      "why": "Coach Milan 15 December 2026, 09:52, on board DT379 in Srpski (13,3 over Energija, Težina, Proteini): a visual bug, maybe only in languages other than English; check the widest values, 25.0, 23.9, 19.9, 16.9.",
+      "open": [
+        "Measured 15 December 2026 on main 0.4.13, the Plate's PD card (PdCard.tsx: .pd-num beside .rd-rows, which never wraps), PD 4.8 to 25.0, three languages, 390, 360 and 320 px, with 831 kcal and 760 g and with 1,850 kcal and 1,240 g. Not only other languages, and not only the widest values: every two-digit PD has the same width (tabular digits), so 10.0 overlaps as much as 25.0. 102 of 144 cases overlap. At 390 px: Srpski and German touch (0 to 1 px) with three-digit energy and overlap 13 to 14 px with four digits; English overlaps 9 px with four digits. At 360 px: every two-digit PD overlaps in every language, 25 to 44 px. At 320 px: every PD, one digit too, 16 to 84 px. The card shows on the Plate, a recipe's page and a meal's page.",
+        "To draw first (bugs too): the number keeps its size and the rows move under it when they do not fit beside it, or the number scales down with the card's width. Checks Light: the PD card, three languages, 390, 360, 320, the values above."
+      ]
+    },
+    {
       "id": "DT379",
       "title": "A plate from an earlier meal opens as it is: no screen over the Plate",
       "epic": "plate",
