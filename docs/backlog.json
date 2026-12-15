@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.15",
     "0.4.14",
     "0.4.13",
     "0.4.12",
@@ -365,12 +366,14 @@
       "id": "B184",
       "title": "The PD number runs into Energy, Weight and Protein: the card goes to the edges and gives it room",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.15",
       "board": "Stories333",
       "where": "Page 6",
       "why": "Coach Milan 15 December 2026, 09:52, on board DT379 in Srpski (13,3 over Energija, Težina, Proteini): a visual bug, maybe only in languages other than English; check the widest values, 25.0, 23.9, 19.9, 16.9.",
       "story": "When I look at the PD card, I want to read the PD, the energy, the weight and the protein at a glance, so that I know what this plate gives me.",
       "open": [
+        "Go 15 December 2026, 21:02, to: Does the height look right to you now, and is it Go on B184? Built as 0.4.15 (merge 09d105defd): src/pdFit.ts, components/PdCard.tsx. Checks Light: 896 unit tests, the build, 20 of 20 walkthroughs, the new pd-fit reads the drawn pixels.",
         "Redrawn 21:00 (20:51: But hight is not aligned with the three metrics): the three take exactly the height of the number's digits at every size; before, only a number of 83 or 84 px was level, a smaller one was 2 to 7 px short at each end. Close-ups on the board, B184.3c and 3d. Waits for the Go.",
         "Redrawn 20:45 (20:28: Where is the best position? 20:38: move it to the left): the number stays on the left, under the word PD, and keeps the new height, level with the three. Centered and right are on the board as looked at (row 8). 9 ACs. Waits for the Go.",
         "Superseded in part by the line above: redrawn again 20:25 (20:18: I think it should be aligned on the right side so closer to Energy, Weight, Protein. Check the alignment of the hight of PD number and these three metrics): the number stands 12 px from the three with one digit and with two, and level with them (it stood 3 to 5 px lower); the word PD stays at the left edge. 9 ACs. Waits for the Go.",

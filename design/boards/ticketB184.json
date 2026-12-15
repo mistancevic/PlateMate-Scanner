@@ -2,7 +2,7 @@
   "id": "B184",
   "title": "The PD number runs into Energy, Weight and Protein: the card goes to the edges and gives it room",
   "short": "Fix: the PD number never covers Energy, Weight and Protein, in any language, on any phone. Release 0.4.15",
-  "rel": "Drawn for Coach Milan's Go, 15 December 2026, redrawn 21:00",
+  "rel": "Go 15 December 2026, 21:02. Built as 0.4.15, merged into main",
   "story": "When I look at the PD card, I want to read the PD, the energy, the weight and the protein at a glance, so that I know what this plate gives me.",
   "ac": [
     {

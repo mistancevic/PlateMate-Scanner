@@ -46,11 +46,11 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: B184, the PD card: a two-digit PD runs into Energy, Weight and Protein. It is drawn (board Stories333, canvas Page 6: redrawn with way D: the card goes to the edges of the white card, D14 does not change) and waits for my Go: ask me "Go on B184?" before any code.
+Next: DT380, From My recipes in Add foods, waits for its board: draw it, then ask me "Go on DT380?".
 
-Where things stand: main holds 0.4.3 to 0.4.14; I start Preview and Promote. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). Its State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone.
+Where things stand: main holds 0.4.3 to 0.4.15; I start Preview and Promote. 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. 0.4.15 had a light run; the full run of the day is still to do.
 
-After B184, each after its own board and Go: DT380 (From My recipes in Add foods, to draw), DT375 (Prepare it starts from the meal in the Plan and on Today), slice E, F3.
+After DT380, each after its own board and Go: DT375 (Prepare it starts from the meal in the Plan and on Today), slice E, F3.
 
 Protection still comes before every other ticket (my words, 29 November 13:37): no release may delete, hide or overwrite what a person stored.
 ```
@@ -86,18 +86,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 15 December 2026, 21:05 (B184 redrawn with way D, the number on the left, the three exactly as high as it; waiting for its Go)
+## State, 15 December 2026, 22:00 (B184 merged as 0.4.15)
 
-- B184 is drawn as board Stories333 on canvas Page 6, no app code. Main is still 0.4.14.
-- As it is, 0.4.14: two digits of PD cover Energy, Weight and Protein (Srpski 360 px 29 px, German 390 px with four digits of energy 14 px, English 320 px 65 px, a recipe's page 360 px 5 px).
-- The first drawing (the number smaller when it must be) he did not like (19:26), and design rule D14 stays as it is (19:26: Dont change the rule). Six ways were shown to him, A to F. 20:10: It seems D may work. That was his word for the drawing, not a Go.
-- Way D: on the Plate the PD card goes to the edges of the white card, with straight corners; on a recipe's, a meal's, a member's page and a recipe read from a link the card keeps its width and round corners, 16 px inside in place of 20. The number keeps its size (390 px 84; 360 px 83 to 84, with four digits of energy 76 to 79; 320 px 63 to 65, with four digits 56 to 58); only where there is still no room it takes the biggest size that fits, 12 px from the rows. The card keeps its height.
-- 20:18, his words: I think it should be aligned on the right side so closer to Energy, Weight, Protein. Check the alignment of the hight of PD number and these three metrics. 20:28: Where is the best position, left as before, right or centered? Claude's take: left, under its own word PD (D14). 20:38: OK. Then move it to the left. Drawn: the number on the left, under PD; 20:51: But hight is not aligned with the three metrics. Drawn: the three take exactly the height of the number's digits (the top of Energy's digits on the top of the number's, the foot of Protein's on its foot, Weight in the middle), the space between them follows the number's size (align() in shotB184.cjs), within 1 px at every size, measured at four times the resolution. In 0.4.14 the number stands 4 to 6 px lower. The comma's tail hangs 11 px below the digits in Srpski and German. The word PD, the words and the letters stay at the left edge. Looked at: centered, right, right with PD above it (row 8).
-- The grey dashed card of a photo's plate with no foods does not change.
-- 9 ACs, checks Light (unit tests, the build, a new walkthrough pd-fit.cjs, the walkthroughs that read the PD card), release 0.4.15. Product model: no change.
-- Seen while drawing, not in the ticket: a meal's page heads its PD card "The whole recipe" (Ceo recept), though it is a meal.
-- Board files: design/boards/genB184.py, ticketB184.json, shotB184.cjs. Generate: `python3 design/boards/genB184.py <out>`.
-- Next: "Go on B184?". Then DT380 to draw; DT375, slice E, F3.
+- Go on B184 at 21:02 ("Go"). **0.4.15 (B184)** merged into main as 09d105defd, branch pm415. Board Stories333 (canvas Page 6) is marked built. Product model: no change; design rule D14: not one word changed (his word, 19:26).
+- What it does: on the Plate the PD card goes to the edges of the white card, with straight corners. On a recipe's, a meal's, a member's page and a recipe read from a link it keeps its width and round corners, 16 px inside in place of 20. The number stands on the left, under PD. It keeps 84 px where there is room and takes the biggest size that fits where there is not, 12 px from Energy, Weight and Protein. The three are exactly as high as its digits, at every size.
+- src/pdFit.ts (new): pdSize and pdPitch (plain numbers, tested) and levelPdCard (measures the card and sets the sizes). components/PdCard.tsx calls it when a number or the language changes, when the card gets another width and when the font arrives; the empty marks .pd-foot give the foot of the digits. The grey dashed card (pd-empty) is not touched. Styles after .pd-num in src/index.css.
+- Checks Light: 896 unit tests (4 new in src/dt184.test.ts), the build, 20 of 20 walkthroughs (docs/qa/runs/0.4.15.json, reduced). New: pd-fit (PORT 3671), with the helper pd-level, which reads the drawn pixels: English, Srpski, German, 390, 360, 320 px, PD 25.0, 23.9, 19.9, 16.9, 13.3, 5.4, 4.0, level within 1 px. member-page and recipe-import check their own card with it. Moved: plate-look (the card is now 16 px wider than the empty state on each side).
+- The checks cannot show: a real phone with a bigger text size set in its own settings.
+- The full run of the day is not done on 0.4.15 (0.4.14 had a full run the same day, 279 of 279).
+- Nothing stored, calculated or said changes. The language tables are not republished: no word changed.
+- Found, not in the ticket, both the same in 0.4.14: (1) the numbers table that opens under the PD card is too wide on a small phone: at 320 px the page gets 26 px wider than the screen, and at 360 px its last column stands partly outside its box; (2) a meal's page heads its PD card "The whole recipe", though it is a meal. He decides whether they become tickets.
+- Next: DT380 to draw; DT375, slice E, F3.
 
 ## Before that, 15 December 2026, 19:15 (DT379 merged as 0.4.14)
 

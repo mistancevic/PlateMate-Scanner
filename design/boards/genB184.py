@@ -4,6 +4,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
 from genNavTicket import T, table, legend, write
+GN.CH["new"] = ("#2a72d9", "New, built in 0.4.15")
 GN.CH["now"] = ("#53627f", "As it is, main 0.4.14")
 GN.CH["option"] = ("#b26a00", "Looked at, not proposed")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +21,7 @@ metric = table(["PD and the three on the right", "As it is, 0.4.14", "New"], [
   ["The number's foot against Protein's", "6 px lower", "level, within 1 px"],
   ["The card's height", "218 px", "218 px"]])
 card = [
-  ("What this is", "A bug, seen by Coach Milan on board DT379. Release 0.4.15."),
+  ("What this is", "A bug, seen by Coach Milan on board DT379. Built as 0.4.15."),
   ("1. The request", ""),
   ("Opportunity", "Coach Milan, 15 December 2026, 09:52, on board DT379 in Srpski: 13,3 stands over Energija, Težina and Proteini. Maybe only in languages other than English; check the widest values, 25.0, 23.9, 19.9, 16.9. The job: read what this plate gives me at a glance."),
   ("Problem", "The PD number is always 84 px, and Energy, Weight and Protein never move. With two digits there is no room for both. It is not only Srpski, and not only the widest values: all digits are equally wide, so 10.0 covers as much as 25.0. In English too, on a 360 px phone."),
@@ -31,6 +32,7 @@ card = [
   ("Proposed, D", "On the Plate the PD card goes to the edges of the white card. On a recipe's and a meal's page it is already wide, so it gets 16 px inside in place of 20. The number keeps its size, 83 to 84 px at 360. Only where there is still no room, on a small phone or with four digits of energy, it takes the biggest size that fits. The number stays on the left, under the word PD, and the three are exactly as high as its digits: Energy at the top, Weight in the middle, Protein at the foot, at every size of the number."),
   ("What it costs", "On the Plate the card has straight corners. On the other pages they stay round. With a PD under 10 there are 60 px between the number and the three at 360 px."),
   ("Looked at, not proposed", "A, the digit after the comma small. B, one size for every PD. C, the first drawing. E, no digit after the comma from 10 up. F, slimmer digits and smaller names. And the three under the number, which goes against D14. And D with the number centered or on the right. Rows 6 to 8."),
+  ("Decision", "Coach Milan, 15 December 2026, 21:02: Go. Built as 0.4.15, merged into main."),
   ("Product model", "No change. It builds on the line The Plate: Foods: the numbers."),
   ("3. The metric", ""),
   ("Counted", metric),
@@ -76,8 +78,8 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1500")); agreeH = int(os.environ.get("AGREE_H", "900"))
 W = t.X(4) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.15. Drawn for Coach Milan\'s Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.15. Built, merged into main.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B184 " + tk["title"],
-  "Drawn 15 December 2026 by the build chat, redrawn 21:00 (way D, the number on the left, the three exactly as high as it), for Coach Milan's Go. Pictures from the real app, main 0.4.14; the new card drawn into the real pages.",
+  "Drawn 15 December 2026 by the build chat, redrawn 21:00 (way D, the number on the left, the three exactly as high as it), Go 21:02. Pictures from the real app, main 0.4.14; the new card drawn into the real pages. Built as 0.4.15. Kanban: Done.",
   W, end + 40, legend("Left: the request, the solution, the metric. Right: the flow as it is, then the new one. Bottom: the agreement. Blue line around a card: new. Grey line: the card as it is."))
