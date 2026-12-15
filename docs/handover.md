@@ -86,13 +86,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 15 December 2026, 20:35 (B184 redrawn with way D, the number beside the three and level with them; waiting for its Go)
+## State, 15 December 2026, 20:50 (B184 redrawn with way D, the number on the left and level with the three; waiting for its Go)
 
 - B184 is drawn as board Stories333 on canvas Page 6, no app code. Main is still 0.4.14.
 - As it is, 0.4.14: two digits of PD cover Energy, Weight and Protein (Srpski 360 px 29 px, German 390 px with four digits of energy 14 px, English 320 px 65 px, a recipe's page 360 px 5 px).
 - The first drawing (the number smaller when it must be) he did not like (19:26), and design rule D14 stays as it is (19:26: Dont change the rule). Six ways were shown to him, A to F. 20:10: It seems D may work. That was his word for the drawing, not a Go.
 - Way D: on the Plate the PD card goes to the edges of the white card, with straight corners; on a recipe's, a meal's, a member's page and a recipe read from a link the card keeps its width and round corners, 16 px inside in place of 20. The number keeps its size (390 px 84; 360 px 83 to 84, with four digits of energy 76 to 79; 320 px 63 to 65, with four digits 56 to 58); only where there is still no room it takes the biggest size that fits, 12 px from the rows. The card keeps its height.
-- 20:18, his words: I think it should be aligned on the right side so closer to Energy, Weight, Protein. Check the alignment of the hight of PD number and these three metrics. Drawn: the number on the right of its place, 12 px from the three, with one digit and with two; the middle of its digits level with the middle of the three (from the top of Energy's digits to the foot of Protein's), so at 83 and 84 px tops and feet are level within 1 px (in 0.4.14 the number stands 3 to 5 px lower). The word PD, the words and the letters stay at the left edge. Looked at: PD above the number (B184.7d).
+- 20:18, his words: I think it should be aligned on the right side so closer to Energy, Weight, Protein. Check the alignment of the hight of PD number and these three metrics. 20:28: Where is the best position, left as before, right or centered? Claude's take: left, under its own word PD (D14). 20:38: OK. Then move it to the left. Drawn: the number on the left, under PD; the middle of its digits level with the middle of the three (from the top of Energy's digits to the foot of Protein's), so at 83 and 84 px tops and feet are level within 1 px (in 0.4.14 the number stands 3 to 5 px lower). The word PD, the words and the letters stay at the left edge. Looked at: centered, right, right with PD above it (row 8).
 - The grey dashed card of a photo's plate with no foods does not change.
 - 9 ACs, checks Light (unit tests, the build, a new walkthrough pd-fit.cjs, the walkthroughs that read the PD card), release 0.4.15. Product model: no change.
 - Seen while drawing, not in the ticket: a meal's page heads its PD card "The whole recipe" (Ceo recept), though it is a meal.

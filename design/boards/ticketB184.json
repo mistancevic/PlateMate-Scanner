@@ -2,7 +2,7 @@
   "id": "B184",
   "title": "The PD number runs into Energy, Weight and Protein: the card goes to the edges and gives it room",
   "short": "Fix: the PD number never covers Energy, Weight and Protein, in any language, on any phone. Release 0.4.15",
-  "rel": "Drawn for Coach Milan's Go, 15 December 2026, redrawn 20:25",
+  "rel": "Drawn for Coach Milan's Go, 15 December 2026, redrawn 20:45",
   "story": "When I look at the PD card, I want to read the PD, the energy, the weight and the protein at a glance, so that I know what this plate gives me.",
   "ac": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "id": "AC3",
-      "title": "One digit, beside the three",
-      "text": "Given PD 5.4, when the card shows at 390, 360 or 320 px, then the number is 84 px and stands 12 px from Energy, Weight and Protein, as a number with two digits does"
+      "title": "A PD under 10",
+      "text": "Given PD 5.4, when the card shows at 390, 360 or 320 px, then the number is 84 px and stands at the left edge, under the word PD, as a PD of 10 and above does; a PD of 4 reads 4.0"
     },
     {
       "id": "AC4",
@@ -60,10 +60,10 @@
   ],
   "details": [
     "On the Plate the card takes the white card's whole width, with straight corners. At 360 px that gives 40 px more room for the number and the rows.",
-    "The number stands on the right of its place, 12 px from Energy, Weight and Protein, with one digit and with two (Coach Milan, 20:18).",
+    "The number stays on the left, under the word PD (Coach Milan, 20:38). Right (20:18) and centered were drawn and compared: row 8.",
     "The height: at 84 px the number's digits are 61 px high, Energy to Protein 59 px. The number moves up 4 px, so both start and end together (Coach Milan, 20:18).",
-    "The number's size in the new card: 390 px: 84. 360 px: 83 to 84, with four digits of energy 76 to 79. 320 px: 63 to 65, with four digits 56 to 58. One digit: 84 everywhere. The card keeps its height.",
+    "The number's size in the new card: 390 px: 84. 360 px: 83 to 84, with four digits of energy 76 to 79. 320 px: 63 to 65, with four digits 56 to 58. A PD under 10: 84 everywhere. The card keeps its height.",
     "At 320 px the small arrow after the letters now stands inside its box too (B184.2c, B184.4b).",
-    "The screens are B184.1a to B184.7d on this board."
+    "The screens are B184.1a to B184.8c on this board."
   ]
 }
