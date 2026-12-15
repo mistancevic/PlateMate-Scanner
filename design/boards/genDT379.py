@@ -27,10 +27,15 @@ doors = table(["Door, with foods on the Plate", "As it is, 0.4.13", "New"], [
   ["A food onto a plate from earlier", "Your plate is not empty, from {when}", "Its own plate, the line and Add to my plate (AC14)"],
   ["A food or words onto a plate of now", "Words ask; a food joins", "Both join (AC14)"]])
 lines = table(["Line", "English", "Srpski (confirmed by Claude)", "German (Beta)"], [
-  ["plate.sinceLine", "On your plate since {when}. If you ate it, choose its meal.", "Tanjir od {when}. Ako je pojeden, izaberi njegov obrok.", "Seit {when} auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit."],
-  ["plate.beforeSaved.dish", "Your plate {plate} is saved in My recipes, and {new} has a plate of its own. Your day does not change.", "Tvoj tanjir {plate} je sačuvan u Mojim receptima, a {new} ima svoj tanjir. Tvoj dan se ne menja.", "Dein Teller {plate} ist in Meine Rezepte gespeichert, und {new} hat einen eigenen Teller. Dein Tag ändert sich nicht."],
-  ["plate.beforeSaved.newRecipe", "Your plate {plate} is saved in My recipes, and your new recipe starts empty. Your day does not change.", "Tvoj tanjir {plate} je sačuvan u Mojim receptima, a novi recept počinje prazan. Tvoj dan se ne menja.", "Dein Teller {plate} ist in Meine Rezepte gespeichert, und dein neues Rezept beginnt leer. Dein Tag ändert sich nicht."],
-  ["plate.beforeSaved.prepare", "Your plate {plate} is saved in My recipes, and you prepare {new} on its own. Your day does not change.", "Tvoj tanjir {plate} je sačuvan u Mojim receptima, a {new} pripremaš zasebno. Tvoj dan se ne menja.", "Dein Teller {plate} ist in Meine Rezepte gespeichert, und du bereitest {new} allein zu. Dein Tag ändert sich nicht."],
+  ["plate.sinceLine", "This plate is from {when}, and is not in a meal, so it does not count in today's kcal and protein. If you ate it, choose its meal in Meal and day, just below.", "Ovaj tanjir je od {when}, i nije u obroku, pa se ne računa u današnje kcal i proteine. Ako je pojeden, izaberi njegov obrok u Obrok i dan, odmah ispod.", "Dieser Teller ist von {when}, und in keiner Mahlzeit, also zählt er nicht zu den kcal und dem Protein von heute. Wenn du ihn gegessen hast, wähle seine Mahlzeit unter Mahlzeit und Tag, gleich darunter."],
+  ["plate.did.dish", "You put {new} on the Plate.", "Stavljaš {new} na Tanjir.", "Du hast {new} auf den Teller gelegt."],
+  ["plate.did.photo", "You put the photo's foods on the Plate.", "Stavljaš namirnice sa fotografije na Tanjir.", "Du hast die Lebensmittel vom Foto auf den Teller gelegt."],
+  ["plate.did.newRecipe", "You started a new recipe.", "Počinješ novi recept.", "Du hast ein neues Rezept begonnen."],
+  ["plate.did.edit", "You opened {new} to edit.", "Otvaraš {new} za izmenu.", "Du hast {new} zum Bearbeiten geöffnet."],
+  ["plate.did.prepare", "You started preparing {new}.", "Počinješ pripremu za {new}.", "Du hast mit der Zubereitung von {new} begonnen."],
+  ["plate.keptAs", "To keep your plate {plate}, it is saved in My recipes as a Draft.", "Da se ne izgubi, tvoj tanjir {plate} je sačuvan u Mojim receptima kao Nacrt.", "Damit dein Teller {plate} erhalten bleibt, ist er in Meine Rezepte als Entwurf gespeichert."],
+  ["plate.notInMeal", "It was not in a meal, so it does not count in today's kcal and protein.", "Nije bio u obroku, pa se ne računa u današnje kcal i proteine.", "Er war in keiner Mahlzeit, also zählt er nicht zu den kcal und dem Protein von heute."],
+  ["plate.staysInMeal", "It stays in {meal} {day}, {planned or eaten}, with its {kcal} kcal and {protein} g protein.", "Ostaje u obroku {meal} {day}, {planiran ili pojeden}, sa {kcal} kcal i {protein} g proteina.", "Er bleibt in {meal} {day}, {geplant oder gegessen}, mit {kcal} kcal und {protein} g Protein."],
   ["plate.shortName", "{a}, {b} and {n} more", "{a}, {b} i još {n}", "{a}, {b} und {n} weitere"],
   ["plate.addToMine (new place)", "Add to my plate", "Dodaj na moj tanjir", "Zu meinem Teller hinzufügen"]])
 names = table(["The plate's name", "In the line"], [
@@ -40,7 +45,7 @@ names = table(["The plate's name", "In the line"], [
   ["No name, three foods or more", "The first two and a count (Chicken breast, Rice and 3 more); the Draft in My recipes gets the same name"],
   ["The new plate's name, {new}", "The same rules"]])
 model = table(["Where", "Now", "Proposed"], [
-  ["R11 (new)", "No rule. Each door asks its own question first (DT131, DT313, B146, DT212, DT314, DT364 B).", "R11. Nothing takes over the screen. A door does what I tapped. With foods on the Plate, a door that brings its own plate opens it at once, and the plate before is saved in My recipes; on the new plate Chef Mealan's line says what was there, what I have now and that my day does not change, with Add to my plate where adding is an answer. A plate in a meal stays in that meal. A food joins a plate of now. A plate from earlier opens as it is, with one line from Chef Mealan. Only a question about what the new thing is may stand before it."],
+  ["R11 (new)", "No rule. Each door asks its own question first (DT131, DT313, B146, DT212, DT314, DT364 B).", "R11. Nothing takes over the screen. A door does what I tapped. With foods on the Plate, a door that brings its own plate opens it at once, and the plate before is saved in My recipes; on the new plate Chef Mealan's line says what I did, that my plate is saved in My recipes as a Draft to keep it, and whether it counts in today's kcal and protein, with Add to my plate where adding is an answer. A plate in a meal stays in that meal. A food joins a plate of now. A plate from earlier opens as it is, with one line from Chef Mealan. Only a question about what the new thing is may stand before it."],
   ["Log", "", "15 Dec 2026: R11 (DT379, board Stories332, Go). Coach Milan."]])
 card = [
   ("What this is", "A ticket opened at Coach Milan's word, 15 December 2026, from his own use of 0.4.13; redrawn at 09:58 for every screen that takes over. Release 0.4.14."),
@@ -59,7 +64,7 @@ card = [
   ("Decision", "Waiting for Coach Milan's Go."),
   ("3. Product model", model),
   ("4. Words", ""),
-  ("Five new lines, one moved", lines),
+  ("New lines, one moved", lines),
   ("The name in the line", names),
 ]
 t.card("Nothing takes over the screen", card)
@@ -73,7 +78,7 @@ y = t.row(y, 1, "A plate from 12:58, at 23:31", "foods in no meal", [
 y = t.band(y, "New: the plate opens as it is, with one line", 4)
 y = t.row(y, 2, "The same plate", "", [
   ("a", "a-1a", "Today", "same", "No change: the dot on Plate."),
-  ("b", "n-2b", "The Plate", "new", "<b>New:</b> the plate at once, Draft. Chef Mealan's line above Meal and day: On your plate since today, 12:58. If you ate it, choose its meal."),
+  ("b", "n-2b", "The Plate", "new", "<b>New:</b> the plate at once, Draft. Chef Mealan's line above Meal and day: This plate is from today, 12:58, and is not in a meal, so it does not count in today's kcal and protein. If you ate it, choose its meal in Meal and day, just below."),
   ("c", "n-2c", "Meal and day", "same", "No change: the sheet, Lunch 13:45, not eaten."),
   ("d", "n-2d", "Lunch chosen", "new", "<b>New:</b> In Plan, eaten at Lunch's time (R9). The line is gone.")],
   ["Plate", "Meal and day", "Lunch"])
@@ -81,8 +86,8 @@ y = t.row(y, 3, "Recipe builder, on his phone", "0.4.13, 14 December 23:31", [
   ("a", "a-3a", "Recipe builder", "now", "His screenshot: New recipe covered by the same screen. New: Recipe builder opens with the same line, no screen (AC5).")],
   [])
 y = t.row(y, 4, "Srpski and German, 360 px", "the line fits", [
-  ("a", "n-4a", "Srpski", "new", "Tanjir od danas, 12:58. Ako je pojeden, izaberi njegov obrok."),
-  ("b", "n-4b", "German", "new", "Seit heute, 12:58 auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit.")],
+  ("a", "n-4a", "Srpski", "new", "Ovaj tanjir je od danas, 12:58, i nije u obroku, ..."),
+  ("b", "n-4b", "German", "new", "Dieser Teller ist von heute, 12:58, und in keiner Mahlzeit, ...")],
   [])
 y = t.band(y, "New recipe with foods on the Plate. As it is, main 0.4.13", 4)
 y = t.row(y, 5, "Chicken and rice since 12:50, at 13:05", "a plate of now", [
@@ -92,7 +97,7 @@ y = t.row(y, 5, "Chicken and rice since 12:50, at 13:05", "a plate of now", [
   ["New recipe", "Start a new plate"])
 y = t.row(y, 6, "New", "", [
   ("a", "n-6a", "A long press on Plate", "same", "No change."),
-  ("b", "n-6b", "Recipe builder", "new", "<b>New:</b> at once. Chef Mealan's line: Your plate Chicken and rice is saved in My recipes, and your new recipe starts empty. Your day does not change. ✕, no button.")],
+  ("b", "n-6b", "Recipe builder", "new", "<b>New:</b> at once. Chef Mealan's line: You started a new recipe. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein. ✕, no button.")],
   ["New recipe"])
 y = t.band(y, "A recipe onto the Plate. As it is, then new", 4)
 y = t.row(y, 7, "Lentil soup, from Recipes", "as it is", [
@@ -102,7 +107,7 @@ y = t.row(y, 7, "Lentil soup, from Recipes", "as it is", [
   ["Put it on the Plate", "Add to my plate"])
 y = t.row(y, 8, "New", "", [
   ("a", "a-7a", "Lentil soup", "same", "No change."),
-  ("b", "n-8a", "The Plate", "new", "<b>New:</b> Lentil soup on its own plate at once. Chef Mealan's line: what was there, what is now, Your day does not change. ✕, and <b>Add to my plate</b> alone on its own row, on the right."),
+  ("b", "n-8a", "The Plate", "new", "<b>New:</b> Lentil soup on its own plate at once. Chef Mealan's line: what I did, why my plate was saved, whether it counts. ✕, and <b>Add to my plate</b> alone on its own row, on the right."),
   ("c", "a-7c", "Add to my plate", "same", "No change: the result of today's Add to my plate. The copy in My recipes is gone.")],
   ["Put it on the Plate", "Add to my plate"])
 y = t.band(y, "A photo onto the Plate. As it is, then new", 4)
@@ -112,7 +117,7 @@ y = t.row(y, 9, "Eggs and oats on the Plate", "as it is", [
   ["Read the plate"])
 y = t.row(y, 10, "New", "", [
   ("a", "n-10a", "The photo", "new", "<b>New:</b> no warning."),
-  ("b", "n-10b", "The Plate", "new", "<b>New:</b> the photo's plate at once. Chef Mealan's line names both plates, the photo's long name cut at a word. ✕, Add to my plate.")],
+  ("b", "n-10b", "The Plate", "new", "<b>New:</b> the photo's plate at once. Chef Mealan's line: You put the photo's foods on the Plate, and my plate saved as a Draft. ✕, Add to my plate.")],
   ["Read the plate"])
 y = t.band(y, "Prepare it with foods on the Plate. As it is, then new", 4)
 y = t.row(y, 11, "Lentil soup, from Recipes", "as it is", [
@@ -122,14 +127,17 @@ y = t.row(y, 11, "Lentil soup, from Recipes", "as it is", [
   ["Prepare it", "Save my plate for later"])
 y = t.row(y, 12, "New", "", [
   ("a", "a-11a", "Lentil soup", "same", "No change."),
-  ("b", "n-12a", "Preparing", "new", "<b>New:</b> at once. Chef Mealan's line: Your plate Chicken and rice is saved in My recipes, and you prepare Lentil soup on its own. Your day does not change. ✕, no button.")],
+  ("b", "n-12a", "Preparing", "new", "<b>New:</b> at once. Chef Mealan's line: You started preparing Lentil soup. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein. ✕, no button.")],
   ["Prepare it"])
 y = t.band(y, "New: the name in the line", 4)
 y = t.row(y, 13, "Lentil soup onto the Plate", "no name, a long name, Srpski and German", [
   ("a", "n-13a", "No name, five foods", "new", "<b>New:</b> Chicken breast, Rice and 3 more. The Draft in My recipes gets the same name."),
   ("b", "n-13b", "A long name", "new", "<b>New:</b> Sunday roast with potatoes…, cut at a word."),
-  ("c", "n-13c", "Srpski, 360 px", "new", "Tvoj tanjir ... je sačuvan u Mojim receptima, a Lentil soup ima svoj tanjir. Tvoj dan se ne menja."),
-  ("d", "n-13d", "German, 360 px", "new", "Dein Teller ... ist in Meine Rezepte gespeichert, und Lentil soup hat einen eigenen Teller. Dein Tag ändert sich nicht.")],
+  ("c", "n-13c", "Srpski, 360 px", "new", "Stavljaš Lentil soup na Tanjir. Da se ne izgubi, tvoj tanjir ... je sačuvan u Mojim receptima kao Nacrt. ..."),
+  ("d", "n-13d", "German, 360 px", "new", "Du hast Lentil soup auf den Teller gelegt. Damit dein Teller ... erhalten bleibt, ist er in Meine Rezepte als Entwurf gespeichert. ...")],
+  [])
+y = t.row(y, 14, "Lentil soup onto a plate in a meal", "Chicken and rice planned for Lunch", [
+  ("a", "n-13e", "A plate in a meal", "new", "<b>New:</b> It stays in Lunch today, planned, with its 482 kcal and 51 g protein. Eaten: It stays in Breakfast today, eaten, ...; another day: It stays in Lunch on Monday, planned, ...")],
   [])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1700")); agreeH = int(os.environ.get("AGREE_H", "1100"))
@@ -138,5 +146,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.14. Waiting for Coach Milan\'s Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT379 Nothing takes over the screen: what I tap happens, the plate before waits in My recipes",
-  "Drawn 15 December 2026 by the build chat, redrawn for every door at 09:58, at 11:38 with one line and one button at most, and at 11:50 with what was there, what is now and what it changes. Pictures from the real app, main 0.4.13, the new parts drawn in and outlined blue; DT379.3a is Coach Milan's phone. Kanban: Next.",
+  "Drawn 15 December 2026 by the build chat, redrawn for every door at 09:58, at 11:38 with one line and one button at most, and at 11:50 and 12:21 with what I did, why my plate was saved and what it changes. Pictures from the real app, main 0.4.13, the new parts drawn in and outlined blue; DT379.3a is Coach Milan's phone. Kanban: Next.",
   W, end + 40, legend("Left: the request, the decision, the words. Right: as it is, then the new flow. Bottom: the agreement."))
