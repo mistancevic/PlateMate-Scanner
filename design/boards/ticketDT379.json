@@ -2,7 +2,7 @@
  "id": "DT379",
  "title": "No screen in the way of the Plate: every dialog on the screen where it belongs",
  "short": "No screen stands before the Plate. A plate from earlier opens as I left it, with one line. A new recipe, or a recipe or meal put on the Plate from elsewhere, starts its own plate at once; my plate is saved in My recipes as a Draft, and a message from Chef Mealan says what was on my Plate, that a new plate started as I asked, where the old one is and whether it counts, with Put them together where that is possible. A photo taken on the Plate is checked, then joins my plate. Preparing a recipe does not touch my plate. Release 0.4.14",
- "rel": "Drawn 15 December 2026; every flow confirmed by Coach Milan flow by flow (13:55 to 16:34), flow 4 moved to DT380; waiting for his Go",
+ "rel": "Drawn 15 December 2026; every flow confirmed by Coach Milan flow by flow (13:55 to 16:34), flow 4 moved to DT380; Go 16:46; built as 0.4.14",
  "story": "When I work with the Plate, I want no screen in my way unless there is a real choice to make, and to be told in plain words what happened to my plate, so that the flow is not broken and I lose nothing.",
  "ac": [
   {

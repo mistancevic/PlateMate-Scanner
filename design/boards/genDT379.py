@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
 from genNavTicket import T, table, legend, write
 GN.CH["now"] = ("#53627f", "As it is, main 0.4.13")
-GN.CH["new"] = ("#2a72d9", "New, drawn for your approval")
+GN.CH["new"] = ("#2a72d9", "New, built in 0.4.14")
 GN.CH["not"] = ("#8a97b0", "Brainstormed, not chosen")
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT379", json.load(open(f"{HERE}/assetsDT379.json")), json.load(open(f"{HERE}/sizesDT379.json")))
@@ -57,7 +57,8 @@ card = [
   ("Every case", cases),
   ("Every answer has its place", answers),
   ("Looked at, not chosen", "Way A (8a to 8d): the Plate asks on the page, together or a new plate, with two buttons; brainstormed 15 December, not chosen, we proceed with Way B: nothing stops me, one message in every flow, and my plate is saved at once. One card that asks, Add to my plate or Start a new plate (13:11): still a screen in the way. A button on the line after the fact. A second button on the recipe page, which would have to know the Plate."),
-  ("Decision", "Waiting for Coach Milan's Go."),
+  ("Decision", "Coach Milan, 15 December 2026, 16:46: Go. Product model 3.4, R11, written first. Built as 0.4.14."),
+  ("Found in the build", "Four more ways replaced my plate with no word in 0.4.13, and keep it now: Add what you ate from the Plan, a plate from Served, a member's recipe, and a planned meal opened again after I changed it. A plate that is my recipe as it stands gets no copy, and the message then says saved in My recipes, not as a Draft. Meal and day opens on the day a plate from earlier was started."),
   ("3. Product model", model),
   ("4. Words", ""),
   ("New lines, all in Chef Mealan's white card", lines),
@@ -151,8 +152,8 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1700")); agreeH = int(os.environ.get("AGREE_H", "1100"))
 W = t.X(4) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.14. Waiting for Coach Milan\'s Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.14. Built, merged into main.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT379 No screen in the way of the Plate: every dialog on the screen where it belongs",
-  "Drawn 15 December 2026 by the build chat, redrawn at 13:11: his model of the Plate, with Chef Mealan's lines and the action points. Pictures from the real app, main 0.4.13, the new parts drawn in and outlined blue; DT379.3a is Coach Milan's phone. Kanban: Next.",
+  "Drawn 15 December 2026 by the build chat, redrawn at 13:11: his model of the Plate, with Chef Mealan's lines and the action points. Pictures from the real app, main 0.4.13, the new parts drawn in and outlined blue; DT379.3a is Coach Milan's phone. Built as 0.4.14. Kanban: Done.",
   W, end + 40, legend("Left: the request, the decision, the words. Right: as it is, then the new flow. Bottom: the agreement."))

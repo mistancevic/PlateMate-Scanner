@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.14",
     "0.4.13",
     "0.4.12",
     "0.4.11",
@@ -197,7 +198,10 @@
       "where": "Page 6",
       "why": "Coach Milan 3 December 2026, 08:13: Recipe Builder should reuse everything what is possible from the Plate. That was long time a decision. Main flow is the same. Only entrance and output from it are different. 08:16 to 08:22: its own ticket, before DT363.",
       "found": "Main, 0.3.216: Recipe builder is RecipePage in edit (DT346), a screen of its own with its own Foods block. The line The whole recipe makes [8] [sarmas] breaks: the unit box goes under the number. Product model 28 November: two tools, one logic.",
-      "open": ["Proposed: no tabs, no switch. Foods: the numbers; the row reads Choose a meal and a day, nothing counts until then. A meal: a meal and a day chosen, No meal selected leaves the sheet. A recipe: steps written, Makes [ ] portions in the Steps card, the meal's helpers judge one portion, Save to My recipes. Maintain and PD move into the PD card. A recipe not saved waits in My recipes marked Draft, with Go on. Doors open the Plate with the Steps card open. Checks Full.", "Product model: proposed change on its board (what a plate is, Recipe builder, R6, R9), applied at Go only."]
+      "open": [
+        "Proposed: no tabs, no switch. Foods: the numbers; the row reads Choose a meal and a day, nothing counts until then. A meal: a meal and a day chosen, No meal selected leaves the sheet. A recipe: steps written, Makes [ ] portions in the Steps card, the meal's helpers judge one portion, Save to My recipes. Maintain and PD move into the PD card. A recipe not saved waits in My recipes marked Draft, with Go on. Doors open the Plate with the Steps card open. Checks Full.",
+        "Product model: proposed change on its board (what a plate is, Recipe builder, R6, R9), applied at Go only."
+      ]
     },
     {
       "id": "DT365",
@@ -210,7 +214,10 @@
       "where": "Page 6",
       "why": "Coach Milan 4 December 2026, 10:25: is the Add a photo aligned across the screens, in place and shape; the design system should clarify it, and the photo's sizes. 10:34: Draw it so I can see it and judge it.",
       "found": "Main, 0.3.216: five places draw a photo in five sizes, three shapes and four corner sizes; docs/rules/design.md has no photo rule.",
-      "open": ["Proposed D15: the photo right under the title and its line; with a photo full width, 4:3, filled, corners 20; with none one row 48 high, dashed, corners 14, Add a photo; cards 150 high with or without a photo. Checks Middle.", "Design rules: proposed change on its board, written in docs/rules/design.md at Go only."]
+      "open": [
+        "Proposed D15: the photo right under the title and its line; with a photo full width, 4:3, filled, corners 20; with none one row 48 high, dashed, corners 14, Add a photo; cards 150 high with or without a photo. Checks Middle.",
+        "Design rules: proposed change on its board, written in docs/rules/design.md at Go only."
+      ]
     },
     {
       "id": "DT367",
@@ -369,13 +376,15 @@
       "id": "DT379",
       "title": "No screen in the way of the Plate: every dialog on the screen where it belongs",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
       "board": "Stories332",
       "where": "Page 6",
       "why": "Coach Milan 15 December 2026, 07:34, on his phone with 0.4.13: the screen Did you eat it? over a plate left from earlier is annoying and distracting from the flow, more an informative screen than part of the process. It goes against R9 (3.0): no button for eating on the Plate; a Draft waits. 09:52: the same screen came while starting a new recipe with foods on the Plate. 09:58: It is about the screen taking over scenarios. Not just one case. Draw it. Redrawn for every door: a plate from earlier, New recipe, a recipe, a photo, Prepare it, a food; R11 proposed for the product model.",
       "open": [
-        "Drawn 15 December 2026, 07:37 to 08:10 (his word: Draw), as board Stories332 on canvas Page 6: as it is (the screen, Keep working on it), new (the plate at once, Draft, one line from Chef Mealan above Meal and day, choosing Lunch ends it), his screenshot of Recipe builder covered, Srpski and German at 360. One new line, plate.sinceLine. 8 ACs, checks Middle, release 0.4.14. Waits for the Go."
-      ]
+        "Drawn 15 December 2026, 07:37 to 08:10 (his word: Draw), as board Stories332 on canvas Page 6: as it is (the screen, Keep working on it), new (the plate at once, Draft, one line from Chef Mealan above Meal and day, choosing Lunch ends it), his screenshot of Recipe builder covered, Srpski and German at 360. One new line, plate.sinceLine. 8 ACs, checks Middle, release 0.4.14. Waits for the Go.",
+        "Confirmed flow by flow 15 December 2026, 13:55 to 16:34 (flow 4 moved to DT380); Go 16:46. Product model 3.4 (R11) written first. Built as 0.4.14 (merge 982d323f8a): src/onePlate.ts. Checks Full: 892 unit tests, the build, 279 of 279 walkthroughs, an account in memory with a second phone. Also kept now, where 0.4.13 replaced the plate with no word: Add what you ate from Plan, a plate from Served, a member's recipe, and the same planned meal opened again after I changed it."
+      ],
+      "version": "0.4.14"
     },
     {
       "id": "DT378",
@@ -440,7 +449,10 @@
       "found": "0.3.219: the Plate's swap ranks foods for the plan; it has no same energy or same weight choice, no change line, no Undo of the last change and no Add after Remove question. The Plate's Steps card already has the recipe's steps editor (chips, a step between steps).",
       "open": [
         "Go 13 December 2026, 00:53. Built as 0.4.10. At the build, his answer: merge as drawn; naming the unit on the Plate's Makes is DT376. Gone with the page's edit: the lines about the live page, about a meal becoming a recipe at the save, and about older meals keeping their foods. Kept: on a plate with drafted steps a swap still says the foods changed, with Redraft or Keep them (DT150).",
-        "Drawn 13 December 2026, 00:20 to 00:40, as board Stories328 on canvas Page 6 (Coach Milan 00:20: Go, read as: draw it; DT366 chosen). Waiting for his Go.","Draw the board: DT83's swap and change line in the Plate's foods while it is Recipe builder; then Edit recipe and Write my own open the Plate (DT364 AC7), and the page's edit code goes.", "Coach Milan 6 December 2026, 16:09 to 16:11: take the Navigator findings into account. F1 (built in 0.4.1 and 0.4.2): ✓ On plate in the list is a take-off, and DT83's Add right after a Remove question must not break the one-tap flow or the hold selection; decide on the board whether a take-off from the list asks. F12 (open): the dish's sheet on the Plate, with Swap, is the same sheet F12 changes. F9 (open): the change line after a swap uses the Plate's own PD, one number. On the board: F1 and F12 in Already works, must not change; F9 in Design details."]
+        "Drawn 13 December 2026, 00:20 to 00:40, as board Stories328 on canvas Page 6 (Coach Milan 00:20: Go, read as: draw it; DT366 chosen). Waiting for his Go.",
+        "Draw the board: DT83's swap and change line in the Plate's foods while it is Recipe builder; then Edit recipe and Write my own open the Plate (DT364 AC7), and the page's edit code goes.",
+        "Coach Milan 6 December 2026, 16:09 to 16:11: take the Navigator findings into account. F1 (built in 0.4.1 and 0.4.2): ✓ On plate in the list is a take-off, and DT83's Add right after a Remove question must not break the one-tap flow or the hold selection; decide on the board whether a take-off from the list asks. F12 (open): the dish's sheet on the Plate, with Swap, is the same sheet F12 changes. F9 (open): the change line after a swap uses the Plate's own PD, one number. On the board: F1 and F12 in Already works, must not change; F9 in Design details."
+      ]
     },
     {
       "id": "DT363",

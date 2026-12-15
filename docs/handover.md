@@ -46,11 +46,11 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT379, no screen in the way of the Plate. Its board, Stories332, is drawn, and I confirmed every flow of it on 15 December, flow by flow. It waits for my Go: ask me "Go on DT379?" before any code. Do not redraw it and do not reopen its decisions. The State in docs/handover.md says what was decided, where the code is and what the checks must prove.
+Next: B184, the PD card: a two-digit PD runs into Energy, Weight and Protein. It is measured (docs/backlog.json) and waits for its board: draw it, then ask me "Go on B184?".
 
-Where things stand: main holds 0.4.3 to 0.4.13; I start Preview and Promote. 0.4.13 is DT378: Chef Mealan installs as an app (a manifest, full screen from the start, the shortcuts Plate, Barcode and Chef on its icon). DT379 is drawn only; nothing of it is built. Its proposed rule R11 goes into the product model first, with my Go, then code. Its checks are Full.
+Where things stand: main holds 0.4.3 to 0.4.14; I start Preview and Promote. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). Its State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone.
 
-After DT379, each after its own board and Go: B184 (the PD card: a two-digit PD runs into Energy, Weight and Protein; measured, to draw), DT380 (From My recipes in Add foods; moved out of DT379, to draw), DT375 (Prepare it starts from the meal in the Plan and on Today), slice E, F3.
+After B184, each after its own board and Go: DT380 (From My recipes in Add foods, to draw), DT375 (Prepare it starts from the meal in the Plan and on Today), slice E, F3.
 
 Protection still comes before every other ticket (my words, 29 November 13:37): no release may delete, hide or overwrite what a person stored.
 ```
@@ -86,7 +86,23 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 15 December 2026, 16:45 (DT379 drawn and confirmed flow by flow; waiting for its Go)
+## State, 15 December 2026, 19:15 (DT379 merged as 0.4.14)
+
+- Go on DT379 at 16:46 ("Go", to the question "Go on DT379?"). Product model 3.4 written first (R11, log row), in the repo and the Project copy; then code on pm414.
+- **0.4.14 (DT379)** merged into main as 982d323f8a, branch pm414. Board Stories332 is marked built.
+- src/onePlate.ts (new, plain state in and out): keepPlate (my plate into My recipes as a Draft, no second copy: its own draft, or a recipe of mine as it stands at any size; a plate whose foods have no grams waits in Saved for later), startNew (keeps the plate, writes the message, empties the Plate, one write), together (Put them together), setAside and bringBack (preparing), endNotes (what ends the line and the card), sayParts (the words), nameOfFoods and cutName.
+- src/App.tsx: startNewPlate is called by openBuilder, openOnPlate, fillOnPlate, chatLand, servedToPlate and takeMember. add() and foods said in words always join. readMealPhoto with a plate there sets photoCheck; components/PhotoCheck.tsx shows it on the photo screen. A photo of foods on the plate already still asks (B152).
+- Preparing: state.aside holds my plate from the tap on Prepare it until startCook takes it as cook.free; every way a cook ends gives it back (swapOut, closeCook, cookEaten). PLATE_KEYS in src/cooking.ts now also carries steps, makes, platePhoto, builder, draftId, savedPlate and plannedAt. cook.back is the recipe whose page Close (and "stop" said aloud) leads to; a cook started on the Plate closes to Today as before.
+- components/PlateNote.tsx: the line of a plate from earlier (plate-since) and the message (plate-was).
+- Found and fixed in the build: (1) four ways replaced my plate with no word in 0.4.13 and keep it now: Add what you ate from the Plan, a plate from Served, a member's recipe, a planned meal opened again after I changed it; (2) a new recipe that took the name of a Draft wrote over that Draft (syncDraft), now only a Draft with the same foods is followed; (3) a photo plate put in a meal of another day could be logged on today (ateNow), now on its own day; (4) a recipe from a link, left on the Plate from earlier, could be logged only by Did you eat it?; choosing its meal counts it now.
+- Decided by Claude, to tell him: a plate that is my recipe as it stands gets no copy, and the message says "saved in My recipes", not "as a Draft"; Meal and day opens on the day a plate from earlier was started, with or without a photo; a plate from a photo still needs Ate it after its meal is chosen, as on 0.4.13.
+- Words: 12 new lines, 38 old ones gone, three languages. A slot may be left out by a language where src/words.ts says so (MAY_LEAVE_OUT, plate.keptAs).
+- Checks Full: 892 unit tests (17 new in src/dt379.test.ts, with an account in memory and a second phone), the build, 279 of 279 walkthroughs (docs/qa/runs/0.4.14.json; 275 in the first run; one-cook and plan-fill followed the new flow after it, plate-speed and no-tester-names passed alone). New: plate-flow (390), plate-flow-360 (with Srpski and German), helper plate-flow-run; PORT 3657 and 3658. Rewritten: one-question, old-plate-ate, cook-old-ate; moved: cook-mode, bottom-menu, me-plate-fixes, plate-ask, plate-has-foods, plate-lines, plate-recipe, photo-portion, served, the-cook, same-photo, one-cook, plan-fill.
+- The checks cannot show: the real account with two real phones at once; a real photo read by the AI; a phone still on 0.4.13 with the same account while the other has 0.4.14 (it reads the plate, the Drafts and the cook; it does not know state.aside, which lives for a moment only, and shows the message in its old box).
+- Canvas published (1797358076-450a): board DT379 built, Kanban with DT379 in Done. Language tables: release-pack.json of 0.4.14 in both, app-sr.json in Srpski.
+- Next: B184 to draw, then DT380 to draw; DT375, slice E, F3.
+
+## Before that, 15 December 2026, 16:45 (DT379 drawn and confirmed flow by flow; waiting for its Go)
 
 - Main is 0.4.13 (DT378). Nothing of DT379 is built. Coach Milan hands the build to a new chat.
 - **DT379, board Stories332** (h 31639), "No screen in the way of the Plate: every dialog on the screen where it belongs". Opened at his word, 15 December 07:34, from his phone: Did you eat it? covered the Plate while he started a new recipe. Drawn many times that day; only what follows is decided. Earlier drawings in the sections below are superseded.
@@ -110,7 +126,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 - B184 is in the backlog: measured on 0.4.13, 102 of 144 cases overlap, every two-digit PD at 360 px in every language; to draw (the rows move under the number when they do not fit). DT380 is in the backlog, to draw.
 - Next: "Go on DT379?", then R11, then the build. Then B184 and DT380 to draw; DT375, slice E, F3.
 
-## Before that, 14 to 15 December 2026 (DT376 merged as 0.4.12; DT378 merged as 0.4.13; the drawings of DT379, superseded by the State above)
+## Before that, 14 to 15 December 2026 (DT376 merged as 0.4.12; DT378 merged as 0.4.13; the drawings of DT379, superseded by the confirmed flows above)
 
 - Coach Milan 09:58: Go on DT376 (board Stories330, For your goal). Product model 3.3 written first (6. Who handles what, the row Table), then code on pm412.
 - **0.4.12 (DT376)** merged into main as 3e22c37 (merge), branch pm412. src/portions.ts: forGoal(wholeKcal, wholeGrams, mealKcal): the whole recipe counted in a full meal of my day (yourPortions, R12), at least 1, and one serving's weight to 5 g; null with no goal or nothing to count. src/makeMeal.ts: fullMealKcal(slots, day): the day's energy over its meals, a snack counting half, nothing eaten. src/App.tsx gives goalMealKcal (today's slots and numbers) in the screens' props (api.ts). src/components/RecipePage.tsx: the line .rq-goal under The whole recipe makes (prop mealKcal, from RecipesScreen). src/screens/JourneyScreen.tsx: the line .ps-goal under Each serving on the Steps card, from the plate's foods. One new line, recipe.forYourGoal (count forms; Srpski confirmed by Claude, German Beta), through scripts/lang-release.ts.
