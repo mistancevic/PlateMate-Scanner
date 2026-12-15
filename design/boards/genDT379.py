@@ -21,7 +21,7 @@ answers = table(["The old screen's answer", "Where it is now"], [
 cases = table(["Case", "As it is, 0.4.13", "New"], [
   ["I open a plate from earlier", "Did you eat it? covers it (1b, 3a)", "The plate as I left it, one line (2b)"],
   ["New recipe, Edit recipe, Prep steps, a plate is there", "A screen with one answer (5b)", "At once, one line (6b)"],
-  ["Prepare it, a plate is there", "A screen with three answers (12b)", "At once, no message; my plate is set aside and back after (13b, 13c)"],
+  ["Prepare it, a plate is there", "A screen with three answers (12b)", "At once, no message; Close goes back to the recipe; my plate is as I left it (13b to 13d)"],
   ["A recipe, a meal, the chat's idea, from elsewhere, a plate is there", "A warning screen that asks (7b)", "Its own plate at once, the message, and one button, Put them together (8f)"],
   ["A photo, taken on the Plate in Add foods, a plate is there", "A warning, then a screen that asks (10a, 10b)", "A check of what the photo holds, on the photo screen, then its foods join my plate (11b, 11c)"],
   ["A food: Barcode, Label, the search, said in words", "Joins; onto a plate from earlier a screen asks", "Always joins my plate (AC16)"],
@@ -53,7 +53,7 @@ card = [
   ("In Coach Milan's words", "07:34: annoying and distracting from the flow, more an informative screen than part of the process. 09:58: it is about the screen taking over scenarios, not just one case. 13:00: only two cases, a new plate or a Draft one; if I add from elsewhere and it has something already there, the Plate asks what to do. 13:09: the screen was in the way of working and the process was broken."),
   ("2. The solution and the decision", ""),
   ("Now, main 0.4.13", "Four screens cover the work: rows 1, 3, 5, 7, 10, 12."),
-  ("Proposed", "No screen stands before the Plate. A plate from earlier opens as I left it (2b). New recipe starts at once (6b). Preparing a recipe is independent of my plate: no message, and my plate is back after (13b, 13c). A recipe or a meal from elsewhere starts its own plate at once, with the message and one button for the other way, Put them together (8f). What I add on the Plate, in Add foods, joins my plate: a food, and a photo after I checked what it holds (11b, 11c). Each time one line from Chef Mealan says what was on my Plate, that a new plate started as I asked, where the old one is and whether it counts; a message, with ✕ and no button."),
+  ("Proposed", "No screen stands before the Plate. A plate from earlier opens as I left it (2b). New recipe starts at once (6b). Preparing a recipe is independent of my plate: no message, and Close goes back to the recipe, and my plate is as I left it (13b to 13d). A recipe or a meal from elsewhere starts its own plate at once, with the message and one button for the other way, Put them together (8f). What I add on the Plate, in Add foods, joins my plate: a food, and a photo after I checked what it holds (11b, 11c). Each time one line from Chef Mealan says what was on my Plate, that a new plate started as I asked, where the old one is and whether it counts; a message, with ✕ and no button."),
   ("Every case", cases),
   ("Every answer has its place", answers),
   ("Looked at, not chosen", "Way A (8a to 8d): the Plate asks on the page, together or a new plate, with two buttons; brainstormed 15 December, not chosen, we proceed with Way B: nothing stops me, one message in every flow, and my plate is saved at once. One card that asks, Add to my plate or Start a new plate (13:11): still a screen in the way. A button on the line after the fact. A second button on the recipe page, which would have to know the Plate."),
@@ -129,9 +129,10 @@ y = t.row(y, 12, "Lentil soup, chicken and rice on the Plate", "as it is", [
   ["Prepare it", "Save my plate for later"])
 y = t.row(y, 13, "New: preparing is independent of my plate", "", [
   ("a", "a-11a", "Lentil soup", "same", "No change."),
-  ("b", "s-13b", "Preparing", "new", "<b>New:</b> at once. No screen before it, no message about my plate. My plate is set aside, untouched."),
-  ("c", "s-13c", "The Plate, after", "new", "<b>New:</b> after Close, or after the meal is recorded: my plate as I left it. Nothing went to My recipes or Saved for later.")],
-  ["Prepare it", "Close"])
+  ("b", "s-13b", "Preparing", "new", "<b>New:</b> at once. No screen before it, no message about my plate."),
+  ("c", "s-13c", "Lentil soup, after Close", "new", "<b>New:</b> Close brings me back to Lentil soup, where I started, not to the Plate."),
+  ("d", "s-13d", "The Plate", "new", "<b>New:</b> my plate as I left it. Nothing went to My recipes or Saved for later.")],
+  ["Prepare it", "Close", "Plate"])
 y = t.band(y, "New: the name, the languages, a plate in a meal, no plate yet", 4)
 y = t.row(y, 14, "The line, when my plate has", "no name, a long name; Srpski and German", [
   ("a", "n-13a", "No name, five foods", "new", "<b>New:</b> Chicken breast, Rice and 3 more."),

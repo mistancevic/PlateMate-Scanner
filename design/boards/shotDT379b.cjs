@@ -249,8 +249,11 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await note(p.locator("[data-cardtop]"), "<b>New:</b> preparing starts at once: no screen before it, and no message about my plate. Preparing Lentil soup has nothing to do with what is on my Plate. Chicken and rice is set aside, untouched, and is back when I close or finish.", "beforebegin");
     await mark(p.getByRole("button", { name: /Close/ }).first(), TAP); await shot(p, "s-13b", false); await p.context().close();
     p = await open();
-    await note(p.locator(".meal-line").first(), "<b>New:</b> after Close, or after the meal is recorded: my plate as I left it, its foods, its name, its time. Nothing went to My recipes or to Saved for later. The dot on Plate stayed the whole time.", "beforebegin");
-    await shot(p, "s-13c"); await p.context().close();
+    await note(p.locator(".meal-line").first(), "<b>New:</b> when I tap Plate, my plate is there as I left it: its foods, its name, its time. Nothing went to My recipes or to Saved for later.", "beforebegin");
+    await shot(p, "s-13d"); await p.context().close();
+    p = await open(); await toRecipe(p);
+    await note(p.locator("main").getByText("Lentil soup", { exact: true }).first(), "<b>New:</b> Close brings me back here, to Lentil soup, where I started. Not to the Plate. The dot on Plate shows my plate still waits.");
+    await mark(NAV(p, "plate"), TAP); await shot(p, "s-13c", false); await p.context().close();
     }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));

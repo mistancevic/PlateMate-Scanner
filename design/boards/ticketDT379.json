@@ -43,7 +43,7 @@
   {
    "id": "AC8",
    "title": "Prepare it is independent of my plate",
-   "text": "Given chicken and rice on the Plate, when I tap Prepare it on Lentil soup, then preparing starts at once, with no screen before it and no message about my plate (13b); when I close preparing, or finish and record the meal, then chicken and rice are on the Plate as I left them, foods, name and time (13c); nothing went to My recipes or to Saved for later, and the dot on Plate stayed. The same after the app is closed in the middle of preparing and opened again"
+   "text": "Given chicken and rice on the Plate, when I tap Prepare it on Lentil soup, then preparing starts at once, with no screen before it and no message about my plate (13b); when I tap Close, then I am back on Lentil soup's page, where I started, not on the Plate (13c); when I tap Plate, then chicken and rice are there as I left them, foods, name and time (13d). Nothing went to My recipes or to Saved for later, and the dot on Plate stayed. The same after the meal is recorded, and after the app is closed in the middle of preparing and opened again"
   },
   {
    "id": "AC9",
@@ -117,6 +117,7 @@
   "Coach Milan 15:25 and 15:26: B is better. Keep Way A on the board, written as an option we brainstormed; we decided to proceed with B. Flow 3 confirmed as Way B.",
   "Coach Milan 15:31, 15:32: does From My recipes in Add foods resolve anything about the screen we are getting rid of? No: Put them together took its job. Moved out to DT380 (it was DT379.9a to 9c); AC11 goes with it.",
   "Coach Milan 15:39: is there a check and confirmation of the scanned foods, to correct what is not right; and say what the camera sees, so I know what will be added. 15:40 Yes: the check is on the photo screen after Read the plate (11b): Chef Mealan's line, the foods as rows with amounts, Add to my plate. Flow 4 moved to DT380 (15:32).",
-  "Coach Milan 15:48: flow 5 right. 16:05: Prepare it and what was on the Plate are unrelated for me; preparation should be independent of the Plate. 16:09 Yes: Prepare it starts at once with no screen and no message; my plate is set aside and is back, as left, when preparing closes or the meal is recorded; nothing goes to My recipes or Saved for later. Today the cook runs on the Plate (openOnPlateNow), which is why the plate was involved; that stays inside."
+  "Coach Milan 15:48: flow 5 right. 16:05: Prepare it and what was on the Plate are unrelated for me; preparation should be independent of the Plate. 16:09 Yes: Prepare it starts at once with no screen and no message; my plate is set aside and is back, as left, when preparing closes or the meal is recorded; nothing goes to My recipes or Saved for later. Today the cook runs on the Plate (openOnPlateNow), which is why the plate was involved; that stays inside.",
+  "Coach Milan 16:13: why would I land on the Plate after preparing, and not in Recipes? 16:14 Yes: Close brings me back to the recipe's page, where I started (13c); my plate is seen when I tap Plate (13d)."
  ]
 }
