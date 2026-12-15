@@ -170,6 +170,23 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await note(p.locator(".drawn-box"), "<b>New:</b> the words of today, in Chef Mealan's white card, with ✕. Open it in My recipes and Undo go from here: my plate is in My recipes, and Empty plate is under the foods.");
     await shot(p, "e-6d"); await p.context().close();
     }
+    if (want("q")) {
+    // ---- 13:11: the Plate asks only for a real choice, in Chef Mealan's words: one card, two action points, one line of help
+    const ask = (p, html, help) => p.evaluate(([html, help, OUT]) => { const h = document.querySelector(".plate-ask-head"); if (h) h.style.display = "none";
+      const sec = document.querySelector("section.plate-ask"); const t = sec.querySelector(".bubble.mealan p, .chef-line p, .bubble p") || sec.querySelector(".bubble"); t.innerHTML = html;
+      const q = sec.querySelector(".pa-ask-q"); if (q) q.style.display = "none"; const sm = sec.querySelector("small"); if (sm) sm.innerHTML = help; sec.style.cssText += ";" + OUT; }, [html, help, OUT]);
+    let p = await open(); await toRecipe(p); await p.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await p.waitForTimeout(1000);
+    await ask(p, "Your plate <b>Chicken and rice</b>, from today, 12:50, is still on the Plate. Where should Lentil soup go?", "Add to my plate: Lentil soup joins your foods. Start a new plate: Lentil soup gets a plate of its own, and Chicken and rice is saved in My recipes as a Draft.");
+    await note(p.locator("section.plate-ask"), "<b>New:</b> the Plate asks only because a plate is there and this is a real choice. One card from Chef Mealan says what is there and asks; two action points; one line says what each does. The warning title, the yellow box and the second question go.");
+    await shot(p, "q-7b"); await p.context().close();
+    p = await open("/plate", true); await shoot(p);
+    await p.locator(".plate-waits").first().evaluate((e) => { e.style.display = "none"; });
+    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await note(p.getByRole("button", { name: "Read the plate" }).locator(".."), "<b>New:</b> the warning Your plate is not empty goes from here: the question comes once, after the read."); await shot(p, "q-9a"); await unmark(p);
+    await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
+    await ask(p, "Your plate <b>Eggs and oats</b>, from today, 12:50, is still on the Plate. The photo holds chicken breast ~180 g, rice ~150 g and mixed salad ~90 g. Where should they go?", "Add to my plate: the photo's foods join yours. Start a new plate: they get a plate of their own, and Eggs and oats is saved in My recipes as a Draft.");
+    await note(p.locator("section.plate-ask"), "<b>New:</b> the same card for a photo. Remove the photo stays.");
+    await shot(p, "q-9b"); await p.context().close();
+    }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));
   await b.close(); server.kill(); process.exit(0);

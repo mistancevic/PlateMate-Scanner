@@ -1,9 +1,9 @@
 {
  "id": "DT379",
- "title": "A plate from earlier opens as it is; the Plate asks only when something is added onto a Draft plate",
- "short": "A plate from earlier opens as I left it, with one line from Chef Mealan; Did you eat it? goes. One plate at a time: with no plate, what I add from elsewhere becomes the plate and nothing is asked; onto a Draft plate, the Plate asks, Add to my plate or Start a new plate, as today. After Start a new plate one line, no buttons. Release 0.4.14",
- "rel": "Drawn 15 December 2026; redrawn 13:03 to Coach Milan's model of the Plate; waiting for his Go",
- "story": "When I come back to a plate, I want it as I left it, and when I add something from elsewhere, I want to be asked only if a plate is already there, so that nothing stands in my way without a reason and I lose nothing.",
+ "title": "No screen in the way of the Plate: it asks only for a real choice, in Chef Mealan's words",
+ "short": "A plate from earlier opens as I left it, with one line from Chef Mealan. New recipe and Prepare it start at once; my plate is saved in My recipes as a Draft and one line says what I did, why and whether it counts. Only when I add a recipe, a meal or a photo onto a Draft plate does the Plate ask, in one card from Chef Mealan with Add to my plate and Start a new plate. Release 0.4.14",
+ "rel": "Drawn 15 December 2026; redrawn 13:11 with Coach Milan's model of the Plate and the lines and action points agreed 11:38 to 12:21; waiting for his Go",
+ "story": "When I work with the Plate, I want no screen in my way unless there is a real choice to make, and to be told in plain words what happened to my plate, so that the flow is not broken and I lose nothing.",
  "ac": [
   {
    "id": "AC1",
@@ -37,54 +37,77 @@
   },
   {
    "id": "AC7",
-   "title": "No plate yet: nothing is asked",
-   "text": "Given nothing on the Plate, when I tap Put it on the Plate on Lentil soup, then the Plate holds Lentil soup, Draft, and nothing is asked (as today). The same for a meal from the Plan, the chat's idea and a photo"
+   "title": "New recipe opens at once",
+   "text": "Given chicken and rice on the Plate, when I hold Plate and tap New recipe, then Recipe builder opens empty with no question, and Chef Mealan's line says: You started a new recipe. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein. ✕, no button. Given a plate from earlier (DT379.3a, his phone), the same, with its name. Edit recipe and Prep steps begin: You opened Lentil soup to edit."
   },
   {
    "id": "AC8",
-   "title": "A Draft plate: the Plate asks",
-   "text": "Given chicken and rice on the Plate, when I tap Put it on the Plate on Lentil soup, then Your plate is not empty names Chicken and rice, with Add to my plate and Start a new plate (as today). The same for a meal from the Plan, the chat's idea and a photo; New recipe and Prepare it keep their question of today"
+   "title": "Prepare it starts at once",
+   "text": "Given chicken and rice on the Plate, when I tap Prepare it on Lentil soup, then preparing starts with no question; my plate is saved in My recipes, not in Saved for later, and the line says: You started preparing Lentil soup. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein. ✕, no button"
   },
   {
    "id": "AC9",
-   "title": "Add to my plate",
-   "text": "Given AC8, when I tap Add to my plate, then Lentil soup is next to chicken and rice, on the same plate (as today)"
+   "title": "No plate yet: nothing is asked",
+   "text": "Given nothing on the Plate, when I tap Put it on the Plate on Lentil soup, then the Plate holds Lentil soup, Draft, and nothing is asked (as today)"
   },
   {
    "id": "AC10",
-   "title": "Start a new plate: one line, no buttons",
-   "text": "Given AC8, when I tap Start a new plate, then the Plate holds only Lentil soup, chicken and rice is in My recipes as a Draft (as today), and Chef Mealan's white card says Chicken and rice is saved in My recipes. This plate holds only the recipe., with ✕ on the same row; no Open it in My recipes and no Undo"
+   "title": "A Draft plate: the Plate asks",
+   "text": "Given chicken and rice on the Plate, when I tap Put it on the Plate on Lentil soup, then one card from Chef Mealan says Your plate Chicken and rice, from today, 12:50, is still on the Plate. Where should Lentil soup go?, with Add to my plate and Start a new plate, and one line that says what each does. No warning title, no yellow box, no second question. Back to the recipe stays. The same for a meal from the Plan, the chat's idea and a recipe from a photo or a link"
   },
   {
    "id": "AC11",
-   "title": "The same plate",
-   "text": "Given a plate from earlier, open as I left it, when I add or remove a food on the Plate, then it is still that plate: nothing is asked and nothing is saved elsewhere"
+   "title": "Add to my plate",
+   "text": "Given AC10, when I tap Add to my plate, then Lentil soup is next to chicken and rice on the same plate (as today); nothing is saved and no line shows"
   },
   {
    "id": "AC12",
-   "title": "Nothing lost",
-   "text": "Given plates saved for later before 0.4.14, when I open the Plate with nothing on it, then they are still listed with Continue. A plate from earlier is the same after the app closes and opens"
+   "title": "Start a new plate",
+   "text": "Given AC10, when I tap Start a new plate, then the Plate holds only Lentil soup, and Chef Mealan's line says: You put Lentil soup on the Plate. To keep your plate Chicken and rice, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein. ✕, no button; no Open it in My recipes, no Undo"
   },
   {
    "id": "AC13",
+   "title": "A photo",
+   "text": "Given eggs and oats on the Plate, when I take a photo, then the photo screen has no warning; after Read the plate the card of AC10 asks once, with the photo and what it holds; Start a new plate gives the line: You put the photo's foods on the Plate. ..."
+  },
+  {
+   "id": "AC14",
+   "title": "A plate in a meal",
+   "text": "Given my plate is In Plan (planned for Lunch, or eaten at Breakfast), when a new plate starts, then it stays in that meal, and the line's last sentence says: It stays in Lunch today, planned, with its 482 kcal and 51 g protein. (checked on 0.4.13)"
+  },
+  {
+   "id": "AC15",
+   "title": "The name",
+   "text": "Given a plate with no name and five foods, when the Plate asks or a new plate starts, then the card and the line call it Chicken breast, Rice and 3 more, and the Draft in My recipes gets that name. A name over 30 characters is cut at a word with …; the full name stays in My recipes. Nothing already saved is renamed"
+  },
+  {
+   "id": "AC16",
+   "title": "The same plate",
+   "text": "Given a plate, when I add or remove a food on the Plate, then it is still that plate: nothing is asked"
+  },
+  {
+   "id": "AC17",
+   "title": "Nothing lost",
+   "text": "Given plates saved for later before 0.4.14, when I open the Plate with nothing on it, then they are still listed with Continue. Every plate saved by AC7, AC8 or AC12 is in My recipes as a Draft, the same after the app closes and opens, and after an account in memory saves and loads it"
+  },
+  {
+   "id": "AC18",
    "title": "Srpski and German",
-   "text": "Given Srpski or German at 360 px, when the line of AC2 shows, then it fits (DT379.4a, 4b)"
+   "text": "Given Srpski or German at 360 px, when a line or the card shows, then every line and the card fit (DT379.4a, 4b, 13c, 13d)"
   }
  ],
- "checks": "Middle: the old screen's answers go (Save for later is no longer offered there), nothing stored changes shape. Unit tests, the build, a new walkthrough (plate-as-left.cjs: AC1 to AC13 at 390 and 360, the app closed and opened after a change), the walkthroughs that answer the screen that goes (old-plate-ate, cook-old-ate and others) and those that use Undo in the box, the German sweep. About 30 minutes.",
+ "checks": "Full: a plate goes into My recipes without a question at New recipe and Prepare it, so a test against an account in memory, and the app closed and opened after each write. Unit tests, the build, a new walkthrough (plate-flow.cjs: AC1 to AC18 at 390 and 360), every walkthrough of the Plate and those that answer the screens that change, the German sweep. About 60 minutes.",
  "unchanged": [
   "The plate's foods, its time, its photo, its Draft tag and the dot on Plate.",
   "Meal and day, and what choosing a meal that has passed does (R9). Empty plate under the foods.",
-  "Your plate is not empty, when something is added from elsewhere onto a Draft plate: its words, Add to my plate, Start a new plate and the way back. New recipe's and Prepare it's questions.",
-  "Start a new plate saves my plate in My recipes as a Draft, with no second copy.",
+  "What Add to my plate and Start a new plate do, and their words. Start a new plate saves my plate in My recipes with no second copy.",
   "Plates saved for later before this release: listed with Continue.",
   "Every other question of the Plate (DT285, B152, DT247, DT240, DT214)."
  ],
  "details": [
-  "Coach Milan, 15 December 2026, 07:34: the screen over a plate from earlier is annoying and distracting from the flow, more informative than part of the process. 09:58: it is about the screen taking over scenarios, not just one case. Drawings of 09:58 to 12:36 removed every question and saved the plate by itself; they needed long lines, a button after the fact or a second button on other pages.",
-  "Coach Milan 13:00, his model: only two cases, a new plate or a Draft one. The Plate with nothing on it is a template with actions; a plate is created on demand, by the first thing added, here or from elsewhere; what I do next on it is the same version; in the end it is saved to My recipes. If I add from elsewhere and something is already there, the Plate asks what to do. 13:02: does it make sense, is it product and UX compatible? Claude: yes, it is R9, and asking only when two things want the same place is the right moment. 13:03: Yes.",
-  "What goes: the section .chef-ask for a plate from an earlier meal (plateIsOld), with Ate it, Save for later, Keep working on it, Clear it (DT206, DT212, DT314), on the Plate and on Recipe builder. In the box after Start a new plate: Open it in My recipes and Undo (DT308.12).",
-  "What comes: plate.sinceLine in Chef Mealan's white card above Meal and day. The box after Start a new plate becomes his white card with its words of today and ✕.",
-  "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31."
+  "Coach Milan, 15 December 2026. 07:34: the screen over my plate is annoying and distracting from the flow. 09:58: it is about the screen taking over scenarios, not just one case. 11:25: what is Undo for; a mess of buttons. 11:47 to 12:21: the line must say what I did, why my plate was saved and what it changes, in clear words. 13:00: only two cases, a new plate or a Draft one; a plate is created by the first thing added; if I add from elsewhere and something is there, the Plate asks. 13:09 and 13:11: the screen was in the way of working; the board must show Chef Mealan's messaging and the action points, not the screens as they are.",
+  "What goes: Did you eat it? with its four buttons (plateIsOld; DT206, DT212, DT314), on the Plate and on Recipe builder. The question before New recipe, Edit recipe, Prep steps (plateAsk only new) and before Prepare it (cookAsk). On the question that stays: the warning title, the yellow box, the second question line. The warning on the photo screen (B146). The box after Start a new plate, with Open it in My recipes and Undo (DT308.12).",
+  "What comes, all in Chef Mealan's white card: plate.sinceLine (a plate from earlier); plate.asks with Add to my plate and Start a new plate and plate.asksHelp (a real choice); the line after a new plate started: plate.did, plate.keptAs, plate.notInMeal or plate.staysInMeal; plate.shortName.",
+  "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, New recipe covered by Did you eat it?."
  ]
 }
