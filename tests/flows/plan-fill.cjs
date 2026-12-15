@@ -131,7 +131,11 @@ seed.items = [];
   await page.getByRole("button", { name: /^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Put it in Monday's lunch)$/ }).click(); await page.waitForTimeout(600);
   ok(/Biscuit lunch/.test(await page.locator(".plan-slot-wrap").nth(1).textContent()), "Lunch shows the new name");
   const countAfter = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals);
-  ok(countAfter.length === countBefore && countAfter.some((m) => m.title === "Biscuit lunch") && !countAfter.some((m) => m.title === "Nutella & Leibniz Butterkeks"), "the recipe is renamed, not copied");
+  // changed by DT379 (0.4.14): the plate I left, with the quark added by the tip, is kept as a Draft when the meal is opened again
+  // from Plan (until 0.4.13 it was replaced with no word); the recipe itself is renamed, not copied
+  const recs = countAfter.filter((m) => !m.draft), drafts = countAfter.filter((m) => m.draft);
+  ok(recs.length === countBefore && recs.some((m) => m.title === "Biscuit lunch") && !recs.some((m) => m.title === "Nutella & Leibniz Butterkeks"), "the recipe is renamed, not copied");
+  ok(drafts.length === 1 && drafts[0].items.length === 3, "DT379: the changed plate I left is a Draft in My recipes, with its three foods");
   // my own recipe in a slot, then emptied
   await page.getByRole("button", { name: /Dinner at .*pick a meal/ }).click(); await page.waitForTimeout(400);
   await page.locator(".pick-sheet").getByRole("button", { name: /Skyr bowl/ }).first().click(); await page.waitForTimeout(400);

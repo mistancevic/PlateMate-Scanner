@@ -115,8 +115,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await buttonsOnly(p); await p.getByRole("button", { name: /Step 1 ›/ }).first().click(); await p.waitForTimeout(600);
     ok(/STEP 1|Step 1/.test(await p.locator(".cook-mode").innerText()), "DT312 AC9, given: I am on step 1 of 3");
     await p.getByRole("button", { name: "✕ Close" }).click(); await p.waitForTimeout(1300);
+    // changed by DT379 (0.4.14, AC8): closing leads back to the recipe's page, where the cook was started; Today says where it stands
+    ok(await p.locator(".cook-mode").count() === 0 && /\/my-recipes/.test(p.url()), "DT379 AC8: closing the cook leads back to the recipe");
+    await p.locator("nav button").filter({ hasText: "Today" }).first().click(); await p.waitForTimeout(800);
     let strip = p.locator(".cook-strip, .open-cook");
-    ok(await p.locator(".cook-mode").count() === 0 && await strip.count() === 1 && /Cooking now/.test(await strip.innerText()) && /step 1 of 3/.test(await strip.innerText()) && /Go on ›/.test(await strip.innerText()) && /Your day|Today/.test(await body(p)) && await gone(p), "DT312 AC9: closing the cook leads to Today, which says Cooking now with Go on ›");
+    ok(await p.locator(".cook-mode").count() === 0 && await strip.count() === 1 && /Cooking now/.test(await strip.innerText()) && /step 1 of 3/.test(await strip.innerText()) && /Go on ›/.test(await strip.innerText()) && /Your day|Today/.test(await body(p)) && await gone(p), "DT312 AC9: Today says Cooking now with Go on ›");
     await strip.locator(".cs-main, .open-go").click(); await p.waitForTimeout(1400);
     ok(await p.locator(".cook-mode").count() === 1 && await gone(p), "DT312 AC9: Go on › opens the cook again, with no page between");
     const s1 = p.getByRole("button", { name: /Step 1 ›/ }).first(); if (await s1.count()) { await s1.click(); await p.waitForTimeout(500); }
