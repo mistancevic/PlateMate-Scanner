@@ -5,6 +5,8 @@
 // AC2 the photo, AC4 steps and portions, AC5 one portion, AC6 the draft, AC7 the doors, AC10 a plate with foods asks first,
 // AC13 stored data (the app closed and opened after every write), AC14 Srpski and German at 360 px.
 // SHOTS=<dir> keeps pictures.
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): a door with foods on the Plate opens at once;
+// the plate before is kept in My recipes as a Draft.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -172,10 +174,10 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ({ ctx, p } = await open("/my-recipes", { plate: [it("x1", skyr, 150), it("x2", oats, 60)] }));
     seed.meals = [omelette];
     await p.locator(".recipe-tile-draft").click(); await sleep(1000);
-    ok(/Start a new plate for it\?/.test(await main(p)) && await p.getByRole("button", { name: "Add to my plate" }).count() === 0, "AC10: the Plate asks first: start a new plate for it; no Add to my plate");
-    await p.locator(".pa-new-only").click(); await sleep(1200);
+    await sleep(200);
+    ok(await p.locator(".plate-ask").count() === 0 && /You opened Oat pancake to edit, so this is a new plate\./.test(await main(p)), "AC10, changed by DT379: no question first; the message says what I opened");
     s = await st(p);
-    ok(s.draftId === "m-draft" && s.items.length === 2 && s.meals.length === 3 && s.meals.some((m) => !m.draft && m.id !== "m-omelette" && m.items.length === 2) && s.oldPlate?.made === true, "AC10: the draft is on the Plate, and the plate before is kept in My recipes");
+    ok(s.draftId === "m-draft" && s.items.length === 2 && s.meals.length === 3 && s.meals.some((m) => m.draft && m.id !== "m-draft" && m.items.length === 2) && s.oldPlate?.made === true, "AC10: the draft is on the Plate, and the plate before is kept in My recipes");
     await ctx.close();
 
     // ---- AC14: Srpski and German at 360 px ----

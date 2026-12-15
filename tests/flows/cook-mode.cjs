@@ -5,6 +5,8 @@
 // The browser's speech is stood in for: a stand-in recognition hears what the walkthrough says, a stand-in voice records.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it opens the cook with no Make page under it. Stop leads to Today, where Go on › opens the cook again at the step left; the cook's last screen asks How did the cooking go? and ends with Cooked ›.
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): Prepare it starts at once; the plate that was
+// there is set aside, and nothing asks about it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -71,9 +73,8 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     // Prepare it: straight to Make, cook mode open
     await toRecipe();
     await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1000);
-    // the plate still holds the foods from Change it first: Chef Mealan asks first; Prepare it never adds to a plate (DT212 v4)
-    ok(await page.getByRole("button", { name: "Clear my plate" }).count() === 1, "a plate with foods on it asks first");
-    await page.getByRole("button", { name: "Clear my plate" }).click(); await page.waitForTimeout(1200);
+    // the plate still holds the foods from Put it on the Plate: nothing asks about them (DT379 AC8)
+    ok(await page.getByRole("button", { name: /Clear my plate|Save my plate/ }).count() === 0, "DT379: a plate with foods on it is not asked about");
     ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0 && !/Make: /.test(await page.locator("h2").first().textContent().catch(() => "")), "DT312: Prepare it goes straight to the cook; there is no Make page with steps to tick");
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
     ok(await cm.count() === 1 && /1 of 6/.test(await cm.locator(".cook-count").textContent()), "Prepare it opens cook mode on step 1 of 6");
@@ -120,7 +121,10 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()), "two steps on");
     await say("stop"); await page.waitForTimeout(300);
     await page.waitForTimeout(900);
-    ok(await page.locator(".cook-mode").count() === 0 && /Cooking now/.test(await page.locator(".cook-strip, .open-cook").innerText()) && /step 3 of 6/.test(await page.locator(".cook-strip, .open-cook").innerText()), "DT312: stop closes the cook and leads to Today: Cooking now, step 3 of 6 (the two finished steps are kept)");
+    // changed by DT379 (AC8): stop leads back to the recipe, where the cook was started; Today says where it stands
+    ok(await page.locator(".cook-mode").count() === 0 && /Chicken rice bowl/.test(await page.locator("main").innerText()) && /\/my-recipes/.test(page.url()), "DT379 AC8: stop closes the cook and leads back to the recipe");
+    await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(700);
+    ok(await page.locator(".cook-mode").count() === 0 && /Cooking now/.test(await page.locator(".cook-strip, .open-cook").innerText()) && /step 3 of 6/.test(await page.locator(".cook-strip, .open-cook").innerText()), "DT312: Today: Cooking now, step 3 of 6 (the two finished steps are kept)");
     ok(/Go on ›/.test(await page.locator(".cook-strip, .open-cook").innerText()), "Today says Go on ›");
     await page.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await page.waitForTimeout(1200);
     ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()) && await cm.locator(".cook-ask").count() === 0, "it goes on at step 3, and voice is not asked again");

@@ -10,7 +10,9 @@ import { say } from "./chefScript";
 import type { PilotState } from "./pilot";
 
 // what the Plate holds: the foods and everything that belongs to them
-export const PLATE_KEYS = ["items", "pick", "title", "portion", "fromRecipe", "optional", "leftOut", "emptyParts", "cooking", "cookingFor", "recipeFoods", "openRecipe", "plateAt", "photo", "plateAsked", "recorded", "course"] as const;
+export const PLATE_KEYS = ["items", "pick", "title", "portion", "fromRecipe", "optional", "leftOut", "emptyParts", "cooking", "cookingFor", "recipeFoods", "openRecipe", "plateAt", "photo", "plateAsked", "recorded", "course",
+  // DT379 (0.4.14): the recipe's parts of a plate and its place in the plan go with it, so a plate set aside is back as I left it
+  "steps", "makes", "platePhoto", "builder", "draftId", "savedPlate", "plannedAt"] as const;
 export type PlateSnap = Partial<Pick<PilotState, (typeof PLATE_KEYS)[number]>>;
 export const EMPTY_PLATE: PlateSnap = { items: [], title: "", portion: null };
 
@@ -49,6 +51,9 @@ export type Cook = {
   // the cook's plate while you are elsewhere; the free Plate while you are in the cook
   plate: PlateSnap;
   free?: PlateSnap;
+  // DT379 (0.4.14): the recipe my own plate came from, while the cook is in view; back: the recipe whose page Prepare it was tapped on, where Close leads
+  freeRecipe?: string | null;
+  back?: string;
   inView?: boolean;
   // DT273 (0.3.123): when you last left this cook, and that a cook left open was asked about (once)
   leftAt?: string; staleAsked?: boolean;
@@ -97,10 +102,10 @@ export function swapOut(s: PilotState): PilotState {
   return { ...withSnap(s, c.free), cook: { ...c, plate: snapOf(s), free: undefined, inView: false, leftAt: new Date().toISOString() } };
 }
 // Go on: back into the cook, the free Plate waits
-export function swapIn(s: PilotState): PilotState {
+export function swapIn(s: PilotState, freeRecipe: string | null = null): PilotState {
   const c = s.cook;
   if (!c || c.inView) return s;
-  return { ...withSnap(s, c.plate), cook: { ...c, free: snapOf(s), inView: true } };
+  return { ...withSnap(s, c.plate), cook: { ...c, free: snapOf(s), freeRecipe, inView: true } };
 }
 // the cook as it stands, with its plate filled in when you are in it
 export function cookNow(s: PilotState): Cook | undefined {
@@ -125,7 +130,9 @@ export function startCook(s: PilotState, x: { title: string; recipeId?: string; 
   const s1 = s.cook ? putAway(withSnap(s, dish), now) : s;
   // a running cook in view had the dish as its plate: put it away first, then the dish is this cook's
   const s2 = withSnap(s1, dish);
-  return { ...s2, cook: { id: uid(), startedAt: now, title: x.title, ...(x.recipeId ? { recipeId: x.recipeId } : {}), stage: x.stage ?? "make", plate: {}, free: EMPTY_PLATE, inView: true, ui: {}, ...(x.steps ? { steps: x.steps } : {}), ...(x.stage === "eat" ? { ready: true } : {}) } };
+  // DT379 (0.4.14): my plate, set aside when Prepare it was tapped on a recipe, is this cook's free Plate, and is back when it closes
+  const a = s.aside;
+  return { ...s2, aside: undefined, cook: { id: uid(), startedAt: now, title: x.title, ...(x.recipeId ? { recipeId: x.recipeId } : {}), stage: x.stage ?? "make", plate: {}, free: a?.plate ?? EMPTY_PLATE, ...(a?.recipeId ? { freeRecipe: a.recipeId } : {}), ...(a?.back ? { back: a.back } : {}), inView: true, ui: {}, ...(x.steps ? { steps: x.steps } : {}), ...(x.stage === "eat" ? { ready: true } : {}) } };
 }
 
 export function closeCook(s: PilotState): PilotState {

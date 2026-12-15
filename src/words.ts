@@ -26,6 +26,9 @@ export const kindOf = (k: string): "plain" | "gender" | "count" => { const l = E
 export const slotsOf = (k: string) => slotsIn(enText(k).replace(/\|/g, " "));
 
 // what is wrong with a line for a key in a language (Srpski unless named); empty when it fits
+// DT379 (0.4.14): a slot a language may leave out: in Srpski and German the message names the plate once and then says the
+// one before it (Prethodni je sačuvan ...), where English says the name again
+const MAY_LEAVE_OUT: Record<string, string[]> = { "plate.keptAs": ["plate"] };
 export function screenProblems(k: string, t: string, l: Exclude<Lang, "en"> = "sr-Latn"): string[] {
   if (!(k in EN)) return ["not a line of the app"];
   if (!t.trim()) return ["The line is empty"];
@@ -39,7 +42,7 @@ export function screenProblems(k: string, t: string, l: Exclude<Lang, "en"> = "s
   const want = slotsOf(k);
   for (const p of kind === "plain" ? [t] : parts) {
     const have = slotsIn(p);
-    for (const s of want) if (!have.includes(s)) out.push(`{${s}} is missing`);
+    for (const s of want) if (!have.includes(s) && !(MAY_LEAVE_OUT[k] ?? []).includes(s)) out.push(`{${s}} is missing`);
     for (const s of have) if (!want.includes(s)) out.push(`{${s}} is not a slot here`);
   }
   return [...new Set(out)];

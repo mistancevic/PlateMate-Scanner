@@ -11,6 +11,7 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): a recipe starts its own plate at once.
 const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -286,7 +287,6 @@ const READS = [
     const kept126 = JSON.stringify((await st()).served[0].items.map((i) => [i.food.name, i.grams]));
     await page.goto(U + "/my-recipes/m-bowl"); await page.waitForTimeout(900);
     await page.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await page.waitForTimeout(900);
-    await page.locator(".plate-ask").getByRole("button", { name: "Start a new plate" }).click(); await page.waitForTimeout(900);
     s = await st();
     ok(!s.photo && s.items.length === 2 && /Skyr/.test(s.items[0].food.name) && s.served.length === n274 && JSON.stringify(s.served[0].items.map((i) => [i.food.name, i.grams])) === kept126, "a recipe as a new plate: the Plate has the recipe, the Served plate keeps its own foods: " + s.served[0].items.map((i) => i.food.name).join(", "));
     ok(await page.locator(".sv-plate").count() === 0, "the Served card is off the Plate");

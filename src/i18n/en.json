@@ -87,10 +87,16 @@
   "plate.startCooking": "Prepare it ›",
   "plate.eatIt": "Eat it ›",
   "make.cookedDone": "Cooked ›",
-  "make.cookedWaits": {"text": "Enjoy it. It waits on every page: tap I ate it when you have eaten.", "gender": true},
+  "make.cookedWaits": {
+    "text": "Enjoy it. It waits on every page: tap I ate it when you have eaten.",
+    "gender": true
+  },
   "make.howWasIt": "How was it?",
   "cook.readyToEat": "Ready to eat",
-  "strip.iAteIt": {"text": "I ate it ›", "gender": true},
+  "strip.iAteIt": {
+    "text": "I ate it ›",
+    "gender": true
+  },
   "today.cookedReady": "Cooked, ready to eat",
   "today.cookingStep": "Cooking now · step {k} of {n}",
   "today.cookingNow": "Cooking now",
@@ -100,7 +106,10 @@
   "today.readySinceNothing": "Ready since {time}. Nothing is logged until you say.",
   "today.notYet": "Not yet",
   "today.notAfterAll": "Not after all",
-  "strip.iAteItAria": {"text": "{lead}: {rest}. I ate it", "gender": true},
+  "strip.iAteItAria": {
+    "text": "{lead}: {rest}. I ate it",
+    "gender": true
+  },
   "plate.keepAsIs": "Keep it as it is",
   "plate.addOneFirst": "Add one food first. Chef Mealan builds the {meal} around it.",
   "plate.add": "Add",
@@ -126,22 +135,12 @@
     "gender": true
   },
   "plate.saveForLater": "Save for later",
-  "plate.keepWorking": "Keep working on it",
-  "plate.clearIt": "Clear it",
   "plate.cancel": "Cancel",
-  "plate.oldHelp": "Ate it asks which meal, and saves it there. Save for later keeps it to finish another time, and the Plate is free. Keep working on it opens it as it is, and this plate is not asked about again. Clear it empties the plate.",
-  "plate.oldHelpPhoto": "Ate it asks which meal, and saves it there. Save for later keeps it to finish another time, and the Plate is free. Keep working on it opens it as it is, and this plate is not asked about again. Clear it empties the plate.",
-  "plate.cookAskHelp": "Whichever you pick, {dish} then starts on its own plate. Cancel goes back to the recipe.",
-  "plate.saveMine": "Save my plate for later",
-  "plate.clearMine": "Clear my plate",
-  "plate.saveMineHelp": "Save my plate for later keeps it to finish another time; it waits at the top of the Plate. Clear my plate empties it. Cancel goes back to the recipe.",
   "plate.addToMine": "Add to my plate",
   "plate.startNew": "Start a new plate",
   "plate.dropPhoto": "Remove the photo",
   "plate.photoNotSaved": "This photo was not saved. Retake it, or remove it.",
   "photos.notSaved": "Not saved",
-  "plate.addOrNewHelp": "Add to my plate: the new foods join yours, and the plate keeps its name. Start a new plate: only the new foods.",
-  "plate.addOrNewHelpPhoto": "Add to my plate: the new foods join yours, marked ~, and the plate keeps its name. Start a new plate: only the new foods.",
   "plate.fromPhoto": "{plate}, from your photo",
   "plate.foodsCount": {
     "one": "{n} food",
@@ -1394,9 +1393,6 @@
   "make.onePortionMore": "One portion more",
   "make.changedFromYourRecipe": "Changed from your recipe",
   "make.useItInTheDish": "Use it in the dish you are cooking, put it on the Plate, or keep it in your foods",
-  "make.beforeYouCookYourPlate": "Before you cook: your plate from earlier",
-  "make.beforeYouCookYourPlate2": "Before you cook: your plate",
-  "make.addToThisPlateOr": "Add to this plate, or start a new one",
   "make.yourPlateFromEarlier": "Your plate from earlier",
   "make.changeWhatThisPlateIs": "Change what this plate is",
   "make.noFoodsFoundOnThe": "No foods found on the photo",
@@ -2353,8 +2349,14 @@
   "health.logEmpty": "Nothing was reported in the last 90 days.",
   "health.logNote": "Kept for 90 days. A line holds the version, the kind and the counts. Only you see the e-mail. No food, no recipe, no photo.",
   "health.openHealth": "Open Health ›",
-  "health.alarmsN": { "one": "{n} alarm", "other": "{n} alarms" },
-  "health.openAlarmsN": { "one": "{n} open alarm", "other": "{n} open alarms" },
+  "health.alarmsN": {
+    "one": "{n} alarm",
+    "other": "{n} alarms"
+  },
+  "health.openAlarmsN": {
+    "one": "{n} open alarm",
+    "other": "{n} open alarms"
+  },
   "aside.openLog": "Open the log ›",
   "menu.eachOpensItsPageOn": "Each opens its page on GitHub; Run workflow there starts it. Nothing deploys from the app.",
   "menu.chefMealanFitsTheFood": "Chef Mealan fits the food you want to the goal you have. The numbers come from code; the model reads labels, menus and shelves; you and your coach decide.",
@@ -3426,7 +3428,6 @@
   "app.starterAddedLocal": "{n} starter foods added, {local} of them local.",
   "app.backFromTrip": "Back from {place}: its foods are put away. Switch it on in Where I shop to bring them back.",
   "app.yourTrip": "your trip",
-  "app.dayAndTime": "{day} {time}",
   "app.addedServing": "Added: 1 {name}, {g} g. Set the amount you actually have.",
   "app.unknownItem": "Unknown item",
   "app.labelUnreadable": "Label could not be read. Try another photo or enter it manually.",
@@ -3459,17 +3460,9 @@
   },
   "app.addToMyFoods": "Add to my foods",
   "app.readingPhotos": "Reading your {n} photos…",
-  "app.photoRead": {
-    "one": "The photo read {n} food: {list}.",
-    "other": "The photo read {n} foods: {list}."
-  },
   "app.listingFoods": "Chef Mealan is listing your foods…",
   "app.noFoodCaught": "I didn't catch a food in that. Say the foods you have, for example: eggs, spinach, feta.",
   "app.fromWhatYouSaid": "From what you said: {list}. Fit to my target sets the amounts.",
-  "app.youSaid": {
-    "one": "You said {n} food: {list}.",
-    "other": "You said {n} foods: {list}."
-  },
   "app.otherPortion": "{title}, the other portion",
   "app.otherPortions": "{title}, the other {n} portions",
   "app.otherHalf": "{title}, the other half",
@@ -6197,10 +6190,6 @@
   "app.loggedForYesterday": "Logged for yesterday, {time}.",
   "app.loggedForDay": "Logged for {day}, {time}.",
   "plate.notEmpty": "Your plate is not empty",
-  "plate.notEmptyLine": "Your plate is not empty.",
-  "plate.notEmptyAfter": "It has {plate}. After the read you choose: add the photo's foods to it, or start a new plate.",
-  "plate.notEmptyWhy": "It already has {plate}, and your photo brings new foods. They cannot land on the plate by themselves: you decide where they go.",
-  "plate.addOrNewQ": "Add them to your plate, or start a new plate?",
   "nav.openCamera": "Open the camera",
   "camera.modeGroup": "Group",
   "camera.modeBarcode": "Barcode",
@@ -6288,33 +6277,9 @@
   "today.undonePlate": "Undone: {title} is back on your Plate.",
   "plate.oldSavedSoft": "{plate} is saved in My recipes, so nothing is lost.",
   "plate.oldSaved": "{plate} is saved in My recipes.",
-  "plate.holdsOnlyPhoto": "This plate holds only the photo's foods.",
-  "plate.holdsOnlyRecipe": "This plate holds only the recipe.",
   "plate.openInMyRecipes": "Open it in My recipes",
   "plate.backToPhoto": "Back to the photo",
   "plate.backToCamera": "Back to the camera",
-  "plate.backToRecipe": "Back to the recipe",
-  "plate.notEmptyWhyRecipe": "It already has {plate}, and the recipe brings its own foods. They cannot land on the plate by themselves: you decide where they go.",
-  "plate.addOrNewQRecipe": "Add it to your plate, or start a new plate?",
-  "plate.addOrNewHelpRecipe": "Add to my plate: the recipe joins your foods as one dish, and the plate keeps its name. Start a new plate: only the recipe.",
-  "plate.joinedAsDish": "{title} joined your plate as one dish. Saved in My recipes.",
-  "plate.arrRecipe": {
-    "one": "The recipe is {title}, from My recipes: {n} food.",
-    "other": "The recipe is {title}, from My recipes: {n} foods."
-  },
-  "plate.arrPlan": {
-    "one": "The meal is {title}, from your plan: {n} food.",
-    "other": "The meal is {title}, from your plan: {n} foods."
-  },
-  "plate.arrChat": {
-    "one": "The idea from the chat has {n} food.",
-    "other": "The idea from the chat has {n} foods."
-  },
-  "plate.arrFood": "The food is {name}.",
-  "plate.notEmptyWhyNew": "It already has {plate}, and new foods arrive. They cannot land on the plate by themselves: you decide where they go.",
-  "plate.notEmptyWhyOld": "It already has {plate}, from {when}. A new food cannot land on it by itself: you decide where it goes.",
-  "plate.holdsOnlyNew": "This plate holds only the new foods.",
-  "cal.whichByPlate": "Which meal? The plate was started on {day}, {time}:",
   "plate.mealAndDay": "Meal and day",
   "plate.closeMealEdit": "Close",
   "cal.timeOf": "Time of {meal}",
@@ -6566,17 +6531,32 @@
   "recipe.opensBuilder": "Opens Recipe builder.",
   "recipes.listMeals": "My meals",
   "recipes.listMealsLine": "What I ate, one line per dish, the most eaten first. It fills by itself.",
-  "recipes.dishesN": {"one": "{n} dish", "other": "{n} dishes"},
+  "recipes.dishesN": {
+    "one": "{n} dish",
+    "other": "{n} dishes"
+  },
   "recipes.dishesOf": "{n} of {all} dishes",
   "recipes.noMealsYet": "No meals yet. What you eat comes here by itself, one line per dish.",
-  "recipes.dishEaten": {"one": "Eaten once · {day}", "other": "Eaten {n} times · last {day}"},
-  "recipes.dishEatenLine": {"one": "Eaten once, {day}", "other": "Eaten {n} times, the last {day}"},
+  "recipes.dishEaten": {
+    "one": "Eaten once · {day}",
+    "other": "Eaten {n} times · last {day}"
+  },
+  "recipes.dishEatenLine": {
+    "one": "Eaten once, {day}",
+    "other": "Eaten {n} times, the last {day}"
+  },
   "recipes.prepSteps": "Prep steps ›",
   "recipes.prepStepsLine": "Opens Recipe builder, with these foods filled in. There I write the steps and how many portions it makes. The recipe goes to My recipes. My meals stay as they are.",
-  "recipes.builderFromMeal": {"one": "From my meal, eaten once. The foods are filled in. Write the steps and how many portions it makes.", "other": "From my meal, eaten {n} times. The foods are filled in. Write the steps and how many portions it makes."},
+  "recipes.builderFromMeal": {
+    "one": "From my meal, eaten once. The foods are filled in. Write the steps and how many portions it makes.",
+    "other": "From my meal, eaten {n} times. The foods are filled in. Write the steps and how many portions it makes."
+  },
   "recipes.builderFromMealOnce": "From my meal. The foods are filled in. Write the steps and how many portions it makes.",
   "recipes.saveToMyRecipes": "Save to My recipes",
-  "recipe.fromMyMeal": {"one": "Mine. From my meal {title}, eaten once ›", "other": "Mine. From my meal {title}, eaten {n} times ›"},
+  "recipe.fromMyMeal": {
+    "one": "Mine. From my meal {title}, eaten once ›",
+    "other": "Mine. From my meal {title}, eaten {n} times ›"
+  },
   "recipes.hasRecipe": "Has a recipe ›",
   "recipes.savedInMyRecipesLink": "Saved in My recipes ›",
   "pastmeal.hasRecipe": "Has a recipe: {title} ›",
@@ -6612,8 +6592,6 @@
     "one": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.",
     "other": "Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods."
   },
-  "plate.newOnlyQ": "Start a new plate for it?",
-  "plate.newOnlyHelp": "It opens on a plate of its own, to change its foods, servings and steps.",
   "plate.makes": "Makes",
   "plate.howManyItMakes": "How many servings it makes",
   "plate.eachServing": "Each serving: {kcal} kcal · {protein} g protein",
@@ -6641,7 +6619,6 @@
   "recipes.newRecipe": "New recipe",
   "recipes.addScreenshot": "Screenshot",
   "recipes.addLink": "Link",
-  "plate.arrNewRecipe": "A new recipe: a name, its foods and its steps to write.",
   "recipe.nameYourRecipe": "Name your recipe",
   "plate.doorNew": "New recipe. Name it, add its foods, then how many servings it makes and the steps.",
   "plate.foods": "Foods",
@@ -6651,5 +6628,17 @@
   "recipebar.sortAndFilters": "Sort and filters",
   "recipebar.sortAndFiltersN": "Sort and filters, {n} on",
   "rf.source": "Source",
-  "rf.sourceAll": "All"
+  "rf.sourceAll": "All",
+  "plate.sinceLine": "This plate is from {when}. No meal and day are chosen for it, so it does not count in any day's kcal and protein. If you ate it, choose them in Meal and day, just below.",
+  "plate.was": "{plate} was on your Plate.",
+  "plate.did.dish": "You put {new} on the Plate, so this is a new plate.",
+  "plate.did.newRecipe": "You started a new recipe, so this is a new plate.",
+  "plate.did.edit": "You opened {new} to edit, so this is a new plate.",
+  "plate.keptAs": "{plate} is saved in My recipes as a Draft.",
+  "plate.putTogether": "Put them together",
+  "plate.notInMeal": "No meal and day were chosen for it, so it does not count in any day's kcal and protein.",
+  "plate.staysPlanned": "It stays in {meal} {day}, planned, with its {kcal} kcal and {protein} g protein.",
+  "plate.staysEaten": "It stays in {meal} {day}, eaten, with its {kcal} kcal and {protein} g protein.",
+  "plate.photoCheck": "This is what I see in your photo. The amounts are estimates. Check them, then add them to your plate.",
+  "plate.shortName": "{a}, {b} and {n} more"
 }

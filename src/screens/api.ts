@@ -7,17 +7,14 @@ export type Tab = "home" | "journey" | "plan" | "me" | "clients" | "meal" | "che
 // B167 (0.3.191): kind slot asks about a meal of the day already eaten, not about the same photo
 export type SameAsk = { earlier: import("../pilot").Feedback; update: () => void; both: () => void; kind?: "slot" };
 // B146 (0.3.152): holds is what a photo read, as a list in words; with it the question shows as a screen of its own
-export type PlateAsk = { kind: "photo" | "recipe" | "slot" | "food" | "chat" | "said"; what: string; image?: string; holds?: string; apply: (how: "add" | "new" | "photo") => void;
-  // DT364 B (0.3.219): a door to Recipe builder only starts a new plate; Add to my plate is not offered
-  only?: "new";
+// DT379 (0.4.14): only a photo whose foods are on the plate already asks (B152); everything else starts a plate of its own or
+// joins mine, with no question (src/onePlate.ts)
+export type PlateAsk = { kind: "photo"; dish?: string; image?: string; holds?: string; apply: (how: "add" | "new" | "photo") => void;
   // B152 (0.3.216, board Stories318): the photo's foods that are on the plate already. all: every one; fresh: the new ones in
   // words (mixed salad), freshN how many; sameN: how many are the same; kcal against of: the photo against the plate, n portions
   same?: { all: boolean; fresh: string; freshN: number; sameN: number; kcal: number; of: number; n: number | null };
   // 0.3.157 (DT308.12f): Back returns to where the question came from (the photo screen), with nothing changed
-  back?: () => void;
-  // 0.3.159 (DT313, board Stories250): every kind asks on the photo's screen. backTo: where Back leads, for its words
-  // (without it Back stays on the Plate); when: the day and time of a plate from earlier, for a food that would join it
-  backTo?: "recipe" | "plan" | "chat"; when?: string };
+  back?: () => void };
 export type MenuSection = "list" | "me" | "profile" | "goal" | "life" | "week" | "shop" | "coach" | "summary" | "account" | "support" | "about" | "evals" | "metrics" | "costs" | "share" | "explorer" | "calendar" | "admin" | "settings" | "voice" | "dev" | "language" | "delete" | "howto" | "bin" | "owner" | "deploy" | "health" | "translations";
 // the slot a plate is made for (0.2.2): the date, the slot and its name and time, for the line on the Plate
 // mode: "plan" fills the slot on Put it in; "eat" (from Today) records the meal for the slot on Save
@@ -76,6 +73,10 @@ export interface AppApi {
   chatLand: (items: Ingredient[]) => void;
   // DT131 (0.2.113): foods waiting to land on a plate that has foods; null when nothing waits
   plateAsk: PlateAsk | null;
+  // DT379 (0.4.14): what Chef Mealan sees in the photo, to check before it joins my plate; a new plate that starts at once; Put them together
+  photoCheck: { items: Ingredient[]; add: (items: Ingredient[]) => void } | null;
+  startNewPlate: (x: { did: import("../onePlate").Did; dish?: string; join?: Ingredient[]; kind?: import("../onePlate").KeptPlate["kind"] }) => void;
+  putTogether: () => void;
   answerPlateAsk: (how: "add" | "new" | "photo" | null) => void;
   photoAsk: { image: string; at: string; taken?: boolean; more?: string[]; saved?: boolean; note?: string } | null;
   dropPhotoAsk: () => void;
@@ -253,10 +254,7 @@ export interface AppApi {
   savePlate: () => void;
   continueLater: (id: string) => void;
   removeLater: (id: string) => void;
-  keepWorking: () => void;
-  // DT212 v4: Start cooking with foods on the Plate asks first (cookAsk); a food scanned while cooking asks (pendingFood)
-  cookAsk: { meal: Meal } | null;
-  answerCookAsk: (how: "ate" | "save" | "clear" | null) => void;
+  // DT212 v4: a food scanned while cooking asks (pendingFood)
   pendingFood: Food | null;
   answerPendingFood: (how: "use" | "plate" | "keep") => void;
   useInCook: Food | null;

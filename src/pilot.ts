@@ -372,9 +372,10 @@ export type PilotState = {
   // 0.3.157 (DT308.12 m to o, board Stories244): Start a new plate saved the plate that was there in My recipes. The one
   // line near the top of the new plate says so, with Open it in My recipes, Undo and X, until it is closed. made: the recipe
   // was made by this tap (Undo takes it out again); back: the plate as it was, for Undo
-  oldPlate?: { id: string; title: string; kind: "photo" | "recipe" | "new"; made: boolean; back: { items: Ingredient[]; title: string; portion: number | null; course?: PilotState["course"]; fromRecipe?: string; pick?: string | null; recipeId?: string | null;
-    // DT364 B (0.3.219): the old plate's recipe parts, so Undo brings them back too
-    steps?: string[]; makes?: { n: number; unit: string }; platePhoto?: string; builder?: import("./plateRecipe").Builder; draftId?: string } };
+  // DT379 (0.4.14): Chef Mealan's message about the plate that was there, and Put them together (src/onePlate.ts)
+  oldPlate?: import("./onePlate").KeptPlate;
+  // DT379: my plate, set aside while a recipe is opened to prepare; the cook takes it over at once (cook.free)
+  aside?: { plate: import("./cooking").PlateSnap; recipeId?: string | null; back?: string };
   // DT364 B (0.3.219, board Stories320): a plate grows by what is added. steps: the plate's steps (with them it is a recipe);
   // makes: Makes [ ] portions; platePhoto: the plate's own photo (D15), the recipe's photo on Save; builder: the door that
   // opened the Plate as Recipe builder; draftId: the draft in My recipes this plate keeps (src/plateRecipe.ts)

@@ -16,6 +16,9 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by B152 (0.3.216, board Stories318): a photo whose foods are on the plate already has its own screen
 // (tests/flows/photo-portion.cjs); this plate is eggs and oats, so the photo's chicken, rice and salad are all new.
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): no warning before the read and no
+// question after it. The photo screen shows what Chef Mealan sees, each food with its amount, and Add to my plate (AC13); a
+// recipe from Recipes starts its own plate at once (AC10).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -79,50 +82,31 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   // B146: before the read: an empty title, and the warning
   const ttl = page.locator(".step-head input.title-input");
   ok(await ttl.inputValue() === "" && await ttl.getAttribute("placeholder") === "Untitled plate", "B146, changed by B150: the photo screen starts with an empty title, Untitled plate, not the plate's name");
-  const warn = page.locator(".plate-waits");
-  ok(await warn.count() === 1 && await warn.locator("svg").count() === 1 && /^Your plate is not empty\.\s?It has Eggs and oats\. After the read you choose: add the photo's foods to it, or start a new plate\.$/.test(await text(".plate-waits")) && await warn.evaluate((x) => !!(x.compareDocumentPosition(document.querySelector(".photo-screen")) & 4)), "B146: a warning before the read, with a warning sign, above the photo: " + (await text(".plate-waits")).slice(0, 60));
+  ok(await page.locator(".plate-waits, .warn-box").count() === 0, "DT379 AC13: no warning on the photo screen");
   ok((await st()).title === "Eggs and oats" && (await st()).items.length === 2, "B146: the plate that was there is not touched");
   await ttl.fill("Sunday salad plate");
   await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(2000);
   ok(sent.length === 1 && (await st()).items.length === 2, "DT131: the photo is read; nothing lands yet");
-  // B146: after the read: the decision, a screen of its own
-  ok(await page.locator(".step-head input.title-input").count() === 0 && (await text(".plate-ask-head h2")) === "Your plate is not empty" && await page.locator(".plate-ask-head h2 svg").count() === 1 && /^It already has Eggs and oats, and your photo brings new foods\. They cannot land on the plate by themselves: you decide where they go\.$/.test(await text(".plate-ask-head .warn-box")), "B146: the decision says the issue first, with a warning sign, and why you are asked; no plate title over it");
-  const ask = await text(".plate-ask");
-  ok(/The photo holds chicken breast ~180 g, rice ~150 g and mixed salad ~90 g\./.test(ask) && /Add them to your plate, or start a new plate\?/.test(ask), "DT131, B146: Chef Mealan says what the photo holds; then the question: " + ask.slice(0, 160));
-  const ib = await page.locator(".plate-ask .chef-line-img").boundingBox(), rb = await page.locator(".plate-ask .pa-keep").boundingBox();
-  ok(ib.width >= 100 && rb.height >= 44 && rb.x > ib.x + ib.width && rb.y < ib.y + ib.height, "B146: Remove the photo sits beside the photo, 44 px");
-  const btns = (await page.locator(".plate-ask .pa-go button").allTextContents()).join();
-  ok(btns === "Add to my plate,Start a new plate" && (await page.locator(".plate-ask .pill-primary").textContent()) === "Add to my plate" && /Remove the photo/.test(ask) && await page.locator("main .pill-primary:visible").count() === 1, "DT131: for a photo, Add to my plate first, Start a new plate, Remove the photo: " + btns);
+  // DT379 AC13: after the read: the check, on the photo screen
+  ok(await page.locator(".pa-photo").count() === 1 && await page.locator(".plate-ask").count() === 0 && /This is what I see in your photo\. The amounts are estimates\. Check them, then add them to your plate\./.test(await text(".photo-check")), "DT379 AC13: the photo stays, and under it what Chef Mealan sees");
+  const seen = await page.locator(".photo-check-row").evaluateAll((rs) => rs.map((r) => r.querySelector("b").textContent + " " + r.querySelector("input").value));
+  ok(seen.length === 3 && /^Chicken breast.* 180$/.test(seen[0]) && /^Rice.* 150$/.test(seen[1]) && /^Mixed salad.* 90$/.test(seen[2]), "DT379 AC13: each food with its amount: " + seen.join(", "));
+  ok(await page.locator("main .pill-primary:visible").count() === 1 && /Remove the photo/.test(await text()) && await page.locator(".photo-check-x").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44 && b.getBoundingClientRect().width >= 44)), "DT379 AC13: one main button; Remove the photo stays; each ✕ is 44 px");
   await page.getByRole("button", { name: "Add to my plate" }).click(); await page.waitForTimeout(500);
   let s = await st();
   ok(s.items.length === 5 && s.title === "Eggs and oats" && s.items.filter((i) => i.est).length === 3 && s.photo && await page.locator(".plate-ask").count() === 0, "DT131: Add: five foods, yours as they were, the photo's three marked ~, the name kept, the photo on the plate");
-  // Start a new plate
-  await typed(); await shoot();
-  await page.getByRole("button", { name: "Start a new plate" }).click(); await page.waitForTimeout(500);
-  s = await st();
-  ok(s.items.length === 3 && s.items.every((i) => i.est) && s.title === "Grilled chicken with rice and salad", "DT131: Start a new plate: only the photo's foods, the read's name");
-  // B146: a name typed on the photo screen is kept for the new plate
-  await typed(); await shoot(true);
-  await page.locator(".step-head input.title-input").fill("Sunday salad plate");
-  await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(2000);
-  await page.getByRole("button", { name: "Start a new plate" }).click(); await page.waitForTimeout(500);
-  ok((await st()).title === "Sunday salad plate", "B146: the name you typed on the photo screen is the new plate's name");
   // Remove the photo
   await typed(); await shoot();
   await page.getByRole("button", { name: "Remove the photo" }).click(); await page.waitForTimeout(400);
   s = await st();
   ok(s.items.length === 2 && s.title === "Eggs and oats" && !s.photo && await page.locator(".plate-ask").count() === 0, "DT131: Remove the photo: the plate as it was");
-  // a recipe from Recipes onto the plate: the photo's screen, Back to the recipe (DT313)
+  // a recipe from Recipes onto the plate: its own plate at once (DT379 AC10)
   await typed();
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(1200);
   await page.getByText("Lentil soup").first().click(); await page.waitForTimeout(900);
   await page.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await page.waitForTimeout(900);
-  const ask2 = await text("main");
-  ok(/Your plate is not empty\s?It already has Eggs and oats, and the recipe brings its own foods/.test(ask2) && /The recipe is Lentil soup, from My recipes: 2 foods\./.test(ask2) && (await page.locator(".plate-ask .pa-go button").allTextContents()).join() === "Add to my plate,Start a new plate" && !/Keep my plate/.test(ask2), "DT131, as DT313 changed it: a recipe asks on the photo's screen: Add to my plate first, then Start a new plate, no Keep my plate: " + ask2.slice(0, 140));
-  await page.locator(".ask-back").click(); await page.waitForTimeout(600);
   s = await st();
-  ok(s.items.length === 2 && s.title === "Eggs and oats" && await page.locator(".plate-ask").count() === 0, "DT131, as DT313 changed it: Back to the recipe: nothing changes");
-  await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
+  ok(await page.locator(".plate-ask").count() === 0 && s.title === "Lentil soup" && s.meals.some((m) => m.draft && m.title === "Eggs and oats") && /Eggs and oats was on your Plate\. You put Lentil soup on the Plate/.test(await text(".plate-note")), "DT131, changed by DT379: a recipe asks nothing: its own plate, mine is a Draft in My recipes, the message says so");
   // an empty plate: no question
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1500);
   await shoot();

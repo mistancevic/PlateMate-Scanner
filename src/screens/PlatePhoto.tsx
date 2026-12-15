@@ -16,24 +16,13 @@ import { lifestyleOf } from "../personal";
 import { ymd } from "../plan";
 import type { AppApi } from "./api";
 
-export function platePhotoWaits(given: { items: Ingredient[]; photoScreen: boolean; plateHas: string }) {
-  const { items, photoScreen, plateHas } = given;
-  return (
-    <>
-      {/* B146: your plate is not empty: a warning before the read that a decision comes after it */}
-      {photoScreen && items.length > 0 && (
-        <div className="warn-box plate-waits" role="note"><TriangleAlert size={20} aria-hidden="true" /><div><b>{w("plate.notEmptyLine")}</b>{w("plate.notEmptyAfter", { plate: plateHas })}</div></div>)}
-    </>
-  );
-}
-
 export function platePhotoCard(given: { p: AppApi; photoTitle: string }) {
   const { p, photoTitle } = given;
   return (
     <section className="card plate-card photo-screen">
       <PhotoAsk key={p.photoAsk!.at + p.photoAsk!.image.length} image={p.photoAsk!.image} at={p.photoAsk!.at} note0={p.photoAsk!.note} taken={p.photoAsk!.taken} drop={p.dropPhotoAsk} exploring={false /* B150 (0.3.160): no meal selected is one state; a new photo is yours, and Don't count it keeps a plate out of the day */}
         mealAt={(d) => { const sl = slotAt(slotsOn(lifestyleOf(p.personal), p.personal.timesOn, ymd(d)), `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`); return sl ? sl.name.toLowerCase() : null; }}
-        look={p.lookAtPhoto} read={(x) => { void p.readMealPhoto(p.photoAsk!.image, { ...x, ...(p.photoAsk!.more?.length ? { more: p.photoAsk!.more } : {}), ...(photoTitle.trim() ? { title: photoTitle.trim() } : {}) }); }} />
+        check={p.photoCheck} look={p.lookAtPhoto} read={(x) => { void p.readMealPhoto(p.photoAsk!.image, { ...x, ...(p.photoAsk!.more?.length ? { more: p.photoAsk!.more } : {}), ...(photoTitle.trim() ? { title: photoTitle.trim() } : {}) }); }} />
     </section>
   );
 }

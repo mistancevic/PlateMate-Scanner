@@ -6,6 +6,8 @@
 // only the new food, and is not offered when nothing is new. AC6: a photo with no same food asks as in main. AC7: Start a new
 // plate, Remove the photo, Back to the photo as in main. AC8: after every write the app is closed and opened again. AC9:
 // Srpski and German at 360 px. The read is answered by the page (no AI).
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): a photo of other foods is checked on the
+// photo screen and joins (AC6); a photo of foods on the plate already still asks.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -104,8 +106,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.context().close();
     // ---- AC6: no same food: as in main
     p = await open(READ0); await photo(p);
-    ok(await p.locator(".plate-ask-same").count() === 0 && await p.locator(".plate-ask-photo").count() === 1, "AC6: the screen as in main");
-    ok(JSON.stringify(await buttons(p)) === JSON.stringify(["Add to my plate", "Start a new plate"]), "AC6: Add to my plate first, or Start a new plate");
+    ok(await p.locator(".plate-ask").count() === 0 && await p.locator(".photo-check-row").count() === 2, "AC6, changed by DT379: no question; the two foods of the photo to check");
     await p.getByRole("button", { name: "Add to my plate" }).click(); await sleep(800);
     ok((await st(p)).items.length === 6, "AC6: both foods join, as in main");
     await p.context().close();
@@ -117,7 +118,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await p.locator(".pa-screen").count() === 1 && grams(await st(p)) === DISH, "AC7: Back to the photo, nothing changed");
     await p.locator(".pa-screen button:has-text('Read the plate')").first().click(); await sleep(1800);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await sleep(900); s = await st(p);
-    ok(s.items.length === 4 && s.items.every((i) => i.est) && s.meals.some((m) => m.title === "Prawn fusilli"), "AC7: Start a new plate: the photo's foods; Prawn fusilli in My recipes");
+    ok(s.items.length === 4 && s.items.every((i) => i.est) && s.meals.some((m) => m.title === "Prawn fusilli" && m.draft), "AC7: Start a new plate: the photo's foods; Prawn fusilli in My recipes, as a Draft");
     await p.context().close();
     // ---- AC9: Srpski and German at 360 px
     for (const lang of ["sr", "de"]) {

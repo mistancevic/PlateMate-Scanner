@@ -148,6 +148,7 @@ import { plateWhenOf, mealAt } from "./plateMode";
 const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(now); y.setDate(y.getDate() - 1); const time = d.toTimeString().slice(0, 5);
   return d.toDateString() === now.toDateString() ? w("app.loggedAt", { time }) : d.toDateString() === y.toDateString() ? w("app.loggedForYesterday", { time }) : w("app.loggedForDay", { day: dateText(d, { weekday: "long", day: "numeric", month: "long" }), time }); };
 import { unseenFromCoach } from "./coachNotes";
+import { startNew, together, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
@@ -248,7 +249,7 @@ export default function App() {
   // stands and Go on brings Chef Mealan's question
   // DT307.1: the photo screen the last read came from (its photo at full size, the other photos, the words)
   const readFrom = useRef<{ image: string; at: string; taken?: boolean; more?: string[]; saved?: boolean; note?: string } | null>(null);
-  const [state, setState] = useState<PilotState>(() => cooking.swapOut(load())),
+  const [state, setState] = useState<PilotState>(() => cooking.swapOut(bringBack(load()))),
     // DT188 (0.3.30, board Stories137): the coach's two views, My day and My clients, switched at the top of Today; the chosen client
     [coachView, setCoachViewState] = useState<"day" | "clients">(() => { try { return localStorage.getItem("chefmealan-coach-view") === "clients" ? "clients" : "day"; } catch { return "day"; } }),
     [coachClient, setCoachClient] = useState<string | null>(null),
@@ -358,12 +359,13 @@ export default function App() {
     [carryNow, setCarryNow] = useState<{ id: string; at: number } | null>(null),
     // DT131 (0.2.113, board Stories87; Milan 27 October 13:52): foods about to land on a plate that has foods wait for one answer
     [plateAsk, setPlateAsk] = useState<import("./screens/api").PlateAsk | null>(null),
+    // DT379 (0.4.14): what Chef Mealan saw in a photo taken with a plate there, checked on the photo screen before it joins
+    [photoCheck, setPhotoCheck] = useState<{ items: Ingredient[]; land: (items: Ingredient[]) => void } | null>(null),
     // 0.3.157 (DT308.11): the plate as it was when Ate it logged it, for Undo on Today
     [ateBack, setAteBack] = useState<{ cardId: string; plate: Pick<PilotState, "items" | "title" | "portion" | "photo" | "course" | "savedPlate"> } | null>(null),
     // DT285 (0.3.139): the same photo already a meal of that day asks first
     [sameAsk, setSameAsk] = useState<import("./screens/api").SameAsk | null>(null),
     // DT212 v4 and DT214 v2 (0.3.53): Start cooking on a plate with foods asks first; a food scanned while cooking asks where it goes
-    [cookAsk, setCookAsk] = useState<{ meal: Meal } | null>(null),
     [pendingFood, setPendingFood] = useState<Food | null>(null),
     [useInCook, setUseInCook] = useState<Food | null>(null),
     // the Plate opens fresh when you go into a cook or come out of one: what Make and Eat show comes from the cook
@@ -1364,8 +1366,20 @@ export default function App() {
   // DT214 v2 (0.3.53): leaving the Plate tab in the middle of a cook takes the cook's plate with it; the Plate is free again
   useEffect(() => {
     if (tab !== "journey" && state.cook?.inView) { setState((s) => cooking.swapOut(s)); setStep("in"); setPlateKey((k) => k + 1); }
+    // DT379 (0.4.14): a recipe opened to prepare that never began: my plate, set aside for it, is back
+    else if (tab !== "journey" && state.aside) { setPickState(state.aside.plate.pick ?? null); setPlateRecipeId(state.aside.recipeId ?? null); setState(bringBack); setCookNow(false); setStep("in"); setPlateKey((k) => k + 1); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
+  // DT379 (0.4.14): when a cook goes out of view my own plate is on the Plate again, with its own meal and its own recipe: the
+  // meal and the recipe of the cook never stay on it
+  const cookFree = useRef<{ recipe: string | null } | null>(null);
+  useEffect(() => {
+    if (state.cook?.inView) { cookFree.current = { recipe: state.cook.freeRecipe ?? null }; return; }
+    if (!cookFree.current) return;
+    const f = cookFree.current; cookFree.current = null;
+    setPickState(state.pick ?? null); setPlateRecipeId(f.recipe);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.cook]);
   // saved plates and cooks go after 7 days; a cook eaten on an earlier day closes, its card keeps everything
   useEffect(() => { setState((s) => cooking.tidyCooks(s)); }, [todayKeyP]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT206: the plate's start, kept with it; a plate from before 0.3.48 takes its photo's time, else now
@@ -1378,25 +1392,12 @@ export default function App() {
   useEffect(() => { if (tripOver(trip, todayKeyP)) { setTrip(null); setTripState(null); notify(w("app.backFromTrip", { place: REGIONS.find((r) => r.id === trip!.place)?.name ?? w("app.yourTrip") })); } }, [trip, todayKeyP]);
   // DT135 (0.2.116): set by the Plate from the open meal; Add puts a food on at that meal's normal portion
   const mealScaleRef = useRef(1);
-  // DT206 (0.3.48; Coach Milan 1 November 19:42: a photo's plate from 13:11 still waited at 19:40, and a scanned beer joined
-  // it without a word): a plate started more than three hours ago, or on another day, asks before a food joins it
-  const plateSince = (): Date | null => { const t = [state.plateAt, state.photo?.at].filter(Boolean).map((x) => new Date(x!).getTime()).filter((x) => !Number.isNaN(x)); return t.length ? new Date(Math.min(...t)) : null; };
-  const plateOld = () => cooking.plateOldOf(state);
+  // DT379 (0.4.14, AC16): a food always joins the plate that is there, of now or from earlier; nothing is asked
   function add(food0: Food, asked = false, notForCook = false) {
     // DT214 v2 (0.3.53, board Stories162): while a cook runs, the Plate is free; a food that would go on it asks first: use it in
     // the dish you are cooking, or keep it in your foods
     if (!asked && !notForCook && state.cook?.stage === "make" && !state.cook.inView) {
       setPendingFood(food0); setStep("in"); setMenuSection(null); setTalkOpen(false); setTab("journey");
-      return;
-    }
-    if (!asked && plateOld()) {
-      const at = plateSince()!, hm = `${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}`;
-      const when = ymd(at) === ymd(new Date()) ? hm : w("app.dayAndTime", { day: weekdayName((at.getDay() + 6) % 7), time: hm });
-      askPlate({ kind: "food", what: w("plate.arrFood", { name: food0.name }), when, apply: (how) => {
-        if (how === "new") setState((s) => ({ ...s, items: [], portion: null, title: "", fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, photo: undefined, plateAt: undefined }));
-        add(food0, true);
-      } });
-      setTab("journey");
       return;
     }
     // DT82 (Milan 20:51): a can whose values are per 100 g drained goes on as the drained food, under the can's name; My
@@ -1927,18 +1928,39 @@ export default function App() {
     setState((s) => ({ ...s, title: meal?.title ?? title ?? "", items: meal ? asDish(meal) : [], portion: null, fromRecipe: undefined, leftOut: undefined, emptyParts: undefined, optional: meal ? optAt(meal.optional, 1 / portionsIn(meal), uid) : undefined, ...(s.photo?.served ? { photo: undefined } : {}) }));
     setKind("meal"); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
   };
-  // DT131 (0.2.113): foods about to land on a plate that has foods wait for one answer; on an empty plate they land at once
+  // DT379 (0.4.14, board Stories332; product model 3.4, R11): what comes from elsewhere starts a plate of its own at once. The
+  // plate that was there is kept in My recipes as a Draft, in the same write that starts the new one, and Chef Mealan's message
+  // on the new plate says so (src/onePlate.ts). With nothing on the Plate nothing is said
+  const inMealNow = (s: PilotState): InMeal | null => {
+    const at = s.plannedAt;
+    if (at) { const sl = slotsOn(lifestyleOf(personal), personal.timesOn, at.date).find((x) => x.id === at.slotId); if (sl && planned[at.date]?.[at.slotId]) return { name: sl.name, date: at.date, how: "planned" }; }
+    const c = recordOf(s.feedback, s);
+    return c ? { name: c.slot?.name ?? "Snack", date: c.slot?.date ?? ymd(new Date(c.createdAt)), how: "eaten" } : null;
+  };
+  const startNewPlate = (x: { did: Did; dish?: string; join?: Ingredient[]; kind?: KeptPlate["kind"] }) => {
+    const now = new Date().toISOString(), id = uid(), had = state.cook?.inView ? (state.cook.free?.items?.length ?? 0) > 0 : state.items.length > 0;
+    setState((s0) => { const s = s0.cook?.inView ? cooking.swapOut(s0) : s0; return startNew(s, { ...x, meal: s.items.length ? inMealNow(s) : null, recipeId: plateRecipeId, now, newId: () => id }); });
+    setPlateAsk(null);
+    // the new plate starts with no meal set; on an empty Plate the meal I chose first stays for what comes
+    if (had || state.cook?.inView) { setPickState(null); setFilling(null); setPlateRecipeId(null); setMomentState("regular"); }
+    // the Plate in view draws itself new: nothing of the plate before stays on the screen
+    if (tab === "journey" && (state.items.length || state.cook?.inView)) { setStep("in"); setPlateKey((k) => k + 1); }
+  };
+  // the same dish onto the plate that already is it, as it stands: nothing new starts
+  const isItNow = (meal: Meal) => (state.fromRecipe === meal.id || plateRecipeId === meal.id) && !!meal.id && isDishAsIs(state.items, meal.items);
+  // DT131 (0.2.113): foods about to land on a plate that has foods wait for one answer; on an empty plate they land at once.
+  // Since DT379 only a photo whose foods are on the plate already asks (B152)
   const askPlate = (x: import("./screens/api").PlateAsk) => { if (!state.items.length) { x.apply("new"); return; } setPlateAsk(x); };
   // DT364 B (0.3.219, board Stories320): a new plate lets go of the recipe's parts of the plate (steps, Makes, its photo, the
   // door); a plate with steps keeps its draft in My recipes, made and followed here (src/plateRecipe.ts)
   const prevPlate = useRef(state);
   useEffect(() => {
     const prev = prevPlate.current; prevPlate.current = state;
-    setState((s) => syncDraft(newPlateParts(prev, s), new Date().toISOString(), uid, autoTitleOf(s.items)));
+    setState((s) => syncDraft(endNotes(prev, newPlateParts(prev, s)), new Date().toISOString(), uid, autoTitleOf(s.items)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder]);
-  // DT364 B: a door opens the Plate as Recipe builder, with the Steps card open. A plate with foods asks first, as a recipe
-  // onto the Plate does (AC10); Start a new plate keeps the plate before in My recipes
+  }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt]);
+  // DT364 B: a door opens the Plate as Recipe builder, with the Steps card open. DT379 (0.4.14, AC7): at once, with no
+  // question; the plate before is kept in My recipes as a Draft and the message says so
   const openBuilderNow = (m: Meal, b: Builder) => {
     setFilling(null); setPlateRecipeId(null); setCookNow(false);
     setState((s) => plateOfRecipe(s, m, b, uid));
@@ -1953,11 +1975,8 @@ export default function App() {
   const openBuilder = (m: Meal, b: Builder) => {
     const here = (b.door === "draft" && state.draftId === m.id) || (b.door === "edit" && state.builder?.door === "edit" && state.builder.recipeId === m.id);
     if (here) { setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return; }
-    if (!state.items.length) { openBuilderNow(m, b); return; }
-    setPlateAsk({ kind: "recipe", only: "new", what: b.door === "new" ? w("plate.arrNewRecipe") : wn("plate.arrRecipe", m.items.length, { title: m.title }), backTo: "recipe",
-      back: () => { setPlateAsk(null); if (b.door === "prep") setTab("recipes"); else { setLanding({ id: m.id, line: "", quiet: true }); setTab("recipes"); } },
-      apply: (how) => { if (how === "new") openBuilderNow(m, b); } });
-    setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
+    startNewPlate({ did: b.door === "new" ? "newRecipe" : "edit", dish: m.title });
+    openBuilderNow(m, b);
   };
   // DT196 (0.3.37): a phone that has not opened the app for 30 days signs out, the usual way (saves first, clears the phone);
   // when the save cannot finish (offline) it stays signed in and tries at the next start. Every start marks the day.
@@ -2168,7 +2187,7 @@ export default function App() {
       try { const d: any = await api("/api/plate-look", { image: await resizeImageBase64(image, 640, 640) }); return d && typeof d.vessel === "string" ? { vessel: d.vessel as Vessel, course: dishOf(d.course) } : null; } catch { return null; }
     },
     // DT307.1 (0.3.163, board DT307; Coach Milan 16 November, Go 18 November 19:13): a way back from the photo screen and the read
-    backToCamera: () => { setPhotoAsk(null); setTalkOpen(false); setMode("meal"); setCamera(true); },
+    backToCamera: () => { setPhotoAsk(null); setPhotoCheck(null); setTalkOpen(false); setMode("meal"); setCamera(true); },
     backToPhoto: () => {
       const ph = state.photo; if (!ph) return;
       const from = readFrom.current && readFrom.current.at === ph.at ? readFrom.current : { image: ph.image, at: ph.at, ...(ph.who === "ate" ? {} : { taken: true }), ...(ph.more?.length ? { more: ph.more } : {}) };
@@ -2257,7 +2276,7 @@ export default function App() {
         const ps = !x?.replace && state.items.length ? photoSame(state.items, items) : null;
         const freshOf = (idx: number[]) => listWords(idx.map((i) => items[i].food.name.split(",")[0].toLowerCase()));
         const part = ps?.n ? { n: ps.n, kcal: r10(ps.readKcal), of: r10(ps.plateKcal) } : undefined;
-        const land = (how: "add" | "new" | "photo") => {
+        const land = (how: "add" | "new" | "photo", checked?: Ingredient[]) => {
           // B152: Use the photo for my plate: the foods stay as they are; the photo goes with the plate
           if (how === "photo") { setState((s) => ({ ...s, photo: { ...photo, joined: true as const, ...(part ? { part } : {}) } })); setKind("meal"); setStep("in"); return; }
           // 0.3.62: an Exploring photo is no meal of yours: the plate leaves the meal it was for (a past dinner, a planned lunch,
@@ -2278,7 +2297,7 @@ export default function App() {
           // B152: with foods on the plate already, Add to my plate brings only the new ones
           if (how === "add" && ps) { const add = ps.fresh.map((i) => items[i]), addFoods = fresh.filter((f) => add.some((i) => i.food.id === f.id));
             setState((s) => ({ ...s, foods: addFoods.length ? [...s.foods, ...addFoods] : s.foods, items: [...s.items, ...add], portion: null, photo: { ...photo, joined: true as const, ...(part ? { part: { ...part, added: freshOf(ps.fresh) } } : {}) } })); }
-          else if (how === "add") setState((s) => ({ ...s, foods: fresh.length ? [...s.foods, ...fresh] : s.foods, items: [...s.items, ...items], portion: null, photo: { ...photo, joined: true as const } }));
+          else if (how === "add") setState((s) => ({ ...s, foods: fresh.length ? [...s.foods, ...fresh] : s.foods, items: [...s.items, ...(checked ?? items)], portion: null, photo: { ...photo, joined: true as const } }));
           else if (potId) {
             const whole = items.map((i) => ({ ...i, locked: true, est: undefined })), total = whole.reduce((n, i) => n + i.grams, 0), n = Math.max(2, read.serves ?? Math.round(total / 350));
             const title = read.dishLocal || read.dish || w("app.aPot");
@@ -2292,12 +2311,21 @@ export default function App() {
         const asked = photoAsk;
         // DT307.1: the photo screen a read came from, for Back to the photo
         if (asked) readFrom.current = { ...asked, ...(note ? { note } : {}) };
+        // DT379 (0.4.14, AC13): with a plate there, the photo screen shows what Chef Mealan sees, each food with its amount, and one
+        // button, Add to my plate. A photo of foods that are on the plate already still asks (B152)
+        if (!x?.replace && state.items.length && !ps) {
+          if (!asked) setPhotoAsk({ image, at, ...(who === "ate" ? {} : { taken: true }) });
+          setPhotoCheck({ items, land: (its) => { setPhotoAsk(null); setPhotoCheck(null); land("add", its); } });
+          setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setStep("in"); setTab("journey");
+          log("meal_photo", { foods: items.length, unsure: Boolean(read.unsure), who: x?.who ?? "camera" });
+          return true;
+        }
         setPhotoAsk(null);
         if (x?.replace) { land("new"); setTab("journey"); log("meal_photo", { foods: items.length, again: true }); return true; }
         { const parts = items.map((i) => `${i.food.name.split(",")[0].toLowerCase()} ~${Math.round(i.grams)} g`);
           // B146: what the photo holds, as a list in words (pancakes ~180 g and raspberries ~30 g), for the decision screen
           let holds = parts.join(", "); try { holds = new (Intl as any).ListFormat(locOf(getLang()), { style: "long", type: "conjunction" }).format(parts); } catch { /* an old phone: the commas */ }
-          askPlate({ kind: "photo", what: wn("app.photoRead", items.length, { list: parts.join(", ") }), image: thumb, holds, apply: land,
+          askPlate({ kind: "photo", dish: named || read.dishLocal || read.dish || undefined, image: thumb, holds, apply: land,
             ...(ps ? { same: { all: !ps.fresh.length, fresh: freshOf(ps.fresh), freshN: ps.fresh.length, sameN: ps.same.length, kcal: r10(ps.readKcal), of: r10(ps.plateKcal), n: ps.n } } : {}), back: asked ? () => { setPlateAsk(null); setPhotoAsk(asked); } : undefined }); }
         setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
         log("meal_photo", { foods: items.length, unsure: Boolean(read.unsure), who: x?.who ?? "camera" });
@@ -2333,27 +2361,24 @@ export default function App() {
         setKind("meal"); setStep("in");
         notify(w("app.fromWhatYouSaid", { list: items.map((i) => i.food.name.split(",")[0].toLowerCase()).join(", ") }));
       };
-      if (state.items.length) askPlate({ kind: "said", what: wn("app.youSaid", items.length, { list: items.map((i) => `${i.food.name.split(",")[0].toLowerCase()} ~${Math.round(i.grams)} g`).join(", ") }), apply: land });
-      else land("new");
+      // DT379 (0.4.14, AC16): foods said in words are foods: they join the plate that is there
+      land(state.items.length ? "add" : "new");
       log("plate_said", { foods: items.length });
     },
-    // 0.3.159 (DT313 AC7, board Stories250): the idea from the chat. An empty plate takes it at once; a plate that has foods
-    // is asked on the photo's screen, with Back to the chat. Before, the idea replaced the plate with no question.
+    // 0.3.159 (DT313 AC7, board Stories250): the idea from the chat
     chatLand: (items: Ingredient[]) => {
       const go = () => { setTalkOpen(false); setMenuSection(null); setStep("in"); setTab("journey"); };
-      const land = (how: "add" | "new") => {
-        if (how === "add") setState((s) => ({ ...s, items: [...s.items, ...items], portion: null }));
-        else setState((s) => ({ ...s, items, portion: null, title: "", fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, photo: undefined, plateAt: undefined }));
-      };
-      if (state.items.length) askPlate({ kind: "chat", what: wn("plate.arrChat", items.length, {}), backTo: "chat", back: () => { setPlateAsk(null); setTalkOpen(true); }, apply: land });
-      else setState((s) => ({ ...s, items, portion: null }));
+      // DT379 (0.4.14, AC10): the idea starts a plate of its own at once; with nothing on the Plate it lands as it always did
+      if (state.items.length) startNewPlate({ did: "dish", dish: nameOfFoods(items), join: items, kind: "new" });
+      setState((s) => ({ ...s, items, portion: null }));
       go();
     },
     // the plate eaten now, at the table: whole, or half with the other half kept on Today
     // DT133 (0.2.113): one portion of a plate of several, the rest kept on Today
     ateNow: (meal: Meal, slot: Feedback["slot"] | null, x: { photo?: string | null; half?: boolean; at?: string; portions?: number; stay?: boolean; same?: "both" | Feedback; part?: number; back?: boolean; line?: string; quiet?: boolean }) => {
       // B150 (0.3.160): one day per record: a time of another day than the meal's day gives way to the meal's own time
-      const now = (x.at && slot && ymd(new Date(x.at)) !== slot.date ? mealAt(slot.date, slot.time) : x.at) ?? new Date().toISOString();
+      // DT379 (0.4.14): with no time given, a meal of another day is logged on its day too, never on today
+      const now = slot && ymd(x.at ? new Date(x.at) : new Date()) !== slot.date ? mealAt(slot.date, slot.time) : x.at ?? new Date().toISOString();
       // DT285: the same photo already a meal of that day: Update that meal, or Keep both
       const earlier = !x.same && x.photo ? samePhotoMeal(state.feedback, [x.photo], now) : null;
       if (earlier) { setSameAsk({ earlier, update: () => screenProps.ateNow(meal, slot, { ...x, same: earlier }), both: () => screenProps.ateNow(meal, slot, { ...x, same: "both" }) }); return false; }
@@ -2391,7 +2416,7 @@ export default function App() {
     },
     // DT130 (0.2.110, board Stories78, A): Photo of my meal opens the same camera as Scan, in Meal mode
     mealCamera: () => { setTalkOpen(false); setMode("meal"); setCamera(true); },
-    photoAsk, dropPhotoAsk: () => setPhotoAsk(null),
+    photoAsk, dropPhotoAsk: () => { setPhotoAsk(null); setPhotoCheck(null); },
     photoNoFoods, dropNoFoods: () => setPhotoNoFoods(false), exploreLeft,
     photoLost, dropPhotoLost: () => setPhotoLost(null),
     recordNow: recordNow ? { cardId: recordNow.id, at: recordNow.createdAt, slot: recordNow.slot ?? null, live: state.recorded?.cardId === recordNow.id && !!state.recorded.live } : null,
@@ -2425,6 +2450,11 @@ export default function App() {
       if (keep) notify(w("dish.savedForLater"));
     },
     carryNow,
+    photoCheck: photoCheck ? { items: photoCheck.items, add: photoCheck.land } : null,
+    startNewPlate, putTogether: () => {
+      const o = state.oldPlate; if (!canTogether(o)) return;
+      setState(together); if (!filling) setPickState(o!.back.pick ?? null); setPlateRecipeId(o!.back.recipeId ?? null); setPlateKey((k) => k + 1); setStep("in");
+    },
     plateAsk, answerPlateAsk: (how: "add" | "new" | "photo" | null) => { const x = plateAsk; setPlateAsk(null); if (x && how) x.apply(how); },
     saveIdea: (meal: Meal, photo: string | null, slot?: { date: string; slotId: string } | null) => {
       const m: Meal = { ...meal, items: meal.items.map((i) => ({ ...i, est: undefined })), steps: meal.steps ?? [], idea: { at: new Date().toISOString(), from: "photo" }, ...(photo ? { ...withRecipePhotos([photo]), foreignPhotos: [sig(photo)] } : {}) };
@@ -2485,7 +2515,10 @@ export default function App() {
     }),
     // Not this: the match comes off
     dropMenuLine: (plate: string) => setState((s) => ({ ...s, served: (s.served ?? []).map((y) => (y.id === plate ? withoutMenuLine(y) : y)) })),
-    servedToPlate: (id: string) => { const x = (state.served ?? []).find((y) => y.id === id); if (!x) return; setState((s) => ({ ...s, items: x.items.map((i) => ({ ...i, id: uid(), est: undefined })), portion: null, title: x.name, photo: undefined })); setKind("meal"); setStep("in"); setMenuSection(null); setTab("journey"); },
+    servedToPlate: (id: string) => { const x = (state.served ?? []).find((y) => y.id === id); if (!x) return; const its = x.items.map((i) => ({ ...structuredClone(i), id: uid(), est: undefined }));
+      // DT379 (0.4.14): my plate is kept, as with a recipe (until 0.4.13 it was replaced with no word)
+      if (state.items.length) startNewPlate({ did: "dish", dish: x.name, join: its });
+      setState((s) => ({ ...s, items: its, portion: null, title: x.name, photo: undefined })); setKind("meal"); setStep("in"); setMenuSection(null); setTab("journey"); },
     // DT115 (0.2.97): the members' catalogue, searched by words; a member's food becomes a copy in your library
     memberFoods: async (q: string) => { try { const d = await api(`/api/members/foods?q=${encodeURIComponent(q)}&region=${encodeURIComponent(shopRegion ?? "")}`); return Array.isArray(d?.foods) ? d.foods : []; } catch { return []; } },
     addMemberFood: (m, to = "foods") => {
@@ -2504,24 +2537,16 @@ export default function App() {
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null),
-    // DT131: a recipe onto a plate that has foods asks first; Add puts its foods next to yours, without the recipe's link
+    // DT379 (0.4.14, AC8 to AC12): a recipe onto the Plate: a plate of its own at once, the plate before kept, and Put them
+    // together in the message. Prepare it never touches my plate: it is set aside and is back when preparing closes
     openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan" }) => {
-      const cook = !!opts?.cook;
-      // DT212 v4 (0.3.53, board Stories159): Start cooking never adds to a plate. With foods on the Plate, Chef Mealan asks first:
-      // a plate from earlier, Did you eat it?; a plate of now, save it for later or clear it. Then the recipe on its own plate.
-      if (cook && state.items.length && !state.cook?.inView) {
-        setPlateAsk(null); setCookAsk({ meal }); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return;
+      if (opts?.cook) {
+        const back = state.meals.some((m) => m.id === meal.id) ? meal.id : undefined;
+        setState((s) => plateAside(s, { recipeId: plateRecipeId, back })); if (state.items.length) setPickState(null); setPlateAsk(null);
+        openOnPlateNow(meal, true); return;
       }
-      if (state.items.length && state.fromRecipe !== meal.id && plateRecipeId !== meal.id) {
-        const add = asDish(meal);
-        // DT313 (0.3.159): Back leads to where the recipe was opened from: its page in Recipes, or the plan
-        askPlate(opts?.from === "plan" ? { kind: "slot", what: wn("plate.arrPlan", add.length, { title: meal.title }), backTo: "plan", back: () => { setPlateAsk(null); setTab("plan"); },
-          apply: (how) => (how === "new" ? openOnPlateNow(meal, cook) : setState((s) => ({ ...s, items: [...s.items, ...joinAsDish(meal)], portion: null }))) }
-          : { kind: "recipe", what: wn("plate.arrRecipe", add.length, { title: meal.title }), backTo: "recipe", back: () => { setPlateAsk(null); setLanding({ id: meal.id, line: "", quiet: true }); setTab("recipes"); },
-          apply: (how) => (how === "new" ? openOnPlateNow(meal, cook) : setState((s) => ({ ...s, items: [...s.items, ...joinAsDish(meal)], portion: null }))) });
-        setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return;
-      }
-      openOnPlateNow(meal, cook);
+      if (!isItNow(meal)) startNewPlate({ did: "dish", dish: meal.title, join: joinAsDish(meal) });
+      openOnPlateNow(meal);
     },
     cookNow, clearCookNow: () => setCookNow(false),
     // DT214 v2 (0.3.53, board Stories162): the cook
@@ -2538,7 +2563,7 @@ export default function App() {
       if (c.stage === "carry" || c.stage === "later") { if (c.stage === "carry" && c.cardId) setCarryNow({ id: c.cardId, at: Date.now() }); setTab("home"); return; }
       // DT312 AC17 (0.3.201): the meal set on the Plate comes back with the cook's plate. After the app was closed and opened
       // the app's own pick was the free Plate's, so a cooked dish with lunch set asked Which meal was it?
-      setState((s) => cooking.swapIn(s)); setPlateKey((k) => k + 1); setPickState(pick ?? c.plate.pick ?? null); if (c.filling && !pick) setFilling(c.filling); if (c.plateRecipeId) setPlateRecipeId(c.plateRecipeId);
+      setState((s) => cooking.swapIn(s, plateRecipeId)); setPlateKey((k) => k + 1); setPickState(pick ?? c.plate.pick ?? null); if (c.filling && !pick) setFilling(c.filling); if (c.plateRecipeId) setPlateRecipeId(c.plateRecipeId);
       setStep(c.ui.step ?? (c.stage === "eat" ? "after" : "made")); setTab("journey");
     },
     saveCookForLater: () => { setState((s) => cooking.saveCookForLater(s)); setPlateKey((k) => k + 1); setStep("in"); notify(w("app.savedForLaterTop")); },
@@ -2567,17 +2592,6 @@ export default function App() {
       if (swap) notify(w("app.plateSavedForLater"));
     },
     removeLater: (id: string) => setState((s) => cooking.removeLater(s, id)),
-    keepWorking: () => setState((s) => { const at = cooking.plateSince(s); return at ? { ...s, plateAsked: at.toISOString() } : s; }),
-    cookAsk, answerCookAsk: (how) => {
-      const x = cookAsk; setCookAsk(null);
-      if (!x) return;
-      if (!how) { setLanding({ id: x.meal.id, line: "", quiet: true }); setTab("recipes"); return; }
-      if (how === "save") setState((s) => cooking.savePlate(s));
-      else if (how === "clear") setState((s) => cooking.withSnap(s, cooking.EMPTY_PLATE));
-      // "ate": the plate was logged by Ate it already
-      setPlateKey((k) => k + 1);
-      openOnPlateNow(x.meal, true);
-    },
     pendingFood, answerPendingFood: (how) => {
       const f = pendingFood; setPendingFood(null);
       if (!f) return;
@@ -2606,18 +2620,14 @@ export default function App() {
     },
     // from the latest state, so several fills in one go (Put them in the plan, 0.2.4) all land
     fill: (date: string, slotId: string, meal: PlannedMeal | null) => setPlannedState((prev) => { const next = withPlanned(prev, date, slotId, meal); storePlanned(next); return next; }),
-    // DT131: a meal from Plan onto a plate that has foods asks first
+    // DT379 (0.4.14, AC10): a meal from Plan onto the Plate: a plate of its own at once, the plate before kept. A slot with no
+    // meal yet (Add what you ate) keeps it too; until 0.4.13 that emptied the plate with no word
     fillOnPlate: (f0: Filling, meal?: Meal | null, title?: string, from?: "plan") => {
       // DT149 (0.2.130): a meal around its time today is the moment, what you eat now, wherever it was opened from
       const f: Filling = !f0.mode && plateWhenOf(f0) === "now" ? { ...f0, mode: "eat" } : f0;
       // the plate already is this meal (the same recipe, the same slot): nothing to ask
       const same = (plateRecipeId && plateRecipeId === meal?.id) || (filling && filling.date === f.date && filling.slotId === f.slotId);
-      if (state.items.length && meal && !same) {
-        const add = asDish(meal);
-        const cameFromTab = from ?? tab;
-        askPlate({ kind: "slot", what: wn("plate.arrPlan", add.length, { title: meal.title }), ...(cameFromTab === "plan" ? { backTo: "plan" as const, back: () => { setPlateAsk(null); setTab("plan"); } } : cameFromTab === "recipes" ? { backTo: "recipe" as const, back: () => { setPlateAsk(null); setTab("recipes"); } } : {}), apply: (how) => { if (how === "new") fillOnPlateNow(f, meal, title); else { setFilling(f); setState((s) => ({ ...s, items: [...s.items, ...joinAsDish(meal)], portion: null })); } } });
-        setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return;
-      }
+      if (state.items.length && !(same && (!meal || isDishAsIs(state.items, meal.items)))) startNewPlate(meal ? { did: "dish", dish: meal.title, join: joinAsDish(meal) } : { did: "slot" });
       fillOnPlateNow(f, meal, title);
     },
     // a link that changes the tab leaves any open panel or chat behind, or it would land under them and look dead
@@ -2717,6 +2727,8 @@ export default function App() {
       notify(w("app.photoIsCover"));
     },
     takeMember: (r: SharedRecipe, how: "make" | "keep", portion?: Ingredient[]) => {
+      // DT379 (0.4.14): onto the Plate: my plate is kept, as with any recipe (until 0.4.13 it was replaced with no word)
+      if (how === "make" && state.items.length) startNewPlate({ did: "dish", dish: r.title, join: structuredClone(portion ?? itemsOfShared(r)).map((i) => ({ ...i, id: uid(), locked: true })) });
       // foods she doesn't have come along with their values, as from a coach's recipe
       setState((s) => {
         const fresh: Food[] = [];

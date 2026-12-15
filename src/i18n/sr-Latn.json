@@ -481,40 +481,8 @@
       "text": "Sačuvaj za kasnije",
       "checked": true
     },
-    "plate.keepWorking": {
-      "text": "Nastavi da radiš na njemu",
-      "checked": true
-    },
-    "plate.clearIt": {
-      "text": "Isprazni ga",
-      "checked": true
-    },
     "plate.cancel": {
       "text": "Otkaži",
-      "checked": true
-    },
-    "plate.oldHelp": {
-      "text": "Pojeo sam ga pita koji obrok i upisuje ga tamo. Sačuvaj za kasnije ga čuva da ga završiš drugi put, a Tanjir je slobodan. Nastavi da radiš na njemu ga otvara kakav jeste, i o ovom tanjiru se više ne pita. Isprazni ga prazni tanjir.",
-      "checked": true
-    },
-    "plate.oldHelpPhoto": {
-      "text": "Pojeo sam ga pita koji obrok i upisuje ga tamo. Sačuvaj za kasnije ga čuva da ga završiš drugi put, a Tanjir je slobodan. Nastavi da radiš na njemu ga otvara kakav jeste, i o ovom tanjiru se više ne pita. Isprazni ga prazni tanjir.",
-      "checked": true
-    },
-    "plate.cookAskHelp": {
-      "text": "Šta god izabereš, ovo jelo zatim počinje na svom tanjiru: {dish}. Otkaži vraća na recept.",
-      "checked": true
-    },
-    "plate.saveMine": {
-      "text": "Sačuvaj moj tanjir za kasnije",
-      "checked": true
-    },
-    "plate.clearMine": {
-      "text": "Isprazni moj tanjir",
-      "checked": true
-    },
-    "plate.saveMineHelp": {
-      "text": "Sačuvaj moj tanjir za kasnije ga čuva da ga završiš drugi put; čeka na vrhu Tanjira. Isprazni moj tanjir ga prazni. Otkaži vraća na recept.",
       "checked": true
     },
     "plate.addToMine": {
@@ -527,14 +495,6 @@
     },
     "plate.dropPhoto": {
       "text": "Ukloni fotografiju",
-      "checked": true
-    },
-    "plate.addOrNewHelp": {
-      "text": "Dodaj na moj tanjir: nove namirnice idu uz tvoje, a tanjir zadržava ime. Počni nov tanjir: samo nove namirnice.",
-      "checked": true
-    },
-    "plate.addOrNewHelpPhoto": {
-      "text": "Dodaj na moj tanjir: nove namirnice idu uz tvoje, označene sa ~, a tanjir zadržava ime. Počni nov tanjir: samo nove namirnice.",
       "checked": true
     },
     "plate.fromPhoto": {
@@ -3211,18 +3171,6 @@
     },
     "make.useItInTheDish": {
       "text": "Iskoristi ga u jelu koje kuvaš, stavi ga na Tanjir, ili ga zadrži u svojim namirnicama",
-      "checked": true
-    },
-    "make.beforeYouCookYourPlate": {
-      "text": "Pre nego što kuvaš: tvoj tanjir od ranije",
-      "checked": true
-    },
-    "make.beforeYouCookYourPlate2": {
-      "text": "Pre nego što kuvaš: tvoj tanjir",
-      "checked": true
-    },
-    "make.addToThisPlateOr": {
-      "text": "Dodaj na ovaj tanjir, ili počni nov",
       "checked": true
     },
     "make.yourPlateFromEarlier": {
@@ -16961,10 +16909,6 @@
       "text": "tvoj put",
       "checked": true
     },
-    "app.dayAndTime": {
-      "text": "{day} {time}",
-      "checked": true
-    },
     "app.addedServing": {
       "text": "Dodato: 1 {name}, {g} g. Podesi količinu koju stvarno imaš.",
       "checked": true
@@ -17081,10 +17025,6 @@
       "text": "Čitam tvoje fotografije ({n})…",
       "checked": true
     },
-    "app.photoRead": {
-      "text": "Sa fotografije je pročitana {n} namirnica: {list}.|Sa fotografije su pročitane {n} namirnice: {list}.|Sa fotografije je pročitano {n} namirnica: {list}.",
-      "checked": true
-    },
     "app.listingFoods": {
       "text": "Chef Mealan pravi spisak tvojih namirnica…",
       "checked": true
@@ -17095,10 +17035,6 @@
     },
     "app.fromWhatYouSaid": {
       "text": "Iz onoga što kažeš: {list}. Uklopi u moj cilj određuje količine.",
-      "checked": true
-    },
-    "app.youSaid": {
-      "text": "Izgovorena {n} namirnica: {list}.|Izgovorene {n} namirnice: {list}.|Izgovoreno {n} namirnica: {list}.",
       "checked": true
     },
     "app.otherPortion": {
@@ -21777,22 +21713,6 @@
       "text": "Tvoj tanjir nije prazan",
       "checked": true
     },
-    "plate.notEmptyLine": {
-      "text": "Tvoj tanjir nije prazan.",
-      "checked": true
-    },
-    "plate.notEmptyAfter": {
-      "text": "Na njemu je: {plate}. Posle čitanja biraš: dodaj namirnice sa fotografije na njega ili počni novi tanjir.",
-      "checked": true
-    },
-    "plate.notEmptyWhy": {
-      "text": "Na njemu je već: {plate}, a fotografija donosi nove namirnice. One ne mogu same na tanjir: ti biraš gde idu.",
-      "checked": true
-    },
-    "plate.addOrNewQ": {
-      "text": "Dodati ih na tvoj tanjir ili početi novi tanjir?",
-      "checked": true
-    },
     "nav.openCamera": {
       "text": "Otvori kameru",
       "checked": true
@@ -22053,72 +21973,12 @@
       "text": "Sačuvano u Mojim receptima: {plate}.",
       "checked": true
     },
-    "plate.holdsOnlyPhoto": {
-      "text": "Na ovom tanjiru su samo namirnice sa fotografije.",
-      "checked": true
-    },
-    "plate.holdsOnlyRecipe": {
-      "text": "Na ovom tanjiru je samo recept.",
-      "checked": true
-    },
     "plate.openInMyRecipes": {
       "text": "Otvori u Mojim receptima",
       "checked": true
     },
     "plate.backToPhoto": {
       "text": "Nazad na fotografiju",
-      "checked": true
-    },
-    "plate.backToRecipe": {
-      "text": "Nazad na recept",
-      "checked": true
-    },
-    "plate.notEmptyWhyRecipe": {
-      "text": "Na njemu je već: {plate}, a recept donosi svoje namirnice. One ne mogu same na tanjir: ti biraš gde idu.",
-      "checked": true
-    },
-    "plate.addOrNewQRecipe": {
-      "text": "Dodati ga na tvoj tanjir ili početi novi tanjir?",
-      "checked": true
-    },
-    "plate.addOrNewHelpRecipe": {
-      "text": "Dodaj na moj tanjir: recept ide uz tvoje namirnice kao jedno jelo, a tanjir zadržava ime. Počni nov tanjir: samo recept.",
-      "checked": true
-    },
-    "plate.joinedAsDish": {
-      "text": "{title}: dodato na tvoj tanjir kao jedno jelo. Sačuvano u Mojim receptima.",
-      "checked": true
-    },
-    "plate.arrRecipe": {
-      "text": "Recept je {title}, iz Mojih recepata: {n} namirnica.|Recept je {title}, iz Mojih recepata: {n} namirnice.|Recept je {title}, iz Mojih recepata: {n} namirnica.",
-      "checked": true
-    },
-    "plate.arrPlan": {
-      "text": "Obrok je {title}, iz tvog plana: {n} namirnica.|Obrok je {title}, iz tvog plana: {n} namirnice.|Obrok je {title}, iz tvog plana: {n} namirnica.",
-      "checked": true
-    },
-    "plate.arrChat": {
-      "text": "Ideja iz četa ima {n} namirnicu.|Ideja iz četa ima {n} namirnice.|Ideja iz četa ima {n} namirnica.",
-      "checked": true
-    },
-    "plate.arrFood": {
-      "text": "Namirnica je: {name}.",
-      "checked": true
-    },
-    "plate.notEmptyWhyNew": {
-      "text": "Na njemu je već: {plate}, a stižu nove namirnice. One ne mogu same na tanjir: ti biraš gde idu.",
-      "checked": true
-    },
-    "plate.notEmptyWhyOld": {
-      "text": "Na njemu je već: {plate} ({when}). Nova namirnica ne može sama na njega: ti biraš gde ide.",
-      "checked": true
-    },
-    "plate.holdsOnlyNew": {
-      "text": "Na ovom tanjiru su samo nove namirnice.",
-      "checked": true
-    },
-    "cal.whichByPlate": {
-      "text": "Koji obrok? Tanjir je započet: {day}, {time}:",
       "checked": true
     },
     "plate.mealAndDay": {
@@ -23665,14 +23525,6 @@
       "text": "Završi ›",
       "checked": true
     },
-    "plate.newOnlyQ": {
-      "text": "Da počneš nov tanjir za to?",
-      "checked": true
-    },
-    "plate.newOnlyHelp": {
-      "text": "Otvara se na svom tanjiru, da promeniš namirnice, porcije i korake.",
-      "checked": true
-    },
     "plate.makes": {
       "text": "Daje",
       "checked": true
@@ -23755,10 +23607,6 @@
     },
     "recipes.addLink": {
       "text": "Link",
-      "checked": true
-    },
-    "plate.arrNewRecipe": {
-      "text": "Nov recept: naziv, njegove namirnice i koraci za pisanje.",
       "checked": true
     },
     "recipe.nameYourRecipe": {
@@ -23979,6 +23827,54 @@
     },
     "recipe.forYourGoal": {
       "text": "Za tvoj cilj: {n} porcija, oko {grams} g|Za tvoj cilj: {n} porcije, oko {grams} g svaka|Za tvoj cilj: {n} porcija, oko {grams} g svaka",
+      "checked": true
+    },
+    "plate.sinceLine": {
+      "text": "Ovaj tanjir je od {when}. Za njega nisu izabrani obrok i dan, pa se ne računa u kcal i proteine nijednog dana. Ako je pojeden, izaberi ih u Obrok i dan, odmah ispod.",
+      "checked": true
+    },
+    "plate.was": {
+      "text": "Na tvom Tanjiru je bilo: {plate}.",
+      "checked": true
+    },
+    "plate.did.dish": {
+      "text": "Stavljaš {new} na Tanjir, pa je ovo novi tanjir.",
+      "checked": true
+    },
+    "plate.did.newRecipe": {
+      "text": "Počinješ novi recept, pa je ovo novi tanjir.",
+      "checked": true
+    },
+    "plate.did.edit": {
+      "text": "Otvaraš {new} za izmenu, pa je ovo novi tanjir.",
+      "checked": true
+    },
+    "plate.keptAs": {
+      "text": "Prethodni je sačuvan u Mojim receptima kao Nacrt.",
+      "checked": true
+    },
+    "plate.putTogether": {
+      "text": "Stavi ih zajedno",
+      "checked": true
+    },
+    "plate.notInMeal": {
+      "text": "Za njega nisu izabrani obrok i dan, pa se ne računa u kcal i proteine nijednog dana.",
+      "checked": true
+    },
+    "plate.staysPlanned": {
+      "text": "Ostaje u obroku {meal} {day}, planiran, sa {kcal} kcal i {protein} g proteina.",
+      "checked": true
+    },
+    "plate.staysEaten": {
+      "text": "Ostaje u obroku {meal} {day}, pojeden, sa {kcal} kcal i {protein} g proteina.",
+      "checked": true
+    },
+    "plate.photoCheck": {
+      "text": "Ovo vidim na tvojoj fotografiji. Količine su procene. Proveri ih, pa ih dodaj na tanjir.",
+      "checked": true
+    },
+    "plate.shortName": {
+      "text": "{a}, {b} i još {n}",
       "checked": true
     }
   }
