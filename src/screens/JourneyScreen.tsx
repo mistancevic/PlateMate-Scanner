@@ -90,17 +90,19 @@ import { OriginalSteps, StepsHint } from "../components/StepsView";
 import { countOf as countedOf, gramsOfOne } from "../counted";
 import { CountAmount, SizePicker, isCounted } from "../components/CountAmount";
 import { cookName, cookPhrase, weighLine, aroundWord, aroundSaved, needsCooking, cookedFood, rawHint, cookTitle } from "../cookWords";
+import { PlateNote } from "../components/PlateNote";
+import { sayParts, canTogether } from "../onePlate";
 import { PairedCookMode } from "../components/CookPair";
 import { stepPicOf, stepPicsOf, addStepPic, removeStepPic, firstStepPic, galleryOf, MAX_GALLERY } from "../photos";
 import { kitchenName } from "../travel";
-import { type CookUi, type Later, stripWords, takeEatAnswer, plateSince, plateOldOf, whenWords, dayWord, dayIn, foodsLineIn, laterRow } from "../cooking";
+import { type CookUi, type Later, stripWords, takeEatAnswer, plateSince, plateOldOf, whenIn, whenWords, dayWord, dayIn, foodsLineIn, laterRow } from "../cooking";
 import { ChefLine } from "../components/ChefLine";
 import { PhotoPick } from "../components/PhotoPick";
 import { CookStrip } from "../components/CookStrip";
 import { plateChecks } from "./PlateChecks";
 import { plateMealLine, type MealSet } from "./PlateMealLine";
 import { plateRead } from "./PlateRead";
-import { platePhotoWaits, platePhotoCard, PhotoSaid, HelpRead } from "./PlatePhoto";
+import { platePhotoCard, PhotoSaid, HelpRead } from "./PlatePhoto";
 import { autoTitleOf, canSaveNew, eachPortion, editedRecipe, hasPlateSteps, plateChanged, saveAsNewOne, saveToMine, updateMine, withBase } from "../plateRecipe";
 import { PhotoAdd, PhotoShown } from "../components/Photo";
 import { StepsEditor } from "../components/StepsEditor";
@@ -174,7 +176,6 @@ function extras(items: { food: any; grams: number }[]) { const t = extrasText(it
 // R25 (0.2.53, board RS25): a meal above this, or above the whole day, is asked once before it is logged
 const BIG_MEAL = 2000;
 // draws what a later part of the same screen built (DT314: the calendar under the question for a plate from earlier)
-function Late({ get }: { get: () => React.ReactNode }) { return <>{get()}</>; }
 
 // B152 (0.3.216, board Stories318): his line beside the photo that went with the plate
 const photoLine = (part?: { n: number; kcal: number; of: number; added?: string }) => !part ? say("photoOnPlate") : part.added ? say("photoOnPlateAdded", part.added, numText(part.kcal), numText(part.of), part.n) : say("photoOnPlatePart", numText(part.kcal), numText(part.of), part.n);
@@ -707,12 +708,8 @@ export function JourneyScreen(p: AppApi) {
   const [lineMore, setLineMore] = useState(false);
   // 0.3.157 (DT308.4 to DT308.6, DT308.11): the calendar under Plan it or Ate it (on the plate, on a read) or under Save
   // on Eat: which one, the day it shows, More, and the meal a question is open under (a meal that already holds something)
-  // DT308.12 (0.3.157, board Stories245): a recipe read from Recipe photo or Recipe link, about to land on a plate with foods
-  const [recipeAsk, setRecipeAsk] = useState<Extract<InFlow, { kind: "read" }> | null>(null);
-  // the old plate's photo, for Undo (kept in memory only: a photo is never written into the saved state twice)
-  const oldPhoto = useRef<typeof state.photo>(undefined);
   const eatSlot = useRef<{ slot: Feedback["slot"] | null } | null>(null);
-  const [endCal, setEndCal] = useState<{ kind: "plan" | "ate"; day: string; more: boolean; ask?: { date: string; id: string | null } | null; old?: boolean } | null>(null);
+  const [endCal, setEndCal] = useState<{ kind: "plan" | "ate"; day: string; more: boolean; ask?: { date: string; id: string | null } | null } | null>(null);
   // B151 (0.3.171): the meal the pencil just set already holds a dish, so the block asks: Replace it, or Add a dish. And
   // whether No meal selected just took the plate out again, for the line that says so
   const [liveAsk, setLiveAsk] = useState<{ date: string; id: string; holds: string } | null>(null);
@@ -854,7 +851,9 @@ export function JourneyScreen(p: AppApi) {
   };
   // B150: edit mode opens on the set meal's day, else on the photo's day, else on today
   const photoDay = state.photo && !state.photo.joined ? ymd(new Date(state.photo.at)) : null;
-  const lineDayNow = lineDay ?? mealSet?.date ?? photoDay ?? todayKey;
+  // DT379 (0.4.14): a plate from earlier opens it on the day the plate was started, as Did you eat it? did (DT314)
+  const oldDay = plateOldOf(stateAll) ? ymd(plateSince(stateAll)!) : null;
+  const lineDayNow = lineDay ?? mealSet?.date ?? photoDay ?? oldDay ?? todayKey;
   const lineMarked = p.filling ? { date: p.filling.date, id: p.filling.slotId } : pickSlot ? { date: todayKey, id: pickSlot.id } : p.pick === "snack" ? { date: todayKey, id: null } : photoPick ? { date: photoPick.date, id: photoPick.slotId } : null;
   const photoRef = (() => { const ph = state.photo; if (!ph || ph.joined) return undefined; const d = new Date(ph.at);
     return w(ph.atSaved ? "plate.photoSavedOn" : "plate.photoTakenOn", { day: d.toLocaleDateString(locOf(getLang()), { weekday: "long" }), time: hhmm(d) }); })();
@@ -867,10 +866,14 @@ export function JourneyScreen(p: AppApi) {
   const savedSig = stateAll.items.map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
   const savedNowId = stateAll.photo?.saved ?? (stateAll.savedPlate && stateAll.savedPlate.sig === savedSig ? stateAll.savedPlate.id : undefined);
   useEffect(() => { const t = stateAll.title && stateAll.title !== "DaaM" ? stateAll.title.trim() : ""; if (!t || !savedNowId) return; const m = stateAll.meals.find((x) => x.id === savedNowId); if (m && m.title !== t) p.renameMeal(savedNowId, t); }, [stateAll.title, savedNowId]); // eslint-disable-line react-hooks/exhaustive-deps
-  // DT308.12n: the line about the plate that was there goes with the plate it speaks of: an emptied plate has none
-  // DT372 (0.4.6): not while a recipe with what it makes is opening (openRecipe): its plate is empty for a moment, and the line
-  // with Undo belongs to it (a recipe from a link or a screenshot now comes from Recipes, Put it on the Plate)
-  useEffect(() => { if (stateAll.oldPlate && stateAll.items.length === 0 && !stateAll.photo && !inFlow && !stateAll.openRecipe) setState((s) => (s.oldPlate ? { ...s, oldPlate: undefined } : s)); }, [stateAll.oldPlate, stateAll.items.length, stateAll.photo, inFlow, stateAll.openRecipe]); // eslint-disable-line react-hooks/exhaustive-deps
+  // DT379 (0.4.14, AC10b): the new plate settles its own amounts first (eggs as whole eggs); from then on a change is mine, and
+  // the message with Put them together goes with it (src/onePlate.ts, endNotes)
+  const settleId = stateAll.oldPlate?.say && !stateAll.oldPlate.settled && step === "in" && stateAll.items.length > 0 && !stateAll.openRecipe && !stateAll.cook?.inView && !stateAll.aside && stateAll.photo?.view !== "read" ? stateAll.oldPlate.id : null;
+  useEffect(() => {
+    if (!settleId) return;
+    const t = window.setTimeout(() => setState((s) => (s.oldPlate ? { ...s, oldPlate: { ...s.oldPlate, settled: true as const } } : s)), 600);
+    return () => window.clearTimeout(t);
+  }, [settleId]); // eslint-disable-line react-hooks/exhaustive-deps
   // R15 (0.2.41, board RS12): "whole" is the recipe as mapped, where a recipe starts on the plate
   const [pmode, setPmode] = useState<"whole" | "sized" | "recipe">(() => ui0.pmode ?? "sized");
   const [way, setWay] = useState<Way | null>(() => (ui0.way as Way) ?? null);
@@ -1100,23 +1103,21 @@ export function JourneyScreen(p: AppApi) {
   })();
   const libFood = (a: { name: string; calories: number; protein: number; fats?: number | null; carbs?: number | null }) => state.foods.find((f) => f.name.toLowerCase() === a.name.toLowerCase()) ?? estimate(a);
   // IM3 → IM4: the recipe is saved in Mine with where it came from; your portion goes on the plate
-  // DT308.12 (0.3.157, board Stories245): with foods on the plate it asks first, the same question as for a photo. Add to my
-  // plate: the recipe joins as one dish. Start a new plate: only the recipe; the old plate is saved in My recipes.
-  async function putRead(f: Extract<InFlow, { kind: "read" }>, how?: "add" | "new") {
-    if (!how && items.length > 0) { setRecipeAsk(f); return; }
+  // DT379 (0.4.14, AC10): with foods on the plate the recipe gets a plate of its own at once; the plate before is kept, and Put
+  // them together puts one portion of the recipe next to it
+  async function putRead(f: Extract<InFlow, { kind: "read" }>) {
     const r = f.recipe;
     const { meal, fresh } = await mealFromRead(f, state.foods);
-    setRecipeAsk(null);
-    if (how === "add") {
+    if (items.length > 0) {
       const of = Math.max(1, meal.makes?.n ?? 1);
-      const dish = meal.items.map((i) => ({ ...structuredClone(i), id: uid(), locked: true, grams: i.grams / of, dish: { id: meal.id, title: meal.title, of, n: 1, base: i.grams / of } }));
-      setState((s) => ({ ...s, foods: [...s.foods, ...fresh], meals: [meal, ...s.meals], items: [...s.items, ...dish], portion: null }));
-      setInFlow(null); setMoreOpen(false);
-      log("recipe_in", { how: f.url ? "link" : "shot", result: "dish" });
-      notify(w("plate.joinedAsDish", { title: meal.title }));
+      p.startNewPlate({ did: "dish", dish: meal.title, join: meal.items.map((i) => ({ ...structuredClone(i), id: uid(), locked: true, grams: i.grams / of, dish: { id: meal.id, title: meal.title, of, n: 1, base: i.grams / of } })) });
+      // the recipe opens on it as a recipe that came in always does (openRecipe)
+      setState((s) => ({ ...s, foods: [...s.foods, ...fresh], meals: [meal, ...s.meals], title: meal.title, items: [], portion: null, openRecipe: meal.id }));
+      setInFlow(null);
+      log("recipe_in", { how: f.url ? "link" : "shot", result: "plate" });
+      notify(w("plate.onPlateSavedMine", { title: meal.title }));
       return;
     }
-    if (how === "new") parkOld("recipe");
     const mode: "whole" | "sized" | "recipe" = !p.filling && r.servings >= 2 ? "whole" : sizedFits(mealNeed, kcalOfItems(meal.items) / r.servings) ? "sized" : "recipe";
     setPmode(mode); setWay(null); setPartsMode(false);
     setState((s) => ({ ...s, foods: [...s.foods, ...fresh], meals: [meal, ...s.meals], ...recipePlate(meal, mode), title: meal.title, portion: null, fromRecipe: meal.id }));
@@ -1902,19 +1903,13 @@ export function JourneyScreen(p: AppApi) {
   };
   const plateMeal = (): Meal => ({ id: uid(), title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() });
   const clearPlate = () => { emptyPlate(); setState((s) => ({ ...s, title: "", plateAsked: undefined })); };
-  // DT203 release 2 (0.3.77): the plate in words, in the language of the line it goes in
-  const plateIn: PlateIn = (l) => { const base = state.title && state.title !== "DaaM" ? state.title : foodsLineIn(l, items); return base === null ? null : state.photo ? wIn(l, "plate.fromPhoto", { plate: base }) : base; };
-  const dayOf = since ? dayWord(new Date(state.photo?.at ?? since.toISOString())) : "";
-  const dayOfV: Val = (l) => (since ? dayIn(l, new Date(state.photo?.at ?? since.toISOString())) : "");
   // the plate that is there, by its name or its foods
   const plateHas = state.title && state.title !== "DaaM" ? state.title : autoTitle(items);
   // set when a question brings its own head (B146): the plate's title does not stand over it
   let ownHead = false;
-  // DT314: the calendar is built further down; the question that shows it reads it when it is drawn
-  const lateCal: { el: React.ReactNode } = { el: null };
   const inQuestion = step !== "in" ? null
     // DT285 (0.3.139, board Stories212): the same photo already a meal of that day asks first
-    : p.sameAsk ? (<section className="chef-ask same-ask-wrap" aria-label={w("make.yourPlateFromEarlier")}>{plateIsOld && since && <ChefLine image={state.photo?.image} text={say("plateOldAte", since, plateIn)} />}<SamePhotoAsk ask={p.sameAsk} answer={p.answerSameAsk} /></section>)
+    : p.sameAsk ? (<section className="chef-ask same-ask-wrap" aria-label={w("make.yourPlateFromEarlier")}><SamePhotoAsk ask={p.sameAsk} answer={p.answerSameAsk} /></section>)
     // DT240 (0.3.96, board Stories182; Coach Milan 6 November 10:14 and 10:32, b): a new plate came in while a cook is still
     // open: Chef Mealan asks once, Go on with it or End it; the strip waits for the answer
     : p.cookOpenAsk && state.cook && items.length > 0 ? (() => { const c = state.cook!, sw = stripWords(c); return (
@@ -1942,49 +1937,18 @@ export function JourneyScreen(p: AppApi) {
         <div className="ca-go"><button type="button" className="pill pill-primary" onClick={() => p.answerPendingFood("use")}>{w("plate.useItIn", { dish: state.cook!.title })}</button><button type="button" className="pill" onClick={() => p.answerPendingFood("plate")}>{w("make.putItOnThePlate2")}</button><button type="button" className="pill" onClick={() => p.answerPendingFood("keep")}>{w("make.keepItInMyFoods")}</button></div>
         <small>{w("plate.useItHelp")}</small>
       </section>); })()
-    // Start cooking with foods on the Plate
-    : p.cookAsk && items.length > 0 ? (() => { const m = p.cookAsk!.meal; return plateIsOld && since ? (
-      <section className="chef-ask" aria-label={w("make.beforeYouCookYourPlate")}>
-        <ChefLine image={state.photo?.image} text={say("plateOldBeforeCook", since, plateIn)} />
-        {/* DT317 (0.3.161, board DT317; Coach Milan, Go 18 November 19:13): Ate it asks the meal here too. The calendar of
-            DT314 opens under the buttons on the day the plate was started, the nearest meal marked; a tap on a row logs the
-            plate there, and the cooking starts. */}
-        <div className="ca-go"><button type="button" className={`pill pill-primary old-ate${endCal?.old ? " on" : ""}`} aria-expanded={!!endCal?.old} onClick={() => setEndCal(endCal?.old ? null : { kind: "ate", day: ymd(new Date(state.photo?.at ?? since.toISOString())), more: false, old: true })}>{w("plate.ateIt")}</button><button type="button" className="pill" onClick={() => p.answerCookAsk("save")}>{w("plate.saveForLater")}</button></div>
-        <div className="ca-links"><button type="button" className="pill pill-small pill-danger-line" onClick={() => p.answerCookAsk("clear")}>{w("plate.clearIt")}</button><button type="button" className="link" onClick={() => { setEndCal(null); p.answerCookAsk(null); }}>{w("plate.cancel")}</button></div>
-        {endCal?.old && <div className="old-ate-cal"><Late get={() => lateCal.el} /></div>}
-        <small>{w("plate.cookAskHelp", { dish: m.title })}</small>
-      </section>) : (
-      <section className="chef-ask" aria-label={w("make.beforeYouCookYourPlate2")}>
-        <ChefLine image={state.photo?.image} text={say("plateSaveOrClear", items.length, since, m.title)} />
-        <div className="ca-go"><button type="button" className="pill pill-primary" onClick={() => p.answerCookAsk("save")}>{w("plate.saveMine")}</button><button type="button" className="pill" onClick={() => p.answerCookAsk("clear")}>{w("plate.clearMine")}</button></div>
-        <div className="ca-links"><button type="button" className="link" onClick={() => p.answerCookAsk(null)}>{w("plate.cancel")}</button></div>
-        <small>{w("plate.saveMineHelp")}</small>
-      </section>); })()
-    // DT308.12 (0.3.157, board Stories245, frame w): a recipe read from Recipe photo or Recipe link onto a plate with foods:
-    // the same question in the same look as for a photo. Back returns to what was read, with nothing changed.
-    : recipeAsk && items.length > 0 ? (() => { ownHead = true; const f = recipeAsk, why = w("plate.notEmptyWhyRecipe", { plate: "\u0001" }).split("\u0001");
-      const n = f.recipe.items.filter((i) => i.on ?? !i.optional).length, makes = f.recipe.servings >= 2 && f.recipe.servingsUnit ? `${f.recipe.servings} ${f.recipe.servingsUnit}` : "";
-      return (<>
-        <button type="button" className="link ask-back" onClick={() => setRecipeAsk(null)}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToRecipe")}</button>
-        <div className="step-head plate-ask-head"><h2 className="warn-title"><TriangleAlert size={26} aria-hidden="true" />{w("plate.notEmpty")}</h2><div className="warn-box">{why[0]}<b>{plateHas}</b>{why[1] ?? ""}</div></div>
-        <section className="chef-ask pa plate-ask plate-ask-photo plate-ask-recipe" aria-label={w("make.addToThisPlateOr")}>
-          {makes ? <ChefLine text={say("plateRecipeFor", f.recipe.title, n, makes)} /> : <ChefLine text={say("plateRecipe", f.recipe.title, n)} />}
-          <b className="pa-ask-q">{w("plate.addOrNewQRecipe")}</b>
-          <div className="ca-go pa-go"><button type="button" className="pill pill-primary" onClick={() => void putRead(f, "add")}>{w("plate.addToMine")}</button><button type="button" className="pill" onClick={() => void putRead(f, "new")}>{w("plate.startNew")}</button></div>
-          <small>{w("plate.addOrNewHelpRecipe")} <span className="ask-old-goes">{w("plate.oldSavedSoft", { plate: plateHas })}</span></small>
-        </section></>); })()
-    // foods about to land on a plate that has foods (DT131): add, or a new plate
-    : p.plateAsk && items.length > 0 ? (() => {
-      const a = p.plateAsk!, photo = a.kind === "photo";
+    // DT379 (0.4.14): what is left of the questions about a plate that has foods: a photo whose foods are on it already (B152)
+    : p.plateAsk?.same && items.length > 0 ? (() => {
+      const a = p.plateAsk!;
       // B146 (0.3.152, board Stories235, frame h): a photo onto a plate that has foods is a screen of its own. First the issue,
       // with a warning sign: your plate is not empty, and why you are asked. Then what the photo holds, with Remove the photo
       // beside the photo. Then the question and its two answers.
       // B152 (0.3.216, board Stories318; Coach Milan, Go 2 December 20:05): when the photo shows foods that are on the plate
       // already, the screen says so and its first answer is Use the photo for my plate; Add to my plate brings only new foods
       // and is not offered when none is new. The buttons keep their words.
-      if (photo && a.holds && a.image && a.same) { ownHead = true; const sm = a.same;
+      { ownHead = true; const sm = a.same!;
         const why = w(sm.all ? "plate.notEmptyWhySame" : "plate.notEmptyWhySome", { plate: "\u0001" }).split("\u0001");
-        const holds = a.holds, kc = numText(sm.kcal), of = numText(sm.of);
+        const holds = a.holds ?? "", kc = numText(sm.kcal), of = numText(sm.of);
         const text = sm.all ? (sm.n ? say("plateSameAllPart", holds, kc, of, sm.n) : say("plateSameAll", holds)) : sm.n ? say("plateSameSomePart", holds, sm.fresh, sm.freshN, kc, of, sm.n) : say("plateSameSome", holds, sm.fresh, sm.freshN);
         return (<>
         {a.back && <button type="button" className="link ask-back" onClick={a.back}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>}
@@ -1994,56 +1958,10 @@ export function JourneyScreen(p: AppApi) {
           <b className="pa-ask-q">{w("plate.photoWhatQ")}</b>
           <div className="ca-go pa-go pa-go-col"><button type="button" className="pill pill-primary pa-use" onClick={() => p.answerPlateAsk("photo")}>{w("plate.usePhoto")}</button>
             {!sm.all && <button type="button" className="pill" onClick={() => p.answerPlateAsk("add")}>{w("plate.addToMine")}</button>}
-            <button type="button" className="pill" onClick={() => { parkOld("photo"); p.answerPlateAsk("new"); }}>{w("plate.startNew")}</button></div>
+            <button type="button" className="pill" onClick={() => { const apply = p.answerPlateAsk; p.startNewPlate({ did: "dish", dish: a.dish, kind: "photo" }); apply("new"); }}>{w("plate.startNew")}</button></div>
           <small>{sm.all ? w("plate.usePhotoHelpAll") : wn("plate.usePhotoHelpSome", sm.freshN, { fresh: sm.fresh })} <span className="ask-old-goes">{w("plate.oldSavedSoft", { plate: plateHas })}</span></small>
         </section></>); }
-      if (photo && a.holds && a.image) { ownHead = true; const why = w("plate.notEmptyWhy", { plate: "\u0001" }).split("\u0001"); return (<>
-        {/* DT308.12f (0.3.157, board Stories244): Back returns to the photo screen with nothing changed */}
-        {a.back && <button type="button" className="link ask-back" onClick={a.back}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>}
-        <div className="step-head plate-ask-head"><h2 className="warn-title"><TriangleAlert size={26} aria-hidden="true" />{w("plate.notEmpty")}</h2><div className="warn-box">{why[0]}<b>{plateHas}</b>{why[1] ?? ""}</div></div>
-        <section className="chef-ask pa plate-ask plate-ask-photo" aria-label={w("make.addToThisPlateOr")}>
-          <ChefLine image={a.image} text={say("plateHolds", a.holds)} side={<button type="button" className="pill pill-small pill-danger-line pa-keep" onClick={() => p.answerPlateAsk(null)}>{w("plate.dropPhoto")}</button>} />
-          <b className="pa-ask-q">{w("plate.addOrNewQ")}</b>
-          <div className="ca-go pa-go"><button type="button" className="pill pill-primary" onClick={() => p.answerPlateAsk("add")}>{w("plate.addToMine")}</button><button type="button" className="pill" onClick={() => { parkOld("photo"); p.answerPlateAsk("new"); }}>{w("plate.startNew")}</button></div>
-          <small>{w("plate.addOrNewHelpPhoto")} <span className="ask-old-goes">{w("plate.oldSavedSoft", { plate: plateHas })}</span></small>
-        </section></>); }
-      // DT313 (0.3.159, board Stories250, frames e and f; Coach Milan, Go 18 November 15:56): a recipe from Recipes, a meal
-      // from the Plan, the idea from the chat, foods said in words and a food onto a plate from earlier ask on the same
-      // screen as a photo. Back takes the place of Keep my plate: nothing lands. Start a new plate keeps the old plate in
-      // My recipes, with the one line and Undo.
-      if (!photo) { ownHead = true; const dish = a.kind === "recipe" || a.kind === "slot";
-        const why = (a.kind === "food" && a.when ? w("plate.notEmptyWhyOld", { plate: "\u0001", when: a.when }) : w(dish ? "plate.notEmptyWhyRecipe" : "plate.notEmptyWhyNew", { plate: "\u0001" })).split("\u0001");
-        return (<>
-          <button type="button" className="link ask-back" onClick={a.back ?? (() => p.answerPlateAsk(null))}><ChevronLeft size={18} aria-hidden="true" />{a.backTo === "recipe" ? w("plate.backToRecipe") : a.backTo === "plan" ? w("out.backToThePlan") : a.backTo === "chat" ? w("out.backToTheChat") : w("make.backToThePlate")}</button>
-          <div className="step-head plate-ask-head"><h2 className="warn-title"><TriangleAlert size={26} aria-hidden="true" />{w("plate.notEmpty")}</h2><div className="warn-box">{why[0]}<b>{plateHas}</b>{why[1] ?? ""}</div></div>
-          <section className={`chef-ask pa plate-ask plate-ask-photo plate-ask-recipe plate-ask-${a.kind}`} aria-label={w("make.addToThisPlateOr")}>
-            <ChefLine text={say("plateArrives", a.what)} />
-            <b className="pa-ask-q">{w(a.only === "new" ? "plate.newOnlyQ" : a.kind === "said" ? "plate.addOrNewQ" : "plate.addOrNewQRecipe")}</b>
-            {/* DT364 B (0.3.219): a door to Recipe builder only starts a new plate (a.only); the plate before is kept */}
-            <div className="ca-go pa-go">{a.only !== "new" && <button type="button" className="pill pill-primary" onClick={() => p.answerPlateAsk("add")}>{w("plate.addToMine")}</button>}<button type="button" className={`pill${a.only === "new" ? " pill-primary pa-new-only" : ""}`} onClick={() => { parkOld(dish ? "recipe" : "new"); p.answerPlateAsk("new"); }}>{w("plate.startNew")}</button></div>
-            <small>{w(a.only === "new" ? "plate.newOnlyHelp" : dish ? "plate.addOrNewHelpRecipe" : "plate.addOrNewHelp")} <span className="ask-old-goes">{w("plate.oldSavedSoft", { plate: plateHas })}</span></small>
-          </section></>); }
-      const add = <button key="add" type="button" className={`pill${photo ? " pill-primary" : ""}`} onClick={() => p.answerPlateAsk("add")}>{w("plate.addToMine")}</button>;
-      const fresh = <button key="new" type="button" className={`pill${photo ? "" : " pill-primary"}`} onClick={() => p.answerPlateAsk("new")}>{w("plate.startNew")}</button>;
-      return (
-        <section className="chef-ask pa plate-ask" aria-label={w("make.addToThisPlateOr")}>
-          <ChefLine image={a.image} text={say("plateAddPhoto", items.length, state.title && state.title !== "DaaM" ? state.title : "", a.what)} />
-          <div className="ca-go pa-go">{photo ? [add, fresh] : [fresh, add]}</div>
-          <div className="ca-links"><button type="button" className="pill pill-small pill-danger-line pa-keep" onClick={() => p.answerPlateAsk(null)}>{w("plate.dropPhoto")}</button></div>
-          <small>{w(photo ? "plate.addOrNewHelpPhoto" : "plate.addOrNewHelp")}</small>
-        </section>
-      ); })()
-    // a plate from an earlier meal: Did you eat it?
-    : plateIsOld && since && !p.filling && !inCook && !p.recordNow && !readView && !photoScreen ? (
-      <section className="chef-ask" aria-label={w("make.yourPlateFromEarlier")}>
-        <ChefLine image={state.photo?.image} text={say("plateOldAte", since, plateIn)} />
-        {/* DT314 (0.3.159, board Stories251; Coach Milan, Go 18 November 15:56): Ate it asks the meal. The calendar opens
-            under the buttons on the day the plate was started, the nearest meal marked; a tap on a row logs it there. */}
-        <div className="ca-go"><button type="button" className={`pill pill-primary old-ate${endCal?.old ? " on" : ""}`} aria-expanded={!!endCal?.old} onClick={() => setEndCal(endCal?.old ? null : { kind: "ate", day: ymd(new Date(state.photo?.at ?? since.toISOString())), more: false, old: true })}>{w("plate.ateIt")}</button><button type="button" className="pill" onClick={p.savePlate}>{w("plate.saveForLater")}</button></div>
-        <div className="ca-links"><button type="button" className="link" onClick={p.keepWorking}>{w("plate.keepWorking")}</button><button type="button" className="pill pill-small pill-danger-line" onClick={clearPlate}>{w("plate.clearIt")}</button></div>
-        {endCal?.old && <div className="old-ate-cal"><Late get={() => lateCal.el} /></div>}
-        <small>{w(state.photo ? "plate.oldHelpPhoto" : "plate.oldHelp", { day: dayOfV })}</small>
-      </section>)
+      })()
     : null;
   // DT212 v4: plates and cooks saved for later wait under the title, with Continue; swipe left to remove
   // DT227 (0.3.61, board Stories167): only on the Plate's start screen, the empty What are you craving?
@@ -2060,41 +1978,15 @@ export function JourneyScreen(p: AppApi) {
   const dishTitle = items.length > 0 && !state.builder && !stepsOn ? (imported && rec ? (state.title && state.title !== "DaaM" ? state.title : rec.title) : state.title && state.title !== "DaaM" && state.meals.some((m) => m.title === state.title) ? state.title : null) : null;
   const plainWays = !(imported && rec) && !(madeBy && items.length > 0) && !(state.photo?.who === "idea" && items.length > 0) && !(p.filling && plateWhen !== "now");
   const fitsTarget = ["plan", "high", "top"].includes(p.fitPd(pd));
-  // ---- DT308.12 (0.3.157, board Stories244, frames m to o): Start a new plate saves the plate that was there in My recipes ----
-  // With no name typed it takes the foods' name. The same foods under the same name are already that recipe: no copy.
-  function parkOld(kind: "photo" | "recipe" | "new") {
-    if (!items.length) return;
-    const title = (state.title && state.title !== "DaaM" ? state.title.trim() : "") || autoTitle(items);
-    const sameFoods = (m: Meal) => m.items.length === items.length && m.items.every((x, i) => x.food.id === items[i].food.id && Math.round(x.grams) === Math.round(items[i].grams));
-    // DT364 B: a plate with a draft, or a recipe of mine as it is, is kept by that draft or recipe; no second copy
-    const found = state.meals.find((m) => (m.title === title || m.id === state.fromRecipe || m.id === state.savedPlate?.id || m.id === state.photo?.saved || m.id === state.draftId || m.id === state.builder?.recipeId) && sameFoods(m));
-    const ph = state.photo && state.photo.who !== "idea" ? state.photo.image : null;
-    const meal: Meal = found ?? { id: uid(), title, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString(), steps: [], ...(ph ? withRecipePhotos([ph]) : {}) };
-    oldPhoto.current = stateAll.photo;
-    setState((s) => ({ ...s, meals: found ? s.meals : [structuredClone(meal), ...s.meals], savedPlate: undefined,
-      oldPlate: { id: meal.id, title: meal.title, kind, made: !found, back: { items: structuredClone(s.items), title: s.title, portion: s.portion ?? null, course: s.course, fromRecipe: s.fromRecipe, pick: p.pick, recipeId: p.plateRecipeId,
-        ...(s.steps ? { steps: s.steps } : {}), ...(s.makes ? { makes: s.makes } : {}), ...(s.platePhoto ? { platePhoto: s.platePhoto } : {}), ...(s.builder ? { builder: s.builder } : {}), ...(s.draftId ? { draftId: s.draftId } : {}) } } }));
-    // the new plate starts with no meal set
-    p.setPick(null); if (p.filling) p.setFilling(null); if (p.moment !== "regular") p.setMoment("regular"); setEndCal(null); setLineOpen(false);
-  }
-  // Undo: the old plate is on the Plate again, as if Start a new plate had not been tapped
-  const undoOld = () => {
-    const o = state.oldPlate; if (!o) return;
-    setInFlow(null); setWay(null); setPartsMode(false); setEndCal(null);
-    setState((s) => ({ ...s, meals: o.made ? s.meals.filter((m) => m.id !== o.id) : s.meals, items: o.back.items, title: o.back.title, portion: o.back.portion, course: o.back.course, fromRecipe: o.back.fromRecipe,
-      photo: oldPhoto.current, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, openRecipe: undefined, recorded: undefined, oldPlate: undefined,
-      steps: o.back.steps, makes: o.back.makes, platePhoto: o.back.platePhoto, builder: o.back.builder, draftId: o.back.draftId }));
-    p.setPick(o.back.pick ?? null);
-    // DT313 (0.3.159): the meal the new plate was opened for goes with it, and the old plate is the recipe it was again
-    if (p.filling) p.setFilling(null); if ("recipeId" in o.back) p.setPlateRecipeId(o.back.recipeId ?? null);
-  };
-  const oldLine = state.oldPlate && items.length > 0 && step === "in" ? (() => { const o = state.oldPlate!, says = w("plate.oldSaved", { plate: "\u0001" }).split("\u0001"); return (
-    <div className="warn-box old-plate" role="status">
-      <div className="old-plate-top"><div className="old-plate-say"><b>{says[0]}{o.title}{says[1] ?? ""}</b> {w(o.kind === "photo" ? "plate.holdsOnlyPhoto" : o.kind === "new" ? "plate.holdsOnlyNew" : "plate.holdsOnlyRecipe")}</div>
-        <button type="button" className="icon old-plate-x" aria-label={w("plate.close")} onClick={() => setState((s) => ({ ...s, oldPlate: undefined }))}><X size={20} /></button></div>
-      <div className="old-plate-acts"><button type="button" className="link old-plate-open" onClick={() => p.openMeal(o.id, { tab: "journey" })}>{w("plate.openInMyRecipes")} ›</button>
-        <button type="button" className="pill pill-small old-plate-undo" onClick={undoOld}>{w("today.undo")}</button></div>
-    </div>); })() : null;
+  // ---- DT379 (0.4.14, board Stories332): Chef Mealan's message about the plate that was there, and his line on a plate from
+  // earlier. Both in his white card, on the page; neither asks anything before the Plate shows ----
+  const old = stateAll.oldPlate?.say && step === "in" && !inCook && !stateAll.aside && !photoScreen && !readView ? stateAll.oldPlate : null;
+  const oldLine = old ? (() => { const x = sayParts(old); return (
+    <PlateNote className="plate-was" onClose={() => setState((s) => ({ ...s, oldPlate: undefined }))} go={canTogether(old) ? { label: w("plate.putTogether"), on: p.putTogether } : undefined}>{x.before}<b>{x.name}</b>{x.after}</PlateNote>); })() : null;
+  // New recipe, Edit recipe and Prep steps: under the name, above the photo (DT379.6b); a dish: under the meal line (DT379.8f)
+  const oldOnTop = !!old && (old.say!.did === "newRecipe" || old.say!.did === "edit");
+  const sinceLine = plateIsOld && since && !mealSet && !liveRec && !livePlan && !p.recordNow && !p.filling && !inCook && !readView && !photoScreen && !old
+    ? <PlateNote className="plate-since">{w("plate.sinceLine", { when: (l) => whenIn(l, since) })}</PlateNote> : null;
   // ---- 0.3.157: What do you do with it? Save it, Plan it, Ate it (DT308.4 to DT308.6, DT308.11) ----
   const plateTitle = () => (state.title && state.title !== "DaaM" ? state.title.trim() : "") || autoTitle(items);
   const kcalNow = () => Math.round(aggregate(items).calories ?? 0);
@@ -2151,7 +2043,7 @@ export function JourneyScreen(p: AppApi) {
   // Ate it on a plate you built: logged at once, no amount asked (the amounts are yours). Today: you land on Today, the
   // message says what was logged and where, and the meal's card has Undo. A day gone by: at that meal's time, and you land
   // on Plan on that day. replace: what was eaten in that meal leaves it first.
-  const atePlate = (date: string, sl: Slot | null, how: "set" | "add" | "replace", started?: Date, beforeCook = false): boolean => {
+  const atePlate = (date: string, sl: Slot | null, how: "set" | "add" | "replace", started?: Date): boolean => {
     const title = plateTitle(), kcal = kcalNow(), today = date === todayKey;
     if (how === "replace" && sl) for (const f of state.feedback) if (f.status === "eaten" && f.slot?.date === date && f.slot.slotId === sl.id) p.deleteCard(f.id);
     const slot = sl ? { date, slotId: sl.id, name: sl.name, time: sl.time } : null;
@@ -2159,8 +2051,6 @@ export function JourneyScreen(p: AppApi) {
     // DT314: a plate from earlier logged on the day it was started keeps the time it was started
     // B150: a photo you ate, logged to a meal, is logged at that meal's time in the calendar
     const at = started && ymd(started) === date ? started.toISOString() : ph?.who === "ate" && sl ? mealAt(date, sl.time) : today ? (ph?.who === "ate" && ymd(new Date(ph.at)) === date ? ph.at : undefined) : ph?.who === "ate" && ymd(new Date(ph.at)) === date ? ph.at : atMeal(date, sl?.time ?? "12:00");
-    // DT317: before cooking the plate is logged where it was tapped and the app stays: the recipe opens to cook next
-    if (beforeCook) return p.ateNow(plateMeal(), slot, { photo: ph?.image ?? null, at, stay: true }) !== false;
     const ok = p.ateNow(plateMeal(), slot, { photo: ph?.image ?? null, at, back: today, quiet: !today, line: sl ? w("app.loggedWhere", { title, slot: slotV(fillingOn(date, sl)), kcal: fmt(kcal, 0) }) : w("app.loggedSnack", { title, kcal: fmt(kcal, 0) }) });
     if (ok === false) return false;
     leavePlate();
@@ -2170,11 +2060,9 @@ export function JourneyScreen(p: AppApi) {
   // the photo's own day and time, when you said you ate it then: the calendar opens there and marks the guess
   const photoOf = state.photo ?? joinedPhoto;
   const photoThen = photoOf && photoOf.who === "ate" && ymd(new Date(photoOf.at)) <= todayKey ? new Date(photoOf.at) : null;
-  // DT314: when a plate from earlier was started (its photo's time, or the first food's)
-  const plateStart = since ? new Date(state.photo?.at ?? since.toISOString()) : null;
   const endGuess = (() => {
     if (!endCal || endCal.kind !== "ate") return null;
-    const at = (endCal.old ? plateStart : null) ?? photoThen ?? new Date(), date = ymd(at), info = calInfo(date), id = calGuess(info.slots, info.eaten, at);
+    const at = photoThen ?? new Date(), date = ymd(at), info = calInfo(date), id = calGuess(info.slots, info.eaten, at);
     if (id === undefined) return null;
     return { date, id };
   })();
@@ -2183,10 +2071,6 @@ export function JourneyScreen(p: AppApi) {
   const endDo = (kind: "plan" | "ate", date: string, id: string | null, how: "set" | "add" | "replace") => {
     const sl = id ? calInfo(date).slots.find((x) => x.id === id) ?? null : null;
     if (kind === "plan") { if (sl) planPlate(fillingOn(date, sl), how); return; }
-    // DT314: the plate from earlier is logged at once, with or without a photo
-    // DT317: asked before cooking, the plate is logged to the meal tapped and the recipe then opens to cook
-    if (endCal?.old && p.cookAsk) { setEndCal(null); if (atePlate(date, sl, how, plateStart ?? undefined, true)) p.answerCookAsk("ate"); return; }
-    if (endCal?.old) { setEndCal(null); atePlate(date, sl, how, plateStart ?? undefined); return; }
     if (onRead() || (!!state.photo && state.photo.who !== "idea")) {
       // the read: the meal is set in the line; Did you eat it? follows. The same on the plate of a photo (after Change the
       // foods): the meal is set, and Chef Mealan's card asks how much of it you ate, as in 0.3.156
@@ -2200,7 +2084,7 @@ export function JourneyScreen(p: AppApi) {
     if (!endCal) return;
     // a meal that already holds something asks first, right under its row (DT308.11 d to g); not on a read, whose
     // Did you eat it? comes next and adds a dish to the meal as before
-    const holds = endCal.kind === "plan" ? r.state === "planned" : r.state === "eaten" && (endCal.old || (!onRead() && !state.photo));
+    const holds = endCal.kind === "plan" ? r.state === "planned" : r.state === "eaten" && !onRead() && !state.photo;
     if (holds && r.id) { setEndCal({ ...endCal, ask: { date, id: r.id } }); return; }
     endDo(endCal.kind, date, r.id, "set");
   };
@@ -2234,7 +2118,7 @@ export function JourneyScreen(p: AppApi) {
   // on the calendar as it is at that moment, so the second no longer puts the old day back.
   const endCalendar = endCal ? plateCal({ mode: endCal.kind, day: endCal.day, setDay: (d) => setEndCal((c) => (c ? { ...c, day: d, ask: null } : c)), more: endCal.more, setMore: (b) => setEndCal((c) => (c ? { ...c, more: b } : c)), now: new Date(), today: todayKey, infoOf: calInfo,
     marked: endGuess, photoAt: photoThen, onPick: endPick,
-    title: endCal.kind === "plan" ? w("cal.whichDayMeal") : endCal.old && plateStart && !state.photo ? w("cal.whichByPlate", { day: dateV(plateStart, { weekday: "long" }), time: hhmm(plateStart) }) : endCal.old && plateStart ? w("cal.whichByPhoto", { day: dateV(plateStart, { weekday: "long" }), time: hhmm(plateStart) }) : photoThen ? w("cal.whichByPhoto", { day: dateV(photoThen, { weekday: "long" }), time: hhmm(photoThen) }) : w("cal.whichByClock", { time: hhmm(new Date()) }),
+    title: endCal.kind === "plan" ? w("cal.whichDayMeal") : photoThen ? w("cal.whichByPhoto", { day: dateV(photoThen, { weekday: "long" }), time: hhmm(photoThen) }) : w("cal.whichByClock", { time: hhmm(new Date()) }),
     under: endCal.ask && endCal.ask.date === endCal.day && endCal.ask.id ? { id: endCal.ask.id, node: heldAsk(endCal.ask.date, endCal.ask.id) } : null }) : null;
   // Save it: the plate as a recipe in My recipes, with its foods and amounts (and its photo); the plate stays
   const sigNow = savedSig, savedId = savedNowId;
@@ -2249,11 +2133,10 @@ export function JourneyScreen(p: AppApi) {
     setState((s) => ({ ...s, meals: [m, ...s.meals], savedPlate: { id: m.id, sig: sigNow } }));
   };
   const savedAsName = plateSaved && !(state.title && state.title !== "DaaM" && state.title.trim()) ? state.meals.find((m) => m.id === savedId)?.title ?? null : null;
-  lateCal.el = endCalendar;
   // DT346.9 (0.3.210): the saved plate is a meal while it has no steps; Open it in My recipes leads there
   const savedMeal = plateSaved ? state.meals.find((m) => m.id === savedId) ?? null : null;
   const savedLink = { asMeal: Boolean(savedMeal && !hasSteps(savedMeal)), openSaved: savedMeal ? () => p.openRecipePage(savedMeal.id) : undefined };
-  const endEl = plateEnd({ calendar: endCal?.old ? null : endCalendar, open: endCal?.old ? null : endCal?.kind ?? null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => endOpen("plan"), onAte: () => endOpen("ate"), ...savedLink });
+  const endEl = plateEnd({ calendar: endCalendar, open: endCal?.kind ?? null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => endOpen("plan"), onAte: () => endOpen("ate"), ...savedLink });
   // B151: the end of a plate you build yourself has no question: Prepare it (or Prepare it again), and Save it to My recipes
   const liveEndShown = liveOn && step === "in" && items.length > 0;
   const liveEndEl = plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {}, ...savedLink,
@@ -2359,17 +2242,19 @@ export function JourneyScreen(p: AppApi) {
       <>
         {/* the name as the title: for a slot, or for a recipe opened from Recipes (0.2.3); an empty plate asks what you are craving */}
         {inHead}
+        {oldOnTop && oldLine}
         {platePhotoRow}
         {!p.cookOpenAsk && <CookStrip p={p} />}
         {laterBlock}
+        {/* DT379 (0.4.14, AC2): a plate from earlier says so in one quiet line, just above Meal and day */}
+        {sinceLine}
         {/* the meal line with everything behind its pencil (0.3.156: in PlateMealLine.tsx); its state stays here and is handed in */}
         {plateMealLine({ calendar: lineOpen ? plateCal({ mode: "line", day: lineDayNow, setDay: setLineDay, more: lineMore, setMore: setLineMore, now: new Date(), today: todayKey, infoOf: calInfo, onPick: setMealFromLine,
             marked: lineMarked, refLine: photoRef, timeEdit: liveOn ? undefined : setMealTime, looking: { on: !mealSet, tap: clearMeal } }) : null,
           lineOpen, p, pdRef, pickTaste, set: p.pick === "exploring" && !p.filling ? null : mealSet, live: liveLine !== null ? { is: liveSet ? liveIs : null, line: liveLine, held: liveHeld } : undefined, setLineOpen: (v) => { setLineOpen(v); setLineMore(false); setLineDay(null); }, shownTaste, tasteHint })}
-        {/* DT308.12n (0.3.157): the one line about the plate that was there, under the meal line */}
-        {oldLine}
-        {/* the photo screen (0.3.156: in PlatePhoto.tsx): the warning that your plate is not empty, then the card that asks about the photo */}
-        {platePhotoWaits({ items, photoScreen, plateHas })}
+        {/* DT379 (0.4.14): the message about the plate that was there, under the meal line */}
+        {!oldOnTop && oldLine}
+        {/* the photo screen (0.3.156: in PlatePhoto.tsx): the card that asks about the photo, then what Chef Mealan sees in it */}
         {photoScreen ? platePhotoCard({ p, photoTitle }) : readView ? readCard : (<>
         {/* DT308.3 (0.3.154, board Stories236): What are you craving? is gone from the page; Chef Mealan is asked through his round icon */}
         {/* On the plate (Y1 columns 2 and 2b, 10 October 2026): the plate is a card of its own, with Fit to my target as its action */}
@@ -3160,7 +3045,7 @@ export function JourneyScreen(p: AppApi) {
     return (
       <PairedCookMode notify={p.notify} title={(state.title && state.title !== "DaaM" ? state.title : autoTitle(items))} steps={madeSteps} moves={madeMoves} items={stepItems}
           ticks={new Set(madeSteps.map((_, k) => k).filter((k) => ticks.has(`s${k}`)))}
-          onTick={(k) => setTicks((tk) => { const n = new Set(tk); n.add(`s${k}`); return n; })} onClose={() => setTab("home")}
+          onTick={(k) => setTicks((tk) => { const n = new Set(tk); n.add(`s${k}`); return n; })} onClose={() => { const b = state.cook?.back; if (b && state.meals.some((m) => m.id === b)) p.openRecipePage(b); else setTab("home"); }} /* DT379 (0.4.14, AC8): Close leads back to the recipe's page, where I started */
           ask={p.ai.on ? async (question, at, history) => {
             // DT175 (0.3.17): the question goes with the recipe, this step, the amounts cooked, the kitchen and the tools
             const r = await fetch("/api/cook-ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, step: at, steps: madeSteps.map((x) => stepText(x, stepItems)), title: state.title || autoTitle(items), items: stepItems.filter((i) => i.grams > 0).map((i) => ({ name: i.food.name, grams: i.grams, protein: i.food.protein, calories: i.food.calories })), equipment: equipmentOf(p.personal), kitchens: p.personal.kitchens ?? [], history }) });
@@ -3335,7 +3220,7 @@ export function JourneyScreen(p: AppApi) {
         setTab("home");
         setAutoAte(null);
         setRecipeChoice(null); setNewRecipeName(null); eatSlot.current = null; setEndCal(null);
-        p.setKind("meal"); p.setPick(null); setGood(null); setNote(""); setTitle(""); setPlate(""); setStepPhotos({}); setTouched(new Set()); setSuggest(null); setSharing(false); setShareWhy(null); resetMade(); setStep("in");
+        p.setKind("meal"); /* DT379: the meal of my own plate comes back with it (App), so it is not cleared here */ setGood(null); setNote(""); setTitle(""); setPlate(""); setStepPhotos({}); setTouched(new Set()); setSuggest(null); setSharing(false); setShareWhy(null); resetMade(); setStep("in");
   };
   // DT312 (0.3.201, board DT312; Coach Milan 27 November 2026, 19:00): there is no Eat page. This step only writes the answer
   // that was given on Today or on the strip: I ate it logs at once, Not after all ends the cook and logs nothing. With no

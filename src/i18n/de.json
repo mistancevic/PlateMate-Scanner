@@ -377,40 +377,8 @@
       "text": "Für später speichern",
       "checked": true
     },
-    "plate.keepWorking": {
-      "text": "Weiter bearbeiten",
-      "checked": true
-    },
-    "plate.clearIt": {
-      "text": "Leeren",
-      "checked": true
-    },
     "plate.cancel": {
       "text": "Abbrechen",
-      "checked": true
-    },
-    "plate.oldHelp": {
-      "text": "Gegessen fragt, welche Mahlzeit, und speichert ihn dort. Für später speichern hebt ihn auf, damit du ihn ein andermal fertig machst, und der Teller ist wieder frei. Weiter bearbeiten öffnet ihn so, wie er ist, und nach diesem Teller wird nicht mehr gefragt. Leeren macht den Teller leer.",
-      "checked": true
-    },
-    "plate.oldHelpPhoto": {
-      "text": "Gegessen fragt, welche Mahlzeit, und speichert ihn dort. Für später speichern hebt ihn auf, damit du ihn ein andermal fertig machst, und der Teller ist wieder frei. Weiter bearbeiten öffnet ihn so, wie er ist, und nach diesem Teller wird nicht mehr gefragt. Leeren macht den Teller leer.",
-      "checked": true
-    },
-    "plate.cookAskHelp": {
-      "text": "Egal, was du wählst: {dish} startet danach auf einem eigenen Teller. Abbrechen führt zurück zum Rezept.",
-      "checked": true
-    },
-    "plate.saveMine": {
-      "text": "Meinen Teller für später speichern",
-      "checked": true
-    },
-    "plate.clearMine": {
-      "text": "Meinen Teller leeren",
-      "checked": true
-    },
-    "plate.saveMineHelp": {
-      "text": "Meinen Teller für später speichern hebt ihn auf, damit du ihn ein andermal fertig machst; er wartet oben im Bereich Teller. Meinen Teller leeren macht ihn leer. Abbrechen führt zurück zum Rezept.",
       "checked": true
     },
     "plate.addToMine": {
@@ -423,14 +391,6 @@
     },
     "plate.dropPhoto": {
       "text": "Foto entfernen",
-      "checked": true
-    },
-    "plate.addOrNewHelp": {
-      "text": "Zu meinem Teller hinzufügen: Die neuen Lebensmittel kommen zu deinen dazu, und der Teller behält seinen Namen. Neuen Teller beginnen: nur die neuen Lebensmittel.",
-      "checked": true
-    },
-    "plate.addOrNewHelpPhoto": {
-      "text": "Zu meinem Teller hinzufügen: Die neuen Lebensmittel kommen zu deinen dazu, mit ~ markiert, und der Teller behält seinen Namen. Neuen Teller beginnen: nur die neuen Lebensmittel.",
       "checked": true
     },
     "plate.fromPhoto": {
@@ -831,18 +791,6 @@
     },
     "make.useItInTheDish": {
       "text": "Verwende es im Gericht, das du kochst, leg es auf den Teller oder behalte es in deinen Lebensmitteln",
-      "checked": true
-    },
-    "make.beforeYouCookYourPlate": {
-      "text": "Vor dem Kochen: dein Teller von vorhin",
-      "checked": true
-    },
-    "make.beforeYouCookYourPlate2": {
-      "text": "Vor dem Kochen: dein Teller",
-      "checked": true
-    },
-    "make.addToThisPlateOr": {
-      "text": "Zu diesem Teller hinzufügen oder einen neuen beginnen",
       "checked": true
     },
     "make.yourPlateFromEarlier": {
@@ -16961,10 +16909,6 @@
       "text": "deine Reise",
       "checked": true
     },
-    "app.dayAndTime": {
-      "text": "{day} {time}",
-      "checked": true
-    },
     "app.addedServing": {
       "text": "Hinzugefügt: 1 {name}, {g} g. Stell die Menge ein, die du wirklich hast.",
       "checked": true
@@ -17081,10 +17025,6 @@
       "text": "Deine {n} Fotos werden gelesen…",
       "checked": true
     },
-    "app.photoRead": {
-      "text": "Auf dem Foto wurde {n} Lebensmittel erkannt: {list}.|Auf dem Foto wurden {n} Lebensmittel erkannt: {list}.",
-      "checked": true
-    },
     "app.listingFoods": {
       "text": "Chef Mealan listet deine Lebensmittel auf…",
       "checked": true
@@ -17095,10 +17035,6 @@
     },
     "app.fromWhatYouSaid": {
       "text": "Aus dem, was du gesagt hast: {list}. An mein Ziel anpassen legt die Mengen fest.",
-      "checked": true
-    },
-    "app.youSaid": {
-      "text": "Du hast {n} Lebensmittel genannt: {list}.|Du hast {n} Lebensmittel genannt: {list}.",
       "checked": true
     },
     "app.otherPortion": {
@@ -21777,22 +21713,6 @@
       "text": "Dein Teller ist nicht leer",
       "checked": true
     },
-    "plate.notEmptyLine": {
-      "text": "Dein Teller ist nicht leer.",
-      "checked": true
-    },
-    "plate.notEmptyAfter": {
-      "text": "Darauf ist: {plate}. Nach dem Lesen wählst du: die Lebensmittel vom Foto dazulegen oder einen neuen Teller beginnen.",
-      "checked": true
-    },
-    "plate.notEmptyWhy": {
-      "text": "Darauf ist schon: {plate}, und dein Foto bringt neue Lebensmittel. Sie kommen nicht von selbst auf den Teller: du entscheidest, wohin sie gehen.",
-      "checked": true
-    },
-    "plate.addOrNewQ": {
-      "text": "Zu deinem Teller dazulegen oder einen neuen Teller beginnen?",
-      "checked": true
-    },
     "nav.openCamera": {
       "text": "Kamera öffnen",
       "checked": true
@@ -22053,72 +21973,12 @@
       "text": "Unter Meine Rezepte gespeichert: {plate}.",
       "checked": true
     },
-    "plate.holdsOnlyPhoto": {
-      "text": "Auf diesem Teller sind nur die Lebensmittel vom Foto.",
-      "checked": true
-    },
-    "plate.holdsOnlyRecipe": {
-      "text": "Auf diesem Teller ist nur das Rezept.",
-      "checked": true
-    },
     "plate.openInMyRecipes": {
       "text": "In Meine Rezepte öffnen",
       "checked": true
     },
     "plate.backToPhoto": {
       "text": "Zurück zum Foto",
-      "checked": true
-    },
-    "plate.backToRecipe": {
-      "text": "Zurück zum Rezept",
-      "checked": true
-    },
-    "plate.notEmptyWhyRecipe": {
-      "text": "Darauf ist schon: {plate}, und das Rezept bringt seine eigenen Lebensmittel. Sie kommen nicht von selbst auf den Teller: du entscheidest, wohin sie gehen.",
-      "checked": true
-    },
-    "plate.addOrNewQRecipe": {
-      "text": "Zu deinem Teller dazulegen oder einen neuen Teller beginnen?",
-      "checked": true
-    },
-    "plate.addOrNewHelpRecipe": {
-      "text": "Zu meinem Teller hinzufügen: Das Rezept kommt als ein Gericht zu deinen Lebensmitteln dazu, und der Teller behält seinen Namen. Neuen Teller beginnen: nur das Rezept.",
-      "checked": true
-    },
-    "plate.joinedAsDish": {
-      "text": "{title} ist als ein Gericht auf deinem Teller dazugekommen. Unter Meine Rezepte gespeichert.",
-      "checked": true
-    },
-    "plate.arrRecipe": {
-      "text": "Das Rezept ist {title}, aus Meine Rezepte: {n} Lebensmittel.|Das Rezept ist {title}, aus Meine Rezepte: {n} Lebensmittel.",
-      "checked": true
-    },
-    "plate.arrPlan": {
-      "text": "Die Mahlzeit ist {title}, aus deinem Plan: {n} Lebensmittel.|Die Mahlzeit ist {title}, aus deinem Plan: {n} Lebensmittel.",
-      "checked": true
-    },
-    "plate.arrChat": {
-      "text": "Die Idee aus dem Chat hat {n} Lebensmittel.|Die Idee aus dem Chat hat {n} Lebensmittel.",
-      "checked": true
-    },
-    "plate.arrFood": {
-      "text": "Das Lebensmittel ist {name}.",
-      "checked": true
-    },
-    "plate.notEmptyWhyNew": {
-      "text": "Darauf ist schon: {plate}, und es kommen neue Lebensmittel. Sie kommen nicht von selbst auf den Teller: du entscheidest, wohin sie gehen.",
-      "checked": true
-    },
-    "plate.notEmptyWhyOld": {
-      "text": "Darauf ist schon: {plate} ({when}). Ein neues Lebensmittel kommt nicht von selbst darauf: du entscheidest, wohin es geht.",
-      "checked": true
-    },
-    "plate.holdsOnlyNew": {
-      "text": "Auf diesem Teller sind nur die neuen Lebensmittel.",
-      "checked": true
-    },
-    "cal.whichByPlate": {
-      "text": "Welche Mahlzeit? Der Teller wurde begonnen: {day}, {time}:",
       "checked": true
     },
     "plate.mealAndDay": {
@@ -23665,14 +23525,6 @@
       "text": "Fertigstellen ›",
       "checked": true
     },
-    "plate.newOnlyQ": {
-      "text": "Dafür einen neuen Teller beginnen?",
-      "checked": true
-    },
-    "plate.newOnlyHelp": {
-      "text": "Es öffnet sich auf einem eigenen Teller, um Lebensmittel, Portionen und Schritte zu ändern.",
-      "checked": true
-    },
     "plate.makes": {
       "text": "Ergibt",
       "checked": true
@@ -23755,10 +23607,6 @@
     },
     "recipes.addLink": {
       "text": "Link",
-      "checked": true
-    },
-    "plate.arrNewRecipe": {
-      "text": "Ein neues Rezept: ein Name, seine Lebensmittel und seine Schritte zum Schreiben.",
       "checked": true
     },
     "recipe.nameYourRecipe": {
@@ -23979,6 +23827,54 @@
     },
     "recipe.forYourGoal": {
       "text": "Für dein Ziel: {n} Portion, etwa {grams} g|Für dein Ziel: {n} Portionen, je etwa {grams} g",
+      "checked": true
+    },
+    "plate.sinceLine": {
+      "text": "Dieser Teller ist von {when}. Für ihn sind keine Mahlzeit und kein Tag gewählt, also zählt er an keinem Tag zu kcal und Protein. Wenn du ihn gegessen hast, wähle sie unter Mahlzeit und Tag, gleich darunter.",
+      "checked": true
+    },
+    "plate.was": {
+      "text": "Auf deinem Teller war: {plate}.",
+      "checked": true
+    },
+    "plate.did.dish": {
+      "text": "Du hast {new} auf den Teller gelegt, also ist das ein neuer Teller.",
+      "checked": true
+    },
+    "plate.did.newRecipe": {
+      "text": "Du hast ein neues Rezept begonnen, also ist das ein neuer Teller.",
+      "checked": true
+    },
+    "plate.did.edit": {
+      "text": "Du hast {new} zum Bearbeiten geöffnet, also ist das ein neuer Teller.",
+      "checked": true
+    },
+    "plate.keptAs": {
+      "text": "Der vorige ist in Meine Rezepte als Entwurf gespeichert.",
+      "checked": true
+    },
+    "plate.putTogether": {
+      "text": "Zusammenlegen",
+      "checked": true
+    },
+    "plate.notInMeal": {
+      "text": "Für ihn wurden keine Mahlzeit und kein Tag gewählt, also zählt er an keinem Tag zu kcal und Protein.",
+      "checked": true
+    },
+    "plate.staysPlanned": {
+      "text": "Er bleibt in {meal} {day}, geplant, mit {kcal} kcal und {protein} g Protein.",
+      "checked": true
+    },
+    "plate.staysEaten": {
+      "text": "Er bleibt in {meal} {day}, gegessen, mit {kcal} kcal und {protein} g Protein.",
+      "checked": true
+    },
+    "plate.photoCheck": {
+      "text": "Das sehe ich auf deinem Foto. Die Mengen sind Schätzungen. Prüfe sie und füge sie dann zu deinem Teller hinzu.",
+      "checked": true
+    },
+    "plate.shortName": {
+      "text": "{a}, {b} und {n} weitere",
       "checked": true
     }
   }

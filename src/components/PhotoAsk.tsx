@@ -9,7 +9,8 @@ import { Mark } from "./Mark";
 import { w, mealV, type WordKey } from "../words";
 import { DISHES, type Dish } from "../served";
 import { holdsMore, type Vessel } from "../mealPhoto";
-import { ChefLine } from "./ChefLine";
+import { PhotoCheck } from "./PhotoCheck";
+import type { Ingredient } from "../pilot";
 import { say } from "../chefScript";
 import { getLang, speechLang } from "../lang";
 import { useEffect, useState } from "react";
@@ -55,7 +56,7 @@ export function PotRows({ vessel, share, setShare, grams, setGrams, dish, setDis
 // at its time; a photo you take now is the meal in front of you; Just looking in the meal line stays Just looking). The
 // photo is bigger, with Remove the photo beside it. One box: Anything Chef Mealan should know?, typed or said. Read the
 // plate, alone. A pot or a tray still asks how much of it is yours; the dish is Chef Mealan's guess and shows on the read.
-export function PhotoAsk({ image, at, taken: fromCamera = false, mealAt, read, drop, look, exploring = false, note0 = "" }: { note0?: string; image: string; at: string; taken?: boolean; mealAt: (d: Date) => string | null; read: (x: { at: string; who: Who; note?: string; share?: "whole" | "portion"; eat?: number; dish?: Dish }) => void; drop: () => void; look?: (image: string) => Promise<{ vessel: Vessel; course: Dish } | null>; exploring?: boolean }) {
+export function PhotoAsk({ image, at, taken: fromCamera = false, mealAt, read, drop, look, check, exploring = false, note0 = "" }: { note0?: string; check?: { items: Ingredient[]; add: (items: Ingredient[]) => void } | null; image: string; at: string; taken?: boolean; mealAt: (d: Date) => string | null; read: (x: { at: string; who: Who; note?: string; share?: "whole" | "portion"; eat?: number; dish?: Dish }) => void; drop: () => void; look?: (image: string) => Promise<{ vessel: Vessel; course: Dish } | null>; exploring?: boolean }) {
   const taken = new Date(at), now = new Date();
   const who: Who = photoWho(taken, now, fromCamera, exploring);
   // DT307.1: Back to the photo comes back with the words I gave
@@ -82,6 +83,8 @@ export function PhotoAsk({ image, at, taken: fromCamera = false, mealAt, read, d
       <img className="pa-photo" src={image} alt={w("photoask.yourPhoto")} />
       <div className="pa-from"><Mark size={18} color="var(--brand)" /><span>{say("photoHere", fromCamera ? w("photoask.takenNow") : photoFromYours(taken, now))}</span>
         <button type="button" className="pill pill-small pill-danger-line pa-remove" onClick={drop}>{w("photoask.dropThePhoto")}</button></div>
+      {/* DT379 (0.4.14, AC13): read, with a plate there: what Chef Mealan sees, to check before it joins my plate */}
+      {check ? <PhotoCheck key={check.items.map((i) => i.id).join()} items={check.items} add={check.add} /> : (<>
       {seen && <PotRows vessel={seen.vessel} share={share} setShare={setShare} grams={grams} setGrams={setGrams} dish={dish} setDish={() => {}} meal={null} />}
       <div className="pa-note">
         <div className="pa-note-top"><label htmlFor="pa-words">{w("photoask.whatIsInIt")}</label>{S && <button type="button" className="pill pill-small pill-action pa-say" aria-pressed={hearing} onClick={listen}>{hearing ? w("make.listening") : w("make.sayIt")}</button>}</div>
@@ -90,6 +93,7 @@ export function PhotoAsk({ image, at, taken: fromCamera = false, mealAt, read, d
       <div className="pa-go">
         <button type="button" className="pill pill-primary" onClick={() => read({ at: taken.toISOString(), who, ...(note.trim() ? { note: note.trim() } : {}), ...(seen && holdsMore(seen.vessel) ? potAsk(share, grams) : {}), ...(seen && meal ? { dish } : {}) })}>{w("photoask.readThePlate")}</button>
       </div>
+      </>)}
     </section>
   );
 }

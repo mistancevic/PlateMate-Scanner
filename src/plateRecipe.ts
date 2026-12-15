@@ -22,6 +22,7 @@ export const hasPlateSteps = (s: Pick<PilotState, "steps">) => (s.steps ?? []).s
 const weightOf = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
 const clean = (items: Ingredient[]) => structuredClone(items).filter((i) => i.grams > 0).map((i) => ({ ...i, est: undefined, locked: false }));
 const stepsOf = (s: Pick<PilotState, "steps">) => (s.steps ?? []).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 30);
+const sameFoodsAs = (m: Meal, items: Ingredient[]) => { const a = m.items.map((i) => i.food.id).sort().join("|"), b = items.filter((i) => i.grams > 0).map((i) => i.food.id).sort().join("|"); return a === b; };
 const titleOf = (s: Pick<PilotState, "title">, auto: string) => (s.title && s.title !== "DaaM" && s.title.trim() ? s.title.trim().slice(0, 60) : auto);
 
 // each portion's numbers: the whole plate divided by Makes
@@ -48,13 +49,15 @@ export function recipeOfPlate(s: PilotState, base: Partial<Meal> & { id: string;
 // the cook; Save to My recipes takes Draft off.
 export function syncDraft(s0: PilotState, now: string, newId: () => string, auto: string): PilotState {
   // DT363 (0.4.0): New recipe is a recipe from the start; it waits as a Draft once it has a food, steps or not
-  if (!hasPlateSteps(s0) && s0.builder?.door !== "new") return s0;
+  // DT379 (0.4.14): a plate kept as a Draft can have no steps yet; opened again, its Draft follows it too
+  if (!hasPlateSteps(s0) && s0.builder?.door !== "new" && s0.builder?.door !== "draft") return s0;
   // R6: a recipe's portion on the Plate (its foods carry the dish) is for that cooking: no draft
   if (s0.items.some((i) => i.dish)) return s0;
   const s = bindMine(s0);
   if (s.builder?.door === "edit") return s;
-  // the plate's draft; one of the same name when the plate lost its link (a cook takes the plate away and gives it back)
-  const at = (s.draftId ? s.meals.find((m) => m.id === s.draftId) : undefined) ?? s.meals.find((m) => m.draft && m.title === titleOf(s, auto));
+  // the plate's draft; one of the same name when the plate lost its link (a cook took the plate away and gave it back, until
+  // 0.4.13). DT379: only with the same foods, so a new recipe that takes the name of a Draft never writes over that Draft
+  const at = (s.draftId ? s.meals.find((m) => m.id === s.draftId) : undefined) ?? s.meals.find((m) => m.draft && m.title === titleOf(s, auto) && sameFoodsAs(m, s.items));
   if (at && !at.draft) return s; // saved already: changes ask as R4 says
   const id = at?.id ?? newId();
   const next = recipeOfPlate(s, { ...(at ?? {}), id, savedAt: at?.savedAt ?? now, ...(s.builder?.dish ? { fromMeal: { key: s.builder.dish.key, title: s.builder.dish.title } } : {}) } as Meal, auto);
@@ -147,8 +150,10 @@ export function plateOfNew(s: PilotState): PilotState {
 export function newPlateParts(prev: PilotState, s: PilotState): PilotState {
   const was = prev.items.length > 0 || (prev.title ?? "").trim().length > 0;
   const blank = s.items.length === 0 && !(s.title ?? "").trim();
-  if (!was || !blank) return s;
+  if (!was || !blank || s.aside) return s;
   if (s.builder?.door === "new") return s; // New recipe is empty by design: the template stays
+  // DT379: the message about the plate before goes with the plate it stood on; one written just now stays
+  if (s.oldPlate && s.oldPlate === prev.oldPlate) s = { ...s, oldPlate: undefined };
   if (s.steps === undefined && s.makes === undefined && s.platePhoto === undefined && s.builder === undefined && s.draftId === undefined) return s;
   return { ...s, steps: undefined, makes: undefined, platePhoto: undefined, builder: undefined, draftId: undefined };
 }
