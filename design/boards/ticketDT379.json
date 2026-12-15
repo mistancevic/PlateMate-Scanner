@@ -1,8 +1,8 @@
 {
  "id": "DT379",
  "title": "No screen in the way of the Plate: every dialog on the screen where it belongs",
- "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, the chat's idea, New recipe, Prepare it) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. What I add on the Plate, in Add foods, joins my plate: a food, a photo. Release 0.4.14",
- "rel": "Drawn 15 December 2026; flows 1, 2 and 3 confirmed (flow 3: Way B); flow 4 moved to DT380; waiting for Coach Milan's Go",
+ "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, the chat's idea, New recipe) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. What I add on the Plate, in Add foods, joins my plate: a food, a photo. Release 0.4.14",
+ "rel": "Drawn 15 December 2026; flows 1, 2, 3 (Way B) and 5 confirmed; flow 4 moved to DT380; flow 6 redrawn 16:09; waiting for Coach Milan's Go",
  "story": "When I work with the Plate, I want no screen in my way unless there is a real choice to make, and to be told in plain words what happened to my plate, so that the flow is not broken and I lose nothing.",
  "ac": [
   {
@@ -42,8 +42,8 @@
   },
   {
    "id": "AC8",
-   "title": "Prepare it starts at once",
-   "text": "Given chicken and rice on the Plate, when I tap Prepare it on Lentil soup, then preparing starts with no question; my plate is saved in My recipes, not in Saved for later, and the line says: Chicken and rice was on your Plate. You started preparing Lentil soup, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein. ✕, no button"
+   "title": "Prepare it is independent of my plate",
+   "text": "Given chicken and rice on the Plate, when I tap Prepare it on Lentil soup, then preparing starts at once, with no screen before it and no message about my plate (13b); when I close preparing, or finish and record the meal, then chicken and rice are on the Plate as I left them, foods, name and time (13c); nothing went to My recipes or to Saved for later, and the dot on Plate stayed. The same after the app is closed in the middle of preparing and opened again"
   },
   {
    "id": "AC9",
@@ -88,7 +88,7 @@
   {
    "id": "AC17",
    "title": "Nothing lost",
-   "text": "Given plates saved for later before 0.4.14, when I open the Plate with nothing on it, then they are still listed with Continue. Every plate saved by AC7, AC8 or AC12 is in My recipes as a Draft, the same after the app closes and opens, and after an account in memory saves and loads it"
+   "text": "Given plates saved for later before 0.4.14, when I open the Plate with nothing on it, then they are still listed with Continue. Every plate saved by AC7 or AC10 is in My recipes as a Draft, the same after the app closes and opens, and after an account in memory saves and loads it"
   },
   {
    "id": "AC18",
@@ -96,7 +96,7 @@
    "text": "Given Srpski or German at 360 px, when a line or the card shows, then every line and the card fit (DT379.4a, 4b, 14c, 14d)"
   }
  ],
- "checks": "Full: a plate goes into My recipes without a question at New recipe and Prepare it, so a test against an account in memory, and the app closed and opened after each write. Unit tests, the build, a new walkthrough (plate-flow.cjs: AC1 to AC18 at 390 and 360), every walkthrough of the Plate and those that answer the screens that change, the German sweep. About 60 minutes.",
+ "checks": "Full: a plate goes into My recipes without a question at New recipe and at a recipe from elsewhere, and a plate is set aside and put back around preparing, so a test against an account in memory, and the app closed and opened after each write and in the middle of preparing. Unit tests, the build, a new walkthrough (plate-flow.cjs: every criterion at 390 and 360), every walkthrough of the Plate and those that answer the screens that go, the German sweep. About 60 minutes.",
  "unchanged": [
   "The plate's foods, its time, its photo, its Draft tag and the dot on Plate.",
   "Meal and day, and what choosing a meal that has passed does (R9). Empty plate under the foods.",
@@ -116,6 +116,7 @@
   "Coach Milan 15:08: on 8a and 8b, something was on the Plate, so we do not know whether I meant to add or to start new; landing on the Plate page we need to clarify that. 15:13: any other option? 15:16: draw both. Way A asks on the Plate with two buttons; Way B starts a new plate with the message and one button, Put them together. Way C (the app decides by the plate's age) not drawn.",
   "Coach Milan 15:25 and 15:26: B is better. Keep Way A on the board, written as an option we brainstormed; we decided to proceed with B. Flow 3 confirmed as Way B.",
   "Coach Milan 15:31, 15:32: does From My recipes in Add foods resolve anything about the screen we are getting rid of? No: Put them together took its job. Moved out to DT380 (it was DT379.9a to 9c); AC11 goes with it.",
-  "Coach Milan 15:39: is there a check and confirmation of the scanned foods, to correct what is not right; and say what the camera sees, so I know what will be added. 15:40 Yes: the check is on the photo screen after Read the plate (11b): Chef Mealan's line, the foods as rows with amounts, Add to my plate. Flow 4 moved to DT380 (15:32)."
+  "Coach Milan 15:39: is there a check and confirmation of the scanned foods, to correct what is not right; and say what the camera sees, so I know what will be added. 15:40 Yes: the check is on the photo screen after Read the plate (11b): Chef Mealan's line, the foods as rows with amounts, Add to my plate. Flow 4 moved to DT380 (15:32).",
+  "Coach Milan 15:48: flow 5 right. 16:05: Prepare it and what was on the Plate are unrelated for me; preparation should be independent of the Plate. 16:09 Yes: Prepare it starts at once with no screen and no message; my plate is set aside and is back, as left, when preparing closes or the meal is recorded; nothing goes to My recipes or Saved for later. Today the cook runs on the Plate (openOnPlateNow), which is why the plate was involved; that stays inside."
  ]
 }

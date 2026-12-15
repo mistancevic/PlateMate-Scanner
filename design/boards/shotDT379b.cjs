@@ -241,6 +241,17 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await note(p.locator(".drawn-check"), "<b>New:</b> the check, on the photo screen. What Chef Mealan sees, each food with its amount to correct and ✕ to leave it out, before anything is added. One button, Add to my plate. This step is about the photo, not about my plate.");
     await mark(p.locator(".add-checked"), TAP); await shot(p, "c-11b"); await p.context().close();
     }
+    if (want("p6")) {
+    // ---- 16:09: preparing is independent of my plate: no screen, no message; my plate is set aside and back after
+    let p = await open(); await toRecipe(p); await p.getByRole("button", { name: /^Prepare it/ }).first().click(); await p.waitForTimeout(1000);
+    await p.getByRole("button", { name: /^Save my plate/ }).click(); await p.waitForTimeout(1200);
+    await p.locator(".bubble.mealan").first().evaluate((e) => { let c = e; while (c.parentElement && !/card|cook|voice/.test(c.className + "")) c = c.parentElement; (c === document.body ? e : c).setAttribute("data-cardtop", "1"); });
+    await note(p.locator("[data-cardtop]"), "<b>New:</b> preparing starts at once: no screen before it, and no message about my plate. Preparing Lentil soup has nothing to do with what is on my Plate. Chicken and rice is set aside, untouched, and is back when I close or finish.", "beforebegin");
+    await mark(p.getByRole("button", { name: /Close/ }).first(), TAP); await shot(p, "s-13b", false); await p.context().close();
+    p = await open();
+    await note(p.locator(".meal-line").first(), "<b>New:</b> after Close, or after the meal is recorded: my plate as I left it, its foods, its name, its time. Nothing went to My recipes or to Saved for later. The dot on Plate stayed the whole time.", "beforebegin");
+    await shot(p, "s-13c"); await p.context().close();
+    }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));
   await b.close(); server.kill(); process.exit(0);
