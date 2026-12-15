@@ -1,7 +1,7 @@
 {
  "id": "DT379",
  "title": "No screen in the way of the Plate: every dialog on the screen where it belongs",
- "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, a photo, New recipe, Prepare it) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. Adding next to my foods is done on the Plate: Add foods. Release 0.4.14",
+ "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, the chat's idea, New recipe, Prepare it) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. What I add on the Plate, in Add foods, joins my plate: a food, a photo, a recipe. Release 0.4.14",
  "rel": "Drawn 15 December 2026; redrawn 13:21: the last question goes too; waiting for Coach Milan's Go",
  "story": "When I work with the Plate, I want no screen in my way unless there is a real choice to make, and to be told in plain words what happened to my plate, so that the flow is not broken and I lose nothing.",
  "ac": [
@@ -67,8 +67,8 @@
   },
   {
    "id": "AC13",
-   "title": "A photo",
-   "text": "Given eggs and oats on the Plate, when I take a photo from elsewhere and tap Read the plate, then no warning and no question; the photo's foods are on a plate of their own, with the line: You put the photo's foods on the Plate. ... Given I open Photo of a meal or a pack in Add foods on the Plate, then its foods join my plate"
+   "title": "A photo, on the Plate",
+   "text": "Given eggs and oats on the Plate, when I open Photo of a meal or a pack in Add foods, take a photo and tap Read the plate, then the photo screen has no warning, nothing is asked after the read, and the photo's foods are on my plate next to eggs and oats (as today's Add to my plate). A photo of foods already on the plate still asks (B152)"
   },
   {
    "id": "AC14",
@@ -82,8 +82,8 @@
   },
   {
    "id": "AC16",
-   "title": "The same plate",
-   "text": "Given a plate, when I add or remove a food on the Plate, then it is still that plate: nothing is asked"
+   "title": "A food joins my plate",
+   "text": "Given a plate, of now or from earlier, when a food comes from Barcode, Label, the search or foods said in words, or I remove one, then it is still that plate: the food joins it, and nothing is asked"
   },
   {
    "id": "AC17",
@@ -93,7 +93,7 @@
   {
    "id": "AC18",
    "title": "Srpski and German",
-   "text": "Given Srpski or German at 360 px, when a line or the card shows, then every line and the card fit (DT379.4a, 4b, 13c, 13d)"
+   "text": "Given Srpski or German at 360 px, when a line or the card shows, then every line and the card fit (DT379.4a, 4b, 14c, 14d)"
   }
  ],
  "checks": "Full: a plate goes into My recipes without a question at New recipe and Prepare it, so a test against an account in memory, and the app closed and opened after each write. Unit tests, the build, a new walkthrough (plate-flow.cjs: AC1 to AC18 at 390 and 360), every walkthrough of the Plate and those that answer the screens that change, the German sweep. About 60 minutes.",
@@ -110,6 +110,7 @@
   "What goes: Did you eat it? with its four buttons (plateIsOld; DT206, DT212, DT314), on the Plate and on Recipe builder. The question before New recipe, Edit recipe, Prep steps (plateAsk only new) and before Prepare it (cookAsk). Your plate is not empty, everywhere (plateAsk, recipeAsk). The warning on the photo screen (B146). The box after Start a new plate, with Open it in My recipes and Undo (DT308.12).",
   "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, New recipe covered by Did you eat it?.",
   "What comes, all in Chef Mealan's white card: plate.sinceLine (a plate from earlier); the line after a new plate started: plate.did, plate.keptAs, plate.notInMeal or plate.staysInMeal; plate.shortName. One new label: From My recipes, in Add foods.",
-  "Coach Milan 13:17: Good; It was not in a meal must be more precise, the meal and the date (now: No meal and day were chosen for it, so it does not count in any day's kcal and protein). 13:20 and 13:21: why is the screen 8b there again; that screen has to go; everything is handled on the screen where the dialog belongs. So Your plate is not empty goes everywhere: from elsewhere a new plate starts, and adding next to my foods is done on the Plate."
+  "Coach Milan 13:17: Good; It was not in a meal must be more precise, the meal and the date (now: No meal and day were chosen for it, so it does not count in any day's kcal and protein). 13:20 and 13:21: why is the screen 8b there again; that screen has to go; everything is handled on the screen where the dialog belongs. So Your plate is not empty goes everywhere: from elsewhere a new plate starts, and adding next to my foods is done on the Plate.",
+  "Coach Milan 13:39: are all the cases aligned? Claude's check, 13:45 Fix: a meal photo with foods on the Plate can only start on the Plate (Add foods), so its foods join (row 11); a food always joins (AC16); the list of My recipes drawn (9b); references corrected. Not drawn, by criteria only: a meal from the Plan and the chat's idea (as row 8), Edit recipe and Prep steps (as row 6)."
  ]
 }

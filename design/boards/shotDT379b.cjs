@@ -181,7 +181,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await shot(p, "q-7b"); await p.context().close();
     p = await open("/plate", true); await shoot(p);
     await p.locator(".plate-waits").first().evaluate((e) => { e.style.display = "none"; });
-    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await note(p.getByRole("button", { name: "Read the plate" }).locator(".."), "<b>New:</b> the warning goes, and nothing asks after the read: the photo's foods get a plate of their own. To add a photo's foods to my plate, I start on the Plate: Add foods, Photo of a meal or a pack."); await shot(p, "q-9a"); await unmark(p);
+    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await note(p.getByRole("button", { name: "Read the plate" }).locator(".."), "<b>New:</b> the warning goes. I started this photo on the Plate, in Add foods, so after the read its foods join my plate and nothing is asked."); await shot(p, "q-9a"); await unmark(p);
     await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await ask(p, "Your plate <b>Eggs and oats</b>, from today, 12:50, is still on the Plate. The photo holds chicken breast ~180 g, rice ~150 g and mixed salad ~90 g. Where should they go?", "Add to my plate: the photo's foods join yours. Start a new plate: they get a plate of their own, and Eggs and oats is saved in My recipes as a Draft.");
     await note(p.locator("section.plate-ask"), "<b>New:</b> the same card for a photo. Remove the photo stays.");
@@ -194,6 +194,21 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await past.evaluate((e, OUT) => { const b = e.cloneNode(true); const walk = (n) => { for (const c of n.childNodes) { if (c.nodeType === 3 && /past meals/.test(c.textContent)) c.textContent = c.textContent.replace(/From my past meals/, "From My recipes"); else walk(c); } }; walk(b); b.classList.add("from-recipes"); b.style.cssText += ";" + OUT + ";margin-top:10px"; e.insertAdjacentElement("afterend", b); }, OUT);
     await note(p.locator(".from-recipes"), "<b>New:</b> the third way to a whole meal in Add foods, next to Photo of a meal or a pack and From my past meals. It lists My recipes in this box, as From my past meals lists my meals; a tap on Lentil soup puts it next to my foods (9b).");
     await mark(p.locator(".from-recipes"), TAP); await shot(p, "r-9a"); await p.context().close();
+    }
+    if (want("f")) {
+    // ---- 13:45 fixes: a photo started on the Plate joins my plate (11b); the list of My recipes in Add foods (9b)
+    let p = await open("/plate", true); await shoot(p); await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
+    await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1500);
+    await note(p.locator(".meal-line").first(), "<b>New:</b> no question after the read. The photo's foods are on my plate, next to eggs and oats, as today's Add to my plate does. A photo of foods already on the plate still asks (B152).", "beforebegin");
+    await shot(p, "p-11b"); await p.context().close();
+    const mk = () => { const x = plate(); x.feedback = [{ id: "fb1", meal: structuredClone(seed.meals[0]), status: "eaten", taste: "", notes: "", createdAt: "2026-12-10T12:30:00", recipeId: "m-lentil" }]; return x; };
+    p = await open("/plate", false, mk); await require(path.join(ROOT, "tests/flows/more.cjs"))(p, "mp"); await p.waitForTimeout(600);
+    await p.getByRole("button", { name: /From my past meals/ }).first().click(); await p.waitForTimeout(900);
+    await p.evaluate(() => { const inp = [...document.querySelectorAll("input")].find((e) => /my meals/i.test(e.placeholder)); if (inp) { inp.placeholder = "Search my recipes"; inp.setAttribute("aria-label", "Search my recipes"); }
+      for (const e of document.querySelectorAll("main *")) for (const c of e.childNodes) if (c.nodeType === 3 && /Thursday/.test(c.textContent)) c.textContent = c.textContent.replace(/Thursday/, "My recipe"); });
+    await p.locator("main").getByText("Lentil soup", { exact: true }).last().evaluate((e, TAP) => { let r = e; for (let k = 0; k < 3 && r.parentElement && r.getBoundingClientRect().width < 250; k++) r = r.parentElement; r.style.cssText += ";" + TAP; }, TAP);
+    await note(p.getByRole("button", { name: "All foods" }).first(), "<b>New:</b> the box lists My recipes, as it lists my past meals today. A tap on Lentil soup puts it next to my foods (9c).", "beforebegin");
+    await shot(p, "r-9b"); await p.context().close();
     }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));
