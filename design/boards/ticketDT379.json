@@ -1,8 +1,8 @@
 {
  "id": "DT379",
  "title": "No screen in the way of the Plate: every dialog on the screen where it belongs",
- "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, the chat's idea, New recipe) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. What I add on the Plate, in Add foods, joins my plate: a food, a photo. Release 0.4.14",
- "rel": "Drawn 15 December 2026; flows 1, 2, 3 (Way B) and 5 confirmed; flow 4 moved to DT380; flow 6 redrawn 16:09; waiting for Coach Milan's Go",
+ "short": "No screen stands before the Plate. A plate from earlier opens as I left it, with one line. A new recipe, or a recipe or meal put on the Plate from elsewhere, starts its own plate at once; my plate is saved in My recipes as a Draft, and a message from Chef Mealan says what was on my Plate, that a new plate started as I asked, where the old one is and whether it counts, with Put them together where that is possible. A photo taken on the Plate is checked, then joins my plate. Preparing a recipe does not touch my plate. Release 0.4.14",
+ "rel": "Drawn 15 December 2026; every flow confirmed by Coach Milan flow by flow (13:55 to 16:34), flow 4 moved to DT380; waiting for his Go",
  "story": "When I work with the Plate, I want no screen in my way unless there is a real choice to make, and to be told in plain words what happened to my plate, so that the flow is not broken and I lose nothing.",
  "ac": [
   {
@@ -73,12 +73,12 @@
   {
    "id": "AC14",
    "title": "A plate in a meal",
-   "text": "Given my plate is In Plan (planned for Lunch, or eaten at Breakfast), when I put a recipe on the Plate, then my plate stays in that meal, and the message's last sentence says: It stays in Lunch today, planned, with its 482 kcal and 51 g protein. (checked on 0.4.13). No Put them together: a plate in a meal is changed from the Plan"
+   "text": "Given my plate is In Plan (planned for Lunch, or eaten at Breakfast), when a new plate starts (AC7, AC10), then my plate stays in that meal, and the message's last sentence says: It stays in Lunch today, planned, with its 482 kcal and 51 g protein. (checked on 0.4.13). No Put them together: a plate in a meal is changed from the Plan"
   },
   {
    "id": "AC15",
    "title": "The name",
-   "text": "Given a plate with no name and five foods, when the Plate asks or a new plate starts, then the card and the line call it Chicken breast, Rice and 3 more, and the Draft in My recipes gets that name. A name over 30 characters is cut at a word with …; the full name stays in My recipes. Nothing already saved is renamed"
+   "text": "Given a plate with no name and five foods, when a new plate starts (AC7, AC10), then the message calls it Chicken breast, Rice and 3 more, and the Draft in My recipes gets that name. A name over 30 characters is cut at a word with …; the full name stays in My recipes. Nothing already saved is renamed"
   },
   {
    "id": "AC16",
@@ -119,6 +119,7 @@
   "Coach Milan 15:39: is there a check and confirmation of the scanned foods, to correct what is not right; and say what the camera sees, so I know what will be added. 15:40 Yes: the check is on the photo screen after Read the plate (11b): Chef Mealan's line, the foods as rows with amounts, Add to my plate. Flow 4 moved to DT380 (15:32).",
   "Coach Milan 15:48: flow 5 right. 16:05: Prepare it and what was on the Plate are unrelated for me; preparation should be independent of the Plate. 16:09 Yes: Prepare it starts at once with no screen and no message; my plate is set aside and is back, as left, when preparing closes or the meal is recorded; nothing goes to My recipes or Saved for later. Today the cook runs on the Plate (openOnPlateNow), which is why the plate was involved; that stays inside.",
   "Coach Milan 16:13: why would I land on the Plate after preparing, and not in Recipes? 16:14 Yes: Close brings me back to the recipe's page, where I started (13c); my plate is seen when I tap Plate (13d).",
-  "Flow 6 confirmed 16:18. Rows 14 and 15 brought in line with Way B: the messages of row 14 carry Put them together (Srpski Stavi ih zajedno, German Zusammenlegen); a plate in a meal (15a) has no button."
+  "Flow 6 confirmed 16:18. Rows 14 and 15 brought in line with Way B: the messages of row 14 carry Put them together (Srpski Stavi ih zajedno, German Zusammenlegen); a plate in a meal (15a) has no button.",
+  "Flow 7 confirmed 16:34, with no button on a plate in a meal. Last check by Claude: five texts corrected (the summary, the Proposed text, AC14, AC15, R11), no picture changed."
  ]
 }
