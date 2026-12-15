@@ -5,6 +5,8 @@
 // which meal, and saves it there, and names no time. The record stays as DT314 and B150 set it.
 // The checks name the acceptance criteria of the boards (DT324 AC1 to AC3, DT325 AC1 to AC3).
 // Changed by story DT307 (0.3.163, board DT307; Coach Milan, Go 19 November 11:36): + Add more stands left of Continue on the Plate, so Continue on the Plate is tapped by its own name (.rv-continue)
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): Did you eat it? and its help line are gone; a
+// plate from an earlier day has one line, with its day and time.
 const start = require("./plate157.cjs");
 const fs = require("node:fs"), path = require("node:path");
 const PORT = "3577";
@@ -30,14 +32,11 @@ const IMG = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "pl
     ok(!has && !JSON.stringify(j).includes("Correct an amount if you know better"), `DT324 AC3: the old line is not in ${f}.json`); }
   // DT325
   const old = (withPhoto) => h.open({ foods: [], seed: (sd) => { sd.items = [{ id: "o1", food: F(sd, "Skyr"), grams: 250, locked: false }, { id: "o2", food: F(sd, "Oats"), grams: 80, locked: false }]; sd.plateAt = "2026-11-14T19:10:00+01:00"; if (withPhoto) sd.photo = { image: IMG, at: "2026-11-14T18:10:00.000Z", who: "now" }; } });
-  const help = async (q) => (await q.locator(".chef-ask > small").last().innerText()).replace(/\s+/g, " ").trim();
-  const REST = "Save for later keeps it to finish another time, and the Plate is free. Keep working on it opens it as it is, and this plate is not asked about again. Clear it empties the plate.";
-  for (const [ac, withPhoto, name] of [["AC1", true, "with a photo"], ["AC2", false, "without a photo"]]) {
-    p = await old(withPhoto); const l = await help(p);
-    ok(/^Ate it asks which meal, and saves it there\. /.test(l) && !/photo's time|time it was started|\d\d:\d\d/.test(l), `DT325 ${ac}: a plate ${name} from Saturday: the help line starts with Ate it asks which meal, and saves it there. and names no time: ${l}`);
-    ok(l.endsWith(REST), `DT325 AC3: ${name}, the sentences about Save for later, Keep working on it and Clear it are as today`);
+  for (const [withPhoto, name, when] of [[true, "with a photo", "yesterday, 19:10"], [false, "without a photo", "yesterday, 19:10"]]) {
+    p = await old(withPhoto); const l = (await p.locator(".plate-since p").innerText()).replace(/\s+/g, " ").trim();
+    ok(l.startsWith(`This plate is from ${when}. No meal and day are chosen for it`) && !/Did you eat it|Ate it asks/.test(await h.main(p).then((x) => x.slice(0, 600))), `DT325, changed by DT379: a plate ${name} from Saturday: one line, no question: ${l}`);
     await p.context().close();
   }
   for (const f of ["sr-Latn", "de"]) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, `../../src/i18n/${f}.json`), "utf8")).screens;
-    ok(["plate.oldHelp", "plate.oldHelpPhoto"].every((k) => j[k] && j[k].text && j[k].text.split(". ")[0].length < 60), `DT325: the two help lines are in ${f}, first sentence with no time`); }
+    ok(!("plate.oldHelp" in j) && !("plate.oldHelpPhoto" in j) && j["plate.sinceLine"]?.text, `DT379: the old help lines are gone from ${f}, the new line is there`); }
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

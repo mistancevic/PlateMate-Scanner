@@ -6,9 +6,9 @@ import { X } from "lucide-react";
 import { ChefLine } from "./ChefLine";
 import { w } from "../words";
 
-export function PlateNote({ children, className = "", onClose, go }: { children: ReactNode; className?: string; onClose?: () => void; go?: { label: string; on: () => void } }) {
+export function PlateNote({ children: text, className = "", onClose, go }: { children: ReactNode; className?: string; onClose?: () => void; go?: { label: string; on: () => void } }) {
   return (
-    <ChefLine className={`plate-note ${className}`.trim()} text={children} beside={onClose && <button type="button" className="icon plate-note-x" aria-label={w("plate.close")} onClick={onClose}><X size={20} /></button>}>
+    <ChefLine className={`plate-note ${className}`.trim()} text={text} beside={onClose && <button type="button" className="icon plate-note-x" aria-label={w("plate.close")} onClick={onClose}><X size={20} /></button>}>
       {go && <div className="plate-note-go"><button type="button" className="pill pill-small" onClick={go.on}>{go.label}</button></div>}
     </ChefLine>
   );

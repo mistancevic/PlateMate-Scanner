@@ -7,6 +7,7 @@ import { bringBack, canTogether, cutName, endNotes, isDishAsIs, keepPlate, nameO
 import { closeCook, startCook, swapIn, swapOut } from "./cooking";
 import { newPlateParts, syncDraft } from "./plateRecipe";
 import { stripPhotos } from "./cloud";
+import { changes, merge, type Known, type Remote, type Up, type Del } from "./records";
 import { looseIn, loosePhotosOf } from "./photos";
 
 const seed = JSON.parse(readFileSync(new URL("../tests/flows/seed.json", import.meta.url), "utf8"));
@@ -120,4 +121,29 @@ test("AC17: through the account and back: the plate kept for Put them together a
 });
 test("the same dish at any size is that dish; another amount of one food is not", () => {
   assert.equal(isDishAsIs(soup.items.map((i) => ({ ...i, grams: i.grams * 3 })), soup.items), true); assert.equal(isDishAsIs([soup.items[0], { ...soup.items[1], grams: 90 }], soup.items), false); assert.equal(isDishAsIs([], []), false);
+});
+
+// ---- through an account in memory and a second phone ----
+function account() {
+  const db: Record<string, Map<string, any>> = { foods: new Map(), recipes: new Map(), cards: new Map() };
+  return { write(ups: Up[], dels: Del[]) { for (const u of ups) db[u.kind].set(u.id, { id: u.id, data: structuredClone(u.data), at: u.at }); for (const d of dels) db[d.kind].set(d.id, { id: d.id, data: null, at: d.at, deletedAt: d.deletedAt ?? d.at, bin: d.bin ?? null }); },
+    read(): Remote { return { foods: [...db.foods.values()], recipes: [...db.recipes.values()], cards: [...db.cards.values()] } as Remote; }, recipe: (id: string) => db.recipes.get(id) };
+}
+function phone(acc: ReturnType<typeof account>, s: any) {
+  const p = { s, known: {} as Known, last: "" };
+  return Object.assign(p, { sync(now: string) { const m = merge(p.s, acc.read(), p.known, p.last || now); p.s = m.state; p.known = m.known; const c = changes(p.s, p.known, now, true); acc.write(c.ups, c.dels); p.known = c.next; },
+    edit(now: string, f: (s: PilotState) => PilotState) { p.s = f(p.s); p.last = now; } });
+}
+test("AC17: the plate kept as a Draft reaches the account and a second phone whole; put together, the copy goes there too, and nothing else", () => {
+  const acc = account(), a = phone(acc, base()); a.sync("2026-12-15T12:00:00");
+  a.edit("2026-12-15T12:05:00", (s) => go(s)); a.sync("2026-12-15T12:05:30");
+  const b = phone(acc, { ...base(), items: [], meals: [] }); b.sync("2026-12-15T12:06:00");
+  const id = a.s.oldPlate!.id, d = b.s.meals.find((m: Meal) => m.id === id)!;
+  assert.equal(d.draft, true); assert.equal(d.title, "Chicken and rice"); assert.deepEqual(d.items.map((i: Ingredient) => [i.food.id, i.grams]), [[chicken.id, 150], [rice.id, 180]]);
+  ok(b.s);
+  a.edit("2026-12-15T12:07:00", together); a.sync("2026-12-15T12:07:30"); b.sync("2026-12-15T12:08:00");
+  assert.deepEqual(a.s.meals.map((m: Meal) => m.id), ["m-soup"]); assert.deepEqual(b.s.meals.map((m: Meal) => m.id), ["m-soup"]); assert.equal(acc.recipe(id).data, null);
+  // preparing writes nothing to My recipes on either phone
+  a.edit("2026-12-15T12:09:00", (s) => setAside(s, { back: "m-soup" })); a.sync("2026-12-15T12:09:30"); b.sync("2026-12-15T12:10:00");
+  assert.equal(b.s.meals.length, 1); assert.equal(bringBack(a.s).items.length, 4);
 });

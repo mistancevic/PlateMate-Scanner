@@ -10,6 +10,8 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the cook is the whole of making it: the ticks and step photos are made in the cook, closing it leads to Today, Go on › opens it again with no question, it ends with Cooked ›, and the meal is logged by I ate it › on Today with the taste and the words given on its page (How was it? ›). The bar, the Make page and the Eat page are gone.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): a plate from yesterday opens as I left it, with
+// one line; Prepare it and Put it on the Plate ask nothing.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -84,9 +86,12 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     ok(st.meals.find((m) => m.id === "m-bowl").stepPicMeta?.[1]?.by === "me", "the step photo is the recipe's step photo, the step had none");
     // ---- 3. leave: the Plate is free, the strip says where it stands ----
     await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1200);
+    // changed by DT379 (AC8): Close leads back to the recipe's page, where the cook was started; Today says where it stands
+    ok(/\/my-recipes/.test(page.url()) && await page.locator(".cook-mode").count() === 0, "DT379 AC8: Close leads back to the recipe");
+    await nav(page, "Today"); await page.waitForTimeout(700);
     // changed by DT373 (0.4.7, board Stories325): on Today the cook is in Today's meals: its meal's row, or its line
     const onToday = ".cook-strip, .open-cook, .today-row.next-cook";
-    ok(/Cooking now(\s·\s)?Chicken rice bowl · step 3 of 4|Chicken rice bowl\s*Cooking now · step 3 of 4/.test(await page.locator(onToday).first().textContent()), "DT312: closing the cook leads to Today: Cooking now, the dish, the step");
+    ok(/Cooking now(\s·\s)?Chicken rice bowl · step 3 of 4|Chicken rice bowl\s*Cooking now · step 3 of 4/.test(await page.locator(onToday).first().textContent()), "DT312: Today: Cooking now, the dish, the step");
     const goal = await page.locator("section.plan").boundingBox(), strip = await page.locator(onToday).first().boundingBox();
     ok(strip.y > goal.y + goal.height - 1, "the strip sits under the My goal block, never above the title");
     await nav(page, "Plate"); await page.waitForTimeout(700);
@@ -113,6 +118,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     st = await store(page);
     ok(await cm.count() === 1 && st.cook.ui.ticks.length === 2 && Object.keys(st.cook.ui.stepPhotos).length === 1, "DT312: Go on › opens the cook again, with no question between; the ticks and the photo are all there");
     await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(1000);
+    await nav(page, "Today"); await page.waitForTimeout(500); // changed by DT379: Close leads back to the recipe
     await page.reload(); await page.waitForTimeout(1200);
     await page.locator(".cook-strip .cs-main, .open-cook .open-go").first().click(); await page.waitForTimeout(1200);
     ok(await cm.count() === 1 && (await store(page)).cook.ui.ticks.length === 2, "the app closed and opened again: nothing lost");
@@ -160,10 +166,10 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     const PLATE = { items: [{ id: "a", food: items[0].food, grams: 170, locked: false }, { id: "b", food: peas, grams: 150, locked: false }, { id: "c", food: items[1].food, grams: 80, locked: false }], title: "", plateAt: "2026-11-01T13:11:00" };
     ({ ctx, page } = await open(PLATE, "2026-11-02T00:42:00"));
     await nav(page, "Plate"); await page.waitForTimeout(800);
-    ok(/Your plate from yesterday, 13:11\. Chicken breast, peas and basmati rice\. Did you eat it\?/.test(await main()), "a plate from earlier opens on one question, Chef Mealan's line");
-    ok(await page.locator(".plate-card").count() === 0, "the question shows alone; the foods wait behind it");
-    ok(await page.getByRole("button", { name: "Ate it" }).count() === 1 && await page.getByRole("button", { name: "Keep working on it" }).count() === 1 && await page.getByRole("button", { name: "Clear it" }).count() === 1, "Ate it, Save for later, Keep working on it, Clear it");
-    await page.getByRole("button", { name: "Save for later" }).click(); await page.waitForTimeout(700);
+    ok(/This plate is from yesterday, 13:11\. No meal and day are chosen for it/.test(await main()) && !/Did you eat it\?/.test(await main()), "changed by DT379: a plate from earlier opens as I left it, with one line");
+    ok(await page.locator(".plate-card").count() === 1 && await page.locator(".chef-ask").count() === 0, "changed by DT379: the foods show; nothing asks");
+    // a plate saved for later before 0.4.14 is still listed, with Continue (DT379 AC17)
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.later = [{ id: "l-old", at: s.plateAt, kind: "plate", plate: { items: s.items, title: "", plateAt: s.plateAt, portion: null } }]; s.items = []; s.plateAt = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1200);
     ok(/Saved for later/.test(await page.locator(".later-card").textContent()) && /yesterday, 13:11 · 3 foods/.test(await page.locator(".later-card").textContent()), "it waits at the top of the Plate, with Continue");
     ok(await page.locator(".plate-card").count() === 1 && (await store(page)).items.length === 0, "the Plate is free");
     // DT227 (0.3.61, board Stories167): Remove in sight, with one more tap
@@ -175,20 +181,17 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     await page.getByRole("button", { name: "Continue" }).click(); await page.waitForTimeout(700);
     st = await store(page);
     ok(st.items.length === 3 && !(st.later ?? []).length, "Continue puts it back");
-    ok(/Did you eat it\?/.test(await main()), "back as it was, from yesterday, so it asks again");
-    await page.getByRole("button", { name: "Keep working on it" }).click(); await page.waitForTimeout(600);
-    ok(await page.locator(".plate-card").count() === 1 && !/Did you eat it\?/.test(await main()), "Keep working on it opens it as it is");
+    ok(/This plate is from yesterday, 13:11\./.test(await main()), "back as it was, from yesterday, with its line");
     await nav(page, "Today"); await page.waitForTimeout(400); await nav(page, "Plate"); await page.waitForTimeout(600);
-    ok(!/Your plate from yesterday/.test(await main()), "and that plate is not asked about again");
+    ok(/This plate is from yesterday/.test(await main()) && (await store(page)).items.length === 3, "the line stays while the plate is as I left it");
     // ---- 9. Prepare it never adds to a plate ----
     await toRecipe(page);
     await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(900);
-    ok(/Chicken rice bowl starts on its own plate\. Shall I save yours for later, or clear it\?/.test(await main()), "Prepare it with foods on the Plate: save yours for later, or clear it");
-    await page.getByRole("button", { name: "Save my plate for later" }).click(); await page.waitForTimeout(1200);
-    st = await store(page);
-    ok(st.cook && st.cook.inView && st.items.length === 4 && st.later?.length === 1 && await page.locator(".cook-mode").count() === 1, "the recipe on its own plate, cooking; your plate waits for later");
-    await page.locator(".cook-mode button").filter({ hasText: "Close" }).first().click(); await page.waitForTimeout(300);
-    await page.getByRole("button", { name: /Back to the plate|‹/ }).first().click().catch(() => {}); await page.waitForTimeout(500);
+    await page.waitForTimeout(600); st = await store(page);
+    ok(st.cook && st.cook.inView && st.items.length === 4 && !(st.later ?? []).length && st.cook.free.items.length === 3 && await page.locator(".cook-mode").count() === 1, "changed by DT379: the recipe on its own plate, cooking at once; my plate is set aside, not in Saved for later");
+    await page.locator(".cook-mode button").filter({ hasText: "Close" }).first().click(); await page.waitForTimeout(900);
+    await nav(page, "Plate"); await page.waitForTimeout(700);
+    ok((await store(page)).items.length === 3, "Close, then Plate: my plate is back");
     ok(await page.locator(".later-card").count() === 0, "DT227: Saved for later stays off a Plate that is being worked on");
     await ctx.close();
     // ---- DT227: a recipe with a draft on the Plate points to it ----
@@ -204,10 +207,8 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     await page.setViewportSize({ width: 360, height: 780 });
     await toRecipe(page);
     await page.getByRole("button", { name: "Put it on the Plate" }).click(); await page.waitForTimeout(900);
-    ok(/The recipe is .+, from My recipes: \d+ foods?\./.test(await page.locator(".plate-ask .chef-line").first().textContent()) && /Add it to your plate, or start a new plate\?/.test(await page.locator(".plate-ask .pa-ask-q").textContent()), "the plate question: Chef Mealan says what arrives, and the question stands under his line");
-    const box = await page.locator(".plate-ask").boundingBox(), btns = await page.locator(".plate-ask .ca-go button").evaluateAll((bs) => bs.map((x) => { const r = x.getBoundingClientRect(); return [r.left, r.right, r.top]; }));
-    ok(btns.length === 2 && btns.every(([l, r]) => l >= box.x - 1 && r <= box.x + box.width + 1) && btns[1][2] > btns[0][2], "its buttons stay inside, one under the other");
-    ok(await page.locator(".plate-card").count() === 0, "and it shows alone");
+    const box = await page.locator(".plate-note").boundingBox(), go = await page.locator(".plate-note-go button").boundingBox();
+    ok(await page.locator(".plate-ask").count() === 0 && /was on your Plate\. You put .+ on the Plate, so this is a new plate\./.test(await page.locator(".plate-note").innerText()) && go.x >= box.x && go.x + go.width <= box.x + box.width && await page.locator(".plate-card").count() === 1, "changed by DT379: no question; the message and Put them together fit at 360 px, and the plate shows");
     await ctx.close();
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }

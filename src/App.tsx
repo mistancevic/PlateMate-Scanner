@@ -2377,7 +2377,8 @@ export default function App() {
     // DT133 (0.2.113): one portion of a plate of several, the rest kept on Today
     ateNow: (meal: Meal, slot: Feedback["slot"] | null, x: { photo?: string | null; half?: boolean; at?: string; portions?: number; stay?: boolean; same?: "both" | Feedback; part?: number; back?: boolean; line?: string; quiet?: boolean }) => {
       // B150 (0.3.160): one day per record: a time of another day than the meal's day gives way to the meal's own time
-      const now = (x.at && slot && ymd(new Date(x.at)) !== slot.date ? mealAt(slot.date, slot.time) : x.at) ?? new Date().toISOString();
+      // DT379 (0.4.14): with no time given, a meal of another day is logged on its day too, never on today
+      const now = slot && ymd(x.at ? new Date(x.at) : new Date()) !== slot.date ? mealAt(slot.date, slot.time) : x.at ?? new Date().toISOString();
       // DT285: the same photo already a meal of that day: Update that meal, or Keep both
       const earlier = !x.same && x.photo ? samePhotoMeal(state.feedback, [x.photo], now) : null;
       if (earlier) { setSameAsk({ earlier, update: () => screenProps.ateNow(meal, slot, { ...x, same: earlier }), both: () => screenProps.ateNow(meal, slot, { ...x, same: "both" }) }); return false; }

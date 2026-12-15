@@ -36,6 +36,12 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Breakfast", ".meal-sheet").click(); await t(p, 1300); s = await h.st(p);
     ok(s.feedback.length === 1 && s.feedback[0].slot?.name === "Breakfast" && s.feedback[0].status === "eaten" && /In Plan/.test(await h.body(p)) && await p.locator(".plate-since").count() === 0, "AC3: Breakfast chosen: In Plan, eaten at its time, and the line is gone" + at);
     await snap(p, "ac3"); await p.context().close();
+    // the same for every plate from earlier: a recipe that came in by a link, whose one way to a meal was Did you eat it?
+    p = await open((sd) => { const items = [{ id: "c1", food: F(sd, /^Chicken breast/), grams: 150, locked: false }, { id: "c2", food: F(sd, /^Rice/), grams: 180, locked: false }]; return { items, title: "Link bowl", fromRecipe: "m-i", plateAt: "2026-11-14T12:11:00.000Z", meals: [{ id: "m-i", title: "Link bowl", items, portion: 330, makes: { n: 1, unit: "portions" }, savedAt: "2026-11-01T10:00:00Z", steps: ["Cook."], source: { from: "link", name: "Blog", at: "2026-11-01T10:00:00Z" } }] }; });
+    ok(/^This plate is from yesterday, 13:11\./.test(await say(p, ".plate-since")), "AC2: a recipe from a link, on the Plate since yesterday: the same line" + at);
+    await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Lunch", ".meal-sheet").click(); await t(p, 1300); s = await h.st(p);
+    ok(s.feedback.length === 1 && s.feedback[0].slot?.date === "2026-11-14" && s.feedback[0].slot.slotId === "lunch" && /In Plan/.test(await h.body(p)) && await p.getByRole("button", { name: /^Prepare it/ }).count() === 1, "AC3: yesterday's Lunch chosen: it counts there, In Plan; one Prepare it" + at);
+    await reopen(p); ok((await h.st(p)).feedback.length === 1, "AC3: the same after the app closes and opens" + at); await p.context().close();
     // ---- AC4: a change ends the line, for good
     p = await open(OLD); await p.getByLabel(/^Remove|^Take/).first().count(); await h.addFood(p, "Banana"); await h.closeMore(p); s = await h.st(p);
     ok(s.items.length === 6 && await p.locator(".plate-since").count() === 0 && !GONE.test(await h.main(p)), "AC4, AC16: a food joins the plate from earlier, nothing is asked, and the line is gone" + at);
@@ -48,7 +54,9 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     p = await open({ photo: { image: JPG, at: "2026-11-14T12:11:00.000Z", unsure: null }, plateAt: "2026-11-14T12:11:00.000Z" });
     ok(/^This plate is from yesterday, 13:11\. /.test(await say(p, ".plate-since")) && !GONE.test(await h.main(p)), "AC6: a plate from a photo of yesterday: " + (await say(p, ".plate-since")).slice(0, 45) + at);
     await p.locator(".meal-line .plan-line-pen").first().click(); await t(p);
-    ok(/14/.test((await p.locator(".pcal-day.on").first().innerText()).replace(/\s+/g, " ")) || /Yesterday|Saturday|Sat/i.test(await p.locator(".pcal-day.on").first().innerText()), "AC6: Meal and day opens on that day: " + (await p.locator(".pcal-day.on").first().innerText()).replace(/\s+/g, " ") + at); await p.context().close();
+    ok(/14/.test((await p.locator(".pcal-day.on").first().innerText()).replace(/\s+/g, " ")) || /Yesterday|Saturday|Sat/i.test(await p.locator(".pcal-day.on").first().innerText()), "AC6: Meal and day opens on that day: " + (await p.locator(".pcal-day.on").first().innerText()).replace(/\s+/g, " ") + at);
+    await h.row(p, "Lunch").click(); await t(p, 1200); await p.locator(".pe-ate").click(); await t(p, 1200); s = await h.st(p);
+    ok(s.feedback.length === 1 && s.feedback[0].slot?.date === "2026-11-14" && s.feedback[0].slot.slotId === "lunch" && s.feedback[0].hasPhoto && new Date(s.feedback[0].createdAt).toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" }) === "2026-11-14", "AC6: yesterday's Lunch, then Ate it: it is there, with its photo" + at); await p.context().close();
 
     // ---- AC7: New recipe at once, from a long press on Plate
     const newRecipe = async (p) => { const r = await p.locator('nav.bottom-nav [data-nav="plate"]').boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await t(p, 700); await p.mouse.up(); await t(p, 400); await p.locator('.hold-menu[data-hold="plate"] [data-tile="new"]').click(); await t(p, 1200); };

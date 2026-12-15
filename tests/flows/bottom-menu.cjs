@@ -6,6 +6,8 @@
 // What should I eat now?, What's left today?, Show me how. A coach's Clients is the first row of the menu ☰, with what waits,
 // and the ☰ button carries the count. AC1 to AC12 at 390 and 360 px; Srpski and German at 360 px. Nothing stored changes:
 // the plate's foods are there after the app closes and opens.
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): New recipe with foods on the plate opens
+// Recipe builder at once; the plate is kept in My recipes as a Draft.
 const start = require("./plate157.cjs");
 const chef = require("./chef.cjs");
 (async () => {
@@ -77,9 +79,9 @@ const chef = require("./chef.cjs");
       await chef.tile(p, "plate", "label", 1400);
       ok(await p.locator(".camera-modal").count() === 1 && (await p.locator(".cam-modes button[aria-pressed=true]").innerText()).trim() === "Label", "AC7: Label opens the camera in Label mode" + at);
       await p.locator(".cam-round").first().click(); await p.waitForTimeout(500);
-      // New recipe with Skyr and Oats on the plate: the Plate asks first, as New recipe from Recipes does (DT364); nothing is lost
+      // New recipe with Skyr and Oats on the plate: Recipe builder at once, and nothing is lost (DT379 AC7)
       await chef.tile(p, "plate", "new", 1300);
-      ok(/\/plate/.test(p.url()) && await p.locator(".plate-ask").count() >= 1 && (await h.st(p)).items.length === 2, "AC7: New recipe with foods on the plate: the Plate asks first; Skyr and Oats stay" + at);
+      { const s = await h.st(p); ok(/\/plate/.test(p.url()) && await p.locator(".plate-ask").count() === 0 && s.items.length === 0 && s.builder?.door === "new" && s.meals.some((m) => m.draft && m.items.length === 2) && await p.locator(".plate-note").count() === 1, "AC7, changed by DT379: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats are a Draft in My recipes, and the message says so" + at); }
       // AC8: a hold on Chef, from Today
       await p.goto(h.U + "/today"); await p.waitForTimeout(1200);
       await chef.hold(p, 400, "chef");

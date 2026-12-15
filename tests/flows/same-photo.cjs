@@ -4,6 +4,8 @@
 // Changed by story DT314 (0.3.159, board Stories251; Coach Milan, Go 18 November 15:56): Ate it on a plate from earlier
 // opens the calendar on the plate's day with the nearest meal marked; the walkthrough taps that marked meal, and the
 // question about the same photo then comes as before.
+// Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): Did you eat it? is gone; the meal is chosen in
+// Meal and day, and Ate it under the plate logs it there (as a photo's plate always did).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -36,13 +38,15 @@ const PORT = "3502", U = `http://127.0.0.1:${PORT}`;
     return { ctx, page };
   };
   const st = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-  const ateIt = (page) => page.locator(".chef-ask").getByRole("button", { name: "Ate it", exact: true });
-  const ateRow = async (page) => { await ateIt(page).click(); await page.waitForTimeout(400); await page.locator(".old-ate-cal .pcal-row.on").click(); };
+  const line = (page) => page.locator(".plate-since");
+  const ateRow = async (page) => { await page.locator(".pe-ate").click(); await page.waitForTimeout(500); await page.locator(".plate-end .pcal-row.on").click(); await page.waitForTimeout(700);
+    // the photo's own question on the page: how much of it; then Done
+    if (await page.locator(".mp-done").count()) { await page.locator('.mp-say .pa-chips [role="radio"], .pa-chips [role="radio"]').first().click(); await page.waitForTimeout(300); await page.locator(".mp-done").click(); await page.waitForTimeout(700); } };
   const Y = "2026-11-11T09:08:00.000Z";
   try {
     // ---- Update that meal ----
     let { ctx, page } = await open([logged(Y)]);
-    ok(await ateIt(page).count() === 1, "the Plate asks about yesterday's plate: Did you eat it?");
+    ok(await line(page).count() === 1 && await page.locator(".chef-ask").count() === 0, "changed by DT379: yesterday's plate has one line, no question");
     await ateRow(page); await page.waitForTimeout(500);
     const ask = page.locator(".same-ask");
     ok(await ask.count() === 1 && /This photo is already a meal of Wednesday\./.test(await ask.innerText()), "Ate it asks first: " + (await ask.innerText().catch(() => "")).replace(/\n/g, " | ").slice(0, 120));
@@ -67,7 +71,7 @@ const PORT = "3502", U = `http://127.0.0.1:${PORT}`;
     await ateRow(page); await page.waitForTimeout(500);
     await page.locator(".same-ask").getByRole("button", { name: "Back" }).click(); await page.waitForTimeout(500);
     s = await st(page);
-    ok(s.feedback.length === 1 && s.items.length === 3 && await page.locator(".same-ask").count() === 0 && await ateIt(page).count() === 1, "Back: nothing saved, the Plate asks again");
+    ok(s.feedback.length === 1 && s.items.length === 3 && await page.locator(".same-ask").count() === 0 && await page.locator(".plate-card").count() === 1, "Back: nothing saved, the plate is there");
     await ctx.close();
     // ---- another day: nothing asked ----
     ({ ctx, page } = await open([logged("2026-11-10T09:08:00.000Z")]));
@@ -78,7 +82,7 @@ const PORT = "3502", U = `http://127.0.0.1:${PORT}`;
     // ---- Srpski and German ----
     for (const [lang, width] of [["sr-Latn", 390], ["de", 360]]) {
       ({ ctx, page } = await open([logged(Y)], width, lang));
-      await page.locator(".chef-ask .ca-go .pill-primary").first().click(); await page.waitForTimeout(400); await page.locator(".old-ate-cal .pcal-row.on").click(); await page.waitForTimeout(500);
+      await ateRow(page); await page.waitForTimeout(500);
       const t = await page.locator(".same-ask").innerText();
       ok(!/This photo|Update that meal|Keep both|Back\b|Wednesday/.test(t) && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${lang}: in the language, fits ${width} px: ` + t.replace(/\n/g, " | ").slice(0, 110));
       await ctx.close();

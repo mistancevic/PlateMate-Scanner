@@ -1631,7 +1631,10 @@ export function JourneyScreen(p: AppApi) {
   // It stands here, before the first early return (Chef Mealan's ideas, below), because it holds an effect.
   // a photo that joins a plate already logged or planned this way leaves it as it is: the plate stays that meal
   const liveBound = !!stateAll.recorded?.live || !!stateAll.plannedAt;
-  const liveBase = (!stateAll.photo || liveBound) && !(imported && rec) && !(p.recordNow && !p.recordNow.live);
+  // DT379 (0.4.14, AC3): Did you eat it? was the one way to log a recipe that came in, left on the Plate from earlier. Its
+  // meal is now chosen in Meal and day like any plate's, and that counts it (R9)
+  const fromEarlier = plateOldOf({ ...stateAll, plateAsked: undefined });
+  const liveBase = (!stateAll.photo || liveBound) && (!(imported && rec) || liveBound || (fromEarlier && !stateAll.photo)) && !(p.recordNow && !p.recordNow.live);
   const liveOn = liveBase && p.pick !== "exploring" && (!p.filling || p.filling.by === "line");
   const liveSet = liveOn ? mealSet : null;
   const liveSlot: Slot | null = !liveSet ? null : p.filling ? daySlots.find((x) => x.id === p.filling!.slotId) ?? null : pickSlot;
@@ -2059,7 +2062,8 @@ export function JourneyScreen(p: AppApi) {
   };
   // the photo's own day and time, when you said you ate it then: the calendar opens there and marks the guess
   const photoOf = state.photo ?? joinedPhoto;
-  const photoThen = photoOf && photoOf.who === "ate" && ymd(new Date(photoOf.at)) <= todayKey ? new Date(photoOf.at) : null;
+  // DT379 (0.4.14): a photo taken in the app and left from earlier too: its meal is of its own day (Did you eat it? opened there)
+  const photoThen = photoOf && (photoOf.who === "ate" || (fromEarlier && photoOf.who !== "idea")) && ymd(new Date(photoOf.at)) <= todayKey ? new Date(photoOf.at) : null;
   const endGuess = (() => {
     if (!endCal || endCal.kind !== "ate") return null;
     const at = photoThen ?? new Date(), date = ymd(at), info = calInfo(date), id = calGuess(info.slots, info.eaten, at);
@@ -2139,7 +2143,8 @@ export function JourneyScreen(p: AppApi) {
   const endEl = plateEnd({ calendar: endCalendar, open: endCal?.kind ?? null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => endOpen("plan"), onAte: () => endOpen("ate"), ...savedLink });
   // B151: the end of a plate you build yourself has no question: Prepare it (or Prepare it again), and Save it to My recipes
   const liveEndShown = liveOn && step === "in" && items.length > 0;
-  const liveEndEl = plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {}, ...savedLink,
+  // DT379: a recipe that came in keeps its own end (its steps, Prepare it) also in a meal: one Prepare it, not two
+  const liveEndEl = imported && rec ? null : plateEnd({ calendar: null, open: null, saved: plateSaved, savedAs: savedAsName, onSave: saveIt, onPlan: () => {}, onAte: () => {}, ...savedLink,
     // DT371 (0.4.5, AC1): nothing to finish and nothing pinned. Eat it › is gone: the pencil puts the plate in its meal. A
     // plate that needs cooking keeps Prepare it ›, in the flow of the page, not pinned (the start of cooking, DT312)
     live: { prepare: madeBy && items.length > 0 ? null : readyNow() ? null : livePrepare, label: w("plate.startCooking"), inFlow: true } });
@@ -2183,7 +2188,7 @@ export function JourneyScreen(p: AppApi) {
   const mpSayLite = !!state.photo && state.photo.who !== "idea" && items.length > 0 && !p.filling && !p.recordNow && unset;
   // the end shows on a plate with foods that is yours to decide: no meal set, or set with the pencil. Not a recipe as
   // mapped, a plate kept as Just looking, a plate already recorded, or a meal opened from Plan (those keep their buttons)
-  const endShown = !liveOn && step === "in" && items.length > 0 && !(imported && rec) && state.photo?.who !== "idea" && p.pick !== "exploring" && !p.recordNow && (!p.filling || p.filling.by === "line") && !mpSay;
+  /* DT379: with a photo, from earlier, a recipe has Ate it here too */ const endShown = !liveOn && step === "in" && items.length > 0 && (!(imported && rec) || (fromEarlier && !!state.photo)) && state.photo?.who !== "idea" && p.pick !== "exploring" && !p.recordNow && (!p.filling || p.filling.by === "line") && !mpSay;
   const canScale = pd !== null && pdRef !== null && !tooBig;
   // DT349 (board B168 and DT349): the Plate's card is PdCard, the same component a recipe page uses (design rule D14)
   // DT364 A (0.3.218, board Stories320.6c): an empty plate shows the PD card complete in grey; its line takes you to the food search
@@ -2752,7 +2757,7 @@ export function JourneyScreen(p: AppApi) {
           {imported && rec ? (<>
             {/* PF A6 (0.2.35, Milan 23:11 and 23:21 on 17 October, back after the 0.2.27 revert): Make it as it is is not Chef
                 Mealan's work, so no hat; the two ways are his, so both carry it. Wording and icons only: the ways work as before. */}
-            <button className="pill pill-primary pill-wide" onClick={keepAsIs}>{w("plate.startCooking")}</button>
+            <button className="pill pill-primary pill-wide" onClick={liveRec || livePlan ? livePrepare : keepAsIs}>{w("plate.startCooking")}</button>
             {way && <button className="pill pill-wide" onClick={backToOriginal}>{w("make.backToTheOriginal")}</button>}
             {!way && pd !== null && pdRef !== null && pd < pdRef - 0.05 && p.ai.on && (
               <div className="in-ways">
