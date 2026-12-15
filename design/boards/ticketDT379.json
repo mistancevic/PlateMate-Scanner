@@ -1,0 +1,65 @@
+{
+ "id": "DT379",
+ "title": "A plate from an earlier meal opens as it is: no screen over the Plate",
+ "short": "The screen Did you eat it? with Ate it, Save for later, Keep working on it and Clear it goes. A plate from earlier opens as left, Draft, with one line from Chef Mealan above Meal and day. Release 0.4.14",
+ "rel": "Drawn 15 December 2026; waiting for Coach Milan's Go",
+ "story": "When I come back to a plate I left, I want to see it and go on, so that a question about it does not stand between me and what I came to do.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The plate, as I left it",
+   "text": "Given quark, whey, milk, chicken and rice on the plate since 12:58, in no meal, at 23:31, when I tap Plate, then the Plate shows those foods, Draft, the PD card and Meal and day; no Did you eat it? and no four buttons"
+  },
+  {
+   "id": "AC2",
+   "title": "One quiet line",
+   "text": "Given AC1, when I look above Meal and day, then Chef Mealan's line says On your plate since today, 12:58. If you ate it, choose its meal., with no button"
+  },
+  {
+   "id": "AC3",
+   "title": "Ate it is choosing its meal",
+   "text": "Given AC2, when I choose Lunch in Meal and day, then the plate is In Plan, eaten at 13:45 (R9, as today), and the line is gone"
+  },
+  {
+   "id": "AC4",
+   "title": "A change ends the line",
+   "text": "Given AC2, when I add, remove or change a food, then the line is gone and does not come back for this plate"
+  },
+  {
+   "id": "AC5",
+   "title": "Recipe builder too",
+   "text": "Given a recipe I started at 12:58 in Recipe builder, foods and no save, when I open the Plate at 23:31, then Recipe builder shows my recipe, its name field and its Steps card, with the same line; no screen over it"
+  },
+  {
+   "id": "AC6",
+   "title": "From a photo",
+   "text": "Given a plate from a photo taken yesterday at 13:11, when I open the Plate, then the line says On your plate since yesterday, 13:11, and Meal and day opens on that day"
+  },
+  {
+   "id": "AC7",
+   "title": "Nothing lost",
+   "text": "Given plates saved for later before 0.4.14, when I open the Plate empty, then they are still listed with Continue; and the plate of AC1 is the same after the app closes and opens"
+  },
+  {
+   "id": "AC8",
+   "title": "Srpski and German",
+   "text": "Given Srpski or German at 360 px, when the line shows, then it fits: Tanjir od danas, 12:58. Ako je pojeden, izaberi njegov obrok. / Seit heute, 12:58 auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit."
+  }
+ ],
+ "checks": "Middle: the Plate; nothing stored changes in form (the line ends by the plate's mark of 0.3.47, plateAsked). Unit tests, the build, a new walkthrough (plate-earlier.cjs: AC1 to AC8 at 390 and 360, the app closed and opened), every walkthrough of the Plate and the 20 that answer the old screen (old-plate-ate, cook-old-ate, same-photo, served, read-end and others: moved to Meal and day, Empty plate or the plate itself), the German sweep (one new line). About 25 minutes.",
+ "unchanged": [
+  "The plate's foods, its time, its photo, its Draft tag and the dot on Plate.",
+  "Meal and day, and what choosing a meal that has passed does (R9).",
+  "Empty plate under the foods.",
+  "Plates saved for later before this release: listed on the empty Plate with Continue, as today.",
+  "The question on a new photo or a recipe brought onto a plate with foods (Add to this plate or Start a new one): another screen, not this one."
+ ],
+ "details": [
+  "Coach Milan, 15 December 2026, 07:34: this is the screen I referred to earlier as annoying and distracting from the flow; it is more an informative screen than part of the process and the flow; what can we do to regulate the UX flow. 07:37: Draw.",
+  "What goes: the section .chef-ask for a plate from an earlier meal in JourneyScreen.tsx (plateIsOld: over 3 hours or another day, in no meal, not yet marked), with Ate it, Save for later, Keep working on it, Clear it and the help line (DT206, DT212, DT314). It goes against R9 (3.0): no button for eating on the Plate; a Draft waits, with the dot on Plate.",
+  "What comes: one line, plate.sinceLine, in Chef Mealan's card above Meal and day: On your plate since {when}. If you ate it, choose its meal. {when} is the day word and time the app has (today, 12:58; yesterday, 13:11; Friday, 13:11). Srpski: Tanjir od {when}. Ako je pojeden, izaberi njegov obrok. (no he or she). German, Beta: Seit {when} auf deinem Teller. Wenn du ihn gegessen hast, wähle seine Mahlzeit.",
+  "The line ends by the mark the plate already has (plateAsked, which Keep working on it set): a change on the plate or a meal chosen sets it.",
+  "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, Recipe builder covered by the same screen.",
+  "The board's new screens are the real Plate, main 0.4.13, with the plate marked, and the line drawn in."
+ ]
+}
