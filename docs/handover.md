@@ -46,9 +46,9 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT380, From My recipes in Add foods, waits for its board: draw it, then ask me "Go on DT380?".
+Next: DT380, From My recipes in Add foods. It is drawn (board Stories334, canvas Page 6) and waits for my Go: ask me "Go on DT380?" before any code. It changes one sentence of the product model (R11, 3.5): with the Go the model is written first, then code.
 
-Where things stand: main holds 0.4.3 to 0.4.15; I start Preview and Promote. 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. 0.4.15 had a light run; the full run of the day is still to do.
+Where things stand: main holds 0.4.3 to 0.4.15; I start Preview and Promote. 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. The full run on 0.4.15 passed: 280 of 280.
 
 After DT380, each after its own board and Go: DT375 (Prepare it starts from the meal in the Plan and on Today), slice E, F3.
 
@@ -86,17 +86,23 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 15 December 2026, 22:00 (B184 merged as 0.4.15)
+## State, 15 December 2026, 23:40 (DT380 drawn, waiting for its Go; B184 merged as 0.4.15, full run passed)
+
+- **DT380 drawn** (22:19, his words: Draw and then the full run) as board Stories334, canvas Page 6, no app code. Add foods on a plate with foods gets a third row, From My recipes. The box lists My recipes as food rows: picture, name, one serving's kcal and PD, 1 of 4, Draft, + Add on the right. One tap puts one serving next to my foods on the same plate, as the dish mark Put them together gives today (asDish); the row says ✓ On plate and a tap takes it off. 11 ACs, checks Middle, release 0.4.16. Product model 3.5: in R11, What I add on the Plate joins my plate: a food, a photo, a recipe of mine from Add foods.
+- Found while drawing, in 0.4.15: Chef Mealan's card on the Plate questions every ingredient, also one inside a dish (the olive oil of a Tzatziki), and offers to take it out (ingredientsOn in JourneyScreen.tsx). Part of DT380 as AC9; he was told at 22:27.
+- Not in DT380, by the board: an empty plate keeps its two ways; Recipe builder has no third row; recipes from others are not listed.
+- **Full run on 0.4.15: 280 of 280** (docs/qa/runs/0.4.15.json, 68 minutes). In the first pass 278: plate-landing expected Fit to my target as wide as the PD card and follows B184 now; no-tester-names read the light record and passed when run again.
+- Next: "Go on DT380?". Then DT375, slice E, F3.
+
+### B184, merged 15 December 2026, about 21:35
 
 - Go on B184 at 21:02 ("Go"). **0.4.15 (B184)** merged into main as 09d105defd, branch pm415. Board Stories333 (canvas Page 6) is marked built. Product model: no change; design rule D14: not one word changed (his word, 19:26).
 - What it does: on the Plate the PD card goes to the edges of the white card, with straight corners. On a recipe's, a meal's, a member's page and a recipe read from a link it keeps its width and round corners, 16 px inside in place of 20. The number stands on the left, under PD. It keeps 84 px where there is room and takes the biggest size that fits where there is not, 12 px from Energy, Weight and Protein. The three are exactly as high as its digits, at every size.
 - src/pdFit.ts (new): pdSize and pdPitch (plain numbers, tested) and levelPdCard (measures the card and sets the sizes). components/PdCard.tsx calls it when a number or the language changes, when the card gets another width and when the font arrives; the empty marks .pd-foot give the foot of the digits. The grey dashed card (pd-empty) is not touched. Styles after .pd-num in src/index.css.
 - Checks Light: 896 unit tests (4 new in src/dt184.test.ts), the build, 20 of 20 walkthroughs (docs/qa/runs/0.4.15.json, reduced). New: pd-fit (PORT 3671), with the helper pd-level, which reads the drawn pixels: English, Srpski, German, 390, 360, 320 px, PD 25.0, 23.9, 19.9, 16.9, 13.3, 5.4, 4.0, level within 1 px. member-page and recipe-import check their own card with it. Moved: plate-look (the card is now 16 px wider than the empty state on each side).
 - The checks cannot show: a real phone with a bigger text size set in its own settings.
-- The full run of the day is not done on 0.4.15 (0.4.14 had a full run the same day, 279 of 279).
 - Nothing stored, calculated or said changes. The language tables are not republished: no word changed.
 - Found, not in the ticket, both the same in 0.4.14: (1) the numbers table that opens under the PD card is too wide on a small phone: at 320 px the page gets 26 px wider than the screen, and at 360 px its last column stands partly outside its box; (2) a meal's page heads its PD card "The whole recipe", though it is a meal. He decides whether they become tickets.
-- Next: DT380 to draw; DT375, slice E, F3.
 
 ## Before that, 15 December 2026, 19:15 (DT379 merged as 0.4.14)
 
