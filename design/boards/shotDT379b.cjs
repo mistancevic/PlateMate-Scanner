@@ -54,7 +54,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     const t = document.createElement("p"); t.style.cssText = "flex:1;margin:0"; t.innerHTML = text; row.appendChild(t);
     row.insertAdjacentHTML("beforeend", '<button type="button" class="icon" aria-label="Close" style="flex:none;background:none;border:0;padding:0;color:#53627f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>');
     d.appendChild(tag); d.appendChild(row);
-    if (add) { const r2 = document.createElement("div"); r2.style.cssText = "display:flex;justify-content:flex-end;margin-top:10px"; r2.innerHTML = '<button type="button" class="pill pill-small add-mine">' + (add === true ? "Add to my plate" : add) + '</button>'; d.appendChild(r2); }
+    if (add) { const r2 = document.createElement("div"); r2.style.cssText = "display:flex;justify-content:flex-end;margin-top:10px"; r2.style.gap = "8px"; r2.style.flexWrap = "wrap"; r2.innerHTML = (add === true ? ["Add to my plate"] : [].concat(add)).map((l) => '<button type="button" class="pill pill-small add-mine">' + l + '</button>').join(""); d.appendChild(r2); }
     e.insertAdjacentElement(where, d); }, [where, text, add, OUT]);
   // B (Coach Milan 12:36): with foods on the Plate, the door shows both choices where I act
   const second = (loc, label) => loc.first().evaluate((e, [label, OUT]) => { const b = e.cloneNode(true); b.className = (e.className || "").replace("pill-primary", "") + " add-with"; b.textContent = label; b.style.cssText = OUT + ";margin-top:10px;width:" + e.getBoundingClientRect().width + "px"; e.insertAdjacentElement("afterend", b); }, [label, OUT]);
@@ -209,6 +209,17 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await p.locator("main").getByText("Lentil soup", { exact: true }).last().evaluate((e, TAP) => { let r = e; for (let k = 0; k < 3 && r.parentElement && r.getBoundingClientRect().width < 250; k++) r = r.parentElement; r.style.cssText += ";" + TAP; }, TAP);
     await note(p.getByRole("button", { name: "All foods" }).first(), "<b>New:</b> the box lists My recipes, as it lists my past meals today. A tap on Lentil soup puts it next to my foods (9c).", "beforebegin");
     await shot(p, "r-9b"); await p.context().close();
+    }
+    if (want("ab")) {
+    // ---- 15:16: two ways to clarify on the Plate, for Coach Milan to choose
+    for (const [name, text, btns, why] of [
+      ["A-8b", "<b>Chicken and rice</b> was on your Plate, and you put Lentil soup on the Plate. Should they go together, or is Lentil soup a new plate?", ["Add to my plate", "Start a new plate"],
+       "<b>Way A:</b> the Plate asks here, on the page, with the plate visible. Nothing is saved yet; Chicken and rice is held. If I just work on Lentil soup, that counts as Start a new plate."],
+      ["B-8f", "<b>Chicken and rice</b> was on your Plate. You put Lentil soup on the Plate, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein.", ["Put them together"],
+       "<b>Way B:</b> a new plate at once, with the same message as every flow, and one button for the other way. Put them together brings Chicken and rice back next to Lentil soup, and its Draft copy goes."]]) {
+      const p = await open(); await toRecipe(p); await p.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await p.waitForTimeout(1000);
+      await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
+      await swap(p, text, btns); await note(p.locator(".drawn-box"), why); await shot(p, name); await p.context().close(); }
     }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));

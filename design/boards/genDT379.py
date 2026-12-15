@@ -21,7 +21,7 @@ cases = table(["Case", "As it is, 0.4.13", "New"], [
   ["I open a plate from earlier", "Did you eat it? covers it (1b, 3a)", "The plate as I left it, one line (2b)"],
   ["New recipe, Edit recipe, Prep steps, a plate is there", "A screen with one answer (5b)", "At once, one line (6b)"],
   ["Prepare it, a plate is there", "A screen with three answers (12b)", "At once, one line (13b)"],
-  ["A recipe, a meal, the chat's idea, from elsewhere, a plate is there", "A warning screen that asks (7b)", "Its own plate at once, one line (8b)"],
+  ["A recipe, a meal, the chat's idea, from elsewhere, a plate is there", "A warning screen that asks (7b)", "On the Plate: Way A, the card asks (8b); or Way B, a new plate and one button (8f). To choose"],
   ["A photo, taken on the Plate in Add foods, a plate is there", "A warning, then a screen that asks (10a, 10b)", "Its foods join my plate, nothing asked (11b)"],
   ["A food: Barcode, Label, the search, said in words", "Joins; onto a plate from earlier a screen asks", "Always joins my plate (AC16)"],
   ["I want a recipe next to my foods", "An answer on that screen", "On the Plate: Add foods, From My recipes (9a to 9c)"],
@@ -35,6 +35,8 @@ lines = table(["Line", "English", "Srpski (confirmed by Claude)", "German (Beta)
   ["plate.did.edit", "You opened {new} to edit, so this is a new plate.", "Otvaraš {new} za izmenu, pa je ovo novi tanjir.", "Du hast {new} zum Bearbeiten geöffnet, also ist das ein neuer Teller."],
   ["plate.did.prepare", "You started preparing {new}, so this is a new plate.", "Počinješ pripremu za {new}, pa je ovo novi tanjir.", "Du hast mit der Zubereitung von {new} begonnen, also ist das ein neuer Teller."],
   ["plate.keptAs", "{plate} is saved in My recipes as a Draft.", "Prethodni je sačuvan u Mojim receptima kao Nacrt.", "Der vorige ist in Meine Rezepte als Entwurf gespeichert."],
+  ["plate.together (Way A)", "{plate} was on your Plate, and you put {new} on the Plate. Should they go together, or is {new} a new plate?", "Na tvom Tanjiru je bilo: {plate}, a stavljaš {new} na Tanjir. Da li idu zajedno, ili je {new} novi tanjir?", "Auf deinem Teller war: {plate}, und du hast {new} auf den Teller gelegt. Gehören sie zusammen, oder ist {new} ein neuer Teller?"],
+  ["plate.putTogether (Way B, a new label)", "Put them together", "Stavi ih zajedno", "Zusammenlegen"],
   ["plate.notInMeal", "No meal and day were chosen for it, so it does not count in any day's kcal and protein.", "Za njega nisu izabrani obrok i dan, pa se ne računa u kcal i proteine nijednog dana.", "Für ihn wurden keine Mahlzeit und kein Tag gewählt, also zählt er an keinem Tag zu kcal und Protein."],
   ["plate.staysInMeal", "It stays in {meal} {day}, {planned or eaten}, with its {kcal} kcal and {protein} g protein.", "Ostaje u obroku {meal} {day}, {planiran ili pojeden}, sa {kcal} kcal i {protein} g proteina.", "Er bleibt in {meal} {day}, {geplant oder gegessen}, mit {kcal} kcal und {protein} g Protein."],
   ["plate.shortName", "{a}, {b} and {n} more", "{a}, {b} i još {n}", "{a}, {b} und {n} weitere"],
@@ -51,7 +53,7 @@ card = [
   ("In Coach Milan's words", "07:34: annoying and distracting from the flow, more an informative screen than part of the process. 09:58: it is about the screen taking over scenarios, not just one case. 13:00: only two cases, a new plate or a Draft one; if I add from elsewhere and it has something already there, the Plate asks what to do. 13:09: the screen was in the way of working and the process was broken."),
   ("2. The solution and the decision", ""),
   ("Now, main 0.4.13", "Four screens cover the work: rows 1, 3, 5, 7, 10, 12."),
-  ("Proposed", "No screen stands before the Plate. A plate from earlier opens as I left it (2b). New recipe and Prepare it start at once (6b, 13b). A recipe or a meal from elsewhere starts its own plate at once (8b). What I add on the Plate, in Add foods, joins my plate: a food, a photo (11b), a recipe (9a to 9c). Each time one line from Chef Mealan says what was on my Plate, that a new plate started as I asked, where the old one is and whether it counts; a message, with ✕ and no button."),
+  ("Proposed", "No screen stands before the Plate. A plate from earlier opens as I left it (2b). New recipe and Prepare it start at once (6b, 13b). A recipe or a meal from elsewhere lands on the Plate, and Chef Mealan's card clarifies there, add or new: Way A (8b) or Way B (8f), to choose. What I add on the Plate, in Add foods, joins my plate: a food, a photo (11b), a recipe (9a to 9c). Each time one line from Chef Mealan says what was on my Plate, that a new plate started as I asked, where the old one is and whether it counts; a message, with ✕ and no button."),
   ("Every case", cases),
   ("Every answer has its place", answers),
   ("Looked at, not chosen", "One card that asks, Add to my plate or Start a new plate (13:11): still a screen in the way. A button on the line after the fact. A second button on the recipe page, which would have to know the Plate."),
@@ -98,10 +100,17 @@ y = t.row(y, 7, "Lentil soup, chicken and rice on the Plate", "as it is", [
   ("b", "a-7b", "Your plate is not empty", "now", "The screen in the way: a warning title, a yellow box, a question, two buttons."),
   ("c", "a-7c", "Add to my plate", "now", "Lentil soup next to chicken and rice.")],
   ["Put it on the Plate", "Add to my plate"])
-y = t.row(y, 8, "New", "", [
+y = t.row(y, 8, "New, Way A: the Plate asks, on the page", "to choose: A or B", [
   ("a", "a-7a", "Lentil soup", "same", "No change: one button."),
-  ("b", "n-8a", "The Plate", "new", "<b>New:</b> no screen. Lentil soup on its own plate at once. Chef Mealan's line says what was on my Plate, that a new plate started as I asked, where the old one is and whether it counts. ✕, no button.")],
-  ["Put it on the Plate"])
+  ("b", "A-8b", "The Plate", "new", "<b>New:</b> the Plate with Lentil soup. Chef Mealan's card asks: together, or a new plate? Add to my plate, Start a new plate. Nothing is saved yet."),
+  ("c", "a-7c", "Add to my plate", "same", "No change: Lentil soup next to chicken and rice. The card is gone."),
+  ("d", "n-8a", "Start a new plate", "new", "<b>New:</b> Lentil soup alone. The card becomes the message, ✕, no button.")],
+  ["Put it on the Plate", "Add to my plate", ""])
+y = t.row(y, 8, "New, Way B: a new plate, and one button for the other way", "to choose: A or B", [
+  ("e", "a-7a", "Lentil soup", "same", "No change: one button."),
+  ("f", "B-8f", "The Plate", "new", "<b>New:</b> Lentil soup on its own plate at once. The message of every flow, and one button: Put them together."),
+  ("g", "a-7c", "Put them together", "same", "No change: Lentil soup next to chicken and rice. The Draft copy is gone.")],
+  ["Put it on the Plate", "Put them together"])
 y = t.row(y, 9, "New: a recipe next to my foods, on the Plate", "the dialog where it belongs", [
   ("a", "r-9a", "Add foods", "new", "<b>New:</b> From My recipes, next to Photo of a meal or a pack and From my past meals."),
   ("b", "r-9b", "My recipes, in the box", "new", "<b>New:</b> the box lists My recipes, as it lists my past meals. I tap Lentil soup."),
