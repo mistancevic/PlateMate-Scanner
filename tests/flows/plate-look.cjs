@@ -79,7 +79,10 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     ok(await p.locator(".plate-empty-state").count() === 0 && await p.locator(".readout.pd-card").count() === 1, "AC5: with a food the PD card is coloured, in the empty state's place");
     ok(/^On your plate/.test((await card.locator(".card-top").innerText()).trim()), "AC5: the title is the same");
     const after = await p.locator(".readout").first().boundingBox();
-    ok(before && after && Math.abs(before.x - after.x) <= 1 && Math.abs(before.width - after.width) <= 1, "AC5: the card keeps its place and width");
+    // changed by B184 (0.4.15, board Stories333; Coach Milan's Go, 15 December 2026, 21:02): the PD card goes to the edges of the
+    // white card, so it is 16 px wider than the empty state on each side
+    const white = await card.boundingBox();
+    ok(before && after && white && Math.abs(before.x - 16 - after.x) <= 1 && Math.abs(before.width + 32 - after.width) <= 1 && Math.abs(after.x - white.x) <= 1.5 && Math.abs(after.width - white.width) <= 2.5, "AC5, B184: the card stands in the empty state's place and goes to the edges of the white card");
     const pl = await p.locator(".readout .pd-line").first().evaluate((e) => { const r = e.getBoundingClientRect(), c = e.closest(".readout").getBoundingClientRect(); return { w: r.width, cw: c.width, under: r.top >= e.closest(".readout").querySelector(".pd-cols").getBoundingClientRect().bottom - 1 }; });
     ok(pl.w >= pl.cw - 60 && pl.under, `AC5: the PD line runs the card's width, under its columns: ${Math.round(pl.w)} of ${Math.round(pl.cw)}`);
     // ---- AC3: a tap on the chosen meal again takes it off
