@@ -1,8 +1,8 @@
 {
  "id": "DT379",
  "title": "No screen in the way of the Plate: every dialog on the screen where it belongs",
- "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, the chat's idea, New recipe, Prepare it) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. What I add on the Plate, in Add foods, joins my plate: a food, a photo, a recipe. Release 0.4.14",
- "rel": "Drawn 15 December 2026; flows 1, 2 and 3 confirmed (flow 3: Way B); waiting for Coach Milan's Go",
+ "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, the chat's idea, New recipe, Prepare it) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. What I add on the Plate, in Add foods, joins my plate: a food, a photo. Release 0.4.14",
+ "rel": "Drawn 15 December 2026; flows 1, 2 and 3 confirmed (flow 3: Way B); flow 4 moved to DT380; waiting for Coach Milan's Go",
  "story": "When I work with the Plate, I want no screen in my way unless there is a real choice to make, and to be told in plain words what happened to my plate, so that the flow is not broken and I lose nothing.",
  "ac": [
   {
@@ -61,11 +61,6 @@
    "text": "Given AC10, when I tap Put them together, then chicken and rice are back on the Plate with Lentil soup next to them, on one plate, the Draft copy made by AC10 is gone from My recipes, and the card is gone (8g). Given I change anything on the plate first, or tap ✕, then the button is gone with the card"
   },
   {
-   "id": "AC11",
-   "title": "Next to my foods, on the Plate",
-   "text": "Given chicken and rice on the Plate, when I open Add foods and tap From My recipes, then My recipes are listed in the box, and a tap on Lentil soup puts it next to chicken and rice, on the same plate; nothing is saved and nothing is asked"
-  },
-  {
    "id": "AC12",
    "title": "No screen left",
    "text": "Given foods on the Plate, when anything is put on the Plate from elsewhere, then Your plate is not empty, with its warning title, its yellow box, Add to my plate and Start a new plate, is never shown; the box with Open it in My recipes and Undo is not shown either"
@@ -114,11 +109,12 @@
   "Coach Milan, 15 December 2026. 07:34: the screen over my plate is annoying and distracting from the flow. 09:58: it is about the screen taking over scenarios, not just one case. 11:25: what is Undo for; a mess of buttons. 11:47 to 12:21: the line must say what I did, why my plate was saved and what it changes, in clear words. 13:00: only two cases, a new plate or a Draft one; a plate is created by the first thing added; if I add from elsewhere and something is there, the Plate asks. 13:09 and 13:11: the screen was in the way of working; the board must show Chef Mealan's messaging and the action points, not the screens as they are.",
   "What goes: Did you eat it? with its four buttons (plateIsOld; DT206, DT212, DT314), on the Plate and on Recipe builder. The question before New recipe, Edit recipe, Prep steps (plateAsk only new) and before Prepare it (cookAsk). Your plate is not empty, everywhere (plateAsk, recipeAsk). The warning on the photo screen (B146). The box after Start a new plate, with Open it in My recipes and Undo (DT308.12).",
   "His screenshot, DT379.3a: 0.4.13 on his phone, 14 December 23:31, New recipe covered by Did you eat it?.",
-  "What comes, all in Chef Mealan's white card: plate.sinceLine (a plate from earlier); the line after a new plate started: plate.did, plate.keptAs, plate.notInMeal or plate.staysInMeal; plate.shortName. One new label: From My recipes, in Add foods.",
+  "What comes, all in Chef Mealan's white card: plate.sinceLine (a plate from earlier); the line after a new plate started: plate.did, plate.keptAs, plate.notInMeal or plate.staysInMeal; plate.shortName. One new label: Put them together.",
   "Coach Milan 13:17: Good; It was not in a meal must be more precise, the meal and the date (now: No meal and day were chosen for it, so it does not count in any day's kcal and protein). 13:20 and 13:21: why is the screen 8b there again; that screen has to go; everything is handled on the screen where the dialog belongs. So Your plate is not empty goes everywhere: from elsewhere a new plate starts, and adding next to my foods is done on the Plate.",
   "Coach Milan 13:39: are all the cases aligned? Claude's check, 13:45 Fix: a meal photo with foods on the Plate can only start on the Plate (Add foods), so its foods join (row 11); a food always joins (AC16); the list of My recipes drawn (9b); references corrected. Not drawn, by criteria only: a meal from the Plan and the chat's idea (as row 8), Edit recipe and Prep steps (as row 6).",
   "Coach Milan 14:49: the line is a message, not an action point: first what was on the Plate, then that a new one started as I asked; should the block have a CTA? Claude: no. 14:50 Yes. The line: {plate} was on your Plate. You started a new recipe, so this is a new plate. {plate} is saved in My recipes as a Draft. Then the sentence on meal and day. ✕, no CTA. Flows 1 and 2 confirmed (13:55, 14:50).",
   "Coach Milan 15:08: on 8a and 8b, something was on the Plate, so we do not know whether I meant to add or to start new; landing on the Plate page we need to clarify that. 15:13: any other option? 15:16: draw both. Way A asks on the Plate with two buttons; Way B starts a new plate with the message and one button, Put them together. Way C (the app decides by the plate's age) not drawn.",
-  "Coach Milan 15:25 and 15:26: B is better. Keep Way A on the board, written as an option we brainstormed; we decided to proceed with B. Flow 3 confirmed as Way B."
+  "Coach Milan 15:25 and 15:26: B is better. Keep Way A on the board, written as an option we brainstormed; we decided to proceed with B. Flow 3 confirmed as Way B.",
+  "Coach Milan 15:31, 15:32: does From My recipes in Add foods resolve anything about the screen we are getting rid of? No: Put them together took its job. Moved out to DT380 (it was DT379.9a to 9c); AC11 goes with it."
  ]
 }

@@ -344,6 +344,17 @@
       ]
     },
     {
+      "id": "DT380",
+      "title": "From My recipes in Add foods: a recipe next to my foods, without leaving the Plate",
+      "epic": "plate",
+      "state": "next",
+      "why": "Moved out of DT379 at Coach Milan's word, 15 December 2026, 15:32: it resolves nothing about the screens DT379 removes (Put them together took that job); it is a convenience of its own.",
+      "open": [
+        "Drawn on 15 December as DT379.9a to 9c (pictures r-9a, r-9b in design/boards, shotDT379b.cjs job r and f): Add foods on a plate with foods gets a third row, From My recipes, next to Photo of a meal or a pack and From my past meals; the box lists My recipes with a search, as it lists my past meals; a tap puts the recipe next to my foods, the same plate, nothing asked, nothing saved. Label: From My recipes; Srpski Iz Mojih recepata; German Aus Meine Rezepte.",
+        "To draw on its own board before any Go. After DT379."
+      ]
+    },
+    {
       "id": "B184",
       "title": "The PD card: a two-digit PD runs into Energy, Weight and Protein",
       "epic": "plate",
