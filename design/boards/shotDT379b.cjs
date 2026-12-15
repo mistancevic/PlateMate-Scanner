@@ -181,7 +181,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await shot(p, "q-7b"); await p.context().close();
     p = await open("/plate", true); await shoot(p);
     await p.locator(".plate-waits").first().evaluate((e) => { e.style.display = "none"; });
-    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await note(p.getByRole("button", { name: "Read the plate" }).locator(".."), "<b>New:</b> the warning goes. I started this photo on the Plate, in Add foods, so after the read its foods join my plate and nothing is asked."); await shot(p, "q-9a"); await unmark(p);
+    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await note(p.getByRole("button", { name: "Read the plate" }).locator(".."), "<b>New:</b> the warning goes. Read the plate shows what Chef Mealan sees, here on the photo screen (11b)."); await shot(p, "q-9a"); await unmark(p);
     await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await ask(p, "Your plate <b>Eggs and oats</b>, from today, 12:50, is still on the Plate. The photo holds chicken breast ~180 g, rice ~150 g and mixed salad ~90 g. Where should they go?", "Add to my plate: the photo's foods join yours. Start a new plate: they get a plate of their own, and Eggs and oats is saved in My recipes as a Draft.");
     await note(p.locator("section.plate-ask"), "<b>New:</b> the same card for a photo. Remove the photo stays.");
@@ -199,7 +199,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     // ---- 13:45 fixes: a photo started on the Plate joins my plate (11b); the list of My recipes in Add foods (9b)
     let p = await open("/plate", true); await shoot(p); await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1500);
-    await note(p.locator(".meal-line").first(), "<b>New:</b> no question after the read. The photo's foods are on my plate, next to eggs and oats, as today's Add to my plate does. A photo of foods already on the plate still asks (B152).", "beforebegin");
+    await note(p.locator(".meal-line").first(), "<b>New:</b> the foods I checked are on my plate, next to eggs and oats, marked ~. No screen asked about my plate. A photo of foods already on the plate still asks (B152).", "beforebegin");
     await shot(p, "p-11b"); await p.context().close();
     const mk = () => { const x = plate(); x.feedback = [{ id: "fb1", meal: structuredClone(seed.meals[0]), status: "eaten", taste: "", notes: "", createdAt: "2026-12-10T12:30:00", recipeId: "m-lentil" }]; return x; };
     p = await open("/plate", false, mk); await require(path.join(ROOT, "tests/flows/more.cjs"))(p, "mp"); await p.waitForTimeout(600);
@@ -220,6 +220,26 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
       const p = await open(); await toRecipe(p); await p.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await p.waitForTimeout(1000);
       await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
       await swap(p, text, btns); await note(p.locator(".drawn-box"), why); await shot(p, name); await p.context().close(); }
+    }
+    if (want("c")) {
+    // ---- 15:40: the check of what the camera saw, on the photo screen, before the foods go on my plate
+    const p = await open("/plate", true); await shoot(p);
+    await p.locator(".plate-waits").first().evaluate((e) => { e.style.display = "none"; });
+    const read = p.getByRole("button", { name: "Read the plate" });
+    await p.evaluate(() => { const ta = document.querySelector("main textarea"); if (ta) ta.style.display = "none";
+      for (const e of document.querySelectorAll("main *")) if (e.children.length <= 3 && /^Anything Chef Mealan should know/.test(e.textContent.trim()) && e.getBoundingClientRect().height < 80) e.style.display = "none"; });
+    await chef(read.locator(".."), "beforebegin", "This is what I see in your photo. The amounts are estimates. Check them, then add them to your plate.", false);
+    await p.locator(".drawn-box").first().evaluate((d, OUT) => { const x = d.querySelector('button[aria-label="Close"]'); if (x) x.remove(); d.style.outline = "";
+      const wrap = document.createElement("div"); wrap.className = "drawn-check"; wrap.style.cssText = OUT + ";padding:4px 0 10px;margin:0 0 12px";
+      d.insertAdjacentElement("beforebegin", wrap); wrap.appendChild(d); d.style.margin = "0 0 6px";
+      for (const [n, g] of [["Chicken breast, grilled", 180], ["Rice, cooked", 150], ["Mixed salad, dressed", 90]]) { const r = document.createElement("div");
+        r.style.cssText = "display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid #d5deee;font-family:Nunito,system-ui,sans-serif";
+        r.innerHTML = '<b style="flex:1;font-size:16px;color:#172742">' + n + '</b><span style="color:#53627f">~</span><span style="display:inline-block;min-width:64px;text-align:center;border:1px solid #c5d2ea;border-radius:12px;padding:8px 6px;background:#fff;font-weight:800;font-size:17px;color:#172742">' + g + '</span><span style="color:#53627f;font-size:13px">g</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#53627f" stroke-width="2" aria-label="Remove"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        wrap.appendChild(r); }
+      const row = document.createElement("div"); row.style.cssText = "display:flex;justify-content:flex-end;margin-top:12px"; row.innerHTML = '<button type="button" class="pill pill-primary add-checked">Add to my plate</button>'; wrap.appendChild(row); }, OUT);
+    await read.evaluate((e) => { e.style.display = "none"; });
+    await note(p.locator(".drawn-check"), "<b>New:</b> the check, on the photo screen. What Chef Mealan sees, each food with its amount to correct and ✕ to leave it out, before anything is added. One button, Add to my plate. This step is about the photo, not about my plate.");
+    await mark(p.locator(".add-checked"), TAP); await shot(p, "c-11b"); await p.context().close();
     }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));

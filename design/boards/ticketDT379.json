@@ -67,8 +67,8 @@
   },
   {
    "id": "AC13",
-   "title": "A photo, on the Plate",
-   "text": "Given eggs and oats on the Plate, when I open Photo of a meal or a pack in Add foods, take a photo and tap Read the plate, then the photo screen has no warning, nothing is asked after the read, and the photo's foods are on my plate next to eggs and oats (as today's Add to my plate). A photo of foods already on the plate still asks (B152)"
+   "title": "A photo, on the Plate: check, then add",
+   "text": "Given eggs and oats on the Plate, when I open Photo of a meal or a pack in Add foods, take a photo and tap Read the plate, then the photo screen has no warning, and under the photo Chef Mealan says This is what I see in your photo. The amounts are estimates. Check them, then add them to your plate., with each food as a row (its amount to correct, ✕ to leave it out) and one button, Add to my plate (11b). When I tap Add to my plate, then the foods I kept are on my plate next to eggs and oats, marked ~, and no screen asked about my plate (11c). A photo of foods already on the plate still asks (B152). With nothing on the Plate, a photo lands on the Plate as today"
   },
   {
    "id": "AC14",
@@ -115,6 +115,7 @@
   "Coach Milan 14:49: the line is a message, not an action point: first what was on the Plate, then that a new one started as I asked; should the block have a CTA? Claude: no. 14:50 Yes. The line: {plate} was on your Plate. You started a new recipe, so this is a new plate. {plate} is saved in My recipes as a Draft. Then the sentence on meal and day. ✕, no CTA. Flows 1 and 2 confirmed (13:55, 14:50).",
   "Coach Milan 15:08: on 8a and 8b, something was on the Plate, so we do not know whether I meant to add or to start new; landing on the Plate page we need to clarify that. 15:13: any other option? 15:16: draw both. Way A asks on the Plate with two buttons; Way B starts a new plate with the message and one button, Put them together. Way C (the app decides by the plate's age) not drawn.",
   "Coach Milan 15:25 and 15:26: B is better. Keep Way A on the board, written as an option we brainstormed; we decided to proceed with B. Flow 3 confirmed as Way B.",
-  "Coach Milan 15:31, 15:32: does From My recipes in Add foods resolve anything about the screen we are getting rid of? No: Put them together took its job. Moved out to DT380 (it was DT379.9a to 9c); AC11 goes with it."
+  "Coach Milan 15:31, 15:32: does From My recipes in Add foods resolve anything about the screen we are getting rid of? No: Put them together took its job. Moved out to DT380 (it was DT379.9a to 9c); AC11 goes with it.",
+  "Coach Milan 15:39: is there a check and confirmation of the scanned foods, to correct what is not right; and say what the camera sees, so I know what will be added. 15:40 Yes: the check is on the photo screen after Read the plate (11b): Chef Mealan's line, the foods as rows with amounts, Add to my plate. Flow 4 moved to DT380 (15:32)."
  ]
 }
