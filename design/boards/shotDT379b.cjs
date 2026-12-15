@@ -56,6 +56,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     d.appendChild(tag); d.appendChild(row);
     if (add) { const r2 = document.createElement("div"); r2.style.cssText = "display:flex;justify-content:flex-end;margin-top:10px"; r2.innerHTML = '<button type="button" class="pill pill-small add-mine">' + (add === true ? "Add to my plate" : add) + '</button>'; d.appendChild(r2); }
     e.insertAdjacentElement(where, d); }, [where, text, add, OUT]);
+  // B (Coach Milan 12:36): with foods on the Plate, the door shows both choices where I act
+  const second = (loc, label) => loc.first().evaluate((e, [label, OUT]) => { const b = e.cloneNode(true); b.className = (e.className || "").replace("pill-primary", "") + " add-with"; b.textContent = label; b.style.cssText = OUT + ";margin-top:10px;width:" + e.getBoundingClientRect().width + "px"; e.insertAdjacentElement("afterend", b); }, [label, OUT]);
   // the box of today goes: the card takes its place
   const swap = async (p, text, add) => { const o = p.locator(".old-plate").first(); await chef(o, "beforebegin", text, add); await o.evaluate((e) => (e.style.display = "none")); };
   const hide = (p, sel) => p.evaluate((sel) => document.querySelectorAll(sel).forEach((e) => (e.style.display = "none")), sel);
@@ -84,12 +86,16 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await put().click(); await p.waitForTimeout(1000);
     await mark(p.locator(".plate-ask-head"), GREY); await mark(p.getByRole("button", { name: "Add to my plate" }), TAP); await shot(p, "a-7b"); await unmark(p);
     await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1200); await shot(p, "a-7c"); await p.context().close();
-    // ---- DT379.8 new: the recipe is on the Plate; the plate before is in My recipes; Undo, and Add to my plate
+    // ---- DT379.8 new: both choices on the recipe page; Put it on the Plate gives a plate of its own and the line
+    p = await open(); await toRecipe(p);
+    await second(put(), "Add to my plate with Chicken and rice");
+    await note(p.locator(".add-with"), "<b>New:</b> with foods on the Plate, the choice is here, where I act, and no screen comes after. <b>Put it on the Plate</b>: Lentil soup on a plate of its own, my plate saved as a Draft (8b). <b>Add to my plate with Chicken and rice</b>: Lentil soup joins my foods, as today's Add to my plate (8c); nothing is saved. With an empty Plate, only Put it on the Plate, as today.");
+    await mark(put(), TAP); await shot(p, "n-8x"); await unmark(p); await p.context().close();
     p = await open(); await toRecipe(p); await put().click(); await p.waitForTimeout(1000);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await swap(p, "You put Lentil soup on the Plate. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", true);
-    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before the Plate. Lentil soup lands on a plate of its own. Chef Mealan's line replaces the box of today (Open it in My recipes and Undo go): what was there, what I have now, and that my day does not change (a plate in a meal stays in that meal, checked on 0.4.13). <b>Add to my plate</b>, alone on its own row, is the old screen's other answer: my plate back, with Lentil soup next to my foods.");
-    await mark(p.locator(".add-mine"), TAP); await shot(p, "n-8a"); await unmark(p); await p.context().close();
+    await swap(p, "You put Lentil soup on the Plate. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before the Plate. Chef Mealan's line, in place of the box of today: what I did, why my plate was saved, whether it counts. ✕, no button: the choice was made on the recipe page.");
+    await shot(p, "n-8a"); await p.context().close();
     }
     const shoot = async (p) => { await (await require(path.join(ROOT, "tests/flows/more.cjs"))(p, "mp")).click(); await p.waitForTimeout(1500);  await p.locator("#camera-shutter-button").click(); await p.waitForTimeout(400); if (await p.locator(".cam-analyze").count()) await p.locator(".cam-analyze").click(); await p.waitForTimeout(1500); };
     if (want("9")) {
@@ -99,15 +105,17 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await mark(read, TAP); await shot(p, "a-9a"); await unmark(p);
     await read.click(); await p.waitForTimeout(2200);
     await mark(p.locator(".plate-ask-head"), GREY); await mark(p.getByRole("button", { name: "Add to my plate" }), TAP); await shot(p, "a-9b"); await unmark(p); await p.context().close();
-    // ---- DT379.10 new: the photo's plate, the plate before in My recipes, Undo and Add to my plate
-    p = await open("/plate", true); await shoot(p); await mark(p.getByRole("button", { name: "Read the plate" }), TAP);
+    // ---- DT379.10 new: both choices on the photo screen; Read the plate gives the photo's own plate and the line
+    p = await open("/plate", true); await shoot(p);
     await p.locator(".plate-waits").first().evaluate((e) => { e.style.visibility = "hidden"; e.style.height = "0"; e.style.margin = "0"; e.style.padding = "0"; e.style.border = "0"; });
-    await note(p.locator(".plate-waits"), "<b>New:</b> the warning Your plate is not empty goes from the photo screen: after the read nothing is asked.", "afterend");
-    await shot(p, "n-10a"); await unmark(p);
+    await p.getByRole("button", { name: "Read the plate" }).first().evaluate((e, OUT) => { const row = e.parentElement; const box = document.createElement("div"); box.className = "add-with-row"; box.style.cssText = "display:flex;justify-content:flex-end;margin-top:10px";
+      const b = e.cloneNode(true); b.className = (e.className || "").replace("pill-primary", "") + " add-with"; b.textContent = "Add to my plate with Eggs and oats"; b.style.cssText = OUT; box.appendChild(b); row.insertAdjacentElement("afterend", box); }, OUT);
+    await note(p.locator(".add-with-row"), "<b>New:</b> the warning Your plate is not empty goes. The choice is here: <b>Read the plate</b> gives the photo's foods a plate of their own, my plate saved as a Draft (10b). <b>Add to my plate with Eggs and oats</b> reads the photo and adds its foods to mine, as today's Add to my plate; nothing is saved.");
+    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await shot(p, "n-10a"); await unmark(p);
     await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await swap(p, "You put the photo's foods on the Plate. To keep your plate <b>Eggs and oats</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", true);
-    await note(p.locator(".drawn-box"), "<b>New:</b> Read the plate puts the photo's foods on a plate of their own. Chef Mealan's line names both; the photo's long name is cut at a word, at 30 characters. <b>Add to my plate</b> brings the photo's foods onto my plate, as today's Add to my plate does.");
+    await swap(p, "You put the photo's foods on the Plate. To keep your plate <b>Eggs and oats</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> the photo's foods on a plate of their own. Chef Mealan's line: what I did, why my plate was saved, whether it counts. ✕, no button.");
     await shot(p, "n-10b"); await p.context().close();
     }
     if (want("11")) {
@@ -131,13 +139,13 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     const many = () => { const x = plate(); x.title = ""; x.items = ["Chicken breast", "Rice", "Banana", "Almonds", "Greek yogurt"].map((n, i) => ({ id: "m" + i, food: Fd(new RegExp("^" + n)), grams: [150, 180, 120, 30, 150][i], locked: false })); return x; };
     const long = () => { const x = plate(); x.title = "Sunday roast with potatoes, carrots and gravy"; return x; };
     const CASES = [
-      ["n-13a", many, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Chicken breast, Rice and 3 more</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", true,
+      ["n-13a", many, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Chicken breast, Rice and 3 more</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false,
        "<b>No name:</b> the first two foods and a count. The Draft in My recipes gets the same name, so I find it by what the line said. Today it would be named Chicken breast, Rice, Banana, Almonds & Greek yogurt 2%."],
-      ["n-13b", long, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Sunday roast with potatoes…</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", true,
+      ["n-13b", long, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Sunday roast with potatoes…</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false,
        "<b>A long name:</b> cut at a word, at 30 characters, with …; the full name stays in My recipes. The same for the new plate's name."],
-      ["n-13c", many, "sr-Latn", 360, "Stavljaš Lentil soup na Tanjir. Da se ne izgubi, tvoj tanjir <b>Chicken breast, Rice i još 3</b> je sačuvan u Mojim receptima kao Nacrt. Nije bio u obroku, pa se ne računa u današnje kcal i proteine.", "Dodaj na moj tanjir", "<b>Srpski, 360 px.</b>"],
-      ["n-13d", many, "de", 360, "Du hast Lentil soup auf den Teller gelegt. Damit dein Teller <b>Chicken breast, Rice und 3 weitere</b> erhalten bleibt, ist er in Meine Rezepte als Entwurf gespeichert. Er war in keiner Mahlzeit, also zählt er nicht zu den kcal und dem Protein von heute.", "Zu meinem Teller hinzufügen", "<b>German, Beta, 360 px.</b>"]];
-    CASES.push(["n-13e", plate, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It stays in Lunch today, planned, with its 482 kcal and 51 g protein.", true,
+      ["n-13c", many, "sr-Latn", 360, "Stavljaš Lentil soup na Tanjir. Da se ne izgubi, tvoj tanjir <b>Chicken breast, Rice i još 3</b> je sačuvan u Mojim receptima kao Nacrt. Nije bio u obroku, pa se ne računa u današnje kcal i proteine.", false, "<b>Srpski, 360 px.</b>"],
+      ["n-13d", many, "de", 360, "Du hast Lentil soup auf den Teller gelegt. Damit dein Teller <b>Chicken breast, Rice und 3 weitere</b> erhalten bleibt, ist er in Meine Rezepte als Entwurf gespeichert. Er war in keiner Mahlzeit, also zählt er nicht zu den kcal und dem Protein von heute.", false, "<b>German, Beta, 360 px.</b>"]];
+    CASES.push(["n-13e", plate, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It stays in Lunch today, planned, with its 482 kcal and 51 g protein.", false,
        "<b>A plate in a meal:</b> it stays in that meal, and the line says which and what it brings: planned or eaten, today or on its day. Checked on 0.4.13: it stays there after the app reopens.", "Lunch"]);
     for (const [name, mk, lang, width, text, add, why, meal] of CASES) {
       const p = await open("/plate", false, mk, lang, width);
