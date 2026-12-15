@@ -1,0 +1,81 @@
+{
+  "id": "DT380",
+  "title": "From My recipes in Add foods: a recipe next to my foods, without leaving the Plate",
+  "short": "Add foods gets a third row, From My recipes. A tap on + Add puts one serving of a recipe next to my foods, on the same plate. Release 0.4.16",
+  "rel": "Drawn for Coach Milan's Go, 15 December 2026",
+  "story": "When I build a plate and want a dish of mine with it, I want to add it right there, so that I see the whole meal's numbers without losing my place.",
+  "ac": [
+    {
+      "id": "AC1",
+      "title": "The third row",
+      "text": "Given chicken and rice on the Plate and recipes in My recipes, when I tap + Add foods, then From My recipes stands under From my past meals"
+    },
+    {
+      "id": "AC2",
+      "title": "The list",
+      "text": "Given Tzatziki, Lentil soup and a Draft in My recipes, when I tap From My recipes, then the box lists them, newest first, each with its picture, the kcal and PD of one serving, 1 of 4, and Draft on a draft"
+    },
+    {
+      "id": "AC3",
+      "title": "Next to my foods",
+      "text": "Given Tzatziki makes 4, when I tap + Add on its row, then one serving stands on my plate next to chicken and rice, as Tzatziki, 1 of 4, with − and +, and the PD card counts it"
+    },
+    {
+      "id": "AC4",
+      "title": "The same plate",
+      "text": "Given my plate has a meal and a day, or none, when I add a recipe, then its name, its photo, its meal and its day stay; nothing is asked, no message comes, and no Draft is saved"
+    },
+    {
+      "id": "AC5",
+      "title": "Take it off in the same place",
+      "text": "Given Tzatziki added, when I look at its row, then it says ✓ On plate, and a tap takes Tzatziki off and leaves my foods as they were"
+    },
+    {
+      "id": "AC6",
+      "title": "One serving",
+      "text": "Given a recipe that makes one serving, when I add it, then it stands as one line too, 1 of 1, and not as loose foods"
+    },
+    {
+      "id": "AC7",
+      "title": "Search",
+      "text": "Given the list, when I type soup, then only recipes with soup in their name stand there; All foods goes back to the foods"
+    },
+    {
+      "id": "AC8",
+      "title": "The recipe stays",
+      "text": "Given Tzatziki on my plate, when I change its servings or take it off, then Tzatziki in My recipes does not change"
+    },
+    {
+      "id": "AC9",
+      "title": "A food inside a recipe",
+      "text": "Given Tzatziki on my plate, when Chef Mealan looks at the plate, then he does not say that its olive oil is an ingredient and does not offer to take it out; olive oil added alone is still questioned"
+    },
+    {
+      "id": "AC10",
+      "title": "No recipes yet",
+      "text": "Given nothing in My recipes, when I open Add foods, then the third row is not there"
+    },
+    {
+      "id": "AC11",
+      "title": "Three languages",
+      "text": "Given Srpski and German at 360 px, when the box shows, then every row fits and no line is cut"
+    }
+  ],
+  "checks": "Middle: one new way in, on the Plate; what it writes on the plate is what Put them together writes already, so nothing new is stored. Unit tests, the build, a new walkthrough (recipe-next.cjs: AC1 to AC11 at 390 and 360, with the app closed and opened after a recipe is added), every walkthrough that uses Add foods, past meals, dishes on the plate or Put them together, and the German sweep. About 20 minutes.",
+  "unchanged": [
+    "From Recipes: Put it on the Plate still starts a plate of its own, with the message and Put them together (DT379, R11).",
+    "Photo of a meal or a pack, From my past meals, the search, the list of foods, Add manually.",
+    "An empty plate: its picture and its two ways. A recipe comes there from Recipes, Put it on the Plate.",
+    "Recipe builder: no third row. A recipe inside a recipe is not in the product model.",
+    "Recipes from others are not in the list: Save to mine first (R5)."
+  ],
+  "details": [
+    "The box turns to My recipes as it turns to my past meals (DT372). The rows are the food rows: picture, name, line, + Add on the right. The picture: pictureOfRecipe, else the knife-and-fork tile.",
+    "The line under the name wraps at its dots and is never cut (DT380.4b, DT380.4d).",
+    "The foods get the dish mark that Put them together gives (asDish): id, title, of, n, base; also for a recipe that makes one serving (AC6).",
+    "After + Add the box stays open on My recipes, as it stays open after a food. ✕ closes it.",
+    "New words, 2: From My recipes (Srpski Iz mojih recepata, German Aus meinen Rezepten); Search my recipes (Srpski Pretraži moje recepte, German Meine Rezepte suchen). 1 of 4, Draft, Add, On plate and All foods are there already.",
+    "AC9 is a bug of 0.4.15, seen while drawing (DT380.1e): the plate asks about every ingredient on it, also one inside a dish. One condition in ingredientsOn.",
+    "The screens are DT380.1a to DT380.4d on this board."
+  ]
+}
