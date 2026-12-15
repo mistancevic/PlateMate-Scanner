@@ -74,7 +74,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     // ---- DT379.6 new: New recipe opens Recipe builder at once; the plate before is in My recipes, 
     p = await open(); await hold(p, "plate"); await mark(p.locator('.hold-menu[data-hold="plate"] [data-tile="new"]'), TAP); await shot(p, "n-6a", false); await unmark(p);
     await p.locator('.hold-menu[data-hold="plate"] [data-tile="new"]').click(); await p.waitForTimeout(1200); await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await chef(p.locator("main .step-head, main h2").first(), "afterend", "You started a new recipe. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false);
+    await chef(p.locator("main .step-head, main h2").first(), "afterend", "You started a new recipe. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein.", false);
     await note(p.locator(".drawn-box"), "<b>New:</b> no screen before Recipe builder. Chef Mealan's line says what was there, what I have now and what it changes. No button: my plate cannot go into a new recipe. ✕ closes the line. Edit recipe and Prep steps say the recipe's name: and Lentil soup has a plate of its own.");
     await shot(p, "n-6b"); await p.context().close();
     }
@@ -93,8 +93,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await mark(put(), TAP); await shot(p, "n-8x"); await unmark(p); await p.context().close();
     p = await open(); await toRecipe(p); await put().click(); await p.waitForTimeout(1000);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await swap(p, "You put Lentil soup on the Plate. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false);
-    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before the Plate. Chef Mealan's line, in place of the box of today: what I did, why my plate was saved, whether it counts. ✕, no button: the choice was made on the recipe page.");
+    await swap(p, "You put Lentil soup on the Plate. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein.", false);
+    await note(p.locator(".drawn-box"), "<b>New:</b> no screen before the Plate. Chef Mealan's line, in place of the box of today: what I did, why my plate was saved, whether it counts. ✕, no button. To put Lentil soup next to my foods instead, I start on the Plate: Add foods, From My recipes (row 9).");
     await shot(p, "n-8a"); await p.context().close();
     }
     const shoot = async (p) => { await (await require(path.join(ROOT, "tests/flows/more.cjs"))(p, "mp")).click(); await p.waitForTimeout(1500);  await p.locator("#camera-shutter-button").click(); await p.waitForTimeout(400); if (await p.locator(".cam-analyze").count()) await p.locator(".cam-analyze").click(); await p.waitForTimeout(1500); };
@@ -114,7 +114,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await shot(p, "n-10a"); await unmark(p);
     await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await p.waitForTimeout(1200);
-    await swap(p, "You put the photo's foods on the Plate. To keep your plate <b>Eggs and oats</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false);
+    await swap(p, "You put the photo's foods on the Plate. To keep your plate <b>Eggs and oats</b>, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein.", false);
     await note(p.locator(".drawn-box"), "<b>New:</b> the photo's foods on a plate of their own. Chef Mealan's line: what I did, why my plate was saved, whether it counts. ✕, no button.");
     await shot(p, "n-10b"); await p.context().close();
     }
@@ -130,7 +130,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     p = await open(); await toRecipe(p); await prep().click(); await p.waitForTimeout(1000);
     await p.getByRole("button", { name: /^Save my plate/ }).click(); await p.waitForTimeout(1200);
     await p.locator(".bubble.mealan").first().evaluate((e) => { let c = e; while (c.parentElement && !/card|cook|voice/.test(c.className + "")) c = c.parentElement; (c === document.body ? e : c).setAttribute("data-cardtop", "1"); });
-    await chef(p.locator("[data-cardtop]"), "beforebegin", "You started preparing Lentil soup. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false);
+    await chef(p.locator("[data-cardtop]"), "beforebegin", "You started preparing Lentil soup. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein.", false);
     await note(p.locator(".drawn-box"), "<b>New:</b> Prepare it starts at once. My plate goes to My recipes, as at every door, not to Saved for later; Chef Mealan's line says so and that my day does not change. No button: preparing never adds to a plate (DT212). Clear my plate goes: a plate in My recipes is removed there.");
     await shot(p, "n-12a"); await p.context().close();
     }
@@ -139,12 +139,12 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     const many = () => { const x = plate(); x.title = ""; x.items = ["Chicken breast", "Rice", "Banana", "Almonds", "Greek yogurt"].map((n, i) => ({ id: "m" + i, food: Fd(new RegExp("^" + n)), grams: [150, 180, 120, 30, 150][i], locked: false })); return x; };
     const long = () => { const x = plate(); x.title = "Sunday roast with potatoes, carrots and gravy"; return x; };
     const CASES = [
-      ["n-13a", many, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Chicken breast, Rice and 3 more</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false,
+      ["n-13a", many, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Chicken breast, Rice and 3 more</b>, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein.", false,
        "<b>No name:</b> the first two foods and a count. The Draft in My recipes gets the same name, so I find it by what the line said. Today it would be named Chicken breast, Rice, Banana, Almonds & Greek yogurt 2%."],
-      ["n-13b", long, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Sunday roast with potatoes…</b>, it is saved in My recipes as a Draft. It was not in a meal, so it does not count in today's kcal and protein.", false,
+      ["n-13b", long, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Sunday roast with potatoes…</b>, it is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein.", false,
        "<b>A long name:</b> cut at a word, at 30 characters, with …; the full name stays in My recipes. The same for the new plate's name."],
-      ["n-13c", many, "sr-Latn", 360, "Stavljaš Lentil soup na Tanjir. Da se ne izgubi, tvoj tanjir <b>Chicken breast, Rice i još 3</b> je sačuvan u Mojim receptima kao Nacrt. Nije bio u obroku, pa se ne računa u današnje kcal i proteine.", false, "<b>Srpski, 360 px.</b>"],
-      ["n-13d", many, "de", 360, "Du hast Lentil soup auf den Teller gelegt. Damit dein Teller <b>Chicken breast, Rice und 3 weitere</b> erhalten bleibt, ist er in Meine Rezepte als Entwurf gespeichert. Er war in keiner Mahlzeit, also zählt er nicht zu den kcal und dem Protein von heute.", false, "<b>German, Beta, 360 px.</b>"]];
+      ["n-13c", many, "sr-Latn", 360, "Stavljaš Lentil soup na Tanjir. Da se ne izgubi, tvoj tanjir <b>Chicken breast, Rice i još 3</b> je sačuvan u Mojim receptima kao Nacrt. Za njega nisu izabrani obrok i dan, pa se ne računa u kcal i proteine nijednog dana.", false, "<b>Srpski, 360 px.</b>"],
+      ["n-13d", many, "de", 360, "Du hast Lentil soup auf den Teller gelegt. Damit dein Teller <b>Chicken breast, Rice und 3 weitere</b> erhalten bleibt, ist er in Meine Rezepte als Entwurf gespeichert. Für ihn wurden keine Mahlzeit und kein Tag gewählt, also zählt er an keinem Tag zu kcal und Protein.", false, "<b>German, Beta, 360 px.</b>"]];
     CASES.push(["n-13e", plate, null, 390, "You put Lentil soup on the Plate. To keep your plate <b>Chicken and rice</b>, it is saved in My recipes as a Draft. It stays in Lunch today, planned, with its 482 kcal and 51 g protein.", false,
        "<b>A plate in a meal:</b> it stays in that meal, and the line says which and what it brings: planned or eaten, today or on its day. Checked on 0.4.13: it stays there after the app reopens.", "Lunch"]);
     for (const [name, mk, lang, width, text, add, why, meal] of CASES) {
@@ -181,11 +181,19 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
     await shot(p, "q-7b"); await p.context().close();
     p = await open("/plate", true); await shoot(p);
     await p.locator(".plate-waits").first().evaluate((e) => { e.style.display = "none"; });
-    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await note(p.getByRole("button", { name: "Read the plate" }).locator(".."), "<b>New:</b> the warning Your plate is not empty goes from here: the question comes once, after the read."); await shot(p, "q-9a"); await unmark(p);
+    await mark(p.getByRole("button", { name: "Read the plate" }), TAP); await note(p.getByRole("button", { name: "Read the plate" }).locator(".."), "<b>New:</b> the warning goes, and nothing asks after the read: the photo's foods get a plate of their own. To add a photo's foods to my plate, I start on the Plate: Add foods, Photo of a meal or a pack."); await shot(p, "q-9a"); await unmark(p);
     await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2200);
     await ask(p, "Your plate <b>Eggs and oats</b>, from today, 12:50, is still on the Plate. The photo holds chicken breast ~180 g, rice ~150 g and mixed salad ~90 g. Where should they go?", "Add to my plate: the photo's foods join yours. Start a new plate: they get a plate of their own, and Eggs and oats is saved in My recipes as a Draft.");
     await note(p.locator("section.plate-ask"), "<b>New:</b> the same card for a photo. Remove the photo stays.");
     await shot(p, "q-9b"); await p.context().close();
+    }
+    if (want("r")) {
+    // ---- 13:21: adding next to my foods belongs on the Plate: Add foods, From My recipes
+    const p = await open(); await require(path.join(ROOT, "tests/flows/more.cjs"))(p, "mp"); await p.waitForTimeout(600);
+    const past = p.getByRole("button", { name: /From my past meals/ }).first(); console.log("past", await past.count());
+    await past.evaluate((e, OUT) => { const b = e.cloneNode(true); const walk = (n) => { for (const c of n.childNodes) { if (c.nodeType === 3 && /past meals/.test(c.textContent)) c.textContent = c.textContent.replace(/From my past meals/, "From My recipes"); else walk(c); } }; walk(b); b.classList.add("from-recipes"); b.style.cssText += ";" + OUT + ";margin-top:10px"; e.insertAdjacentElement("afterend", b); }, OUT);
+    await note(p.locator(".from-recipes"), "<b>New:</b> the third way to a whole meal in Add foods, next to Photo of a meal or a pack and From my past meals. It lists My recipes in this box, as From my past meals lists my meals; a tap on Lentil soup puts it next to my foods (9b).");
+    await mark(p.locator(".from-recipes"), TAP); await shot(p, "r-9a"); await p.context().close();
     }
   } catch (e) { console.log("ERR", e.message.slice(0, 600)); }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes));

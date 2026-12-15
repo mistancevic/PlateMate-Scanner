@@ -50,12 +50,12 @@ const SEED = (s) => { if (localStorage.getItem("seeded")) return; localStorage.s
     await shot(p, "a-1c"); await p.context().close();
     // ---- DT379.2 new: Plate opens as left; one quiet line; Meal and day; Lunch; the line is gone
     p = await open(plate(true)); await NAV(p, "plate").click(); await p.waitForTimeout(1200);
-    await LINE(p, "This plate is from today, 12:58, and is not in a meal, so it does not count in today's kcal and protein. If you ate it, choose its meal in Meal and day, just below.", true);
+    await LINE(p, "This plate is from today, 12:58. No meal and day are chosen for it, so it does not count in any day's kcal and protein. If you ate it, choose them in Meal and day, just below.", true);
     await note(p.locator(".chef-line-drawn"), "<b>New:</b> no screen over the Plate. The plate opens as I left it, Draft, with one line from Chef Mealan, in his white card, and no buttons. All four answers of the old screen are on this page: Meal and day (ate it), Empty plate (clear it), the plate itself (keep working).");
     await mark(p.locator(".meal-line"), TAP); await shot(p, "n-2b");
     await p.context().close();
     p = await open(plate(true)); await NAV(p, "plate").click(); await p.waitForTimeout(1200);
-    await LINE(p, "This plate is from today, 12:58, and is not in a meal, so it does not count in today's kcal and protein. If you ate it, choose its meal in Meal and day, just below.", false);
+    await LINE(p, "This plate is from today, 12:58. No meal and day are chosen for it, so it does not count in any day's kcal and protein. If you ate it, choose them in Meal and day, just below.", false);
     await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(900);
     const lunch = p.locator(".meal-sheet").getByText("Lunch", { exact: false }).first();
     await mark(lunch, TAP); await shot(p, "n-2c", false); await unmark(p);
@@ -64,7 +64,7 @@ const SEED = (s) => { if (localStorage.getItem("seeded")) return; localStorage.s
     await note(p.locator(".meal-line"), "<b>New:</b> Lunch chosen: the plate is In Plan, eaten at Lunch's time (R9, no change). The line is gone, as it is once I change anything on the plate.", "beforebegin");
     await shot(p, "n-2d"); await p.context().close();
     // ---- in Srpski and German at 360 px, the line
-    for (const [lang, k, text] of [["sr-Latn", "4a", "Ovaj tanjir je od danas, 12:58, i nije u obroku, pa se ne računa u današnje kcal i proteine. Ako je pojeden, izaberi njegov obrok u Obrok i dan, odmah ispod."], ["de", "4b", "Dieser Teller ist von heute, 12:58, und in keiner Mahlzeit, also zählt er nicht zu den kcal und dem Protein von heute. Wenn du ihn gegessen hast, wähle seine Mahlzeit unter Mahlzeit und Tag, gleich darunter."]]) {
+    for (const [lang, k, text] of [["sr-Latn", "4a", "Ovaj tanjir je od danas, 12:58. Za njega nisu izabrani obrok i dan, pa se ne računa u kcal i proteine nijednog dana. Ako je pojeden, izaberi ih u Obrok i dan, odmah ispod."], ["de", "4b", "Dieser Teller ist von heute, 12:58. Für ihn sind keine Mahlzeit und kein Tag gewählt, also zählt er an keinem Tag zu kcal und Protein. Wenn du ihn gegessen hast, wähle sie unter Mahlzeit und Tag, gleich darunter."]]) {
       p = await open(plate(true)); await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.setViewportSize({ width: 360, height: 740 });
       await p.goto(U + "/plate"); await p.waitForTimeout(1500); await LINE(p, text, true);
       await p.screenshot({ path: `${R}/n-${k}.png` }); sizes["n-" + k] = [360, 740]; console.log(k); await p.context().close();
