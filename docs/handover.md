@@ -46,7 +46,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: B184, the PD card: a two-digit PD runs into Energy, Weight and Protein. It is drawn (board Stories333, canvas Page 6: the number takes the size that fits beside them) and waits for my Go: ask me "Go on B184?" before any code.
+Next: B184, the PD card: a two-digit PD runs into Energy, Weight and Protein. It is drawn (board Stories333, canvas Page 6: redrawn with way D: the card goes to the edges of the white card, D14 does not change) and waits for my Go: ask me "Go on B184?" before any code.
 
 Where things stand: main holds 0.4.3 to 0.4.14; I start Preview and Promote. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). Its State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone.
 
@@ -86,13 +86,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 15 December 2026, evening (B184 drawn; waiting for its Go)
+## State, 15 December 2026, 20:30 (B184 redrawn with way D; waiting for its Go)
 
-- B184 is drawn as board Stories333 on canvas Page 6 (his Yes, 19:10), no app code. Main is still 0.4.14.
+- B184 is drawn as board Stories333 on canvas Page 6, no app code. Main is still 0.4.14.
 - As it is, 0.4.14: two digits of PD cover Energy, Weight and Protein (Srpski 360 px 29 px, German 390 px with four digits of energy 14 px, English 320 px 65 px, a recipe's page 360 px 5 px).
-- Proposed: the number takes the biggest size that fits beside the rows with 12 px between, 84 px at most; the card keeps its height (218 px). Looked at, not proposed: the rows under the number (307 px, against D14).
-- 8 ACs, checks Light (unit tests, the build, a new walkthrough pd-fit.cjs, the walkthroughs that read the PD card), release 0.4.15. Product model: no change. Design rule D14 gets one sentence, written with the build.
-- Seen while drawing, not in the ticket: at 320 px the arrow after the letters stands outside its box.
+- The first drawing (the number smaller when it must be) he did not like (19:26), and design rule D14 stays as it is (19:26: Dont change the rule). Six ways were shown to him, A to F. 20:10: It seems D may work. That was his word for the drawing, not a Go.
+- Way D: on the Plate the PD card goes to the edges of the white card, with straight corners; on a recipe's, a meal's, a member's page and a recipe read from a link the card keeps its width and round corners, 16 px inside in place of 20. The number keeps its size (390 px 84; 360 px 83 to 84, with four digits of energy 76 to 79; 320 px 63 to 65, with four digits 56 to 58); only where there is still no room it takes the biggest size that fits, 12 px from the rows. The card keeps its height.
+- The grey dashed card of a photo's plate with no foods does not change.
+- 8 ACs, checks Light (unit tests, the build, a new walkthrough pd-fit.cjs, the walkthroughs that read the PD card), release 0.4.15. Product model: no change.
+- Seen while drawing, not in the ticket: a meal's page heads its PD card "The whole recipe" (Ceo recept), though it is a meal.
 - Board files: design/boards/genB184.py, ticketB184.json, shotB184.cjs. Generate: `python3 design/boards/genB184.py <out>`.
 - Next: "Go on B184?". Then DT380 to draw; DT375, slice E, F3.
 
