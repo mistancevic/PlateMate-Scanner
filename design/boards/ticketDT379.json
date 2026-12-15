@@ -2,7 +2,7 @@
  "id": "DT379",
  "title": "No screen in the way of the Plate: every dialog on the screen where it belongs",
  "short": "No screen stands before the Plate. A plate from earlier opens as I left it. What I put on the Plate from elsewhere (a recipe, a meal, the chat's idea, New recipe, Prepare it) starts its own plate at once; my plate is saved in My recipes as a Draft, and one line from Chef Mealan says what I did, why and whether it counts. What I add on the Plate, in Add foods, joins my plate: a food, a photo, a recipe. Release 0.4.14",
- "rel": "Drawn 15 December 2026; flows 1 and 2 confirmed; flow 3 drawn two ways (15:16) for Coach Milan to choose; waiting for his Go",
+ "rel": "Drawn 15 December 2026; flows 1, 2 and 3 confirmed (flow 3: Way B); waiting for Coach Milan's Go",
  "story": "When I work with the Plate, I want no screen in my way unless there is a real choice to make, and to be told in plain words what happened to my plate, so that the flow is not broken and I lose nothing.",
  "ac": [
   {
@@ -52,8 +52,13 @@
   },
   {
    "id": "AC10",
-   "title": "A recipe from elsewhere: Way A or Way B, Coach Milan chooses",
-   "text": "Given chicken and rice on the Plate, when I tap Put it on the Plate on Lentil soup, then the Plate opens with Lentil soup, with no screen before, and Chef Mealan's card clarifies there. Way A (8b): Chicken and rice was on your Plate, and you put Lentil soup on the Plate. Should they go together, or is Lentil soup a new plate?, with Add to my plate and Start a new plate; nothing is saved until I choose, and working on Lentil soup counts as Start a new plate. Way B (8f): the message of every flow (... so this is a new plate. Chicken and rice is saved in My recipes as a Draft. ...), with one button, Put them together. The same for a meal from the Plan, the chat's idea and a recipe from a photo or a link"
+   "title": "A recipe from elsewhere: a new plate, and one button for the other way",
+   "text": "Given chicken and rice on the Plate, when I tap Put it on the Plate on Lentil soup, then the Plate opens with Lentil soup on its own plate, with no screen before, and Chef Mealan's card says: Chicken and rice was on your Plate. You put Lentil soup on the Plate, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein., with ✕ and one button, Put them together (8f). The same for a meal from the Plan, the chat's idea and a recipe from a photo or a link"
+  },
+  {
+   "id": "AC10b",
+   "title": "Put them together",
+   "text": "Given AC10, when I tap Put them together, then chicken and rice are back on the Plate with Lentil soup next to them, on one plate, the Draft copy made by AC10 is gone from My recipes, and the card is gone (8g). Given I change anything on the plate first, or tap ✕, then the button is gone with the card"
   },
   {
    "id": "AC11",
@@ -113,6 +118,7 @@
   "Coach Milan 13:17: Good; It was not in a meal must be more precise, the meal and the date (now: No meal and day were chosen for it, so it does not count in any day's kcal and protein). 13:20 and 13:21: why is the screen 8b there again; that screen has to go; everything is handled on the screen where the dialog belongs. So Your plate is not empty goes everywhere: from elsewhere a new plate starts, and adding next to my foods is done on the Plate.",
   "Coach Milan 13:39: are all the cases aligned? Claude's check, 13:45 Fix: a meal photo with foods on the Plate can only start on the Plate (Add foods), so its foods join (row 11); a food always joins (AC16); the list of My recipes drawn (9b); references corrected. Not drawn, by criteria only: a meal from the Plan and the chat's idea (as row 8), Edit recipe and Prep steps (as row 6).",
   "Coach Milan 14:49: the line is a message, not an action point: first what was on the Plate, then that a new one started as I asked; should the block have a CTA? Claude: no. 14:50 Yes. The line: {plate} was on your Plate. You started a new recipe, so this is a new plate. {plate} is saved in My recipes as a Draft. Then the sentence on meal and day. ✕, no CTA. Flows 1 and 2 confirmed (13:55, 14:50).",
-  "Coach Milan 15:08: on 8a and 8b, something was on the Plate, so we do not know whether I meant to add or to start new; landing on the Plate page we need to clarify that. 15:13: any other option? 15:16: draw both. Way A asks on the Plate with two buttons; Way B starts a new plate with the message and one button, Put them together. Way C (the app decides by the plate's age) not drawn."
+  "Coach Milan 15:08: on 8a and 8b, something was on the Plate, so we do not know whether I meant to add or to start new; landing on the Plate page we need to clarify that. 15:13: any other option? 15:16: draw both. Way A asks on the Plate with two buttons; Way B starts a new plate with the message and one button, Put them together. Way C (the app decides by the plate's age) not drawn.",
+  "Coach Milan 15:25 and 15:26: B is better. Keep Way A on the board, written as an option we brainstormed; we decided to proceed with B. Flow 3 confirmed as Way B."
  ]
 }
