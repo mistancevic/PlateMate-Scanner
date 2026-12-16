@@ -16,7 +16,7 @@ comp = table(["", "A. To do", "B. One block", "C. Checklist"], [
   ["Height at the start, 390 px", "1,199", "1,067", "907"],
   ["Prepare it for dinner while breakfast is open", "Yes", "After breakfast", "After breakfast, or tap dinner"]])
 card = [
-  ("What this is", "A design choice. Three ways to talk about. No Go asked yet."),
+  ("What this is", "Today grouped by the job. Row 5 is the one to look at now. No Go asked yet."),
   ("1. The request", ""),
   ("Opportunity", "Coach Milan, 16 December 2026, 10:55, on DT375's board: Why do we have Go on again? We need to rethink I ate it as a call to action. Rather a fixed answer than a button in the small meal card. Once eaten, the card shows a status like a check mark, and one time: not Dinner 20:00 and Eaten 18:00. 11:09: maybe an open list like a To Do, then the list below with the block what to do. Draw it and then talk."),
   ("Problem", "On Today every planned row carries a filled blue button. Two blue buttons, three words (I ate it, Go on, Prepare it) and nothing says which one is next. An eaten meal shows two times."),
@@ -27,7 +27,13 @@ card = [
   ("C. The day is the checklist", "No second list. Every meal has a circle on the left: empty is open, green with a tick is eaten. The first open meal shows its other answers."),
   ("Side by side", comp),
   ("My take", "C. It is your To Do list, but the day itself is the list, so no meal stands twice and the page stays short. A tick on the left cannot be mistaken for a status button. If the tick is too small as a way to say I ate it, B is the safer one."),
-  ("3. Product model", "No change in any of the three. R9 holds: a planned meal counts only once I ate it."),
+  ("3. Today by job, row 5", ""),
+  ("Coach Milan, 11:22", "C takes more space from the tiny card, B is better. Maybe organize Today that way for the other sections too, grouped by the job: Did you eat it? Planned (to cook, to buy, or to eat out). Eaten. The calendar view is in the Plan already, sorted by time. So Today can be about tasks to do or done. 11:26: Draw. I need to see it."),
+  ("Did you eat it?", "B's block. One meal at a time, full size answers on the right. Gone when nothing waits."),
+  ("To do", "What is ahead today, sorted by time, each with its job: To cook, To eat, To plan. The first one is open with its button. To buy is one row to the shopping list."),
+  ("Eaten", "A green tick, one time, no button."),
+  ("What is given up", "The day as one list from morning to evening. That is the Plan's now."),
+  ("4. Product model", "The word Today changes: it is the Plan's page for today, grouped by the job. The new text is proposed with the final board, before a Go. R9 holds."),
 ]
 t.card("Today: one place for what to do, a tick for what is done", card)
 y = 30
@@ -45,12 +51,20 @@ for k, (L, name, sub, notes) in enumerate([
     ("a", f"n-{L}1", "The start", "new", notes[0]),
     ("b", f"n-{L}2", "Breakfast answered, dinner cooked", "new", notes[1]),
     ("c", f"n-{L}3", "Dinner eaten", "new", notes[2])], [])
+y = t.band(y, "Today by job: the same day in four moments, Sunday 12:30", 5)
+y = t.row(y, 5, "Did you eat it?, To do, Eaten", "the one to look at now", [
+  ("a", "a-5a", "As it is, 0.4.16", "now", "The day at 12:30. Breakfast has no answer, lunch is Lentil soup, dinner is empty."),
+  ("b", "n-J1", "The start", "new", "<b>New:</b> Did you eat it? asks about breakfast, with the filled answer on the right. To do: lunch to cook, dinner to plan, and To buy."),
+  ("c", "n-J2", "Breakfast answered, lunch cooking", "new", "<b>New:</b> the first group is gone. Lunch says Cooking now, step 1 of 4; the button is still Prepare it. Breakfast is under Eaten with its tick."),
+  ("d", "n-J3", "Lunch cooked", "new", "<b>New:</b> the job changes from To cook to To eat. The button is I ate it."),
+  ("e", "n-J4", "Lunch eaten", "new", "<b>New:</b> lunch moved to Eaten: Lunch, 12:30, one time. The first job is now dinner: Pick a meal.")],
+  ["the same moment, new", "All of it, then Prepare it", "the 4 steps, Cooked", "I ate it"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1900")); agreeH = int(os.environ.get("AGREE_H", "700"))
-W = max(t.X(3) - 90 + 40 + 36, 1986)
+W = max(t.X(5) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">What holds for every way. The full agreement comes with the chosen way.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement for Today by job, row 5. To look at; no Go asked yet.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT381 " + tk["title"],
-  "Drawn 16 December 2026 by the build chat, to talk about. Pictures from the real app, main 0.4.16, on Sunday 15 November at 18:00 with a plan made for this board; the three ways are set into the page with the app's own rows and buttons. Kanban: Next.",
-  W, end + 40, legend("Left: the request and the three ways side by side. Right: as it is, then each way in three moments. Blue line: new."))
+  "Drawn 16 December 2026 by the build chat, to look at. Pictures from the real app, main 0.4.16, on Sunday 15 November at 18:00 with a plan made for this board; the three ways are set into the page with the app's own rows and buttons. Kanban: Next.",
+  W, end + 40, legend("Left: the request, the three ways, then Today by job. Right: as it is, the three ways, and row 5: Today by job. Blue line: new."))

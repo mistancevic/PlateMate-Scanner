@@ -46,7 +46,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT381, Today: what to do next, and eaten as a status. Three ways are drawn to talk about (board Stories336, canvas Page 6): A a To do list, B one block, C the day as the checklist. I have not chosen yet: ask me which way, one question at a time, then redraw the chosen way whole with its criteria. DT375 (Prepare it starts from the meal in the Plan and on Today, board Stories335) is drawn too; its row on Today waits for DT381. No Go on either yet. Neither changes the product model.
+Next: DT381, Today by job: Did you eat it?, To do, Eaten (board Stories336, canvas Page 6, row 5; rows 2 to 4 are the three earlier ways, of which I said B is better). I am looking at row 5: ask me what I think, then settle its open points one question at a time, then draw the final board with the product model's new text for the word Today. DT375 (Prepare it starts from the meal in the Plan and on Today, board Stories335) is drawn too; its row on Today waits for DT381. No Go on either yet. Neither changes the product model.
 
 Where things stand: main holds 0.4.3 to 0.4.16; I start Preview and Promote. 0.4.16 is DT380: From My recipes in Add foods (product model 3.5, R11). 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate. The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. 0.4.16 had a Middle run (107 of 107); the last full run was on 0.4.15, 280 of 280, so a full run is due at the end of 16 December.
 
@@ -86,7 +86,12 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 16 December 2026, 11:40 (DT381 drawn as three ways; DT375 drawn; DT380 merged as 0.4.16)
+## State, 16 December 2026, 12:10 (DT381: Today by job drawn as row 5; DT375 drawn; DT380 merged as 0.4.16)
+
+- **DT381, row 5: Today by job** (his words 11:22: C takes space from the tiny card, B is better; group Today by the job: Did you eat it?, Planned (to cook, to buy, to eat out), Eaten; the calendar view is the Plan's. 11:26: Draw, I need to see it). Same board, Stories336, now w 2336. Four moments of one day at 12:30: Did you eat it? is B's block; To do is sorted by time, each meal with its job (To cook, To eat, To plan), the first one open with its button, To buy as one row to the shopping list; Eaten has a green tick, one time, no button. 8 criteria in the agreement. To settle: the words; To buy; a meal out (the Plan stores no such thing); a meal answered later keeps the meal's time; an empty meal that has passed (drawn: not shown). The product model's word Today changes: propose its text on the final board. Pictures: design/boards/shotDT381b.cjs (clock 12:30, lunch is the soup), genDT381.py with CARD_H=2500 AGREE_H=760.
+
+### DT381, the three ways, 11:40
+
 
 - **DT381 drawn** (new ticket; his words 10:55 and 11:09) as board Stories336, canvas Page 6, no app code. On DT375's board he asked why Go on is there again and to rethink I ate it: a fixed answer, not a button in the small meal card; eaten shows a tick and one time (not Dinner 20:00 and Eaten 18:00); maybe an open list like a To Do. Three ways drawn on the real Today page, each in three moments: A To do on top and the day as status below, B one block that asks one thing at a time, C the day is the checklist (a circle on the left). Claude's take: C. Four criteria hold for every way. To settle with him: the way; the answers' words (drawn: All of it, Part of it, Skipped it); a past meal answered later keeps the meal's time (0.4.16: Breakfast, 07:30 says Eaten 18:00); whether DT375 waits.
 - Pictures: design/boards/shotDT381.cjs, genDT381.py (AGREE_H=540), ticketDT381.json.
