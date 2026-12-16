@@ -2,10 +2,9 @@
 // foods. One serving of a recipe of mine stands next to my foods, on the same plate. AC1 to AC11, at 390 and at 360 in Srpski
 // and German, with the app closed and opened after a recipe is added. Run: node tests/flows/recipe-next.cjs (needs dist)
 const PORT = "3672";
-const fs = require("node:fs"), path = require("node:path");
 const start = require("./plate157.cjs"), more = require("./more.cjs");
 (async () => {
-  const h = await start(PORT), { ok } = h, jpg = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "pot.jpg")).toString("base64");
+  const h = await start(PORT), { ok } = h, jpg = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="; // a small picture: the account copy holds 50 KB
   const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)), mk = (id, name, calories, protein, fats, carbs) => ({ ...F("Greek"), id, name, brand: "", calories, protein, fats, carbs, fiber: 1, photo: undefined });
     const cuc = mk("f-cuc", "Cucumber", 15, 0.7, 0.1, 2.2), oil = mk("f-oil", "Olive oil", 884, 0, 100, 0), len = mk("f-len", "Lentils, cooked", 116, 9, 0.4, 20);
     sd.foods = [...sd.foods, cuc, oil, len]; const it = (id, l) => l.map(([f, g], i) => ({ id: id + i, food: f, grams: g, locked: false }));
