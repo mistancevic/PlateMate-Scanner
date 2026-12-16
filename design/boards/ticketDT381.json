@@ -1,7 +1,7 @@
 {
   "id": "DT381",
   "title": "Today by job: Did you eat it?, To do, Eaten",
-  "short": "Today is grouped by what there is to do, the Plan stays sorted by time. Row 5 is the way to look at now. Rows 2 to 4 are the three earlier ways",
+  "short": "Today is grouped by what there is to do, the Plan stays sorted by time. Rows 5, 6 and 7 are three versions of it; they differ in where the buttons are. Rows 2 to 4 are the three earlier ways",
   "rel": "Drawn to look at, 16 December 2026. No Go asked yet",
   "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
   "ac": [
@@ -22,26 +22,36 @@
     },
     {
       "id": "AC4",
-      "title": "The first job is open",
-      "text": "Given To do, when I look at its first meal, then its button stands on a row of its own, on the right: Prepare it, I ate it or Pick a meal; the other rows open with a tap"
+      "title": "Version 1: the first job is open",
+      "text": "Given version 1 and meals in To do, when I look at its first meal, then its button stands on a row of its own, on the right: Prepare it, I ate it or Pick a meal; the other cards open with a tap"
     },
     {
       "id": "AC5",
+      "title": "Version 2: buttons on the meal's page",
+      "text": "Given version 2, when I look at To do and Eaten, then no card has a button; a tap opens the meal's page with Prepare it or I ate it on the right, and a meal that is cooked is asked about in Did you eat it?"
+    },
+    {
+      "id": "AC6",
+      "title": "Version 3: one card, Now",
+      "text": "Given version 3, when I look at Today, then one card on top holds the one thing to do, the question first and then the next job with its photo and its button, and no other card has a button"
+    },
+    {
+      "id": "AC7",
       "title": "Eaten is a status",
       "text": "Given a meal I ate, when I look at Eaten, then its row shows a green tick, one time and no button"
     },
     {
-      "id": "AC6",
+      "id": "AC8",
       "title": "One time",
       "text": "Given lunch was planned for 13:45 and I ate it at 12:30, when I look at its row, then it says Lunch, 12:30"
     },
     {
-      "id": "AC7",
+      "id": "AC9",
       "title": "No Go on",
       "text": "Given a meal that is being cooked, when I look at To do, then it says Cooking now with the step, and the button says Prepare it and opens that step"
     },
     {
-      "id": "AC8",
+      "id": "AC10",
       "title": "One filled button",
       "text": "Given Today with open jobs, when I look at the page, then one button is filled: the first open job from the top"
     }
@@ -54,12 +64,13 @@
     "What a planned and an eaten meal count for (R9)."
   ],
   "details": [
+    "To settle first: version 1, 2 or 3. AC4, AC5 and AC6 are one for each version; only the chosen one stays. The other criteria hold for all three.",
     "To settle: the words. Drawn: To cook, To eat, To plan, To buy; All of it, Part of it, Skipped it; Nothing planned yet.",
     "To settle: To buy. Drawn as one row that opens the shopping list. The app does not know what I have at home, so it cannot say what is missing for tonight.",
     "To settle: a meal out. The Plan does not store that a meal is eaten out. Until it does, a planned meal with no steps is To eat.",
     "To settle: a meal answered later keeps the meal's time (Breakfast, 07:30), as R9 says for a plate put into a meal that has passed. In 0.4.16 it says Eaten 12:30.",
     "To settle: an empty meal whose time has passed. Drawn: it is not shown on Today.",
     "DT375's row on Today becomes the row To cook of this board.",
-    "The screens are DT381.1a to DT381.5e on this board."
+    "The screens are DT381.1a to DT381.7d on this board."
   ]
 }
