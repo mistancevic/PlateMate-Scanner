@@ -5968,6 +5968,8 @@
     "screen.plate.staysPlanned": {"en":"It stays in {meal} {day}, planned, with its {kcal} kcal and {protein} g protein.","area":"The Plate","where":"The Plate","release":"0.4.14"},
     "screen.plate.staysEaten": {"en":"It stays in {meal} {day}, eaten, with its {kcal} kcal and {protein} g protein.","area":"The Plate","where":"The Plate","release":"0.4.14"},
     "screen.plate.photoCheck": {"en":"This is what I see in your photo. The amounts are estimates. Check them, then add them to your plate.","area":"The Plate","where":"The Plate","release":"0.4.14"},
-    "screen.plate.shortName": {"en":"{a}, {b} and {n} more","area":"The Plate","where":"The Plate","release":"0.4.14"}
+    "screen.plate.shortName": {"en":"{a}, {b} and {n} more","area":"The Plate","where":"The Plate","release":"0.4.14"},
+    "screen.plate.wayMyRecipes": {"en":"From My recipes","area":"The Plate","where":"The Plate","release":"0.4.16"},
+    "screen.plate.searchMyRecipes": {"en":"Search my recipes","area":"The Plate","where":"The Plate","release":"0.4.16"}
   }
 }

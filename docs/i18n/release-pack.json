@@ -1,6 +1,6 @@
 {
-  "release": "0.4.14",
-  "at": "2026-12-15T15:59:59.533Z",
+  "release": "0.4.16",
+  "at": "2026-12-16T06:11:53.752Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -57336,6 +57336,40 @@
       "release": "0.4.14",
       "order": 900011,
       "at": "2026-12-15T15:59:59.533Z"
+    },
+    {
+      "id": "screen.plate.wayMyRecipes",
+      "kind": "screen",
+      "key": "plate.wayMyRecipes",
+      "en": "From My recipes",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Iz mojih recepata",
+      "de": "Aus meinen Rezepten",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.16",
+      "order": 900000,
+      "at": "2026-12-16T06:11:53.752Z"
+    },
+    {
+      "id": "screen.plate.searchMyRecipes",
+      "kind": "screen",
+      "key": "plate.searchMyRecipes",
+      "en": "Search my recipes",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Pretraži moje recepte",
+      "de": "Meine Rezepte suchen",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.16",
+      "order": 900001,
+      "at": "2026-12-16T06:11:53.752Z"
     }
   ]
 }

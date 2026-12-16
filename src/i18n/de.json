@@ -23876,6 +23876,14 @@
     "plate.shortName": {
       "text": "{a}, {b} und {n} weitere",
       "checked": true
+    },
+    "plate.wayMyRecipes": {
+      "text": "Aus meinen Rezepten",
+      "checked": true
+    },
+    "plate.searchMyRecipes": {
+      "text": "Meine Rezepte suchen",
+      "checked": true
     }
   }
 }

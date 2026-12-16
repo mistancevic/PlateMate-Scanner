@@ -176,7 +176,7 @@ import {
   solveIngredient,
   uid,
   type PlateKind,
-  asDish,
+  asDish, joinAsDish,
   portionsIn,
 } from "./pilot";
 const STORE = "platemate-pilot-v1";
@@ -1919,9 +1919,6 @@ export default function App() {
   };
   // a slot's meal onto the Plate as it always opened
   // DT313 AC3 (0.3.159): Add to my plate puts a recipe or a planned meal next to my foods as one dish, a portion of it,
-  // the way a recipe from a link joins (DT308.12): its foods move together and carry its name
-  const joinAsDish = (meal: Meal): Ingredient[] => { const of = Math.max(1, servingsOf(meal)), id = meal.id || uid();
-    return meal.items.map((i) => ({ ...structuredClone(i), id: uid(), locked: true, grams: i.grams / of, dish: { id, title: meal.title, of, n: 1, base: i.grams / of } })); };
   const fillOnPlateNow = (f: Filling, meal?: Meal | null, title?: string) => {
     setFilling(f);
     setPlateRecipeId(meal?.id || f.mealId || null);
@@ -2545,7 +2542,7 @@ export default function App() {
         setState((s) => plateAside(s, { recipeId: plateRecipeId, back })); if (state.items.length) setPickState(null); setPlateAsk(null);
         openOnPlateNow(meal, true); return;
       }
-      if (!isItNow(meal)) startNewPlate({ did: "dish", dish: meal.title, join: joinAsDish(meal) });
+      if (!isItNow(meal)) startNewPlate({ did: "dish", dish: meal.title, join: joinAsDish(meal, uid) });
       openOnPlateNow(meal);
     },
     cookNow, clearCookNow: () => setCookNow(false),
@@ -2627,7 +2624,7 @@ export default function App() {
       const f: Filling = !f0.mode && plateWhenOf(f0) === "now" ? { ...f0, mode: "eat" } : f0;
       // the plate already is this meal (the same recipe, the same slot): nothing to ask
       const same = (plateRecipeId && plateRecipeId === meal?.id) || (filling && filling.date === f.date && filling.slotId === f.slotId);
-      if (state.items.length && !(same && (!meal || isDishAsIs(state.items, meal.items)))) startNewPlate(meal ? { did: "dish", dish: meal.title, join: joinAsDish(meal) } : { did: "slot" });
+      if (state.items.length && !(same && (!meal || isDishAsIs(state.items, meal.items)))) startNewPlate(meal ? { did: "dish", dish: meal.title, join: joinAsDish(meal, uid) } : { did: "slot" });
       fillOnPlateNow(f, meal, title);
     },
     // a link that changes the tab leaves any open panel or chat behind, or it would land under them and look dead

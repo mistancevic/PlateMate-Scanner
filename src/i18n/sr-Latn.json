@@ -23876,6 +23876,14 @@
     "plate.shortName": {
       "text": "{a}, {b} i još {n}",
       "checked": true
+    },
+    "plate.wayMyRecipes": {
+      "text": "Iz mojih recepata",
+      "checked": true
+    },
+    "plate.searchMyRecipes": {
+      "text": "Pretraži moje recepte",
+      "checked": true
     }
   }
 }
