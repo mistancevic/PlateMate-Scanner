@@ -46,11 +46,11 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT380, From My recipes in Add foods. It is drawn (board Stories334, canvas Page 6) and waits for my Go: ask me "Go on DT380?" before any code. It changes one sentence of the product model (R11, 3.5): with the Go the model is written first, then code.
+Next: DT375, Prepare it starts from the meal in the Plan and on Today. It is not brainstormed and not drawn: brainstorm it with me in a few lines, then draw its board, then ask me "Go on DT375?".
 
-Where things stand: main holds 0.4.3 to 0.4.15; I start Preview and Promote. 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate (product model 3.4, R11). The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. The full run on 0.4.15 passed: 280 of 280.
+Where things stand: main holds 0.4.3 to 0.4.16; I start Preview and Promote. 0.4.16 is DT380: From My recipes in Add foods (product model 3.5, R11). 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate. The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. 0.4.16 had a Middle run (107 of 107); the last full run was on 0.4.15, 280 of 280, so a full run is due at the end of 16 December.
 
-After DT380, each after its own board and Go: DT375 (Prepare it starts from the meal in the Plan and on Today), slice E, F3.
+After DT375, each after its own board and Go: slice E, F3.
 
 Protection still comes before every other ticket (my words, 29 November 13:37): no release may delete, hide or overwrite what a person stored.
 ```
@@ -86,7 +86,23 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 15 December 2026, 23:40 (DT380 drawn, waiting for its Go; B184 merged as 0.4.15, full run passed)
+## State, 16 December 2026, 08:10 (DT380 merged as 0.4.16)
+
+- Go on DT380 at 07:07 ("Go", to the question "Go on DT380?"). Product model 3.5 written first (R11, log row), in the repo and the Project copy; then code on pm416.
+- **0.4.16 (DT380)** merged into main as 41eb84576a; 76b4207b81 after it only counts the walkthroughs on the page /built. Board Stories334 is marked built.
+- What it does: + Add foods on a plate with foods gets a third row, From My recipes, under From my past meals. The box lists My recipes, Drafts too, newest first: picture, name, one serving's kcal and PD, 1 of 4, Draft. + Add puts one serving next to my foods on the same plate; the row says ✓ On plate, and a tap there takes it off. Nothing is asked, no message comes, no Draft is saved, the recipe does not change.
+- AC9, a bug of 0.4.15: Chef Mealan no longer questions a food inside a dish on the plate (the olive oil of a Tzatziki). A food added alone is questioned as before (ingredientsOn in src/screens/JourneyScreen.tsx).
+- Code: src/pilot.ts joinAsDish (moved out of App.tsx, so Put them together and Add foods use the same one) and recipesToAdd; src/components/MyRecipesBox.tsx (new); src/screens/JourneyScreen.tsx; .recipe-to-add in src/index.css.
+- What is stored is the dish mark Put them together writes already; no new field.
+- Not in DT380, by the board: an empty plate keeps its two ways; Recipe builder, and a plate with steps, has no third row; recipes from others are not listed (Save to mine first); From Recipes, Put it on the Plate still starts a plate of its own.
+- Words: 2 new lines, plate.wayMyRecipes and plate.searchMyRecipes. Srpski confirmed by Claude, German Beta. Both language tables are published with 0.4.16.
+- Checks Middle: 899 unit tests (3 new in src/dt380.test.ts), the build, 107 of 107 walkthroughs (docs/qa/runs/0.4.16.json; 105 in the first pass; plate-landing expected two ways and follows the third now, recipe-next used a photo too big for the save check). New: recipe-next (PORT 3672), 35 checks: AC1 to AC11, 390 and 360, three languages, an eaten and a planned meal, closed and opened.
+- The checks cannot show: the same account on two real phones.
+- To look at on his phone: a plate with two foods, + Add foods, From My recipes, + Add, then ✓ On plate.
+- Found with B184, still his to decide whether they become tickets: the two under "Found, not in the ticket" below.
+- Next: DT375 to brainstorm and draw. Then slice E, F3. A full run at the end of 16 December.
+
+## Before that, 15 December 2026, 23:40 (DT380 drawn; B184 merged as 0.4.15, full run passed)
 
 - **DT380 drawn** (22:19, his words: Draw and then the full run) as board Stories334, canvas Page 6, no app code. Add foods on a plate with foods gets a third row, From My recipes. The box lists My recipes as food rows: picture, name, one serving's kcal and PD, 1 of 4, Draft, + Add on the right. One tap puts one serving next to my foods on the same plate, as the dish mark Put them together gives today (asDish); the row says ✓ On plate and a tap takes it off. 11 ACs, checks Middle, release 0.4.16. Product model 3.5: in R11, What I add on the Plate joins my plate: a food, a photo, a recipe of mine from Add foods.
 - Found while drawing, in 0.4.15: Chef Mealan's card on the Plate questions every ingredient, also one inside a dish (the olive oil of a Tzatziki), and offers to take it out (ingredientsOn in JourneyScreen.tsx). Part of DT380 as AC9; he was told at 22:27.

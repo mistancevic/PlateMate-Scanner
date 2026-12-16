@@ -2,7 +2,7 @@
   "id": "DT380",
   "title": "From My recipes in Add foods: a recipe next to my foods, without leaving the Plate",
   "short": "Add foods gets a third row, From My recipes. A tap on + Add puts one serving of a recipe next to my foods, on the same plate. Release 0.4.16",
-  "rel": "Drawn for Coach Milan's Go, 15 December 2026",
+  "rel": "Go 16 December 2026, 07:07. Built as 0.4.16, merged into main",
   "story": "When I build a plate and want a dish of mine with it, I want to add it right there, so that I see the whole meal's numbers without losing my place.",
   "ac": [
     {

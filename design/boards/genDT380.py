@@ -4,6 +4,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
 from genNavTicket import T, table, legend, write
+GN.CH["new"] = ("#2a72d9", "New, built in 0.4.16")
 GN.CH["now"] = ("#53627f", "As it is, main 0.4.15")
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT380", json.load(open(f"{HERE}/assetsDT380.json")), json.load(open(f"{HERE}/sizesDT380.json")))
@@ -14,11 +15,11 @@ metric = table(["A recipe next to my foods", "As it is, 0.4.15", "New"], [
   ["Pages I leave the Plate for", "2, and I scroll to find the button", "0"],
   ["Drafts saved on the way", "1, and gone again", "0"],
   ["Messages to read", "1", "0"]])
-model = table(["Where", "Now", "Proposed, 3.5"], [
+model = table(["Where", "Now", "In 3.5"], [
   ["R11, one sentence", "What I add on the Plate joins my plate: a food, a photo.", "What I add on the Plate joins my plate: a food, a photo, <b>a recipe of mine from Add foods</b>."],
   ["Log", "", "3.5 (DT380, board Stories334, Go). Coach Milan."]])
 card = [
-  ("What this is", "A convenience on the Plate, moved out of DT379 by Coach Milan. Release 0.4.16."),
+  ("What this is", "A convenience on the Plate, moved out of DT379 by Coach Milan. Built as 0.4.16."),
   ("1. The request", ""),
   ("Opportunity", "Coach Milan, 15 December 2026: drawn as flow 4 of DT379, moved out at 15:32, because it has nothing to do with the screens DT379 removes. 22:19: Draw. The job: build one meal from loose foods and a dish of mine. What stood in the way: too many steps."),
   ("Problem", "I have chicken and rice on the Plate and want my Tzatziki with it. I must leave the Plate, find the recipe and its button, and start a new plate. Then I put the two plates together."),
@@ -29,9 +30,10 @@ card = [
   ("Why one serving", "A recipe often makes 4. One serving is what I eat, and it is what Put them together puts there today."),
   ("A bug found while drawing", "In 0.4.15 Chef Mealan looks inside the Tzatziki, says that olive oil is not a food, and offers to take it out (1e). With DT380 this would come up often, so it is part of the ticket (AC9)."),
   ("Looked at, not proposed", "A tap on the whole row adds it (the drawing in DT379): no button to see, and no place to undo. Ticking single foods of a recipe, as with a past meal: a recipe is one dish; its foods can be changed on the plate, under Ingredients."),
-  ("3. Product model: proposed change", model),
+  ("3. Product model: changed with the Go, 3.5", model),
   ("4. The metric", ""),
   ("Counted", metric),
+  ("Decision", "Coach Milan, 16 December 2026, 07:07: Go. Built as 0.4.16, merged into main."),
 ]
 t.card("A recipe next to my foods, on the Plate", card)
 y = 30
@@ -62,8 +64,8 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1900")); agreeH = int(os.environ.get("AGREE_H", "1200"))
 W = t.X(5) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.16. Drawn for Coach Milan\'s Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.16. Built, merged into main.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT380 " + tk["title"],
-  "Drawn 15 December 2026 by the build chat, for Coach Milan's Go. Pictures from the real app, main 0.4.15; the third row and the list drawn in with the app's own rows and buttons. Kanban: Next.",
+  "Drawn 15 December 2026 by the build chat, Go 16 December 2026, 07:07. Built as 0.4.16. Pictures from the real app, main 0.4.15; the third row and the list drawn in with the app's own rows and buttons. Kanban: Done.",
   W, end + 40, legend("Left: the request, the solution, the product model, the metric. Right: as it is, then the new flow. Bottom: the agreement. Blue line: new."))

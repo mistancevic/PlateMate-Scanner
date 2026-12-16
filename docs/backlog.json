@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.16",
     "0.4.15",
     "0.4.14",
     "0.4.13",
@@ -355,12 +356,14 @@
       "id": "DT380",
       "title": "From My recipes in Add foods: a recipe next to my foods, without leaving the Plate",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
+      "version": "0.4.16",
       "board": "Stories334",
       "where": "Page 6",
       "why": "Moved out of DT379 at Coach Milan's word, 15 December 2026, 15:32: it resolves nothing about the screens DT379 removes (Put them together took that job); it is a convenience of its own.",
       "story": "When I build a plate and want a dish of mine with it, I want to add it right there, so that I see the whole meal's numbers without losing my place.",
       "open": [
+        "Go 16 December 2026, 07:07, to: Go on DT380? Built as 0.4.16 (merge 41eb84576a): components/MyRecipesBox.tsx, joinAsDish and recipesToAdd in src/pilot.ts, JourneyScreen.tsx. Product model 3.5 written first. Checks Middle: 899 unit tests, the build, 107 of 107 walkthroughs, the new recipe-next covers AC1 to AC11.",
         "Drawn on its own board 15 December 2026, 22:26 (22:19, his words: Draw and then the full run): board Stories334, canvas Page 6. A third row in Add foods, + Add on each recipe's row, one serving next to my foods (1 of 4), ✓ On plate takes it off again. 11 ACs, checks Middle, release 0.4.16. Product model 3.5: R11 gets: a recipe of mine from Add foods. Found while drawing: in 0.4.15 Chef Mealan questions the olive oil inside a recipe on the plate and offers to take it out; part of the ticket as AC9. Waits for the Go.",
         "Drawn on 15 December as DT379.9a to 9c (pictures r-9a, r-9b in design/boards, shotDT379b.cjs job r and f): Add foods on a plate with foods gets a third row, From My recipes, next to Photo of a meal or a pack and From my past meals; the box lists My recipes with a search, as it lists my past meals; a tap puts the recipe next to my foods, the same plate, nothing asked, nothing saved. Label: From My recipes; Srpski Iz Mojih recepata; German Aus Meine Rezepte.",
         "To draw on its own board before any Go. After DT379."
