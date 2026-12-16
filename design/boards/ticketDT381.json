@@ -1,0 +1,42 @@
+{
+  "id": "DT381",
+  "title": "Today: what to do next, and eaten as a status",
+  "short": "Three ways drawn for I ate it on Today. The four criteria below hold for every way. The rest is written once a way is chosen",
+  "rel": "Drawn to talk about, 16 December 2026. No Go asked yet",
+  "story": "When I open Today, I want to see what is still open and answer it in one fixed place, so that a button always means something to do, and a tick always means done.",
+  "ac": [
+    {
+      "id": "AC1",
+      "title": "Eaten is a status",
+      "text": "Given a meal of today that I ate, when I look at Today, then its row shows a tick and the word Eaten, and no button"
+    },
+    {
+      "id": "AC2",
+      "title": "One time",
+      "text": "Given dinner was planned for 20:00 and I ate it at 18:00, when I look at its row, then it says Dinner, 18:00, and 20:00 is not on it"
+    },
+    {
+      "id": "AC3",
+      "title": "No Go on",
+      "text": "Given a meal that is being cooked, when I look at Today, then the button says Prepare it, and it opens the step where I stopped"
+    },
+    {
+      "id": "AC4",
+      "title": "One filled button",
+      "text": "Given Today with open meals, when I look at the page, then one button is filled: the one thing to do next"
+    }
+  ],
+  "checks": "Set once a way is chosen. Today and what is logged are shared by the whole app, so most likely Full.",
+  "unchanged": [
+    "The goal card on top of Today.",
+    "Pick a meal on an empty meal.",
+    "A tap on a row opens the meal's page.",
+    "What a planned and an eaten meal count for (R9)."
+  ],
+  "details": [
+    "To settle: the words of the answers. Drawn: All of it, Part of it, Skipped it.",
+    "To settle: a meal of this morning answered in the evening. In 0.4.16 I ate it logs it at the time of the tap (Breakfast, 07:30 says Eaten 18:00). Drawn: it keeps the meal's time, as R9 says for a plate put into a meal that has passed.",
+    "To settle: does DT375 wait for this, or is it built first with the row as it is in 0.4.16.",
+    "The screens are DT381.1a to DT381.4c on this board."
+  ]
+}

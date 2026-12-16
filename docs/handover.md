@@ -46,11 +46,11 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT375, Prepare it starts from the meal in the Plan and on Today. It is drawn (board Stories335, canvas Page 6) and waits for my Go: ask me "Go on DT375?" before any code. It does not change the product model. Checks Full, release 0.4.17.
+Next: DT381, Today: what to do next, and eaten as a status. Three ways are drawn to talk about (board Stories336, canvas Page 6): A a To do list, B one block, C the day as the checklist. I have not chosen yet: ask me which way, one question at a time, then redraw the chosen way whole with its criteria. DT375 (Prepare it starts from the meal in the Plan and on Today, board Stories335) is drawn too; its row on Today waits for DT381. No Go on either yet. Neither changes the product model.
 
 Where things stand: main holds 0.4.3 to 0.4.16; I start Preview and Promote. 0.4.16 is DT380: From My recipes in Add foods (product model 3.5, R11). 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate. The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. 0.4.16 had a Middle run (107 of 107); the last full run was on 0.4.15, 280 of 280, so a full run is due at the end of 16 December.
 
-After DT375, each after its own board and Go: slice E, F3.
+After DT381 and DT375, each after its own board and Go: slice E, F3.
 
 Protection still comes before every other ticket (my words, 29 November 13:37): no release may delete, hide or overwrite what a person stored.
 ```
@@ -86,7 +86,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 16 December 2026, 09:00 (DT375 drawn, waiting for its Go; DT380 merged as 0.4.16)
+## State, 16 December 2026, 11:40 (DT381 drawn as three ways; DT375 drawn; DT380 merged as 0.4.16)
+
+- **DT381 drawn** (new ticket; his words 10:55 and 11:09) as board Stories336, canvas Page 6, no app code. On DT375's board he asked why Go on is there again and to rethink I ate it: a fixed answer, not a button in the small meal card; eaten shows a tick and one time (not Dinner 20:00 and Eaten 18:00); maybe an open list like a To Do. Three ways drawn on the real Today page, each in three moments: A To do on top and the day as status below, B one block that asks one thing at a time, C the day is the checklist (a circle on the left). Claude's take: C. Four criteria hold for every way. To settle with him: the way; the answers' words (drawn: All of it, Part of it, Skipped it); a past meal answered later keeps the meal's time (0.4.16: Breakfast, 07:30 says Eaten 18:00); whether DT375 waits.
+- Pictures: design/boards/shotDT381.cjs, genDT381.py (AGREE_H=540), ticketDT381.json.
+- DT375 below is drawn as it was at 09:00; its Today row (3a, 3d, 4c) follows what DT381 becomes.
+
+### DT375, drawn 16 December 2026, 09:00
+
 
 - **DT375 drawn** (08:27, his word: Draw) as board Stories335, canvas Page 6, no app code. Prepare it stays on the Plate too. On Today the next meal's row gets Prepare it beside I ate it (the filled one is what comes next); every planned meal with steps gets it on its page, in the card with its meal and time, from Today and from the Plan. The cook gets its meal and day, so Cooking now, Cooked and Eaten show in that meal's place, also for a meal of another day. 12 ACs, checks Full (about 70 minutes), release 0.4.17, no product model change (R3, R9, R11).
 - Found while drawing, in 0.4.16, part of DT375: (1) a planned meal opened from the Plan has no Prepare it, not on its page (makeAs in RecipesScreen.tsx hides it) and not on the Plate; (2) a cook started from Today's meal forgets it (openOnPlateNow clears the filling): the dish stands on Today twice, and I ate it asks Which meal was it?. With cook.plate.pick = meal:dinner the app does all of it right already (tried on 0.4.16).

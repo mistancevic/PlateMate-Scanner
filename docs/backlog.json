@@ -276,7 +276,21 @@
       "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
       "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
       "open": [
+        "16 December 2026, 10:55: Coach Milan looked at the board. Its row 3 and 4c (I ate it and Go on in Today's row) wait for DT381, which rethinks I ate it on Today. No Go yet.",
         "Drawn 16 December 2026 (08:27, his word: Draw) as board Stories335, canvas Page 6. Prepare it stays on the Plate too (his Draw, after Claude's suggestion at 08:26). On Today the next meal's row gets Prepare it; every planned meal with steps gets it on its page, from Today and the Plan. The cook knows its meal and day: cooked and eaten show in that meal's place, also for a meal of another day. 12 ACs, checks Full, release 0.4.17, no product model change. Found while drawing, in 0.4.16: from the Plan a planned meal has no Prepare it at all; from Today the cook forgets its meal, the dish stands on Today twice and I ate it asks Which meal was it?. Waits for the Go."
+      ]
+    },
+    {
+      "id": "DT381",
+      "title": "Today: what to do next, and eaten as a status",
+      "epic": "plate",
+      "state": "next",
+      "board": "Stories336",
+      "where": "Page 6",
+      "story": "When I open Today, I want to see what is still open and answer it in one fixed place, so that a button always means something to do, and a tick always means done.",
+      "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
+      "open": [
+        "Drawn 16 December 2026 as board Stories336, canvas Page 6, to talk about: three ways for Today. A: a To do list on top, the day as status below (his idea). B: one block that asks one thing at a time. C: the day itself is the checklist, a circle on the left of each meal. Claude's take: C. Four criteria hold for every way (eaten is a tick with no button, one time on the row, no Go on, one filled button). To settle: which way; the words of the answers; a past meal answered later keeps the meal's time; whether DT375 waits for it. No Go asked yet."
       ]
     },
     {
