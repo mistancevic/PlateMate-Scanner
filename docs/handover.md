@@ -46,7 +46,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT375, Prepare it starts from the meal in the Plan and on Today. It is not brainstormed and not drawn: brainstorm it with me in a few lines, then draw its board, then ask me "Go on DT375?".
+Next: DT375, Prepare it starts from the meal in the Plan and on Today. It is drawn (board Stories335, canvas Page 6) and waits for my Go: ask me "Go on DT375?" before any code. It does not change the product model. Checks Full, release 0.4.17.
 
 Where things stand: main holds 0.4.3 to 0.4.16; I start Preview and Promote. 0.4.16 is DT380: From My recipes in Add foods (product model 3.5, R11). 0.4.15 is B184: the PD number never covers Energy, Weight and Protein. 0.4.14 is DT379: no screen in the way of the Plate. The State in docs/handover.md says what was built, what the checks cannot show and what to look at on my phone. 0.4.16 had a Middle run (107 of 107); the last full run was on 0.4.15, 280 of 280, so a full run is due at the end of 16 December.
 
@@ -86,7 +86,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 16 December 2026, 08:10 (DT380 merged as 0.4.16)
+## State, 16 December 2026, 09:00 (DT375 drawn, waiting for its Go; DT380 merged as 0.4.16)
+
+- **DT375 drawn** (08:27, his word: Draw) as board Stories335, canvas Page 6, no app code. Prepare it stays on the Plate too. On Today the next meal's row gets Prepare it beside I ate it (the filled one is what comes next); every planned meal with steps gets it on its page, in the card with its meal and time, from Today and from the Plan. The cook gets its meal and day, so Cooking now, Cooked and Eaten show in that meal's place, also for a meal of another day. 12 ACs, checks Full (about 70 minutes), release 0.4.17, no product model change (R3, R9, R11).
+- Found while drawing, in 0.4.16, part of DT375: (1) a planned meal opened from the Plan has no Prepare it, not on its page (makeAs in RecipesScreen.tsx hides it) and not on the Plate; (2) a cook started from Today's meal forgets it (openOnPlateNow clears the filling): the dish stands on Today twice, and I ate it asks Which meal was it?. With cook.plate.pick = meal:dinner the app does all of it right already (tried on 0.4.16).
+- Pictures: design/boards/shotDT375.cjs (ONLY=a,b,c,d,e,f,g), genDT375.py (AGREE_H=1010), ticketDT375.json.
+- Next: "Go on DT375?". Then slice E, F3. A full run is due at the end of 16 December; DT375's own Full run covers it when it is built today.
+
+### DT380, merged 16 December 2026, 08:10
+
 
 - Go on DT380 at 07:07 ("Go", to the question "Go on DT380?"). Product model 3.5 written first (R11, log row), in the repo and the Project copy; then code on pm416.
 - **0.4.16 (DT380)** merged into main as 41eb84576a; 76b4207b81 after it only counts the walkthroughs on the page /built. Board Stories334 is marked built.
@@ -100,7 +108,6 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 - The checks cannot show: the same account on two real phones.
 - To look at on his phone: a plate with two foods, + Add foods, From My recipes, + Add, then ✓ On plate.
 - Found with B184, still his to decide whether they become tickets: the two under "Found, not in the ticket" below.
-- Next: DT375 to brainstorm and draw. Then slice E, F3. A full run at the end of 16 December.
 
 ## Before that, 15 December 2026, 23:40 (DT380 drawn; B184 merged as 0.4.15, full run passed)
 

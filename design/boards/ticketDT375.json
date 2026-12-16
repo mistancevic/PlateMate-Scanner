@@ -1,0 +1,88 @@
+{
+  "id": "DT375",
+  "title": "Prepare it starts from the meal in the Plan and on Today",
+  "short": "A planned meal with steps gets Prepare it on Today and on its page from the Plan. The cook then knows its meal: cooked and eaten show in that meal's place. Release 0.4.17",
+  "rel": "Drawn for Coach Milan's Go, 16 December 2026",
+  "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
+  "ac": [
+    {
+      "id": "AC1",
+      "title": "On Today",
+      "text": "Given dinner today holds Lentil soup with steps, and dinner is my next meal, when I look at Today, then its row has Prepare it on the right, next to I ate it"
+    },
+    {
+      "id": "AC2",
+      "title": "The same cook",
+      "text": "Given that row, when I tap Prepare it, then the step by step mode opens on Get it ready, with the foods and steps of Lentil soup"
+    },
+    {
+      "id": "AC3",
+      "title": "On the meal's page",
+      "text": "Given Lentil soup is planned and not eaten, when I tap it on Today or in the Plan, then the card with its meal and time has Prepare it on the right; in the Plan it stands at the end of the Steps too"
+    },
+    {
+      "id": "AC4",
+      "title": "It knows its meal",
+      "text": "Given I prepared Lentil soup from today's dinner, when I tap Cooked, then today's dinner says Cooked, ready to eat, with I ate it, on Today and in the Plan, and the soup stands there once"
+    },
+    {
+      "id": "AC5",
+      "title": "Eaten in one tap",
+      "text": "Given that dinner, when I tap I ate it, then it is logged as today's dinner with the portions the Plan holds, and nothing asks Which meal was it?"
+    },
+    {
+      "id": "AC6",
+      "title": "A meal of another day",
+      "text": "Given Monday's lunch holds Lentil soup, when I prepare it on Sunday, then Monday in the Plan says Cooked, ready to eat, and Today's line says Cooked at 18:00 · for Monday's lunch"
+    },
+    {
+      "id": "AC7",
+      "title": "No question too early",
+      "text": "Given the soup is cooked for Monday's lunch, when Sunday evening comes, then nothing asks Did you eat it?; on Monday lunch on Today has I ate it, and the question comes after its time, as today"
+    },
+    {
+      "id": "AC8",
+      "title": "Close leads back",
+      "text": "Given I started from Today, from a meal's page or from the Plan, when I tap Close while cooking, then I am back there, and that meal says Cooking now with Go on"
+    },
+    {
+      "id": "AC9",
+      "title": "My plate stays",
+      "text": "Given chicken and rice on the Plate, when I prepare a planned meal and close it or finish it, then chicken and rice is on the Plate as I left it, and no Draft is saved"
+    },
+    {
+      "id": "AC10",
+      "title": "No steps, or eaten",
+      "text": "Given a planned meal with no steps, or one I ate, when I look at it, then there is no Prepare it on its row or its card"
+    },
+    {
+      "id": "AC11",
+      "title": "After the app was closed",
+      "text": "Given a cook started from a planned meal, when I close the app and open it again, then it still belongs to that meal and that day"
+    },
+    {
+      "id": "AC12",
+      "title": "Three languages",
+      "text": "Given Srpski and German at 360 px, when the row and the card show, then every button fits and no word is cut"
+    }
+  ],
+  "checks": "Full: the cook, Today, the Plan and what is logged are shared by the whole app, and the cook now stores its meal and day. Unit tests with an account in memory, the build, a new walkthrough (prepare-planned.cjs: AC1 to AC12 at 390 and 360, with the app closed and opened while cooking and after Cooked), every walkthrough, and the German sweep. About 70 minutes. The checks cannot show the same account on two real phones.",
+  "unchanged": [
+    "Prepare it on the Plate and on a recipe's page: same place, same button. A cook started there belongs to no planned meal, as today.",
+    "The step by step mode itself, and Cooked at its end.",
+    "I ate it stays on every row and card where it is today. Swap it, Empty the slot, Skip it today and Change it on the Plate stay too.",
+    "A planned meal counts only once I ate it (R9).",
+    "One cook waits at a time: a second one moves the first to Saved for later, as today.",
+    "A meal with no steps: its page offers to write them, as today."
+  ],
+  "details": [
+    "On Today the button is on the row of the next meal only. Every other planned meal has it on its page, one tap away.",
+    "In the row and on the card one button is filled: what comes next. Before the meal's time it is Prepare it, and I ate it is outlined beside it. Once the time has passed, or once it is cooked, I ate it is filled.",
+    "The cook gets the meal and its day when it starts (cook.filling or plate.pick, both are there today), also for a day ahead. openOnPlate with cook takes the slot; setAside keeps my plate (DT379).",
+    "Prepare it makes the whole recipe, as on the recipe's page. I ate it logs the portions the Plan holds.",
+    "If the meal in that slot is swapped or emptied while the soup cooks, the cook keeps going and says no meal yet, as today.",
+    "The Plan's row for a cooked meal keeps its photo, its numbers and its − and +.",
+    "New words, 1 line: Cooked at {time} · for {day}'s {meal}. Srpski: Skuvano u {time} · za {day}, {meal}. German: Gekocht um {time} · für {day}, {meal}. Prepare it ›, I ate it and Cooked, ready to eat are there already.",
+    "The screens are DT375.1a to DT375.8d on this board."
+  ]
+}

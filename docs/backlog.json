@@ -270,12 +270,13 @@
       "id": "DT375",
       "title": "Prepare it starts from the meal in the Plan and on Today",
       "epic": "plate",
-      "state": "later",
+      "state": "next",
+      "board": "Stories335",
       "where": "Page 6",
-      "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is and the Plate stays a place to say what the meal is.",
+      "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
       "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
       "open": [
-        "To brainstorm and draw. Then decide whether Prepare it leaves the Plate."
+        "Drawn 16 December 2026 (08:27, his word: Draw) as board Stories335, canvas Page 6. Prepare it stays on the Plate too (his Draw, after Claude's suggestion at 08:26). On Today the next meal's row gets Prepare it; every planned meal with steps gets it on its page, from Today and the Plan. The cook knows its meal and day: cooked and eaten show in that meal's place, also for a meal of another day. 12 ACs, checks Full, release 0.4.17, no product model change. Found while drawing, in 0.4.16: from the Plan a planned meal has no Prepare it at all; from Today the cook forgets its meal, the dish stands on Today twice and I ate it asks Which meal was it?. Waits for the Go."
       ]
     },
     {
