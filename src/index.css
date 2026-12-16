@@ -3752,6 +3752,9 @@ section.read-view .button-row.rv-go.rv-end > .rv-done { min-width: 150px; }
 .pd-cols small.rd-rows { display: inline-grid; grid-template-columns: auto auto auto; column-gap: 5px; row-gap: 2px; align-items: baseline; white-space: nowrap; color: var(--surface); font-size: var(--fs-label); font-weight: 600; line-height: 1.35; }
 .pd-num { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; }
 .pd-num > b { font-size: var(--fs-hero); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* DT380 (0.4.16, board Stories334): a recipe's line in the box Add foods wraps at its dots and is never cut */
+.recipe-to-add .row-text > small { white-space: normal; overflow: visible; text-overflow: clip; display: block; }
+.recipe-to-add .row-text > small > span { display: inline-block; white-space: pre; }
 /* B184 (0.4.15, board Stories333; Coach Milan 15 December 2026, Go 21:02): on the Plate the card goes to the edges of the white
    card (its 16 px padding), with straight corners; on the other pages it keeps its width and its corners; 16 px inside on all.
    The number stands on the left, under PD; its size and the height of the three come from src/pdFit.ts. The grey card stays */

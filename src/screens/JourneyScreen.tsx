@@ -19,6 +19,7 @@ import { tempsIn } from "../units";
 import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Mic, TriangleAlert, X, History } from "lucide-react";
 import { PartPicker } from "../components/PartPicker";
 import { PastMealsBox } from "../components/PastMealsBox";
+import { MyRecipesBox } from "../components/MyRecipesBox";
 import { photoAdvice, ideaAdvice, aboutKcal, kcalRange, mealsOn, foodOfRead } from "../mealPhoto";
 import { dishWord } from "../components/PhotoAsk";
 import { hhmm } from "../photoAsk";
@@ -36,7 +37,7 @@ import { oneList, rowLine } from "../oneList";
 import { nutritionGate, dayGate, sizeOf, type GateLine, type GateWay } from "../gates";
 import { jobOf } from "../foodjob";
 import { WaitSteps, type WaitStep } from "../components/WaitSteps";
-import { aggregate, density, uid, solveIngredient, servingLabel, sizedFor } from "../pilot";
+import { aggregate, density, uid, solveIngredient, servingLabel, sizedFor, recipesToAdd, joinAsDish } from "../pilot";
 import { fromMeal, plannedPortion, withDish, type PlannedMeal } from "../planned";
 import { showPlanOn } from "./PlanScreen";
 import { plateEnd } from "./PlateEnd";
@@ -191,7 +192,7 @@ export function JourneyScreen(p: AppApi) {
   const ui0: CookUi = state.cook?.inView ? state.cook.ui ?? {} : {};
   const [q, setQ] = useState("");
   // DT372 (0.4.6, AC5, AC7): the box Add foods shows the foods or my past meals; See all foods opens the whole list in place
-  const [boxView, setBoxView] = useState<"foods" | "past">("foods");
+  const [boxView, setBoxView] = useState<"foods" | "past" | "recipes">("foods");
   const [allList, setAllList] = useState(false);
   // the amounts before Fit: a mover that comes back unchanged means the plate was already above the target (0.2.7+r2)
   const [fitBefore, setFitBefore] = useState<Record<string, number> | null>(null);
@@ -1475,7 +1476,8 @@ export function JourneyScreen(p: AppApi) {
   // DT105 (0.2.92, board Stories64): an ingredient on the plate is caught by code before any read (rule C6 in the gate, C30)
   // DT127: a food read from a photo of the meal is part of the dish (oil in a dressing, butter in a sauce), so C6 lets it be
   // DT364 B: olive oil in a recipe with steps is an ingredient of it, no warning
-  const ingredientsOn = stepsOn ? [] : items.filter((i) => !i.optional && !i.est && !state.photo && isIngredient(i.food));
+  // DT380 (0.4.16, AC9): a food inside a recipe on the plate is part of that dish (the olive oil of a tzatziki)
+  const ingredientsOn = stepsOn ? [] : items.filter((i) => !i.dish && !i.optional && !i.est && !state.photo && isIngredient(i.food));
   const [dishKept, setDishKept] = useState<string>("");
   // DT93: after Fit, when the foods cannot reach the target within their portions, three ways out
   const fitShort = !!fit && fit.id !== null && pd !== null && pdRef !== null && pd < pdRef - 0.05 && !imported;
@@ -1802,9 +1804,15 @@ export function JourneyScreen(p: AppApi) {
   const addCopies = (its: Ingredient[]) => { if (!its.length) return;
     setState((s) => ({ ...s, items: [...s.items, ...its.map((i) => ({ ...structuredClone(i), id: uid(), locked: false, part: undefined, dish: undefined, optional: undefined, from: undefined }))], portion: null }));
     setBoxView("foods"); setMoreOpen(true); };
-  const wayButtons = (<div className="add-ways">
+  // DT380 (0.4.16, board Stories334; model 3.5, R11): a recipe of mine next to my foods, on the same plate: one serving, as one
+  // line, as Put them together puts it. Not in Recipe builder: a plate with steps is a recipe, and adding a dish hides them
+  const toAdd = stepsOn || state.builder || hasPlateSteps(state) ? [] : recipesToAdd(state.meals, state.draftId);
+  const addRecipe = (m: Meal) => setState((s) => (s.items.some((i) => i.dish?.id === m.id) ? s : { ...s, items: [...s.items, ...joinAsDish(m, uid)], portion: null }));
+  const takeRecipeOff = (id: string) => { if (items.every((i) => i.dish?.id === id)) setBoxView("foods"); setState((s) => ({ ...s, items: s.items.filter((i) => i.dish?.id !== id), portion: null })); };
+  const wayButtons = (third: boolean) => (<div className="add-ways">
       <button type="button" className="pill pill-wide pill-action way-photo mp-button" onClick={openPhoto}><Camera size={20} aria-hidden="true" /> {w("plate.mealOrPack")}</button>
       <button type="button" className="pill pill-wide pill-action way-past" onClick={() => { setMoreOpen(true); setBoxView("past"); }}><History size={20} aria-hidden="true" /> {w("plate.fromPastMeals")}</button>
+      {third && toAdd.length > 0 && <button type="button" className="pill pill-wide pill-action way-recipes" onClick={() => { setMoreOpen(true); setBoxView("recipes"); }}><ChefHat size={20} aria-hidden="true" /> {w("plate.wayMyRecipes")}</button>}
     </div>);
   const listBlock = (empty: boolean) => (<>
         {newEmpty && <b className="ways-head ways-head-second">{w("plate.foods")}</b>}
@@ -1854,7 +1862,9 @@ export function JourneyScreen(p: AppApi) {
   // DT372: the box Add foods: my past meals, or the two ways (on a filled plate) and the foods
   const boxBody = (withWays: boolean) => boxView === "past"
     ? <PastMealsBox meals={pastMeals} dayOf={pastDay} onAdd={addCopies} onAllFoods={() => setBoxView("foods")} />
-    : <>{withWays && wayButtons}<div className="from-list">{listBlock(false)}</div></>;
+    : boxView === "recipes" && withWays && toAdd.length > 0
+    ? <MyRecipesBox recipes={toAdd} onPlate={(id) => items.some((i) => i.dish?.id === id)} onAdd={addRecipe} onTakeOff={takeRecipeOff} onAllFoods={() => setBoxView("foods")} />
+    : <>{withWays && wayButtons(true)}<div className="from-list">{listBlock(false)}</div></>;
   // DT307.1 (0.3.163, board DT307): Back to the photo, at the top of the read and once more at its end
   const backToPhoto = (cls: string) => <button type="button" className={`link ask-back ${cls}`} onClick={p.backToPhoto}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>;
   // DT307.1 (0.3.163, board DT307; Coach Milan 16 November, Go 18 November 19:13): one light row above the title
@@ -2201,7 +2211,7 @@ export function JourneyScreen(p: AppApi) {
       <svg width="84" height="84" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" fill="#fff" stroke="#c9d6ee" strokeWidth="4" /><circle cx="66" cy="66" r="44" fill="#f4f7fd" stroke="#dbe4f4" strokeWidth="3" /></svg>
       <b className="pes-title">{w("plate.yourPlateIsEmpty")}</b>
       <small className="pes-line">{w("plate.addAFoodToSee")}</small>
-      {wayButtons}
+      {wayButtons(false)}
     </div>) :
     <PdCard fit="none" pd={null} kcal={null} grams={null} protein={null} title={w("plate.thisPlate")} line="" empty={{ label: w("plate.addAFoodToSee"), go: toSearch }} />
   ) : items.length > 0 ? (

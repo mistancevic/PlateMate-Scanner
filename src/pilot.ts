@@ -136,6 +136,17 @@ export function asDish(m: Meal): Ingredient[] {
   if (m.items.length < 2 || of < 2) return structuredClone(m.items);
   return m.items.map((i) => ({ ...structuredClone(i), locked: true, grams: i.grams / of, dish: { id: m.id, title: m.title, of, n: 1, base: i.grams / of } }));
 }
+// DT379, DT380: a recipe that joins my plate stands there as one line, also with one food or one serving: one serving of it, its
+// foods under its name, with ids of their own. The recipe itself is only read
+export function joinAsDish(m: Meal, newId: () => string): Ingredient[] {
+  const of = Math.max(1, servingsOf(m)), id = m.id || newId();
+  return m.items.map((i) => ({ ...structuredClone(i), id: newId(), locked: true, grams: i.grams / of, dish: { id, title: m.title, of, n: 1, base: i.grams / of } }));
+}
+// DT380 (0.4.16, board Stories334; Coach Milan 16 December 2026, Go 07:07): what From My recipes in Add foods lists: my recipes
+// with a food in them, newest first, Drafts too; never the Draft that is this plate itself. A recipe from others is not mine
+// until Save to mine (R5)
+export const recipesToAdd = (meals: Meal[], plateDraftId?: string | null): Meal[] =>
+  meals.filter((m) => m.from !== "coach" && m.items.length > 0 && m.id !== plateDraftId).sort((a, b) => (b.savedAt ?? "").localeCompare(a.savedAt ?? ""));
 // one portion's numbers, for a tile or a line: One fritter · 650 kcal · 8 g protein · PD 1.2
 export function portionOf(m: Meal): { n: number; word: string; kcal: number; protein: number; pd: number | null } | null {
   const t = aggregate(m.items);
