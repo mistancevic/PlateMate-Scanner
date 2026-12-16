@@ -33,12 +33,12 @@
     {
       "id": "AC6",
       "title": "Version 3: one card, Now",
-      "text": "Given version 3, when I look at Today, then one card on top holds the one thing to do, the question first and then the next job with its photo and its button, and no other card has a button"
+      "text": "Given version 3, when I look at Today, then one card on top, Now, holds the one thing to do, always in the same build: the picture, the job, the name and the answers on the right; the same meal is the first card in To do, marked Now; no other card has a button"
     },
     {
       "id": "AC7",
       "title": "Eaten is a status",
-      "text": "Given a meal I ate, when I look at Eaten, then its row shows a green tick, one time and no button"
+      "text": "Given a meal I ate, when I look at Eaten, then its card shows a green tick on the right, one time and no button"
     },
     {
       "id": "AC8",
@@ -54,6 +54,11 @@
       "id": "AC10",
       "title": "One filled button",
       "text": "Given Today with open jobs, when I look at the page, then one button is filled: the first open job from the top"
+    },
+    {
+      "id": "AC11",
+      "title": "A picture on every card",
+      "text": "Given a card on Today with no photo, when I look at it, then it shows the placeholder in the photo's place, so every card has the same build"
     }
   ],
   "checks": "Full, set with the Go: Today and what is logged are shared by the whole app. Unit tests, the build, a new walkthrough for the criteria in three languages at 390 and 360, every walkthrough, the German sweep.",
@@ -66,11 +71,12 @@
   "details": [
     "To settle first: version 1, 2 or 3. AC4, AC5 and AC6 are one for each version; only the chosen one stays. The other criteria hold for all three.",
     "To settle: the words. Drawn: To cook, To eat, To plan, To buy; All of it, Part of it, Skipped it; Nothing planned yet.",
+    "To settle: the placeholder for To buy and for an empty meal. Drawn: the app's placeholder for a meal with no photo.",
     "To settle: To buy. Drawn as one row that opens the shopping list. The app does not know what I have at home, so it cannot say what is missing for tonight.",
     "To settle: a meal out. The Plan does not store that a meal is eaten out. Until it does, a planned meal with no steps is To eat.",
     "To settle: a meal answered later keeps the meal's time (Breakfast, 07:30), as R9 says for a plate put into a meal that has passed. In 0.4.16 it says Eaten 12:30.",
     "To settle: an empty meal whose time has passed. Drawn: it is not shown on Today.",
     "DT375's row on Today becomes the row To cook of this board.",
-    "The screens are DT381.1a to DT381.7d on this board."
+    "The screens are DT381.1a to DT381.7e on this board."
   ]
 }

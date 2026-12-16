@@ -35,13 +35,14 @@ card = [
   ("Coach Milan, 11:36 and 11:38", "In general I like the new approach. Just the buttons are breaking the card design and look. Where to have the action points: on Today, or on the page where the recipe is? Draw it as an additional case, keep the current one, add one more: three versions to discuss."),
   ("Version 1, row 5", "The first meal in To do is open, with its button on a row of its own."),
   ("Version 2, row 6", "Cards have no buttons. The button is on the meal's page. A cooked meal moves up into Did you eat it?."),
-  ("Version 3, row 7", "One card on top, Now: the one thing to do, with its photo and one button. It is the question first, then the next job. All other cards have no buttons."),
+  ("Version 3, row 7", "One card on top, Now: the one thing to do, always in the same build. It is the first card of To do, which is marked Now. All other cards have no buttons. Redrawn at 12:31, one screen per tap."),
+  ("Coach Milan, 12:30 and 12:31", "I could not connect the steps and the transition in version 3. If there is a space for the photo in the smallest card, we need a placeholder when there is no photo. Yes to: Now always in the same build, one screen per tap, the meal stays in To do marked Now, a placeholder on every card in rows 5 to 7."),
   ("The three versions", table(["", "1", "2", "3"], [
     ["Buttons on Today", "The block and the first To do card", "The block only", "One card: Now"],
     ["Taps from Today to the cook", "1", "2", "1, once breakfast is answered"],
     ["Taps to say I ate a cooked meal", "1", "1", "1"],
     ["All To do cards look the same", "No", "Yes", "Yes"],
-    ["A photo on Today", "Small", "Small", "Large, for the job of now"]])),
+    ["Open meals in To do", "Those ahead", "Those ahead", "All, the question too"]])),
   ("What is given up", "The day as one list from morning to evening. That is the Plan's now."),
   ("4. Product model", "The word Today changes: it is the Plan's page for today, grouped by the job. The new text is proposed with the final board, before a Go. R9 holds."),
 ]
@@ -65,9 +66,9 @@ y = t.band(y, "Today by job, three versions: the same day in four moments, Sunda
 y = t.row(y, 5, "Version 1: the first job is open", "the button on the first To do card", [
   ("a", "a-5a", "As it is, 0.4.16", "now", "The day at 12:30. Breakfast has no answer, lunch is Lentil soup, dinner is empty."),
   ("b", "n-J1", "The start", "new", "<b>New:</b> Did you eat it? asks about breakfast, with the filled answer on the right. To do: lunch to cook, dinner to plan, and To buy."),
-  ("c", "n-J2", "Breakfast answered, lunch cooking", "new", "<b>New:</b> the first group is gone. Lunch says Cooking now, step 1 of 4; the button is still Prepare it. Breakfast is under Eaten with its tick."),
+  ("c", "n-J2", "Breakfast answered, lunch cooking", "new", "<b>New:</b> the first group is gone. Lunch says Cooking now, step 1 of 4; the button is still Prepare it. Breakfast is under Eaten with its tick on the right."),
   ("d", "n-J3", "Lunch cooked", "new", "<b>New:</b> the job changes from To cook to To eat. The button is I ate it."),
-  ("e", "n-J4", "Lunch eaten", "new", "<b>New:</b> lunch moved to Eaten: Lunch, 12:30, one time. The first job is now dinner: Pick a meal.")],
+  ("e", "n-J4", "Lunch eaten", "new", "<b>New:</b> lunch moved to Eaten, with one time. The first job is now dinner: Pick a meal.")],
   ["the same moment, new", "All of it, then Prepare it", "the 4 steps, Cooked", "I ate it"])
 N = "<b>New:</b> "
 y = t.row(y, 6, "Version 2: the buttons are on the meal's page", "Today has one place with buttons: the question", [
@@ -75,14 +76,15 @@ y = t.row(y, 6, "Version 2: the buttons are on the meal's page", "Today has one 
   ("b", "n-Kp", "The meal's page", "new", N + "Prepare it is here, full size, on the right (as DT375.4a)."),
   ("c", "n-K2", "Breakfast answered, lunch cooking", "new", N + "the card says Cooking now, step 1 of 4. A tap on it opens that step."),
   ("d", "n-K3", "Lunch cooked", "new", N + "the cooked lunch moved up into Did you eat it?. So I never need a button on a card to say I ate it."),
-  ("e", "n-K4", "Lunch eaten", "new", N + "Lunch, 12:30 under Eaten. No button on the page: nothing waits for an answer.")],
+  ("e", "n-K4", "Lunch eaten", "new", N + "Lunch under Eaten, with one time. No button on the page: nothing waits for an answer.")],
   ["Lentil soup", "Prepare it, Close", "the 4 steps, Cooked", "All of it"])
-y = t.row(y, 7, "Version 3: one card, Now", "one thing at a time, with its photo", [
-  ("a", "n-L1", "The start", "new", N + "the top card is the question about breakfast. To do below has no buttons."),
-  ("b", "n-L2", "Breakfast answered, lunch cooking", "new", N + "the top card is now the job: the soup's photo, To cook, Cooking now, and Prepare it. Lunch is not repeated in To do."),
-  ("c", "n-L3", "Lunch cooked", "new", N + "the same card, the job is To eat, the button is I ate it."),
-  ("d", "n-L4", "Lunch eaten", "new", N + "Now moves on to dinner: Pick a meal.")],
-  ["All of it", "the 4 steps, Cooked", "I ate it"])
+y = t.row(y, 7, "Version 3: one card, Now", "one thing at a time; every arrow is one tap", [
+  ("a", "n-L1", "The start", "new", N + "the card Now asks about breakfast. Breakfast is also the first card in To do, marked Now. I tap All of it."),
+  ("b", "n-Lb1", "Breakfast answered", "new", N + "breakfast moved to Eaten. Now is the next card of To do: lunch, To cook. Same build, the button is Prepare it. I tap it."),
+  ("c", "n-L2", "Lunch cooking", "new", N + "I closed the cook after step 1. Now says Cooking now, step 1 of 4. The button is still Prepare it and opens that step."),
+  ("d", "n-L3", "Lunch cooked", "new", N + "the job changed to To eat. The button is I ate it. I tap it."),
+  ("e", "n-L4", "Lunch eaten", "new", N + "lunch moved to Eaten, with one time. Now is dinner: Pick a meal.")],
+  ["All of it", "Prepare it, Close", "the 4 steps, Cooked", "I ate it"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "1900")); agreeH = int(os.environ.get("AGREE_H", "700"))
 W = max(t.X(5) - 90 + 40 + 36, 1986)
