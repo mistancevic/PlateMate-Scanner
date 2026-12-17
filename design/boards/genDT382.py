@@ -28,8 +28,8 @@ card = [
   ("Story", tk["story"]),
   ("2. The solution", ""),
   ("Saved by itself", "A plate is in My recipes from its first food, like a new Google doc. Nothing asks to save."),
-  ("New plate", "A button in the top bar, left of the menu. One tap opens an empty Plate. No message: the empty Plate shows Your last plates, the one I just left on top, one tap away."),
-  ("Coach Milan, 16:52 and 16:56", "I don't like that we have the call to action in the title line again. Draw A (the top bar) to see. 3b: opening a new Plate with a message is a blunt message and solution. Think again."),
+  ("New plate", "A button in the top bar, left of the menu. One tap opens an empty Plate. No message: one row for the plate I just left, with ✕; it goes with the first food I add."),
+  ("Coach Milan, 16:52 and 16:56", "I don't like that we have the call to action in the title line again. Draw A (the top bar) to see. 3b: opening a new Plate with a message is a blunt message and solution. Think again. 17:04: how do I resolve the list of open items? It is info but takes the space. 17:11: Redraw."),
   ("The tag", "It says where my changes go: My recipe while I edit one of mine, New for everything else."),
   ("The rule", "Only Edit recipe changes a recipe of mine. Name, photo, steps, portions: an edit. An amount: an edit, with Keep both to split it off, because only the cook knows if the rice is a side or holds the Sarma together. A food swapped, removed or added: a new recipe, the old one stays."),
   ("Looked at, not proposed", "A tag Idea, Trying or Exploring for a plate in no meal: Meal and day says it already. Red for Empty plate: nothing is lost any more, so nothing to warn about."),
@@ -54,7 +54,7 @@ y = t.row(y, 2, "Start a new plate", "", [
 y = t.band(y, "New: the Plate saves by itself", 4)
 y = t.row(y, 3, "New plate", "1 tap, nothing lost", [
   ("a", "n-3a", "The Plate", "new", N + "the tag says New. New plate in the top bar, left of the menu; the name keeps its line. Empty plate and Saved in My recipes go."),
-  ("b", "n-3b", "An empty Plate", "new", N + "no message. Your last plates: the one I just left on top, Just now, one tap opens it again. All of them are in My recipes."),
+  ("b", "n-3b", "An empty Plate", "new", N + "no message, no list. One row: the plate I just left, Just now, in My recipes. A tap opens it again. It goes with the first food I add, or with ✕. An empty Plate opened later has no row."),
   ("c", "n-3c", "Recipes", "new", N + "Chicken breast &amp; Rice is in My recipes, as a Meal, with its numbers. No Draft.")],
   ["New plate", "Recipes"])
 y = t.row(y, 4, "Edit recipe, an amount", "an edit, unless I keep both", [

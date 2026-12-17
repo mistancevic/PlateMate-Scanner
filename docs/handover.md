@@ -86,7 +86,12 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 17 December 2026, 17:25 (DT382 redrawn: New plate in the top bar, Your last plates; waiting for its Go)
+## State, 17 December 2026, 17:20 (DT382: 3b is one row for the plate just left; waiting for its Go)
+
+- **DT382.3b redrawn** (his words 17:04: how do I resolve the list of open items? It is info but takes the space. 17:11: Redraw). No list of last plates: one row under Add a photo for the plate I just left (picture or placeholder, name, Just now · in My recipes, ✕). A tap opens it again; it goes with the first food or ✕; an empty Plate opened later has no row. AC2 and AC3 rewritten. lastPlates in shotDT382.cjs draws the row.
+
+### 17 December 2026, 17:00 (New plate in the top bar)
+
 
 - **DT382 redrawn** (his words 16:52: I don't like that we have the call to action in the title line again, why is that; 16:56: Draw A to see; 3b, opening a new Plate with a message is a blunt message and solution, think again). New plate is now in the top bar, left of the menu, on every Plate (3a, 4a to 5c). After New plate there is no message: the empty Plate shows Your last plates under Add a photo, the 3 newest with picture or placeholder, when, kcal and PD, the one just left on top (Just now), one tap opens it again, and the line "All of them are in My recipes." (3b). 4a has no message about the plate I had either. New criterion AC3, 13 in all. To settle, noted on the board: the tag New next to the button New plate may read twice (the tag could say New recipe).
 - shotDT382.cjs: newBtn puts the button in .topbar; lastPlates draws the card; nav() takes the drawn parts away before leaving the Plate. genDT382.py with AGREE_H=1300.

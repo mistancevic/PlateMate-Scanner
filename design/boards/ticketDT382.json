@@ -13,12 +13,12 @@
     {
       "id": "AC2",
       "title": "New plate",
-      "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, and Your last plates shows the plate I left on top, marked Just now; one tap opens it again"
+      "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, with one row under Add a photo for the plate I left: its picture, its name, Just now, in My recipes; a tap on the row opens it again"
     },
     {
       "id": "AC3",
-      "title": "Your last plates",
-      "text": "Given an empty Plate, when I look under Add a photo, then Your last plates lists my 3 newest plates with a picture or the placeholder, when, kcal and PD; the line under them says all of them are in My recipes; with no plate yet, the card is not shown"
+      "title": "The row clears itself",
+      "text": "Given that row, when I add the first food or tap ✕, then the row goes; an empty Plate I open later shows no row"
     },
     {
       "id": "AC4",
@@ -81,7 +81,7 @@
   ],
   "details": [
     "New plate is in the top bar, left of the menu, on every Plate (Coach Milan 16:52: no call to action in the title line).",
-    "No message when New plate is tapped: the empty Plate itself shows where the plate went (Coach Milan 16:56: the message was blunt).",
+    "No message when New plate is tapped, and no list: one row for the plate I just left, gone with the first food or ✕ (Coach Milan 16:56: the message was blunt; 17:04: a list of last plates takes space and never clears).",
     "To settle: the tag New stands next to the button New plate. If that reads twice, the tag could say New recipe.",
     "The name of a new one is the old name with 2, 3 and so on: Lentil soup, 2. I can rename it.",
     "Undo stays on the line until I close it or leave the Plate. After that, Changed today on the recipe's page brings back the version before.",
