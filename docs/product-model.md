@@ -35,7 +35,7 @@ The Coach sets the goal and keeps the plan. The Chef makes the food.
 | New plate | In the Plate's top bar, left of the menu: opens an empty Plate. The plate I left stays in My recipes, and one row on the empty Plate opens it again (3.6). |
 | Explorer | The Coach's shelf. |
 | Recipes, added | Also the Chef's shelf: the formulas for the Plate. |
-| Recipe builder | The Plate while it has steps: its Steps card holds the portions and the steps, and it saves by itself (R4, R9). New recipe (DT363), Prep steps, Edit recipe, Write my own and a draft's card open the Plate with the Steps card open. (Before DT366: the page of a recipe in My recipes in edit.) In Recipe builder a food swapped takes the old one's place by the same energy or the same weight, one line says what changed for one portion, with Undo, and Add right after a Remove asks about the removed food's place (DT83). |
+| Recipe builder | The Plate while it has steps: its Steps card holds the portions and the steps, and it saves by itself (R4, R9). New recipe (DT363), Prep steps, Edit recipe and Write my own open the Plate with the Steps card open. (Before DT366: the page of a recipe in My recipes in edit.) In Recipe builder a food swapped takes the old one's place by the same energy or the same weight, one line says what changed for one portion, with Undo, and Add right after a Remove asks about the removed food's place (DT83). |
 
 ## 3. The rules
 
