@@ -86,7 +86,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 17 December 2026, 08:55 (DT382 drawn, waiting for its Go; DT381 three versions and DT375 drawn; main is 0.4.16)
+## State, 17 December 2026, 17:25 (DT382 redrawn: New plate in the top bar, Your last plates; waiting for its Go)
+
+- **DT382 redrawn** (his words 16:52: I don't like that we have the call to action in the title line again, why is that; 16:56: Draw A to see; 3b, opening a new Plate with a message is a blunt message and solution, think again). New plate is now in the top bar, left of the menu, on every Plate (3a, 4a to 5c). After New plate there is no message: the empty Plate shows Your last plates under Add a photo, the 3 newest with picture or placeholder, when, kcal and PD, the one just left on top (Just now), one tap opens it again, and the line "All of them are in My recipes." (3b). 4a has no message about the plate I had either. New criterion AC3, 13 in all. To settle, noted on the board: the tag New next to the button New plate may read twice (the tag could say New recipe).
+- shotDT382.cjs: newBtn puts the button in .topbar; lastPlates draws the card; nav() takes the drawn parts away before leaving the Plate. genDT382.py with AGREE_H=1300.
+
+### 17 December 2026, 08:55
+
 
 - **DT382 drawn** (new ticket) as board Stories337, canvas Page 6, no app code. From his report at 07:38 with two screenshots: a recipe he saved shows Draft on the Plate, and there is no way to start new on the Plate. His words: saving should be automatic like Google Docs (07:52); no status for not in a meal (07:52); a clear rule for new and editing (07:55); a food replaced or removed is no longer the same recipe (07:57); an amount may change the structure, Sarma stays Sarma, how to resolve it (08:03); We need to draw this (08:15).
 - On the board: a plate is in My recipes from its first food; New plate at the top right (Empty plate goes); the tag says My recipe or New; only Edit recipe changes a recipe of mine; name, photo, steps, portions are an edit; an amount is an edit, with Chef Mealan's line, Undo and Keep both (Keep both makes Lentil soup, 2); a food swapped, removed or added makes a new recipe; a recipe used as a start is no copy until a food or an amount changes; old Drafts stay as normal items. 12 criteria, checks Full with an account in memory. Proposed model text for R4, R6, R9, R11 and the words Draft and Saved.

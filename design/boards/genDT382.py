@@ -28,7 +28,8 @@ card = [
   ("Story", tk["story"]),
   ("2. The solution", ""),
   ("Saved by itself", "A plate is in My recipes from its first food, like a new Google doc. Nothing asks to save."),
-  ("New plate", "A button at the top right of the Plate. One tap opens an empty Plate; the plate I left stays in My recipes, and Chef Mealan says where."),
+  ("New plate", "A button in the top bar, left of the menu. One tap opens an empty Plate. No message: the empty Plate shows Your last plates, the one I just left on top, one tap away."),
+  ("Coach Milan, 16:52 and 16:56", "I don't like that we have the call to action in the title line again. Draw A (the top bar) to see. 3b: opening a new Plate with a message is a blunt message and solution. Think again."),
   ("The tag", "It says where my changes go: My recipe while I edit one of mine, New for everything else."),
   ("The rule", "Only Edit recipe changes a recipe of mine. Name, photo, steps, portions: an edit. An amount: an edit, with Keep both to split it off, because only the cook knows if the rice is a side or holds the Sarma together. A food swapped, removed or added: a new recipe, the old one stays."),
   ("Looked at, not proposed", "A tag Idea, Trying or Exploring for a plate in no meal: Meal and day says it already. Red for Empty plate: nothing is lost any more, so nothing to warn about."),
@@ -52,12 +53,12 @@ y = t.row(y, 2, "Start a new plate", "", [
   ["Empty plate", "Sure? Empty it"])
 y = t.band(y, "New: the Plate saves by itself", 4)
 y = t.row(y, 3, "New plate", "1 tap, nothing lost", [
-  ("a", "n-3a", "The Plate", "new", N + "the tag says New. New plate at the top right. Empty plate and Saved in My recipes go."),
-  ("b", "n-3b", "An empty Plate", "new", N + "Chef Mealan says where my plate is, with Open it."),
+  ("a", "n-3a", "The Plate", "new", N + "the tag says New. New plate in the top bar, left of the menu; the name keeps its line. Empty plate and Saved in My recipes go."),
+  ("b", "n-3b", "An empty Plate", "new", N + "no message. Your last plates: the one I just left on top, Just now, one tap opens it again. All of them are in My recipes."),
   ("c", "n-3c", "Recipes", "new", N + "Chicken breast &amp; Rice is in My recipes, as a Meal, with its numbers. No Draft.")],
   ["New plate", "Recipes"])
 y = t.row(y, 4, "Edit recipe, an amount", "an edit, unless I keep both", [
-  ("a", "n-4a", "The Plate", "new", N + "the tag says My recipe. The line under the name: a change goes into Lentil soup, Undo brings it back."),
+  ("a", "n-4a", "The Plate", "new", N + "the tag says My recipe, New plate is in the top bar. The line under the name: a change goes into Lentil soup, Undo brings it back. No message about the plate I had."),
   ("b", "n-4b", "Lentils 300 g to 280 g", "new", N + "the change is in the recipe. Chef Mealan's line, under the foods: Undo and Keep both. Doing nothing means a correction."),
   ("c", "n-4c", "Keep both", "new", N + "the tag says New: Lentil soup, 2. Lentil soup stays as it was."),
   ("d", "n-4d", "Recipes", "new", N + "both are there. Chicken breast &amp; Rice has no Draft.")],
