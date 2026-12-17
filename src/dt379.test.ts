@@ -6,6 +6,7 @@ import { freshState, parseState, type Food, type Ingredient, type Meal, type Pil
 import { bringBack, canTogether, cutName, endNotes, isDishAsIs, keepPlate, nameOfFoods, sayParts, setAside, startNew, together } from "./onePlate";
 import { closeCook, startCook, swapIn, swapOut } from "./cooking";
 import { newPlateParts, syncDraft } from "./plateRecipe";
+import { syncPlate } from "./autoSave";
 import { stripPhotos } from "./cloud";
 import { changes, merge, type Known, type Remote, type Up, type Del } from "./records";
 import { looseIn, loosePhotosOf } from "./photos";
@@ -21,10 +22,11 @@ const base = (x: Partial<PilotState> = {}): PilotState => ({ ...freshState(), fo
 const go = (s: PilotState, x: Partial<Parameters<typeof startNew>[1]> = {}) => { const s1 = startNew(s, { did: "dish", dish: "Lentil soup", join: soup.items, now: NOW, newId, ...x }); return { ...s1, items: structuredClone(soup.items), title: "Lentil soup" }; };
 const ok = (s: PilotState) => parseState(JSON.stringify(s));
 
-test("AC10: a new plate starts; mine is in My recipes as a Draft, whole, and the store reads it", () => {
+// DT382 (0.4.17, product model 3.6): no Draft any more; the plate is in My recipes as a normal item
+test("AC10: a new plate starts; mine is in My recipes, whole, and the store reads it", () => {
   const s = ok(go(base())), d = s.meals[0];
-  assert.equal(d.title, "Chicken and rice"); assert.equal(d.draft, true); assert.equal(d.items.length, 2); assert.equal(d.portion, 330);
-  assert.deepEqual(sayParts(s.oldPlate!), { before: "", name: "Chicken and rice", after: " was on your Plate. You put Lentil soup on the Plate, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein." });
+  assert.equal(d.title, "Chicken and rice"); assert.equal(d.draft, undefined); assert.equal(d.items.length, 2); assert.equal(d.portion, 330);
+  assert.deepEqual(sayParts(s.oldPlate!), { before: "", name: "Chicken and rice", after: " was on your Plate. You put Lentil soup on the Plate, so this is a new plate. Chicken and rice is saved in My recipes. No meal and day were chosen for it, so it does not count in any day's kcal and protein." });
   assert.ok(canTogether(s.oldPlate));
 });
 test("AC10b: Put them together: my plate with its time and photo, the new dish next to it, the Draft copy gone", () => {
@@ -33,8 +35,8 @@ test("AC10b: Put them together: my plate with its time and photo, the new dish n
   assert.deepEqual(s.items.map((i) => i.food.id), [chicken, rice, eggs, oats].map((f) => f.id)); assert.equal(s.title, "Chicken and rice"); assert.equal(s.plateAt, AT); assert.equal(s.photo?.image, photo.image);
   assert.deepEqual(s.meals.map((m) => m.id), ["m-soup"]); assert.equal(s.oldPlate, undefined);
 });
-test("AC10b: a Draft I changed since stays, also when the plates are put together", () => {
-  const s0 = go(base()); s0.meals = s0.meals.map((m) => (m.draft ? { ...m, items: [...m.items, it("x", oats, 40)] } : m));
+test("AC10b: a copy I changed since stays, also when the plates are put together", () => {
+  const s0 = go(base()); s0.meals = s0.meals.map((m) => (m.id === s0.oldPlate!.id ? { ...m, items: [...m.items, it("x", oats, 40)] } : m));
   assert.equal(together(s0).meals.length, 2);
 });
 test("no second copy: a plate that is my recipe as it stands, at any size, or its own draft", () => {
@@ -46,13 +48,14 @@ test("no second copy: a plate that is my recipe as it stands, at any size, or it
   const changed = keepPlate(base({ items: [asDish[0], { ...asDish[1], grams: 90 }], title: "Lentil soup" }), NOW, newId);
   assert.equal(changed.made, true); assert.equal(changed.state.meals.length, 2); assert.equal(changed.state.meals[1].items[1].grams, 60);
   const drafted = syncDraft(base({ steps: ["Cook."] }), NOW, newId, "x"), k2 = keepPlate(drafted, NOW, newId);
-  assert.equal(k2.made, false); assert.equal(k2.draft, true); assert.equal(k2.state.meals.length, 2);
+  assert.equal(k2.made, false); assert.equal(k2.draft, false); assert.equal(k2.state.meals.length, 2);
 });
-test("nothing lost: the steps, Makes and photo of a changed recipe of mine go into its Draft; the recipe stays as it was", () => {
-  const s = base({ items: structuredClone(soup.items), title: "Lentil soup", steps: ["Simmer.", "Add lemon."], makes: { n: 2, unit: "portions" }, platePhoto: "data:image/jpeg;base64," + "B".repeat(3000), builder: { door: "edit", recipeId: "m-soup", base: "x" } });
-  const k = keepPlate(s, NOW, newId), d = k.state.meals.find((m) => m.id === k.id)!;
-  assert.equal(d.draft, true); assert.deepEqual(d.steps, ["Simmer.", "Add lemon."]); assert.equal(d.makes?.n, 2); assert.ok(d.photo); assert.deepEqual(d.basedOn, { id: "m-soup", title: "Lentil soup" });
-  assert.deepEqual(k.state.meals.find((m) => m.id === "m-soup"), soup); ok(k.state);
+// DT382 (0.4.17, R4): a recipe of mine in Edit recipe has every change in it already (src/autoSave.ts): a new plate keeps it
+// as it is and makes no copy
+test("nothing lost: a recipe of mine in Edit recipe is kept as it is, with no copy", () => {
+  const s = base({ items: structuredClone(soup.items), title: "Lentil soup", steps: ["Simmer.", "Add lemon."], makes: { n: 2, unit: "portions" }, builder: { door: "edit", recipeId: "m-soup", base: "x" } });
+  const k = keepPlate(s, NOW, newId);
+  assert.equal(k.id, "m-soup"); assert.equal(k.made, false); assert.equal(k.state.meals.length, 1); ok(k.state);
 });
 test("a plate whose foods have no amount cannot be a recipe: it waits in Saved for later", () => {
   const k = keepPlate(base({ items: [it("z", chicken, 0)] }), NOW, newId);
@@ -63,9 +66,9 @@ test("a new recipe that takes the name of a Draft never writes over that Draft",
   const s = syncDraft({ ...s0, items: [it("n1", oats, 50)], title: "Chicken and rice", builder: { door: "new" }, draftId: undefined, oldPlate: undefined }, NOW, newId, "Oats");
   assert.deepEqual(s.meals.find((m) => m.id === d.id), d); assert.equal(s.meals.length, 3);
 });
-test("a Draft opened again is followed, steps or not", () => {
+test("a plate kept in My recipes, opened again, is followed, steps or not", () => {
   const s0 = go(base()), d = s0.meals[0];
-  const s = syncDraft({ ...s0, items: [it("c1", chicken, 200)], title: d.title, builder: { door: "draft" }, draftId: d.id }, NOW, newId, "x");
+  const s = syncPlate({ ...s0, items: [it("c1", chicken, 200)], title: d.title, builder: { door: "draft" }, draftId: d.id, oldPlate: undefined }, NOW, newId);
   assert.equal(s.meals.length, 2); assert.equal(s.meals.find((m) => m.id === d.id)!.items[0].grams, 200);
 });
 test("AC9: with nothing on the Plate nothing is said and nothing is saved; an empty Recipe builder gives way, one I wrote in stays", () => {
@@ -76,7 +79,7 @@ test("AC9: with nothing on the Plate nothing is said and nothing is saved; an em
 test("AC14: a plate in a meal: the last sentence says where it stays, and there is no Put them together", () => {
   const s = go(base({ recorded: { cardId: "x", date: "2026-12-15", slot: "Lunch", at: AT } as any }), { meal: { name: "Lunch", date: "2026-12-15", how: "planned" } });
   assert.equal(canTogether(s.oldPlate), false); assert.equal(s.recorded, undefined);
-  assert.match(sayParts(s.oldPlate!, new Date("2026-12-15T13:00:00")).after, /as a Draft\. It stays in Lunch today, planned, with its \d+ kcal and \d+ g protein\.$/);
+  assert.match(sayParts(s.oldPlate!, new Date("2026-12-15T13:00:00")).after, /is saved in My recipes\. It stays in Lunch today, planned, with its \d+ kcal and \d+ g protein\.$/);
 });
 test("AC15: the name", () => {
   const five = [chicken, rice, eggs, oats, oats].map((f, i) => it("m" + i, f, 100));
@@ -134,12 +137,12 @@ function phone(acc: ReturnType<typeof account>, s: any) {
   return Object.assign(p, { sync(now: string) { const m = merge(p.s, acc.read(), p.known, p.last || now); p.s = m.state; p.known = m.known; const c = changes(p.s, p.known, now, true); acc.write(c.ups, c.dels); p.known = c.next; },
     edit(now: string, f: (s: PilotState) => PilotState) { p.s = f(p.s); p.last = now; } });
 }
-test("AC17: the plate kept as a Draft reaches the account and a second phone whole; put together, the copy goes there too, and nothing else", () => {
+test("AC17: the plate kept in My recipes reaches the account and a second phone whole; put together, the copy goes there too, and nothing else", () => {
   const acc = account(), a = phone(acc, base()); a.sync("2026-12-15T12:00:00");
   a.edit("2026-12-15T12:05:00", (s) => go(s)); a.sync("2026-12-15T12:05:30");
   const b = phone(acc, { ...base(), items: [], meals: [] }); b.sync("2026-12-15T12:06:00");
   const id = a.s.oldPlate!.id, d = b.s.meals.find((m: Meal) => m.id === id)!;
-  assert.equal(d.draft, true); assert.equal(d.title, "Chicken and rice"); assert.deepEqual(d.items.map((i: Ingredient) => [i.food.id, i.grams]), [[chicken.id, 150], [rice.id, 180]]);
+  assert.equal(d.draft, undefined); assert.equal(d.title, "Chicken and rice"); assert.deepEqual(d.items.map((i: Ingredient) => [i.food.id, i.grams]), [[chicken.id, 150], [rice.id, 180]]);
   ok(b.s);
   a.edit("2026-12-15T12:07:00", together); a.sync("2026-12-15T12:07:30"); b.sync("2026-12-15T12:08:00");
   assert.deepEqual(a.s.meals.map((m: Meal) => m.id), ["m-soup"]); assert.deepEqual(b.s.meals.map((m: Meal) => m.id), ["m-soup"]); assert.equal(acc.recipe(id).data, null);

@@ -29,7 +29,7 @@ import { Mark } from "./Mark";
 
 // the recipe a logged meal came from, as Today finds it
 // DT364 B (0.3.219): a draft is not a recipe yet: a meal of it can still be saved, and the draft then goes
-export const recipeOfEaten = (f: Feedback, meals0: Meal[]) => { const meals = meals0.filter((m) => !m.draft); return meals.find((m) => m.id === f.recipeId) ?? meals.find((m) => m.id === f.meal?.id || (!!f.meal?.title && m.title === f.meal.title)) ?? null; };
+export const recipeOfEaten = (f: Feedback, meals0: Meal[]) => { const meals = meals0; return meals.find((m) => m.id === f.recipeId) ?? meals.find((m) => m.id === f.meal?.id || (!!f.meal?.title && m.title === f.meal.title)) ?? null; };
 const isPic = (x: unknown): x is string => typeof x === "string" && /^(data:image\/|https:\/\/|blob:|\/)/.test(x);
 
 // DT282 (0.3.135, board Stories209; Coach Milan 11 November 21:40, Go): the same page opens a cook from the recipe's Your

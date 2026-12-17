@@ -92,6 +92,7 @@ import { countOf as countedOf, gramsOfOne } from "../counted";
 import { CountAmount, SizePicker, isCounted } from "../components/CountAmount";
 import { cookName, cookPhrase, weighLine, aroundWord, aroundSaved, needsCooking, cookedFood, rawHint, cookTitle } from "../cookWords";
 import { PlateNote } from "../components/PlateNote";
+import { keepBoth, undoEdit } from "../autoSave";
 import { sayParts, canTogether } from "../onePlate";
 import { PairedCookMode } from "../components/CookPair";
 import { stepPicOf, stepPicsOf, addStepPic, removeStepPic, firstStepPic, galleryOf, MAX_GALLERY } from "../photos";
@@ -496,7 +497,8 @@ export function JourneyScreen(p: AppApi) {
   const dtFollows = useRef(false);
   const dtReset = () => { setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); dtRemoved.current = null; };
   // a new plate or another recipe on it starts with no line
-  useEffect(() => { dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.recipeId, state.draftId]);
+  // DT382: a food changed in Edit recipe makes a new one at once; its line carries DT83's, so the line goes on with it
+  useEffect(() => { if (state.editLine?.kind === "food" && state.draftId === state.editLine.newId) return; dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.recipeId, state.draftId]);
   // a Remove, and the Add right after it, seen on the plate's foods whichever way they came (swipe, ✓ On plate, + Add, a hold)
   useEffect(() => {
     const prev = dtPrev.current, now = state.items; dtPrev.current = { items: now, steps: state.steps ?? [] };
@@ -1868,9 +1870,33 @@ export function JourneyScreen(p: AppApi) {
   // DT307.1 (0.3.163, board DT307): Back to the photo, at the top of the read and once more at its end
   const backToPhoto = (cls: string) => <button type="button" className={`link ask-back ${cls}`} onClick={p.backToPhoto}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToPhoto")}</button>;
   // DT307.1 (0.3.163, board DT307; Coach Milan 16 November, Go 18 November 19:13): one light row above the title
-  const doorLine = !state.builder ? undefined : state.builder.door === "new" ? w("plate.doorNew") : state.builder.door === "draft" ? w("plate.doorDraft")
+  // DT382 (0.4.17, DT382.4a): Edit recipe says a change goes into the recipe and Undo brings it back; a new one made from it
+  // (door draft) has no line: Chef Mealan's line under the foods says what it is
+  const doorLine = !state.builder ? undefined : state.builder.door === "new" ? w("plate.doorNew") : state.builder.door === "draft" ? undefined
     : state.builder.door === "prep" ? wn("plate.doorPrep", state.builder.dish?.n ?? 1, { title: state.builder.dish?.title ?? state.title })
     : w("plate.doorEdit", { title: editedRecipe(state)?.title ?? state.title });
+  // DT382 (0.4.17, board Stories337, DT382.4b, 4c and 5b): Chef Mealan's one line under the foods while a recipe of mine is
+  // edited: what changed, with Undo, and Keep both for an amount. A food changed carries the line of DT83 (what went out,
+  // what one serving is now) and its one Undo brings both back. It stays until its ✕ or until I leave the Plate
+  const el = state.editLine;
+  const editLineEl = el && step === "in" && !partsMode && items.length > 0 ? (() => {
+    // the names in bold wherever the language puts them
+    const rich = (key: WordKey, vars: Record<string, string>, bold: Record<string, string>) => {
+      const ks = Object.keys(bold), txt = w(key, { ...vars, ...Object.fromEntries(ks.map((k, n) => [k, String.fromCharCode(1 + n)])) });
+      return txt.split(/([\u0001-\u0005])/).map((x, n) => { const k = ks[x.charCodeAt(0) - 1]; return x.length === 1 && k !== undefined ? <b key={n}>{bold[k]}</b> : x; });
+    };
+    const undo = { label: w("plate.undo"), on: () => { setState((s) => undoEdit(s)); dtReset(); } };
+    const keep = { label: w("plate.keepBoth"), on: () => setState((s) => keepBoth(s, new Date().toISOString(), uid)) };
+    const close = () => setState((s) => ({ ...s, editLine: undefined }));
+    const changes = (el.changes ?? []).map((c) => w("plate.amountWas", { food: c.food, from: numText(c.from), to: numText(c.to) })).join(", ");
+    const outLine = el.kind === "food" && dtBase ? <ChangeLine before={dtBase} after={items} serves={state.makes?.n ?? 1} oneWord={state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion")} followed={dtFollowed} onUndo={null} /> : null;
+    return <PlateNote className="edit-line" onClose={close} gos={el.kind === "amount" ? [undo, keep] : [undo]} extra={outLine}>
+      {el.kind === "amount" ? rich("plate.lineAmount", { changes }, { title: el.title })
+        : el.kind === "edit" ? rich("plate.lineEdit", {}, { title: el.title })
+        : el.kind === "kept" ? rich("plate.lineKept", {}, { new: el.newTitle!, old: el.title })
+        : rich("plate.lineFood", {}, { new: el.newTitle!, old: el.title })}
+    </PlateNote>;
+  })() : null;
   // DT364 B (board Stories320, D15): the plate's photo under its name and line: one row 48 high, Add a photo, until there is
   // one, then 4:3 across the page; a tap takes or chooses one. On Save it is the recipe's photo. A plate read from a photo has
   // its own photo screens, so the row is not there
@@ -2158,38 +2184,21 @@ export function JourneyScreen(p: AppApi) {
     // DT371 (0.4.5, AC1): nothing to finish and nothing pinned. Eat it › is gone: the pencil puts the plate in its meal. A
     // plate that needs cooking keeps Prepare it ›, in the flow of the page, not pinned (the start of cooking, DT312)
     live: { prepare: madeBy && items.length > 0 ? null : readyNow() ? null : livePrepare, label: w("plate.startCooking"), inFlow: true } });
-  // DT364 B (0.3.219, board Stories320, DT364.3b and DT364.4b): a plate with steps is a recipe, and its end is the recipe's:
-  // Save to My recipes and Prepare it ›; for a recipe of mine changed on the Plate, Update my recipe or Save as a new one (R4)
+  // DT364 B (0.3.219, board Stories320, DT364.3b and DT364.4b): a plate with steps is a recipe, and its end is the recipe's.
+  // DT382 (0.4.17, board Stories337; product model 3.6, R4 and R9): nothing asks to save. Save to My recipes, Update my
+  // recipe and Save as a new one are gone: the plate is in My recipes from its first food, and an edit goes in at once
   const recipeEndEl = (() => {
     if (!(stepsOn || state.builder) || step !== "in" || p.filling || partsMode) return null;
-    const auto = autoTitle(items), mine = editedRecipe(state), changed = mine ? plateChanged(state, auto) : false;
-    const canSave = state.builder?.door === "new" ? canSaveNew(state) : items.some((i) => i.grams > 0);
+    const mine = editedRecipe(state);
     const need = dtNeed ? <small className="rq-need" role="alert">{w("recipe.setTheGramsOf", { food: dtNeed })}</small> : null;
     const prep = items.length > 0 && stepsOn && !madeBy ? <button type="button" className="pill pill-wide prepare-it rb-prepare" onClick={livePrepare}>{w("plate.startCooking")}</button> : null;
-    if (mine && changed) return (
-      <div className="plate-end plate-end-recipe">
-        {need}
-        <button type="button" className="pill pill-wide pill-primary rb-update" disabled={!canSave} onClick={() => {
-          if (dtWaits()) return;
-          // B160: meals logged from it today or yesterday are asked about once, on the recipe's page
-          if (foodsChanged(mine.items, items)) { const { recent } = mealsOf(mine, state.feedback); if (recent.length) askOnRecipe({ recipeId: mine.id, before: structuredClone(mine.items), ids: recent.map((f) => f.id) }); }
-          setState((x) => updateMine(x, autoTitle(x.items))); dtReset(); notify(w("plate.recipeUpdatedOnPlate", { title: mine.title })); }}>{w("make.updateMyRecipe")}</button>
-        <button type="button" className="pill pill-wide rb-save-new" disabled={!canSave} onClick={() => { if (dtWaits()) return; const name = newNameFor(mine.title, mine.items, items, state.meals.map((m) => m.title)); dtReset();
-          setState((x) => saveAsNewOne(x, new Date().toISOString(), uid, name, autoTitle(x.items))?.state ?? x); notify(w("plate.savedAsNewOne", { name, title: mine.title })); }}>{w("plate.saveAsANewOne")}</button>
-        {prep}
-      </div>);
-    if (mine) return (
-      <div className="plate-end plate-end-recipe">
-        <button type="button" className="pill pill-wide pe-save" disabled>{w("recipes.savedInMyRecipes")}</button>
-        {prep}
-        <button type="button" className="link plate-end-open" onClick={() => p.openRecipePage(mine.id)}>{w("plate.openInMyRecipes")}</button>
-      </div>);
+    const openId = mine?.id ?? state.draftId;
+    if (!need && !prep && !openId) return null;
     return (
       <div className="plate-end plate-end-recipe">
         {need}
-        <button type="button" className="pill pill-wide pill-primary pe-save rb-save" disabled={!canSave} onClick={() => !dtWaits() && setState((x) => { const r = saveToMine(x, new Date().toISOString(), uid, autoTitle(x.items)); return r ? { ...r.state, savedPlate: { id: r.id, sig: x.items.map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|") } } : x; })}>{w("recipes.saveToMyRecipes")}</button>
-        {!canSave && <small className="muted center rb-save-waits">{w(state.builder?.door === "new" ? "plate.saveWaitsNameFood" : "plate.saveWaitsForAFood")}</small>}
         {prep}
+        {openId && <button type="button" className="link plate-end-open" onClick={() => p.openRecipePage(openId)}>{w("plate.openInMyRecipes")}</button>}
       </div>);
   })();
   // the photo's own card with Ate it and Ate half is for a plate whose meal is set, as in 0.3.156
@@ -2259,6 +2268,16 @@ export function JourneyScreen(p: AppApi) {
         {inHead}
         {oldOnTop && oldLine}
         {platePhotoRow}
+        {/* DT382 (0.4.17, board Stories337, DT382.3b): the plate I just left with New plate, one row under Add a photo: its
+            picture or a placeholder, its name, Just now, in My recipes. A tap opens it again; ✕ or the first food takes the row away */}
+        {p.leftPlate && items.length === 0 && step === "in" && (
+          <section className="plate-left" aria-label={w("plate.leftRow")}>
+            <button type="button" className="plate-left-open" onClick={p.openLeft}>
+              <span className="plate-left-pic" aria-hidden="true">{p.leftPlate.photo ? <img src={p.leftPlate.photo} alt="" /> : "🍽"}</span>
+              <span className="plate-left-words"><b>{p.leftPlate.title}</b><small className="muted">{w(p.leftPlate.id ? "plate.leftJustNow" : "plate.leftJustNowLater")}</small></span>
+            </button>
+            <button type="button" className="icon plate-note-x" aria-label={w("plate.close")} onClick={p.closeLeft}><X size={20} /></button>
+          </section>)}
         {!p.cookOpenAsk && <CookStrip p={p} />}
         {laterBlock}
         {/* DT379 (0.4.14, AC2): a plate from earlier says so in one quiet line, just above Meal and day */}
@@ -2372,7 +2391,7 @@ export function JourneyScreen(p: AppApi) {
         {plateChecks({ items, memberFoods: p.memberFoods, region: p.region, setState, state, uid, updateItem })}
         {/* DT308 (0.3.154): the empty plate has no heading; the small plate with its line says what the page is */}
         {/* DT364 A (0.3.218): the card's title stays, empty or not, so nothing pops in */}
-        {<div className="card-top"><span>{w("plate.onThePlate")}</span>{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}{items.length === 0 && !!state.photo && <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />}</div>}
+        {<div className="card-top"><span>{w("plate.onThePlate")}</span>{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}</div>}
         {/* DT176 (0.3.19, board Stories124): Travel mode on: the Plate says where it serves you, and what the kitchen there allows */}
         {p.travel && <small className="travel-plate-note">{placeName(p.travel.place)}, {kitchenName(p.travel.kitchen).toLowerCase()}: {p.travel.kitchen === "hotel" ? w("make.chefMealanSuggestsWhatYou") : p.travel.kitchen === "flat" ? w("make.chefMealanCooksWithA") : w("make.chefMealanCooksAsAt")} {w("plate.searchFindsThere")}</small>}
         {imported && rec && !way && rec.makes && (
@@ -2544,7 +2563,7 @@ export function JourneyScreen(p: AppApi) {
               : <div className="foods-row"><b className="foods-row-h">{w("plate.foodsRow", { n: items.length })}</b>
                   {!dishes && items.length + opts.length >= 2 && <button type="button" className="pill pill-small pill-action pt-open" onClick={() => setPartsMode(true)}>{plateParts.length ? w("plate.editParts") : w("plate.groupIntoParts")}</button>}</div>)}
             {partsMode && <small className="muted pt-line">{w("plate.choosePart")}</small>}
-            {dtOn && dtBase && !partsMode && <ChangeLine before={dtBase} after={items} serves={state.makes?.n ?? 1} oneWord={state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion")} followed={dtFollowed} onUndo={dtUndo.length ? dtBack : null} />}
+            {dtOn && dtBase && !partsMode && state.editLine?.kind !== "food" && <ChangeLine before={dtBase} after={items} serves={state.makes?.n ?? 1} oneWord={state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion")} followed={dtFollowed} onUndo={dtUndo.length ? dtBack : null} />}
             {/* DT308 Release 2 (0.3.155, board Stories236, DT308.3): a dish is one row with its name and weight; its foods stand under it */}
             {dishTitle && !dishes && !grouped && !partsMode && <div className="dish-one"><b>{dishTitle}</b><small>{fmt(items.reduce((n, i) => n + i.grams, 0), 0)} g</small></div>}
             <div className={`rows${dishTitle && !dishes && !grouped && !partsMode ? " dish-foods" : ""}`}>
@@ -2559,6 +2578,7 @@ export function JourneyScreen(p: AppApi) {
                   {(noPart.length > 0 || noPartOpts.length > 0) && <div className="pt-group"><div className="pt-h"><span><b>{w("plate.other")}</b></span></div>{noPart.map(itemRow)}{noPartOpts.map(optRow)}</div>}
                 </>}
             </div>
+            {editLineEl}
             {items.length > 0 && !partsMode && <small className="muted swipe-line">{w("plate.swipe")}</small>}
             {/* DT372 (0.4.6, AC4): on a filled plate the box is one button, + Add foods; open, its first rows are the two ways */}
             {items.length > 0 && !partsMode && (moreOpen ? (
@@ -2579,9 +2599,8 @@ export function JourneyScreen(p: AppApi) {
                 <small className="muted">{rec ? w("make.leftOutOfTheNumbers") : w("make.leftOutOfTheNumbers2")} {w("plate.addPutsOne")}</small>
               </div>
             )}
-            {/* DT372 (0.4.6, board Stories324, DT372.8; AC14): Empty plate throws work away, so it stands alone at the end of the
-                card, under a line, quiet, apart from + Add foods. It asks in place, Sure? Empty it; a tap anywhere else takes it back */}
-            {items.length > 0 && !partsMode && <div className="plate-empty-end"><ConfirmButton outside className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.sureEmptyIt")} onConfirm={emptyPlate} /></div>}
+            {/* DT382 (0.4.17, board Stories337): Empty plate is gone; New plate in the top bar starts a new plate and the plate
+                I had stays in My recipes. A plate is removed only from My recipes, with Delete recipe */}
           </>);
         })()}
         {/* DT91 (0.2.88): the herbs and spices of Chef Mealan's dinner, under the foods, not counted */}

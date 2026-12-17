@@ -57,12 +57,13 @@ test("DT363 AC7: an empty recipe saved reaches the account and a second phone on
 // DT363 AC1: in the one list a dish saved as a recipe shows once, as the recipe. A meal I ate from a recipe that carries the
 // recipe's name (a cook keeps no recipeId) finds its recipe, as the meal's own page already said (PastMeal.recipeOfEaten).
 import { dishesOf as dishesOfMeals } from "./myMeals";
-test("DT363 AC1: a dish finds its recipe by the recipe's id, its key or its name; a draft or a member's copy is no recipe", () => {
+test("DT363 AC1: a dish finds its recipe by the recipe's id, its key or its name; a member's copy is no recipe", () => {
   const meal = { id: "fresh-1", title: "Chicken rice bowl", items: [{ id: "a", food: eggs, grams: 120, locked: false }] };
   const fb = [{ id: "f1", status: "eaten", createdAt: "2026-12-04T12:00:00Z", meal }] as any[];
   const rec = { id: "m-bowl", title: "Chicken rice bowl", items: [{ id: "b", food: eggs, grams: 300, locked: false }], steps: ["Cook."] } as any;
   assert.equal(dishesOfMeals(fb, [rec])[0].recipe?.id, "m-bowl", "the name finds the recipe");
-  assert.equal(dishesOfMeals(fb, [{ ...rec, draft: true }])[0].recipe, null, "a draft is no recipe yet");
+  // DT382 (0.4.17, product model 3.6): a plate kept as a Draft before is a normal recipe of mine
+  assert.equal(dishesOfMeals(fb, [{ ...rec, draft: true }])[0].recipe?.id, "m-bowl", "a Draft of before is a recipe");
   assert.equal(dishesOfMeals(fb, [{ ...rec, memberOf: "x" }])[0].recipe, null, "a member's copy is not mine");
   assert.equal(dishesOfMeals(fb, [{ ...rec, title: "Rice bowl" }])[0].recipe, null, "another name is another dish");
 });

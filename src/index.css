@@ -3901,6 +3901,21 @@ section.today-meals .eat-ask .button-row.eat-ask-acts > .pill.pill-small, sectio
 .plate-status { flex: none; display: inline-block; padding: 2px 8px; border-radius: var(--r-chip); font-size: var(--fs-small); font-weight: 700; white-space: nowrap; }
 .plate-status.draft { background: var(--close-soft); color: var(--close-text); }
 .plate-status.saved, .plate-status.inplan { background: var(--good-soft); color: var(--good-text); }
+/* DT382 (0.4.17, board Stories337): the tag says where my changes go, My recipe or New; New plate stands left of the menu */
+.plate-status.mine, .plate-status.new { background: #dbe8fd; color: var(--brand-text); }
+.topbar .new-plate { flex: none; white-space: nowrap; margin-left: auto; min-height: 40px; padding: 0 12px; }
+.topbar-title { display: contents; }
+.topbar.on-plate .topbar-title { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 2px; min-width: 0; flex: 0 1 auto; }
+html[lang] .topbar.on-plate { flex-wrap: nowrap; padding-right: 18px; }
+html[lang] .topbar.on-plate .menu-button { position: static; }
+.plate-note-go { gap: 8px; flex-wrap: wrap; }
+.plate-left { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); margin: 12px 0; }
+.plate-left-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.plate-left-pic { width: 48px; height: 48px; border-radius: 10px; flex: none; display: grid; place-items: center; background: #dbe8fd; font-size: 20px; overflow: hidden; }
+.plate-left-pic img { width: 100%; height: 100%; object-fit: cover; }
+.plate-left-words { display: flex; flex-direction: column; min-width: 0; }
+.plate-left-words b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edit-line .rq-change { margin-top: 6px; }
 .plan-cook-ask { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 12px; }
 .plan-cook-ask .button-row { margin-top: 6px; }
 .plan-slot-cooked { align-items: center; gap: 10px; }
@@ -4074,3 +4089,6 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .photo-check-row .photo-check-g { flex: none; width: 68px; min-height: 44px; margin: 0; padding: 0 6px; text-align: center; font-weight: 800; }
 .photo-check-x { flex: none; width: 44px; height: 44px; margin-right: -8px; display: grid; place-items: center; color: var(--muted); background: none; border: 0; cursor: pointer; }
 .photo-check-go { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* DT382 (0.4.17): Changed today on a recipe's page, with Undo on the right */
+.changed-today { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; }

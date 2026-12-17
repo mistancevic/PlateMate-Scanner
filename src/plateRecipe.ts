@@ -16,7 +16,8 @@ export type Door = "edit" | "prep" | "draft" | "new";
 // times it was eaten, for the door's line); draft the draft in My recipes
 // base: the recipe as it stood on the Plate once the Plate had settled it (a counted food such as eggs is shown as whole
 // eggs), so a change is only what I change
-export type Builder = { door: Door; recipeId?: string; dish?: { key: string; title: string; n: number }; base?: string };
+// DT382 (0.4.17): opened: the recipe as Edit recipe opened it, kept from its first change on (src/autoSave.ts)
+export type Builder = { door: Door; recipeId?: string; dish?: { key: string; title: string; n: number }; base?: string; opened?: Meal };
 
 export const hasPlateSteps = (s: Pick<PilotState, "steps">) => (s.steps ?? []).some((x) => x.trim().length > 0);
 const weightOf = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
@@ -96,7 +97,7 @@ export function saveToMine(s: PilotState, now: string, newId: () => string, auto
 // the recipe of mine the plate edits, and whether the plate differs from it
 export function editedRecipe(s: PilotState): Meal | null {
   if (s.builder?.door !== "edit" || !s.builder.recipeId) return null;
-  return s.meals.find((m) => m.id === s.builder!.recipeId && !m.draft) ?? null;
+  return s.meals.find((m) => m.id === s.builder!.recipeId) ?? null;
 }
 export function plateChanged(s: PilotState, auto: string): boolean {
   const r = editedRecipe(s); if (!r) return false;
@@ -137,7 +138,7 @@ export function plateOfRecipe(s: PilotState, m: Meal, b: Builder, newId: () => s
     ...s, items, title: m.title, portion: null, steps: [...(m.steps ?? [])], makes: m.makes ? { ...m.makes } : undefined,
     platePhoto: typeof photo === "string" && photo.startsWith("data:") ? photo : undefined, builder: b, draftId: m.draft ? m.id : undefined,
     pick: null, fromRecipe: undefined, openRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined,
-    photo: undefined, savedPlate: undefined, plannedAt: undefined, recorded: undefined, course: undefined, cooking: undefined, cookingFor: undefined, plateAt: undefined,
+    photo: undefined, savedPlate: undefined, plannedAt: undefined, recorded: undefined, course: undefined, cooking: undefined, cookingFor: undefined, plateAt: undefined, editLine: undefined,
   };
 }
 
@@ -154,8 +155,8 @@ export function newPlateParts(prev: PilotState, s: PilotState): PilotState {
   if (s.builder?.door === "new") return s; // New recipe is empty by design: the template stays
   // DT379: the message about the plate before goes with the plate it stood on; one written just now stays
   if (s.oldPlate && s.oldPlate.at === prev.oldPlate?.at) s = { ...s, oldPlate: undefined };
-  if (s.steps === undefined && s.makes === undefined && s.platePhoto === undefined && s.builder === undefined && s.draftId === undefined) return s;
-  return { ...s, steps: undefined, makes: undefined, platePhoto: undefined, builder: undefined, draftId: undefined };
+  if (s.steps === undefined && s.makes === undefined && s.platePhoto === undefined && s.builder === undefined && s.draftId === undefined && s.editLine === undefined) return s;
+  return { ...s, steps: undefined, makes: undefined, platePhoto: undefined, builder: undefined, draftId: undefined, editLine: undefined };
 }
 
 // A draft is private: never shared, never shown to a coach or members, not counted as made or saved (AC6)

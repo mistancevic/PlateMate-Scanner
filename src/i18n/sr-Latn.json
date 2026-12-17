@@ -23570,7 +23570,7 @@
       "checked": true
     },
     "plate.doorEdit": {
-      "text": "Iz Mojih recepata: {title}. Promeni šta želiš; Sačuvaj pita da ga ažuriraš ili da sačuvaš nov.",
+      "text": "Iz Mojih recepata. Izmena ide u {title}; Poništi je vraća.",
       "checked": true
     },
     "plate.doorPrep": {
@@ -23850,7 +23850,7 @@
       "checked": true
     },
     "plate.keptAs": {
-      "text": "Prethodni je sačuvan u Mojim receptima kao Nacrt.",
+      "text": "{plate} je u Mojim receptima.",
       "checked": true
     },
     "plate.putTogether": {
@@ -23883,6 +23883,62 @@
     },
     "plate.searchMyRecipes": {
       "text": "Pretraži moje recepte",
+      "checked": true
+    },
+    "plate.statusMine": {
+      "text": "Moj recept",
+      "checked": true
+    },
+    "plate.statusNew": {
+      "text": "Novo",
+      "checked": true
+    },
+    "plate.newPlate": {
+      "text": "Novi tanjir",
+      "checked": true
+    },
+    "plate.undo": {
+      "text": "Poništi",
+      "checked": true
+    },
+    "plate.keepBoth": {
+      "text": "Zadrži oba",
+      "checked": true
+    },
+    "plate.amountWas": {
+      "text": "{food} sa {from} g na {to} g",
+      "checked": true
+    },
+    "plate.lineAmount": {
+      "text": "{title}: {changes}. Ako je bila greška, ostavi tako. Ako od toga nastaje drugo jelo, zadrži oba.",
+      "checked": true
+    },
+    "plate.lineEdit": {
+      "text": "Izmena je sačuvana: {title}.",
+      "checked": true
+    },
+    "plate.lineKept": {
+      "text": "{new} je nov recept u Mojim receptima. {old} ostaje kao pre.",
+      "checked": true
+    },
+    "plate.lineFood": {
+      "text": "Namirnica je promenjena, pa je ovo nov recept: {new}, u Mojim receptima. {old} ostaje kao pre.",
+      "checked": true
+    },
+    "plate.leftRow": {
+      "text": "Prethodni tanjir",
+      "checked": true
+    },
+    "plate.leftJustNow": {
+      "text": "Upravo sada · u Mojim receptima",
+      "checked": true
+    },
+    "plate.leftJustNowLater": {
+      "text": "Upravo sada · Sačuvano za kasnije",
+      "checked": true
+    },
+    "recipe.changedToday": {
+      "text": "Promenjeno danas",
       "checked": true
     }
   }

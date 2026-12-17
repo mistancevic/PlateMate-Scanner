@@ -242,10 +242,9 @@ export function RecipesScreen(p: AppApi) {
     const vid = (m.steps?.length ?? 0) > 0 && allStepPics(m, m.steps!) ? stepPicOf(m, m.steps![m.steps!.length - 1])!.src : null;
     const st = isCoach ? pubState(m.id, Boolean(m.publish)) : null;
     return (
-      <button type="button" className={`card recipe-tile${m.draft ? " recipe-tile-draft" : ""}`} key={m.id} onClick={() => (m.draft ? p.openBuilder(m, { door: "draft" }) : setOpenId(m.id))} aria-label={m.draft ? w("recipes.openDraft", { title: m.title }) : w("recipes.open", { title: m.title })}>
-        {/* DT364 B (0.3.219, board Stories320, DT364.7a): a draft: Draft in the top right corner of its picture; the whole
-            card opens it on the Plate, one place to go */}
-        {m.draft && <span className="tile-draft-tag">{w("recipes.draft")}</span>}
+      /* DT382 (0.4.17, product model 3.6, R9): nothing is a Draft. A plate kept as a Draft before is a normal item: its card
+         opens its page, with its foods, like every recipe of mine */
+      <button type="button" className="card recipe-tile" key={m.id} onClick={() => setOpenId(m.id)} aria-label={w("recipes.open", { title: m.title })}>
         {/* DT254 (0.3.105, board Stories187; Coach Milan 13:06): a recipe with a steps video has ▶ in the middle of its cover */}
         {vid
           ? <span className="recipe-tile-cover"><img src={photo ?? vid} alt="" />{coverIsDrawn(m) && own[0] === photo && <span className="tile-drawn">{w("recipes.drawnByChef")}</span>}<span className="tile-play" aria-hidden="true">▶</span></span>
@@ -255,10 +254,10 @@ export function RecipesScreen(p: AppApi) {
         <div className="recipe-tile-body">
           <div className="card-top"><b className="tile-name">{recipeName(m, p.state.meals)}</b><ChevronRight size={20} className="tile-go" /></div>
           {/* R21 (0.2.49, board RS20): a tile says what one portion is; the foods are on the recipe's page */}
-          {m.draft ? <small className="tile-draft-line">{wn("recipes.nFoods", m.items.length)}, {wn("recipes.nSteps", (m.steps ?? []).length)} · {w("recipes.finishOnPlate")}</small> : <small>{(() => { const o = portionOf(m); return o ? w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n }) : wn("recipes.nFoods", m.items.length); })()}{rating ? ` · ${rating}` : ""}{n ? ` · ${wn("recipes.madeTimes", n)}` : ""}</small>}
+          {<small>{(() => { const o = portionOf(m); return o ? w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n }) : wn("recipes.nFoods", m.items.length); })()}{rating ? ` · ${rating}` : ""}{n ? ` · ${wn("recipes.madeTimes", n)}` : ""}</small>}
           {/* DT202 (0.3.75): From the kitchen, or On paper */}
           {/* DT346 (0.3.210): Meal or Recipe first, then From the kitchen or On paper, side by side */}
-          {!m.draft && (() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</small><small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small></span>; })()}
+          {(() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</small><small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small></span>; })()}
           {m.idea && <small className="tile-state">{m.idea.from === "photo" ? w("recipes.anIdeaFromAPhoto") : w("recipes.chefSIdea")}</small>}
           {m.members && <small className="tile-state live">{m.members.named ? w("recipes.sharedWithMembers") : w("recipes.sharedWithMembersNoName")}</small>}
           {st && <small className={`tile-state ${st}`}>{st === "live" ? w("recipes.liveOnChefmealanCom") : st === "down" ? w("recipes.takenDown") : st === "waiting" ? w("recipes.waitingFor", { who: approver }) : st === "back" ? w("recipes.sentBackBy", { who: approver }) : w("recipes.draft")}</small>}

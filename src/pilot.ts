@@ -172,6 +172,8 @@ export type Meal = {
   items: Ingredient[];
   portion: number;
   savedAt: string;
+  // DT382 (0.4.17, board Stories337): the version before the last edit in Edit recipe, for Changed today on its page (src/autoSave.ts)
+  before?: import("./autoSave").Before;
   // the steps live with the recipe, so they are there while cooking and the page takes them from here (RF4 Q1)
   steps?: string[];
   publish?: PublishDraft;
@@ -395,6 +397,8 @@ export type PilotState = {
   platePhoto?: string;
   builder?: import("./plateRecipe").Builder;
   draftId?: string;
+  // DT382 (0.4.17, board Stories337): Chef Mealan's line while a recipe of mine is edited (src/autoSave.ts)
+  editLine?: import("./autoSave").EditLine;
   // DT268 (0.3.118, board Stories201): plates scanned to explore, kept: cooked in another kitchen, read from a photo (served.ts)
   served?: import("./served").Served[];
   // DT268 step 3 (0.3.120): the menu of a visit, as read from its photo

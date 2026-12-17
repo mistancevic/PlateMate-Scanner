@@ -17,7 +17,7 @@ export const dishKey = (meal: Pick<Meal, "title" | "items">) =>
 // the recipe of a dish: one made from it (fromMeal), one a meal of it points at, or one I saved with the same name and foods
 export function recipeOfDish(key: string, cards: Feedback[], meals0: Meal[]): Meal | null {
   // DT364 B (0.3.219): a draft is not a recipe yet; the dish's Prep steps opens it on the Plate
-  const meals = meals0.filter((m) => !m.draft);
+  const meals = meals0; // DT382 (0.4.17): a Draft of before is a normal recipe
   const made = meals.find((m) => m.fromMeal?.key === key);
   if (made) return made;
   for (const f of cards) { const r = f.recipeId ? meals.find((m) => m.id === f.recipeId) : undefined; if (r) return r; }

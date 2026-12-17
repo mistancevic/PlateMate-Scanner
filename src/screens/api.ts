@@ -273,6 +273,10 @@ export interface AppApi {
   landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => void;
   // R5 (0.2.42): Today opens the recipe a meal came from, with no line
   openRecipePage: (id: string) => void;
+  // DT382 (0.4.17, board Stories337, DT382.3b): the plate I just left with New plate: one row on the empty Plate
+  leftPlate?: import("../autoSave").Left | null;
+  openLeft?: () => void;
+  closeLeft?: () => void;
   // DT364 B (0.3.219): Edit recipe, Prep steps and a draft's card open the Plate as Recipe builder
   openBuilder: (m: import("../pilot").Meal, b: import("../plateRecipe").Builder) => void;
   // DT363 (0.4.0): a start from Add a recipe (New recipe, Screenshot, Link); Screenshot and Link wait here for Recipes, once

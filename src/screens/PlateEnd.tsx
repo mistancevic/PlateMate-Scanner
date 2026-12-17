@@ -31,12 +31,10 @@ export function plateEnd(given: PlateEndIn) {
     <button type="button" className="link plate-end-open" onClick={openSaved}>{w("plate.openInMyRecipes")}</button>
     <small className="muted plate-end-stay">{asMeal ? w("plate.youStayMeal") : w("plate.youStay")}</small></> : null;
   const as = savedAs ? w("plate.savedAs", { title: "\u0001" }).split("\u0001") : null;
-  if (live) return (
+  if (live) return !live.prepare ? null : (
     <div className="plate-end plate-end-live">
       {live.prepare && <button type="button" className={`pill pill-wide pill-primary prepare-it${live.inFlow ? " in-flow" : ""}`} onClick={live.prepare}>{live.label}</button>}
-      <button type="button" className="pill pill-wide pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveToMyRecipes")}</button>
-      {after}
-      {saved && as && <small className="plate-end-saved">{as[0]}<b>{savedAs}</b>{as[1] ?? ""}</small>}
+      {/* DT382 (0.4.17, product model 3.6): the plate is in My recipes from its first food; nothing asks to save */}
     </div>);
   return (
     <div className="pa-row rv-q plate-end">

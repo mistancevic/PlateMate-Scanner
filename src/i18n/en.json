@@ -6605,7 +6605,7 @@
   "plate.saveAsANewOne": "Save as a new one",
   "plate.savedAsNewOne": "{name} is a new recipe in My recipes. {title} stays as it was.",
   "plate.saveWaitsForAFood": "Save waits for a food.",
-  "plate.doorEdit": "From My recipes: {title}. Change what you like; Save asks to update it or to keep a new one.",
+  "plate.doorEdit": "From My recipes. A change goes into {title}; Undo brings it back.",
   "plate.doorPrep": {
     "one": "From my meal {title}, eaten once. Write its steps and how many servings it makes.",
     "other": "From my meal {title}, eaten {n} times. Write its steps and how many servings it makes."
@@ -6636,11 +6636,25 @@
   "plate.did.dish": "You put {new} on the Plate, so this is a new plate.",
   "plate.did.newRecipe": "You started a new recipe, so this is a new plate.",
   "plate.did.edit": "You opened {new} to edit, so this is a new plate.",
-  "plate.keptAs": "{plate} is saved in My recipes as a Draft.",
+  "plate.keptAs": "{plate} is in My recipes.",
   "plate.putTogether": "Put them together",
   "plate.notInMeal": "No meal and day were chosen for it, so it does not count in any day's kcal and protein.",
   "plate.staysPlanned": "It stays in {meal} {day}, planned, with its {kcal} kcal and {protein} g protein.",
   "plate.staysEaten": "It stays in {meal} {day}, eaten, with its {kcal} kcal and {protein} g protein.",
   "plate.photoCheck": "This is what I see in your photo. The amounts are estimates. Check them, then add them to your plate.",
-  "plate.shortName": "{a}, {b} and {n} more"
+  "plate.shortName": "{a}, {b} and {n} more",
+  "plate.statusMine": "My recipe",
+  "plate.statusNew": "New",
+  "plate.newPlate": "New plate",
+  "plate.undo": "Undo",
+  "plate.keepBoth": "Keep both",
+  "plate.amountWas": "{food} {from} g to {to} g",
+  "plate.lineAmount": "{title}: {changes}. If it was a mistake, leave it so. If it makes another dish, keep both.",
+  "plate.lineEdit": "The change is in {title}.",
+  "plate.lineKept": "{new} is a new recipe in My recipes. {old} stays as it was.",
+  "plate.lineFood": "A food changed, so this is a new recipe: {new}, in My recipes. {old} stays as it was.",
+  "plate.leftRow": "The plate before",
+  "plate.leftJustNow": "Just now · in My recipes",
+  "plate.leftJustNowLater": "Just now · Saved for later",
+  "recipe.changedToday": "Changed today"
 }

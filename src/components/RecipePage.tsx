@@ -43,6 +43,7 @@ import { CarryBlock } from "./CarryBlock";
 import { portionsIn } from "../pilot";
 import { forGoal } from "../portions";
 import { unitWord, unitV, partName, partLowV, ONE } from "../recipeWords";
+import { changedToday } from "../autoSave";
 
 // The recipe's own page in the app (0.2.5+r11, canvas board S3, R8 to R11, approved 12 October 2026). Photos first: the
 // cover large, every photo with × to delete, ‹ › to move the picked one (first place is the cover), Add. Then the name
@@ -531,6 +532,9 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
           </>)}
           {/* DT290 (0.3.144, board Stories217): the meals it suits; Chef Mealan's guess lit, a tap changes it, yours wins */}
           {<GoodFor meal={meal} cards={cards} onPatch={onPatch} />}
+          {/* DT382 (0.4.17, board Stories337): after Edit recipe, Changed today brings back the version before, the whole day */}
+          {meal.before && changedToday(meal) && <div className="changed-today"><small className="muted">{w("recipe.changedToday")}</small>
+            <button type="button" className="pill pill-small" onClick={() => { const b = meal.before!; onPatch({ title: b.title, items: structuredClone(b.items), steps: b.steps ? [...b.steps] : undefined, makes: b.makes ? { ...b.makes } : undefined, portion: b.portion, before: undefined }); }}>{w("plate.undo")}</button></div>}
           <button className="pill pill-wide" onClick={startEdit}>{w("recipe.editRecipe")}</button>
           <small className="muted rq-under">{w("recipe.changeTheRecipeItselfThe")}</small>
           {/* DT225 v2 (0.3.61, board Stories166): the log of every time you ate it, under the buttons: a log, not an action */}

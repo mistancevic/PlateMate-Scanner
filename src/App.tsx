@@ -24,7 +24,7 @@ const backInFront = (): Promise<void> => new Promise((done) => {
   const t = window.setInterval(() => { if (ok()) { window.clearInterval(t); done(); } }, 500);
   window.setTimeout(() => { window.clearInterval(t); done(); }, 120000);
 });
-import { plateStatus, draftWaits } from "./plateStatus";
+import { syncPlate, plateTag, newPlate as newPlateOf, openLeft as openLeftOf, type Left } from "./autoSave";
 import { HoldMenu } from "./components/HoldMenu";
 import { CookStrip } from "./components/CookStrip";
 import { startMark, startWait } from "./startTimes";
@@ -149,7 +149,7 @@ const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(n
   return d.toDateString() === now.toDateString() ? w("app.loggedAt", { time }) : d.toDateString() === y.toDateString() ? w("app.loggedForYesterday", { time }) : w("app.loggedForDay", { day: dateText(d, { weekday: "long", day: "numeric", month: "long" }), time }); };
 import { unseenFromCoach } from "./coachNotes";
 import { startNew, together, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
-import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
+import { autoTitleOf, newPlateParts, plateOfRecipe, type Builder } from "./plateRecipe";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
 import { activePlaces, inPlace, inferPlaces, placesOfNew, renameForPlace, usedIds, tripOn, tripOver, getPlacesOn, setPlacesOn, getTrip, setTrip, getStarted, setStarted, MIGRATED, type Trip } from "./places";
@@ -473,7 +473,7 @@ export default function App() {
   // up never reports an empty copy as a loss.
   const healthTick = () => {
     const st = stateRef.current;
-    void reportAside(currentAside()).then(() => reportCounts({ recipes: st.meals.filter((m) => !m.draft).length, foods: st.foods.length, meals: st.feedback.length }, ymd(new Date())));
+    void reportAside(currentAside()).then(() => reportCounts({ recipes: st.meals.length, foods: st.foods.length, meals: st.feedback.length }, ymd(new Date())));
   };
   useEffect(() => { if (!cloudEnabled) healthTick(); }, []);
   const syncRecords = async (pull: boolean) => {
@@ -1953,9 +1953,20 @@ export default function App() {
   const prevPlate = useRef(state);
   useEffect(() => {
     const prev = prevPlate.current; prevPlate.current = state;
-    setState((s) => syncDraft(endNotes(prev, newPlateParts(prev, s)), new Date().toISOString(), uid, autoTitleOf(s.items)));
+    // DT382 (0.4.17, product model 3.6): the plate is in My recipes from its first food, and an edit goes into the recipe
+    setState((s) => syncPlate(endNotes(prev, newPlateParts(prev, s)), new Date().toISOString(), uid));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt]);
+  // DT382 (0.4.17, board Stories337, DT382.3a and 3b): New plate in the top bar. The plate I am on stays in My recipes, the
+  // Plate is empty, and one row on it opens the plate I left again. The row goes with the first food, with its ✕, and when I
+  // leave the Plate: an empty Plate opened later has no row
+  const [leftPlate, setLeftPlate] = useState<Left | null>(null);
+  const tapNewPlate = () => {
+    const now = new Date().toISOString(), r = newPlateOf(state, now, uid);
+    setState(() => r.state); setLeftPlate(r.left);
+    setPlateAsk(null); setPickState(null); setFilling(null); setPlateRecipeId(null); setMomentState("regular"); setStep("in"); setPlateKey((k) => k + 1);
+  };
+  useEffect(() => { if (tab !== "journey" || state.items.length > 0) setLeftPlate(null); }, [tab, state.items.length]);
   // DT364 B: a door opens the Plate as Recipe builder, with the Steps card open. DT379 (0.4.14, AC7): at once, with no
   // question; the plate before is kept in My recipes as a Draft and the message says so
   const openBuilderNow = (m: Meal, b: Builder) => {
@@ -2532,6 +2543,7 @@ export default function App() {
     openFromPath: backReady ? recipeFromPath : null, clearOpenFromPath: () => setRecipeFromPath(null), recipesHome,
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
+    leftPlate, openLeft: () => { if (leftPlate) { const l = leftPlate; setState((s) => openLeftOf(s, l)); setLeftPlate(null); setPlateKey((k) => k + 1); } }, closeLeft: () => setLeftPlate(null),
     openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null),
     // DT379 (0.4.14, AC8 to AC12): a recipe onto the Plate: a plate of its own at once, the plate before kept, and Put them
@@ -2892,7 +2904,8 @@ export default function App() {
     ),
   };
   // DT377 (0.4.11): the dot for a plate with foods in no meal stands on Plate (AC10)
-  const plateDot = draftWaits(state, !!recordNow);
+  // DT382 (0.4.17): nothing on the Plate is ever unsaved, so no dot waits on Plate
+  const plateDot = false;
   // DT377 AC3, AC4: a tap on Chef is the round button's rule of 0.4.2: on the Plate with foods (or the Plate open to build),
   // his suggestions for this plate; anywhere else the conversation over the page, with that page's suggestions. A second tap
   // closes the conversation where it opened.
@@ -3020,18 +3033,25 @@ export default function App() {
       <Opened />
       {/* DT167 (0.3.9): what the coach sees of the profile, kept up to date from this phone */}
       {user && profile.coachId && <SharePublisher {...screenProps} />}
-      <header className="topbar">
+      <header className={`topbar${!menuSection && tab === "journey" && view === "me" ? " on-plate" : ""}`}>
         <button className="brand" onClick={() => { setMenuSection(null); setTalkOpen(false); setFilling(null); setTab("home"); }} aria-label={w("app.brandToday")}>
           <Mark size={28} color="var(--brand)" />
         </button>
-        <h1>{menuSection ? (ME_PAGES.includes(menuSection) ? w("menu.me") : w("app.menu")) : TITLES[tab]}</h1>
-        {/* B177 (0.3.214): the Plate's status beside its name. DT371 (0.4.5, product model 3.0, R9): Draft or In Plan */}
-        {!menuSection && tab === "journey" && view === "me" && (() => { const st = plateStatus(state, !!recordNow); return <span className={`plate-status ${st}`} role="status">{w(st === "draft" ? "plate.statusDraft" : "plate.statusInPlan")}</span>; })()}
+        {/* DT382 (0.4.17): the title and the tag in one block: on a narrow phone with long words the tag goes under the
+            title, and New plate keeps its place on the right; every word whole */}
+        <div className="topbar-title">
+          <h1>{menuSection ? (ME_PAGES.includes(menuSection) ? w("menu.me") : w("app.menu")) : TITLES[tab]}</h1>
+          {/* B177 (0.3.214): the Plate's status beside its name. DT382 (0.4.17, board Stories337; product model 3.6, R9): where
+              my changes go, My recipe while I edit one of mine, New for everything else; whether it counts, Meal and day says */}
+          {!menuSection && tab === "journey" && view === "me" && (() => { const st = plateTag(state); return <span className={`plate-status ${st}`} role="status">{w(st === "mine" ? "plate.statusMine" : "plate.statusNew")}</span>; })()}
+        </div>
+        {/* DT382 (DT382.3a; Coach Milan 17 December 16:52, no call to action in the title line): New plate, left of the menu */}
+        {!menuSection && tab === "journey" && view === "me" && <button type="button" className="pill pill-small pill-action new-plate" onClick={tapNewPlate}>+ {w("plate.newPlate")}</button>}
         {/* DT232 (0.3.72): while the app is viewed as Coach or User, the header says so and leads back, on every page */}
         {/* DT364 A (0.3.218, board Stories320.8, Coach Milan 4 December 2026): the title line holds where you are, Draft or Saved, and the menu; Your daily reference moved into the menu, under Me */}
         {view !== "me" && <button className="ref view-as" onClick={() => setViewAs("me")}>{w("app.viewAsBack", { who: viewWord(view) })}</button>}
         {/* DT377 AC11: for a coach the ☰ button carries the count of what waits on Clients, which is the menu's first row */}
-        <button className="icon menu-button" style={{ marginLeft: "auto" }} aria-label={w("app.menu")} onClick={() => setMenuSection(menuSection ? null : "list")}><span className="nav-icon"><Menu size={22} />{screenProps.isCoach && newShared > 0 && <span className="badge menu-badge">{newShared}</span>}</span></button>
+        <button className="icon menu-button" style={{ marginLeft: !menuSection && tab === "journey" && view === "me" ? 6 : "auto" }} aria-label={w("app.menu")} onClick={() => setMenuSection(menuSection ? null : "list")}><span className="nav-icon"><Menu size={22} />{screenProps.isCoach && newShared > 0 && <span className="badge menu-badge">{newShared}</span>}</span></button>
       </header>
       <main>
         {/* B182 (0.4.8, board Stories326): the words and the ✕ on the first row, the ✕ in the top right corner; a next step

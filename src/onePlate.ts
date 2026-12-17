@@ -5,7 +5,7 @@
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
 import { EMPTY_PLATE, dayIn, plateOldOf, plateSince, snapOf, swapOut, withSnap, type PlateSnap } from "./cooking";
-import { autoTitleOf, hasPlateSteps, plateChanged, syncDraft } from "./plateRecipe";
+import { autoTitleOf, hasPlateSteps, plateChanged } from "./plateRecipe";
 import { withRecipePhotos } from "./photos";
 import { w, mealV, numText, type Val } from "./words";
 
@@ -47,16 +47,20 @@ const mine = (m: Meal) => !m.from && !m.memberOf;
 // with everything the plate holds. A plate whose foods have no grams cannot be a recipe (a stored recipe has a weight): it
 // waits in Saved for later, so nothing is lost
 export function keepPlate(s0: PilotState, now: string, newId: () => string): { state: PilotState; id: string; title: string; draft: boolean; made: boolean; kept: boolean } {
-  const s = syncDraft(s0, now, newId, autoTitleOf(s0.items)), items = s.items;
-  const own = s.draftId ? s.meals.find((m) => m.id === s.draftId && m.draft) : undefined;
-  if (own && !items.some((i) => i.dish)) return { state: s, id: own.id, title: own.title, draft: true, made: false, kept: true };
+  // DT382 (0.4.17): the plate is in My recipes from its first food (src/autoSave.ts, syncPlate): its own, or the recipe of
+  // mine it edits, which has every change in it already
+  const s = s0, items = s.items;
+  const edits = s.builder?.door === "edit" && s.builder.recipeId ? s.meals.find((m) => m.id === s.builder!.recipeId) : undefined;
+  if (edits) return { state: s, id: edits.id, title: edits.title, draft: false, made: false, kept: true };
+  const own = s.draftId ? s.meals.find((m) => m.id === s.draftId) : undefined;
+  if (own) return { state: s, id: own.id, title: own.title, draft: false, made: false, kept: true };
   const title = named(s) || nameOfFoods(items), auto = autoTitleOf(items);
   const dishId = items[0]?.dish?.id, dish = dishId && items.every((i) => i.dish?.id === dishId) ? s.meals.find((m) => m.id === dishId && mine(m)) : undefined;
   const changed = s.builder?.door === "edit" && plateChanged(s, auto);
   const found = changed ? undefined : (dish && (!named(s) || named(s) === dish.title) && isDishAsIs(items, dish.items) ? dish : undefined)
     ?? s.meals.find((m) => mine(m) && (m.title === title || m.title === auto || m.id === s.fromRecipe || m.id === s.savedPlate?.id || m.id === s.photo?.saved || m.id === s.builder?.recipeId) && sameFoods(m.items, items) && (!hasPlateSteps(s) || (m.steps?.length ?? 0) > 0))
     ?? (s.fromRecipe ? s.meals.find((m) => m.id === s.fromRecipe && mine(m) && isDishAsIs(items, m.items)) : undefined);
-  if (found) return { state: s, id: found.id, title: found.title, draft: !!found.draft, made: false, kept: true };
+  if (found) return { state: s, id: found.id, title: found.title, draft: false, made: false, kept: true };
   const total = aggregate(items).weight, id = newId();
   if (!(total > 0)) return { state: { ...s, later: [{ id, at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])].slice(0, 8) }, id, title, draft: false, made: false, kept: false };
   const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
@@ -64,8 +68,8 @@ export function keepPlate(s0: PilotState, now: string, newId: () => string): { s
   const photos = [s.platePhoto, ph].filter((x): x is string => !!x);
   const base = changed ? s.meals.find((m) => m.id === s.builder!.recipeId) : undefined;
   const meal: Meal = { id, title, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: makes ? Math.min(total, Math.max(1, Math.round(total / makes.n))) : total, savedAt: now,
-    steps: (s.steps ?? []).map((x) => x.trim()).filter(Boolean), ...(makes ? { makes } : {}), ...(photos.length ? withRecipePhotos(photos) : {}), ...(base ? { basedOn: { id: base.id, title: base.title } } : {}), draft: true };
-  return { state: { ...s, meals: [meal, ...s.meals] }, id, title, draft: true, made: true, kept: true };
+    steps: (s.steps ?? []).map((x) => x.trim()).filter(Boolean), ...(makes ? { makes } : {}), ...(photos.length ? withRecipePhotos(photos) : {}), ...(base ? { basedOn: { id: base.id, title: base.title } } : {}) };
+  return { state: { ...s, meals: [meal, ...s.meals] }, id, title, draft: false, made: true, kept: true };
 }
 
 // A new plate starts: with foods on the Plate the plate before is kept and the message is written; the Plate is then empty
@@ -84,19 +88,22 @@ export function startNew(s0: PilotState, x: { did: Did; dish?: string; join?: In
     // the first two foods and a count stay whole: the count is the point of them
     name: k.title === nameOfFoods(s1.items) ? k.title : cutName(k.title), draft: k.draft, kept: k.kept,
     ...(x.meal ? { meal: { ...x.meal, kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0) } } : {}) };
+  // DT382 (0.4.17, DT382.4a): Edit recipe opens with no message about the plate I had; it is in My recipes
+  if (x.did === "edit") return { ...withSnap(k.state, EMPTY_PLATE), oldPlate: undefined };
   return { ...withSnap(k.state, EMPTY_PLATE), oldPlate: { id: k.id, title: k.title, kind: x.kind ?? "recipe", made: k.made, back: { ...back, recipeId: x.recipeId ?? null }, at: x.now, say,
     // a plate in a meal is changed from the Plan: it is not put together here (AC14)
     ...(x.join?.length && !x.meal ? { join: structuredClone(x.join) } : {}) } };
 }
 
 export const canTogether = (o: PilotState["oldPlate"]) => !!o?.say && !!o.join?.length && !o.say.meal;
-// Put them together: my plate is back with the new thing next to it, and the Draft this made is gone from My recipes. A Draft
+// Put them together: my plate is back with the new thing next to it, and the copy this made is gone from My recipes. A copy
 // I changed since, or any recipe that was there before, stays
 export function together(s: PilotState): PilotState {
   const o = s.oldPlate; if (!o || !canTogether(o)) return s;
   const { recipeId: _r, ...back } = o.back, mineNow = back.items ?? [];
   const copy = o.made ? s.meals.find((m) => m.id === o.id) : undefined;
-  const untouched = !!copy?.draft && copy.title === o.title && sameFoods(copy.items, mineNow);
+  // DT382 (0.4.17): no Draft any more; the copy this start made is gone, unless I changed it since
+  const untouched = !!copy && copy.title === o.title && sameFoods(copy.items, mineNow);
   const n: PilotState = { ...withSnap(s, back), items: [...structuredClone(mineNow), ...structuredClone(o.join!)], portion: null, oldPlate: undefined, meals: untouched ? s.meals.filter((m) => m.id !== o.id) : s.meals };
   // it is one plate I just changed: no line about a plate from earlier
   const at = plateSince(n); return at ? { ...n, plateAsked: at.toISOString() } : n;

@@ -23570,7 +23570,7 @@
       "checked": true
     },
     "plate.doorEdit": {
-      "text": "Aus Meine Rezepte: {title}. Ändere, was du magst; Speichern fragt, ob es aktualisiert oder als neues behalten wird.",
+      "text": "Aus Meine Rezepte. Eine Änderung geht in {title}; Rückgängig holt sie zurück.",
       "checked": true
     },
     "plate.doorPrep": {
@@ -23850,7 +23850,7 @@
       "checked": true
     },
     "plate.keptAs": {
-      "text": "Der vorige ist in Meine Rezepte als Entwurf gespeichert.",
+      "text": "{plate} ist in Meine Rezepte.",
       "checked": true
     },
     "plate.putTogether": {
@@ -23883,6 +23883,62 @@
     },
     "plate.searchMyRecipes": {
       "text": "Meine Rezepte suchen",
+      "checked": true
+    },
+    "plate.statusMine": {
+      "text": "Mein Rezept",
+      "checked": true
+    },
+    "plate.statusNew": {
+      "text": "Neu",
+      "checked": true
+    },
+    "plate.newPlate": {
+      "text": "Neuer Teller",
+      "checked": true
+    },
+    "plate.undo": {
+      "text": "Rückgängig",
+      "checked": true
+    },
+    "plate.keepBoth": {
+      "text": "Beide behalten",
+      "checked": true
+    },
+    "plate.amountWas": {
+      "text": "{food} von {from} g auf {to} g",
+      "checked": true
+    },
+    "plate.lineAmount": {
+      "text": "{title}: {changes}. War es ein Fehler, lass es so. Wird daraus ein anderes Gericht, behalte beide.",
+      "checked": true
+    },
+    "plate.lineEdit": {
+      "text": "Die Änderung ist in {title}.",
+      "checked": true
+    },
+    "plate.lineKept": {
+      "text": "{new} ist ein neues Rezept in Meine Rezepte. {old} bleibt, wie es war.",
+      "checked": true
+    },
+    "plate.lineFood": {
+      "text": "Ein Lebensmittel hat sich geändert, also ist das ein neues Rezept: {new}, in Meine Rezepte. {old} bleibt, wie es war.",
+      "checked": true
+    },
+    "plate.leftRow": {
+      "text": "Der Teller davor",
+      "checked": true
+    },
+    "plate.leftJustNow": {
+      "text": "Gerade eben · in Meine Rezepte",
+      "checked": true
+    },
+    "plate.leftJustNowLater": {
+      "text": "Gerade eben · Für später gespeichert",
+      "checked": true
+    },
+    "recipe.changedToday": {
+      "text": "Heute geändert",
       "checked": true
     }
   }

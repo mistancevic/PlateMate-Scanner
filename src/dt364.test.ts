@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { eachPortion, editedRecipe, newPlateParts, notDraft, plateChanged, plateOfRecipe, recipeOfPlate, saveAsNewOne, saveToMine, syncDraft, updateMine, withBase } from "./plateRecipe";
+import { eachPortion, editedRecipe, newPlateParts, plateChanged, plateOfRecipe, recipeOfPlate, saveAsNewOne, saveToMine, syncDraft, updateMine, withBase } from "./plateRecipe";
 import { changes, merge, type Known, type Remote, type Up, type Del } from "./records";
 import { openState, parseState, type PilotState, type Meal } from "./pilot";
 import { dishesOf, recipeOfDish } from "./myMeals";
@@ -74,15 +74,16 @@ test("DT364 AC7: Edit recipe and R4: unchanged it is saved; changed, Update my r
   assert.equal(made.makes!.n, 3); assert.deepEqual(made.basedOn, { id: "m-om", title: "Oat omelette" }); assert.equal(made.title, "Oat omelette 2");
 });
 
-test("DT364 AC6: a draft is private: not counted, not a dish's recipe, not offered", () => {
+// DT382 (0.4.17, board Stories337, AC11; product model 3.6, R9): a plate kept as a Draft before is a normal item of My
+// recipes: counted, the dish's recipe, offered. Nothing in it changes
+test("DT382 AC11: a Draft of before is a normal item: counted, the dish's recipe, its foods as they were", () => {
   const s = syncDraft({ ...base(), steps: ["Cook."], builder: { door: "prep", dish: { key: "chicken and rice|chicken breast, cooked+rice, cooked", title: "Chicken and rice", n: 2 } } }, NOW, id, "auto");
-  const d = s.meals[0];
-  assert.ok(d.draft && d.fromMeal, "made from a dish, it keeps the dish's key");
-  assert.equal(s.meals.filter(notDraft).length, 0, "the counts and the lists that offer recipes leave it out");
-  assert.equal(recipeOfDish(d.fromMeal!.key, [], s.meals), null, "the dish has no recipe while it is a draft");
+  const d = s.meals[0], kept = structuredClone(d);
+  assert.ok(d.draft && d.fromMeal, "stored as a Draft, it keeps the dish's key");
+  assert.equal(recipeOfDish(d.fromMeal!.key, [], s.meals)?.id, d.id, "the dish has its recipe");
   const card = { id: "c1", meal: structuredClone({ ...d, draft: undefined, id: "eat" }), status: "eaten" as const, taste: "", notes: "", createdAt: NOW };
-  const dish = dishesOf([card as any], s.meals)[0];
-  assert.equal(dish.hasRecipe, false);
+  assert.equal(dishesOf([card as any], s.meals)[0].hasRecipe, true);
+  assert.deepEqual(s.meals[0], kept, "nothing in it is changed");
 });
 
 // ---- AC13: through an account in memory and a second phone ----

@@ -18,7 +18,7 @@ export function MyRecipesBox({ recipes, onPlate, onAdd, onTakeOff, onAllFoods }:
   const look = q.trim().toLowerCase();
   const shown = look ? recipes.filter((m) => m.title.toLowerCase().includes(look)) : recipes;
   const line = (m: Meal): string[] => { const o = portionOf(m), of = Math.max(1, servingsOf(m));
-    return [...(o ? [w("plate.kcalN", { kcal: fmt(o.kcal, 0) }), pdText(o.pd)] : []), ...(of > 1 ? [w("plate.nOf", { n: 1, of })] : []), ...(m.draft ? [w("plate.statusDraft")] : [])]; };
+    return [...(o ? [w("plate.kcalN", { kcal: fmt(o.kcal, 0) }), pdText(o.pd)] : []), ...(of > 1 ? [w("plate.nOf", { n: 1, of })] : [])];};
   return (
     <div className="past-box recipes-box">
       <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search past-search" aria-label={w("plate.searchMyRecipes")} placeholder={w("plate.searchMyRecipes")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
