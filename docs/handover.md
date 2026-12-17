@@ -86,7 +86,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 17 December 2026, 17:20 (DT382: 3b is one row for the plate just left; waiting for its Go)
+## State, 17 December 2026, 23:45 (DT382: Go 18:06; built on branch dt382, not merged; one question open)
+
+- Go on DT382 at 18:06. Product model 3.6 is written first (repo and Project copy, commits a59d18c and the next one, on main).
+- Built on branch dt382 (pushed, not merged), release 0.4.17. src/autoSave.ts holds the rules: syncPlate (a plate is in My recipes from its first food, followed by draftId; a recipe put on the Plate unchanged is no copy; an amount changed makes Name, 2), syncEdit (Edit recipe: a name, step, photo, portions or amount goes in at once with the version before kept as Meal.before; a food swapped, removed or added makes Name, 2 and the recipe goes back to how it was opened), keepBoth, undoEdit, newPlate and openLeft. The tag is My recipe or New; New plate sits in the top bar; one row for the plate left; Changed today with Undo on a recipe's page; Empty plate, Save to My recipes, Save it, Update my recipe, Save as a new one and the Plate's dot are gone; old Drafts are normal items (their stored flag is left as it is).
+- Decided while building (mine to decide, to be told): a recipe being made with a food changed through Chef Mealan's way (the changed dish, IM23b) still keeps the whole recipe from its meal's page; Make it N portions turns the plate's own recipe into the one that makes N; a plate that comes back under its foods' name (Undo on Today) is that recipe again, no second one; the Plate's own recipe takes a joined photo, its portions, optional foods, and the cook's marks at eating.
+- Checks Full: unit tests 908 pass (built facts are counted at the merge); new unit tests src/dt382.test.ts with an account in memory and a second phone; new walkthrough tests/flows/new-plate.cjs (AC1 to AC13, 390 and 360 in Srpski and German, closed and opened after each write); about 60 walkthroughs brought to the new rules, each line marked changed by DT382; full run 280 of 282, then reruns green except batch-cook.
+- Open, asked at 21:30: the meal's page no longer asks Save in My recipes for a plate, so It makes more than one (DT81) goes with it; servings stay on the Plate's Steps card. batch-cook.cjs waits for his answer. On "keep it": update batch-cook to the new rule, rerun it with MERGE=1, merge as 0.4.17 (board Stories337 marked built in genDT382.py already, regenerate and publish; backlog DT382 done; versions.md; built facts recount; merge report). On "bring it back": a small change on the meal's page first.
+
+### State, 17 December 2026, 17:20 (DT382: 3b is one row for the plate just left; waiting for its Go)
 
 - 17:47, his words: 2b to 2c is not clear, what is Recipes with an arrow? The arrow to 1d, 3c and 4d is a tap on Recipes in the bottom menu, and nothing marked it. Now the Recipes tab is orange on 1c, 3b and 4c, the arrows say "Recipes, in the bottom menu", and the notes say so; 2b's note says Empty plate turned into Sure? Empty it in the same place.
 - 17:49, his words: also 4a to 4b. 4a is now one tall picture down to the foods, with the lentils field (300 g) orange; the arrow says "Lentils: 300 g to 280 g"; 4b says it is the same place after typing 280.
