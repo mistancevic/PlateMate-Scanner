@@ -42,10 +42,10 @@ y = 30
 y = t.band(y, "The app as it is, main 0.4.16", 4)
 y = t.row(y, 1, "Edit recipe, then change an amount", "the case of 07:38", [
   ("a", "a-1a", "Lentil soup's page", "now", "I tap Edit recipe, at the end of the page."),
-  ("b", "a-1b", "The Plate", "now", "<b>Draft</b>, though Lentil soup is saved. Chef Mealan says the plate I had is saved as a Draft."),
-  ("c", "a-1c", "An amount changed", "now", "Lentils 300 g to 280 g. Only at the end: Update my recipe or Save as a new one."),
+  ("b", "a-1b", "The Plate", "now", "<b>Draft</b>, though Lentil soup is saved. Chef Mealan says the plate I had is saved as a Draft. I scroll to the foods and type 280 in place of 300 for the lentils."),
+  ("c", "a-1c", "An amount changed", "now", "Only at the very end: Update my recipe or Save as a new one. I tap neither and go to Recipes."),
   ("d", "a-1d", "Recipes", "now", "I tapped Recipes in the bottom menu. The plate I had is there, marked Draft, with Finish it on the Plate.")],
-  ["Edit recipe", "lentils 280 g", "Recipes, in the bottom menu"])
+  ["Edit recipe", "Lentils: 300 g to 280 g", "Recipes, in the bottom menu"])
 y = t.row(y, 2, "Start a new plate", "", [
   ("a", "a-2a", "The Plate", "now", "Nothing at the top starts a new plate. Empty plate is under the foods, a small link."),
   ("b", "a-2b", "Sure? Empty it", "now", "Empty plate turned into Sure? Empty it, in the same place. A second tap there empties the Plate."),
@@ -64,7 +64,7 @@ y = t.row(y, 4, "Edit recipe, an amount", "an edit, unless I keep both", [
   ("d", "n-4d", "Recipes", "new", N + "I tapped Recipes in the bottom menu: both are there. Chicken breast &amp; Rice has no Draft.")],
   ["Lentils: 300 g to 280 g", "Keep both", "Recipes, in the bottom menu"])
 y = t.row(y, 5, "Edit recipe, a food changed", "always a new recipe", [
-  ("a", "n-5a", "Lentil soup, editing", "new", N + "the tag says My recipe, the name Lentil soup. I scroll to the foods and swipe the olive oil to the right; caught halfway here."),
+  ("a", "n-5a", "Lentil soup, editing", "new", N + "the tag says My recipe, the name Lentil soup. I scroll to the foods and swipe the olive oil to the right (orange box); caught halfway here."),
   ("b", "n-5b", "The olive oil is out", "new", N + "at once the tag says New and the name Lentil soup, 2. Chef Mealan's line, under the foods: a food changed, so this is a new recipe; Lentil soup stays as it was. It also says what went out and what one serving is now. One Undo brings both back: the olive oil and the name.")],
   ["Swipe Olive oil to the right"])
 rowsEnd = y
