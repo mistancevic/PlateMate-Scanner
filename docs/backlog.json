@@ -297,6 +297,19 @@
       ]
     },
     {
+      "id": "DT382",
+      "title": "The Plate saves by itself: New plate, and what is new or an edit",
+      "epic": "plate",
+      "state": "next",
+      "board": "Stories337",
+      "where": "Page 6",
+      "story": "When I build or change a plate, I want it kept without a Save, and a clear rule for when a recipe changes and when a new one is made, so that I can start fresh any time and never lose or spoil a recipe.",
+      "why": "Coach Milan, 17 December 2026, 07:38 (two screenshots): I made a recipe and saved it, but the status is Draft and there is no New recipe or meal to start with. 07:40: on the Plate. 07:52: saving to My recipes should be automatic, like Google Docs; starting new just opens a new Plate; no status for not in a meal. 07:55 to 08:03: a clear rule for new and editing; a food replaced or removed is no longer the same recipe; an amount may change the structure but Sarma stays Sarma. 08:15: We need to draw this.",
+      "open": [
+        "Drawn 17 December 2026 as board Stories337, canvas Page 6. A plate is in My recipes from its first food. New plate at the top right of the Plate; Empty plate goes. The tag says My recipe (editing one of mine) or New. Only Edit recipe changes a recipe of mine: name, photo, steps, portions are an edit; an amount is an edit with Undo and Keep both; a food swapped, removed or added makes a new recipe (Lentil soup, 2). A recipe used as a start makes no copy until a food or an amount changes. Old Drafts stay as normal items. 12 criteria, checks Full with an account in memory. The product model changes R4, R6, R9, R11 and the words Draft and Saved: the proposed text is on the board. Claude's proposal on amounts (an edit by default, Keep both to split it off) was not answered in words; he said draw it. Found while drawing, in 0.4.16: Empty plate throws away a plate that is in no meal and not in My recipes (2c). To settle: how many versions a recipe keeps for Undo. Waits for the Go."
+      ]
+    },
+    {
       "id": "DT371",
       "title": "The Plate saves by itself: no Save and no word about eating; the tag Draft or In Plan; the pencil sets a meal (slice B)",
       "epic": "plate",
