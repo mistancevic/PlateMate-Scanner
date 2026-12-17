@@ -60,7 +60,8 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
     ok(/The steps follow: one step names Rice, white, raw where it named Rice, cooked\./.test(await txt(".rq-change")), "the line says the steps followed");
     let line = await txt(".rq-change");
     ok(/Out: Rice, cooked, 300 g\. In: Rice, white, raw, 105 g\./.test(line) && /One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6\.6 to 6\.5\./.test(line), "the line says what changed for one sarma: " + line);
-    await page.locator(".rq-change").getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(500);
+    // changed by DT382 (0.4.17, DT382.5b): a food changed in Edit recipe makes a new one; the line is Chef Mealan's, with one Undo
+    await page.locator(".edit-line .plate-note-go").getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(800);
     ok(await grams("Rice") === "300" && await page.locator(".rq-change").count() === 0 && /300 g rice/i.test(await step2()), "Undo takes it back, in the steps too");
 
     // a different food: the same weight first; more than a fifth apart turns the line amber
@@ -89,8 +90,10 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
     ok(/Set the grams of Oats, or remove it\./.test(await txt("main")) && /\/plate/.test(page.url()), "Save waits for the grams");
     await E.grams(page, "Oats", 40);
     await E.save(page);
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "sarma").items.map((i) => `${i.food.name} ${i.grams}`));
-    ok(saved.join(" | ") === "Cabbage, raw 800 | Chicken breast, cooked 500 | Rice, cooked 300 | Oats 40", "saved in place: " + saved.join(" | "));
+    // changed by DT382 (0.4.17, product model 3.6, R4): a food changed makes Sarma, 2; Sarma stays as it was
+    const all = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals);
+    const saved = all.find((m) => m.title === "Sarma, 2").items.map((i) => `${i.food.name} ${i.grams}`), first = all.find((m) => m.id === "sarma").items.map((i) => `${i.food.name} ${i.grams}`);
+    ok(saved.join(" | ") === "Cabbage, raw 800 | Chicken breast, cooked 500 | Rice, cooked 300 | Oats 40" && first.join(" | ") === "Cabbage, raw 800 | Beef mince, 15 % fat, raw 500 | Rice, cooked 300 | Onion, raw 150", "changed by DT382: saved as Sarma, 2: " + saved.join(" | ") + "; Sarma as it was");
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message); }
   await b.close(); server.kill();

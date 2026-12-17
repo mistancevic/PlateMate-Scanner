@@ -48,7 +48,7 @@ const PORT = "3561";
   await p.locator(".plan-line-pen").click(); await p.waitForTimeout(300);
   await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(500);
   ok(await p.locator(".meal-line-open .pcal").count() === 0, "A4, changed by DT371: a tap on Dinner is the last tap: the sheet closes");
-  ok(/^Dinner Sunday, 15 November, 20:00 Before training/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: the line says the meal, then day, date and time, and the moment; changed by DT371: the tag says In Plan (20:00 is still ahead): " + await h.line(p));
+  ok(/^Dinner Sunday, 15 November, 20:00 Before training/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "New" /* changed by DT382: the tag is New or My recipe */, "A4: the line says the meal, then day, date and time, and the moment; changed by DT371: the tag says In Plan (20:00 is still ahead): " + await h.line(p));
   ok(await p.locator(".meal-line .plan-line-x").count() === 0 && await p.locator(".meal-line .plan-line-close").count() === 0 && await p.locator(".meal-line .plan-line-pen").count() === 1, "A4, changed by DT371: no X on the line; the pencil opens the sheet again");
   // ---- A8: the plate works for that meal as in 0.3.156
   ok(/Dinner/.test(await p.locator(".readout-top").innerText()) && (await h.st(p)).pick === "meal:dinner", "A8: the result is for the dinner, as in 0.3.156");
@@ -64,7 +64,7 @@ const PORT = "3561";
   rows = await h.rows(p, ".meal-line-open");
   ok(rows.join(" | ") === "Breakfast 07:30 · nothing planned | Lunch 13:45 · nothing planned | Dinner 20:00 · nothing planned", "A3: Monday's meals as they stand in the plan; no Snack row on a coming day with no snack among its meals: " + rows.join(" | "));
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(500);
-  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: Monday's lunch is set; changed by DT371: the tag says In Plan: " + await h.line(p));
+  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "New" /* changed by DT382: the tag is New or My recipe */, "A4: Monday's lunch is set; changed by DT371: the tag says In Plan: " + await h.line(p));
   ok(await p.getByRole("button", { name: /^Put it in/ }).count() === 0, "D2: the button Put it in Monday's lunch no longer exists");
   await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300); await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await p.waitForTimeout(300);
   await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(400);

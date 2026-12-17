@@ -19,7 +19,7 @@ const PORT = "3563";
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const pen = async (q) => { await q.locator(".plan-line-pen").click(); await q.waitForTimeout(400); };
   const mon = async (q) => { await q.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await q.waitForTimeout(400); };
-  const empty = async (q) => { await q.locator(".plate-empty-link").click(); await q.waitForTimeout(300); await q.locator(".plate-empty-link").click(); await q.waitForTimeout(800); };
+  const empty = async (q) => { await q.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await q.waitForTimeout(800); };
   let p = await h.open({ foods: ["Rice", "Chicken"] });
   await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
   ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast", "Given: Monday's lunch holds Rice & Chicken breast, planned with the pencil");
@@ -46,7 +46,7 @@ const PORT = "3563";
   m = (await h.plan(p))["2026-11-16"].lunch;
   ok(m.dishes?.length === 2 && m.dishes[0].title === "Rice & Chicken breast" && m.dishes[1].title === "Skyr, Oats & Banana" && m.items.length === 5 && m.kcal === m.dishes[0].kcal + m.dishes[1].kcal, "D5: the meal holds both: two dishes, five foods, their kcal added up");
   await closeMeal(p); await p.waitForTimeout(300);
-  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan" && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says In Plan");
+  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "New" /* changed by DT382: the tag is New or My recipe */ && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says In Plan");
   await h.tab(p, "Plan"); await p.locator("[role=tab]").filter({ hasText: /Mon\s*16/ }).first().click(); await p.waitForTimeout(600);
   let body = await h.body(p);
   ok(await p.locator(".plan-dish-row").count() === 2 && /Lunch, 13:45 Rice & Chicken breast[\s\S]*Lunch, 13:45 Skyr, Oats & Banana/.test(body), "D5: Plan shows both, each as its own row under Lunch, 13:45");

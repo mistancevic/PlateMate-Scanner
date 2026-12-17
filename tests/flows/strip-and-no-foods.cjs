@@ -90,10 +90,10 @@ const cook = { id: "c-1", startedAt: "2026-11-02T11:20:00", title: "Vanilla prot
     await ctx.close();
     // ---- DT219: Empty plate whenever the Plate has a photo ----
     ({ ctx, page } = await open({ ...seed, items: [], photo: { image: "data:image/jpeg;base64,/9j/4AAQ", at: "2026-11-02T11:50:00" } }, "/plate"));
-    ok(await page.locator(".plate-empty-link").count() === 1 && await page.locator(".phase-bar").count() === 0, "a photo and no foods: Empty plate is there; no bar on the Plate (DT230)");
-    await page.locator(".plate-empty-link").click(); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(500);
+    ok(await page.locator(".topbar .new-plate").count() === 1 && await page.locator(".phase-bar").count() === 0, "a photo and no foods, changed by DT382: New plate is there; no bar on the Plate (DT230)");
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(500);
     st = await store(page);
-    ok(!st.photo && await page.locator(".mp-line").count() === 0, "Empty plate takes the photo away");
+    ok(!st.photo && await page.locator(".mp-line").count() === 0, "changed by DT382: New plate takes the photo away");
     await ctx.close();
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }

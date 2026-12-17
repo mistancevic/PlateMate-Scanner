@@ -109,10 +109,11 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     // ---- AC8: the Plate saves a meal, and I stay ----
     ({ ctx, p } = await open("/plate"));
     await p.getByRole("button", { name: /^\+? ?Add$/ }).first().click(); await sleep(800);
-    await p.getByRole("button", { name: "Save it to My recipes" }).click(); await sleep(1000);
-    ok(/\/plate/.test(p.url()) && /Saved in My recipes, as a meal/.test(await text(p, ".pe-save")) && /You stay on the Plate/.test(await text(p, ".plate-end-stay")), "DT346 AC8: I stay on the Plate, and the line says it was saved as a meal");
-    await p.locator(".plate-end-open").click(); await sleep(1200);
-    ok(/\/my-recipes\//.test(p.url()) && await text(p, ".rq-mark .tile-kind") === "Meal", "DT346 AC8: Open it in My recipes shows it there, with the mark Meal");
+    // changed by DT382 (0.4.17, product model 3.6): no Save it; the plate is in My recipes from its first food, as a meal
+    const s8 = await stored(p), own = s8.meals.find((m) => m.id === s8.draftId);
+    ok(/\/plate/.test(p.url()) && !!own && await p.locator(".pe-save").count() === 0, "DT346 AC8, changed by DT382: I stay on the Plate; the plate is in My recipes by itself");
+    await p.goto(U + "/my-recipes/" + own.id); await sleep(1200);
+    ok(/\/my-recipes\//.test(p.url()) && await text(p, ".rq-mark .tile-kind") === "Meal", "DT346 AC8: it is in My recipes, with the mark Meal");
     await ctx.close();
     // ---- AC13: How to names where it goes ----
     ({ ctx, p } = await open("/today"));

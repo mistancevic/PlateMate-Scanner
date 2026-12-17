@@ -21,7 +21,7 @@ const PORT = "3562";
   // ---- D1: the end of the page
   let p = await joined();
   const end = p.locator(".plate-end");
-  ok(await end.count() === 1 && /^What do you do with it\? Save it Plan it Ate it$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "D1: foods on the plate, no photo, no meal set: What do you do with it? Save it, Plan it, Ate it");
+  ok(await end.count() === 1 && /^What do you do with it\? Plan it Ate it$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "D1: foods on the plate, no photo, no meal set: What do you do with it? Plan it, Ate it (changed by DT382: no Save it, the plate is in My recipes)");
   ok(await end.locator(".pill-primary").count() === 0 && await end.locator("button").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44 && getComputedStyle(b).backgroundColor === "rgb(255, 255, 255)")), "D1: all three are white, and 44 high");
   ok(await p.evaluate(() => { const a = document.querySelector(".prepare-it"), e = document.querySelector(".plate-end"); return !!a && !!e && (a.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) > 0; }), "D1: it stands at the end, under Prepare it");
   // ---- D2: Plan it, then a free meal
@@ -33,7 +33,8 @@ const PORT = "3562";
   let body = await h.body(p), plan = await h.plan(p), s = await h.st(p);
   ok(plan["2026-11-16"]?.lunch?.title === "Skyr, Oats, Banana, Chicken breast & Rice" && plan["2026-11-16"].lunch.kcal === 1055, "D2: planned at once: Monday's lunch is Skyr, Oats, Banana, Chicken breast & Rice, 1,055 kcal");
   ok(/Monday, 16 November/.test(body) && /Lunch, 13:45 Skyr, Oats, Banana, Chicken breast & Rice/.test(body), "D2: I land on Plan, on Monday, and the plate is its lunch");
-  ok(/Skyr, Oats, Banana, Chicken breast & Rice is Monday's lunch\. Saved to My recipes too\./.test(body), "D2: the message says so");
+  // changed by DT382 (0.4.17): the plate was in My recipes from its first food, so the message does not add Saved to My recipes too
+  ok(/Skyr, Oats, Banana, Chicken breast & Rice is Monday's lunch\./.test(body) && !/Saved to My recipes too/.test(body), "D2: the message says so");
   ok(s.items.length === 0 && s.feedback.length === 0 && !s.pick, "D2: nothing is counted; the Plate is empty, with no meal set");
   ok(s.meals.some((m) => m.title === "Skyr, Oats, Banana, Chicken breast & Rice"), "D2: the plate is in My recipes, as when a plate went into the plan before");
   await p.context().close();
@@ -57,19 +58,16 @@ const PORT = "3562";
   ok(/Undone: Skyr, Oats, Banana, Chicken breast & Rice is back on your Plate\./.test(await h.body(p)), "D9: the message says so");
   await h.tab(p, "Plate");
   ok(/^Choose a meal and a day\b/.test(await h.line(p)) && /Skyr[\s\S]*Oats[\s\S]*Banana/.test(await h.main(p)), "D9: on the Plate the foods are there again, No meal selected");
-  // ---- D10: Save it
+  // ---- D10, changed by DT382 (0.4.17, product model 3.6): no Save it; the plate is in My recipes from its first food
   ok(await p.locator(".step-head input").first().evaluate((e) => e.value === "" && e.placeholder === "Skyr, Oats, Banana, Chicken breast & Rice"), "D10: no name typed: the top shows the foods' name in grey, not Meal title");
-  await p.locator(".pe-save").click(); await p.waitForTimeout(500);
   s = await h.st(p);
-  ok(s.meals.length === 1 && s.meals[0].title === "Skyr, Oats, Banana, Chicken breast & Rice" && s.meals[0].items.length === 5, "D10: saved in My recipes under the foods' name, with its foods and amounts");
-  ok(await p.locator(".pe-save").isDisabled() && /✓ Saved in My recipes/.test(await p.locator(".pe-save").innerText()), "D10: the button says Saved in My recipes with a tick and cannot be tapped again");
-  ok(/Saved as Skyr, Oats, Banana, Chicken breast & Rice, the foods' name\. A name you type on top renames it\./.test(await p.locator(".plate-end").innerText()), "D10: a line says which name");
+  ok(await p.locator(".pe-save").count() === 0 && s.meals.length === 1 && s.meals[0].id === s.draftId && s.meals[0].items.length === 5, "D10, changed by DT382: no Save it; the plate is in My recipes, with its foods and amounts");
   ok(s.items.length === 5 && s.feedback.length === 0 && /^Choose a meal and a day\b/.test(await h.line(p)), "D10: the plate stays, nothing is counted, no meal is set");
   await p.locator(".step-head input").first().fill("Morning bowl"); await p.locator(".step-head input").first().blur(); await p.waitForTimeout(500);
   ok((await h.st(p)).meals[0].title === "Morning bowl", "D10: a name typed on top renames the recipe");
   await p.locator(".pe-plan").click(); await p.waitForTimeout(300); await h.row(p, "Dinner", ".plate-end").click(); await p.waitForTimeout(1200);
   s = await h.st(p); plan = await h.plan(p);
-  ok(plan["2026-11-16"]?.dinner?.title === "Morning bowl" && s.meals.length === 1, "D10: Plan it still works after Save it, and makes no second recipe");
+  ok(plan["2026-11-16"]?.dinner?.title === "Morning bowl" && s.meals.length === 1, "D10: Plan it still works, and makes no second recipe");
   await p.context().close();
 
   // ---- a meal set with the pencil: nothing is asked again (Coach Milan, 18 November)

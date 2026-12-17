@@ -95,7 +95,7 @@ const U = "http://127.0.0.1:3210";
   await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1")); x.items = []; localStorage.setItem("platemate-pilot-v1", JSON.stringify(x)); });
   await page.goto(U + "/plate"); await page.waitForTimeout(900); await openRecipe();
   await require("./edit-on-plate.cjs").edit(page);
-  ok(/\/plate/.test(page.url()) && await page.locator(".pe-save").filter({ hasText: "Saved in My recipes" }).count() === 1, "DT366: Edit recipe opens the Plate; nothing changed, Saved in My recipes");
+  ok(/\/plate/.test(page.url()) && (await page.locator(".topbar .plate-status").innerText()).trim() === "My recipe" && await page.locator(".edit-line").count() === 0, "DT366, changed by DT382: Edit recipe opens the Plate; nothing changed, the tag says My recipe and Chef Mealan says nothing");
   s = await st();
   ok(s.meals[0].stepMarks?.length === 5 && s.meals[0].portion === Math.round(s.meals[0].items.reduce((n, i) => n + i.grams, 0) / 2), "IM9: saving the recipe with the same steps keeps the marks, and its 2 servings");
   // the same recipe without steps, to draft again for a kitchen with no oven

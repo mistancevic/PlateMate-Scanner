@@ -27,25 +27,25 @@ const PORT = "3571";
   const day = async (p, name) => { await p.locator(".meal-line-open .pcal-day").filter({ hasText: name }).click(); await p.waitForTimeout(400); };
   const at = (iso) => { const d = new Date(iso); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
   const status = async (p) => ((await p.locator(".plate-status").innerText().catch(() => "")) ?? "").trim();
-  const endText = async (p) => (await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim();
+  const endText = async (p) => (await p.locator(".plate-end").count()) ? (await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim() : "";
   const sheetOpen = async (p) => (await p.locator(".meal-line-open").count()) === 1;
   // ---- AC10 first: a plate with no meal (skyr, oats and a banana: nothing to cook)
   let p = await h.open();
-  ok(await endText(p) === "Save it to My recipes", "AC10, changed by DT371: no meal set: the end is Save it to My recipes, with no Eat it: " + await endText(p));
+  ok(await endText(p) === "", "AC10, changed by DT371 and DT382: no meal set: no Eat it, and no Save it to My recipes: " + await endText(p));
   ok(!/What do you do with it|Plan it|Ate it|Eat it/.test(await h.main(p)), "AC10: no question, no Plan it, no Ate it, no Eat it");
   ok(await p.locator(".prepare-it").count() === 0, "DT371: a plate with nothing to cook has no main step");
-  ok(await status(p) === "Draft", "the tag says Draft from the first opening");
+  ok(await status(p) === "New" /* changed by DT382 */, "the tag says Draft from the first opening");
   await pen(p);
   ok(await p.locator(".meal-sheet .meal-line-open").count() === 1 && await p.locator(".live-line").count() === 0 && await p.locator(".for-say").count() === 0, "DT371: the pencil opens Meal and day as a sheet, with no line about what a tap does");
   // ---- AC1, changed by DT371: a meal that passed is eaten at the tap, at its time; the sheet closes
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
   ok(!(await sheetOpen(p)) && await p.locator(".live-held").count() === 0, "AC1: a tap on today's Lunch (13:45, it is 18:00) asks nothing, and the sheet closes");
   let e = await eaten(p);
-  ok(e.length === 1 && e[0].slot?.slotId === "lunch" && at(e[0].createdAt) === "13:45" && e[0].meal.items.length === 3 && await status(p) === "In Plan", "AC1: Lunch is eaten at 13:45, once, with every food; the tag says In Plan");
+  ok(e.length === 1 && e[0].slot?.slotId === "lunch" && at(e[0].createdAt) === "13:45" && e[0].meal.items.length === 3 && await status(p) === "New" /* changed by DT382 */, "AC1: Lunch is eaten at 13:45, once, with every food; the tag says In Plan");
   // ---- AC7: the top line has the meal and its day; changes to the plate change this meal
   ok(/Lunch Sunday, 15 November, 13:45/.test(await h.line(p)) && !/Eaten|Planned/.test(await h.line(p)), "AC7, changed by DT371: the line says Lunch and its day, with no Eaten: " + await h.line(p));
   ok(await p.locator(".recorded-line").count() === 0, "AC7: there is no second line under it");
-  ok(await endText(p) === "Save it to My recipes", "DT371: an eaten plate ends with Save it to My recipes only");
+  ok(await endText(p) === "", "DT371, changed by DT382: an eaten plate has no end buttons; it is in My recipes already");
   await h.addFood(p, "Egg"); await h.closeMore(p); await p.waitForTimeout(700);
   e = await eaten(p);
   ok(e.length === 1 && e[0].meal.items.length === 4 && (await h.st(p)).items.length === 4, "AC7: a food added on the Plate is in the eaten Lunch too, still once");
@@ -55,13 +55,13 @@ const PORT = "3571";
   // ---- AC8: taking it back, in the same place, the opposite way
   await pen(p);
   await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(700);
-  ok(!(await sheetOpen(p)) && (await eaten(p)).length === 0 && (await h.st(p)).items.length === 4 && await status(p) === "Draft" && /Choose a meal and a day/.test(await h.line(p)), "AC8: Lunch tapped again: nothing is logged, the plate stays on the Plate, a Draft, the sheet closed");
+  ok(!(await sheetOpen(p)) && (await eaten(p)).length === 0 && (await h.st(p)).items.length === 4 && await status(p) === "New" /* changed by DT382 */ && /Choose a meal and a day/.test(await h.line(p)), "AC8: Lunch tapped again: nothing is logged, the plate stays on the Plate, a Draft, the sheet closed");
   // ---- AC2: a meal still ahead is a plan
   await pen(p); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700);
   let plan = await h.plan(p);
   ok(!(await sheetOpen(p)) && (await eaten(p)).length === 0 && plan["2026-11-15"]?.dinner?.source === "plate" && plan["2026-11-15"].dinner.items.length === 4, "AC2: a tap on today's Dinner (20:00): nothing counts, the plate is today's Dinner in the plan, the sheet closed");
-  ok((await h.st(p)).meals.length === 0, "AC2: nothing was saved to My recipes on the way");
-  ok(/Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && !/Planned/.test(await h.line(p)) && await status(p) === "In Plan", "AC2, changed by DT371: the line says Dinner and its day; the tag says In Plan");
+  ok((await h.st(p)).meals.length === 1 && (await h.st(p)).meals[0].id === (await h.st(p)).draftId, "AC2, changed by DT382: the plate is in My recipes, once, as itself; nothing else was saved on the way");
+  ok(/Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && !/Planned/.test(await h.line(p)) && await status(p) === "New" /* changed by DT382 */, "AC2, changed by DT371: the line says Dinner and its day; the tag says In Plan");
   await h.addFood(p, "Apple"); await h.closeMore(p); await p.waitForTimeout(600);
   plan = await h.plan(p);
   ok(plan["2026-11-15"].dinner.items.length === 5, "a food added on the Plate is in the planned Dinner too");
@@ -76,7 +76,7 @@ const PORT = "3571";
     await q.clock.fastForward("02:31:00"); await q.waitForTimeout(400);
     await h.tab(q, "Today");
     ok(/dinner, 20:00( · next)? Skyr, Oats & Banana/i.test(await h.body(q)) /* changed by DT373: the row may say next */ && await q.getByRole("button", { name: "I ate it" }).count() >= 1, "AC3: past 20:00, Today has the planned Dinner with I ate it, as for any planned meal");
-    ok(await (async () => { await h.tab(q, "Plate"); const t = await status(q); await h.tab(q, "Today"); return t; })() === "In Plan", "AC3, R9: the clock alone changes nothing: a planned meal never counts by itself; still In Plan");
+    ok(await (async () => { await h.tab(q, "Plate"); const t = await status(q); await h.tab(q, "Today"); return t; })() === "New", "AC3, R9: the clock alone changes nothing: a planned meal never counts by itself; the tag stays New (changed by DT382)");
     ok((await eaten(q)).length === 0, "AC3, R9: nothing is eaten until I say so");
     await q.getByRole("button", { name: "I ate it" }).first().click(); await q.waitForTimeout(900);
     const ev = await eaten(q);
@@ -97,7 +97,7 @@ const PORT = "3571";
   await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(800);
   plan = await h.plan(p); e = await eaten(p);
   ok(e.length === 1 && e[0].slot?.date === "2026-11-14" && e[0].slot.slotId === "dinner" && e[0].createdAt.slice(0, 10) === "2026-11-14" && at(e[0].createdAt) === "20:00" && !plan["2026-11-16"]?.lunch, "AC6: Saturday's Dinner: eaten on Saturday at 20:00, once, and Monday's Lunch is free again");
-  ok(!/Put it in/.test(await h.main(p)) && (await h.st(p)).items.length === 5 && await status(p) === "In Plan", "AC6, changed by DT371: no Put it in ..., eaten; the plate stays on the Plate, In Plan");
+  ok(!/Put it in/.test(await h.main(p)) && (await h.st(p)).items.length === 5 && await status(p) === "New" /* changed by DT382 */, "AC6, changed by DT371: no Put it in ..., eaten; the plate stays on the Plate, In Plan");
   await p.context().close();
   // ---- AC9: a meal that already holds a dish asks in the sheet; a planned meal that holds a recipe asks the same way
   p = await h.open({ planned: { "2026-11-15": { dinner: { title: "Lentil soup", kcal: 420, protein: 24, source: "mine" } } } });
@@ -121,16 +121,15 @@ const PORT = "3571";
   e = await eaten(p);
   ok(e.length === 1 && e[0].slot?.slotId === "lunch" && e[0].meal.items.length === 1, "DT371: the first food on a plate set for Lunch goes into Lunch at once");
   // ---- an emptied plate is a new plate: no meal is set, and what was eaten stays
-  await p.locator(".plate-empty-link").click(); await p.waitForTimeout(300); await p.locator(".plate-empty-link").click(); await p.waitForTimeout(800);
-  ok((await eaten(p)).length === 1 && (await h.st(p)).items.length === 0 && /Choose a meal and a day/.test(await h.line(p)) && await status(p) === "Draft", "Empty plate: the eaten Lunch stays, and the new plate has no meal set");
+  await p.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await p.waitForTimeout(800);
+  ok((await eaten(p)).length === 1 && (await h.st(p)).items.length === 0 && /Choose a meal and a day/.test(await h.line(p)) && await status(p) === "New" /* changed by DT382 */, "Empty plate: the eaten Lunch stays, and the new plate has no meal set");
   await p.context().close();
-  // ---- Save it to My recipes
+  // ---- AC10, changed by DT382 (0.4.17, product model 3.6): no Save it; the plate is in My recipes from its first food
   p = await h.open();
-  await p.locator(".plate-end .pe-save").click(); await p.waitForTimeout(600);
-  ok((await h.st(p)).meals.length === 1 && /Saved in My recipes/.test(await p.locator(".plate-end").innerText()) && (await h.st(p)).items.length === 3, "AC10: Save it to My recipes keeps the plate as a recipe, and the plate stays");
-  ok(await status(p) === "Draft", "DT371: the tag speaks of the meal: kept in My recipes, the plate is still a Draft");
+  ok((await h.st(p)).meals.length === 1 && (await h.st(p)).meals[0].id === (await h.st(p)).draftId && (await h.st(p)).items.length === 3 && await p.locator(".pe-save").count() === 0, "AC10, changed by DT382: the plate is in My recipes by itself, and the plate stays");
+  ok(await status(p) === "New" /* changed by DT382 */, "DT371, changed by DT382: in My recipes, the tag says New");
   // ---- a snack, changed by DT371: Snack is now, so it is eaten at the tap
   await pen(p);
   await h.row(p, "Snack", ".meal-line-open").click(); await p.waitForTimeout(700);
-  ok((await eaten(p)).length === 1 && !(await sheetOpen(p)) && await status(p) === "In Plan", "DT371: Snack is eaten at the tap, and the sheet closes");
+  ok((await eaten(p)).length === 1 && !(await sheetOpen(p)) && await status(p) === "New" /* changed by DT382 */, "DT371: Snack is eaten at the tap, and the sheet closes");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

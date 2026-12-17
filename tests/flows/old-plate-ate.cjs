@@ -20,7 +20,7 @@ const day = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Euro
   await h.row(p, "Dinner", cal).click(); await p.waitForTimeout(1200);
   let e = await eaten(p);
   ok(e.length === 1 && e[0].slot?.date === "2026-11-14" && e[0].slot.slotId === "dinner" && day(e[0].createdAt) === "2026-11-14" && hm(e[0].createdAt) === "20:00", "a tap on Dinner: in Saturday's dinner, eaten at its time (R9): " + JSON.stringify(e[0] && { slot: e[0].slot, createdAt: e[0].createdAt }));
-  ok((await h.st(p)).items.length === 2 && await p.locator(".plate-since").count() === 0 && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "the plate stays on the Plate, In Plan, and the line is gone");
+  ok((await h.st(p)).items.length === 2 && await p.locator(".plate-since").count() === 0 && (await p.locator(".plate-status").first().innerText()).trim() === "New", "the plate stays on the Plate, and the line is gone; changed by DT382: the tag says New, Meal and day says it counts");
   // a meal that already holds something asks first
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = (n) => s.foods.find((x) => x.name.startsWith(n)); s.items = [{ id: "n1", food: f("Banana"), grams: 118, locked: false }, { id: "n2", food: f("Oats"), grams: 60, locked: false }]; s.plateAt = "2026-11-14T20:30:00+01:00"; s.plateAsked = undefined; s.title = ""; s.recorded = undefined; s.pick = null; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
   await p.goto(h.U + "/plate"); await p.waitForTimeout(1500);

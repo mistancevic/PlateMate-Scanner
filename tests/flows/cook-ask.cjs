@@ -98,7 +98,7 @@ const PORT = "3195", B = `http://127.0.0.1:${PORT}`;
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
     await page.reload(); await page.waitForTimeout(900);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
-    if (await page.getByRole("button", { name: /Empty plate/ }).count()) { await page.getByRole("button", { name: /Empty plate/ }).click(); await page.waitForTimeout(400); const yes = page.getByRole("button", { name: /^(Empty it|Yes|Empty)/ }); if (await yes.count()) { await yes.first().click(); await page.waitForTimeout(400); } }
+    if (await page.locator(".topbar .new-plate").count()) { await page.locator(".topbar .new-plate").click(); await page.waitForTimeout(400); } // changed by DT382: New plate, not Empty plate
     // Changed by story DT308.3b (0.3.154, board Stories236; Coach Milan 17 November 18:41 Go): the tile Say what you have is gone
     // from the empty Plate; you say your foods in Chef Mealan's chat, through his round icon. Tap the microphone, say them,
     // tap it again: they are sent. He answers with one card, Your foods; + Add puts them on the plate.

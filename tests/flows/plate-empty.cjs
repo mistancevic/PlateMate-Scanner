@@ -57,7 +57,7 @@ const PORT = "3644";
     ok((await box(p).locator(".past-add").innerText()).trim() === "Add 2 foods", "DT372 AC6: the button counts the ticks: Add 2 foods" + at);
     await box(p).locator(".past-add").click(); taps++; await p.waitForTimeout(700);
     let s = await h.st(p);
-    ok(s.items.map((i) => `${i.food.name.split(",")[0]}:${Math.round(i.grams)}`).join() === "Skyr:200,Oats:50" && (await p.locator(".plate-status").innerText()).trim() === "Draft", "DT372 AC6: Skyr and Oats are on the plate with their amounts, and the plate is a Draft" + at);
+    ok(s.items.map((i) => `${i.food.name.split(",")[0]}:${Math.round(i.grams)}`).join() === "Skyr:200,Oats:50" && (await p.locator(".plate-status").innerText()).trim() === "New" /* changed by DT382: the tag is New or My recipe */, "DT372 AC6: Skyr and Oats are on the plate with their amounts, and (changed by DT382) the tag says New" + at);
     ok(s.feedback.find((f) => f.id === "e2").meal.items.length === 3, "DT372 AC6: the past meal stays as it is" + at);
     ok(taps === 5, `DT372 metric: taps to some foods of a past meal: ${taps} (0.4.2: no way on the Plate)` + at);
     // ---- AC3: the PD card came; the box stayed open
@@ -75,16 +75,10 @@ const PORT = "3644";
     const rowBox = await row.boundingBox(), fitBox = await p.locator(".plate-card .fit-top").boundingBox(), firstFood = await p.locator(".plate-card .rows .row").first().boundingBox();
     const go = row.getByRole("button", { name: "Group into parts" });
     ok((await row.locator(".foods-row-h").innerText()).trim() === "Foods · 2" && await go.count() === 1 && (await go.boundingBox()).height >= 44 && rowBox.y > fitBox.y && rowBox.y < firstFood.y, "DT372 AC9: under Fit to my target and above the foods, the row Foods · 2 with Group into parts, 44 px or more" + at);
-    // ---- AC14: Empty plate under the foods, alone, asks in place
-    const endE = p.locator(".plate-card .plate-empty-end .plate-empty-link");
-    ok(await endE.count() === 1 && (await endE.boundingBox()).y > (await addBtn.boundingBox()).y && await p.locator(".plate-acts").count() === 0, "DT372 AC14: Empty plate stands alone at the end of the card, under + Add foods" + at);
-    await endE.click(); await p.waitForTimeout(200);
-    ok((await endE.innerText()).trim() === "Sure? Empty it" && (await h.st(p)).items.length === 2, "DT372 AC14: a tap asks Sure? Empty it in its place; nothing is gone yet" + at);
-    await p.locator(".plate-card .card-top").click(); await p.waitForTimeout(200);
-    ok((await endE.innerText()).trim() === "Empty plate", "DT372 AC14: a tap anywhere else takes the question back" + at);
-    // ---- AC15: Save it to My recipes, the last thing
-    const last = await p.evaluate(() => { const bs = [...document.querySelectorAll("main button")].filter((b) => b.offsetParent !== null); const l = bs[bs.length - 1]; return { cls: l?.className ?? "", text: (l?.textContent ?? "").trim() }; });
-    ok(last.text === "Save it to My recipes" && !/pill-primary/.test(last.cls), "DT372 AC15: Save it to My recipes is the last thing on the Plate, an outline button: " + last.text);
+    // ---- AC14 and AC15, changed by DT382 (0.4.17, board Stories337; product model 3.6): Empty plate is gone, New plate stands
+    // in the top bar; nothing asks to save, so Save it to My recipes is gone too; the plate is in My recipes from its first food
+    ok(await p.locator(".plate-card .plate-empty-end, .plate-card .plate-empty-link").count() === 0 && await p.locator(".topbar .new-plate").count() === 1, "DT372 AC14, changed by DT382: no Empty plate; New plate in the top bar" + at);
+    const s15 = await h.st(p); ok(await p.locator("main .pe-save").count() === 0 && s15.meals.some((m) => m.id === s15.draftId), "DT372 AC15, changed by DT382: no Save it to My recipes; the plate is in My recipes already" + at);
     ok(await p.locator("main .plate-end .pill-primary, main .plate-card .pill-primary").filter({ hasText: /Save|Eat it|I ate it/ }).count() === 0, "DT372 AC15: nothing on the Plate is a filled finish button" + at);
     // ---- AC10 to AC12: the grouping mode
     await go.click(); await p.waitForTimeout(400);
@@ -108,13 +102,13 @@ const PORT = "3644";
     await row.getByRole("button", { name: "Done" }).click(); await p.waitForTimeout(400);
     const heads = await p.locator(".plate-card .pt-group .pt-h").evaluateAll((hs) => hs.map((x) => ({ t: x.textContent.replace(/\s+/g, " ").trim(), b: x.querySelectorAll("button").length })));
     ok(heads.length === 2 && /^Base/.test(heads[0].t) && /^Topping/.test(heads[1].t) && heads.every((x) => x.b === 0), "DT372 AC13: the list shows the two parts; a part's head has its name and line and no button" + at + ": " + heads.map((x) => x.t).join(" / "));
-    ok((await row.locator(".foods-row-h").innerText()).trim() === "Foods · 2" && await row.getByRole("button", { name: "Edit parts" }).count() === 1 && await p.locator(".plate-card .fit-top").count() === 1 && await p.locator(".plate-card .add-more-open").count() === 1 && await p.locator(".plate-card .plate-empty-end").count() === 1, "DT372 AC13: the row reads Foods · 2 with Edit parts, and everything hidden is back" + at);
+    ok((await row.locator(".foods-row-h").innerText()).trim() === "Foods · 2" && await row.getByRole("button", { name: "Edit parts" }).count() === 1 && await p.locator(".plate-card .fit-top").count() === 1 && await p.locator(".plate-card .add-more-open").count() === 1, "DT372 AC13: the row reads Foods · 2 with Edit parts, and everything hidden is back (changed by DT382: no Empty plate)" + at);
     await row.getByRole("button", { name: "Edit parts" }).click(); await p.waitForTimeout(300);
     ok(await p.locator(".plate-card .pt-line").count() === 1, "DT372 AC13: Edit parts opens the grouping mode again" + at);
     await row.getByRole("button", { name: "Done" }).click(); await p.waitForTimeout(300);
-    // AC14: two taps empty the plate
-    await p.locator(".plate-card .plate-empty-end .plate-empty-link").click(); await p.waitForTimeout(150); await p.locator(".plate-card .plate-empty-end .plate-empty-link").click(); await p.waitForTimeout(600);
-    ok((await h.st(p)).items.length === 0 && await p.locator(".plate-card .plate-empty-state").count() === 1, "DT372 AC14: a second tap empties the plate; the empty state is back" + at);
+    // AC14, changed by DT382: New plate empties the Plate
+    await p.locator(".topbar .new-plate").click(); await p.waitForTimeout(600);
+    ok((await h.st(p)).items.length === 0 && await p.locator(".plate-card .plate-empty-state").count() === 1, "DT372 AC14, changed by DT382: New plate empties the Plate; the empty state is back" + at);
     // ---- AC8: Photo of a meal or a pack opens the camera
     await p.locator(".plate-card .plate-empty-state").getByRole("button", { name: "Photo of a meal or a pack" }).click(); await p.waitForTimeout(1500);
     ok(await p.locator(".camera-ui").count() === 1, "DT372 AC8: Photo of a meal or a pack opens the camera, as the tile Photo or scan did" + at);
@@ -135,8 +129,9 @@ const PORT = "3644";
   // ---- AC15 with the Steps card: a plate to cook
   {
     const p = await h.open({ foods: ["Egg", "Oats"] });
-    const order = await p.evaluate(() => { const st = document.querySelector(".plate-steps"), sv = [...document.querySelectorAll(".pe-save")].find((b) => b.offsetParent !== null); return st && sv ? !!(st.compareDocumentPosition(sv) & Node.DOCUMENT_POSITION_FOLLOWING) : null; });
-    ok(order === true, "DT372 AC15: with a Steps card, Save it to My recipes stands after it");
+    // changed by DT382 (0.4.17): no Save it to My recipes; the plate to cook is in My recipes from its first food
+    const s = await h.st(p);
+    ok(await p.locator(".plate-steps").count() === 1 && await p.locator(".pe-save").count() === 0 && s.meals.some((m) => m.id === s.draftId), "DT372 AC15, changed by DT382: with a Steps card there is no Save it; the plate is in My recipes");
     await p.context().close();
   }
   // ---- AC16: Srpski and German at 360 px
@@ -159,9 +154,8 @@ const PORT = "3644";
     good = good && !/Choose a part for each food|New part…|Not on the plate until I add it|Parts\n|Edit parts/.test(t) && await fits(p, ".plate-card .foods-row, .plate-card .pt-row, .plate-card .pt-line, .plate-card .pp-menu");
     const menuIn = await p.locator(".plate-card .pp-menu").evaluate((m) => { const r = m.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });
     await p.keyboard.press("Escape"); await p.locator(".plate-card .foods-row .pt-done").click(); await p.waitForTimeout(300);
-    await p.locator(".plate-card .plate-empty-end .plate-empty-link").click(); await p.waitForTimeout(150);
-    good = good && await fits(p, ".plate-card .plate-empty-end .plate-empty-link") && !/Sure\? Empty it/.test(await p.locator(".plate-card").innerText());
-    ok(good && menuIn, `DT372 AC16, ${lang} at 360 px: the empty state, the two ways, the box, my past meals, Group into parts, the grouping mode with its picker open, Empty plate and Save it to My recipes fit, in the language`);
+    good = good && await fits(p, ".topbar .new-plate, .topbar .plate-status");
+    ok(good && menuIn, `DT372 AC16, ${lang} at 360 px: the empty state, the two ways, the box, my past meals, Group into parts, the grouping mode with its picker open, and (changed by DT382) New plate and the tag fit, in the language`);
     await p.context().close();
   }
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

@@ -27,21 +27,18 @@ const PORT = "3566";
   const pad = await p.locator(".foods-row .pt-open").evaluate((e) => { const rng = document.createRange(); rng.selectNodeContents(e); const t = rng.getBoundingClientRect(), r = e.getBoundingClientRect(); return { left: t.left - r.left, right: r.right - t.right, th: t.height, fs: parseFloat(getComputedStyle(e).fontSize) }; });
   ok(pad.th < pad.fs * 1.8, "DT311 AC3: its words are on one line");
   ok(pad.left >= 16 && pad.right >= 16, `DT311 AC3: clear of the button's border: ${Math.round(pad.left)} px and ${Math.round(pad.right)} px (Stories246: at least 16)`);
-  const endE = card.locator(".plate-empty-end .plate-empty-link");
-  const eh = await endE.evaluate((e) => e.getBoundingClientRect().height);
-  ok(gb.h >= 44 && eh >= 44, `DT311 AC3: both buttons are at least 44 high: ${Math.round(gb.h)} and ${Math.round(eh)}`);
+  // changed by DT382 (0.4.17, board Stories337): Empty plate is gone; New plate in the top bar starts a new plate
+  ok(gb.h >= 44 && await card.locator(".plate-empty-end, .plate-empty-link").count() === 0, `DT311 AC3: Group into parts is at least 44 high: ${Math.round(gb.h)}; changed by DT382: no Empty plate`);
   // already works: Group into parts groups (changed by DT372: Parts and Done in the row; Empty plate hidden until Done)
   await row.locator(".pt-open").click(); await p.waitForTimeout(300);
-  ok(/Choose a part for each food/.test(await card.innerText()) && await card.locator(".plate-empty-end").count() === 0, "Already works: Group into parts opens the grouping mode; changed by DT372: Empty plate waits until Done");
+  ok(/Choose a part for each food/.test(await card.innerText()), "Already works: Group into parts opens the grouping mode");
   await row.getByRole("button", { name: "Done" }).click(); await p.waitForTimeout(300);
-  // already works: Empty plate asks once (changed by DT372: Sure? Empty it)
-  await endE.click(); await p.waitForTimeout(200);
-  ok(/Sure\? Empty it/.test(await endE.innerText()) && (await h.st(p)).items.length === 3, "Already works: the first tap asks Sure? Empty it and empties nothing");
-  await endE.click(); await p.waitForTimeout(500);
-  ok((await h.st(p)).items.length === 0 && await p.locator(".plate-empty-end").count() === 0, "Already works: the second tap empties the plate");
+  // changed by DT382 (0.4.17): New plate in the top bar empties the Plate; the plate stays in My recipes
+  const kept = (await h.st(p)).draftId; await p.locator(".topbar .new-plate").click(); await p.waitForTimeout(600);
+  ok((await h.st(p)).items.length === 0 && (await h.st(p)).meals.some((m) => m.id === kept && m.items.length === 3), "changed by DT382: New plate empties the Plate, and the plate is in My recipes");
   await p.context().close();
   // ---- AC4
   p = await h.open({ foods: ["Skyr"] });
-  ok(await p.locator(".plate-card .foods-row .pt-open").count() === 0 && await p.locator(".plate-card .plate-empty-end .plate-empty-link").count() === 1, "DT311 AC4, changed by DT372: only skyr: no Group into parts; Empty plate stands alone at the end of the card");
+  ok(await p.locator(".plate-card .foods-row .pt-open").count() === 0 && await p.locator(".plate-card .plate-empty-end .plate-empty-link").count() === 0, "DT311 AC4, changed by DT372 and DT382: only skyr: no Group into parts and no Empty plate; the end of the card");
   ok((await p.locator(".plate-card .card-top").innerText()).trim() === "On your plate", "DT311 AC1: with one food the top of the card says only On your plate too");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

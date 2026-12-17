@@ -238,7 +238,7 @@ const READS = [
     s = await st();
     ok(/\/plate$/.test(page.url()) && s.items.length === 2 && !s.photo && s.served.length === 2, "Put it on the Plate: its foods are on the Plate, the plate stays in Served");
     // ---- 8. Don't keep it; a dish the read cannot name is a main ----
-    await page.locator(".plate-empty-link").click(); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(500);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(500);
     await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
     await page.locator(".camera-ui input[type=file]").setInputFiles(file); await page.waitForTimeout(1200);
     await require("./just-looking.cjs")(page);
@@ -256,7 +256,7 @@ const READS = [
     s = await st();
     ok(s.served.length === 2 && s.photo?.keep === false && /Not kept/.test(await text(".sv-off")), "Read it again on a plate you did not keep: still not kept");
     // ---- DT274 (0.3.122, board Stories203): one Exploring, the pencil decides ----
-    await page.locator(".plate-empty-link").click(); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(500);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(500);
     await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
     await page.locator(".camera-ui input[type=file]").setInputFiles(file); await page.waitForTimeout(1200);
     await require("./just-looking.cjs")(page);
@@ -291,7 +291,7 @@ const READS = [
     ok(!s.photo && s.items.length === 2 && /Skyr/.test(s.items[0].food.name) && s.served.length === n274 && JSON.stringify(s.served[0].items.map((i) => [i.food.name, i.grams])) === kept126, "a recipe as a new plate: the Plate has the recipe, the Served plate keeps its own foods: " + s.served[0].items.map((i) => i.food.name).join(", "));
     ok(await page.locator(".sv-plate").count() === 0, "the Served card is off the Plate");
     // emptying the Plate takes nothing out of Served
-    await page.locator(".plate-empty-link").click(); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(600);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(600);
     s = await st();
     ok(!s.photo && s.items.length === 0 && s.served.length === n274, "emptying the Plate leaves the kept plate in Served");
     // ---- 9. Srpski and German ----

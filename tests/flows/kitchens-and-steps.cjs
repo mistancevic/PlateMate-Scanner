@@ -80,9 +80,11 @@ const U = "http://127.0.0.1:3205";
   ok(/Drafted by Chef Mealan from your foods and amounts\. Read it, change any word\./.test(await steps.textContent()), "CH5: the banner says who drafted it");
   const li = (await steps.locator(".rp-steps li").allTextContents()).map((x) => x.replace(/\s+/g, " "));
   ok(li.length === 4 && /Whisk 200 g protein flour into 500 g protein milk/i.test(li[0]) && /50 g mascarpone/i.test(li[3]), "CH5: the amounts in the steps are the recipe's: " + li[0]);
-  ok(JSON.parse(await page.evaluate(() => localStorage.getItem("platemate-pilot-v1"))).meals[0].steps == null, "CH5: nothing is saved before Keep these steps");
+  // changed by DT382 (0.4.17): the plate is in My recipes from its first food, so the recipe is found by its name
+  const crepes = async () => JSON.parse(await page.evaluate(() => localStorage.getItem("platemate-pilot-v1"))).meals.find((m) => m.title === "High protein crepes");
+  ok((await crepes()).steps == null, "CH5: nothing is saved before Keep these steps");
   await steps.getByRole("button", { name: "Keep these steps" }).click(); await page.waitForTimeout(500);
-  const kept = JSON.parse(await page.evaluate(() => localStorage.getItem("platemate-pilot-v1"))).meals[0].steps;
+  const kept = (await crepes()).steps;
   ok(kept?.length === 4 && kept[0].includes("[[i:i0|") && kept[3].includes("[[i:i3|"), "CH5: Keep these steps saves them as the recipe's food chips");
   ok(await steps.getByRole("button", { name: "Draft the steps with Chef Mealan" }).count() === 0 && await steps.locator(".rp-steps li").count() === 4, "CH5: the steps are the recipe's now");
   ok(errs.length === 0, "no page errors " + errs.join(" | "));

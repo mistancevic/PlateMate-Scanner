@@ -39,9 +39,17 @@ export function isDishAsIs(items: Ingredient[], of: Ingredient[]): boolean {
   const total = gramsOf(items), whole = gramsOf(of);
   if (total <= 0 || whole <= 0) return false;
   const k = total / whole;
-  return items.every((x, i) => x.food.id === of[i].food.id && Math.abs(x.grams - of[i].grams * k) <= Math.max(1, of[i].grams * k * 0.03));
+  // DT382 (0.4.17): the Plate rounds a recipe's portion to 5 g (Put it on the Plate): up to 3 g is that rounding, not a change
+  return items.every((x, i) => x.food.id === of[i].food.id && Math.abs(x.grams - of[i].grams * k) <= Math.max(3, of[i].grams * k * 0.03));
 }
 const mine = (m: Meal) => !m.from && !m.memberOf;
+// DT382 (0.4.17): the name of a new one: the old name with 2, 3 and so on (Lentil soup, 2), never one that is taken
+export function nextName(title: string, taken: string[]): string {
+  const base = title.replace(/, \d+$/, "").trim() || title;
+  let n = 2;
+  while (taken.includes(`${base}, ${n}`)) n++;
+  return `${base}, ${n}`;
+}
 
 // The plate kept in My recipes, with no second copy: its own draft, or a recipe of mine it is as it stands; else a new Draft
 // with everything the plate holds. A plate whose foods have no grams cannot be a recipe (a stored recipe has a weight): it
@@ -62,14 +70,16 @@ export function keepPlate(s0: PilotState, now: string, newId: () => string): { s
     ?? (s.fromRecipe ? s.meals.find((m) => m.id === s.fromRecipe && mine(m) && isDishAsIs(items, m.items)) : undefined);
   if (found) return { state: s, id: found.id, title: found.title, draft: false, made: false, kept: true };
   const total = aggregate(items).weight, id = newId();
+  // DT382: a changed plate kept under a recipe's name is a new one: the name with 2
+  const taken = s.meals.map((m) => m.title); const title2 = named(s) && taken.includes(title) ? nextName(title, taken) : title;
   if (!(total > 0)) return { state: { ...s, later: [{ id, at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])].slice(0, 8) }, id, title, draft: false, made: false, kept: false };
   const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
   const ph = s.photo && !s.photo.joined && s.photo.who !== "idea" ? s.photo.image : undefined;
   const photos = [s.platePhoto, ph].filter((x): x is string => !!x);
   const base = changed ? s.meals.find((m) => m.id === s.builder!.recipeId) : undefined;
-  const meal: Meal = { id, title, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: makes ? Math.min(total, Math.max(1, Math.round(total / makes.n))) : total, savedAt: now,
+  const meal: Meal = { id, title: title2, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: makes ? Math.min(total, Math.max(1, Math.round(total / makes.n))) : total, savedAt: now,
     steps: (s.steps ?? []).map((x) => x.trim()).filter(Boolean), ...(makes ? { makes } : {}), ...(photos.length ? withRecipePhotos(photos) : {}), ...(base ? { basedOn: { id: base.id, title: base.title } } : {}) };
-  return { state: { ...s, meals: [meal, ...s.meals] }, id, title, draft: false, made: true, kept: true };
+  return { state: { ...s, meals: [meal, ...s.meals] }, id, title: title2, draft: false, made: true, kept: true };
 }
 
 // A new plate starts: with foods on the Plate the plate before is kept and the message is written; the Plate is then empty

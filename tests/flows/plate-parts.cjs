@@ -73,7 +73,7 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     await page.locator(".add-box .from-list .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(700);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
     // changed by DT367 (0.4.1, finding F1): the list stays open after + Add; changed by DT372: in the box Add foods, whose first rows are the two ways
-    ok(st.items.length === 1 && await page.locator(".plate-empty-state").count() === 0 && await page.locator(".add-more .add-ways").count() === 1 && await page.locator(".add-more .from-list").count() === 1 && /Empty plate/.test(await main()), "a food from the list is on the plate; the box stays open, with the two ways first; Empty plate is there");
+    ok(st.items.length === 1 && await page.locator(".plate-empty-state").count() === 0 && await page.locator(".add-more .add-ways").count() === 1 && await page.locator(".add-more .from-list").count() === 1 && await page.locator(".topbar .new-plate").count() === 1, "a food from the list is on the plate; the box stays open, with the two ways first; changed by DT382: New plate is in the top bar");
     // in Serbian and German
     for (const [lang, a1, a2] of [["sr-Latn", "Naziv obroka", "Slika obroka ili pakovanja | Iz mojih ranijih obroka"], ["de", "Titel der Mahlzeit", "Foto einer Mahlzeit oder Packung | Aus meinen früheren Mahlzeiten"]]) {
       await page.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, lang);

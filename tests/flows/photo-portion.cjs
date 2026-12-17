@@ -81,9 +81,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await line.locator("img").count() === 1 && await line.getByRole("button", { name: "Remove the photo" }).count() === 1, "AC3: the photo and Remove the photo");
     await reopen(p); s = await st(p);
     ok(grams(s) === DISH && s.photo?.part?.n === 6 && await p.locator(".photo-on-plate").count() === 1, "AC8: closed and opened, the plate and its photo are there");
-    // ---- AC4: Save it
-    await p.getByRole("button", { name: "Save it", exact: true }).click(); await sleep(900);
-    s = await st(p); let m = s.meals[0];
+    // ---- AC4, changed by DT382 (0.4.17, product model 3.6): no Save it; the plate is in My recipes by itself, with the photo
+    s = await st(p); let m = s.meals.find((x) => x.id === s.draftId);
+    ok(await p.getByRole("button", { name: "Save it", exact: true }).count() === 0, "AC4, changed by DT382: nothing asks to save");
     ok(m && m.title === "Prawn fusilli" && m.makes?.n === 6 && m.portion === 292, "AC4: My recipes has Prawn fusilli, 6 portions: " + JSON.stringify(m && { t: m.title, makes: m.makes, portion: m.portion }));
     ok(m && m.items.map((i) => `${i.food.name} ${i.grams}`).join(", ") === DISH && m.items.every((i) => !i.est), "AC4: its foods are the whole dish");
     ok(m && (typeof m.photo === "string" && m.photo.length > 20 || (m.photoSigs ?? []).filter(Boolean).length > 0), "AC4: with the photo: " + JSON.stringify(m && { photo: typeof m.photo === "string" ? m.photo.slice(0, 30) : m.photo, sigs: m.photoSigs }));
@@ -118,7 +118,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await p.locator(".pa-screen").count() === 1 && grams(await st(p)) === DISH, "AC7: Back to the photo, nothing changed");
     await p.locator(".pa-screen button:has-text('Read the plate')").first().click(); await sleep(1800);
     await p.getByRole("button", { name: "Start a new plate" }).click(); await sleep(900); s = await st(p);
-    ok(s.items.length === 4 && s.items.every((i) => i.est) && s.meals.some((m) => m.title === "Prawn fusilli" && m.draft), "AC7: Start a new plate: the photo's foods; Prawn fusilli in My recipes, as a Draft");
+    ok(s.items.length === 4 && s.items.every((i) => i.est) && s.meals.some((m) => m.title === "Prawn fusilli" && !m.draft), "AC7, changed by DT382: Start a new plate: the photo's foods; Prawn fusilli in My recipes, no Draft");
     await p.context().close();
     // ---- AC9: Srpski and German at 360 px
     for (const lang of ["sr", "de"]) {

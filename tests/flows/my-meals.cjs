@@ -87,12 +87,11 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     const grams = st.items.map((i) => i.grams);
     ok(grams.join(",") === "60,200", "DT346 AC5: the foods and amounts are filled in: " + grams.join(","));
     ok(st.meals.length === 2 && await p.locator(".plate-steps .st-field").count() === 1, "DT346 AC5, changed by DT364 B: before a step nothing is written to My recipes; the first step waits to be written");
-    // ---- AC5: Save to My recipes makes one recipe ----
-    await p.locator(".plate-steps .st-field").first().click(); await p.keyboard.type("Stir the oats into the skyr."); await p.locator(".ps-makes input").click(); await sleep(800);
-    await p.locator(".plate-end-recipe .rb-save").click(); await sleep(1200);
+    // ---- AC5, changed by DT382 (0.4.17, product model 3.6): no Save to My recipes; the first step puts it there by itself ----
+    await p.locator(".plate-steps .st-field").first().click(); await p.keyboard.type("Stir the oats into the skyr."); await p.locator(".ps-makes input").click(); await sleep(1500);
     st = await stored(p);
     const made = st.meals.filter((m) => m.fromMeal);
-    ok(made.length === 1 && st.meals.length === 3 && !made[0].draft && made[0].steps.length === 1 && made[0].title === "Skyr oats" && made[0].items.length === 2, "DT346 AC5: Save to My recipes makes one recipe, with its step and the dish's foods");
+    ok(made.length === 1 && st.meals.length === 3 && !made[0].draft && made[0].steps.length === 1 && made[0].title === "Skyr oats" && made[0].items.length === 2, "DT346 AC5, changed by DT382: the first step makes one recipe by itself, with its step and the dish's foods");
     await p.locator(".plate-end-open").click(); await sleep(1200);
     ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && /^Mine\. From my meal Skyr oats, eaten 3 times ›$/.test(await text(p, ".rq-from-meal")), "DT346.6c: the recipe opens, says Recipe and where it came from");
     whole(st, seed, "after Save to My recipes");

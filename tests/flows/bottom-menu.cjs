@@ -58,7 +58,7 @@ const chef = require("./chef.cjs");
       ok(await p.locator(".talk-overlay").count() === 0 && await p.locator(".helper, .pc-sheet").count() >= 1 && /\/plate$/.test(p.url()), "AC4: on the Plate with Skyr and Oats, Chef opens his suggestions for this plate" + at);
       await p.goto(h.U + "/today"); await p.waitForTimeout(1200);
       // AC10: the dot on Plate, from every screen
-      for (const id of ["home", "plan", "recipes", "explorer"]) { await chef.NAV(p, id).click(); await p.waitForTimeout(400); ok(await p.locator(`${NAVSEL} [data-nav="plate"] .chef-dot`).count() === 1 && await p.locator(`${NAVSEL} [data-nav="chef"] .chef-dot`).count() === 0, `AC10: Skyr and Oats in no meal: the dot stands on Plate, on ${id}` + at); }
+      for (const id of ["home", "plan", "recipes", "explorer"]) { await chef.NAV(p, id).click(); await p.waitForTimeout(400); ok(await p.locator(`${NAVSEL} [data-nav="plate"] .chef-dot`).count() === 0 && await p.locator(`${NAVSEL} [data-nav="chef"] .chef-dot`).count() === 0, `AC10, changed by DT382 (model 3.6: nothing is unsaved): Skyr and Oats in no meal: no dot on Plate or Chef, on ${id}` + at); }
       // AC2: the plate I left, after the app closes and opens
       await p.reload(); await p.waitForTimeout(1500);
       await chef.NAV(p, "plate").click(); await p.waitForTimeout(700);
@@ -81,7 +81,7 @@ const chef = require("./chef.cjs");
       await p.locator(".cam-round").first().click(); await p.waitForTimeout(500);
       // New recipe with Skyr and Oats on the plate: Recipe builder at once, and nothing is lost (DT379 AC7)
       await chef.tile(p, "plate", "new", 1300);
-      { const s = await h.st(p); ok(/\/plate/.test(p.url()) && await p.locator(".plate-ask").count() === 0 && s.items.length === 0 && s.builder?.door === "new" && s.meals.some((m) => m.draft && m.items.length === 2) && await p.locator(".plate-note").count() === 1, "AC7, changed by DT379: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats are a Draft in My recipes, and the message says so" + at); }
+      { const s = await h.st(p); ok(/\/plate/.test(p.url()) && await p.locator(".plate-ask").count() === 0 && s.items.length === 0 && s.builder?.door === "new" && s.meals.some((m) => !m.draft && m.items.length === 2) && await p.locator(".plate-note").count() === 1, "AC7, changed by DT379 and DT382: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats are in My recipes, and the message says so" + at); }
       // AC8: a hold on Chef, from Today
       await p.goto(h.U + "/today"); await p.waitForTimeout(1200);
       await chef.hold(p, 400, "chef");

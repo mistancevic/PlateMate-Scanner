@@ -56,7 +56,7 @@ const CAP = Math.round((240 + 85 + 563 + 360 + 100 + 31) * 0.15);
     ok(new RegExp(`1 to 2 quarts \\(1 to 1\\.9 L\\), for frying\\. Counted: ${CAP} g, taken up in frying, an estimate\\.`).test(rq) && /1,380 g/.test(rq), "the recipe page shows the pot as written, and counts what is taken up: " + rq);
     // a splash in a pan: counted in full, no note
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(400);
-    const empty = page.getByRole("button", { name: /Empty plate/ }); if (await empty.count()) { await empty.click(); await page.waitForTimeout(200); const again = page.getByRole("button", { name: /Tap again/ }); if (await again.count()) await again.click(); await page.waitForTimeout(400); }
+    const empty = page.locator(".topbar .new-plate"); if (await empty.count()) { await empty.click(); await page.waitForTimeout(400); } // changed by DT382: New plate, not Empty plate
     await read(pan);
     const panOil = (await page.locator(".in-card .row").filter({ hasText: "Olive oil" }).textContent()).replace(/\s+/g, " ");
     ok(/5 g/.test(panOil) && !/for frying|estimate/.test(panOil) && (await page.locator(".in-fry").count()) === 0, "a splash in a pan is counted in full, with no note: " + panOil);

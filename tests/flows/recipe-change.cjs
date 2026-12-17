@@ -45,18 +45,11 @@ const PORT = "3306", U = `http://127.0.0.1:${PORT}`;
   const CE = require("./cook-eat.cjs");
   await CE.all(page); await CE.how(page, { open: true });
   await page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click(); await page.waitForTimeout(300);
-  const ask = page.locator(".changed-ask");
-  const t = ((await ask.innerText().catch(() => "")) || "").replace(/\s+/g, " ");
-  ok(/Changed from your recipe Skyr breakfast/.test(t) && /Oats 20 to 60 g/.test(t), "DT137, DT312: the meal's page asks, and says what changed: " + t.slice(0, 140));
-  ok(await ask.getByRole("button", { name: "Update my recipe" }).count() === 1 && await ask.getByRole("button", { name: "Save as a new recipe" }).count() === 1 && await ask.getByRole("button", { name: "Only this time" }).count() === 1, "DT137: three ways");
-  await ask.getByRole("button", { name: "Save as a new recipe" }).click(); await page.waitForTimeout(200);
-  ok(await ask.getByLabel("Its name").inputValue() === "Skyr breakfast, changed", "DT137: a new recipe's name is never the old one: " + await ask.getByLabel("Its name").inputValue());
-  await ask.getByRole("button", { name: "Update my recipe" }).click(); await page.waitForTimeout(200);
+  // changed by DT382 (0.4.17, product model 3.6, R6): an amount changed on a recipe put on the Plate makes a new recipe by itself,
+  // Skyr breakfast, 2; Skyr breakfast stays as it was, and the meal's page asks nothing (DT137's question is gone)
   await page.locator(".pm-save-changes").click(); await page.waitForTimeout(1200);
-  const s = await st(), meals = s.meals.filter((m) => /Skyr breakfast/.test(m.title));
-  ok(meals.length === 1 && meals[0].id === "r1" && meals[0].items.find((i) => i.food.id === "oats2").grams === 60, "DT137: Update my recipe: one Skyr breakfast, now with 60 g oats: " + meals.map((m) => m.title).join(", "));
-  const day = Object.values(await plan())[0] || {};
-  ok(day.breakfast && day.breakfast.mealId === "r1" && (day.breakfast.items.find((i) => i.food.id === "oats2") || {}).grams === 60, "DT137 with 0.2.121: today's breakfast on Plan is the recipe as it is now");
+  const s = await st(), two = s.meals.find((m) => m.title === "Skyr breakfast, 2"), one = s.meals.find((m) => m.id === "r1");
+  ok(await page.locator(".changed-ask").count() === 0 && !!two && two.items.find((i) => i.food.id === "oats2").grams === 60 && one.items.find((i) => i.food.id === "oats2").grams === 20, "DT137, changed by DT382: Skyr breakfast, 2 has 60 g oats by itself; Skyr breakfast keeps 20 g; nothing is asked");
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   await b.close(); server.kill();
   console.log(fails.length ? `${fails.length} FAILED` : "all ok");

@@ -10,22 +10,22 @@ const bowlItems = (sd) => [{ id: "r1a", food: F(sd, "Rice"), grams: 200, locked:
 const seedRec = (sd) => { sd.meals = [{ id: "r1", title: "Chicken and rice bowl", items: bowlItems(sd), portion: 390, savedAt: "2026-11-10T10:00:00Z" }]; };
 const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
 (async () => { const h = await start(PORT); const { ok } = h; try {
-  const toRecipe = async (p) => { await h.tab(p, "Recipes"); await p.locator(".recipe-tile").first().click(); await p.waitForTimeout(800); };
+  const toRecipe = async (p) => { await h.tab(p, "Recipes"); await p.locator(".recipe-tile").filter({ hasText: "Chicken and rice bowl" }).first().click(); await p.waitForTimeout(800); }; // changed by DT382: my plate is in My recipes too
   const change = async (p) => { await p.getByRole("button", { name: "Put it on the Plate" }).click(); await p.waitForTimeout(1000); };
   const say = async (p) => ((await p.locator(".plate-note").first().innerText().catch(() => "")) || "").replace(/\s+/g, " ").replace(/^CHEF MEALAN\s*/i, "").trim();
-  const NAME = "Skyr, Oats and 1 more", kept = (s) => s.meals.filter((m) => m.draft && m.title === NAME && m.items.length === 3);
+  const NAME = "Skyr, Oats and 1 more", kept = (s) => s.meals.filter((m) => m.title === NAME && m.items.length === 3); // changed by DT382: no Draft, the plate is in My recipes from its first food
   const calm = async (p) => await p.locator(".plate-ask, .chef-ask, .ask-back, .old-plate").count() === 0 && !/Your plate is not empty|Start a new plate/.test(await h.main(p));
   const together = async (p) => { await p.getByRole("button", { name: "Put them together" }).click(); await p.waitForTimeout(1000); };
   // ---- a recipe from Recipes
   let p = await h.open({ seed: seedRec });
   await toRecipe(p); await change(p);
   let s = await h.st(p);
-  ok(await calm(p) && names(s) === "Rice, Chicken breast" && kept(s).length === 1, "AC10, AC12: a recipe: its own plate at once, no screen; my plate is a Draft in My recipes");
-  ok((await say(p)).startsWith(`${NAME} was on your Plate. You put Chicken and rice bowl on the Plate, so this is a new plate. ${NAME} is saved in My recipes as a Draft. No meal and day were chosen for it`), "AC10: the message: " + await say(p));
+  ok(await calm(p) && names(s) === "Rice, Chicken breast" && kept(s).length === 1, "AC10, AC12, changed by DT382: a recipe: its own plate at once, no screen; my plate is in My recipes");
+  ok((await say(p)).startsWith(`${NAME} was on your Plate. You put Chicken and rice bowl on the Plate, so this is a new plate. ${NAME} is saved in My recipes. No meal and day were chosen for it`), "AC10: the message: " + await say(p));
   await together(p); s = await h.st(p);
-  ok(s.items.length === 5 && s.items.slice(3).every((i) => i.dish && i.dish.title === "Chicken and rice bowl") && !s.items.slice(0, 3).some((i) => i.dish) && !s.oldPlate && !s.title && !kept(s).length, "AC10b: Put them together: the recipe joins my foods as one dish, the plate keeps its name, the Draft copy is gone");
+  ok(s.items.length === 5 && s.items.slice(3).every((i) => i.dish && i.dish.title === "Chicken and rice bowl") && !s.items.slice(0, 3).some((i) => i.dish) && !s.oldPlate && !s.title && !kept(s).length && s.meals.some((m) => m.id === s.draftId && m.items.length === 5), "AC10b, changed by DT382: Put them together: the recipe joins my foods as one dish, the plate keeps its name; the plate in My recipes follows it, five foods");
   await toRecipe(p); await change(p); s = await h.st(p);
-  ok(await calm(p) && names(s) === "Rice, Chicken breast" && s.meals.some((m) => m.draft && m.items.length === 5), "AC10: the recipe again: a new plate at once, and the plate of five foods is a Draft");
+  ok(await calm(p) && names(s) === "Rice, Chicken breast" && s.meals.some((m) => m.items.length === 5), "AC10, changed by DT382: the recipe again: a new plate at once, and the plate of five foods is in My recipes");
   await p.context().close();
   // the same recipe onto a plate that is it, as it stands: nothing new starts, nothing is saved
   p = await h.open({ foods: [], seed: seedRec }); await toRecipe(p); await change(p); await toRecipe(p); await change(p); s = await h.st(p);
@@ -49,7 +49,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
   p = await h.open({ planned: {} });
   await h.tab(p, "Plan"); await p.locator("main button").filter({ hasText: /Sat\s*14|^14/ }).first().click().catch(() => {}); await p.waitForTimeout(700);
   const add = p.getByRole("button", { name: "Add what you ate" }); if (await add.count()) { await add.first().click(); await p.waitForTimeout(1200); s = await h.st(p);
-    ok(s.items.length === 0 && kept(s).length === 1 && new RegExp(`^${NAME} was on your Plate\\. ${NAME} is saved in My recipes as a Draft\\.`).test(await say(p)) && await p.locator(".plate-note-go").count() === 0, "nothing lost: Add what you ate with foods on the Plate: the meal opens empty, my plate is a Draft, and the message says so: " + await say(p)); }
+    ok(s.items.length === 0 && kept(s).length === 1 && new RegExp(`^${NAME} was on your Plate\\. ${NAME} is saved in My recipes\\.`).test(await say(p)) && await p.locator(".plate-note-go").count() === 0, "nothing lost, changed by DT382: Add what you ate with foods on the Plate: the meal opens empty, my plate is in My recipes, and the message says so: " + await say(p)); }
   else ok(false, "Add what you ate is on a day gone by: " + (await h.main(p)).slice(0, 300));
   await p.context().close();
   // ---- Chef Mealan's idea from the chat
@@ -66,7 +66,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
   const addBanana = async (p) => { await require("./foods.cjs")(p); await p.evaluate(() => { const bs = [...document.querySelectorAll("button")].filter((b) => /^Add to meal$/.test(b.textContent.trim())); let best = null, len = 1e9; for (const b of bs) { let e = b.parentElement; for (let i = 0; i < 5 && e; i++, e = e.parentElement) if (/Banana/.test(e.textContent)) { if (e.textContent.length < len) { len = e.textContent.length; best = b; } break; } } best && best.click(); }); await p.waitForTimeout(1200); };
   p = await h.open({ foods: [], seed: oldSeed });
   await addBanana(p); s = await h.st(p);
-  ok(await calm(p) && names(s) === "Skyr, Oats, Banana" && !s.meals.length && await p.locator(".plate-since").count() === 0, "AC16: a banana from Foods onto Saturday's plate joins it, nothing asked, nothing saved; the line is gone");
+  ok(await calm(p) && names(s) === "Skyr, Oats, Banana" && s.meals.length === 1 && s.meals[0].id === s.draftId && s.meals[0].items.length === 3 && await p.locator(".plate-since").count() === 0, "AC16, changed by DT382: a banana from Foods onto Saturday's plate joins it, nothing asked; the plate in My recipes follows it; the line is gone");
   await p.context().close();
   p = await h.open({ foods: [], seed: seedRec });
   await toRecipe(p); await change(p);

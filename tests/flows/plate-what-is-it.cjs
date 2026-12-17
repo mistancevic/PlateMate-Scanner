@@ -83,13 +83,13 @@ const U = "http://127.0.0.1:3239";
     ok(parts.includes("Chicken breast, cooked:Main") && parts.includes("Vanilla ice cream:Sweet finish"), "Both: the chicken in Main, the ice cream in Sweet finish: " + parts.join(", "));
 
     // ---- a craving sets it; Chef Mealan gets the chips ----
-    await page.locator(".plate-empty-link").click(); await page.waitForTimeout(200); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(600);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(600);
     // Changed by story DT301 (0.3.149, board Stories223): the dishes and foods show on Find ideas, which asks Chef Mealan too
     // Changed by story DT308.3 (0.3.154, board Stories236): the craving is typed in Chef Mealan's chat, through his round icon
     await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(400); await page.locator(".pc-input input").fill("chocolate daam"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
     await page.locator(".pc-card .pc-add").first().click(); await page.waitForTimeout(900);
     ok(/Sweet, a DaaM/.test(await page.locator(".plan-line").textContent()), "chocolate daam, his idea taken: the plate is a DaaM");
-    await page.locator(".plate-empty-link").click(); await page.waitForTimeout(200); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(600);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(600);
     await require("./chef.cjs").now(page, 0) /* changed by DT370 */; await page.waitForTimeout(400); await page.locator(".pc-input input").fill("tiramisu"); await page.locator(".pc-input input").press("Enter"); await page.waitForTimeout(1200);
     const t = asked[asked.length - 1]?.tastes;
     ok(t && JSON.stringify(t.likes) === JSON.stringify(["Vanilla", "Chocolate"]) && JSON.stringify(t.rather_not) === JSON.stringify(["Sour", "Spicy"]) && t.own_words === "keep the chocolate flavour", "Chef Mealan is asked with the chips and your words: " + JSON.stringify(t));

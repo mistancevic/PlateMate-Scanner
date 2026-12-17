@@ -101,7 +101,7 @@ const DAY = "2026-11-15";
     if (W === 360) { await p.setViewportSize({ width: 360, height: 740 }); }
     await toToday(p);
     // changed by DT377 (0.4.11, AC10): the dot stands on Plate; the sheet and its tile A meal are gone
-    ok(await p.locator(".open-block, .open-line").count() === 0 && await p.locator('nav [data-nav="plate"] .chef-dot').count() === 1 && await p.locator('nav [data-nav="chef"] .chef-dot').count() === 0, "DT373 AC7, DT377 AC10: no strip Open; Plate carries the dot" + at);
+    ok(await p.locator(".open-block, .open-line").count() === 0 && await p.locator('nav [data-nav="plate"] .chef-dot').count() === 0 /* changed by DT382: nothing is unsaved, no dot */ && await p.locator('nav [data-nav="chef"] .chef-dot').count() === 0, "DT373 AC7, DT377 AC10, changed by DT382: no strip Open; no dot on Plate" + at);
     await p.context().close();
   }
   // ---- AC10: Srpski and German at 360 px

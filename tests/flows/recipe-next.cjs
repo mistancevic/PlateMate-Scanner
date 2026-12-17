@@ -29,9 +29,9 @@ const start = require("./plate157.cjs"), more = require("./more.cjs");
     ok(ways.join("|") === "Photo of a meal or a pack|From my past meals|From My recipes", "AC1: + Add foods: the third row stands under From my past meals: " + ways.join(" | "));
     // ---- AC2 ----
     await p.locator(".way-recipes").click(); await p.waitForTimeout(400);
-    const names = (await p.locator(".recipes-box .row-text > b").allTextContents()); ok(names.join("|") === "Tzatziki|Lentil soup|Overnight oats|Salmon with rice", "AC2: my recipes, newest first, the Draft too, the coach's not: " + names.join(" | "));
+    const names = (await p.locator(".recipes-box .row-text > b").allTextContents()); ok(names.join("|") === "Tzatziki|Lentil soup|Overnight oats|Salmon with rice", "AC2: my recipes, newest first, the Draft of before too, the coach's not: " + names.join(" | "));
     const lines = (await p.locator(".recipes-box .row-text > small").allTextContents()).map(clean);
-    ok(lines[0] === "125 kcal · PD 8.3 · 1 of 4" && /^\d+ kcal · PD \d+\.\d · 1 of 3$/.test(lines[1]) && /^\d+ kcal · PD \d+\.\d$/.test(lines[2]) && / · Draft$/.test(lines[3]), "AC2: one serving's kcal and PD, how many it makes, Draft: " + lines.join(" | "));
+    ok(lines[0] === "125 kcal · PD 8.3 · 1 of 4" && /^\d+ kcal · PD \d+\.\d · 1 of 3$/.test(lines[1]) && /^\d+ kcal · PD \d+\.\d$/.test(lines[2]) && /^\d+ kcal · PD \d+\.\d$/.test(lines[3]), "AC2: one serving's kcal and PD, how many it makes; changed by DT382: no Draft: " + lines.join(" | "));
     ok(await row(p, "m-le").locator("img.meal-thumb").count() === 1 && await row(p, "m-tz").locator(".recipe-tile-blank").count() === 1, "AC2: each with its picture, the knife and fork without one");
     const r = await row(p, "m-tz").boundingBox(), b = await row(p, "m-tz").locator(".row-add").boundingBox(); ok(clean(await row(p, "m-tz").locator(".row-add").textContent()) === "Add" && r.x + r.width - (b.x + b.width) < 12 && b.height >= 32, "AC2: + Add on the right");
     // ---- AC3, AC4 ----

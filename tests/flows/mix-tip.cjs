@@ -66,7 +66,7 @@ seed.items = [];
   await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
   await require("./line.cjs")(page); await page.getByRole("button", { name: "Regular meal" }).click(); await page.waitForTimeout(200);
   await require("./close-meal.cjs")(page); // DT371: the sheet closes before Empty plate
-  await page.getByRole("button", { name: /Empty plate/ }).click().catch(() => {}); await page.getByRole("button", { name: /Tap again to empty/ }).click().catch(() => {}); await page.waitForTimeout(300);
+  await page.locator(".topbar .new-plate").click().catch(() => {}); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(300);
   await (await require("./more.cjs")(page, "manual")).click(); await page.waitForTimeout(400);
   const sheet = page.locator(".modal").last();
   await sheet.locator("input").first().fill("Shop biscuit");
@@ -101,7 +101,7 @@ seed.items = [];
   // JOURNEY INVARIANT: Fit to my target keeps the person's foods. A plate already on or above the target moves nothing and swaps nothing.
   await page.locator(".helper").getByRole("button", { name: /^Close$/ }).first().click().catch(() => {}); await page.waitForTimeout(300);
   await require("./chef.cjs").toPlate(page); await page.waitForTimeout(300);
-  await page.getByRole("button", { name: /Empty plate/ }).click().catch(() => {}); await page.getByRole("button", { name: /Tap again to empty/ }).click().catch(() => {}); await page.waitForTimeout(300);
+  await page.locator(".topbar .new-plate").click().catch(() => {}); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(300);
   await (await require("./more.cjs")(page, "manual")).click(); await page.waitForTimeout(400);
   const sheet3 = page.locator(".modal").last();
   await sheet3.locator("input").first().fill("Tomato sauce, no added sugar");
@@ -121,7 +121,7 @@ seed.items = [];
 
   // A counted food: a bar typed in with a 45 g serving shows its PD on the label check, counts in the fit lines, and lands on whole bars on the plate
   await page.getByRole("button", { name: /Back/ }).first().click().catch(() => {}); await page.waitForTimeout(300);
-  await page.getByRole("button", { name: /Empty plate/ }).click().catch(() => {}); await page.getByRole("button", { name: /Tap again to empty/ }).click().catch(() => {}); await page.waitForTimeout(300);
+  await page.locator(".topbar .new-plate").click().catch(() => {}); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(300);
   await (await require("./more.cjs")(page, "manual")).click(); await page.waitForTimeout(400);
   const sheet4 = page.locator(".modal").last();
   await sheet4.locator("input").first().fill("Protein bar 50%");

@@ -81,7 +81,7 @@ const READ = { dish: "Schnitzel with roasted potatoes", foods: [
     const noServed = (await page.evaluate(() => { const m = document.querySelector("main").cloneNode(true); m.querySelectorAll(".sv-plate").forEach((x) => x.remove()); return m.textContent; })).replace(/\s+/g, " ");
     ok(!/Your day/.test(noServed) && !/eating window/.test(noServed), "no eating-window check while exploring");
     ok((await st()).feedback.length === before, "nothing logged");
-    await page.locator(".plate-empty-link").click(); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(500);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(500);
     // ---- the pencil block on Exploring first: a camera photo is Exploring too ----
     await require("./just-looking.cjs")(page);
     await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
@@ -93,7 +93,7 @@ const READ = { dish: "Schnitzel with roasted potatoes", foods: [
     const s2 = await st();
     ok(s2.photo?.who === "idea" && s2.pick === "exploring" && await page.locator(".mp-say").getByRole("button", { name: "Save as an idea" }).count() === 1, "B150: Don't count it: the idea's buttons show");
     // ---- 0.3.65: Exploring in the pencil box on a meal of the plan too ----
-    await page.locator(".plate-empty-link").click(); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(400);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(400);
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(900);
     await page.getByRole("tab").filter({ hasText: /28/ }).first().click(); await page.waitForTimeout(600);
     await page.locator(".past-add .past-plate").filter({ hasText: "Lunch" }).getByRole("button", { name: "Add what you ate" }).click(); await page.waitForTimeout(1000);

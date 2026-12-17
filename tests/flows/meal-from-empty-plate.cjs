@@ -38,12 +38,13 @@ seed.items = [];
     const sub = page.locator(".step-head p, .step-head small").first();
     const box = await sub.boundingBox(); if (!box || box.height > 24) throw new Error("the sub line wraps: " + (box && box.height));
     const ways = (await page.locator(".add-more .add-ways .pill").allTextContents()).map((x) => x.trim()); if (ways.join(" | ") !== "Photo of a meal or a pack | From my past meals") throw new Error("ways: " + ways.join(" | "));
-    if (!/Empty plate/.test(await page.locator(".plate-card .plate-empty-end").textContent()) || /Empty plate/.test(await page.locator(".plate-card .card-top").textContent())) throw new Error("Empty plate is not at the end of the card (DT372)");
+    // changed by DT382 (0.4.17): Empty plate is gone; New plate stands in the top bar
+    if (await page.locator(".plate-empty-link").count() || !(await page.locator(".topbar .new-plate").count())) throw new Error("New plate is not in the top bar (DT382)");
   });
-  await step("empty plate asks twice, then empties", async () => {
-    await click(/Empty plate/i); await click(/Sure\? Empty it/i);
-    const n = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.length); if (n !== 0) throw new Error("items left: " + n);
-    if (await page.getByRole("button", { name: /Empty plate/ }).count() !== 0) throw new Error("Empty plate still shown on an empty plate");
+  await step("New plate empties the Plate, the plate stays in My recipes (changed by DT382)", async () => {
+    await page.locator(".topbar .new-plate").click(); await page.waitForTimeout(600);
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); if (st.items.length !== 0) throw new Error("items left: " + st.items.length);
+    if (st.meals.length !== 1 || st.meals[0].items.length !== 2) throw new Error("the plate I left is not in My recipes: " + st.meals.length);
   });
   await step("add first food again", async () => { await page.locator(".row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
   await step("add second food again", async () => { await (await require("./more.cjs")(page)).fill("Oats"); await page.waitForTimeout(300); await page.locator(".add-more .row-food").first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(300); });
@@ -69,10 +70,9 @@ seed.items = [];
   });
   if (where !== "plate") await step("the meal waits on Today", async () => { if (!/Ready to eat|Cooked, ready to eat/.test(await page.locator("body").innerText())) throw new Error("Today does not say the meal is ready to eat"); if ((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.length)) !== 0) throw new Error("it was logged before I ate it"); });
   await step("I ate it", async () => { await CE.ate(page); if ((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.filter((f) => f.status === "eaten").length)) !== 1) throw new Error("the meal is not logged"); });
-  await step("How was it?", async () => { await CE.how(page, { open: true }); if ((await page.locator(".pm-form-title").innerText()).trim() !== "How was it?") throw new Error("the meal's page does not ask How was it?"); if (!/How much did you eat\?/.test(await page.locator(".pm-form").innerText()) || !/Save in My recipes/.test(await page.locator(".pm-form").innerText())) throw new Error("how much, or Save in My recipes, is missing"); });
+  await step("How was it?", async () => { await CE.how(page, { open: true }); if ((await page.locator(".pm-form-title").innerText()).trim() !== "How was it?") throw new Error("the meal's page does not ask How was it?"); if (!/How much did you eat\?/.test(await page.locator(".pm-form").innerText()) || /Save in My recipes/.test(await page.locator(".pm-form").innerText())) throw new Error("changed by DT382: the plate is in My recipes from its first food, so the page does not ask to save it; how much, or Save in My recipes, is missing"); });
   await step("rate", () => page.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click());
-  await step("save in My recipes", () => page.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click());
-  await step("save", async () => { await page.locator(".pm-save-changes").click(); await page.waitForTimeout(900); const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); if (st.meals.length !== 1 || !st.feedback[0].taste || st.feedback[0].recipeId !== st.meals[0].id) throw new Error("not saved: " + st.meals.length + " recipes"); });
+  await step("save", async () => { await page.locator(".pm-save-changes").click(); await page.waitForTimeout(900); const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); if (st.meals.length !== 2 || !st.feedback[0].taste) throw new Error("not saved: " + st.meals.length + " recipes"); }); // changed by DT382: the plate I left and this one, each in My recipes from its first food
   console.log("feedback:", JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.map((f) => [f.meal.title, f.moment, f.dayType, f.meal.items.length]))));
   console.log(errs.join("\n") || "no page errors");
   await b.close(); server.kill();

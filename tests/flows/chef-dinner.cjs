@@ -127,8 +127,10 @@ const STEPS = { steps: [
   // changed by DT312 (0.3.201): the one cook, I ate it › on Today, then How was it? › on the meal's card
   await CE.all(p2); await CE.how(p2, { open: true });
   ok(/Yeast fritters/.test(await text(p2, ".past-meal h3")), "DT94, DT312: the meal's page shows the name set on the Plate");
-  ok(await p2.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).count() === 1, "DT90: a name you typed: Save in My recipes is offered, not This card points at it");
-  await p2.locator(".pm-form").getByRole("button", { name: "Good", exact: true }).click(); await p2.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click();
+  // changed by DT382 (0.4.17, product model 3.6, R6): a recipe on the Plate given a name of its own is a new recipe by itself, so
+  // the meal's page asks nothing about saving it
+  ok(await p2.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).count() === 0, "DT90, changed by DT382: a name you typed: the recipe is saved by itself; nothing is asked");
+  await p2.locator(".pm-form").getByRole("button", { name: "Good", exact: true }).click();
   await p2.locator(".pm-save-changes").click(); await p2.waitForTimeout(1300);
   s = await st(p2);
   ok(s.meals.length === 2 && s.meals[0].title === "Yeast fritters" && s.meals[0].basedOn?.id === "fritters" && s.meals[1].title === "Fritters", "DT90: Yeast fritters saved as its own recipe, adapted from Fritters; Fritters as it was");

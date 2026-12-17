@@ -27,7 +27,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   await h.readIt(p);
   let m = await h.main(p);
   ok(/This is what I see in your photo\./.test(m) && await p.locator(".photo-check-row").count() === 2 && await p.getByRole("button", { name: "Add to my plate" }).count() === 1 && await p.locator(".plate-ask").count() === 0 && /Back to the camera/.test(m), "E2, changed by DT379: Read the plate: what Chef Mealan sees, on the photo screen, with Add to my plate; Back to the camera stays");
-  let s = await h.st(p); ok(names(s) === "Skyr, Oats, Banana" && !s.photo && s.meals.length === 0, "E2: nothing has landed yet");
+  let s = await h.st(p); ok(names(s) === "Skyr, Oats, Banana" && !s.photo && s.meals.length === 1 && s.meals[0].id === s.draftId && s.meals[0].items.length === 3, "E2: nothing has landed yet; changed by DT382: my plate is in My recipes, as itself");
   await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1000);
   s = await h.st(p); m = await h.main(p);
   ok(names(s) === "Skyr, Oats, Banana, Chicken breast~, Rice~", "E3: the photo's foods joined, marked ~: " + names(s));
@@ -44,7 +44,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)), "E4: an older photo (Saturday 15:57) on the photo screen: the meal line still says Sunday's dinner (changed by DT371: no word Planned; the tag says it)");
   await h.readIt(p); await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1000);
   s = await h.st(p);
-  ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan" && s.pick === "meal:dinner" && (await h.plan(p))["2026-11-15"]?.dinner?.items.length === 5, "E4: after Add to my plate the meal line still says the meal I set, In Plan; changed by B151: the planned Dinner holds the joined foods too");
+  ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "New" /* changed by DT382: the tag is New or My recipe */ && s.pick === "meal:dinner" && (await h.plan(p))["2026-11-15"]?.dinner?.items.length === 5, "E4: after Add to my plate the meal line still says the meal I set, In Plan; changed by B151: the planned Dinner holds the joined foods too");
   ok(await p.locator(".chef-ask").count() === 0 && !/Did you eat it\?|Saturday/.test(await h.main(p)) && names(s) === "Skyr, Oats, Banana, Chicken breast~, Rice~", "E4: nothing asks about the photo's day; the foods joined");
   await p.context().close();
   // no meal set, an older photo joined: its day and time are the guess only when I say Ate it
@@ -71,7 +71,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   p = await h.open(); await toRead(p);
   await put(p);
   m = await h.main(p); s = await h.st(p);
-  ok(await p.locator(".plate-ask, .ask-back").count() === 0 && s.items.length === 5 && s.meals.some((x) => x.draft && x.title === "Skyr, Oats and 1 more") && /Skyr, Oats and 1 more was on your Plate\. You put Margherita pizza on the Plate, so this is a new plate\./.test(m), "E10, changed by DT379: the pizza on its own plate at once; my plate is a Draft; the message says so");
+  ok(await p.locator(".plate-ask, .ask-back").count() === 0 && s.items.length === 5 && s.meals.some((x) => !x.draft && x.title === "Skyr, Oats and 1 more") /* changed by DT382: no Draft */ && /Skyr, Oats and 1 more was on your Plate\. You put Margherita pizza on the Plate, so this is a new plate\./.test(m), "E10, changed by DT379 and DT382: the pizza on its own plate at once; my plate is in My recipes; the message says so");
   ok(s.items.every((i) => !/Skyr|Oats|Banana/.test(i.food.name)) && !s.pick && /^Choose a meal and a day\b/.test(await h.line(p)), "E12: only the recipe is on the plate, with no meal set");
   await p.getByRole("button", { name: "Put them together" }).click(); await p.waitForTimeout(1200);
   s = await h.st(p);

@@ -47,7 +47,7 @@ async function viaPencil(page, meal) {
   }
   if (await page.locator(".meal-sheet").count()) await page.locator(".meal-sheet .plan-line-close").click().catch(() => {});
   // eaten: the plate is that meal now; the next plate starts empty, as after I ate it on Today before (the meal stays)
-  if (now.eaten) { const e = page.locator(".plate-empty-link").first(); if (await e.count()) { await e.click(); await wait(page, 300); if (await e.count()) await e.click(); await wait(page, 600); } }
+  if (now.eaten) { const e = page.locator(".topbar .new-plate").first(); if (await e.count()) { await e.click(); await wait(page, 600); } } // changed by DT382: New plate, not Empty plate
   await wait(page, 300); await page.locator('nav [data-nav="home"]').click(); await wait(page, 1500);
   // a meal ahead is planned: I ate it on Today eats it, as before
   if (!now.eaten && now.planned) { const b = page.locator("main").getByRole("button", { name: /^I ate it/ }).first(); if (await b.count()) { await b.click(); await wait(page, 1500); } }
@@ -109,7 +109,8 @@ async function how(page, o = {}) {
   if (o.taste) await page.locator(".pm-form").getByRole("button", { name: o.taste, exact: true }).click();
   if (o.note) await page.locator(".pm-notes textarea").fill(o.note);
   if (o.recipe) await page.locator(".pm-recipe").getByRole("button", { name: o.recipe, exact: true }).click();
-  if (o.keep) { await page.locator(".pm-recipe").getByRole("button", { name: "Yes, save it" }).click(); await wait(page, 200);
+  // changed by DT382 (0.4.17): a plate is in My recipes from its first food, so the meal's page asks only for a dish that is not
+  if (o.keep && await page.locator(".pm-recipe").getByRole("button", { name: "Yes, save it" }).count()) { await page.locator(".pm-recipe").getByRole("button", { name: "Yes, save it" }).click(); await wait(page, 200);
     if (typeof o.keep === "number") { await page.getByRole("button", { name: /It makes more than one/ }).click(); await wait(page, 200); await page.locator(".pm-makes input").first().fill(String(o.keep)); if (o.unit) await page.locator(".pm-makes input").nth(1).fill(o.unit); } }
   if (o.tried) await page.locator(".pm-tried").getByRole("button", { name: o.tried, exact: true }).click();
   await page.locator(".pm-save-changes").click(); await wait(page, 1200);

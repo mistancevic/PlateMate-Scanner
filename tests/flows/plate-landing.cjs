@@ -62,7 +62,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     // changed by DT367 (0.4.1, finding F1): after + Add the block stays open with the list; ✕ folds it into the plate with foods drawn by DT308.7
     ok(await card.locator(".add-more .row-food").count() >= 1 && await card.locator(".add-more-open").count() === 0, "DT367 AC1: after + Add the block stays open");
     await card.locator(".add-more-top .icon").click(); await page.waitForTimeout(400);
-    ok((await card.locator(".card-top span").first().textContent()) === "On your plate" && !/Empty plate/.test(await card.locator(".card-top").textContent()) && /Empty plate/.test(await card.locator(".plate-empty-end").textContent()), "DT308.7: the card's top says only On your plate; changed by DT372: Empty plate stands alone at the end of the card");
+    ok((await card.locator(".card-top span").first().textContent()) === "On your plate" && !/Empty plate/.test(await card.locator(".card-top").textContent()) && await card.locator(".plate-empty-end").count() === 0 && await page.locator(".topbar .new-plate").count() === 1, "DT308.7: the card's top says only On your plate; changed by DT382: no Empty plate, New plate in the top bar");
     const order = [await top(".plate-card .readout"), await top(".plate-card .fit-top"), await top(".plate-card .rows .row-food, .plate-card .rows .swipe-fg"), await top(".plate-card .swipe-line"), await top(".plate-card .add-more-open")];
     ok(order.every((y, i) => i === 0 || y > order[i - 1]), "DT308.7: the order: the result, Fit to my target, the foods, the swipe line, + Add more to your plate (changed by DT312: the main step is pinned at the bottom of the screen, so it has no place in the order): " + order.map(Math.round).join(", "));
     const fitBtn = card.locator(".fit-top");
@@ -87,12 +87,12 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     await more.locator(".add-more-top .icon").click(); await page.waitForTimeout(300);
     ok(await card.locator(".add-more").count() === 0 && await card.locator(".add-more-open").count() === 1, "DT308.7: the X closes it again");
     // a plate that misses the target: Fit is the one solid blue button, with the hat
-    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Sure\? Empty it/ }).click(); await page.waitForTimeout(500);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(500);
     await find("Nutella");
     const fit2 = page.locator(".plate-card .fit-top");
     ok(/under your/.test(await page.locator(".plate-card .readout").first().textContent()) && /pill-primary/.test(await fit2.getAttribute("class")) && await fit2.locator("svg").count() === 1 && await fit2.evaluate((x) => getComputedStyle(x).backgroundColor) === "rgb(42, 114, 217)" && await fit2.evaluate((x) => getComputedStyle(x).color) === "rgb(255, 255, 255)", "DT310.3: the plate misses your target: Fit to my target is solid blue with white words, with Chef Mealan's hat");
     // a dish from your recipes: one row with its name and weight, its foods under it
-    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Sure\? Empty it/ }).click(); await page.waitForTimeout(500);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(500);
     await page.locator("nav.bottom-nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile").filter({ hasText: "Oat bowl with banana" }).click(); await page.waitForTimeout(600);
     await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(900);
@@ -102,7 +102,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     ok(fr.y >= db.y + db.height - 1 && fr.x > db.x, "DT308.3: the foods are under the dish's row, set in from it");
     ok(await page.locator(".plate-card .add-more-open").count() === 1, "DT308.7: a recipe on the plate has + Add more to your plate too");
     // DT310: a chosen chip is light blue with a dark blue border and a tick
-    await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Sure\? Empty it/ }).click(); await page.waitForTimeout(500);
+    await page.locator(".topbar .new-plate").click(); /* changed by DT382: New plate in the top bar, Empty plate is gone */ await page.waitForTimeout(500);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     await page.locator(".mp-button").click(); await page.waitForTimeout(1500);
     await page.locator("#camera-shutter-button").click(); await page.waitForTimeout(700);

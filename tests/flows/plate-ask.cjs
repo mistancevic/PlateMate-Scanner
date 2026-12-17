@@ -106,7 +106,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await page.getByText("Lentil soup").first().click(); await page.waitForTimeout(900);
   await page.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await page.waitForTimeout(900);
   s = await st();
-  ok(await page.locator(".plate-ask").count() === 0 && s.title === "Lentil soup" && s.meals.some((m) => m.draft && m.title === "Eggs and oats") && /Eggs and oats was on your Plate\. You put Lentil soup on the Plate/.test(await text(".plate-note")), "DT131, changed by DT379: a recipe asks nothing: its own plate, mine is a Draft in My recipes, the message says so");
+  ok(await page.locator(".plate-ask").count() === 0 && s.title === "Lentil soup" && s.meals.some((m) => !m.draft && m.title === "Eggs and oats") /* changed by DT382: no Draft */ && /Eggs and oats was on your Plate\. You put Lentil soup on the Plate/.test(await text(".plate-note")), "DT131, changed by DT379: a recipe asks nothing: its own plate, mine is a Draft in My recipes, the message says so");
   // an empty plate: no question
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1500);
   await shoot();

@@ -7,9 +7,10 @@
 // here is plain state in, state out, so the unit tests read it without a screen.
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { autoTitleOf, hasPlateSteps, plateOfRecipe, recipeOfPlate, recipeSig } from "./plateRecipe";
-import { isDishAsIs, keepPlate } from "./onePlate";
+import { isDishAsIs, keepPlate, nameOfFoods, nextName } from "./onePlate";
 import { EMPTY_PLATE, snapOf, swapOut, withSnap, type PlateSnap } from "./cooking";
-import { recipePhotosOf } from "./photos";
+import { recipePhotosOf, withRecipePhotos } from "./photos";
+import { itemToOpt, leanFood } from "./parts";
 
 export type PlateTag = "mine" | "new";
 // Chef Mealan's line under the foods while I edit: edit (a name, a photo, steps, portions), amount (with Keep both), food
@@ -30,13 +31,7 @@ export function plateTag(s: Pick<PilotState, "builder" | "meals">): PlateTag {
   return b?.door === "edit" && !!b.recipeId && s.meals.some((m) => m.id === b.recipeId) ? "mine" : "new";
 }
 
-// the name of a new one: the old name with 2, 3 and so on (Lentil soup, 2), never one that is taken
-export function nextName(title: string, taken: string[]): string {
-  const base = title.replace(/, \d+$/, "").trim() || title;
-  let n = 2;
-  while (taken.includes(`${base}, ${n}`)) n++;
-  return `${base}, ${n}`;
-}
+export { nextName };
 
 // The plate is a recipe as it stands, at any size: a recipe put on the Plate with nothing changed. Then it is that recipe:
 // no copy (R6)
@@ -51,8 +46,9 @@ export function savedAsIs(s: PilotState): Meal | undefined {
   }
   if (items.some((i) => i.dish)) return undefined;
   const ids = [s.fromRecipe, s.savedPlate?.id, s.photo?.saved].filter((x): x is string => !!x);
-  const t = named(s);
-  return s.meals.find((m) => (ids.includes(m.id) || (!!t && m.title === t)) && isDishAsIs(items, m.items) && (!t || m.title === t) && stepsSame(m));
+  const t = named(s), auto = nameOfFoods(items);
+  // with no name: the plate kept under its foods' name, the same foods and amounts (Undo on Today brings a plate back)
+  return s.meals.find((m) => (ids.includes(m.id) || (!!t && m.title === t) || (!t && m.title === auto)) && isDishAsIs(items, m.items) && (!t || m.title === t) && stepsSame(m));
 }
 
 // The plate in My recipes from its first food: made once, then it follows the plate (draftId links them). Not while a
@@ -67,9 +63,12 @@ export function syncPlate(s0: PilotState, now: string, newId: () => string): Pil
   const at = s0.draftId ? s0.meals.find((m) => m.id === s0.draftId) : undefined;
   if (!at) {
     if (s0.recorded) return s0;
-    if (savedAsIs(s0)) return s0;
+    const same = savedAsIs(s0);
+    // the same plate as one kept under its foods' name: it is that one again, and it follows the plate from here
+    if (same) return !named(s0) && same.title === nameOfFoods(s0.items) && mineMeal(same) ? { ...s0, draftId: same.id } : s0;
   }
-  const auto = autoTitleOf(s0.items);
+  // a plate with no name: its foods; from three on, the first two and a count (DT379)
+  const auto = nameOfFoods(s0.items);
   let s = s0;
   // a recipe's name on a changed plate: the new one takes the name with 2 (Lentil soup, 2)
   const t = named(s);
@@ -79,13 +78,21 @@ export function syncPlate(s0: PilotState, now: string, newId: () => string): Pil
   }
   const id = at?.id ?? newId();
   const dishId = s.items.find((i) => i.dish)?.dish?.id, from = s.meals.find((m) => m.id === (dishId ?? s.fromRecipe));
-  const flat: PilotState = { ...s, items: s.items.map((i) => (i.dish ? { ...i, dish: undefined } : i)) };
+  // a food marked optional stays out of the numbers: it is kept in the recipe's optional list, with those not on the plate
+  const flat: PilotState = { ...s, items: s.items.filter((i) => !i.optional).map((i) => (i.dish ? { ...i, dish: undefined } : i)) };
+  const opts = [...(s.optional ?? []), ...s.items.filter((i) => i.optional).map(itemToOpt)].map((o) => ({ name: o.name, written: o.written ?? "", ...(o.note ? { note: o.note } : {}), grams: o.grams, food: leanFood(o.food), ...(o.part ? { part: o.part } : {}) }));
   const next = recipeOfPlate(flat, { ...(at ?? {}), id, savedAt: at?.savedAt ?? now,
     ...(!at && from ? { basedOn: { id: from.id, title: from.title } } : {}),
     ...(s.builder?.dish ? { fromMeal: { key: s.builder.dish.key, title: s.builder.dish.title } } : {}) } as Meal, auto);
   if (!next) return s;
-  const { draft: _d, ...m } = next as Meal & { draft?: boolean };
-  if (at && recipeSig(at) === recipeSig(m as Meal) && at.portion === (m as Meal).portion) return s.draftId === id ? s : { ...s, draftId: id };
+  const { draft: _d, ...m0 } = next as Meal & { draft?: boolean };
+  // B152: a photo that went with the plate is the recipe's photo; a photo of one portion gives it that many portions
+  const jp = s.photo?.joined && s.photo.who !== "idea" && typeof s.photo.image === "string" ? s.photo : undefined;
+  const total = m0.items.reduce((n, i) => n + i.grams, 0), n = jp?.part?.n;
+  const m = { ...m0, optional: opts.length ? opts : undefined,
+    ...(jp ? withRecipePhotos([jp.image, ...recipePhotosOf(m0).filter((x) => x !== jp.image)].slice(0, 6)) : {}),
+    ...(n && n >= 1 && !s.makes ? { makes: { n, unit: "portions" }, portion: Math.round(total / n) } : {}) } as Meal;
+  if (at && recipeSig(at) === recipeSig(m) && at.portion === m.portion && JSON.stringify(at.optional ?? null) === JSON.stringify(m.optional ?? null)) return s.draftId === id ? s : { ...s, draftId: id };
   return { ...s, draftId: id, meals: at ? s.meals.map((x) => (x.id === id ? { ...(m as Meal), ...(at.draft ? { draft: at.draft } : {}) } : x)) : [m as Meal, ...s.meals] };
 }
 

@@ -101,7 +101,7 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
 
     // ---- AC6, changed by DT373 (0.4.7, board Stories325, AC7): no draft line on Today; Chef carries its dot (DT370)
     ({ ctx, p } = await open("/today", { foods: true }));
-    ok(await p.locator(".open-line").filter({ hasText: "Draft on the Plate" }).count() === 0 && await p.locator('nav [data-nav="plate"] .chef-dot').count() === 1, "AC6, DT373, DT377: no draft line on Today; Plate carries its dot");
+    ok(await p.locator(".open-line").filter({ hasText: "Draft on the Plate" }).count() === 0 && await p.locator('nav [data-nav="plate"] .chef-dot').count() === 0 /* changed by DT382: nothing is unsaved, no dot */, "AC6, DT373, DT377, changed by DT382: no draft line on Today; no dot on Plate");
     await ctx.close();
 
     // ---- AC7: Srpski and German at 360 px

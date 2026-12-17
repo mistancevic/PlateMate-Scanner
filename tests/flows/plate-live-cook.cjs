@@ -30,8 +30,8 @@ const PORT = "3572";
     await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(800); await closeMeal(p);
     if (check) {
       const e = await eaten(p);
-      ok(e.length === 1 && e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && (await p.locator(".plate-status").innerText()).trim() === "In Plan", "Given, changed by DT371: it is 13:50 and a tap on Lunch eats the plate at 13:45; the tag says In Plan");
-      ok(/^Prepare it › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()) && await p.locator(".prepare-it.pill-primary:not(.in-flow)").count() === 0, "AC1, changed by DT371: the end says Prepare it ›, a normal button that is not pinned, with Save it to My recipes under it");
+      ok(e.length === 1 && e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && (await p.locator(".plate-status").innerText()).trim() === "New" /* changed by DT382: the tag is New or My recipe */, "Given, changed by DT371: it is 13:50 and a tap on Lunch eats the plate at 13:45; the tag says In Plan");
+      ok(/^Prepare it ›$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()) && await p.locator(".prepare-it.pill-primary:not(.in-flow)").count() === 0, "AC1, changed by DT371 and DT382: the end says Prepare it ›, a normal button that is not pinned, and no Save it (it is in My recipes); with Save it to My recipes under it");
       ok(!/Prepare it again|Eat it/.test(await h.body(p)), "AC1: nothing says Prepare it again, and nothing says Eat it");
     }
     ok((await CE.start(p)) === "cook", "Prepare it › opens the cook");
@@ -62,13 +62,13 @@ const PORT = "3572";
   // ---- AC5: a portion: Half of it on the meal's page, of a dish that makes 2
   p = await toToday(false);
   await CE.ate(p); await CE.how(p, { open: true });
-  await p.locator(".pm-form").getByRole("button", { name: /^Half of it, \d+ g$/ }).click();
+  // changed by DT382 (0.4.17): the plate is in My recipes from its first food, one serving: the page offers Half a portion
+  await p.locator(".pm-form").getByRole("button", { name: /^Half a portion, \d+ g$/ }).click();
   await p.locator(".pm-form").getByRole("button", { name: "DaaM good", exact: true }).click();
-  await p.locator(".pm-keep").getByRole("button", { name: "Yes, save it" }).click(); await p.getByRole("button", { name: /It makes more than one/ }).click(); await p.locator(".pm-makes input").first().fill("2");
   await p.locator(".pm-save-changes").click(); await p.waitForTimeout(1200);
   e = await eaten(p); s = await h.st(p);
   ok(e.length === 1 && s.feedback.length === 1 && e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && Math.abs(grams(e[0].meal.items) - whole / 2) <= 1, `AC5: half of it, of a dish that makes 2: Lunch holds the one portion I ate, ${grams(e[0].meal.items)} g of ${whole} g`);
-  ok(s.meals[0]?.makes?.n === 2 && grams(s.meals[0].items) === whole, "AC5: the recipe says it makes 2, and keeps the whole of it, as for any cook");
+  ok(s.meals.length === 1 && grams(s.meals[0].items) === whole && await p.locator(".pm-keep").count() === 0, "AC5, changed by DT382: the recipe is in My recipes by itself and keeps the whole of it; nothing asks to save it");
   await p.context().close();
   // ---- AC6: cooked, not said yet: the dish waits on Today with I ate it ›, and Lunch holds it once
   p = await toToday(false);

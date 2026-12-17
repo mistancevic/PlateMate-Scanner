@@ -67,7 +67,8 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     await p.getByRole("button", { name: "Keep my steps" }).click(); await sleep(900);
     ok(await p.locator(".ps-makes").count() === 1 && /Makes/.test(await p.locator(".ps-makes").innerText()) && await stepsCard(p).locator(".st-field").count() === 3, "AC4: the Steps card holds Makes [ ] servings and the three steps, in the steps editor");
     let end = (await p.locator(".plate-end-recipe").innerText()).replace(/\s+/g, " ");
-    ok(/Save to My recipes/.test(end) && /Prepare it ›/.test(end), "AC4: the end under it reads Save to My recipes and Prepare it ›: " + end);
+    // changed by DT382 (0.4.17, product model 3.6): nothing asks to save; the end is Prepare it › and Open it in My recipes
+    ok(!/Save to My recipes/.test(end) && /Prepare it ›/.test(end) && /Open it in My recipes/.test(end), "AC4, changed by DT382: the end under it reads Prepare it › and Open it in My recipes: " + end);
     ok(await p.locator(".plate-end-live, .plate-end:not(.plate-end-recipe)").count() === 0, "AC4: the plate's own end is not there twice");
     // ---- AC5: Makes 4, each portion ----
     await p.locator(".ps-makes input").fill("4"); await sleep(700);
@@ -79,63 +80,42 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     const txt = await main(p);
     ok(!/is an ingredient, not a food/.test(txt) && !/is over a portion of/.test(txt) && await p.locator(".gate-big").count() === 0, "AC5: no ingredient warning for the oil and no portion limit");
     ok(JSON.stringify(s.steps) === JSON.stringify(["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."]) && s.makes?.n === 4, "AC13: the steps and Makes are the plate's, saved in the moment");
-    // ---- AC6: the draft in My recipes ----
-    let draft = s.meals.find((m) => m.draft);
-    ok(draft && draft.steps.length === 3 && draft.makes?.n === 4 && draft.items.length === 3 && s.draftId === draft.id, "AC6: a plate with steps not saved is a draft in My recipes, with its foods, steps and Makes");
+    // ---- AC6, changed by DT382 (0.4.17, product model 3.6): no Draft. The plate is in My recipes from its first food ----
+    let draft = s.meals.find((m) => m.id === s.draftId);
+    ok(draft && !draft.draft && draft.steps.length === 3 && draft.makes?.n === 4 && draft.items.length === 3, "AC6, changed by DT382: the plate with steps is in My recipes, with its foods, steps and Makes, no Draft");
     await shot(p, "steps");
     await reopen(p, "/my-recipes");
-    let tile = p.locator(".recipe-tile-draft");
-    ok(await tile.count() === 1 && (await tile.locator(".tile-draft-tag").innerText()).trim() === "Draft", "AC6, AC13: after the app is opened again the draft's card is in My recipes, Draft on its picture");
-    const tag = await tile.locator(".tile-draft-tag").boundingBox(), tb = await tile.boundingBox();
-    ok(tag && tb && tb.x + tb.width - (tag.x + tag.width) <= 16 && tag.y - tb.y <= 16, "AC6: Draft stands in the top right corner of the picture");
-    ok(/3 foods, 3 steps · Finish it on the Plate/.test(await tile.innerText()), "AC6: its line: 3 foods, 3 steps · Finish it on the Plate");
+    let tile = p.locator(".recipe-tile").filter({ hasText: /^Chicken|Chicken/ });
+    ok(await tile.count() === 1 && await p.locator(".tile-draft-tag, .recipe-tile-draft").count() === 0, "AC6, AC13, changed by DT382: after the app is opened again it is in My recipes, a normal card");
     await shot(p, "draft-card");
     // a new plate does not remove it
-    await tab(p, "Plate"); await p.getByRole("button", { name: /Empty plate/ }).first().click(); await sleep(300); await p.getByRole("button", { name: /Sure\? Empty it|Tap again to empty/ }).first().click(); await sleep(900);
+    await tab(p, "Plate"); await p.locator(".topbar .new-plate").click(); await sleep(900); // changed by DT382: New plate, not Empty plate
     s = await st(p);
-    ok(s.items.length === 0 && !s.steps && !s.draftId && s.meals.filter((m) => m.draft).length === 1, "AC6: a new plate does not remove the draft; the plate lets go of its steps");
+    ok(s.items.length === 0 && !s.steps && !s.draftId && s.meals.some((m) => m.id === draft.id), "AC6: a new plate does not remove it; the plate lets go of its steps");
     ok(await p.locator(".ps-makes").count() === 0 && await p.locator(".plate-end-recipe").count() === 0, "AC6: the new plate is not a recipe");
-    // the whole card opens it on the Plate
-    await tab(p, "Recipes"); await p.locator(".recipe-tile-draft").click(); await sleep(1200);
-    ok(/\/plate/.test(p.url()) && /Your draft from My recipes\. Finish it, then Save to My recipes\./.test(await main(p)) && (await st(p)).items.length === 3, "AC6: a tap on the card opens the draft on the Plate, with its line");
+    // changed by DT382: its card opens its page; Edit recipe opens it on the Plate
+    await tab(p, "Recipes"); await tile.first().click(); await sleep(1000);
+    await p.getByRole("button", { name: "Edit recipe", exact: true }).first().click(); await sleep(1500);
+    ok(/\/plate/.test(p.url()) && (await st(p)).items.length === 3 && (await p.locator(".topbar .plate-status").innerText()).trim() === "My recipe", "AC6, changed by DT382: its page's Edit recipe opens it on the Plate, the tag My recipe");
     ok(await stepsCard(p).locator(".st-field").count() === 3 && await p.locator(".ps-makes input").inputValue() === "4", "AC6: the Steps card is open with its steps and Makes 4");
-    // Save to My recipes takes Draft off
-    await p.locator(".plate-end-recipe .rb-save").click(); await sleep(900);
-    s = await st(p);
-    const saved = s.meals.find((m) => m.id === draft.id);
-    ok(saved && !saved.draft && saved.makes?.n === 4 && saved.steps.length === 3 && s.meals.filter((m) => m.draft).length === 0, "AC6: Save to My recipes takes Draft off; the recipe saved makes 4");
-    end = (await p.locator(".plate-end-recipe").innerText()).replace(/\s+/g, " ");
-    ok(/Saved in My recipes/.test(end) && /Prepare it ›/.test(end), "AC4: once saved the end says Saved in My recipes, and Prepare it › stays: " + end);
-    await reopen(p, "/my-recipes");
-    ok(await p.locator(".recipe-tile-draft").count() === 0 && await p.locator(".tile-name").filter({ hasText: /^Chicken/ }).count() === 1, "AC13: opened again, the recipe is in My recipes once, no longer a draft");
     await ctx.close();
 
-    // ---- R4 on the Plate: the saved recipe changed there asks Update my recipe or Save as a new one ----
-    // (Edit recipe on a recipe's page keeps the page's own edit for now: Coach Milan 4 December, DT83's swap is not on the Plate yet)
+    // ---- R4, changed by DT382 (product model 3.6): in Edit recipe a change goes into the recipe at once, with Undo ----
     ({ ctx, p } = await open("/plate", { plate: bowl }));
     await stepsCard(p).getByRole("button", { name: "Write my own" }).click(); await sleep(300);
     await p.locator(".own-steps textarea").fill("Brown the chicken.\nAdd the rice."); await p.getByRole("button", { name: "Keep my steps" }).click(); await sleep(900);
-    await p.locator(".ps-makes input").fill("2"); await sleep(500);
-    await p.locator(".plate-end-recipe .rb-save").click(); await sleep(900);
+    await p.locator(".ps-makes input").fill("2"); await sleep(900);
     s = await st(p);
-    const mine = s.meals.find((m) => !m.draft && m.id !== "m-omelette");
-    ok(mine && s.builder?.door === "edit" && s.builder.recipeId === mine.id, "R4: once saved, the plate is that recipe of mine");
-    await stepsCard(p).locator(".st-add").click(); await sleep(300); await p.keyboard.type("Serve warm."); await p.locator(".ps-makes input").click(); await sleep(800);
+    const mine = s.meals.find((m) => m.id === s.draftId);
+    ok(mine && mine.steps.length === 2 && mine.makes?.n === 2, "R4: the plate with its steps is a recipe of mine by itself");
+    await p.goto(new URL("/my-recipes/" + mine.id, p.url()).href); await sleep(1300); await p.getByRole("button", { name: "Edit recipe", exact: true }).first().click(); await sleep(1500);
+    await stepsCard(p).locator(".st-add").click(); await sleep(300); await p.keyboard.type("Serve warm."); await p.locator(".ps-makes input").click(); await sleep(1200);
     end = (await p.locator(".plate-end-recipe").innerText()).replace(/\s+/g, " ");
-    ok(/Update my recipe/.test(end) && /Save as a new one/.test(end) && /Prepare it ›/.test(end), "R4, R6: changed, the end asks Update my recipe or Save as a new one, and Prepare it › stays: " + end);
+    s = await st(p);
+    ok(!/Update my recipe|Save as a new one/.test(end) && s.meals.find((m) => m.id === mine.id).steps.length === 3 && /The change is in/.test(await p.locator(".edit-line").innerText()), "R4, changed by DT382: a step goes into the recipe at once; nothing asks; Chef Mealan's line has Undo: " + end);
     await reopen(p, "/plate");
-    ok((await st(p)).steps?.length === 3 && /Update my recipe/.test(await p.locator(".plate-end-recipe").innerText()), "AC13: opened again, the change is still on the Plate");
-    await p.locator(".rb-update").click(); await sleep(900);
     s = await st(p);
-    ok(s.meals.find((m) => m.id === mine.id).steps.length === 3 && s.meals.filter((m) => !m.draft).length === 2, "R4: Update my recipe changes the recipe; no second one");
-    await p.locator(".ps-makes input").fill("3"); await sleep(500);
-    await p.locator(".rb-save-new").click(); await sleep(900);
-    s = await st(p);
-    const nw = s.meals.find((m) => m.id !== mine.id && m.id !== "m-omelette");
-    ok(nw && nw.makes?.n === 3 && nw.basedOn?.id === mine.id && s.meals.find((m) => m.id === mine.id).makes.n === 2, "R4: Save as a new one adds a recipe; the one I edited stays as it was");
-    await reopen(p, "/my-recipes");
-    s = await st(p);
-    ok(s.meals.length === 3 && s.meals.filter((m) => m.draft).length === 0, "AC13: opened again: three recipes, each once, no draft");
+    ok(s.meals.find((m) => m.id === mine.id).steps.length === 3 && s.meals.filter((m) => m.id !== "m-omelette").length === 1, "AC13: opened again, the change is in the recipe; no second one");
     await shot(p, "r4");
     await ctx.close();
 
@@ -151,17 +131,13 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(ph && Math.abs(ph.width / ph.height - 4 / 3) < 0.02, "AC2: the photo is 4:3: " + (ph && Math.round(ph.width) + "x" + Math.round(ph.height)));
     ok(await stepsCard(p).locator(".st-field").count() === 1 && await p.locator(".ps-makes input").inputValue() === "", "AC7: the Steps card is open: Makes [ ] servings and the first step to write");
     end = (await p.locator(".plate-end-recipe").count()) ? await p.locator(".plate-end-recipe").innerText() : "";
-    ok(/Save to My recipes/.test(end) && !/Prepare it/.test(end) && await p.locator(".plate-end-live, .prepare-it.pill-primary").count() === 0, "AC7: the end is Save to My recipes; Prepare it waits for a step: " + end);
+    ok(!/Save to My recipes/.test(end) && !/Prepare it/.test(end) && await p.locator(".plate-end-live, .prepare-it.pill-primary").count() === 0, "AC7, changed by DT382: no Save to My recipes; Prepare it waits for a step: " + end);
     await shot(p, "prep-steps");
     await stepsCard(p).locator(".st-field").first().click(); await p.keyboard.type("Stir the oats into the skyr."); await p.locator(".ps-makes input").click(); await sleep(600);
     await p.locator(".ps-makes input").fill("1"); await sleep(600);
     s = await st(p);
-    draft = s.meals.find((m) => m.draft);
-    ok(draft && draft.fromMeal?.key && draft.title === "Skyr oats" && (draft.photoSigs ?? []).some(Boolean), "AC6: the dish with a step is a draft in My recipes, with the dish's photo");
-    await p.locator(".rb-save").click(); await sleep(900);
-    s = await st(p);
-    const fromDish = s.meals.find((m) => m.id === draft.id);
-    ok(fromDish && !fromDish.draft && fromDish.steps.length === 1 && (fromDish.photoSigs ?? []).some(Boolean), "AC2: on Save the plate's photo is the recipe's photo");
+    const fromDish = s.meals.find((m) => m.id === s.draftId);
+    ok(fromDish && !fromDish.draft && fromDish.fromMeal?.key && fromDish.title === "Skyr oats" && fromDish.steps.length === 1 && (fromDish.photoSigs ?? []).some(Boolean), "AC6, AC2, changed by DT382: the dish with a step is in My recipes by itself, with the dish's photo as its photo");
     await reopen(p, "/my-recipes?list=meals");
     ok(/Has a recipe|Recipe/.test(await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().innerText()), "AC13: opened again, the dish leads to its recipe");
     // added by DT363 (0.4.0): in the one list (All) the dish saved as a recipe shows once, as the recipe
@@ -169,15 +145,16 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).count() === 0 && await p.locator(".recipe-tile:not(.dish-tile)").filter({ hasText: "Skyr oats" }).count() === 1, "DT363 AC1: in All the dish shows once, as its recipe");
     await ctx.close();
 
-    // ---- AC10: a door with foods on the Plate asks first; the plate before is kept ----
+    // ---- AC10, changed by DT382 (0.4.17): a Draft of before is a normal recipe; its page's Edit recipe opens it, with no
+    // question and no message about the plate before (DT382.4a); the plate before is in My recipes ----
     seed.meals = [omelette, { ...structuredClone(omelette), id: "m-draft", title: "Oat pancake", draft: true }];
     ({ ctx, p } = await open("/my-recipes", { plate: [it("x1", skyr, 150), it("x2", oats, 60)] }));
     seed.meals = [omelette];
-    await p.locator(".recipe-tile-draft").click(); await sleep(1000);
-    await sleep(200);
-    ok(await p.locator(".plate-ask").count() === 0 && /You opened Oat pancake to edit, so this is a new plate\./.test(await main(p)), "AC10, changed by DT379: no question first; the message says what I opened");
+    await p.locator(".recipe-tile").filter({ hasText: "Oat pancake" }).first().click(); await sleep(1000);
+    await p.getByRole("button", { name: "Edit recipe", exact: true }).first().click(); await sleep(1300);
+    ok(await p.locator(".plate-ask").count() === 0 && !/so this is a new plate/.test(await main(p)), "AC10, changed by DT379 and DT382: no question first, no message about the plate I had");
     s = await st(p);
-    ok(s.draftId === "m-draft" && s.items.length === 2 && s.meals.length === 3 && s.meals.some((m) => m.draft && m.id !== "m-draft" && m.items.length === 2) && s.oldPlate?.made === true, "AC10: the draft is on the Plate, and the plate before is kept in My recipes");
+    ok(s.builder?.door === "edit" && s.builder.recipeId === "m-draft" && s.items.length === 2 && s.meals.length === 3 && s.meals.some((m) => m.id !== "m-draft" && m.id !== "m-omelette" && m.items.length === 2), "AC10: the recipe is on the Plate in Edit recipe, and the plate before is in My recipes");
     await ctx.close();
 
     // ---- AC14: Srpski and German at 360 px ----
@@ -185,13 +162,12 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
       ({ ctx, p } = await open("/plate", { lang, width: 360, plate: bowl }));
       await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.steps = ["Korak jedan.", "Korak dva."]; s.makes = { n: 4, unit: "portions" }; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
       await reopen(p, "/plate");
-      const fit = await p.evaluate(() => [".ps-makes", ".ps-each", ".plate-end-recipe .rb-save", ".plate-end-recipe .rb-prepare", ".plate-own-photo .photo-add-row"].map((sel) => { const e = document.querySelector(sel); if (!e) return `${sel}: missing`;
+      const fit = await p.evaluate(() => [".ps-makes", ".ps-each", ".plate-end-recipe .rb-prepare", ".plate-own-photo .photo-add-row"].map((sel) => { const e = document.querySelector(sel); if (!e) return `${sel}: missing`;
         const r = e.getBoundingClientRect(); return r.right <= innerWidth && r.left >= 0 && e.scrollWidth <= e.clientWidth + 1 ? "" : `${sel}: cut (${e.innerText.trim()})`; }).filter(Boolean));
-      ok(fit.length === 0, `AC14: ${lang} at 360 px: Makes, Each portion, Save, Prepare it and Add a photo fit: ` + fit.join(" | "));
+      ok(fit.length === 0, `AC14: ${lang} at 360 px: Makes, Each portion, Prepare it and Add a photo fit (changed by DT382: no Save): ` + fit.join(" | "));
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `AC14: ${lang} at 360 px: nothing scrolls sideways`);
       await reopen(p, "/my-recipes");
-      const t = await p.locator(".recipe-tile-draft").evaluate((e) => { const a = e.querySelector(".tile-draft-tag").getBoundingClientRect(), l = e.querySelector(".tile-draft-line"); return { inside: a.right <= e.getBoundingClientRect().right, line: l.scrollWidth <= l.clientWidth + 1, text: l.innerText }; });
-      ok(t.inside && t.line, `AC14: ${lang} at 360 px: the draft's card fits: ${t.text}`);
+      ok(await p.locator(".recipe-tile-draft, .tile-draft-tag").count() === 0 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `AC14, changed by DT382: ${lang} at 360 px: My recipes has no Draft card, and nothing scrolls sideways`);
       await ctx.close();
     }
     ok(errs.length === 0, "no page errors: " + errs.join(" | "));

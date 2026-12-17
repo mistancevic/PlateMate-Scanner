@@ -92,7 +92,7 @@ const U = "http://127.0.0.1:3211";
   ok(JSON.stringify(await page.locator(".rq-steps .rp-step-part").allTextContents()) === JSON.stringify(["The base", "The filling", "The topping"]), "IM17: the steps part by part");
   await page.getByRole("button", { name: "Keep these steps" }).click(); await page.waitForTimeout(400);
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-  ok(JSON.stringify(st.meals[0].stepParts) === JSON.stringify(["Base", "Filling", "Filling", "Topping"]) && st.meals[0].optional?.[0]?.part === "Topping", "IM17: the parts are kept with the steps; the optional chocolate with its part");
+  const cake = st.meals.find((m) => m.title === "Protein cheesecake"); /* changed by DT382: found by its name, the Plate's own plate is in My recipes too */ ok(JSON.stringify(cake.stepParts) === JSON.stringify(["Base", "Filling", "Filling", "Topping"]) && cake.optional?.[0]?.part === "Topping", "IM17: the parts are kept with the steps; the optional chocolate with its part");
   await page.close();
 
   // ---- your own bowl, put into parts on the plate ----

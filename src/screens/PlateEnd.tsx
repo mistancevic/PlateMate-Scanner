@@ -12,7 +12,8 @@ export type PlateEndIn = {
   saved: boolean;
   // the name the recipe took when none was typed: the line under the buttons says so
   savedAs: string | null;
-  onSave: () => void; onPlan: () => void; onAte: () => void;
+  // DT382 (0.4.17): null when the plate is in My recipes already (from its first food): no Save it
+  onSave: (() => void) | null; onPlan: () => void; onAte: () => void;
   // B151 (0.3.171, board B151): the end of a plate you build yourself. The pencil already said whether it counts or is a
   // plan, so there is no question, no Plan it and no Ate it: Prepare it (null when the
   // plate has its own button to prepare it) and Save it to My recipes as the last step
@@ -40,7 +41,9 @@ export function plateEnd(given: PlateEndIn) {
     <div className="pa-row rv-q plate-end">
       <small className="pa-row-q">{w("plate.whatDoYouDo")}</small>
       <div className={`plate-end-btns${saved ? " has-saved" : ""}`} role="group" aria-label={w("plate.whatDoYouDo")}>
-        <button type="button" className="pill pill-small pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveIt")}</button>
+        {/* DT382 (0.4.17, product model 3.6, R9): Save it only for a plate not in My recipes yet (a photo just read); a plate
+            is in My recipes from its first food */}
+        {onSave && <button type="button" className="pill pill-small pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveIt")}</button>}
         <button type="button" className={`pill pill-small pe-plan${open === "plan" ? " on" : ""}`} aria-expanded={open === "plan"} onClick={onPlan}>{w("plate.planIt")}</button>
         <button type="button" className={`pill pill-small pe-ate${open === "ate" ? " on" : ""}`} aria-expanded={open === "ate"} onClick={onAte}>{w("plate.ateIt")}</button>
       </div>

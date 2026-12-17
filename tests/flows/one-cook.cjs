@@ -158,16 +158,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(/Which meal was it\?/.test(await body(p)) && await p.locator(".open-which .pcal-row").count() >= 3 && (await st(p)).feedback.length === 0, "DT312 AC11, B177 AC8: I ate it asks Which meal was it? in its line, before it logs");
     await p.locator(".open-which .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(2200);
     s = await st(p); f = s.feedback.find((x) => x.status === "eaten");
-    ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && (!f.recipeId || s.meals.some((m) => m.id === f.recipeId && m.draft)) && s.meals.filter((m) => !m.draft).length === 2 && s.meals.filter((m) => m.draft).length === 1, "DT312 AC11, changed by DT364 B: a tap on Lunch logs it as lunch; nothing is saved in My recipes by itself: the steps I wrote wait there as a Draft");
+    // changed by DT382 (0.4.17, product model 3.6): the plate with its steps is in My recipes from its first food, once, no Draft
+    ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && s.meals.filter((m) => !m.draft).length === 3 && s.meals.some((m) => !["m-burek", "m-om"].includes(m.id) && (m.steps ?? []).length === 4), "DT312 AC11, changed by DT382: a tap on Lunch logs it as lunch; the plate with the steps I wrote is in My recipes, once");
     await p.reload(); await p.waitForTimeout(1800); s = await st(p);
     ok(!/could not be read/.test(await body(p)) && s.feedback.filter((x) => x.status === "eaten").length === 1 && s.feedback[0].taste === "" && await p.locator(".today-meals .today-row.is-eaten").count() === 1, "B178 AC5: logged from the strip with Which meal was it?, the app closed and opened: no red message, the meal is there");
     await CE.how(p, { open: true });
-    ok(/Save in My recipes/.test(await main(p)) && await p.getByRole("button", { name: "Yes, save it" }).count() === 1, "DT312 AC15: a new dish: the meal's page offers Save in My recipes");
-    await p.getByRole("button", { name: "Yes, save it" }).click(); await p.waitForTimeout(300); await p.getByRole("button", { name: /It makes more than one/ }).click(); await p.waitForTimeout(300);
-    ok(await p.locator(".pm-makes input").count() === 2 && /It makes/.test(await p.locator(".pm-makes").innerText()), "DT312 AC15: with It makes N");
-    await p.locator(".pm-makes input").first().fill("2"); await p.getByRole("button", { name: "Good", exact: true }).click(); await p.locator(".pm-save-changes").click(); await p.waitForTimeout(1300);
     s = await st(p); const kept = s.meals.find((m) => !["m-burek", "m-om"].includes(m.id));
-    ok(!!kept && kept.makes?.n === 2 && kept.items.length === 2 && (kept.steps ?? []).length === 4 && !kept.draft && s.meals.length === 3, "DT312 AC15, DT364 B: Save: the dish is in My recipes once (its Draft taken off), it makes 2, with the steps written on the Plate");
+    ok(!/Yes, save it/.test(await main(p)) && !!kept && kept.items.length === 2 && (kept.steps ?? []).length === 4 && !kept.draft && s.meals.length === 3, "DT312 AC15, changed by DT382: the meal's page asks nothing about saving; the dish is in My recipes once, with the steps written on the Plate");
     await p.context().close();
 
     // ---- AC2, AC12: skyr and a banana, nothing to cook ----
@@ -183,10 +180,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await mainStep(p).click(); await p.waitForTimeout(1300); await buttonsOnly(p); await toEnd(p); await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
     await p.locator(".next-cook").getByRole("button", { name: "I ate it ›" }).click(); await p.waitForTimeout(1800);
     await CE.how(p, { open: true });
-    ok(await p.getByRole("button", { name: "Update my recipe" }).count() === 1 && await p.getByRole("button", { name: "Save as a new recipe" }).count() === 1 && await p.getByRole("button", { name: "Only this time" }).count() === 1, "DT312 AC15: a changed recipe for one plate asks Update my recipe, Save as a new recipe or Only this time");
-    await p.getByRole("button", { name: "Update my recipe" }).click(); await p.getByRole("button", { name: "Good", exact: true }).click(); await p.locator(".pm-save-changes").click(); await p.waitForTimeout(1300);
+    // changed by DT382 (0.4.17, product model 3.6, R6): an amount changed on a recipe put on the Plate makes a new recipe by itself,
+    // Feta omelette, 2; Feta omelette stays as it was, and the meal's page asks nothing about it
     s = await st(p);
-    ok(s.meals.find((m) => m.id === "m-om").items.find((i) => i.food.id === "f").grams === 80, "DT312 AC15: Update my recipe: Feta omelette now has 80 g of feta");
+    const two = s.meals.find((m) => m.title === "Feta omelette, 2");
+    ok(await p.getByRole("button", { name: "Update my recipe" }).count() === 0 && !!two && two.items.find((i) => i.food.id === "f")?.grams === 80 && s.meals.find((m) => m.id === "m-om").items.find((i) => i.food.id === "f").grams !== 80, "DT312 AC15, changed by DT382: the changed plate is Feta omelette, 2, with 80 g of feta; Feta omelette stays; nothing is asked");
     await p.context().close();
 
     // ---- AC16: a cooked meal that waits. Lunch at 13:45, Cooked at 12:10 ----

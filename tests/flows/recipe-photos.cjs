@@ -81,7 +81,9 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   await E.grams(page, "Chicken breast", 100);
   { const t = (await page.locator("main").textContent()).replace(/\s+/g, " ");
     ok(/Energy\s*398\s*kcal/.test(t) && /Protein\s*50\s*g/.test(t) && /12[.,]6/.test(t), "R11: the numbers follow as you type: 398 kcal, 50 g protein, PD 12.6"); }
-  ok((await meal("m-emc")).items.find((i) => i.id === "c").grams === 80, "R11, changed by DT366: the recipe stays as it was until Update my recipe");
+  // changed by DT382 (0.4.17, product model 3.6, R4): an amount goes into the recipe at once; a food removed or added then makes a
+  // new recipe, the name with 2, and the recipe goes back to how it was when I opened it
+  ok((await meal("m-emc")).items.find((i) => i.id === "c").grams === 100, "R11, changed by DT382: the amount goes into the recipe at once");
   await E.swipe(page, "Milk", 120);
   await page.getByRole("button", { name: /Add foods/ }).first().click(); await page.waitForTimeout(600);
   { const q = page.getByPlaceholder("Search foods"); if (await q.count()) { await q.first().fill("skyr"); await page.waitForTimeout(500); } }
@@ -104,8 +106,10 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   ok(/120 g chicken breast/.test(await page.getByRole("textbox", { name: "Step 2" }).textContent()), "R13b: the amount in the step follows the foods: 120 g");
   await E.grams(page, "Chicken breast", 100);
   await E.save(page);
-  await page.goto(U + "/my-recipes/m-emc"); await page.waitForTimeout(1300);
-  const m1 = await meal("m-emc");
+  const all = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals), two = all.find((m) => m.basedOn?.id === "m-emc" && /, 2$/.test(m.title));
+  ok(!!two && (await meal("m-emc")).items.find((i) => i.id === "c").grams === 80 && (await meal("m-emc")).items.some((i) => /Milk/.test(i.food.name)), "R11, changed by DT382: the milk out and the skyr in made " + (two && two.title) + "; the recipe I opened is as it was");
+  await page.goto(U + "/my-recipes/" + two.id); await page.waitForTimeout(1300);
+  const m1 = await meal(two.id);
   ok(m1.items.map((i) => `${i.food.name}:${i.grams}`).join(",") === "Eggs:120,Chicken breast, cooked:100,Skyr, natural:100" && m1.steps.length === 3 && /\[\[i:c\|chicken breast\]\]/.test(m1.steps[1]) && m1.portion === 320, "R11: Save changes keeps the foods, the grams and the steps: " + m1.items.map((i) => `${i.food.name} ${i.grams}`).join(", "));
   ok(/Whisk 2 eggs \(L\)/.test(await page.locator(".rq-steps").textContent()) && /Fold in 100 g chicken breast and cook slowly\./.test(await page.locator(".rq-steps").textContent()), "R13: the steps read with the amounts on the recipe's page: " + (await page.locator(".rq-steps").textContent()));
   // R10: Make it puts the recipe on the Plate and leaves the recipe as it is
@@ -113,10 +117,10 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   // (DT366: the Plate still holds the recipe from Edit recipe, so it asks first; a new plate)
   { const n = page.getByRole("button", { name: "Start a new plate" }); if (await n.count()) { await n.first().click(); await page.waitForTimeout(900); } }
   ok(new URL(page.url()).pathname === "/plate" && await page.getByRole("button", { name: /^(Fit to my target|Make it an? \w+)$/ }).count() === 1, "R10: Make it opens the recipe on the Plate");
-  ok(JSON.stringify((await meal("m-emc")).items) === JSON.stringify(m1.items), "R10: Make it leaves the recipe as it is");
+  ok(JSON.stringify((await meal(two.id)).items) === JSON.stringify(m1.items), "R10: Make it leaves the recipe as it is");
   // the photos stay after a reload, the cover first; the oats are offered their plate photo
   await page.goto("http://127.0.0.1:3186/my-recipes"); await page.waitForTimeout(1800);
-  ok(await tile("Eggs, Milk").locator("img").getAttribute("src") === second, "the photos stay after a reload, the cover first");
+  ok(await page.locator(".recipe-tile").filter({ hasText: "Eggs, Milk" }).filter({ hasNotText: ", 2" }).locator("img").first().getAttribute("src") === second, "the photos stay after a reload, the cover first");
   await tile("Oats").click(); await page.waitForTimeout(400);
   // Changed by 0.3.134: a recipe with no photo takes the plate photo of the time it was made as its cover, by itself
   ok(await page.locator(".rq-hero img").count() === 1 && /Cover/.test(await page.locator(".rq-hero").textContent()) && await page.locator(".rq-offer").count() === 0, "0.3.134: the plate photo from the time it was made is the cover by itself; nothing left to offer");

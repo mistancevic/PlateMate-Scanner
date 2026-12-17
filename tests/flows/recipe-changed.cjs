@@ -85,7 +85,8 @@ const PORT = "3612", U = `http://127.0.0.1:${PORT}`;
     // AC6: Save as a new recipe
     page = await open([DINNER]);
     await cheese(page, 250);
-    await page.locator(".rb-save-new").click(); await page.waitForTimeout(800); await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1200);
+    // changed by DT382 (0.4.17, board Stories337, AC8): Save as a new one is Keep both on Chef Mealan's line
+    await page.locator(".edit-line .pill").filter({ hasText: "Keep both" }).click(); await page.waitForTimeout(800); await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1200);
     s = await st(page);
     const fresh = s.meals.find((m) => m.id !== "m-pie"), first = s.meals.find((m) => m.id === "m-pie");
     ok(s.meals.length === 2 && fresh && fresh.items[0].grams === 250 && first.items[0].grams === 500 && grams(s.feedback[0]) === "q125 p94 s1 e31" && await page.locator(".recipe-ask").count() === 0, "AC6: a new recipe with the change; the first stays; no meal asked about: " + (fresh?.title ?? ""));

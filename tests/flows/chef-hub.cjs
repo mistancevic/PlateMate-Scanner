@@ -23,7 +23,7 @@ const chef = require("./chef.cjs");
     await chef.toPlate(p);
     for (const n of ["Skyr", "Oats"]) await h.addFood(p, n);
     await h.closeMore(p);
-    for (const t of ["Today", "Plan", "Recipes", "Explorer"]) { await h.tab(p, t); ok(await p.locator(`${NAVSEL} [data-nav="plate"] .chef-dot`).count() === 1 && await p.locator(`${NAVSEL} [data-nav="chef"] .chef-dot`).count() === 0, `DT370 AC4, DT377 AC10: Plate has the dot on ${t}`); }
+    for (const t of ["Today", "Plan", "Recipes", "Explorer"]) { await h.tab(p, t); ok(await p.locator(`${NAVSEL} [data-nav="plate"] .chef-dot`).count() === 0 && await p.locator(`${NAVSEL} [data-nav="chef"] .chef-dot`).count() === 0, `changed by DT382 (nothing is unsaved): no dot on Plate or Chef. DT370 AC4, DT377 AC10: Plate has the dot on ${t}`); }
     await chef.toPlate(p);
     ok(/\/plate$/.test(p.url()) && (await h.st(p)).items.map((i) => i.food.name.split(",")[0]).join() === "Skyr,Oats", "DT370 AC6, DT377 AC2: Plate opens the plate with Skyr and Oats on it");
     await h.tab(p, "Today"); await chef.now(p, 900);

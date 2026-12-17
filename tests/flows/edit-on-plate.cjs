@@ -15,8 +15,9 @@ async function swipe(page, name, dx) {
 
   await page.mouse.move(pt.x, pt.y); await page.mouse.down(); await page.mouse.move(pt.x + dx / 3, pt.y, { steps: 4 }); await page.mouse.move(pt.x + dx, pt.y, { steps: 6 }); await page.mouse.up(); await sleep(700);
 }
-// Update my recipe (a recipe of mine changed); Save to My recipes otherwise
-async function save(page) { const u = page.locator(".rb-update"); if (await u.count()) await u.first().click(); else await page.locator(".rb-save").first().click(); await sleep(900); }
+// changed by DT382 (0.4.17, product model 3.6): nothing asks to save. An edit is in the recipe at once, and a plate is in My
+// recipes from its first food; save only lets that settle. A food changed in Edit recipe makes a new recipe, the name with 2
+async function save(page) { await sleep(1200); }
 // back to the recipe's page in My recipes
 async function page_(page, U, title) { await page.goto(U + "/my-recipes"); await sleep(1000); await page.getByText(title, { exact: true }).last().click(); await sleep(900); }
 module.exports = { edit, grams, gramsField, swipe, save, open: page_ };

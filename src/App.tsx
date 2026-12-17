@@ -1951,10 +1951,12 @@ export default function App() {
   // DT364 B (0.3.219, board Stories320): a new plate lets go of the recipe's parts of the plate (steps, Makes, its photo, the
   // door); a plate with steps keeps its draft in My recipes, made and followed here (src/plateRecipe.ts)
   const prevPlate = useRef(state);
+  const fillingRef = useRef(filling); fillingRef.current = filling;
   useEffect(() => {
     const prev = prevPlate.current; prevPlate.current = state;
     // DT382 (0.4.17, product model 3.6): the plate is in My recipes from its first food, and an edit goes into the recipe
-    setState((s) => syncPlate(endNotes(prev, newPlateParts(prev, s)), new Date().toISOString(), uid));
+    // a meal of the Plan opened on the Plate to fill or fit it is that meal: it goes into the Plan, not into My recipes
+    setState((s) => { const n = endNotes(prev, newPlateParts(prev, s)); return fillingRef.current && !n.draftId ? n : syncPlate(n, new Date().toISOString(), uid); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt]);
   // DT382 (0.4.17, board Stories337, DT382.3a and 3b): New plate in the top bar. The plate I am on stays in My recipes, the

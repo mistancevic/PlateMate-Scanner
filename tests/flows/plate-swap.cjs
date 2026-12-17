@@ -50,7 +50,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.getByRole("button", { name: "Edit recipe" }).click(); await sleep(1300);
       let s = await st(p);
       ok(/\/plate/.test(p.url()) && s.builder?.door === "edit" && s.builder.recipeId === "sarma" && s.items.length === 4 && (s.steps ?? []).length === 3 && s.makes?.n === 8, "DT366 AC1: Edit recipe opens the Plate as Recipe builder with Sarma's foods, steps and 8 sarmas" + at);
-      ok(/From My recipes: Sarma\./.test(await txt(p, "main")), "DT366 AC1: the edit door's line" + at);
+      ok(/From My recipes\. A change goes into Sarma; Undo brings it back\./.test(await txt(p, "main")), "DT366 AC1, changed by DT382: the edit door's line" + at);
       // ---- AC2, AC3
       await swipe(p, "Rice", -120);
       const sheet = p.locator(".sheet");
@@ -66,9 +66,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       let line = await txt(p, ".rq-change");
       ok(/Out: Rice, cooked, 300 g\. In: Rice, white, raw, 105 g\./.test(line) && /One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6\.6 to 6\.5\./.test(line), "DT366 AC5: the line over the foods: " + line.slice(0, 140) + at);
       ok(/105 g rice/.test(await step2(p)) && /The steps follow/.test(line), "DT366 AC7: step 2 says 105 g rice: " + (await step2(p)).slice(0, 80) + at);
-      // ---- AC6
-      await p.locator(".rq-change").getByRole("button", { name: "Undo" }).click(); await sleep(600);
-      ok(await grams(p, "Rice") === "300" && await p.locator(".rq-change").count() === 0 && /300 g rice/i.test(await step2(p)), "DT366 AC6: Undo takes it back, in the steps too" + at);
+      // ---- AC6, changed by DT382 (0.4.17, board Stories337, DT382.5b): a food changed makes Sarma, 2 at once; Chef Mealan's one
+      // line carries DT83's line and its one Undo takes everything back
+      s = await st(p);
+      ok(s.title === "Sarma, 2" && s.meals.find((m) => m.id === "sarma").items.some((i) => i.food.name === "Rice, cooked") && await p.locator(".edit-line .rq-change").count() === 1, "DT382 AC9: the swap makes Sarma, 2; Sarma stays as it was; the line is in Chef Mealan's" + at);
+      await p.locator(".edit-line .plate-note-go").getByRole("button", { name: "Undo" }).click(); await sleep(900);
+      ok(await grams(p, "Rice") === "300" && await p.locator(".rq-change").count() === 0 && /300 g rice/i.test(await step2(p)) && !(await st(p)).meals.some((m) => m.title === "Sarma, 2"), "DT366 AC6, changed by DT382: Undo takes it back, in the steps too, and Sarma, 2 is gone" + at);
       // ---- AC4, AC8
       await swipe(p, "Beef mince", -120);
       await p.locator(".sheet .rq-find input").fill("chicken"); await sleep(400);
@@ -92,17 +95,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       ok(await p.locator(".row-food").filter({ hasText: "Oats" }).locator(".row-add.pill-done").count() >= 1 && await p.getByPlaceholder("Search foods").count() >= 1, "DT366 AC9: the list stays open, the oats ✓ On plate in it (F1)" + at);
       await box3.getByRole("button", { name: "No, a food of its own" }).click(); await sleep(500);
       ok(await grams(p, "Oats") === "", "DT366 AC10: a food of its own has no grams" + at);
-      await p.locator(".rb-update").click(); await sleep(500);
-      ok(/Set the grams of Oats, or remove it\./.test(await txt(p, "main")) && (await st(p)).meals.find((m) => m.id === "sarma").items.length === 4 && (await st(p)).meals.find((m) => m.id === "sarma").items.some((i) => i.food.name === "Onion, raw"), "DT366 AC10: Update my recipe waits for the grams" + at);
+      ok(/Set the grams of Oats, or remove it\./.test(await txt(p, "main")) && (await st(p)).meals.find((m) => m.id === "sarma").items.length === 4 && (await st(p)).meals.find((m) => m.id === "sarma").items.some((i) => i.food.name === "Onion, raw") && !(await st(p)).meals.find((m) => m.title === "Sarma, 2").items.some((i) => i.food.name === "Oats"), "DT366 AC10, changed by DT382: the oats wait for their grams; Sarma stays as it was" + at);
       await p.locator(".swipe").filter({ hasText: "Oats" }).first().locator("input[type=number]").fill("40"); await sleep(400);
       // put the rice swap back, then update
       await swipe(p, "Rice", -120); await p.locator(".sheet .rq-find input").fill("raw rice"); await sleep(400);
       await p.locator(".sheet .rq-find-row", { hasText: "Rice, white, raw" }).click(); await sleep(300);
-      await p.getByRole("group", { name: "In place of Rice, cooked" }).getByRole("button", { name: /^The same energy/ }).click(); await sleep(600);
-      await p.locator(".rb-update").click(); await sleep(900);
+      await p.getByRole("group", { name: "In place of Rice, cooked" }).getByRole("button", { name: /^The same energy/ }).click(); await sleep(900);
       // ---- AC14: stored, the app closed and opened
       await p.reload(); await sleep(1500);
-      s = await st(p); const sar = s.meals.find((m) => m.id === "sarma");
+      // changed by DT382: the changes are in Sarma, 2; Sarma stays as it was
+      s = await st(p); const sar = s.meals.find((m) => m.title === "Sarma, 2");
+      ok(s.meals.find((m) => m.id === "sarma").items.map((i) => i.food.name).join(" | ") === "Cabbage, raw | Beef mince, 15 % fat, raw | Rice, cooked | Onion, raw", "DT382 AC9: Sarma is as it was after the app was closed and opened" + at);
       ok(sar.items.map((i) => `${i.food.name} ${i.grams}`).join(" | ") === "Cabbage, raw 800 | Chicken breast, cooked 500 | Rice, white, raw 105 | Oats 40" && /\[\[i:[^|]*\|rice\]\]/.test(sar.steps[1]) && sar.items.some((i) => sar.steps[1].includes(i.id) && i.food.name === "Rice, white, raw"), "DT366 AC14: kept, the app closed and opened: " + sar.items.map((i) => `${i.food.name} ${i.grams}`).join(" | ") + at);
       await ctx.close();
       // ---- AC11: a take-off with ✓ On plate is a Remove
