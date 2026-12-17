@@ -44,25 +44,25 @@ y = t.row(y, 1, "Edit recipe, then change an amount", "the case of 07:38", [
   ("a", "a-1a", "Lentil soup's page", "now", "I tap Edit recipe, at the end of the page."),
   ("b", "a-1b", "The Plate", "now", "<b>Draft</b>, though Lentil soup is saved. Chef Mealan says the plate I had is saved as a Draft."),
   ("c", "a-1c", "An amount changed", "now", "Lentils 300 g to 280 g. Only at the end: Update my recipe or Save as a new one."),
-  ("d", "a-1d", "Recipes", "now", "The plate I had is there, marked Draft, with Finish it on the Plate.")],
-  ["Edit recipe", "lentils 280 g", "Recipes"])
+  ("d", "a-1d", "Recipes", "now", "I tapped Recipes in the bottom menu. The plate I had is there, marked Draft, with Finish it on the Plate.")],
+  ["Edit recipe", "lentils 280 g", "Recipes, in the bottom menu"])
 y = t.row(y, 2, "Start a new plate", "", [
   ("a", "a-2a", "The Plate", "now", "Nothing at the top starts a new plate. Empty plate is under the foods, a small link."),
-  ("b", "a-2b", "Sure? Empty it", "now", "A second tap."),
+  ("b", "a-2b", "Sure? Empty it", "now", "Empty plate turned into Sure? Empty it, in the same place. A second tap there empties the Plate."),
   ("c", "a-2c", "Empty", "now", "<b>Found while drawing:</b> Chicken breast &amp; Rice is gone. It was in no meal and not in My recipes, so Empty plate threw it away.")],
   ["Empty plate", "Sure? Empty it"])
 y = t.band(y, "New: the Plate saves by itself", 4)
 y = t.row(y, 3, "New plate", "1 tap, nothing lost", [
   ("a", "n-3a", "The Plate", "new", N + "the tag says New. New plate in the top bar, left of the menu; the name keeps its line. Empty plate and Saved in My recipes go."),
   ("b", "n-3b", "An empty Plate", "new", N + "no message, no list. One row: the plate I just left, Just now, in My recipes. A tap opens it again. It goes with the first food I add, or with ✕. An empty Plate opened later has no row."),
-  ("c", "n-3c", "Recipes", "new", N + "Chicken breast &amp; Rice is in My recipes, as a Meal, with its numbers. No Draft.")],
-  ["New plate", "Recipes"])
+  ("c", "n-3c", "Recipes", "new", N + "to check, I tapped Recipes in the bottom menu. Chicken breast &amp; Rice is in My recipes, as a Meal, with its numbers. No Draft.")],
+  ["New plate", "Recipes, in the bottom menu"])
 y = t.row(y, 4, "Edit recipe, an amount", "an edit, unless I keep both", [
   ("a", "n-4a", "The Plate", "new", N + "the tag says My recipe, New plate is in the top bar. The line under the name: a change goes into Lentil soup, Undo brings it back. No message about the plate I had."),
   ("b", "n-4b", "Lentils 300 g to 280 g", "new", N + "the change is in the recipe. Chef Mealan's line, under the foods: Undo and Keep both. Doing nothing means a correction."),
   ("c", "n-4c", "Keep both", "new", N + "the tag says New: Lentil soup, 2. Lentil soup stays as it was."),
-  ("d", "n-4d", "Recipes", "new", N + "both are there. Chicken breast &amp; Rice has no Draft.")],
-  ["lentils 280 g", "Keep both", "Recipes"])
+  ("d", "n-4d", "Recipes", "new", N + "I tapped Recipes in the bottom menu: both are there. Chicken breast &amp; Rice has no Draft.")],
+  ["lentils 280 g", "Keep both", "Recipes, in the bottom menu"])
 y = t.row(y, 5, "Edit recipe, a food changed", "always a new recipe", [
   ("a", "n-5a", "The foods", "new", N + "the tag says My recipe. I swipe the olive oil to the right to remove it."),
   ("b", "n-5b", "A food removed", "new", N + "Chef Mealan's line: a food changed, so this is a new recipe, Lentil soup, 2. Lentil soup stays as it was. Undo."),
