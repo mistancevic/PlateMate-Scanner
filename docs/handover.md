@@ -90,6 +90,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 
 - 17:47, his words: 2b to 2c is not clear, what is Recipes with an arrow? The arrow to 1d, 3c and 4d is a tap on Recipes in the bottom menu, and nothing marked it. Now the Recipes tab is orange on 1c, 3b and 4c, the arrows say "Recipes, in the bottom menu", and the notes say so; 2b's note says Empty plate turned into Sure? Empty it in the same place.
 - 17:49, his words: also 4a to 4b. 4a is now one tall picture down to the foods, with the lentils field (300 g) orange; the arrow says "Lentils: 300 g to 280 g"; 4b says it is the same place after typing 280.
+- 17:58, his words: flow 5 is also not clear. Row 5 is now two tall pictures from the top: 5a, Lentil soup in Edit recipe, the olive oil swiped to the right, caught halfway (real swipe); 5b, the oil removed for real, the tag New, the name Lentil soup, 2, and one Chef Mealan line that also carries the DT83 line (Out: Olive oil, 15 g; one serving 446 to 401 kcal, PD 6 to 6.7) with one Undo. 5c is gone (it was a scroll, not a tap).
 
 - **DT382.3b redrawn** (his words 17:04: how do I resolve the list of open items? It is info but takes the space. 17:11: Redraw). No list of last plates: one row under Add a photo for the plate I just left (picture or placeholder, name, Just now · in My recipes, ✕). A tap opens it again; it goes with the first food or ✕; an empty Plate opened later has no row. AC2 and AC3 rewritten. lastPlates in shotDT382.cjs draws the row.
 

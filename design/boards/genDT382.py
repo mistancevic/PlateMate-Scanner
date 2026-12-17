@@ -64,10 +64,9 @@ y = t.row(y, 4, "Edit recipe, an amount", "an edit, unless I keep both", [
   ("d", "n-4d", "Recipes", "new", N + "I tapped Recipes in the bottom menu: both are there. Chicken breast &amp; Rice has no Draft.")],
   ["Lentils: 300 g to 280 g", "Keep both", "Recipes, in the bottom menu"])
 y = t.row(y, 5, "Edit recipe, a food changed", "always a new recipe", [
-  ("a", "n-5a", "The foods", "new", N + "the tag says My recipe. I swipe the olive oil to the right to remove it."),
-  ("b", "n-5b", "A food removed", "new", N + "Chef Mealan's line: a food changed, so this is a new recipe, Lentil soup, 2. Lentil soup stays as it was. Undo."),
-  ("c", "n-5c", "The top of the Plate", "new", N + "the tag says New, the name Lentil soup, 2.")],
-  ["remove", ""])
+  ("a", "n-5a", "Lentil soup, editing", "new", N + "the tag says My recipe, the name Lentil soup. I scroll to the foods and swipe the olive oil to the right; caught halfway here."),
+  ("b", "n-5b", "The olive oil is out", "new", N + "at once the tag says New and the name Lentil soup, 2. Chef Mealan's line, under the foods: a food changed, so this is a new recipe; Lentil soup stays as it was. It also says what went out and what one serving is now. One Undo brings both back: the olive oil and the name.")],
+  ["Swipe Olive oil to the right"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "2900")); agreeH = int(os.environ.get("AGREE_H", "1100"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
