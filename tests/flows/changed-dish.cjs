@@ -85,7 +85,7 @@ const U = "http://127.0.0.1:3215";
   // and Did the swap work? are asked on the meal's page (How was it? ›), as the Eat page asked them
   const CE = require("./cook-eat.cjs");
   await CE.start(page); await CE.toEnd(page); await CE.cooked(page); await CE.ate(page);
-  ok((await st()).meals.length === 1, "DT312: I ate it › saves nothing in My recipes by itself");
+  ok((await st()).meals.length === 1, "DT312: I ate it › saves nothing in My recipes by itself (DT382: a recipe being made is kept from its meal's page)");
   await CE.how(page, { open: true });
   t = await text("main");
   ok(/Save your changed dish/.test(t) && /No-bake cheesecake, more protein: the whole recipe, 10 slices, with the steps for your change\. Adapted from No-bake cheesecake, Sally's Baking Addiction; its original steps come along, for you only\./.test(t), "IM23b: Save your changed dish says what is kept");

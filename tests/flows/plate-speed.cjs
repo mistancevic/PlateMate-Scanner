@@ -32,7 +32,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.evaluate(() => { window.__lt = []; });
     const step = async (ac, what, f) => { await f(); const ms = await frozen(); ok(ms < LIMIT, `${ac} ${what}: frozen ${ms} ms (under ${LIMIT})`); };
     await step("AC1", "open the Plate", async () => { await p.goto(U + "/plate"); await p.locator(".plan-line-pen").waitFor(); });
-    await step("AC2", "add a food", async () => { await p.getByRole("button", { name: /^\+? ?Add$/ }).nth(7).click(); await p.locator(".plate-end").first().waitFor(); }); // DT371: no Eat it to wait for; the end of the plate
+    await step("AC2", "add a food", async () => { await p.getByRole("button", { name: /^\+? ?Add$/ }).nth(7).click(); await p.locator(".plate-card .foods-row").first().waitFor(); }); // DT371: no Eat it to wait for; changed by DT382: no end either, the row of foods
     await step("AC3", "tap the pencil", async () => { await p.locator(".plan-line-pen").click(); await p.locator(".meal-line-open .pcal-row").first().waitFor(); });
     await step("AC4", "tap Dinner", async () => { await p.locator(".meal-line-open .pcal-row").filter({ hasText: /Dinner/ }).first().click(); await p.locator(".meal-line-meal", { hasText: "Dinner" }).waitFor(); });
     await p.locator(".plan-line-pen").click(); await p.locator(".meal-line-open .pcal-row").first().waitFor(); await frozen(); // DT371: the tap on Dinner closed the sheet

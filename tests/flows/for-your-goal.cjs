@@ -43,7 +43,9 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       // AC2: it follows the foods: the mince from 500 g to 1,000 g
       await require("./edit-on-plate.cjs").grams(p, "Beef mince", 1000); await p.waitForTimeout(700);
       ok(await line(p, ".ps-goal") === "For your goal: 4 servings, about 565 g each", "AC2: with 1,000 g of mince it says " + await line(p, ".ps-goal") + at);
-      // AC7: nothing stored: the recipe is the same after the app closes and opens
+      // AC7: nothing stored: the recipe is the same after the app closes and opens. Changed by DT382 (0.4.17): an amount in Edit
+      // recipe goes into the recipe at once, so Undo on Chef Mealan's line takes the 1,000 g back first
+      await p.locator(".edit-line .plate-note-go").getByRole("button", { name: "Undo" }).click(); await p.waitForTimeout(900);
       await p.reload(); await p.waitForTimeout(1500);
       ok(await saved(p) === before, "AC7: after the app closes and opens the saved recipes are unchanged" + at);
       await p.context().close();

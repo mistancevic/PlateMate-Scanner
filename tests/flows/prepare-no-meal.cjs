@@ -35,7 +35,7 @@ const CE = require("./cook-eat.cjs");
   const card = s.feedback.find((f) => f.status === "eaten");
   ok(!!card && card.slot?.slotId === "dinner" && card.slot.date === "2026-11-15", "D12: logged: the meal on Today for the dinner I tapped");
   ok(card && Math.round(card.meal.items.reduce((n, i) => n + i.grams, 0)) === whole && !card.taste, `D12: with the plate as it was (${whole} g); the taste is asked after, by How was it? ›`);
-  ok(s.meals.length === 0 && s.items.length === 0, "D12, DT312: nothing is saved in My recipes by itself, and the Plate is empty again");
+  ok(s.meals.length === 1 && s.items.length === 0, "D12, DT312, changed by DT382: the plate is in My recipes by itself, once, and the Plate is empty again");
   ok(!/(^|\D)0 of 2,200 kcal/.test(await h.body(p)) && await p.locator(".today-meals .today-row.is-eaten").count() === 1, "D12: I am on Today, which counts the meal eaten, in its row (DT373: How was it? is on the meal)");
   await CE.how(p, { taste: "Good", note: "With cinnamon", keep: true });
   s = await h.st(p); const c2 = s.feedback.find((f) => f.status === "eaten");

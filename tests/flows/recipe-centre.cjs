@@ -123,7 +123,7 @@ const U = "http://127.0.0.1:3217";
   await page.goto(U + "/plate"); await page.waitForTimeout(1300);
   await CE.all(page, { taste: "Good" });
   const where = await page.evaluate(() => location.pathname);
-  ok(where !== "/plate" && await page.locator(".rq").count() === 0 && !/What are you craving\?/.test(await text("main")) && (await st()).meals.length === 2, `RP4: a plate that is no recipe ends on Today, not kept (${where})`);
+  ok(where !== "/plate" && await page.locator(".rq").count() === 0 && !/What are you craving\?/.test(await text("main")) && (await st()).meals.length === 3, `RP4: a plate that is no recipe ends on Today; changed by DT382: it is in My recipes by itself (${where})`);
   ok(errs.length === 0, `No page errors${errs.length ? `: ${errs.join(" | ")}` : ""}`);
   await b.close(); server.kill();
   if (fails.length) { console.log(`\n${fails.length} failed`); process.exit(1); }

@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
 from genNavTicket import T, table, legend, write
 GN.CH["now"] = ("#53627f", "As it is, main 0.4.16")
+GN.CH["new"] = ("#2a72d9", "New, built in 0.4.17")
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT382", json.load(open(f"{HERE}/assetsDT382.json")), json.load(open(f"{HERE}/sizesDT382.json")))
 tk = json.load(open(f"{HERE}/ticketDT382.json"))
@@ -71,8 +72,8 @@ rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "2900")); agreeH = int(os.environ.get("AGREE_H", "1100"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Drawn for Coach Milan\'s Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.17. Built, merged into main.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT382 " + tk["title"],
-  "Drawn 17 December 2026 by the build chat, for Coach Milan's Go. Pictures from the real app, main 0.4.16; the new parts set in with the app's own. Kanban: Next.",
+  "Drawn 17 December 2026 by the build chat, Go 17 December 2026, 18:06. Built as 0.4.17. Pictures from the real app, main 0.4.16; the new parts set in with the app's own. Kanban: Done.",
   W, end + 40, legend("Left: the request, the solution, the product model, the metric. Right: as it is, then the new flow. Bottom: the agreement. Blue line: new."))

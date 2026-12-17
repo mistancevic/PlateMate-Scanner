@@ -1462,9 +1462,11 @@ export function JourneyScreen(p: AppApi) {
     if (!share || !bigN) return;
     const name = (state.title && state.title !== "DaaM" ? state.title : "") || autoTitle(items);
     const whole = structuredClone(items).map((i) => ({ ...i, locked: true }));
-    const meal: Meal = { id: uid(), title: name, items: whole, portion: Math.round((t.weight ?? 0) / bigN), savedAt: new Date().toISOString(), kind: p.kind, makes: { n: bigN, unit: "portions" } };
+    // DT382 (0.4.17): the plate is in My recipes from its first food; that one becomes the recipe that makes N, no second one
+    const own = state.draftId ? state.meals.find((m) => m.id === state.draftId) : undefined;
+    const meal: Meal = { ...(own ?? {}), id: own?.id ?? uid(), title: name, items: whole, portion: Math.round((t.weight ?? 0) / bigN), savedAt: own?.savedAt ?? new Date().toISOString(), kind: p.kind, makes: { n: bigN, unit: "portions" } };
     const one = items.map((i) => ({ ...i, grams: Math.round(i.grams / bigN) }));
-    setState((s) => ({ ...s, meals: [meal, ...s.meals], items: one, title: name, portion: null, fromRecipe: meal.id, recipeFoods: whole.filter((i) => !i.optional).map((i) => i.food.id) }));
+    setState((s) => ({ ...s, meals: [meal, ...s.meals.filter((m) => m.id !== meal.id)], items: one, title: name, portion: null, fromRecipe: meal.id, draftId: undefined, recipeFoods: whole.filter((i) => !i.optional).map((i) => i.food.id) }));
     setPmode("sized");
     if (mealSlot) { const d = new Date(); d.setDate(d.getDate() + 1); p.fill(ymd(d), mealSlot.id, fromMeal(meal, "mine")); }
     notify(w(bigN === 2 ? "plate.makesPortionsTwo" : "plate.makesPortions", { name, n: bigN, meal: mealW }));

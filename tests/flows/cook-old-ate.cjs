@@ -9,9 +9,10 @@ const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
 const oldSeed = (sd) => { sd.items = [{ id: "o1", food: F(sd, "Skyr"), grams: 250, locked: false }, { id: "o2", food: F(sd, "Oats"), grams: 80, locked: false }]; sd.plateAt = "2026-11-14T19:10:00+01:00";
   sd.meals = [{ id: "r1", title: "Chicken and rice bowl", items: [{ id: "r1a", food: F(sd, "Rice"), grams: 200, locked: false }, { id: "r1b", food: F(sd, "Chicken"), grams: 190, locked: false }], portion: 390, savedAt: "2026-11-10T10:00:00Z", steps: ["Cook the rice.", "Grill the chicken.", "Put both in a bowl."] }]; };
 (async () => { const h = await start(PORT); const { ok } = h; try {
-  const prepare = async () => { const p = await h.open({ foods: [], seed: oldSeed }); await h.tab(p, "Recipes"); await p.locator(".recipe-tile").first().click(); await p.waitForTimeout(800);
+  const prepare = async () => { const p = await h.open({ foods: [], seed: oldSeed }); await h.tab(p, "Recipes"); await p.locator(".recipe-tile").filter({ hasText: "Chicken and rice bowl" }).first().click(); await p.waitForTimeout(800); // changed by DT382: my plate is in My recipes too
     await p.getByRole("button", { name: "Prepare it" }).click(); await p.waitForTimeout(1500); return p; };
-  const none = (s) => s.feedback.filter((f) => f.status === "eaten").length === 0 && s.meals.length === 1 && !(s.later || []).length;
+  // changed by DT382: my plate is in My recipes from its first food, so My recipes holds the bowl and my plate
+  const none = (s) => s.feedback.filter((f) => f.status === "eaten").length === 0 && s.meals.length === 2 && !(s.later || []).length;
   const back = (s) => s.items.length === 2 && /Skyr/.test(s.items[0].food.name) && new Date(s.plateAt).getTime() === new Date("2026-11-14T19:10:00+01:00").getTime();
   let p = await prepare(), s = await h.st(p);
   ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".chef-ask").count() === 0 && !/Did you eat it|was on your Plate/.test(await h.body(p)) && s.cook?.title === "Chicken and rice bowl" && none(s), "DT379 AC8: Prepare it with Saturday's plate on the Plate: the cook at once, nothing asked, logged or saved");

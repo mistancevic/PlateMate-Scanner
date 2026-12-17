@@ -108,7 +108,7 @@ const U = "http://127.0.0.1:3209";
   ok(JSON.stringify(await grams()) === JSON.stringify([210, 83, 105, 8, 2]), `IM4: sized for dinner: every food scaled the same way (${await grams()})`);
   ok(/Sized for your dinner/.test(t) && /One pizza, as the recipe makes it/.test(t) && /One pizza is 1,121 kcal\. Your dinner is about 933\. Sized for it: 84% of one pizza\./.test(t), "IM4: two portions to pick from, with what each is");
   ok(/4\.2/.test(await page.locator(".plate-card .readout").textContent()), "IM4: PD 4.2, said in the readout (4.1 for the whole recipe; the amounts to the gram)");
-  ok(/Empty plate/.test(await page.locator(".plate-card .plate-empty-end").textContent()) && !/Empty plate/.test(await page.locator(".plate-card .card-top").textContent()) && await page.locator(".plate-card .ways .ways-empty").count() === 0, "IM1b, changed by DT372: Empty plate stands alone at the end of the card, apart from what adds foods");
+  ok(await page.locator(".plate-card .plate-empty-end").count() === 0 && await page.locator(".topbar .new-plate").count() === 1 && !/Empty plate/.test(await page.locator(".plate-card .card-top").textContent()) && await page.locator(".plate-card .ways .ways-empty").count() === 0, "IM1b, changed by DT372 and DT382: no Empty plate; New plate in the top bar, apart from what adds foods");
   ok(/Under your PD 6\.4\. Make it as it is, or fit it one of two ways:/.test(t), "IM4: under the target: two ways to fit it (wording of board PF, A6, 0.2.35)");
   let s = await st();
   const m = s.meals[0];

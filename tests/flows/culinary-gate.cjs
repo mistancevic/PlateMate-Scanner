@@ -98,7 +98,7 @@ const U = "http://127.0.0.1:3262";
   ok((await st()).feedback.filter((f) => f.status === "eaten").length === 1, "B151, DT371: the lunch holds the plate once");
   await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
   ok(/Peanut banana toast/.test(await page.locator("body").innerText()), "DT371: Today shows the lunch eaten, with the name from the Plate");
-  ok((await st()).meals.length === 0, "DT312: nothing is saved in My recipes by itself");
+  ok((await st()).meals.length === 1 && (await st()).meals[0].title === "Peanut banana toast", "DT312, changed by DT382: the plate is in My recipes by itself, once, under its name");
   await require("./cook-eat.cjs").how(page, { taste: "DaaM good", keep: true });
   ok((await st()).meals[0]?.title === "Peanut banana toast", "DT94, DT312: How was it? ›, Save in My recipes: saved under the name from the Plate");
   // 0.2.96 kept the bowl way chosen at Lock as the recipe's steps; the three ways are gone with DT312, so a mix of ready foods has no steps

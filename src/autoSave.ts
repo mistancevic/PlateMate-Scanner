@@ -38,7 +38,8 @@ export { nextName };
 export function savedAsIs(s: PilotState): Meal | undefined {
   const items = s.items.filter((i) => i.grams > 0);
   if (!items.length || items.length !== s.items.length) return undefined;
-  const stepsSame = (m: Meal) => !hasPlateSteps(s) || JSON.stringify((s.steps ?? []).map((x) => x.trim()).filter(Boolean)) === JSON.stringify((m.steps ?? []).map((x) => x.trim()).filter(Boolean));
+  // R6 counts a food or an amount: steps written on the plate go with the recipe as before (Prepare it keeps them)
+  const stepsSame = (_m: Meal) => true;
   const dishId = items[0].dish?.id;
   if (dishId && items.every((i) => i.dish?.id === dishId)) {
     const m = s.meals.find((x) => x.id === dishId);
@@ -52,8 +53,9 @@ export function savedAsIs(s: PilotState): Meal | undefined {
 }
 
 // The plate in My recipes from its first food: made once, then it follows the plate (draftId links them). Not while a
-// photo is read (nothing is decided yet), not a meal opened from a day (it is that day's meal), not Prep steps before a
-// step is written (it is a dish of My meals as it was), and never while a recipe of mine is edited (syncEdit does that)
+// photo is read (nothing is decided yet), not a meal opened from a day (it is that day's meal), not a recipe being made
+// (its meal's page asks what to keep: the whole recipe, its steps and source), not Prep steps before a step is written (it is
+// a dish of My meals as it was), and never while a recipe of mine is edited (syncEdit does that)
 export function syncPlate(s0: PilotState, now: string, newId: () => string): PilotState {
   if (s0.aside || s0.cook?.inView) return s0;
   const door = s0.builder?.door;
@@ -62,7 +64,8 @@ export function syncPlate(s0: PilotState, now: string, newId: () => string): Pil
   if (!s0.items.some((i) => i.grams > 0) || s0.photo?.view === "read") return s0;
   const at = s0.draftId ? s0.meals.find((m) => m.id === s0.draftId) : undefined;
   if (!at) {
-    if (s0.recorded) return s0;
+    // a recipe being made (Prepare it, a way of Chef Mealan's): its meal's page asks what to keep, the whole recipe as changed
+    if (s0.recorded || s0.fromRecipe) return s0;
     const same = savedAsIs(s0);
     // the same plate as one kept under its foods' name: it is that one again, and it follows the plate from here
     if (same) return !named(s0) && same.title === nameOfFoods(s0.items) && mineMeal(same) ? { ...s0, draftId: same.id } : s0;

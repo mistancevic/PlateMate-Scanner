@@ -3902,7 +3902,7 @@ section.today-meals .eat-ask .button-row.eat-ask-acts > .pill.pill-small, sectio
 .plate-status.draft { background: var(--close-soft); color: var(--close-text); }
 .plate-status.saved, .plate-status.inplan { background: var(--good-soft); color: var(--good-text); }
 /* DT382 (0.4.17, board Stories337): the tag says where my changes go, My recipe or New; New plate stands left of the menu */
-.plate-status.mine, .plate-status.new { background: #dbe8fd; color: var(--brand-text); }
+.plate-status.mine, .plate-status.new { background: var(--tint); color: var(--brand-text); }
 .topbar .new-plate { flex: none; white-space: nowrap; margin-left: auto; min-height: 40px; padding: 0 12px; }
 .topbar-title { display: contents; }
 .topbar.on-plate .topbar-title { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 2px; min-width: 0; flex: 0 1 auto; }
@@ -3911,7 +3911,7 @@ html[lang] .topbar.on-plate .menu-button { position: static; }
 .plate-note-go { gap: 8px; flex-wrap: wrap; }
 .plate-left { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); margin: 12px 0; }
 .plate-left-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
-.plate-left-pic { width: 48px; height: 48px; border-radius: 10px; flex: none; display: grid; place-items: center; background: #dbe8fd; font-size: 20px; overflow: hidden; }
+.plate-left-pic { width: 48px; height: 48px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--tint); font-size: 20px; overflow: hidden; }
 .plate-left-pic img { width: 100%; height: 100%; object-fit: cover; }
 .plate-left-words { display: flex; flex-direction: column; min-width: 0; }
 .plate-left-words b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
