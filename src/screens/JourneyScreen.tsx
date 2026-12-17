@@ -920,7 +920,8 @@ export function JourneyScreen(p: AppApi) {
     if (!rec || recipeStillOn || wayBusy) return;
     const title = rec.title;
     setWay(null); setPmode("sized");
-    setState((s) => ({ ...s, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, title: s.title === title ? "" : s.title }));
+    setState((s) => ({ ...s, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, title: s.title === title || /^(.*), \d+$/.exec(s.title ?? "")?.[1] === title ? "" : s.title }));
+    // DT382: the plate changed from the recipe was named with 2 (Apple fritters, 2): that name leaves with the link too
     notify(w("plate.noLonger", { title }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipeStillOn, rec?.id, wayBusy]);

@@ -64,8 +64,11 @@ export function syncPlate(s0: PilotState, now: string, newId: () => string): Pil
   if (!s0.items.some((i) => i.grams > 0) || s0.photo?.view === "read") return s0;
   const at = s0.draftId ? s0.meals.find((m) => m.id === s0.draftId) : undefined;
   if (!at) {
-    // a recipe being made (Prepare it, a way of Chef Mealan's): its meal's page asks what to keep, the whole recipe as changed
-    if (s0.recorded || s0.fromRecipe) return s0;
+    if (s0.recorded) return s0;
+    // a recipe being made with a food of its own changed (a way of Chef Mealan's): its meal's page keeps the whole recipe as
+    // changed, with the steps for the change; an amount changed on a recipe put on the Plate is a new one here (AC10)
+    const from = s0.fromRecipe ? s0.meals.find((m) => m.id === s0.fromRecipe) : undefined;
+    if (s0.fromRecipe && (!from || s0.items.some((i) => !i.optional && !from.items.some((r) => r.food.id === i.food.id)))) return s0;
     const same = savedAsIs(s0);
     // the same plate as one kept under its foods' name: it is that one again, and it follows the plate from here
     if (same) return !named(s0) && same.title === nameOfFoods(s0.items) && mineMeal(same) ? { ...s0, draftId: same.id } : s0;
