@@ -58,11 +58,11 @@ y = t.row(y, 3, "New plate", "1 tap, nothing lost", [
   ("c", "n-3c", "Recipes", "new", N + "to check, I tapped Recipes in the bottom menu. Chicken breast &amp; Rice is in My recipes, as a Meal, with its numbers. No Draft.")],
   ["New plate", "Recipes, in the bottom menu"])
 y = t.row(y, 4, "Edit recipe, an amount", "an edit, unless I keep both", [
-  ("a", "n-4a", "The Plate", "new", N + "the tag says My recipe, New plate is in the top bar. The line under the name: a change goes into Lentil soup, Undo brings it back. No message about the plate I had."),
-  ("b", "n-4b", "Lentils 300 g to 280 g", "new", N + "the change is in the recipe. Chef Mealan's line, under the foods: Undo and Keep both. Doing nothing means a correction."),
+  ("a", "n-4a", "The Plate", "new", N + "the tag says My recipe, New plate is in the top bar. The line under the name: a change goes into Lentil soup, Undo brings it back. No message about the plate I had. I scroll to the foods and type 280 in place of 300 for the lentils."),
+  ("b", "n-4b", "Lentils 300 g to 280 g", "new", N + "the same place, after I typed 280. The change is in the recipe. Chef Mealan's line, under the foods: Undo and Keep both. Doing nothing means a correction."),
   ("c", "n-4c", "Keep both", "new", N + "the tag says New: Lentil soup, 2. Lentil soup stays as it was."),
   ("d", "n-4d", "Recipes", "new", N + "I tapped Recipes in the bottom menu: both are there. Chicken breast &amp; Rice has no Draft.")],
-  ["lentils 280 g", "Keep both", "Recipes, in the bottom menu"])
+  ["Lentils: 300 g to 280 g", "Keep both", "Recipes, in the bottom menu"])
 y = t.row(y, 5, "Edit recipe, a food changed", "always a new recipe", [
   ("a", "n-5a", "The foods", "new", N + "the tag says My recipe. I swipe the olive oil to the right to remove it."),
   ("b", "n-5b", "A food removed", "new", N + "Chef Mealan's line: a food changed, so this is a new recipe, Lentil soup, 2. Lentil soup stays as it was. Undo."),

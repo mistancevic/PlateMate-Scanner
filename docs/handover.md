@@ -89,6 +89,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 ## State, 17 December 2026, 17:20 (DT382: 3b is one row for the plate just left; waiting for its Go)
 
 - 17:47, his words: 2b to 2c is not clear, what is Recipes with an arrow? The arrow to 1d, 3c and 4d is a tap on Recipes in the bottom menu, and nothing marked it. Now the Recipes tab is orange on 1c, 3b and 4c, the arrows say "Recipes, in the bottom menu", and the notes say so; 2b's note says Empty plate turned into Sure? Empty it in the same place.
+- 17:49, his words: also 4a to 4b. 4a is now one tall picture down to the foods, with the lentils field (300 g) orange; the arrow says "Lentils: 300 g to 280 g"; 4b says it is the same place after typing 280.
 
 - **DT382.3b redrawn** (his words 17:04: how do I resolve the list of open items? It is info but takes the space. 17:11: Redraw). No list of last plates: one row under Add a photo for the plate I just left (picture or placeholder, name, Just now · in My recipes, ✕). A tap opens it again; it goes with the first food or ✕; an empty Plate opened later has no row. AC2 and AC3 rewritten. lastPlates in shotDT382.cjs draws the row.
 
