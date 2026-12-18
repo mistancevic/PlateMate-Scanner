@@ -53,6 +53,8 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
   const unblock = (p) => p.evaluate(() => { document.querySelectorAll(".x-block").forEach((e) => e.remove()); const ml = document.querySelector(".meal-line"); if (ml) ml.style.display = ""; });
   // Recipe builder as a screen of its own: its title, Recipes lit, no Meal and day, no Fit to my target, the whole recipe in blue
   const builder = (p, o = {}) => p.evaluate((o) => { const h1 = document.querySelector(".topbar h1"); if (h1) { h1.textContent = "Recipe builder"; h1.style.whiteSpace = "nowrap"; } document.querySelector(".topbar .plate-status")?.style.setProperty("display", "none"); document.querySelector(".topbar .new-plate")?.style.setProperty("display", "none");
+    // the menu keeps its place at the right edge, as on every page (Coach Milan 15:17, on 4b)
+    const tb = document.querySelector(".topbar"); const menu = tb ? [...tb.querySelectorAll("button")].filter((b) => !b.classList.contains("brand") && !b.classList.contains("new-plate")).pop() : null; if (menu) menu.style.marginLeft = "auto";
     const a = document.querySelector('nav.bottom-nav [data-nav="plate"]'), r = document.querySelector('nav.bottom-nav [data-nav="recipes"]'); if (a.className) { r.className = a.className; a.className = ""; }
     document.querySelector(".meal-line")?.style.setProperty("display", "none"); document.querySelector(".fit-top")?.style.setProperty("display", "none");
     [...document.querySelectorAll(".pd-card *")].filter((e) => e.children.length === 0 && /^This plate$/.test(e.textContent.trim())).forEach((e) => (e.textContent = "The whole recipe"));

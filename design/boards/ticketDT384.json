@@ -1,0 +1,78 @@
+{
+ "id": "DT384",
+ "title": "Fit to my target is a proposal: compare first, then use it or keep mine",
+ "short": "Fit changes nothing at the tap. It shows my plate and the fitted one side by side, says what it did, and waits for Use it or Keep mine. The same proposal for a recipe's portion and for Chef Mealan's ideas",
+ "rel": "Drawn 18 December 2026; no Go asked",
+ "story": "When my plate does not match the target of its slot, I want to see what a fitted plate would be next to mine before anything changes, so that I decide with both in front of me and my own amounts are never replaced without my word.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Nothing changes at the tap",
+   "text": "Given foods on the Plate and a slot, when I tap Fit to my target, then a proposal opens under the PD card and my amounts stay as they are"
+  },
+  {
+   "id": "AC2",
+   "title": "Side by side",
+   "text": "Given the proposal, when I read it, then each food shows its amount in mine and in the fitted plate, and Energy, PD and Protein show for both; what differs is bold"
+  },
+  {
+   "id": "AC3",
+   "title": "It says what it did",
+   "text": "Given the proposal, when I read its one line, then it says in plain words what was moved, against which target, and what that does to the size of the plate"
+  },
+  {
+   "id": "AC4",
+   "title": "Use it",
+   "text": "Given the proposal, when I tap Use it, then the amounts change to the fitted ones, the button says Fit again, and Undo brings mine back, as it does today"
+  },
+  {
+   "id": "AC5",
+   "title": "Keep mine",
+   "text": "Given the proposal, when I tap Keep mine, then it closes, nothing has changed, and Fit to my target is there again"
+  },
+  {
+   "id": "AC6",
+   "title": "The target row",
+   "text": "Given a plate with a slot, when I look under the PD card, then one line puts the slot's target and the plate side by side: Dinner: about 733 kcal, PD 4.8 or more. This plate: 655 kcal, PD 6.6; with no slot it compares against the day's target"
+  },
+  {
+   "id": "AC7",
+   "title": "A recipe as my portion",
+   "text": "Given my portion of a recipe on the Plate, when I look for the fit, then it is the same row and the same proposal in the same place, in the place of the three chips; the proposal scales every food the same way and says so"
+  },
+  {
+   "id": "AC8",
+   "title": "Chef Mealan's ideas",
+   "text": "Given Chef Mealan's Nutrition card, when I tap an idea that changes the plate, such as Add a protein base, then the same proposal opens with the food it adds and the numbers it leads to, and nothing is added until I tap Use it"
+  },
+  {
+   "id": "AC9",
+   "title": "No copy",
+   "text": "Given a proposal, when I use it or keep mine, then there is still one plate; no second plate and no item in My recipes is made"
+  },
+  {
+   "id": "AC10",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the target row and the proposal show, then every word and every number fits"
+  }
+ ],
+ "checks": "To set with the Go. It changes the amounts on a plate, which are stored, so Full with an account in memory.",
+ "unchanged": [
+  "What Fit calculates: it moves one food to the PD target, parts keep their proportions, a recipe is scaled as a whole. This ticket changes when it lands, not what it calculates.",
+  "Undo after a fit.",
+  "The PD card and its verdict.",
+  "Chef Mealan's ideas with the AI: which ideas he has."
+ ],
+ "details": [
+  "To decide, for Coach Milan as the coach: what Fit aims at. Today it moves one food to the PD target and leaves the size alone, so 655 kcal became 426 for a dinner of about 733 (1b). Sized for your dinner aims at the size and leaves the PD alone (2b). Drawn: the proposal shows what today's calculation gives and says so. Whether Fit should aim at the size too is a change of the method, not of the screen.",
+  "The numbers in every proposal on this board are the ones the app itself gave after the real tap in 0.4.16.",
+  "The proposal sits where the button is, under the PD card and above the foods, so I read verdict, proposal and the foods it would change in one line of sight.",
+  "Keep mine and Use it stand in one row on the right, Use it filled (D1, D2).",
+  "A recipe as my portion: the chips The whole recipe, Sized for your dinner and One portion, as the recipe makes it give way to the same row and proposal. To settle: where One portion, as the recipe makes it goes; drawn as a sentence in the proposal.",
+  "Not a separate plate: that would be a copy made by the app (DT383).",
+  "Drawn on the Plate of main 0.4.16. DT383's blocks are not shown here; the two tickets do not depend on each other.",
+  "New labels, proposed: A fit for your dinner, Mine, Fitted, With it, Keep mine, Use it, and the target row's words.",
+  "No change to the product model: R10 already says the Coach hands the target and the Chef makes food to it.",
+  "The screens are DT384.1a to DT384.6c on this board."
+ ]
+}
