@@ -1,29 +1,29 @@
 {
  "id": "DT382",
- "title": "The Plate saves by itself: New plate, and what is new or an edit",
- "short": "Every plate is in My recipes from its first food. New plate starts fresh in one tap. Only Edit recipe changes a recipe of mine, and a food changed makes a new one",
- "rel": "Go 17 December 2026, 18:06; built on branch dt382. Redrawn 18 December 2026 for Coach Milan's Go",
- "story": "When I build or change a plate, I want it kept without a Save, and a clear rule for when a recipe changes and when a new one is made, so that I can start fresh any time and never lose or spoil a recipe.",
+ "title": "A name keeps the plate: New plate, and what is new or an edit",
+ "short": "A name keeps a plate in My recipes, by itself. New plate starts fresh in one tap. Only Edit recipe changes a recipe of mine, and a food changed makes a new one",
+ "rel": "Go 17 December 2026, 18:06; built on branch dt382. Redrawn 18 December 2026, 09:18, the simple version, for Coach Milan's Go",
+ "story": "When I build or change a plate, I want it kept by its name without a Save, and a clear rule for when a recipe changes and when a new one is made, so that I can start fresh any time, never lose or spoil a recipe, and keep My recipes free of plates I never meant to keep.",
  "ac": [
   {
    "id": "AC1",
-   "title": "Saved by itself",
-   "text": "Given an empty Plate, when I add the first food, then the plate is saved at once, under the foods' name, and it is in Recipes as a Plate whatever I do next (changed 18 December: it said in My recipes)"
+   "title": "A name keeps it",
+   "text": "Given a plate with foods and no name, when I type a name, then it is in My recipes at once, with no Save, and the line under the name says Kept in My recipes. Steps can come any time (changed 18 December, 09:18): it said from its first food"
   },
   {
    "id": "AC2",
    "title": "New plate",
-   "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, with one row under Add a photo for the plate I left: its picture, its name, Just now, saved; a tap on the row opens it again; nothing else is listed on the Plate (changed 18 December)"
+   "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, with one row under Add a photo for the plate I left: its picture, its name and Just now; a plate with a name says in My recipes, a plate with no name says no name, not kept; a tap on the row opens it again; nothing else is listed on the Plate (changed 18 December, 09:18)"
   },
   {
    "id": "AC3",
    "title": "The row clears itself",
-   "text": "Given that row, when I add the first food or tap ✕, then the row goes; an empty Plate I open later shows no row"
+   "text": "Given that row, when I add the first food or tap ✕, then the row goes, and a plate with no name is let go; an empty Plate I open later shows no row (changed 18 December, 09:18)"
   },
   {
    "id": "AC4",
-   "title": "Nothing lost",
-   "text": "Given the plate I left, when I open Recipes and tap Plates, then it is there with its foods and amounts, marked Plate, and it counts in no day (changed 18 December)"
+   "title": "Nothing I kept is lost",
+   "text": "Given a plate with a name, or a plate in a meal and a day, when I tap New plate, then it is in My recipes, or in its day, with its foods and amounts (changed 18 December, 09:18)"
   },
   {
    "id": "AC5",
@@ -53,70 +53,68 @@
   {
    "id": "AC10",
    "title": "A recipe as a start",
-   "text": "Given Put it on the Plate or From My recipes in Add foods, when I change nothing or only an amount, then no copy is made: it is today's portion of that recipe; when I swap, remove or add a food, then it is a new one, saved by itself (changed 18 December: an amount made a copy)"
+   "text": "Given Put it on the Plate or From My recipes in Add foods, when I change nothing or only an amount, then no copy is made: it is today's portion of that recipe. A food swapped, removed or added makes a new one, Lentil soup, 2, kept by its name (changed 18 December: an amount made a copy)"
   },
   {
    "id": "AC11",
    "title": "Older Drafts",
-   "text": "Given plates saved as a Draft before this release, when I open My recipes, then each one is there with its foods, as a normal item; nothing is deleted"
+   "text": "Given plates saved as a Draft before this release, when I open My recipes, then each one is there with its foods, as a normal item; one with no steps says No steps yet; nothing is deleted"
   },
   {
    "id": "AC12",
    "title": "After the app was closed",
-   "text": "Given a plate saved by itself, or Lentil soup, 2 after Keep both, when I close the app and open it again, then both are in My recipes as I left them"
+   "text": "Given a plate I named, or Lentil soup, 2 after Keep both, when I close the app and open it again, then both are in My recipes as I left them; a plate with no name that is still on the Plate is on the Plate as I left it (changed 18 December, 09:18)"
   },
   {
    "id": "AC13",
    "title": "Three languages",
-   "text": "Given Srpski and German at 360 px, when the tag, New plate and the line show, then every word fits"
+   "text": "Given Srpski and German at 360 px, when the tag, New plate, the line under the name, the row and the mark show, then every word fits"
   },
   {
    "id": "AC14",
-   "title": "The chips",
-   "text": "Given Recipes, when I open it, then three chips stand under the search: Recipes and Meals on, Plates off; a tap on a chip shows or hides that stage, and the app keeps the chips as I set them"
+   "title": "No steps yet",
+   "text": "Given My recipes, when an item has no steps, then its tile and its page say No steps yet where they said Meal; when it has steps, they say Recipe, as today (new 18 December, 09:18; a proposed label)"
   },
   {
    "id": "AC15",
-   "title": "It grows by itself",
-   "text": "Given a Plate, when I give it a name or eat it, then it is a Meal and shows with Plates off; when I write a step, then it is a Recipe; each tile says its stage"
+   "title": "Recipes stays as it is",
+   "text": "Given Recipes, when I open it, then it has the lists and the filter it has in 0.4.16: no chips, no new list, no new name; a plate with no name that I let go never shows there (new 18 December, 09:18)"
   },
   {
    "id": "AC16",
-   "title": "Whose it is",
-   "text": "Given the filter of Recipes, when I open it, then Source has All, Mine and Others; Mine shows what My recipes and My meals showed, by the chips"
-  },
-  {
-   "id": "AC17",
-   "title": "What was there stays",
-   "text": "Given what Recipes showed before this release, when I open it with the chips as they start, then every item is there as before; only plates saved by themselves from this release on start as a Plate"
+   "title": "Another door",
+   "text": "Given a plate with no name on the Plate, when a recipe, a meal or an idea comes to the Plate from elsewhere, then my plate is kept in My recipes under its foods' name, and Chef Mealan says so, with Put them together, as 0.4.16 does; only New plate lets a plate go (new 18 December, 09:18; for Coach Milan to decide)"
   }
  ],
- "checks": "Full, with an account in memory: it changes what is stored (saving by itself, Keep both, the versions for Undo) and the old Drafts. Unit tests, the build, a new walkthrough for AC1 to AC12 at 390 and 360 with the app closed and opened after each write, every walkthrough, and the German sweep. The checks cannot show the same account on two real phones.",
+ "checks": "Full, with an account in memory: it changes what is stored (a name keeps a plate, Keep both, the versions for Undo) and the old Drafts. Unit tests, the build, a new walkthrough for AC1 to AC16 at 390 and 360 with the app closed and opened after each write, every walkthrough, and the German sweep. The checks cannot show the same account on two real phones.",
  "unchanged": [
   "Meal and day on the Plate: it still says whether the plate counts.",
   "Fit to my target, + Add foods, the Steps card, Prepare it.",
   "Recipes from others: Save to mine makes my copy (R5).",
   "A plate put into a meal still goes into the day as it does today.",
-  "A recipe's own page: Prepare it, Plan it, Put it on the Plate, Edit recipe."
+  "A recipe's own page: Prepare it, Plan it, Put it on the Plate, Edit recipe.",
+  "Recipes: its lists My recipes, Others and My meals, its search and its filter.",
+  "Another thing put on the Plate from elsewhere: my plate is kept and Chef Mealan says so (DT379, R11)."
  ],
  "details": [
   "New plate is in the top bar, left of the menu, on every Plate (Coach Milan 16:52: no call to action in the title line).",
-  "No message when New plate is tapped, and no list: one row for the plate I just left, gone with the first food or ✕ (Coach Milan 16:56: the message was blunt; 17:04: a list of last plates takes space and never clears).",
+  "No message when New plate is tapped, and no list: one row for the plate I just left, gone with the first food or ✕ (Coach Milan 16:56: the message was blunt; 17:04: a list of last plates takes space and never clears). 18 December: the row says where the plate is: in My recipes, or no name, not kept.",
   "To settle: the tag New stands next to the button New plate. If that reads twice, the tag could say New recipe.",
   "A food removed or swapped in Edit recipe: Chef Mealan's one line replaces the line of DT83 (Out: …, One serving: …) and carries its words, with one Undo.",
   "The name of a new one is the old name with 2, 3 and so on: Lentil soup, 2. I can rename it.",
   "Undo stays on the line until I close it or leave the Plate. After that, Changed today on the recipe's page brings back the version before.",
-  "Empty plate goes; New plate takes its place. A plate is removed only from My recipes, with Delete recipe, as today.",
+  "Empty plate goes; New plate takes its place. A recipe is removed only from My recipes, with Delete recipe, as today.",
   "Old Drafts: the word Draft goes from My recipes. Every plate stored as a Draft stays, with its foods.",
-  "Words, 6 new lines: New plate, My recipe, New, Keep both, the two lines of Chef Mealan. Srpski and German with the build.",
+  "Words: New plate, My recipe, New, Keep both, the two lines of Chef Mealan; 18 December: Name it to keep it in My recipes; Kept in My recipes. Steps can come any time; Just now, no name, not kept; No steps yet. Srpski and German with the build.",
   "To settle: how many versions a recipe keeps for Undo. Drawn: the one before.",
-  "The screens are DT382.1a to DT382.5b on this board.",
-  "18 December, 08:38 (Coach Milan: Draw it): Recipes is the one home. No list and no door to a list on the Plate; way B, Earlier plates, is replaced.",
-  "The stage is kept as one mark on the plates the Plate saves by itself from this release on; a name of mine, eating it or steps take the mark off. Nothing stored before gets the mark, so nothing leaves the list (AC17).",
-  "A Plate is removed on its page with Delete, as a recipe is; it goes to the bin for 30 days.",
-  "The lists My recipes and My meals become Mine in the filter and the chips. Links that opened one of them open Recipes with the chips set that way.",
-  "To settle: the words on the chips, Recipes, Meals, Plates, and Mine. New labels: proposed here.",
-  "Words: the three chips, the mark Plate, Mine, Just now · saved, Chef Mealan's line in 6b. Srpski and German with the build.",
-  "The screens added on 18 December are DT382.3b to 3d, 6a to 6c, 7a to 7d, 8a and 8b."
+  "The screens are DT382.1a to DT382.8c on this board.",
+  "18 December, 09:18 (Coach Milan: Draw): the simple version. Way A (the chips Recipes, Meals, Plates and Mine in the filter) and way B (Earlier plates) are replaced at his word (08:54: It is making a mess).",
+  "A name is a name I typed. The foods' name on the name line is only a suggestion until then.",
+  "A plate with no name that is in a meal and a day is kept in that day, and it counts as R9 says. It is not in My recipes.",
+  "A plate with no name stays on the Plate when I close the app. Only New plate lets it go, and one row brings it back until the first food.",
+  "To settle: the label No steps yet, in place of Meal on a tile and a page in My recipes. The mark Recipe on one with steps stays for now; since every tile is a recipe, it could go.",
+  "To decide, row 8: a plate with no name when another thing comes to the Plate. Drawn: kept in My recipes, as 0.4.16 does, so nothing is lost. The other way: let go like New plate, with the one row.",
+  "My meals, the list of what I ate, is as it is: it fills by itself, and its button is Prep steps.",
+  "The screens redrawn on 18 December, 09:18, are DT382.3a to 3c, 4d, 6a to 6c, 7a to 7d and 8a to 8c."
  ]
 }

@@ -1,6 +1,7 @@
-// DT382, redrawn 18 December 2026 (Coach Milan 07:52 to 07:59: Draw B): Earlier plates at the Plate, a name or steps make a
-// recipe of mine, and an amount on a recipe put on the Plate makes no copy. Pictures from the app as built on branch dt382;
-// the parts not built yet are set in with the app's own.
+// DT382, redrawn 18 December 2026, 09:18 (Coach Milan: Draw): the simple version. A name keeps a plate in My recipes; a plate with
+// no name that I leave is let go, and one row brings it back; Recipes stays as it is; the mark No steps yet in place of Meal.
+// Ways A (chips) and B (Earlier plates) are replaced at his word. Pictures from the app as built on branch dt382; the parts not
+// built yet are set in with the app's own.
 // Run: CHROME=/usr/bin/google-chrome node design/boards/shotDT382b.cjs (needs dist/server.cjs of branch dt382)
 const fs = require("node:fs"), path = require("node:path"); const ROOT = path.resolve(__dirname, "../.."); process.chdir(ROOT);
 const start = require(path.join(ROOT, "tests/flows/plate157.cjs"));
@@ -20,39 +21,21 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
     await p.setViewportSize({ width: 390, height: H }); await p.waitForTimeout(300); await p.evaluate((y) => scrollTo(0, typeof y === "number" ? y : 0), y); await p.waitForTimeout(250);
     const c = await p.context().newCDPSession(p); await c.send("Emulation.setDeviceMetricsOverride", { width: 390, height: H, deviceScaleFactor: 2, mobile: false }); await p.waitForTimeout(250); const r = await c.send("Page.captureScreenshot", { format: "png" }); fs.writeFileSync(`${R}/${name}.png`, Buffer.from(r.data, "base64"));
     await c.send("Emulation.clearDeviceMetricsOverride"); await c.detach(); await p.setViewportSize({ width: 390, height: 844 }); sizes[name] = [390, H]; console.log(name, H); };
-  // the row of the plate I left says where it is; under it one row opens the earlier plates
-  const earlierRow = (p, n, tap) => p.evaluate(({ n, tap }) => { const left = document.querySelector(".plate-left"); if (left) { const sm = left.querySelector("small"); sm.textContent = "Just now · saved"; left.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; }
-    const b = document.createElement("button"); b.type = "button"; b.className = "x-new x-earlier"; b.style.cssText = "display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--surface);font:inherit;font-weight:700;color:var(--brand-text);margin:12px 0;outline:3px solid " + (tap ? "#f0a81c" : "#2a72d9") + ";outline-offset:2px";
-    b.innerHTML = `<span>Earlier plates · ${n}</span><span aria-hidden="true">›</span>`; (left ?? document.querySelector(".plate-own-photo")).after(b); }, { n, tap });
-  const earlierList = (p, rows) => p.evaluate((rows) => { const main = document.querySelector("main"); main.querySelectorAll(":scope > *").forEach((e) => (e.style.display = "none"));
-    const w = document.createElement("section"); w.className = "x-new"; w.style.cssText = "padding:4px 18px 24px";
-    w.innerHTML = `<button type="button" class="link" style="display:flex;align-items:center;gap:4px;min-height:44px">‹ Plate</button><h2 style="margin:4px 0 2px">Earlier plates</h2><small class="muted" style="display:block;margin-bottom:12px">Saved by themselves, newest first. A tap opens one on the Plate. A name or steps make it a recipe of mine.</small>` +
-      rows.map(([name, when, tap]) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);margin:0 0 10px;${tap ? "outline:3px solid #f0a81c;outline-offset:2px" : ""}"><span style="width:48px;height:48px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--tint);font-size:20px">🍽</span><span style="display:flex;flex-direction:column;min-width:0;flex:1"><b>${name}</b><small class="muted">${when}</small></span><span class="icon" style="font-size:20px;color:var(--muted)" aria-label="Remove">✕</span></div>`).join("");
-    w.style.outline = "3px solid #2a72d9"; w.style.outlineOffset = "-3px"; main.prepend(w); document.querySelector(".topbar .new-plate")?.remove(); const s = document.querySelector(".topbar .plate-status"); if (s) s.remove(); scrollTo(0, 0); }, rows);
-  // way A (18 December, 08:38): Recipes is the one home; three chips filter the stage, Plates off at first
-  const chips = (p, o = {}) => p.evaluate((o) => { document.querySelector(".x-chips")?.remove(); const bar = document.querySelector(".rb-top"); const d = document.createElement("div"); d.className = "x-new x-chips"; d.style.cssText = "display:flex;gap:8px;margin:10px 0 0;outline:3px solid #2a72d9;outline-offset:3px;border-radius:999px";
-    const chip = (t, on, tap) => `<button type="button" style="flex:1;min-height:40px;border-radius:999px;font:inherit;font-weight:700;font-size:13px;border:1.5px solid ${on ? "var(--brand)" : "var(--line)"};background:${on ? "var(--tint)" : "var(--surface)"};color:${on ? "var(--navy)" : "var(--muted)"};${tap ? "outline:3px solid #f0a81c;outline-offset:2px" : ""}">${on ? "✓ " : ""}${t}</button>`;
-    d.innerHTML = chip("Recipes", true) + chip("Meals", true) + chip("Plates", !!o.plates, !!o.tap); bar.append(d);
-    document.querySelectorAll("main .recipe-tile").forEach((t) => { const n = t.querySelector(".tile-name")?.textContent ?? ""; if ((o.plateNames ?? []).includes(n)) { if (!o.plates) t.style.display = "none"; else { const k = t.querySelector(".tile-kind"); if (k) { k.textContent = "Plate"; k.className = "tile-kind"; k.style.cssText = "border:1.5px dashed var(--muted);color:var(--muted);background:none"; } t.style.display = ""; t.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; t.parentElement.prepend(t); } } }); }, o);
+  const hint = (p, text) => p.evaluate((text) => { const e = document.querySelector(".step-head p"); e.textContent = text; e.style.cssText += ";outline:3px solid #2a72d9;outline-offset:3px;border-radius:4px"; }, text);
+  const KEEP = "Name it to keep it in My recipes.", KEPT = "Kept in My recipes. Steps can come any time.", GONE = "Just now · no name, not kept";
+  // the mark on a tile with no steps: No steps yet, in place of Meal (a proposed label)
+  const marks = (p, name) => p.evaluate((name) => document.querySelectorAll("main .recipe-tile").forEach((t) => { const k = t.querySelector(".tile-kind.meal"); if (!k) return; k.textContent = "No steps yet"; if (name && (t.querySelector(".tile-name")?.textContent ?? "") === name) k.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; }), name);
   const hideTile = (p, re) => p.evaluate((src) => { const re = new RegExp(src); document.querySelectorAll("main .recipe-tile").forEach((t) => { if (re.test(t.querySelector(".tile-name")?.textContent ?? "")) t.style.display = "none"; }); }, re.source);
   const tabTap = (p) => mark(p.locator('nav.bottom-nav [data-nav="recipes"]'), TAPIN);
   const jobs = {
-    e: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await p.locator(".topbar .new-plate").click(); await p.waitForTimeout(900);
-      await p.evaluate(() => { const left = document.querySelector(".plate-left"); left.querySelector("small").textContent = "Just now · saved"; left.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; });
-      await tabTap(p); await shot(p, "n-3b"); await unmark(p); await nav(p, "recipes");
-      await chips(p, { plates: false, tap: true, plateNames: ["Chicken breast & Rice"] }); await shot(p, "n-3c");
-      await chips(p, { plates: true, plateNames: ["Chicken breast & Rice"] }); await shot(p, "n-3d");
-      // the filter: whose it is
-      await p.evaluate(() => document.querySelector(".x-chips")?.remove()); await chips(p, { plates: false, plateNames: ["Chicken breast & Rice"] }); await mark(p.locator(".rb-filter-icon"), TAP); await shot(p, "n-8a"); await unmark(p);
-      await p.locator(".rb-filter-icon").click(); await p.waitForTimeout(600);
-      await p.evaluate(() => { const ls = [...document.querySelectorAll(".rb-source")]; ls.forEach((l) => { const t = l.querySelector("span").textContent.trim(); if (/^My recipes/.test(t)) { l.querySelector("span").textContent = "Mine"; l.style.cssText += ";outline:3px solid #2a72d9;outline-offset:-3px"; } if (/^My meals/.test(t)) l.style.display = "none"; }); document.querySelector(".x-chips").style.display = "none"; });
-      await shot(p, "n-8b"); await p.context().close(); },
-    f: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await mark(p.locator(".step-head input").first(), TAP); await shot(p, "n-6a"); await unmark(p);
+    e: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await hint(p, KEEP); await mark(p.locator(".topbar .new-plate"), TAP); await shot(p, "n-3a"); await unmark(p);
+      await p.locator(".topbar .new-plate").click(); await p.waitForTimeout(900);
+      await p.evaluate((GONE) => { const left = document.querySelector(".plate-left"); left.querySelector("small").textContent = GONE; left.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; left.querySelector(".plate-left-open").style.cssText += ";outline:3px solid #f0a81c;outline-offset:-4px;border-radius:10px"; }, GONE);
+      await shot(p, "n-3b"); await unmark(p); await p.locator(".plate-left-open").click(); await p.waitForTimeout(1000); await hint(p, KEEP); await shot(p, "n-3c"); await p.context().close(); },
+    f: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await hint(p, KEEP); await mark(p.locator(".step-head input").first(), TAP); await shot(p, "n-6a"); await unmark(p);
       await p.locator(".step-head input").first().fill("Chicken bowl"); await p.locator(".step-head input").first().blur(); await p.waitForTimeout(900);
-      await p.evaluate(() => { const row = document.querySelector(".plate-own-photo"); const d = document.createElement("div"); d.className = "bubble mealan chef-line plate-note x-new"; d.style.cssText = "outline:3px solid #2a72d9;outline-offset:2px;margin:10px 0";
-        d.innerHTML = '<span class="bubble-tag tag-chef">CHEF MEALAN</span><div class="plate-note-row"><p><b>Chicken bowl</b> has a name now, so it shows with my meals in Recipes.</p><button type="button" class="icon plate-note-x">✕</button></div>'; row.before(d); });
-      await tabTap(p); await shot(p, "n-6b"); await unmark(p); await p.evaluate(() => document.querySelectorAll(".x-new").forEach((e) => e.remove())); await nav(p, "recipes");
-      await chips(p, {}); await mark(p.locator("main .recipe-tile").filter({ hasText: "Chicken bowl" }), NEW); await shot(p, "n-6c"); await p.context().close(); },
+      await hint(p, KEPT); await tabTap(p); await shot(p, "n-6b"); await unmark(p); await nav(p, "recipes");
+      await marks(p, "Chicken bowl"); await shot(p, "n-6c"); await p.context().close(); },
     g: async () => { let p = await open({}); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300); await p.addStyleTag({ content: ".toast{display:none!important}" });
       const put = p.getByRole("button", { name: "Put it on the Plate", exact: true }).first(); await put.evaluate((e) => e.scrollIntoView({ block: "center" })); const y0 = await p.evaluate(() => scrollY); await mark(put, TAP); await shot(p, "n-7a", y0); await unmark(p);
       await put.click(); await p.waitForTimeout(1500); await p.addStyleTag({ content: ".toast{display:none!important}.prepare-it:not(.in-flow):not(.rb-prepare){position:static!important}" });
@@ -60,9 +43,14 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
       const fe = await first.elementHandle(); await fe.fill(String(Number(v) + 20)); await fe.press("Tab"); await p.waitForTimeout(1200);
       // not built yet: the name stays Lentil soup and no copy is made
       await p.evaluate(() => { const i = document.querySelector(".step-head input"); if (i) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, "Lentil soup"); i.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; } });
-      await tabTap(p); await shot(p, "n-7c"); await unmark(p); await nav(p, "recipes"); await hideTile(p, /, 2$/); await chips(p, {}); await shot(p, "n-7d"); await p.context().close(); },
+      await tabTap(p); await shot(p, "n-7c"); await unmark(p); await nav(p, "recipes"); await hideTile(p, /, 2$/); await marks(p); await shot(p, "n-7d"); await p.context().close(); },
     h: async () => { let p = await open({}); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300); await p.getByRole("button", { name: "Edit recipe", exact: true }).first().click(); await p.waitForTimeout(1600);
       const i = await p.locator('.rows input[value="300"]').first().elementHandle(); await i.fill("280"); await i.press("Tab"); await p.waitForTimeout(1000); await p.locator(".edit-line .pill").filter({ hasText: "Keep both" }).click(); await p.waitForTimeout(1000);
-      await p.addStyleTag({ content: ".toast{display:none!important}" }); await nav(p, "recipes"); await chips(p, {}); await mark(p.locator("main .recipe-tile").filter({ hasText: "Lentil soup, 2" }), NEW); await shot(p, "n-4d"); await p.context().close(); } };
+      await p.addStyleTag({ content: ".toast{display:none!important}" }); await nav(p, "recipes"); await marks(p); await mark(p.locator("main .recipe-tile").filter({ hasText: "Lentil soup, 2" }), NEW); await shot(p, "n-4d"); await p.context().close(); },
+    // another door: a recipe comes to the Plate while a plate with no name is on it. As built, and as 0.4.16 does: my plate is kept.
+    i: async () => { let p = await open({ mine: true }); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300); await p.addStyleTag({ content: ".toast{display:none!important}" });
+      const put = p.getByRole("button", { name: "Put it on the Plate", exact: true }).first(); await put.evaluate((e) => e.scrollIntoView({ block: "center" })); const y0 = await p.evaluate(() => scrollY); await mark(put, TAP); await shot(p, "n-8a", y0); await unmark(p);
+      await put.click(); await p.waitForTimeout(1500); await p.addStyleTag({ content: ".toast{display:none!important}.prepare-it:not(.in-flow):not(.rb-prepare){position:static!important}" });
+      await tabTap(p); await shot(p, "n-8b"); await unmark(p); await nav(p, "recipes"); await marks(p, "Chicken breast & Rice"); await shot(p, "n-8c"); await p.context().close(); } };
   for (const [k, f] of Object.entries(jobs)) if (!ONLY.length || ONLY.includes(k)) { try { await f(); } catch (e) { console.log("ERR", k, e.message.slice(0, 300)); } }
   fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes)); await h.end(); })().catch((e) => { console.log("ERR", e.stack); process.exit(1); });

@@ -298,19 +298,20 @@
     },
     {
       "id": "DT382",
-      "title": "The Plate saves by itself: New plate, and what is new or an edit",
+      "title": "A name keeps the plate: New plate, and what is new or an edit",
       "epic": "plate",
       "state": "next",
       "board": "Stories337",
       "where": "Page 6",
-      "story": "When I build or change a plate, I want it kept without a Save, and a clear rule for when a recipe changes and when a new one is made, so that I can start fresh any time and never lose or spoil a recipe.",
+      "story": "When I build or change a plate, I want it kept by its name without a Save, and a clear rule for when a recipe changes and when a new one is made, so that I can start fresh any time, never lose or spoil a recipe, and keep My recipes free of plates I never meant to keep.",
       "why": "Coach Milan, 17 December 2026, 07:38 (two screenshots): I made a recipe and saved it, but the status is Draft and there is no New recipe or meal to start with. 07:40: on the Plate. 07:52: saving to My recipes should be automatic, like Google Docs; starting new just opens a new Plate; no status for not in a meal. 07:55 to 08:03: a clear rule for new and editing; a food replaced or removed is no longer the same recipe; an amount may change the structure but Sarma stays Sarma. 08:15: We need to draw this.",
       "open": [
         "17 December 2026, 17:04 and 17:11, Coach Milan: 3b, how do I resolve the list of open items? It is info but takes the space. Redraw. Redrawn: no list; one row for the plate I just left (picture, name, Just now, in My recipes, ✕), a tap opens it again, it goes with the first food or ✕, and an empty Plate opened later has no row. AC2 and AC3 rewritten. No Go asked yet.",
         "17 December 2026, 16:52 and 16:56, Coach Milan: I don't like that we have the call to action in the title line again. Draw A (the top bar) to see. 3b: opening a new Plate with a message is a blunt message and solution; think again. Redrawn: New plate is in the top bar, left of the menu, on every Plate; no message after New plate, and none in 4a; the empty Plate shows Your last plates (the 3 newest, the one just left on top, Just now, one tap opens it again; a line says all of them are in My recipes). New criterion AC3. To settle: the tag New next to the button New plate may read twice. No Go asked yet.",
         "Drawn 17 December 2026 as board Stories337, canvas Page 6. A plate is in My recipes from its first food. New plate at the top right of the Plate; Empty plate goes. The tag says My recipe (editing one of mine) or New. Only Edit recipe changes a recipe of mine: name, photo, steps, portions are an edit; an amount is an edit with Undo and Keep both; a food swapped, removed or added makes a new recipe (Lentil soup, 2). A recipe used as a start makes no copy until a food or an amount changes. Old Drafts stay as normal items. 12 criteria, checks Full with an account in memory. The product model changes R4, R6, R9, R11 and the words Draft and Saved: the proposed text is on the board. Claude's proposal on amounts (an edit by default, Keep both to split it off) was not answered in words; he said draw it. Found while drawing, in 0.4.16: Empty plate throws away a plate that is in no meal and not in My recipes (2c). To settle: how many versions a recipe keeps for Undo. Waits for the Go.",
         "Go 17 December 18:06; built on branch dt382, not merged. 18 December 07:47 to 07:59: way B drawn (Earlier plates at the Plate; a name or steps make a recipe of mine; an amount makes no copy; model 3.7 proposed); waits for his Go.",
-        "18 December 08:36 to 08:38: no list on the Plate; one kind, three stages. Redrawn: Recipes is the one home (chips Recipes, Meals, Plates; Mine in the filter). Way B replaced. Waits for his Go."
+        "18 December 08:36 to 08:38: no list on the Plate; one kind, three stages. Redrawn: Recipes is the one home (chips Recipes, Meals, Plates; Mine in the filter). Way B replaced. Waits for his Go.",
+        "18 December 2026, 08:54 to 09:18, Coach Milan: the chips make a mess; keep the list on My recipes; every meal is already a recipe with no defined steps yet; a meal is a recipe on a day. Draw. Redrawn at 09:26, the simple version: a name keeps a plate in My recipes; a plate with no name is let go by New plate, one row brings it back; Recipes stays as it is; the mark No steps yet; an amount makes no copy; model 3.7 proposed; 16 criteria. Ways A and B replaced. To decide, row 8: a plate with no name when another thing comes to the Plate. No Go yet."
       ]
     },
     {
