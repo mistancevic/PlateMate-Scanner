@@ -8,12 +8,12 @@
   {
    "id": "AC1",
    "title": "Saved by itself",
-   "text": "Given an empty Plate, when I add the first food, then the plate is saved at once, under the foods' name, and it is in Earlier plates whatever I do next (changed 18 December: it said in My recipes)"
+   "text": "Given an empty Plate, when I add the first food, then the plate is saved at once, under the foods' name, and it is in Recipes as a Plate whatever I do next (changed 18 December: it said in My recipes)"
   },
   {
    "id": "AC2",
    "title": "New plate",
-   "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, with one row under Add a photo for the plate I left: its picture, its name, Just now, saved; a tap on the row opens it again; under it the row Earlier plates with their count (changed 18 December)"
+   "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, with one row under Add a photo for the plate I left: its picture, its name, Just now, saved; a tap on the row opens it again; nothing else is listed on the Plate (changed 18 December)"
   },
   {
    "id": "AC3",
@@ -23,7 +23,7 @@
   {
    "id": "AC4",
    "title": "Nothing lost",
-   "text": "Given the plate I left, when I open Earlier plates, then it is there with its foods and amounts, and it counts in no day; it is not in My recipes (changed 18 December)"
+   "text": "Given the plate I left, when I open Recipes and tap Plates, then it is there with its foods and amounts, marked Plate, and it counts in no day (changed 18 December)"
   },
   {
    "id": "AC5",
@@ -72,18 +72,23 @@
   },
   {
    "id": "AC14",
-   "title": "Earlier plates",
-   "text": "Given plates saved by themselves, when I tap Earlier plates on an empty Plate, then I see them newest first, each with its name, when, kcal and PD; a tap opens one on the Plate as I left it; ✕ removes one, with Undo"
+   "title": "The chips",
+   "text": "Given Recipes, when I open it, then three chips stand under the search: Recipes and Meals on, Plates off; a tap on a chip shows or hides that stage, and the app keeps the chips as I set them"
   },
   {
    "id": "AC15",
-   "title": "A name or steps",
-   "text": "Given a plate from Earlier plates, when I type a name or write a step, then it is in My recipes by itself and no longer in Earlier plates, and Chef Mealan says so once"
+   "title": "It grows by itself",
+   "text": "Given a Plate, when I give it a name or eat it, then it is a Meal and shows with Plates off; when I write a step, then it is a Recipe; each tile says its stage"
   },
   {
    "id": "AC16",
+   "title": "Whose it is",
+   "text": "Given the filter of Recipes, when I open it, then Source has All, Mine and Others; Mine shows what My recipes and My meals showed, by the chips"
+  },
+  {
+   "id": "AC17",
    "title": "What was there stays",
-   "text": "Given what My recipes held before this release, named or not, when I open My recipes, then every item is there as before; only plates saved by themselves from this release on start in Earlier plates"
+   "text": "Given what Recipes showed before this release, when I open it with the chips as they start, then every item is there as before; only plates saved by themselves from this release on start as a Plate"
   }
  ],
  "checks": "Full, with an account in memory: it changes what is stored (saving by itself, Keep both, the versions for Undo) and the old Drafts. Unit tests, the build, a new walkthrough for AC1 to AC12 at 390 and 360 with the app closed and opened after each write, every walkthrough, and the German sweep. The checks cannot show the same account on two real phones.",
@@ -106,11 +111,12 @@
   "Words, 6 new lines: New plate, My recipe, New, Keep both, the two lines of Chef Mealan. Srpski and German with the build.",
   "To settle: how many versions a recipe keeps for Undo. Drawn: the one before.",
   "The screens are DT382.1a to DT382.5b on this board.",
-  "18 December (Coach Milan, Draw B): Earlier plates is the Plate's history, not a list in Recipes. It is opened from the empty Plate only.",
-  "Where a plate shows is kept as one mark on the plates the Plate saves by itself from this release on; a name of mine or steps take the mark off. Nothing stored before gets the mark, so nothing leaves My recipes (AC16).",
-  "To settle: removing a plate in Earlier plates. Drawn: ✕ on its row, with Undo; it goes to the bin for 30 days like a recipe.",
-  "To settle: the row says Just now, saved. Earlier plates is a new label: proposed here.",
-  "Words: Earlier plates, Just now · saved, the line of Chef Mealan in 6b, the line under the title in 3c. Srpski and German with the build.",
-  "The screens added on 18 December are DT382.3b to 3d, 6a to 6c and 7a to 7d."
+  "18 December, 08:38 (Coach Milan: Draw it): Recipes is the one home. No list and no door to a list on the Plate; way B, Earlier plates, is replaced.",
+  "The stage is kept as one mark on the plates the Plate saves by itself from this release on; a name of mine, eating it or steps take the mark off. Nothing stored before gets the mark, so nothing leaves the list (AC17).",
+  "A Plate is removed on its page with Delete, as a recipe is; it goes to the bin for 30 days.",
+  "The lists My recipes and My meals become Mine in the filter and the chips. Links that opened one of them open Recipes with the chips set that way.",
+  "To settle: the words on the chips, Recipes, Meals, Plates, and Mine. New labels: proposed here.",
+  "Words: the three chips, the mark Plate, Mine, Just now · saved, Chef Mealan's line in 6b. Srpski and German with the build.",
+  "The screens added on 18 December are DT382.3b to 3d, 6a to 6c, 7a to 7d, 8a and 8b."
  ]
 }

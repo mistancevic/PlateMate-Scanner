@@ -22,11 +22,11 @@ model = table(["Line", "Today, 3.5", "Proposed"], [
   ["R11", "... a plate begins with the first thing I add ... and my plate is saved in My recipes as a Draft.", "A plate is in My recipes from its first food. New plate opens an empty Plate; the plate I left stays in My recipes."],
   ["Words", "Draft: in no meal. Saved: kept in My recipes.", "Draft goes. Saved: everything on the Plate is in My recipes from its first food."]])
 model2 = table(["", "3.6, written 17 December", "Proposed, 3.7"], [
-  ["Saved", "Everything on the Plate is in My recipes from its first food.", "Everything on the Plate is saved from its first food. It shows in Earlier plates, at the Plate, until I give it a name or steps; then it is in My recipes."],
-  ["Earlier plates (new word)", "", "The Plate's history: the plates it saved by itself that have no name of mine and no steps, newest first. Opened from the empty Plate."],
-  ["R6", "A food or an amount changed: a new recipe, saved by itself.", "An amount changed: today's portion of that recipe, no copy. A food swapped, removed or added: a new recipe, saved by itself."],
-  ["R11", "A plate is in My recipes from its first food.", "A plate is saved from its first food, and is in Earlier plates. New plate opens an empty Plate; the plate I left is in Earlier plates."],
-  ["5. My recipes", "What I decided to keep: my recipes, and meals I saved on purpose.", "What I decided to keep: a plate I named or wrote steps for. Everything in it before 3.7 stays."]])
+  ["Saved", "Everything on the Plate is in My recipes from its first food.", "Everything on the Plate is saved from its first food. It is in Recipes, as a Plate."],
+  ["Plate, Meal, Recipe (the stage)", "", "One kind at three stages. Plate: a food list I built, saved by itself. Meal: one I ate, or gave a name. Recipe: one with steps. The stage changes by itself."],
+  ["R6", "A food or an amount changed: a new recipe, saved by itself.", "An amount changed: today's portion of that recipe, no copy. A food swapped, removed or added: a new one, saved by itself."],
+  ["R11", "A plate is in My recipes from its first food.", "A plate is saved from its first food, and is in Recipes as a Plate. New plate opens an empty Plate; the plate I left is there."],
+  ["5. The lists in Recipes", "Three lists: My recipes, Others, My meals.", "One list. Whose: Mine or Others, in the filter. The stage: Recipes, Meals, Plates, three chips; Plates is off until I ask. Everything kept before 3.7 shows as before."]])
 card = [
   ("What this is", "The Plate saves by itself, a New plate button, and one rule for when a recipe changes. Release set with the Go."),
   ("1. The request", ""),
@@ -42,10 +42,12 @@ card = [
   ("Looked at, not proposed", "A tag Idea, Trying or Exploring for a plate in no meal: Meal and day says it already. Red for Empty plate: nothing is lost any more, so nothing to warn about."),
   ("Added 18 December", ""),
   ("Coach Milan, 18 December, 07:47 to 07:59", "Does it make sense, or would you change some logic? With no limit it would fill My recipes with a clutter of generated recipes that may be useless in the end. A section My plates, promoted to a recipe? My plates, My meals and My recipes together may feel overwhelming: one name with tags, or other ideas? Draw B."),
-  ("Earlier plates (way B)", "A plate the Plate saved by itself is not in my library yet: it is the Plate's history, like Recent in Google Docs. It shows in Earlier plates, opened from the empty Plate. Recipes keeps its three lists; no new list there. Nothing is deleted."),
-  ("What makes it a recipe of mine", "A name I type, or steps I write. From then on it is in My recipes, by itself. A plate I ate is in My meals, as before."),
+  ("08:36 and 08:38", "Listing anything on the Plate takes space at the top of the page; My recipes is a nice list. We have three types of the same kind: a food list in the form of a plate, a meal and a recipe, and we fit them into a space that is not natural. Draw it."),
+  ("One kind, three stages", "A plate: a food list I built. A meal: one I ate, or gave a name. A recipe: one with steps. It grows by itself: no Save, no button to promote."),
+  ("One home: Recipes", "The Plate is only the workbench: no list on it and no door to one. Recipes is one list, as it is today. Each tile says its stage: Plate, Meal or Recipe. Three chips under the search filter the stage: Recipes and Meals are on, Plates is off until I tap it. Whose it is (All, Mine, Others) stays in the filter."),
+  ("Names that go", "My recipes and My meals as lists, and Earlier plates (way B, drawn at 08:10): the chips and Mine take their place."),
   ("An amount is no copy", "A recipe put on the Plate with an amount changed (Fit to my target does that on most plates) is today's portion of that recipe: no Lentil soup, 2. A food swapped, removed or added still makes a new one."),
-  ("Looked at, not proposed", "A fourth list My plates in Recipes: three lists of mine to learn. One list Mine with the chips Recipes, Meals, Plates (way A): it reshapes Recipes, a ticket of its own if testers ask to see all in one place."),
+  ("Looked at, not proposed", "A fourth list My plates in Recipes: three lists of mine to learn. Earlier plates on the empty Plate (way B): a list at the Plate takes space where I build."),
   ("3. Product model: proposed change", model),
   ("Product model: proposed on 18 December (3.7)", model2),
   ("4. The metric", ""),
@@ -66,12 +68,12 @@ y = t.row(y, 2, "Start a new plate", "", [
   ("c", "a-2c", "Empty", "now", "<b>Found while drawing:</b> Chicken breast &amp; Rice is gone. It was in no meal and not in My recipes, so Empty plate threw it away.")],
   ["Empty plate", "Sure? Empty it"])
 y = t.band(y, "New: the Plate saves by itself", 4)
-y = t.row(y, 3, "New plate", "1 tap, nothing lost; redrawn 18 December", [
+y = t.row(y, 3, "New plate", "1 tap, nothing lost; redrawn 18 December, 08:38", [
   ("a", "n-3a", "The Plate", "new", N + "the tag says New. New plate in the top bar, left of the menu; the name keeps its line. Empty plate and Saved in My recipes go."),
-  ("b", "n-3b", "An empty Plate", "new", N + "one row for the plate I just left: Just now, saved. A tap opens it again; it goes with the first food I add, or with ✕. <b>18 December:</b> under it one row, Earlier plates, with their count. It is there on every empty Plate that has earlier plates."),
-  ("c", "n-3c", "Earlier plates", "new", N + "<b>18 December:</b> the plates saved by themselves, newest first: name, when, kcal and PD. A tap opens one on the Plate. ✕ removes one, with Undo. Back to the Plate at the top."),
-  ("d", "n-3d", "Recipes", "new", N + "<b>18 December:</b> I tapped Recipes in the bottom menu. My recipes has what I decided to keep. Chicken breast &amp; Rice is not here: it has no name of mine and no steps.")],
-  ["New plate", "Earlier plates", "Recipes, in the bottom menu"])
+  ("b", "n-3b", "An empty Plate", "new", N + "one row for the plate I just left: Just now, saved. A tap opens it again; it goes with the first food I add, or with ✕. Nothing else is listed on the Plate. To see where it is, I tap Recipes in the bottom menu."),
+  ("c", "n-3c", "Recipes", "new", N + "<b>18 December:</b> one list, and three chips under the search: Recipes and Meals are on, Plates is off. So the plate I left is not in the way. I tap Plates."),
+  ("d", "n-3d", "Plates on", "new", N + "<b>18 December:</b> Chicken breast &amp; Rice is there, marked Plate. A tap opens its page like any other; Put it on the Plate goes on with it. The chip stays as I set it.")],
+  ["New plate", "Recipes, in the bottom menu", "Plates"])
 y = t.row(y, 4, "Edit recipe, an amount", "an edit, unless I keep both", [
   ("a", "n-4a", "The Plate", "new", N + "the tag says My recipe, New plate is in the top bar. The line under the name: a change goes into Lentil soup, Undo brings it back. No message about the plate I had. I scroll to the foods and type 280 in place of 300 for the lentils."),
   ("b", "n-4b", "Lentils 300 g to 280 g", "new", N + "the same place, after I typed 280. The change is in the recipe. Chef Mealan's line, under the foods: Undo and Keep both. Doing nothing means a correction."),
@@ -82,24 +84,28 @@ y = t.row(y, 5, "Edit recipe, a food changed", "always a new recipe", [
   ("a", "n-5a", "Lentil soup, editing", "new", N + "the tag says My recipe, the name Lentil soup. I scroll to the foods and swipe the olive oil to the right (orange box); caught halfway here."),
   ("b", "n-5b", "The olive oil is out", "new", N + "at once the tag says New and the name Lentil soup, 2. Chef Mealan's line, under the foods: a food changed, so this is a new recipe; Lentil soup stays as it was. It also says what went out and what one serving is now. One Undo brings both back: the olive oil and the name.")],
   ["Swipe Olive oil to the right"])
-y = t.band(y, "Added 18 December 2026: what makes a recipe of mine, and an amount is no copy", 4)
-y = t.row(y, 6, "A name makes it a recipe of mine", "by itself, no Save", [
-  ("a", "n-6a", "The Plate", "new", N + "Chicken breast &amp; Rice, saved by itself, in Earlier plates. I tap the name."),
-  ("b", "n-6b", "Chicken bowl", "new", N + "I typed Chicken bowl. Chef Mealan says once: it has a name now, so it is in My recipes. Writing its steps does the same."),
-  ("c", "n-6c", "Recipes", "new", N + "I tapped Recipes in the bottom menu: Chicken bowl is in My recipes, as a Meal. It is no longer in Earlier plates.")],
+y = t.band(y, "Added 18 December 2026: a plate grows by itself, an amount is no copy, and whose it is", 4)
+y = t.row(y, 6, "A plate grows into a meal", "by itself, no Save", [
+  ("a", "n-6a", "The Plate", "new", N + "Chicken breast &amp; Rice, saved by itself: a Plate. I tap the name."),
+  ("b", "n-6b", "Chicken bowl", "new", N + "I typed Chicken bowl. Chef Mealan says once: it has a name now, so it shows with my meals in Recipes. Eating it does the same. Steps make it a Recipe."),
+  ("c", "n-6c", "Recipes", "new", N + "I tapped Recipes in the bottom menu: Chicken bowl is there with Plates off, marked Meal.")],
   ["The name", "Recipes, in the bottom menu"])
 y = t.row(y, 7, "A recipe on the Plate, an amount changed", "today's portion, no copy", [
   ("a", "n-7a", "Lentil soup", "same", "The recipe's page, scrolled to What do you do with it? I tap Put it on the Plate."),
   ("b", "n-7b", "The Plate", "same", "Lentil soup is on the Plate, the tag says New. I type 320 in place of 300 for the lentils. Fit to my target changes amounts the same way."),
   ("c", "n-7c", "Lentils 320 g", "new", N + "the name stays Lentil soup. No Lentil soup, 2 and no message: it is today's portion. As built on the branch it became Lentil soup, 2; that is what changes."),
-  ("d", "n-7d", "Recipes", "new", N + "I tapped Recipes in the bottom menu: one Lentil soup, as it was, 300 g of lentils. A meal I log from this plate keeps its 320 g in its day.")],
+  ("d", "n-7d", "Recipes", "new", N + "I tapped Recipes in the bottom menu: one Lentil soup, as it was, 300 g of lentils. Today's plate made no Plate of its own either: it is that recipe. A meal I log from this plate keeps its 320 g in its day.")],
   ["Put it on the Plate", "Lentils: 300 g to 320 g", "Recipes, in the bottom menu"])
+y = t.row(y, 8, "Whose it is stays in the filter", "Mine, in place of My recipes and My meals", [
+  ("a", "n-8a", "Recipes", "new", N + "the chips say the stage. Whose it is is one tap away, where the sort and the other filters are. I tap the filter."),
+  ("b", "n-8b", "The filter", "new", N + "Source has three lines: All, Mine, Others. Mine takes the place of My recipes and My meals; the chips do the rest. Sort, Kitchen and the others are as they are.")],
+  ["The filter"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "2900")); agreeH = int(os.environ.get("AGREE_H", "1100"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.17. Go 17 December 18:06; AC1, AC2, AC4 and AC10 changed and AC14 to AC16 added on 18 December, for Coach Milan\'s Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built, release 0.4.17. Go 17 December 18:06; AC1, AC2, AC4 and AC10 changed and AC14 to AC17 added on 18 December, for Coach Milan\'s Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT382 " + tk["title"],
-  "Drawn 17 December 2026 by the build chat, Go 17 December 2026, 18:06; built on branch dt382, not merged. Redrawn 18 December 2026 for Coach Milan's Go: rows 3, 6 and 7 (Earlier plates; a name or steps make a recipe of mine; an amount makes no copy). Rows 1 and 2 from main 0.4.16; the rest from the app as built on the branch, the parts not built yet set in. Kanban: Next.",
+  "Drawn 17 December 2026 by the build chat, Go 17 December 2026, 18:06; built on branch dt382, not merged. Redrawn 18 December 2026, 08:38, for Coach Milan's Go: rows 3, 6, 7 and 8 (Recipes is the one home, with the chips Recipes, Meals, Plates; a plate grows by itself; an amount makes no copy). Way B of 08:10, Earlier plates on the Plate, is replaced at his word. Rows 1 and 2 from main 0.4.16; the rest from the app as built on the branch, the parts not built yet set in. Kanban: Next.",
   W, end + 40, legend("Left: the request, the solution, the product model, the metric. Right: as it is, then the new flow. Bottom: the agreement. Blue line: new."))
