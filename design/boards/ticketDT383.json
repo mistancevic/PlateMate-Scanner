@@ -2,13 +2,13 @@
  "id": "DT383",
  "title": "The Plate is the calculator: a next step moves it into the day or into Recipe builder",
  "short": "The Plate shows what is on it and what it is worth. Two blocks on it lead on, each with its action point: Plan (Plan it) and Recipe builder (Make it a recipe). The shopping list is a block of the Plan. Nothing crosses by itself",
- "rel": "Drawn 18 December 2026 for discussion, redrawn 14:23; no Go asked",
+ "rel": "Drawn 18 December 2026 for discussion, redrawn 14:33; no Go asked",
  "story": "When I put foods together, I want to see first what they are worth and then say what I do with them, so that eating on a day and making a recipe each have their own place and never cross each other by themselves.",
  "ac": [
   {
    "id": "AC1",
    "title": "The calculator",
-   "text": "Given foods on the Plate and no slot chosen, when I look at the page, then it shows the name and four blocks: Photo, Plan, On your plate with the foods, the amounts and the PD card's numbers, and Recipe builder; no Fit to my target and no verdict against the plan yet"
+   "text": "Given foods on the Plate and no slot chosen, when I look at the page, then it shows the name and four blocks: Photo, Plan, On your plate with the foods, the amounts and the PD card as it is, and Recipe builder; Fit to my target is not on the page yet, it comes with the filled Plan block"
   },
   {
    "id": "AC2",
@@ -23,7 +23,7 @@
   {
    "id": "AC4",
    "title": "Plan it",
-   "text": "Given the empty Plan block, when I tap Plan it and pick a day and a time slot, then the block is filled with the slot, what it is worth of my day, and Fit to my target; a slot behind me counts as eaten, the next one and one ahead are planned; the plate is kept in that day; nothing is added to My recipes"
+   "text": "Given the empty Plan block, when I tap Plan it and pick a day and a time slot, then the block is filled with the slot, what it is worth of my day, and Fit to my target inside it; a slot behind me counts as eaten, the next one and one ahead are planned; the plate is kept in that day; nothing is added to My recipes"
   },
   {
    "id": "AC5",
@@ -76,6 +76,8 @@
   "Sharing with members sends a copy; my edits do not reach it by themselves."
  ],
  "details": [
+  "14:33, Coach Milan: 2a and 2b are not consistent with the food selected and the food listed. Right: 2a marked the search and Rice, cooked, while 2b listed Chicken breast and Rice, which were set in, not tapped. Redrawn: row 2 is four screens from real taps, one tap per arrow: + Add on Salmon, cooked; + Add on Rice, cooked; the ✕ of Add foods. Every later row uses that same plate, Salmon and Rice.",
+  "A correction: the PD card's colour is its verdict against the plan (green High, blue fits), not plate against recipe, as I said at 10:20 and wrote on 4b. The PD card stays as it is on the Plate and in Recipe builder; 4b no longer forces a colour, and the card's line Not on the calculator is corrected.",
   "14:22 and 14:23, Coach Milan on 7a: the block for planning does not look the same as the one on the Plate; they start the same steps, so they should be the same and strictly defined in the design system. Redrawn: 7a has the Plate's Plan block, 7b the Plate's day and slot sheet.",
   "Design rule, proposed, for docs/rules/design.md with the Go: D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page.",
   "The rule joins D14 (every PD card is one component) and D15 (every photo is one component). It is written into docs/rules/design.md only with the Go, and guarded by a walkthrough then.",
@@ -86,7 +88,7 @@
   "The shopping list belongs to the Plan: it is made from what is planned in the coming days. Drawn as a block of the Plan (5a). On the Plate it is at most one line in the filled Plan block, later.",
   "New labels, proposed: Pick a day and a time slot, and it counts there; Add steps and portions, and keep it in My recipes; Make it a recipe; Make a list; The foods of what you planned, for the next days.",
   "13:08, Coach Milan: Today, the Plan, the Plate and My recipes each get an exact purpose and can show each other on each page as a block with its action points. The table Each page, its purpose and its blocks on the card is a first reading; Today's own page is DT381.",
-  "Fit to my target lives in the filled Plan block: the target comes from the slot. An empty block has no Fit, and the PD card no verdict.",
+  "Fit to my target lives in the filled Plan block: the target comes from the slot. An empty Plan block has no Fit to my target. The PD card is as it is.",
   "11:35, Coach Milan: a grouped block is not the natural place. Redrawn: each step where the eye already is. A meal and a day: the row at the top, as in 0.4.16. Keep it as a recipe: one button at the end of the foods. Shop for it: not on the Plate. So the page stays close to what people know.",
   "11:34, Coach Milan on 7a: point to the job, not to Put it on the Plate; the Plate is a step in between and a tool. Redrawn: a recipe's page says Eat it or plan it. One set of job names across the app: Eat it or plan it, Prepare it, Edit recipe.",
   "Coming from a meal in the Plan or on Today (Pick a meal), the next step is picked already: the Plate opens as that meal.",
@@ -99,6 +101,6 @@
   "To check in the code before a Go: whether a meal planned from a recipe takes the edited recipe or keeps the one I planned.",
   "Chef Mealan's read of the food itself stays on the Plate. The read against the day (Nutrition, Your day) shows with the meal.",
   "Row 1 is the app of main 0.4.16. The other pictures are the app as built on branch dt382, with the parts that do not exist yet set in.",
-  "The screens are DT383.1a to DT383.8c on this board; rows 2 to 7 redrawn at 11:35, 12:41, 13:08 and 14:23."
+  "The screens are DT383.1a to DT383.8c on this board; rows 2 to 7 redrawn at 11:35, 12:41, 13:08, 14:23 and 14:33."
  ]
 }

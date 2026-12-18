@@ -44,7 +44,7 @@ card = [
   ("Story", tk["story"]),
   ("2. The idea", ""),
   ("The Plate: always the same", "What is on it and what it is worth: the foods and their amounts, the ways to add them, the PD card's numbers, a name and a photo, and Chef Mealan's read of the food itself. It needs no day and no steps."),
-  ("Not on the calculator", "Fit to my target and the verdict against the plan need a day: they come with the meal. The whole recipe or one portion, the steps and how many it makes come with the recipe."),
+  ("Not on the calculator", "Fit to my target needs a target for a slot: it comes inside the filled Plan block. The steps and how many it makes come with the recipe. The PD card stays as it is, with its verdict against the day's target (R10); its colour is that verdict."),
   ("Every part is a block", "Coach Milan, 12:30: should Meal and day become a block, treated like the other blocks that are not filled, as the plate is; the same for the steps. 12:59: write action points in the blocks. It is not about meal and day but the Plan block, and not about the steps but the Recipe builder block. Four blocks: Photo, Plan, On your plate, Recipe builder. An empty block is one row: its name, what the step gives me, its action point on the right."),
   ("The Plan block", "Coach Milan, 13:03 and 13:06: the question is the intention: I ate it, I am about to eat it, or I plan to eat it. Overall it is the Plan feature: a day and an exact time slot in the calendar. So one action point, Plan it. The slot says the rest: behind me it is eaten and counts, the next one or one ahead is planned. Filled, the block holds the slot, what it is worth of my day, and Fit to my target."),
   ("The Recipe builder block", "One action point, Make it a recipe. It opens Recipe builder, a screen of its own; steps are not written on the Plate. Filled, it names the recipe, its steps and portions, with Edit recipe and Prepare it."),
@@ -68,10 +68,12 @@ y = t.row(y, 1, "One page for every job", "eating and making share the Plate", [
   ("b", "a-1b", "The Plate, with a recipe", "now", "The same page after Edit recipe: the recipe's foods, its steps and portions, with Meal and day and the tag Draft on top. (The orange box is left from DT382's board.)")],
   [None])
 y = t.band(y, "New: the Plate is the calculator, and a next step moves it", 4)
-y = t.row(y, 2, "The Plate: what it is worth", "close to 0.4.16", [
-  ("a", "n-2a", "The empty Plate", "new", N + "four blocks, each empty in one row: Add a photo; Plan, with Plan it; On your plate, as it is; Recipe builder at the end, with Make it a recipe. A plain + in the top bar, no tag. I search chicken breast and add it, and tap + Add on Rice, cooked (the two orange boxes)."),
-  ("b", "n-2b", "Foods on the Plate", "new", N + "On your plate is filled: the foods, the amounts, the numbers. Plan and Recipe builder are still empty rows, each with its action point. No Fit to my target and no verdict until a slot is chosen. Until I fill one, the plate is only here.")],
-  ["Search, and + Add"])
+y = t.row(y, 2, "The Plate: what it is worth", "foods added by real taps", [
+  ("a", "n-2a", "The empty Plate", "new", N + "four blocks, each empty in one row: Add a photo; Plan, with Plan it; On your plate, as it is; Recipe builder at the end, with Make it a recipe. A plain + in the top bar, no tag. I tap + Add on Salmon, cooked."),
+  ("b", "n-2b", "Salmon is on the plate", "new", "On your plate has its first food and its numbers. Add foods stays open, and Salmon, cooked says On plate. I tap + Add on Rice, cooked."),
+  ("c", "n-2c", "Salmon and Rice", "new", "Both foods are listed, and the name line suggests Salmon &amp; Rice. I tap the ✕ of Add foods."),
+  ("d", "n-2d", "The Plate, with its blocks", "new", N + "On your plate is filled. Plan and Recipe builder are still empty rows, each with its action point. Fit to my target comes with the filled Plan block. Until I fill one, the plate is only here.")],
+  ["+ Add, Salmon", "+ Add, Rice", "✕"])
 y = t.row(y, 3, "The Plan block", "a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
   ("b", "n-3b", "A day and a slot", "same", "The sheet as it is: the days, and each slot with not eaten, next or now. A slot behind me means I ate it. I tap Dinner."),
@@ -80,8 +82,8 @@ y = t.row(y, 3, "The Plan block", "a day and a time slot", [
   ["Plan it", "Dinner", "Plan, in the bottom menu"])
 y = t.row(y, 4, "The Recipe builder block", "the door to Recipe builder", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the empty Recipe builder block: Add steps and portions, and keep it in My recipes. I tap Make it a recipe."),
-  ("b", "n-4b", "Recipe builder", "new", N + "its own screen, and Recipes is lit in the bottom menu. The whole recipe in blue, the Steps card, how many it makes. No Meal and day, no Fit to my target. It is in My recipes from this tap. I tap Recipes."),
-  ("c", "n-4c", "My recipes", "new", N + "Chicken breast &amp; Rice is there. Its mark says No steps yet until the steps are written (a proposed label).")],
+  ("b", "n-4b", "Recipe builder", "new", N + "its own screen, and Recipes is lit in the bottom menu. The Steps card and how many it makes. No Meal and day, no Fit to my target. It is in My recipes from this tap. I tap Recipes."),
+  ("c", "n-4c", "My recipes", "new", N + "Salmon &amp; Rice is there. Its mark says No steps yet until the steps are written (a proposed label).")],
   ["Make it a recipe", "Recipes, in the bottom menu"])
 y = t.row(y, 5, "The shopping list is a block of the Plan", "not on the Plate", [
   ("a", "n-5a", "The Plan", "new", N + "Shopping list as a block, in the place of the button Make a shopping list: what it is, and its action point Make a list. It belongs here because the list is made from what I planned. I tap Make a list."),
@@ -105,7 +107,7 @@ y = t.row(y, 8, "Edit recipe opens Recipe builder", "the change goes in, one not
   ("c", "n-8c", "The olive oil is out", "new", N + "it is still Lentil soup, one item. The note says what the change touched: one portion's numbers, and step 2 that still names the oil. A planned meal or a shared copy would be named here too. Undo, and Keep both if I want two. The app makes no copy by itself.")],
   ["Edit recipe", "Swipe Olive oil to the right"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "4000")); agreeH = int(os.environ.get("AGREE_H", "2200"))
+cardH = int(os.environ.get("CARD_H", "4000")); agreeH = int(os.environ.get("AGREE_H", "2500"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">Criteria as they would read, to talk over. No Go asked.</div>')

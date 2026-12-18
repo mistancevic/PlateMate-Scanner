@@ -86,7 +86,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 18 December 2026, 14:25 (DT383: one Plan block and one picker on every page; D16 proposed; still for discussion)
+## State, 18 December 2026, 14:37 (DT383: row 2 from real taps, one plate on every row; still for discussion)
+
+- His words, 14:33: 2a and 2b are not consistent with the food selected and the food listed. And: which exact step and flow is your question about. Answered: the sheet's title on 3b and 7b.
+- Board Stories338 redrawn (H 15647; defaults CARD_H=4000 AGREE_H=2500). Row 2 is four screens from real taps in shotDT383.cjs job a, one tap per arrow: + Add on Salmon, cooked (2a), + Add on Rice, cooked (2b), the ✕ of Add foods (2c), the Plate with its blocks (2d). The seed and every later row use the same plate, Salmon and Rice (190 g and 200 g, as the taps give them); the recipe in rows 4 is Salmon & Rice.
+- A correction on the board and to him: the PD card's colour is its verdict against the plan (readout-fit-high green, readout-fit-plan blue), not plate against recipe, as I said at 10:20 and wrote on 4b. The PD card stays as it is, verdict included; only Fit to my target moves into the filled Plan block. AC1 reworded; the card's Not on the calculator corrected; 4b no longer forces a colour.
+- Lessons for boards: a screen shows only what the taps before it produced, so build flows with real taps where the app can do them; and check every arrow for its orange mark.
+- Before publishing: the canvas version had moved again (1797600437-b781) with no change; the live board matched the one generated from commit e6dd525 by sha256, and the live index matched mine but for the new height.
+- Still open from him: the sheet's title on 3b and 7b (Meal and day, or Plan); the reading of the table Each page, its purpose and its blocks.
+
+### State, 18 December 2026, 14:25 (DT383: one Plan block and one picker on every page; D16 proposed; still for discussion)
 
 - His words, 14:22 and 14:23, on 7a: the block for planning does not look the same as the one on the Plate; they initiate the same steps and should be strictly defined in the design system. Yes, redraw.
 - Board Stories338 redrawn (H 14921; defaults CARD_H=4000 AGREE_H=2200). 7a: the recipe's page has the Plate's Plan block in the place of the card What do you do with it? 7b: the Plate's day and slot sheet in the place of the chooser that unfolded in the card (the sheet's markup is taken from the Plate and set into the recipe's page in shotDT383.cjs job d).
