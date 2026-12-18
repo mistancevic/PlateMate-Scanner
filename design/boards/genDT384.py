@@ -17,6 +17,7 @@ found = table(["The tap, in 0.4.16", "What it did, at once", "What I was told be
 metric = table(["", "As it is, 0.4.16", "New"], [
   ["When my amounts change", "At the tap", "At Use it"],
   ["What I see before they change", "Nothing", "Mine and the fitted plate, side by side"],
+  ["What a fit aims at", "The button: the PD only. The chip: the size only", "What is off: the size, the PD, or both"],
   ["Places and forms of a fit", "3: a button, three chips, a card's button", "1: one row, one proposal"],
   ["Ways back", "Undo, a small link far below", "Keep mine before, Undo after"]])
 card = [
@@ -27,12 +28,17 @@ card = [
   ("Found while drawing", found),
   ("Story", tk["story"]),
   ("2. The solution", ""),
-  ("A proposal", "The tap opens a proposal under the PD card, where the button is. It shows my plate and the fitted one side by side, food by food and in the numbers, and one line says what was moved and why. Two answers on the right: Keep mine, and Use it. Until I answer, nothing has changed."),
-  ("The target row", "One line right above the button puts the slot's target and the plate side by side, so I see why a fit is offered. Today that sentence is at the very end of the page."),
-  ("Nutritional and culinary, in one", "The goal is nutritional: the target the Coach hands over for the slot. The limits are culinary: the Chef keeps a dish a dish, so parts keep their proportions and a recipe is scaled as a whole (R10). One proposal that says which of the two it did, not two kinds of Fit to choose from."),
-  ("One place for three things", "Fit to my target for loose foods (row 4), the sizing of a recipe's portion (row 5) and Chef Mealan's ideas that change the plate (row 6) are the same job. They get the same row and the same proposal, in the same place."),
+  ("A proposal", "The tap opens a proposal under the PD card, where the button is. It shows my plate and the fitted one side by side, food by food and in the numbers, and one line says what was done and why. Two answers on the right: Keep mine, and Use it. Until I answer, nothing has changed."),
+  ("What is off decides the way", "Coach Milan, 15:28: by PD, by food kind, or by weights only; asked or random? Neither. One line under the PD card puts the slot's target and the plate side by side and says what is off: the size, the PD, or both. That picks the way, so I am never asked for a method."),
+  ("Three ways, the smallest change first", table(["Way", "It closes", "It changes"], [
+    ["1. All foods scaled the same way", "The size", "Nothing in the dish. Good for ready food and for a cooked dish (R10)"],
+    ["2. One food moved against the others, then all scaled", "The PD and the size", "The balance of the plate. For loose foods"],
+    ["3. A food added", "What the foods on the plate cannot reach", "The dish. Last, and it names the food"]])),
+  ("Three readings", "Every proposal shows three readings for mine and for the fitted plate: The dish (culinary), Nutrition (the PD verdict) and The plan (the size against the slot). A fit that fixes the numbers and changes the dish says so before I use it."),
+  ("One proposal, two when they differ", "Mostly one proposal. When keeping my proportions and reaching the PD give different plates, two chips name them and I see one at a time (row 6)."),
+  ("One place for three things", "Fit to my target for loose foods (rows 4, 6, 7), the sizing of a recipe's portion (row 5) and Chef Mealan's ideas that change the plate (row 8) are the same job. They get the same line and the same proposal, in the same place."),
   ("Not a separate plate", "A second plate would be a copy made by the app, and DT383 removes those. A proposal leaves nothing behind when I say no."),
-  ("To decide", "What Fit aims at. Today it aims at the PD and leaves the size alone; Sized for your dinner does the opposite. The proposal makes that visible. Changing the aim is a question of the method, for Coach Milan."),
+  ("To decide", "For Coach Milan as the coach: is the order right, the smallest change to the food first, and PD right as the first chip. Which food the Chef adds in way 3. A cooked dish whose PD is off is not drawn. The dish reading compares proportions, not taste."),
   ("3. Product model", "No change. R10 already says it: the Coach hands the target, the Chef makes food to it."),
   ("4. The metric", ""),
   ("Counted", metric),
@@ -53,28 +59,38 @@ y = t.row(y, 3, "Chef Mealan's idea", "a button in his card", [
   ("a", "a-3a", "Salmon, for dinner", "now", "Chef Mealan says more than half the energy is fat, and offers three answers. I tap Add a protein base."),
   ("b", "a-3b", "Added", "now", "<b>Found:</b> 190 g of chicken breast is on the plate at once. PD 13.7: High+, far above your plan. The idea made the verdict worse, and I could not see that first.")],
   ["Add a protein base"])
-y = t.band(y, "New: a proposal I can compare, then Use it or Keep mine", 4)
-y = t.row(y, 4, "Fit to my target, as a proposal", "nothing changes at the tap", [
-  ("a", "n-4a", "The target row", "new", N + "one line above the button puts dinner's target and my plate side by side. I tap Fit to my target."),
-  ("b", "n-4b", "The proposal", "new", N + "mine and the fitted plate, side by side. One line says what it moved and what that does to the size. My foods below still say 190 and 200. Keep mine, or Use it. I tap Use it."),
-  ("c", "n-4c", "Used", "new", "The salmon is 80 g. The target row says the new numbers, the button says Fit again, and Undo is there, as it is today.")],
+y = t.band(y, "New: what is off decides the way, and I compare before anything changes", 4)
+y = t.row(y, 4, "Only the size is off", "way 1: all foods scaled the same way", [
+  ("a", "n-4a", "What is off", "new", N + "under the PD card, dinner's target next to my plate, and what is off: the size, 78 kcal short. The PD fits. I tap Fit to my target."),
+  ("b", "n-4b", "The proposal", "new", N + "mine and the fitted plate. Both foods go up the same way; the PD stays 6.6. Three readings: the dish is the same, nutrition fits, the plan is on target. I tap Use it."),
+  ("c", "n-4c", "Used", "new", N + "the line says It fits, so no fit is offered. In its place: what was fitted, and Undo on the right. In 0.4.16 this tap took the salmon to 80 g (1b).")],
   ["Fit to my target", "Use it"])
-y = t.row(y, 5, "A recipe as my portion", "the same row, the same proposal", [
-  ("a", "n-5a", "Lentil soup, for dinner", "new", N + "the same target row and button, under the PD card, in the place of the three chips above it. I tap Fit to my target."),
-  ("b", "n-5b", "The proposal", "new", N + "every food scaled the same way, and the proposal says so. One portion as the recipe makes it is named in the line. I tap Use it."),
-  ("c", "n-5c", "Used", "new", "The soup is sized for dinner: 733 kcal, PD 6.0.")],
+y = t.row(y, 5, "A recipe as my portion", "way 1, the same line and proposal", [
+  ("a", "n-5a", "Lentil soup, for dinner", "new", N + "the same line and button, in the place of the three chips. Off: the size, 604 kcal over. I tap Fit to my target."),
+  ("b", "n-5b", "The proposal", "new", N + "every food scaled the same way, so it stays Lentil soup. One portion as the recipe makes it is named in the line. I tap Use it."),
+  ("c", "n-5c", "Used", "new", "The soup is sized for dinner: 733 kcal, PD 6.0. It fits. Undo is in that place.")],
   ["Fit to my target", "Use it"])
-y = t.row(y, 6, "Chef Mealan's idea", "the same proposal, and I can say no", [
-  ("a", "n-6a", "Salmon, for dinner", "new", "Chef Mealan's card is as it is. " + N + "the target row above the button. I tap Add a protein base."),
-  ("b", "n-6b", "The proposal", "new", N + "the food it would add and where the numbers would go: High+, far above my plan. Nothing is added yet. I tap Keep mine."),
-  ("c", "n-6c", "Kept", "new", "The plate is as it was. In 0.4.16 the chicken was already on it.")],
+y = t.row(y, 6, "The PD is off too", "way 2, and two proposals to compare", [
+  ("a", "n-7a", "Salmon 80 g, Rice 300 g", "new", "Off: the PD, 0.4 under, and the size, 177 kcal short. I tap Fit to my target."),
+  ("b", "n-7b", "PD right", "new", N + "two chips, because the two ways give different plates. PD right: more salmon to the rice, then both scaled. The dish reading says more salmon. I tap Same proportions."),
+  ("c", "n-7c", "Same proportions", "new", N + "both foods scaled the same way. The dish is the same and nutrition says still under. I see the trade before I choose. I tap Keep mine; my plate is as it was.")],
+  ["Fit to my target", "Same proportions"])
+y = t.row(y, 7, "The foods cannot reach it", "way 3: a food is added, last", [
+  ("a", "n-8a", "Salmon alone", "new", "Off: the size, 338 kcal short, and the PD is above my plan. I tap Fit to my target."),
+  ("b", "n-8b", "The proposal", "new", N + "one food cannot change its own PD, so the Chef adds a side and says so. The dish reading says rice added. I tap Use it."),
+  ("c", "n-8c", "Used", "new", "Rice is on the plate, 260 g. 733 kcal, PD 6.1. It fits. Undo is in that place.")],
+  ["Fit to my target", "Use it"])
+y = t.row(y, 8, "Chef Mealan's idea", "the same proposal, and I can say no", [
+  ("a", "n-6a", "Salmon, for dinner", "new", "Chef Mealan's card is as it is. I tap Add a protein base."),
+  ("b", "n-6b", "The proposal", "new", N + "the food it would add and the three readings: chicken added, High+, 24 short. Nothing is added yet. I tap Keep mine."),
+  ("c", "n-6c", "Kept", "new", "The plate is as it was. In 0.4.16 the chicken was already on it (3b).")],
   ["Add a protein base", "Keep mine"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "3100")); agreeH = int(os.environ.get("AGREE_H", "1500"))
+cardH = int(os.environ.get("CARD_H", "3900")); agreeH = int(os.environ.get("AGREE_H", "2100"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. For Coach Milan\'s Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT384 " + tk["title"],
-  "Drawn 18 December 2026 by the build chat (Coach Milan 15:09: a new ticket for Fit to my target; 15:14: Yes). Every picture is the app of main 0.4.16; rows 1 to 3 are real taps, rows 4 to 6 have the proposal set in, with the numbers the app itself gave. Kanban: Next.",
+  "Drawn 18 December 2026 by the build chat (Coach Milan 15:09: a new ticket for Fit to my target; 15:14: Yes). Every picture is the app of main 0.4.16; rows 1 to 3 are real taps, rows 4 to 8 have the proposal set in. Redrawn 15:42 (Yes): what is off decides the way, three ways, three readings. Kanban: Next.",
   W, end + 40, legend("Left: the request, the solution, the product model, the metric. Right: as it is, then the new flow. Bottom: the agreement. Blue line: new."))
