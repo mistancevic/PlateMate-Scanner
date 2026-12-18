@@ -1,0 +1,82 @@
+{
+ "id": "DT383",
+ "title": "The Plate is the calculator: a next step moves it into the day or into Recipe builder",
+ "short": "The Plate shows what is on it and what it is worth. A next step moves it: into a day as a meal, into Recipe builder as a recipe, onto a shopping list. Nothing crosses by itself",
+ "rel": "Drawn 18 December 2026 for discussion; no Go asked",
+ "story": "When I put foods together, I want to see first what they are worth and then say what I do with them, so that eating on a day and making a recipe each have their own place and never cross each other by themselves.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The calculator",
+   "text": "Given foods on the Plate, when I look at the page, then it shows the name, the photo, the foods with their amounts and the PD card's numbers; no Meal and day, no Fit to my target, no verdict against the plan"
+  },
+  {
+   "id": "AC2",
+   "title": "What next",
+   "text": "Given foods on the Plate, when I reach the end of the page, then What do you do with it? offers Eat it or plan it, Keep it as a recipe and Shop for it"
+  },
+  {
+   "id": "AC3",
+   "title": "Only on the Plate",
+   "text": "Given a plate with no next step, when I close the app and open it again, then it is on the Plate as I left it, and it is in neither My recipes nor any day"
+  },
+  {
+   "id": "AC4",
+   "title": "Eat it or plan it",
+   "text": "Given that block, when I tap Eat it or plan it and choose a meal and a day, then the plate is a meal of that day and is kept there; Fit to my target, the verdict against the plan and Chef Mealan's read of the day show; nothing is added to My recipes"
+  },
+  {
+   "id": "AC5",
+   "title": "Keep it as a recipe",
+   "text": "Given that block, when I tap Keep it as a recipe, then Recipe builder opens with the foods, it is in My recipes at once, Recipes is lit in the bottom menu, and the page has the Steps card and no Meal and day"
+  },
+  {
+   "id": "AC6",
+   "title": "Another plate",
+   "text": "Given foods on the Plate, when I tap + in the top bar, then the Plate opens empty with one row for the plate before; a tap on the row brings it back; the row goes with the first food or ✕; a meal or a recipe made from that plate stays where it is"
+  },
+  {
+   "id": "AC7",
+   "title": "A recipe for today",
+   "text": "Given a recipe put on the Plate, when I change an amount or a food, then the change belongs to this meal, the recipe stays as it is, nothing is added to My recipes, and one note says so, with Undo"
+  },
+  {
+   "id": "AC8",
+   "title": "Edit recipe",
+   "text": "Given Edit recipe on a recipe of mine, when I change anything, a food too, then Recipe builder holds the change in that recipe, the app makes no copy, and one note says what the change touched, with Undo and Keep both"
+  },
+  {
+   "id": "AC9",
+   "title": "Crossing is my tap",
+   "text": "Given a meal in a day or a recipe in My recipes, when I use it for the other job (Keep it as a recipe from a meal; Plan it or Put it on the Plate from a recipe), then the new one is made and the one I started from stays as it was; the app moves nothing by itself"
+  },
+  {
+   "id": "AC10",
+   "title": "What was stored stays",
+   "text": "Given the plates, Drafts, meals and recipes stored before this release, when I open the app, then each is where it was: recipes and Drafts in My recipes, meals in their days; nothing is deleted or hidden"
+  }
+ ],
+ "checks": "Not set yet: this board is for discussion. It changes where things are kept, so it will be Full with an account in memory when it comes to a Go.",
+ "unchanged": [
+  "The ways to add foods: search, barcode, label, a photo, a past meal, a recipe.",
+  "The PD card's numbers and the four marks.",
+  "A recipe's own page: Prepare it, Plan it, Put it on the Plate, Edit recipe.",
+  "The Plan and Today.",
+  "Shopping lists made in the Plan from the planned days.",
+  "Sharing with members sends a copy; my edits do not reach it by themselves."
+ ],
+ "details": [
+  "To discuss, where the block sits: drawn at the end of the Plate. For a meal that is one scroll and one tap more than the Meal and day row at the top has today. Another way: the first next step stays as a row at the top.",
+  "Coming from a meal in the Plan or on Today (Pick a meal), the next step is picked already: the Plate opens as that meal.",
+  "To discuss, Shop for it: today a shopping list is made in the Plan from the planned days. A list from one plate would be new. Drawn: the tap, and today's sheet.",
+  "Portions and what is left over (I cook three, eat one, two wait) are the Plan's side and get a ticket of their own.",
+  "The top bar: a plain + and no tag. The title says where I am: Plate, or Recipe builder.",
+  "Words to settle: Eat it or plan it, Keep it as a recipe, Shop for it, The plate before, No steps yet, and Recipe builder as a title.",
+  "It takes apart what DT364 and DT366 built (Recipe builder is the Plate while it has steps) and what DT379 and DT380 built on that. It goes in slices; the order is to set after the discussion.",
+  "DT382 waits on its branch. Its Edit recipe part moves into Recipe builder (row 8); its New plate becomes the +; saving every plate into My recipes goes.",
+  "To check in the code before a Go: whether a meal planned from a recipe takes the edited recipe or keeps the one I planned.",
+  "Chef Mealan's read of the food itself stays on the Plate. The read against the day (Nutrition, Your day) shows with the meal.",
+  "Row 1 is the app of main 0.4.16. The other pictures are the app as built on branch dt382, with the parts that do not exist yet set in.",
+  "The screens are DT383.1a to DT383.8c on this board."
+ ]
+}
