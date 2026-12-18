@@ -1,19 +1,19 @@
 {
  "id": "DT383",
  "title": "The Plate is the calculator: a next step moves it into the day or into Recipe builder",
- "short": "The Plate shows what is on it and what it is worth. Every part is a block, and an empty block is one row: Photo, Meal and day, On your plate, Steps. Filling one moves it. Nothing crosses by itself",
- "rel": "Drawn 18 December 2026 for discussion, redrawn 12:41; no Go asked",
+ "short": "The Plate shows what is on it and what it is worth. Two blocks on it lead on, each with its action point: Plan (Plan it) and Recipe builder (Make it a recipe). The shopping list is a block of the Plan. Nothing crosses by itself",
+ "rel": "Drawn 18 December 2026 for discussion, redrawn 13:08; no Go asked",
  "story": "When I put foods together, I want to see first what they are worth and then say what I do with them, so that eating on a day and making a recipe each have their own place and never cross each other by themselves.",
  "ac": [
   {
    "id": "AC1",
    "title": "The calculator",
-   "text": "Given foods on the Plate and no meal chosen, when I look at the page, then it shows the name and four blocks: Photo, Meal and day, On your plate with the foods, the amounts and the PD card's numbers, and Steps; no Fit to my target and no verdict against the plan yet"
+   "text": "Given foods on the Plate and no slot chosen, when I look at the page, then it shows the name and four blocks: Photo, Plan, On your plate with the foods, the amounts and the PD card's numbers, and Recipe builder; no Fit to my target and no verdict against the plan yet"
   },
   {
    "id": "AC2",
    "title": "An empty block",
-   "text": "Given a block with nothing in it, when I look at it, then it is one row: its name, a line saying it is empty (No meal chosen. Nothing counts yet; No steps yet. Steps make it a recipe) and one way to fill it on the right (Choose; Write steps); there is no loose button and no block of next steps (changed 12:41)"
+   "text": "Given a block with nothing in it, when I look at it, then it is one row: its name, one line saying what the step gives me, and its action point on the right: Plan, Pick a day and a time slot, and it counts there, Plan it; Recipe builder, Add steps and portions, and keep it in My recipes, Make it a recipe (changed 13:08)"
   },
   {
    "id": "AC3",
@@ -22,13 +22,13 @@
   },
   {
    "id": "AC4",
-   "title": "A meal and a day",
-   "text": "Given the empty Meal and day block, when I tap Choose and pick a meal and a day, then the block is filled with the meal, its day and time, what the meal is worth of my day, and Fit to my target; the plate is a meal of that day and is kept there; nothing is added to My recipes"
+   "title": "Plan it",
+   "text": "Given the empty Plan block, when I tap Plan it and pick a day and a time slot, then the block is filled with the slot, what it is worth of my day, and Fit to my target; a slot behind me counts as eaten, the next one and one ahead are planned; the plate is kept in that day; nothing is added to My recipes"
   },
   {
    "id": "AC5",
-   "title": "Steps",
-   "text": "Given the empty Steps block, when I tap Write steps, then Recipe builder opens with the foods, it is in My recipes at once, Recipes is lit in the bottom menu, and the page has the Steps card and no Meal and day (drawn; in place on the Plate is the other way, to decide)"
+   "title": "Make it a recipe",
+   "text": "Given the empty Recipe builder block, when I tap Make it a recipe, then Recipe builder opens as its own screen with the foods, it is in My recipes at once, and Recipes is lit in the bottom menu; steps are not written on the Plate"
   },
   {
    "id": "AC6",
@@ -38,7 +38,7 @@
   {
    "id": "AC7",
    "title": "The job, not the tool",
-   "text": "Given a recipe's page, when I look at What do you do with it?, then it says Eat it or plan it; I pick the meal and the day and the Plate opens for my portion; a change there belongs to this meal, the recipe stays as it is, nothing is added to My recipes, and one note says so, with Undo (changed 11:35: it said Put it on the Plate)"
+   "text": "Given a recipe's page, when I look at What do you do with it?, then it says Plan it and no Put it on the Plate; I pick a day and a time slot and the Plate opens for my portion, with the Plan and Recipe builder blocks filled; a change there belongs to this meal, the recipe stays as it is, nothing is added to My recipes, and one note says so, with Undo (changed 13:08)"
   },
   {
    "id": "AC8",
@@ -54,6 +54,11 @@
    "id": "AC10",
    "title": "What was stored stays",
    "text": "Given the plates, Drafts, meals and recipes stored before this release, when I open the app, then each is where it was: recipes and Drafts in My recipes, meals in their days; nothing is deleted or hidden"
+  },
+  {
+   "id": "AC11",
+   "title": "The shopping list",
+   "text": "Given the Plan, when I look below the day, then Shopping list is a block of the Plan with its action point Make a list; it is not on the Plate (new 13:08)"
   }
  ],
  "checks": "Not set yet: this board is for discussion. It changes where things are kept, so it will be Full with an account in memory when it comes to a Go.",
@@ -66,10 +71,13 @@
   "Sharing with members sends a copy; my edits do not reach it by themselves."
  ],
  "details": [
-  "12:30 and 12:41, Coach Milan: should Meal and day become a block, treated like the other blocks that are not filled yet, saying nothing is selected, like the plate does; the same for the steps of a recipe. Draw it and then we will see. Redrawn: four blocks, Photo, Meal and day, On your plate, Steps. An empty one is one row, in the look of Add a photo.",
-  "Fit to my target lives in the filled Meal and day block: the target comes from the meal. An empty block has no Fit and the PD card no verdict.",
-  "To decide: a tap on the empty Steps block. Drawn: it opens Recipe builder, a screen of its own, so making a recipe stays off the Plate. The other way: steps written in place on the Plate.",
-  "New labels, proposed: No meal chosen. Nothing counts yet; Choose; No steps yet. Steps make it a recipe; Write steps.",
+  "12:59 to 13:08, Coach Milan: write action points in the blocks. It is not about meal and day but the Plan block, which associates directly with the Plan; and not about the steps but the Recipe builder block. Eat it sounds awful. The question is the intention: I ate it, I am about to eat it, or I plan to eat it; overall that is the Plan feature, a day and an exact time slot in the calendar. Draw. Think of the shopping list the same way.",
+  "One action point in the Plan block: Plan it. The slot I pick says the rest: behind me it is eaten and counts, the next one or one ahead is planned. The app does not ask for my intention.",
+  "The Recipe builder block is the door to Recipe builder. Steps are not written on the Plate (settles the question of 12:30).",
+  "The shopping list belongs to the Plan: it is made from what is planned in the coming days. Drawn as a block of the Plan (5a). On the Plate it is at most one line in the filled Plan block, later.",
+  "New labels, proposed: Pick a day and a time slot, and it counts there; Add steps and portions, and keep it in My recipes; Make it a recipe; Make a list; The foods of what you planned, for the next days.",
+  "13:08, Coach Milan: Today, the Plan, the Plate and My recipes each get an exact purpose and can show each other on each page as a block with its action points. The table Each page, its purpose and its blocks on the card is a first reading; Today's own page is DT381.",
+  "Fit to my target lives in the filled Plan block: the target comes from the slot. An empty block has no Fit, and the PD card no verdict.",
   "11:35, Coach Milan: a grouped block is not the natural place. Redrawn: each step where the eye already is. A meal and a day: the row at the top, as in 0.4.16. Keep it as a recipe: one button at the end of the foods. Shop for it: not on the Plate. So the page stays close to what people know.",
   "11:34, Coach Milan on 7a: point to the job, not to Put it on the Plate; the Plate is a step in between and a tool. Redrawn: a recipe's page says Eat it or plan it. One set of job names across the app: Eat it or plan it, Prepare it, Edit recipe.",
   "Coming from a meal in the Plan or on Today (Pick a meal), the next step is picked already: the Plate opens as that meal.",
@@ -82,6 +90,6 @@
   "To check in the code before a Go: whether a meal planned from a recipe takes the edited recipe or keeps the one I planned.",
   "Chef Mealan's read of the food itself stays on the Plate. The read against the day (Nutrition, Your day) shows with the meal.",
   "Row 1 is the app of main 0.4.16. The other pictures are the app as built on branch dt382, with the parts that do not exist yet set in.",
-  "The screens are DT383.1a to DT383.8c on this board; rows 2 to 7 redrawn at 11:35, and rows 2, 3, 4, 6 and 7c at 12:41."
+  "The screens are DT383.1a to DT383.8c on this board; rows 2 to 7 redrawn at 11:35, 12:41 and 13:08."
  ]
 }
