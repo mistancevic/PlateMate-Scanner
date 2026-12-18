@@ -29,10 +29,18 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
   // the calculator: the Meal and day row stays at the top; no verdict against the plan and no Fit to my target until a meal is chosen
   const core = (p) => p.evaluate(() => { document.querySelector(".fit-top")?.style.setProperty("display", "none"); [...document.querySelectorAll(".pd-card *")].filter((e) => e.children.length === 0 && /your plan/.test(e.textContent)).forEach((e) => (e.style.display = "none"));
     const hp = document.querySelector(".step-head p"); if (hp) hp.textContent = "What is on it, and what it is worth."; document.querySelectorAll("main p.small.center").forEach((e) => (e.style.display = "none")); });
-  // Keep it as a recipe: one button at the end of the foods, on the right
-  const keep = (p, o = {}) => p.evaluate((o) => { document.querySelector(".x-keep")?.remove(); const d = document.createElement("div"); d.className = "x-keep"; d.style.cssText = "display:flex;justify-content:flex-end;margin:14px 0 4px";
-    d.innerHTML = `<button class="pill" style="min-height:44px;padding:0 18px;${o.tap ? "outline:3px solid #f0a81c;outline-offset:2px" : o.plain ? "" : "outline:3px solid #2a72d9;outline-offset:2px"}">Keep it as a recipe</button>`; document.querySelector(".add-more-open").after(d); if (o.see) d.scrollIntoView({ block: "center" }); return scrollY; }, o);
-  const unkeep = (p) => p.evaluate(() => document.querySelector(".x-keep")?.remove());
+  // every part of the Plate is a block; an empty block is one row: what it is, that it is empty, one way to fill it (Coach Milan 12:30)
+  const blocks = (p, o = {}) => p.evaluate((o) => { document.querySelectorAll(".x-block").forEach((e) => e.remove()); const ph = document.querySelector(".plate-photo-add"), cs = ph ? getComputedStyle(ph) : null;
+    const out = (k) => o.tap === k ? "outline:3px solid #f0a81c;outline-offset:2px;" : o.fresh ? "outline:3px solid #2a72d9;outline-offset:2px;" : "";
+    const empty = (k, t, sub, act) => { const d = document.createElement("div"); d.className = "x-block"; d.style.cssText = `display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 14px;margin:10px 0;box-sizing:border-box;border:${cs ? cs.border : "1.5px dashed var(--line)"};border-radius:${cs ? cs.borderRadius : "14px"};background:${cs ? cs.backgroundColor : "var(--tint)"};${out(k)}`;
+      d.innerHTML = `<span style="display:flex;flex-direction:column;flex:1;min-width:0"><b style="font-size:15px">${t}</b><small class="muted">${sub}</small></span><span style="font-weight:800;color:var(--brand-text);white-space:nowrap">${act}</span>`; return d; };
+    const ml = document.querySelector(".meal-line"), fit = document.querySelector(".fit-top");
+    if (ml && o.meal === "empty") { ml.style.display = "none"; ml.after(empty("meal", "Meal and day", "No meal chosen. Nothing counts yet.", "Choose")); if (fit) fit.style.display = "none"; }
+    if (ml && o.meal === "filled") { const pen = ml.querySelector(".plan-line-pen"); const d = document.createElement("section"); d.className = "card x-block"; d.style.cssText = `padding:12px 14px;margin:10px 0;${o.fresh ? "outline:3px solid #2a72d9;outline-offset:2px;" : ""}`;
+      d.innerHTML = `<div style="display:flex;align-items:flex-start;gap:8px"><span style="flex:1"><small style="letter-spacing:.06em;font-weight:700;color:var(--muted)">MEAL AND DAY</small><br><b style="font-size:17px">Dinner</b><br><span>Sunday, 15 November, 20:00</span></span>${pen ? pen.outerHTML : ""}</div><small class="muted" style="display:block;margin:8px 0">Dinner is about 733 kcal of your 2,200.</small>${fit ? fit.outerHTML.replace("display: none", "") : ""}`;
+      ml.style.display = "none"; ml.after(d); if (fit) fit.style.display = "none"; }
+    if (o.steps === "empty") { const d = empty("steps", "Steps", "No steps yet. Steps make it a recipe.", "Write steps"); d.style.margin = "14px 0 6px"; const host = document.querySelector(".plate-card"); host.parentElement.appendChild(d); if (o.see === "steps") d.scrollIntoView({ block: "center" }); } }, o);
+  const unblock = (p) => p.evaluate(() => { document.querySelectorAll(".x-block").forEach((e) => e.remove()); const ml = document.querySelector(".meal-line"); if (ml) ml.style.display = ""; });
   // Recipe builder as a screen of its own: its title, Recipes lit, no Meal and day, no Fit to my target, the whole recipe in blue
   const builder = (p, o = {}) => p.evaluate((o) => { const h1 = document.querySelector(".topbar h1"); if (h1) { h1.textContent = "Recipe builder"; h1.style.whiteSpace = "nowrap"; } document.querySelector(".topbar .plate-status")?.style.setProperty("display", "none"); document.querySelector(".topbar .new-plate")?.style.setProperty("display", "none");
     const a = document.querySelector('nav.bottom-nav [data-nav="plate"]'), r = document.querySelector('nav.bottom-nav [data-nav="recipes"]'); if (a.className) { r.className = a.className; a.className = ""; }
@@ -46,30 +54,30 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
   const title = (p, t) => p.evaluate((t) => { const i = document.querySelector(".step-head input"); if (i) Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, t); }, t);
   const marks = (p, name) => p.evaluate((name) => document.querySelectorAll("main .recipe-tile").forEach((t) => { const k = t.querySelector(".tile-kind.meal"); if (!k) return; k.textContent = "No steps yet"; if (name && (t.querySelector(".tile-name")?.textContent ?? "") === name) t.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; }), name);
   const jobs = {
-    // row 2: the Plate as the calculator
-    a: async () => { let p = await open({}); await nav(p, "plate"); await plateTop(p); await shot(p, "n-2a", "full"); await p.context().close();
-      p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p); await core(p); await keep(p); await shot(p, "n-2b", "full");
-      // row 3: a meal and a day, the row at the top
-      await unmark(p); await plateTop(p, { plain: true }); await keep(p, { plain: true }); await mark(p.locator(".meal-line"), "outline:3px solid #f0a81c;outline-offset:4px;border-radius:8px"); await shot(p, "n-3a"); await unmark(p); await unkeep(p);
-      await p.getByText("Choose a meal and a day").first().click(); await p.waitForTimeout(800);
+    // row 2: the Plate, every part a block
+    a: async () => { let p = await open({}); await nav(p, "plate"); await plateTop(p); await blocks(p, { meal: "empty", steps: "empty", fresh: true }); await shot(p, "n-2a", "full"); await p.context().close();
+      p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p); await core(p); await blocks(p, { meal: "empty", steps: "empty", fresh: true }); await shot(p, "n-2b", "full");
+      // row 3: the Meal and day block
+      await unmark(p); await plateTop(p, { plain: true }); await blocks(p, { meal: "empty", steps: "empty", tap: "meal" }); await shot(p, "n-3a"); await unblock(p);
+      await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(800);
       await mark(p.locator(".meal-sheet").getByText("Dinner", { exact: true }), "outline:3px solid #f0a81c;outline-offset:6px;border-radius:6px"); await shot(p, "n-3b"); await unmark(p);
       await p.locator(".meal-sheet").getByText("Dinner", { exact: true }).first().click(); await p.waitForTimeout(1200); await plateTop(p, { plain: true });
-      await p.evaluate(() => { const hp = document.querySelector(".step-head p"); if (hp) hp.textContent = "A meal of your day. It is kept there."; const m = document.querySelector(".meal-line"); if (m) m.style.cssText += ";outline:3px solid #2a72d9;outline-offset:4px;border-radius:8px"; [...document.querySelectorAll(".pd-card *")].filter((e) => e.children.length === 0 && /your plan/.test(e.textContent)).forEach((e) => (e.style.display = "")); const f = document.querySelector(".fit-top"); if (f) { f.style.display = ""; f.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; } document.querySelectorAll("main p.small.center").forEach((e) => (e.style.display = "none")); });
-      await keep(p, { plain: true }); await mark(p.locator('nav.bottom-nav [data-nav="plan"]'), TAPIN); await shot(p, "n-3c", "full"); await unmark(p); await unkeep(p);
+      await p.evaluate(() => { const hp = document.querySelector(".step-head p"); if (hp) hp.textContent = "A meal of your day. It is kept there."; [...document.querySelectorAll(".pd-card *")].filter((e) => e.children.length === 0 && /your plan/.test(e.textContent)).forEach((e) => (e.style.display = "")); const f = document.querySelector(".fit-top"); if (f) f.style.display = ""; document.querySelectorAll("main p.small.center").forEach((e) => (e.style.display = "none")); });
+      await blocks(p, { meal: "filled", steps: "empty", fresh: true }); await p.evaluate(() => { const x = document.querySelectorAll(".x-block"); x[x.length - 1].style.outline = ""; }); await mark(p.locator('nav.bottom-nav [data-nav="plan"]'), TAPIN); await shot(p, "n-3c", "full"); await unmark(p); await unblock(p);
       await nav(p, "plan"); await shot(p, "n-3d", "full");
       // row 5: shopping follows the plan, as it is
       await mark(p.getByRole("button", { name: /Make a shopping list/ }), TAP); await shot(p, "n-5a", "full"); await unmark(p);
       await p.getByRole("button", { name: /Make a shopping list/ }).first().click(); await p.waitForTimeout(1500); await shot(p, "n-5b", "full"); await p.context().close(); },
-    // row 4: keep it as a recipe
-    b: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { plain: true }); await core(p); const y = await keep(p, { tap: true, see: true }); await shot(p, "n-4a", "end"); await p.context().close();
+    // row 4: the Steps block opens Recipe builder
+    b: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { plain: true }); await core(p); await blocks(p, { meal: "empty", steps: "empty", tap: "steps", see: "steps" }); await shot(p, "n-4a", "end"); await p.context().close();
       p = await open({ cb: true }); await p.goto(h.U + "/my-recipes/m-cb"); await p.waitForTimeout(1300); await p.getByRole("button", { name: "Write my own", exact: true }).first().click(); await p.waitForTimeout(1600);
       await builder(p, { hint: "Kept in My recipes. Steps can come any time." }); await p.evaluate(() => { const h1 = document.querySelector(".topbar h1"); h1.style.cssText += ";outline:3px solid #2a72d9;outline-offset:4px;border-radius:6px"; const st = [...document.querySelectorAll("main .card, main section")].find((e) => /^Steps/.test(e.textContent.trim())); if (st) st.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; });
       await shot(p, "n-4b", "full"); await p.context().close(); p = await open({ cb: true }); await nav(p, "recipes"); await marks(p, "Chicken breast & Rice"); await shot(p, "n-4c"); await p.context().close(); },
     // row 6: nothing, and another plate
-    c: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { tap: true }); await core(p); await shot(p, "n-6a");
+    c: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { tap: true }); await core(p); await blocks(p, { meal: "empty", steps: "empty" }); await shot(p, "n-6a"); await unblock(p);
       await p.locator(".topbar .new-plate").click(); await p.waitForTimeout(900); await plateTop(p, { plain: true });
       await p.evaluate(() => { const left = document.querySelector(".plate-left"); left.querySelector("b").textContent = "The plate before"; left.querySelector("small").textContent = "Chicken breast, Rice · just now"; left.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; left.querySelector(".plate-left-open").style.cssText += ";outline:3px solid #f0a81c;outline-offset:-4px;border-radius:10px"; });
-      await shot(p, "n-6b"); await unmark(p); await p.locator(".plate-left-open").click(); await p.waitForTimeout(1000); await plateTop(p, { plain: true }); await core(p); await shot(p, "n-6c"); await p.context().close(); },
+      await blocks(p, { meal: "empty", steps: "empty" }); await shot(p, "n-6b"); await unmark(p); await unblock(p); await p.locator(".plate-left-open").click(); await p.waitForTimeout(1000); await plateTop(p, { plain: true }); await core(p); await blocks(p, { meal: "empty", steps: "empty" }); await shot(p, "n-6c"); await p.context().close(); },
     // row 7: a recipe for today, a bit different. The recipe's page names the job, not the tool
     d: async () => { let p = await open({}); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300);
       const put = p.getByRole("button", { name: "Put it on the Plate", exact: true }).first(); await put.evaluate((e) => e.scrollIntoView({ block: "center" })); const y0 = await p.evaluate(() => scrollY);
@@ -80,7 +88,7 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
       await din.click(); await p.waitForTimeout(1200); await p.locator(".meal-line .plan-line-pen").first().click().catch(() => {}); await p.waitForTimeout(600); await plateTop(p, { plain: true });
       const HINT = "My portion of Lentil soup. Changes here are for this meal only.";
       await p.evaluate((HINT) => { const hp = document.querySelector(".step-head p"); if (hp) { hp.textContent = HINT; hp.style.cssText += ";outline:3px solid #2a72d9;outline-offset:3px;border-radius:4px"; } }, HINT);
-      const r = p.locator(".rows .swipe").filter({ hasText: "Olive oil" }).first(); await mark(r, TAP); await shot(p, "n-7c", "full"); await unmark(p);
+      const r = p.locator(".rows .swipe").filter({ hasText: "Olive oil" }).first(); await mark(r, TAP); await blocks(p, { meal: "filled" }); await shot(p, "n-7c", "full"); await unmark(p); await unblock(p);
       await swipeOut(p, "Olive oil"); await plateTop(p, { plain: true }); await title(p, "Lentil soup"); await p.evaluate((HINT) => { const hp = document.querySelector(".step-head p"); if (hp) hp.textContent = HINT; }, HINT);
       const y2 = await note(p, "<b>Olive oil is out, for this meal.</b> Lentil soup in My recipes stays as it is.", ["Undo"]); await shot(p, "n-7d", y2); await p.context().close(); },
     // row 8: Edit recipe opens Recipe builder; a change goes in, and one note says what it touched
