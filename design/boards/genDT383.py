@@ -67,9 +67,9 @@ y = t.row(y, 1, "One page for every job", "eating and making share the Plate", [
   [None])
 y = t.band(y, "New: the Plate is the calculator, and a next step moves it", 4)
 y = t.row(y, 2, "The Plate: what it is worth", "close to 0.4.16", [
-  ("a", "n-2a", "The empty Plate", "new", N + "four blocks, each empty in one row: Add a photo; Plan, with Plan it; On your plate, as it is; Recipe builder at the end, with Make it a recipe. A plain + in the top bar, no tag. I add chicken breast and rice."),
+  ("a", "n-2a", "The empty Plate", "new", N + "four blocks, each empty in one row: Add a photo; Plan, with Plan it; On your plate, as it is; Recipe builder at the end, with Make it a recipe. A plain + in the top bar, no tag. I search chicken breast and add it, and tap + Add on Rice, cooked (the two orange boxes)."),
   ("b", "n-2b", "Foods on the Plate", "new", N + "On your plate is filled: the foods, the amounts, the numbers. Plan and Recipe builder are still empty rows, each with its action point. No Fit to my target and no verdict until a slot is chosen. Until I fill one, the plate is only here.")],
-  ["Add: Chicken breast, Rice"])
+  ["Search, and + Add"])
 y = t.row(y, 3, "The Plan block", "a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
   ("b", "n-3b", "A day and a slot", "same", "The sheet as it is: the days, and each slot with not eaten, next or now. A slot behind me means I ate it. I tap Dinner."),

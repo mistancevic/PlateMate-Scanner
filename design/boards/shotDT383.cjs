@@ -62,7 +62,10 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
   const marks = (p, name) => p.evaluate((name) => document.querySelectorAll("main .recipe-tile").forEach((t) => { const k = t.querySelector(".tile-kind.meal"); if (!k) return; k.textContent = "No steps yet"; if (name && (t.querySelector(".tile-name")?.textContent ?? "") === name) t.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; }), name);
   const jobs = {
     // row 2: the Plate, every part a block
-    a: async () => { let p = await open({}); await nav(p, "plate"); await plateTop(p); await blocks(p, { meal: "empty", steps: "empty", fresh: true }); await shot(p, "n-2a", "full"); await p.context().close();
+    a: async () => { let p = await open({}); await nav(p, "plate"); await plateTop(p); await blocks(p, { meal: "empty", steps: "empty", fresh: true });
+      // the places tapped: the search (chicken breast) and + Add on Rice, cooked
+      await p.evaluate(() => { const T = "outline:3px solid #f0a81c;outline-offset:2px"; const i = [...document.querySelectorAll("main input")].find((e) => /Search foods/.test(e.placeholder || "")); if (i) i.style.cssText += ";" + T; const row = [...document.querySelectorAll("main *")].find((e) => e.children.length === 0 && e.textContent.trim() === "Rice, cooked"); let r = row; for (let k = 0; k < 5 && r; k++) { const b = [...r.querySelectorAll("button")].find((x) => /Add/.test(x.textContent)); if (b) { b.style.cssText += ";" + T; break; } r = r.parentElement; } });
+      await shot(p, "n-2a", "full"); await p.context().close();
       p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p); await core(p); await blocks(p, { meal: "empty", steps: "empty", fresh: true }); await shot(p, "n-2b", "full");
       // row 3: the Meal and day block
       await unmark(p); await plateTop(p, { plain: true }); await blocks(p, { meal: "empty", steps: "empty", tap: "meal" }); await shot(p, "n-3a"); await unblock(p);
@@ -79,7 +82,7 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
     b: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { plain: true }); await core(p); await blocks(p, { meal: "empty", steps: "empty", tap: "steps", see: "steps" }); await shot(p, "n-4a", "end"); await p.context().close();
       p = await open({ cb: true }); await p.goto(h.U + "/my-recipes/m-cb"); await p.waitForTimeout(1300); await p.getByRole("button", { name: "Write my own", exact: true }).first().click(); await p.waitForTimeout(1600);
       await builder(p, { hint: "Kept in My recipes. Steps can come any time." }); await p.evaluate(() => { const h1 = document.querySelector(".topbar h1"); h1.style.cssText += ";outline:3px solid #2a72d9;outline-offset:4px;border-radius:6px"; const st = [...document.querySelectorAll("main .card, main section")].find((e) => /^Steps/.test(e.textContent.trim())); if (st) st.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; });
-      await shot(p, "n-4b", "full"); await p.context().close(); p = await open({ cb: true }); await nav(p, "recipes"); await marks(p, "Chicken breast & Rice"); await shot(p, "n-4c"); await p.context().close(); },
+      await mark(p.locator('nav.bottom-nav [data-nav="recipes"]'), TAPIN); await shot(p, "n-4b", "full"); await p.context().close(); p = await open({ cb: true }); await nav(p, "recipes"); await marks(p, "Chicken breast & Rice"); await shot(p, "n-4c"); await p.context().close(); },
     // row 6: nothing, and another plate
     c: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { tap: true }); await core(p); await blocks(p, { meal: "empty", steps: "empty" }); await shot(p, "n-6a"); await unblock(p);
       await p.locator(".topbar .new-plate").click(); await p.waitForTimeout(900); await plateTop(p, { plain: true });

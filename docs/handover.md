@@ -92,6 +92,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 - Board Stories338 redrawn (H 14621; defaults CARD_H=3700 AGREE_H=1900; shotDT383.cjs helpers blocks(), recipeBlock(), shopBlock()). Blocks on the Plate: Photo, Plan, On your plate, Recipe builder. Plan empty: Pick a day and a time slot, and it counts there, Plan it. Recipe builder empty: Add steps and portions, and keep it in My recipes, Make it a recipe. One action point each; the slot picked says eaten or planned. Row 5: Shopping list as a block of the Plan with Make a list, in the place of the button. Row 7: the recipe's page keeps Plan it and its own chooser (7b, no change), Put it on the Plate goes; 7c has both blocks filled.
 - The card has the table Each page, its purpose and its blocks (the Plate, a recipe, the Plan, Today) as a first reading of his idea; Today's own page is DT381. AC11 The shopping list added; AC1, AC2, AC4, AC5, AC7 reworded.
 - Settled by his words: steps are not written on the Plate; the block is the door to Recipe builder.
+- 14:06, his word at 14:04: 2a had no orange outline for the place pressed. Fixed: 2a marks the search and + Add on Rice, cooked; 4b, found in the same check, marks Recipes in the bottom menu. Every arrow on the board now has its mark on the screen before it. Lesson: check each arrow for its orange mark before showing a board.
 
 ### State, 18 December 2026, 12:45 (DT383: blocks named Meal and day and Steps; renamed at 13:08)
 
