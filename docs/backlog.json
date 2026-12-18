@@ -331,7 +331,19 @@
         "18 December 2026, 12:59 to 13:08, Coach Milan: action points in the blocks; the Plan block and the Recipe builder block, not Meal and day and Steps; Eat it sounds awful; the intention is the Plan feature, a day and a time slot; the shopping list the same way; each page with an exact purpose, showing the others as blocks. Redrawn at 13:12: Plan with Plan it, Recipe builder with Make it a recipe, Shopping list as a block of the Plan; the recipe's page keeps Plan it, Put it on the Plate goes; a table of pages, purposes and blocks on the card. Still for discussion, no Go asked.",
         "18 December 2026, 14:04 to 14:23, Coach Milan: 2a had no outline for the place pressed (fixed, and 4b); 7a, the planning block must be the same as on the Plate and strictly defined in the design system. Redrawn at 14:25: the recipe's page has the Plate's Plan block and the Plate's day and slot sheet. Design rule D16 proposed on the board (every block that leads to another page is one component, one picker per step); it goes into docs/rules/design.md with the Go. Still for discussion, no Go asked.",
         "18 December 2026, 14:33, Coach Milan: 2a and 2b are not consistent with the food selected and the food listed. Redrawn at 14:37: row 2 from real taps, one per arrow (Salmon, Rice, the ✕ of Add foods), and the same plate on every later row. Corrected: the PD card's colour is its verdict, and the card stays as it is. Still for discussion, no Go asked.",
-        "18 December 2026, 14:45 and 14:46, Coach Milan: the best UX fit for the sheet's title; draw and I will see. Drawn at 14:48 on 3b and 7b: title Plan it, first line Which day and time slot? Still for discussion, no Go asked."
+        "18 December 2026, 14:45 and 14:46, Coach Milan: the best UX fit for the sheet's title; draw and I will see. Drawn at 14:48 on 3b and 7b: title Plan it, first line Which day and time slot? Still for discussion, no Go asked.",
+        "18 December 2026, 14:59 to 15:09, Coach Milan: Fit to my target differs between 3c and 7c and does not belong before the PD block; it should become a proposal to compare, in a ticket of its own. Redrawn: Fit to my target back under the PD card as in 0.4.16, the Plan block holds only the slot. DT384 opened for Fit. Still for discussion, no Go asked."
+      ]
+    },
+    {
+      "id": "DT384",
+      "title": "Fit to my target is a proposal: compare first, then use it or keep mine",
+      "epic": "plate",
+      "state": "next",
+      "story": "When my plate does not match the target of its slot, I want to see what a fitted plate would be next to mine before anything changes, so that I decide with both in front of me and my own amounts are never replaced without my word.",
+      "why": "Coach Milan, 18 December 2026, 14:59 to 15:09, on DT383: 3c and 7c show Fit to my target differently; it compares the food on the plate with the plan and should be a suggestion before any change on the plate, so I can compare the proposal; it may be nutritional or taste wise. Yes, a new ticket for Fit to my target.",
+      "open": [
+        "Opened 18 December 2026, not drawn yet. From the talk: Fit opens a proposal under the PD card and changes nothing until I say; my plate and the fitted one side by side, food by food and in the numbers; Use it, or Keep mine; no separate plate, since that would be a copy made by the app. One proposal with two roles (R10): the goal is nutritional, the slot's size and PD from the Coach; the limits are culinary, the Chef keeps the dish's proportions (parts, and a recipe scaled as a whole, which is Sized for your dinner today). A target row under the PD card that puts target and plate side by side. Found in the code: the PD card's verdict compares PD only (five bands, goal.ts), while Fit recalculates size and PD, so a card can say fits your plan while Fit still has work. To settle there: one place for Fit to my target and Sized for your dinner; whether Chef Mealan's Nutrition card (Add a protein base, Make it a snack, Keep it as it is) and Fit become one proposal."
       ]
     },
     {

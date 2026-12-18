@@ -44,9 +44,9 @@ card = [
   ("Story", tk["story"]),
   ("2. The idea", ""),
   ("The Plate: always the same", "What is on it and what it is worth: the foods and their amounts, the ways to add them, the PD card's numbers, a name and a photo, and Chef Mealan's read of the food itself. It needs no day and no steps."),
-  ("Not on the calculator", "Fit to my target needs a target for a slot: it comes inside the filled Plan block. The steps and how many it makes come with the recipe. The PD card stays as it is, with its verdict against the day's target (R10); its colour is that verdict."),
+  ("On your plate stays as it is", "The PD card with its verdict, Fit to my target under it, then the foods: as in 0.4.16. Coach Milan, 14:59: Fit to my target before the PD block is tricky, because the PD block holds the plate's numbers. So it stays after them. How Fit works, as a proposal to compare before anything changes, is a ticket of its own, DT384."),
   ("Every part is a block", "Coach Milan, 12:30: should Meal and day become a block, treated like the other blocks that are not filled, as the plate is; the same for the steps. 12:59: write action points in the blocks. It is not about meal and day but the Plan block, and not about the steps but the Recipe builder block. Four blocks: Photo, Plan, On your plate, Recipe builder. An empty block is one row: its name, what the step gives me, its action point on the right."),
-  ("The Plan block", "Coach Milan, 13:03 and 13:06: the question is the intention: I ate it, I am about to eat it, or I plan to eat it. Overall it is the Plan feature: a day and an exact time slot in the calendar. So one action point, Plan it. The slot says the rest: behind me it is eaten and counts, the next one or one ahead is planned. Filled, the block holds the slot, what it is worth of my day, and Fit to my target."),
+  ("The Plan block", "Coach Milan, 13:03 and 13:06: the question is the intention: I ate it, I am about to eat it, or I plan to eat it. Overall it is the Plan feature: a day and an exact time slot in the calendar. So one action point, Plan it. The slot says the rest: behind me it is eaten and counts, the next one or one ahead is planned. Filled, the block holds the slot only: the meal, its day and its time."),
   ("The Recipe builder block", "One action point, Make it a recipe. It opens Recipe builder, a screen of its own; steps are not written on the Plate. Filled, it names the recipe, its steps and portions, with Edit recipe and Prepare it."),
   ("The shopping list", "It belongs to the Plan: it is made from what I planned for the coming days. Drawn as a block of the Plan, with Make a list (5a). Not on the Plate."),
   ("The job, not the tool", "Coach Milan, 11:34, on 7a: point to the job to be done, not to Put it on the Plate, which is a step in between and a tool. 13:00: Eat it sounds awful. A recipe's page says Plan it, as it does today; Put it on the Plate goes. I pick a day and a time slot, and the Plate opens by itself for my portion."),
@@ -72,12 +72,12 @@ y = t.row(y, 2, "The Plate: what it is worth", "foods added by real taps", [
   ("a", "n-2a", "The empty Plate", "new", N + "four blocks, each empty in one row: Add a photo; Plan, with Plan it; On your plate, as it is; Recipe builder at the end, with Make it a recipe. A plain + in the top bar, no tag. I tap + Add on Salmon, cooked."),
   ("b", "n-2b", "Salmon is on the plate", "new", "On your plate has its first food and its numbers. Add foods stays open, and Salmon, cooked says On plate. I tap + Add on Rice, cooked."),
   ("c", "n-2c", "Salmon and Rice", "new", "Both foods are listed, and the name line suggests Salmon &amp; Rice. I tap the ✕ of Add foods."),
-  ("d", "n-2d", "The Plate, with its blocks", "new", N + "On your plate is filled. Plan and Recipe builder are still empty rows, each with its action point. Fit to my target comes with the filled Plan block. Until I fill one, the plate is only here.")],
+  ("d", "n-2d", "The Plate, with its blocks", "new", N + "On your plate is as in 0.4.16: the PD card, Fit to my target, the foods. Plan and Recipe builder are still empty rows, each with its action point. Until I fill one, the plate is only here.")],
   ["+ Add, Salmon", "+ Add, Rice", "✕"])
 y = t.row(y, 3, "The Plan block", "a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
   ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, the words I just tapped, and the line under it asks Which day and time slot? The rest is as it is: the days, and each slot with not eaten, next or now. A slot behind me means I ate it. I tap Dinner."),
-  ("c", "n-3c", "A meal of Sunday's dinner", "new", N + "the Plan block is filled: Dinner, its day and time, what dinner is worth of my day, and Fit to my target inside it. The verdict against the plan and Chef Mealan's read of the day show now. It is kept in that day. Recipe builder is still an empty row at the end. I tap Plan."),
+  ("c", "n-3c", "A meal of Sunday's dinner", "new", N + "the Plan block is filled with the slot only: Dinner, its day and its time. The PD card is judged against dinner now, and Fit to my target is where it was, under the card. It is kept in that day. Recipe builder is still an empty row at the end. I tap Plan."),
   ("d", "n-3d", "The Plan", "new", "Dinner has it. Nothing was added to My recipes. " + N + "the shopping list is a block of the Plan (row 5).")],
   ["Plan it", "Dinner", "Plan, in the bottom menu"])
 y = t.row(y, 4, "The Recipe builder block", "the door to Recipe builder", [
@@ -98,7 +98,7 @@ y = t.band(y, "Crossing is always my tap: a recipe for today, and a recipe chang
 y = t.row(y, 7, "A recipe for today, a bit different", "the page names the job; the change stays with the meal", [
   ("a", "n-7a", "Lentil soup", "new", N + "the same Plan block as on the Plate (3a), in the place of the card What do you do with it? Same name, same line, same action point. Put it on the Plate is gone: the Plate is the tool, not the job. I tap Plan it."),
   ("b", "n-7b", "Plan it, the sheet", "new", N + "the same sheet as from the Plate (3b), with the same title Plan it and the same line, in the place of the chooser that unfolded inside the card. One picker for one step. I tap Dinner."),
-  ("c", "n-7c", "My portion, on the Plate", "new", N + "the Plate opens by itself for my portion. The Plan block is filled with Dinner; Sized for your dinner is as it is. The Recipe builder block is filled: Lentil soup, 4 steps, makes 3, with Edit recipe and Prepare it. The line under the name says a change here is for this meal only. I swipe the olive oil to the right."),
+  ("c", "n-7c", "My portion, on the Plate", "new", N + "the Plate opens by itself for my portion. Plan is filled with Dinner. Recipe builder is filled: Lentil soup, 4 steps, makes 3, with Edit recipe and Prepare it. Sized for your dinner is as it is (its place: DT384). A change here is for this meal only. I swipe the olive oil to the right."),
   ("d", "n-7d", "The olive oil is out", "new", N + "the name stays Lentil soup. One note: out for this meal, the recipe stays as it is, Undo. No Lentil soup, 2, and nothing new in My recipes. The day keeps what I ate.")],
   ["Plan it", "Dinner", "Swipe Olive oil to the right"])
 y = t.row(y, 8, "Edit recipe opens Recipe builder", "the change goes in, one note says what it touched", [
@@ -107,7 +107,7 @@ y = t.row(y, 8, "Edit recipe opens Recipe builder", "the change goes in, one not
   ("c", "n-8c", "The olive oil is out", "new", N + "it is still Lentil soup, one item. The note says what the change touched: one portion's numbers, and step 2 that still names the oil. A planned meal or a shared copy would be named here too. Undo, and Keep both if I want two. The app makes no copy by itself.")],
   ["Edit recipe", "Swipe Olive oil to the right"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "4000")); agreeH = int(os.environ.get("AGREE_H", "2500"))
+cardH = int(os.environ.get("CARD_H", "4000")); agreeH = int(os.environ.get("AGREE_H", "2700"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">Criteria as they would read, to talk over. No Go asked.</div>')
