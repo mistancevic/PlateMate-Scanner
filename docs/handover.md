@@ -93,7 +93,8 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 - A correction on the board and to him: the PD card's colour is its verdict against the plan (readout-fit-high green, readout-fit-plan blue), not plate against recipe, as I said at 10:20 and wrote on 4b. The PD card stays as it is, verdict included; only Fit to my target moves into the filled Plan block. AC1 reworded; the card's Not on the calculator corrected; 4b no longer forces a colour.
 - Lessons for boards: a screen shows only what the taps before it produced, so build flows with real taps where the app can do them; and check every arrow for its orange mark.
 - Before publishing: the canvas version had moved again (1797600437-b781) with no change; the live board matched the one generated from commit e6dd525 by sha256, and the live index matched mine but for the new height.
-- Still open from him: the sheet's title on 3b and 7b (Meal and day, or Plan); the reading of the table Each page, its purpose and its blocks.
+- 14:48, his words at 14:45 and 14:46: what is your take for the best UX fit; draw and I will see. Drawn on 3b and 7b (helper sheetWords() in shotDT383.cjs): the sheet's title says Plan it, the words tapped, and the first line says Which day and time slot? Both labels proposed. D16's text adds: the sheet's title repeats the action point that opened it. AC12 reworded.
+- Still open from him: whether the sheet reads right this way; the reading of the table Each page, its purpose and its blocks.
 
 ### State, 18 December 2026, 14:25 (DT383: one Plan block and one picker on every page; D16 proposed; still for discussion)
 

@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT383", json.load(open(f"{HERE}/assetsDT383.json")), json.load(open(f"{HERE}/sizesDT383.json")))
 tk = json.load(open(f"{HERE}/ticketDT383.json"))
 N = "<b>New:</b> "
-D16 = "D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page."
+D16 = "D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it."
 metric = table(["", "As it is, 0.4.16", "New"], [
   ["Jobs on the Plate's one page", "4: calculate, eat or plan, make a recipe, edit a recipe", "1: calculate"],
   ["What the app files by itself", "A Draft in My recipes", "Nothing"],
@@ -76,7 +76,7 @@ y = t.row(y, 2, "The Plate: what it is worth", "foods added by real taps", [
   ["+ Add, Salmon", "+ Add, Rice", "✕"])
 y = t.row(y, 3, "The Plan block", "a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
-  ("b", "n-3b", "A day and a slot", "same", "The sheet as it is: the days, and each slot with not eaten, next or now. A slot behind me means I ate it. I tap Dinner."),
+  ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, the words I just tapped, and the line under it asks Which day and time slot? The rest is as it is: the days, and each slot with not eaten, next or now. A slot behind me means I ate it. I tap Dinner."),
   ("c", "n-3c", "A meal of Sunday's dinner", "new", N + "the Plan block is filled: Dinner, its day and time, what dinner is worth of my day, and Fit to my target inside it. The verdict against the plan and Chef Mealan's read of the day show now. It is kept in that day. Recipe builder is still an empty row at the end. I tap Plan."),
   ("d", "n-3d", "The Plan", "new", "Dinner has it. Nothing was added to My recipes. " + N + "the shopping list is a block of the Plan (row 5).")],
   ["Plan it", "Dinner", "Plan, in the bottom menu"])
@@ -97,7 +97,7 @@ y = t.row(y, 6, "No next step, and another plate", "nothing is filed by itself",
 y = t.band(y, "Crossing is always my tap: a recipe for today, and a recipe changed for good", 4)
 y = t.row(y, 7, "A recipe for today, a bit different", "the page names the job; the change stays with the meal", [
   ("a", "n-7a", "Lentil soup", "new", N + "the same Plan block as on the Plate (3a), in the place of the card What do you do with it? Same name, same line, same action point. Put it on the Plate is gone: the Plate is the tool, not the job. I tap Plan it."),
-  ("b", "n-7b", "A day and a slot", "new", N + "the same sheet as from the Plate (3b), in the place of the chooser that unfolded inside the card. One picker for one step. I tap Dinner."),
+  ("b", "n-7b", "Plan it, the sheet", "new", N + "the same sheet as from the Plate (3b), with the same title Plan it and the same line, in the place of the chooser that unfolded inside the card. One picker for one step. I tap Dinner."),
   ("c", "n-7c", "My portion, on the Plate", "new", N + "the Plate opens by itself for my portion. The Plan block is filled with Dinner; Sized for your dinner is as it is. The Recipe builder block is filled: Lentil soup, 4 steps, makes 3, with Edit recipe and Prepare it. The line under the name says a change here is for this meal only. I swipe the olive oil to the right."),
   ("d", "n-7d", "The olive oil is out", "new", N + "the name stays Lentil soup. One note: out for this meal, the recipe stays as it is, Undo. No Lentil soup, 2, and nothing new in My recipes. The day keeps what I ate.")],
   ["Plan it", "Dinner", "Swipe Olive oil to the right"])

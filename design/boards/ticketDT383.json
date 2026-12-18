@@ -2,7 +2,7 @@
  "id": "DT383",
  "title": "The Plate is the calculator: a next step moves it into the day or into Recipe builder",
  "short": "The Plate shows what is on it and what it is worth. Two blocks on it lead on, each with its action point: Plan (Plan it) and Recipe builder (Make it a recipe). The shopping list is a block of the Plan. Nothing crosses by itself",
- "rel": "Drawn 18 December 2026 for discussion, redrawn 14:33; no Go asked",
+ "rel": "Drawn 18 December 2026 for discussion, redrawn 14:46; no Go asked",
  "story": "When I put foods together, I want to see first what they are worth and then say what I do with them, so that eating on a day and making a recipe each have their own place and never cross each other by themselves.",
  "ac": [
   {
@@ -63,7 +63,7 @@
   {
    "id": "AC12",
    "title": "One block, one picker",
-   "text": "Given a block that leads to another page, when it shows on the Plate, on a recipe's page or in the Plan, then it is the same component in the same two states, and Plan it opens the same day and slot sheet from each of them (new 14:23; design rule D16, proposed)"
+   "text": "Given a block that leads to another page, when it shows on the Plate, on a recipe's page or in the Plan, then it is the same component in the same two states, and Plan it opens the same sheet from each of them, titled Plan it, with the line Which day and time slot? (new 14:23, changed 14:46; design rule D16, proposed)"
   }
  ],
  "checks": "Not set yet: this board is for discussion. It changes where things are kept, so it will be Full with an account in memory when it comes to a Go.",
@@ -76,12 +76,12 @@
   "Sharing with members sends a copy; my edits do not reach it by themselves."
  ],
  "details": [
+  "14:45 and 14:46, Coach Milan: what is the best UX fit for the sheet's title; draw and I will see. Drawn on 3b and 7b: the title says Plan it, the words I tapped, and the first line under it says Which day and time slot? The rest of the sheet is as it is. Both are new labels, proposed.",
   "14:33, Coach Milan: 2a and 2b are not consistent with the food selected and the food listed. Right: 2a marked the search and Rice, cooked, while 2b listed Chicken breast and Rice, which were set in, not tapped. Redrawn: row 2 is four screens from real taps, one tap per arrow: + Add on Salmon, cooked; + Add on Rice, cooked; the ✕ of Add foods. Every later row uses that same plate, Salmon and Rice.",
   "A correction: the PD card's colour is its verdict against the plan (green High, blue fits), not plate against recipe, as I said at 10:20 and wrote on 4b. The PD card stays as it is on the Plate and in Recipe builder; 4b no longer forces a colour, and the card's line Not on the calculator is corrected.",
   "14:22 and 14:23, Coach Milan on 7a: the block for planning does not look the same as the one on the Plate; they start the same steps, so they should be the same and strictly defined in the design system. Redrawn: 7a has the Plate's Plan block, 7b the Plate's day and slot sheet.",
-  "Design rule, proposed, for docs/rules/design.md with the Go: D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page.",
+  "Design rule, proposed, for docs/rules/design.md with the Go: D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it.",
   "The rule joins D14 (every PD card is one component) and D15 (every photo is one component). It is written into docs/rules/design.md only with the Go, and guarded by a walkthrough then.",
-  "To settle: the sheet's title still says Meal and day; with the block named Plan it could say Plan. And the block's place on a recipe's page: drawn where What do you do with it? is today.",
   "12:59 to 13:08, Coach Milan: write action points in the blocks. It is not about meal and day but the Plan block, which associates directly with the Plan; and not about the steps but the Recipe builder block. Eat it sounds awful. The question is the intention: I ate it, I am about to eat it, or I plan to eat it; overall that is the Plan feature, a day and an exact time slot in the calendar. Draw. Think of the shopping list the same way.",
   "One action point in the Plan block: Plan it. The slot I pick says the rest: behind me it is eaten and counts, the next one or one ahead is planned. The app does not ask for my intention.",
   "The Recipe builder block is the door to Recipe builder. Steps are not written on the Plate (settles the question of 12:30).",
@@ -101,6 +101,7 @@
   "To check in the code before a Go: whether a meal planned from a recipe takes the edited recipe or keeps the one I planned.",
   "Chef Mealan's read of the food itself stays on the Plate. The read against the day (Nutrition, Your day) shows with the meal.",
   "Row 1 is the app of main 0.4.16. The other pictures are the app as built on branch dt382, with the parts that do not exist yet set in.",
-  "The screens are DT383.1a to DT383.8c on this board; rows 2 to 7 redrawn at 11:35, 12:41, 13:08, 14:23 and 14:33."
+  "The screens are DT383.1a to DT383.8c on this board; rows 2 to 7 redrawn at 11:35, 12:41, 13:08, 14:23 and 14:33.",
+  "To settle: the Plan block's place on a recipe's page; drawn where What do you do with it? is today."
  ]
 }
