@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT383", json.load(open(f"{HERE}/assetsDT383.json")), json.load(open(f"{HERE}/sizesDT383.json")))
 tk = json.load(open(f"{HERE}/ticketDT383.json"))
 N = "<b>New:</b> "
+D16 = "D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page."
 metric = table(["", "As it is, 0.4.16", "New"], [
   ["Jobs on the Plate's one page", "4: calculate, eat or plan, make a recipe, edit a recipe", "1: calculate"],
   ["What the app files by itself", "A Draft in My recipes", "Nothing"],
@@ -49,6 +50,7 @@ card = [
   ("The Recipe builder block", "One action point, Make it a recipe. It opens Recipe builder, a screen of its own; steps are not written on the Plate. Filled, it names the recipe, its steps and portions, with Edit recipe and Prepare it."),
   ("The shopping list", "It belongs to the Plan: it is made from what I planned for the coming days. Drawn as a block of the Plan, with Make a list (5a). Not on the Plate."),
   ("The job, not the tool", "Coach Milan, 11:34, on 7a: point to the job to be done, not to Put it on the Plate, which is a step in between and a tool. 13:00: Eat it sounds awful. A recipe's page says Plan it, as it does today; Put it on the Plate goes. I pick a day and a time slot, and the Plate opens by itself for my portion."),
+  ("One block, one picker: design rule D16, proposed", "Coach Milan, 14:22: the block for planning on a recipe's page does not look the same as the one on the Plate; they start the same steps, so they should be the same, and strictly defined in the design system. " + D16 + " It joins D14 (the PD card) and D15 (the photo) in docs/rules/design.md, with the Go."),
   ("Each page, its purpose and its blocks", pages),
   ("Each job has one home", jobs),
   ("Crossing is always my tap", "The app moves nothing from one job to the other by itself. From a meal: Keep it as a recipe. From a recipe: Plan it, or Put it on the Plate. So no copies, no Draft, and nothing lands in a list I did not ask for."),
@@ -92,8 +94,8 @@ y = t.row(y, 6, "No next step, and another plate", "nothing is filed by itself",
   ["+", "The row"])
 y = t.band(y, "Crossing is always my tap: a recipe for today, and a recipe changed for good", 4)
 y = t.row(y, 7, "A recipe for today, a bit different", "the page names the job; the change stays with the meal", [
-  ("a", "n-7a", "Lentil soup", "new", N + "What do you do with it? has one job, Plan it, as it does today. Put it on the Plate is gone: the Plate is the tool, not the job. I tap Plan it."),
-  ("b", "n-7b", "A day and a slot", "same", "The page's own chooser, as it is: Which day and meal? I tap Dinner."),
+  ("a", "n-7a", "Lentil soup", "new", N + "the same Plan block as on the Plate (3a), in the place of the card What do you do with it? Same name, same line, same action point. Put it on the Plate is gone: the Plate is the tool, not the job. I tap Plan it."),
+  ("b", "n-7b", "A day and a slot", "new", N + "the same sheet as from the Plate (3b), in the place of the chooser that unfolded inside the card. One picker for one step. I tap Dinner."),
   ("c", "n-7c", "My portion, on the Plate", "new", N + "the Plate opens by itself for my portion. The Plan block is filled with Dinner; Sized for your dinner is as it is. The Recipe builder block is filled: Lentil soup, 4 steps, makes 3, with Edit recipe and Prepare it. The line under the name says a change here is for this meal only. I swipe the olive oil to the right."),
   ("d", "n-7d", "The olive oil is out", "new", N + "the name stays Lentil soup. One note: out for this meal, the recipe stays as it is, Undo. No Lentil soup, 2, and nothing new in My recipes. The day keeps what I ate.")],
   ["Plan it", "Dinner", "Swipe Olive oil to the right"])
@@ -103,7 +105,7 @@ y = t.row(y, 8, "Edit recipe opens Recipe builder", "the change goes in, one not
   ("c", "n-8c", "The olive oil is out", "new", N + "it is still Lentil soup, one item. The note says what the change touched: one portion's numbers, and step 2 that still names the oil. A planned meal or a shared copy would be named here too. Undo, and Keep both if I want two. The app makes no copy by itself.")],
   ["Edit recipe", "Swipe Olive oil to the right"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "3700")); agreeH = int(os.environ.get("AGREE_H", "1900"))
+cardH = int(os.environ.get("CARD_H", "4000")); agreeH = int(os.environ.get("AGREE_H", "2200"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">Criteria as they would read, to talk over. No Go asked.</div>')
