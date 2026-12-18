@@ -1,0 +1,58 @@
+// DT382, redrawn 18 December 2026 (Coach Milan 07:52 to 07:59: Draw B): Earlier plates at the Plate, a name or steps make a
+// recipe of mine, and an amount on a recipe put on the Plate makes no copy. Pictures from the app as built on branch dt382;
+// the parts not built yet are set in with the app's own.
+// Run: CHROME=/usr/bin/google-chrome node design/boards/shotDT382b.cjs (needs dist/server.cjs of branch dt382)
+const fs = require("node:fs"), path = require("node:path"); const ROOT = path.resolve(__dirname, "../.."); process.chdir(ROOT);
+const start = require(path.join(ROOT, "tests/flows/plate157.cjs"));
+const R = process.env.BOARDS_SHOTS || "/home/claude/boards/dt382"; fs.mkdirSync(R, { recursive: true }); const ONLY = (process.env.ONLY || "").split(",").filter(Boolean);
+const NEW = "outline:3px solid #2a72d9;outline-offset:2px", TAP = "outline:3px solid #f0a81c;outline-offset:2px", TAPIN = "outline:3px solid #f0a81c;outline-offset:-3px";
+const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)), mk = (id, name, calories, protein, fats, carbs, fiber, icon) => ({ ...F("Greek"), id, name, brand: "", calories, protein, fats, carbs, fiber, icon, photo: undefined });
+  const oil = mk("f-oil", "Olive oil", 884, 0, 100, 0, 0, "🫒"), len = mk("f-len", "Lentils, dry", 350, 25, 1.5, 52, 15, "🫘"), car = mk("f-car", "Carrots", 41, 0.9, 0.2, 9.6, 2.8, "🥕"), tom = mk("f-tom", "Tomatoes", 18, 0.9, 0.2, 3.9, 1.2, "🍅");
+  sd.foods = [...sd.foods, oil, len, car, tom]; const it = (id, l) => l.map(([f, g], i) => ({ id: id + i, food: f, grams: g, locked: false }));
+  sd.meals = [{ id: "m-le", title: "Lentil soup", items: it("l", [[len, 300], [car, 200], [tom, 400], [oil, 15]]), portion: 305, makes: { n: 3, unit: "portions" }, steps: ["Rinse the lentils. Cut the carrots.", "Warm the oil, add the carrots, 5 minutes.", "Add the lentils, the tomatoes and 1 litre of water. Simmer 25 minutes.", "Salt, pepper, serve."], savedAt: "2026-11-10T10:00:00Z", photos: ["data:image/jpeg;base64," + fs.readFileSync(path.join(ROOT, "tests/flows/pot.jpg")).toString("base64")], cover: 0 },
+    { id: "m-sk", title: "Skyr with oats", items: it("s", [[F("Skyr"), 250], [F("Oats"), 50]]), portion: 300, savedAt: "2026-11-08T10:00:00Z" }];
+  if (x.mine) { sd.items = it("p", [[F("Chicken breast"), 150], [F("Rice"), 180]]); sd.title = ""; sd.plateAt = "2026-11-15T16:50:00.000Z"; } };
+(async () => { const h = await start("3705"), sizes = fs.existsSync(`${R}/sizes.json`) ? JSON.parse(fs.readFileSync(`${R}/sizes.json`)) : {};
+  const open = async (x) => { const p = await h.open({ foods: [], seed: seed(x) }); p.setDefaultTimeout(8000); await p.setViewportSize({ width: 390, height: 844 }); await p.addStyleTag({ content: ".toast{display:none!important}*{user-select:none!important}" }); await p.waitForTimeout(900); return p; };
+  const nav = async (p, n) => { await p.locator(`nav.bottom-nav [data-nav="${n}"]`).click(); await p.waitForTimeout(900); };
+  const mark = (loc, css) => loc.first().evaluate((e, css) => (e.style.cssText += ";" + css), css), unmark = (p) => p.evaluate(() => document.querySelectorAll("[style*=outline]").forEach((e) => { if (!e.classList.contains("x-new")) e.style.outline = ""; }));
+  const shot = async (p, name, y) => { let H = 844; if (y && typeof y === "object") { H = y.h; y = 0; }
+    await p.setViewportSize({ width: 390, height: H }); await p.waitForTimeout(300); await p.evaluate((y) => scrollTo(0, typeof y === "number" ? y : 0), y); await p.waitForTimeout(250);
+    const c = await p.context().newCDPSession(p); await c.send("Emulation.setDeviceMetricsOverride", { width: 390, height: H, deviceScaleFactor: 2, mobile: false }); await p.waitForTimeout(250); const r = await c.send("Page.captureScreenshot", { format: "png" }); fs.writeFileSync(`${R}/${name}.png`, Buffer.from(r.data, "base64"));
+    await c.send("Emulation.clearDeviceMetricsOverride"); await c.detach(); await p.setViewportSize({ width: 390, height: 844 }); sizes[name] = [390, H]; console.log(name, H); };
+  // the row of the plate I left says where it is; under it one row opens the earlier plates
+  const earlierRow = (p, n, tap) => p.evaluate(({ n, tap }) => { const left = document.querySelector(".plate-left"); if (left) { const sm = left.querySelector("small"); sm.textContent = "Just now · saved"; left.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; }
+    const b = document.createElement("button"); b.type = "button"; b.className = "x-new x-earlier"; b.style.cssText = "display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--surface);font:inherit;font-weight:700;color:var(--brand-text);margin:12px 0;outline:3px solid " + (tap ? "#f0a81c" : "#2a72d9") + ";outline-offset:2px";
+    b.innerHTML = `<span>Earlier plates · ${n}</span><span aria-hidden="true">›</span>`; (left ?? document.querySelector(".plate-own-photo")).after(b); }, { n, tap });
+  const earlierList = (p, rows) => p.evaluate((rows) => { const main = document.querySelector("main"); main.querySelectorAll(":scope > *").forEach((e) => (e.style.display = "none"));
+    const w = document.createElement("section"); w.className = "x-new"; w.style.cssText = "padding:4px 18px 24px";
+    w.innerHTML = `<button type="button" class="link" style="display:flex;align-items:center;gap:4px;min-height:44px">‹ Plate</button><h2 style="margin:4px 0 2px">Earlier plates</h2><small class="muted" style="display:block;margin-bottom:12px">Saved by themselves, newest first. A tap opens one on the Plate. A name or steps make it a recipe of mine.</small>` +
+      rows.map(([name, when, tap]) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);margin:0 0 10px;${tap ? "outline:3px solid #f0a81c;outline-offset:2px" : ""}"><span style="width:48px;height:48px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--tint);font-size:20px">🍽</span><span style="display:flex;flex-direction:column;min-width:0;flex:1"><b>${name}</b><small class="muted">${when}</small></span><span class="icon" style="font-size:20px;color:var(--muted)" aria-label="Remove">✕</span></div>`).join("");
+    w.style.outline = "3px solid #2a72d9"; w.style.outlineOffset = "-3px"; main.prepend(w); document.querySelector(".topbar .new-plate")?.remove(); const s = document.querySelector(".topbar .plate-status"); if (s) s.remove(); scrollTo(0, 0); }, rows);
+  const hideTile = (p, re) => p.evaluate((src) => { const re = new RegExp(src); document.querySelectorAll("main .recipe-tile").forEach((t) => { if (re.test(t.querySelector(".tile-name")?.textContent ?? "")) t.style.display = "none"; }); }, re.source);
+  const tabTap = (p) => mark(p.locator('nav.bottom-nav [data-nav="recipes"]'), TAPIN);
+  const jobs = {
+    e: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await p.locator(".topbar .new-plate").click(); await p.waitForTimeout(900);
+      await earlierRow(p, 3, true); await shot(p, "n-3b");
+      await earlierList(p, [["Chicken breast &amp; Rice", "Just now · 482 kcal · PD 10.7"], ["Oats &amp; Banana", "Yesterday, 08:10 · 310 kcal · PD 3.4"], ["Skyr", "Tuesday, 21:30 · 150 kcal · PD 17.3"]]); await tabTap(p); await shot(p, "n-3c"); await unmark(p);
+      await p.reload(); await p.waitForTimeout(1500); await p.addStyleTag({ content: ".toast{display:none!important}" }); await nav(p, "recipes"); await hideTile(p, /^Chicken breast & Rice$/);
+      await p.evaluate(() => document.querySelectorAll("main button, main [role=tab]").forEach((b) => { if (/^My recipes\s*3$/.test(b.textContent.trim().replace(/\s+/g, " "))) b.innerHTML = b.innerHTML.replace(/3/, "2"); })); await shot(p, "n-3d"); await p.context().close(); },
+    f: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await mark(p.locator(".step-head input").first(), TAP); await shot(p, "n-6a"); await unmark(p);
+      await p.locator(".step-head input").first().fill("Chicken bowl"); await p.locator(".step-head input").first().blur(); await p.waitForTimeout(900);
+      await p.evaluate(() => { const row = document.querySelector(".plate-own-photo"); const d = document.createElement("div"); d.className = "bubble mealan chef-line plate-note x-new"; d.style.cssText = "outline:3px solid #2a72d9;outline-offset:2px;margin:10px 0";
+        d.innerHTML = '<span class="bubble-tag tag-chef">CHEF MEALAN</span><div class="plate-note-row"><p><b>Chicken bowl</b> has a name now, so it is in My recipes.</p><button type="button" class="icon plate-note-x">✕</button></div>'; row.before(d); });
+      await tabTap(p); await shot(p, "n-6b"); await unmark(p); await p.evaluate(() => document.querySelectorAll(".x-new").forEach((e) => e.remove())); await nav(p, "recipes");
+      await mark(p.locator("main .recipe-tile").filter({ hasText: "Chicken bowl" }), NEW); await shot(p, "n-6c"); await p.context().close(); },
+    g: async () => { let p = await open({}); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300); await p.addStyleTag({ content: ".toast{display:none!important}" });
+      const put = p.getByRole("button", { name: "Put it on the Plate", exact: true }).first(); await put.evaluate((e) => e.scrollIntoView({ block: "center" })); const y0 = await p.evaluate(() => scrollY); await mark(put, TAP); await shot(p, "n-7a", y0); await unmark(p);
+      await put.click(); await p.waitForTimeout(1500); await p.addStyleTag({ content: ".toast{display:none!important}.prepare-it:not(.in-flow):not(.rb-prepare){position:static!important}" });
+      const first = p.locator(".rows input").first(); const v = await first.inputValue(); await first.evaluate((e) => e.scrollIntoView({ block: "center" })); const y1 = await p.evaluate(() => scrollY); await mark(first, TAP); await shot(p, "n-7b", y1); await unmark(p); console.log("amount was", v);
+      const fe = await first.elementHandle(); await fe.fill(String(Number(v) + 20)); await fe.press("Tab"); await p.waitForTimeout(1200);
+      // not built yet: the name stays Lentil soup and no copy is made
+      await p.evaluate(() => { const i = document.querySelector(".step-head input"); if (i) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, "Lentil soup"); i.style.cssText += ";outline:3px solid #2a72d9;outline-offset:2px"; } });
+      await tabTap(p); await shot(p, "n-7c"); await unmark(p); await nav(p, "recipes"); await hideTile(p, /, 2$/); await shot(p, "n-7d"); await p.context().close(); },
+    h: async () => { let p = await open({}); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300); await p.getByRole("button", { name: "Edit recipe", exact: true }).first().click(); await p.waitForTimeout(1600);
+      const i = await p.locator('.rows input[value="300"]').first().elementHandle(); await i.fill("280"); await i.press("Tab"); await p.waitForTimeout(1000); await p.locator(".edit-line .pill").filter({ hasText: "Keep both" }).click(); await p.waitForTimeout(1000);
+      await p.addStyleTag({ content: ".toast{display:none!important}" }); await nav(p, "recipes"); await mark(p.locator("main .recipe-tile").filter({ hasText: "Lentil soup, 2" }), NEW); await shot(p, "n-4d"); await p.context().close(); } };
+  for (const [k, f] of Object.entries(jobs)) if (!ONLY.length || ONLY.includes(k)) { try { await f(); } catch (e) { console.log("ERR", k, e.message.slice(0, 300)); } }
+  fs.writeFileSync(`${R}/sizes.json`, JSON.stringify(sizes)); await h.end(); })().catch((e) => { console.log("ERR", e.stack); process.exit(1); });

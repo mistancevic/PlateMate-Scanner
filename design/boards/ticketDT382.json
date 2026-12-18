@@ -1,95 +1,116 @@
 {
-  "id": "DT382",
-  "title": "The Plate saves by itself: New plate, and what is new or an edit",
-  "short": "Every plate is in My recipes from its first food. New plate starts fresh in one tap. Only Edit recipe changes a recipe of mine, and a food changed makes a new one",
-  "rel": "Drawn for Coach Milan's Go, 17 December 2026",
-  "story": "When I build or change a plate, I want it kept without a Save, and a clear rule for when a recipe changes and when a new one is made, so that I can start fresh any time and never lose or spoil a recipe.",
-  "ac": [
-    {
-      "id": "AC1",
-      "title": "Saved by itself",
-      "text": "Given an empty Plate, when I add the first food, then the plate is in My recipes at once, under the foods' name, and it stays there whatever I do next"
-    },
-    {
-      "id": "AC2",
-      "title": "New plate",
-      "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, with one row under Add a photo for the plate I left: its picture, its name, Just now, in My recipes; a tap on the row opens it again"
-    },
-    {
-      "id": "AC3",
-      "title": "The row clears itself",
-      "text": "Given that row, when I add the first food or tap ✕, then the row goes; an empty Plate I open later shows no row"
-    },
-    {
-      "id": "AC4",
-      "title": "Nothing lost",
-      "text": "Given the plate I left, when I open Recipes, then it is in My recipes with its foods and amounts, and it counts in no day"
-    },
-    {
-      "id": "AC5",
-      "title": "The tag",
-      "text": "Given a plate on the Plate, when I look at the top, then the tag says My recipe while I edit one of mine, and New for everything else; no tag says Draft"
-    },
-    {
-      "id": "AC6",
-      "title": "An edit",
-      "text": "Given Edit recipe, when I change the name, the photo, the steps or the portions it makes, then the recipe changes at once, and Undo brings back the one before"
-    },
-    {
-      "id": "AC7",
-      "title": "An amount",
-      "text": "Given Edit recipe, when I change an amount, then it goes into the recipe, and Chef Mealan's line says what changed, with Undo and Keep both on the right; if I do nothing, it stays a correction"
-    },
-    {
-      "id": "AC8",
-      "title": "Keep both",
-      "text": "Given that line, when I tap Keep both, then the recipe I opened stays as it was, and the changed one is saved next to it as Lentil soup, 2, with the tag New"
-    },
-    {
-      "id": "AC9",
-      "title": "A food changed",
-      "text": "Given Edit recipe, when I swap, remove or add a food, then the changed one is saved as Lentil soup, 2, with the tag New, the recipe I opened stays as it was, and the line has Undo"
-    },
-    {
-      "id": "AC10",
-      "title": "A recipe as a start",
-      "text": "Given Put it on the Plate or From My recipes in Add foods, when I change nothing, then no copy is made; when I change a food or an amount, then it is a new one, saved by itself"
-    },
-    {
-      "id": "AC11",
-      "title": "Older Drafts",
-      "text": "Given plates saved as a Draft before this release, when I open My recipes, then each one is there with its foods, as a normal item; nothing is deleted"
-    },
-    {
-      "id": "AC12",
-      "title": "After the app was closed",
-      "text": "Given a plate saved by itself, or Lentil soup, 2 after Keep both, when I close the app and open it again, then both are in My recipes as I left them"
-    },
-    {
-      "id": "AC13",
-      "title": "Three languages",
-      "text": "Given Srpski and German at 360 px, when the tag, New plate and the line show, then every word fits"
-    }
-  ],
-  "checks": "Full, with an account in memory: it changes what is stored (saving by itself, Keep both, the versions for Undo) and the old Drafts. Unit tests, the build, a new walkthrough for AC1 to AC12 at 390 and 360 with the app closed and opened after each write, every walkthrough, and the German sweep. The checks cannot show the same account on two real phones.",
-  "unchanged": [
-    "Meal and day on the Plate: it still says whether the plate counts.",
-    "Fit to my target, + Add foods, the Steps card, Prepare it.",
-    "Recipes from others: Save to mine makes my copy (R5).",
-    "A plate put into a meal still goes into the day as it does today.",
-    "A recipe's own page: Prepare it, Plan it, Put it on the Plate, Edit recipe."
-  ],
-  "details": [
-    "New plate is in the top bar, left of the menu, on every Plate (Coach Milan 16:52: no call to action in the title line).",
-    "No message when New plate is tapped, and no list: one row for the plate I just left, gone with the first food or ✕ (Coach Milan 16:56: the message was blunt; 17:04: a list of last plates takes space and never clears).",
-    "To settle: the tag New stands next to the button New plate. If that reads twice, the tag could say New recipe.",
-    "A food removed or swapped in Edit recipe: Chef Mealan's one line replaces the line of DT83 (Out: …, One serving: …) and carries its words, with one Undo.",
-    "The name of a new one is the old name with 2, 3 and so on: Lentil soup, 2. I can rename it.",
-    "Undo stays on the line until I close it or leave the Plate. After that, Changed today on the recipe's page brings back the version before.",
-    "Empty plate goes; New plate takes its place. A plate is removed only from My recipes, with Delete recipe, as today.",
-    "Old Drafts: the word Draft goes from My recipes. Every plate stored as a Draft stays, with its foods.",
-    "Words, 6 new lines: New plate, My recipe, New, Keep both, the two lines of Chef Mealan. Srpski and German with the build.",
-    "To settle: how many versions a recipe keeps for Undo. Drawn: the one before.",
-    "The screens are DT382.1a to DT382.5b on this board."
-  ]
+ "id": "DT382",
+ "title": "The Plate saves by itself: New plate, and what is new or an edit",
+ "short": "Every plate is in My recipes from its first food. New plate starts fresh in one tap. Only Edit recipe changes a recipe of mine, and a food changed makes a new one",
+ "rel": "Go 17 December 2026, 18:06; built on branch dt382. Redrawn 18 December 2026 for Coach Milan's Go",
+ "story": "When I build or change a plate, I want it kept without a Save, and a clear rule for when a recipe changes and when a new one is made, so that I can start fresh any time and never lose or spoil a recipe.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Saved by itself",
+   "text": "Given an empty Plate, when I add the first food, then the plate is saved at once, under the foods' name, and it is in Earlier plates whatever I do next (changed 18 December: it said in My recipes)"
+  },
+  {
+   "id": "AC2",
+   "title": "New plate",
+   "text": "Given foods on the Plate, when I tap New plate in the top bar, then the Plate opens empty, with one row under Add a photo for the plate I left: its picture, its name, Just now, saved; a tap on the row opens it again; under it the row Earlier plates with their count (changed 18 December)"
+  },
+  {
+   "id": "AC3",
+   "title": "The row clears itself",
+   "text": "Given that row, when I add the first food or tap ✕, then the row goes; an empty Plate I open later shows no row"
+  },
+  {
+   "id": "AC4",
+   "title": "Nothing lost",
+   "text": "Given the plate I left, when I open Earlier plates, then it is there with its foods and amounts, and it counts in no day; it is not in My recipes (changed 18 December)"
+  },
+  {
+   "id": "AC5",
+   "title": "The tag",
+   "text": "Given a plate on the Plate, when I look at the top, then the tag says My recipe while I edit one of mine, and New for everything else; no tag says Draft"
+  },
+  {
+   "id": "AC6",
+   "title": "An edit",
+   "text": "Given Edit recipe, when I change the name, the photo, the steps or the portions it makes, then the recipe changes at once, and Undo brings back the one before"
+  },
+  {
+   "id": "AC7",
+   "title": "An amount",
+   "text": "Given Edit recipe, when I change an amount, then it goes into the recipe, and Chef Mealan's line says what changed, with Undo and Keep both on the right; if I do nothing, it stays a correction"
+  },
+  {
+   "id": "AC8",
+   "title": "Keep both",
+   "text": "Given that line, when I tap Keep both, then the recipe I opened stays as it was, and the changed one is saved next to it as Lentil soup, 2, with the tag New"
+  },
+  {
+   "id": "AC9",
+   "title": "A food changed",
+   "text": "Given Edit recipe, when I swap, remove or add a food, then the changed one is saved as Lentil soup, 2, with the tag New, the recipe I opened stays as it was, and the line has Undo"
+  },
+  {
+   "id": "AC10",
+   "title": "A recipe as a start",
+   "text": "Given Put it on the Plate or From My recipes in Add foods, when I change nothing or only an amount, then no copy is made: it is today's portion of that recipe; when I swap, remove or add a food, then it is a new one, saved by itself (changed 18 December: an amount made a copy)"
+  },
+  {
+   "id": "AC11",
+   "title": "Older Drafts",
+   "text": "Given plates saved as a Draft before this release, when I open My recipes, then each one is there with its foods, as a normal item; nothing is deleted"
+  },
+  {
+   "id": "AC12",
+   "title": "After the app was closed",
+   "text": "Given a plate saved by itself, or Lentil soup, 2 after Keep both, when I close the app and open it again, then both are in My recipes as I left them"
+  },
+  {
+   "id": "AC13",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the tag, New plate and the line show, then every word fits"
+  },
+  {
+   "id": "AC14",
+   "title": "Earlier plates",
+   "text": "Given plates saved by themselves, when I tap Earlier plates on an empty Plate, then I see them newest first, each with its name, when, kcal and PD; a tap opens one on the Plate as I left it; ✕ removes one, with Undo"
+  },
+  {
+   "id": "AC15",
+   "title": "A name or steps",
+   "text": "Given a plate from Earlier plates, when I type a name or write a step, then it is in My recipes by itself and no longer in Earlier plates, and Chef Mealan says so once"
+  },
+  {
+   "id": "AC16",
+   "title": "What was there stays",
+   "text": "Given what My recipes held before this release, named or not, when I open My recipes, then every item is there as before; only plates saved by themselves from this release on start in Earlier plates"
+  }
+ ],
+ "checks": "Full, with an account in memory: it changes what is stored (saving by itself, Keep both, the versions for Undo) and the old Drafts. Unit tests, the build, a new walkthrough for AC1 to AC12 at 390 and 360 with the app closed and opened after each write, every walkthrough, and the German sweep. The checks cannot show the same account on two real phones.",
+ "unchanged": [
+  "Meal and day on the Plate: it still says whether the plate counts.",
+  "Fit to my target, + Add foods, the Steps card, Prepare it.",
+  "Recipes from others: Save to mine makes my copy (R5).",
+  "A plate put into a meal still goes into the day as it does today.",
+  "A recipe's own page: Prepare it, Plan it, Put it on the Plate, Edit recipe."
+ ],
+ "details": [
+  "New plate is in the top bar, left of the menu, on every Plate (Coach Milan 16:52: no call to action in the title line).",
+  "No message when New plate is tapped, and no list: one row for the plate I just left, gone with the first food or ✕ (Coach Milan 16:56: the message was blunt; 17:04: a list of last plates takes space and never clears).",
+  "To settle: the tag New stands next to the button New plate. If that reads twice, the tag could say New recipe.",
+  "A food removed or swapped in Edit recipe: Chef Mealan's one line replaces the line of DT83 (Out: …, One serving: …) and carries its words, with one Undo.",
+  "The name of a new one is the old name with 2, 3 and so on: Lentil soup, 2. I can rename it.",
+  "Undo stays on the line until I close it or leave the Plate. After that, Changed today on the recipe's page brings back the version before.",
+  "Empty plate goes; New plate takes its place. A plate is removed only from My recipes, with Delete recipe, as today.",
+  "Old Drafts: the word Draft goes from My recipes. Every plate stored as a Draft stays, with its foods.",
+  "Words, 6 new lines: New plate, My recipe, New, Keep both, the two lines of Chef Mealan. Srpski and German with the build.",
+  "To settle: how many versions a recipe keeps for Undo. Drawn: the one before.",
+  "The screens are DT382.1a to DT382.5b on this board.",
+  "18 December (Coach Milan, Draw B): Earlier plates is the Plate's history, not a list in Recipes. It is opened from the empty Plate only.",
+  "Where a plate shows is kept as one mark on the plates the Plate saves by itself from this release on; a name of mine or steps take the mark off. Nothing stored before gets the mark, so nothing leaves My recipes (AC16).",
+  "To settle: removing a plate in Earlier plates. Drawn: ✕ on its row, with Undo; it goes to the bin for 30 days like a recipe.",
+  "To settle: the row says Just now, saved. Earlier plates is a new label: proposed here.",
+  "Words: Earlier plates, Just now · saved, the line of Chef Mealan in 6b, the line under the title in 3c. Srpski and German with the build.",
+  "The screens added on 18 December are DT382.3b to 3d, 6a to 6c and 7a to 7d."
+ ]
 }

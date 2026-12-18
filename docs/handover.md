@@ -86,7 +86,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 17 December 2026, 23:45 (DT382: Go 18:06; built on branch dt382, not merged; one question open)
+## State, 18 December 2026, 08:10 (DT382: built on branch dt382, not merged; way B drawn, waits for its Go)
+
+- 18 December, 07:47 to 07:59, his words: does it make sense, or would you change some logic? With no limit My recipes fills with generated recipes that may be useless. A section My plates, promoted to a recipe? Three lists of mine may overwhelm: one name with tags, other ideas? Draw B.
+- Drawn on board Stories337 (W 1986, H 12314; CARD_H=3200 AGREE_H=1800; pictures by design/boards/shotDT382b.cjs from the app as built on the branch): row 3 redrawn (3b the row says Just now, saved, and under it Earlier plates with a count; 3c Earlier plates, the list; 3d Recipes without the plate), 4d retaken, row 6 (a name makes it a recipe of mine) and row 7 (a recipe on the Plate, an amount changed: no copy). The card has the block Added 18 December and the product model 3.7 as proposed (Saved, Earlier plates, R6, R11, part 5). AC1, AC2, AC4, AC10 changed; AC14 Earlier plates, AC15 A name or steps, AC16 What was there stays.
+- Not built: way B. On his Go: model 3.7 first, then on branch dt382: a mark on plates saved by themselves from this release on (a name of mine or steps take it off; nothing stored before gets it), Earlier plates opened from the empty Plate, My recipes and From My recipes without marked plates, R6 (an amount on a recipe put on the Plate makes no copy: syncPlate), words in three languages, new-plate.cjs and dt382.test.ts to the new criteria, the walkthroughs changed for the amount copy (one-cook, recipe-change) back to no copy, then a full run and the merge as 0.4.17.
+- The question about It makes more than one: he did not object; it stays as built.
+
+### State, 17 December 2026, 23:45 (DT382: Go 18:06; built on branch dt382, not merged; one question open)
 
 - Go on DT382 at 18:06. Product model 3.6 is written first (repo and Project copy, commits a59d18c and the next one, on main).
 - Built on branch dt382 (pushed, not merged), release 0.4.17. src/autoSave.ts holds the rules: syncPlate (a plate is in My recipes from its first food, followed by draftId; a recipe put on the Plate unchanged is no copy; an amount changed makes Name, 2), syncEdit (Edit recipe: a name, step, photo, portions or amount goes in at once with the version before kept as Meal.before; a food swapped, removed or added makes Name, 2 and the recipe goes back to how it was opened), keepBoth, undoEdit, newPlate and openLeft. The tag is My recipe or New; New plate sits in the top bar; one row for the plate left; Changed today with Undo on a recipe's page; Empty plate, Save to My recipes, Save it, Update my recipe, Save as a new one and the Plate's dot are gone; old Drafts are normal items (their stored flag is left as it is).
