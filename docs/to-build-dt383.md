@@ -16,7 +16,7 @@ This page says what to build, from where, and what is still his to decide. The b
 
 ## 2. Before the Go
 
-Rows 2, 3, 15 and 9 are confirmed (19 December 13:07, 15:18, 15:44). Row 17, an eaten slot cleared, was drawn at 16:15 on his Yes and waits for his word. After that, ask "Go on DT383?".
+Rows 2, 3, 15 and 9 are confirmed (19 December 13:07, 15:18, 15:44). Row 17, an eaten slot cleared, at 19:09. Go on DT383: 19 December 2026, 19:09.
 
 The question what clearing a slot does to a meal already eaten is answered (19 December 16:04: A). Tested on 0.4.16: a second tap, and a tap on another slot, delete the meal's note, taste and photo for good, and nothing goes to the bin.
 

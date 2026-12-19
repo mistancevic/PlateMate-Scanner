@@ -1,6 +1,6 @@
 # Design rules
 
-Version 1, 16 November 2026. Written down from the walkthrough that guards them (tests/flows/design-rules.cjs, boards DS1, DS2, DS4, DS5; Milan, 20 October 2026) and from the rules Coach Milan repeats in every session. Added on 16 November with DT305 (boards Stories230 and Stories231): D6 and D7. Added on 25 November with DT349 (board B168 and DT349, canvas Page 6): D14. Added on 4 December with DT365 (board Stories321, canvas Page 6; Coach Milan, Go 13:03): D15.
+Version 1, 16 November 2026. Written down from the walkthrough that guards them (tests/flows/design-rules.cjs, boards DS1, DS2, DS4, DS5; Milan, 20 October 2026) and from the rules Coach Milan repeats in every session. Added on 16 November with DT305 (boards Stories230 and Stories231): D6 and D7. Added on 25 November with DT349 (board B168 and DT349, canvas Page 6): D14. Added on 4 December with DT365 (board Stories321, canvas Page 6; Coach Milan, Go 13:03): D15. Added on 19 December with DT383 (board Stories338, canvas Page 6; Coach Milan, Go 19:09): D16.
 
 ## Buttons and answers
 
@@ -31,6 +31,8 @@ D15. Every photo is one component, Photo (src/components/Photo.tsx), on every sc
 D8. The main action is on the right.
 
 D9. Actions are buttons: the main one filled blue, the second white with a blue border, a delete white with a red border. Text links only navigate.
+
+D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now. A filled block whose only action is to change what is in it carries the pen at the top right, and the sheet behind the pen is where it is changed or undone; actions that lead somewhere else are words, at most two, in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it. A sheet with choices stays open after a tap: the chosen stripe shows the tint, a check on the left and a cross at its end, the cross or a second tap clears it, and Done, alone on its row on the right, closes the sheet. Empty states follow one rule on every page (Coach Milan, 19 December): the line says what I get, never what is missing; the action point is the first step that fills it, named by its verb, and it always works, so a block that needs something that is not there yet appears when it is there; each page has one main job, and that job is open and ready on first load with no extra tap (on the Plate, Add foods; in the Plan, the slots; in Recipes, the list), while every other block waits as a row; filled, the row becomes the card in the same place. (Coach Milan 18 and 19 December 2026, Go 19 December 19:09; board DT383, Stories338.) Built with DT383 (0.4.17): the Plan block on the Plate, one Add foods block, the sheet that stays open. Recipe builder, Shopping list and the Plan block on other pages come with DT385.
 
 D10. A button is 44 px high or more, and says what the tap does.
 

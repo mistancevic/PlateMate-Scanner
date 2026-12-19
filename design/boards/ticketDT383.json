@@ -2,7 +2,7 @@
  "id": "DT383",
  "title": "The Plate: the Plan block, one Add foods block, and a sheet that stays open",
  "short": "On the Plate: Meal and day becomes the Plan block; Add foods holds every way to add, empty or not; the day and slot sheet stays open after a tap, marks the chosen slot with a cross to clear it, and closes with Done. Nothing stored changes its form",
- "rel": "Cut out of the bigger DT383 on 19 December 2026; rows 2, 3, 15 and 9 confirmed; row 17, an eaten slot cleared, drawn 19 December 16:15, redrawn 18:55 and to confirm; Go not asked on it yet",
+ "rel": "Cut out of the bigger DT383 on 19 December 2026; rows 2, 3, 15, 9 and 17 confirmed; Go 19 December 2026, 19:09",
  "story": "When I build a plate, I want to see what each tap did and take it back in the same place, and find every way to add foods in one block, so that I never plan by accident and never look for a button that has moved.",
  "ac": [
   {
@@ -61,7 +61,7 @@
  "details": [
   "19 December 2026, 15:24 and 15:26, Coach Milan: this ticket is big; is it better to code what we approved already; if the first rows are independent we could go live with them; then we can move the rest to the new ticket. So DT383 is the Plate only, one Go and one release, 0.4.17. Everything else that was drawn under DT383 moved to DT385, as drawn.",
   "Confirmed by him: row 2 on 19 December 13:07; rows 3 and 15 on 19 December 15:18. Since then the pictures of these rows were taken again with only this ticket's changes set in: the Recipe builder row, the + and the missing tag, which they showed before, are DT385's and stand on its board. What this ticket draws in them did not change.",
-  "19 December 2026, 15:44, Coach Milan: Approved (row 9). Row 17 came after it and is not confirmed yet.",
+  "19 December 2026, 15:44, Coach Milan: Approved (row 9). Row 17: Yes, 19:09. Go on DT383: 19:09.",
   "Row 9, 19 December 15:33: Yes, draw it as it is today with only the block's look changed, and open the bug as its own ticket. Found on main 0.4.16: from a slot in the Plan the slot is an intention; the row says Goes into your plan and the meal is in the Plan only after Put it in today's dinner; with a food on, the Plate already says Planned, not eaten while the Plan shows the slot as open; leaving the Plate before the button drops the slot; the empty Plate shows a greyed Fit to my target. That is B185.",
   "Clearing a slot of a meal already eaten. Found on 0.4.16, tested on 19 December 16:08: a second tap on the slot, and a tap on another slot, delete its note, taste and photo for good, and the bin stays empty; Delete on the meal's page puts it in the bin, and Restore brings it back to its slot with its note, taste and photo. Coach Milan, 16:04: A, the bin. 16:15: Yes, draw it. 18:21 and 18:55, on the first drawing of 17b, which had a message under the stripe with Open the bin: weird status and CTA; redrawn without it. A meal restored into a slot that holds another meal by then stands beside it and both count, as the bin works in 0.4.16.",
   "The sheet: found on main 0.4.16, the chosen row is .pcal-row.on with a check, and its label for screen readers is Take Dinner off; a second tap on it clears the slot, closes the sheet and opens the slot in the Plan again. The new cross uses that same write.",

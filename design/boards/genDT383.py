@@ -72,7 +72,7 @@ y = t.row(y, 15, "A slot cleared again", "Confirmed, 19 December 15:18. I set th
   ("c", "n-15c", "Nothing is chosen", "new", N + "the stripe is plain again and the sheet stays open, so I see it. I could pick another slot now. I tap Done."),
   ("d", "n-15d", "Not planned again", "new", "The Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
   ["The pen", "The cross", "Done"])
-y = t.row(y, 17, "An eaten slot cleared, and back", "New, to confirm. A meal with a note and a photo", [
+y = t.row(y, 17, "An eaten slot cleared, and back", "Confirmed, 19 December 19:09. A meal with a note and a photo", [
   ("a", "n-17a", "Plan it, the sheet", "new", "I ate this plate for Lunch, so it counts at 13:45. On the meal's page I added a note and a photo. The sheet shows Lunch chosen. I tap the cross. In 0.4.16 a second tap here deletes the note and the photo for good."),
   ("b", "n-17b", "Lunch is open again", "new", N + "only the stripe changes: plain, as in 15c. Nothing is lost: the meal waits in the bin for 30 days. Done leads to the Plate as in 15d. It was a wrong tap, so I tap Lunch again."),
   ("c", "n-17c", "Back as it was", "new", N + "Lunch is chosen again, eaten at 13:45, with the note and the photo. What I did here, I undo here.")],
@@ -90,5 +90,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT383 " + tk["title"],
-  "The Plate part of the ticket drawn on 18 and 19 December 2026, cut out on 19 December (Coach Milan 15:24 and 15:26) to go live by itself; the rest is DT385. Confirmed: row 2 on 19 December 13:07, rows 3 and 15 at 15:18, row 9 at 15:44. New and to confirm: row 17. Every picture is main 0.4.16 with only this ticket's changes set in. The build spec is docs/to-build-dt383.md. Kanban: Next.",
+  "The Plate part of the ticket drawn on 18 and 19 December 2026, cut out on 19 December (Coach Milan 15:24 and 15:26) to go live by itself; the rest is DT385. Confirmed: row 2 on 19 December 13:07, rows 3 and 15 at 15:18, row 9 at 15:44, row 17 at 19:09. Every picture is main 0.4.16 with only this ticket's changes set in. The build spec is docs/to-build-dt383.md. Kanban: Next.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria. Blue line: new."))
