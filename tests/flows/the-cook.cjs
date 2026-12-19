@@ -166,7 +166,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     const PLATE = { items: [{ id: "a", food: items[0].food, grams: 170, locked: false }, { id: "b", food: peas, grams: 150, locked: false }, { id: "c", food: items[1].food, grams: 80, locked: false }], title: "", plateAt: "2026-11-01T13:11:00" };
     ({ ctx, page } = await open(PLATE, "2026-11-02T00:42:00"));
     await nav(page, "Plate"); await page.waitForTimeout(800);
-    ok(/This plate is from yesterday, 13:11\. No meal and day are chosen for it/.test(await main()) && !/Did you eat it\?/.test(await main()), "changed by DT379: a plate from earlier opens as I left it, with one line");
+    ok(/This plate is from yesterday, 13:11\. No day and time slot are picked for it/.test(await main()) && !/Did you eat it\?/.test(await main()), "changed by DT379 and DT383: a plate from earlier opens as I left it, with one line");
     ok(await page.locator(".plate-card").count() === 1 && await page.locator(".chef-ask").count() === 0, "changed by DT379: the foods show; nothing asks");
     // a plate saved for later before 0.4.14 is still listed, with Continue (DT379 AC17)
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.later = [{ id: "l-old", at: s.plateAt, kind: "plate", plate: { items: s.items, title: "", plateAt: s.plateAt, portion: null } }]; s.items = []; s.plateAt = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1200);
