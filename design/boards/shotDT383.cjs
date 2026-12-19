@@ -36,9 +36,11 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
     let row = se; while (row.parentElement !== card && row.parentElement) row = row.parentElement; card.insertBefore(w, row); return "moved"; }, [html, o]);
   // the real buttons of Add foods, read from a Plate that has a food, so the empty Plate shows the very same ones
   const waysHtml = (p) => p.evaluate(() => ["Photo of a meal or a pack", "From my past meals", "From My recipes"].map((t) => [...document.querySelectorAll("main button")].find((b) => b.textContent.trim() === t && b.offsetParent)).filter(Boolean).map((b) => b.outerHTML).join(""));
-  // the sheet, opened from the Plate, has one more choice at the end of its slots: Only on the Plate, in no day (Coach Milan 14:03 and 14:04). It carries the mark while no slot is set
-  const onlyRow = (p, o = {}) => p.evaluate((o) => { document.querySelectorAll(".x-only").forEach((e) => e.remove()); const rows = document.querySelectorAll(".meal-sheet .pcal-row"); if (!rows.length) return "no rows"; const last = rows[rows.length - 1]; const b = last.cloneNode(false); b.classList.add("x-only"); b.setAttribute("aria-pressed", o.on ? "true" : "false"); b.classList.toggle("on", !!o.on);
-    b.innerHTML = `<b>${o.on ? '<span aria-hidden="true">✓ </span>' : ""}Only on the Plate</b><span>in no day</span>`; b.style.cssText += o.mark === "tap" ? ";outline:3px solid #f0a81c;outline-offset:-3px" : o.mark === "new" ? ";outline:3px solid #2a72d9;outline-offset:-3px" : ""; last.after(b); return "set " + b.className; }, o);
+  // the sheet stays open after a tap on a slot (Coach Milan 15:06 and 15:07): the chosen row has the tint, a small check on the left and a cross at the end of the stripe; Done closes the sheet
+  const chosen = (p, name, o = {}) => p.evaluate(([name, o]) => { const ms = document.querySelectorAll(".meal-sheet"), m = ms[ms.length - 1]; const r = [...m.querySelectorAll(".pcal-row")].find((x) => x.querySelector("b").textContent.replace("✓", "").trim() === name); if (!r) return "no row";
+    r.querySelectorAll("[style*=outline]").forEach((e) => (e.style.outline = "")); if (!r.classList.contains("on")) { r.classList.add("on"); r.setAttribute("aria-pressed", "true"); r.querySelector("b").insertAdjacentHTML("afterbegin", '<span aria-hidden="true">✓ </span>'); }
+    const sp = r.lastElementChild; sp.textContent = sp.textContent.split("·")[0].trim(); const x = document.createElement("span"); x.className = "x-x"; x.textContent = "✕"; x.style.cssText = "display:inline-grid;place-items:center;width:26px;height:26px;margin-left:10px;border-radius:50%;font-weight:700;color:var(--ink, #1c2b4a);" + (o.tap ? "outline:3px solid #f0a81c;outline-offset:1px" : "outline:3px solid #2a72d9;outline-offset:1px"); sp.appendChild(x); return "chosen"; }, [name, o]);
+  const doneBtn = (p, o = {}) => p.evaluate((o) => { const ms = document.querySelectorAll(".meal-sheet"), m = ms[ms.length - 1]; m.querySelectorAll(".x-done").forEach((e) => e.remove()); const d = document.createElement("div"); d.className = "x-done"; d.style.cssText = "display:flex;justify-content:flex-end;margin:16px 0 84px"; d.innerHTML = `<button class="pill pill-primary" style="${o.tap ? "outline:3px solid #f0a81c;outline-offset:2px" : "outline:3px solid #2a72d9;outline-offset:2px"}">Done</button>`; m.appendChild(d); return "done set"; }, o);
   let WHc = null; // the empty Plate anywhere on the board shows the one Add foods block
   const waysOn = async (p, o = {}) => { if (!WHc) { const q = await open({}); await nav(q, "plate"); await q.locator("main").locator("xpath=//*[normalize-space(text())='Salmon, cooked']/ancestor::*[.//button[contains(.,'Add')]][1]//button[contains(.,'Add')]").first().click(); await q.waitForTimeout(1200); WHc = await waysHtml(q); await q.context().close(); } return ways(p, WHc, o); };
   // the calculator: the Meal and day row stays at the top; no verdict against the plan and no Fit to my target until a meal is chosen
@@ -97,10 +99,11 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
       // row 3: the Meal and day block
       await unmark(p); await plateTop(p, { plain: true }); await blocks(p, { meal: "empty", steps: "empty", tap: "meal" }); await shot(p, "n-3a"); await unblock(p);
       await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(800);
-      console.log("3b", await sheetWords(p), await onlyRow(p, { on: true, mark: "new" })); await mark(p.locator(".meal-sheet").getByText("Dinner", { exact: true }), "outline:3px solid #f0a81c;outline-offset:6px;border-radius:6px"); await shot(p, "n-3b", "sheet"); await unmark(p); await p.evaluate(() => document.querySelector(".x-q")?.remove());
-      await p.evaluate(() => document.querySelectorAll(".x-only").forEach((e) => e.remove())); await p.locator(".meal-sheet").getByText("Dinner", { exact: true }).first().click(); await p.waitForTimeout(1200); await plateTop(p, { plain: true });
-      await blocks(p, { meal: "filled", steps: "empty", fresh: true }); await p.evaluate(() => { const x = document.querySelectorAll(".x-block"); x[x.length - 1].style.outline = ""; }); await mark(p.locator('nav.bottom-nav [data-nav="plan"]'), TAPIN); await shot(p, "n-3c", "full"); await unmark(p); await unblock(p);
-      await nav(p, "plan"); await shopBlock(p); await shot(p, "n-3d", "full");
+      console.log("3b", await sheetWords(p), await doneBtn(p)); await mark(p.locator(".meal-sheet").getByText("Dinner", { exact: true }), "outline:3px solid #f0a81c;outline-offset:6px;border-radius:6px"); await shot(p, "n-3b", "sheet"); await unmark(p);
+      console.log("3c", await chosen(p, "Dinner"), await doneBtn(p, { tap: true })); await shot(p, "n-3c", "sheet");
+      await p.locator(".meal-sheet .pcal-row").filter({ hasText: "Dinner" }).first().click(); await p.waitForTimeout(1200); await plateTop(p, { plain: true });
+      await blocks(p, { meal: "filled", steps: "empty", fresh: true }); await p.evaluate(() => { const x = document.querySelectorAll(".x-block"); x[x.length - 1].style.outline = ""; }); await mark(p.locator('nav.bottom-nav [data-nav="plan"]'), TAPIN); await shot(p, "n-3d", "full"); await unmark(p); await unblock(p);
+      await nav(p, "plan"); await shopBlock(p); await shot(p, "n-5pre", "full");
       // row 5: the shopping list is a block of the Plan
       await shopBlock(p, { tap: true }); await shot(p, "n-5a", "full"); await unshop(p);
       await p.getByRole("button", { name: /Make a shopping list/ }).first().click(); await p.waitForTimeout(1500); await shot(p, "n-5b", "full"); await p.context().close(); },
@@ -126,15 +129,16 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
         s.style.display = "none"; s.before(d); d.scrollIntoView({ block: "center" }); return scrollY; });
       await shot(p, "n-7a", y0); await p.evaluate(() => { document.querySelector(".x-plan").style.outline = ""; });
       await p.evaluate((html) => { const w = document.createElement("div"); w.className = "x-sheet"; w.innerHTML = html; document.body.appendChild(w); const m = w.querySelector(".meal-sheet"); const d = [...m.querySelectorAll("*")].find((e) => e.children.length === 0 && e.textContent.trim() === "Dinner"); if (d) d.style.cssText += ";outline:3px solid #f0a81c;outline-offset:6px;border-radius:6px"; }, sheet.html);
-      console.log("7b", await sheetWords(p)); await p.waitForTimeout(500); await shot(p, "n-7b", y0); await p.context().close();
+      console.log("7b", await sheetWords(p), await doneBtn(p)); await p.waitForTimeout(500); await shot(p, "n-7b", "sheet");
+      console.log("7c", await chosen(p, "Dinner"), await doneBtn(p, { tap: true })); await shot(p, "n-7c", "sheet"); await p.context().close();
       p = await open({}); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300); await p.getByRole("button", { name: "Put it on the Plate", exact: true }).first().click(); await p.waitForTimeout(1500); await plateTop(p, { plain: true }); await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(1000); await plateTop(p, { plain: true });
       const din = p.locator("main").getByText("Dinner", { exact: true }).first();
       await din.click(); await p.waitForTimeout(1200); await p.locator(".meal-line .plan-line-pen").first().click().catch(() => {}); await p.waitForTimeout(600); await plateTop(p, { plain: true });
       const HINT = "My portion of Lentil soup. Changes here are for this meal only.";
       await p.evaluate((HINT) => { const hp = document.querySelector(".step-head p"); if (hp) { hp.textContent = HINT; hp.style.cssText += ";outline:3px solid #2a72d9;outline-offset:3px;border-radius:4px"; } }, HINT);
-      const r = p.locator(".rows .swipe").filter({ hasText: "Olive oil" }).first(); await mark(r, TAP); await blocks(p, { meal: "filled" }); await recipeBlock(p); await shot(p, "n-7c", "full"); await unmark(p); await unblock(p);
+      const r = p.locator(".rows .swipe").filter({ hasText: "Olive oil" }).first(); await blocks(p, { meal: "filled" }); await recipeBlock(p); await shot(p, "n-7d", "full"); await mark(r, TAP); await shot(p, "n-16a", "full"); await unmark(p); await unblock(p);
       await swipeOut(p, "Olive oil"); await plateTop(p, { plain: true }); await title(p, "Lentil soup"); await p.evaluate((HINT) => { const hp = document.querySelector(".step-head p"); if (hp) hp.textContent = HINT; }, HINT);
-      const y2 = await note(p, "<b>Olive oil is out, for this meal.</b> Lentil soup in My recipes stays as it is.", ["Undo"]); await shot(p, "n-7d", y2); await p.context().close(); },
+      const y2 = await note(p, "<b>Olive oil is out, for this meal.</b> Lentil soup in My recipes stays as it is.", ["Undo"]); await shot(p, "n-16b", y2); await p.context().close(); },
     // row 8: Edit recipe opens Recipe builder; a change goes in, and one note says what it touched
     e: async () => { let p = await open({}); await p.goto(h.U + "/my-recipes/m-le"); await p.waitForTimeout(1300);
       const ed = p.getByRole("button", { name: "Edit recipe", exact: true }).first(); await ed.evaluate((e) => e.scrollIntoView({ block: "center" })); const y0 = await p.evaluate(() => scrollY); await mark(ed, TAP); await shot(p, "n-8a", y0); await unmark(p);
@@ -162,13 +166,12 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
     o: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await blocks(p, { meal: "empty", fresh: "meal" }); await shot(p, "a-14a", "full");
       await p.evaluate(() => [...document.querySelectorAll("main button")].filter((e) => e.textContent.trim() === "Save it to My recipes").forEach((e) => { let b = e; if (b.parentElement && b.parentElement.children.length === 1) b = b.parentElement; b.style.display = "none"; }));
       await blocks(p, { meal: "empty", steps: "empty", fresh: "steps" }); await shot(p, "a-14b", "full"); await p.context().close(); },
-    // row 15: Take it out, in the sheet, where the slot was set (Coach Milan 13:24 and 13:37). Run on a build of main 0.4.16
-    p: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(900); await p.locator(".meal-sheet").getByText("Dinner", { exact: true }).first().click(); await p.waitForTimeout(1300);
+    // row 15: a slot cleared again, in the sheet, by the cross on its stripe (Coach Milan 15:03 to 15:07). Run on a build of main 0.4.16
+    p: async () => { let p = await open({ mine: true }); await nav(p, "plate"); await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(900); await p.locator(".meal-sheet .pcal-row").filter({ hasText: "Dinner" }).first().click(); await p.waitForTimeout(1300);
       await plateTop(p, { plain: true }); await blocks(p, { meal: "filled", steps: "empty", tap: "pen" }); await shot(p, "n-15a", "full"); await unblock(p);
-      await p.locator(".meal-line .plan-line-pen").first().click({ force: true }); await p.waitForTimeout(900); console.log("15b", await sheetWords(p));
-      console.log("15b only", await onlyRow(p, { on: false, mark: "tap" }));
-      await shot(p, "n-15b", "sheet"); await p.context().close();
-      p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { plain: true }); await blocks(p, { meal: "empty", steps: "empty", fresh: "meal" }); await shot(p, "n-15c", "full"); await p.context().close(); },
+      await p.locator(".meal-line .plan-line-pen").first().click({ force: true }); await p.waitForTimeout(900); console.log("15b", await sheetWords(p), await chosen(p, "Dinner", { tap: true }), await doneBtn(p)); await shot(p, "n-15b", "sheet"); await p.context().close();
+      p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { plain: true }); await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(900); console.log("15c", await sheetWords(p), await doneBtn(p, { tap: true })); await shot(p, "n-15c", "sheet"); await p.context().close();
+      p = await open({ mine: true }); await nav(p, "plate"); await plateTop(p, { plain: true }); await blocks(p, { meal: "empty", steps: "empty", fresh: "meal" }); await shot(p, "n-15d", "full"); await p.context().close(); },
     // row 13: what was stored before. Run m with APP_ROOT set to a build of main 0.4.16; n runs on the branch
     m: async () => { let p = await open({ cb: true, draft: true }); await nav(p, "recipes"); await shot(p, "a-13a"); await p.context().close(); },
     n: async () => { let p = await open({ cb: true }); await nav(p, "recipes"); await marks(p, "Salmon & Rice"); await shot(p, "n-13b"); await p.context().close(); } };

@@ -86,7 +86,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 19 December 2026, 14:10 (DT383 review, row 3: Only on the Plate, a choice in the sheet, in the place of a button)
+## State, 19 December 2026, 15:16 (DT383 review, row 3: the sheet stays open, the chosen stripe has a cross, Done closes)
+
+- His words. 15:03: 3b, it is not clear what is happening after the tap on Dinner; Only on the Plate is also gross as wording, and does not belong to the Plan by itself; the Plan is for planning, not for not planning; so we need to unselect the tapped meal once it is selected; currently it works by tapping it and tapping it again, but that is not visible; so let's make it visible and the second tap intuitive for deselect. 15:06: I would change the background colour of Dinner and make an X at the end of the stripe once Dinner is selected; optional is a small check mark on the left side of the stripe. 15:07: that the sheet closes the moment I tap Dinner is already wrong; a user may accidentally click, and then what.
+- This replaces Only on the Plate of the State of 14:10, and the button before it. Now: the sheet stays open after a tap; the chosen slot's stripe has the tint, the small check on the left and a cross at its end; the cross or a second tap clears it; Done, alone on its row on the right at the end of the sheet, closes it. The choice counts from the tap, as in 0.4.16, so Done only closes.
+- Screen ids moved, because each tap needs its screen. Row 3 is 3a to 3d: the sheet with Dinner chosen is 3c, the filled Plate is 3d. The Plan, which was 3d, is 5a, the same screen. Row 15, a slot cleared again, is 15a to 15d. Row 7 is 7a to 7d: the sheet with Dinner chosen is 7c, my portion on the Plate is 7d. The change to my portion, which was 7c to 7d, is row 16 (16a, 16b), slice C.
+- D16 has the rule for a sheet with choices. AC3 is the sheet; AC4 is A slot cleared again; AC6 names Done; AC for my portion names 16a, 16b. Still 26 criteria. docs/to-build-dt383.md follows, section 4, item 3.
+- The labels Only on the Plate, in no day, Take it out and Change are dropped. New here: Done in the sheet.
+- Row 3 with row 15 is not confirmed yet. Next after it: rows 5, 7, 9 of slice A.
+
+### State, 19 December 2026, 14:10 (DT383 review, row 3: Only on the Plate, a choice in the sheet, in the place of a button)
 
 - His words. 14:03: 15b, Take it out, that is a bit gross as a call to action. 14:04: Yes (one more choice in the list, Only on the Plate).
 - This replaces the button Take it out of the State of 13:41. Now: the sheet opened from the Plate ends its slots with one more choice, Only on the Plate, in no day, drawn like a slot. It carries the mark while no slot is set (3b); the chosen slot carries it otherwise (15b). A tap on it takes the plate out of the plan; the sheet closes and the Plan block is the empty row again (15c). The sheet opened from a recipe's page does not have it.
