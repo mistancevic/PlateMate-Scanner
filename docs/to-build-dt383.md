@@ -46,7 +46,7 @@ All of it is on the Plate (`src/screens/JourneyScreen.tsx`, `src/screens/PlateMe
 - The choice counts from the tap, with the write 0.4.16 makes at that tap. Clearing uses the write 0.4.16 makes on the second tap (that row's label there is "Take Dinner off"). Add no new stored form and no new kind of write.
 - "Done" stands alone on its own row on the right at the end of the sheet, clear of the bottom menu, and closes it. The ✕ at the top closes it too. Done only closes.
 - When the sheet closes, the Plan block shows what is chosen: filled, or the empty row.
-- An eaten meal with a note, a taste or a photo (AC8, row 17). Cleared: the meal goes to the bin, as Delete on its page does (`binIt("cards", ...)`), and the message stands under that slot's stripe. Moved to another slot that has passed: the note, the taste and the photo move with it. Moved to a slot ahead: the eaten meal goes to the bin with the same message, and the plate is planned there. With none of them: no message, nothing in the bin. This covers every thing a person can add to the meal on its page, so check the stored fields (`Feedback`) and not only these three.
+- An eaten meal with a note, a taste or a photo (AC8, row 17). Cleared: only the stripe changes; the meal goes to the bin, as Delete on its page does (`binIt("cards", ...)`). No message, no button, no new words. While the same plate is on the Plate, a tap on that slot, or on another slot that has passed, makes it eaten there with all of it, and the bin's entry goes. A slot ahead: the plate is planned there and the eaten meal stays in the bin. With nothing added: nothing in the bin. This covers every thing a person can add to the meal on its page, so check the stored fields (`Feedback`) and not only these three. The plate's foods at that moment are the meal's foods, as a live meal has them in 0.4.16.
 - Its days, its slots and their words (not eaten, next, now), "What is it?" and "What kind of moment?" do not change.
 
 **4. From a slot in the Plan (AC5, row 9).** The flow stays as it is in 0.4.16: Pick a meal, Create a new meal on the Plate, the line "Goes into your plan.", the button "Put it in today's dinner". Only two things change, because they are the same components: the row is the filled Plan block with that line, and Add foods holds every way to add. Do not fix what this flow does; that is bug B185.
@@ -72,7 +72,7 @@ Screen 2d shows the Plate as this ticket leaves it.
 
 ## 7. Words
 
-New labels, final with the Go: "Plan"; "Pick a day and a time slot, and it counts there."; "Plan it" (the block's action point and the sheet's title); "Which day and time slot?"; "Done"; "Clear {slot}" for screen readers; "{slot} is clear again."; "The meal you ate there is in the bin for 30 days, with all you added to it." The button is the app's own "Open the bin ›". Srpski is translated and confirmed by you, German goes in as Beta.
+New labels, final with the Go: "Plan"; "Pick a day and a time slot, and it counts there."; "Plan it" (the block's action point and the sheet's title); "Which day and time slot?"; "Done"; "Clear {slot}" for screen readers. Row 17 has no new label. Srpski is translated and confirmed by you, German goes in as Beta.
 
 Not to be built, though earlier lines in the backlog name them: buttons "Change" and "Take it out", and a choice "Only on the Plate". He dropped them.
 

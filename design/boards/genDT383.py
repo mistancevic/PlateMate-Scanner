@@ -35,7 +35,7 @@ card = [
   ("The Plan block", "The row Meal and day becomes the Plan block. Empty, it is one row: Plan, Pick a day and a time slot, and it counts there, and the action point Plan it. Filled, it is simple: the meal, its day and its time, and the pen, which opens the sheet again (3a, 3d)."),
   ("One Add foods block", "Add foods holds every way to add, with no food and with foods, in the same order. The block Your plate is empty only says what it is. Nothing changes its block after the first food (2a to 2c)."),
   ("The sheet stays open", "A tap on a slot marks its stripe: the tint, a small check on the left, a cross at its end. The cross, or a second tap, clears it. A tap on another slot moves the choice. Done, alone on its row on the right at the end, closes the sheet. The choice counts from the tap, as in 0.4.16, so Done only closes (3b, 3c, row 15)."),
-  ("An eaten meal keeps what I added", "The cross takes an eaten meal out of my day too. If it has a note, a taste or a photo, it goes to the bin with all of it, and one message in the sheet says so. Moved to another slot that has passed, they move with it. Moved to a slot ahead, the eaten meal goes to the bin, with the same message, and the plate is planned there (row 17). Coach Milan, 19 December, 16:15: Yes, draw it."),
+  ("An eaten meal keeps what I added", "The cross takes an eaten meal out of my day too. A note, a taste or a photo on it is never lost: a tap on that slot, or on another slot that has passed, brings the meal back with them. Until then the meal waits in the bin for 30 days (row 17). No message and no new words: a box with a button under the stripe was drawn first; Coach Milan, 19 December, 18:21: weird."),
   ("From a slot in the Plan", "Its flow stays as it is in 0.4.16: the slot is an intention, the row says Goes into your plan, and Put it in today's dinner puts it there. Only the block's look and Add foods change (row 9). That the app plans by two rules is bug B185, a ticket of its own."),
   ("Empty states, one rule", empties),
   ("Design rule D16, written with this ticket", D16),
@@ -72,11 +72,11 @@ y = t.row(y, 15, "A slot cleared again", "Confirmed, 19 December 15:18. I set th
   ("c", "n-15c", "Nothing is chosen", "new", N + "the stripe is plain again and the sheet stays open, so I see it. I could pick another slot now. I tap Done."),
   ("d", "n-15d", "Not planned again", "new", "The Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
   ["The pen", "The cross", "Done"])
-y = t.row(y, 17, "An eaten slot cleared again", "New, to confirm. A meal with a note and a photo goes to the bin", [
+y = t.row(y, 17, "An eaten slot cleared, and back", "New, to confirm. A meal with a note and a photo", [
   ("a", "n-17a", "Plan it, the sheet", "new", "I ate this plate for Lunch, so it counts at 13:45. On the meal's page I added a note and a photo. The sheet shows Lunch chosen. I tap the cross. In 0.4.16 a second tap here deletes the note and the photo for good."),
-  ("b", "n-17b", "In the bin", "new", N + "Lunch's stripe is plain, the sheet stays open, and a message under it says where the meal is. Open the bin \u203a opens the page Bin, where Restore puts it back in Lunch; the \u2715 closes the message. With no note, taste or photo there is no message, and nothing goes to the bin. I tap Done."),
-  ("c", "n-17c", "The Plate", "new", "The Plan block is the empty row again. The plate and its foods are as they were. The meal no longer counts in my day.")],
-  ["The cross", "Done"])
+  ("b", "n-17b", "Lunch is open again", "new", N + "only the stripe changes: plain, as in 15c. Nothing is lost: the meal waits in the bin for 30 days. Done leads to the Plate as in 15d. It was a wrong tap, so I tap Lunch again."),
+  ("c", "n-17c", "Back as it was", "new", N + "Lunch is chosen again, eaten at 13:45, with the note and the photo. What I did here, I undo here.")],
+  ["The cross", "Lunch"])
 y = t.row(y, 9, "From a slot in the Plan", "Confirmed, 19 December 15:44. The flow stays as it is; only the block's look and Add foods change", [
   ("a", "n-9a", "The Plan", "same", "Three open slots. I tap Dinner, 20:00."),
   ("b", "n-9b", "Pick a meal", "same", "The sheet as it is: starters, and Create a new meal on the Plate at its end. I tap that."),

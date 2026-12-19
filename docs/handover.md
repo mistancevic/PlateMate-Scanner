@@ -90,8 +90,9 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 
 - His words. 16:04: A, the bin, for a meal already eaten; checks Full, with the account in memory; check that Restore brings the meal back. 16:15: Yes, draw it.
 - Tested on a build of 0.4.16, on a phone with no account: a second tap on an eaten slot, and a tap on another slot, delete the meal's note, taste and photo for good, and the bin stays empty. Delete on the meal's page puts it in the bin; Restore brings it back to its slot and time with its note and taste, and its photo is still stored, also after closing and opening the app.
-- Row 17 (17a to 17c, job t of shotDT383.cjs) and criterion AC8: cleared, the meal goes to the bin with a message under the slot's stripe and Open the bin on the right; moved to a passed slot, the note, taste and photo move with it; moved to a slot ahead, the bin and the message. Checks are Full now. docs/to-build-dt383.md follows.
-- Board Stories338: H 13438, y 468906. It grew, so it moved to the end of Page 6, below DT384; the boards of the other chat kept their places. The next board goes at y 482464.
+- Row 17 (17a to 17c, job t of shotDT383.cjs) and criterion AC8. First drawn with a message under the slot's stripe and Open the bin; 18:21 and 18:55, Coach Milan: weird status and CTA, the Lunch block. Redrawn without it: cleared, only the stripe changes and the meal waits in the bin; a tap on that slot, or on another that has passed, brings it back with all that was added; a slot ahead plans the plate and the eaten meal stays in the bin. No new words. Checks are Full now. docs/to-build-dt383.md follows.
+- I first took his words for the top bar's tag and Save it to My recipes. He did not mean them: both stay with DT385.
+- Board Stories338: H 13132, y 468906, at the end of Page 6, below DT384, since it grew; the boards of the other chat kept their places. The next board goes at y 482158.
 - The merge report says that this repairs a loss 0.4.16 has.
 
 ### State, 19 December 2026, 15:42 (DT383 cut down to the Plate, to go live by itself; the rest moved to DT385; B185 opened)
