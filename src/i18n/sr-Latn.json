@@ -21981,10 +21981,6 @@
       "text": "Nazad na fotografiju",
       "checked": true
     },
-    "plate.mealAndDay": {
-      "text": "Obrok i dan",
-      "checked": true
-    },
     "plate.closeMealEdit": {
       "text": "Zatvori",
       "checked": true
@@ -23501,14 +23497,6 @@
       "text": "Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.|Koristi fotografiju: tvoje namirnice ostaju kakve jesu. Dodaj na moj tanjir: ide samo novo ({fresh}), sa oznakom ~. Počni nov tanjir: samo namirnice sa fotografije.",
       "checked": true
     },
-    "plate.chooseMealAndDay": {
-      "text": "Izaberi obrok i dan",
-      "checked": true
-    },
-    "plate.nothingCountsUntil": {
-      "text": "Ništa se ne računa dok ne izabereš.",
-      "checked": true
-    },
     "plate.tapAgainToTakeOff": {
       "text": "Još jedan dodir na izabrani obrok ga uklanja.",
       "checked": true
@@ -23830,7 +23818,7 @@
       "checked": true
     },
     "plate.sinceLine": {
-      "text": "Ovaj tanjir je od {when}. Za njega nisu izabrani obrok i dan, pa se ne računa u kcal i proteine nijednog dana. Ako je pojeden, izaberi ih u Obrok i dan, odmah ispod.",
+      "text": "Ovaj tanjir je od {when}. Za njega nisu izabrani dan i termin, pa se ne računa u kcal i proteine nijednog dana. Ako je pojeden, dodirni Planiraj, odmah ispod.",
       "checked": true
     },
     "plate.was": {
@@ -23883,6 +23871,18 @@
     },
     "plate.searchMyRecipes": {
       "text": "Pretraži moje recepte",
+      "checked": true
+    },
+    "plate.planGives": {
+      "text": "Izaberi dan i termin, i tu se računa.",
+      "checked": true
+    },
+    "plate.whichDayAndSlot": {
+      "text": "Koji dan i termin?",
+      "checked": true
+    },
+    "plate.clearSlot": {
+      "text": "Oslobodi termin: {meal}",
       "checked": true
     }
   }

@@ -7,11 +7,12 @@
 // again takes it off, so this taps the chosen meal's name (.pcal-off) when a meal is set, then closes edit mode.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap,
 // and the chosen row is the one that takes the meal off; close-meal.cjs closes the sheet or edit mode, whichever is open.
+// Changed by DT383 (0.4.17): the chosen stripe in the sheet is .pcal-pick, and the sheet stays open after the tap.
 const closeMeal = require("./close-meal.cjs");
 module.exports = async (page) => {
   if (!(await page.locator(".meal-line-open").count())) { await page.locator(".meal-line .plan-line-pen").click(); await page.waitForTimeout(300); }
   // DT371: on a plate you build the chosen row itself takes the meal off (its name says Take Dinner off), and the sheet closes
-  const off = page.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on");
+  const off = page.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick");
   if (await off.count()) { await off.first().click(); await page.waitForTimeout(400); }
   await closeMeal(page); await page.waitForTimeout(300);
 };

@@ -34,7 +34,7 @@ const IMG = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "pl
   const old = (withPhoto) => h.open({ foods: [], seed: (sd) => { sd.items = [{ id: "o1", food: F(sd, "Skyr"), grams: 250, locked: false }, { id: "o2", food: F(sd, "Oats"), grams: 80, locked: false }]; sd.plateAt = "2026-11-14T19:10:00+01:00"; if (withPhoto) sd.photo = { image: IMG, at: "2026-11-14T18:10:00.000Z", who: "now" }; } });
   for (const [withPhoto, name, when] of [[true, "with a photo", "yesterday, 19:10"], [false, "without a photo", "yesterday, 19:10"]]) {
     p = await old(withPhoto); const l = (await p.locator(".plate-since p").innerText()).replace(/\s+/g, " ").trim();
-    ok(l.startsWith(`This plate is from ${when}. No meal and day are chosen for it`) && !/Did you eat it|Ate it asks/.test(await h.main(p).then((x) => x.slice(0, 600))), `DT325, changed by DT379: a plate ${name} from Saturday: one line, no question: ${l}`);
+    ok(l.startsWith(`This plate is from ${when}. No day and time slot are picked for it`) && !/Did you eat it|Ate it asks/.test(await h.main(p).then((x) => x.slice(0, 600))), `DT325, changed by DT379 and DT383: a plate ${name} from Saturday: one line, no question: ${l}`);
     await p.context().close();
   }
   for (const f of ["sr-Latn", "de"]) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, `../../src/i18n/${f}.json`), "utf8")).screens;

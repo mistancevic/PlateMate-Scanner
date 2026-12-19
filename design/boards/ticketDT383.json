@@ -1,0 +1,75 @@
+{
+ "id": "DT383",
+ "title": "The Plate: the Plan block, one Add foods block, and a sheet that stays open",
+ "short": "On the Plate: Meal and day becomes the Plan block; Add foods holds every way to add, empty or not; the day and slot sheet stays open after a tap, marks the chosen slot with a cross to clear it, and closes with Done. Nothing stored changes its form",
+ "rel": "Cut out of the bigger DT383 on 19 December 2026; rows 2, 3, 15, 9 and 17 confirmed; Go 19 December 2026, 19:09",
+ "story": "When I build a plate, I want to see what each tap did and take it back in the same place, and find every way to add foods in one block, so that I never plan by accident and never look for a button that has moved.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The Plan block, empty",
+   "text": "Given the Plate with no slot chosen, when I look where the row Meal and day was, then there is the Plan block: one row with the name Plan, the line Pick a day and a time slot, and it counts there, and the action point Plan it on the right; on the empty Plate, Add foods is open as in 0.4.16, with Photo and Plan as rows above it (2a, 2d, 3a)"
+  },
+  {
+   "id": "AC2",
+   "title": "One Add foods block",
+   "text": "Given the Plate, empty or with foods, when I look at Add foods, then it holds every way to add in the same order: Photo of a meal or a pack, From my past meals, From My recipes when I have any, the search and the list; the block Your plate is empty has no buttons of its own; nothing changes its block when the first food is added (2a to 2c)"
+  },
+  {
+   "id": "AC3",
+   "title": "Plan it",
+   "text": "Given the empty Plan block, when I tap Plan it, then the day and slot sheet of 0.4.16 opens with the title Plan it, the line Which day and time slot?, and Done alone on its row on the right at its end; when I tap a slot, the sheet stays open and that slot's stripe shows the tint, a small check on the left and a cross at its end; a tap on another slot moves the choice; the choice counts from the tap, as in 0.4.16; Done, or the ✕ at the top, closes the sheet, and the block is filled with the meal, its day and its time, and the pen that opens the sheet again; a slot behind me is eaten, one ahead is planned (3b to 3d)"
+  },
+  {
+   "id": "AC4",
+   "title": "A slot cleared again",
+   "text": "Given a plate with a slot set, when I open the sheet by the pen, then the chosen slot's stripe shows the tint, the check and the cross; when I tap the cross, or the stripe again, the stripe is plain, the sheet stays open and nothing is chosen; when I then tap Done, the Plan block is the empty row again, the plate with its name, photo, foods and amounts is as it was, and the slot in the Plan is open again; nothing else is deleted (15a to 15d)"
+  },
+  {
+   "id": "AC8",
+   "title": "An eaten meal keeps what I added",
+   "text": "Given a plate I ate for Lunch, with a note, a taste or a photo added to that meal, when I clear Lunch in the sheet, then only the stripe changes, and the meal waits in the bin for 30 days with all I added; when I tap Lunch again while this plate is on my Plate, it is eaten at Lunch again with all of it and no longer in the bin (17a to 17c); when I tap another slot that has passed, cleared first or not, the meal is eaten there with all of it; when I tap a slot ahead, the plate is planned there and the eaten meal waits in the bin; with nothing added, nothing goes to the bin"
+  },
+  {
+   "id": "AC5",
+   "title": "From a slot in the Plan",
+   "text": "Given an empty slot in the Plan, when I tap it and then Create a new meal on the Plate, then the Plate opens as in 0.4.16 and the Plan block is filled with that slot and the line Goes into your plan; Add foods holds every way to add; the button Put it in today's dinner, and everything else in this flow, is as in 0.4.16 (9a to 9d)"
+  },
+  {
+   "id": "AC6",
+   "title": "What was stored stays",
+   "text": "Given an account as 0.4.16 stored it, when this release runs on it, then every plate, meal, recipe and Draft is where it was, and no stored field has changed its form; planning and clearing a slot use the writes 0.4.16 makes; for an eaten meal with a note, a taste or a photo the bin of 0.4.16 is used as Delete on the meal's page uses it"
+  },
+  {
+   "id": "AC7",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the Plan block, Add foods and the sheet show, then every word fits in its row and Done stands clear of the bottom menu"
+  }
+ ],
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough per criterion, the German sweep, and a test with an account in memory that an account stored by 0.4.16 is unchanged after this release. Walkthroughs close and open the app after planning, after clearing, after moving an eaten meal with a note and a photo, and after its way to the bin and back. Full because the release now touches what a person stored (was Middle until 19 December 16:04).",
+ "unchanged": [
+  "The top bar's tag, Draft and In Plan.",
+  "Save it to My recipes, the Steps card and Empty plate, at the end of the Plate.",
+  "On your plate: the line under the name, the PD card, Fit to my target with its line, the foods. The greyed Fit to my target on an empty plate that comes from the Plan stays too (DT384, B185).",
+  "What each way to add does: search, barcode, label, a photo, a past meal, a recipe. Only their place changes.",
+  "The sheet's content: its days, its slots and their words (not eaten, next, now), What is it? and What kind of moment?.",
+  "The flow from a slot in the Plan: Pick a meal, Create a new meal on the Plate, Goes into your plan, Put it in today's dinner (B185).",
+  "A recipe's page and its card What do you do with it? (DT385).",
+  "The Plan and its button Make a shopping list (DT385).",
+  "How a plate is stored and what the app files by itself (DT385)."
+ ],
+ "details": [
+  "19 December 2026, 15:24 and 15:26, Coach Milan: this ticket is big; is it better to code what we approved already; if the first rows are independent we could go live with them; then we can move the rest to the new ticket. So DT383 is the Plate only, one Go and one release, 0.4.17. Everything else that was drawn under DT383 moved to DT385, as drawn.",
+  "Confirmed by him: row 2 on 19 December 13:07; rows 3 and 15 on 19 December 15:18. Since then the pictures of these rows were taken again with only this ticket's changes set in: the Recipe builder row, the + and the missing tag, which they showed before, are DT385's and stand on its board. What this ticket draws in them did not change.",
+  "19 December 2026, 15:44, Coach Milan: Approved (row 9). Row 17: Yes, 19:09. Go on DT383: 19:09.",
+  "Row 9, 19 December 15:33: Yes, draw it as it is today with only the block's look changed, and open the bug as its own ticket. Found on main 0.4.16: from a slot in the Plan the slot is an intention; the row says Goes into your plan and the meal is in the Plan only after Put it in today's dinner; with a food on, the Plate already says Planned, not eaten while the Plan shows the slot as open; leaving the Plate before the button drops the slot; the empty Plate shows a greyed Fit to my target. That is B185.",
+  "Clearing a slot of a meal already eaten. Found on 0.4.16, tested on 19 December 16:08: a second tap on the slot, and a tap on another slot, delete its note, taste and photo for good, and the bin stays empty; Delete on the meal's page puts it in the bin, and Restore brings it back to its slot with its note, taste and photo. Coach Milan, 16:04: A, the bin. 16:15: Yes, draw it. 18:21 and 18:55, on the first drawing of 17b, which had a message under the stripe with Open the bin: weird status and CTA; redrawn without it. A meal restored into a slot that holds another meal by then stands beside it and both count, as the bin works in 0.4.16.",
+  "The sheet: found on main 0.4.16, the chosen row is .pcal-row.on with a check, and its label for screen readers is Take Dinner off; a second tap on it clears the slot, closes the sheet and opens the slot in the Plan again. The new cross uses that same write.",
+  "The cost he accepted: planning from the Plate takes one more tap, the tap on Done.",
+  "New labels, proposed, final with the Go: Plan; Pick a day and a time slot, and it counts there; Plan it (the block's action point and the sheet's title); Which day and time slot?; Done. The cross has a label for screen readers: Clear {slot}. Row 17 has no new label.",
+  "Dropped on the way, not to be built: buttons Change and Take it out on the block; a button Take it out in the sheet; a choice Only on the Plate in the sheet.",
+  "Product model: 3.7, one sentence of R9. Design rule D16 is written into docs/rules/design.md with this ticket; its parts about Recipe builder and Shopping list wait for DT385.",
+  "What the checks cannot show: the same account on two real phones.",
+  "The screens are DT383.1a to DT383.17c on this board: rows 1, 2, 3, 15, 17 and 9. Row 16 is on DT385's board."
+ ]
+}

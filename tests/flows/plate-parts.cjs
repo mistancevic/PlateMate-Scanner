@@ -42,7 +42,7 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     // PD card's place with the two ways, then one box, Add foods. The three tiles are gone; a recipe starts from the Chef
     const es = card.locator(".plate-empty-state");
     ok(await es.count() === 1 && /On your plate/.test(await card.innerText()) && /Your plate is empty/.test(await es.innerText()) && /Add a food to see its PD and numbers/.test(await es.innerText()), "changed by DT372: the empty plate shows the empty state under On your plate");
-    ok(await card.locator(".ways-head, .ways-three").count() === 0 && (await es.locator(".add-ways .pill").allInnerTexts()).map((x) => x.trim()).join(" | ") === "Photo of a meal or a pack | From my past meals", "changed by DT372: no heading and no tiles; the two ways: Photo of a meal or a pack, From my past meals");
+    ok(await card.locator(".ways-head, .ways-three").count() === 0 && await es.locator("button").count() === 0 && (await page.locator(".add-box .add-ways .pill").allInnerTexts()).map((x) => x.trim()).join(" | ") === "Photo of a meal or a pack | From my past meals", "changed by DT372 and DT383: no heading and no tiles; the two ways, in Add foods: Photo of a meal or a pack, From my past meals");
     const m = await main();
     ok(!/What are you craving|Find ideas|Fit to my target|Empty plate|Quick picks|Recipe photo|Recipe link/.test(m) && await page.getByRole("button", { name: /^(Manual|Scan|Photo of my meal|Say what you have)$/ }).count() === 0 && await page.locator(".crave").count() === 0, "gone from the empty Plate: What are you craving?, Chef Mealan's field, Fit to my target, Empty plate, the old tiles");
     // the box Add foods (it was From the list)
@@ -79,7 +79,7 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
       await page.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, lang);
       await page.goto(U + "/plate"); await page.waitForTimeout(1300);
       const c2 = page.locator(".plate-card").first();
-      const got = [await page.locator(".title-row .title-input").getAttribute("placeholder"), (await c2.locator(".plate-empty-state .add-ways .pill").allInnerTexts()).map((x) => x.trim()).join(" | ")];
+      const got = [await page.locator(".title-row .title-input").getAttribute("placeholder"), (await page.locator(".add-box .add-ways .pill").allInnerTexts()).map((x) => x.trim()).join(" | ")];
       ok(got[0] === a1 && got[1] === a2, `the empty Plate in ${lang}: ${got.join("; ")}`);
     }
     await ctx.close();

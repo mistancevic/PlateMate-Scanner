@@ -21981,10 +21981,6 @@
       "text": "Zurück zum Foto",
       "checked": true
     },
-    "plate.mealAndDay": {
-      "text": "Mahlzeit und Tag",
-      "checked": true
-    },
     "plate.closeMealEdit": {
       "text": "Schließen",
       "checked": true
@@ -23501,14 +23497,6 @@
       "text": "Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommt dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.|Foto für meinen Teller nehmen: Deine Lebensmittel bleiben, wie sie sind. Zu meinem Teller hinzufügen: nur {fresh} kommen dazu, mit ~ markiert. Neuen Teller beginnen: nur die Lebensmittel vom Foto.",
       "checked": true
     },
-    "plate.chooseMealAndDay": {
-      "text": "Mahlzeit und Tag wählen",
-      "checked": true
-    },
-    "plate.nothingCountsUntil": {
-      "text": "Nichts zählt, bis du wählst.",
-      "checked": true
-    },
     "plate.tapAgainToTakeOff": {
       "text": "Ein weiteres Tippen auf die gewählte Mahlzeit nimmt sie wieder heraus.",
       "checked": true
@@ -23830,7 +23818,7 @@
       "checked": true
     },
     "plate.sinceLine": {
-      "text": "Dieser Teller ist von {when}. Für ihn sind keine Mahlzeit und kein Tag gewählt, also zählt er an keinem Tag zu kcal und Protein. Wenn du ihn gegessen hast, wähle sie unter Mahlzeit und Tag, gleich darunter.",
+      "text": "Dieser Teller ist von {when}. Für ihn sind kein Tag und kein Termin gewählt, also zählt er an keinem Tag zu kcal und Protein. Wenn du ihn gegessen hast, tippe auf Planen, gleich darunter.",
       "checked": true
     },
     "plate.was": {
@@ -23883,6 +23871,18 @@
     },
     "plate.searchMyRecipes": {
       "text": "Meine Rezepte suchen",
+      "checked": true
+    },
+    "plate.planGives": {
+      "text": "Wähle einen Tag und einen Termin, dort zählt es.",
+      "checked": true
+    },
+    "plate.whichDayAndSlot": {
+      "text": "Welcher Tag und welcher Termin?",
+      "checked": true
+    },
+    "plate.clearSlot": {
+      "text": "Termin leeren: {meal}",
       "checked": true
     }
   }

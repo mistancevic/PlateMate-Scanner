@@ -94,7 +94,7 @@ export interface AppApi {
   // DT246 (0.3.96): the meal this plate is recorded in, while it follows the Plate
   recordNow: { cardId: string; at: string; slot: { date: string; slotId: string; name: string; time: string } | null; live?: boolean } | null;
   // B151 (0.3.171): the plate logged where the pencil set it, at that meal's time; the Plate stays on it and its changes follow
-  liveLog: (meal: Meal, slot: Feedback["slot"] | null, at: string) => void;
+  liveLog: (meal: Meal, slot: Feedback["slot"] | null, at: string, kept?: Feedback) => void;
   // DT240 (0.3.96): a new plate came in while a cook is open
   cookOpenAsk: boolean;
   answerCookOpen: (how: "go" | "end") => void;

@@ -13,7 +13,7 @@ import { endTravel, daysAway, sinceWords, placeName as travelPlace, kitchenName,
 import { idleOut, lastOpen, markOpen, setIdleOut } from "./idle";
 import { servingsOf } from "./pilot";
 import * as cooking from "./cooking";
-import { recordOf, followed, secondDish } from "./dishes";
+import { recordOf, followed, secondDish, stillSame } from "./dishes";
 import { recipeLangOf, trProblems, offerFrom, TR_V } from "./recipeLang";
 // DT242 (0.3.96): an answer lost on the way, not one the server gave: no signal, or the browser stopped it while away
 const connectionLost = (e: unknown) => { const m = String((e as any)?.message ?? ""), n = String((e as any)?.name ?? ""); return e instanceof TypeError || n === "AbortError" || n === "TimeoutError" || /failed to fetch|load failed|networkerror|network request failed|the internet connection/i.test(m); };
@@ -83,6 +83,7 @@ import { openStats } from "./openStats";
 import { merge as mergeRecords, changes as recordChanges, forgetLost, type Known } from "./records";
 import { addAside, asideCount, currentAside, saveAside, unseenAside, type AsideEntry } from "./aside";
 import { reportAside, reportCounts, noteDeleted } from "./health";
+import { apart, withAdded } from "./keptMeal";
 import { addBin, binDels, binFromRemote, binKeys, currentBin, getPurge, idOf as binId, kindOf as binKind, photoRecord, pruneBin, restoreIn, saveBin, setPurge, type BinEntry } from "./bin";
 import { recipeSig } from "./carry";
 import { bothPartOf, dishTaste, presetOf } from "./dishTaste";
@@ -1795,14 +1796,23 @@ export default function App() {
     if (cloudEnabled && user) { setPurge([...getPurge(), ...ks]); void syncRecords(false); }
     syncPhotoStore();
   };
-  const binRestore = (k: string) => {
-    const e = currentBin().find((x) => x.k === k); if (!e) return;
+  // out of the bin, because the record is alive again; says whether it was there
+  const outOfBin = (k: string): boolean => {
+    if (!currentBin().some((x) => x.k === k)) return false;
     setPurge(getPurge().filter((x) => x !== k));
     setBin(currentBin().filter((x) => x.k !== k));
-    setState((s) => restoreIn(s, e));
-    // its photos: from the photo store, and from the account's files
+    return true;
+  };
+  // its photos: from the photo store, and from the account's files
+  const photosBack = () => {
     void photoRef.current.busy.then(() => storeAll()).then((m) => mergePhotos(m)).catch(() => {});
     void pullFiles();
+  };
+  const binRestore = (k: string) => {
+    const e = currentBin().find((x) => x.k === k); if (!e) return;
+    outOfBin(k);
+    setState((s) => restoreIn(s, e));
+    photosBack();
     const d = e.data ?? {}, shots = Array.isArray(d.shots) ? d.shots.length : d.source?.shotSigs?.length ?? 0, photos = Array.isArray(d.photoSigs) ? d.photoSigs.filter(Boolean).length : 0;
     if (binKind(k) === "recipes") { setBinBack({ title: String(d.title ?? ""), shots, photos }); setMenuSection(null); setTab("recipes"); }
   };
@@ -2419,12 +2429,15 @@ export default function App() {
     recordNow: recordNow ? { cardId: recordNow.id, at: recordNow.createdAt, slot: recordNow.slot ?? null, live: state.recorded?.cardId === recordNow.id && !!state.recorded.live } : null,
     // B151 (0.3.171, board B151): the pencil set a meal whose time is now or earlier, so the plate counts there. The same
     // record as Ate it made, at the meal's time; the plate stays on the Plate and follows into it (DT246)
-    liveLog: (meal: Meal, slot: Feedback["slot"] | null, at: string) => {
-      const cardId = uid(), today = ymd(new Date(at)) === ymd(new Date());
+    // DT383 (0.4.17, AC8): kept: the same meal, moved to this slot or back from the bin: it keeps its id and what was added to it
+    liveLog: (meal: Meal, slot: Feedback["slot"] | null, at: string, kept?: Feedback) => {
+      const cardId = kept?.id ?? uid(), today = ymd(new Date(at)) === ymd(new Date());
+      const back = !!kept && outOfBin(`cards/${cardId}`);
       setState((s) => ({ ...s,
-        feedback: [{ id: cardId, meal: structuredClone({ ...meal, items: meal.items.map((i) => ({ ...i, est: undefined })) }), status: "eaten" as const, taste: "", notes: "", createdAt: at, ...(slot ? { slot } : {}), ...(s.course ? { course: s.course } : {}),
-          ...(today && dayModeOf(personal) === "each" && day.type ? { dayType: day.type } : {}), moment } as Feedback, ...s.feedback],
+        feedback: [withAdded(kept, { id: cardId, meal: structuredClone({ ...meal, items: meal.items.map((i) => ({ ...i, est: undefined })) }), status: "eaten" as const, taste: "", notes: "", createdAt: at, ...(slot ? { slot } : {}), ...(s.course ? { course: s.course } : {}),
+          ...(today && dayModeOf(personal) === "each" && day.type ? { dayType: day.type } : {}), moment } as Feedback), ...s.feedback.filter((f) => f.id !== cardId)],
         recorded: { cardId, date: slot?.date ?? ymd(new Date(at)), slot: slot?.name ?? null, at, live: true } }));
+      if (back) photosBack();
     },
     cookOpenAsk: cookOpenAsk && !!state.cook && !state.cook.inView && (state.cook.stage === "make" || state.cook.stage === "eat"),
     answerCookOpen: (how: "go" | "end") => { setCookOpenAsk(false); if (how === "end") { setState((s) => cooking.closeCook(s)); setCarryNow(null); } else screenProps.goOnCook(); },
@@ -2704,7 +2717,7 @@ export default function App() {
     changeCard: (id: string, ch: CardChange) => { setState((s) => changeCardIn(s, id, ch)); log("past_meal", { did: "change" }); },
     sameAsk, askSamePhoto: (x: import("./screens/api").SameAsk) => setSameAsk(x),
     answerSameAsk: (how: "update" | "both" | null) => { const x = sameAsk; setSameAsk(null); if (!x || !how) return; log("same_photo", { how }); (how === "update" ? x.update : x.both)(); },
-    deleteCard: (id: string, toBin = false) => { const fb = stateRef.current.feedback.find((f) => f.id === id); if (fb && toBin) binIt("cards", fb); // DT359: only the meal page's Delete goes to the bin; an undo or a replace does not
+    deleteCard: (id: string, toBin = false) => { const fb = stateRef.current.feedback.find((f) => f.id === id); if (fb && toBin) binIt("cards", state.recorded?.cardId === id || stillSame(state.items, fb) ? apart(fb) : fb); // DT359: only the meal page's Delete goes to the bin; an undo or a replace does not
       setState((s) => deleteCardIn(s, id)); log("past_meal", { did: "delete" }); },
     setCardPhoto: (id: string, data: string) => {
       setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...f, photo: data, photos: [...(f.photos ?? []), data] } : f)) }));

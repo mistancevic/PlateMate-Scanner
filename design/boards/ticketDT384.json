@@ -1,0 +1,110 @@
+{
+ "id": "DT384",
+ "title": "Fit to my target is a proposal: what is off decides the way, I compare, then use it or keep mine",
+ "short": "Fit changes nothing at the tap. It says what is off, the size, the PD or both, and proposes the smallest change to the food that closes it: all scaled, one food moved, or a food added. Mine and the fitted plate side by side with three readings: the dish, nutrition, the plan. Use it or Keep mine",
+ "rel": "Drawn 18 December 2026, redrawn 15:42 with the three ways and the three readings; no Go asked",
+ "story": "When my plate does not match the target of its slot, I want to see what a fitted plate would be next to mine before anything changes, so that I decide with both in front of me and my own amounts are never replaced without my word.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Nothing changes at the tap",
+   "text": "Given foods on the Plate and a slot, when I tap Fit to my target, then a proposal opens under the PD card and my amounts stay as they are"
+  },
+  {
+   "id": "AC2",
+   "title": "What is off",
+   "text": "Given a plate with a slot, when I look under the PD card, then one line puts the slot's target and the plate side by side, and a second says what is off: the size, the PD, or both, each with its number; with no slot it compares against the day's target"
+  },
+  {
+   "id": "AC3",
+   "title": "Nothing off, no fit",
+   "text": "Given a plate that meets its slot in size and PD, when I look under the PD card, then the line says It fits and no fit is offered"
+  },
+  {
+   "id": "AC4",
+   "title": "Only the size is off",
+   "text": "Given a plate whose PD fits and whose size does not, when I tap Fit to my target, then the proposal scales every food the same way and the PD stays as it is (4b, 5b)"
+  },
+  {
+   "id": "AC5",
+   "title": "The PD is off",
+   "text": "Given loose foods whose PD is off, when I tap Fit to my target, then the proposal moves one food against the others to reach the PD, and scales all to the size (6b)"
+  },
+  {
+   "id": "AC6",
+   "title": "Two ways, one at a time",
+   "text": "Given a plate where keeping my proportions and reaching the PD give different plates, when the proposal opens, then two chips name them, PD right and Same proportions, PD right is shown first, and Use it takes the one shown (6b, 6c)"
+  },
+  {
+   "id": "AC7",
+   "title": "A food added, last",
+   "text": "Given a plate whose foods cannot reach the target, when I tap Fit to my target, then the proposal adds one food, names it, and says why scaling alone would not do (7b)"
+  },
+  {
+   "id": "AC8",
+   "title": "Side by side, three readings",
+   "text": "Given the proposal, when I read it, then each food shows its amount in mine and in the fitted plate, Energy, PD and Protein show for both, and three readings show for both: The dish, Nutrition, The plan; what differs is bold"
+  },
+  {
+   "id": "AC9",
+   "title": "It says what it did",
+   "text": "Given the proposal, when I read its one line, then it says in plain words what was off and what was done about it"
+  },
+  {
+   "id": "AC10",
+   "title": "Use it",
+   "text": "Given the proposal, when I tap Use it, then the amounts change to the fitted ones, a line in that place says what was fitted, and Undo stands there alone on its row on the right and brings mine back"
+  },
+  {
+   "id": "AC11",
+   "title": "Keep mine",
+   "text": "Given the proposal, when I tap Keep mine, then it closes, nothing has changed, and Fit to my target is there again"
+  },
+  {
+   "id": "AC12",
+   "title": "A recipe as my portion",
+   "text": "Given my portion of a recipe on the Plate, when I look for the fit, then it is the same line and the same proposal in the same place, in the place of the three chips; it scales every food the same way and says so"
+  },
+  {
+   "id": "AC13",
+   "title": "Chef Mealan's ideas",
+   "text": "Given Chef Mealan's Nutrition card, when I tap an idea that changes the plate, such as Add a protein base, then the same proposal opens with the food it adds, the numbers and the three readings it leads to, and nothing is added until I tap Use it (8b)"
+  },
+  {
+   "id": "AC14",
+   "title": "No copy",
+   "text": "Given a proposal, when I use it or keep mine, then there is still one plate; no second plate and no item in My recipes is made"
+  },
+  {
+   "id": "AC15",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the line, the chips and the proposal show, then every word and every number fits"
+  }
+ ],
+ "checks": "To set with the Go. It changes how a fit is calculated and the amounts on a plate, which are stored, so Full with an account in memory.",
+ "unchanged": [
+  "The targets: the size of the slot and the PD target come from the plan, as today.",
+  "The PD card and its verdict.",
+  "Chef Mealan's ideas with the AI: which ideas he has.",
+  "A recipe is scaled as a whole (R10)."
+ ],
+ "details": [
+  "Coach Milan, 15:28: different ways are open, by PD, by food kind, by weights only so the food stays the same; will the person be asked which, or is it random; or relative numbers for culinary, nutrition and the plan. Drawn: neither asked nor random. What is off picks the way, and the three readings compare the result.",
+  "The order, smallest change to the food first. 1: all foods scaled the same way; it closes the size, never the PD, and suits ready food and a cooked dish alike. 2: one food moved against the others, then all scaled; it closes the PD; for loose foods. 3: a food added; only when the foods on the plate cannot reach the target.",
+  "To decide, for Coach Milan as the coach: is that order right, and is PD right the first of the two chips.",
+  "To decide: which food the Chef adds in way 3. Drawn: rice, as his pick, with no way to choose another.",
+  "Not drawn: a cooked dish whose PD is off. Moving one ingredient inside a dish changes the dish (Sarma), so the question is whether a dish gets only Same proportions, or a part may move.",
+  "A limit: The dish compares proportions and foods with my plate or the recipe. It does not judge taste.",
+  "The numbers. In 4b, 6b, 6c and 7b the fitted amounts were set by hand on the Plate of 0.4.16 (scaled to 733 kcal; in 6b after the app's own Fit moved the salmon), and Energy, PD and Protein are what the app then showed. 5b and 8b are the app's own results after the real tap.",
+  "Found: in 0.4.16 Fit to my target on Salmon 190 g and Rice 200 g lowered the salmon to 80 g, though the PD fit and only the size was short (1b).",
+  "Found while drawing: when the PD is under, 0.4.16 already shows a Chef Mealan card lower on the page, Add one of these from your foods to lift it, with + Add (6a). It stays; to settle with the Go whether its + Add opens the same proposal, as Chef Mealan's other ideas do (AC13).",
+  "The proposal sits where the button is, under the PD card and above the foods.",
+  "Keep mine and Use it stand in one row on the right, Use it filled (D1, D2). After Use it, Undo stands in the same place.",
+  "A recipe as my portion: the three chips give way to the same line and proposal. To settle: where One portion, as the recipe makes it goes; drawn as a sentence in the proposal.",
+  "Not a separate plate: that would be a copy made by the app (DT383).",
+  "Drawn on the Plate of main 0.4.16. DT383's blocks are not shown here; the two tickets do not depend on each other.",
+  "New labels, proposed: A fit for your dinner, Mine, Fitted, With it, Keep mine, Use it, Off, It fits, PD right, Same proportions, The dish, Nutrition, The plan, Fitted.",
+  "No change to the product model: R10 already says the Coach hands the target and the Chef makes food to it.",
+  "The screens are DT384.1a to DT384.8c on this board."
+ ]
+}

@@ -5486,7 +5486,6 @@
     "screen.plate.openInMyRecipes": {"en":"Open it in My recipes","area":"The Plate","where":"The Plate","release":"0.3.157"},
     "screen.plate.backToPhoto": {"en":"Back to the photo","area":"The Plate","where":"The Plate","release":"0.3.157"},
     "chef.plateArrives": {"en":"{what}","area":"The Plate","where":"A recipe, a meal or a food onto a plate that has foods: what arrives","release":"0.3.159"},
-    "screen.plate.mealAndDay": {"en":"Meal and day","area":"The Plate","where":"The Plate","release":"0.3.160"},
     "screen.plate.closeMealEdit": {"en":"Close","area":"The Plate","where":"The Plate","release":"0.3.160"},
     "screen.cal.timeOf": {"en":"Time of {meal}","area":"Words used across the app","where":"Across the app","release":"0.3.160"},
     "screen.plate.photoTakenOn": {"en":"The photo was taken on {day}, {time}.","area":"The Plate","where":"The Plate","release":"0.3.160"},
@@ -5875,8 +5874,6 @@
     "screen.plate.usePhoto": {"en":"Use the photo for my plate","area":"The Plate","where":"The Plate","release":"0.3.216"},
     "screen.plate.usePhotoHelpAll": {"en":"Use the photo: your foods and amounts stay as they are, and the photo goes with your plate. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"},
     "screen.plate.usePhotoHelpSome": {"en":"Use the photo: your foods stay as they are. Add to my plate: only {fresh} joins, marked ~. Start a new plate: only the photo's foods.|Use the photo: your foods stay as they are. Add to my plate: only {fresh} join, marked ~. Start a new plate: only the photo's foods.","area":"The Plate","where":"The Plate","release":"0.3.216"},
-    "screen.plate.chooseMealAndDay": {"en":"Choose a meal and a day","area":"The Plate","where":"The Plate","release":"0.3.218"},
-    "screen.plate.nothingCountsUntil": {"en":"Nothing counts until you choose.","area":"The Plate","where":"The Plate","release":"0.3.218"},
     "screen.plate.tapAgainToTakeOff": {"en":"A tap on the chosen meal again takes it off.","area":"The Plate","where":"The Plate","release":"0.3.218"},
     "screen.plate.takeOff": {"en":"Take {meal} off","area":"The Plate","where":"The Plate","release":"0.3.218"},
     "screen.plate.addAFoodToSee": {"en":"Add a food to see its PD and numbers","area":"The Plate","where":"The Plate","release":"0.3.218"},
@@ -5957,7 +5954,7 @@
     "screen.barcode.databaseDown": {"en":"The Open Food Facts database is not available. Try a label photo or manual entry.","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
     "screen.barcode.photographLabel": {"en":"Photograph the label","area":"Words used across the app","where":"Across the app","release":"0.4.8"},
     "screen.recipe.forYourGoal": {"en":"For your goal: {n} serving, about {grams} g|For your goal: {n} servings, about {grams} g each","area":"Recipes","where":"Recipes","release":"0.4.12"},
-    "screen.plate.sinceLine": {"en":"This plate is from {when}. No meal and day are chosen for it, so it does not count in any day's kcal and protein. If you ate it, choose them in Meal and day, just below.","area":"The Plate","where":"The Plate","release":"0.4.14"},
+    "screen.plate.sinceLine": {"en":"This plate is from {when}. No day and time slot are picked for it, so it does not count in any day's kcal and protein. If you ate it, tap Plan it, just below.","area":"The Plate","where":"The Plate","release":"0.4.17"},
     "screen.plate.was": {"en":"{plate} was on your Plate.","area":"The Plate","where":"The Plate","release":"0.4.14"},
     "screen.plate.did.dish": {"en":"You put {new} on the Plate, so this is a new plate.","area":"The Plate","where":"The Plate","release":"0.4.14"},
     "screen.plate.did.newRecipe": {"en":"You started a new recipe, so this is a new plate.","area":"The Plate","where":"The Plate","release":"0.4.14"},
@@ -5970,6 +5967,9 @@
     "screen.plate.photoCheck": {"en":"This is what I see in your photo. The amounts are estimates. Check them, then add them to your plate.","area":"The Plate","where":"The Plate","release":"0.4.14"},
     "screen.plate.shortName": {"en":"{a}, {b} and {n} more","area":"The Plate","where":"The Plate","release":"0.4.14"},
     "screen.plate.wayMyRecipes": {"en":"From My recipes","area":"The Plate","where":"The Plate","release":"0.4.16"},
-    "screen.plate.searchMyRecipes": {"en":"Search my recipes","area":"The Plate","where":"The Plate","release":"0.4.16"}
+    "screen.plate.searchMyRecipes": {"en":"Search my recipes","area":"The Plate","where":"The Plate","release":"0.4.16"},
+    "screen.plate.planGives": {"en":"Pick a day and a time slot, and it counts there.","area":"The Plate","where":"The Plate","release":"0.4.17"},
+    "screen.plate.whichDayAndSlot": {"en":"Which day and time slot?","area":"The Plate","where":"The Plate","release":"0.4.17"},
+    "screen.plate.clearSlot": {"en":"Clear {meal}","area":"The Plate","where":"The Plate","release":"0.4.17"}
   }
 }

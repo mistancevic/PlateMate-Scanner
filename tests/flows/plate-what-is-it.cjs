@@ -52,7 +52,7 @@ const U = "http://127.0.0.1:3239";
 
     // ---- the Plate: What is it? ----
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
-    await page.getByRole("button", { name: "Change what this plate is" }).click(); await page.waitForTimeout(400);
+    await page.locator(".meal-line .plan-line-pen").first().click(); await page.waitForTimeout(400);
     const what = page.getByRole("radiogroup", { name: "What is it?" });
     ok(await what.getByRole("button").allTextContents().then((t) => t.join("|")) === "Savoury|Sweet, a DaaM|Both", "What is it?: Savoury, Sweet, a DaaM, Both");
     ok(await page.getByRole("radiogroup", { name: "Kind of plate" }).count() === 0 && await page.locator("main button", { hasText: /^Dessert$/ }).count() === 0, "Meal or Dessert is gone; a small thing is a Snack");
@@ -61,18 +61,18 @@ const U = "http://127.0.0.1:3239";
     const shown = async (q) => { await search.fill(q); await page.waitForTimeout(300); return page.locator(".rows .row-food").filter({ hasText: q }).count(); };
     ok(await shown("Nutella") > 0, "nothing picked: Nutella is offered");
     await what.getByRole("button", { name: "Savoury" }).click(); await page.waitForTimeout(300);
-    const line = async () => ((await page.locator(".plan-line").textContent()) ?? "").replace(/^\s*meal and day\s*/i, "");
-    ok(/Savoury$/.test((await line()).trim()), "the line says Savoury");
+    const line = async () => ((await page.locator(".plan-line").textContent()) ?? "").replace(/^\s*plan\s*/i, "");
+    ok(/Savoury(Plan it)?$/.test((await line()).trim()), "the line says Savoury");
     ok(await shown("Nutella") === 0 && /Nutella is in your foods, but it doesn't go with this dish/.test(await page.locator(".held-back").textContent()), "Savoury holds Nutella back on a plate of your own, and says so");
     await what.getByRole("button", { name: "Sweet, a DaaM" }).click(); await page.waitForTimeout(300);
-    ok(/Sweet, a DaaM$/.test((await line()).trim()) && /tastes like dessert/.test(await page.locator(".taste-hint").textContent()), "Sweet, a DaaM: the line and the hint");
+    ok(/Sweet, a DaaM(Plan it)?$/.test((await line()).trim()) && /tastes like dessert/.test(await page.locator(".taste-hint").textContent()), "Sweet, a DaaM: the line and the hint");
     ok(await shown("Chicken") === 0 && await shown("Nutella") > 0, "a DaaM holds chicken back and offers Nutella");
     await what.getByRole("button", { name: "Sweet, a DaaM" }).click(); await page.waitForTimeout(300);
     ok(!/DaaM/.test(await line()) && await shown("Chicken") > 0, "a tap on the one picked clears it: everything offered again");
 
     // ---- Both: a main and a sweet finish ----
     await what.getByRole("button", { name: "Both" }).click(); await page.waitForTimeout(300);
-    ok(/Savoury and sweet$/.test((await line()).trim()), "Both: the line says Savoury and sweet");
+    ok(/Savoury and sweet(Plan it)?$/.test((await line()).trim()), "Both: the line says Savoury and sweet");
     await require("./close-meal.cjs")(page); // DT371 (0.4.5): What is it? sits in the Meal and day sheet; it closes before the foods
     await search.fill("Chicken"); await page.waitForTimeout(300);
     await page.locator(".rows .row-food").filter({ hasText: "Chicken" }).first().getByRole("button", { name: /Add/ }).click(); await page.waitForTimeout(600);

@@ -50,8 +50,8 @@ module.exports = async function start(PORT) {
   const body = async (p) => ((await p.locator("body").innerText()) ?? "").replace(/\s+/g, " ");
   const st = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
   const plan = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-planned") || "{}"));
-  // B150 (0.3.160): the meal line has a small title, Meal and day, drawn in capitals; line() gives what stands under it
-  const line = async (p) => ((await p.locator(".meal-line").innerText()) ?? "").replace(/\s+/g, " ").trim().replace(/^meal and day\s+/i, "");
+  // B150 (0.3.160): the meal line has a small title, drawn in capitals (Plan since DT383, 0.4.17: the Plan block); line() gives what stands under it
+  const line = async (p) => ((await p.locator(".meal-line").innerText()) ?? "").replace(/\s+/g, " ").trim().replace(/^plan\s+/i, "");
   const row = (p, meal, scope = "") => p.locator(`${scope} .pcal-row`).filter({ hasText: new RegExp("^\\s*(✓\\s*)?" + meal) }).first();
   const rows = async (p, scope = "") => (await p.locator(`${scope} .pcal-row`).allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
   const tab = async (p, name) => { if (name === "Plate") return require("./chef.cjs").toPlate(p); /* changed by DT370 */ await p.locator("nav button").filter({ hasText: name }).click(); await p.waitForTimeout(700); };

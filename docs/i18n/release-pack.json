@@ -1,6 +1,6 @@
 {
-  "release": "0.4.16",
-  "at": "2026-12-16T06:11:53.752Z",
+  "release": "0.4.17",
+  "at": "2026-12-19T18:15:45.026Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -47619,23 +47619,6 @@
       "at": "2026-11-19T00:22:39.177Z"
     },
     {
-      "id": "screen.plate.mealAndDay",
-      "kind": "screen",
-      "key": "plate.mealAndDay",
-      "en": "Meal and day",
-      "forms": "plain",
-      "slots": [],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "Obrok i dan",
-      "de": "Mahlzeit und Tag",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.160",
-      "order": 900014,
-      "at": "2026-11-19T00:22:39.177Z"
-    },
-    {
       "id": "screen.plate.closeMealEdit",
       "kind": "screen",
       "key": "plate.closeMealEdit",
@@ -55470,40 +55453,6 @@
       "at": "2026-12-02T19:28:20.495Z"
     },
     {
-      "id": "screen.plate.chooseMealAndDay",
-      "kind": "screen",
-      "key": "plate.chooseMealAndDay",
-      "en": "Choose a meal and a day",
-      "forms": "plain",
-      "slots": [],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "Izaberi obrok i dan",
-      "de": "Mahlzeit und Tag wählen",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.218",
-      "order": 900000,
-      "at": "2026-12-04T13:12:55.455Z"
-    },
-    {
-      "id": "screen.plate.nothingCountsUntil",
-      "kind": "screen",
-      "key": "plate.nothingCountsUntil",
-      "en": "Nothing counts until you choose.",
-      "forms": "plain",
-      "slots": [],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "Ništa se ne računa dok ne izabereš.",
-      "de": "Nichts zählt, bis du wählst.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.218",
-      "order": 900001,
-      "at": "2026-12-04T13:12:55.455Z"
-    },
-    {
       "id": "screen.plate.tapAgainToTakeOff",
       "kind": "screen",
       "key": "plate.tapAgainToTakeOff",
@@ -57110,25 +57059,6 @@
       "at": "2026-12-14T09:03:34.677Z"
     },
     {
-      "id": "screen.plate.sinceLine",
-      "kind": "screen",
-      "key": "plate.sinceLine",
-      "en": "This plate is from {when}. No meal and day are chosen for it, so it does not count in any day's kcal and protein. If you ate it, choose them in Meal and day, just below.",
-      "forms": "plain",
-      "slots": [
-        "when"
-      ],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "Ovaj tanjir je od {when}. Za njega nisu izabrani obrok i dan, pa se ne računa u kcal i proteine nijednog dana. Ako je pojeden, izaberi ih u Obrok i dan, odmah ispod.",
-      "de": "Dieser Teller ist von {when}. Für ihn sind keine Mahlzeit und kein Tag gewählt, also zählt er an keinem Tag zu kcal und Protein. Wenn du ihn gegessen hast, wähle sie unter Mahlzeit und Tag, gleich darunter.",
-      "checked": true,
-      "beta": true,
-      "release": "0.4.14",
-      "order": 900000,
-      "at": "2026-12-15T15:59:59.533Z"
-    },
-    {
       "id": "screen.plate.was",
       "kind": "screen",
       "key": "plate.was",
@@ -57370,6 +57300,79 @@
       "release": "0.4.16",
       "order": 900001,
       "at": "2026-12-16T06:11:53.752Z"
+    },
+    {
+      "id": "screen.plate.planGives",
+      "kind": "screen",
+      "key": "plate.planGives",
+      "en": "Pick a day and a time slot, and it counts there.",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Izaberi dan i termin, i tu se računa.",
+      "de": "Wähle einen Tag und einen Termin, dort zählt es.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.17",
+      "order": 900000,
+      "at": "2026-12-19T18:15:45.026Z"
+    },
+    {
+      "id": "screen.plate.whichDayAndSlot",
+      "kind": "screen",
+      "key": "plate.whichDayAndSlot",
+      "en": "Which day and time slot?",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Koji dan i termin?",
+      "de": "Welcher Tag und welcher Termin?",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.17",
+      "order": 900001,
+      "at": "2026-12-19T18:15:45.026Z"
+    },
+    {
+      "id": "screen.plate.clearSlot",
+      "kind": "screen",
+      "key": "plate.clearSlot",
+      "en": "Clear {meal}",
+      "forms": "plain",
+      "slots": [
+        "meal"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Oslobodi termin: {meal}",
+      "de": "Termin leeren: {meal}",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.17",
+      "order": 900002,
+      "at": "2026-12-19T18:15:45.026Z"
+    },
+    {
+      "id": "screen.plate.sinceLine",
+      "kind": "screen",
+      "key": "plate.sinceLine",
+      "en": "This plate is from {when}. No day and time slot are picked for it, so it does not count in any day's kcal and protein. If you ate it, tap Plan it, just below.",
+      "forms": "plain",
+      "slots": [
+        "when"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "enBefore": "This plate is from {when}. No meal and day are chosen for it, so it does not count in any day's kcal and protein. If you ate it, choose them in Meal and day, just below.",
+      "sr": "Ovaj tanjir je od {when}. Za njega nisu izabrani dan i termin, pa se ne računa u kcal i proteine nijednog dana. Ako je pojeden, dodirni Planiraj, odmah ispod.",
+      "de": "Dieser Teller ist von {when}. Für ihn sind kein Tag und kein Termin gewählt, also zählt er an keinem Tag zu kcal und Protein. Wenn du ihn gegessen hast, tippe auf Planen, gleich darunter.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.17",
+      "order": 900003,
+      "at": "2026-12-19T18:15:45.026Z"
     }
   ]
 }

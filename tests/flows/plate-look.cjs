@@ -35,7 +35,7 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     const notNow = p.getByRole("button", { name: "Not now" }); if (await notNow.count()) { await notNow.first().click(); await sleep(400); }
     return { ctx, p };
   };
-  const line = async (p) => ((await p.locator(".meal-line").first().innerText()) ?? "").replace(/\s+/g, " ").trim().replace(/^meal and day\s+/i, "");
+  const line = async (p) => ((await p.locator(".meal-line").first().innerText()) ?? "").replace(/\s+/g, " ").trim().replace(/^plan\s+/i, "");
   // a word fits: on the screen, not cut, and 12 px or more from the edges of the box it stands in
   const fits = (p, sel, boxSel) => p.locator(sel).first().evaluate((e, boxSel) => {
     const r = e.getBoundingClientRect(), bx = (boxSel ? e.closest(boxSel) : e.parentElement).getBoundingClientRect();
@@ -59,7 +59,7 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
 
     // ---- AC4 and AC2: the empty plate
     ({ ctx, p } = await open("/plate"));
-    ok(await line(p) === "Choose a meal and a day Nothing counts until you choose.", "AC2: the line says Choose a meal and a day, Nothing counts until you choose.: " + await line(p));
+    ok(await line(p) === "Pick a day and a time slot, and it counts there. Plan it", "AC2: changed by DT383: the Plan block, empty: " + await line(p));
     await p.locator(".meal-line .plan-line-pen").click(); await sleep(500);
     ok(await p.locator(".meal-line-open .pcal-looking").count() === 0 && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && !/No meal selected/.test(await p.locator(".meal-line-open").innerText()), "AC3: there is no row No meal selected, and no row is marked");
     await closeMeal(p); await sleep(400);
@@ -88,15 +88,14 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
     // ---- AC3: a tap on the chosen meal again takes it off
     await p.locator(".meal-line .plan-line-pen").click(); await sleep(500);
     await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Dinner/ }).first().click(); await sleep(800);
-    // changed by DT371 (0.4.5): the tap closes the sheet; the pencil opens it again on the chosen row
-    await p.locator(".meal-line .plan-line-pen").click(); await sleep(500);
-    const offRow = p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on");
+    // changed by DT383 (0.4.17): the sheet stays open after the tap, on the chosen row
+    const offRow = p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick");
     ok(/^Dinner/.test(await line(p)) && await offRow.count() === 1, "AC3: Dinner is chosen: " + await line(p));
     const offLabel = await offRow.first().getAttribute("aria-label");
     ok(offLabel === "Take Dinner off", "AC3: the chosen meal's name says Take Dinner off to a screen reader");
     await offRow.first().click(); await sleep(800);
     const s = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
-    ok(/^Choose a meal and a day/.test(await line(p)) && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && s.items.length === 1, "AC3: a tap on Dinner again takes it off; the food stays: " + await line(p));
+    ok(/^Pick a day and a time slot/.test(await line(p)) && await p.locator(".meal-line-open .pcal-row.on").count() === 0 && s.items.length === 1, "AC3: a tap on Dinner again takes it off; the food stays: " + await line(p));
     await ctx.close();
 
     // ---- AC6, changed by DT373 (0.4.7, board Stories325, AC7): no draft line on Today; Chef carries its dot (DT370)
@@ -109,7 +108,7 @@ const PORT = "3636", U = `http://127.0.0.1:${PORT}`;
       ({ ctx, p } = await open("/plate", { lang, width: 360 }));
       const go = await fits(p, ".plate-empty-state .pes-line", ".plate-empty-state");
       ok(!go.cut && go.inside, `AC7, changed by DT372: ${lang} at 360 px: the empty state's line fits: ${go.text}`);
-      const un = await fits(p, ".meal-line-unset", ".meal-line"), no = await fits(p, ".meal-line-none", ".meal-line");
+      const un = await fits(p, ".plan-block-name", ".meal-line"), no = await fits(p, ".plan-block-gives", ".meal-line");
       ok(!un.cut && un.inside && !no.cut && no.inside, `AC7: ${lang} at 360 px: the meal line fits: ${un.text} / ${no.text}`);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `AC7: ${lang} at 360 px: nothing scrolls sideways`);
       await p.locator("header .menu-button").click(); await sleep(500);

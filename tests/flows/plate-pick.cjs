@@ -4,6 +4,7 @@
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -34,12 +35,12 @@ const PORT = "3303", U = `http://127.0.0.1:${PORT}`;
   const readout = async () => ((await page.locator(".readout").first().textContent().catch(() => "")) || "").replace(/\s+/g, " ");
   await page.goto(U + "/plate"); await page.clock.resume(); await page.waitForTimeout(1500);
   // changed by DT308.1 (0.3.157): at 21:30 the Plate picks no meal by the clock any more
-  ok(/^This plate/.test(await readout()) && /^Choose a meal and a day\b/.test((await page.locator(".meal-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "21:30: no meal is guessed by the clock: No meal selected, This plate: " + (await readout()).slice(0, 30));
-  await page.getByRole("button", { name: "Change what this plate is" }).click(); await page.waitForTimeout(200);
-  await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Breakfast/ }).click(); await page.waitForTimeout(300);
+  ok(/^This plate/.test(await readout()) && /^Pick a day and a time slot\b/.test((await page.locator(".meal-line").innerText()).trim().replace(/^\s*plan\s*/i, "")), "21:30: no meal is guessed by the clock: No meal selected, This plate: " + (await readout()).slice(0, 30));
+  await page.locator(".meal-line .plan-line-pen").first().click(); await page.waitForTimeout(200);
+  await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Breakfast/ }).click(); await page.waitForTimeout(300); await doneMeal(page);
   // changed by B150: the tap keeps edit mode open; the X in the pencil's place closes it
   await closeMeal(page); await page.waitForTimeout(300);
-  ok(/^Breakfast/.test(await readout()) && /^Breakfast\s+Tuesday, 27 October, 07:00$/.test((await page.locator(".meal-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "")), "picked in the calendar: breakfast; changed by B177: at 21:30 a breakfast of 07:00 is only set, so the line has no Eaten");
+  ok(/^Breakfast/.test(await readout()) && /^Breakfast\s+Tuesday, 27 October, 07:00$/.test((await page.locator(".meal-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*plan\s*/i, "")), "picked in the calendar: breakfast; changed by B177: at 21:30 a breakfast of 07:00 is only set, so the line has no Eaten");
   await page.reload(); await page.waitForTimeout(1500);
   ok(/^Breakfast/.test(await readout()), "after a reload: still breakfast: " + (await readout()).slice(0, 30));
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(800);
@@ -47,7 +48,7 @@ const PORT = "3303", U = `http://127.0.0.1:${PORT}`;
   ok(/^Breakfast/.test(await readout()), "after Plan and back: still breakfast");
   ok(!/dinner/i.test((await page.locator("main").textContent()) || ""), "nothing on the Plate speaks of dinner");
   await require("./just-looking.cjs")(page);
-  ok(/^This plate/.test(await readout()) && /^Choose a meal and a day\b/.test((await page.locator(".meal-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "changed by B150: the row No meal selected: No meal selected again; the clock picks nothing");
+  ok(/^This plate/.test(await readout()) && /^Pick a day and a time slot\b/.test((await page.locator(".meal-line").innerText()).trim().replace(/^\s*plan\s*/i, "")), "changed by B150: the row No meal selected: No meal selected again; the clock picks nothing");
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   await b.close(); server.kill();
   console.log(fails.length ? `${fails.length} FAILED` : "all ok");

@@ -4,6 +4,7 @@
 // A plain function the Plate screen calls while it draws, as the meal line is: the day shown and everything else stay in
 // the Plate screen and are handed in, so nothing here can reset.
 import { Fragment, type ReactNode } from "react";
+import { X } from "lucide-react";
 import { w, mealName } from "../words";
 import { getLang, locOf } from "../lang";
 import { calDays, calRows, type CalMode, type CalRow } from "../plateCal";
@@ -64,8 +65,14 @@ export function plateCal(given: PlateCalIn) {
                   {looking ? <button type="button" className="pcal-off" aria-label={w("plate.takeOff", { meal: mealName(r.name) })} onClick={looking.tap}><b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b></button> : <b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b>}
                   <input className="pcal-time" type="time" aria-label={w("cal.timeOf", { meal: mealName(r.name) })} value={r.time} onChange={(e) => { const v = e.target.value; if (/^\d{2}:\d{2}$/.test(v)) timeEdit(day, r.id!, v); }} />
                 </div>
-              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} aria-label={on && looking ? w("plate.takeOff", { meal: mealName(r.name) }) : undefined} disabled={r.off} onClick={() => (on && looking ? looking.tap() : onPick(day, r))}>
-              <b>{on && <span aria-hidden="true">✓ </span>}{mealName(r.name)}</b><span>{on && !timeEdit && looking && r.time ? r.time : calStateText(r)}</span>
+              : on && looking
+              /* DT383 (AC3, AC4): the chosen stripe: the check, the time, and a cross at its end; the cross or the stripe again clears it */
+              ? <div className={`pcal-row pcal-row-picked on${r.state === "eaten" ? " done" : ""}`}>
+                  <button type="button" className="pcal-pick" aria-pressed={true} aria-label={w("plate.takeOff", { meal: mealName(r.name) })} onClick={looking.tap}><b><span aria-hidden="true">✓ </span>{mealName(r.name)}</b><span>{r.time || calStateText(r)}</span></button>
+                  <button type="button" className="icon pcal-clear" aria-label={w("plate.clearSlot", { meal: mealName(r.name) })} onClick={looking.tap}><X size={18} /></button>
+                </div>
+              : <button type="button" className={`pcal-row${on ? " on" : ""}${r.state === "eaten" ? " done" : ""}`} aria-pressed={on} disabled={r.off} onClick={() => onPick(day, r)}>
+              <b>{on && <span aria-hidden="true">✓ </span>}{mealName(r.name)}</b><span>{calStateText(r)}</span>
             </button>}
             {under && under.id === r.id && under.node}
           </Fragment>); })}

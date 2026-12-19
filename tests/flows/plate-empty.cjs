@@ -23,9 +23,9 @@ const PORT = "3644";
     // ---- AC1: the empty state
     const es = p.locator(".plate-card .plate-empty-state");
     const esText = (await es.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
-    ok(await es.count() === 1 && await p.locator(".plate-card .readout").count() === 0 && /^Your plate is empty Add a food to see its PD and numbers Photo of a meal or a pack From my past meals$/.test(esText), "DT372 AC1: in the PD card's place a picture, Your plate is empty, its line, and the two ways" + at + ": " + esText);
-    const ways = await es.locator(".add-ways .pill").evaluateAll((bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; }));
-    ok(ways.length === 2 && ways[0].x === ways[1].x && ways[1].y > ways[0].y && ways.every((x) => x.h >= 44 && x.w >= W - 80), "DT372 AC1: the two ways one below the other, full width, 44 px or more" + at);
+    ok(await es.count() === 1 && await p.locator(".plate-card .readout").count() === 0 && /^Your plate is empty Add a food to see its PD and numbers$/.test(esText), "DT372 AC1: in the PD card's place a picture, Your plate is empty, its line; changed by DT383: no buttons of its own" + at + ": " + esText);
+    const ways = await box(p).locator(".add-ways .pill").evaluateAll((bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; }));
+    ok(ways.length === 2 && ways[0].x === ways[1].x && ways[1].y > ways[0].y && ways.every((x) => x.h >= 44 && x.w >= W - 110), "DT372 AC1, changed by DT383: in Add foods, the two ways one below the other, full width, 44 px or more" + at);
     // ---- AC2: one box, Add foods
     const b0 = box(p), b0Text = await b0.innerText();
     ok(await p.locator(".plate-card .add-box").count() === 1 && /^Add foods/.test(b0Text.trim()) && await b0.getByLabel("Search foods").count() === 1, "DT372 AC2: under the empty state one box, Add foods, with the field Search foods" + at);
@@ -42,7 +42,7 @@ const PORT = "3644";
     await b0.getByRole("button", { name: "Show fewer" }).click(); await p.waitForTimeout(300);
     ok(await b0.locator(".row-food").count() === n3, "DT372 AC7: Show fewer closes it" + at);
     // ---- AC5: From my past meals
-    await es.getByRole("button", { name: "From my past meals" }).click(); await p.waitForTimeout(400);
+    await box(p).getByRole("button", { name: "From my past meals" }).click(); await p.waitForTimeout(400);
     const titles = (await box(p).locator(".past-row b").allInnerTexts()).map((t) => t.trim());
     ok(titles.join(" | ") === "Skyr, Oats & Banana | Eggs on toast" && await box(p).getByLabel("Search my meals").count() === 1 && await box(p).getByRole("button", { name: "All foods" }).count() === 1, "DT372 AC5: the box lists my meals, newest first, with Search my meals and All foods" + at + ": " + titles.join(" | "));
     await box(p).getByLabel("Search my meals").fill("egg"); await p.waitForTimeout(300);
@@ -116,7 +116,7 @@ const PORT = "3644";
     await p.locator(".plate-card .plate-empty-end .plate-empty-link").click(); await p.waitForTimeout(150); await p.locator(".plate-card .plate-empty-end .plate-empty-link").click(); await p.waitForTimeout(600);
     ok((await h.st(p)).items.length === 0 && await p.locator(".plate-card .plate-empty-state").count() === 1, "DT372 AC14: a second tap empties the plate; the empty state is back" + at);
     // ---- AC8: Photo of a meal or a pack opens the camera
-    await p.locator(".plate-card .plate-empty-state").getByRole("button", { name: "Photo of a meal or a pack" }).click(); await p.waitForTimeout(1500);
+    await box(p).getByRole("button", { name: "Photo of a meal or a pack" }).click(); await p.waitForTimeout(1500);
     ok(await p.locator(".camera-ui").count() === 1, "DT372 AC8: Photo of a meal or a pack opens the camera, as the tile Photo or scan did" + at);
     await p.context().close();
   }

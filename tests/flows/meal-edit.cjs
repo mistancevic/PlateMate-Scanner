@@ -8,6 +8,7 @@
 // The checks name the acceptance criteria of the board (B150 AC1 to AC17).
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const fs = require("node:fs"), path = require("node:path");
@@ -22,8 +23,8 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   const open = ".meal-line-open", pen = ".meal-line .plan-line-pen";
   const eaten = async (p) => (await h.st(p)).feedback.filter((f) => f.status === "eaten");
   // the line without its small title (drawn in capitals); the title itself is checked once
-  const ln = h.line;
-  const titled = async (p) => (await p.locator(".meal-line .meal-line-title").textContent()).trim() === "Meal and day";
+  const ln = async (p) => (await h.line(p)).replace(/^(Pick a day and a time slot, and it counts there\.)$/, "$1 Plan it"); // DT383: open under the line, the ✕ stands in the place of Plan it
+  const titled = async (p) => (await p.locator(".plan-block-name").textContent()).trim() === "Plan";
   const edit = async (p) => { await p.locator(pen).click(); await p.waitForTimeout(500); };
   // ---- AC14: a plate with no name
   let p = await h.open({ foods: [], planned }); await h.toPhoto(p, true);
@@ -32,9 +33,9 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   await p.locator(".step-head .title-pen").click(); await p.waitForTimeout(200);
   ok(await p.evaluate(() => document.activeElement === document.querySelector(".step-head input.title-input")), "B150 AC14: a tap on the pencil puts the cursor in the name");
   // ---- AC1: no meal selected, said on the line
-  ok(await ln(p) === "Choose a meal and a day Nothing counts until you choose." && await titled(p) && await p.locator(pen).count() === 1, "B150 AC1: before the read the line says Meal and day, No meal selected, with the pencil");
+  ok(await ln(p) === "Pick a day and a time slot, and it counts there. Plan it" && await titled(p) && await p.locator(pen).count() === 1, "B150 AC1: before the read the line (the Plan block since DT383) says no slot is picked");
   await h.readIt(p);
-  ok(await ln(p) === "Choose a meal and a day Nothing counts until you choose." && await titled(p) && await p.locator(pen).count() === 1 && await p.locator(".plan-line-x").count() === 0 && !/Not counted/.test(await h.main(p)), "B150 AC1: after the read the line is the same: the title, No meal selected, the pencil, and no Not counted");
+  ok(await ln(p) === "Pick a day and a time slot, and it counts there. Plan it" && await titled(p) && await p.locator(pen).count() === 1 && await p.locator(".plan-line-x").count() === 0 && !/Not counted/.test(await h.main(p)), "B150 AC1: after the read the line is the same: the title, No meal selected, the pencil, and no Not counted");
   ok(/What do you do with it\?/.test(await h.main(p)) && await p.locator(".plate-end .pe-ate").count() === 1, "B150 AC1: the read ends with What do you do with it?");
   // ---- AC17: the line under the title says who named it
   ok((await p.locator(".step-head p").innerText()).trim() === "Chef Mealan named it from your photo." && !/Read from your photo/.test(await h.main(p)), "B150 AC17: under the title: Chef Mealan named it from your photo.");
@@ -47,11 +48,11 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   const ref = p.locator(open + " .pcal-ref");
   ok((await ref.innerText()).trim() === "The photo was saved on Saturday, 15:57. When it was taken is not known.", "B150 AC3: a photo with no time of its own: The photo was saved on Saturday, 15:57. When it was taken is not known.");
   await ref.click(); await p.waitForTimeout(300);
-  ok(await p.locator(open + " .pcal").count() === 1 && await ln(p) === "Choose a meal and a day Nothing counts until you choose.", "B150 AC3: a tap on the line does nothing");
+  ok(await p.locator(open + " .pcal").count() === 1 && await ln(p) === "Pick a day and a time slot, and it counts there. Plan it", "B150 AC3: a tap on the line does nothing");
   await closeMeal(p); await p.waitForTimeout(400);
-  ok(await p.locator(open).count() === 0 && await ln(p) === "Choose a meal and a day Nothing counts until you choose." && (await h.st(p)).photo && !(await h.st(p)).photo.meal, "B150 AC2: a tap on the X closes edit mode and changes nothing");
+  ok(await p.locator(open).count() === 0 && await ln(p) === "Pick a day and a time slot, and it counts there. Plan it" && (await h.st(p)).photo && !(await h.st(p)).photo.meal, "B150 AC2: a tap on the X closes edit mode and changes nothing");
   // ---- AC4: a meal is set and saved at once
-  await edit(p); await h.row(p, "Dinner", open).click(); await p.waitForTimeout(700);
+  await edit(p); await h.row(p, "Dinner", open).click(); await p.waitForTimeout(700); await doneMeal(p);
   ok(await ln(p) === "Dinner Saturday, 14 November, 20:00" && await p.locator(open + " .pcal").count() === 1, "B150 AC4: a tap on Dinner: the line says Dinner, Saturday, 14 November, 20:00 at once, and edit mode stays open");
   ok(/^✓\s*Dinner/.test((await p.locator(open + " .pcal-row.on").innerText()).trim()) && await p.locator(open + " .pcal-row.on").count() === 1 && await p.locator(open).getByRole("button", { name: /^Done$/ }).count() === 0, "B150 AC4: Dinner is marked, and there is no Done");
   // ---- AC5: the meal's time in the calendar
@@ -72,11 +73,11 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   await edit(p);
   ok(await p.locator(open + " .pcal").count() === 1 && (await p.locator(open + " .pcal-day.on").innerText()).trim() === "Sat 14" && /^✓\s*Dinner/.test((await p.locator(open + " .pcal-row.on").innerText()).trim()), "B150 AC7: a tap on the pencil opens edit mode again, on the meal's day, with Dinner marked");
   // ---- AC9: back to no meal selected
-  await p.locator(open + " .pcal-off").click(); await p.waitForTimeout(500);
-  ok(await ln(p) === "Choose a meal and a day Nothing counts until you choose." && await p.locator(open + " .pcal-row.on").count() === 0 && /What do you do with it\?/.test(await h.main(p)), "B150 AC9, changed by DT364 A: a tap on the chosen Dinner again takes it off: the line says Choose a meal and a day");
+  await p.locator(open + " .pcal-off").click(); await p.waitForTimeout(500); await doneMeal(p);
+  ok(await ln(p) === "Pick a day and a time slot, and it counts there. Plan it" && await p.locator(open + " .pcal-row.on").count() === 0 && /What do you do with it\?/.test(await h.main(p)), "B150 AC9, changed by DT364 A: a tap on the chosen Dinner again takes it off: the line says Pick a day and a time slot");
   // ---- AC8: one dinner on the photo's day. DT340 (0.3.182): a past meal with nothing planned has I skipped it, so the check
   // reads the dinner alone: the planned Chicken rice bowl is gone and the dinner is not open
-  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600);
+  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600); await doneMeal(p);
   ok(await ln(p) === "Dinner Saturday, 14 November, 19:30", "the time set for Saturday's dinner is still 19:30 when Dinner is set again");
   await closeMeal(p); await p.waitForTimeout(400);
   await p.locator(".rv-eat .pa-opt").first().click(); await p.waitForTimeout(300); await p.locator(".rv-done").click(); await p.waitForTimeout(1500);
@@ -89,7 +90,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   ok(!/Grilled chicken with rice (Breakfast|Lunch|Dinner)/.test(await h.main(p)) && /Dinner, 20:00 Chicken rice bowl/.test(await h.main(p)) && (await eaten(p)).every((f) => f.slot.date !== "2026-11-15"), "B150 AC8: today shows nothing of it: its planned dinner is as it was");
   // ---- AC10: a meal of today, when I mean today
   p = await h.open({ foods: [], planned }); await h.toPhoto(p, true); await h.readIt(p); await edit(p);
-  await p.locator(open + " .pcal-day").filter({ hasText: "Sun 15" }).click(); await p.waitForTimeout(400); await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600);
+  await p.locator(open + " .pcal-day").filter({ hasText: "Sun 15" }).click(); await p.waitForTimeout(400); await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600); await doneMeal(p);
   ok(/^Dinner Sunday, 15 November/.test(await ln(p)), "B150 AC10: Sun 15, today, then Dinner: the line says Dinner, Sunday, 15 November");
   await closeMeal(p); await p.waitForTimeout(400);
   await p.locator(".rv-eat .pa-opt").first().click(); await p.waitForTimeout(300); await p.locator(".rv-done").click(); await p.waitForTimeout(1500);
@@ -97,7 +98,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   ok(e.length === 1 && e[0].slot.date === "2026-11-15" && e[0].slot.slotId === "dinner" && day(e[0].createdAt) === "2026-11-15", "B150 AC10: logged as eaten: today's dinner, on today, and Saturday holds nothing of it");
   // ---- AC11: one day per record, also by Ate it and its calendar
   p = await h.open({ foods: [], planned }); await h.toPhoto(p, true); await h.readIt(p);
-  await p.locator(".plate-end .pe-ate").click(); await p.waitForTimeout(500); await p.locator(".plate-end .pcal-day").filter({ hasText: "Sun 15" }).click(); await p.waitForTimeout(400); await h.row(p, "Lunch", ".plate-end").click(); await p.waitForTimeout(900);
+  await p.locator(".plate-end .pe-ate").click(); await p.waitForTimeout(500); await p.locator(".plate-end .pcal-day").filter({ hasText: "Sun 15" }).click(); await p.waitForTimeout(400); await h.row(p, "Lunch", ".plate-end").click(); await p.waitForTimeout(900); await doneMeal(p);
   ok(/^Lunch Sunday, 15 November/.test(await ln(p)), "Ate it, then today, then Lunch: the line says Lunch, Sunday, 15 November");
   await p.locator(".rv-eat .pa-opt").first().click(); await p.waitForTimeout(300); await p.locator(".rv-done").click(); await p.waitForTimeout(1500);
   e = await eaten(p);
@@ -105,7 +106,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   // ---- AC12: the record that holds two days is repaired when the app opens
   // the record as 0.3.159 made it: a real record of Saturday's dinner, given Sunday's dinner as its meal, then the app opens
   p = await h.open({ foods: [], planned }); await h.toPhoto(p, true); await h.readIt(p); await edit(p);
-  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600); await closeMeal(p); await p.waitForTimeout(400);
+  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600); await doneMeal(p); await closeMeal(p); await p.waitForTimeout(400);
   await p.locator(".rv-eat .pa-opt").first().click(); await p.waitForTimeout(300); await p.locator(".rv-done").click(); await p.waitForTimeout(1500);
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); for (const f of s.feedback) if (f.status === "eaten") f.slot.date = "2026-11-15"; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
   e = await eaten(p);
@@ -119,7 +120,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   // ---- AC13: a plate without a photo
   p = await h.open({ foods: ["Skyr", "Oats"] }); await edit(p);
   ok(await p.locator(open + " .pcal").count() === 1 && (await p.locator(open + " .pcal-day.on").innerText()).trim() === "Sun 15, today" && await p.locator(open + " .pcal-ref").count() === 0, "B150 AC13: a plate with no photo: edit mode opens on today, with no line about a photo");
-  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600);
+  await h.row(p, "Dinner", open).click(); await p.waitForTimeout(600); await doneMeal(p);
   // changed by DT371 (0.4.5, board Stories323, AC7): on a plate without a photo the tap closes the sheet, and the time of a
   // meal is changed in the Plan, not on the Plate: the row shows it as text
   ok(/^Dinner Sunday, 15 November, 20:00/.test(await ln(p)) && await p.locator(open).count() === 0, "B150 AC13, changed by DT371: Dinner is set at once, and the sheet closes");
@@ -143,7 +144,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   ok(!Object.values(en).some((v) => /Just looking/.test(typeof v === "string" ? v : Object.values(v).join(" "))), "B150 AC15: no English line of the app says Just looking");
   // ---- AC16: three languages
   const sr = JSON.parse(fs.readFileSync(path.join(__dirname, "../../src/i18n/sr-Latn.json"), "utf8")).screens, de = JSON.parse(fs.readFileSync(path.join(__dirname, "../../src/i18n/de.json"), "utf8")).screens;
-  const keys = ["photoask.namesIt", "plate.mealAndDay", "plate.mealNotSet", "plate.namedFromPhoto", "plate.photoTakenOn", "plate.photoSavedOn"];
-  ok(keys.every((k) => sr[k] && sr[k].text && sr[k].text !== en[k]) && sr["plate.mealNotSet"].text === "Obrok nije izabran" && sr["photoask.namesIt"].text === "Tanjir bez naziva", "B150 AC16: Untitled plate, Meal and day, No meal selected, the line under the title and the two lines about the photo's time are in Serbian");
+  const keys = ["photoask.namesIt", "plate.planGives", "plate.mealNotSet", "plate.namedFromPhoto", "plate.photoTakenOn", "plate.photoSavedOn"];
+  ok(keys.every((k) => sr[k] && sr[k].text && sr[k].text !== en[k]) && sr["plate.mealNotSet"].text === "Obrok nije izabran" && sr["photoask.namesIt"].text === "Tanjir bez naziva", "B150 AC16: Untitled plate, the Plan block's line, No meal selected, the line under the title and the two lines about the photo's time are in Serbian");
   ok(keys.every((k) => de[k] && de[k].text && de[k].text !== en[k]) && de["plate.mealNotSet"].text === "Keine Mahlzeit gewählt" && de["photoask.namesIt"].text === "Teller ohne Titel", "B150 AC16: and in German");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

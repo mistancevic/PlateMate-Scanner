@@ -13,6 +13,7 @@
 // the plan afterwards (Plan, Today, the shopping list) is as it was.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3563";
@@ -21,27 +22,27 @@ const PORT = "3563";
   const mon = async (q) => { await q.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await q.waitForTimeout(400); };
   const empty = async (q) => { await q.locator(".plate-empty-link").click(); await q.waitForTimeout(300); await q.locator(".plate-empty-link").click(); await q.waitForTimeout(800); };
   let p = await h.open({ foods: ["Rice", "Chicken"] });
-  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
+  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
   ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast", "Given: Monday's lunch holds Rice & Chicken breast, planned with the pencil");
   await closeMeal(p); await p.waitForTimeout(300);
   await empty(p);
-  ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast" && /^Choose a meal and a day\b/.test(await h.line(p)), "Given: the plate is emptied; Monday's lunch stays planned, and the new plate has no meal set");
+  ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast" && /^Pick a day and a time slot\b/.test(await h.line(p)), "Given: the plate is emptied; Monday's lunch stays planned, and the new plate has no meal set");
   for (const n of ["Skyr", "Oats", "Banana"]) await h.addFood(p, n); await h.closeMore(p);
   // ---- D3: the row says what it holds
   await pen(p); await mon(p);
   ok((await h.rows(p, ".meal-line-open")).join(" | ") === "Breakfast 07:30 · nothing planned | Lunch 13:45 · planned: Rice & Chicken breast | Dinner 20:00 · nothing planned", "D3: the meal's row says what it holds: planned: Rice & Chicken breast");
   // ---- D4, changed by B151: the question stands in the pencil's block
-  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
+  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
   const ask = p.locator(".meal-line-open .live-held");
   ok(await ask.count() === 1 && /^Lunch already holds Rice & Chicken breast\. Replace it Add as another dish$/.test((await ask.innerText()).replace(/\s+/g, " ").trim()), "D4, changed by B151: the block says Lunch already holds Rice & Chicken breast, with Replace it and Add as another dish");
   ok(await ask.locator(".pill-primary").count() === 1 && /Add as another dish/.test(await ask.locator(".pill-primary").innerText()), "D4: Add as another dish is the main button");
   ok(await ask.locator("button").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44)), "D4: the answers are 44 high");
   // ---- D7, changed by B151: no Cancel; No meal selected takes the plate out again
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick").first().click(); await p.waitForTimeout(600); await doneMeal(p);
   let m = (await h.plan(p))["2026-11-16"].lunch;
   ok(m.title === "Rice & Chicken breast" && !m.dishes && (await h.st(p)).items.length === 3 && await p.locator(".live-held").count() === 0, "D7, changed by B151: No meal selected: Monday's lunch is as it was, and the plate keeps its foods");
   // ---- D5: Add as another dish (changed by DT371: taking the meal off closed the sheet, so the pencil opens it again)
-  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
+  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
   await p.getByRole("button", { name: "Add as another dish" }).click(); await p.waitForTimeout(600);
   m = (await h.plan(p))["2026-11-16"].lunch;
   ok(m.dishes?.length === 2 && m.dishes[0].title === "Rice & Chicken breast" && m.dishes[1].title === "Skyr, Oats & Banana" && m.items.length === 5 && m.kcal === m.dishes[0].kcal + m.dishes[1].kcal, "D5: the meal holds both: two dishes, five foods, their kcal added up");
@@ -78,12 +79,12 @@ const PORT = "3563";
 
   // ---- D6: Replace it
   p = await h.open({ planned: { "2026-11-16": { lunch: { title: "Rice & Chicken breast", kcal: 574, protein: 64, source: "mine", mealId: "r1" } } }, seed: (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)); sd.meals = [{ id: "r1", title: "Rice & Chicken breast", items: [{ id: "r1a", food: F("Rice"), grams: 200, locked: false }, { id: "r1b", food: F("Chicken"), grams: 190, locked: false }], portion: 390, savedAt: "2026-11-10T10:00:00Z" }]; } });
-  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
+  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
   await p.getByRole("button", { name: "Replace it" }).click(); await p.waitForTimeout(700);
   m = (await h.plan(p))["2026-11-16"].lunch; s = await h.st(p);
   ok(m.title === "Skyr, Oats & Banana" && !m.dishes, "D6: Replace it: the plate takes its place");
   ok(s.meals.some((x) => x.title === "Rice & Chicken breast"), "D6: the meal that was there leaves the plan and stays in My recipes");
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open button.pcal-row.on").first().click(); await p.waitForTimeout(600);
+  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick").first().click(); await p.waitForTimeout(600); await doneMeal(p);
   ok((await h.plan(p))["2026-11-16"].lunch.title === "Rice & Chicken breast", "D6, changed by B151: No meal selected after Replace it puts back what the meal held");
   await p.context().close();
 
@@ -91,7 +92,7 @@ const PORT = "3563";
   p = await h.open({ seed: (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)); sd.feedback = [{ id: "e1", meal: { id: "me1", title: "Rice & Chicken breast", items: [{ id: "e1a", food: F("Rice"), grams: 200, locked: false }], portion: 200, savedAt: "2026-11-15T13:30:00+01:00" }, status: "eaten", taste: "", notes: "", createdAt: "2026-11-15T13:45:00+01:00", slot: { date: "2026-11-15", slotId: "lunch", name: "Lunch", time: "13:45" } }]; } });
   await pen(p);
   ok(/Lunch 13:45 · eaten/.test((await h.rows(p, ".meal-line-open")).join(" | ")), "today's lunch says eaten: " + (await h.rows(p, ".meal-line-open")).join(" | "));
-  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
+  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
   // Changed by DT371 (0.4.5, board Stories323): a meal that has passed is eaten at the tap, at the meal's time. A meal that
   // already holds an eaten dish asks once in the sheet, Replace it or Add as another dish; until the answer the plate is one more dish.
   ok(await p.locator(".meal-line-open .live-held").count() === 1 && /^Lunch already holds Rice & Chicken breast\./.test((await p.locator(".meal-line-open .live-held").innerText()).replace(/\s+/g, " ").trim()), "DT371: a meal already eaten: the sheet asks, Lunch already holds Rice & Chicken breast");
