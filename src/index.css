@@ -4074,3 +4074,18 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .photo-check-row .photo-check-g { flex: none; width: 68px; min-height: 44px; margin: 0; padding: 0 6px; text-align: center; font-weight: 800; }
 .photo-check-x { flex: none; width: 44px; height: 44px; margin-right: -8px; display: grid; place-items: center; color: var(--muted); background: none; border: 0; cursor: pointer; }
 .photo-check-go { display: flex; justify-content: flex-end; margin-top: 12px; }
+/* DT383 (0.4.17, board DT383; design rule D16): the Plan block. Empty, the row of Add a photo; filled, a card with the pen */
+.plan-line.meal-line.plan-block { margin: 10px 0 12px; padding: 8px 14px; min-height: 60px; box-sizing: border-box; cursor: pointer; }
+.plan-line.meal-line.plan-block.is-empty { border: 2px dashed var(--line); border-radius: 14px; background: var(--tint); }
+.plan-line.meal-line.plan-block.is-set { align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--r-card, 20px); background: var(--surface); }
+.plan-block-name { font-size: var(--fs-body); font-weight: 900; line-height: 1.35; color: var(--ink); }
+.plan-block-gives { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--muted); }
+.plan-line.meal-line .plan-block-go { flex: none; width: auto; height: auto; min-height: 44px; padding: 0; display: inline-flex; align-items: center; border-radius: 0; font: inherit; font-size: var(--fs-body); font-weight: 900; color: var(--brand-text); white-space: nowrap; }
+.plan-block.is-set .plan-line-pen { margin: -4px -6px 0 0; }
+.meal-sheet-q { display: block; font-size: var(--fs-body); font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.meal-sheet-done { display: flex; justify-content: flex-end; margin: 18px 0 10px; }
+.meal-sheet-done .pill { flex: none; width: auto; min-height: 48px; padding: 0 24px; }
+.pcal-row.pcal-row-picked { padding: 0 2px 0 0; gap: 0; cursor: default; }
+.pcal-pick { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 4px 6px 12px; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+.pcal-clear { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.pcal-rows > .pcal-row-picked:first-child { border-top: 0; }
