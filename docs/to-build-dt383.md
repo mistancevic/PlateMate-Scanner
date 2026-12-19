@@ -7,9 +7,11 @@ This page says what to build, in which order, from where, and what is still his 
 ## 1. Where things are
 
 - The ticket: DT383, "The Plate is the calculator: a next step moves it into the day or into Recipe builder".
-- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.13b.
+- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.14b.
 - The board's text in the repo: `design/boards/ticketDT383.json` (story, criteria AC1 to AC24, unchanged, details) and `design/boards/genDT383.py` (the card, the note of every screen, the model table, the slices table). Read both in full before code.
 - The pictures: `design/boards/assetsDT383.json` maps a screen's picture to its file on the canvas. `design/boards/shotDT383.cjs` made them. In those pictures the new parts are set in by script; they show the look and the place, not working code.
+- The base of the pictures: rows 2 to 11 were drawn on the build of branch `dt382`, row 14 on main 0.4.16. Row 14 shows the Plate after slice A and after A and B. Where another row differs from row 14 in a part that is not outlined, row 14 is right.
+- The review: Coach Milan goes through the board row by row in the chat that drew it. A row he has confirmed carries the mark Confirmed with its time. Do not ask for the Go of a slice before all its rows are confirmed.
 - The branch: `dt383`. It is main 0.4.16 (dfbc29f) plus the boards and the docs. Code there.
 - Branch `dt382` holds DT382, built and not merged. It is not continued and not merged. Use it as a reference only, for three things: the + in the top bar (`.new-plate`), the row for the plate left (`.plate-left`), and the note after a change in Edit recipe. Do not take its storage changes.
 - docs/product-model.md on main already says 3.6, DT382's text, while main's code is 0.4.16. Slice A writes 3.7 over it; see section 4.
@@ -35,6 +37,7 @@ Every slice: the unit tests, the build, a new walkthrough per criterion (named "
 - Recipe builder is a screen of its own, in Recipes. The Plate never shows steps.
 - Nothing crosses by itself. The app files no Draft and makes no copy.
 - A block that leads to another page is one component everywhere (design rule D16).
+- Empty states follow one rule (D16, the table Empty states on the board): the line says what I get; the action point is the first step that fills it and always works; each page has one main job that is open on first load, and every other block waits as a row.
 
 ## 4. Slice A: the Plan block
 
@@ -49,6 +52,7 @@ Criteria AC1 to AC7 and AC24. Screens 2a to 3d (the Plan row only), 5a, 5b, 7a t
    - Empty: name "Plan", line "Pick a day and a time slot, and it counts there.", action point "Plan it".
    - Filled: label "PLAN", the meal ("Dinner"), its day and time ("Sunday, 15 November, 20:00"), and the pen (`.plan-line-pen`) that opens the sheet again.
    - Every line the row shows today under the slot stays inside the filled block (for example "Goes into your plan.").
+   - On the empty Plate, Add foods stays open as in 0.4.16; Photo and Plan are rows above it (2a). Nothing else on the Plate changes in A; 14a shows it.
 3. The day and slot sheet (`.meal-sheet`): its title says "Plan it" in the place of "Meal and day". A first line under the title says "Which day and time slot?". Nothing else in the sheet changes.
 4. On a recipe's page (`src/components/RecipePage.tsx`, `.rq-actions`): the card "What do you do with it?" gives way to the same Plan block, empty. Plan it opens the same sheet. When I pick a slot, the Plate opens with the recipe exactly as Put it on the Plate gives it in 0.4.16, with that slot set and the Plan block filled. Put it on the Plate is no longer on the page. Prepare it and Edit recipe stay where they are.
 5. In the Plan: the button Make a shopping list (`plan.makeAShoppingList`) becomes the Shopping list block, empty state: name "Shopping list", line "The foods of what you planned, for the next days.", action point "Make a list". It opens the same sheet as the button did.
@@ -76,6 +80,7 @@ Criteria AC8 to AC16 and AC24. Screens 2d, 4a to 4c, 7c (the filled block), 8a t
 2. It saves by itself, as the Plate with steps does in 0.4.16. At its end, alone on its row on the right: Done. Done opens the recipe's page.
 3. Every door opens this screen: New recipe, Edit recipe, Prep steps, Write my own, and Make it a recipe. The Plate never shows the Steps card again.
 4. On the Plate: at the end, in the place of Save it to My recipes (`plate.saveToMyRecipes`), the Recipe builder block.
+   - Not on an empty Plate: the block appears with the first food (2a, 2b).
    - Empty: name "Recipe builder", line "Add steps and portions, and keep it in My recipes.", action point "Make it a recipe". The tap keeps the plate's name, photo, foods and amounts as a recipe in My recipes at once, and opens Recipe builder on it.
    - Filled, when the plate came from a recipe of mine or I made a recipe from it: label "RECIPE BUILDER", the recipe's name, a line such as "4 steps · makes 3 portions · in My recipes" or "No steps yet · in My recipes", and on the right Edit recipe, and Prepare it once it has steps.
 5. Edit recipe (R4, new text): every change goes into that recipe, a food too. The app makes no copy and does not ask Update or Save as a new one. After a change one note from Chef Mealan says what it touched: "{food} is out of {name}." then one portion's numbers before and after, and any step that still names a food I took out. Two buttons on the right: Undo, Keep both. Keep both makes a second recipe; that is the only way a copy is made.
