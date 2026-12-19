@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT383", json.load(open(f"{HERE}/assetsDT383.json")), json.load(open(f"{HERE}/sizesDT383.json")))
 tk = json.load(open(f"{HERE}/ticketDT383.json"))
 N = "<b>New:</b> "
-D16 = "D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it. Empty states follow one rule on every page (Coach Milan, 19 December): the line says what I get, never what is missing; the action point is the first step that fills it, named by its verb, and it always works, so a block that needs something that is not there yet appears when it is there; each page has one main job, and that job is open and ready on first load with no extra tap (on the Plate, Add foods; in the Plan, the slots; in Recipes, the list), while every other block waits as a row; filled, the row becomes the card in the same place."
+D16 = "D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right, each a word, never an icon alone. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it. Empty states follow one rule on every page (Coach Milan, 19 December): the line says what I get, never what is missing; the action point is the first step that fills it, named by its verb, and it always works, so a block that needs something that is not there yet appears when it is there; each page has one main job, and that job is open and ready on first load with no extra tap (on the Plate, Add foods; in the Plan, the slots; in Recipes, the list), while every other block waits as a row; filled, the row becomes the card in the same place."
 metric = table(["", "As it is, 0.4.16", "New"], [
   ["Jobs on the Plate's one page", "4: calculate, eat or plan, make a recipe, edit a recipe", "1: calculate"],
   ["What the app files by itself", "A Draft in My recipes", "Nothing"],
@@ -39,7 +39,7 @@ model = table(["Slice", "", "3.6, written 17 December", "New text, written at th
   ["C, 3.9", "R9, the tag; the words My recipe, New", "My recipe while I edit one of mine, New for everything else.", "No tag. The title says where I am: Plate, or Recipe builder."],
   ["C, 3.9", "R11; the word New plate", "A plate is in My recipes from its first food. New plate opens an empty Plate.", "One plate at a time. + opens an empty Plate; one row, The plate before, brings it back until the first food. A plate is in My recipes only by Make it a recipe."]])
 slices = table(["Slice", "What I get", "Screens", "Stored data", "Checks"], [
-  ["A", "The Plan block on the Plate and on a recipe's page, one sheet titled Plan it, the Shopping list block in the Plan", "2a to 3d (the Plan row), 5a, 5b, 7a to 7c, 9a to 9c, 14a", "No form changes", "Middle, and 0.4.16's account unchanged"],
+  ["A", "The Plan block on the Plate and on a recipe's page, one sheet titled Plan it, the Shopping list block in the Plan", "2a to 3d (the Plan row), 15a, 15b, 5a, 5b, 7a to 7c, 9a to 9c, 14a", "No form changes", "Middle, and 0.4.16's account unchanged"],
   ["B", "Recipe builder as a screen of its own, the Recipe builder block, Make it a recipe, Done, Edit recipe with its note, No steps yet", "2b to 2d (the Recipe builder row), 4a to 4c, 7c (the filled block), 8a to 8c, 10a to 10c, 11b, 14b", "Writes recipes as 0.4.16 does", "Full, an account in memory"],
   ["C", "Nothing is filed by itself: no Draft, no tag, + and The plate before, a change to my portion stays with the meal, a planned meal opens as itself", "2a (the top bar), 6a to 6c, 7d, 11a, 11c, 13a, 13b", "Changes where a plate is kept; the Drafts of before stay", "Full, an account in memory, close and open after each write"]])
 empties = table(["Block", "Empty, it shows", "Action point"], [
@@ -95,9 +95,13 @@ y = t.row(y, 2, "The Plate: what it is worth", "Confirmed, 19 December 13:07. On
 y = t.row(y, 3, "The Plan block", "Slice A: a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
   ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, the words I just tapped, and the line under it asks Which day and time slot? The rest is as it is: the days, and each slot with not eaten, next or now. A slot behind me means I ate it. I tap Dinner."),
-  ("c", "n-3c", "A meal of Sunday's dinner", "new", N + "the Plan block is filled with the slot only: Dinner, its day and its time. The PD card is judged against dinner now, and Fit to my target is where it was, under the card. It is kept in that day. Recipe builder is still an empty row at the end. I tap Plan."),
+  ("c", "n-3c", "A meal of Sunday's dinner", "new", N + "the Plan block is filled: Dinner, its day and its time, and two action points in a row on the right, worded like those of Recipe builder: Change opens the sheet again, Take it out is row 15. The PD card is judged against dinner now. Every other line is as the app has it. I tap Plan."),
   ("d", "n-3d", "The Plan", "new", "Dinner has it. Nothing was added to My recipes. " + N + "the shopping list is a block of the Plan (row 5).")],
   ["Plan it", "Dinner", "Plan, in the bottom menu"])
+y = t.row(y, 15, "Take it out", "Slice A: what I did on the Plate, I undo on the Plate", [
+  ("a", "n-15a", "Planned for dinner", "new", "The plate of 3c. I planned it here, so I take it out here. I tap Take it out."),
+  ("b", "n-15b", "Not planned again", "new", N + "the Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
+  ["Take it out"])
 y = t.row(y, 4, "The Recipe builder block", "Slice B: the door to Recipe builder", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the empty Recipe builder block: Add steps and portions, and keep it in My recipes. I tap Make it a recipe."),
   ("b", "n-4b", "Recipe builder", "new", N + "its own screen, and Recipes is lit in the bottom menu. The Steps card and how many it makes. No Meal and day, no Fit to my target. It is in My recipes from this tap. I tap Recipes."),
@@ -153,7 +157,7 @@ y = t.row(y, 14, "The Plate after each slice", "on main 0.4.16, so what stays is
   ("b", "a-14b", "After slices A and B", "new", N + "the Recipe builder row stands where Save it to My recipes stood. The tag is still there; it goes with C. Rows 2, 3 and 5 are on main 0.4.16 too. Rows 4 and 6 to 11 were drawn on the build of branch dt382: where they differ from these in a part that is not outlined, these are right.")],
   [None])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "5400")); agreeH = int(os.environ.get("AGREE_H", "4100"))
+cardH = int(os.environ.get("CARD_H", "5400")); agreeH = int(os.environ.get("AGREE_H", "4400"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement, by slice: what gets built. A Go is per slice: A, then B, then C.</div>')

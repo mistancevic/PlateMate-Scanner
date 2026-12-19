@@ -7,8 +7,8 @@ This page says what to build, in which order, from where, and what is still his 
 ## 1. Where things are
 
 - The ticket: DT383, "The Plate is the calculator: a next step moves it into the day or into Recipe builder".
-- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.14b.
-- The board's text in the repo: `design/boards/ticketDT383.json` (story, criteria AC1 to AC25, unchanged, details) and `design/boards/genDT383.py` (the card, the note of every screen, the model table, the slices table). Read both in full before code.
+- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.15b.
+- The board's text in the repo: `design/boards/ticketDT383.json` (story, criteria AC1 to AC26, unchanged, details) and `design/boards/genDT383.py` (the card, the note of every screen, the model table, the slices table). Read both in full before code.
 - The pictures: `design/boards/assetsDT383.json` maps a screen's picture to its file on the canvas. `design/boards/shotDT383.cjs` made them. In those pictures the new parts are set in by script; they show the look and the place, not working code.
 - The base of the pictures: rows 2, 3, 5 and 14 are drawn on main 0.4.16; rows 4 and 6 to 11 on the build of branch `dt382`. Row 14 shows the Plate after slice A and after A and B. Where a row drawn on the branch differs from these in a part that is not outlined, main is right.
 - The review: Coach Milan goes through the board row by row in the chat that drew it. A row he has confirmed carries the mark Confirmed with its time. Do not ask for the Go of a slice before all its rows are confirmed.
@@ -41,16 +41,17 @@ Every slice: the unit tests, the build, a new walkthrough per criterion (named "
 
 ## 4. Slice A: the Plan block
 
-Criteria AC1 to AC8 and AC25. Screens 2a to 3d (the Plan row only), 5a, 5b, 7a to 7c, 9a to 9c.
+Criteria AC1 to AC9 and AC26. Screens 2a to 3d (the Plan row only), 15a, 15b, 5a, 5b, 7a to 7c, 9a to 9c.
 
 **Build**
 
 1. One component for a block that leads to another page. Two states.
    - Empty: one row, at least 60 high, a dashed border, corners 14, the tint. It takes its border, corners and background from the photo row (`.plate-photo-add`), so the two look alike. Left: the name in bold and one line under it. Right: one action point, bold, in the brand colour. The whole row is the tap.
-   - Filled: a card. A small label in capitals with the block's name, what is in it now, and at most two action points in one row on the right.
+   - Filled: a card. A small label in capitals with the block's name, what is in it now, and at most two action points in one row on the right, each a word, never an icon alone.
 2. On the Plate (`src/screens/JourneyScreen.tsx`, `src/screens/PlateMealLine.tsx`): the row Meal and day (`.meal-line`) becomes the Plan block.
    - Empty: name "Plan", line "Pick a day and a time slot, and it counts there.", action point "Plan it".
-   - Filled: label "PLAN", the meal ("Dinner"), its day and time ("Sunday, 15 November, 20:00"), and the pen (`.plan-line-pen`) that opens the sheet again.
+   - Filled: label "PLAN", the meal ("Dinner"), its day and time ("Sunday, 15 November, 20:00"), and two worded action points in a row on the right: "Change", which opens the sheet again in the place of the pen (`.plan-line-pen`), and "Take it out".
+   - Take it out (AC4, row 15): the plate is in no slot again, the block is the empty row, the plate stays on the Plate as it was, the slot in the Plan is open again. Find how 0.4.16 removes a planned meal from its slot (the meal's sheet in the Plan, Delete this meal) and use that write; add no new stored form. Ask him before the Go of A what Take it out does to a meal already eaten; drawn only for a planned one.
    - Every line the row shows today under the slot stays inside the filled block (for example "Goes into your plan.").
    - On the empty Plate, Add foods stays open as in 0.4.16; Photo and Plan are rows above it (2a). Nothing else on the Plate changes in A; 14a shows it.
 3. The day and slot sheet (`.meal-sheet`): its title says "Plan it" in the place of "Meal and day". A first line under the title says "Which day and time slot?". Nothing else in the sheet changes.
@@ -69,7 +70,7 @@ Criteria AC1 to AC8 and AC25. Screens 2a to 3d (the Plan row only), 5a, 5b, 7a t
 
 ## 5. Slice B: Recipe builder
 
-Criteria AC9 to AC17 and AC25. Screens 2d, 4a to 4c, 7c (the filled block), 8a to 8c, 10a to 10c, 11b.
+Criteria AC10 to AC18 and AC26. Screens 2d, 4a to 4c, 7c (the filled block), 8a to 8c, 10a to 10c, 11b.
 
 **Before the Go of B, ask him these two, one at a time.** They are drawn, not decided.
 1. Where Done leads. Drawn: the recipe's page (10a to 10b).
@@ -96,7 +97,7 @@ Criteria AC9 to AC17 and AC25. Screens 2d, 4a to 4c, 7c (the filled block), 8a t
 
 ## 6. Slice C: nothing is filed by itself
 
-Criteria AC18 to AC24 and AC25. Screens 2a (the top bar), 6a to 6c, 7d, 11a, 11c, 13a, 13b.
+Criteria AC19 to AC25 and AC26. Screens 2a (the top bar), 6a to 6c, 7d, 11a, 11c, 13a, 13b.
 
 **Before the Go of C, ask him this.** One plate before, or more. Drawn: one row, "The plate before". 0.4.16 keeps up to eight plates set aside (`later` in `src/onePlate.ts`). C must not show fewer of a person's plates than 0.4.16 shows.
 
