@@ -86,7 +86,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 19 December 2026, 13:18 (DT383 review: row 2 confirmed; row 3 redrawn with Change and Take it out)
+## State, 19 December 2026, 13:41 (DT383 review, row 3: the filled Plan block stays simple; Take it out is in the sheet)
+
+- His words. 13:24: 3c, it is a cluttered block; let's keep it simple; change is anyway under the pencil; the whole sheet popping up is the bigger space to manage this job; so once meal and time are set there should be a possibility to unset, or say take it out; what is your take. 13:37: Yes.
+- This replaces what the State of 13:18 says about Change and Take it out on the block. Now: the filled Plan block is Dinner, its day, its time and the pen, no buttons. Take it out stands in the sheet, alone on its row on the right under the slots, only while a slot is set; the tap closes the sheet and the Plan block is the empty row again. Row 15 has three screens, 15a to 15c. The label Change is dropped.
+- D16: a filled block whose only action is to change what is in it carries the pen at the top right; actions that lead somewhere else are words, at most two, in a row on the right.
+- AC3 and AC4 say it; still 26 criteria. docs/to-build-dt383.md follows. Every filled Plan block on the board is the simple one again: 3c, 7c, 9c, 11c, 15a.
+- Row 3 with row 15 is not confirmed yet. Next after it: rows 5, 7, 9 of slice A.
+
+### State, 19 December 2026, 13:18 (DT383 review: row 2 confirmed; row 3 redrawn with Change and Take it out)
 
 - His words. 13:07: Row 2. Approved. Next. 13:15: Redraw (row 3, with Change and Take it out on the filled Plan block).
 - Row 2 carries Confirmed, 19 December 13:07.
