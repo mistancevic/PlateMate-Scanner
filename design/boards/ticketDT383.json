@@ -2,7 +2,7 @@
  "id": "DT383",
  "title": "The Plate: the Plan block, one Add foods block, and a sheet that stays open",
  "short": "On the Plate: Meal and day becomes the Plan block; Add foods holds every way to add, empty or not; the day and slot sheet stays open after a tap, marks the chosen slot with a cross to clear it, and closes with Done. Nothing stored changes its form",
- "rel": "Cut out of the bigger DT383 on 19 December 2026; rows 2, 3, 15, 9 and 17 confirmed; Go 19 December 2026, 19:09",
+ "rel": "Cut out of the bigger DT383 on 19 December 2026; rows 2, 3, 15, 9 and 17 confirmed; Go 19 December 2026, 19:09. Built as 0.4.17, merged into main",
  "story": "When I build a plate, I want to see what each tap did and take it back in the same place, and find every way to add foods in one block, so that I never plan by accident and never look for a button that has moved.",
  "ac": [
   {
