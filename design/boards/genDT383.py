@@ -43,7 +43,8 @@ slices = table(["Slice", "What I get", "Screens", "Stored data", "Checks"], [
   ["B", "Recipe builder as a screen of its own, the Recipe builder block, Make it a recipe, Done, Edit recipe with its note, No steps yet", "2b to 2d (the Recipe builder row), 4a to 4c, 7c (the filled block), 8a to 8c, 10a to 10c, 11b, 14b", "Writes recipes as 0.4.16 does", "Full, an account in memory"],
   ["C", "Nothing is filed by itself: no Draft, no tag, + and The plate before, a change to my portion stays with the meal, a planned meal opens as itself", "2a (the top bar), 6a to 6c, 7d, 11a, 11c, 13a, 13b", "Changes where a plate is kept; the Drafts of before stay", "Full, an account in memory, close and open after each write"]])
 empties = table(["Block", "Empty, it shows", "Action point"], [
-  ["On your plate (the Plate's main job)", "Open on first load, as in 0.4.16: Your plate is empty, and Add foods", "+ Add on a food"],
+  ["On your plate (the Plate's main job)", "Your plate is empty. Add a food to see its PD and numbers. No buttons of its own", "None: Add foods is open below it"],
+  ["Add foods (open on the empty Plate)", "Every way to add, the same with no food and with foods: Photo of a meal or a pack, From my past meals, From My recipes when I have any, the search, the list", "+ Add on a food"],
   ["Photo", "One row, as it is", "Add a photo"],
   ["Plan, on the Plate and on a recipe's page", "Pick a day and a time slot, and it counts there.", "Plan it"],
   ["Recipe builder, on the Plate", "Not on an empty Plate. From the first food: Add steps and portions, and keep it in My recipes.", "Make it a recipe"],
@@ -85,11 +86,11 @@ y = t.row(y, 1, "One page for every job", "eating and making share the Plate", [
   ("b", "a-1b", "The Plate, with a recipe", "now", "The same page after Edit recipe: the recipe's foods, its steps and portions, with Meal and day and the tag Draft on top. (The orange box is left from DT382's board.)")],
   [None])
 y = t.band(y, "New: the Plate is the calculator, and a next step moves it", 4)
-y = t.row(y, 2, "The Plate: what it is worth", "Slices A, B, C: the Plan row is A, the Recipe builder row is B, the + and no tag are C", [
-  ("a", "n-2a", "The empty Plate", "new", N + "Add foods is open, because adding foods is the Plate's main job: no extra tap. Photo and Plan wait as rows above it. Recipe builder is not here yet: its action needs foods. A plain + in the top bar, no tag. I tap + Add on Salmon, cooked."),
-  ("b", "n-2b", "Salmon is on the plate", "new", "On your plate has its first food and its numbers. " + N + "the Recipe builder row appears at the end with the first food. Add foods stays open, and Salmon, cooked says On plate. I tap + Add on Rice, cooked."),
-  ("c", "n-2c", "Salmon and Rice", "new", "Both foods are listed, and the name line suggests Salmon &amp; Rice. I tap the ✕ of Add foods."),
-  ("d", "n-2d", "The Plate, with its blocks", "new", N + "On your plate is as in 0.4.16: the line under the name, the PD card, Fit to my target with its line, the foods. Plan and Recipe builder are empty rows, each with its action point. Until I fill one, the plate is only here.")],
+y = t.row(y, 2, "The Plate: what it is worth", "On main 0.4.16. Slices: the Plan row and the one Add foods block are A, the Recipe builder row is B, the + and no tag are C", [
+  ("a", "n-2a", "The empty Plate", "new", N + "Add foods is open, the Plate's main job, and holds every way to add: a photo, a past meal, My recipes, the search, the list. In 0.4.16 the first two stood in Your plate is empty, and My recipes was missing. Photo and Plan wait as rows; no Recipe builder yet. I tap + Add on Salmon, cooked."),
+  ("b", "n-2b", "Salmon is on the plate", "new", "On your plate has its first food and its numbers. Add foods is the same block with the same ways in the same order; nothing has moved. " + N + "the Recipe builder row appears at the end with the first food. I tap + Add on Rice, cooked."),
+  ("c", "n-2c", "Salmon and Rice", "new", "Both foods are listed, and the name line suggests Salmon &amp; Rice. Add foods is still the same block. I tap its ✕."),
+  ("d", "n-2d", "The Plate, with its blocks", "new", N + "On your plate is as in 0.4.16: the line under the name, the PD card, Fit to my target with its line, the foods, + Add foods, Empty plate. Plan and Recipe builder are empty rows, each with its action point. Until I fill one, the plate is only here.")],
   ["+ Add, Salmon", "+ Add, Rice", "✕"])
 y = t.row(y, 3, "The Plan block", "Slice A: a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
@@ -149,10 +150,10 @@ y = t.row(y, 13, "What I stored before", "Slice C: a Draft of 0.4.16 stays where
   [None])
 y = t.row(y, 14, "The Plate after each slice", "on main 0.4.16, so what stays is seen", [
   ("a", "a-14a", "After slice A", "new", N + "the Plan block, and nothing else. The tag in the top bar, Save it to My recipes and Empty plate are as in 0.4.16. This is main 0.4.16 with the block set in."),
-  ("b", "a-14b", "After slices A and B", "new", N + "the Recipe builder row stands where Save it to My recipes stood. The tag is still there; it goes with C. Rows 2 to 11 were drawn on the build of branch dt382: where they differ from these two in a part that is not outlined, these two are right.")],
+  ("b", "a-14b", "After slices A and B", "new", N + "the Recipe builder row stands where Save it to My recipes stood. The tag is still there; it goes with C. Rows 2, 3 and 5 are on main 0.4.16 too. Rows 4 and 6 to 11 were drawn on the build of branch dt382: where they differ from these in a part that is not outlined, these are right.")],
   [None])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "5400")); agreeH = int(os.environ.get("AGREE_H", "3900"))
+cardH = int(os.environ.get("CARD_H", "5400")); agreeH = int(os.environ.get("AGREE_H", "4100"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement, by slice: what gets built. A Go is per slice: A, then B, then C.</div>')
