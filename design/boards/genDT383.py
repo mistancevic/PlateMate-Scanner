@@ -62,8 +62,8 @@ y = t.row(y, 2, "The Plate", "Confirmed, 19 December 13:07. What this ticket lea
   ["+ Add, Salmon", "+ Add, Rice", "✕"])
 y = t.row(y, 3, "The Plan block", "Confirmed, 19 December 15:18. A day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
-  ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, and the line under it asks Which day and time slot? Done stands at the end, alone on the right. The days, the slots and the two questions are as they are. I tap Dinner."),
-  ("c", "n-3c", "Dinner is chosen", "new", N + "the sheet stays open, so I see what my tap did: Dinner's stripe has the tint, a small check on the left and a cross at its end. A wrong tap is plain to see, and the cross takes it back. In 0.4.16 the sheet closed at this tap. I tap Done."),
+  ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, and the line under it asks Which day and time slot? Done stands at the end, alone on the right. The days, the slots and the two questions are as they are. I tap Dinner, anywhere on its stripe."),
+  ("c", "n-3c", "Dinner is chosen", "new", N + "the sheet stays open, so I see what my tap did: Dinner's stripe has the tint, a small check on the left and a cross at its end. A wrong tap is plain to see, and the cross takes it back. Behind the sheet the tag says In Plan: the choice counts from the tap. In 0.4.16 the sheet closed at this tap. I tap Done."),
   ("d", "n-3d", "A meal of Sunday's dinner", "new", N + "the Plan block is filled and stays simple: Dinner, its day and its time, and the pen, which opens the sheet again. The PD card is judged against dinner, and the tag says In Plan, as in 0.4.16.")],
   ["Plan it", "Dinner", "Done"])
 y = t.row(y, 15, "A slot cleared again", "Confirmed, 19 December 15:18. I set the slot in the sheet, so I clear it in the sheet", [
@@ -81,7 +81,7 @@ y = t.row(y, 9, "From a slot in the Plan", "Confirmed, 19 December 15:44. The fl
   ("a", "n-9a", "The Plan", "same", "Three open slots. I tap Dinner, 20:00."),
   ("b", "n-9b", "Pick a meal", "same", "The sheet as it is: starters, and Create a new meal on the Plate at its end. I tap that."),
   ("c", "n-9c", "The Plate, for dinner", "new", N + "the Plan block is filled, with the line the row has today: Goes into your plan. " + N + "Add foods holds every way to add. The rest is as it is, the greyed Fit to my target too. I tap + Add on Salmon, cooked."),
-  ("d", "n-9d", "Salmon is on the plate", "same", "As in 0.4.16: Put it in today's dinner, at the end, puts the meal into the slot. Until that tap the Plan still shows the slot as open, and leaving the Plate drops the slot: that is bug B185, not changed here.")],
+  ("d", "n-9d", "Salmon is on the plate", "new", N + "the Plan block is filled, as in 9c, and Add foods is the one block. The rest is as in 0.4.16: Put it in today's dinner, at the end, puts the meal into the slot. Until that tap the Plan still shows the slot as open, and leaving the Plate drops the slot: that is bug B185, not changed here.")],
   ["Dinner, 20:00", "Create a new meal on the Plate", "+ Add, Salmon"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "3600")); agreeH = int(os.environ.get("AGREE_H", "2000"))

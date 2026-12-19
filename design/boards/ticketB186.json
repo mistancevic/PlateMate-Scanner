@@ -1,0 +1,37 @@
+{
+ "id": "B186",
+ "title": "Replace it and Not after all delete an eaten meal, and what I added to it, for good",
+ "short": "An eaten meal that leaves my day is never lost: after Replace it, Not after all or Undo it waits in the bin for 30 days with its note, taste and photo, and the cross after Replace it brings the old meal back",
+ "rel": "Opened 19 December 2026, 21:49 (Coach Milan: yes, open the bug and draw it, it is next, checks Full). Would be 0.4.18. No Go yet",
+ "story": "When I take a meal I ate out of my day, I want it kept with everything I added to it, so that one tap never costs me my own notes and photos.",
+ "ac": [
+  {"id": "AC1", "title": "Replace it keeps the old meal", "text": "Given Lunch holds an eaten meal, with or without a note, a taste or a photo, when I plan another plate for Lunch and tap Replace it, then only the new meal counts at Lunch, and the old one waits in the bin for 30 days with its foods, note, taste and photo; with several dishes in the slot, all of them (4b, 4c, 5c)"},
+  {"id": "AC2", "title": "The cross brings it back", "text": "Given I tapped Replace it, when I tap the cross on Lunch, or a tap on another slot moves the new meal there, then the old meal is back at Lunch as it was, with its note, taste and photo, and is no longer in the bin; also after the app was closed and opened (4c, 4d)"},
+  {"id": "AC3", "title": "Not after all keeps the meal", "text": "Given a meal that counts as eaten and that I cooked, when Today asks Did you eat it? and I tap Not after all, then it no longer counts, the slot is open, and the meal waits in the bin for 30 days with its foods, note, taste and photo (6a to 6d)"},
+  {"id": "AC4", "title": "Undo keeps what I added", "text": "Given a planned meal I marked with I ate it and then gave a note, a taste or a photo, when I tap Undo, on Today or in the message after Ate it, then the meal is planned again, and the eaten one waits in the bin with what I added; with nothing added, nothing goes to the bin, because the Plan still holds its foods (7a to 7d)"},
+  {"id": "AC5", "title": "Restore", "text": "Given a meal that came into the bin by Replace it, Not after all or Undo, when I tap Restore, then it is back at its day and slot, eaten, with its note, taste and photo, also after the app was closed and opened; if the slot holds another meal by then, both count, as the bin works in 0.4.17 (5c, 6d, 7d)"},
+  {"id": "AC6", "title": "One rule, every way out", "text": "Given any place in the app that takes an eaten meal out of a day, when it does, then it goes through the same rule: a meal that holds something stored nowhere else goes to the bin; a unit test reads the code and fails when a place deletes an eaten meal without it"},
+  {"id": "AC7", "title": "Nothing stored changes", "text": "Given an account stored by 0.4.17, when 0.4.18 opens it, then every meal, plan, recipe, food and bin entry is as it was"}
+ ],
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough per criterion, the German sweep, and a test with an account in memory that an account stored by 0.4.17 is unchanged after this release. The new walkthroughs close and open the app after Replace it, after the cross, after Not after all, after Undo and after Restore.",
+ "unchanged": [
+  "Every screen, button and word: Replace it, Add as another dish, the cross, Not after all, Not yet, I ate it, Undo, Noted, not counted.",
+  "Add as another dish: both meals count.",
+  "A planned meal replaced by another: the cross gives the old plan back, as in 0.4.17.",
+  "The cross on the slot of a meal I ate, and a tap on another slot (DT383, row 17).",
+  "Delete on a meal's page, the Bin page, its 30 days, Delete for good and Empty the bin.",
+  "Not after all for a cooked plate that stands in no slot: it never counted, so nothing leaves the day."
+ ],
+ "details": [
+  "Found on 19 December 2026 in the check for DT383 and told to Coach Milan with the merge report of 0.4.17. 21:49, his answer: yes, open the bug and draw it; it is next, checks Full.",
+  "A correction: it was called Later today. That button no longer exists in the app. The same write is behind Not after all, in Chef Mealan's question on Today, 30 minutes after the meal's time.",
+  "Tested on 0.4.17, each with a note on the meal: after Replace it, after Not after all and after Undo on Today the bin is empty. After Replace it and the cross, Lunch is empty too: both meals are gone from it.",
+  "Undo on Today was not in his words; it was found while the other two were tested. Proposed to go with them, since it is the same fault and the same repair.",
+  "A plate read from a photo does not ask Replace it or Add as another dish on an eaten slot; it adds a dish. So nothing is lost there.",
+  "How: one function takes an eaten meal out of a day, and every place uses it. The new meal remembers which meals it replaced, so the cross and a move can bring them back. That is one new optional field on a meal; nothing stored before changes its form.",
+  "Seen on the way, not in B186: 2a says Nothing is logged until you say, though the meal counts already (381 kcal). The words are from before meals counted at their time. Waits for his word.",
+  "If the bin was emptied in between, the cross leaves the slot open, as the bin says: emptied is for good.",
+  "In the same release, a test only: the walkthrough metrics waits for the words instead of 1.5 seconds, and says what it read when it fails.",
+  "What the checks cannot show: how it feels on your phone with your own meals, and two phones with one account changing the same slot at the same minute."
+ ]
+}

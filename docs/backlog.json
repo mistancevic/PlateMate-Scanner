@@ -268,6 +268,19 @@
       ]
     },
     {
+      "id": "B186",
+      "title": "Replace it and Not after all delete an eaten meal, and what I added to it, for good",
+      "epic": "plate",
+      "state": "next",
+      "board": "Stories341",
+      "where": "Page 6",
+      "story": "When I take a meal I ate out of my day, I want it kept with everything I added to it, so that one tap never costs me my own notes and photos.",
+      "why": "Found while building DT383, told to Coach Milan with the merge report of 0.4.17. 19 December 2026, 21:49: yes, open the bug for Replace it and Later today and draw it; it is next, checks Full.",
+      "open": [
+        "Drawn 19 December 2026 as board Stories341, canvas Page 6, every picture on main 0.4.17. Waits for his look, then the Go. Tested: after Replace it, after Not after all (it was called Later today, a button that no longer exists) and after Undo on Today the eaten meal, its note, taste and photo are gone for good and the bin is empty; after Replace it and the cross the old meal is not back. Undo on Today was not in his words: proposed to go with the other two. The idea: one rule for every way out of the day, the bin, and the cross after Replace it brings the old meal back. No new words. Model: one sentence of R9. Checks Full. Would be 0.4.18."
+      ]
+    },
+    {
       "id": "DT375",
       "title": "Prepare it starts from the meal in the Plan and on Today",
       "epic": "plate",

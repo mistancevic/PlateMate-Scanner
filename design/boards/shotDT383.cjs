@@ -100,9 +100,11 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
       // row 3: the Meal and day block
       await unmark(p); await plateTop(p, { plain: true }); await blocks(p, { meal: "empty", steps: "empty", tap: "meal" }); await shot(p, "n-3a"); await unblock(p);
       await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(800);
-      console.log("3b", await sheetWords(p), await doneBtn(p)); await mark(p.locator(".meal-sheet").getByText("Dinner", { exact: true }), "outline:3px solid #f0a81c;outline-offset:6px;border-radius:6px"); await shot(p, "n-3b", "sheet"); await unmark(p);
+      console.log("3b", await sheetWords(p), await doneBtn(p)); await mark(p.locator(".meal-sheet .pcal-row").filter({ hasText: "Dinner" }), "outline:3px solid #f0a81c;outline-offset:-3px"); await shot(p, "n-3b", "sheet"); await unmark(p); // the whole stripe is the tap (Coach Milan, 19 December 21:49)
+      // the tap itself, then the sheet again: the choice counts from the tap, so the tag behind the sheet says In Plan (21:49)
+      await p.locator(".meal-sheet .pcal-row").filter({ hasText: "Dinner" }).first().click(); await p.waitForTimeout(1200); await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(800); await sheetWords(p); await unmark(p);
       console.log("3c", await chosen(p, "Dinner"), await doneBtn(p, { tap: true })); await shot(p, "n-3c", "sheet");
-      await p.locator(".meal-sheet .pcal-row").filter({ hasText: "Dinner" }).first().click(); await p.waitForTimeout(1200); await plateTop(p, { plain: true });
+      await p.locator(".meal-sheet-top .plan-line-close").first().click(); await p.waitForTimeout(700); await plateTop(p, { plain: true });
       await blocks(p, { meal: "filled", steps: "empty", fresh: true }); await p.evaluate(() => { const x = document.querySelectorAll(".x-block"); x[x.length - 1].style.outline = ""; }); await shot(p, "n-3d", "full"); await unmark(p); await unblock(p);
       await nav(p, "plan"); await shopBlock(p); await shot(p, "n-5pre", "full");
       // row 5: the shopping list is a block of the Plan
@@ -183,7 +185,7 @@ const seed = (x = {}) => (sd) => { const F = (n) => sd.foods.find((f) => f.name.
       let p = await open({}); await nav(p, "plan"); const slot = p.locator("main .menu-row").filter({ hasText: "Dinner" }); await mark(slot, TAP); await shot(p, "n-9a", "full"); await unmark(p);
       await slot.first().click(); await p.waitForTimeout(1300); const mk = p.getByRole("button", { name: "Create a new meal on the Plate", exact: true }); await mk.first().evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(300); await mark(mk, TAP); await shot(p, "n-9b"); await unmark(p);
       await mk.first().click(); await p.waitForTimeout(1500); await plateTop(p, { plain: true }); await blocks(p, { meal: "filled", fresh: "meal" }); console.log("9c ways", await waysOn(p, { plain: true })); await mark(addBtn(p, "Salmon, cooked"), T); await shot(p, "n-9c", "full"); await unmark(p); await unblock(p); await p.evaluate(() => document.querySelectorAll(".x-ways").forEach((e) => e.remove()));
-      await addBtn(p, "Salmon, cooked").click(); await p.waitForTimeout(1300); await plateTop(p, { plain: true }); await blocks(p, { meal: "filled" }); await shot(p, "n-9d", "full"); await p.context().close(); },
+      await addBtn(p, "Salmon, cooked").click(); await p.waitForTimeout(1300); await plateTop(p, { plain: true }); await blocks(p, { meal: "filled", fresh: "meal" }); await shot(p, "n-9d", "full"); await p.context().close(); },
     // row 1, DT383: the Plate as main 0.4.16 has it, nothing set in. Run with APP_ROOT set to a build of main
     r: async () => { const T = "outline:3px solid #f0a81c;outline-offset:2px"; const addBtn = (p, name) => p.locator("main").locator("xpath=//*[normalize-space(text())='" + name + "']/ancestor::*[.//button[contains(.,'Add')]][1]//button[contains(.,'Add')]").first();
       let p = await open({}); await nav(p, "plate"); await mark(addBtn(p, "Salmon, cooked"), T); await shot(p, "a-1a", "full"); await unmark(p);
