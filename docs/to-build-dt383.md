@@ -16,9 +16,9 @@ This page says what to build, from where, and what is still his to decide. The b
 
 ## 2. Before the Go
 
-Ask "Go on DT383?" only when every row carries the mark Confirmed. Rows 2, 3 and 15 do. Row 9 waits for his word in the chat that drew it; ask him which rows are open if you are not sure.
+Every row carries the mark Confirmed: row 2 (19 December 13:07), rows 3 and 15 (15:18), row 9 (15:44). So the board is settled.
 
-Ask him one thing before the Go: what clearing a slot does to a meal already eaten. It is drawn only for a planned one. In 0.4.16 a second tap on the chosen slot takes it off whatever its state; keep that unless he says otherwise.
+Ask him one thing, then ask "Go on DT383?". The one thing: what clearing a slot does to a meal already eaten. It is drawn only for a planned one. In 0.4.16 a second tap on the chosen slot takes it off whatever its state; keep that unless he says otherwise.
 
 ## 3. What to build
 
