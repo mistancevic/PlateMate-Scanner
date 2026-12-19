@@ -94,15 +94,15 @@ y = t.row(y, 2, "The Plate: what it is worth", "Confirmed, 19 December 13:07. On
   ["+ Add, Salmon", "+ Add, Rice", "✕"])
 y = t.row(y, 3, "The Plan block", "Slice A: a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
-  ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, the words I just tapped, and the line under it asks Which day and time slot? The rest is as it is: the days, and each slot with not eaten, next or now. A slot behind me means I ate it. I tap Dinner."),
+  ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, and the line under it asks Which day and time slot? One more choice ends the slots: Only on the Plate, in no day. It carries the mark now, so the sheet shows where the plate is. The rest is as it is. I tap Dinner."),
   ("c", "n-3c", "A meal of Sunday's dinner", "new", N + "the Plan block is filled and stays simple: Dinner, its day and its time, and the pen. The pen opens the sheet, where I change the slot or take it out (row 15). The PD card is judged against dinner now. Every other line is as the app has it. I tap Plan."),
   ("d", "n-3d", "The Plan", "new", "Dinner has it. Nothing was added to My recipes. " + N + "the shopping list is a block of the Plan (row 5).")],
   ["Plan it", "Dinner", "Plan, in the bottom menu"])
-y = t.row(y, 15, "Take it out", "Slice A: I set the slot in the sheet, so I take it out in the sheet", [
+y = t.row(y, 15, "Out of the plan again", "Slice A: I set the slot in the sheet, so I take it back in the sheet", [
   ("a", "n-15a", "Planned for dinner", "new", "The plate of 3c. I tap the pen of the Plan block."),
-  ("b", "n-15b", "Plan it, the sheet", "new", "The sheet as in 3b, with Dinner marked. " + N + "Take it out, alone on its row on the right, under the slots. It is there only while a slot is set. I tap it."),
-  ("c", "n-15c", "Not planned again", "new", "The sheet has closed. " + N + "the Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
-  ["The pen", "Take it out"])
+  ("b", "n-15b", "Plan it, the sheet", "new", "The sheet as in 3b; Dinner carries the mark now. " + N + "I tap Only on the Plate, a choice like any slot. In 0.4.16 the only way was a second tap on Dinner, which nothing on the screen says; that tap still works."),
+  ("c", "n-15c", "Only on the Plate again", "new", "The sheet has closed. The Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
+  ["The pen", "Only on the Plate"])
 y = t.row(y, 4, "The Recipe builder block", "Slice B: the door to Recipe builder", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the empty Recipe builder block: Add steps and portions, and keep it in My recipes. I tap Make it a recipe."),
   ("b", "n-4b", "Recipe builder", "new", N + "its own screen, and Recipes is lit in the bottom menu. The Steps card and how many it makes. No Meal and day, no Fit to my target. It is in My recipes from this tap. I tap Recipes."),
@@ -158,7 +158,7 @@ y = t.row(y, 14, "The Plate after each slice", "on main 0.4.16, so what stays is
   ("b", "a-14b", "After slices A and B", "new", N + "the Recipe builder row stands where Save it to My recipes stood. The tag is still there; it goes with C. Rows 2, 3 and 5 are on main 0.4.16 too. Rows 4 and 6 to 11 were drawn on the build of branch dt382: where they differ from these in a part that is not outlined, these are right.")],
   [None])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "5400")); agreeH = int(os.environ.get("AGREE_H", "4400"))
+cardH = int(os.environ.get("CARD_H", "5400")); agreeH = int(os.environ.get("AGREE_H", "4700"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement, by slice: what gets built. A Go is per slice: A, then B, then C.</div>')

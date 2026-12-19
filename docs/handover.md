@@ -86,7 +86,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 19 December 2026, 13:41 (DT383 review, row 3: the filled Plan block stays simple; Take it out is in the sheet)
+## State, 19 December 2026, 14:10 (DT383 review, row 3: Only on the Plate, a choice in the sheet, in the place of a button)
+
+- His words. 14:03: 15b, Take it out, that is a bit gross as a call to action. 14:04: Yes (one more choice in the list, Only on the Plate).
+- This replaces the button Take it out of the State of 13:41. Now: the sheet opened from the Plate ends its slots with one more choice, Only on the Plate, in no day, drawn like a slot. It carries the mark while no slot is set (3b); the chosen slot carries it otherwise (15b). A tap on it takes the plate out of the plan; the sheet closes and the Plan block is the empty row again (15c). The sheet opened from a recipe's page does not have it.
+- Found on main 0.4.16 while drawing: a second tap on the chosen slot already takes the plate out (the row's label for screen readers is Take Dinner off). I had told him at 13:15 that nothing does; that was incomplete, and I told him so. The new choice uses that same write, so slice A adds no new kind of write.
+- AC4 is now Only on the Plate; still 26 criteria. The labels are Only on the Plate and in no day; Take it out and Change are dropped. docs/to-build-dt383.md follows.
+- A sheet is drawn as one tall picture now, so its whole list shows (3b and 15b; shot(p, name, "sheet")).
+- Row 3 with row 15 is not confirmed yet. Next after it: rows 5, 7, 9 of slice A.
+
+### State, 19 December 2026, 13:41 (DT383 review, row 3: the filled Plan block stays simple; Take it out is in the sheet)
 
 - His words. 13:24: 3c, it is a cluttered block; let's keep it simple; change is anyway under the pencil; the whole sheet popping up is the bigger space to manage this job; so once meal and time are set there should be a possibility to unset, or say take it out; what is your take. 13:37: Yes.
 - This replaces what the State of 13:18 says about Change and Take it out on the block. Now: the filled Plan block is Dinner, its day, its time and the pen, no buttons. Take it out stands in the sheet, alone on its row on the right under the slots, only while a slot is set; the tap closes the sheet and the Plan block is the empty row again. Row 15 has three screens, 15a to 15c. The label Change is dropped.
