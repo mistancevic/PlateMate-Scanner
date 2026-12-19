@@ -1,6 +1,6 @@
 # DT383, the Plate: the Plan block, one Add foods block, and a sheet that stays open.
 # Cut out of the bigger DT383 on 19 December 2026 (Coach Milan 15:24 and 15:26: code what is approved, move the rest to a new ticket, DT385).
-# Every picture is main 0.4.16 with only this ticket's changes set in: shotDT383.cjs with PLAIN=1, jobs r, a, p, q.
+# Every picture is main 0.4.16 with only this ticket's changes set in: shotDT383.cjs with PLAIN=1, jobs r, a, p, t, q.
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
@@ -16,6 +16,7 @@ metric = table(["", "As it is, 0.4.16", "New"], [
   ["Blocks that hold the ways to add foods", "2: Your plate is empty, then Add foods", "1: Add foods"],
   ["Ways to add on the empty Plate, with a recipe of mine", "2 of 3: From My recipes is missing", "3 of 3"],
   ["What I see after a tap on a slot", "Nothing: the sheet has closed", "The stripe: tint, check, cross"],
+  ["A note, a taste or a photo on an eaten meal, when I clear its slot or move it", "Deleted for good, and nothing says so", "Kept: in the bin for 30 days, or moved with the meal"],
   ["How I take a slot back", "A second tap on it, after opening the sheet again; nothing says so", "The cross on the stripe"]])
 empties = table(["Block", "Empty, it shows", "Action point"], [
   ["On your plate (the Plate's main job)", "Your plate is empty. Add a food to see its PD and numbers. No buttons of its own", "None: Add foods is open below it"],
@@ -28,12 +29,13 @@ card = [
   ("What this is", "The first part of the Plate's rework, cut out to go live by itself. Coach Milan, 19 December, 15:24: this ticket is big; is it better to code what we approved already; if the first rows are independent we could go live with them. 15:26: then we can move the rest to the new ticket. The rest is DT385."),
   ("1. The request", ""),
   ("Opportunity", "Coach Milan, 19 December, going through the board row by row. 11:36: we have to define the empty state for the blocks that are shown as a placeholder and a call to action. 11:41: where the traffic is biggest and the purpose of the app lies, it is there on first load, with no extra tap. 11:58: the blocks Empty plate and Add foods differ in their calls to action; they switch from one block to the other. 15:03: it is not clear what happens after the tap on Dinner; unselecting works by a second tap, which is not visible. 15:07: that the sheet closes the moment I tap Dinner is already wrong; a user may tap by accident, and then what."),
-  ("Problem", "Row 1, main 0.4.16. The ways to add foods stand in one block on the empty Plate and in another once a food is on, and From My recipes is missing on the empty Plate. The sheet closes at the tap on a slot, so I never see what my tap did, I cannot reach the two questions below, and a wrong tap is planned. The only way back is a second tap on the slot after opening the sheet again, and nothing says so."),
+  ("Problem", "Row 1, main 0.4.16. The ways to add foods stand in one block on the empty Plate and in another once a food is on, and From My recipes is missing on the empty Plate. The sheet closes at the tap on a slot, so I never see what my tap did, I cannot reach the two questions below, and a wrong tap is planned. The only way back is a second tap on the slot after opening the sheet again, and nothing says so. Found on 19 December while preparing the build: that second tap, and a tap on another slot, delete the note, the taste and the photo of a meal already eaten, for good."),
   ("Story", tk["story"]),
   ("2. The idea", ""),
   ("The Plan block", "The row Meal and day becomes the Plan block. Empty, it is one row: Plan, Pick a day and a time slot, and it counts there, and the action point Plan it. Filled, it is simple: the meal, its day and its time, and the pen, which opens the sheet again (3a, 3d)."),
   ("One Add foods block", "Add foods holds every way to add, with no food and with foods, in the same order. The block Your plate is empty only says what it is. Nothing changes its block after the first food (2a to 2c)."),
   ("The sheet stays open", "A tap on a slot marks its stripe: the tint, a small check on the left, a cross at its end. The cross, or a second tap, clears it. A tap on another slot moves the choice. Done, alone on its row on the right at the end, closes the sheet. The choice counts from the tap, as in 0.4.16, so Done only closes (3b, 3c, row 15)."),
+  ("An eaten meal keeps what I added", "The cross takes an eaten meal out of my day too. If it has a note, a taste or a photo, it goes to the bin with all of it, and one message in the sheet says so. Moved to another slot that has passed, they move with it. Moved to a slot ahead, the eaten meal goes to the bin, with the same message, and the plate is planned there (row 17). Coach Milan, 19 December, 16:15: Yes, draw it."),
   ("From a slot in the Plan", "Its flow stays as it is in 0.4.16: the slot is an intention, the row says Goes into your plan, and Put it in today's dinner puts it there. Only the block's look and Add foods change (row 9). That the app plans by two rules is bug B185, a ticket of its own."),
   ("Empty states, one rule", empties),
   ("Design rule D16, written with this ticket", D16),
@@ -70,6 +72,11 @@ y = t.row(y, 15, "A slot cleared again", "Confirmed, 19 December 15:18. I set th
   ("c", "n-15c", "Nothing is chosen", "new", N + "the stripe is plain again and the sheet stays open, so I see it. I could pick another slot now. I tap Done."),
   ("d", "n-15d", "Not planned again", "new", "The Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
   ["The pen", "The cross", "Done"])
+y = t.row(y, 17, "An eaten slot cleared again", "New, to confirm. A meal with a note and a photo goes to the bin", [
+  ("a", "n-17a", "Plan it, the sheet", "new", "I ate this plate for Lunch, so it counts at 13:45. On the meal's page I added a note and a photo. The sheet shows Lunch chosen. I tap the cross. In 0.4.16 a second tap here deletes the note and the photo for good."),
+  ("b", "n-17b", "In the bin", "new", N + "Lunch's stripe is plain, the sheet stays open, and a message under it says where the meal is. Open the bin \u203a opens the page Bin, where Restore puts it back in Lunch; the \u2715 closes the message. With no note, taste or photo there is no message, and nothing goes to the bin. I tap Done."),
+  ("c", "n-17c", "The Plate", "new", "The Plan block is the empty row again. The plate and its foods are as they were. The meal no longer counts in my day.")],
+  ["The cross", "Done"])
 y = t.row(y, 9, "From a slot in the Plan", "Confirmed, 19 December 15:44. The flow stays as it is; only the block's look and Add foods change", [
   ("a", "n-9a", "The Plan", "same", "Three open slots. I tap Dinner, 20:00."),
   ("b", "n-9b", "Pick a meal", "same", "The sheet as it is: starters, and Create a new meal on the Plate at its end. I tap that."),
@@ -83,5 +90,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT383 " + tk["title"],
-  "The Plate part of the ticket drawn on 18 and 19 December 2026, cut out on 19 December (Coach Milan 15:24 and 15:26) to go live by itself; the rest is DT385. Every row is confirmed: row 2 on 19 December 13:07, rows 3 and 15 at 15:18, row 9 at 15:44. Every picture is main 0.4.16 with only this ticket's changes set in. The build spec is docs/to-build-dt383.md. Kanban: Next.",
+  "The Plate part of the ticket drawn on 18 and 19 December 2026, cut out on 19 December (Coach Milan 15:24 and 15:26) to go live by itself; the rest is DT385. Confirmed: row 2 on 19 December 13:07, rows 3 and 15 at 15:18, row 9 at 15:44. New and to confirm: row 17. Every picture is main 0.4.16 with only this ticket's changes set in. The build spec is docs/to-build-dt383.md. Kanban: Next.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria. Blue line: new."))

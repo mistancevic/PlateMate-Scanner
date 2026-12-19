@@ -2,7 +2,7 @@
  "id": "DT383",
  "title": "The Plate: the Plan block, one Add foods block, and a sheet that stays open",
  "short": "On the Plate: Meal and day becomes the Plan block; Add foods holds every way to add, empty or not; the day and slot sheet stays open after a tap, marks the chosen slot with a cross to clear it, and closes with Done. Nothing stored changes its form",
- "rel": "Cut out of the bigger DT383 on 19 December 2026; every row confirmed (2, 3, 15, 9); ready for the Go, not asked yet",
+ "rel": "Cut out of the bigger DT383 on 19 December 2026; rows 2, 3, 15 and 9 confirmed; row 17, an eaten slot cleared, drawn 19 December 16:15 and to confirm; Go not asked on it yet",
  "story": "When I build a plate, I want to see what each tap did and take it back in the same place, and find every way to add foods in one block, so that I never plan by accident and never look for a button that has moved.",
  "ac": [
   {
@@ -26,6 +26,11 @@
    "text": "Given a plate with a slot set, when I open the sheet by the pen, then the chosen slot's stripe shows the tint, the check and the cross; when I tap the cross, or the stripe again, the stripe is plain, the sheet stays open and nothing is chosen; when I then tap Done, the Plan block is the empty row again, the plate with its name, photo, foods and amounts is as it was, and the slot in the Plan is open again; nothing else is deleted (15a to 15d)"
   },
   {
+   "id": "AC8",
+   "title": "An eaten meal keeps what I added",
+   "text": "Given a plate I ate for Lunch, with a note, a taste or a photo added to that meal, when I clear Lunch in the sheet, then the meal goes to the bin with all of it, a message under Lunch's stripe says so with Open the bin on the right, and Restore puts it back in Lunch (17a to 17c); when I tap another slot that has passed instead, the note, the taste and the photo move with the meal; when I tap a slot ahead, the eaten meal goes to the bin with the same message and the plate is planned there; with none of the three added, there is no message and nothing goes to the bin"
+  },
+  {
    "id": "AC5",
    "title": "From a slot in the Plan",
    "text": "Given an empty slot in the Plan, when I tap it and then Create a new meal on the Plate, then the Plate opens as in 0.4.16 and the Plan block is filled with that slot and the line Goes into your plan; Add foods holds every way to add; the button Put it in today's dinner, and everything else in this flow, is as in 0.4.16 (9a to 9d)"
@@ -33,7 +38,7 @@
   {
    "id": "AC6",
    "title": "What was stored stays",
-   "text": "Given an account as 0.4.16 stored it, when this release runs on it, then every plate, meal, recipe and Draft is where it was, and no stored field has changed its form; planning and clearing a slot use the writes 0.4.16 makes"
+   "text": "Given an account as 0.4.16 stored it, when this release runs on it, then every plate, meal, recipe and Draft is where it was, and no stored field has changed its form; planning and clearing a slot use the writes 0.4.16 makes; for an eaten meal with a note, a taste or a photo the bin of 0.4.16 is used as Delete on the meal's page uses it"
   },
   {
    "id": "AC7",
@@ -41,7 +46,7 @@
    "text": "Given Srpski and German at 360 px, when the Plan block, Add foods and the sheet show, then every word fits in its row and Done stands clear of the bottom menu"
   }
  ],
- "checks": "Middle: the unit tests, the build, a new walkthrough per criterion, the German sweep, and a test that an account stored by 0.4.16 is unchanged after it. No stored form changes; planning and clearing use the writes 0.4.16 makes.",
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough per criterion, the German sweep, and a test with an account in memory that an account stored by 0.4.16 is unchanged after this release. Walkthroughs close and open the app after planning, after clearing, after moving an eaten meal with a note and a photo, and after its way to the bin and back. Full because the release now touches what a person stored (was Middle until 19 December 16:04).",
  "unchanged": [
   "The top bar's tag, Draft and In Plan.",
   "Save it to My recipes, the Steps card and Empty plate, at the end of the Plate.",
@@ -56,15 +61,15 @@
  "details": [
   "19 December 2026, 15:24 and 15:26, Coach Milan: this ticket is big; is it better to code what we approved already; if the first rows are independent we could go live with them; then we can move the rest to the new ticket. So DT383 is the Plate only, one Go and one release, 0.4.17. Everything else that was drawn under DT383 moved to DT385, as drawn.",
   "Confirmed by him: row 2 on 19 December 13:07; rows 3 and 15 on 19 December 15:18. Since then the pictures of these rows were taken again with only this ticket's changes set in: the Recipe builder row, the + and the missing tag, which they showed before, are DT385's and stand on its board. What this ticket draws in them did not change.",
-  "19 December 2026, 15:44, Coach Milan: Approved (row 9). Every row of this ticket is confirmed.",
+  "19 December 2026, 15:44, Coach Milan: Approved (row 9). Row 17 came after it and is not confirmed yet.",
   "Row 9, 19 December 15:33: Yes, draw it as it is today with only the block's look changed, and open the bug as its own ticket. Found on main 0.4.16: from a slot in the Plan the slot is an intention; the row says Goes into your plan and the meal is in the Plan only after Put it in today's dinner; with a food on, the Plate already says Planned, not eaten while the Plan shows the slot as open; leaving the Plate before the button drops the slot; the empty Plate shows a greyed Fit to my target. That is B185.",
-  "To ask him before the Go: what clearing a slot does to a meal already eaten. Drawn only for a planned one. In 0.4.16 a second tap on the chosen slot takes it off whatever its state; the build keeps that unless he says otherwise.",
+  "Clearing a slot of a meal already eaten. Found on 0.4.16, tested on 19 December 16:08: a second tap on the slot, and a tap on another slot, delete its note, taste and photo for good, and the bin stays empty; Delete on the meal's page puts it in the bin, and Restore brings it back to its slot with its note, taste and photo. Coach Milan, 16:04: A, the bin. 16:15: Yes, draw it. A meal restored into a slot that holds another meal by then stands beside it and both count, as the bin works in 0.4.16.",
   "The sheet: found on main 0.4.16, the chosen row is .pcal-row.on with a check, and its label for screen readers is Take Dinner off; a second tap on it clears the slot, closes the sheet and opens the slot in the Plan again. The new cross uses that same write.",
   "The cost he accepted: planning from the Plate takes one more tap, the tap on Done.",
-  "New labels, proposed, final with the Go: Plan; Pick a day and a time slot, and it counts there; Plan it (the block's action point and the sheet's title); Which day and time slot?; Done. The cross has a label for screen readers: Clear {slot}.",
+  "New labels, proposed, final with the Go: Plan; Pick a day and a time slot, and it counts there; Plan it (the block's action point and the sheet's title); Which day and time slot?; Done. The cross has a label for screen readers: Clear {slot}. For row 17: {slot} is clear again; The meal you ate there is in the bin for 30 days, with all you added to it. Open the bin › is the label the app has.",
   "Dropped on the way, not to be built: buttons Change and Take it out on the block; a button Take it out in the sheet; a choice Only on the Plate in the sheet.",
   "Product model: 3.7, one sentence of R9. Design rule D16 is written into docs/rules/design.md with this ticket; its parts about Recipe builder and Shopping list wait for DT385.",
   "What the checks cannot show: the same account on two real phones.",
-  "The screens are DT383.1a to DT383.15d on this board: rows 1, 2, 3, 15 and 9."
+  "The screens are DT383.1a to DT383.17c on this board: rows 1, 2, 3, 15, 17 and 9. Row 16 is on DT385's board."
  ]
 }

@@ -8,17 +8,17 @@ This page says what to build, from where, and what is still his to decide. The b
 
 - The ticket: DT383, "The Plate: the Plan block, one Add foods block, and a sheet that stays open". One Go, one release, 0.4.17.
 - It is the Plate part of a bigger ticket. On 19 December he cut it out to go live by itself. Everything else moved to DT385 (board Stories340, `docs/to-build-dt385.md`), which is not ready and is not yours yet.
-- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.15d, in rows 1, 2, 3, 15 and 9.
-- The board's text in the repo: `design/boards/ticketDT383.json` (story, criteria AC1 to AC7, what does not change, details) and `design/boards/genDT383.py` (the card, the note of every screen, design rule D16, the model's sentence). Read both in full before code.
+- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.17c, in rows 1, 2, 3, 15, 17 and 9.
+- The board's text in the repo: `design/boards/ticketDT383.json` (story, criteria AC1 to AC8, what does not change, details) and `design/boards/genDT383.py` (the card, the note of every screen, design rule D16, the model's sentence). Read both in full before code.
 - The pictures: every one is main 0.4.16 with only this ticket's changes set in by script (`design/boards/shotDT383.cjs`, run with `PLAIN=1`). So what is not outlined in blue is the app as it is, and stays.
 - The branch: `dt383`. It is main 0.4.16 (dfbc29f) plus the boards and the docs. Code there.
 - Branch `dt382` holds an older ticket, built and not merged. Do not merge it and do not take from it.
 
 ## 2. Before the Go
 
-Every row carries the mark Confirmed: row 2 (19 December 13:07), rows 3 and 15 (15:18), row 9 (15:44). So the board is settled.
+Rows 2, 3, 15 and 9 are confirmed (19 December 13:07, 15:18, 15:44). Row 17, an eaten slot cleared, was drawn at 16:15 on his Yes and waits for his word. After that, ask "Go on DT383?".
 
-Ask him one thing, then ask "Go on DT383?". The one thing: what clearing a slot does to a meal already eaten. It is drawn only for a planned one. In 0.4.16 a second tap on the chosen slot takes it off whatever its state; keep that unless he says otherwise.
+The question what clearing a slot does to a meal already eaten is answered (19 December 16:04: A). Tested on 0.4.16: a second tap, and a tap on another slot, delete the meal's note, taste and photo for good, and nothing goes to the bin.
 
 ## 3. What to build
 
@@ -46,6 +46,7 @@ All of it is on the Plate (`src/screens/JourneyScreen.tsx`, `src/screens/PlateMe
 - The choice counts from the tap, with the write 0.4.16 makes at that tap. Clearing uses the write 0.4.16 makes on the second tap (that row's label there is "Take Dinner off"). Add no new stored form and no new kind of write.
 - "Done" stands alone on its own row on the right at the end of the sheet, clear of the bottom menu, and closes it. The ✕ at the top closes it too. Done only closes.
 - When the sheet closes, the Plan block shows what is chosen: filled, or the empty row.
+- An eaten meal with a note, a taste or a photo (AC8, row 17). Cleared: the meal goes to the bin, as Delete on its page does (`binIt("cards", ...)`), and the message stands under that slot's stripe. Moved to another slot that has passed: the note, the taste and the photo move with it. Moved to a slot ahead: the eaten meal goes to the bin with the same message, and the plate is planned there. With none of them: no message, nothing in the bin. This covers every thing a person can add to the meal on its page, so check the stored fields (`Feedback`) and not only these three.
 - Its days, its slots and their words (not eaten, next, now), "What is it?" and "What kind of moment?" do not change.
 
 **4. From a slot in the Plan (AC5, row 9).** The flow stays as it is in 0.4.16: Pick a meal, Create a new meal on the Plate, the line "Goes into your plan.", the button "Put it in today's dinner". Only two things change, because they are the same components: the row is the filled Plan block with that line, and Add foods holds every way to add. Do not fix what this flow does; that is bug B185.
@@ -64,14 +65,14 @@ Screen 2d shows the Plate as this ticket leaves it.
 ## 6. Data and checks
 
 - No stored field changes its form. Planning and clearing use the writes 0.4.16 makes.
-- Checks: Middle. The unit tests, the build, a new walkthrough per criterion (named "DT383 AC3" and so on), the German sweep, English, Srpski and German at 360 px.
+- Checks: Full (since 19 December 16:04, because the release touches what a person stored). All walkthroughs, the unit tests, the build, a new walkthrough per criterion (named "DT383 AC3" and so on), the German sweep, English, Srpski and German at 360 px.
 - Prove the data rule: a test loads an account as 0.4.16 stores it, runs the app's load and save, and compares.
 - One walkthrough plans a slot, closes and opens the app, and finds it planned; another clears it, closes and opens the app, and finds it clear.
 - Tell him what the checks cannot show: the same account on two real phones.
 
 ## 7. Words
 
-New labels, final with the Go: "Plan"; "Pick a day and a time slot, and it counts there."; "Plan it" (the block's action point and the sheet's title); "Which day and time slot?"; "Done"; "Clear {slot}" for screen readers. Srpski is translated and confirmed by you, German goes in as Beta.
+New labels, final with the Go: "Plan"; "Pick a day and a time slot, and it counts there."; "Plan it" (the block's action point and the sheet's title); "Which day and time slot?"; "Done"; "Clear {slot}" for screen readers; "{slot} is clear again."; "The meal you ate there is in the bin for 30 days, with all you added to it." The button is the app's own "Open the bin ›". Srpski is translated and confirmed by you, German goes in as Beta.
 
 Not to be built, though earlier lines in the backlog name them: buttons "Change" and "Take it out", and a choice "Only on the Plate". He dropped them.
 

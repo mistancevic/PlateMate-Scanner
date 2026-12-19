@@ -86,7 +86,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 19 December 2026, 15:42 (DT383 cut down to the Plate, to go live by itself; the rest moved to DT385; B185 opened)
+## State, 19 December 2026, 16:30 (DT383 in the build chat: row 17 drawn, an eaten slot cleared; waits for his word, then the Go; no code yet)
+
+- His words. 16:04: A, the bin, for a meal already eaten; checks Full, with the account in memory; check that Restore brings the meal back. 16:15: Yes, draw it.
+- Tested on a build of 0.4.16, on a phone with no account: a second tap on an eaten slot, and a tap on another slot, delete the meal's note, taste and photo for good, and the bin stays empty. Delete on the meal's page puts it in the bin; Restore brings it back to its slot and time with its note and taste, and its photo is still stored, also after closing and opening the app.
+- Row 17 (17a to 17c, job t of shotDT383.cjs) and criterion AC8: cleared, the meal goes to the bin with a message under the slot's stripe and Open the bin on the right; moved to a passed slot, the note, taste and photo move with it; moved to a slot ahead, the bin and the message. Checks are Full now. docs/to-build-dt383.md follows.
+- Board Stories338: H 13438, y 468906. It grew, so it moved to the end of Page 6, below DT384; the boards of the other chat kept their places. The next board goes at y 482464.
+- The merge report says that this repairs a loss 0.4.16 has.
+
+### State, 19 December 2026, 15:42 (DT383 cut down to the Plate, to go live by itself; the rest moved to DT385; B185 opened)
 
 - His words. 15:18: Approved (row 3 with row 15). 15:24: just a question, is it better to code what we approved already; this ticket is big; if the first rows are independent from the rest we could go live with them. 15:26: Yes; then we can move the rest to the new ticket; makes sense; so the scope of the A slice is closed in DT383, in the new chat with Opus. 15:33: Yes (draw row 9 as it is today with only the block's look changed, and open the bug as its own ticket).
 - DT383 is now the Plate only: board Stories338 (H 12121; defaults CARD_H=3600 AGREE_H=2000), rows 1, 2, 3, 15 and 9, seven criteria, one Go, one release, 0.4.17, checks Middle, model 3.7 and D16. Its files: design/boards/genDT383.py (written anew), ticketDT383.json, assetsDT383.json, sizesDT383.json, docs/to-build-dt383.md (written anew).
