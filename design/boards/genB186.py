@@ -50,24 +50,24 @@ y = t.row(y, 3, "Undo on Today", "Found while testing rows 1 and 2; not in your 
   ("c", "m", "Planned again", "now", "Right: the meal is planned again. Wrong: my note is gone for good, and the bin is empty.")],
   ["I ate it, then a note", "Undo"])
 y = t.band(y, "New: what I ate is kept", 4)
-y = t.row(y, 4, "Replace it, and back", "The same taps as row 1", [
+y = t.row(y, 4, "Replace it, and back", "Confirmed, 20 December 00:04. The same taps as row 1", [
   ("a", "a", "Plan it, the sheet", "same", "As 1a. I tap Lunch."),
   ("b", "b", "Lunch holds a meal", "same", "As 1b. I tap Replace it."),
   ("c", "c", "Replaced", "new", N + "the screen looks the same, but the old meal waits in the bin with its note. Only the new meal counts. It was a wrong tap: I tap the cross."),
   ("d", "d-new", "The old meal is back", "new", N + "Lunch says eaten again: Rice &amp; Chicken breast is back as it was, with its note, and has left the bin. A tap on another slot moves the new meal there and brings the old one back too.")],
   ["Lunch", "Replace it", "The cross"])
-y = t.row(y, 5, "Replaced, and I want it later", "After Replace it and Done", [
+y = t.row(y, 5, "Replaced, and I want it later", "Confirmed, 20 December 00:04. After Replace it and Done", [
   ("a", "e", "The Plan", "same", "Lunch holds the new meal, eaten, and only it counts. I open the menu."),
   ("b", "f", "The menu", "new", N + "the Bin says 1 meal, kept 30 days. I tap Bin."),
   ("c", "g", "The Bin", "new", N + "Rice &amp; Chicken breast, with its note. Restore puts it back at Lunch. The new meal is there too, so both count, as the bin works today.")],
   ["☰", "Bin"])
-y = t.row(y, 6, "Not after all", "The same taps as row 2", [
+y = t.row(y, 6, "Not after all", "Confirmed, 20 December 00:04. The same taps as row 2", [
   ("a", "h", "Today, 14:25", "same", "As 2a. I tap Not after all."),
   ("b", "i2", "Noted, not counted", "new", N + "the screen looks the same: the meal no longer counts, and Lunch is open. The meal itself waits in the bin. I open the menu."),
   ("c", "f", "The menu", "new", N + "the Bin says 1 meal, kept 30 days. I tap Bin."),
   ("d", "j", "The Bin", "new", N + "Eggs &amp; Oats, with its note. Restore puts it back at Lunch, eaten.")],
   ["Not after all", "☰", "Bin"])
-y = t.row(y, 7, "Undo on Today", "Proposed to go with the other two: the same fault, the same repair", [
+y = t.row(y, 7, "Undo on Today", "Confirmed, 20 December 00:04. It goes with the other two", [
   ("a", "l", "Eaten", "same", "As 3b: I tapped I ate it and added a note to the meal. I tap Undo."),
   ("b", "m2", "Planned again", "new", N + "the screen looks the same: the meal is planned again. The eaten one, with my note, waits in the bin. With nothing added, nothing goes there: the Plan holds its foods. I open the menu."),
   ("c", "f", "The menu", "new", N + "the Bin says 1 meal, kept 30 days. I tap Bin."),
@@ -80,5 +80,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B186 " + tk["title"],
-  "A bug, opened on 19 December 2026 at 21:49 (Coach Milan). Every picture is the real app, main 0.4.17, after the taps the notes name. 4d and the bin screens of rows 5 to 7 show the app in the state the new flow leaves: the meal back at Lunch, or in the bin. Checks: Full. Kanban: Next.",
+  "A bug, opened on 19 December 2026 at 21:49 (Coach Milan). Every picture is the real app, main 0.4.17, after the taps the notes name. 4d and the bin screens of rows 5 to 7 show the app in the state the new flow leaves: the meal back at Lunch, or in the bin. Rows 4 to 7 confirmed on 20 December, 00:04. Checks: Full. Kanban: Now, waits for the Go.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria."))
