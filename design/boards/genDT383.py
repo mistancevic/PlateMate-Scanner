@@ -86,7 +86,7 @@ y = t.row(y, 1, "One page for every job", "eating and making share the Plate", [
   ("b", "a-1b", "The Plate, with a recipe", "now", "The same page after Edit recipe: the recipe's foods, its steps and portions, with Meal and day and the tag Draft on top. (The orange box is left from DT382's board.)")],
   [None])
 y = t.band(y, "New: the Plate is the calculator, and a next step moves it", 4)
-y = t.row(y, 2, "The Plate: what it is worth", "On main 0.4.16. Slices: the Plan row and the one Add foods block are A, the Recipe builder row is B, the + and no tag are C", [
+y = t.row(y, 2, "The Plate: what it is worth", "Confirmed, 19 December 13:07. On main 0.4.16. Slices: the Plan row and the one Add foods block are A, the Recipe builder row is B, the + and no tag are C", [
   ("a", "n-2a", "The empty Plate", "new", N + "Add foods is open, the Plate's main job, and holds every way to add: a photo, a past meal, My recipes, the search, the list. In 0.4.16 the first two stood in Your plate is empty, and My recipes was missing. Photo and Plan wait as rows; no Recipe builder yet. I tap + Add on Salmon, cooked."),
   ("b", "n-2b", "Salmon is on the plate", "new", "On your plate has its first food and its numbers. Add foods is the same block with the same ways in the same order; nothing has moved. " + N + "the Recipe builder row appears at the end with the first food. I tap + Add on Rice, cooked."),
   ("c", "n-2c", "Salmon and Rice", "new", "Both foods are listed, and the name line suggests Salmon &amp; Rice. Add foods is still the same block. I tap its ✕."),
