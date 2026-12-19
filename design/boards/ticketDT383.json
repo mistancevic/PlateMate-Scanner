@@ -1,196 +1,69 @@
 {
  "id": "DT383",
- "title": "The Plate is the calculator: a next step moves it into the day or into Recipe builder",
- "short": "The Plate shows what is on it and what it is worth. Two blocks on it lead on: Plan (Plan it) and Recipe builder (Make it a recipe). Recipe builder is a screen of its own. Nothing crosses by itself. Three slices: A the Plan block, B Recipe builder, C nothing filed by itself",
- "rel": "Drawn 18 December 2026; cut into three slices at 15:52, A, B and C; a Go is per slice, none asked yet",
- "story": "When I put foods together, I want to see first what they are worth and then say what I do with them, so that eating on a day and making a recipe each have their own place and never cross each other by themselves.",
+ "title": "The Plate: the Plan block, one Add foods block, and a sheet that stays open",
+ "short": "On the Plate: Meal and day becomes the Plan block; Add foods holds every way to add, empty or not; the day and slot sheet stays open after a tap, marks the chosen slot with a cross to clear it, and closes with Done. Nothing stored changes its form",
+ "rel": "Cut out of the bigger DT383 on 19 December 2026; rows 2, 3 and 15 confirmed, row 9 waits; no Go asked",
+ "story": "When I build a plate, I want to see what each tap did and take it back in the same place, and find every way to add foods in one block, so that I never plan by accident and never look for a button that has moved.",
  "ac": [
   {
    "id": "AC1",
-   "title": "A · The Plan block, empty",
-   "text": "Given the Plate with no slot chosen, when I look where the row Meal and day was, then there is the Plan block: one row with the name Plan, the line Pick a day and a time slot, and it counts there, and the action point Plan it on the right; on the empty Plate, Add foods is open as in 0.4.16, with Photo and Plan as rows above it (2a, 3a, 14a)"
+   "title": "The Plan block, empty",
+   "text": "Given the Plate with no slot chosen, when I look where the row Meal and day was, then there is the Plan block: one row with the name Plan, the line Pick a day and a time slot, and it counts there, and the action point Plan it on the right; on the empty Plate, Add foods is open as in 0.4.16, with Photo and Plan as rows above it (2a, 2d, 3a)"
   },
   {
    "id": "AC2",
-   "title": "A · One Add foods block",
+   "title": "One Add foods block",
    "text": "Given the Plate, empty or with foods, when I look at Add foods, then it holds every way to add in the same order: Photo of a meal or a pack, From my past meals, From My recipes when I have any, the search and the list; the block Your plate is empty has no buttons of its own; nothing changes its block when the first food is added (2a to 2c)"
   },
   {
    "id": "AC3",
-   "title": "A · Plan it",
+   "title": "Plan it",
    "text": "Given the empty Plan block, when I tap Plan it, then the day and slot sheet of 0.4.16 opens with the title Plan it, the line Which day and time slot?, and Done alone on its row on the right at its end; when I tap a slot, the sheet stays open and that slot's stripe shows the tint, a small check on the left and a cross at its end; a tap on another slot moves the choice; the choice counts from the tap, as in 0.4.16; Done, or the ✕ at the top, closes the sheet, and the block is filled with the meal, its day and its time, and the pen that opens the sheet again; a slot behind me is eaten, one ahead is planned (3b to 3d)"
   },
   {
    "id": "AC4",
-   "title": "A · A slot cleared again",
+   "title": "A slot cleared again",
    "text": "Given a plate with a slot set, when I open the sheet by the pen, then the chosen slot's stripe shows the tint, the check and the cross; when I tap the cross, or the stripe again, the stripe is plain, the sheet stays open and nothing is chosen; when I then tap Done, the Plan block is the empty row again, the plate with its name, photo, foods and amounts is as it was, and the slot in the Plan is open again; nothing else is deleted (15a to 15d)"
   },
   {
    "id": "AC5",
-   "title": "A · From a slot in the Plan",
-   "text": "Given an empty slot in the Plan, when I tap it and then Create a new meal on the Plate, then the Plate opens with the Plan block filled with that slot (9a to 9c)"
+   "title": "From a slot in the Plan",
+   "text": "Given an empty slot in the Plan, when I tap it and then Create a new meal on the Plate, then the Plate opens as in 0.4.16 and the Plan block is filled with that slot and the line Goes into your plan; Add foods holds every way to add; the button Put it in today's dinner, and everything else in this flow, is as in 0.4.16 (9a to 9d)"
   },
   {
    "id": "AC6",
-   "title": "A · Plan it on a recipe's page",
-   "text": "Given a recipe's page, when I look for what to do with it, then the same Plan block stands in the place of the card What do you do with it?; Plan it opens the same sheet; I pick a slot, tap Done, and the Plate opens with the recipe as Put it on the Plate gives it in 0.4.16, and the Plan block filled; Put it on the Plate is gone from the page; Prepare it and Edit recipe stay (7a to 7d)"
+   "title": "What was stored stays",
+   "text": "Given an account as 0.4.16 stored it, when this release runs on it, then every plate, meal, recipe and Draft is where it was, and no stored field has changed its form; planning and clearing a slot use the writes 0.4.16 makes"
   },
   {
    "id": "AC7",
-   "title": "A · The Shopping list block",
-   "text": "Given the Plan, when I look where the button Make a shopping list was, then there is the Shopping list block with the line The foods of what you planned, for the next days, and the action point Make a list, which opens the same sheet as before (5a, 5b)"
-  },
-  {
-   "id": "AC8",
-   "title": "A · One component",
-   "text": "Given the Plan block on the Plate and on a recipe's page, when a walkthrough compares them, then they are the same component in the same two states, and Plan it opens the same sheet from both (D16)"
-  },
-  {
-   "id": "AC9",
-   "title": "A · What was stored stays",
-   "text": "Given an account as 0.4.16 stored it, when slice A runs on it, then every plate, meal, recipe and Draft is where it was, and no stored field has changed its form"
-  },
-  {
-   "id": "AC10",
-   "title": "B · The Recipe builder block, empty",
-   "text": "Given a plate with at least one food that is no recipe, when I look at the end of the Plate, then the Recipe builder block stands in the place of Save it to My recipes: the line Add steps and portions, and keep it in My recipes, and the action point Make it a recipe; on an empty Plate the block is not there, and it appears with the first food (2a, 2b, 4a, 14b)"
-  },
-  {
-   "id": "AC11",
-   "title": "B · Make it a recipe",
-   "text": "Given the empty Recipe builder block, when I tap Make it a recipe, then the plate's name, photo, foods and amounts are kept as a recipe in My recipes at once, and Recipe builder opens on it: a screen of its own, titled Recipe builder, with Recipes lit in the bottom menu, the name, the photo, On your plate saying The whole recipe, and the Steps card with Makes; it has no Plan block and no Fit to my target (4b)"
-  },
-  {
-   "id": "AC12",
-   "title": "B · Done",
-   "text": "Given Recipe builder, when I tap Done, alone on its row on the right at the end of the page, then the recipe's page opens; Recipe builder saves by itself as it does in 0.4.16, so Done only leaves (10a, 10b)"
-  },
-  {
-   "id": "AC13",
-   "title": "B · Back on the Plate",
-   "text": "Given a plate I made a recipe from, when I open the Plate again, then my plate is as I left it and the Recipe builder block is filled: the recipe's name, its steps or No steps yet, in My recipes, with Edit recipe, and Prepare it once it has steps (10c)"
-  },
-  {
-   "id": "AC14",
-   "title": "B · Every door, one screen",
-   "text": "Given New recipe, Edit recipe, Prep steps or Write my own, when I tap it, then Recipe builder opens, the same screen; the Plate never shows the Steps card"
-  },
-  {
-   "id": "AC15",
-   "title": "B · Edit recipe",
-   "text": "Given Edit recipe on a recipe of mine, when I change anything, a food too, then the change is held in that recipe, the app makes no copy, and one note says what the change touched: one portion's numbers, and a step that still names a food I took out; with Undo and Keep both (8a to 8c)"
-  },
-  {
-   "id": "AC16",
-   "title": "B · From a planned meal",
-   "text": "Given a planned meal's sheet in the Plan, when I look for keeping it, then the button says Make it a recipe in the place of Save in My recipes; it opens Recipe builder with the meal's foods, and the meal stays in its day (11b)"
-  },
-  {
-   "id": "AC17",
-   "title": "B · No steps yet",
-   "text": "Given a recipe of mine with no steps, when I see it in My recipes, then its mark says No steps yet, in the place of Meal; with steps it says Recipe (4c)"
-  },
-  {
-   "id": "AC18",
-   "title": "B · What was stored stays",
-   "text": "Given the recipes, meals and Drafts stored by 0.4.16, when slice B runs on them, then each is where it was and opens with all it had; a Draft keeps its mark Draft until slice C"
-  },
-  {
-   "id": "AC19",
-   "title": "C · Only on the Plate",
-   "text": "Given a plate with no next step, when I close the app and open it again, then it is on the Plate as I left it, and it is in neither My recipes nor any day"
-  },
-  {
-   "id": "AC20",
-   "title": "C · Another plate",
-   "text": "Given foods on the Plate, when I tap + in the top bar, then the Plate opens empty with one row, The plate before, naming its foods; a tap on the row brings it back; the row goes with the first food I add or with ✕ (6a to 6c)"
-  },
-  {
-   "id": "AC21",
-   "title": "C · No tag",
-   "text": "Given the Plate, when I look at the top bar, then it says Plate, the + and the menu; no Draft and no In Plan; the Plan block says whether it counts"
-  },
-  {
-   "id": "AC22",
-   "title": "C · My portion of a recipe",
-   "text": "Given a recipe on the Plate for a meal, when I change a food or an amount, then the change belongs to this meal, the recipe stays as it is, nothing is added to My recipes, the app does not ask Update or Save as a new one, and one note says so, with Undo (16a, 16b)"
-  },
-  {
-   "id": "AC23",
-   "title": "C · A planned meal, opened again",
-   "text": "Given a planned meal's sheet in the Plan, when I tap Make it on the Plate, then that meal is on the Plate with the Plan block filled; a change is that meal's; there is no second plate, no item in My recipes and no note about a new plate (11a to 11c)"
-  },
-  {
-   "id": "AC24",
-   "title": "C · The Drafts of before",
-   "text": "Given Drafts stored by 0.4.16, when slice C runs on them, then each is in My recipes in the same place, with the mark No steps yet, or Recipe if it has steps; the plate that was on the Plate is still on it; plates set aside are still there; nothing is deleted or hidden (13a, 13b)"
-  },
-  {
-   "id": "AC25",
-   "title": "C · Crossing is my tap",
-   "text": "Given a meal in a day or a recipe in My recipes, when I use it for the other job (Make it a recipe from a meal; Plan it from a recipe), then the new one is made and the one I started from stays as it was; the app moves nothing by itself"
-  },
-  {
-   "id": "AC26",
-   "title": "A, B, C · Three languages",
-   "text": "Given Srpski and German at 360 px, when the blocks, the sheet, Recipe builder and the notes show, then every word fits in its row"
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the Plan block, Add foods and the sheet show, then every word fits in its row and Done stands clear of the bottom menu"
   }
  ],
- "checks": "Slice A: Middle, plus a test that an account stored by 0.4.16 is unchanged after it. Slice B: Full, with an account in memory; it writes recipes. Slice C: Full, with an account in memory, and a walkthrough that closes and opens the app after each new write; it changes where a plate is kept. Each slice: the unit tests, the build, a new walkthrough per criterion, the German sweep.",
+ "checks": "Middle: the unit tests, the build, a new walkthrough per criterion, the German sweep, and a test that an account stored by 0.4.16 is unchanged after it. No stored form changes; planning and clearing use the writes 0.4.16 makes.",
  "unchanged": [
-  "The ways to add foods and what each does: search, barcode, label, a photo, a past meal, a recipe. Only their place changes: all stand in Add foods (AC2).",
-  "On your plate: the PD card's numbers and four marks, Fit to my target under it, the foods. Changing Fit is DT384.",
-  "The day and slot sheet's content: its days, its slots and their words (not eaten, next, now), What is it? and What kind of moment?. What changes: its title, its first line, that it stays open after a tap, the cross on the chosen stripe, and Done.",
-  "The Pick a meal sheet in the Plan, and Create a new meal on the Plate (9b).",
-  "Coming from a slot in the Plan: the flow after Create a new meal on the Plate, with its button at the end of the Plate, as in 0.4.16.",
-  "A planned meal's sheet in the Plan: Swap and Make it on the Plate (11b).",
-  "A meal I ate: its page with Change it, Put it on the Plate again and Delete this meal. Its foods do not change (R1). Row 12.",
-  "A recipe's page below the Plan block: Prepare it, Edit recipe, the steps, sharing.",
-  "The shopping list's own sheet.",
-  "Empty plate, at the end of the Plate.",
-  "Sharing with members sends a copy; my edits do not reach it by themselves.",
-  "Today's own page: DT381."
+  "The top bar's tag, Draft and In Plan.",
+  "Save it to My recipes, the Steps card and Empty plate, at the end of the Plate.",
+  "On your plate: the line under the name, the PD card, Fit to my target with its line, the foods. The greyed Fit to my target on an empty plate that comes from the Plan stays too (DT384, B185).",
+  "What each way to add does: search, barcode, label, a photo, a past meal, a recipe. Only their place changes.",
+  "The sheet's content: its days, its slots and their words (not eaten, next, now), What is it? and What kind of moment?.",
+  "The flow from a slot in the Plan: Pick a meal, Create a new meal on the Plate, Goes into your plan, Put it in today's dinner (B185).",
+  "A recipe's page and its card What do you do with it? (DT385).",
+  "The Plan and its button Make a shopping list (DT385).",
+  "How a plate is stored and what the app files by itself (DT385)."
  ],
  "details": [
-  "15:17, 15:42 and 15:52, Coach Milan: are we ready to code; plan the release, a new chat codes, this chat keeps Fit; Opus will code it, so everything has to be clear and well defined, to code from the starting prompt only. So: four cases added (rows 9 to 13), three slices, the criteria sorted by slice, the model's new text per slice, and docs/to-build-dt383.md for the build chat.",
-  "19 December 2026, 11:36 to 11:42, Coach Milan, review of row 2: the empty state has to be defined for every block shown as a placeholder with a call to action, the same for the Plate, the Plan and Recipes; and where the traffic is biggest and the purpose of the app lies, it is there for selection on first load, with no extra tap. Yes to the redraw. So D16 has the empty-state rule; the empty Plate keeps Add foods open; the Recipe builder row appears with the first food; the lines of On your plate are back as the app has them (my pictures had changed the line under the name and hidden Fit's line); row 14 shows the Plate after A and after A and B on main 0.4.16. Row 2 is not confirmed yet.",
-  "19 December 2026, 11:58 and 12:57, Coach Milan on 2a to 2c: the blocks Empty plate and Add foods differ in their calls to action; they switch from one block to the other, and in 2c there is one option more. Checked on main 0.4.16: on the empty Plate, Photo of a meal or a pack and From my past meals stand in the block Your plate is empty, and From My recipes is not offered though I have recipes; with a food, all three stand in Add foods. I first told him the third option was only my picture; that was wrong, it is the app, for anyone who has a recipe. Yes to the redraw: Add foods owns every way to add, in both states; part of slice A. Rows 2, 3 and 5 are now drawn on main 0.4.16.",
-  "19 December 2026, 15:03 to 15:07, Coach Milan on 3b: it is not clear what happens after the tap on Dinner; Only on the Plate is gross as wording too and does not belong to the Plan, which is for planning, not for not planning; the tapped meal has to be unselected once selected; today that works by tapping it again, which is not visible, so make it visible and the second tap intuitive; change the background of Dinner and put an X at the end of the stripe once it is selected, a small check mark on the left optional; and that the sheet closes the moment I tap Dinner is already wrong: a user may tap by accident, and then what. Redrawn 15:16: the sheet stays open after a tap; the chosen stripe has the tint, the check and a cross at its end; the cross or a second tap clears it; Done, alone on the right at the end, closes the sheet. Only on the Plate is dropped. Row 3 is 3a to 3d (the sheet with Dinner chosen is 3c, the filled Plate is 3d; the Plan, which was 3d, is 5a, the same screen). Row 15 is 15a to 15d. Row 7 is 7a to 7d the same way, and the change to my portion, which was 7c to 7d, is row 16.",
-  "19 December 2026, 14:03 and 14:04, Coach Milan on 15b: Take it out is a bit gross as a call to action. Yes to my proposal: no button; one more choice at the end of the slots, Only on the Plate, in no day, marked while no slot is set. Redrawn 14:10 in 3b and 15b. Found while drawing, on main 0.4.16: a second tap on the chosen slot already takes the plate out of the plan (the row's label for screen readers says Take Dinner off); the sheet closes, the row Meal and day is empty again, the slot in the Plan is open again. Nothing on the screen says so. It stays, and the new choice uses the same write, so slice A adds no new kind of write for it.",
-  "19 December 2026, 13:24 and 13:37, Coach Milan on 3c: it is a cluttered block, let's keep it simple; change is under the pencil anyway; the whole sheet popping up is the bigger space to manage this job; so once meal and time are set there should be a possibility to unset, to take it out. Yes to the redraw. Redrawn 13:41: the filled Plan block is Dinner, its day, its time and the pen, no buttons; Take it out stands in the sheet, alone on its row on the right under the slots, only while a slot is set; row 15 has three screens. The label Change is dropped. D16: a filled block whose only action is to change what is in it carries the pen; actions that lead elsewhere are words on the right.",
-  "19 December 2026, 13:15, Coach Milan on row 3: Redraw. My check of row 3 on main 0.4.16 had found: my picture of 3c replaced the line under the name and hid Fit's line; the filled Plan block had only a pen icon while the filled Recipe builder block has worded buttons; nothing on the Plate takes a plate out of the plan again; the sheet's first line names the day and slot while it also asks what it is and what kind of moment. Redrawn 13:18: the filled Plan block has Change and Take it out in a row on the right (new labels, proposed); row 15 shows Take it out; 3c's lines are the app's again; the sheet is left as it is. To settle with the Go of A: Take it out on a meal I already ate removes it from that day, as Delete this meal does today; drawn only for a planned meal.",
-  "The slices. A, the Plan block: rows 3, 5, 7a to 7c and 9, and the Plan row of row 2. B, Recipe builder: rows 4, 8 and 10, screen 11b, and the Recipe builder row of rows 2 and 7d. C, nothing filed by itself: row 6, row 16, screen 11c, row 13, and the top bar of row 2. Row 12 is no change.",
-  "Order: A, then B, then C. Each is released by itself and leaves the app whole. A changes no stored form. B writes recipes as 0.4.16 does. C changes where a plate is kept and what the app files by itself.",
-  "Built from main 0.4.16. Branch dt382 is not merged and not continued: it is a reference for the + in the top bar, the row for the plate left, and the note after Edit recipe.",
-  "One word for crossing from a meal: Make it a recipe. It replaces Save it to My recipes on the Plate and Save in My recipes on a planned meal's sheet (B). Keep it as a recipe, drawn earlier, is not used.",
-  "New labels, proposed, final with the Go of their slice. A: Plan; Pick a day and a time slot, and it counts there; Plan it (the sheet's title); Which day and time slot?; Done (in the sheet); Shopping list; The foods of what you planned, for the next days; Make a list. B: Recipe builder (title and block); Add steps and portions, and keep it in My recipes; Make it a recipe; Done; No steps yet; in My recipes; Kept in My recipes. Steps can come any time; A change goes into {name}. Undo brings it back; {food} is out of {name}; Keep both. C: The plate before; {food} is out, for this meal. {name} in My recipes stays as it is; A meal of your day. A change here is this meal's.",
-  "For Coach Milan to decide before the Go of B: where Done leads (drawn: the recipe's page), and whether the Plate keeps my plate after Make it a recipe (drawn: yes, with the Recipe builder block filled).",
-  "For Coach Milan to decide before the Go of C: one plate before, or more. Drawn: one row, the plate before. 0.4.16 keeps up to eight plates set aside; C must show none of them less than 0.4.16 does.",
-  "To check in the code at the start of B: whether a meal planned from a recipe takes the edited recipe or keeps the one I planned. Whatever it is today stays; the note of 8c names a planned meal only if it changes with the edit.",
-  "What the checks cannot show, any slice: the same account on two real phones.",
-  "The screens are DT383.1a to DT383.16b on this board.",
-  "14:59 to 15:09, Coach Milan: 3c and 7c show Fit to my target differently; is it part of the Plan or of the meal against the target; before the PD block it is tricky, because the PD block holds the plate's numbers. Then: Fit should be a suggestion I can compare before anything changes on the plate; it may be nutritional or taste wise. Yes, a new ticket for Fit to my target; first update what belongs here.",
-  "Redrawn 15:09: Fit to my target is back under the PD card on every Plate screen, as in 0.4.16, and the Plan block holds only the slot. DT383 does not change Fit. How Fit works is DT384: a proposal I can compare and accept, with the place of Sized for your dinner (7c, above the PD card today) settled there.",
-  "14:45 and 14:46, Coach Milan: what is the best UX fit for the sheet's title; draw and I will see. Drawn on 3b and 7b: the title says Plan it, the words I tapped, and the first line under it says Which day and time slot? The rest of the sheet is as it is. Both are new labels, proposed.",
-  "14:33, Coach Milan: 2a and 2b are not consistent with the food selected and the food listed. Right: 2a marked the search and Rice, cooked, while 2b listed Chicken breast and Rice, which were set in, not tapped. Redrawn: row 2 is four screens from real taps, one tap per arrow: + Add on Salmon, cooked; + Add on Rice, cooked; the ✕ of Add foods. Every later row uses that same plate, Salmon and Rice.",
-  "A correction: the PD card's colour is its verdict against the plan (green High, blue fits), not plate against recipe, as I said at 10:20 and wrote on 4b. The PD card stays as it is on the Plate and in Recipe builder; 4b no longer forces a colour, and the card's line Not on the calculator is corrected.",
-  "14:22 and 14:23, Coach Milan on 7a: the block for planning does not look the same as the one on the Plate; they start the same steps, so they should be the same and strictly defined in the design system. Redrawn: 7a has the Plate's Plan block, 7b the Plate's day and slot sheet.",
-  "Design rule, proposed, for docs/rules/design.md with the Go: D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now, and at most two action points in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it.",
-  "The rule joins D14 (every PD card is one component) and D15 (every photo is one component). It is written into docs/rules/design.md only with the Go, and guarded by a walkthrough then.",
-  "12:59 to 13:08, Coach Milan: write action points in the blocks. It is not about meal and day but the Plan block, which associates directly with the Plan; and not about the steps but the Recipe builder block. Eat it sounds awful. The question is the intention: I ate it, I am about to eat it, or I plan to eat it; overall that is the Plan feature, a day and an exact time slot in the calendar. Draw. Think of the shopping list the same way.",
-  "One action point in the Plan block: Plan it. The slot I pick says the rest: behind me it is eaten and counts, the next one or one ahead is planned. The app does not ask for my intention.",
-  "The Recipe builder block is the door to Recipe builder. Steps are not written on the Plate (settles the question of 12:30).",
-  "The shopping list belongs to the Plan: it is made from what is planned in the coming days. Drawn as a block of the Plan (5a). On the Plate it is at most one line in the filled Plan block, later.",
-  "New labels, proposed: Pick a day and a time slot, and it counts there; Add steps and portions, and keep it in My recipes; Make it a recipe; Make a list; The foods of what you planned, for the next days.",
-  "13:08, Coach Milan: Today, the Plan, the Plate and My recipes each get an exact purpose and can show each other on each page as a block with its action points. The table Each page, its purpose and its blocks on the card is a first reading; Today's own page is DT381.",
-  "11:35, Coach Milan: a grouped block is not the natural place. Redrawn: each step where the eye already is. A meal and a day: the row at the top, as in 0.4.16. Keep it as a recipe: one button at the end of the foods. Shop for it: not on the Plate. So the page stays close to what people know.",
-  "11:34, Coach Milan on 7a: point to the job, not to Put it on the Plate; the Plate is a step in between and a tool. Redrawn: a recipe's page says Eat it or plan it. One set of job names across the app: Eat it or plan it, Prepare it, Edit recipe.",
-  "Coming from a meal in the Plan or on Today (Pick a meal), the next step is picked already: the Plate opens as that meal.",
-  "Shop for it moved off the Plate (11:35): shopping follows planning. The Plan has Make a shopping list, and a planned plate is in it (row 5, no change).",
-  "Portions and what is left over (I cook three, eat one, two wait) are the Plan's side and get a ticket of their own.",
-  "The top bar: a plain + and no tag. The title says where I am: Plate, or Recipe builder.",
-  "DT382 waits on its branch. Its Edit recipe part moves into Recipe builder (row 8); its New plate becomes the +; saving every plate into My recipes goes.",
-  "Chef Mealan's read of the food itself stays on the Plate. The read against the day (Nutrition, Your day) shows with the meal.",
-  "Row 1 is the app of main 0.4.16. The other pictures are the app as built on branch dt382, with the parts that do not exist yet set in."
+  "19 December 2026, 15:24 and 15:26, Coach Milan: this ticket is big; is it better to code what we approved already; if the first rows are independent we could go live with them; then we can move the rest to the new ticket. So DT383 is the Plate only, one Go and one release, 0.4.17. Everything else that was drawn under DT383 moved to DT385, as drawn.",
+  "Confirmed by him: row 2 on 19 December 13:07; rows 3 and 15 on 19 December 15:18. Since then the pictures of these rows were taken again with only this ticket's changes set in: the Recipe builder row, the + and the missing tag, which they showed before, are DT385's and stand on its board. What this ticket draws in them did not change.",
+  "Row 9, 19 December 15:33: Yes, draw it as it is today with only the block's look changed, and open the bug as its own ticket. Found on main 0.4.16: from a slot in the Plan the slot is an intention; the row says Goes into your plan and the meal is in the Plan only after Put it in today's dinner; with a food on, the Plate already says Planned, not eaten while the Plan shows the slot as open; leaving the Plate before the button drops the slot; the empty Plate shows a greyed Fit to my target. That is B185.",
+  "To ask him before the Go: what clearing a slot does to a meal already eaten. Drawn only for a planned one. In 0.4.16 a second tap on the chosen slot takes it off whatever its state; the build keeps that unless he says otherwise.",
+  "The sheet: found on main 0.4.16, the chosen row is .pcal-row.on with a check, and its label for screen readers is Take Dinner off; a second tap on it clears the slot, closes the sheet and opens the slot in the Plan again. The new cross uses that same write.",
+  "The cost he accepted: planning from the Plate takes one more tap, the tap on Done.",
+  "New labels, proposed, final with the Go: Plan; Pick a day and a time slot, and it counts there; Plan it (the block's action point and the sheet's title); Which day and time slot?; Done. The cross has a label for screen readers: Clear {slot}.",
+  "Dropped on the way, not to be built: buttons Change and Take it out on the block; a button Take it out in the sheet; a choice Only on the Plate in the sheet.",
+  "Product model: 3.7, one sentence of R9. Design rule D16 is written into docs/rules/design.md with this ticket; its parts about Recipe builder and Shopping list wait for DT385.",
+  "What the checks cannot show: the same account on two real phones.",
+  "The screens are DT383.1a to DT383.15d on this board: rows 1, 2, 3, 15 and 9."
  ]
 }
