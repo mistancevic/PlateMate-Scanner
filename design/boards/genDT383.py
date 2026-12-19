@@ -92,13 +92,13 @@ y = t.row(y, 2, "The Plate: what it is worth", "Confirmed, 19 December 13:07. On
   ("c", "n-2c", "Salmon and Rice", "new", "Both foods are listed, and the name line suggests Salmon &amp; Rice. Add foods is still the same block. I tap its ✕."),
   ("d", "n-2d", "The Plate, with its blocks", "new", N + "On your plate is as in 0.4.16: the line under the name, the PD card, Fit to my target with its line, the foods, + Add foods, Empty plate. Plan and Recipe builder are empty rows, each with its action point. Until I fill one, the plate is only here.")],
   ["+ Add, Salmon", "+ Add, Rice", "✕"])
-y = t.row(y, 3, "The Plan block", "Slice A: a day and a time slot", [
+y = t.row(y, 3, "The Plan block", "Confirmed, 19 December 15:18. Slice A: a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
   ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, and the line under it asks Which day and time slot? Done stands at the end, alone on the right. The days, the slots and the two questions are as they are. I tap Dinner."),
   ("c", "n-3c", "Dinner is chosen", "new", N + "the sheet stays open, so I see what my tap did: Dinner's stripe has the tint, a small check on the left and a cross at its end. A wrong tap is plain to see, and the cross takes it back. In 0.4.16 the sheet closed at this tap. I tap Done."),
   ("d", "n-3d", "A meal of Sunday's dinner", "new", N + "the Plan block is filled and stays simple: Dinner, its day and its time, and the pen, which opens the sheet again. The PD card is judged against dinner now. Every other line is as the app has it. The Plan shows the meal: 5a.")],
   ["Plan it", "Dinner", "Done"])
-y = t.row(y, 15, "A slot cleared again", "Slice A: I set the slot in the sheet, so I clear it in the sheet", [
+y = t.row(y, 15, "A slot cleared again", "Confirmed, 19 December 15:18. Slice A: I set the slot in the sheet, so I clear it in the sheet", [
   ("a", "n-15a", "Planned for dinner", "new", "The plate of 3d. I tap the pen of the Plan block."),
   ("b", "n-15b", "Plan it, the sheet", "new", "The sheet opens with Dinner chosen: the tint, the check, the cross. " + N + "I tap the cross. A tap on the stripe itself does the same."),
   ("c", "n-15c", "Nothing is chosen", "new", N + "the stripe is plain again and the sheet stays open, so I see it. I could pick another slot now. I tap Done."),

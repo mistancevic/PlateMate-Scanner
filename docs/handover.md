@@ -93,7 +93,8 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthrop
 - Screen ids moved, because each tap needs its screen. Row 3 is 3a to 3d: the sheet with Dinner chosen is 3c, the filled Plate is 3d. The Plan, which was 3d, is 5a, the same screen. Row 15, a slot cleared again, is 15a to 15d. Row 7 is 7a to 7d: the sheet with Dinner chosen is 7c, my portion on the Plate is 7d. The change to my portion, which was 7c to 7d, is row 16 (16a, 16b), slice C.
 - D16 has the rule for a sheet with choices. AC3 is the sheet; AC4 is A slot cleared again; AC6 names Done; AC for my portion names 16a, 16b. Still 26 criteria. docs/to-build-dt383.md follows, section 4, item 3.
 - The labels Only on the Plate, in no day, Take it out and Change are dropped. New here: Done in the sheet.
-- Row 3 with row 15 is not confirmed yet. Next after it: rows 5, 7, 9 of slice A.
+- Rows 3 and 15 are confirmed: his word at 15:18, Approved. The board says Confirmed, 19 December 15:18 on both. Confirmed so far: rows 2, 3, 15.
+- Row 5, my check on main 0.4.16, told to him at 15:25, waiting for his answer. The button Make a shopping list stands only in the Plan. Its sheet is titled Shopping lists, asks Which days is it for? with 1 day, 3 days, 7 days, and has the button Make shopping list 1; after that it shows the list with Copy the list and Finish the list. Once a list exists, the Plan's button says Shopping list 1, open. Found: (1) the board draws only the empty Shopping list block, no filled one; (2) D16 says a sheet's title repeats the action point that opened it, and here the action point is Make a list while the sheet says Shopping lists.
 
 ### State, 19 December 2026, 14:10 (DT383 review, row 3: Only on the Plate, a choice in the sheet, in the place of a button)
 
