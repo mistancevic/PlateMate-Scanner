@@ -8,6 +8,7 @@
 // minutes after the later of its mealtime and Cooked, and is never logged by itself. The meal set on the Plate survives
 // closing the app. The checks name the acceptance criteria of the board's agreement block: DT312 AC1 to AC17.
 // B178 (0.3.202, board B178): after I ate it › the app is closed and opened: no red message, the meal is there (AC1, AC4, AC5).
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const CE = require("./cook-eat.cjs");
 const { spawn } = require("node:child_process");
@@ -51,7 +52,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const tap = async (p, name) => { await p.getByRole("button", { name }).first().click(); await p.waitForTimeout(1100); };
   const addFood = async (p, n) => { await (await require("./more.cjs")(p)).fill(n); await p.waitForTimeout(500); await p.locator(".row-food").filter({ hasText: n }).first().getByRole("button", { name: /Add/ }).click(); await p.waitForTimeout(700); };
   const closeMore = async (p) => { const x = p.locator(".add-more-top button").first(); if (await x.count()) { await x.click(); await p.waitForTimeout(300); } };
-  const setMeal = async (p, meal) => { await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); await p.locator(".meal-line-open .pcal-row").filter({ hasText: new RegExp("^\\s*(✓\\s*)?" + meal) }).first().click(); await p.waitForTimeout(600); };
+  const setMeal = async (p, meal) => { await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); await p.locator(".meal-line-open .pcal-row").filter({ hasText: new RegExp("^\\s*(✓\\s*)?" + meal) }).first().click(); await p.waitForTimeout(600); await doneMeal(p); };
   // the Plate's main step: the one filled, pinned button
   // changed by DT364 B (0.3.219): a plate with steps is a recipe; its end is Save to My recipes and Prepare it › (.rb-prepare)
   const mainStep = (p) => p.locator(".plate-card > .plate-end > .prepare-it.pill-primary, .plate-card > .ways-out-col > .pill-primary, .plate-end-recipe .rb-prepare").first();
@@ -156,7 +157,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await strip.locator(".cs-main, .open-go").click(); await p.waitForTimeout(1500);
     // B177 (0.3.214): Which meal was it? is asked in the line on Today
     ok(/Which meal was it\?/.test(await body(p)) && await p.locator(".open-which .pcal-row").count() >= 3 && (await st(p)).feedback.length === 0, "DT312 AC11, B177 AC8: I ate it asks Which meal was it? in its line, before it logs");
-    await p.locator(".open-which .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(2200);
+    await p.locator(".open-which .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(2200); await doneMeal(p);
     s = await st(p); f = s.feedback.find((x) => x.status === "eaten");
     ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && (!f.recipeId || s.meals.some((m) => m.id === f.recipeId && m.draft)) && s.meals.filter((m) => !m.draft).length === 2 && s.meals.filter((m) => m.draft).length === 1, "DT312 AC11, changed by DT364 B: a tap on Lunch logs it as lunch; nothing is saved in My recipes by itself: the steps I wrote wait there as a Draft");
     await p.reload(); await p.waitForTimeout(1800); s = await st(p);

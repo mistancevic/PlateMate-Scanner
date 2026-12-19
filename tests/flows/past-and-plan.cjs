@@ -7,6 +7,7 @@
 // plate tomorrow's lunch.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: the meal line is the new one (the meal, then the day, date and time; Goes into your plan. for a meal to come; the words Planning and Eaten are gone from it). Which day? is gone: the calendar behind the pencil makes a plate tomorrow's lunch, and that plate has no Put it in button. A meal opened from Plan keeps Put it in Friday's dinner, as before.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -45,7 +46,7 @@ const PORT = "3322", U = `http://127.0.0.1:${PORT}`;
     await toPlan(); await day(/30/);
     await page.getByRole("button", { name: /^Dinner at .*pick a meal/ }).click(); await page.waitForTimeout(500);
     await page.getByRole("button", { name: /Create a new meal on the Plate/ }).click(); await page.waitForTimeout(1000);
-    const bar = async () => (await page.locator(".plan-line").first().innerText()).replace(/\s+/g, " ").replace(/^\s*meal and day\s*/i, "");
+    const bar = async () => (await page.locator(".plan-line").first().innerText()).replace(/\s+/g, " ").replace(/^\s*plan\s*/i, "");
     ok(await page.locator(".phase-bar").count() === 0 && /^Dinner Friday, 30 October, [\d:]+ Goes into your plan\.$/.test((await bar()).trim()), "DT230: no bar; changed by DT308.1: the meal line says Dinner, Friday, and that it goes into your plan: " + (await bar()).trim());
     ok(/Dinner Friday, 30 October, 20:00 Goes into your plan\./.test(await bar()) && await page.locator(".plan-line .plan-line-x").count() === 0 && await page.locator(".plan-line .plan-line-pen").count() === 1, "the line says the day and that it goes into your plan; changed by B150: with its pencil, no X");
     await addTwo();
@@ -86,7 +87,7 @@ const PORT = "3322", U = `http://127.0.0.1:${PORT}`;
     ok(await page.getByRole("radiogroup", { name: "Which day" }).count() === 0 && await page.locator(".meal-line-open .pcal-day").count() >= 4, "your calendar sits behind the pencil: the days on top (Which day? is gone)");
     await page.locator(".meal-line-open .pcal-day").filter({ hasText: /^Fri 30$/ }).click(); await page.waitForTimeout(300);
     ok(/nothing planned|planned:/.test(await page.locator(".meal-line-open .pcal-rows").innerText()), "tomorrow's meals say what is planned");
-    await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Lunch/ }).click(); await page.waitForTimeout(500);
+    await page.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*Lunch/ }).click(); await page.waitForTimeout(500); await doneMeal(page);
     ok(/^Lunch Friday, 30 October, [\d:]+$/.test((await bar()).trim()) && await page.locator(".meal-line-open").count() === 0, "the plate is now Friday's lunch; changed by DT371: the sheet closes and the line has no Goes into your plan.: " + (await bar()).trim());
     ok(await page.getByRole("button", { name: /^Put it in/ }).count() === 0, "a meal set with the pencil has no Put it in button; changed by B151: the pencil itself plans the plate once it has foods");
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));

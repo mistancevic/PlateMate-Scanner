@@ -58,7 +58,7 @@ seed.items = [];
   // a row opens the Plate for that slot, in eat mode
   await slotRow(/^Lunch, 08:00/).click(); await page.waitForTimeout(600);
   if (await page.locator(".rq-slot").count()) { await page.locator(".rq-slot").getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(600); }
-  ok(/^Lunch \w+, \d+ \w+, 08:00$/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "")) && await page.locator(".plan-line .plan-line-x").count() === 0, "changed by DT308.1 and B150: the Plate's line says Lunch, its day and 08:00, with its pencil and no X: " + (await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").replace(/^\s*meal and day\s*/i, ""));
+  ok(/^Lunch \w+, \d+ \w+, 08:00$/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*plan\s*/i, "")) && await page.locator(".plan-line .plan-line-x").count() === 0, "changed by DT308.1 and B150: the Plate's line says Lunch, its day and 08:00, with its pencil and no X: " + (await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").replace(/^\s*plan\s*/i, ""));
   ok(await page.locator(".title-input").inputValue() === "Morning skyr", "the meal's name is the title");
   ok(await page.getByRole("button", { name: /Put it in/ }).count() === 0, "no Put it in: this is eating, not planning");
   // a new name on the Plate reaches the recipe and the slot at once, before anything is saved (Milan, 11 October 2026)
@@ -77,7 +77,7 @@ seed.items = [];
   ok(await page.locator(".day-record").count() === 0, "no record yet, a slot is still to come");
   // a meal from outside: the Plate without a slot, saved: extra, Off the plan
   await require("./chef.cjs").toPlate(page, 0); /* changed by DT370 */ await page.waitForTimeout(500);
-  ok(/^Choose a meal and a day\b/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*meal and day\s*/i, "")), "changed by DT308.1: the Plate on its own has no meal set");
+  ok(/^Pick a day and a time slot\b/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*plan\s*/i, "")), "changed by DT308.1: the Plate on its own has no meal set");
   await page.getByRole("button", { name: /^Add$/ }).first().click(); await page.waitForTimeout(300);
   await cook(true);
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(500);

@@ -3,6 +3,7 @@
 // be read; the day empty). Here a phone opens with such a copy, as Coach Milan's backup of 29 November held it: three meals of
 // today without the field. The app reads it, shows no red message, gives each the empty taste and saves again (AC2, AC3).
 // Never rewrite these lines to fit a change: a stored copy the app wrote must always open.
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -51,7 +52,7 @@ const C = require("./cook-eat.cjs");
     ok(s.feedback.length === 3 && s.feedback.every((f) => f.taste === "") && s.meals.length === 2 && s.foods.length === stored.foods.length, `B178 AC2: nothing is lost: 3 meals, 2 recipes and ${stored.foods.length} foods, and each meal now has the empty taste`);
     // AC3: the phone saves again: one more meal, then the app closed and opened
     await p.goto(U + "/my-recipes/m-om"); await p.waitForTimeout(1500); await p.getByRole("button", { name: "Put it on the Plate" }).first().click(); await p.waitForTimeout(1100);
-    await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*(✓\s*)?Lunch/ }).first().click(); await p.waitForTimeout(600);
+    await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*(✓\s*)?Lunch/ }).first().click(); await p.waitForTimeout(600); await doneMeal(p);
     await C.all(p, {});
     s = await st();
     ok(s.feedback.length === 4 && s.feedback[0].slot?.slotId === "lunch" && s.feedback[0].taste === "", "B178 AC3: one more meal, cooked and logged with I ate it ›, is stored with the empty taste");

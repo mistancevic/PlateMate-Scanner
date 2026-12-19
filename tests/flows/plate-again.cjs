@@ -52,7 +52,7 @@ const PORT = "3608", U = `http://127.0.0.1:${PORT}`;
     s = await st(page);
     ok(/\/plate$/.test(page.url()) && s.items.map((i) => i.food.name).join() === "Chicken breast, cooked,Sweet potato fries,Green salad", "DT319 AC4: the Plate holds the meal's three foods");
     ok(s.title === "Chicken and sweet potato fries", "DT319 AC4: the copy comes with its name: " + s.title);
-    ok(!s.recorded && !s.plannedAt && /Choose a meal and a day/i.test(await page.locator(".meal-line").first().innerText()), "DT319 AC4: no meal set, bound to nothing: " + (await page.locator(".meal-line").first().innerText()).replace(/\s+/g, " "));
+    ok(!s.recorded && !s.plannedAt && /Pick a day and a time slot/i.test(await page.locator(".meal-line").first().innerText()), "DT319 AC4: no meal set, bound to nothing: " + (await page.locator(".meal-line").first().innerText()).replace(/\s+/g, " "));
     // a change on the copy: the chicken from 180 g to 250 g, on the Plate
     const box = await page.evaluateHandle(() => [...document.querySelectorAll("main input")].find((x) => x.value === "180"));
     await box.asElement().fill("250"); await box.asElement().press("Enter"); await page.waitForTimeout(900);

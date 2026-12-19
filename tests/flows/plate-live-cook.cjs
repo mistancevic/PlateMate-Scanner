@@ -57,7 +57,7 @@ const PORT = "3572";
   ok(await again.count() === 1, "AC9: the eaten Lunch opened from Today has its button to cook it again");
   await again.click(); await p.waitForTimeout(900);
   s = await h.st(p);
-  ok(s.items.length === 2 && !s.recorded && (await eaten(p)).length === 1 && /Choose a meal and a day/.test(await h.line(p)), "AC9: the foods are on the Plate as a new plate with no meal set, and Lunch stays as logged");
+  ok(s.items.length === 2 && !s.recorded && (await eaten(p)).length === 1 && /Pick a day and a time slot/.test(await h.line(p)), "AC9: the foods are on the Plate as a new plate with no meal set, and Lunch stays as logged");
   await p.context().close();
   // ---- AC5: a portion: Half of it on the meal's page, of a dish that makes 2
   p = await toToday(false);

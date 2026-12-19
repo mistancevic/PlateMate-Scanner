@@ -17,6 +17,7 @@
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -63,8 +64,8 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
   const chips = (page) => page.locator(".rv-eat .pa-opt");
   // changed by DT308.4 (0.3.157): with no meal set the read ends with What do you do with it?. Ate it opens the calendar with
   // the guess marked; a tap on it sets the meal, and the read goes on with Did you eat it?, as this story drew it
-  const line = async (page) => (await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*meal and day\s*/i, "");
-  const ateIt = async (page) => { await page.locator(".read-view .pe-ate").click(); await page.waitForTimeout(300); await page.locator(".read-view .pcal-row.on").click(); await page.waitForTimeout(500); };
+  const line = async (page) => (await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*plan\s*/i, "");
+  const ateIt = async (page) => { await page.locator(".read-view .pe-ate").click(); await page.waitForTimeout(300); await page.locator(".read-view .pcal-row.on").click(); await page.waitForTimeout(500); await doneMeal(page); };
   try {
     // ---- 1. to be informed: the Plate, the camera, the photo screen, the read, Done ----
     let { ctx, page } = await open();
@@ -76,7 +77,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ok(sent.length === 0 && await page.locator(".camera-ui").count() === 0 && await page.locator(".pa-screen").count() === 1, "b to c: a photo you take waits on the photo screen; nothing is read yet");
     const title = page.locator(".step-head input.title-input");
     ok(await page.locator(".step-head h2").count() === 0 && await title.inputValue() === "" && await title.getAttribute("placeholder") === "Untitled plate", "c: the meal's title takes the place of the question: still empty; changed by B150: it says Untitled plate");
-    ok(/^Choose a meal and a day\b/.test(await line(page)) && await page.locator(".plan-line-pen").count() === 1, "c: changed by DT308.1: the meal line says No meal selected, with its pencil");
+    ok(/^Pick a day and a time slot\b/.test(await line(page)) && await page.locator(".plan-line-pen").count() === 1, "c: changed by DT308.1: the meal line says No meal selected, with its pencil");
     let t = await txt(page, ".pa-screen");
     ok(/A photo taken now\./.test(t) && !/Whose plate/.test(t) && await page.locator(".pa-screen .pa-chip").count() === 0 && await page.locator(".pa-dish").count() === 0, "c: Chef Mealan says where the photo is from and asks nothing: no Ate at, Eating now, Just looking, no dish row");
     // Changed by story DT308 Release 2 (0.3.155, board Stories236, DT308.2): the photo screen is one card with the photo on top, as wide as the card
@@ -91,7 +92,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ok(st.photo.view === "read" && st.items.length === 2 && await page.locator(".read-view").count() === 1 && await title.inputValue() === "Pancakes with raspberries" && /Chef Mealan named it from your photo\./.test(await txt(page, ".step-head")), "d (changed by B150: under the title, Chef Mealan named it from your photo): the read alone, the title filled in: Pancakes with raspberries");
     t = await txt(page, ".read-view");
     ok(/Pancakes ~180 g/.test(t) && /Raspberries ~30 g/.test(t) && await page.locator(".read-view .readout").count() === 1 && t.includes("You said: " + YOU) && /Chef Mealan:/.test(t), "d: the photo's foods, always the result, what you said, and his word");
-    ok(/^Choose a meal and a day\b/.test(await line(page)) && /What do you do with it\? Save it Plan it Ate it Back to the photo$/.test(t.trim()) && await page.locator(".rv-eat, .rv-go").count() === 0, "d: changed by DT308.4: no meal is guessed, so the read ends with What do you do with it? Save it, Plan it, Ate it");
+    ok(/^Pick a day and a time slot\b/.test(await line(page)) && /What do you do with it\? Save it Plan it Ate it Back to the photo$/.test(t.trim()) && await page.locator(".rv-eat, .rv-go").count() === 0, "d: changed by DT308.4: no meal is guessed, so the read ends with What do you do with it? Save it, Plan it, Ate it");
     await ateIt(page);
     t = await txt(page, ".read-view");
     ok(/^Dinner \w+, \d+ \w+, 20:00$/.test(await line(page)) && /Main dish of your dinner/.test(t), "d: Ate it, then the marked meal: the dinner is set in the line, and his guess of the dish says Main dish of your dinner");
@@ -153,7 +154,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     await page.locator(".plan-line-pen").click(); await page.waitForTimeout(400);
     // changed by DT308.1 (0.3.157): the calendar behind the pencil: tomorrow, then its dinner; the tap closes it (no Done)
     await page.locator(".meal-line-open .pcal-day", { hasText: /^Tue 17$/ }).click(); await page.waitForTimeout(400);
-    await page.locator(".meal-line-open .pcal-row", { hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(500);
+    await page.locator(".meal-line-open .pcal-row", { hasText: /^\s*Dinner/ }).click(); await page.waitForTimeout(500); await doneMeal(page);
     // changed by DT371 (0.4.5, board Stories323): Meal and day is a sheet here too, and the tap on a meal is the last tap
     ok(await page.locator(".meal-line-open").count() === 0 && /^Dinner Tuesday, 17 November, 20:00$/.test(await line(page)), "behind the pencil: a tap on tomorrow's dinner sets it and closes the sheet: " + await line(page));
     ok(await page.locator(".pa-screen").count() === 1, "the photo waits while you set the day and the meal");
@@ -172,12 +173,12 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
 
     // ---- 6. a past day: a photo from yesterday fills in the meal line ----
     ({ ctx, page } = await open(photoAt(new Date("2026-11-15T19:40:00"))));
-    ok(/A photo from yesterday, 19:40, from Your photos\./.test(await txt(page, ".pa-screen")) && /^Choose a meal and a day\b/.test(await line(page)), "changed by DT308.5: a photo from yesterday does not fill in the meal line: No meal selected");
+    ok(/A photo from yesterday, 19:40, from Your photos\./.test(await txt(page, ".pa-screen")) && /^Pick a day and a time slot\b/.test(await line(page)), "changed by DT308.5: a photo from yesterday does not fill in the meal line: No meal selected");
     await toRead(page);
-    ok(await page.locator(".read-view").count() === 1 && await page.locator(".chef-ask").count() === 0 && /^Choose a meal and a day\b/.test(await line(page)) && await page.locator(".rv-chef").count() === 0, "the read, with no page asking about an old plate in front of it; still no meal set");
+    ok(await page.locator(".read-view").count() === 1 && await page.locator(".chef-ask").count() === 0 && /^Pick a day and a time slot\b/.test(await line(page)) && await page.locator(".rv-chef").count() === 0, "the read, with no page asking about an old plate in front of it; still no meal set");
     await page.locator(".read-view .pe-ate").click(); await page.waitForTimeout(300);
     ok(/Which meal\? From the photo, Sunday 19:40:/.test(await txt(page, ".read-view .plate-end")) && (await page.locator(".read-view .pcal-day.on").innerText()).trim() === "Sun 15" && /Dinner/.test(await page.locator(".read-view .pcal-row.on").innerText()), "Ate it: the calendar opens on the photo's day, yesterday, with the guess from the photo's time marked: Dinner");
-    await page.locator(".read-view .pcal-row.on").click(); await page.waitForTimeout(500);
+    await page.locator(".read-view .pcal-row.on").click(); await page.waitForTimeout(500); await doneMeal(page);
     ok(/^Dinner Sunday, 15 November, 20:00$/.test(await line(page)), "changed by B150: the tap sets yesterday's dinner in the line, at the meal's time, 20:00: " + await line(page));
     await chips(page).nth(0).click(); await page.waitForTimeout(300);
     await page.locator(".rv-done").click(); await page.waitForTimeout(1200);

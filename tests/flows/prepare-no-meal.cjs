@@ -9,6 +9,7 @@
 // Changed by DT371 (0.4.5, board Stories323; Coach Milan, Go 12 December 2026, 00:06; 08:14 Prepare it stays): Eat it ›
 // is gone; a plate ready to eat is eaten with the pencil. This walks a plate to cook, eggs and oats: Prepare it ›, the cook,
 // Cooked › to Today, and the meal is asked by I ate it › as before.
+const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const start = require("./plate157.cjs");
 const PORT = "3565";
 const CE = require("./cook-eat.cjs");
@@ -19,7 +20,7 @@ const CE = require("./cook-eat.cjs");
   // ---- D11: no meal set, Prepare it, then I ate it
   let p = await h.open({ foods: ["Egg", "Oats"] });
   const whole = Math.round((await h.st(p)).items.reduce((n, i) => n + i.grams, 0));
-  ok(/^Choose a meal and a day\b/.test(await h.line(p)), "D11, given: foods on the plate, no meal set");
+  ok(/^Pick a day and a time slot\b/.test(await h.line(p)), "D11, given: foods on the plate, no meal set");
   ok((await CE.start(p)) === "cook", "D11, changed by DT371: Prepare it › opens the cook");
   await CE.toEnd(p); await CE.cooked(p);
   ok(await p.locator(".pcal").count() === 0 && (await h.st(p)).feedback.length === 0 && /\/today$/.test(p.url()), "D11: Cooked › leads to Today: no meal was asked on the way, nothing is logged");
@@ -30,7 +31,7 @@ const CE = require("./cook-eat.cjs");
   ok((await cal.locator(".pcal-row.on").innerText()).replace(/\s+/g, " ").trim() === "✓ Dinner 20:00 · next", "D11: with the clock's guess, Dinner, marked");
   ok((await h.st(p)).feedback.length === 0, "D11: nothing is logged yet");
   // ---- D12: a tap on a meal
-  await h.row(p, "Dinner", ".open-which").click(); await p.waitForTimeout(2200);
+  await h.row(p, "Dinner", ".open-which").click(); await p.waitForTimeout(2200); await doneMeal(p);
   let s = await h.st(p);
   const card = s.feedback.find((f) => f.status === "eaten");
   ok(!!card && card.slot?.slotId === "dinner" && card.slot.date === "2026-11-15", "D12: logged: the meal on Today for the dinner I tapped");
@@ -44,7 +45,7 @@ const CE = require("./cook-eat.cjs");
 
   // ---- D13: a meal set with the pencil first
   p = await h.open({ foods: ["Egg", "Oats"] });
-  await p.locator(".plan-line-pen").click(); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(500);
+  await p.locator(".plan-line-pen").click(); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(500); await doneMeal(p);
   await CE.start(p); await CE.toEnd(p); await CE.cooked(p);
   ok(await CE.ate(p) === null && await p.locator(".eat-cal-only").count() === 0, "D13: a meal set with the pencil first: I ate it › asks nothing");
   s = await h.st(p);
