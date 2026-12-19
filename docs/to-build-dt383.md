@@ -7,7 +7,7 @@ This page says what to build, in which order, from where, and what is still his 
 ## 1. Where things are
 
 - The ticket: DT383, "The Plate is the calculator: a next step moves it into the day or into Recipe builder".
-- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.15c.
+- The board: Stories338 on the canvas, Page 6. Canvas artifact slug `e64aff2b-3860-4382-bfce-7c39eba82b65`. Screens DT383.1a to DT383.16b.
 - The board's text in the repo: `design/boards/ticketDT383.json` (story, criteria AC1 to AC26, unchanged, details) and `design/boards/genDT383.py` (the card, the note of every screen, the model table, the slices table). Read both in full before code.
 - The pictures: `design/boards/assetsDT383.json` maps a screen's picture to its file on the canvas. `design/boards/shotDT383.cjs` made them. In those pictures the new parts are set in by script; they show the look and the place, not working code.
 - The base of the pictures: rows 2, 3, 5 and 14 are drawn on main 0.4.16; rows 4 and 6 to 11 on the build of branch `dt382`. Row 14 shows the Plate after slice A and after A and B. Where a row drawn on the branch differs from these in a part that is not outlined, main is right.
@@ -41,7 +41,7 @@ Every slice: the unit tests, the build, a new walkthrough per criterion (named "
 
 ## 4. Slice A: the Plan block
 
-Criteria AC1 to AC9 and AC26. Screens 2a to 3d (the Plan row only), 15a to 15c, 5a, 5b, 7a to 7c, 9a to 9c.
+Criteria AC1 to AC9 and AC26. Screens 2a to 3d (the Plan row only), 15a to 15d, 5a, 5b, 7a to 7d, 9a to 9c.
 
 **Build**
 
@@ -53,8 +53,15 @@ Criteria AC1 to AC9 and AC26. Screens 2a to 3d (the Plan row only), 15a to 15c, 
    - Filled: label "PLAN", the meal ("Dinner"), its day and time ("Sunday, 15 November, 20:00"), and the pen (`.plan-line-pen`) at the top right, which opens the sheet again. No buttons on the block.
    - Every line the row shows today under the slot stays inside the filled block (for example "Goes into your plan.").
    - On the empty Plate, Add foods stays open as in 0.4.16; Photo and Plan are rows above it (2a). Nothing else on the Plate changes in A; 14a shows it.
-3. The day and slot sheet (`.meal-sheet`): its title says "Plan it" in the place of "Meal and day". A first line under the title says "Which day and time slot?". One thing is added to the sheet when it is opened from the Plate (AC4, 3b and row 15): a last choice after the slots, "Only on the Plate", with the small line "in no day", drawn like a slot row (`.pcal-row`). It carries the mark (`on`, the ✓) while no slot is set; otherwise the chosen slot carries it. A tap on it while a slot is set does exactly what a second tap on the chosen slot does in 0.4.16 (that row's label is "Take Dinner off"): the sheet closes, the plate is in no slot, the Plan block is the empty row, the plate stays on the Plate as it was, the slot in the Plan is open again. Use that same write; add no new one. The second tap on the chosen slot keeps working. The sheet opened from a recipe's page does not show this choice. Ask him before the Go of A whether this choice is offered for a meal already eaten; drawn only for a planned one. Nothing else in the sheet changes.
-4. On a recipe's page (`src/components/RecipePage.tsx`, `.rq-actions`): the card "What do you do with it?" gives way to the same Plan block, empty. Plan it opens the same sheet. When I pick a slot, the Plate opens with the recipe exactly as Put it on the Plate gives it in 0.4.16, with that slot set and the Plan block filled. Put it on the Plate is no longer on the page. Prepare it and Edit recipe stay where they are.
+3. The day and slot sheet (`.meal-sheet`), rows 3 and 15, AC3 and AC4.
+   - Its title says "Plan it" in the place of "Meal and day". A first line under the title says "Which day and time slot?".
+   - It stays open after a tap on a slot. In 0.4.16 it closes at that tap; Coach Milan, 15:07: that is already wrong, a user may tap by accident.
+   - The chosen slot's stripe (`.pcal-row.on`) keeps its tint and the small check on the left, and gets a cross at its right end, after the time, in the place of the status word. A tap on the cross, or on the stripe again, clears the choice; the stripe is plain and the sheet stays open. A tap on another slot moves the choice.
+   - The choice counts from the tap, with the write 0.4.16 makes at that tap; clearing uses the write 0.4.16 makes on the second tap (that row's label is "Take Dinner off"). Add no new stored form.
+   - "Done" stands alone on its own row on the right at the end of the sheet, clear of the bottom menu, and closes it. The ✕ at the top closes it too. Done only closes.
+   - Its days, its slots and their words, "What is it?" and "What kind of moment?" do not change.
+   - Ask him before the Go of A what clearing does to a meal already eaten; drawn only for a planned one.
+4. On a recipe's page (`src/components/RecipePage.tsx`, `.rq-actions`): the card "What do you do with it?" gives way to the same Plan block, empty. Plan it opens the same sheet. When I pick a slot and tap Done, the Plate opens with the recipe exactly as Put it on the Plate gives it in 0.4.16, with that slot set and the Plan block filled. Put it on the Plate is no longer on the page. Prepare it and Edit recipe stay where they are.
 5. In the Plan: the button Make a shopping list (`plan.makeAShoppingList`) becomes the Shopping list block, empty state: name "Shopping list", line "The foods of what you planned, for the next days.", action point "Make a list". It opens the same sheet as the button did.
 6. One Add foods block (AC2). In 0.4.16 the empty Plate shows Photo of a meal or a pack and From my past meals inside the block Your plate is empty, and does not offer From My recipes; once a food is on, all three stand in Add foods. Build: Add foods holds every way to add, with no food and with foods, in this order: Photo of a meal or a pack, From my past meals, From My recipes when I have any, the search, the list. The block Your plate is empty keeps its two lines and has no buttons. What each way does is not changed.
 7. Coming from a slot in the Plan (Pick a meal, then Create a new meal on the Plate): the Plate opens with the Plan block filled with that slot. Nothing else in that flow changes; its button at the end of the Plate stays as in 0.4.16.
@@ -69,7 +76,7 @@ Criteria AC1 to AC9 and AC26. Screens 2a to 3d (the Plan row only), 15a to 15c, 
 
 ## 5. Slice B: Recipe builder
 
-Criteria AC10 to AC18 and AC26. Screens 2d, 4a to 4c, 7c (the filled block), 8a to 8c, 10a to 10c, 11b.
+Criteria AC10 to AC18 and AC26. Screens 2d, 4a to 4c, 7d (the filled block), 8a to 8c, 10a to 10c, 11b.
 
 **Before the Go of B, ask him these two, one at a time.** They are drawn, not decided.
 1. Where Done leads. Drawn: the recipe's page (10a to 10b).
@@ -96,7 +103,7 @@ Criteria AC10 to AC18 and AC26. Screens 2d, 4a to 4c, 7c (the filled block), 8a 
 
 ## 6. Slice C: nothing is filed by itself
 
-Criteria AC19 to AC25 and AC26. Screens 2a (the top bar), 6a to 6c, 7d, 11a, 11c, 13a, 13b.
+Criteria AC19 to AC25 and AC26. Screens 2a (the top bar), 6a to 6c, 16a, 16b, 11a, 11c, 13a, 13b.
 
 **Before the Go of C, ask him this.** One plate before, or more. Drawn: one row, "The plate before". 0.4.16 keeps up to eight plates set aside (`later` in `src/onePlate.ts`). C must not show fewer of a person's plates than 0.4.16 shows.
 

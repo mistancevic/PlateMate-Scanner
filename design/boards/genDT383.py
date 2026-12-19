@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT383", json.load(open(f"{HERE}/assetsDT383.json")), json.load(open(f"{HERE}/sizesDT383.json")))
 tk = json.load(open(f"{HERE}/ticketDT383.json"))
 N = "<b>New:</b> "
-D16 = "D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now. A filled block whose only action is to change what is in it carries the pen at the top right, and the sheet behind the pen is where it is changed or undone; actions that lead somewhere else are words, at most two, in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it. Empty states follow one rule on every page (Coach Milan, 19 December): the line says what I get, never what is missing; the action point is the first step that fills it, named by its verb, and it always works, so a block that needs something that is not there yet appears when it is there; each page has one main job, and that job is open and ready on first load with no extra tap (on the Plate, Add foods; in the Plan, the slots; in Recipes, the list), while every other block waits as a row; filled, the row becomes the card in the same place."
+D16 = "D16. Every block that leads to another page is one component, on every screen. Its name is the page it leads to, in the word of the bottom menu: Plan, Recipe builder, Shopping list. By state, not by page: empty, it is one row, at least 60 high, a dashed border, corners 14, the tint: the name, one line saying what the step gives me, and one action point on the right. Filled, it is a card: what is in it now. A filled block whose only action is to change what is in it carries the pen at the top right, and the sheet behind the pen is where it is changed or undone; actions that lead somewhere else are words, at most two, in one row on the right. One picker per step: Plan it opens the same day and slot sheet from every page, and the sheet's title repeats the action point that opened it. A sheet with choices stays open after a tap: the chosen stripe shows the tint, a check on the left and a cross at its end, the cross or a second tap clears it, and Done, alone on its row on the right, closes the sheet. Empty states follow one rule on every page (Coach Milan, 19 December): the line says what I get, never what is missing; the action point is the first step that fills it, named by its verb, and it always works, so a block that needs something that is not there yet appears when it is there; each page has one main job, and that job is open and ready on first load with no extra tap (on the Plate, Add foods; in the Plan, the slots; in Recipes, the list), while every other block waits as a row; filled, the row becomes the card in the same place."
 metric = table(["", "As it is, 0.4.16", "New"], [
   ["Jobs on the Plate's one page", "4: calculate, eat or plan, make a recipe, edit a recipe", "1: calculate"],
   ["What the app files by itself", "A Draft in My recipes", "Nothing"],
@@ -39,9 +39,9 @@ model = table(["Slice", "", "3.6, written 17 December", "New text, written at th
   ["C, 3.9", "R9, the tag; the words My recipe, New", "My recipe while I edit one of mine, New for everything else.", "No tag. The title says where I am: Plate, or Recipe builder."],
   ["C, 3.9", "R11; the word New plate", "A plate is in My recipes from its first food. New plate opens an empty Plate.", "One plate at a time. + opens an empty Plate; one row, The plate before, brings it back until the first food. A plate is in My recipes only by Make it a recipe."]])
 slices = table(["Slice", "What I get", "Screens", "Stored data", "Checks"], [
-  ["A", "The Plan block on the Plate and on a recipe's page, one sheet titled Plan it, the Shopping list block in the Plan", "2a to 3d (the Plan row), 15a to 15c, 5a, 5b, 7a to 7c, 9a to 9c, 14a", "No form changes", "Middle, and 0.4.16's account unchanged"],
-  ["B", "Recipe builder as a screen of its own, the Recipe builder block, Make it a recipe, Done, Edit recipe with its note, No steps yet", "2b to 2d (the Recipe builder row), 4a to 4c, 7c (the filled block), 8a to 8c, 10a to 10c, 11b, 14b", "Writes recipes as 0.4.16 does", "Full, an account in memory"],
-  ["C", "Nothing is filed by itself: no Draft, no tag, + and The plate before, a change to my portion stays with the meal, a planned meal opens as itself", "2a (the top bar), 6a to 6c, 7d, 11a, 11c, 13a, 13b", "Changes where a plate is kept; the Drafts of before stay", "Full, an account in memory, close and open after each write"]])
+  ["A", "The Plan block on the Plate and on a recipe's page, one sheet titled Plan it, the Shopping list block in the Plan", "2a to 3d (the Plan row), 15a to 15d, 5a, 5b, 7a to 7d, 9a to 9c, 14a", "No form changes", "Middle, and 0.4.16's account unchanged"],
+  ["B", "Recipe builder as a screen of its own, the Recipe builder block, Make it a recipe, Done, Edit recipe with its note, No steps yet", "2b to 2d (the Recipe builder row), 4a to 4c, 7d (the filled block), 8a to 8c, 10a to 10c, 11b, 14b", "Writes recipes as 0.4.16 does", "Full, an account in memory"],
+  ["C", "Nothing is filed by itself: no Draft, no tag, + and The plate before, a change to my portion stays with the meal, a planned meal opens as itself", "2a (the top bar), 6a to 6c, 16a, 16b, 11a, 11c, 13a, 13b", "Changes where a plate is kept; the Drafts of before stay", "Full, an account in memory, close and open after each write"]])
 empties = table(["Block", "Empty, it shows", "Action point"], [
   ["On your plate (the Plate's main job)", "Your plate is empty. Add a food to see its PD and numbers. No buttons of its own", "None: Add foods is open below it"],
   ["Add foods (open on the empty Plate)", "Every way to add, the same with no food and with foods: Photo of a meal or a pack, From my past meals, From My recipes when I have any, the search, the list", "+ Add on a food"],
@@ -94,15 +94,16 @@ y = t.row(y, 2, "The Plate: what it is worth", "Confirmed, 19 December 13:07. On
   ["+ Add, Salmon", "+ Add, Rice", "✕"])
 y = t.row(y, 3, "The Plan block", "Slice A: a day and a time slot", [
   ("a", "n-3a", "The Plate", "new", N + "the empty Plan block: Pick a day and a time slot, and it counts there. I tap Plan it."),
-  ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, and the line under it asks Which day and time slot? One more choice ends the slots: Only on the Plate, in no day. It carries the mark now, so the sheet shows where the plate is. The rest is as it is. I tap Dinner."),
-  ("c", "n-3c", "A meal of Sunday's dinner", "new", N + "the Plan block is filled and stays simple: Dinner, its day and its time, and the pen. The pen opens the sheet, where I change the slot or take it out (row 15). The PD card is judged against dinner now. Every other line is as the app has it. I tap Plan."),
-  ("d", "n-3d", "The Plan", "new", "Dinner has it. Nothing was added to My recipes. " + N + "the shopping list is a block of the Plan (row 5).")],
-  ["Plan it", "Dinner", "Plan, in the bottom menu"])
-y = t.row(y, 15, "Out of the plan again", "Slice A: I set the slot in the sheet, so I take it back in the sheet", [
-  ("a", "n-15a", "Planned for dinner", "new", "The plate of 3c. I tap the pen of the Plan block."),
-  ("b", "n-15b", "Plan it, the sheet", "new", "The sheet as in 3b; Dinner carries the mark now. " + N + "I tap Only on the Plate, a choice like any slot. In 0.4.16 the only way was a second tap on Dinner, which nothing on the screen says; that tap still works."),
-  ("c", "n-15c", "Only on the Plate again", "new", "The sheet has closed. The Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
-  ["The pen", "Only on the Plate"])
+  ("b", "n-3b", "Plan it, the sheet", "new", N + "the title says Plan it, and the line under it asks Which day and time slot? Done stands at the end, alone on the right. The days, the slots and the two questions are as they are. I tap Dinner."),
+  ("c", "n-3c", "Dinner is chosen", "new", N + "the sheet stays open, so I see what my tap did: Dinner's stripe has the tint, a small check on the left and a cross at its end. A wrong tap is plain to see, and the cross takes it back. In 0.4.16 the sheet closed at this tap. I tap Done."),
+  ("d", "n-3d", "A meal of Sunday's dinner", "new", N + "the Plan block is filled and stays simple: Dinner, its day and its time, and the pen, which opens the sheet again. The PD card is judged against dinner now. Every other line is as the app has it. The Plan shows the meal: 5a.")],
+  ["Plan it", "Dinner", "Done"])
+y = t.row(y, 15, "A slot cleared again", "Slice A: I set the slot in the sheet, so I clear it in the sheet", [
+  ("a", "n-15a", "Planned for dinner", "new", "The plate of 3d. I tap the pen of the Plan block."),
+  ("b", "n-15b", "Plan it, the sheet", "new", "The sheet opens with Dinner chosen: the tint, the check, the cross. " + N + "I tap the cross. A tap on the stripe itself does the same."),
+  ("c", "n-15c", "Nothing is chosen", "new", N + "the stripe is plain again and the sheet stays open, so I see it. I could pick another slot now. I tap Done."),
+  ("d", "n-15d", "Not planned again", "new", "The Plan block is the empty row again, and the PD card says This plate. The plate and its foods are as they were. Dinner's slot in the Plan is open again. Nothing is deleted.")],
+  ["The pen", "The cross", "Done"])
 y = t.row(y, 4, "The Recipe builder block", "Slice B: the door to Recipe builder", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the empty Recipe builder block: Add steps and portions, and keep it in My recipes. I tap Make it a recipe."),
   ("b", "n-4b", "Recipe builder", "new", N + "its own screen, and Recipes is lit in the bottom menu. The Steps card and how many it makes. No Meal and day, no Fit to my target. It is in My recipes from this tap. I tap Recipes."),
@@ -118,12 +119,16 @@ y = t.row(y, 6, "No next step, and another plate", "Slice C: nothing is filed by
   ("c", "n-6c", "It is back", "new", "The plate is on the Plate as I left it. It was in no list and made no item.")],
   ["+", "The row"])
 y = t.band(y, "Crossing is always my tap: a recipe for today, and a recipe changed for good", 4)
-y = t.row(y, 7, "A recipe for today, a bit different", "Slice A: 7a to 7c. The filled Recipe builder block in 7c is B. The note in 7d is C", [
+y = t.row(y, 7, "A recipe for today", "Slice A. The filled Recipe builder block in 7d is slice B", [
   ("a", "n-7a", "Lentil soup", "new", N + "the same Plan block as on the Plate (3a), in the place of the card What do you do with it? Same name, same line, same action point. Put it on the Plate is gone: the Plate is the tool, not the job. I tap Plan it."),
-  ("b", "n-7b", "Plan it, the sheet", "new", N + "the same sheet as from the Plate (3b), with the same title Plan it and the same line, in the place of the chooser that unfolded inside the card. One picker for one step. I tap Dinner."),
-  ("c", "n-7c", "My portion, on the Plate", "new", N + "the Plate opens by itself for my portion. Plan is filled with Dinner. Recipe builder is filled: Lentil soup, 4 steps, makes 3, with Edit recipe and Prepare it. Sized for your dinner is as it is (its place: DT384). A change here is for this meal only. I swipe the olive oil to the right."),
-  ("d", "n-7d", "The olive oil is out", "new", N + "the name stays Lentil soup. One note: out for this meal, the recipe stays as it is, Undo. No Lentil soup, 2, and nothing new in My recipes. The day keeps what I ate.")],
-  ["Plan it", "Dinner", "Swipe Olive oil to the right"])
+  ("b", "n-7b", "Plan it, the sheet", "new", N + "the same sheet as from the Plate (3b), with the same title, line and Done, in the place of the chooser that unfolded inside the card. One picker for one step. I tap Dinner."),
+  ("c", "n-7c", "Dinner is chosen", "new", "As in 3c: the stripe has the tint, the check and the cross, and the sheet stays open. I tap Done."),
+  ("d", "n-7d", "My portion, on the Plate", "new", N + "the Plate opens by itself for my portion. Plan is filled with Dinner. Recipe builder is filled: Lentil soup, 4 steps, makes 3, with Edit recipe and Prepare it. Sized for your dinner is as it is (its place: DT384).")],
+  ["Plan it", "Dinner", "Done"])
+y = t.row(y, 16, "My portion, a bit different", "Slice C: the change stays with the meal", [
+  ("a", "n-16a", "My portion, on the Plate", "new", "The Plate of 7d. A change here is for this meal only. I swipe the olive oil to the right."),
+  ("b", "n-16b", "The olive oil is out", "new", N + "the name stays Lentil soup. One note: out for this meal, the recipe stays as it is, Undo. No Lentil soup, 2, and nothing new in My recipes. The day keeps what I ate.")],
+  ["Swipe Olive oil to the right"])
 y = t.row(y, 8, "Edit recipe opens Recipe builder", "Slice B: the change goes in, one note says what it touched", [
   ("a", "n-8a", "Lentil soup", "same", "The recipe's page, further down. I tap Edit recipe."),
   ("b", "n-8b", "Recipe builder", "new", N + "the title says Recipe builder and Recipes is lit. The line under the name: a change goes into Lentil soup, Undo brings it back. I swipe the olive oil to the right."),
@@ -158,7 +163,7 @@ y = t.row(y, 14, "The Plate after each slice", "on main 0.4.16, so what stays is
   ("b", "a-14b", "After slices A and B", "new", N + "the Recipe builder row stands where Save it to My recipes stood. The tag is still there; it goes with C. Rows 2, 3 and 5 are on main 0.4.16 too. Rows 4 and 6 to 11 were drawn on the build of branch dt382: where they differ from these in a part that is not outlined, these are right.")],
   [None])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "5400")); agreeH = int(os.environ.get("AGREE_H", "4700"))
+cardH = int(os.environ.get("CARD_H", "5600")); agreeH = int(os.environ.get("AGREE_H", "5000"))
 W = max(t.X(4) - 90 + 40 + 36, 1986)
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement, by slice: what gets built. A Go is per slice: A, then B, then C.</div>')
