@@ -8,7 +8,7 @@
   {
    "id": "AC1",
    "title": "A · The Plan block, empty",
-   "text": "Given the Plate with no slot chosen, when I look where the row Meal and day was, then there is the Plan block: one row with the name Plan, the line Pick a day and a time slot, and it counts there, and the action point Plan it on the right (2a, 3a)"
+   "text": "Given the Plate with no slot chosen, when I look where the row Meal and day was, then there is the Plan block: one row with the name Plan, the line Pick a day and a time slot, and it counts there, and the action point Plan it on the right; on the empty Plate, Add foods is open as in 0.4.16, with Photo and Plan as rows above it (2a, 3a, 14a)"
   },
   {
    "id": "AC2",
@@ -43,7 +43,7 @@
   {
    "id": "AC8",
    "title": "B · The Recipe builder block, empty",
-   "text": "Given a plate that is no recipe, when I look at the end of the Plate, then the Recipe builder block stands in the place of Save it to My recipes: the line Add steps and portions, and keep it in My recipes, and the action point Make it a recipe (2d, 4a)"
+   "text": "Given a plate with at least one food that is no recipe, when I look at the end of the Plate, then the Recipe builder block stands in the place of Save it to My recipes: the line Add steps and portions, and keep it in My recipes, and the action point Make it a recipe; on an empty Plate the block is not there, and it appears with the first food (2a, 2b, 4a, 14b)"
   },
   {
    "id": "AC9",
@@ -143,6 +143,7 @@
  ],
  "details": [
   "15:17, 15:42 and 15:52, Coach Milan: are we ready to code; plan the release, a new chat codes, this chat keeps Fit; Opus will code it, so everything has to be clear and well defined, to code from the starting prompt only. So: four cases added (rows 9 to 13), three slices, the criteria sorted by slice, the model's new text per slice, and docs/to-build-dt383.md for the build chat.",
+  "19 December 2026, 11:36 to 11:42, Coach Milan, review of row 2: the empty state has to be defined for every block shown as a placeholder with a call to action, the same for the Plate, the Plan and Recipes; and where the traffic is biggest and the purpose of the app lies, it is there for selection on first load, with no extra tap. Yes to the redraw. So D16 has the empty-state rule; the empty Plate keeps Add foods open; the Recipe builder row appears with the first food; the lines of On your plate are back as the app has them (my pictures had changed the line under the name and hidden Fit's line); row 14 shows the Plate after A and after A and B on main 0.4.16. Row 2 is not confirmed yet.",
   "The slices. A, the Plan block: rows 3, 5, 7a to 7c and 9, and the Plan row of row 2. B, Recipe builder: rows 4, 8 and 10, screen 11b, and the Recipe builder row of rows 2 and 7c. C, nothing filed by itself: row 6, screens 7d and 11c, row 13, and the top bar of row 2. Row 12 is no change.",
   "Order: A, then B, then C. Each is released by itself and leaves the app whole. A changes no stored form. B writes recipes as 0.4.16 does. C changes where a plate is kept and what the app files by itself.",
   "Built from main 0.4.16. Branch dt382 is not merged and not continued: it is a reference for the + in the top bar, the row for the plate left, and the note after Edit recipe.",
@@ -152,7 +153,7 @@
   "For Coach Milan to decide before the Go of C: one plate before, or more. Drawn: one row, the plate before. 0.4.16 keeps up to eight plates set aside; C must show none of them less than 0.4.16 does.",
   "To check in the code at the start of B: whether a meal planned from a recipe takes the edited recipe or keeps the one I planned. Whatever it is today stays; the note of 8c names a planned meal only if it changes with the edit.",
   "What the checks cannot show, any slice: the same account on two real phones.",
-  "The screens are DT383.1a to DT383.13b on this board.",
+  "The screens are DT383.1a to DT383.14b on this board.",
   "14:59 to 15:09, Coach Milan: 3c and 7c show Fit to my target differently; is it part of the Plan or of the meal against the target; before the PD block it is tricky, because the PD block holds the plate's numbers. Then: Fit should be a suggestion I can compare before anything changes on the plate; it may be nutritional or taste wise. Yes, a new ticket for Fit to my target; first update what belongs here.",
   "Redrawn 15:09: Fit to my target is back under the PD card on every Plate screen, as in 0.4.16, and the Plan block holds only the slot. DT383 does not change Fit. How Fit works is DT384: a proposal I can compare and accept, with the place of Sized for your dinner (7c, above the PD card today) settled there.",
   "14:45 and 14:46, Coach Milan: what is the best UX fit for the sheet's title; draw and I will see. Drawn on 3b and 7b: the title says Plan it, the words I tapped, and the first line under it says Which day and time slot? The rest of the sheet is as it is. Both are new labels, proposed.",
