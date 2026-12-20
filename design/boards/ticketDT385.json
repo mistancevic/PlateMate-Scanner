@@ -108,7 +108,7 @@
   {
    "id": "AC21",
    "title": "Recipe builder · All that makes it",
-   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods; with no food yet it is a placeholder, greyed, with the line that it needs a food first and its action Add foods, which closes the box and opens the food search; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4f, 5c)"
+   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods; with no food yet its tile is a placeholder, Chef Mealan's hat with the action Add foods, which closes the box and opens the food search, and no button is added to the box; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4f, 5c)"
   },
   {
    "id": "AC22",
