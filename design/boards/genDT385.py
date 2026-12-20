@@ -48,31 +48,36 @@ card = [
 ]
 t.card("One place to build a recipe, and a list with only my recipes", card)
 y = 30
-y = t.band(y, "The app as it is, main 0.4.19", 4)
+y = t.band(y, "The app as it is, main 0.4.19", 7)
 y = t.row(y, 1, "I change a recipe while a plate is open", "", [
-  ("a", "w-a", "The Plate", "now", "Salmon and rice, to see the numbers. Then I remember my lentil soup. I tap Recipes, Lentil soup, Edit recipe."),
-  ("b", "w-c", "The Plate again", "now", "My plate is gone from here. A message of five lines says where it is. I take the olive oil out."),
-  ("c", "w-d", "The end of the page", "now", "The change is not in my recipe yet. The app asks: Update my recipe, or Save as a new one. I tap Recipes."),
-  ("d", "w-e", "My recipes", "now", "A Draft I never asked for stands above my soup.")],
-  ["Recipes, Lentil soup, Edit recipe", "Swipe Olive oil to the right", "Recipes"])
+  ("a", "w-a", "The Plate", "now", "Salmon and rice, to see the numbers. Then I remember my lentil soup. I tap Recipes."),
+  ("b", "w-b2", "Recipes", "now", "I tap Lentil soup."),
+  ("c", "n-5a", "Lentil soup", "now", "I tap Edit recipe, at the end of the page."),
+  ("d", "w-c", "The Plate again", "now", "My plate is gone from here. A message of five lines says where it is. I take the olive oil out."),
+  ("e", "w-d", "The olive oil is out", "now", "The change is not in my recipe yet. At the end the app asks: Update my recipe, or Save as a new one. I tap Recipes."),
+  ("f", "w-e", "My recipes", "now", "A Draft I never asked for stands above my soup.")],
+  ["Recipes", "Lentil soup", "Edit recipe", "Swipe Olive oil to the right", "Recipes"])
 y = t.row(y, 2, "I write a new recipe", "", [
   ("a", "w-f", "Recipes", "now", "Add a recipe is open. I tap New recipe."),
   ("b", "w-g", "The Plate", "now", "I asked for a recipe and I am on the Plate, with Plan it and the tag Draft. Nothing here says Recipe builder.")],
   ["New recipe"])
-y = t.band(y, "New, first release: Recipe builder", 4)
-y = t.row(y, 3, "I write a new recipe", "", [
+y = t.band(y, "New, first release: Recipe builder", 7)
+y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in the note", [
   ("a", "n-3a", "Recipes", "same", "As 2a. I tap New recipe."),
-  ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. The foods stand under In this recipe. It is in My recipes from the first food."),
-  ("c", "n-3c", "Filled", "new", "A name, three foods, makes 2, three steps. It saved itself on the way. I tap Done."),
-  ("d", "n-3d", "The recipe's page", "same", "The page as it is today.")],
-  ["New recipe", "I write it", "Done"])
+  ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. The foods stand under In this recipe. I type the name, Salmon bowl, and tap + Add on Salmon."),
+  ("c", "n-3c", "Salmon is in", "new", N + "it is in My recipes from this tap. The food says Added, where the Plate says On plate. I tap + Add on Rice. (Chef Mealan's line calls it a meal: DT356.)"),
+  ("d", "n-3d", "Rice is in", "new", "Two foods. I tap the ✕ of Add foods."),
+  ("e", "n-3e", "The steps", "new", "The list is closed. I type 2 servings and the first step, and tap + Add a step."),
+  ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Done, on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
+  ("g", "n-3g", "The recipe's page", "same", "The page as it is today.")],
+  ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
 y = t.row(y, 4, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. I tap Make it a recipe."),
   ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. The steps can wait. I tap Done."),
   ("c", "n-4c", "The recipe's page", "new", N + "the mark No steps yet, in the place of Meal. I tap Plate."),
   ("d", "n-4d", "My plate", "new", N + "it is as I left it. The row now names the recipe, with Edit recipe. (The tag Draft goes with the second release.)")],
   ["Make it a recipe", "Done", "Plate"])
-y = t.row(y, 5, "I change a recipe while a plate is open", "The same job as row 1", [
+y = t.row(y, 5, "I change a recipe while a plate is open", "The same job as row 1, from 1c on. Salmon and rice are on the Plate", [
   ("a", "n-5a", "Lentil soup", "same", "The page as it is. I tap Edit recipe, at its end."),
   ("b", "n-5b", "Recipe builder", "new", N + "no message, because my plate did not move. I take the olive oil out."),
   ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup. The line of today also says that step 2 still names the oil. Undo, or Keep both if I want two soups. I tap Done."),
@@ -83,7 +88,7 @@ y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
   ("b", "n-8a", "The meal", "new", N + "Make it a recipe, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
   ("c", "n-4b", "Recipe builder", "new", "The same screen as 4b. The dinner stays in its day.")],
   ["Salmon &amp; Rice", "Make it a recipe"])
-y = t.band(y, "New, second release: only what I keep", 4)
+y = t.band(y, "New, second release: only what I keep", 7)
 y = t.row(y, 7, "I only wanted the numbers", "", [
   ("a", "n-6a", "The Plate", "new", N + "no tag, and a + beside the menu. I tap it."),
   ("b", "n-6b", "An empty Plate", "new", N + "my plate waits in Saved for later, the block the Plate has today. It stays until I remove it. I tap Continue."),
@@ -101,8 +106,8 @@ y = t.row(y, 9, "The Drafts I have already", "", [
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "2000")); agreeH = int(os.environ.get("AGREE_H", "1530"))
-W = max(t.X(4) - 90 + 40 + 36, 1986)
+cardH = int(os.environ.get("CARD_H", "2000")); agreeH = int(os.environ.get("AGREE_H", "1270"))
+W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
