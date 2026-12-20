@@ -76,12 +76,14 @@ y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in th
   ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Add photos to the steps is here, at the steps. Then Delete recipe, and Done, alone on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
   ("g", "n-3g", "The recipe's page", "new", N + "the page only uses the recipe: the photo if there is one, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. What builds it is in Recipe builder (3b, 3f).")],
   ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
-y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. One tap per arrow", [
+y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. One tap per arrow (Coach Milan 23:06: Draw one with no food is a placeholder, not the action)", [
   ("a", "p-a", "Recipe builder", "new", "The photo row is the Plate's: one row, Add a photo (D15). I tap it."),
-  ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component: Camera, My photos, Draw one. Chef Mealan draws from the foods, and there are none yet, so the line says Draw one takes me to add the first one. I tap Draw one."),
-  ("c", "p-c", "The first food", "new", N + "the box closes, the food search is ready with the keyboard, and Chef Mealan says: add the first food, and I draw Salmon bowl. I tap + Add on Salmon."),
-  ("d", "p-d2", "The drawing", "new", N + "the drawing comes by itself, because I asked for it in 4b. It stands where the row was, as my own photo would, marked Drawn by Chef Mealan. (A stand-in picture: the board draws no AI.) With foods, Draw one in the box draws at once.")],
-  ["Add a photo", "Draw one", "+ Add, Salmon"])
+  ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component: Camera, My photos, Draw one. With no food, Draw one is a placeholder: shown greyed, it does nothing. Its line says it needs a food first, and its action is Add foods, on the right. I tap Add foods."),
+  ("c", "p-c", "Foods", "new", N + "the box closes and the food search is ready, with the keyboard. I tap + Add on Salmon."),
+  ("d", "p-d", "Recipe builder", "new", "Salmon is in, with its PD and numbers. The photo row is still Add a photo. I tap it."),
+  ("e", "p-e", "Add a photo", "new", N + "now Draw one is active, with the day's limit: Chef Mealan draws it from the foods, today 0 of 10. I tap Draw one."),
+  ("f", "p-f", "The drawing", "new", N + "the drawing stands where the row was, as my own photo would, marked Drawn by Chef Mealan. (A stand-in picture: the board draws no AI.)")],
+  ["Add a photo", "Add foods", "+ Add, Salmon", "Add a photo", "Draw one"])
 y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. The foods make it a dish already; what the tool adds is the steps, so the action says Add steps. I tap it."),
   ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. The steps can wait. I tap Done."),
