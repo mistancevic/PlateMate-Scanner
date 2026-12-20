@@ -269,7 +269,7 @@
     },
     {
       "id": "B186",
-      "title": "Replace it and Not after all delete an eaten meal, and what I added to it, for good",
+      "title": "Replace it, Not after all and Undo delete a meal I ate, and what I added to it, for good",
       "epic": "plate",
       "state": "next",
       "board": "Stories341",
@@ -277,7 +277,8 @@
       "story": "When I take a meal I ate out of my day, I want it kept with everything I added to it, so that one tap never costs me my own notes and photos.",
       "why": "Found while building DT383, told to Coach Milan with the merge report of 0.4.17. 19 December 2026, 21:49: yes, open the bug for Replace it and Later today and draw it; it is next, checks Full.",
       "open": [
-        "20 December 2026, 01:15: row 8 redrawn without the bin; waits for his look at rows 6 to 8, then the Go. Coach Milan, 01:10: this is just the status of the assigned meal to a specific time slot; why would status be in the bin? 01:11: Yes. Emptying a slot takes away the slot; the meal stays stored with its note, taste and photo.",
+        "20 December 2026, 01:30: one rule for every new row (4 to 9); waits for his look, then the Go. Coach Milan, 01:19: double check other flows and rows; it seems that row 5 has the same wrong approach. Rows 4 and 5 had it, and the cross built in 0.4.17 too (row 9, new). Replace it, the cross and emptying take away the slot; the meal stays with its note, taste and photo and is found in From my past meals; the bin is for Delete alone.",
+        "20 December 2026, 01:15: row 8 redrawn without the bin. Coach Milan, 01:10: this is just the status of the assigned meal to a specific time slot; why would status be in the bin? 01:11: Yes. Emptying a slot takes away the slot; the meal stays stored with its note, taste and photo.",
         "20 December 2026, 01:05: rows 6 and 7 redrawn, row 8 new; waits for his look, then the Go. Coach Milan, 00:08: in rows 6 and 7 the meal only changes status; why the bin; can the note, taste and photo stay on the meal itself, so only Replace it uses the bin? 00:59: Yes, redraw rows 6 and 7 this way. Now Undo and Not after all leave the meal planned in its slot with all that was added; the bin is for Replace it.",
         "20 December 2026, 00:04, Coach Milan: rows 4 to 7 approved as drawn, Undo on Today included. Rows 4 and 5 stay confirmed.",
         "Drawn 19 December 2026 as board Stories341, canvas Page 6, every picture on main 0.4.17. Waits for his look, then the Go. Tested: after Replace it, after Not after all (it was called Later today, a button that no longer exists) and after Undo on Today the eaten meal, its note, taste and photo are gone for good and the bin is empty; after Replace it and the cross the old meal is not back. Undo on Today was not in his words: proposed to go with the other two. The idea: one rule for every way out of the day, the bin, and the cross after Replace it brings the old meal back. No new words. Model: one sentence of R9. Checks Full. Would be 0.4.18."
