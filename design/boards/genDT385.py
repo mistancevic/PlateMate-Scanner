@@ -43,6 +43,7 @@ card = [
   ("Two places", where),
   ("One block for one step", "Coach Milan, 20 December, 20:28 to 20:50: we have the Recipe builder block; we have a block for the plan; Make it a recipe is not quite true, the foods make it a kind of recipe already, and the tool is for adding steps. So both blocks look the same everywhere and keep their place: Plan over the PD card, on the Plate and on a recipe's page; Recipe builder at the end of every plate with foods. Its action follows the dish: Add steps while it has none, Edit recipe once it has."),
   ("Building in Recipe builder, using on the page", "20:44 and 20:50: 3g had more than 3f, though 3f is Recipe builder. So what changes the recipe is in Recipe builder: the photos and the cover, Add photos to the steps, Delete recipe. What uses it stays on its page: the photo to look at, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. Photos taken while cooking still go to their steps by themselves. 21:29 to 21:50: Good for leaves both: it only steers which dish Fill the open slots suggests for which slot, so it is the Plan's to learn from where I plan a dish (DT389); what was set stays stored and counts. 21:05 to 21:19: with no photo, Recipe builder has the Plate's Add a photo row (D15: one photo component); the card No photo yet goes. 22:14 to 22:20: Chef Mealan's drawing is a way to a photo, so it is behind Add a photo: the row stays one action (D15), and its tap opens the small box of Add a recipe, the same component, with Camera, My photos and Draw one; with no food yet, Draw one leads to the food search, as an empty block's action leads to the step that fills it (D16)."),
+  ("One Foods block", "23:40 and 23:41: the foods, Add foods and its search were not one block; with no food, a bare Search a food to add, and the PD card held a link. Now one Foods block in In this recipe. With no food: Foods, the line No foods yet. Add a food to see its PD and numbers., and Add foods open in it, the Plate's ways in the same order, with no ✕ (the empty-state rule, D16). With foods: Foods · N, the list, then Add foods in the same block; its ✕ folds it to + Add foods, still in the block. The PD card keeps only its dashes. Makes waits for the first food. The Plate keeps its own look in this ticket."),
   ("Makes is the cook's count, not a step", "23:28 to 23:32: 5b looked as if it had steps, and later not: the Steps block held Makes 4 servings and the hint Whisk the eggs with the milk. Makes is how many servings the whole recipe gives, the same for everyone (model row Table), so it is a row of its own in In this recipe, under the PD card that says The whole recipe, with each serving and For your goal under it. One block, one step; the PD card stays the Plate's. Steps holds only the steps, and its empty field says Write the first step. The Recipe builder block on the Plate says Add steps, and keep it in My recipes."),
   ("No Plan block in Recipe builder", "Coach Milan, 22:35: yes. A dish still being written has nothing to plan. Done opens its page, where Plan it is the first block under the photo."),
   ("Put it on the Plate goes", "20:30: what to put on the Plate, if this is the plate already? Plan it opens the Plate by itself, with my portion in the slot I picked. To try a recipe with no slot: the Plate, Add foods, From My recipes."),
@@ -70,7 +71,7 @@ y = t.row(y, 2, "I write a new recipe", "", [
 y = t.band(y, "New, first release: Recipe builder", 7)
 y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in the note", [
   ("a", "n-3a", "Recipes", "same", "As 2a. I tap New recipe."),
-  ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. It holds all that makes the recipe. With no photo, the Add a photo row (D15). Makes is a row under the numbers. I type the name, Salmon bowl, and tap + Add on Salmon."),
+  ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. It holds all that makes the recipe. With no photo, the Add a photo row (D15). Foods is one block: No foods yet, and Add foods open in it, with every way. I type the name, Salmon bowl, and tap + Add on Salmon."),
   ("c", "n-3c", "Salmon is in", "new", N + "it is in My recipes from this tap. The food says Added, where the Plate says On plate. I tap + Add on Rice. (Chef Mealan's line calls it a meal: DT356.)"),
   ("d", "n-3d", "Rice is in", "new", "Two foods. I tap the ✕ of Add foods."),
   ("e", "n-3e", "The steps", "new", "The list is closed. " + N + "Makes is under the numbers, in In this recipe: I type 2 servings there, and each serving and For your goal follow. In Steps I type the first step, and tap + Add a step."),
@@ -80,7 +81,7 @@ y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in th
 y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. One tap per arrow (Coach Milan 23:06 to 23:23: with no food, Draw one is there, greyed, and does nothing; nothing is added to the box)", [
   ("a", "p-a", "Recipe builder", "new", "The photo row is the Plate's: one row, Add a photo (D15). I tap it."),
   ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component: Camera, My photos, Draw one. With no food, Draw one is there, greyed, and does nothing; the line under the tiles says it needs a food first. Nothing else is added to the box. I close it with the ✕."),
-  ("c", "p-c", "Recipe builder", "same", "Back in Recipe builder, the foods are where they always are. I tap + Add on Salmon."),
+  ("c", "p-c", "Recipe builder", "same", "Back in Recipe builder, the Foods block is as in 3b. I tap + Add on Salmon."),
   ("d", "p-d", "Salmon is in", "same", "As 3c. I tap + Add on Rice."),
   ("e", "p-e", "Rice is in", "same", "Two foods, with the PD and numbers. The photo row is still Add a photo. I tap it."),
   ("f", "p-f", "Add a photo", "new", N + "the same box; now Draw one is active, with the day's limit: Chef Mealan draws it from the foods, today 0 of 10. I tap Draw one."),
@@ -134,7 +135,7 @@ y = t.row(y, 12, "The Drafts I have already", "", [
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "3150")); agreeH = int(os.environ.get("AGREE_H", "1960"))
+cardH = int(os.environ.get("CARD_H", "3360")); agreeH = int(os.environ.get("AGREE_H", "2120"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')
