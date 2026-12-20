@@ -2,6 +2,7 @@
 // Plan. The row shows the picture, the whole row opens the meal: the photo large, its other photos, the numbers, the foods
 // with grams. Prepare it only for a meal from a recipe with steps; any other says Open, and inside Put it on the Plate again.
 // Changed by story DT346 (0.3.210, board Stories313; Coach Milan 30 November 2026, 14:58): Cook again became Prepare it.
+// Changed by B187 (0.4.19, board Stories342): a day gone by has the card of the Plan, with a cross in the place of Open and Prepare it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -40,8 +41,7 @@ const PORT = "3489", U = `http://127.0.0.1:${PORT}`;
     ok(await rows.count() === 2, "two eaten meals on Saturday");
     const out = rows.filter({ hasText: "Croque madame" }), rec = rows.filter({ hasText: "Ham and egg toast" });
     ok((await out.locator("img.log-photo").getAttribute("src")) === PIC, "the meal read from a photo shows its picture");
-    ok(await out.getByRole("button", { name: "Open ›" }).count() === 1 && await out.getByRole("button", { name: "Prepare it" }).count() === 0, "a meal with no recipe says Open, not Prepare it");
-    ok(await rec.getByRole("button", { name: "Prepare it" }).count() === 1, "a meal from a recipe with steps says Prepare it");
+    ok(await out.locator("button").count() === 1 && await rec.locator("button").count() === 1 && await rec.locator(".slot-x").count() === 1, "B187: each card has one button, its cross; Prepare it and Open are on the meal's page, one tap on the card");
     const small = await rows.locator("button").evaluateAll((xs) => xs.filter((x) => x.getBoundingClientRect().height < 44).length);
     ok(small === 0, "the row's buttons are at least 44 px");
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "the day fits the width");
@@ -63,7 +63,7 @@ const PORT = "3489", U = `http://127.0.0.1:${PORT}`;
     await pm.locator(".pm-back").click(); await page.waitForTimeout(400);
     ok(await page.locator(".past-meal").count() === 0 && await rows.count() === 2, "back returns to Saturday");
     // Open opens too; Put it on the Plate again goes to the Plate with the foods
-    await out.getByRole("button", { name: "Open ›" }).click(); await page.waitForTimeout(400);
+    await out.locator("b").first().click(); await page.waitForTimeout(400);
     await page.locator(".past-meal").getByRole("button", { name: "Put it on the Plate again" }).click(); await page.waitForTimeout(900);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")));
     ok(/\/plate$/.test(page.url()) && st.items.length === 3 && st.feedback.length === 2, "the Plate holds its three foods; nothing new is logged");
@@ -78,7 +78,7 @@ const PORT = "3489", U = `http://127.0.0.1:${PORT}`;
       await page.goto(U + "/plan"); await page.waitForTimeout(900);
       await page.locator(".week-arrow").first().click(); await page.waitForTimeout(600); await page.getByRole("tab").filter({ hasText: /7/ }).first().click(); await page.waitForTimeout(700);
       const o = page.locator(".past-plate.past-eaten").filter({ hasText: "Croque madame" });
-      ok(!/Open/.test(await o.innerText()), `${l}: the row in the language: ` + (await o.locator("button").innerText()));
+      ok(!/Open/.test(await o.innerText()), `${l}: the row in the language: ` + (await o.locator("button").getAttribute("aria-label")));
       await o.locator("b").first().click(); await page.waitForTimeout(400);
       ok(!/Put it on the Plate again|Save in My recipes/.test(await page.locator(".past-meal").innerText()), `${l}: the meal in the language`);
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${l}: fits the width`);

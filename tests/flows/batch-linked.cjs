@@ -9,6 +9,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026): the slice is cooked in the one cook and logged with I ate it › on Today, which asks for the meal when none is set; this walkthrough taps the marked one (cook-eat.cjs).
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by B187 (0.4.19, board Stories342): the planned slice counts when its time has passed, not at a tap on I ate it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -65,17 +66,18 @@ const U = "http://127.0.0.1:3225";
     const recipe = st.meals.find((m) => m.title === "Protein cheesecake");
     ok(!!recipe && !st.feedback.some((f) => f.status === "prepared"), "R16: the cheesecake is in My recipes; no card waits for the 7 left");
     // R16: a slice for the next meal goes in through the plan
+    const byClock = async (page, name) => { const t = await page.evaluate((n) => { const m = [...document.querySelectorAll(".today-row-label")].map((e) => e.textContent).find((x) => x.startsWith(n)); const h = m.match(/(\d\d):(\d\d)/); const d = new Date(); d.setHours(+h[1], +h[2], 30, 0); return d.getTime() > Date.now() ? d.getTime() : null; }, name); if (t) { await page.clock.setSystemTime(new Date(t)); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); } await page.waitForTimeout(900); };
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
     const nextName = ((await page.locator(".today-row.is-next .today-row-label").first().textContent()) ?? "").split(",")[0].trim();
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
     await page.locator(".plan-slot").filter({ hasText: new RegExp(nextName, "i") }).first().click(); await page.waitForTimeout(500);
     await page.locator(".pick-row").filter({ hasText: "Protein cheesecake" }).first().click(); await page.waitForTimeout(500);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
-    ok(/Protein cheesecake/.test(await page.locator(".today-row.is-next").textContent()) && await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).count() === 1, "R16: Today's next meal is the planned slice, with I ate it");
-    await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
+    ok(/Protein cheesecake/.test(await page.locator(".today-row.is-next").textContent()) && await page.locator(".today-row.is-next .slot-x").count() === 1, "R16: Today's next meal is the planned slice, with its cross");
+    await byClock(page, nextName);
     st = await state(page);
     const eaten = st.feedback.filter((f) => f.status === "eaten" && f.meal.title === "Protein cheesecake");
-    ok(eaten.length === 2 && eaten.every((f) => f.recipeId === recipe.id), "I ate it logs a slice linked to the cheesecake");
+    ok(eaten.length === 2 && eaten.every((f) => f.recipeId === recipe.id), "its time passes: a slice counts, linked to the cheesecake");
     const cards = cardOf(page, "Protein cheesecake");
     const n = [await cards.count(), JSON.stringify(await onMeal(page, cards.nth(0))), JSON.stringify(await onMeal(page, cards.nth(1)))];
     ok(n[0] === 2 && n.slice(1).every((x) => x === JSON.stringify({ link: 1, save: 0 })), "both cheesecake meals, opened from Today, link their recipe; no Save in My recipes " + JSON.stringify(n));

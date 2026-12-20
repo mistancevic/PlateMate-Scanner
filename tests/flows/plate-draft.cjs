@@ -8,6 +8,7 @@
 // Changed by DT371 (0.4.5, board Stories323; product model 3.0, R9): Meal and day is a sheet that closes by itself after a tap;
 // a meal that passed is eaten at the tap, at its time; a meal ahead is planned; the tag says Draft or In Plan; there is no
 // Eat it. AC1, AC3, AC4 and AC5 check that; AC6 to AC11 are as they were.
+// Changed by B187 (0.4.19, board Stories342): a cooked dish given its meal in the Plan ends its cook into that meal, and counts when its time has passed.
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const CE = require("./cook-eat.cjs");
@@ -77,11 +78,11 @@ const PORT = "3573";
   ok(await ask.count() === 1 && /You cooked Skyr bowl today at 17:40\./.test(await ask.innerText()) && /Is this that dinner\?/.test(await ask.innerText()), "AC9: Plan asks: You cooked Skyr bowl today at 17:40. Is this that dinner?");
   await ask.getByRole("button", { name: "Yes, this is it" }).click(); await p.waitForTimeout(800);
   let s = await h.st(p); plan = await h.plan(p);
-  ok(s.cook?.plate?.pick === "meal:dinner" && s.cook.planAsked === true && !plan["2026-11-15"]?.dinner && await p.locator(".plan-slot-cooked").count() === 1, "AC9: Yes: the cooked dish is the dinner; nothing is planned a second time; the slot shows it, ready to eat");
+  ok(!s.cook && s.feedback.filter((f) => f.slot?.slotId === "dinner").length === 1 && s.feedback.find((f) => f.slot?.slotId === "dinner").status === "prepared" && !plan["2026-11-15"]?.dinner?.dishes && /\/plan/.test(p.url()) && await p.locator(".plan-day .plan-slot").filter({ hasText: /^Dinner/ }).filter({ hasText: "Skyr bowl" }).count() === 1, "AC9, changed by B187: Yes: the cooked dish is the dinner, once; its cook has ended, and I am still on the Plan");
   await reopen(p);
-  ok((await h.st(p)).cook?.plate?.pick === "meal:dinner" && !(await h.plan(p))["2026-11-15"]?.dinner, "AC9: closed and opened: still the dinner, nothing planned twice");
+  ok(!(await h.st(p)).cook && (await h.st(p)).feedback.length === 1 && (await h.plan(p))["2026-11-15"]?.dinner?.cooked === (await h.st(p)).feedback[0].id, "AC9: closed and opened: still the dinner, once");
   await h.tab(p, "Today");
-  ok(await p.locator(".next-cook").count() === 1 && await p.locator(".open-cook").count() === 0, "AC9: Today has it in its meal's place, not in Open");
+  ok(await p.locator(".today-row.is-planned").filter({ hasText: "Skyr bowl" }).count() === 1 && await p.locator(".open-cook").count() === 0, "AC9: Today has it in its meal's place, not in Open");
   await p.context().close();
   p = await h.open({ foods: [], seed: rec });
   await h.tab(p, "Plan");

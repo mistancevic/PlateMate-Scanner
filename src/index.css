@@ -4097,3 +4097,5 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .slot-card .slot-text b.slot-word::first-letter { text-transform: uppercase; }
 .slot-card .slot-text small.slot-ate { color: var(--top); }
 .slot-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+/* B187 (0.4.19): the cross stands in the place of the arrow, so the line of numbers keeps its room */
+.today-row-x, .past-plate .slot-x { margin: -6px -8px -6px 0; }

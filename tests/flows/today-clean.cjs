@@ -7,6 +7,7 @@
 // open: no strip Open; Chef has its dot. AC8 Tomorrow and Earlier are not on Today; the Plan shows those days. AC9 the page
 // fits 390 by 844. AC10 Srpski and German at 360 px. The metric: kinds of block on Today, blocks asking for a tap that are not
 // about today's meals, the page's height. Checks at 390 and at 360 px.
+// Changed by B187 (0.4.19, board Stories342): the one button on a meal is its cross, and Dinner counts when 20:00 has passed.
 const start = require("./plate157.cjs");
 const PORT = "3645";
 const DAY = "2026-11-15";
@@ -43,7 +44,7 @@ const DAY = "2026-11-15";
     ok(await p.locator(".today-row.is-next").count() === 1 && /Dinner/.test(await p.locator(".today-row.is-next").innerText()), "DT373 AC2: Dinner is the row outlined as next" + at);
     // ---- AC3: the one button of the page
     const btns = await p.evaluate(() => [...document.querySelectorAll("main button")].filter((b) => b.getBoundingClientRect().height > 0 && !b.closest("section.plan")).map((b) => b.innerText.trim()));
-    ok(btns.length === 1 && btns[0] === "I ate it" && await p.locator(".today-row.is-next .today-row-act").count() === 1, `DT373 AC3: Dinner's row holds I ate it, the one button under My goal: ${JSON.stringify(btns)}` + at);
+    ok(btns.length === 2 && btns.every((t) => t === "") && await p.locator(".today-row .slot-x").count() === 2, `DT373 AC3, changed by B187: the only buttons under My goal are the crosses of the two meals: ${JSON.stringify(btns)}` + at);
     // the metric: kinds of block, blocks asking for a tap not about today's meals, the page's height
     const other = await p.evaluate(() => [...document.querySelectorAll("main section.card, main .card")].filter((e) => !e.parentElement.closest(".card, section.plan") && !e.matches("section.plan, .today-meals") && e.querySelector("button")).length);
     ok(other === 0, `DT373 metric: kinds of block on Today ${cards.length} (0.4.6: up to 9); blocks asking for a tap not about today's meals: ${other}` + at);
@@ -57,11 +58,11 @@ const DAY = "2026-11-15";
       ok(bare <= 844 && hgt <= 871, `DT373 AC9, changed by B183: with lunch eaten Today is ${bare} px without the pictures (fits 844) and ${hgt} px with them (at most 871, accepted)` + at);
     }
     ok(await fits(p, ".today-row, .today-row-text > *"), "DT373: every row fits" + at);
-    // AC3: I ate it logs Dinner as planned; the row says Eaten
-    await p.locator(".today-row.is-next .today-row-act").click(); await p.waitForTimeout(700);
+    // AC3, changed by B187: 20:01: Dinner counts by itself; the row says As planned
+    await p.clock.setSystemTime(new Date("2026-11-15T20:01:00+01:00")); await p.evaluate(() => window.dispatchEvent(new Event("focus"))); await p.waitForTimeout(900);
     const st1 = await h.st(p);
-    ok(st1.feedback.some((f) => f.status === "eaten" && f.slot?.slotId === "dinner" && f.meal.title === "Skyr & Oats"), "DT373 AC3: I ate it logs Dinner as planned" + at);
-    ok(/Eaten 18:00/.test((await rowsText(p))[2] ?? ""), "DT373 AC3: Dinner's row says Eaten 18:00" + at);
+    ok(st1.feedback.some((f) => f.status === "eaten" && f.slot?.slotId === "dinner" && f.meal.title === "Skyr & Oats"), "DT373 AC3: Dinner counts as planned" + at);
+    ok(/As planned · 458 kcal/.test((await rowsText(p))[2] ?? ""), "DT373 AC3: Dinner's row says As planned" + at);
     // ---- AC6: the Chef's question on the meal, opened from Today
     await p.locator(".today-row", { hasText: "Eggs on toast" }).click(); await p.waitForTimeout(700);
     const ask = p.locator(".pm-chef-ask");
@@ -111,7 +112,7 @@ const DAY = "2026-11-15";
     await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await toToday(p);
     const t = (await p.locator(".today-meals .card-head").first().innerText()).trim();
     ok(head.test(t) && await p.locator(".today-meals .today-row").count() === 3, `DT373 AC10: ${lang} Today's meals, three rows: ${t}`);
-    ok(await fits(p, ".today-row, .today-row-text > *, .today-row-act, section.plan"), `DT373 AC10: every word fits in ${lang} at 360 px`);
+    ok(await fits(p, ".today-row, .today-row-text > *, .today-row-x, section.plan"), `DT373 AC10: every word fits in ${lang} at 360 px`);
     ok(!(await h.main(p)).match(/\b(Breakfast|Lunch|Dinner|Pick a meal|Planned|Eaten)\b/), `DT373 AC10: no English left on Today in ${lang}`);
     await p.locator(".today-row", { hasText: lang === "sr" ? /Eggs on toast/ : /Eggs on toast/ }).click(); await p.waitForTimeout(700);
     ok(await fits(p, ".pm-chef-ask, .pm-chef-text > *, .pm-answer"), `DT373 AC10: the Chef's question fits in ${lang} at 360 px`);

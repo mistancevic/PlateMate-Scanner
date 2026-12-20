@@ -3,6 +3,7 @@ import { hasSteps } from "../recipeMark";
 import { w, wn, wIn, dec, numText, mealV, mealName, wordV, dateV, dateText, type Val, type WordKey } from "../words";
 import { hasAdded, waitingOf } from "../keptMeal";
 import { outOfSlot, planWithout, recordOfPlanned, samePlanned, slotMeals } from "../slotState";
+import { slotOfCook } from "../clock";
 import { planItSlots } from "./PlanItSlots";
 import { currentBin } from "../bin";
 import { samePhotoMeal, updateWith, deleteCard as deleteCardIn } from "../pastMeal";
@@ -102,7 +103,7 @@ import { sayParts, canTogether } from "../onePlate";
 import { PairedCookMode } from "../components/CookPair";
 import { stepPicOf, stepPicsOf, addStepPic, removeStepPic, firstStepPic, galleryOf, MAX_GALLERY } from "../photos";
 import { kitchenName } from "../travel";
-import { type CookUi, type Later, stripWords, takeEatAnswer, plateSince, plateOldOf, whenIn, whenWords, dayWord, dayIn, foodsLineIn, laterRow } from "../cooking";
+import { type CookUi, type Later, stripWords, takeEatAnswer, takeBackAfterCook, plateSince, plateOldOf, whenIn, whenWords, dayWord, dayIn, foodsLineIn, laterRow } from "../cooking";
 import { ChefLine } from "../components/ChefLine";
 import { PhotoPick } from "../components/PhotoPick";
 import { CookStrip } from "../components/CookStrip";
@@ -223,7 +224,7 @@ export function JourneyScreen(p: AppApi) {
   // the recipe's steps on the Plate: Chef Mealan's draft as it is asked for, and which steps show, his or the original
   const [mkDraft, setMkDraft] = useState<"" | "working" | string>("");
   const [mkView, setMkView] = useState<"own" | "orig">("own");
-  const [autoAte, setAutoAte] = useState<null | "ate" | "not">(null);
+  const [autoAte, setAutoAte] = useState<null | "ate" | "not" | "clock">(null);
   const [stepsAll, setStepsAll] = useState(false);
   // When Mealan produces options, the first one becomes the recipe on screen.
   useEffect(() => {
@@ -1613,7 +1614,12 @@ export function JourneyScreen(p: AppApi) {
   // DT312: I ate it logs at once: the cook comes in, is saved with what is known (one portion of a recipe with servings, or
   // the plate), and Today shows it. Not after all ends the cook the same way and logs nothing. With no answer waiting, this
   // step has no screen: the cook goes to Today, where it waits as Ready to eat.
-  useEffect(() => { if (step !== "after" || !inCook) return; const how = takeEatAnswer(); if (how) setAutoAte(how); else setToTable(true); }, [step, inCook]); // eslint-disable-line react-hooks/exhaustive-deps
+  // B187 (0.4.19, AC6): a meal in a slot counts by the clock, so its cook ends at Cooked, into that meal, and nothing waits. Only a
+  // dish cooked in no slot still waits for I ate it, because the app has to ask which meal it was
+  const cookSlot = inCook ? slotOfCook({ ...(p.filling ? { filling: p.filling } : {}), plate: { pick: p.pick ?? undefined, plannedAt: stateAll.plannedAt, recorded: stateAll.recorded }, cookedAt: state.cook?.cookedAt, startedAt: new Date().toISOString() }, (d) => slotsOn(lifestyleOf(p.personal), p.personal.timesOn, d)) : null;
+  const cookLive = inCook && p.recordNow?.live ? p.recordNow : null;
+  const cookByClock = !!cookSlot || !!cookLive;
+  useEffect(() => { if (step !== "after" || !inCook) return; const how = takeEatAnswer(); if (how) setAutoAte(how); else if (cookByClock) { setToTable(false); setAutoAte("clock"); } else setToTable(true); }, [step, inCook]); // eslint-disable-line react-hooks/exhaustive-deps
   // a cook kept from before 0.3.201 can still say it stands on the Prep page, which is gone: it opens on the Plate
   useEffect(() => { if ((step as string) === "make") setStep("in"); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT212 v4 (board Stories159): Read the photo again asks first
@@ -1701,7 +1707,8 @@ export function JourneyScreen(p: AppApi) {
     const mine = livePlan && livePlan.date === date && livePlan.slotId === slotId ? livePlan : null;
     // with my plate next to it in the plan, the meal from before is the one the slot held then
     const m = mine ? mine.was : p.planned[date]?.[slotId]; if (!m) return;
-    const rec = keep ? recordOfPlanned(m, k, { card: uid(), meal: uid() }, new Date().toISOString()) : null, left = planWithout(m, k);
+    const cooked = k === null ? m.cooked : m.dishes?.[k]?.cooked; // B187: it has its record already (fill lets go of it)
+    const rec = keep && !cooked ? { ...recordOfPlanned(m, k, { card: uid(), meal: uid() }, new Date().toISOString()), outOf: { date, slotId } } : null, left = planWithout(m, k);
     setState((s) => ({ ...s, ...(rec ? { feedback: [rec, ...s.feedback] } : {}), ...(mine && s.plannedAt ? { plannedAt: { ...s.plannedAt, was: left, add: left ? s.plannedAt.add : undefined } } : {}) }));
     p.fill(date, slotId, mine ? (left ? withDish(left, liveMine()) : liveMine()) : left);
   };
@@ -1714,6 +1721,8 @@ export function JourneyScreen(p: AppApi) {
   const livePlanAte = livePlan ? dishesOf(state.feedback, livePlan.date, livePlan.slotId, null).length : 0;
   const liveSig = `${items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|")}~${items.length ? liveTitle() : ""}`;
   useEffect(() => {
+    // B187 (0.4.19): a cook that ends goes into its meal in this very moment (cookedInSlot); the plate does not plan itself next to it
+    if (inCook && step === "after") return;
     // an emptied plate is a new plate: what was logged or planned stays where it is, and no meal is set
     if (!stateAll.items.length) {
       if (stateAll.recorded?.live || stateAll.plannedAt) {
@@ -2040,12 +2049,12 @@ export function JourneyScreen(p: AppApi) {
     const date = lineDayNow, here = !!liveSet && !!lineMarked && lineMarked.date === date && lineMarked.id === r.id;
     const inPlan = !!livePlan && livePlan.date === date && livePlan.slotId === r.id;
     const picOf = (id?: string) => pictureOfRecipe(id ? state.meals.find((m) => m.id === id) ?? null : null);
-    const ateCard = (f: Feedback) => { const n = aggregate(f.meal.items); return { title: f.meal.title, pic: f.photo ?? pictureOfRecipe(recipeOfEaten(f, state.meals)), ate: hhmm(new Date(f.createdAt)), kcal: n.calories ?? 0, protein: n.protein ?? 0 }; };
+    const ateCard = (f: Feedback) => { const n = aggregate(f.meal.items); return { title: f.meal.title, pic: f.photo ?? pictureOfRecipe(recipeOfEaten(f, state.meals)), ate: hhmm(new Date(f.createdAt)), ...(f.asPlanned ? { byClock: true } : {}), kcal: n.calories ?? 0, protein: n.protein ?? 0 }; };
     const cards = !r.id ? [] : slotMeals(state.feedback, inPlan ? livePlan!.was : here && liveRec ? null : p.planned[date]?.[r.id], date, r.id, liveRec?.cardId).map((m) => (m.kind === "eaten"
       ? { key: m.key, ...ateCard(m.card), out: () => eatenOut(date, r.id!, m.card) }
-      : { key: m.key, title: m.title, pic: picOf(m.mealId), kcal: m.kcal, protein: m.protein, out: () => outOfPlan(date, r.id!, m.k) }));
+      : { key: m.key, title: m.title, pic: (m.cooked ? state.feedback.find((f) => f.id === m.cooked)?.photo : undefined) ?? picOf(m.mealId), kcal: m.kcal, protein: m.protein, out: () => (m.only ? setState((s) => outOfSlot(s, m.cooked!)) : outOfPlan(date, r.id!, m.k)) }));
     const rec = liveRec ? state.feedback.find((f) => f.id === liveRec.cardId) : undefined, n = aggregate(items);
-    const mine = !here ? null : { out: clearMeal, kcal: n.calories ?? 0, protein: n.protein ?? 0, ...(items.length ? { title: liveTitle(), pic: rec ? ateCard(rec).pic : null, ...(rec ? { ate: hhmm(new Date(rec.createdAt)) } : livePlan ? { planned: true } : {}) } : {}) };
+    const mine = !here ? null : { out: clearMeal, kcal: n.calories ?? 0, protein: n.protein ?? 0, ...(items.length ? { title: liveTitle(), pic: rec ? ateCard(rec).pic : null, ...(rec ? { ate: hhmm(new Date(rec.createdAt)), ...(rec.asPlanned ? { byClock: true } : {}) } : livePlan ? { planned: true } : {}) } : {}) };
     return planItSlots(r, cards, mine, () => setMealFromLine(date, r));
   };
   // B154 (0.3.172, board B154; Coach Milan, Go 21 November 23:43): logging and cooking are two facts of one meal. A plate
@@ -3103,7 +3112,7 @@ export function JourneyScreen(p: AppApi) {
             since: state.cook?.startedAt,
             mealPhoto: { src: plate, take: (file) => { const r = new FileReader(); r.onload = () => thumbnailBase64(String(r.result), 480).then(setPlate).catch(() => {}); r.readAsDataURL(file); } },
             eat: () => { log("made", { went, photos: Object.keys(stepPhotos).length + (plate ? 1 : 0), from: "cook" }); setToTable(true); setStep("after"); },
-            cookedLabel: w("make.cookedDone"), cookedLine: w("make.cookedWaits"), noMake: true,
+            cookedLabel: w("make.cookedDone"), ...(cookByClock ? {} : { cookedLine: w("make.cookedWaits") }), noMake: true,
             went: { value: went, set: setWent, asLabel: rec ? w("make.allAsTheRecipeSays") : w("make.asTheStepsSay"), notLabel: rec ? w("make.notAsTheRecipeSays") : w("make.notAsTheStepsSay"), different, setDifferent, placeholder: w("make.whatWasDifferent") },
             // DT223 (0.3.60): a photo of this step, kept with the recipe when there is one
             stepPhoto: { take: (k, file) => stepPhotoFile(k, file, true), kept: !!(cookRecipe && cookRecipe.steps?.length) },
@@ -3146,12 +3155,15 @@ export function JourneyScreen(p: AppApi) {
   // into that meal, so it is one record at the meal's time. Later today or Not after all: it was not eaten, so the plate
   // comes out of the meal first, and the cook is kept as any cook is.
   const liveSave = () => {
+    if (autoAte === "clock") { saveEat(); return; }
     const card = p.recordNow?.live ? state.feedback.find((f) => f.id === p.recordNow!.cardId && f.status === "eaten") : undefined;
     if (!card) { saveEat(); return; }
     if (eatLater) { const id = card.id; setState((s0) => ({ ...deleteCardIn(s0, id), recorded: undefined })); saveEat(); return; }
     saveEat(false, card);
   };
   const saveEat = (bigOk = false, same?: "both" | Feedback) => {
+    // B187: Cooked, for a meal in a slot: no question, the meal that is there takes the cook (src/clock.ts, cookedInSlot)
+    const clock = autoAte === "clock";
     if (eatLater) {
       log("made", { went, ate, photos: cookPhotos.length });
       p.keepForLater({ ...cookMeal() }, { photos: cookPhotos.map((x) => x.src), prep: { went, different: different || undefined }, status: "not-used" });
@@ -3159,18 +3171,18 @@ export function JourneyScreen(p: AppApi) {
       resetMade(); setPlate(""); setTicks(new Set()); setAutoAte(null); setStep("in"); setTab("home");
       return;
     }
-    if (unset && !eatSlot.current) { setEndCal({ kind: "ate", day: todayKey, more: false }); return; }
+    if (!clock && unset && !eatSlot.current) { setEndCal({ kind: "ate", day: todayKey, more: false }); return; }
     // the meal tapped in the calendar, read now: the card is built later, when the state is written
     const eatAt = eatSlot.current;
     // DT285 (0.3.139): a photo of this cook already a meal of the same day: Update that meal, or Keep both
-    if (!same) {
+    if (!same && !clock) {
       const earlier = samePhotoMeal(state.feedback, [...photos, ...cookPhotos.map((x) => x.src)], new Date().toISOString());
       if (earlier) { p.askSamePhoto({ earlier, update: () => saveEat(true, earlier), both: () => saveEat(true, "both") }); return; }
     }
     // B167 (0.3.191, board Stories292, B167.2c): the meal this cook goes to was already eaten today: ask first, as for the
     // same photo. Update that meal: it takes this plate and keeps its time. Keep both: two meals. A plate logged with the
     // pencil and then cooked (B154) is that meal itself and asks nothing.
-    if (!same) {
+    if (!same && !clock) {
       const tg = eatAt ? eatAt.slot : p.filling?.mode === "eat" ? { date: p.filling.date, slotId: p.filling.slotId } : pickSlot ? { date: todayKey, slotId: pickSlot.id } : null;
       const live = liveRec?.cardId;
       const earlier = tg ? eatenIn(state.feedback, tg.date, tg.slotId).find((f) => f.id !== live) : undefined;
@@ -3243,10 +3255,13 @@ export function JourneyScreen(p: AppApi) {
         const landId = keep ? kept.id : (fromRec ?? origin ?? updateBase ?? null)?.id ?? null;
         const leftN = wholeN > 1 ? wholeN - eatN : madeWhole && rec?.makes ? Math.max(0, leftK) : 0;
         const landLine = status !== "eaten" ? "" : [w("make.youAte", { what: wholeN > 1 && rec ? (eatN === wholeN ? w("make.allNLow", { n: wholeN }) : countUnit(eatN, rec)) : rec && pmode === "recipe" && !way ? w("make.oneUnit", { one: oneOf(rec) }) : w("make.yourPlate") }), leftN > 0 ? wn("make.leftToEat", leftN, { count: sizedPlate ? leftWords(leftN) : countUnit(leftN, rec) }) : "", chgKept && fromRec ? w("make.originalStays", { title: fromRec.title }) : ""].filter(Boolean).join(" ");
+        const card = { id: cardId, meal: structuredClone(eatenMeal), ...(Object.keys(askLater).length ? { ask: structuredClone(askLater) } : {}), status, taste, notes: note, ...(triedNow ? { tried: triedNow } : {}), photo: allPhotos[allPhotos.length - 1] || undefined, photos: allPhotos.length ? allPhotos : undefined, ...(cookPhotos.length ? { photoSteps } : {}), ...(coverNow && landId && !ownPhotosOf(state.meals.find((m) => m.id === landId) ?? {}).length ? { coverAsk: "used" as const } : {}), prep: { went, different: different || undefined }, ate: ate === "portion" ? "portion" : "all", recipeId: keep || origin ? meal.id : undefined, shared, moment: p.moment, dayType: p.personal.dayMode === "follow" ? p.dayType : undefined, slot: eatAt ? eatAt.slot ?? undefined : p.filling?.mode === "eat" ? { date: p.filling.date, slotId: p.filling.slotId, name: p.filling.name, time: p.filling.time } : pickSlot ? { date: todayKey, slotId: pickSlot.id, name: pickSlot.name, time: pickSlot.time } : undefined, ...(p.filling?.mode !== "eat" && !pickSlot && mealSlot ? { which: capName(mealSlot.name) } : {}), createdAt: new Date().toISOString() } as Feedback;
+        // B187: written first, against the meal as it stands; the plate is emptied after it
+        if (clock) p.cookedInSlot(card, cookLive ? cookLive.slot ?? null : cookSlot, cookLive?.cardId ?? null, !!p.filling || (!!stateAll.plannedAt && !stateAll.plannedAt.add));
         setState((s) => ({ ...s, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, meals: (keep ? [structuredClone(kept), ...s.meals] : s.meals).map((m) => (updateBase && m.id === updateBase.id ? { ...m, items: structuredClone(keptItems), portion: keptWeight } : m)).map((m) => (triedNow && fromRec && m.id === fromRec.id ? { ...m, tried: [...(m.tried ?? []).filter((x) => !(x.kind === triedNow.kind && x.what === triedNow.what)), { ...triedNow, at: new Date().toISOString() }] } : m)).map((m) => (m.idea && status === "eaten" && (m.id === origin?.id || m.id === fromRec?.id || m.id === landId) ? { ...m, idea: undefined } : m))
           // DT85 (Milan 23 October 20:58 and 24 October 09:44): the photo taken while making it is the cover of a recipe with no
           // photo of its own yet (no cover, or one Chef Mealan drew); a drawn picture stays behind it. A cover of your own stays.
-          .map((m) => (coverNow && m.id === landId && !ownPhotosOf(m).length ? { ...m, ...withRecipePhotos([coverNow, ...recipePhotosOf(m).filter((x) => x !== coverNow)].slice(0, 6)) } : m)), feedback: placeCard({ id: cardId, meal: structuredClone(eatenMeal), ...(Object.keys(askLater).length ? { ask: structuredClone(askLater) } : {}), status, taste, notes: note, ...(triedNow ? { tried: triedNow } : {}), photo: allPhotos[allPhotos.length - 1] || undefined, photos: allPhotos.length ? allPhotos : undefined, ...(cookPhotos.length ? { photoSteps } : {}), ...(coverNow && landId && !ownPhotosOf(s.meals.find((m) => m.id === landId) ?? {}).length ? { coverAsk: "used" as const } : {}), prep: { went, different: different || undefined }, ate: ate === "portion" ? "portion" : "all", recipeId: keep || origin ? meal.id : undefined, shared, moment: p.moment, dayType: p.personal.dayMode === "follow" ? p.dayType : undefined, slot: eatAt ? eatAt.slot ?? undefined : p.filling?.mode === "eat" ? { date: p.filling.date, slotId: p.filling.slotId, name: p.filling.name, time: p.filling.time } : pickSlot ? { date: todayKey, slotId: pickSlot.id, name: pickSlot.name, time: pickSlot.time } : undefined, ...(p.filling?.mode !== "eat" && !pickSlot && mealSlot ? { which: capName(mealSlot.name) } : {}), createdAt: new Date().toISOString() } as Feedback, s.feedback), items: [], portion: null, title: "" }));
+          .map((m) => (coverNow && m.id === landId && !ownPhotosOf(m).length ? { ...m, ...withRecipePhotos([coverNow, ...recipePhotosOf(m).filter((x) => x !== coverNow)].slice(0, 6)) } : m)), ...(clock ? {} : { feedback: placeCard(card, s.feedback) }), items: [], portion: null, title: "" }));
         // DT81: the batch just made, counted: Plan's pieces of it are its share; or it always makes this many, the recipe's number
         if (status === "eaten" && wholeN > 1 && rec?.makes) {
           const made = wholeN, cooked = cookCount, recId = rec.id;
@@ -3255,12 +3270,13 @@ export function JourneyScreen(p: AppApi) {
             : { ...m, batch: { cooked, made, at: new Date().toISOString() }, cook: undefined }) }));
         }
         // DT214 v2: the cook waits for its last question, How did it carry you; not eaten after all, it closes
-        p.cookEaten(cardId);
+        // B187: a cook that ended into the meal of its slot is done; How do you feel after it? is on the meal's page, as for any meal
+        if (clock) p.endCook(); else p.cookEaten(cardId);
         if (p.filling) p.setFilling(null);
         setWay(null); setTried(null);
         setMakeAll(null); setTicks(new Set());
         setMadeBy(null); setPlateSteps(null); setPlateDraft(""); setOwnSteps(null);
-        setTab("home");
+        setTab(clock ? takeBackAfterCook() : "home");
         setAutoAte(null);
         setRecipeChoice(null); setNewRecipeName(null); eatSlot.current = null; setEndCal(null);
         p.setKind("meal"); /* DT379: the meal of my own plate comes back with it (App), so it is not cleared here */ setGood(null); setNote(""); setTitle(""); setPlate(""); setStepPhotos({}); setTouched(new Set()); setSuggest(null); setSharing(false); setShareWhy(null); resetMade(); setStep("in");

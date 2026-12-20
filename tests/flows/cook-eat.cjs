@@ -61,15 +61,28 @@ async function toEnd(page) {
   }
 }
 async function cooked(page) { await page.locator(".cook-to-eat").click(); await wait(page, 1500); }
+// Changed by B187 (0.4.19, board Stories342): a meal in a slot is not asked about. Its cook ends at Cooked, and it counts once
+// the slot's time has passed. So ate, for such a meal, is the clock: a meal still ahead is moved to by moving the phone's clock to
+// a minute after its slot. A dish cooked in no slot still has I ate it ›, which asks Which meal was it?
+async function byClock(page) {
+  const at = await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1") || "{}"), pl = JSON.parse(localStorage.getItem("chefmealan-planned") || "{}"), f = (x.feedback || []).find((q) => q.status === "prepared" && q.waits && q.slot);
+    if (f) return { date: f.slot.date, time: f.slot.time };
+    const a = x.plannedAt; if (!a || !(pl[a.date] || {})[a.slotId]) return null;
+    const pe = JSON.parse(localStorage.getItem("chefmealan-personal") || "{}"), own = ((pe.lifestyle || {}).slotTimes || {})[a.slotId]; return { date: a.date, time: own || { breakfast: "07:30", lunch: "13:45", dinner: "20:00" }[a.slotId] || "21:00" }; });
+  if (!at) return;
+  const to = await page.evaluate((a) => { const t = new Date(`${a.date}T${a.time}:00`).getTime() + 60000; return t > Date.now() ? t : null; }, at);
+  if (to) await page.clock.setSystemTime(new Date(to));
+  await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await wait(page, 900);
+}
 async function ate(page, meal) {
   let viaSaid = null;
   if (onPlate && /\/plate$/.test(page.url()) && (await page.locator(".meal-line .plan-line-pen").count())) {
     onPlate = false;
     viaSaid = await viaPencil(page, meal);
-    if (!(await page.locator(".next-cook, .eat-ask").getByRole("button", { name: "I ate it ›" }).count())) return viaSaid;
   }
-  const place = page.locator(".next-cook, .eat-ask").getByRole("button", { name: "I ate it ›" });
-  if (await place.count()) await place.first().click(); else await page.locator(".cook-strip .cs-main, .open-cook .open-go").click();
+  const strip = page.locator(".cook-strip .cs-main, .open-cook .open-go").filter({ hasText: /I ate it|Pojedeno|Gegessen/ });
+  if (!(await strip.count())) { await byClock(page); return viaSaid; }
+  await strip.first().click();
   await wait(page, 1500);
   // B177 (0.3.214): a dish with no meal is asked Which meal was it? in its line on Today
   const cal = page.locator(".eat-cal-only, .open-which");
@@ -119,4 +132,4 @@ async function all(page, o = {}) {
   if (o.taste || o.note || o.keep || o.recipe || o.more || o.tried) await how(page, o);
   return meal;
 }
-module.exports = { start, toEnd, cooked, ate, how, all, mainStep, openNewest };
+module.exports = { byClock, start, toEnd, cooked, ate, how, all, mainStep, openNewest };

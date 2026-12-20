@@ -654,7 +654,7 @@
       "checked": true
     },
     "make.plannedNotEatenOnIts": {
-      "text": "Geplant, nicht gegessen. An seinem Tag erscheint es unter Heute: Tippe dann auf Gegessen und bewerte es, wenn du magst.",
+      "text": "Geplant. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
       "checked": true
     },
     "make.fitCalculatesTheAmountsWithout": {
@@ -3117,30 +3117,6 @@
       "text": "Rückgängig",
       "checked": true
     },
-    "plan.iAteIt": {
-      "text": "Gegessen",
-      "checked": true
-    },
-    "plan.iAteSomethingElse": {
-      "text": "Etwas anderes gegessen",
-      "checked": true
-    },
-    "plan.iSkippedIt": {
-      "text": "Ausgelassen",
-      "checked": true
-    },
-    "plan.nothingAdded": {
-      "text": "Nichts hinzugefügt",
-      "checked": true
-    },
-    "plan.addWhatYouAte": {
-      "text": "Gegessenes hinzufügen",
-      "checked": true
-    },
-    "plan.aDayBeforeTodayIs": {
-      "text": "Für einen Tag vor heute trägst du ein, was du gegessen hast: Es zählt zur Uhrzeit seiner Mahlzeit. Nichts zuzubereiten, keine Bewertung.",
-      "checked": true
-    },
     "plan.notThisTime": {
       "text": "Diesmal nicht",
       "checked": true
@@ -3307,10 +3283,6 @@
     },
     "plan.makeAShoppingList": {
       "text": "Einkaufsliste erstellen",
-      "checked": true
-    },
-    "plan.notAddedYet": {
-      "text": "Noch nicht hinzugefügt",
       "checked": true
     },
     "plan.added": {
@@ -11990,7 +11962,7 @@
       "checked": true
     },
     "recipes.plannedForHint": {
-      "text": "Geplant für {day}, {meal}. Ändere die Lebensmittel oder Mengen für diesen Tag; das Rezept bleibt, wie es ist. Zubereiten und Gegessen erscheinen unter Heute, {day}.",
+      "text": "Geplant für {day}, {meal}. Ändere die Lebensmittel oder Mengen für diesen Tag; das Rezept bleibt, wie es ist. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
       "checked": true
     },
     "recipes.goneByHint": {
@@ -12995,10 +12967,6 @@
     },
     "plan.aDayLivedByThePlan": {
       "text": "✓ Ein Tag nach Plan",
-      "checked": true
-    },
-    "plan.slotPlanned": {
-      "text": "{meal}, {time} · geplant",
       "checked": true
     },
     "plan.batchCook": {
@@ -16353,10 +16321,6 @@
       "text": "Als Nächstes: {meal}, {time}",
       "checked": true
     },
-    "today.asPlanned": {
-      "text": "Wie geplant · {kcal} kcal · {protein} g Protein · {pd}",
-      "checked": true
-    },
     "today.eatenByPlan": {
       "text": "{meals} gegessen, nach Plan.",
       "checked": true
@@ -19370,7 +19334,7 @@
       "checked": true
     },
     "recipe.markLinePaper": {
-      "text": "Berechnet aus Etiketten und Nährwerttabellen, noch nicht gekocht. Koch es einmal, tipp auf Gegessen, dann steht dort Aus der Küche.",
+      "text": "Berechnet aus Etiketten und Nährwerttabellen, noch nicht gekocht. Koch es einmal, dann steht dort Aus der Küche.",
       "checked": true
     },
     "recipe.unit.portions": {
@@ -20537,10 +20501,6 @@
       "text": "Für Coaches: das Geschäft mit Chef Mealan.",
       "checked": true
     },
-    "plan.openIt": {
-      "text": "Öffnen ›",
-      "checked": true
-    },
     "plan.openMeal": {
       "text": "{title} öffnen",
       "checked": true
@@ -21283,10 +21243,6 @@
     },
     "today.changeOrDelete": {
       "text": "Ändern oder löschen ›",
-      "checked": true
-    },
-    "today.undone": {
-      "text": "Rückgängig gemacht: {title} ist nicht mehr eingetragen.",
       "checked": true
     },
     "helper.dirGoal": {
@@ -22206,7 +22162,7 @@
       "checked": true
     },
     "plate.livePlan": {
-      "text": "Das kommt in deinen Plan: {slot}. Noch zählt nichts. Heute fragt später, ob du es gegessen hast.",
+      "text": "Das kommt in deinen Plan: {slot}. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
       "checked": true
     },
     "plate.liveLooking": {
@@ -22791,10 +22747,6 @@
     },
     "strip.iAteIt": {
       "text": "Gegessen ›",
-      "checked": true
-    },
-    "today.cookedReady": {
-      "text": "Gekocht, bereit zum Essen",
       "checked": true
     },
     "today.cookingStep": {
@@ -23442,7 +23394,7 @@
       "checked": true
     },
     "plate.liveDraft": {
-      "text": "Eingestellt für: {slot}. Es zählt, sobald du es isst.",
+      "text": "Eingestellt für: {slot}. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
       "checked": true
     },
     "open.draftOnPlate": {
@@ -23883,6 +23835,22 @@
     },
     "plate.clearSlot": {
       "text": "Termin leeren: {meal}",
+      "checked": true
+    },
+    "today.byClock": {
+      "text": "Wie geplant",
+      "checked": true
+    },
+    "plan.byClock": {
+      "text": "✓ Wie geplant",
+      "checked": true
+    },
+    "clientweek.asPlanned": {
+      "text": "Wie geplant",
+      "checked": true
+    },
+    "today.takeOut": {
+      "text": "Herausnehmen: {title}, {meal}",
       "checked": true
     }
   }

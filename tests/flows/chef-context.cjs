@@ -1,6 +1,7 @@
 // The chef in context, 0.2.4 (canvas S "Chef Mealan, about this screen", H5, H6, H11): the chat opens knowing the screen,
 // with chips written for it; Fill a day from Plan fills the open slots from My recipes and the starters and Put them in
 // the plan acts; the question above Scan on Today; the mic when the browser has one.
+// Changed by B187 (0.4.19, board Stories342): the phone stands at 06:30, before the planned breakfast.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -23,6 +24,7 @@ seed.items = [];
     localStorage.setItem("chefmealan-planned", JSON.stringify({ [key]: { breakfast: { title: "Skyr bowl", kcal: 189, protein: 33, source: "mine", mealId: "m1", items: s.meals[0].items, portion: 300 } } }));
     localStorage.setItem("seeded", "1"); } }, [seed, key]);
   await require("./adult.cjs")(page);
+  { const c = new Date(); c.setHours(6, 30, 0, 0); await page.clock.setFixedTime(c); } // before the first meal: a meal counts once its time has passed (B187)
   await page.goto("http://127.0.0.1:3195/"); await page.waitForTimeout(900);
   // Today keeps the day; scanning lives on the Plate (0.2.25, RP5)
   ok(await page.locator(".scan-why").count() === 0, "RP5: Today has no Scan; it lives on the Plate");

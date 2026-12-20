@@ -19,6 +19,7 @@
 // meal's time shows as text. There is no Eat it and no Put it in ..., eaten. A meal that holds a dish still asks, Replace it
 // or Add as another dish; the chosen row tapped again takes the plate out. plate-saves.cjs checks the board's AC1 to AC8.
 // Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing.
+// Changed by B187 (0.4.19, board Stories342): a planned meal counts once its time has passed (product model 3.9, R9); it was the rule of 11 December that the clock alone changes nothing.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -77,14 +78,14 @@ const PORT = "3571";
     await pen(q); await h.row(q, "Dinner", ".meal-line-open").click(); await q.waitForTimeout(600); await doneMeal(q); await closeMeal(q);
     await q.clock.fastForward("02:31:00"); await q.waitForTimeout(400);
     await h.tab(q, "Today");
-    ok(/dinner, 20:00( · next)? Skyr, Oats & Banana/i.test(await h.body(q)) /* changed by DT373: the row may say next */ && await q.getByRole("button", { name: "I ate it" }).count() >= 1, "AC3: past 20:00, Today has the planned Dinner with I ate it, as for any planned meal");
-    ok(await (async () => { await h.tab(q, "Plate"); const t = await status(q); await h.tab(q, "Today"); return t; })() === "In Plan", "AC3, R9: the clock alone changes nothing: a planned meal never counts by itself; still In Plan");
-    ok((await eaten(q)).length === 0, "AC3, R9: nothing is eaten until I say so");
-    await q.getByRole("button", { name: "I ate it" }).first().click(); await q.waitForTimeout(900);
+    ok(/dinner, 20:00( · next)? Skyr, Oats & Banana/i.test(await h.body(q)) /* changed by DT373: the row may say next */ && /As planned/.test(await h.body(q)) && await q.getByRole("button", { name: "I ate it" }).count() === 0, "AC3, changed by B187: past 20:00 the planned Dinner says As planned, and no I ate it is asked");
+    ok(await (async () => { await h.tab(q, "Plate"); const t = await status(q); await h.tab(q, "Today"); return t; })() === "In Plan", "AC3, R9 (product model 3.9): the plate stays on the Plate, In Plan");
     const ev = await eaten(q);
-    ok(ev.length === 1 && ev[0].slot?.slotId === "dinner", "AC3: I ate it on Today logs the Dinner");
+    ok(ev.length === 1 && ev[0].slot?.slotId === "dinner", "AC3, changed by B187: the Dinner counts once, by itself");
     await h.tab(q, "Plate"); await q.waitForTimeout(500);
-    ok(/Pick a day and a time slot/.test(await h.line(q)) && !(await h.st(q)).plannedAt && (await eaten(q)).length === 1, "AC3: after that the plate on the Plate is no longer the plan's, and nothing is logged twice");
+    ok(/^Dinner/.test(await h.line(q)) && !(await h.st(q)).plannedAt && (await h.st(q)).recorded?.live && (await eaten(q)).length === 1, "AC3, changed by B187: the plate on the Plate is that Dinner now, and nothing is logged twice");
+    await h.addFood(q, "Egg"); await h.closeMore(q); await q.waitForTimeout(700);
+    ok((await eaten(q)).length === 1 && (await eaten(q))[0].meal.items.length === 4 && !(await eaten(q))[0].asPlanned, "B187: a food added on the Plate goes on into that Dinner, and it says Eaten");
   }
   // ---- AC4, changed by DT371: the set meal's time shows as text; there is no time field on a plate you build
   await pen(p);

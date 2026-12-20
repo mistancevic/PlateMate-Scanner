@@ -27,8 +27,11 @@ export type PlannedMeal = { title: string; kcal: number; protein: number; source
   // the dishes' foods, at the grams eaten, and its kcal and protein are the dishes added up, so everything that reads the
   // plan (Today, the shopping list, Fill, the calendar, the coach's view) reads it as before. dishes names them, in the
   // order of the foods: n foods each, for Plan to show one row per dish and to take one out again.
-  dishes?: PlannedDish[] };
-export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number };
+  dishes?: PlannedDish[];
+  // B187 (0.4.19, src/clock.ts): the record the clock gave this meal when its time passed, so it is settled once; "other": another
+  // meal was eaten there. cooked: the record of its cook, waiting for that time. late: put in a day before the clock counted
+  settled?: string; cooked?: string; late?: true };
+export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number; cooked?: string };
 export type Planned = Record<string, Record<string, PlannedMeal>>; // by date (ymd), then by slot id
 
 const KEY = "chefmealan-planned";
@@ -46,6 +49,8 @@ export function refreshPlanned(p: Planned, meals: Meal[], today = localDay()): P
     next[date] = {};
     for (const [slot, m0] of Object.entries(day)) {
       let m = m0;
+      // B187: a meal the clock has counted has its record; the plan keeps it as it was
+      if (m.settled) { next[date][slot] = m; continue; }
       // 0.2.121: a recipe edited after it was planned (egg whites out, cheese in): today's and later slots that still hold it as
       // planned take the recipe as it is now, at the same amount. A slot changed for one day, a past day or a skipped one stay.
       const rec = m.mealId ? byId.get(m.mealId) : undefined;
@@ -94,7 +99,7 @@ function withoutTwice(m: PlannedMeal): PlannedMeal {
 const oneDish = (m: PlannedMeal): { d: PlannedDish; items: Ingredient[] } => {
   const { dishes: _d, ...plain } = m; void _d;
   const items = plannedPortion(plain, "dish", "")?.items.map((i) => ({ ...i, grams: Math.round(i.grams * 10) / 10 })) ?? [];
-  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), n: items.length }, items };
+  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), ...(m.cooked ? { cooked: m.cooked } : {}), n: items.length }, items };
 };
 export const dishTitle = (ds: { title: string }[]) => ds.map((d) => d.title).join(" + ");
 export function dishItems(m: PlannedMeal, k: number): Ingredient[] {
@@ -114,7 +119,7 @@ export function withoutDish(m: PlannedMeal, k: number): PlannedMeal | null {
   const ds = m.dishes ?? []; if (!ds[k]) return m;
   const left = ds.map((d, j) => ({ d, items: dishItems(m, j) })).filter((_, j) => j !== k);
   if (!left.length) return null;
-  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
+  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
   return ofDishes(left.map((x) => x.d), left.flatMap((x) => x.items));
 }
 // put a meal in a slot, or empty it with null; a date with nothing left disappears

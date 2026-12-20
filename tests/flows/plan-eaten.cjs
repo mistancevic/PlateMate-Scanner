@@ -3,8 +3,10 @@
 // eaten dinner as a past day does, and its numbers count it (AC1 to AC3). Save at the end of a cook into Dinner asks
 // first: Dinner is already eaten today, Update that meal, Keep both, Back (AC4, AC5). Deleting the meal the cook saved
 // ends the cook (AC6). Today counts a meal once (AC7). The checks name AC1 to AC7.
+// Changed by B187 (0.4.19, board Stories342): a planned dinner nobody touched counts once 18:00 has passed. Update that meal and Keep both are asked of a dish cooked in no slot, when it is given a meal that holds one.
 const fs = require("node:fs"), path = require("node:path");
 const start = require("./plate157.cjs");
+const CE = require("./cook-eat.cjs");
 const PORT = "3616";
 const base = JSON.parse(fs.readFileSync(path.join(__dirname, "seed.json"), "utf8"));
 const food = (id, name, brand, calories, protein, carbs, fats, fiber) => ({ ...base.foods[0], id, name, brand, source: "label", calories, protein, carbs, fats, fiber, photo: undefined, photos: undefined });
@@ -27,15 +29,12 @@ const planned = { "2026-11-23": { dinner: { title: "Lazy Burek", kcal: 2318, pro
     return p;
   };
   const eaten = async (p) => (await h.st(p)).feedback.filter((f) => f.status === "eaten");
+  // the cook of a dish with no meal set, to Which meal was it?, then Dinner. (Until 0.4.18 this walkthrough stopped at buttons that
+  // DT312 took away, and said nothing: its end had no catch. Found and repaired in B187.)
   const toSave = async (p) => {
-    await p.locator(".plate-end .prepare-it").click(); await p.waitForTimeout(1200);
-    const lock = p.getByRole("button", { name: /Lock it and cook/ });
-    if (await lock.count()) { await lock.first().click(); await p.waitForTimeout(900); } else { await p.locator(".way").first().click(); await p.getByRole("button", { name: "Make it this way ›" }).click(); await p.waitForTimeout(900); }
-    await p.getByRole("button", { name: /^Cooked\. Next: Eat/ }).click(); await p.waitForTimeout(800);
-    await p.getByRole("button", { name: "DaaM good" }).click(); await p.waitForTimeout(300);
-    await p.locator(".eat-save").click(); await p.waitForTimeout(500);
-    await p.locator(".eat-cal .pcal-row").filter({ hasText: /Dinner/ }).first().click(); await p.waitForTimeout(600);
-    const big = p.getByRole("button", { name: "Yes, I ate it", exact: true }); if (await big.count()) { await big.first().click(); await p.waitForTimeout(800); }
+    await CE.start(p); await CE.toEnd(p); await CE.cooked(p);
+    await p.locator(".open-cook .open-go").click(); await p.waitForTimeout(700);
+    await p.locator(".open-which .pcal-row").filter({ hasText: /Dinner/ }).first().click(); await p.waitForTimeout(1500);
   };
   // ---- AC1, AC2: Plan on today shows the eaten dinner, and counts it
   let p = await open();
@@ -51,7 +50,7 @@ const planned = { "2026-11-23": { dinner: { title: "Lazy Burek", kcal: 2318, pro
   // AC2: a meal with nothing eaten counts its plan
   p = await open({ nothingEaten: true });
   await h.tab(p, "Plan");
-  ok(/2,318/.test(await p.locator(".plan-head").innerText()) && await p.locator(".plan-slot-eaten").count() === 0, "AC2: nothing eaten: Dinner as planned, 2,318 kcal");
+  { const c = (await p.locator(".plan-slot-eaten").innerText().catch(() => "")).replace(/\s+/g, " "); ok(/2,222/.test(await p.locator(".plan-head").innerText()) && /Dinner, 18:00 Lazy Burek ✓ As planned · 2,222 kcal/.test(c), "AC2, changed by B187: 22:24, nobody tapped: Dinner counts as planned, with its foods' own 2,222 kcal: " + c); }
   await p.context().close();
   // ---- AC3: the plan's Dinner emptied, the eaten meal stays
   p = await open({ plan: false });
@@ -71,13 +70,13 @@ const planned = { "2026-11-23": { dinner: { title: "Lazy Burek", kcal: 2318, pro
   let e = await eaten(p);
   ok(e.length === 1 && e[0].id === "c1" && e[0].createdAt === ate.createdAt && e[0].slot.slotId === "dinner" && e[0].meal.items.some((x) => x.grams === 122), "AC5: Update that meal: one dinner, at 18:28, with the cook's foods (eggs 122 g)");
   await h.tab(p, "Today");
-  ok(/1 of 1 by the plan/.test(await h.body(p)), "AC5: Today: 1 of 1 by the plan");
+  ok(await p.locator(".today-row.is-eaten").count() === 1, "AC5: Today: one dinner");
   await p.context().close();
   // ---- AC5: Back
   p = await open({ plate: true });
   await toSave(p);
   await p.locator(".same-ask").getByRole("button", { name: "Back" }).click(); await p.waitForTimeout(600);
-  ok((await eaten(p)).length === 1 && await p.locator(".same-ask").count() === 0 && await p.locator(".eat-save").count() === 1, "AC5: Back saves nothing, Save is there again");
+  ok((await eaten(p)).length === 1 && await p.locator(".same-ask").count() === 0 && await p.locator(".open-cook").count() === 1, "AC5: Back saves nothing, and the dish still waits on Today");
   await p.context().close();
   // ---- AC5, AC7, AC6: Keep both, counted once; then the delete ends the cook
   p = await open({ plate: true });
@@ -86,11 +85,11 @@ const planned = { "2026-11-23": { dinner: { title: "Lazy Burek", kcal: 2318, pro
   e = await eaten(p);
   ok(e.length === 2 && e.every((f) => f.slot?.slotId === "dinner"), "AC5: Keep both: two meals in Dinner");
   await h.tab(p, "Today");
-  const line = (await p.locator(".meals-card .logged-line").innerText()).replace(/\s+/g, " ");
-  ok(/^1 of 1 by the plan · 4,446 of 2,200 kcal/.test(line), "AC7: Today counts the meal once, both dishes in the kcal: " + line);
-  ok(await p.locator(".cook-strip, .open-cook").count() === 1 && /Eaten 22:2\d/.test(await p.locator(".cook-strip, .open-cook").innerText()), "Given: the strip says Eaten 22:24");
+  const line = (await p.locator(".plan .plan-row").first().innerText()).replace(/\s+/g, " ");
+  ok(/ 4,446 of 2,200 kcal/.test(line) && await p.locator(".today-row.is-eaten").filter({ hasText: /^Dinner/ }).count() === 2, "AC7: both dishes count, a card each: " + line);
+  ok((await h.st(p)).cook?.stage === "carry", "Given: the cook is eaten and waits for its last question");
   const second = e.find((f) => f.id !== "c1");
-  await p.locator(".meals-card .log-card").filter({ hasText: /10:2\d PM|22:2\d/ }).first().getByRole("button", { name: /Change or delete/ }).click(); await p.waitForTimeout(700);
+  await p.locator(".today-row.is-eaten").filter({ hasText: /Eaten 22:2\d/ }).first().locator(".today-row-text").click(); await p.waitForTimeout(700);
   await p.locator(".pm-delete").click(); await p.waitForTimeout(400); await p.locator(".pm-sure").click(); await p.waitForTimeout(900);
   const s = await h.st(p);
   ok(!s.feedback.some((f) => f.id === second.id) && !s.cook && await p.locator(".cook-strip, .open-cook").count() === 0, "AC6: the cook's meal deleted: the cook ends, no strip");
@@ -103,4 +102,4 @@ const planned = { "2026-11-23": { dinner: { title: "Lazy Burek", kcal: 2318, pro
     ok(want.test(await p.locator(".plan-day").innerText()), `${lang}: Plan's eaten line`);
     await p.context().close();
   }
-} finally { await h.end(); } })();
+} catch (e) { ok(false, "walkthrough error: " + e.message); } finally { await h.end(); } })();

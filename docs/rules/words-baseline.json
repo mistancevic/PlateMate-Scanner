@@ -116,7 +116,7 @@
  "src/screens/OutScreen.tsx": 0,
  "src/screens/PilotGate.tsx": 0,
  "src/screens/PlanItSlots.tsx": 0,
- "src/screens/PlanScreen.tsx": 14,
+ "src/screens/PlanScreen.tsx": 13,
  "src/screens/PlateCalendar.tsx": 1,
  "src/screens/PlateChecks.tsx": 3,
  "src/screens/PlateEnd.tsx": 0,

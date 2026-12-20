@@ -10,6 +10,7 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a plate goes by its main step to Today, where I ate it › logs it (as a snack here) and How was it? › takes the taste; there is no way to pick and no Eat page.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by B187 (0.4.19, board Stories342): it starts at 07:00, and the two planned meals count when their time has passed, with no tap.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -26,7 +27,7 @@ seed.items = [];
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const page = await b.newPage({ viewport: { width: 390, height: 1500 }, deviceScaleFactor: 2 });
   // today at 16:00, as when it was written: the walkthrough reads the same at any hour (after 21:00 the eating window turned the plate into a snack)
-  await page.clock.install({ time: new Date(new Date().setHours(16, 0, 0, 0)) }); await page.clock.resume(); // time flows from 16:00, so two cards never share a time
+  await page.clock.install({ time: new Date(new Date().setHours(7, 0, 0, 0)) }); await page.clock.resume(); // time flows from 07:00, so two cards never share a time
   const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   let fail = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fail++; };
   const click = async (re) => { await page.getByRole("button", { name: re }).first().click({ timeout: 5000 }); await page.waitForTimeout(400); };
@@ -38,6 +39,7 @@ seed.items = [];
     await require("./cook-eat.cjs").all(page, { meal: "Snack", taste: "DaaM good", ...(keep ? { keep: true } : {}) });
     await page.waitForTimeout(600);
   };
+  const passes = async (h, m) => { await page.clock.setSystemTime(new Date(new Date().setHours(h, m, 0, 0))); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(900); };
   const key = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
   await page.addInitScript(([s, key]) => { if (!localStorage.getItem("seeded")) {
     localStorage.setItem("platemate-pilot-v1", JSON.stringify(s));
@@ -67,27 +69,24 @@ seed.items = [];
   ok(await page.getByRole("button", { name: "Open Skyr at noon" }).count() === 1 && await page.getByRole("button", { name: "Open Morning skyr" }).count() === 0, "Recipes shows the new name");
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(500);
   ok(/Skyr at noon/.test(await page.locator(".today-meals").textContent()), "Today's row shows the new name");
-  await slotRow(/^Lunch, 08:00/).click(); await page.waitForTimeout(600);
-  if (await page.locator(".rq-slot").count()) { await page.locator(".rq-slot").getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(600); }
-  await cook();
+  await passes(8, 1); // B187: its time passes, and it counts by itself
   // back on Today: the row left, the card says by the plan, the line counts 1 of 2
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(500);
   rs = await rowsNow();
-  ok(/^Lunch, 08:00 .*Eaten/.test(rs[0]) && !/Eaten/.test(rs[1]) && !/Morning skyr/.test(rs.join(" ")), "the eaten slot says Eaten on its row; dinner still to come: " + rs.join(" | "));
+  ok(/^Lunch, 08:00 .*As planned/.test(rs[0]) && !/As planned/.test(rs[1]) && !/Morning skyr/.test(rs.join(" ")), "the slot whose time has passed says As planned on its row; dinner still to come: " + rs.join(" | "));
   ok(await page.locator(".day-record").count() === 0, "no record yet, a slot is still to come");
   // a meal from outside: the Plate without a slot, saved: extra, Off the plan
   await require("./chef.cjs").toPlate(page, 0); /* changed by DT370 */ await page.waitForTimeout(500);
   ok(/^Pick a day and a time slot\b/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*plan\s*/i, "")), "changed by DT308.1: the Plate on its own has no meal set");
+  { const e = page.locator(".plate-empty-link").first(); if (await e.count()) { await e.click(); await page.waitForTimeout(300); await e.click(); await page.waitForTimeout(700); } await page.locator(".title-input").click(); await page.keyboard.press("Control+A"); await page.keyboard.press("Backspace"); await page.keyboard.press("Enter"); await page.waitForTimeout(400); } // the plate opened for Lunch is still there (B187: nothing was tapped to eat it)
   await page.getByRole("button", { name: /^Add$/ }).first().click(); await page.waitForTimeout(300);
   await cook(true);
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(500);
   ok(await page.locator(".today-meals .today-row.is-eaten").count() === 2, "the extra is a row of Today's meals too: " + (await rowsNow()).join(" | "));
   // the last slot eaten: the record
-  await slotRow(/^Dinner, 19:00/).click(); await page.waitForTimeout(600);
-  if (await page.locator(".rq-slot").count()) { await page.locator(".rq-slot").getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(600); }
-  await cook();
+  await passes(19, 1);
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(500);
-  ok(await page.locator(".today-meals .today-row.is-eaten").count() === 3 && await page.locator(".day-record, section.cooking, .logged-line").count() === 0, "every planned slot eaten: three rows say Eaten; no record box, no plan card (DT373)");
+  ok(await page.locator(".today-meals .today-row.is-eaten").count() === 3 && await page.locator(".day-record, section.cooking, .logged-line").count() === 0, "every planned slot has passed: three rows that count; no record box, no plan card (DT373)");
   // Recipes (0.2.5+r11, R7, R10): a tile opens the recipe's page; Make it puts the recipe on the Plate with its name, nothing decided
   await page.getByRole("button", { name: /^Recipes$/ }).first().click(); await page.waitForTimeout(500);
   ok(await page.locator(".recipe-tile").count() >= 1 && await page.locator(".recipe-tile .pill").count() === 0, "a tile has no buttons; the tile itself opens the recipe");

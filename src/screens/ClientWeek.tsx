@@ -230,7 +230,7 @@ export function ClientPage({ row, coachName, ops, back, notify, setError, tailFo
             <div className="card-top"><span>{longDay(day.date).replace(/^(\w+) /, "$1, ")}</span><button className="link" onClick={() => setOpenDay(null)}>{w("clientweek.close")}</button></div>
             <div className="past-nums"><span><b>{Math.round(day.kcal).toLocaleString(numLocale())}</b><small>{day.target ? w("clientweek.ofKcal", { n: day.target.kcal.toLocaleString(numLocale()) }) : "kcal"}</small></span><span><b>{day.protein}</b><small>{day.target ? w("clientweek.ofProtein", { n: day.target.protein }) : w("clientweek.gProteinUnit")}</small></span><span><b>{day.kcal ? pdVal(density(day.protein, day.kcal)) : "–"}</b><small>{w("clientweek.pdThatDay")}</small></span></div>
             {day.slots.map((s) => {
-              const [wordKey, cls] = MARK[s.mark], word = w(wordKey);
+              const [wordKey, cls] = MARK[s.mark], word = s.clock ? w("clientweek.asPlanned") : w(wordKey);
               const shared = s.eaten ? row.feedback.find((f: any) => f.notes && f.meal?.title === s.eaten && ymd(new Date(f.createdAt)) === day.date) : null;
               return (
                 <div className="cw-slot" key={s.name}>

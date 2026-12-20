@@ -8,6 +8,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: the meal line is the new one (the meal, then the day, date and time; Goes into your plan. for a meal to come; the words Planning and Eaten are gone from it). Which day? is gone: the calendar behind the pencil makes a plate tomorrow's lunch, and that plate has no Put it in button. A meal opened from Plan keeps Put it in Friday's dinner, as before.
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
 // Changed by B186 (0.4.18, board Stories341): each slot in the sheet Plan it is a card that says what it holds: Not eaten, Nothing planned, Now, or the meal.
+// Changed by B187 (0.4.19, board Stories342): a planned meal of a day gone by counts by the clock; an open slot is Pick a meal; I ate it and Add what you ate are gone.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -32,7 +33,7 @@ const PORT = "3322", U = `http://127.0.0.1:${PORT}`;
     page.on("pageerror", (e) => errs.push(e.message));
     await page.clock.setFixedTime(new Date("2026-10-29T12:10:00"));
     await page.addInitScript(([s, planned]) => { if (localStorage.getItem("seeded")) return; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s));
-      localStorage.setItem("chefmealan-planned", JSON.stringify(planned));
+      localStorage.setItem("chefmealan-planned", JSON.stringify(planned)); localStorage.setItem("chefmealan-clock-from", "2026-10-01");
       localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-20T16:00:00Z", source: "profile" }));
       localStorage.setItem("chefmealan-personal", JSON.stringify({ dayMode: "same", sex: "male", birthYear: 1981, heightCm: 182, weightKg: 85, lifestyle: { weekdays: "work", hours: "fixed", slot: "9-5", move: "sitting", meals: 3 } }));
       localStorage.setItem("chefmealan-safety", JSON.stringify({ situations: [], flags: [], allergies: [], none: true, adultAt: "2026-10-20T16:00:00Z", consentBodyAt: "2026-10-20T16:00:00Z", declaredAt: "2026-10-20T16:00:00Z", aiConfirmedAt: "2026-10-20T16:00:00Z" }));
@@ -55,9 +56,9 @@ const PORT = "3322", U = `http://127.0.0.1:${PORT}`;
     ok((await primary()).includes("Put it in Friday's dinner"), "the main button: Put it in Friday's dinner, before Fit");
     await page.getByRole("button", { name: /Fit to my target/ }).click(); await page.waitForTimeout(1200);
     ok((await primary()).some((x) => x === "Put it in Friday's dinner") && await page.getByRole("button", { name: /^Make it$/ }).count() === 0, "after Fit: still Put it in, no Make it");
-    ok(/Planned, not eaten\./.test(await page.locator("main").first().textContent()), "the plate says it is planned, not eaten");
+    ok(/Planned\. It counts once its time has passed\./.test(await page.locator("main").first().textContent()), "the plate says it is planned, and when it counts");
     await page.getByRole("button", { name: "Put it in Friday's dinner" }).first().click(); await page.waitForTimeout(800);
-    ok(!!(await plannedNow())["2026-10-30"]?.dinner && (await st()).feedback.length === 0, "Friday's dinner is planned; nothing logged, nothing to rate");
+    ok(!!(await plannedNow())["2026-10-30"]?.dinner && !(await st()).feedback.some((f) => f.slot?.date === "2026-10-30"), "Friday's dinner is planned; nothing logged, nothing to rate");
     // a recipe planned for Friday: Change it on the Plate
     await toPlan(); await day(/30/);
     await page.locator(".plan-slot-set").first().click(); await page.waitForTimeout(900);
@@ -66,14 +67,13 @@ const PORT = "3322", U = `http://127.0.0.1:${PORT}`;
     ok(/^Breakfast Friday, 30 October, [\d:]+ Goes into your plan\.$/.test((await bar()).trim()), "it opens as Friday's breakfast, going into your plan");
     // a day gone by
     await toPlan(); await day(/28/);
-    const past = page.locator(".past-add");
-    ok(/What you ate/.test(await past.textContent()) && await past.getByRole("button", { name: "Add what you ate" }).count() === 2 && await past.getByRole("button", { name: "I ate it" }).count() === 1, "yesterday: each meal can be added; the planned dinner is I ate it");
-    await past.getByRole("button", { name: "I ate it" }).click(); await page.waitForTimeout(600);
+    const past = page.locator(".plan-past");
+    ok(/What you ate/.test(await past.textContent()) && await past.locator(".plan-slot").filter({ hasText: "Pick a meal" }).count() === 2 && await past.locator(".plan-slot-eaten").count() === 1 && !/I ate it|Add what you ate/.test(await past.textContent()), "yesterday: two open slots; the planned dinner counts by the clock, and nothing is asked");
     let fb = (await st()).feedback;
     const at = new Date(fb[0]?.createdAt);
-    ok(fb.length === 1 && fb[0].slot?.date === "2026-10-28" && fb[0].slot?.slotId === "dinner" && at.getDate() === 28 && at.getHours() === 20 && !fb[0].taste, "I ate it adds it on Wednesday at 20:00, nothing rated");
-    ok(/Skyr bowl/.test(await page.locator(".plan-past").textContent()) && /Dinner, 20:00/.test(await page.locator(".plan-past").textContent()), "the day shows it as eaten at dinner");
-    await page.locator(".past-add .past-plate").filter({ hasText: "Lunch" }).getByRole("button", { name: "Add what you ate" }).click(); await page.waitForTimeout(1000);
+    ok(fb.filter((f) => f.slot?.date === "2026-10-28").length === 1 && fb[0].slot?.date === "2026-10-28" && fb[0].slot?.slotId === "dinner" && at.getDate() === 28 && at.getHours() === 20 && !fb[0].taste, "it stands on Wednesday at 20:00, nothing rated");
+    ok(/Skyr bowl/.test(await page.locator(".plan-past").textContent()) && /As planned/.test(await page.locator(".plan-past").textContent()) && /Dinner, 20:00/.test(await page.locator(".plan-past").textContent()), "the day shows it as eaten at dinner");
+    await past.locator(".plan-slot").filter({ hasText: "Lunch" }).click(); await page.waitForTimeout(600); await page.locator(".pick-sheet .pick-plate").click(); await page.waitForTimeout(1000);
     ok(await page.locator(".phase-bar").count() === 0 && /^Lunch Wednesday, 28 October, 13:45$/.test((await bar()).trim()), "Adding Wednesday's lunch; changed by DT308.1: the line says Lunch, Wednesday, 28 October, 13:45");
     await addTwo();
     ok(await page.getByRole("button", { name: /Fit to my target/ }).count() === 0 && await page.getByRole("button", { name: /^Make it$|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Prepare it ›|Eat it ›/ }).count() === 0, "no Fit, no Prepare it or Eat it: it is what you ate (changed by DT312, 0.3.201: it was no Make)");

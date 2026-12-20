@@ -186,6 +186,10 @@ export const CARRY_AFTER_MIN = 30;
 const EAT_ANSWER = "cm-eat-answer";
 export function giveEatAnswer(how: "ate" | "not") { try { sessionStorage.setItem(EAT_ANSWER, how); } catch { /* no storage: the cook opens and leads back to Today */ } }
 export function takeEatAnswer(): "ate" | "not" | null { try { const v = sessionStorage.getItem(EAT_ANSWER); if (v) sessionStorage.removeItem(EAT_ANSWER); return v === "ate" || v === "not" ? v : null; } catch { return null; } }
+// B187 (0.4.19): a cook that ends by itself into its meal leads back to where I was, Today or the Plan
+const COOK_BACK = "cm-cook-back";
+export function backAfterCook(tab: string) { try { sessionStorage.setItem(COOK_BACK, tab); } catch { /* no storage: Today */ } }
+export function takeBackAfterCook(): "home" | "plan" { try { const v = sessionStorage.getItem(COOK_BACK); sessionStorage.removeItem(COOK_BACK); return v === "plan" ? "plan" : "home"; } catch { return "home"; } }
 // DT312: a cooked meal that waits is asked about once, this long after the later of its mealtime and Cooked; never logged by itself
 export const EAT_ASK_MIN = 30;
 export function eatAskDue(c: Cook, mealTime: string | null, now = new Date()): boolean {

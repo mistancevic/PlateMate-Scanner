@@ -9,12 +9,13 @@ import { Picture } from "../components/MealPicture";
 import type { CalRow } from "../plateCal";
 
 // a meal in a slot as its card says it. ate: eaten at this time; else planned
-export type SlotCard = { key: string; title: string; pic: string | null; ate?: string; kcal: number; protein: number; out: () => void };
+export type SlotCard = { key: string; title: string; pic: string | null; ate?: string; byClock?: boolean; kcal: number; protein: number; out: () => void };
 // my plate in the slot that is chosen; with no food on it yet there is no name and there are no numbers
-export type SlotMine = { title?: string; pic?: string | null; ate?: string; planned?: boolean; kcal: number; protein: number; out: () => void };
-const stateLine = (c: { ate?: string; kcal: number; protein: number }) => {
+export type SlotMine = { title?: string; pic?: string | null; ate?: string; byClock?: boolean; planned?: boolean; kcal: number; protein: number; out: () => void };
+// B187 (0.4.19): counted by the clock: As planned; put in or changed by me: Eaten with its time
+const stateLine = (c: { ate?: string; byClock?: boolean; kcal: number; protein: number }) => {
   const nums = w("today.kcalProtein", { kcal: fmt(c.kcal, 0), protein: fmt(c.protein, 0) });
-  return c.ate ? <small className="slot-state slot-ate">{w("plan.eatenAt", { time: c.ate })} · {nums}</small> : <small className="slot-state">{w("plate.livePlanned")} · {nums}</small>;
+  return c.ate ? <small className="slot-state slot-ate">{c.byClock ? w("plan.byClock") : w("plan.eatenAt", { time: c.ate })} · {nums}</small> : <small className="slot-state">{w("plate.livePlanned")} · {nums}</small>;
 };
 const openWord = (r: CalRow) => (r.state === "notEaten" ? w("cal.notEaten") : r.id === null ? w("cal.now") : w("cal.free"));
 

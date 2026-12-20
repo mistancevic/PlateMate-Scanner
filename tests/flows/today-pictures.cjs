@@ -2,6 +2,7 @@
 // picture, 44 px, left of its words: the meal's own photo (AC1), else the recipe's photo or drawn cover (AC2, AC3), else the
 // knife-and-fork tile (AC5); Pick a meal has no tile (AC6). AC7: a meal eaten outside the day's meals stands at the time it
 // was eaten, not at the end. AC8: Srpski and German at 360 px. The rows keep their size. Checks at 390 and 360 px.
+// Changed by B187 (0.4.19, board Stories342): a planned meal has a cross on the right, not I ate it.
 const fs = require("node:fs"), path = require("node:path");
 const start = require("./plate157.cjs");
 const PORT = "3647";
@@ -37,7 +38,7 @@ const served = (p) => p.context().route("https://photos.chefmealan.test/**", (r)
     ok(by("Breakfast").w === 0, "B183 AC6: Pick a meal has no tile" + at);
     ok(by("Snack").blank && by("Snack").w === 44, "B183 AC5: a meal with no picture: the knife-and-fork tile, 44 px" + at);
     ok(by("Lunch").src === MINE && by("Lunch").w === 44 && by("Lunch").left, "B183 AC1: the meal's own photo, 44 px, left of its words" + at);
-    ok(by("Dinner").src === POT && await p.locator(".today-row.is-next .today-row-act").count() === 1, "B183 AC3: a planned meal: its recipe's photo; I ate it stays on the right" + at);
+    ok(by("Dinner").src === POT && await p.locator(".today-row.is-next .slot-x").count() === 1, "B183 AC3: a planned meal: its recipe's photo; its cross on the right" + at);
     ok(r.every((x) => x.fits) && r.every((x) => x.h <= 110), "B183 AC8 and the size: every row fits; no row taller than 110 px (as drawn on B183.2a, where the Eaten line takes two lines): " + r.map((x) => x.h).join(",") + at);
     // a tap still opens the meal
     await p.locator(".today-row").filter({ hasText: "Eggs on toast" }).locator(".today-row-text").click(); await p.waitForTimeout(700);

@@ -1,6 +1,6 @@
 {
-  "release": "0.4.17",
-  "at": "2026-12-19T18:15:45.026Z",
+  "release": "0.4.19",
+  "at": "2026-12-20T15:19:00.399Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -2260,26 +2260,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900053,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.recipes.plannedForHint",
-      "kind": "screen",
-      "key": "recipes.plannedForHint",
-      "en": "Planned for {day}'s {meal}. Change the foods or amounts for that day; the recipe stays as it is. Make it and I ate it come on {day}, on Today.",
-      "forms": "plain",
-      "slots": [
-        "day",
-        "meal"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Isplanirano za: {day}, {meal}. Promeni namirnice ili količine za taj dan; recept ostaje kakav jeste. Napravi ga i Pojeo/Pojela sam dolaze na Danas, {day}.",
-      "de": "Geplant für {day}, {meal}. Ändere die Lebensmittel oder Mengen für diesen Tag; das Rezept bleibt, wie es ist. Zubereiten und Gegessen erscheinen unter Heute, {day}.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900054,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
@@ -6810,26 +6790,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900315,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plan.slotPlanned",
-      "kind": "screen",
-      "key": "plan.slotPlanned",
-      "en": "{meal}, {time} · planned",
-      "forms": "plain",
-      "slots": [
-        "meal",
-        "time"
-      ],
-      "area": "Plan",
-      "where": "Plan",
-      "sr": "{meal}, {time} · isplanirano",
-      "de": "{meal}, {time} · geplant",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900316,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
@@ -22204,27 +22164,6 @@
       "beta": true,
       "release": "0.3.103",
       "order": 900320,
-      "at": "2026-11-07T11:00:21.692Z"
-    },
-    {
-      "id": "screen.today.asPlanned",
-      "kind": "screen",
-      "key": "today.asPlanned",
-      "en": "As planned · {kcal} kcal · {protein} g protein · {pd}",
-      "forms": "plain",
-      "slots": [
-        "kcal",
-        "pd",
-        "protein"
-      ],
-      "area": "Today",
-      "where": "Today",
-      "sr": "Po planu · {kcal} kcal · {protein} g proteina · {pd}",
-      "de": "Wie geplant · {kcal} kcal · {protein} g Protein · {pd}",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.103",
-      "order": 900321,
       "at": "2026-11-07T11:00:21.692Z"
     },
     {
@@ -40592,23 +40531,6 @@
       "at": "2026-11-08T16:13:13.529Z"
     },
     {
-      "id": "screen.plan.openIt",
-      "kind": "screen",
-      "key": "plan.openIt",
-      "en": "Open ›",
-      "forms": "plain",
-      "slots": [],
-      "area": "Plan",
-      "where": "Plan",
-      "sr": "Otvori ›",
-      "de": "Öffnen ›",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.117",
-      "order": 900000,
-      "at": "2026-11-09T20:55:24.405Z"
-    },
-    {
       "id": "screen.plan.openMeal",
       "kind": "screen",
       "key": "plan.openMeal",
@@ -43814,25 +43736,6 @@
       "beta": true,
       "release": "0.3.141",
       "order": 900001,
-      "at": "2026-11-12T13:46:56.151Z"
-    },
-    {
-      "id": "screen.today.undone",
-      "kind": "screen",
-      "key": "today.undone",
-      "en": "Undone: {title} is no longer logged.",
-      "forms": "plain",
-      "slots": [
-        "title"
-      ],
-      "area": "Today",
-      "where": "Today",
-      "sr": "Poništeno: {title} više nije upisano.",
-      "de": "Rückgängig gemacht: {title} ist nicht mehr eingetragen.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.141",
-      "order": 900002,
       "at": "2026-11-12T13:46:56.151Z"
     },
     {
@@ -48989,25 +48892,6 @@
       "at": "2026-11-21T10:42:45.049Z"
     },
     {
-      "id": "screen.plate.livePlan",
-      "kind": "screen",
-      "key": "plate.livePlan",
-      "en": "This goes into {slot} in your plan. Nothing counts yet. Today will ask if you ate it.",
-      "forms": "plain",
-      "slots": [
-        "slot"
-      ],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "Ovo ide u tvoj plan: {slot}. Još se ništa ne računa. Danas će pitati da li je pojedeno.",
-      "de": "Das kommt in deinen Plan: {slot}. Noch zählt nichts. Heute fragt später, ob du es gegessen hast.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.171",
-      "order": 900001,
-      "at": "2026-11-21T10:42:45.049Z"
-    },
-    {
       "id": "screen.plate.liveLooking",
       "kind": "screen",
       "key": "plate.liveLooking",
@@ -51843,23 +51727,6 @@
       "at": "2026-11-29T00:10:48.876Z"
     },
     {
-      "id": "screen.today.cookedReady",
-      "kind": "screen",
-      "key": "today.cookedReady",
-      "en": "Cooked, ready to eat",
-      "forms": "plain",
-      "slots": [],
-      "area": "Today",
-      "where": "Today",
-      "sr": "Skuvano, spremno za jelo",
-      "de": "Gekocht, bereit zum Essen",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.201",
-      "order": 900009,
-      "at": "2026-11-29T00:10:48.876Z"
-    },
-    {
       "id": "screen.today.cookingStep",
       "kind": "screen",
       "key": "today.cookingStep",
@@ -53547,24 +53414,6 @@
       "at": "2026-11-30T07:15:45.624Z"
     },
     {
-      "id": "screen.recipe.markLinePaper",
-      "kind": "screen",
-      "key": "recipe.markLinePaper",
-      "en": "Calculated from labels and food tables, not cooked yet. Cook it once, tap I ate it, and it says From the kitchen.",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "enBefore": "Calculated from labels and food tables, not cooked yet. Cook it once, to the end of Eat, and it says From the kitchen.",
-      "sr": "Izračunato sa deklaracija i iz tablica namirnica, još nije skuvano. Skuvaj ga jednom, potvrdi da je pojedeno, i pisaće Iz kuhinje.",
-      "de": "Berechnet aus Etiketten und Nährwerttabellen, noch nicht gekocht. Koch es einmal, tipp auf Gegessen, dann steht dort Aus der Küche.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.208",
-      "order": 900002,
-      "at": "2026-11-30T07:15:45.624Z"
-    },
-    {
       "id": "screen.howto.bigBatch.s1",
       "kind": "screen",
       "key": "howto.bigBatch.s1",
@@ -55046,25 +54895,6 @@
       "beta": true,
       "release": "0.3.214",
       "order": 900001,
-      "at": "2026-12-01T13:49:49.586Z"
-    },
-    {
-      "id": "screen.plate.liveDraft",
-      "kind": "screen",
-      "key": "plate.liveDraft",
-      "en": "Set for {slot}. It counts once you eat it.",
-      "forms": "plain",
-      "slots": [
-        "slot"
-      ],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "Postavljeno za: {slot}. Računa se kad ga pojedeš.",
-      "de": "Eingestellt für: {slot}. Es zählt, sobald du es isst.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.214",
-      "order": 900002,
       "at": "2026-12-01T13:49:49.586Z"
     },
     {
@@ -57373,6 +57203,174 @@
       "release": "0.4.17",
       "order": 900003,
       "at": "2026-12-19T18:15:45.026Z"
+    },
+    {
+      "id": "screen.recipes.plannedForHint",
+      "kind": "screen",
+      "key": "recipes.plannedForHint",
+      "en": "Planned for {day}'s {meal}. Change the foods or amounts for that day; the recipe stays as it is. It counts once its time has passed.",
+      "forms": "plain",
+      "slots": [
+        "day",
+        "meal"
+      ],
+      "area": "Recipes",
+      "where": "Recipes",
+      "enBefore": "Planned for {day}'s {meal}. Change the foods or amounts for that day; the recipe stays as it is. Make it and I ate it come on {day}, on Today.",
+      "sr": "Isplanirano za: {day}, {meal}. Promeni namirnice ili količine za taj dan; recept ostaje kakav jeste. Računa se kad prođe vreme tog obroka.",
+      "de": "Geplant für {day}, {meal}. Ändere die Lebensmittel oder Mengen für diesen Tag; das Rezept bleibt, wie es ist. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900000,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.make.plannedNotEatenOnIts",
+      "kind": "screen",
+      "key": "make.plannedNotEatenOnIts",
+      "en": "Planned. It counts once its time has passed.",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "enBefore": "Planned, not eaten. On its day it comes up on Today: tap I ate it then, and rate it if you like.",
+      "sr": "Isplanirano. Računa se kad prođe vreme tog obroka.",
+      "de": "Geplant. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900001,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.recipe.markLinePaper",
+      "kind": "screen",
+      "key": "recipe.markLinePaper",
+      "en": "Calculated from labels and food tables, not cooked yet. Cook it once, and it says From the kitchen.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Recipes",
+      "where": "Recipes",
+      "enBefore": "Calculated from labels and food tables, not cooked yet. Cook it once, tap I ate it, and it says From the kitchen.",
+      "sr": "Izračunato sa deklaracija i iz tablica namirnica, još nije skuvano. Skuvaj ga jednom, i pisaće Iz kuhinje.",
+      "de": "Berechnet aus Etiketten und Nährwerttabellen, noch nicht gekocht. Koch es einmal, dann steht dort Aus der Küche.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900002,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.plate.livePlan",
+      "kind": "screen",
+      "key": "plate.livePlan",
+      "en": "This goes into {slot} in your plan. It counts once its time has passed.",
+      "forms": "plain",
+      "slots": [
+        "slot"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "enBefore": "This goes into {slot} in your plan. Nothing counts yet. Today will ask if you ate it.",
+      "sr": "Ovo ide u tvoj plan: {slot}. Računa se kad prođe vreme tog obroka.",
+      "de": "Das kommt in deinen Plan: {slot}. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900003,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.plate.liveDraft",
+      "kind": "screen",
+      "key": "plate.liveDraft",
+      "en": "Set for {slot}. It counts once its time has passed.",
+      "forms": "plain",
+      "slots": [
+        "slot"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "enBefore": "Set for {slot}. It counts once you eat it.",
+      "sr": "Postavljeno za: {slot}. Računa se kad prođe vreme tog obroka.",
+      "de": "Eingestellt für: {slot}. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900004,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.today.byClock",
+      "kind": "screen",
+      "key": "today.byClock",
+      "en": "As planned",
+      "forms": "plain",
+      "slots": [],
+      "area": "Today",
+      "where": "Today",
+      "sr": "Kako je planirano",
+      "de": "Wie geplant",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900005,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.plan.byClock",
+      "kind": "screen",
+      "key": "plan.byClock",
+      "en": "✓ As planned",
+      "forms": "plain",
+      "slots": [],
+      "area": "Plan",
+      "where": "Plan",
+      "sr": "✓ Kako je planirano",
+      "de": "✓ Wie geplant",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900006,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.clientweek.asPlanned",
+      "kind": "screen",
+      "key": "clientweek.asPlanned",
+      "en": "As planned",
+      "forms": "plain",
+      "slots": [],
+      "area": "Clients",
+      "where": "Clients",
+      "sr": "Kako je planirano",
+      "de": "Wie geplant",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900007,
+      "at": "2026-12-20T15:19:00.399Z"
+    },
+    {
+      "id": "screen.today.takeOut",
+      "kind": "screen",
+      "key": "today.takeOut",
+      "en": "Take it out: {title}, {meal}",
+      "forms": "plain",
+      "slots": [
+        "meal",
+        "title"
+      ],
+      "area": "Today",
+      "where": "Today",
+      "sr": "Izvadi: {title}, {meal}",
+      "de": "Herausnehmen: {title}, {meal}",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.19",
+      "order": 900008,
+      "at": "2026-12-20T15:19:00.399Z"
     }
   ]
 }

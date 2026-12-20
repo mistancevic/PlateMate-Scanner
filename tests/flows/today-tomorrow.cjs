@@ -10,6 +10,7 @@
 // button when the day is done; the Tomorrow card's row says Check tomorrow or Plan tomorrow and opens Plan on tomorrow.
 // Changed by story DS6 K and M (Milan 10:21 to 11:26, board DS6): Today's meals is one card with its heading inside; no record
 // box, the plan card's row says the day went by the plan.
+// Changed by B187 (0.4.19, board Stories342): breakfast counts when 07:30 has passed.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -54,10 +55,9 @@ const U = "http://127.0.0.1:3235";
     ok(/^TodayMonday, October 19$/.test((await page.locator(".day-band").first().textContent()).trim()), "Today says which day, in its band: Today, Monday, October 19");
     ok(await page.locator(".day-band").count() === 1 && await page.locator(".tomorrow-plan").count() === 0 && !/Tomorrow/.test(await text(page, "main")), "DT373: no Tomorrow band and no Tomorrow card on Today");
     // 10:00, breakfast eaten: lunch and dinner still to come
-    await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
-    await at(page, "2026-10-19T10:00:00");
+    await at(page, "2026-10-19T10:00:00"); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(900);
     const rows = (await page.locator(".today-meals .today-row").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
-    ok(rows.length === 3 && /^Breakfast, 07:30 DaaM good protein crêpes .*Eaten/.test(rows[0]) && /^Lunch, 13:45 · next Pick a meal/.test(rows[1]) && /^Dinner, 20:00 Pick a meal/.test(rows[2]), "10:00: Breakfast eaten; Lunch next and Dinner, Pick a meal: " + rows.join(" | "));
+    ok(rows.length === 3 && /^Breakfast, 07:30 DaaM good protein crêpes .*As planned/.test(rows[0]) && /^Lunch, 13:45 · next Pick a meal/.test(rows[1]) && /^Dinner, 20:00 Pick a meal/.test(rows[2]), "10:00: Breakfast eaten; Lunch next and Dinner, Pick a meal: " + rows.join(" | "));
     // 23:00, the day is done: no wide button; tomorrow is in the Plan
     await at(page, "2026-10-19T23:00:00");
     ok(await page.locator("main .pill-wide").count() === 0, "23:00: no wide button on Today");

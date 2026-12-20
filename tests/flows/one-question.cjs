@@ -3,6 +3,7 @@
 // question. A recipe from Recipes, a meal from the Plan and the idea from the chat start a plate of their own at once; my plate
 // is in My recipes as a Draft, and Put them together brings it back with the new thing next to it. Also a meal to fill in from
 // the Plan (Add what you ate), which emptied my plate with no word until 0.4.13. One food joins, also a plate from earlier.
+// Changed by B187 (0.4.19, board Stories342): on a day gone by the way to the Plate is Pick a meal, as on every day.
 const start = require("./plate157.cjs");
 const PORT = "3568";
 const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
@@ -48,9 +49,9 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
   // ---- a meal to fill in: Add what you ate on a day gone by
   p = await h.open({ planned: {} });
   await h.tab(p, "Plan"); await p.locator("main button").filter({ hasText: /Sat\s*14|^14/ }).first().click().catch(() => {}); await p.waitForTimeout(700);
-  const add = p.getByRole("button", { name: "Add what you ate" }); if (await add.count()) { await add.first().click(); await p.waitForTimeout(1200); s = await h.st(p);
-    ok(s.items.length === 0 && kept(s).length === 1 && new RegExp(`^${NAME} was on your Plate\\. ${NAME} is saved in My recipes as a Draft\\.`).test(await say(p)) && await p.locator(".plate-note-go").count() === 0, "nothing lost: Add what you ate with foods on the Plate: the meal opens empty, my plate is a Draft, and the message says so: " + await say(p)); }
-  else ok(false, "Add what you ate is on a day gone by: " + (await h.main(p)).slice(0, 300));
+  const add = p.locator(".plan-past .plan-slot").filter({ hasText: "Pick a meal" }); if (await add.count()) { await add.first().click(); await p.waitForTimeout(600); await p.locator(".pick-sheet .pick-plate").click(); await p.waitForTimeout(1200); s = await h.st(p);
+    ok(s.items.length === 0 && kept(s).length === 1 && new RegExp(`^${NAME} was on your Plate\\. ${NAME} is saved in My recipes as a Draft\\.`).test(await say(p)) && await p.locator(".plate-note-go").count() === 0, "nothing lost: Pick a meal on a day gone by, then a new meal on the Plate, with foods on the Plate: the meal opens empty, my plate is a Draft, and the message says so: " + await say(p)); }
+  else ok(false, "Pick a meal is on a day gone by: " + (await h.main(p)).slice(0, 300));
   await p.context().close();
   // ---- Chef Mealan's idea from the chat
   p = await h.open({});

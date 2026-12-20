@@ -6,7 +6,7 @@ import { cardsOfRecipe } from "./carry";
 import { w, dateV } from "./words";
 export type KitchenMark = { cooked: boolean; at: string | null };
 export function kitchenMark(m: Pick<Meal, "id" | "title" | "cookedAt">, cards: Feedback[]): KitchenMark {
-  const first = cardsOfRecipe(m, cards).map((f) => f.createdAt).sort()[0] ?? null;
+  const first = cardsOfRecipe(m, cards).filter((f) => !f.asPlanned || !!f.prep) /* B187: counted by the clock is not cooked */.map((f) => f.createdAt).sort()[0] ?? null;
   const at = [m.cookedAt, first].filter(Boolean).sort()[0] ?? null;
   return { cooked: Boolean(at), at };
 }

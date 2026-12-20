@@ -2,6 +2,7 @@
 // Thursday 26 November, 13:30: four levels a day (AC1), today filling in (AC2), Last active (AC3), a client quiet for 3 days
 // in Waiting for you (AC4, chefmealan-coach-demo-quiet). The client: a meal with nothing planned skipped on purpose on Plan
 // (AC5), the privacy notice (AC7), and the phone marks the day opened, then active. AC6, the full-day rule: src/activity.test.ts.
+// Changed by B187 (0.4.19, board Stories342): I skipped it is gone from the Plan; a skip stored before stays, with Undo.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -55,19 +56,20 @@ const PORT = "3607", U = `http://127.0.0.1:${PORT}`;
     ok(act.days?.["2026-11-26"] === "opened" && /^2026-11-26T12:30/.test(act.lastOpenAt ?? ""), "DT340: opening the app marks today opened: " + JSON.stringify(act));
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(900);
     await page.getByRole("tab").filter({ hasText: /25/ }).first().click(); await page.waitForTimeout(700);
-    const skip = page.locator(".past-add .skip-unplanned");
-    ok(await skip.count() === 3, "DT340 AC5: a day gone by, nothing planned: each meal has I skipped it: " + await skip.count());
-    await skip.first().click(); await page.waitForTimeout(600);
-    const row = page.locator(".past-add .past-plate").first();
+    ok(await page.locator(".plan-past .plan-slot").filter({ hasText: "Pick a meal" }).count() === 3 && await page.getByRole("button", { name: "I skipped it" }).count() === 0, "B187 AC7: a day gone by, nothing planned: three open slots, no I skipped it");
+    // a skip kept from before 0.4.19 stands as it was stored, with its Undo
+    await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("chefmealan-planned") || "{}"); x["2026-11-25"] = { breakfast: { title: "", kcal: 0, protein: 0, source: "mine", skipped: true } }; localStorage.setItem("chefmealan-planned", JSON.stringify(x)); });
+    await page.reload(); await page.waitForTimeout(1200); await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700); await page.getByRole("tab").filter({ hasText: /25/ }).first().click(); await page.waitForTimeout(700);
+    const row = page.locator(".plan-past .past-plate").first();
     ok(/Skipped/.test(await row.innerText()) && await row.getByRole("button", { name: "Undo" }).count() === 1, "DT340 AC5: breakfast shows Skipped with Undo");
     let planned = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-planned") || "{}"));
     const bk = Object.values(planned["2026-11-25"] ?? {})[0];
     ok(bk && bk.skipped === true, "DT340 AC5: kept as a skip on purpose: " + JSON.stringify(planned["2026-11-25"] ?? null));
+    await row.getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(500);
     act = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-activity") || "{}"));
     ok(act.days?.["2026-11-26"] === "active" && !!act.lastActiveAt, "DT340: changing the plan marks today active");
-    await row.getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(500);
     planned = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-planned") || "{}"));
-    ok(Object.keys(planned["2026-11-25"] ?? {}).length === 0 && await page.locator(".past-add .skip-unplanned").count() === 3, "DT340 AC5: Undo removes the skip, nothing left planned");
+    ok(Object.keys(planned["2026-11-25"] ?? {}).length === 0 && await page.locator(".plan-past .plan-slot").filter({ hasText: "Pick a meal" }).count() === 3, "DT340 AC5: Undo removes the skip, nothing left planned");
     // AC7: the privacy notice
     await page.goto(U + "/privacy"); await page.waitForTimeout(1000);
     ok(/Your coach sees on which days you opened the app, and when you last did something in it/.test(await page.locator("body").innerText()), "DT340 AC7: the privacy notice says so");

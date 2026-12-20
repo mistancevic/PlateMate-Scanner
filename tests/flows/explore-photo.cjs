@@ -8,6 +8,7 @@
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): Just looking and the X are gone. The last row of the calendar says No meal selected (just-looking.cjs taps it); a photo read with no meal selected is a photo of yours with no meal, and nothing is logged. Don't count it (not-counted.cjs) makes it the kept plate with the idea's buttons.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: Just looking is the last row of the calendar behind the pencil (just-looking.cjs), in place of the chip under What is it for; a meal is tapped in that calendar, and with a meal set the X clears it first.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by B187 (0.4.19, board Stories342): on a day gone by an open slot is Pick a meal; its Create a new meal on the Plate leads to the Plate.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -60,7 +61,7 @@ const READ = { dish: "Schnitzel with roasted potatoes", foods: [
     await page.goto(U + "/"); await page.waitForTimeout(900);
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(900);
     await page.getByRole("tab").filter({ hasText: /28/ }).first().click(); await page.waitForTimeout(600);
-    await page.locator(".past-add .past-plate").filter({ hasText: "Lunch" }).getByRole("button", { name: "Add what you ate" }).click(); await page.waitForTimeout(1000);
+    await page.locator(".plan-past .plan-slot").filter({ hasText: "Lunch" }).click(); await page.waitForTimeout(600); await page.locator(".pick-sheet .pick-plate").click(); await page.waitForTimeout(1000);
     ok(/Adding Wednesday's lunch/.test(await text(".step-head")), "Adding Wednesday's lunch");
     const before = (await st()).feedback.length;
     await (await require("./more.cjs")(page, "mp")).click(); await page.waitForTimeout(1500);
@@ -96,7 +97,7 @@ const READ = { dish: "Schnitzel with roasted potatoes", foods: [
     await page.locator(".plate-empty-link").click(); await page.locator(".plate-empty-link").click(); await page.waitForTimeout(400);
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(900);
     await page.getByRole("tab").filter({ hasText: /28/ }).first().click(); await page.waitForTimeout(600);
-    await page.locator(".past-add .past-plate").filter({ hasText: "Lunch" }).getByRole("button", { name: "Add what you ate" }).click(); await page.waitForTimeout(1000);
+    await page.locator(".plan-past .plan-slot").filter({ hasText: "Lunch" }).click(); await page.waitForTimeout(600); await page.locator(".pick-sheet .pick-plate").click(); await page.waitForTimeout(1000);
     // changed by B150 (0.3.160): no X on the line; the row No meal selected, behind the pencil, takes the meal off
     ok(await page.locator(".meal-line .plan-line-x").count() === 0 && await page.locator(".meal-line .plan-line-pen").count() === 1, "0.3.65, changed by B150: on Adding Wednesday's lunch the meal line has its pencil and no X");
     await require("./just-looking.cjs")(page); await page.waitForTimeout(300);
