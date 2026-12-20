@@ -1,61 +1,72 @@
 {
  "id": "B186",
- "title": "Replace it and Undo delete a meal I ate, and what I added to it, for good",
- "short": "Replace it and Undo change only the state of a meal: its slot, or eaten to planned. The meal stays stored with its note, taste and photo",
- "rel": "Opened 19 December 2026, 21:49. Cut on 20 December, 01:26 (Coach Milan: cut and draw) to the two taps; Not after all is B187, finding a replaced meal and the cross are B188. Would be 0.4.18. No Go yet",
- "story": "When I take a meal I ate out of my day, I want it kept with everything I added to it, so that one tap never costs me my own notes and photos.",
+ "title": "A slot shows what it holds, and no tap deletes a meal I ate",
+ "short": "In the sheet Plan it every slot shows the meals it holds, each with a pencil and a cross; the question Replace it or Add as another dish goes. Undo on Today keeps the meal and what I added",
+ "rel": "Opened 19 December 2026, 21:49; cut 20 December, 01:26; Replace it redrawn after his words at 09:48 and his Draw at 09:49. Would be 0.4.18. No Go yet",
+ "story": "When I plan a meal, I want to see what the slot holds and change it right there, so that nothing asks me and nothing I ate or added gets lost.",
  "ac": [
   {
    "id": "AC1",
-   "title": "Replace it takes the slot, not the meal",
-   "text": "Given Lunch holds an eaten meal, with or without a note, a taste or a photo, when I plan another plate for Lunch and tap Replace it, then only the new meal counts at Lunch, and the old one stays stored with its foods, note, taste and photo, in no slot, counting for nothing; with several dishes in the slot, all of them (4b, 4c)"
+   "title": "A slot shows what it holds",
+   "text": "Given a slot of the chosen day holds one or more meals, when I open the sheet Plan it, then each meal has its own line under the slot: its photo or the placeholder, its name, Eaten or Planned, a pencil and a cross; an open slot looks as today (3a, 7a)"
   },
   {
    "id": "AC2",
-   "title": "The cross gives the slot back",
-   "text": "Given I tapped Replace it, when I tap the cross on Lunch, or a tap on another slot moves the new meal there, then the old meal is at Lunch again, eaten, with its note, taste and photo; also after the app was closed and opened (4c, 4d)"
+   "title": "The cross takes the meal out of the slot",
+   "text": "Given such a line, when I tap its cross, then the meal is out of the slot at once and counts for nothing, and stays stored with its foods, note, taste and photo; the line stays in its place, grey, with Undo, until the sheet closes; also after the app was closed and opened the meal is out and stored (3b)"
   },
   {
    "id": "AC3",
-   "title": "Undo keeps the meal",
-   "text": "Given a planned meal I marked with I ate it and then gave a note, a taste or a photo, when I tap Undo on Today, then it is planned again and no longer counts, and it keeps them; Undo in the message after Ate it brings the plate back, and it keeps them the same way (7a, 7b)"
+   "title": "Undo in the same place",
+   "text": "Given a grey line, when I tap Undo, then the meal is in its slot again as it was, eaten or planned, with its note, taste and photo (4a, 4b)"
   },
   {
    "id": "AC4",
-   "title": "Eaten again, all is there",
-   "text": "Given a meal that is planned again after Undo, when I tap I ate it, then it counts from that moment, and its page shows the same note, taste and photo under Change it; also after the app was closed and opened in between (7c to 7e)"
+   "title": "A tap puts my plate in, with no question",
+   "text": "Given a slot that holds a meal, when I tap the slot, then my plate goes in beside it at once, eaten or planned as the slot is, and both stand there; the app does not ask Replace it or Add as another dish (3c, 3d, 5a to 5c, 7b)"
   },
   {
    "id": "AC5",
-   "title": "Emptying its slot (no screen changes)",
-   "text": "Given that planned meal, with a note, a taste or a photo, when I empty its slot or swap it, then the meal stays stored with them, in no slot, counting for nothing"
+   "title": "The pencil opens the meal",
+   "text": "Given such a line, when I tap its pencil, then that meal's page opens, with what it offers today; Back leads to the Plate, and my plate is as I left it (6a, 6b)"
   },
   {
    "id": "AC6",
+   "title": "Undo on Today keeps the meal",
+   "text": "Given a planned meal I marked with I ate it and then gave a note, a taste or a photo, when I tap Undo on Today, then it is planned again, no longer counts and keeps them; Undo in the message after Ate it brings the plate back, and it keeps them the same way (8a, 8b)"
+  },
+  {
+   "id": "AC7",
+   "title": "Eaten again, all is there",
+   "text": "Given that planned meal, when I tap I ate it, then it counts from that moment, and its page shows the same note, taste and photo under Change it; also after the app was closed and opened in between; emptied or swapped in the Plan instead, it stays stored with them (8c to 8e)"
+  },
+  {
+   "id": "AC8",
    "title": "Nothing stored changes",
    "text": "Given an account stored by 0.4.17, when 0.4.18 opens it, then every meal, plan, recipe, food and bin entry is as it was"
   }
  ],
- "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough for the criteria, the German sweep, and a test with an account in memory that an account stored by 0.4.17 is unchanged after this release. The new walkthroughs close and open the app after Replace it, after the cross, after Undo, after I ate it again and after emptying the slot.",
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough for the criteria, the German sweep (the lines are narrow), and a test with an account in memory that an account stored by 0.4.17 is unchanged after this release. The new walkthroughs close and open the app after the cross, after Undo in the sheet, after a second meal in a slot, after Undo on Today and after I ate it again.",
  "unchanged": [
-  "Every screen, button and word.",
-  "Add as another dish: both meals count.",
-  "A planned meal replaced by another from the Plate: the cross gives the old plan back, as in 0.4.17.",
-  "The cross on a meal I ate (DT383, row 17): as built, over the bin. B188 looks at it.",
-  "Not after all and Today's question: B187.",
-  "Delete on a meal's page and the Bin.",
-  "A planned meal's page: it shows no note. The note is kept and shows once the meal is eaten.",
-  "A planned meal I never ate, taken out of its slot: as in 0.4.17."
+  "The chosen slot with its tick and the cross at its end: that cross is for my own plate, as in 0.4.17.",
+  "The days, What is it?, the kind of moment, and Done.",
+  "The Plan and Today: two meals in one slot stand one under the other, as today.",
+  "The meal's page and its buttons.",
+  "The calendar under a photo's plate and the one on a recipe's page: as they are. DT385 works on the recipe's page.",
+  "Today's question with Not after all: B187.",
+  "Delete on a meal's page, and the Bin.",
+  "A planned meal shows no note. The note is kept and shows once the meal is eaten."
  ],
  "details": [
-  "19 December, 21:49, Coach Milan: yes, open the bug and draw it; it is next, checks Full.",
-  "Tested on 0.4.17, each with a note on the meal: after Replace it and after Undo on Today the meal is gone for good and the bin is empty. After Replace it and the cross, Lunch is empty too.",
-  "20 December, 00:08, 01:10 and 01:19, Coach Milan: the meal only changes status; the slot is a status too; why the bin. So nothing here uses the bin.",
-  "20 December, 01:25: what is the scope of this; it is a crazy case. 01:26: Cut and draw. Rows 1, 3, 4 and 7 stay with their numbers. Rows 2 and 6 went to B187, rows 5 and 9 to B188 (later), row 8 is AC5 with no screens.",
-  "The price, told to him: until B188 a replaced meal is stored, but once its slot cannot be given back with the cross, no page shows it. On 0.4.17 it is deleted.",
-  "A plate read from a photo does not ask Replace it or Add as another dish on an eaten slot; it adds a dish. So nothing is lost there.",
-  "How: the meal's record stays and only its state changes: its status to not eaten, a status the app has had since its first versions, and its slot. The new meal after Replace it remembers which meals it replaced, so the cross and a move give them their slot back: one new optional field.",
+  "20 December, 09:42, Coach Milan: didn't we change the logic and how we manage such states in the card; this is adding buttons and questions instead of being managed through the plan and recipes.",
+  "20 December, 09:48: I would rather add info if the meal is planned or added to the time slot, rather than a block that asks if the meal should be replaced or added as another dish. Better to show in the plan, where the day and time slot is, info about the slot. If it is already populated, show it, and then we edit it with the pencil or with X. 09:49: Draw.",
+  "Today the sheet names a planned meal in the slot's line (planned: Salmon & Rice), but for an eaten one it says only eaten.",
+  "A tap already puts the plate in as another dish on 0.4.17, before the question is answered. So without the question nothing new happens; Replace it becomes the cross on the old meal.",
+  "The rows have new numbers: Undo on Today was row 7 and is row 8 now.",
+  "No new words: Eaten, Planned and Undo are in the app. Replace it and Add as another dish leave this sheet.",
+  "The price, as before: a meal taken out with the cross is stored, but once the sheet is closed no page shows it until B188.",
+  "How: the meal's record stays and only its state changes: its status to not eaten, a status the app has had since its first versions, and its slot. No new stored field is needed any more, because Undo lives in the open sheet.",
   "In the same release, a test only: the walkthrough metrics waits for the words instead of 1.5 seconds, and says what it read when it fails.",
-  "What the checks cannot show: how it feels on your phone with your own meals, and two phones with one account changing the same slot at the same minute."
+  "What the checks cannot show: how it feels on your phone with your own meals and long names, and two phones with one account changing the same slot at the same minute."
  ]
 }

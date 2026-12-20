@@ -269,14 +269,15 @@
     },
     {
       "id": "B186",
-      "title": "Replace it and Undo delete a meal I ate, and what I added to it, for good",
+      "title": "A slot shows what it holds, and no tap deletes a meal I ate",
       "epic": "plate",
       "state": "next",
       "board": "Stories341",
       "where": "Page 6",
-      "story": "When I take a meal I ate out of my day, I want it kept with everything I added to it, so that one tap never costs me my own notes and photos.",
+      "story": "When I plan a meal, I want to see what the slot holds and change it right there, so that nothing asks me and nothing I ate or added gets lost.",
       "why": "Found while building DT383, told to Coach Milan with the merge report of 0.4.17. 19 December 2026, 21:49: yes, open the bug for Replace it and Later today and draw it; it is next, checks Full.",
       "open": [
+        "20 December 2026, 10:00: Replace it redrawn; waits for his look, then the Go. Coach Milan, 09:48: rather add info about the slot where the day and time slot is, than a block that asks if the meal should be replaced or added as another dish; if it is already populated, show it, and then we edit it with the pencil or with X. 09:49: Draw. Every meal in a slot has its own line with a pencil and a cross, the question goes, Undo stands on the grey line while the sheet is open. Undo on Today is row 8 now. Eight criteria.",
         "20 December 2026, 01:26, Coach Milan: cut and draw (01:25: what is the scope of this; it is a crazy case). B186 is Replace it and Undo only: rows 1, 3, 4 and 7, six criteria. Not after all went to B187, finding a replaced meal and the cross to B188. Waits for his look, then the Go.",
         "20 December 2026, 01:30: one rule for every new row (4 to 9); waits for his look, then the Go. Coach Milan, 01:19: double check other flows and rows; it seems that row 5 has the same wrong approach. Rows 4 and 5 had it, and the cross built in 0.4.17 too (row 9, new). Replace it, the cross and emptying take away the slot; the meal stays with its note, taste and photo and is found in From my past meals; the bin is for Delete alone.",
         "20 December 2026, 01:15: row 8 redrawn without the bin. Coach Milan, 01:10: this is just the status of the assigned meal to a specific time slot; why would status be in the bin? 01:11: Yes. Emptying a slot takes away the slot; the meal stays stored with its note, taste and photo.",
