@@ -41,14 +41,14 @@ y = t.row(y, 1, "I replace the meal", "I ate Rice &amp; Chicken breast for Lunch
   ("e", "d-old", "Lunch is empty", "now", "The new meal has left, and the old one is nowhere in the app.")],
   ["Plan it", "Lunch", "Replace it", "The cross"])
 y = t.band(y, "New: the sheet shows the slots; a cross and a tap", 5)
-y = t.row(y, 2, "I replace the meal", "The same job as row 1: the cross, then a tap on the open slot", [
+y = t.row(y, 2, "I replace the meal", "Confirmed, 20 December 10:31. The same job as row 1: the cross, then a tap on the open slot", [
   ("a", "t1", "The Plate", "same", "Skyr, Oats &amp; Banana is on my Plate. I tap Plan it."),
   ("b", "t2", "Lunch holds a meal", "new", N + "every slot is the card of the Plan. Lunch holds Rice &amp; Chicken breast, eaten, with a cross. I tap the cross."),
   ("c", "t3", "Lunch is open", "new", N + "Rice &amp; Chicken breast has left Lunch. The slot is empty now and says Not eaten. I tap it."),
   ("d", "t4", "Lunch is selected", "new", N + "my plate stands in Lunch, blue with a tick. Its cross takes it out again. No question. I tap Done."),
   ("e", "t5", "The Plate", "same", "The sheet is closed. The Plan block says Lunch.")],
   ["Plan it", "The cross", "The open slot", "Done"])
-y = t.row(y, 3, "A planned meal", "The same cross, the same tap", [
+y = t.row(y, 3, "A planned meal", "Confirmed, 20 December 10:31. The same cross, the same tap", [
   ("a", "t1", "The Plate", "same", "As 2a. I tap Plan it."),
   ("b", "t7", "Dinner holds a meal", "new", N + "Dinner holds Salmon &amp; Rice, planned. I tap its cross."),
   ("c", "t8", "Dinner is open", "new", N + "Salmon &amp; Rice has left Dinner. The slot says Nothing planned. I tap it."),
@@ -61,5 +61,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B186 " + tk["title"],
-  "Opened on 19 December 2026 at 21:49 (Coach Milan), redrawn on 20 December at 10:35. Every picture is the real app, main 0.4.17, with only what the notes call new set in. Checks: Full. Kanban: Next, waits for his look, then the Go.",
+  "Opened on 19 December 2026 at 21:49 (Coach Milan), redrawn on 20 December at 10:35. Every picture is the real app, main 0.4.17, with only what the notes call new set in. Checks: Full. Rows 2 and 3 confirmed on 20 December, 10:31. Kanban: Now, waits for the Go.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria."))
