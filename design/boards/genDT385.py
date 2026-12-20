@@ -42,11 +42,11 @@ card = [
   ("2. The idea", ""),
   ("Two places", where),
   ("One block for one step", "Coach Milan, 20 December, 20:28 to 20:50: we have the Recipe builder block; we have a block for the plan; Make it a recipe is not quite true, the foods make it a kind of recipe already, and the tool is for adding steps. So both blocks look the same everywhere and keep their place: Plan over the PD card, on the Plate and on a recipe's page; Recipe builder at the end of every plate with foods. Its action follows the dish: Add steps while it has none, Edit recipe once it has."),
-  ("Building in Recipe builder, using on the page", "20:44 and 20:50: 3g had more than 3f, though 3f is Recipe builder. So what changes the recipe is in Recipe builder: the photos and the cover, Add photos to the steps, Delete recipe. What uses it stays on its page: the photo to look at, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. Photos taken while cooking still go to their steps by themselves. 21:29 to 21:50: Good for leaves both: it only steers which dish Fill the open slots suggests for which slot, so it is the Plan's to learn from where I plan a dish (DT389); what was set stays stored and counts. 21:05 to 21:19: with no photo, Recipe builder has the Plate's Add a photo row (D15: one photo component); the card No photo yet goes. 22:14: Chef Mealan's drawing is a second way to a photo, so it is in the photo row: once there are foods, Add a photo on the left, Draw one on the right; the day's limit shows at the tap, and Draw one is greyed once none are left. D15 gets one sentence for it."),
+  ("Building in Recipe builder, using on the page", "20:44 and 20:50: 3g had more than 3f, though 3f is Recipe builder. So what changes the recipe is in Recipe builder: the photos and the cover, Add photos to the steps, Delete recipe. What uses it stays on its page: the photo to look at, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. Photos taken while cooking still go to their steps by themselves. 21:29 to 21:50: Good for leaves both: it only steers which dish Fill the open slots suggests for which slot, so it is the Plan's to learn from where I plan a dish (DT389); what was set stays stored and counts. 21:05 to 21:19: with no photo, Recipe builder has the Plate's Add a photo row (D15: one photo component); the card No photo yet goes. 22:14 to 22:20: Chef Mealan's drawing is a way to a photo, so it is behind Add a photo: the row stays one action (D15), and its tap opens the small box of Add a recipe, the same component, with Camera, My photos and, once there are foods, Draw one."),
   ("Put it on the Plate goes", "20:30: what to put on the Plate, if this is the plate already? Plan it opens the Plate by itself, with my portion in the slot I picked. To try a recipe with no slot: the Plate, Add foods, From My recipes."),
   ("Nothing I make gets lost", "A recipe saves by itself. A plate I leave goes to Saved for later, the list the Plate has today. Today that list drops a plate after 7 days, and keeps eight at most. Both limits go."),
   ("Moved out, so this stays one job", moved),
-  ("Design rule D15, proposed sentence", "A recipe with foods and no photo has two actions in the same row, split in the middle: Add a photo on the left, Draw one on the right, with Chef Mealan's hat. The Plate's row stays one action."),
+  ("One box for an add with choices", "The small box that opens under + Add a recipe, and on a long press on Recipes, also opens under Add a photo in Recipe builder: its title repeats the tap, tiles for the choices, the ✕. A sheet stays for Plan it, with its many days and slots."),
   ("3. Product model: proposed change", model),
   ("4. The metric", metric),
 ]
@@ -69,45 +69,50 @@ y = t.band(y, "New, first release: Recipe builder", 7)
 y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in the note", [
   ("a", "n-3a", "Recipes", "same", "As 2a. I tap New recipe."),
   ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. It holds all that makes the recipe: the photo, the foods, the steps, Delete recipe. With no photo, the Plate's own Add a photo row (D15). I type the name, Salmon bowl, and tap + Add on Salmon."),
-  ("c", "n-3c", "Salmon is in", "new", N + "it is in My recipes from this tap. Now that there is a food, the photo row has a second action: Draw one, Chef Mealan's picture from the foods. One row, one tap each. The food says Added, where the Plate says On plate. I tap + Add on Rice. (Chef Mealan's line calls it a meal: DT356.)"),
+  ("c", "n-3c", "Salmon is in", "new", N + "it is in My recipes from this tap. The food says Added, where the Plate says On plate. I tap + Add on Rice. (Chef Mealan's line calls it a meal: DT356.)"),
   ("d", "n-3d", "Rice is in", "new", "Two foods. I tap the ✕ of Add foods."),
   ("e", "n-3e", "The steps", "new", "The list is closed. I type 2 servings and the first step, and tap + Add a step."),
   ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Add photos to the steps is here, at the steps. Then Delete recipe, and Done, alone on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
   ("g", "n-3g", "The recipe's page", "new", N + "the page only uses the recipe: the photo if there is one, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. What builds it is in Recipe builder (3b, 3f).")],
   ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
-y = t.row(y, 4, "My plate becomes a recipe", "", [
+y = t.row(y, 4, "I add a photo", "Salmon bowl, with two foods and no photo", [
+  ("a", "p-a", "Recipe builder", "new", "The photo row is the Plate's: one row, Add a photo (D15). I tap it."),
+  ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component, under the row: Camera, My photos, and Draw one, because the recipe has foods. Chef Mealan's limit for the day is under it. The ✕ or a tap outside closes it."),
+  ("c", "p-c", "An empty recipe", "new", "No foods yet, so nothing to draw from: Camera and My photos. Draw one comes with the first food.")],
+  ["Add a photo", None])
+y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. The foods make it a dish already; what the tool adds is the steps, so the action says Add steps. I tap it."),
   ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. The steps can wait. I tap Done."),
   ("c", "n-4c", "The recipe's page", "new", N + "the Plan block of the Plate, over the PD card. Put it on the Plate is gone: the Plate is a tool, not a job, and this dish is on it already. The mark says No steps yet, in the place of Meal. Nothing here changes the recipe any more but Edit recipe. I tap Plate."),
-  ("d", "n-4d", "My plate", "new", N + "my plate is as I left it. The same Recipe builder block as in 4a, in the same place. It is in My recipes now but has no steps yet, so its action is still Add steps. Once it has steps: Edit recipe. (The tag Draft goes with the second release.)")],
+  ("d", "n-4d", "My plate", "new", N + "my plate is as I left it. The same Recipe builder block as in 5a, in the same place. It is in My recipes now but has no steps yet, so its action is still Add steps. Once it has steps: Edit recipe. (The tag Draft goes with the second release.)")],
   ["Add steps", "Done", "Plate"])
-y = t.row(y, 5, "I change a recipe while a plate is open", "The same job as row 1, from 1c on. Salmon and rice are on the Plate", [
-  ("a", "n-5a2", "Lentil soup", "new", "The page with the Plan block, as in 4c. I tap Edit recipe, near its end."),
+y = t.row(y, 6, "I change a recipe while a plate is open", "The same job as row 1, from 1c on. Salmon and rice are on the Plate", [
+  ("a", "n-5a2", "Lentil soup", "new", "The page with the Plan block, as in 5c. I tap Edit recipe, near its end."),
   ("b", "n-5b", "Recipe builder", "new", N + "no message, because my plate did not move. I take the olive oil out."),
   ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup already. The note only tells me what it did, and that step 2 still names the oil. Undo, Keep both, or the ✕ when I have read it. I tap the ✕."),
   ("d", "n-5c2", "The note is gone", "new", "The change stays. The next change brings a note of its own. I tap Done."),
   ("e", "n-5d", "Lentil soup", "new", N + "Changed today, with Undo, so I can still go back after the ✕. One soup in My recipes, and no question.")],
   ["Edit recipe", "Swipe Olive oil to the right", "✕", "Done"])
-y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
+y = t.row(y, 7, "A meal of my day becomes a recipe", "", [
   ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
   ("b", "n-8a", "The meal", "new", N + "Add steps, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
-  ("c", "n-4b", "Recipe builder", "new", "The same screen as 4b. The dinner stays in its day.")],
+  ("c", "n-4b", "Recipe builder", "new", "The same screen as 5b. The dinner stays in its day.")],
   ["Salmon &amp; Rice", "Add steps"])
 y = t.band(y, "New, second release: only what I keep", 7)
-y = t.row(y, 7, "I only wanted the numbers", "", [
+y = t.row(y, 8, "I only wanted the numbers", "", [
   ("a", "n-6a", "The Plate", "new", N + "no tag, and a + beside the menu. I tap it."),
   ("b", "n-6b", "An empty Plate", "new", N + "my plate waits in Saved for later, the block the Plate has today. It stays until I remove it. I tap Continue."),
   ("c", "n-6c", "It is back", "new", "As I left it. My recipes has nothing new."),
   ("d", "n-6d", "With more plates", "new", N + "the newest one shows, and Show all 3 opens the rest, so Add foods stays near the top.")],
   ["+", "Continue", None])
-y = t.row(y, 8, "A recipe for today, a bit different", "Salmon and rice are still on the Plate", [
+y = t.row(y, 9, "A recipe for today, a bit different", "Salmon and rice are still on the Plate", [
   ("a", "n-7a", "Lentil soup", "new", "The recipe's page. I tap Plan it."),
   ("b", "n-7b", "The sheet Plan it", "new", N + "the same sheet as from the Plate. Today another list unfolds here. I tap Dinner."),
   ("c", "n-7c", "Dinner has it", "new", "The sheet stays open, as on the Plate, and shows what the slot holds. I tap Done."),
   ("d", "n-7d", "My portion, on the Plate", "new", N + "the Plate opens by itself, with Dinner set. One short message: my other plate waits in Saved for later. Under the name: changes here are for this meal only. I take the olive oil out."),
   ("e", "n-7e", "For this meal", "new", N + "the note says the soup in My recipes stays as it is, with its ✕ and Undo. The Recipe builder block says the soup in My recipes stays as it is; Edit recipe opens the soup itself. I am not offered to make this portion a second recipe.")],
   ["Plan it", "Dinner", "Done", "Swipe Olive oil to the right"])
-y = t.row(y, 9, "The Drafts I have already", "", [
+y = t.row(y, 10, "The Drafts I have already", "", [
   ("a", "n-9a", "My recipes, 0.4.19", "now", "A Draft the app filed by itself."),
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
