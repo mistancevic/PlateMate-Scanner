@@ -1,68 +1,79 @@
 {
  "id": "B187",
- "title": "Today: no question about a meal that counts already, and Undo keeps what I added",
- "short": "A cooked meal that already counts is eaten: Today does not ask about it, so Not after all cannot delete it. Undo on Today makes a meal planned again and keeps its note, taste and photo",
- "rel": "Opened 20 December 2026, 00:04 (Coach Milan: a small ticket of its own). Undo on Today came here from B186 at 10:21 (B186 should be only the Plan it sheet). Comes after B186, would be 0.4.19. No Go yet",
- "story": "When I put a meal in a slot that has passed and cook it, I want Today to show it as eaten, so that the app does not ask me what it already counts.",
+ "title": "Today by the clock: a meal in a slot counts once its time has passed, and a cross takes it out",
+ "short": "What stands in a slot whose time has passed counts as eaten. Nothing is asked and nothing is tapped. A cross takes out what I did not eat",
+ "rel": "Opened 20 December 2026, 00:04; redrawn 20 December after his words at 15:07 and 15:10. Comes after B186, would be 0.4.19. No Go yet",
+ "story": "When my day goes as planned, I want the app to count it by the clock, so that I tap only when I did not eat something.",
  "ac": [
   {
    "id": "AC1",
-   "title": "Cooked, and it counts already",
-   "text": "Given a plate in a slot that has passed, so it counts as eaten, when I prepare it and tap Cooked, then Today shows it as eaten at the meal's time, with no I ate it and no Ready to eat on any page (3c)"
+   "title": "The time passes",
+   "text": "Given a meal planned in a slot, when the slot's time has passed, then it counts in the numbers of the day, its card says As planned with its numbers, and nothing was asked or tapped (3a to 3c)"
   },
   {
    "id": "AC2",
-   "title": "No question later",
-   "text": "Given that meal, when 30 minutes or more have passed, then Today does not ask Did you eat it?, and the numbers of the day stay as they were (3d)"
+   "title": "A meal ahead",
+   "text": "Given a meal in a slot whose time is still ahead, when I open Today, then its card says Planned with its numbers, it counts for nothing yet, and there is no I ate it (3a, 3b)"
   },
   {
    "id": "AC3",
-   "title": "What I did in the cook is on the meal",
-   "text": "Given I took photos in the cook or answered How did the cooking go?, when I tap Cooked, then they are on that meal, as they are today after I ate it; there is one meal, not two; also after the app was closed and opened (3c)"
+   "title": "The cross",
+   "text": "Given any meal on Today, as planned, eaten or ahead, when I tap its cross, then the slot is open at once, the numbers are without it, and nothing is asked (4b, 4c)"
   },
   {
    "id": "AC4",
-   "title": "The cook's last screen",
-   "text": "Given a meal that counts already, when I come to the cook's last screen, then the line It waits on every page: tap I ate it when you have eaten is not there (3b)"
+   "title": "Nothing is lost",
+   "text": "Given a meal with a note, a taste or a photo, when I take it out with the cross, then it stays stored with all of it, in no slot, also after the app was closed and opened; nothing goes to the bin (4b, 4c)"
   },
   {
    "id": "AC5",
-   "title": "A meal that does not count yet",
-   "text": "Given a meal planned before its time, or a cook in no slot, when I cook it, then nothing changes: I ate it on its row, the question 30 minutes after, Not after all, Not yet and I ate it (4a, 4b)"
+   "title": "No question",
+   "text": "Given a meal in a slot, cooked or not, when I open Today at any time, then it never shows I ate it, Did you eat it?, Not yet, Not after all or Undo for it (3, 4, 5)"
   },
   {
    "id": "AC6",
-   "title": "Undo on Today keeps the meal",
-   "text": "Given a planned meal I marked with I ate it and then gave a note, a taste or a photo, when I tap Undo on Today, then it is planned again, no longer counts and keeps them; Undo in the message after Ate it brings the plate back, and it keeps them the same way (5a, 5b)"
+   "title": "I cook it",
+   "text": "Given a meal in a slot, when I prepare it and tap Cooked, then the cook's photos and my answer about the cooking are on that meal, there is one meal, and it counts by its slot's time; the cook's last screen has no line about I ate it (5b to 5d)"
   },
   {
    "id": "AC7",
-   "title": "Eaten again, all is there",
-   "text": "Given that planned meal, when I tap I ate it, then it counts from that moment, and its page shows the same note, taste and photo under Change it; also after the app was closed and opened in between; taken out of its slot instead, it stays stored with them (5c to 5e)"
+   "title": "The Plan, a day gone by",
+   "text": "Given a planned day that is over, when I open it in the Plan, then its meals count and stand there as cards with a cross, with no I ate it, I skipped it or I ate something else; a slot I opened with the cross offers Add what you ate, as now (6a, 6b)"
   },
   {
    "id": "AC8",
-   "title": "A cook that waits when the release comes",
-   "text": "Given an account stored before this release with a cooked meal that waits and counts already, when the app opens, then the meal shows as eaten with the cook's photos and answers on it, and nothing stored is lost"
+   "title": "The same numbers everywhere",
+   "text": "Given a day with meals in slots, when its numbers are shown, then Today, the Plan, the Plate, Chef Mealan's What's left today? and the coach's view count the same meals; the coach sees which ones nobody touched, as As planned"
+  },
+  {
+   "id": "AC9",
+   "title": "The page of a meal",
+   "text": "Given a meal that says As planned, when I tap its card, then its page opens as for a meal I ate; a note, a taste or a photo I add there stays with it, also after the app was closed and opened (3d)"
+  },
+  {
+   "id": "AC10",
+   "title": "An account from before",
+   "text": "Given an account stored before this release, when the app opens, then nothing stored is changed or deleted, and days before the first day with this release show and count as they did"
   }
  ],
- "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough for the criteria, the German sweep, and a test with an account in memory. Full because the cook's photos and answers are written into a meal, and because Not after all deletes a meal today. The walkthroughs close and open the app after Cooked, after Undo and after I ate it again.",
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough for the criteria, the German sweep (As planned is a new word), and a test with an account in memory. Full because what counts changes on every screen that reads a day. The walkthrough moves the clock past each slot, and closes and opens the app after the cross and after the first note.",
  "unchanged": [
-  "The question, its three buttons and its line Nothing is logged until you say, for a meal that does not count yet. There the line is true.",
-  "A plate in a slot that has passed counts at once, at the meal's time (R9).",
+  "The numbers card: what I ate, of the day's target. What is left is the rest, as now.",
+  "A plate I put in a slot that has passed counts at once and says Eaten (R9).",
+  "A tap on a card opens the meal's page. A tap on an open slot opens Pick a meal.",
+  "The sheet Plan it (B186): its cards and its cross. A planned meal whose time has passed says As planned there too.",
   "The steps of the cook, its photos and How did the cooking go?.",
-  "How was it?: on the meal's page, under Change it.",
-  "A planned meal shows no note. The note is kept and shows once the meal is eaten."
+  "A dish cooked in no slot: it still has I ate it, because the app has to ask which slot. The same for a portion kept from a batch.",
+  "Meals skipped before this release stay as they are stored.",
+  "The Plate's question Breakfast isn't logged today. Did you have it? (1a): it is about an open slot, not about a meal in a slot."
  ],
  "details": [
-  "20 December, 10:21, Coach Milan: why are we now talking about the Today screen here; B186 should be only the Plan it sheet. So Undo on Today moved here, as drawn: rows 2 and 5, AC6 and AC7.",
-  "Found on main 0.4.17 while drawing B186: at 14:25 Today says Nothing is logged until you say, under 381 kcal that count already. The same question deletes that meal when I tap Not after all (1e).",
-  "Why: since 0.4.5 a plate in a slot that has passed counts at once. The question is older and was made for a cook that counts only after I ate it.",
-  "20 December, 01:25, Coach Milan: what does it mean, Not after all, and these three buttons. Told: Not after all, I cooked it but will not eat it; Not yet, I will eat it later, the question goes for today; I ate it, it counts now.",
-  "If I did not eat the meal that counts: the pen of the Plan block and the cross, or Delete on the meal's page. Both are there in 0.4.17.",
-  "How: at Cooked, when the plate's meal counts already, the app does what I ate it does today for such a cook (B154): it writes the cook into that meal and closes it. No new form is stored.",
-  "No change of the product model: R9 says it already.",
-  "The words of the three buttons are not touched here.",
-  "What the checks cannot show: a real photo taken in a cook going up and coming back through the account's files."
+  "20 December, 15:07, Coach Milan: it has to be simple. We put X in the block. If that stays as is, it was as planned, eaten; if not, click on X, and it is gone.",
+  "20 December, 15:10, Coach Milan: we can make a math. It depends what time it is, it calculates against it.",
+  "How: the day is calculated each time it is shown, from the plan and the clock. Passing a time writes nothing. The first thing I add to such a meal (a note, a taste, a photo, a change) writes its record, as for any eaten meal.",
+  "This replaces the drawing of 01:45 and 10:35: the question kept for some meals, and Undo that keeps the note. Both go, because the question and Undo go.",
+  "It changes the rule of 11 December (a planned meal never counts against the day, only intake does). So R9 is on this board.",
+  "It settles the question block of DT381 (Today by job). Its three versions get a new look after this.",
+  "What the checks cannot show: whether people remember the cross when they ate something else. A plan nobody looks at counts as eaten. That is why the card says As planned and not Eaten, also to the coach. I look at the share of As planned meals with the testers."
  ]
 }

@@ -1,70 +1,79 @@
-# B187: Today does not ask about a meal that counts already. Pictures: shotB187.cjs on main 0.4.17.
+# B187: Today by the clock (redrawn 20 December 2026 after 15:10). Pictures: shotB187.cjs on main 0.4.18.
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
 from genNavTicket import T, table, legend, write
-GN.CH["now"] = ("#53627f", "As it is, main 0.4.17")
+GN.CH["now"] = ("#53627f", "As it is, main 0.4.18")
 GN.CH["new"] = ("#2a72d9", "New, drawn for your approval")
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("B187", json.load(open(f"{HERE}/assetsB187.json")), json.load(open(f"{HERE}/sizesB187.json")))
 tk = json.load(open(f"{HERE}/ticketB187.json"))
 N = "<b>New:</b> "
-metric = table(["A cooked meal that counts already", "0.4.17", "New"], [
-  ["Questions and buttons about eating it", "4: I ate it, then Not after all, Not yet, I ate it", "0"],
-  ["Taps that delete it, or my note, without saying so", "2: Not after all, Undo", "0"]])
+metric = table(["A day with three meals, eaten as planned", "0.4.18", "New"], [
+  ["Taps to say I ate it", "3", "0"],
+  ["Different answers about eating", "6: I ate it, Not yet, Not after all, Undo, I skipped it, I ate something else", "1: the cross"],
+  ["Taps that delete a meal or a note", "2: Not after all, Undo", "0"]])
+model = table(["", "3.8", "The next version, written first"], [
+  ["R9, how a meal counts", "A planned meal never counts against the day; only intake does. A meal ahead is planned and counts for nothing until I ate it, in the Plan or on Today; a planned meal whose time passes stays planned and waits, it never counts by itself.", "The clock decides. A meal in a slot ahead is planned and counts for nothing yet. Once the slot's time has passed, the meal counts as eaten, as planned, and nothing is asked. What I did not eat I take out with the cross. The day is calculated each time it is shown: what stands in the slots that have passed is what I ate, and the rest of the target is what is left."],
+  ["The Plate, the word", "A meal ahead is planned and counts only once I ate it (R9)", "A meal ahead is planned and counts once its time has passed (R9)"]])
 card = [
-  ("What this is", "A bug on main 0.4.17, a small ticket of its own (Coach Milan, 20 December, 00:04). It comes right after B186."),
+  ("What this is", "Today with one rule and one cross. It also ends the bug that opened this ticket."),
   ("1. The request", ""),
-  ("Opportunity", "Coach Milan, 20 December, 01:25: what does it mean, Not after all, and these three buttons?"),
-  ("Problem", "A plate I put in a slot that has passed counts as eaten at once. When I cook it, Today still says ready to eat, asks Did you eat it?, and says Nothing is logged until you say. All of that is wrong for this meal. And Not after all then deletes it for good. Undo on Today deletes the note, the taste and the photo I added after I ate it."),
+  ("Opportunity", "Coach Milan, 20 December, 15:07: it has to be simple. We put X in the block. If that stays as is, it was as planned, eaten. If not, click on X, and it is gone. 15:10: we can make a math; it depends what time it is."),
+  ("Problem", "I planned my day and ate it. The app still says 0 kcal until I tap I ate it three times. It has six different answers about eating, and two of them delete a meal or a note for good."),
   ("Story", tk["story"]),
   ("2. The idea", ""),
-  ("Ask only what the app does not know", "The meal counts, so Today shows it as eaten. No question, so there is no Not after all that could delete it (row 3)."),
-  ("The question stays where it is right", "A meal planned before its time does not count until I say so. There nothing changes (row 4)."),
-  ("Undo keeps the meal", "Undo on Today makes the meal planned again. It is the same meal, with its note, taste and photo (row 5)."),
-  ("3. Product model", "No change. It builds on R9 as B186 writes it (changing the state of a meal never deletes it), and on: a meal whose time has passed is eaten at that meal's time and counts toward my day; a meal ahead is planned and counts only once I ate it."),
-  ("Not in it", "The words of the three buttons. The sheet Plan it: B186."),
+  ("The clock counts", "Before its time a meal is planned. After its time it counts. The app calculates this each time I look (row 3)."),
+  ("One cross", "Not eaten: the cross takes it out, the numbers fall, the slot is open. The meal stays stored (row 4)."),
+  ("As planned, not Eaten", "A meal nobody touched says As planned. So I, and the coach, can tell what was counted by the clock. New word, for your look."),
+  ("3. Product model", model),
+  ("Not in it", "A dish cooked in no slot. The order and groups of Today: DT381. Finding a meal I took out again: B188."),
   ("4. The metric", metric),
 ]
-t.card("Today does not ask what it counts, and loses nothing", card)
+t.card("Today counts by the clock, and I only tap the exception", card)
 y = 30
-y = t.band(y, "The app as it is, main 0.4.17", 5)
-y = t.row(y, 1, "I cook a meal that counts already", "13:50. I put Eggs &amp; Oats in Lunch, 13:45, so it counts at once", [
-  ("a", "a", "The Plate", "now", "The plate is in Lunch, and 13:45 has passed: it counts as eaten, 381 kcal. I want to cook it now and tap Prepare it."),
-  ("b", "b", "The cook, its last screen", "now", "The line under the button says: It waits on every page, tap I ate it when you have eaten. But the meal counts already. I tap Cooked."),
+y = t.band(y, "The app as it is, main 0.4.18", 5)
+y = t.row(y, 1, "I cook a meal that counts already: the bug", "13:50. I put Eggs &amp; Oats in Lunch, 13:45, so it counts at once", [
+  ("a", "a", "The Plate", "now", "The plate is in Lunch, and 13:45 has passed: it counts, 381 kcal. I tap Prepare it."),
+  ("b", "b", "The cook, its last screen", "now", "The line says: it waits, tap I ate it when you have eaten. But it counts already. I tap Cooked."),
   ("c", "c", "Today, 13:50", "now", "381 kcal count, and the row says Cooked, ready to eat, with I ate it. Both cannot be true."),
-  ("d", "d", "Today, 14:25", "now", "Now Today asks: Did you eat your Eggs &amp; Oats? Nothing is logged until you say. But 381 kcal are logged. I tap Not after all."),
-  ("e", "e", "The meal is gone", "now", "Lunch is empty. The meal and a note on it are deleted for good, and the bin is empty.")],
+  ("d", "d", "Today, 14:25", "now", "Today asks and says Nothing is logged until you say, under 381 kcal. I tap Not after all."),
+  ("e", "e", "The meal is gone", "now", "The meal and a note on it are deleted for good. The bin is empty.")],
   ["Prepare it, the steps", "Cooked", "35 minutes later", "Not after all"])
-y = t.row(y, 2, "Undo on Today", "I ate Skyr &amp; Oats and added a note", [
-  ("a", "k", "Today, 13:50", "now", "Skyr &amp; Oats is planned for Lunch. I tap I ate it. Then I open the meal, add a note and come back."),
-  ("b", "l", "Eaten", "now", "Undo still stands on the row. I tap it."),
-  ("c", "m", "Planned again", "now", "Right: the meal is planned again. Wrong: my note is gone for good, and the bin is empty.")],
-  ["I ate it, then a note", "Undo"])
-y = t.band(y, "New: no question about a meal that counts, and Undo keeps the meal", 5)
-y = t.row(y, 3, "I cook a meal that counts already", "The same taps as row 1", [
+y = t.row(y, 2, "A day as planned", "Three meals planned in the morning", [
+  ("a", "w-a", "Today, 13:00", "now", "I had breakfast as planned at 07:30. The app says 0 kcal."),
+  ("b", "w-b", "Today, 14:25", "now", "I had lunch too. Still 0 kcal. I tap I ate it."),
+  ("c", "w-c", "Eaten at 14:25", "now", "Lunch counts now, with the time of my tap. Breakfast and dinner still ask. Undo would delete what I add to the meal."),
+  ("d", "y-a", "The Plan, the next day", "now", "A day I did not tap: three questions for each meal.")],
+  ["Lunch time passes", "I ate it", "Nobody tapped"])
+y = t.band(y, "New: the clock counts, and a cross takes out what I did not eat", 5)
+y = t.row(y, 3, "A day as planned", "The same day as row 2. I tap nothing", [
+  ("a", "t-a", "Today, 13:00", "new", N + "07:30 has passed, so breakfast counts: 458 kcal. Lunch and dinner are ahead: Planned. Every meal has a cross, and there is no other button."),
+  ("b", "t-b", "Today, 14:25", "new", N + "13:45 has passed, so lunch counts too: 915 of 2,200 kcal. What is left is the rest."),
+  ("c", "t-c", "Today, 20:30", "new", N + "dinner counts. The day is done, and I tapped nothing."),
+  ("d", "t-d", "The meal's page", "same", "I tap Skyr &amp; Oats. The page is the one an eaten meal has today. A note, a taste or a photo is under Change it.")],
+  ["Lunch time passes", "Dinner time passes", "Skyr &amp; Oats"])
+y = t.row(y, 4, "I did not eat it", "14:25", [
+  ("a", "x-a", "Today", "new", N + "I did not have lunch. I tap its cross."),
+  ("b", "x-c", "Lunch is open", "new", N + "458 kcal less, and the slot says Pick a meal, as an open slot does now. The meal stays stored with its note, taste and photo. I will not have dinner at home, so I tap that cross too."),
+  ("c", "x-d", "Dinner is open", "new", N + "the same cross before its time. The numbers stay, because dinner did not count yet.")],
+  ["The cross on Lunch", "The cross on Dinner"])
+y = t.row(y, 5, "I cook a meal that counts already", "The same taps as row 1", [
   ("a", "a", "The Plate", "same", "As 1a. I tap Prepare it."),
-  ("b", "n-b", "The cook, its last screen", "new", N + "the line about waiting and I ate it is not there. The rest is as it is. I tap Cooked."),
-  ("c", "n-c", "Today, 13:50", "new", N + "Lunch is eaten, at 13:45, as it counts. No I ate it. A photo from the cook and my answer are on the meal."),
-  ("d", "n-d", "Today, 14:25", "new", N + "nothing is asked, so nothing can be deleted by it. If I did not eat it: the pen and the cross on the Plate, or Delete on the meal's page, as today.")],
+  ("b", "n-b", "The cook, its last screen", "new", N + "the line about waiting and I ate it is not there. I tap Cooked."),
+  ("c", "n-c", "Today, 13:52", "new", N + "Lunch counts and says so. It says Eaten, because I put this plate in myself. A photo from the cook is on the meal."),
+  ("d", "n-d", "Today, 14:25", "new", N + "nothing is asked. If I did not eat it: the cross.")],
   ["Prepare it, the steps", "Cooked", "35 minutes later"])
-y = t.row(y, 4, "I cook a meal that does not count yet", "No change: planned at 13:30 for Lunch, 13:45", [
-  ("a", "p-a", "Today, 13:30", "same", "I planned it before its time and cooked it. 0 kcal count. The row says Cooked, ready to eat, with I ate it. That is right."),
-  ("b", "p-b", "Today, 14:25", "same", "The question is right here, and so is its line: nothing is logged until I say. Not after all: I will not eat it. Not yet: later, do not ask again today. I ate it: it counts.")],
-  ["55 minutes later"])
-y = t.row(y, 5, "Undo on Today", "Moved here from B186, as drawn. The meal is planned again and keeps what I added", [
-  ("a", "l", "Eaten", "same", "As 2b: I tapped I ate it and added a taste and a note to the meal. I tap Undo."),
-  ("b", "r7b", "Planned again", "new", N + "the screen looks as in 2c, but the meal keeps my taste and my note. A planned meal shows no note, as today. I tap I ate it."),
-  ("c", "r7c", "Eaten again", "new", N + "the same meal, not a new one. I tap its row."),
-  ("d", "r7d", "The meal's page", "same", "As it is. I tap Change it."),
-  ("e", "r7e", "All is there", "new", N + "the taste and the note I added before Undo.")],
-  ["Undo", "I ate it", "The row", "Change it"])
+y = t.row(y, 6, "The Plan, the next day", "Here because a day has to count the same on both screens", [
+  ("a", "y-b", "Saturday, over", "new", N + "the day counts as planned: 1,614 kcal. The same cards with a cross, in place of nine buttons (2d). I had no dinner, so I tap its cross."),
+  ("b", "y-c", "Dinner is open", "new", N + "915 kcal. Add what you ate is the button of an open slot, as now. I skipped it goes: the cross said it.")],
+  ["The cross on Dinner"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "1600")); agreeH = int(os.environ.get("AGREE_H", "880"))
+cardH = int(os.environ.get("CARD_H", "1600")); agreeH = int(os.environ.get("AGREE_H", "1100"))
 W = t.X(5) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B187 " + tk["title"],
-  "A bug, opened on 20 December 2026 at 00:04 (Coach Milan), drawn at 01:45. Every picture is the real app, main 0.4.17. 3c and 3d show it after I ate it, which is the state the new flow leaves at Cooked; in 3b one line is taken out. Rows 2 and 5 came from B186 on 20 December, 10:21. Checks: Full. Kanban: Next, after B186.",
+  "Opened on 20 December 2026 at 00:04 (Coach Milan), redrawn the same day after 15:07 and 15:10. Every picture is the real app, main 0.4.18. In the new ones the numbers are the app's own; the cross and As planned are drawn in. Checks: Full. Kanban: Next. No Go yet.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria."))

@@ -47,7 +47,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: B187, checks Full, 0.4.19 (board Stories342, canvas Page 6; ticketB187.json, genB187.py): Today does not ask Did you eat it? about a meal that counts already, so Not after all cannot delete it; and Undo on Today keeps my note, taste and photo. It is protection, so it comes before the jobs below. It waits for my look: if the State does not say that I approved it, ask me, and then ask "Go on B187?". I have not answered whether B187 stays a ticket of its own or goes into DT381; the advice is a ticket of its own, now.
+Next: B187, checks Full, 0.4.19 (board Stories342, canvas Page 6; ticketB187.json, genB187.py), redrawn on 20 December after my words at 15:07 and 15:10: Today by the clock. A meal in a slot counts once the slot's time has passed and says As planned; a cross takes out what I did not eat, and it stays stored; no I ate it, no question, no Undo, on Today and on a day gone by in the Plan. It is calculated from the plan and the clock, nothing is written when a time passes. R9 changes; its new text is on the board and is written first. If the State does not say that I approved the board, ask me, and then ask "Go on B187?".
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 1. I build a recipe: DT385 the rest (Recipe builder), DT382's rule, DT356. First I decide one thing, ask me: DT382 says the Plate saves by itself, DT385 says nothing is filed by itself; they cannot both hold. 2. I cook and I eat it: DT375 (board Stories335; its Today row waits for DT381) and DT381, Today by job (three versions on board Stories336; ask me which version). 3. I plan: B185, DT385 the first part (the Plan block on a recipe's page), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal with no slot found in From my past meals, and the cross without the bin), DT322, DT344, EV1, DT270, DT362.
 
@@ -89,7 +89,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.5> <noreply@anthropic.com>
 ```
 
-## State, 20 December 2026 (B186 built: 0.4.18 is merged into main; B187 waits for his look; new order of jobs)
+## State, 20 December 2026, 15:40 (B187 redrawn: Today by the clock; waits for his look)
+
+- His words. 15:07: B187. We again have ate it, undo, and other actions. It has to be simple. We put X in the block. If that stays as is, it was as planned, eaten, and whatever, if not, click on X, and it is gone. 15:10, on the question whether a planned meal counts by itself: we can make a math. Depends what time is it, it calculates against it. What is left is counted what remained. Something like that. Read as a yes, and drawn; not a Go.
+- Board Stories342, canvas Page 6, y 487054, W 2336, H 9434; the next board goes at y 496608, next name Stories343.dc.html. Rows: 1 and 2 as it is on 0.4.18; 3 a day as planned, no tap; 4 the cross; 5 the cook, the same taps as row 1; 6 the Plan, a day gone by. Ten criteria. Pictures in /home/claude/boards/b187c.
+- Told him: it turns his rule of 11 December (a planned meal never counts by itself, R9), so R9's new text is on the board; a plan nobody looks at counts as eaten, so the card says As planned and not Eaten, also to the coach; the rule starts on the first day with the release, so past days stay as they were.
+- B187 settles the question block of DT381. DT381's three versions need a new look after it.
+- No app code changed. No release.
+
+### State, 20 December 2026 (B186 built: 0.4.18 is merged into main; B187 waits for his look; new order of jobs)
 
 - His words. 10:31: Yes. That's it (B186, rows 2 and 3). 10:55: let's make a plan what we will work on next as a scope of a user's job. 11:04: I think users are more into recipe building and cooking than in planning. Still we can code b186. Taken as the Go on B186.
 - Built (merge e9ba81a457): src/slotState.ts (the rules), src/screens/PlanItSlots.tsx (the cards), used only by the sheet Plan it. The calendar under a photo's plate and the one behind Plan it on a recipe's page are as they were.
