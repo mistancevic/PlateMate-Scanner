@@ -28,7 +28,7 @@
   {
    "id": "AC5",
    "title": "Recipe builder · The Recipe builder block",
-   "text": "Given a plate with at least one food, when I look at its end, then the Recipe builder block stands there, always the same block, and its action follows the dish: Add steps while it has no steps, Edit recipe once it has. Add steps keeps the plate's name, photo, foods and amounts in My recipes and opens Recipe builder; the Plate keeps the plate. On my changed portion of a recipe, the block says the recipe stays as it is, with Edit recipe (5a to 5d, 11c, 11d)"
+   "text": "Given a plate with at least one food, when I look at its end, then the Recipe builder block stands there, always the same block, and its action follows the dish: Add steps while it has no steps, Edit recipe once it has. Add steps keeps the plate's name, photo, foods and amounts in My recipes and opens Recipe builder; the Plate keeps the plate. On my changed portion of a recipe, the block says the recipe stays as it is, with Edit recipe (5a to 5d, 12c, 12d)"
   },
   {
    "id": "AC6",
@@ -53,37 +53,37 @@
   {
    "id": "AC10",
    "title": "Recipe builder · No steps yet",
-   "text": "Given a recipe of mine with no steps, when I see it, then its mark says No steps yet in the place of Meal (5c, 12b)"
+   "text": "Given a recipe of mine with no steps, when I see it, then its mark says No steps yet in the place of Meal (5c, 13b)"
   },
   {
    "id": "AC11",
    "title": "Only what I keep · Another plate",
-   "text": "Given foods on the Plate, when I tap +, then the Plate is empty and the plate I left is in Saved for later; Continue brings it back as it was; My recipes has nothing new (10a to 10c)"
+   "text": "Given foods on the Plate, when I tap +, then the Plate is empty and the plate I left is in Saved for later; Continue brings it back as it was; My recipes has nothing new (11a to 11c)"
   },
   {
    "id": "AC12",
    "title": "Only what I keep · Something else on the Plate",
-   "text": "Given foods on the Plate, when I put a recipe, a meal, a photo or Chef Mealan's idea there, then my plate waits in Saved for later and one line says so; Put them together still brings it back next to the new one (11c)"
+   "text": "Given foods on the Plate, when I put a recipe, a meal, a photo or Chef Mealan's idea there, then my plate waits in Saved for later and one line says so; Put them together still brings it back next to the new one (12c)"
   },
   {
    "id": "AC13",
    "title": "Only what I keep · Nothing runs out",
-   "text": "Given plates in Saved for later, when 7 days pass or a ninth one comes, then all are still there; the newest shows and Show all opens the rest; only the ✕ removes one (10b, 10d)"
+   "text": "Given plates in Saved for later, when 7 days pass or a ninth one comes, then all are still there; the newest shows and Show all opens the rest; only the ✕ removes one (11b, 11d)"
   },
   {
    "id": "AC14",
    "title": "Only what I keep · For this meal only",
-   "text": "Given a portion of Lentil soup on the Plate, when I change a food or an amount, then the change is this meal's, Lentil soup in My recipes stays as it is, nothing is added there, and one line says so with Undo (11c, 11d)"
+   "text": "Given a portion of Lentil soup on the Plate, when I change a food or an amount, then the change is this meal's, Lentil soup in My recipes stays as it is, nothing is added there, and one line says so with Undo (12c, 12d)"
   },
   {
    "id": "AC15",
    "title": "Only what I keep · The Drafts of before",
-   "text": "Given Drafts an earlier version stored, when this release opens, then each is in My recipes in the same place with all it had, marked No steps yet, or Recipe if it has steps; none is removed, and no new one is made (12a, 12b)"
+   "text": "Given Drafts an earlier version stored, when this release opens, then each is in My recipes in the same place with all it had, marked No steps yet, or Recipe if it has steps; none is removed, and no new one is made (13a, 13b)"
   },
   {
    "id": "AC16",
    "title": "Only what I keep · No tag",
-   "text": "Given any plate, when I look at the top bar, then there is no Draft and no In Plan; the Plan block says whether it counts (10a, 11c)"
+   "text": "Given any plate, when I look at the top bar, then there is no Draft and no In Plan; the Plan block says whether it counts (11a, 12c)"
   },
   {
    "id": "AC17",
@@ -98,7 +98,7 @@
   {
    "id": "AC19",
    "title": "Both · The note goes",
-   "text": "Given a note about a food I took out, in Recipe builder or on the Plate, when I tap its ✕, then the note is gone and the change stays; without a tap it goes with my next change, which brings its own note, and when I leave the page (6c, 6d, 11d)"
+   "text": "Given a note about a food I took out, in Recipe builder or on the Plate, when I tap its ✕, then the note is gone and the change stays; without a tap it goes with my next change, which brings its own note, and when I leave the page (6c, 6d, 12d)"
   },
   {
    "id": "AC20",
@@ -134,6 +134,16 @@
    "id": "AC26",
    "title": "Add foods · The search as strong as its ways",
    "text": "Given Add foods, in Recipe builder and on the Plate, when I look at it, then its order stays (Photo of a meal or a pack, From my past meals, From My recipes, the search), and the search has a search icon, the height, corners and blue border of the two buttons, and the hint Search a food, like salmon (3b, 3c)"
+  },
+  {
+   "id": "AC27",
+   "title": "The recipe's page · In the design of the other screens",
+   "text": "Given a recipe's page, when I look at it, then with no photo it shows the Add a photo row, which opens Recipe builder with the box; Foods shows each food with its picture, read-only, and Makes as its last line (Chef Mealan's count or Your count) with For your goal; with no steps, Steps shows Your steps go here over two empty step rows and Add steps on the right, which opens Recipe builder, and no grey Prepare it; the notes on step photos and the Servings block are gone (3g, 5c, 6c, 8a, 10a)"
+  },
+  {
+   "id": "AC28",
+   "title": "Prepare it · How many servings",
+   "text": "Given Prepare it on a recipe, when it opens, then its first card asks How many servings?, chips 1 to 5 with the count stored with the recipe picked (from a planned meal, the plan's count), and the amounts and the steps follow the pick; the count stored before stays stored (10a, 10b)"
   }
  ],
  "checks": "Full for both releases: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
@@ -150,7 +160,7 @@
  ],
  "details": [
   "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Add a photo as the title of the small box; Camera; My photos; Draw one; Chef Mealan draws it from the foods. Today: {n} of {limit}; Add steps (the Recipe builder block's action while a dish has no steps); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
-  "Two releases, so each can be checked by itself. 0.4.20 is AC1 to AC10 and AC19 to AC26: rows 3 to 9. 0.4.21 is AC11 to AC16: rows 10 to 12. Between them the app still keeps a plate I replace as a Draft, as today.",
+  "Two releases, so each can be checked by itself. 0.4.20 is AC1 to AC10 and AC19 to AC28: rows 3 to 10. 0.4.21 is AC11 to AC16: rows 11 to 13. Between them the app still keeps a plate I replace as a Draft, as today.",
   "Saved for later exists today. It keeps a plate for 7 days and eight at most, then drops it without a word. Once every plate I leave goes there, that would lose plates, so both limits go (AC13).",
   "A second phone that still runs the older version drops a saved plate after 7 days, until it has updated itself.",
   "Undo on the recipe's page holds the version before the first change of that day, stored with the recipe. Undo in the note takes back the one change it names.",
@@ -163,6 +173,7 @@
   "Delete recipe: the ConfirmButton of Empty plate (src/components/Confirm.tsx), at the end of Recipe builder under Done; it is gone from the recipe's page. Undo in Recipes keeps the recipe whole until the app is closed.",
   "Makes: the row ps-makes, ps-each and ps-goal leaves the Steps card for the Foods block, under the list and the swipe line. The hint steps.whiskTheEggsWithThe becomes Write the first step (Srpski and German too). Model 3.10: the Recipe builder line says In this recipe holds the portions under the numbers, Steps holds the steps.",
   "One Foods block: foods-row, rows, swipe-line and add-more in one container in the plate-card of Recipe builder; with no food the from-list goes into add-more with add-ways, under the line, and pd-empty-go is not shown.",
-  "Makes: no input on first sight. The Chef's count is total weight over a usual serving for the kind of dish (calculated, no AI), at least 1; stored as the Chef's until I change it with the pen; a recipe with a count stored before 0.4.20 shows it as Your count. The model's row Table gets this text with the Go."
+  "Makes: no input on first sight. The Chef's count is total weight over a usual serving for the kind of dish (calculated, no AI), at least 1; stored as the Chef's until I change it with the pen; a recipe with a count stored before 0.4.20 shows it as Your count. The model's row Table gets this text with the Go.",
+  "The recipe's page: RecipePage loses rq-count (the Servings chips); meal.cook.n stays stored and is the default of How many servings? in Prepare it. The page's rq-food rows get the picture of iconFor. With no steps, the steps card's two buttons and the disabled Prepare it give way to the placeholder and Add steps."
  ]
 }
