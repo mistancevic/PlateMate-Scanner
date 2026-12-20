@@ -2,7 +2,7 @@
  "id": "B187",
  "title": "Today by the clock: a meal in a slot counts once its time has passed, and a cross takes it out",
  "short": "What stands in a slot whose time has passed counts as eaten. Nothing is asked and nothing is tapped. A cross takes out what I did not eat",
- "rel": "Opened 20 December 2026, 00:04; redrawn 20 December after his words at 15:07 and 15:10. Comes after B186, would be 0.4.19. No Go yet",
+ "rel": "Opened 20 December 2026, 00:04; redrawn 20 December after his words at 15:07 and 15:10. Go 20 December 2026, 15:58. Built as 0.4.19, merged into main",
  "story": "When my day goes as planned, I want the app to count it by the clock, so that I tap only when I did not eat something.",
  "ac": [
   {
@@ -71,7 +71,7 @@
  "details": [
   "20 December, 15:07, Coach Milan: it has to be simple. We put X in the block. If that stays as is, it was as planned, eaten; if not, click on X, and it is gone.",
   "20 December, 15:10, Coach Milan: we can make a math. It depends what time it is, it calculates against it.",
-  "How: the day is calculated each time it is shown, from the plan and the clock. Passing a time writes nothing. The first thing I add to such a meal (a note, a taste, a photo, a change) writes its record, as for any eaten meal.",
+  "How, as built: the plan is on the phone only, so when a slot's time has passed its meal gets its record, once, at the slot's time, marked As planned. It is in my account then, and stays after a sign-out and on a second phone. The first thing I add to it (a note, a taste, a photo, a change) takes the mark off, and it says Eaten.",
   "This replaces the drawing of 01:45 and 10:35: the question kept for some meals, and Undo that keeps the note. Both go, because the question and Undo go.",
   "It changes the rule of 11 December (a planned meal never counts against the day, only intake does). So R9 is on this board.",
   "It settles the question block of DT381 (Today by job). Its three versions get a new look after this.",

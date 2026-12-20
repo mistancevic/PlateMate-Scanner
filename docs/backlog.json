@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.19",
     "0.4.18",
     "0.4.17",
     "0.4.16",
@@ -296,19 +297,21 @@
       "id": "B187",
       "title": "Today by the clock: a meal in a slot counts once its time has passed, and a cross takes it out",
       "epic": "home",
-      "state": "next",
+      "state": "done",
       "board": "Stories342",
       "where": "Page 6",
       "story": "When my day goes as planned, I want the app to count it by the clock, so that I tap only when I did not eat something.",
       "why": "Seen while drawing B186 (screen 2a). Coach Milan, 20 December 2026, 00:04: a small ticket of its own, not in B186.",
       "open": [
+        "Go 20 December 2026, 15:58 (Coach Milan). Built as 0.4.19 (merge 2c3132e84a): src/clock.ts (the rules), src/slotState.ts (the cross), App.tsx, HomeScreen.tsx, PlanScreen.tsx, JourneyScreen.tsx, dayLines.ts. Product model 3.9 written first. Checks Full: 948 unit tests (src/clock.test.ts with an account in memory), the build, 285 walkthroughs (seventeen rerun alone after their words were adapted). New walkthrough: today-clock. Changed against the board's line How: the plan lives on the phone only, so a meal gets its record when its slot's time has passed; calculated numbers alone would be gone after a sign-out or on a second phone. What a person sees is what the board shows.",
         "20 December 2026, 15:51, Coach Milan on 6b: why did you change again the card for the meal in the Plan? We already have how empty slot state. Row 6 redrawn with the Plan's own card and its own open slot, Pick a meal, on every day. No Go yet.",
         "20 December 2026, 15:45, Coach Milan: own ticket (3d, the page a tap opens: DT386). Let's finish B187 and then work on the Recipe Builder flow. Board updated, 3d is gone. Asked: Go on B187?",
         "20 December 2026, 15:07 and 15:10, Coach Milan: it has to be simple. We put X in the block; if that stays as is, it was as planned, eaten; if not, click on X, and it is gone. We can make a math: it depends what time it is, it calculates against it. Redrawn on board Stories342: a meal in a slot counts once its time has passed, a cross takes it out, no question, no Undo. The question that stayed for some meals and Undo that keeps the note are gone from the board. R9 changes (it turns his rule of 11 December), proposed on the board. Ten criteria, checks Full, would be 0.4.19. No Go yet.",
         "20 December 2026, 10:35: takes Undo on Today from B186 (Coach Milan, 10:21: B186 should be only the Plan it sheet): rows 2 and 5, AC6 and AC7. Waits for his look, then the Go, after B186.",
         "Drawn 20 December 2026, 01:45, board Stories342, canvas Page 6; waits for his look, then the Go, after B186. A cooked meal that counts already shows as eaten; Today does not ask, so Not after all cannot delete it (it does on 0.4.17). The question and its line stay for a meal that does not count yet. Six criteria, checks Full, no model change, would be 0.4.19.",
         "Opened 20 December 2026, not drawn yet. On main 0.4.17: Eggs & Oats stands in Lunch, 13:45, and counts from that time (381 kcal on Today); I cooked it at 13:50; at 14:25 Today asks Did you eat your Eggs & Oats? and says Cooked at 13:50. Nothing is logged until you say. The line is right only for a cooked meal that stands in no slot. The same words are in Ready since {time}. for a meal with nothing to cook. Two lines in three languages, words only: today.cookedAtNothing, today.readySinceNothing."
-      ]
+      ],
+      "version": "0.4.19"
     },
     {
       "id": "DT375",
@@ -320,6 +323,7 @@
       "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
       "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
       "open": [
+        "0.4.19 (B187): a cook started on the page a planned meal opens from Today or the Plan knows its slot, and ends into that meal at Cooked. I ate it is gone for a meal in a slot, so rows 3 and 4c of this board need a new look.",
         "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
         "16 December 2026, 10:55: Coach Milan looked at the board. Its row 3 and 4c (I ate it and Go on in Today's row) wait for DT381, which rethinks I ate it on Today. No Go yet.",
         "Drawn 16 December 2026 (08:27, his word: Draw) as board Stories335, canvas Page 6. Prepare it stays on the Plate too (his Draw, after Claude's suggestion at 08:26). On Today the next meal's row gets Prepare it; every planned meal with steps gets it on its page, from Today and the Plan. The cook knows its meal and day: cooked and eaten show in that meal's place, also for a meal of another day. 12 ACs, checks Full, release 0.4.17, no product model change. Found while drawing, in 0.4.16: from the Plan a planned meal has no Prepare it at all; from Today the cook forgets its meal, the dish stands on Today twice and I ate it asks Which meal was it?. Waits for the Go."
@@ -335,6 +339,7 @@
       "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
       "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
       "open": [
+        "0.4.19 (B187) is built: nothing asks Did you eat it? about a meal in a slot. The three versions need their new look now.",
         "20 December 2026: B187, redrawn after 15:10, settles the question Did you eat it? (the clock counts, a cross takes out). The three versions need a new look after B187.",
         "16 December 2026, 12:30 and 12:31, Coach Milan: I could not connect the steps and the transition in version 3; if there is a space for the photo in the smallest card, we need a placeholder when there is no photo. Yes to the redraw. Row 7 redrawn, one screen per tap (7a to 7e): the card Now always has the same build (picture, job, name, answers on the right), it is the first card of To do, which is marked Now, and To do lists the question too. Rows 5 to 7: every card has a picture or the placeholder; an eaten card has its tick on the right. New criterion: a picture on every card. No Go asked yet.",
         "16 December 2026, 11:36 and 11:38, Coach Milan: in general I like the new approach; just the buttons are breaking the card design and look; where to have the action points, on Today or on the page where the recipe is. Draw it as an additional case, keep the current one, add one more: three versions to discuss. Drawn on the same board: row 5 is version 1 (the first To do card is open with its button), row 6 is version 2 (no buttons on cards; the button is on the meal's page; a cooked meal moves up into Did you eat it?), row 7 is version 3 (one card on top, Now: the question first, then the next job with its photo and one button). AC4, AC5 and AC6 are one per version. Claude's take told before the drawing: version 2. No Go asked yet.",
@@ -759,6 +764,7 @@
       "story": "When I replaced a meal or took it out of its slot, I want to find it again with what I added to it, so that I can put it back on a day.",
       "why": "Cut out of B186 on 20 December 2026, 01:26 (Coach Milan: cut and draw).",
       "open": [
+        "0.4.19: the cross on Today and in the Plan stores meals the same way, and each one now remembers the slot it was taken out of (outOf), so a list can say where it stood.",
         "0.4.18 stores more of them: a meal taken out with the cross in Plan it, eaten or planned, is a record with the status not-used and no slot. No page shows it yet.",
         "Drawn already as rows 5 and 9 of B186: design/boards in commit 9db5ff2 (genB186.py, ticketB186.json AC7 and AC8, pictures r5a to r5d, c and d-old), not approved. From my past meals lists a meal with no slot, a row of its own; all its foods on an empty Plate are that meal, not a copy. The cross of 0.4.17 (DT383, row 17) takes away only the slot, not over the bin; what 0.4.17 put in the bin stays there with Restore. Until then a meal replaced in B186 is stored, and no page shows it."
       ]
@@ -6678,6 +6684,17 @@
       "short": "The bin: 30 days to restore a recipe, food or meal with its photos; then, or on Delete for good, it is removed",
       "version": "0.3.205",
       "rel": "Go 29 November 2026, evening; built in 0.3.205"
+    },
+    {
+      "id": "DT387",
+      "title": "The plan is kept in my account, not on one phone",
+      "epic": "plate",
+      "state": "later",
+      "story": "When I sign out, change phones or use a second one, I want my plan to be there, so that I do not plan my week again.",
+      "why": "Found while building B187, 20 December 2026: the plan is stored on the phone alone. A sign-out clears it, and a second phone has its own. The account gets only the day lines for the coach. Not asked for by Coach Milan yet.",
+      "open": [
+        "Not drawn. What I ate is in the account, also the meals the clock counts (0.4.19). Two phones with two different plans each count their own meals in slots the other has open; with one plan in the account that ends."
+      ]
     }
   ]
 }

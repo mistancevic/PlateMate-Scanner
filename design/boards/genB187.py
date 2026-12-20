@@ -75,5 +75,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B187 " + tk["title"],
-  "Opened on 20 December 2026 at 00:04 (Coach Milan), redrawn the same day after 15:07 and 15:10. Every picture is the real app, main 0.4.18. In the new ones the numbers are the app's own; the cross and As planned are drawn in. Checks: Full. Kanban: Next. No Go yet.",
+  "Opened on 20 December 2026 at 00:04 (Coach Milan), redrawn the same day after 15:07 and 15:10. Every picture is the real app, main 0.4.18. In the new ones the numbers are the app's own; the cross and As planned are drawn in. Checks: Full. Kanban: Done. Built as 0.4.19, merged into main.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria."))
