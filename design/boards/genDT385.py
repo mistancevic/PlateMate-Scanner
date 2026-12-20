@@ -27,9 +27,9 @@ model = table(["", "3.9, now", "3.10, written first"], [
   ["R4", "An amount is an edit. A food swapped, removed or added makes a new recipe.", "Every change in Edit recipe goes into that recipe, a food too. Undo brings back how it was that day. Only Keep both makes a second one."],
   ["R6", "A food or an amount changed on the Plate: a new recipe, saved by itself.", "A change on the Plate is for this meal only. The recipe stays, and nothing is added to My recipes."],
   ["R9", "The tag says where my changes go. No Draft, every plate is an item of My recipes.", "Nothing goes into My recipes without my tap."],
-  ["R11", "A plate is in My recipes from its first food. New recipe, Edit recipe and Prep steps start a new plate.", "A plate I replace waits in Saved for later. New recipe, Edit recipe and Prep steps open Recipe builder; my plate stays."]])
+  ["R11", "A plate is in My recipes from its first food. New recipe, Edit recipe and Prep steps start a new plate.", "A plate I replace waits in Saved for later. New recipe, Edit recipe and Prep steps open Recipe builder; my plate stays. Plan it on a recipe's page puts my portion on the Plate, in the slot I picked."]])
 moved = table(["Drawn here before", "Now"], [
-  ["The Plan block on a recipe's page, the Shopping list block", "DT388, a new ticket, with the planning jobs"],
+  ["The Shopping list block", "DT388, a new ticket, with the planning jobs"],
   ["A planned meal opened on the Plate as itself", "DT386: one meal, one page"],
   ["The Plan block, one Add foods block", "Built: 0.4.17"],
   ["A meal I ate, no change", "Built anew: 0.4.19, the clock"]])
@@ -41,6 +41,8 @@ card = [
   ("Story", tk["story"]),
   ("2. The idea", ""),
   ("Two places", where),
+  ("One block for one step", "Coach Milan, 20 December, 20:28 and 20:30: we have the Recipe builder block; we have a solution and a block for the plan. So both blocks look the same everywhere and keep their place. The Plan block stands over the PD card, on the Plate and on a recipe's page. The Recipe builder block stands at the end of every plate with foods."),
+  ("Put it on the Plate goes", "20:30: what to put on the Plate, if this is the plate already? Plan it opens the Plate by itself, with my portion in the slot I picked. To try a recipe with no slot: the Plate, Add foods, From My recipes."),
   ("Nothing I make gets lost", "A recipe saves by itself. A plate I leave goes to Saved for later, the list the Plate has today. Today that list drops a plate after 7 days, and keeps eight at most. Both limits go."),
   ("Moved out, so this stays one job", moved),
   ("3. Product model: proposed change", model),
@@ -69,16 +71,16 @@ y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in th
   ("d", "n-3d", "Rice is in", "new", "Two foods. I tap the ✕ of Add foods."),
   ("e", "n-3e", "The steps", "new", "The list is closed. I type 2 servings and the first step, and tap + Add a step."),
   ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Done, on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
-  ("g", "n-3g", "The recipe's page", "same", "The page as it is today.")],
+  ("g", "n-3g", "The recipe's page", "new", N + "the Plan block of the Plate, over the PD card, as on the Plate. The card What do you do with it? is gone. (4c says why.)")],
   ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
 y = t.row(y, 4, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. I tap Make it a recipe."),
   ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. The steps can wait. I tap Done."),
-  ("c", "n-4c", "The recipe's page", "new", N + "the mark No steps yet, in the place of Meal. I tap Plate."),
-  ("d", "n-4d", "My plate", "new", N + "it is as I left it. The row now names the recipe, with Edit recipe. (The tag Draft goes with the second release.)")],
+  ("c", "n-4c", "The recipe's page", "new", N + "the Plan block of the Plate, over the PD card. Put it on the Plate is gone: the Plate is a tool, not a job, and this dish is on it already. The mark says No steps yet, in the place of Meal. I tap Plate."),
+  ("d", "n-4d", "My plate", "new", N + "my plate is as I left it. The same Recipe builder block as in 4a, in the same place. Only its words change: it is in My recipes, so I can edit it. (The tag Draft goes with the second release.)")],
   ["Make it a recipe", "Done", "Plate"])
 y = t.row(y, 5, "I change a recipe while a plate is open", "The same job as row 1, from 1c on. Salmon and rice are on the Plate", [
-  ("a", "n-5a", "Lentil soup", "same", "The page as it is. I tap Edit recipe, at its end."),
+  ("a", "n-5a2", "Lentil soup", "new", "The page with the Plan block, as in 4c. I tap Edit recipe, near its end."),
   ("b", "n-5b", "Recipe builder", "new", N + "no message, because my plate did not move. I take the olive oil out."),
   ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup already. The note only tells me what it did, and that step 2 still names the oil. Undo, Keep both, or the ✕ when I have read it. I tap the ✕."),
   ("d", "n-5c2", "The note is gone", "new", "The change stays. The next change brings a note of its own. I tap Done."),
@@ -97,17 +99,18 @@ y = t.row(y, 7, "I only wanted the numbers", "", [
   ("d", "n-6d", "With more plates", "new", N + "the newest one shows, and Show all 3 opens the rest, so Add foods stays near the top.")],
   ["+", "Continue", None])
 y = t.row(y, 8, "A recipe for today, a bit different", "Salmon and rice are still on the Plate", [
-  ("a", "n-7a", "Lentil soup", "same", "The page as it is. I tap Put it on the Plate, at its end."),
-  ("b", "n-7b", "The Plate", "new", N + "a message of one line: my plate waits in Saved for later. And a line under the name: changes here are for this meal only. I tap One portion."),
-  ("c", "n-7c", "One portion", "same", "I take the olive oil out."),
-  ("d", "n-7d", "For this meal", "new", N + "the note says that the soup in My recipes stays as it is. It has its ✕ too. There is no second soup.")],
-  ["Put it on the Plate", "One portion", "Swipe Olive oil to the right"])
+  ("a", "n-7a", "Lentil soup", "new", "The recipe's page. I tap Plan it."),
+  ("b", "n-7b", "The sheet Plan it", "new", N + "the same sheet as from the Plate. Today another list unfolds here. I tap Dinner."),
+  ("c", "n-7c", "Dinner has it", "new", "The sheet stays open, as on the Plate, and shows what the slot holds. I tap Done."),
+  ("d", "n-7d", "My portion, on the Plate", "new", N + "the Plate opens by itself, with Dinner set. One short message: my other plate waits in Saved for later. Under the name: changes here are for this meal only. I take the olive oil out."),
+  ("e", "n-7e", "For this meal", "new", N + "the note says the soup in My recipes stays as it is, with its ✕ and Undo. The plate differs from the recipe now, so the Recipe builder block offers Make it a recipe again.")],
+  ["Plan it", "Dinner", "Done", "Swipe Olive oil to the right"])
 y = t.row(y, 9, "The Drafts I have already", "", [
   ("a", "n-9a", "My recipes, 0.4.19", "now", "A Draft the app filed by itself."),
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "2000")); agreeH = int(os.environ.get("AGREE_H", "1370"))
+cardH = int(os.environ.get("CARD_H", "2300")); agreeH = int(os.environ.get("AGREE_H", "1530"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')

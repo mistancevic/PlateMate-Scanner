@@ -410,6 +410,7 @@
       "story": "When I build a recipe, I want one place for it and a list with only my recipes, so that I find them, and a meal I change today does not change them.",
       "why": "Coach Milan, 18 December 2026, 10:18: we have an issue of making recipes against planning the day and using these recipes with small variations. 20 December, 11:04: users are more into recipe building and cooking than in planning. 18:59: draw or change what is needed to fit the current reality and the latest decisions.",
       "open": [
+        "20 December 2026, 20:18 to 20:30: rows 3 and 5 are right (the note got its ✕). 4d: one Recipe builder block, the same look everywhere. 4c: the Plan block of the Plate over the PD card on a recipe's page, What do you do with it? and Put it on the Plate go; row 8 goes through the sheet Plan it. 20 criteria.",
         "20 December 2026, redrawn on main 0.4.19 (board Stories340, the same place). The rule: the Plate keeps everything, My recipes gets only what I put there. Rows 1 and 2 as it is, 3 to 6 Recipe builder (0.4.20), 7 to 9 only what I keep (0.4.21). 18 criteria, checks Full, one Go for two releases, product model 3.10 proposed. A plate I leave goes to Saved for later, the block the Plate has; its limits of 7 days and eight plates go. Moved out: the Plan block on a recipe's page and the Shopping list block to DT388; a planned meal opened as itself to DT386. The board of before: design/boards at commit 1da039d. Waits for his look, no Go asked yet.",
         "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
         "Opened 19 December 2026, 15:42, by moving rows 4, 5, 6, 7, 8, 10, 11, 12, 13, 14 and 16 out of DT383 to board Stories340, canvas Page 6, with their 21 criteria, the model's text for 3.8 and 3.9, and docs/to-build-dt385.md. No row is confirmed. The review goes on with row 5: my check found that the Shopping list block has no filled state on the board (0.4.16 says Shopping list 1, open, once a list exists), and that its sheet's title, Shopping lists, does not repeat the action point Make a list; my proposal, a filled block with Open and the title Make a list, is not answered yet. His to decide before B: where Done leads, and whether the Plate keeps my plate after Make it a recipe. Before C: one plate before, or more."
@@ -419,13 +420,13 @@
     },
     {
       "id": "DT388",
-      "title": "Plan it on a recipe's page, and the shopping list as a block of the Plan",
+      "title": "The shopping list as a block of the Plan",
       "epic": "plate",
       "state": "later",
-      "story": "When I have a recipe in front of me, I want to plan it there the way I do on the Plate, so that one step looks and works the same everywhere.",
-      "why": "Cut out of DT385 on 20 December 2026, so that DT385 is one job, I build a recipe. It belongs to the job I plan.",
+      "story": "When I planned my days, I want the shopping list as a block of the Plan, so that each next step looks the same and I find it.",
+      "why": "Cut out of DT385 on 20 December 2026, so that DT385 is one job, I build a recipe. It belongs to the job I plan. The Plan block on a recipe's page went back to DT385 the same evening (Coach Milan 20:30).",
       "open": [
-        "Drawn already as rows 5 and 7 of DT385: design/boards at commit 1da039d (genDT385.py, ticketDT385.json AC1 to AC3). It needs a new look: the sheet Plan it shows what each slot holds since 0.4.18, and a meal counts by the clock since 0.4.19. Open since 19 December: what the Shopping list block shows once there is a list."
+        "Drawn already as row 5 of DT385: design/boards at commit 1da039d (genDT385.py, ticketDT385.json AC2). Open since 19 December: what the block shows once there is a list."
       ]
     },
     {
