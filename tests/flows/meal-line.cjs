@@ -12,6 +12,7 @@
 // open; the row No meal selected, marked while no meal is set, took the place of Just looking and of the X that cleared.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+// Changed by B186 (0.4.18, board Stories341): each slot in the sheet Plan it is a card that says what it holds: Not eaten, Nothing planned, Now, or the meal.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -31,7 +32,7 @@ const PORT = "3561";
   const days = (await p.locator(".meal-line-open .pcal-day").allInnerTexts()).map((t) => t.trim());
   ok(days.join(" | ") === "Sat 14 | Sun 15, today | Mon 16 | Tue 17 | More", "A3: the days on top: Sat 14, Sun 15 today, Mon 16, Tue 17, More: " + days.join(" | "));
   let rows = await h.rows(p, ".meal-line-open");
-  ok(rows.join(" | ") === "Breakfast 07:30 · not eaten | Lunch 13:45 · not eaten | Dinner 20:00 · next | Snack now", "A3, changed by B150: today's meals with their time and state, and as the last row No meal selected, marked: " + rows.join(" | "));
+  ok(rows.join(" | ") === "Breakfast, 07:30 Not eaten | Lunch, 13:45 Not eaten | Dinner, 20:00 Nothing planned | Snack Now", "A3, changed by B150: today's meals with their time and state, and as the last row No meal selected, marked: " + rows.join(" | "));
   ok(await p.locator(".meal-line-open .pcal-row.on").count() === 0 && await p.locator(".meal-line-open .pcal-looking").count() === 0, "A3, changed by DT364 A: no meal is marked, and there is no row No meal selected");
   const open = await p.locator(".meal-line-open").innerText();
   ok(/What is it\?[\s\S]*Savoury[\s\S]*Sweet, a DaaM[\s\S]*Both[\s\S]*What kind of moment\?[\s\S]*Regular meal[\s\S]*Before training/.test(open), "A3: under the meals What is it? and What kind of moment?, as in 0.3.156");
@@ -63,7 +64,7 @@ const PORT = "3561";
   // ---- A4: a meal of another day
   await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await p.waitForTimeout(300);
   rows = await h.rows(p, ".meal-line-open");
-  ok(rows.join(" | ") === "Breakfast 07:30 · nothing planned | Lunch 13:45 · nothing planned | Dinner 20:00 · nothing planned", "A3: Monday's meals as they stand in the plan; no Snack row on a coming day with no snack among its meals: " + rows.join(" | "));
+  ok(rows.join(" | ") === "Breakfast, 07:30 Nothing planned | Lunch, 13:45 Nothing planned | Dinner, 20:00 Nothing planned", "A3: Monday's meals as they stand in the plan; no Snack row on a coming day with no snack among its meals: " + rows.join(" | "));
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(500); await doneMeal(p);
   ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: Monday's lunch is set; changed by DT371: the tag says In Plan: " + await h.line(p));
   ok(await p.getByRole("button", { name: /^Put it in/ }).count() === 0, "D2: the button Put it in Monday's lunch no longer exists");
