@@ -2,7 +2,7 @@
  "id": "B186",
  "title": "The sheet Plan it shows what a slot holds: a cross takes it out, a tap on an open slot selects it",
  "short": "The sheet shows every slot with the card of the Plan. A cross takes a meal out of its slot, a tap on an open slot puts my plate in, and nothing else. The question Replace it or Add as another dish goes, and no meal I ate is deleted",
- "rel": "Opened 19 December 2026, 21:49; redrawn 20 December after his words at 09:48, 10:04 and 10:21; rows 2 and 3 confirmed at 10:31. Would be 0.4.18. No Go yet",
+ "rel": "Opened 19 December 2026, 21:49; redrawn 20 December after his words at 09:48, 10:04 and 10:21; rows 2 and 3 confirmed at 10:31. Go 20 December 2026, 11:04. Built as 0.4.18, merged into main",
  "story": "When I plan my plate, I want to see what each slot holds, take a meal out with one tap and pick an open slot with one tap, so that the sheet asks me nothing and nothing I ate gets lost.",
  "ac": [
   {

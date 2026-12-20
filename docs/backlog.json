@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.18",
     "0.4.17",
     "0.4.16",
     "0.4.15",
@@ -271,12 +272,13 @@
       "id": "B186",
       "title": "The sheet Plan it shows what a slot holds: a cross takes it out, a tap on an open slot selects it",
       "epic": "plate",
-      "state": "now",
+      "state": "done",
       "board": "Stories341",
       "where": "Page 6",
       "story": "When I plan my plate, I want to see what each slot holds, take a meal out with one tap and pick an open slot with one tap, so that the sheet asks me nothing and nothing I ate gets lost.",
       "why": "Found while building DT383, told to Coach Milan with the merge report of 0.4.17. 19 December 2026, 21:49: yes, open the bug for Replace it and Later today and draw it; it is next, checks Full.",
       "open": [
+        "Go 20 December 2026, 11:04 (Coach Milan: still we can code b186). Built as 0.4.18 (merge e9ba81a457): src/slotState.ts, src/screens/PlanItSlots.tsx, PlateCalendar.tsx, PlateMealLine.tsx, JourneyScreen.tsx. Product model 3.8 written first. Checks Full: 919 unit tests (src/b186.test.ts with an account in memory), the build, 284 walkthroughs (four rerun alone after their words were adapted). New walkthrough: slot-cards. Decided while building: a planned meal I ate with I ate it on Today is in the plan and eaten; one cross takes it out of both. A different planned meal under an eaten one stays and shows as planned once the eaten one is out.",
         "20 December 2026, 10:31, Coach Milan: Yes. That's it (rows 2 and 3 approved as drawn). Waits for his Go.",
         "20 December 2026, 10:25: the sheet made simple. Coach Milan, 10:21: too much undo and editing in the sheet; X will remove it, and clicking on an empty one will select it, that's it; the previous step is not visible in row 3; editing the Plate is not part of Plan it; if more is needed we will see with users and their feedback; B186 should be only the Plan it sheet. Out: the pencil, the grey card with Undo, a second dish from the sheet. Undo on Today moved to B187. Three rows, seven criteria.",
         "20 December 2026, 10:15: the sheet shows the slots with the Plan's own card (picture, slot and time, name, numbers), with a pencil and a cross where the Plan has its arrow; waits for his look, then the Go. Coach Milan, 10:04: time slot and the meal is now a different component from what we have in the Plan.",
@@ -287,7 +289,8 @@
         "20 December 2026, 01:05: rows 6 and 7 redrawn, row 8 new; waits for his look, then the Go. Coach Milan, 00:08: in rows 6 and 7 the meal only changes status; why the bin; can the note, taste and photo stay on the meal itself, so only Replace it uses the bin? 00:59: Yes, redraw rows 6 and 7 this way. Now Undo and Not after all leave the meal planned in its slot with all that was added; the bin is for Replace it.",
         "20 December 2026, 00:04, Coach Milan: rows 4 to 7 approved as drawn, Undo on Today included. Rows 4 and 5 stay confirmed.",
         "Drawn 19 December 2026 as board Stories341, canvas Page 6, every picture on main 0.4.17. Waits for his look, then the Go. Tested: after Replace it, after Not after all (it was called Later today, a button that no longer exists) and after Undo on Today the eaten meal, its note, taste and photo are gone for good and the bin is empty; after Replace it and the cross the old meal is not back. Undo on Today was not in his words: proposed to go with the other two. The idea: one rule for every way out of the day, the bin, and the cross after Replace it brings the old meal back. No new words. Model: one sentence of R9. Checks Full. Would be 0.4.18."
-      ]
+      ],
+      "version": "0.4.18"
     },
     {
       "id": "B187",
@@ -314,6 +317,7 @@
       "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
       "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
       "open": [
+        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
         "16 December 2026, 10:55: Coach Milan looked at the board. Its row 3 and 4c (I ate it and Go on in Today's row) wait for DT381, which rethinks I ate it on Today. No Go yet.",
         "Drawn 16 December 2026 (08:27, his word: Draw) as board Stories335, canvas Page 6. Prepare it stays on the Plate too (his Draw, after Claude's suggestion at 08:26). On Today the next meal's row gets Prepare it; every planned meal with steps gets it on its page, from Today and the Plan. The cook knows its meal and day: cooked and eaten show in that meal's place, also for a meal of another day. 12 ACs, checks Full, release 0.4.17, no product model change. Found while drawing, in 0.4.16: from the Plan a planned meal has no Prepare it at all; from Today the cook forgets its meal, the dish stands on Today twice and I ate it asks Which meal was it?. Waits for the Go."
       ]
@@ -396,6 +400,7 @@
       "story": "When I make a recipe or plan a recipe for a day, I want each job to have its own place and nothing to cross by itself, so that my recipes stay as I made them and my days stay as I ate them.",
       "why": "Coach Milan, 19 December 2026, 15:24 and 15:26, on DT383: the ticket is big; code what is approved; then we can move the rest to the new ticket. This is the rest, as drawn on 18 and 19 December under DT383: the Plan block on a recipe's page and the Shopping list block (A), Recipe builder as a screen of its own (B), nothing filed by itself (C). Its history until the cut is in DT383's lines.",
       "open": [
+        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
         "Opened 19 December 2026, 15:42, by moving rows 4, 5, 6, 7, 8, 10, 11, 12, 13, 14 and 16 out of DT383 to board Stories340, canvas Page 6, with their 21 criteria, the model's text for 3.8 and 3.9, and docs/to-build-dt385.md. No row is confirmed. The review goes on with row 5: my check found that the Shopping list block has no filled state on the board (0.4.16 says Shopping list 1, open, once a list exists), and that its sheet's title, Shopping lists, does not repeat the action point Make a list; my proposal, a filled block with Open and the title Make a list, is not answered yet. His to decide before B: where Done leads, and whether the Plate keeps my plate after Make it a recipe. Before C: one plate before, or more."
       ],
       "board": "Stories340",
@@ -409,6 +414,7 @@
       "story": "When I start a meal from a slot in the Plan, I want it to be in that slot by one rule, the same as when I plan from the Plate, so that what the Plate says and what the Plan shows agree.",
       "why": "Found 19 December 2026 on main 0.4.16 while checking DT383's row 9, told to Coach Milan at 15:30; his Yes at 15:33 to open it as its own ticket.",
       "open": [
+        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
         "Found on main 0.4.16. From the Plate, a slot counts from the tap. From a slot in the Plan (Pick a meal, Create a new meal on the Plate) the slot is only an intention: the row says Goes into your plan, and the meal is in the Plan only after the button Put it in today's dinner. With one food on, the Plate already says Planned, not eaten, while the Plan still shows the slot as open. If I open the Plan before the button and come back, the slot is gone from the Plate and nothing says so. The empty Plate in this flow shows a greyed Fit to my target with Add one food first, against the empty-state rule of D16.",
         "Not drawn yet. My first thought, to draw: coming from a slot, the slot counts at once, as a tap in the sheet does; the button goes. It moves the moment a meal is written into the Plan, so the checks would be Full."
       ]
@@ -421,6 +427,7 @@
       "story": "When my plate does not match the target of its slot, I want to see what a fitted plate would be next to mine before anything changes, so that I decide with both in front of me and my own amounts are never replaced without my word.",
       "why": "Coach Milan, 18 December 2026, 14:59 to 15:09, on DT383: 3c and 7c show Fit to my target differently; it compares the food on the plate with the plan and should be a suggestion before any change on the plate, so I can compare the proposal; it may be nutritional or taste wise. Yes, a new ticket for Fit to my target.",
       "open": [
+        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
         "Opened 18 December 2026, not drawn yet. From the talk: Fit opens a proposal under the PD card and changes nothing until I say; my plate and the fitted one side by side, food by food and in the numbers; Use it, or Keep mine; no separate plate, since that would be a copy made by the app. One proposal with two roles (R10): the goal is nutritional, the slot's size and PD from the Coach; the limits are culinary, the Chef keeps the dish's proportions (parts, and a recipe scaled as a whole, which is Sized for your dinner today). A target row under the PD card that puts target and plate side by side. Found in the code: the PD card's verdict compares PD only (five bands, goal.ts). Corrected at drawing: Fit does not recalculate size and PD together, as first noted; it moves one food to the PD target (makeAMeal, solveIngredient) and leaves the size alone. To settle there: one place for Fit to my target and Sized for your dinner; whether Chef Mealan's Nutrition card (Add a protein base, Make it a snack, Keep it as it is) and Fit become one proposal.",
         "Drawn 18 December 2026 as board Stories339, canvas Page 6, on a build of main 0.4.16; no Go asked. Rows 1 to 3, real taps: Fit to my target took the salmon from 190 to 80 g (PD 6.6 to 5.0, 655 to 426 kcal for a dinner of about 733); Sized for your dinner scaled the whole soup to 733 kcal; Add a protein base put 190 g chicken on a salmon plate, PD 13.7, High+. Rows 4 to 6: a target row under the PD card, then a proposal with Mine and Fitted side by side, one line saying what it did, Keep mine and Use it; the same for a recipe's portion and for Chef Mealan's ideas. 10 criteria. To decide by him as the coach: what Fit aims at, the PD as today or the size too.",
         "18 December 2026, 15:28 and 15:42, Coach Milan: different ways are open, by PD, by food kind, by weights only; asked or random; or relative numbers for culinary, nutrition and the plan. Yes, draw. Redrawn 15:49: what is off (the size, the PD or both) picks the way; three ways, the smallest change to the food first (all scaled; one food moved, then all scaled; a food added); every proposal shows three readings for mine and the fitted plate (The dish, Nutrition, The plan); two chips when the ways differ (PD right, Same proportions); after Use it, Undo in the same place. Rows 4 to 8, screens to 8c, 15 criteria. To decide by him: the order of the ways and the first chip; which food is added; a cooked dish whose PD is off is not drawn."
@@ -737,6 +744,7 @@
       "story": "When I replaced a meal or took it out of its slot, I want to find it again with what I added to it, so that I can put it back on a day.",
       "why": "Cut out of B186 on 20 December 2026, 01:26 (Coach Milan: cut and draw).",
       "open": [
+        "0.4.18 stores more of them: a meal taken out with the cross in Plan it, eaten or planned, is a record with the status not-used and no slot. No page shows it yet.",
         "Drawn already as rows 5 and 9 of B186: design/boards in commit 9db5ff2 (genB186.py, ticketB186.json AC7 and AC8, pictures r5a to r5d, c and d-old), not approved. From my past meals lists a meal with no slot, a row of its own; all its foods on an empty Plate are that meal, not a copy. The cross of 0.4.17 (DT383, row 17) takes away only the slot, not over the bin; what 0.4.17 put in the bin stays there with Restore. Until then a meal replaced in B186 is stored, and no page shows it."
       ]
     },
