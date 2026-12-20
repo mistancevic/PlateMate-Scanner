@@ -1,6 +1,7 @@
 // The chat in three kinds (0.2.8, canvas board CH, CH6). Without an AI key, so what is checked is the app's own part:
 // the plate and the day answered from data, a meal moved around training after a tap, a swap from the app's own picks
 // (the checks Chef Mealan's ideas must also pass), and the chips on Today offering only what the chat can do.
+// Changed by B187 (0.4.19, board Stories342): the phone stands at 06:30; a second one at 14:25 checks that Chef Mealan counts what Today counts.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -24,6 +25,7 @@ const planned = { [today]: { breakfast: { title: "Oats, skyr and banana", kcal: 
     localStorage.setItem("chefmealan-personal", JSON.stringify({ dayMode: "same", sex: "male", birthYear: 1981, heightCm: 182, weightKg: 95, plan: Array(7).fill({ work: true, kind: "strength", intensity: "hard", minutes: 60, at: "19:00" }), lifestyle: { weekdays: "work", hours: "fixed", move: "sitting", meals: 3 } }));
     localStorage.setItem("seeded", "1"); }, [seed, planned]);
   await require("./adult.cjs")(page);
+  { const c = new Date(); c.setHours(6, 30, 0, 0); await page.clock.setFixedTime(c); } // before the first meal: a meal counts once its time has passed (B187)
   await page.goto(U + "/today"); await page.waitForTimeout(1300);
   // Changed by DT370 and DT374 (0.4.4): no round button; Chef, then Ask Chef Mealan opens the empty conversation over Today
   await require("./chef.cjs").open(page);
@@ -39,6 +41,14 @@ const planned = { [today]: { breakfast: { title: "Oats, skyr and banana", kcal: 
   await send("What is planned for lunch?");
   // Changed by story DT76 (board DT76): the starters' numbers come from their foods (1,814 kcal and 140 g before)
   ok(/^FROM YOUR DAYToday: breakfast at 07:30, oats, skyr and banana; lunch at 13:45, sarma with skyr; dinner at 20:00, chicken, rice and greens\. 1,821 kcal and 144 g protein planned of 2,800 and 180\.$/.test(await last()), "1. the day's plan: " + await last());
+  // B187 AC8: at 14:25 breakfast and lunch have counted by themselves, and Chef Mealan counts the same meals as Today
+  { const q = await b.newPage({ viewport: { width: 390, height: 1400 } }), c = new Date(); c.setHours(14, 25, 0, 0); await q.clock.setFixedTime(c);
+    await q.addInitScript(([s, pl]) => { if (localStorage.getItem("seeded")) return; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "exact" })); localStorage.setItem("chefmealan-planned", JSON.stringify(pl)); localStorage.setItem("seeded", "1"); }, [seed, planned]);
+    await require("./adult.cjs")(q); await q.goto(U + "/today"); await q.waitForTimeout(1500);
+    const day = (await q.locator(".plan .plan-row").first().innerText()).replace(/\s+/g, " "); await require("./chef.cjs").open(q);
+    await q.locator(".chat-input input").first().fill("What's left today?"); await q.getByRole("button", { name: "Send" }).click(); await q.waitForTimeout(700);
+    const says = (await q.locator(".bubble.mealan").last().textContent()).replace(/\s+/g, " ");
+    ok(/ 1,174 of 2,800 kcal 88 of 180 g/.test(day) && /You have eaten 1,174 kcal and 88 g protein today\. Left: 1,626 kcal and 92 g protein\./.test(says), "B187 AC8: 14:25, Today and What's left today? count the same two meals: " + day + " | " + says); await q.close(); }
   // 2. a swap: the app's own picks here (no AI key), lighter and at the target
   await send("Swap lunch for something lighter"); await page.waitForTimeout(300);
   const sw = await last();

@@ -3,6 +3,7 @@
 // AC2: every line one shape, one button of one width and ✕. AC3: a resolved line leaves; what it did lands in Today's meals.
 // AC4: nothing open, no block. AC5: the strip and the plan's question are not on Today any more. AC6: the cook first. AC7: How
 // to stays outside. AC8: nothing stored changes; the app closed and opened shows the same block. German: Offen.
+// Changed by B187 (0.4.19, board Stories342): a planned breakfast whose time has passed counts by itself; the cook with no meal and the portion kept for later still ask.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path");
@@ -40,7 +41,7 @@ const kept = { id: "k-1", meal: JSON.parse(JSON.stringify(S.oats)), status: "pre
     const block = p.locator(".today-meals");
     ok(await block.count() === 1 && await p.locator(".open-block").count() === 0, "DT373: no block Open; one block, Today's meals");
     const bRow = block.locator(".today-row").filter({ hasText: /^Breakfast/ }).first();
-    ok(/Ready to eat/.test(await block.locator(".open-cook").innerText()) && /Skyr bowl with berries/.test(await bRow.innerText()) && await bRow.getByRole("button", { name: /^I ate it/ }).count() === 1 && /From your batch/.test(await block.locator(".open-batch").innerText()), "AC1, DT373: the cook, the breakfast whose time passed with I ate it, the meal kept for later, all in Today's meals");
+    ok(/Ready to eat/.test(await block.locator(".open-cook").innerText()) && /Skyr bowl with berries/.test(await bRow.innerText()) && /As planned/.test(await bRow.innerText()) && await bRow.locator("button").count() === 1 && /From your batch/.test(await block.locator(".open-batch").innerText()), "AC1, DT373: the cook, the breakfast whose time passed, As planned with its cross, the meal kept for later, all in Today's meals");
     const lines = block.locator(".open-line");
     const shape = await lines.evaluateAll((ls) => ls.map((l) => [l.querySelectorAll(":scope > .open-go").length, l.querySelectorAll(":scope > .open-x").length]));
     ok(shape.length === 2 && shape.every((s) => s[0] === 1 && s[1] === 1), "AC2: every line one button and ✕: " + JSON.stringify(shape));
@@ -48,10 +49,9 @@ const kept = { id: "k-1", meal: JSON.parse(JSON.stringify(S.oats)), status: "pre
     ok(await p.locator(".today-meals .howto-today, .today-meals .coach-note").count() === 0, "AC7: How to and the coach's notes stay outside the block");
     const box = await block.boundingBox(), goal = await p.locator("section.plan").first().boundingBox();
     ok(box && goal && box.y > goal.y, "AC1: the block stands under My goal");
-    // AC3: I ate it on the breakfast logs it as planned; its row says Eaten
-    await bRow.getByRole("button", { name: /^I ate it/ }).click(); await sleep(1200);
+    // AC3, changed by B187: the breakfast counts by itself
     let st = await store(p);
-    ok(st.feedback.some((f) => f.status === "eaten" && f.slot?.slotId === "breakfast") && /Eaten/.test(await block.locator(".today-row").filter({ hasText: /^Breakfast/ }).first().innerText()), "AC3: I ate it logs the breakfast; its row says Eaten");
+    ok(st.feedback.some((f) => f.status === "eaten" && f.slot?.slotId === "breakfast") && /As planned/.test(await block.locator(".today-row").filter({ hasText: /^Breakfast/ }).first().innerText()), "AC3: the breakfast counts as planned");
     // AC8: the app closed and opened: the same, nothing stored changed by reading it
     const before = JSON.stringify((await store(p)).feedback);
     await p.reload(); await sleep(1800);

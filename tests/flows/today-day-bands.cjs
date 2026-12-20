@@ -9,6 +9,7 @@
 // Changed by story DS7 N (Milan 11:26, board DS7): Earlier says the last two days; two day cards with the exact day, each
 // opens that day in Plan; older days are in Plan. Added: DS6 L and M checks, Next is always a card, the cards' headings inside.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: the meal line says No meal selected, with what the plate is (Sweet, a DaaM) under it.
+// Changed by B187 (0.4.19, board Stories342): a meal whose time has passed counts by itself; Skip it today is there for a meal ahead.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -62,17 +63,18 @@ const U = "http://127.0.0.1:3240";
     const order = await page.evaluate(() => { const at = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().top + scrollY : -1; }; return { band: at(".day-band"), plan: at("section.plan"), meals: at(".today-meals") }; });
     ok(order.band < order.plan && order.plan < order.meals, "Today's band, then My goal, then Today's meals");
     const bRow = page.locator(".today-row").filter({ hasText: /^Breakfast, 07:30/ }).first();
-    ok(/DaaM good protein crêpes/.test(await bRow.innerText()) && await bRow.getByRole("button", { name: /^I ate it/ }).count() === 1 && await page.locator(".missed-ask, .open-missed").count() === 0, "breakfast, 07:30, has passed: its row holds I ate it; no question of its own");
-    await bRow.getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
+    ok(/DaaM good protein crêpes/.test(await bRow.innerText()) && await bRow.locator("button").count() === 1 && await page.locator(".missed-ask, .open-missed").count() === 0, "breakfast, 07:30, has passed: its row holds its cross; nothing is asked");
     const log = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.map((f) => `${f.meal.title}:${f.slot?.slotId}`));
-    ok(log.includes("DaaM good protein crêpes:breakfast") && /Eaten/.test(await page.locator(".today-row").filter({ hasText: /^Breakfast/ }).first().innerText()), "I ate it logs breakfast as planned; its row says Eaten");
-    // ---- 21:40: dinner has passed; Skip it today, inside the meal, closes it on purpose ----
-    const p2 = await open("2026-10-19T19:40:00Z");
-    ok(await p2.locator(".today-row.is-planned .today-row-act").count() === 3, "21:40: breakfast, lunch and dinner each hold I ate it");
+    ok(log.includes("DaaM good protein crêpes:breakfast") && /As planned/.test(await page.locator(".today-row").filter({ hasText: /^Breakfast/ }).first().innerText()), "breakfast counts as planned; its row says so");
+    // ---- 19:00: Skip it today, inside the meal, closes dinner on purpose; at 21:40 it stays skipped ----
+    const p2 = await open("2026-10-19T17:00:00Z");
+    ok(await p2.locator(".today-row.is-eaten").count() === 2 && await p2.locator(".today-row.is-planned").count() === 1, "19:00: breakfast and lunch count, dinner is ahead");
     await p2.locator(".today-row").filter({ hasText: /^Dinner, 20:00/ }).locator(".today-row-text").click(); await p2.waitForTimeout(800);
     await p2.locator(".rq-slot").getByRole("button", { name: "Skip it today" }).click(); await p2.waitForTimeout(700);
     const dRow = p2.locator(".today-row").filter({ hasText: /^Dinner, 20:00/ }).first();
-    ok(/Skipped on purpose/.test(await dRow.innerText()) && await dRow.getByRole("button", { name: "Undo" }).count() === 1 && await p2.locator(".today-row.is-planned .today-row-act").count() === 2, "Skip it today: dinner is skipped on purpose, with Undo");
+    ok(/Skipped on purpose/.test(await dRow.innerText()) && await dRow.getByRole("button", { name: "Undo" }).count() === 1 && await p2.locator(".today-row.is-eaten").count() === 2, "Skip it today: dinner is skipped on purpose, with Undo");
+    await p2.clock.setFixedTime(new Date("2026-10-19T19:40:00Z")); await p2.evaluate(() => window.dispatchEvent(new Event("focus"))); await p2.waitForTimeout(900);
+    ok(/Skipped on purpose/.test(await dRow.innerText()) && await p2.locator(".today-row.is-eaten").count() === 2, "21:40: a skipped dinner does not count");
     // ---- DS6 M, changed by DT373: one block, Today's meals, its heading inside; no Next card, no day cards ----
     ok(await p2.locator(".today-meals .card-head").filter({ hasText: "Today's meals" }).count() === 1 && await p2.locator(".next-meal, .days .day-card, section.cooking").count() === 0, "M, DT373: one block, Today's meals, its heading inside; no Next, no What's in the plan, no day cards");
     await p2.locator("nav button").filter({ hasText: "Plan" }).click(); await p2.waitForTimeout(700);

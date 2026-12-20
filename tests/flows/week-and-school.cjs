@@ -6,6 +6,7 @@
 // Release B (Milan, 7 October 2026, canvas B0 to B3): any adult can work, study, or both, or be at home. Lifestyle asks
 // what fills the weekdays first, and only the questions that fit follow. A day is a Work day, a Study day or a Day off;
 // the week keeps its colors, and Today says "Study day" on a study day.
+// Changed by B187 (0.4.19, board Stories342): a day gone by has the open slots of the Plan.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -68,7 +69,7 @@ const plan = [
   await a.getByRole("button", { name: "Week before" }).click(); await a.waitForTimeout(300);
   ok(/Week \d+/.test(await a.locator(".week-arrows").textContent()) && await a.getByRole("button", { name: "Week after" }).isEnabled(), "the arrows go back a week, and forward again");
   await a.evaluate(() => document.querySelectorAll(".day-strip .choice")[0].click()); await a.waitForTimeout(300);
-  ok(await a.locator(".plan-past").count() === 1 && /Nothing was logged|What you ate/.test(await a.locator(".plan-past").textContent()) && await a.locator(".plan-slot").count() === 0, "a past day shows what was eaten, or says nothing was");
+  ok(await a.locator(".plan-past").count() === 1 && /Nothing was logged|What you ate/.test(await a.locator(".plan-past").textContent()) && await a.locator(".plan-past .plan-slot").filter({ hasText: "Pick a meal" }).count() >= 1, "a past day shows what was eaten, and its open slots (B187)");
   ok(/Alcohol/.test(await (async () => { await require("./me.cjs")(a); await a.getByText("Lifestyle", { exact: true }).first().click(); await a.waitForTimeout(300); return a.locator("main").textContent(); })()), "an adult is asked about alcohol");
   ok(a.errs.length === 0, "no page errors (adult)" + (a.errs.length ? ": " + a.errs.join("; ") : ""));
   // an apprentice: work and study

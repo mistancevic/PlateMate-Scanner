@@ -14,6 +14,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the slice is cooked in the one cook and logged with I ate it › on Today (cook-eat.cjs); the Prep, Make and Eat pages are gone.
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by B187 (0.4.19, board Stories342): the next planned meal counts when its time has passed.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -82,9 +83,9 @@ const open = async (state, at = "2026-10-18T12:20:00") => {
     // Changed by story DT79 (board DT79): the cheesecake makes 8 slices, so it comes in the slices that fit dinner, over 1,000 kcal
     const planned = await text(".today-row.is-next");
     ok(/Protein cheesecake/.test(planned) && /Planned · [\d,]+ kcal · \d+ g protein/.test(planned), "R16: what comes next is the planned meal, with its numbers: " + planned);
-    await page.locator(".today-row.is-next").getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(600);
+    { const m = ((await nextRow.locator(".today-row-label").textContent()) ?? "").match(/(\d\d):(\d\d)/), d = new Date(await page.evaluate(() => Date.now())); const to = await page.evaluate(([h, mi]) => { const x = new Date(); x.setHours(h, mi + 1, 0, 0); return x.getTime(); }, [+m[1], +m[2]]); if (to > d.getTime()) await page.clock.setFixedTime(new Date(to)); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(900); }
     const eatenNext = page.locator(".today-row.is-eaten").filter({ hasText: new RegExp("^" + nextName, "i") }).first();
-    ok(/Protein cheesecake/.test(await eatenNext.innerText()), "I ate it logs it in its meal's row: " + (await eatenNext.innerText()).replace(/\s+/g, " ").slice(0, 80));
+    ok(/Protein cheesecake/.test(await eatenNext.innerText()), "its time passes: it counts in its meal's row: " + (await eatenNext.innerText()).replace(/\s+/g, " ").slice(0, 80));
     await eatenNext.locator(".today-row-text").click(); await page.waitForTimeout(800);
     await page.locator(".past-meal .pm-recipe-link").click(); await page.waitForTimeout(800);
     ok(/Protein cheesecake/.test(await text(".rq")) && await page.locator(".rq-landed").count() === 0, "its recipe link opens its page, with no saved line");
