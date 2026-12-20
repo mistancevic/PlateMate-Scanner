@@ -19,7 +19,7 @@ where = table(["I want to", "Where", "It is kept in"], [
   ["Make or change a recipe", "Recipe builder, in Recipes", "My recipes, by itself"],
   ["Start another plate", "+ on the Plate", "Saved for later, until I remove it"]])
 model = table(["", "3.9, now", "3.10, written first"], [
-  ["Recipe builder", "The Plate while it has steps.", "A screen of its own, in Recipes: all that makes a recipe, the name, the photos, the foods, the steps, how many it makes, Good for, Delete recipe. It saves by itself from the first food. It never touches the Plate. A recipe's page shows the recipe and uses it; Edit recipe is its one door to a change."],
+  ["Recipe builder", "The Plate while it has steps.", "A screen of its own, in Recipes: all that makes a recipe, the name, the photos, the foods, the steps, how many it makes, Delete recipe. It saves by itself from the first food. It never touches the Plate. A recipe's page shows the recipe and uses it; Edit recipe is its one door to a change."],
   ["The Plate", "Steps written: it is a recipe.", "For a meal only. Its Recipe builder block opens Recipe builder on this dish: Add steps while it has none, Edit recipe once it has. The plate stays."],
   ["Saved", "Everything on the Plate is in My recipes from its first food.", "A recipe is saved in My recipes, a meal in its day, each by itself. A plate I leave waits in Saved for later until I remove it."],
   ["My recipe, New; New plate", "The Plate's tag says where my changes go. The plate I left stays in My recipes.", "No tag. + opens an empty Plate; the plate I left is in Saved for later."],
@@ -42,7 +42,7 @@ card = [
   ("2. The idea", ""),
   ("Two places", where),
   ("One block for one step", "Coach Milan, 20 December, 20:28 to 20:50: we have the Recipe builder block; we have a block for the plan; Make it a recipe is not quite true, the foods make it a kind of recipe already, and the tool is for adding steps. So both blocks look the same everywhere and keep their place: Plan over the PD card, on the Plate and on a recipe's page; Recipe builder at the end of every plate with foods. Its action follows the dish: Add steps while it has none, Edit recipe once it has."),
-  ("Building in Recipe builder, using on the page", "20:44 and 20:50: 3g had more than 3f, though 3f is Recipe builder. So what changes the recipe is in Recipe builder: the photos and the cover, Add photos to the steps, Good for, Delete recipe. What uses it stays on its page: the photo to look at, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. Photos taken while cooking still go to their steps by themselves. 21:05 to 21:19: with no photo, Recipe builder has the Plate's Add a photo row (D15: one photo component); the card No photo yet goes. Chef Mealan's drawing needs foods, so he offers it in a message under the row once there is one: the words and the ✕ on the first row, Draw one alone on the right."),
+  ("Building in Recipe builder, using on the page", "20:44 and 20:50: 3g had more than 3f, though 3f is Recipe builder. So what changes the recipe is in Recipe builder: the photos and the cover, Add photos to the steps, Delete recipe. What uses it stays on its page: the photo to look at, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. Photos taken while cooking still go to their steps by themselves. 21:29 to 21:50: Good for leaves both: it only steers which dish Fill the open slots suggests for which slot, so it is the Plan's to learn from where I plan a dish (DT389); what was set stays stored and counts. 21:05 to 21:19: with no photo, Recipe builder has the Plate's Add a photo row (D15: one photo component); the card No photo yet goes. Chef Mealan's drawing needs foods, so he offers it in a message under the row once there is one: the words and the ✕ on the first row, Draw one alone on the right."),
   ("Put it on the Plate goes", "20:30: what to put on the Plate, if this is the plate already? Plan it opens the Plate by itself, with my portion in the slot I picked. To try a recipe with no slot: the Plate, Add foods, From My recipes."),
   ("Nothing I make gets lost", "A recipe saves by itself. A plate I leave goes to Saved for later, the list the Plate has today. Today that list drops a plate after 7 days, and keeps eight at most. Both limits go."),
   ("Moved out, so this stays one job", moved),
@@ -67,11 +67,11 @@ y = t.row(y, 2, "I write a new recipe", "", [
 y = t.band(y, "New, first release: Recipe builder", 7)
 y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in the note", [
   ("a", "n-3a", "Recipes", "same", "As 2a. I tap New recipe."),
-  ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. It holds all that makes the recipe: the photo, the foods, the steps, Good for, Delete recipe. With no photo, the Plate's own Add a photo row (D15). I type the name, Salmon bowl, and tap + Add on Salmon."),
+  ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. It holds all that makes the recipe: the photo, the foods, the steps, Delete recipe. With no photo, the Plate's own Add a photo row (D15). I type the name, Salmon bowl, and tap + Add on Salmon."),
   ("c", "n-3c", "Salmon is in", "new", N + "it is in My recipes from this tap. Now that there is a food, Chef Mealan offers to draw a picture, under Add a photo; ✕ or a photo of mine ends it. The food says Added, where the Plate says On plate. I tap + Add on Rice. (Chef Mealan's line calls it a meal: DT356.)"),
   ("d", "n-3d", "Rice is in", "new", "Two foods. I tap the ✕ of Add foods."),
   ("e", "n-3e", "The steps", "new", "The list is closed. I type 2 servings and the first step, and tap + Add a step."),
-  ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Add photos to the steps is here, at the steps. Then Good for, Delete recipe, and Done, alone on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
+  ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Add photos to the steps is here, at the steps. Then Delete recipe, and Done, alone on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
   ("g", "n-3g", "The recipe's page", "new", N + "the page only uses the recipe: the photo if there is one, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. What builds it is in Recipe builder (3b, 3f).")],
   ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
 y = t.row(y, 4, "My plate becomes a recipe", "", [
@@ -111,7 +111,7 @@ y = t.row(y, 9, "The Drafts I have already", "", [
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "2640")); agreeH = int(os.environ.get("AGREE_H", "1620"))
+cardH = int(os.environ.get("CARD_H", "2640")); agreeH = int(os.environ.get("AGREE_H", "1660"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')

@@ -108,7 +108,12 @@
   {
    "id": "AC21",
    "title": "Recipe builder · All that makes it",
-   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps, Good for and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and once there is a food Chef Mealan offers under it to draw one, with ✕ and Draw one; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3c, 3f, 3g, 4b, 4c)"
+   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and once there is a food Chef Mealan offers under it to draw one, with ✕ and Draw one; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3c, 3f, 3g, 4b, 4c)"
+  },
+  {
+   "id": "AC22",
+   "title": "Recipe builder · Good for goes",
+   "text": "Given a recipe, when I look through Recipe builder and its page, then there is no Good for; what was set before stays stored, and Fill the open slots with Chef Mealan still uses it, and Chef Mealan's guess where nothing was set"
   }
  ],
  "checks": "Full for both releases: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
@@ -121,7 +126,7 @@
   "Screenshot and Link in Add a recipe.",
   "A recipe from others: Save to mine makes my copy.",
   "Empty plate at the end of the Plate.",
-  "The rest of a recipe's page: the photo to look at, Servings, Foods, Nutrition, Steps with Prepare it, Edit recipe, sharing. Good for, the photo editing, Add photos to the steps and Delete recipe move to Recipe builder as they are."
+  "The rest of a recipe's page: the photo to look at, Servings, Foods, Nutrition, Steps with Prepare it, Edit recipe, sharing. The photo editing, Add photos to the steps and Delete recipe move to Recipe builder as they are."
  ],
  "details": [
   "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); I can draw a picture of {name} from its foods, until you add your own photo; Draw one; Add steps (the Recipe builder block's action while a dish has no steps); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
