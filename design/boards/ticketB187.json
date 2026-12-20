@@ -1,0 +1,32 @@
+{
+ "id": "B187",
+ "title": "Today asks Did you eat it? about a meal that counts already",
+ "short": "A cooked meal that already counts is eaten: Today does not ask about it, so Not after all cannot delete it. The question stays for a meal that does not count yet",
+ "rel": "Opened 20 December 2026, 00:04 (Coach Milan: a small ticket of its own). Row 6 of B186 came here at 01:26 (cut and draw). Comes after B186, would be 0.4.19. No Go yet",
+ "story": "When I put a meal in a slot that has passed and cook it, I want Today to show it as eaten, so that the app does not ask me what it already counts.",
+ "ac": [
+  {"id": "AC1", "title": "Cooked, and it counts already", "text": "Given a plate in a slot that has passed, so it counts as eaten, when I prepare it and tap Cooked, then Today shows it as eaten at the meal's time, with no I ate it and no Ready to eat on any page (2c)"},
+  {"id": "AC2", "title": "No question later", "text": "Given that meal, when 30 minutes or more have passed, then Today does not ask Did you eat it?, and the numbers of the day stay as they were (2d)"},
+  {"id": "AC3", "title": "What I did in the cook is on the meal", "text": "Given I took photos in the cook or answered How did the cooking go?, when I tap Cooked, then they are on that meal, as they are today after I ate it; there is one meal, not two; also after the app was closed and opened (2c)"},
+  {"id": "AC4", "title": "The cook's last screen", "text": "Given a meal that counts already, when I come to the cook's last screen, then the line It waits on every page: tap I ate it when you have eaten is not there (2b)"},
+  {"id": "AC5", "title": "A meal that does not count yet", "text": "Given a meal planned before its time, or a cook in no slot, when I cook it, then nothing changes: I ate it on its row, the question 30 minutes after, Not after all, Not yet and I ate it (3a, 3b)"},
+  {"id": "AC6", "title": "A cook that waits when the release comes", "text": "Given an account stored before this release with a cooked meal that waits and counts already, when the app opens, then the meal shows as eaten with the cook's photos and answers on it, and nothing stored is lost"}
+ ],
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough for the criteria, the German sweep, and a test with an account in memory. Full because the cook's photos and answers are written into a meal, and because Not after all deletes a meal today. The walkthrough closes and opens the app after Cooked.",
+ "unchanged": [
+  "The question, its three buttons and its line Nothing is logged until you say, for a meal that does not count yet. There the line is true.",
+  "A plate in a slot that has passed counts at once, at the meal's time (R9).",
+  "The steps of the cook, its photos and How did the cooking go?.",
+  "How was it?: on the meal's page, under Change it."
+ ],
+ "details": [
+  "Found on main 0.4.17 while drawing B186: at 14:25 Today says Nothing is logged until you say, under 381 kcal that count already. The same question deletes that meal when I tap Not after all (1e).",
+  "Why: since 0.4.5 a plate in a slot that has passed counts at once. The question is older and was made for a cook that counts only after I ate it.",
+  "20 December, 01:25, Coach Milan: what does it mean, Not after all, and these three buttons. Told: Not after all, I cooked it but will not eat it; Not yet, I will eat it later, the question goes for today; I ate it, it counts now.",
+  "If I did not eat the meal that counts: the pen of the Plan block and the cross, or Delete on the meal's page. Both are there in 0.4.17.",
+  "How: at Cooked, when the plate's meal counts already, the app does what I ate it does today for such a cook (B154): it writes the cook into that meal and closes it. No new form is stored.",
+  "No change of the product model: R9 says it already.",
+  "The words of the three buttons are not touched here.",
+  "What the checks cannot show: a real photo taken in a cook going up and coming back through the account's files."
+ ]
+}

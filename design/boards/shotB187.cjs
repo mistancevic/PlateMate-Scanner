@@ -1,0 +1,25 @@
+// B187: Today asks Did you eat it? about a meal that counts already. Real app, main 0.4.17; only the marks are drawn in (orange: the
+// tap, blue: what is new). The new screens are the same app after I ate it, which is the state the new flow leaves at Cooked.
+// BOARDS_SHOTS=<folder> ONLY=a,b CHROME=... node design/boards/shotB187.cjs   (npm run build first)
+const fs = require("node:fs"), path = require("node:path"), F = path.resolve(__dirname, "../../tests/flows");
+const start = require(F + "/plate157.cjs"), CE = require(F + "/cook-eat.cjs"), closeMeal = require(F + "/close-meal.cjs");
+const R = process.env.BOARDS_SHOTS || "/home/claude/boards/b187", ONLY = (process.env.ONLY || "").split(",").filter(Boolean); fs.mkdirSync(R, { recursive: true });
+const sizes = fs.existsSync(R + "/sizes.json") ? JSON.parse(fs.readFileSync(R + "/sizes.json")) : {};
+const TAP = "outline:4px solid #f0a81c;outline-offset:2px", NEWO = "outline:4px solid #2a72d9;outline-offset:2px";
+(async () => { const h = await start("3608");
+  const mark = (l, css) => l.first().evaluate((e, css) => (e.style.cssText += ";" + css), css), unmark = (p) => p.evaluate(() => document.querySelectorAll("[style*=outline]").forEach((e) => (e.style.outline = "")));
+  const shot = async (p, name, toast) => { if (!toast) await p.evaluate(() => document.querySelectorAll(".toast, .toast-wrap").forEach((e) => (e.style.display = "none")));
+    const H = await p.evaluate(() => Math.max(844, document.documentElement.scrollHeight)), c = await p.context().newCDPSession(p); await p.setViewportSize({ width: 390, height: H }); await p.waitForTimeout(350); await p.evaluate(() => scrollTo(0, 0)); await c.send("Emulation.setDeviceMetricsOverride", { width: 390, height: H, deviceScaleFactor: 2, mobile: false }); await p.waitForTimeout(300);
+    fs.writeFileSync(`${R}/${name}.png`, Buffer.from((await c.send("Page.captureScreenshot", { format: "png" })).data, "base64")); await c.send("Emulation.clearDeviceMetricsOverride"); await c.detach(); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(200); sizes[name] = [390, H]; console.log(name, H); };
+  const pen = async (p) => { await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(500); };
+  const at = async (p, t) => { await p.clock.setSystemTime(new Date(`2026-11-15T${t}:00+01:00`)); await h.tab(p, "Plan"); await h.tab(p, "Today"); await p.waitForTimeout(500); };
+  const dump = async (p, l) => console.log(l, await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.map((f) => [f.meal.title, f.status, f.slot && f.slot.slotId, f.createdAt, Object.keys(f).join()]))));
+  const plate = async (time) => { const p = await h.open({ foods: ["Egg", "Oats"], time: `2026-11-15T${time}:00+01:00` }); await pen(p); await h.row(p, "Lunch", ".meal-sheet").click(); await p.waitForTimeout(700); await closeMeal(p); await p.waitForTimeout(800); return p; };
+  const toCooked = async (p, name) => { await CE.start(p); await CE.toEnd(p); if (name) { if (name === "n-b") await p.evaluate(() => { const e = [...document.querySelectorAll(".cook-mode *")].filter((x) => x.children.length === 0 && /It waits on every page/.test(x.textContent)).pop(); if (e) e.style.visibility = "hidden"; }); await mark(p.getByRole("button", { name: /^Cooked/ }), TAP); await shot(p, name); await unmark(p); } await CE.cooked(p); await p.waitForTimeout(600); };
+  const jobs = {
+    a: async () => { const p = await plate("13:50"); await mark(p.getByRole("button", { name: /^Prepare it/ }), TAP); await shot(p, "a"); await unmark(p); await toCooked(p, "b"); await h.tab(p, "Today"); await p.waitForTimeout(500); await shot(p, "c"); await dump(p, "cooked");
+      await at(p, "14:25"); await mark(p.getByRole("button", { name: "Not after all" }), TAP); await shot(p, "d"); await unmark(p); await p.getByRole("button", { name: "Not after all" }).first().click(); await p.waitForTimeout(1200); await shot(p, "e", true); await dump(p, "after"); await p.context().close(); },
+    b: async () => { const p = await plate("13:50"); await toCooked(p, "n-b"); await h.tab(p, "Today"); await p.waitForTimeout(400); await p.getByRole("button", { name: /^I ate it/ }).first().click(); await p.waitForTimeout(1500); await h.tab(p, "Plan"); await h.tab(p, "Today"); await p.waitForTimeout(500); await mark(p.locator(".today-row.is-eaten"), NEWO); await shot(p, "n-c"); await unmark(p); await dump(p, "ate"); await at(p, "14:25"); await mark(p.locator(".today-meals"), NEWO); await shot(p, "n-d"); await p.context().close(); },
+    c: async () => { const p = await plate("13:30"); await toCooked(p); await h.tab(p, "Today"); await shot(p, "p-a"); await at(p, "14:25"); await shot(p, "p-b"); await p.context().close(); } };
+  for (const [k, f] of Object.entries(jobs)) if (!ONLY.length || ONLY.includes(k)) { try { await f(); } catch (e) { console.log("ERR", k, e.message.slice(0, 300)); } }
+  fs.writeFileSync(R + "/sizes.json", JSON.stringify(sizes)); h.kill(); process.exit(0); })();
