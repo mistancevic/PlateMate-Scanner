@@ -108,7 +108,7 @@
   {
    "id": "AC21",
    "title": "Recipe builder · All that makes it",
-   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods, and with no food yet it closes the box and opens the food search; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4d, 5c)"
+   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods, and with no food yet it closes the box and opens the food search; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4f, 5c)"
   },
   {
    "id": "AC22",
@@ -138,6 +138,7 @@
   "The board of 18 and 19 December, with 46 pictures, is in the repo: design/boards at commit 1da039d.",
   "Coach Milan, 20 December, 20:18: it is on the user to do with the recipe what they want; on us is to let them know. So a note informs and never stops: no question, and a ✕.",
   "Found while drawing row 8, in 0.4.19: a recipe put on the Plate unfolds the choice of day and slot in the page, with words of its own, and not in the sheet. With this ticket it is the sheet, and the slot counts from the tap, as for any plate (D16).",
-  "Coach Milan, 22:38: Recipe builder does not plan, the recipe's page plans it; and Done in Plan it keeps me on the page. Planning Thursday's dinner while browsing must not move the plate I have on the Plate."
+  "Coach Milan, 22:38: Recipe builder does not plan, the recipe's page plans it; and Done in Plan it keeps me on the page. Planning Thursday's dinner while browsing must not move the plate I have on the Plate.",
+  "A drawing is kept as the recipe's photo, with the mark Drawn by Chef Mealan; a photo of mine takes its place, and the drawing goes when I remove it, as a photo does."
  ]
 }

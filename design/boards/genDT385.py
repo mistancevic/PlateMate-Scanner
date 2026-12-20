@@ -76,12 +76,14 @@ y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in th
   ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Add photos to the steps is here, at the steps. Then Delete recipe, and Done, alone on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
   ("g", "n-3g", "The recipe's page", "new", N + "the page only uses the recipe: the photo if there is one, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. What builds it is in Recipe builder (3b, 3f).")],
   ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
-y = t.row(y, 4, "I add a photo", "Salmon bowl, with two foods and no photo", [
+y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. One tap per arrow", [
   ("a", "p-a", "Recipe builder", "new", "The photo row is the Plate's: one row, Add a photo (D15). I tap it."),
-  ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component, under the row: Camera, My photos, and Draw one, because the recipe has foods. Chef Mealan's limit for the day is under it. The ✕ or a tap outside closes it."),
-  ("c", "p-c", "An empty recipe", "new", N + "Draw one is there too, and works: with no food it is the first step it needs. Its line says so. I tap Draw one."),
-  ("d", "p-d", "The first food", "new", N + "the box closes, and the food search is ready, with the keyboard. With the first food, Draw one draws (4b).")],
-  ["Add a photo", None, "Draw one"])
+  ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component: Camera, My photos, Draw one. No food yet, so its line says Draw one takes me to add the first one. I tap Draw one."),
+  ("c", "p-c", "The first food", "new", N + "the box closes and the food search is ready, with the keyboard. I tap + Add on Salmon."),
+  ("d", "p-d", "Salmon is in", "new", "One food. I tap Add a photo again."),
+  ("e", "p-e", "Add a photo", "new", N + "the same box. Now its line says Chef Mealan draws it from the foods, and today's count. I tap Draw one."),
+  ("f", "p-f", "The drawing", "new", N + "Chef Mealan's picture stands where the row was, as my own photo would, marked Drawn by Chef Mealan. (A stand-in picture: the board draws no AI.)")],
+  ["Add a photo", "Draw one", "+ Add, Salmon", "Add a photo", "Draw one"])
 y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. The foods make it a dish already; what the tool adds is the steps, so the action says Add steps. I tap it."),
   ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. The steps can wait. I tap Done."),
