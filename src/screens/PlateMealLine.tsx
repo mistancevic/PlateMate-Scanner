@@ -12,6 +12,8 @@
 // eating: the tag at the top says Draft or In Plan.
 // DT383 (0.4.17, board DT383; Coach Milan, Go 19 December 2026, 19:09): the row is the Plan block (components/PlanBlock.tsx) and the
 // sheet is Plan it. It stays open after a tap on a meal: the stripe shows the choice, with a cross that clears it, and Done closes.
+// B186 (0.4.18, board Stories341): its slots are the cards of Today and the Plan; a cross takes a meal out, a tap on an open slot
+// puts my plate in, and the sheet asks nothing.
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useBack } from "../back";
 import { X } from "lucide-react";
@@ -35,8 +37,9 @@ export type PlateMealLineIn = {
   pickTaste: (t: PlateTaste) => void;
   set: MealSet | null;
   // B151 (0.3.171, board B151): a plate you build yourself. is: what holds (it counts in the meal, or it is in the plan);
-  // line: the one line under the meals that says what the tap did; held: the meal already holds a dish, Replace it or Add a dish
-  live?: { is: "eaten" | "planned" | null; line: string; held: ReactNode };
+  // line: the one line under the meals that says what the tap did. B186 (0.4.18): the question Replace it or Add a dish is gone,
+  // each slot shows what it holds (PlanItSlots.tsx)
+  live?: { is: "eaten" | "planned" | null; line: string };
   setLineOpen: Dispatch<SetStateAction<boolean>>;
   shownTaste: PlateTaste;
   tasteHint: string;
@@ -62,9 +65,8 @@ export function plateMealLine(given: PlateMealLineIn) {
         <button type="button" className="icon plan-line-close" aria-label={w("plate.closeMealEdit")} onClick={() => setLineOpen(false)}><X size={22} /></button></div>}
       {asSheet && <b className="meal-sheet-q">{w("plate.whichDayAndSlot")}</b>}
       {calendar}
-      {/* DT274 (0.3.122, board Stories203): what each choice does, as it was under What is it for. DT371: on the sheet only the
-          question of a meal that holds a dish */}
-      {live ? (live.held ? <div className="live-says">{live.held}</div> : null)
+      {/* DT274 (0.3.122, board Stories203): what each choice does, as it was under What is it for; not on the sheet (DT371) */}
+      {live ? null
         : <p className="small for-say"><b>{w("make.forMealHead")}</b> {w("make.forMeal")} {w("plate.tapAgainToTakeOff")}</p>}
       <div className="meal-line-ask">
       {/* R22 (0.2.50, board RS21): What is it? in place of Meal or Dessert; a small thing is a Snack, in the calendar */}

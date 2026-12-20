@@ -34,6 +34,8 @@ export type PlateCalIn = {
   // B150: the time of the marked meal is a field: the meal's time in the calendar, for this meal on this day. DT371 (0.4.5):
   // not for a plate you build yourself: its time is text, changed in the Plan
   timeEdit?: (date: string, id: string, time: string) => void;
+  // B186 (0.4.18, board Stories341): the sheet Plan it draws its slots as cards (PlanItSlots.tsx); everywhere else the stripes stay
+  slots?: (row: CalRow) => ReactNode;
 };
 const dayLabel = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(locOf(getLang()), { weekday: "short", day: "numeric" }).replace(",", "");
 export const calStateText = (r: CalRow): string => {
@@ -43,7 +45,7 @@ export const calStateText = (r: CalRow): string => {
 };
 
 export function plateCal(given: PlateCalIn) {
-  const { mode, day, setDay, more, setMore, now, today, infoOf, marked, photoAt, title, only, onPick, under, looking, refLine, timeEdit } = given;
+  const { mode, day, setDay, more, setMore, now, today, infoOf, marked, photoAt, title, only, onPick, under, looking, refLine, timeEdit, slots } = given;
   const days = calDays(today, day), info = infoOf(day);
   const rows = calRows({ date: day, now, slots: info.slots, eaten: info.eaten, planned: info.planned, mode, photoAt });
   const dayOff = (d: string) => (only ? d !== only : mode === "ate" ? d > today : mode === "plan" ? d < today : false);
@@ -58,7 +60,7 @@ export function plateCal(given: PlateCalIn) {
       {more && <input className="search pcal-date" type="date" aria-label={w("make.anotherDay")} value={days.slice(0, 4).includes(day) ? "" : day} min={mode === "plan" ? today : undefined} max={mode === "ate" ? today : undefined}
         onChange={(e) => { const v = e.target.value; if (/^\d{4}-\d{2}-\d{2}$/.test(v) && !dayOff(v)) setDay(v); }} />}
       <div className="pcal-rows" role="group" aria-label={w("cal.meals")}>
-        {rows.map((r) => { const on = !!marked && marked.date === day && marked.id === r.id; return (
+        {slots ? rows.map((r) => <Fragment key={r.id ?? "snack-off"}>{slots(r)}</Fragment>) : rows.map((r) => { const on = !!marked && marked.date === day && marked.id === r.id; return (
           <Fragment key={r.id ?? "snack-off"}>
             {on && timeEdit && r.id && r.time
               ? <div className={`pcal-row pcal-row-set on${r.state === "eaten" ? " done" : ""}`}>

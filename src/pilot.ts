@@ -296,6 +296,8 @@ export type Feedback = {
   // R20 (0.2.48, board RS19): the moment it was eaten in, and the recipe's foods as they were (recipeSig), so an answer from
   // before a change stops counting
   carry?: { how: "light" | "fine" | "heavy"; at: string; moment?: { meal: string; day?: "training" | "rest"; training?: "before" | "after" }; sig?: string };
+  // B186 (0.4.18): a planned meal that had a title and numbers but no foods, taken out of its slot, keeps its numbers
+  gave?: { kcal: number; protein: number };
   // eaten for a slot of the plan (0.2.3, canvas S Today through the day): by the plan; a card without a slot is extra
   slot?: { date: string; slotId: string; name: string; time: string };
   // DT247 (0.3.96): a dish you said is the dessert of its meal

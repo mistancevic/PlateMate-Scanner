@@ -3666,8 +3666,6 @@ section.read-view .button-row.rv-go.rv-end > .rv-done { min-width: 150px; }
 
 /* B151 (0.3.171, board B151): the line under the meals that says what the tap did, the ask when the meal holds a dish, and
    the end of a plate you build yourself: Prepare it, then Save it to My recipes */
-.live-says { margin: 10px 0; } .live-says .live-line { margin: 8px 0 0; font-weight: 700; color: var(--navy); line-height: 1.45; }
-.live-says .live-held { margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r-control); }
 .plate-end.plate-end-live { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .plate-card .plate-end-live .prepare-it { margin: 0; }
 
@@ -4086,3 +4084,16 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .pcal-pick { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 4px 6px 12px; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; }
 .pcal-clear { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .pcal-rows > .pcal-row-picked:first-child { border-top: 0; }
+/* B186 (0.4.18, board Stories341): the sheet Plan it, each slot the card of Today and the Plan; a cross, and a tap on an open slot */
+.pcal-row.slot-card { justify-content: flex-start; min-height: 64px; padding: 10px 2px 10px 12px; cursor: default; }
+.pcal-row.slot-card.slot-open { min-height: 52px; padding-right: 12px; cursor: pointer; }
+.pcal-row.slot-card.slot-mine { padding: 0 2px 0 0; gap: 0; }
+.slot-mine .meal-thumb.recipe-tile-blank { background: var(--surface, #fff); }
+.slot-card .slot-pick { min-height: 52px; justify-content: flex-start; padding: 10px 8px 10px 12px; }
+.slot-card .slot-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; text-align: left; }
+.slot-card .slot-text small, .slot-card .slot-text small span { color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
+.slot-card .slot-text b { font-size: var(--fs-card); font-weight: 700; color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+.slot-card .slot-text b.slot-word { display: block; font-size: var(--fs-body); font-weight: 600; color: var(--muted); }
+.slot-card .slot-text b.slot-word::first-letter { text-transform: uppercase; }
+.slot-card .slot-text small.slot-ate { color: var(--top); }
+.slot-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }

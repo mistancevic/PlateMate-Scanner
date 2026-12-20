@@ -3,6 +3,7 @@
 // on a meal is the last tap. Lunch, passed, is eaten at once at 13:45; Dinner, ahead, is planned; Lunch tapped again is a
 // Draft again; a banana goes into Lunch at once; the time is text. The app is opened again after each write. AC1 to AC8 at
 // 390 and 360, and the metric: taps to an eaten lunch, words about eating on the Plate.
+// Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const start = require("./plate157.cjs");
 (async () => {
@@ -26,7 +27,7 @@ const start = require("./plate157.cjs");
     await pen(p).click(); taps++; await p.waitForTimeout(500);
     ok(await p.locator(".meal-sheet").count() === 1 && /Plan it/.test(await p.locator(".meal-sheet-top").innerText()), "the Plan block opens the sheet Plan it");
     const rows = (await p.locator(".meal-sheet .pcal-row").allInnerTexts()).map((s) => s.replace(/\s+/g, " ").trim());
-    ok(rows.length >= 4 && rows.every((r) => /\d\d:\d\d|now/.test(r)), "the sheet: each meal with its time and state: " + rows.join(" | "));
+    ok(rows.length >= 4 && rows.every((r) => /\d\d:\d\d|Now/.test(r)), "the sheet: each meal with its time and state: " + rows.join(" | "));
     await meal(p, "Lunch").click(); taps++; await p.waitForTimeout(800);
     ok(await p.locator(".meal-sheet").count() === 1, "AC3, changed by DT383: the sheet stays open after the tap on Lunch");
     await doneMeal(p); taps++; ok(await p.locator(".meal-sheet").count() === 0, "AC3, changed by DT383: Done closes it");
@@ -44,7 +45,7 @@ const start = require("./plate157.cjs");
     // AC7: the time is text
     await pen(p).click(); await p.waitForTimeout(500);
     const on = (await p.locator(".meal-sheet .pcal-row.on").innerText()).replace(/\s+/g, " ").trim();
-    ok(/^✓ Lunch 13:45$/.test(on) && await p.locator(".meal-sheet input[type=time]").count() === 0, "AC7: Lunch's row shows 13:45 as text, no time field: " + on);
+    ok(/^✓ Lunch, 13:45 .* ✓ Eaten 13:45 · /.test(on) && await p.locator(".meal-sheet input[type=time]").count() === 0, "AC7: Lunch's row shows 13:45 as text, no time field: " + on);
     // AC5: undo in place
     await meal(p, "Lunch").click(); await p.waitForTimeout(800); await doneMeal(p);
     s = await h.st(p);
