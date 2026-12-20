@@ -108,7 +108,7 @@
   {
    "id": "AC21",
    "title": "Recipe builder · All that makes it",
-   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and, once there are foods, Draw one; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4c, 5c)"
+   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods, and with no food yet it closes the box and opens the food search; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4d, 5c)"
   },
   {
    "id": "AC22",
