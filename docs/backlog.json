@@ -269,14 +269,15 @@
     },
     {
       "id": "B186",
-      "title": "A slot shows what it holds, and no tap deletes a meal I ate",
+      "title": "The sheet Plan it shows what a slot holds: a cross takes it out, a tap on an open slot selects it",
       "epic": "plate",
       "state": "next",
       "board": "Stories341",
       "where": "Page 6",
-      "story": "When I plan a meal, I want to see what the slot holds and change it right there, so that nothing asks me and nothing I ate or added gets lost.",
+      "story": "When I plan my plate, I want to see what each slot holds, take a meal out with one tap and pick an open slot with one tap, so that the sheet asks me nothing and nothing I ate gets lost.",
       "why": "Found while building DT383, told to Coach Milan with the merge report of 0.4.17. 19 December 2026, 21:49: yes, open the bug for Replace it and Later today and draw it; it is next, checks Full.",
       "open": [
+        "20 December 2026, 10:35: the sheet made simple; waits for his look, then the Go. Coach Milan, 10:21: too much undo and editing in the sheet; X will remove it, and clicking on an empty one will select it, that's it; the previous step is not visible in row 3; editing the Plate is not part of Plan it; if more is needed we will see with users and their feedback; B186 should be only the Plan it sheet. Out: the pencil, the grey card with Undo, a second dish from the sheet. Undo on Today moved to B187. Three rows, seven criteria.",
         "20 December 2026, 10:15: the sheet shows the slots with the Plan's own card (picture, slot and time, name, numbers), with a pencil and a cross where the Plan has its arrow; waits for his look, then the Go. Coach Milan, 10:04: time slot and the meal is now a different component from what we have in the Plan.",
         "20 December 2026, 10:00: Replace it redrawn. Coach Milan, 09:48: rather add info about the slot where the day and time slot is, than a block that asks if the meal should be replaced or added as another dish; if it is already populated, show it, and then we edit it with the pencil or with X. 09:49: Draw. Every meal in a slot has its own line with a pencil and a cross, the question goes, Undo stands on the grey line while the sheet is open. Undo on Today is row 8 now. Eight criteria.",
         "20 December 2026, 01:26, Coach Milan: cut and draw (01:25: what is the scope of this; it is a crazy case). B186 is Replace it and Undo only: rows 1, 3, 4 and 7, six criteria. Not after all went to B187, finding a replaced meal and the cross to B188. Waits for his look, then the Go.",
@@ -289,7 +290,7 @@
     },
     {
       "id": "B187",
-      "title": "Today asks Did you eat it? about a meal that counts already",
+      "title": "Today: no question about a meal that counts already, and Undo keeps what I added",
       "epic": "home",
       "state": "next",
       "board": "Stories342",
@@ -297,6 +298,7 @@
       "story": "When I put a meal in a slot that has passed and cook it, I want Today to show it as eaten, so that the app does not ask me what it already counts.",
       "why": "Seen while drawing B186 (screen 2a). Coach Milan, 20 December 2026, 00:04: a small ticket of its own, not in B186.",
       "open": [
+        "20 December 2026, 10:35: takes Undo on Today from B186 (Coach Milan, 10:21: B186 should be only the Plan it sheet): rows 2 and 5, AC6 and AC7. Waits for his look, then the Go, after B186.",
         "Drawn 20 December 2026, 01:45, board Stories342, canvas Page 6; waits for his look, then the Go, after B186. A cooked meal that counts already shows as eaten; Today does not ask, so Not after all cannot delete it (it does on 0.4.17). The question and its line stay for a meal that does not count yet. Six criteria, checks Full, no model change, would be 0.4.19.",
         "Opened 20 December 2026, not drawn yet. On main 0.4.17: Eggs & Oats stands in Lunch, 13:45, and counts from that time (381 kcal on Today); I cooked it at 13:50; at 14:25 Today asks Did you eat your Eggs & Oats? and says Cooked at 13:50. Nothing is logged until you say. The line is right only for a cooked meal that stands in no slot. The same words are in Ready since {time}. for a meal with nothing to cook. Two lines in three languages, words only: today.cookedAtNothing, today.readySinceNothing."
       ]
