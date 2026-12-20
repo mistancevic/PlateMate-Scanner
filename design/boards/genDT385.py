@@ -80,9 +80,10 @@ y = t.row(y, 4, "My plate becomes a recipe", "", [
 y = t.row(y, 5, "I change a recipe while a plate is open", "The same job as row 1, from 1c on. Salmon and rice are on the Plate", [
   ("a", "n-5a", "Lentil soup", "same", "The page as it is. I tap Edit recipe, at its end."),
   ("b", "n-5b", "Recipe builder", "new", N + "no message, because my plate did not move. I take the olive oil out."),
-  ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup. The line of today also says that step 2 still names the oil. Undo, or Keep both if I want two soups. I tap Done."),
-  ("d", "n-5d", "Lentil soup", "new", N + "Changed today, with Undo. One soup in My recipes, and no question.")],
-  ["Edit recipe", "Swipe Olive oil to the right", "Done"])
+  ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup already. The note only tells me what it did, and that step 2 still names the oil. Undo, Keep both, or the ✕ when I have read it. I tap the ✕."),
+  ("d", "n-5c2", "The note is gone", "new", "The change stays. The next change brings a note of its own. I tap Done."),
+  ("e", "n-5d", "Lentil soup", "new", N + "Changed today, with Undo, so I can still go back after the ✕. One soup in My recipes, and no question.")],
+  ["Edit recipe", "Swipe Olive oil to the right", "✕", "Done"])
 y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
   ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
   ("b", "n-8a", "The meal", "new", N + "Make it a recipe, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
@@ -99,14 +100,14 @@ y = t.row(y, 8, "A recipe for today, a bit different", "Salmon and rice are stil
   ("a", "n-7a", "Lentil soup", "same", "The page as it is. I tap Put it on the Plate, at its end."),
   ("b", "n-7b", "The Plate", "new", N + "a message of one line: my plate waits in Saved for later. And a line under the name: changes here are for this meal only. I tap One portion."),
   ("c", "n-7c", "One portion", "same", "I take the olive oil out."),
-  ("d", "n-7d", "For this meal", "new", N + "the soup in My recipes stays as it is, and there is no second one.")],
+  ("d", "n-7d", "For this meal", "new", N + "the note says that the soup in My recipes stays as it is. It has its ✕ too. There is no second soup.")],
   ["Put it on the Plate", "One portion", "Swipe Olive oil to the right"])
 y = t.row(y, 9, "The Drafts I have already", "", [
   ("a", "n-9a", "My recipes, 0.4.19", "now", "A Draft the app filed by itself."),
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "2000")); agreeH = int(os.environ.get("AGREE_H", "1270"))
+cardH = int(os.environ.get("CARD_H", "2000")); agreeH = int(os.environ.get("AGREE_H", "1370"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')
