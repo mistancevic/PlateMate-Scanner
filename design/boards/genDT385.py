@@ -78,12 +78,10 @@ y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in th
   ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
 y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. One tap per arrow", [
   ("a", "p-a", "Recipe builder", "new", "The photo row is the Plate's: one row, Add a photo (D15). I tap it."),
-  ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component: Camera, My photos, Draw one. No food yet, so its line says Draw one takes me to add the first one. I tap Draw one."),
-  ("c", "p-c", "The first food", "new", N + "the box closes and the food search is ready, with the keyboard. I tap + Add on Salmon."),
-  ("d", "p-d", "Salmon is in", "new", "One food. I tap Add a photo again."),
-  ("e", "p-e", "Add a photo", "new", N + "the same box. Now its line says Chef Mealan draws it from the foods, and today's count. I tap Draw one."),
-  ("f", "p-f", "The drawing", "new", N + "Chef Mealan's picture stands where the row was, as my own photo would, marked Drawn by Chef Mealan. (A stand-in picture: the board draws no AI.)")],
-  ["Add a photo", "Draw one", "+ Add, Salmon", "Add a photo", "Draw one"])
+  ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component: Camera, My photos, Draw one. Chef Mealan draws from the foods, and there are none yet, so the line says Draw one takes me to add the first one. I tap Draw one."),
+  ("c", "p-c", "The first food", "new", N + "the box closes, the food search is ready with the keyboard, and Chef Mealan says: add the first food, and I draw Salmon bowl. I tap + Add on Salmon."),
+  ("d", "p-d2", "The drawing", "new", N + "the drawing comes by itself, because I asked for it in 4b. It stands where the row was, as my own photo would, marked Drawn by Chef Mealan. (A stand-in picture: the board draws no AI.) With foods, Draw one in the box draws at once.")],
+  ["Add a photo", "Draw one", "+ Add, Salmon"])
 y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. The foods make it a dish already; what the tool adds is the steps, so the action says Add steps. I tap it."),
   ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. The steps can wait. I tap Done."),
@@ -109,25 +107,30 @@ y = t.row(y, 8, "I plan a recipe from its page", "Salmon and rice are on the Pla
   ("d", "q-d", "Lentil soup", "new", N + "I stay on the recipe's page. The Plan block says Dinner, Sunday, 20:00, with the pen. The soup is in the Plan, one portion, sized for me. I tap Plate."),
   ("e", "q-e", "The Plate", "new", N + "Salmon and rice are still here, as I left them. Planning a recipe does not touch the Plate (Coach Milan 22:38).")],
   ["Plan it", "Dinner", "Done", "Plate"])
+y = t.row(y, 9, "I delete a recipe", "Quiet, asked in place, with Undo where it shows (Coach Milan 22:53 to 22:55)", [
+  ("a", "d-a", "Recipe builder, its end", "new", N + "Delete recipe is a quiet line with the bin, under Done: the look of Empty plate on the Plate. Nothing on the recipe's page invites it. I tap it."),
+  ("b", "d-b", "Sure?", "new", N + "the same line asks: Sure? Delete it. A slip stops here; after a few seconds or a tap elsewhere it is Delete recipe again. I tap it."),
+  ("c", "d-c", "Recipes", "new", N + "the first line says Lentil soup is deleted, with Undo on the right. Meals I ate from it keep their foods in their days, and a meal planned from it stays in its slot.")],
+  ["Delete recipe", "Sure? Delete it"])
 y = t.band(y, "New, second release: only what I keep", 7)
-y = t.row(y, 9, "I only wanted the numbers", "", [
+y = t.row(y, 10, "I only wanted the numbers", "", [
   ("a", "n-6a", "The Plate", "new", N + "no tag, and a + beside the menu. I tap it."),
   ("b", "n-6b", "An empty Plate", "new", N + "my plate waits in Saved for later, the block the Plate has today. It stays until I remove it. I tap Continue."),
   ("c", "n-6c", "It is back", "new", "As I left it. My recipes has nothing new."),
   ("d", "n-6d", "With more plates", "new", N + "the newest one shows, and Show all 3 opens the rest, so Add foods stays near the top.")],
   ["+", "Continue", None])
-y = t.row(y, 10, "A recipe for today, a bit different", "Lentil soup is planned for Dinner; salmon and rice are on the Plate", [
+y = t.row(y, 11, "A recipe for today, a bit different", "Lentil soup is planned for Dinner; salmon and rice are on the Plate", [
   ("a", "r-a", "The Plan", "same", "Dinner has Lentil soup. I tap it."),
   ("b", "r-b", "Lentil soup, from the slot", "new", "The recipe's page as it opens from a slot today, without what moved to Recipe builder. I tap Change it on the Plate."),
   ("c", "n-7d", "My portion, on the Plate", "new", N + "my portion of Dinner is on the Plate, with the Plan block filled. One short message: my other plate waits in Saved for later. Under the name: changes here are for this meal only. I take the olive oil out."),
   ("d", "n-7e", "For this meal", "new", N + "the note says the soup in My recipes stays as it is, with its ✕ and Undo. The Recipe builder block says so too; Edit recipe opens the soup itself.")],
   ["Lentil soup", "Change it on the Plate", "Swipe Olive oil to the right"])
-y = t.row(y, 11, "The Drafts I have already", "", [
+y = t.row(y, 12, "The Drafts I have already", "", [
   ("a", "n-9a", "My recipes, 0.4.19", "now", "A Draft the app filed by itself."),
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "2800")); agreeH = int(os.environ.get("AGREE_H", "1720"))
+cardH = int(os.environ.get("CARD_H", "2800")); agreeH = int(os.environ.get("AGREE_H", "1800"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')
