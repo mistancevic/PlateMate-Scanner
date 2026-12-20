@@ -27,8 +27,8 @@
   },
   {
    "id": "AC5",
-   "title": "Recipe builder · Make it a recipe",
-   "text": "Given a plate with at least one food, when I look at its end, then the Recipe builder block stands there, always the same block: Make it a recipe, while the plate is no recipe of mine; Edit recipe, while it is one as it stands, at any size; Make it a recipe again, once I changed a food or an amount. Make it a recipe keeps its name, photo, foods, amounts and steps in My recipes and opens Recipe builder; the Plate keeps the plate (4a to 4d, 8d, 8e)"
+   "title": "Recipe builder · The Recipe builder block",
+   "text": "Given a plate with at least one food, when I look at its end, then the Recipe builder block stands there, always the same block, and its action follows the dish: Add steps while it has no steps, Edit recipe once it has. Add steps keeps the plate's name, photo, foods and amounts in My recipes and opens Recipe builder; the Plate keeps the plate. On my changed portion of a recipe, the block says the recipe stays as it is, with Edit recipe (4a to 4d, 8d, 8e)"
   },
   {
    "id": "AC6",
@@ -48,7 +48,7 @@
   {
    "id": "AC9",
    "title": "Recipe builder · Every door",
-   "text": "Given Write my own, Draft the steps, Prep steps or Make it a recipe on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (4b, 6a to 6c)"
+   "text": "Given Write my own, Draft the steps, Prep steps or Add steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (4b, 6a to 6c)"
   },
   {
    "id": "AC10",
@@ -104,6 +104,11 @@
    "id": "AC20",
    "title": "Recipe builder · Plan it on a recipe's page",
    "text": "Given a recipe's page, mine or from Others, when I look over the PD card, then the Plate's own Plan block stands there, and the card What do you do with it? with Put it on the Plate is gone; Plan it opens the Plate's own sheet; Done opens the Plate with my portion, planned in the slot I picked; if the dish is on the Plate already, it is that plate, not a second one (4c, 8a to 8d)"
+  },
+  {
+   "id": "AC21",
+   "title": "Recipe builder · All that makes it",
+   "text": "Given Recipe builder, when I look through it, then it holds the photos with the cover and Let Chef Mealan draw one, Add photos to the steps, Good for and Delete recipe; a recipe's page holds none of them, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4c)"
   }
  ],
  "checks": "Full for both releases: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
@@ -116,10 +121,10 @@
   "Screenshot and Link in Add a recipe.",
   "A recipe from others: Save to mine makes my copy.",
   "Empty plate at the end of the Plate.",
-  "The rest of a recipe's page: Servings, Foods, Nutrition, Steps with Prepare it, Good for, Edit recipe, sharing, Delete recipe."
+  "The rest of a recipe's page: the photo to look at, Servings, Foods, Nutrition, Steps with Prepare it, Edit recipe, sharing. Good for, the photo editing, Add photos to the steps and Delete recipe move to Recipe builder as they are."
  ],
  "details": [
-  "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Make it a recipe; Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
+  "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Add steps (the Recipe builder block's action while a dish has no steps); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
   "Two releases, so each can be checked by itself. 0.4.20 is AC1 to AC10, AC19 and AC20: rows 3 to 6, and the Plan block with its sheet in row 8. 0.4.21 is AC11 to AC16: rows 7 and 9, and the rest of row 8. Between them the app still keeps a plate I replace as a Draft, as today.",
   "Saved for later exists today. It keeps a plate for 7 days and eight at most, then drops it without a word. Once every plate I leave goes there, that would lose plates, so both limits go (AC13).",
   "A second phone that still runs the older version drops a saved plate after 7 days, until it has updated itself.",
