@@ -2,6 +2,7 @@
 // the Plate, with its two states; one Add foods block that holds the same ways with no food and with foods; and the sheet Plan
 // it, which stays open after a tap on a slot, shows the choice with a cross that clears it, and closes with Done. The clock:
 // Sunday 15 November 2026, 18:00. The app is closed and opened after planning and after clearing (learned from B178).
+// Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing.
 const start = require("./plate157.cjs");
 const PORT = "3650";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -48,17 +49,17 @@ const PORT = "3650";
   await p.locator(".plan-block .plan-block-gives").click(); await p.waitForTimeout(400);
   ok(await sheet(p).count() === 1, "DT383 AC1: the whole row is the tap");
   ok(/^Plan it Which day and time slot\?/.test(await t(sheet(p))) && await sheet(p).getAttribute("aria-label") === "Plan it", "DT383 AC3: the sheet says Plan it, then Which day and time slot?");
-  ok(/What is it\?/.test(await t(sheet(p))) && /What kind of moment\?/.test(await t(sheet(p))) && JSON.stringify(await h.rows(p, ".meal-sheet")) === JSON.stringify(["Breakfast 07:30 · not eaten", "Lunch 13:45 · not eaten", "Dinner 20:00 · next", "Snack now"]), "DT383: the days, the slots, their words and the two questions are as they were");
+  ok(/What is it\?/.test(await t(sheet(p))) && /What kind of moment\?/.test(await t(sheet(p))) && JSON.stringify(await h.rows(p, ".meal-sheet")) === JSON.stringify(["Breakfast, 07:30 Not eaten", "Lunch, 13:45 Not eaten", "Dinner, 20:00 Nothing planned", "Snack Now"]), "DT383: the days, the slots, their words and the two questions are as they were");
   const last = await p.evaluate(() => { const s = document.querySelector(".meal-sheet"), d = s.querySelector(".meal-sheet-done"), b = d.querySelector("button"); s.scrollTop = 99999; const r = b.getBoundingClientRect(), q = s.getBoundingClientRect(), n = document.querySelector("nav").getBoundingClientRect(); const out = { one: d.querySelectorAll("button").length === 1, right: q.right - r.right < 30, left: r.left - q.left > 150, clear: r.bottom <= n.top, h: r.height, end: !d.nextElementSibling }; s.scrollTop = 0; return out; });
   ok(last.one && last.right && last.left && last.clear && last.h >= 44 && last.end, "DT383 AC3: Done stands alone on its row, on the right, at the end, clear of the bottom menu: " + JSON.stringify(last));
   await tap(p, "Dinner");
-  ok(await sheet(p).count() === 1 && JSON.stringify(await on(p)) === '["✓ Dinner 20:00"]', "DT383 AC3: after the tap the sheet is open, and Dinner's stripe has the check and its time: " + JSON.stringify(await on(p)));
+  ok(await sheet(p).count() === 1 && /^\["✓ Dinner, 20:00 Skyr, Oats & Banana Planned · \d+ kcal · \d+ g protein"\]$/.test(JSON.stringify(await on(p))), "DT383 AC3: after the tap the sheet is open, and Dinner's stripe has the check and its time: " + JSON.stringify(await on(p)));
   const cross = p.locator(".meal-sheet .pcal-clear");
   look = await p.evaluate(() => { const r = document.querySelector(".pcal-row-picked"), x = r.querySelector(".pcal-clear").getBoundingClientRect(), b = r.getBoundingClientRect(), tint = getComputedStyle(r).backgroundColor, other = getComputedStyle(document.querySelector(".meal-sheet .pcal-row:not(.on)")).backgroundColor; return { end: b.right - x.right < 8, size: Math.min(x.width, x.height), tint: tint !== other }; });
   ok(await cross.count() === 1 && await cross.getAttribute("aria-label") === "Clear Dinner" && look.end && look.size >= 44 && look.tint, "DT383 AC3: the stripe has the tint and one cross at its end, 44 px, Clear Dinner: " + JSON.stringify(look));
   ok((await h.plan(p))["2026-11-15"]?.dinner?.title?.includes("Skyr"), "DT383 AC3: the choice counts from the tap, before Done");
   await tap(p, "Lunch");
-  ok(JSON.stringify(await on(p)) === '["✓ Lunch 13:45"]' && !(await h.plan(p))["2026-11-15"]?.dinner && (await h.st(p)).feedback.filter((f) => f.slot?.slotId === "lunch").length === 1, "DT383 AC3: a tap on another slot moves the choice: Lunch is eaten, Dinner is open again");
+  ok(/^\["✓ Lunch, 13:45 Skyr, Oats & Banana ✓ Eaten 13:45 · \d+ kcal · \d+ g protein"\]$/.test(JSON.stringify(await on(p))) && !(await h.plan(p))["2026-11-15"]?.dinner && (await h.st(p)).feedback.filter((f) => f.slot?.slotId === "lunch").length === 1, "DT383 AC3: a tap on another slot moves the choice: Lunch is eaten, Dinner is open again");
   await tap(p, "Dinner"); await done(p);
   ok(await sheet(p).count() === 0 && /^plan Dinner Sunday, 15 November, 20:00$/i.test(await block(p)), "DT383 AC3: Done closes the sheet, and the block is filled: " + await block(p));
   ok((await h.st(p)).feedback.length === 0, "DT383 AC3: the moved plate is logged nowhere else");
@@ -70,9 +71,9 @@ const PORT = "3650";
   ok(/Dinner Sunday, 15 November, 20:00/.test(await block(p)) && !!(await h.plan(p))["2026-11-15"]?.dinner && same(await h.st(p)) === foods, "DT383 AC3: closed and opened again: the plate is in Sunday's dinner");
 
   // ---- AC4: cleared again, by the cross and by the stripe
-  await pen(p); ok(JSON.stringify(await on(p)) === '["✓ Dinner 20:00"]', "DT383 AC4: the pen opens the sheet with Dinner chosen");
+  await pen(p); ok(/^\["✓ Dinner, 20:00 Skyr, Oats & Banana Planned · \d+ kcal · \d+ g protein"\]$/.test(JSON.stringify(await on(p))), "DT383 AC4: the pen opens the sheet with Dinner chosen");
   await p.locator(".meal-sheet .pcal-clear").click(); await p.waitForTimeout(700);
-  ok(await sheet(p).count() === 1 && (await on(p)).length === 0 && await p.locator(".pcal-clear").count() === 0 && (await h.rows(p, ".meal-sheet")).includes("Dinner 20:00 · next"), "DT383 AC4: the cross makes the stripe plain, and the sheet stays open");
+  ok(await sheet(p).count() === 1 && (await on(p)).length === 0 && await p.locator(".pcal-clear").count() === 0 && (await h.rows(p, ".meal-sheet")).includes("Dinner, 20:00 Nothing planned"), "DT383 AC4: the cross makes the stripe plain, and the sheet stays open");
   ok(!(await h.plan(p))["2026-11-15"]?.dinner, "DT383 AC4: the slot in the Plan is open again");
   await tap(p, "Dinner"); ok((await on(p)).length === 1, "DT383 AC4: a wrong tap on the cross is undone in the same place");
   await tap(p, "Dinner"); ok(await sheet(p).count() === 1 && (await on(p)).length === 0, "DT383 AC4: a tap on the chosen stripe clears it too");

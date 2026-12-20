@@ -8,6 +8,7 @@
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a plate kept as it is goes by the Plate's main step to Today, where I ate it › logs it as the meal set; the Prep, Make and Eat pages are gone.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+// Changed by B186 (0.4.18, board Stories341): each slot in the sheet Plan it is a card that says what it holds: Not eaten, Nothing planned, Now, or the meal.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
@@ -39,7 +40,7 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     // changed by B150 (0.3.160): the line or its pencil opens edit mode; the last row says No meal selected
     // and is marked while no meal is set; the pencil turns into an X that closes edit mode; a tap on a meal keeps it open
     await page.locator(".plan-line .meal-line-text").first().click(); await page.waitForTimeout(300);
-    const rows = (await page.locator(".meal-line-open .pcal-row b").allTextContents()).map((t) => t.replace(/^✓\s*/, "").trim());
+    const rows = (await page.locator(".meal-line-open .pcal-row .slot-text > small:first-child").allTextContents()).map((t) => t.replace(/^✓\s*/, "").replace(/,.*$/, "").trim());
     ok(rows.join("|") === "Breakfast|Lunch|Dinner|Snack" && await page.locator(".for-row").count() === 0, "the whole line opens your calendar: today's meals, a snack and No meal selected: " + rows.join(", "));
     ok(await page.locator(".meal-line-open .pcal-row.on").count() === 0 && await page.locator(".meal-line-open .pcal-looking").count() === 0, "changed by DT364 A: no row is marked and there is no row No meal selected: no meal is a guess");
     ok(await page.locator(".chef-line").filter({ hasText: "What kind of moment?" }).count() === 1 && await page.locator("p.label").filter({ hasText: "When is this for?" }).count() === 0, "the moment's question reads What kind of moment?, in Chef Mealan's line (DT213)");

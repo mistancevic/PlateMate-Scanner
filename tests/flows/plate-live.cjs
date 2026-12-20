@@ -18,6 +18,7 @@
 // beside Plate says Draft or In Plan; there is no line under the meals and no word Planned or Eaten on the line. The set
 // meal's time shows as text. There is no Eat it and no Put it in ..., eaten. A meal that holds a dish still asks, Replace it
 // or Add as another dish; the chosen row tapped again takes the plate out. plate-saves.cjs checks the board's AC1 to AC8.
+// Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -40,7 +41,7 @@ const PORT = "3571";
   ok(await p.locator(".meal-sheet .meal-line-open").count() === 1 && await p.locator(".live-line").count() === 0 && await p.locator(".for-say").count() === 0, "DT371: the pencil opens Meal and day as a sheet, with no line about what a tap does");
   // ---- AC1, changed by DT371: a meal that passed is eaten at the tap, at its time; the sheet closes
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
-  ok(!(await sheetOpen(p)) && await p.locator(".live-held").count() === 0, "AC1: a tap on today's Lunch (13:45, it is 18:00) asks nothing, and the sheet closes");
+  ok(!(await sheetOpen(p)), "AC1: a tap on today's Lunch (13:45, it is 18:00) asks nothing, and the sheet closes");
   let e = await eaten(p);
   ok(e.length === 1 && e[0].slot?.slotId === "lunch" && at(e[0].createdAt) === "13:45" && e[0].meal.items.length === 3 && await status(p) === "In Plan", "AC1: Lunch is eaten at 13:45, once, with every food; the tag says In Plan");
   // ---- AC7: the top line has the meal and its day; changes to the plate change this meal
@@ -100,17 +101,13 @@ const PORT = "3571";
   ok(e.length === 1 && e[0].slot?.date === "2026-11-14" && e[0].slot.slotId === "dinner" && e[0].createdAt.slice(0, 10) === "2026-11-14" && at(e[0].createdAt) === "20:00" && !plan["2026-11-16"]?.lunch, "AC6: Saturday's Dinner: eaten on Saturday at 20:00, once, and Monday's Lunch is free again");
   ok(!/Put it in/.test(await h.main(p)) && (await h.st(p)).items.length === 5 && await status(p) === "In Plan", "AC6, changed by DT371: no Put it in ..., eaten; the plate stays on the Plate, In Plan");
   await p.context().close();
-  // ---- AC9: a meal that already holds a dish asks in the sheet; a planned meal that holds a recipe asks the same way
+  // ---- AC9, changed by B186: a slot that holds a planned meal says so; a tap on it changes nothing and asks nothing
   p = await h.open({ planned: { "2026-11-15": { dinner: { title: "Lentil soup", kcal: 420, protein: 24, source: "mine" } } } });
   await pen(p);
-  await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
-  const held = p.locator(".live-held");
-  ok(await sheetOpen(p) && await held.count() === 1 && /^Dinner already holds Lentil soup\./.test((await held.innerText()).replace(/\s+/g, " ").trim()), "AC9: a planned Dinner that holds Lentil soup asks, and the sheet stays open for the answer");
+  ok((await h.rows(p, ".meal-line-open"))[2] === "Dinner, 20:00 Lentil soup Planned · 420 kcal · 24 g protein", "AC9, changed by B186: a planned Dinner shows Lentil soup: " + (await h.rows(p, ".meal-line-open"))[2]);
+  await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700);
   plan = await h.plan(p);
-  ok(plan["2026-11-15"].dinner.dishes?.length === 2, "AC9: until I say otherwise the plate is one more dish in the planned Dinner");
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick").first().click(); await p.waitForTimeout(600); await doneMeal(p);
-  plan = await h.plan(p);
-  ok(plan["2026-11-15"].dinner.title === "Lentil soup" && !plan["2026-11-15"].dinner.dishes, "AC8: Dinner tapped again takes the plate out of the plan; Lentil soup is Dinner again");
+  ok(await sheetOpen(p) && plan["2026-11-15"].dinner.title === "Lentil soup" && !plan["2026-11-15"].dinner.dishes && await p.getByRole("button", { name: /Replace it|Add as another dish/ }).count() === 0, "AC9, changed by B186: a tap on it changes nothing and asks nothing");
   await p.context().close();
   // ---- the meal first, the foods after, changed by DT371: the first food goes into Lunch at once
   p = await h.open({ foods: [] });

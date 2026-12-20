@@ -89,9 +89,10 @@ const monday = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDa
   const t2 = (await page.locator(".mt").innerText()).replace(/\s+/g, " ");
   ok(await page.locator(".mt > section").first().evaluate((e) => e.classList.contains("mt-today")), "DT207a: on top in Last week too");
   ok(/Last week \d+( \w+)? to \d+ \w+/.test(t2) && !/to today/.test(t2), "MT71: Last week names its own days");
-  await page.getByRole("tab", { name: "4 weeks" }).click(); await page.waitForTimeout(1500);
-  const t3 = (await page.locator(".mt").innerText()).replace(/\s+/g, " ");
-  ok(/The last 4 weeks \d+ \w+ to \d+ \w+, one row per week/.test(t3) && /not counted yet/.test(t3), "MT71: 4 weeks says its days, and a week before the first day says not counted yet");
+  // B186 (0.4.18): it waits for the words, not for 1.5 seconds (it failed once in the full run of 0.4.17 and passed on its own), and says what it read when it fails
+  await page.getByRole("tab", { name: "4 weeks" }).click(); await page.waitForFunction(() => /one row per week/.test(document.querySelector(".mt")?.innerText ?? "") && /not counted yet/.test(document.querySelector(".mt")?.innerText ?? ""), null, { timeout: 15000 }).catch(() => {});
+  const t3 = (await page.locator(".mt").innerText()).replace(/\s+/g, " "), t3ok = /The last 4 weeks \d+ \w+ to \d+ \w+, one row per week/.test(t3) && /not counted yet/.test(t3);
+  ok(t3ok, "MT71: 4 weeks says its days, and a week before the first day says not counted yet" + (t3ok ? "" : ": " + t3.slice(0, 600)));
   await page.getByRole("tab", { name: "This week" }).click(); await page.waitForTimeout(800);
   ok(!/AI use|Cost to serve|Cost per active member/.test(txt), "M6: Metrics holds product measures only, no costs");
   // M6b: Running costs, its own page next to Metrics: AI use, cost per active member from the count, the bills as fixed cost

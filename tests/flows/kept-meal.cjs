@@ -3,6 +3,7 @@
 // slot, deleted them for good. Cleared, the meal waits in the bin; a tap on that slot, or on another that has passed, brings it
 // back with all of it; a slot ahead plans the plate and the meal waits in the bin; with nothing added, nothing goes to the bin.
 // The app is closed and opened after every new write (learned from B178). No account here; the account is in src/dt383.test.ts.
+// Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing.
 const start = require("./plate157.cjs");
 const path = require("node:path");
 const PORT = "3651";
@@ -45,7 +46,7 @@ const PORT = "3651";
   ok((await meals(p)).length === 0, "DT383 AC8: the cross: the meal no longer counts in my day");
   let b = await bin(p);
   ok(b.length === 1 && b[0].k === `cards/${id}` && b[0].notes === NOTE && !!b[0].taste && b[0].slot === "lunch", "DT383 AC8: it waits in the bin with all of it: " + JSON.stringify(b));
-  ok(await p.locator(".meal-sheet .pcal-row.on").count() === 0 && /Lunch 13:45 · not eaten/.test(await words()) && !/bin/i.test(await words()), "DT383 17b: only the stripe changes: no message, no button");
+  ok(await p.locator(".meal-sheet .pcal-row.on").count() === 0 && /Lunch, 13:45 Not eaten/.test(await words()) && !/bin/i.test(await words()), "DT383 17b: only the stripe changes: no message, no button");
   await tap(p, "Lunch"); m = await meals(p);
   ok(m.length === 1 && m[0].id === id && whole(m[0], "lunch", "13:45") && (await bin(p)).length === 0, "DT383 17c: a tap on Lunch: the same meal, eaten at 13:45, with all of it, and no longer in the bin: " + JSON.stringify(m));
   await done(p); let s = await shows(p);

@@ -2,6 +2,8 @@ import { PdCard } from "../components/PdCard";
 import { hasSteps } from "../recipeMark";
 import { w, wn, wIn, dec, numText, mealV, mealName, wordV, dateV, dateText, type Val, type WordKey } from "../words";
 import { hasAdded, waitingOf } from "../keptMeal";
+import { outOfSlot, planWithout, recordOfPlanned, samePlanned, slotMeals } from "../slotState";
+import { planItSlots } from "./PlanItSlots";
 import { currentBin } from "../bin";
 import { samePhotoMeal, updateWith, deleteCard as deleteCardIn } from "../pastMeal";
 import { eatenIn } from "../planEaten";
@@ -21,6 +23,8 @@ import { tempsIn } from "../units";
 import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Mic, TriangleAlert, X, History } from "lucide-react";
 import { PartPicker } from "../components/PartPicker";
 import { PastMealsBox } from "../components/PastMealsBox";
+import { recipeOfEaten } from "../components/PastMeal";
+import { pictureOfRecipe } from "../components/MealPicture";
 import { MyRecipesBox } from "../components/MyRecipesBox";
 import { photoAdvice, ideaAdvice, aboutKcal, kcalRange, mealsOn, foodOfRead } from "../mealPhoto";
 import { dishWord } from "../components/PhotoAsk";
@@ -715,7 +719,6 @@ export function JourneyScreen(p: AppApi) {
   const [endCal, setEndCal] = useState<{ kind: "plan" | "ate"; day: string; more: boolean; ask?: { date: string; id: string | null } | null } | null>(null);
   // B151 (0.3.171): the meal the pencil just set already holds a dish, so the block asks: Replace it, or Add a dish. And
   // whether No meal selected just took the plate out again, for the line that says so
-  const [liveAsk, setLiveAsk] = useState<{ date: string; id: string; holds: string } | null>(null);
   const [liveBack, setLiveBack] = useState(false);
   // DT383 (AC8): the meal cleared last, whole with its photo, so a tap back shows it at once (the bin keeps it without the photo)
   const takenOff = useRef<Feedback | null>(null);
@@ -833,7 +836,7 @@ export function JourneyScreen(p: AppApi) {
   // the row No meal selected: the meal and the day are off again; the moment is Regular meal again. Edit mode stays open.
   const clearMeal = () => {
     // B151 AC8: No meal selected takes the plate out of the meal, or out of the plan, again
-    if (liveRec || livePlan) { liveUndo(); setLiveBack(true); } setLiveAsk(null);
+    if (liveRec || livePlan) { liveUndo(); setLiveBack(true); }
     // DT371 AC5: the chosen meal tapped again is undone in the same place: the plate is a Draft again. DT383 (0.4.17, AC4): the
     // sheet stays open, on the day it shows
     if (lineOpen) setLineDay(lineDayNow);
@@ -850,7 +853,7 @@ export function JourneyScreen(p: AppApi) {
     const sl = liveBase && liveSet && liveSet.date === date ? liveSlot : null;
     if (sl && sl.id === slotId && items.length > 0) {
       const next = liveStatus({ date, time }, todayKey, minutesOf(new Date()));
-      if (next === "eaten" || liveIs !== next) liveCommit(date, sl, time, livePlan?.add ? "add" : "set");
+      if (next === "eaten" || liveIs !== next) liveCommit(date, sl, time);
     }
   };
   // B150: edit mode opens on the set meal's day, else on the photo's day, else on today
@@ -1659,8 +1662,8 @@ export function JourneyScreen(p: AppApi) {
       setState((s) => ({ ...deleteCardIn(s, id), recorded: undefined })); }
     if (livePlan) { p.fill(livePlan.date, livePlan.slotId, livePlan.was); setState((s) => ({ ...s, plannedAt: undefined })); }
   };
-  // set: next to what is there (a dish more); replace: in its place
-  const liveCommit = (date: string, sl: Slot | null, time: string | null, how: "set" | "add" | "replace") => {
+  // into the meal, next to what is there (a dish more)
+  const liveCommit = (date: string, sl: Slot | null, time: string | null) => {
     const st = liveStatus({ date, time: sl ? time ?? sl.time : null }, todayKey, minutesOf(new Date()));
     // DT383 (AC8): eaten here: the meal this plate is in, or the one it took out of its slot, comes along with what I added
     const here = liveRec ? state.feedback.find((f) => f.id === liveRec.cardId) : undefined;
@@ -1672,31 +1675,41 @@ export function JourneyScreen(p: AppApi) {
     // that has passed is me reporting what I ate: it is eaten at once, at the meal's own time (13:45, not the time of the tap).
     // A meal ahead is planned and counts for nothing until I ate it. (B177's wait for Eat it › is gone with Eat it.)
     if (st === "eaten") {
-      if (how === "replace" && sl) { const gone = dishesOf(state.feedback, date, sl.id, liveRec?.cardId).map((f) => f.id); setState((s) => gone.reduce((x, id) => deleteCardIn(x, id), s)); }
       const at = sl ? atMeal(date, time ?? sl.time) : new Date().toISOString();
       p.liveLog({ id: uid(), title: liveTitle(), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() }, sl ? { date, slotId: sl.id, name: sl.name, time: time ?? sl.time } : null, at, kept ?? undefined);
     } else if (st === "planned" && sl) {
       const was = livePlan && livePlan.date === date && livePlan.slotId === sl.id ? livePlan.was : p.planned[date]?.[sl.id] ?? null;
-      const add = how !== "replace" && !!was && !was.skipped;
+      const add = !!was && !was.skipped;
       p.fill(date, sl.id, add ? withDish(was!, liveMine()) : liveMine());
       const at = { date, slotId: sl.id, was: was ? structuredClone(was) : null, ...(add ? { add: true as const } : {}), had: dishesOf(state.feedback, date, sl.id, null).length };
       setState((s) => ({ ...s, plannedAt: at }));
     }
   };
-  // DT371: returns whether a question waits (the meal already holds a dish): then the sheet stays open for it
-  const liveTap = (date: string, sl: Slot | null): boolean => {
+  // B186 (0.4.18): only an open slot is tapped in the sheet, so nothing is asked and nothing is replaced
+  const liveTap = (date: string, sl: Slot | null) => {
     setLiveBack(false);
-    if (!liveBase) { setLiveAsk(null); return false; }
+    if (!liveBase) return;
     const st = liveStatus({ date, time: sl ? sl.time : null }, todayKey, minutesOf(new Date()));
     // the same meal tapped again: it stands as it is
-    if (liveRec && st === "eaten" && liveRec.slot?.date === date && (liveRec.slot?.slotId ?? null) === (sl?.id ?? null) && (sl || !liveRec.slot)) return false;
-    if (livePlan && st === "planned" && sl && livePlan.date === date && livePlan.slotId === sl.id) return false;
-    // DT371: a meal that holds a dish asks once, Replace it or Add a dish: eaten dishes for a meal that has passed (as B151
-    // did), the plan's dish for a meal ahead
-    const held = !sl || !items.length ? "" : st === "eaten" ? dishesOf(state.feedback, date, sl.id, liveRec?.cardId).map((f) => f.meal.title).join(", ") : (() => { const m = p.planned[date]?.[sl.id]; return m && !m.skipped ? m.title : ""; })();
-    liveCommit(date, sl, sl ? sl.time : null, "add");
-    setLiveAsk(held && sl ? { date, id: sl.id, holds: held } : null);
-    return !!(held && sl);
+    if (liveRec && st === "eaten" && liveRec.slot?.date === date && (liveRec.slot?.slotId ?? null) === (sl?.id ?? null) && (sl || !liveRec.slot)) return;
+    if (livePlan && st === "planned" && sl && livePlan.date === date && livePlan.slotId === sl.id) return;
+    liveCommit(date, sl, sl ? sl.time : null);
+  };
+  // B186 (0.4.18, board Stories341; model 3.8, R9): the cross on a meal in the sheet Plan it. The meal leaves its slot and stays
+  // stored (src/slotState.ts): what I ate keeps its record, a planned meal gets one. Nothing is asked, nothing goes to the bin.
+  const outOfPlan = (date: string, slotId: string, k: number | null, keep = true) => {
+    const mine = livePlan && livePlan.date === date && livePlan.slotId === slotId ? livePlan : null;
+    // with my plate next to it in the plan, the meal from before is the one the slot held then
+    const m = mine ? mine.was : p.planned[date]?.[slotId]; if (!m) return;
+    const rec = keep ? recordOfPlanned(m, k, { card: uid(), meal: uid() }, new Date().toISOString()) : null, left = planWithout(m, k);
+    setState((s) => ({ ...s, ...(rec ? { feedback: [rec, ...s.feedback] } : {}), ...(mine && s.plannedAt ? { plannedAt: { ...s.plannedAt, was: left, add: left ? s.plannedAt.add : undefined } } : {}) }));
+    p.fill(date, slotId, mine ? (left ? withDish(left, liveMine()) : liveMine()) : left);
+  };
+  const eatenOut = (date: string, slotId: string, card: Feedback) => {
+    const mine = livePlan && livePlan.date === date && livePlan.slotId === slotId ? livePlan : null;
+    const twin = samePlanned(card, mine ? mine.was : p.planned[date]?.[slotId], dishesOf(state.feedback, date, slotId, card.id));
+    setState((s) => ({ ...outOfSlot(s, card.id), ...(mine && s.plannedAt ? { plannedAt: { ...s.plannedAt, had: Math.max(0, s.plannedAt.had - 1) } } : {}) }));
+    if (twin.same) outOfPlan(date, slotId, null, twin.keep);
   };
   const livePlanAte = livePlan ? dishesOf(state.feedback, livePlan.date, livePlan.slotId, null).length : 0;
   const liveSig = `${items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|")}~${items.length ? liveTitle() : ""}`;
@@ -1706,7 +1719,7 @@ export function JourneyScreen(p: AppApi) {
       if (stateAll.recorded?.live || stateAll.plannedAt) {
         setState((s) => ({ ...s, recorded: s.recorded?.live ? undefined : s.recorded, plannedAt: undefined }));
         if (p.pick && p.pick !== "exploring") p.setPick(null); if (p.filling?.by === "line") p.setFilling(null);
-        setLiveAsk(null);
+       
       }
       return;
     }
@@ -1726,7 +1739,7 @@ export function JourneyScreen(p: AppApi) {
     if (stateAll.plannedAt && !p.filling && !p.pick?.startsWith("meal:")) { setState((s) => ({ ...s, plannedAt: undefined })); return; }
     if (!liveOn || !liveSet) return;
     // the first food on a plate whose meal is already set
-    if (!liveRec && !livePlan) { liveCommit(liveSet.date, liveSlot, liveSlot ? liveSlot.time : null, "add"); return; }
+    if (!liveRec && !livePlan) { liveCommit(liveSet.date, liveSlot, liveSlot ? liveSlot.time : null); return; }
     // the name the foods give follows into the meal, as the foods do (DT246)
     if (liveRec) {
       const id = liveRec.cardId, title = liveTitle(), card = state.feedback.find((f) => f.id === id);
@@ -2022,16 +2035,19 @@ export function JourneyScreen(p: AppApi) {
   const liveSays: LiveStatus | null = liveSet ? liveIs ?? liveStatus({ date: liveSet.date, time: liveSlot ? liveSet.time : null }, todayKey, minutesOf(new Date())) : null;
   const liveWhere: Val = (l) => { if (!liveSet) return ""; const f = liveSlot ? fillingOn(liveSet.date, liveSlot) : { ...fillingOn(todayKey, { id: "snack", name: "Snack", time: "12:00" } as Slot) }; return l === "en" ? `${f.dayName === "today" ? "today's" : `${f.dayName}'s`} ${f.name}` : (slotV(f) as (x: typeof l) => string | null)(l); };
   const liveLine = !liveOn ? null : !liveSet ? w(liveBack ? "plate.liveBack" : "plate.liveLooking") : liveSays === "planned" ? w("plate.livePlan", { slot: liveWhere }) : liveIs === "eaten" ? w("plate.liveCounts", { slot: liveWhere }) : w("plate.liveDraft", { slot: liveWhere });
-  const liveHeld = liveAsk && liveSet && liveSlot && liveAsk.date === liveSet.date && liveAsk.id === liveSlot.id && items.length > 0 ? (() => {
-    const txt = w("plate.liveHolds", { meal: mealV(liveSlot.name), title: "\u0001" }).split("\u0001"), a = liveAsk, sl = liveSlot;
-    return (
-      <div className="pcal-held live-held" role="group" aria-label={w("cal.addDish")}>
-        <div className="pcal-held-q">{txt[0]}<b>{a.holds}</b>{txt[1] ?? ""}</div>
-        <div className="pcal-held-btns">
-          <button type="button" className="pill pill-small live-replace" onClick={() => { liveCommit(a.date, sl, sl.time, "replace"); setLiveAsk(null); }}>{w("cal.replaceIt")}</button>
-          <button type="button" className="pill pill-small pill-primary live-add" onClick={() => setLiveAsk(null)}>{w("cal.addDish")}</button>
-        </div>
-      </div>); })() : null;
+  // B186: the slots of the sheet as cards. The numbers and pictures are Today's: the meal's own photo, else its recipe's
+  const slotRow = (r: CalRow) => {
+    const date = lineDayNow, here = !!liveSet && !!lineMarked && lineMarked.date === date && lineMarked.id === r.id;
+    const inPlan = !!livePlan && livePlan.date === date && livePlan.slotId === r.id;
+    const picOf = (id?: string) => pictureOfRecipe(id ? state.meals.find((m) => m.id === id) ?? null : null);
+    const ateCard = (f: Feedback) => { const n = aggregate(f.meal.items); return { title: f.meal.title, pic: f.photo ?? pictureOfRecipe(recipeOfEaten(f, state.meals)), ate: hhmm(new Date(f.createdAt)), kcal: n.calories ?? 0, protein: n.protein ?? 0 }; };
+    const cards = !r.id ? [] : slotMeals(state.feedback, inPlan ? livePlan!.was : here && liveRec ? null : p.planned[date]?.[r.id], date, r.id, liveRec?.cardId).map((m) => (m.kind === "eaten"
+      ? { key: m.key, ...ateCard(m.card), out: () => eatenOut(date, r.id!, m.card) }
+      : { key: m.key, title: m.title, pic: picOf(m.mealId), kcal: m.kcal, protein: m.protein, out: () => outOfPlan(date, r.id!, m.k) }));
+    const rec = liveRec ? state.feedback.find((f) => f.id === liveRec.cardId) : undefined, n = aggregate(items);
+    const mine = !here ? null : { out: clearMeal, kcal: n.calories ?? 0, protein: n.protein ?? 0, ...(items.length ? { title: liveTitle(), pic: rec ? ateCard(rec).pic : null, ...(rec ? { ate: hhmm(new Date(rec.createdAt)) } : livePlan ? { planned: true } : {}) } : {}) };
+    return planItSlots(r, cards, mine, () => setMealFromLine(date, r));
+  };
   // B154 (0.3.172, board B154; Coach Milan, Go 21 November 23:43): logging and cooking are two facts of one meal. A plate
   // the pencil logged in a meal of today says Prepare it like every other plate, and its cook stays on that meal: Save on
   // Eat asks nothing and writes into the meal already logged (liveSave, below). Prepare it again is gone. A plate logged
@@ -2041,7 +2057,7 @@ export function JourneyScreen(p: AppApi) {
     if (liveIs === "eaten" && p.filling) { setState((s) => ({ ...s, recorded: undefined })); p.setFilling(null); }
     else if (liveIs === "eaten") { /* B154: the cook stays on the meal already logged */ }
     else if (p.filling) { setState((s) => ({ ...s, plannedAt: undefined })); p.setFilling(null); }
-    setLiveAsk(null); setLineOpen(false);
+    setLineOpen(false);
     setState((s) => ({ ...s, portion: null, title: s.title || "DaaM" })); setMethod(null);
     if (readyNow()) { setToTable(true); setStep("after"); return; }
     lockBowlSteps(); setStep("made");
@@ -2277,8 +2293,8 @@ export function JourneyScreen(p: AppApi) {
         {sinceLine}
         {/* the meal line with everything behind its pencil (0.3.156: in PlateMealLine.tsx); its state stays here and is handed in */}
         {plateMealLine({ calendar: lineOpen ? plateCal({ mode: "line", day: lineDayNow, setDay: setLineDay, more: lineMore, setMore: setLineMore, now: new Date(), today: todayKey, infoOf: calInfo, onPick: setMealFromLine,
-            marked: lineMarked, refLine: photoRef, timeEdit: liveOn ? undefined : setMealTime, looking: { on: !mealSet, tap: clearMeal } }) : null,
-          lineOpen, p, pdRef, pickTaste, set: p.pick === "exploring" && !p.filling ? null : mealSet, live: liveLine !== null ? { is: liveSet ? liveIs : null, line: liveLine, held: liveHeld } : undefined, setLineOpen: (v) => { setLineOpen(v); setLineMore(false); setLineDay(null); }, shownTaste, tasteHint })}
+            marked: lineMarked, refLine: photoRef, timeEdit: liveOn ? undefined : setMealTime, slots: liveOn ? slotRow : undefined, looking: { on: !mealSet, tap: clearMeal } }) : null,
+          lineOpen, p, pdRef, pickTaste, set: p.pick === "exploring" && !p.filling ? null : mealSet, live: liveLine !== null ? { is: liveSet ? liveIs : null, line: liveLine } : undefined, setLineOpen: (v) => { setLineOpen(v); setLineMore(false); setLineDay(null); }, shownTaste, tasteHint })}
         {/* DT379 (0.4.14): the message about the plate that was there, under the meal line */}
         {!oldOnTop && oldLine}
         {/* the photo screen (0.3.156: in PlatePhoto.tsx): the card that asks about the photo, then what Chef Mealan sees in it */}

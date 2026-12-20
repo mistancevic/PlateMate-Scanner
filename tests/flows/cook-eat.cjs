@@ -35,11 +35,10 @@ async function viaPencil(page, meal) {
   else {
     if (k < 0) k = Math.max(0, texts.findIndex((t) => /^Snack/.test(t)));
     await rows.nth(k).click(); await wait(page, 1200);
-    const held = page.locator(".meal-sheet .live-add"); if (await held.count()) { await held.click(); await wait(page, 300); await page.locator(".meal-sheet .plan-line-close").click().catch(() => {}); }
   }
   const st = async () => page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1") || "{}"); return { eaten: !!(x.recorded && x.recorded.live), planned: !!x.plannedAt }; });
   let now = await st();
-  // a meal that holds a dish, or a meal the plate could not go into: Snack, which is now, eats it
+  // B186 (0.4.18): a tap on a slot that holds a meal does nothing, so a meal that holds a dish, or one the plate could not go into: Snack, which is now, eats it
   if (!now.eaten && !now.planned) {
     if (!(await page.locator(".meal-sheet").count())) { await page.locator(".meal-line .plan-line-pen").click(); await wait(page, 500); }
     await page.locator(".meal-sheet .pcal-row").filter({ hasText: /^\s*(✓ )?Snack/ }).first().click(); await wait(page, 1000);

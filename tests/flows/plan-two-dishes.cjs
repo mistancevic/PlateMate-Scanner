@@ -13,6 +13,9 @@
 // the plan afterwards (Plan, Today, the shopping list) is as it was.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+// Changed by B186 (0.4.18, board Stories341; Coach Milan, Go 20 December 2026): the question Replace it or Add as another dish is gone from the sheet
+// Plan it; D4, D6 and the question for an eaten meal went with it. Two dishes stored in one slot by an earlier release stay, and this walks
+// through what reads them (D5), and through the two cards the sheet shows for them.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -29,25 +32,39 @@ const PORT = "3563";
   ok((await h.plan(p))["2026-11-16"]?.lunch?.title === "Rice & Chicken breast" && /^Pick a day and a time slot\b/.test(await h.line(p)), "Given: the plate is emptied; Monday's lunch stays planned, and the new plate has no meal set");
   for (const n of ["Skyr", "Oats", "Banana"]) await h.addFood(p, n); await h.closeMore(p);
   // ---- D3: the row says what it holds
-  await pen(p); await mon(p);
-  ok((await h.rows(p, ".meal-line-open")).join(" | ") === "Breakfast 07:30 · nothing planned | Lunch 13:45 · planned: Rice & Chicken breast | Dinner 20:00 · nothing planned", "D3: the meal's row says what it holds: planned: Rice & Chicken breast");
-  // ---- D4, changed by B151: the question stands in the pencil's block
-  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
-  const ask = p.locator(".meal-line-open .live-held");
-  ok(await ask.count() === 1 && /^Lunch already holds Rice & Chicken breast\. Replace it Add as another dish$/.test((await ask.innerText()).replace(/\s+/g, " ").trim()), "D4, changed by B151: the block says Lunch already holds Rice & Chicken breast, with Replace it and Add as another dish");
-  ok(await ask.locator(".pill-primary").count() === 1 && /Add as another dish/.test(await ask.locator(".pill-primary").innerText()), "D4: Add as another dish is the main button");
-  ok(await ask.locator("button").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44)), "D4: the answers are 44 high");
-  // ---- D7, changed by B151: no Cancel; No meal selected takes the plate out again
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick").first().click(); await p.waitForTimeout(600); await doneMeal(p);
-  let m = (await h.plan(p))["2026-11-16"].lunch;
-  ok(m.title === "Rice & Chicken breast" && !m.dishes && (await h.st(p)).items.length === 3 && await p.locator(".live-held").count() === 0, "D7, changed by B151: No meal selected: Monday's lunch is as it was, and the plate keeps its foods");
-  // ---- D5: Add as another dish (changed by DT371: taking the meal off closed the sheet, so the pencil opens it again)
-  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
-  await p.getByRole("button", { name: "Add as another dish" }).click(); await p.waitForTimeout(600);
-  m = (await h.plan(p))["2026-11-16"].lunch;
-  ok(m.dishes?.length === 2 && m.dishes[0].title === "Rice & Chicken breast" && m.dishes[1].title === "Skyr, Oats & Banana" && m.items.length === 5 && m.kcal === m.dishes[0].kcal + m.dishes[1].kcal, "D5: the meal holds both: two dishes, five foods, their kcal added up");
-  await closeMeal(p); await p.waitForTimeout(300);
-  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan" && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says In Plan");
+  await pen(p); await mon(p); const m0 = (await h.plan(p))["2026-11-16"].lunch, lunchIs = `Lunch, 13:45 Rice & Chicken breast Planned · ${m0.kcal} kcal · ${m0.protein} g protein`;
+  ok((await h.rows(p, ".meal-line-open")).join(" | ") === "Breakfast, 07:30 Nothing planned | " + lunchIs + " | Dinner, 20:00 Nothing planned", "D3, changed by B186: the slot shows what it holds: " + lunchIs);
+  // ---- D4 to D7, changed by B186 (0.4.18): no question, and no second dish from this sheet. A tap on the slot changes nothing
+  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700);
+  ok(JSON.stringify((await h.plan(p))["2026-11-16"].lunch) === JSON.stringify(m0) && await p.getByRole("button", { name: /Replace it|Add as another dish/ }).count() === 0, "D4, changed by B186: a tap on a slot that holds a meal changes nothing and asks nothing");
+  await p.context().close();
+  // a slot that holds two dishes, the plate one of them, as 0.4.17 stored it with Add as another dish: 0.4.18 opens it as it was
+  let m, was;
+  const kcal = (its) => Math.round(its.reduce((n, i) => n + (i.food.calories * i.grams) / 100, 0)), prot = (its) => Math.round(its.reduce((n, i) => n + (i.food.protein * i.grams) / 100, 0));
+  const stored = { "2026-11-15": {}, "2026-11-16": {} };
+  const two = (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)), its = (id, l) => l.map(([n, g], i) => ({ id: id + i, food: F(n), grams: g, locked: false }));
+    const a = its("a", [["Rice", 200], ["Chicken", 190]]), b = its("b", [["Skyr", 250], ["Oats", 80], ["Banana", 120]]);
+    const d = (title, x) => ({ title, kcal: kcal(x), protein: prot(x), source: "plate", n: x.length });
+    was = { title: "Rice & Chicken breast", kcal: kcal(a), protein: prot(a), source: "plate", items: a, portion: 390 };
+    m = { title: "Rice & Chicken breast + Skyr, Oats & Banana", kcal: kcal(a) + kcal(b), protein: prot(a) + prot(b), source: "plate", items: [...a, ...b], portion: 840, dishes: [d("Rice & Chicken breast", a), d("Skyr, Oats & Banana", b)] };
+    stored["2026-11-16"].lunch = m; stored["2026-11-15"].dinner = m; sd.pick = "meal:dinner"; sd.items = structuredClone(b); sd.plateAt = "2026-11-15T17:30:00+01:00"; sd.plannedAt = { date: "2026-11-15", slotId: "dinner", was, add: true, had: 0 }; };
+  p = await h.open({ foods: [], seed: two, planned: stored });
+  ok(JSON.stringify((await h.plan(p))["2026-11-15"].dinner.dishes) === JSON.stringify(m.dishes) && /^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)), "B186 AC7: a slot that holds two dishes is as 0.4.17 stored it: " + await h.line(p));
+  await pen(p);
+  let c = await h.rows(p, ".meal-line-open");
+  ok(c.length === 5 && c[2] === lunchIs.replace("Lunch, 13:45", "Dinner, 20:00") && /^✓ Dinner, 20:00 Skyr, Oats & Banana Planned · /.test(c[3]), "B186 AC1: two cards, the meal from before and my plate: " + JSON.stringify(c));
+  await p.locator(".slot-card:not(.slot-mine) .slot-x").click(); await p.waitForTimeout(700); let q = (await h.plan(p))["2026-11-15"].dinner;
+  ok(q.title === "Skyr, Oats & Banana" && !q.dishes && (await h.st(p)).feedback[0]?.meal.title === "Rice & Chicken breast" && !(await h.st(p)).plannedAt.add, "B186 AC3: the cross on the meal from before: the slot holds my plate alone, and that meal is stored");
+  await p.locator(".slot-mine .slot-x").click(); await p.waitForTimeout(700);
+  ok(!(await h.plan(p))["2026-11-15"]?.dinner && (await h.st(p)).items.length === 3, "my own cross then leaves the slot open, and the plate keeps its foods");
+  await p.context().close();
+  p = await h.open({ foods: [], seed: two, planned: stored }); await pen(p); await p.locator(".slot-mine .slot-pick").click(); await p.waitForTimeout(700);
+  q = (await h.plan(p))["2026-11-15"].dinner;
+  ok(q.title === "Rice & Chicken breast" && !q.dishes && (await h.st(p)).items.length === 3, "D7: my plate taken out: tonight's dinner is as it was before it");
+  await p.context().close();
+  // ---- D5: what reads a slot that holds both
+  p = await h.open({ foods: [], seed: two, planned: stored });
+  ok(/^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan" && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says In Plan");
   await h.tab(p, "Plan"); await p.locator("[role=tab]").filter({ hasText: /Mon\s*16/ }).first().click(); await p.waitForTimeout(600);
   let body = await h.body(p);
   ok(await p.locator(".plan-dish-row").count() === 2 && /Lunch, 13:45 Rice & Chicken breast[\s\S]*Lunch, 13:45 Skyr, Oats & Banana/.test(body), "D5: Plan shows both, each as its own row under Lunch, 13:45");
@@ -77,28 +94,12 @@ const PORT = "3563";
   ok(left.title === "Skyr, Oats & Banana" && !left.dishes && left.items.length === 3, "Plan: one dish taken out: the meal keeps the other, as a meal planned on its own");
   await p.context().close();
 
-  // ---- D6: Replace it
-  p = await h.open({ planned: { "2026-11-16": { lunch: { title: "Rice & Chicken breast", kcal: 574, protein: 64, source: "mine", mealId: "r1" } } }, seed: (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)); sd.meals = [{ id: "r1", title: "Rice & Chicken breast", items: [{ id: "r1a", food: F("Rice"), grams: 200, locked: false }, { id: "r1b", food: F("Chicken"), grams: 190, locked: false }], portion: 390, savedAt: "2026-11-10T10:00:00Z" }]; } });
-  await pen(p); await mon(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
-  await p.getByRole("button", { name: "Replace it" }).click(); await p.waitForTimeout(700);
-  m = (await h.plan(p))["2026-11-16"].lunch; s = await h.st(p);
-  ok(m.title === "Skyr, Oats & Banana" && !m.dishes, "D6: Replace it: the plate takes its place");
-  ok(s.meals.some((x) => x.title === "Rice & Chicken breast"), "D6: the meal that was there leaves the plan and stays in My recipes");
-  await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick").first().click(); await p.waitForTimeout(600); await doneMeal(p);
-  ok((await h.plan(p))["2026-11-16"].lunch.title === "Rice & Chicken breast", "D6, changed by B151: No meal selected after Replace it puts back what the meal held");
-  await p.context().close();
-
   // ---- a meal already eaten. Lunch at 13:45, and it is 18:00. Changed by B177: the pencil only sets it
   p = await h.open({ seed: (sd) => { const F = (n) => sd.foods.find((f) => f.name.startsWith(n)); sd.feedback = [{ id: "e1", meal: { id: "me1", title: "Rice & Chicken breast", items: [{ id: "e1a", food: F("Rice"), grams: 200, locked: false }], portion: 200, savedAt: "2026-11-15T13:30:00+01:00" }, status: "eaten", taste: "", notes: "", createdAt: "2026-11-15T13:45:00+01:00", slot: { date: "2026-11-15", slotId: "lunch", name: "Lunch", time: "13:45" } }]; } });
   await pen(p);
-  ok(/Lunch 13:45 · eaten/.test((await h.rows(p, ".meal-line-open")).join(" | ")), "today's lunch says eaten: " + (await h.rows(p, ".meal-line-open")).join(" | "));
-  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await doneMeal(p);
-  // Changed by DT371 (0.4.5, board Stories323): a meal that has passed is eaten at the tap, at the meal's time. A meal that
-  // already holds an eaten dish asks once in the sheet, Replace it or Add as another dish; until the answer the plate is one more dish.
-  ok(await p.locator(".meal-line-open .live-held").count() === 1 && /^Lunch already holds Rice & Chicken breast\./.test((await p.locator(".meal-line-open .live-held").innerText()).replace(/\s+/g, " ").trim()), "DT371: a meal already eaten: the sheet asks, Lunch already holds Rice & Chicken breast");
-  s = await h.st(p);
-  ok(s.feedback.filter((f) => f.slot?.slotId === "lunch" && f.status === "eaten").length === 2, "DT371: until I answer, the plate is one more dish in today's lunch, and what was eaten stays: " + s.feedback.filter((f) => f.slot?.slotId === "lunch").length);
-  await p.getByRole("button", { name: "Replace it" }).click(); await p.waitForTimeout(700);
-  s = await h.st(p);
-  ok(s.feedback.filter((f) => f.slot?.slotId === "lunch" && f.status === "eaten").length === 1 && s.feedback.find((f) => f.slot?.slotId === "lunch").meal.items.length === 3, "DT371: Replace it: today's lunch holds the plate, once, with its three foods");
+  ok(/Lunch, 13:45 Rice & Chicken breast ✓ Eaten 13:45/.test((await h.rows(p, ".meal-line-open")).join(" | ")), "today's lunch says what I ate: " + (await h.rows(p, ".meal-line-open")).join(" | "));
+  // changed by B186: a tap on it changes nothing; the way to a second meal in it is its cross first
+  await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); s = await h.st(p);
+  ok(s.feedback.length === 1 && s.feedback[0].status === "eaten", "B186 AC5: a tap on a slot I ate in changes nothing: what was eaten stays, once");
+  await doneMeal(p);
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();
