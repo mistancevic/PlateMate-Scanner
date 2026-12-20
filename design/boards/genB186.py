@@ -23,8 +23,9 @@ card = [
   ("Problem", "The sheet says Lunch is eaten, but not what it holds. I learn that only from a question, after my tap. Replace it then deletes the meal I ate, with its note, its taste and its photo, for good. Undo on Today deletes what I added after I ate."),
   ("Story", tk["story"]),
   ("2. The idea", ""),
-  ("Show, do not ask", "Every meal in a slot has its own line with a pencil and a cross. To replace: the cross on the old meal. To add another dish: just the tap (rows 3 and 5)."),
-  ("Undone where it was done", "After the cross the line stays, grey, with Undo, as long as the sheet is open (row 4)."),
+  ("One card for a meal", "The sheet shows a meal with the same card as the Plan: picture, slot and time, name, what it counts. The stripes go. Coach Milan, 20 December, 10:04."),
+  ("Show, do not ask", "Every meal in a slot is a card with a pencil and a cross. To replace: the cross on the old meal. To add another dish: just the tap (rows 3 and 5)."),
+  ("Undone where it was done", "After the cross the card stays, grey, with Undo, as long as the sheet is open (row 4)."),
   ("It is one meal", "Eaten, planned and the slot are only its state. The meal stays, with its note, taste and photo (rows 3 and 8)."),
   ("3. Product model", model),
   ("Not in it", "Today's question and Not after all: B187. Finding a meal with no slot again: B188, later. A slot picked on an empty Plate: B185."),
@@ -46,9 +47,9 @@ y = t.row(y, 2, "Undo on Today", "I ate Skyr &amp; Oats and added a note", [
   ["I ate it, then a note", "Undo"])
 y = t.band(y, "New: the slot shows what it holds", 5)
 y = t.row(y, 3, "I replace the meal", "The same job as row 1, without the question", [
-  ("a", "s3a", "Plan it, the sheet", "new", N + "Lunch shows what it holds: Rice &amp; Chicken breast, eaten, with a pencil and a cross. I tap its cross."),
-  ("b", "s3b", "Out of the slot", "new", N + "the meal has left Lunch and counts for nothing. It keeps its note. Its line stays grey with Undo while the sheet is open. I tap Lunch."),
-  ("c", "s3c", "My plate is in", "new", N + "Lunch is chosen, with no question. Undo is still there. I tap Done."),
+  ("a", "s3a", "Plan it, the sheet", "new", N + "every slot is the card of the Plan. Lunch holds Rice &amp; Chicken breast, eaten. Where the Plan has an arrow, here are a pencil and a cross. I tap the cross."),
+  ("b", "s3b", "Out of the slot", "new", N + "the meal has left Lunch and counts for nothing. It keeps its note. Its card stays grey with Undo while the sheet is open. I tap Lunch."),
+  ("c", "s3c", "My plate is in", "new", N + "Lunch shows my plate, blue with a tick, and its own cross. No question. Undo is still there. I tap Done."),
   ("d", "s3d", "The Plan", "same", "Lunch holds Skyr, Oats &amp; Banana, and only it counts.")],
   ["The meal's cross", "Lunch", "Done, then Plan"])
 y = t.row(y, 4, "It was a wrong cross", "Undone where it was done", [
@@ -56,17 +57,17 @@ y = t.row(y, 4, "It was a wrong cross", "Undone where it was done", [
   ("b", "s4b", "It is back", "new", N + "Rice &amp; Chicken breast is eaten at Lunch again, as it was, with its note, taste and photo.")],
   ["Undo"])
 y = t.row(y, 5, "I ate both", "Another dish in the same slot: one tap", [
-  ("a", "s5a", "Plan it, the sheet", "new", "As 3a. I tap Lunch itself."),
-  ("b", "s5b", "Both are in", "new", N + "my plate is in Lunch, with the tick and its own cross. Rice &amp; Chicken breast stays under it. Nothing is asked. I tap Done."),
+  ("a", "s5a", "Plan it, the sheet", "new", "As 3a. I tap the card itself, not the pencil or the cross."),
+  ("b", "s5b", "Both are in", "new", N + "my plate is in Lunch, blue with a tick. Rice &amp; Chicken breast stays under it. Each card has its own cross. Nothing is asked. I tap Done."),
   ("c", "s5c", "The Plan", "same", "Lunch holds both meals, and both count.")],
   ["Lunch", "Done, then Plan"])
 y = t.row(y, 6, "I change the meal that is there", "The pencil", [
   ("a", "s6a", "Plan it, the sheet", "new", "As 3a. I tap the pencil."),
   ("b", "s6b", "The meal's page", "new", N + "the page it has today, opened from here: Change it, Delete this meal. Back leads to the Plate, and my plate is as I left it.")],
   ["The pencil"])
-y = t.row(y, 7, "A planned meal", "The same line, for a meal ahead", [
-  ("a", "s7a", "Plan it, the sheet", "new", N + "Dinner holds Salmon &amp; Rice, planned. In 0.4.17 this stood in the slot's line. The pencil and the cross work as for an eaten meal. I tap Dinner."),
-  ("b", "s7b", "Both are planned", "new", N + "my plate is planned for Dinner, beside Salmon &amp; Rice. Nothing is asked.")],
+y = t.row(y, 7, "A planned meal", "The same card, for a meal ahead", [
+  ("a", "s7a", "Plan it, the sheet", "new", N + "Dinner holds Salmon &amp; Rice, planned: the same card, in the words Today uses for a planned meal. The pencil and the cross work as for an eaten one. I tap the card."),
+  ("b", "s7b", "Both are planned", "new", N + "my plate is planned for Dinner, beside Salmon &amp; Rice. Nothing is asked. Done closes the sheet.")],
   ["Dinner"])
 y = t.row(y, 8, "Undo on Today", "Was row 7. The meal is planned again and keeps what I added", [
   ("a", "l", "Eaten", "same", "As 2b: I tapped I ate it and added a taste and a note to the meal. I tap Undo."),
@@ -76,11 +77,11 @@ y = t.row(y, 8, "Undo on Today", "Was row 7. The meal is planned again and keeps
   ("e", "r7e", "All is there", "new", N + "the taste and the note I added before Undo.")],
   ["Undo", "I ate it", "The row", "Change it"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "1600")); agreeH = int(os.environ.get("AGREE_H", "1000"))
+cardH = int(os.environ.get("CARD_H", "1600")); agreeH = int(os.environ.get("AGREE_H", "1250"))
 W = t.X(5) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B186 " + tk["title"],
-  "Opened on 19 December 2026 at 21:49 (Coach Milan), redrawn on 20 December at 10:00. Every picture is the real app, main 0.4.17, with only what the notes call new set in. Checks: Full. Kanban: Next, waits for his look, then the Go.",
+  "Opened on 19 December 2026 at 21:49 (Coach Milan), redrawn on 20 December at 10:15. Every picture is the real app, main 0.4.17, with only what the notes call new set in. Checks: Full. Kanban: Next, waits for his look, then the Go.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria."))
