@@ -15,9 +15,9 @@ metric = table(["Ways an eaten meal leaves my day", "0.4.17", "New"], [
   ["Replace it", "Gone for good", "Bin, 30 days; the cross brings it back"],
   ["Not after all", "Gone for good", "Stays in its slot, planned, with all of it"],
   ["Undo", "What I added is gone for good", "Stays planned, with all of it"],
-  ["That planned meal leaves its slot", "Has nothing to lose: it was gone already", "Bin, 30 days"]])
+  ["I empty the slot of that planned meal", "Nothing left to lose: it was gone already", "Only the slot goes; the meal keeps all of it"]])
 model = table(["", "3.7", "The next version, written first"], [
-  ["R9, one sentence added", "Says nothing on a meal that leaves my day", "A meal keeps its note, taste and photo when it is planned again after Undo or Not after all. A meal that leaves its slot with something stored nowhere else waits in the bin for 30 days."]])
+  ["R9, two sentences added", "Says nothing on a meal that leaves my day", "Eaten, planned and the slot are the state of a meal; changing them never deletes its note, taste or photo. A meal I ate and then replace waits in the bin for 30 days."]])
 card = [
   ("What this is", "A bug on main 0.4.17, next in line. Coach Milan, 19 December, 21:49: yes, open the bug for Replace it and Later today and draw it. Later today is called Not after all in the app; see the details below."),
   ("1. The request", ""),
@@ -26,7 +26,8 @@ card = [
   ("Story", tk["story"]),
   ("2. The idea", ""),
   ("It is one meal", "Eaten or planned is only its status. Undo and Not after all change the status; the meal stays in its slot with its note, taste and photo (rows 6 and 7). Asked by Coach Milan, 20 December, 00:08; the first drawing sent it to the bin."),
-  ("The bin is for a meal that leaves its slot", "Replace it, or a planned meal with a note taken out of its slot (rows 5 and 8)."),
+  ("The slot is a status too", "Emptying Lunch takes away the slot, not the meal (row 8). Coach Milan, 20 December, 01:10."),
+  ("The bin", "Only for Replace it on a meal I ate (row 5), and for Delete, as today."),
   ("Undone where it was done", "After Replace it, the cross on the stripe brings the old meal back, as the cross does for a planned meal today (row 4)."),
   ("No new words, no message", "One screen changes: after Not after all the meal stays at Lunch (6b). The rest looks as it does; what changes is what is kept. A box under the stripe was called weird on DT383, so none is proposed here."),
   ("3. Product model", model),
@@ -77,18 +78,16 @@ y = t.row(y, 7, "Undo on Today", "Redrawn, 20 December 00:59. The meal is planne
   ("d", "r7d", "The meal's page", "same", "As it is. I tap Change it."),
   ("e", "r7e", "All is there", "new", N + "the taste and the note I added before Undo.")],
   ["Undo", "I ate it", "The row", "Change it"])
-y = t.row(y, 8, "That planned meal leaves its slot", "New, it comes with rows 6 and 7: a planned meal can carry a note now", [
+y = t.row(y, 8, "I empty its slot", "Redrawn, 20 December 01:11. The slot goes, the meal stays; no bin", [
   ("a", "r8a", "The Plan", "same", "Skyr &amp; Oats is planned again after Undo (7b), with my note. I swipe its row to the right, to empty Lunch. Swap does the same for what follows."),
-  ("b", "r8b", "Lunch is open", "new", N + "the screen looks the same, but the meal waits in the bin, because my note is stored nowhere else. A planned meal with nothing added just leaves, as in 0.4.17. I open the menu."),
-  ("c", "f", "The menu", "new", N + "the Bin says 1 meal, kept 30 days. I tap Bin."),
-  ("d", "o", "The Bin", "new", N + "Skyr &amp; Oats, with its note. Restore puts it back at Lunch as it was: planned.")],
-  ["Swipe to the right", "☰", "Bin"])
+  ("b", "r8b", "Lunch is open", "new", N + "the screen looks as in 0.4.17. Only the slot is taken away: the meal keeps my note and my taste, stands in no slot and counts for nothing. Nothing goes to the bin. In a slot again, it has them still.")],
+  ["Swipe to the right"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "2600")); agreeH = int(os.environ.get("AGREE_H", "1250"))
+cardH = int(os.environ.get("CARD_H", "2600")); agreeH = int(os.environ.get("AGREE_H", "1450"))
 W = t.X(5) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B186 " + tk["title"],
-  "A bug, opened on 19 December 2026 at 21:49 (Coach Milan). Every picture is the real app, main 0.4.17, after the taps the notes name. Where 0.4.17 does not get there by that tap (4d, 6b to 6e, 7c to 7e, the bin screens), it is the same app in the state the new flow leaves. Rows 4 and 5 confirmed on 20 December, 00:04; rows 6 and 7 redrawn and row 8 new, 01:05. Checks: Full. Kanban: Next, waits for his look, then the Go.",
+  "A bug, opened on 19 December 2026 at 21:49 (Coach Milan). Every picture is the real app, main 0.4.17, after the taps the notes name. Where 0.4.17 does not get there by that tap (4d, 6b to 6e, 7c to 7e, the bin screens), it is the same app in the state the new flow leaves. Rows 4 and 5 confirmed on 20 December, 00:04; rows 6 and 7 redrawn 01:05, row 8 redrawn 01:15. Checks: Full. Kanban: Next, waits for his look, then the Go.",
   W, end + 40, legend("Left: the request, the idea, the product model, the metric. Right: as it is, then the new flows. Bottom: the criteria."))

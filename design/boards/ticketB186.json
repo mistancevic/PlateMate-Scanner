@@ -1,8 +1,8 @@
 {
  "id": "B186",
  "title": "Replace it and Not after all delete an eaten meal, and what I added to it, for good",
- "short": "A meal I ate keeps what I added to it. After Undo or Not after all it is planned again, in its slot, with its note, taste and photo. After Replace it, or taken out of its slot, it waits in the bin for 30 days; the cross after Replace it brings the old meal back",
- "rel": "Opened 19 December 2026, 21:49. Rows 4 and 5 confirmed 20 December, 00:04; rows 6 and 7 redrawn after his question at 00:08 and his yes at 00:59; row 8 new with it. Would be 0.4.18. No Go yet",
+ "short": "A meal I ate keeps what I added to it. After Undo or Not after all it is planned again, in its slot, with its note, taste and photo; emptying the slot takes away only the slot. After Replace it the old meal waits in the bin for 30 days, and the cross brings it back",
+ "rel": "Opened 19 December 2026, 21:49. Rows 4 and 5 confirmed 20 December, 00:04; rows 6 and 7 redrawn after his yes at 00:59; row 8 redrawn after his yes at 01:11. Would be 0.4.18. No Go yet",
  "story": "When I take a meal I ate out of my day, I want it kept with everything I added to it, so that one tap never costs me my own notes and photos.",
  "ac": [
   {
@@ -32,18 +32,18 @@
   },
   {
    "id": "AC6",
-   "title": "A planned meal that carries a note leaves its slot",
-   "text": "Given a planned meal that carries a note, a taste or a photo, when I empty its slot, swap it or replace it, then it waits in the bin for 30 days with them; skipping it or changing its amount keeps them on the meal; a planned meal with nothing added leaves as in 0.4.17 (8a to 8d)"
+   "title": "Emptying takes away the slot, not the meal",
+   "text": "Given a planned meal that carries a note, a taste or a photo, when I empty its slot or swap it, then the slot is open or holds the other meal, and the meal stays stored with all it carries, in no slot, counting for nothing, and nothing goes to the bin; put in a slot again (the plate it came from, or the same recipe on the same day) and eaten, it shows them again; also after the app was closed and opened (8a, 8b)"
   },
   {
    "id": "AC7",
    "title": "Restore",
-   "text": "Given a meal in the bin, when I tap Restore, then it is back at its day and slot as it was, eaten or planned, with its note, taste and photo, also after the app was closed and opened; if the slot holds another meal by then, it stands beside it (5c, 8d)"
+   "text": "Given a meal I ate that came into the bin by Replace it, when I tap Restore, then it is back at its day and slot, eaten, with its note, taste and photo, also after the app was closed and opened; if the slot holds another meal by then, both count, as the bin works in 0.4.17 (5c)"
   },
   {
    "id": "AC8",
    "title": "One rule, every way out",
-   "text": "Given any place in the app that takes an eaten meal out of a day, or a planned meal that carries something out of its slot, when it does, then it goes through the same rule; a unit test reads the code and fails when a place deletes a meal without it"
+   "text": "Given any place in the app that takes an eaten meal out of a day, or a planned meal out of its slot, when it does, then it goes through the same rule and no note, taste or photo is deleted; a unit test reads the code and fails when a place deletes a meal without it"
   },
   {
    "id": "AC9",
@@ -51,7 +51,7 @@
    "text": "Given an account stored by 0.4.17, when 0.4.18 opens it, then every meal, plan, recipe, food and bin entry is as it was"
   }
  ],
- "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough per criterion, the German sweep, and a test with an account in memory that an account stored by 0.4.17 is unchanged after this release. The new walkthroughs close and open the app after Replace it, after the cross, after Not after all, after Undo, after I ate it again, after emptying the slot and after Restore.",
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough per criterion, the German sweep, and a test with an account in memory that an account stored by 0.4.17 is unchanged after this release. The new walkthroughs close and open the app after Replace it, after the cross, after Not after all, after Undo, after I ate it again, after emptying the slot, after putting the meal in a slot again and after Restore.",
  "unchanged": [
   "Every button and word: Replace it, Add as another dish, the cross, Not after all, Not yet, I ate it, Undo, Noted, not counted, Empty, Swap.",
   "Add as another dish: both meals count.",
@@ -67,10 +67,11 @@
   "Tested on 0.4.17, each with a note on the meal: after Replace it, after Not after all and after Undo on Today the bin is empty. After Replace it and the cross, Lunch is empty too: both meals are gone from it.",
   "20 December, 00:04, Coach Milan: rows 4 to 7 approved as drawn, Undo on Today included. 00:08: in rows 6 and 7 the meal only changes status; why does it go to the bin; can the note, taste and photo stay on the meal itself, so only Replace it uses the bin? 00:59: Yes, redraw rows 6 and 7 this way.",
   "Why 6b changed: on 0.4.17 a meal planned before its time is still at Lunch as planned after Not after all; one planned after its time is gone. Tested on 20 December. Now one tap has one result.",
-  "Row 8 comes with it: a planned meal can carry a note now, so a way out of its slot must keep it too.",
+  "Row 8 was first drawn with the bin. Coach Milan, 20 December, 01:09: since when do we have a meal in the Plan removed and sent to the bin? 01:10: this is just the status of the assigned meal to a specific time slot; why would status be in the bin? 01:11: Yes, redraw it: the slot goes, the meal stays, no bin.",
   "A plate read from a photo does not ask Replace it or Add as another dish on an eaten slot; it adds a dish. So nothing is lost there.",
   "Seen on the way, not in B186: 2a says Nothing is logged until you say, though the meal counts already (381 kcal). A ticket of its own, B187 (Coach Milan, 20 December, 00:04).",
   "How: the meal's record stays and only its status changes, to not eaten, a status the app has had since its first versions; no new form is stored for that. I ate it on the same slot makes the same record eaten again. The new meal after Replace it remembers which meals it replaced, so the cross and a move can bring them back: one new optional field.",
+  "Known, not in B186: the app has no place that shows a meal with no slot, unless its plate is still on the Plate or it is saved as a recipe. The meal and its note stay stored; a place for such meals is a question of its own. Told to him at 01:10.",
   "If the bin was emptied in between, the cross leaves the slot open, as the bin says: emptied is for good.",
   "In the same release, a test only: the walkthrough metrics waits for the words instead of 1.5 seconds, and says what it read when it fails.",
   "What the checks cannot show: how it feels on your phone with your own meals, and two phones with one account changing the same slot at the same minute."
