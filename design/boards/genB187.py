@@ -27,7 +27,7 @@ card = [
   ("One cross", "Not eaten: the cross takes it out, the numbers fall, the slot is open. The meal stays stored (row 4)."),
   ("As planned, not Eaten", "A meal nobody touched says As planned. So I, and the coach, can tell what was counted by the clock. New word, for your look."),
   ("3. Product model", model),
-  ("Not in it", "A dish cooked in no slot. The order and groups of Today: DT381. Finding a meal I took out again: B188."),
+  ("Not in it", "A dish cooked in no slot. The order and groups of Today: DT381. The page a tap on a meal opens: DT386. Finding a meal I took out again: B188."),
   ("4. The metric", metric),
 ]
 t.card("Today counts by the clock, and I only tap the exception", card)
@@ -50,9 +50,8 @@ y = t.band(y, "New: the clock counts, and a cross takes out what I did not eat",
 y = t.row(y, 3, "A day as planned", "The same day as row 2. I tap nothing", [
   ("a", "t-a", "Today, 13:00", "new", N + "07:30 has passed, so breakfast counts: 458 kcal. Lunch and dinner are ahead: Planned. Every meal has a cross, and there is no other button."),
   ("b", "t-b", "Today, 14:25", "new", N + "13:45 has passed, so lunch counts too: 915 of 2,200 kcal. What is left is the rest."),
-  ("c", "t-c", "Today, 20:30", "new", N + "dinner counts. The day is done, and I tapped nothing."),
-  ("d", "t-d", "The meal's page", "same", "I tap Skyr &amp; Oats. The page is the one an eaten meal has today. A note, a taste or a photo is under Change it.")],
-  ["Lunch time passes", "Dinner time passes", "Skyr &amp; Oats"])
+  ("c", "t-c", "Today, 20:30", "new", N + "dinner counts. The day is done, and I tapped nothing.")],
+  ["Lunch time passes", "Dinner time passes"])
 y = t.row(y, 4, "I did not eat it", "14:25", [
   ("a", "x-a", "Today", "new", N + "I did not have lunch. I tap its cross."),
   ("b", "x-c", "Lunch is open", "new", N + "458 kcal less, and the slot says Pick a meal, as an open slot does now. The meal stays stored with its note, taste and photo. I will not have dinner at home, so I tap that cross too."),

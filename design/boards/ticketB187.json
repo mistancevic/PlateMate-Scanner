@@ -48,7 +48,7 @@
   {
    "id": "AC9",
    "title": "The page of a meal",
-   "text": "Given a meal that says As planned, when I tap its card, then its page opens as for a meal I ate; a note, a taste or a photo I add there stays with it, also after the app was closed and opened (3d)"
+   "text": "Given a meal that says As planned, when I tap its card, then the same page opens as for a meal I ate; a note, a taste or a photo I add there stays with it, also after the app was closed and opened"
   },
   {
    "id": "AC10",
@@ -74,6 +74,7 @@
   "This replaces the drawing of 01:45 and 10:35: the question kept for some meals, and Undo that keeps the note. Both go, because the question and Undo go.",
   "It changes the rule of 11 December (a planned meal never counts against the day, only intake does). So R9 is on this board.",
   "It settles the question block of DT381 (Today by job). Its three versions get a new look after this.",
-  "What the checks cannot show: whether people remember the cross when they ate something else. A plan nobody looks at counts as eaten. That is why the card says As planned and not Eaten, also to the coach. I look at the share of As planned meals with the testers."
+  "What the checks cannot show: whether people remember the cross when they ate something else. A plan nobody looks at counts as eaten. That is why the card says As planned and not Eaten, also to the coach. I look at the share of As planned meals with the testers.",
+  "20 December, 15:37 and 15:45, Coach Milan: 3d is not clear, should this be the Plate. Own ticket. So 3d left this board, and the page a tap opens is DT386. Until then it is the page of 0.4.18."
  ]
 }
