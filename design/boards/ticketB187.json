@@ -37,13 +37,13 @@
   },
   {
    "id": "AC7",
-   "title": "The Plan, a day gone by",
-   "text": "Given a planned day that is over, when I open it in the Plan, then its meals count and stand there as cards with a cross, with no I ate it, I skipped it or I ate something else; a slot I opened with the cross offers Add what you ate, as now (6a, 6b)"
+   "title": "The Plan",
+   "text": "Given a day in the Plan, today or gone by, when a meal's time has passed, then it stands there as the Plan's own card with a cross and As planned; an open slot is the Plan's own Pick a meal, also on a day gone by; I ate it, I skipped it, I ate something else, Nothing added and Add what you ate are gone (6a to 6c)"
   },
   {
    "id": "AC8",
    "title": "The same numbers everywhere",
-   "text": "Given a day with meals in slots, when its numbers are shown, then Today, the Plan, the Plate, Chef Mealan's What's left today? and the coach's view count the same meals; the coach sees which ones nobody touched, as As planned"
+   "text": "Given a day with meals in slots, when it is shown what I ate, then Today, a day gone by in the Plan, the Plate, Chef Mealan's What's left today? and the coach's view count the same meals; the coach sees which ones nobody touched, as As planned"
   },
   {
    "id": "AC9",
@@ -65,7 +65,8 @@
   "The steps of the cook, its photos and How did the cooking go?.",
   "A dish cooked in no slot: it still has I ate it, because the app has to ask which slot. The same for a portion kept from a batch.",
   "Meals skipped before this release stay as they are stored.",
-  "The Plate's question Breakfast isn't logged today. Did you have it? (1a): it is about an open slot, not about a meal in a slot."
+  "The Plate's question Breakfast isn't logged today. Did you have it? (1a): it is about an open slot, not about a meal in a slot.",
+  "The Plan's head for today: the whole day with what is planned, as now. A planned meal ahead in the Plan, with its swipe."
  ],
  "details": [
   "20 December, 15:07, Coach Milan: it has to be simple. We put X in the block. If that stays as is, it was as planned, eaten; if not, click on X, and it is gone.",
@@ -75,6 +76,7 @@
   "It changes the rule of 11 December (a planned meal never counts against the day, only intake does). So R9 is on this board.",
   "It settles the question block of DT381 (Today by job). Its three versions get a new look after this.",
   "What the checks cannot show: whether people remember the cross when they ate something else. A plan nobody looks at counts as eaten. That is why the card says As planned and not Eaten, also to the coach. I look at the share of As planned meals with the testers.",
-  "20 December, 15:37 and 15:45, Coach Milan: 3d is not clear, should this be the Plate. Own ticket. So 3d left this board, and the page a tap opens is DT386. Until then it is the page of 0.4.18."
+  "20 December, 15:37 and 15:45, Coach Milan: 3d is not clear, should this be the Plate. Own ticket. So 3d left this board, and the page a tap opens is DT386. Until then it is the page of 0.4.18.",
+  "20 December, 15:51, Coach Milan on 6b: why did you change the card for the meal in the Plan again; we already have the empty slot state. The first drawing kept the old box of a past day (Nothing added, Add what you ate). Now every day uses one card and one open slot. A meal picked for a slot that has passed counts by the clock."
  ]
 }

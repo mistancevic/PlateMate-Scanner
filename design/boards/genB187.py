@@ -63,12 +63,13 @@ y = t.row(y, 5, "I cook a meal that counts already", "The same taps as row 1", [
   ("c", "n-c", "Today, 13:52", "new", N + "Lunch counts and says so. It says Eaten, because I put this plate in myself. A photo from the cook is on the meal."),
   ("d", "n-d", "Today, 14:25", "new", N + "nothing is asked. If I did not eat it: the cross.")],
   ["Prepare it, the steps", "Cooked", "35 minutes later"])
-y = t.row(y, 6, "The Plan, the next day", "Here because a day has to count the same on both screens", [
-  ("a", "y-b", "Saturday, over", "new", N + "the day counts as planned: 1,614 kcal. The same cards with a cross, in place of nine buttons (2d). I had no dinner, so I tap its cross."),
-  ("b", "y-c", "Dinner is open", "new", N + "915 kcal. Add what you ate is the button of an open slot, as now. I skipped it goes: the cross said it.")],
-  ["The cross on Dinner"])
+y = t.row(y, 6, "The Plan", "The Plan's own card and its own open slot, on every day", [
+  ("a", "z-t", "The Plan, today, 14:25", "new", N + "the card of an eaten meal, as the Plan has it. It says As planned, and the cross stands in the place of the arrow. Dinner is ahead: no change. I tap Sat 14."),
+  ("b", "z-a", "A day gone by", "new", N + "a day gone by shows the same cards, in place of nine buttons (2d). It counts as planned: 1,614 kcal. I had no dinner, so I tap its cross."),
+  ("c", "z-b", "Dinner is open", "new", N + "915 kcal. The open slot is the one the Plan has: Pick a meal. Nothing added, Add what you ate and I skipped it go. A tap opens Pick a meal, as on any other day.")],
+  ["Sat 14", "The cross on Dinner"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "1600")); agreeH = int(os.environ.get("AGREE_H", "1100"))
+cardH = int(os.environ.get("CARD_H", "1600")); agreeH = int(os.environ.get("AGREE_H", "1200"))
 W = t.X(5) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release.</div>')
