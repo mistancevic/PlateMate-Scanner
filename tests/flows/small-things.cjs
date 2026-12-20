@@ -6,6 +6,7 @@
 // Changed by story DS6 K (Milan 10:21 to 11:26, board DS6): the record box goes; the plan card's row says how the day went
 // (Today went by the plan) and Today's meals says the extras.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
+// Changed by B187 (0.4.19, board Stories342): the planned dinner counts when its time has passed, not at a tap on I ate it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -51,7 +52,7 @@ const U = "http://127.0.0.1:3238";
 
     // ---- 2. one number: Plan, the plan made before, the Plate ----
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);
-    await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.textContent.trim() === "Swap dinner")?.click()); await page.waitForTimeout(600);
+    await page.evaluate(() => [...document.querySelectorAll(".plan-slot")].find((x) => /^Lunch/.test(x.textContent.trim()))?.click()); await page.waitForTimeout(600);
     const row = (await page.locator(".pick-row").filter({ hasText: "fritters" }).first().textContent()) ?? "";
     // Changed by story DT79 (Milan 23 October 11:15, board DT79): a recipe that makes several comes in the pieces that fit the
     // slot, so the row says how many and their kcal: one number per fritter, times the count
@@ -70,9 +71,9 @@ const U = "http://127.0.0.1:3238";
     // ---- 3. Today: I ate it, the same number; the record keeps its line ----
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(700);
     // changed by DT373 (0.4.7): the next meal's row holds I ate it; the meal eaten is a row with its numbers
-    await page.locator(".today-row.is-next").getByRole("button", { name: /I ate it/ }).click(); await page.waitForTimeout(700);
+    // it is 20:30, so Dinner, 20:00, counts by itself
     const meal = (await page.locator(".today-row.is-eaten").filter({ hasText: "fritters" }).first().textContent()) ?? "";
-    ok(meal.includes(`${N} kcal`), `Today, I ate it on the dinner planned before 0.2.49: ${N} kcal, not ${old}`);
+    ok(meal.includes(`${N} kcal`), `Today, the dinner planned before 0.2.49, once its time has passed: ${N} kcal, not ${old}`);
     ok(await page.locator(".day-record").count() === 0 && await page.locator(".today-meals .today-row.is-eaten").count() === 1, "the day's record: one meal eaten, a row of Today's meals (DT373: the plan card's line is gone)");
 
     // ---- 4. after day 14 ----

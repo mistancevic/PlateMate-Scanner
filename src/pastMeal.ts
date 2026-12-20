@@ -1,6 +1,7 @@
 // DT284 (0.3.138, board Stories211; Coach Milan 12 November 08:24, Go; from a call with a tester whose meal was recorded
 // twice): a past meal can be changed and deleted. A change stays the same meal at its own time, so there is one record; a
 // delete takes it from its day, the recipe's lists and the coach's view at once, because they are the same record.
+import { touched } from "./clock";
 import { aggregate, portionsIn, uid, type Feedback, type Ingredient, type Meal, type PilotState } from "./pilot";
 
 export type AmountChoice = { key: "half" | "one" | "halfOf" | "logged"; grams: number; items: Ingredient[] };
@@ -31,7 +32,7 @@ export function changeCard(s: PilotState, id: string, ch: CardChange): PilotStat
     if (f.id !== id) return f;
     const items = ch.items ?? f.meal.items;
     const meal = ch.items ? { ...f.meal, items, portion: Math.max(1, aggregate(items).weight) } : f.meal;
-    return { ...f, meal, ...(ch.taste !== undefined ? { taste: ch.taste } : {}), ...(ch.notes !== undefined ? { notes: ch.notes } : {}), ...(ch.photo !== undefined ? { photo: ch.photo, ...(f.photos ? { photos: f.photos.filter((x) => x !== f.photo) } : {}) } : {}) };
+    return { ...touched(f), meal, ...(ch.taste !== undefined ? { taste: ch.taste } : {}), ...(ch.notes !== undefined ? { notes: ch.notes } : {}), ...(ch.photo !== undefined ? { photo: ch.photo, ...(f.photos ? { photos: f.photos.filter((x) => x !== f.photo) } : {}) } : {}) };
   }) };
 }
 
@@ -58,7 +59,7 @@ export function samePhotoMeal(feedback: Feedback[], photos: (string | null | und
 // Update that meal: the earlier meal takes the new one's foods and amounts (and its taste and words when given); it keeps its
 // id, its time, its meal of the day and its photo
 export function updateWith(earlier: Feedback, next: Partial<Feedback> & { meal: Feedback["meal"] }): Feedback {
-  return { ...earlier, ...next, id: earlier.id, createdAt: earlier.createdAt, slot: earlier.slot, which: earlier.which, photo: earlier.photo ?? next.photo,
+  return { ...touched(earlier), ...next, id: earlier.id, createdAt: earlier.createdAt, slot: earlier.slot, which: earlier.which, photo: earlier.photo ?? next.photo,
     status: "eaten", meal: { ...next.meal, portion: Math.max(1, aggregate(next.meal.items).weight) },
     taste: next.taste || earlier.taste, notes: (next.notes ?? "").trim() || earlier.notes };
 }

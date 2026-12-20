@@ -9,14 +9,15 @@ import { carryReads } from "../carry";
 import { tripOn, placeName, type Trip } from "../places";
 import { REGIONS } from "../moments";
 import { Fragment, useEffect, useRef, useState, type ReactElement } from "react";
-import { ChevronRight, ChefHat, Pencil, Circle, CircleCheck, CircleSlash, ShoppingBasket } from "lucide-react";
+import { ChevronRight, ChefHat, Pencil, Circle, CircleCheck, CircleSlash, ShoppingBasket, X } from "lucide-react";
+import { slotMeals } from "../slotState";
 import { shoppingList, getStore, putStore, openList, nextStart, daysFrom, makeList, tickIn, finishList, notTicked, listText, shopAmount, stateOf, shortMeals, byMeal, replanMeal, followPlan, notCounted, planChanges, updateList, type ShopStore, type SavedList, type ShopLine } from "../shopping";
 import type { AppApi, Filling } from "./api";
 import { dayFor, getDay, lifestyleOf, isMinor } from "../personal";
 import { planLine, isoWeek, ymd, weekdaysOf, workHintOf, minutesWords, type PlanDay } from "../plan";
 import { rowsOf, slotsOf, slotsOn, trainingWhen, trainingShown, type Slot, type DayRow, workHoursOf } from "../slots";
 import { fmt, pdVal, pdTag, pdText } from "../ui";
-import { density, aggregate, uid } from "../pilot";
+import { density, aggregate, uid, type Feedback } from "../pilot";
 import { countOf, countLabel } from "../counted";
 import { STARTERS, fitOf, fromMeal, leftOf, sumOf, plannedPortion, dayOff, proteinOff, bandOf, fitPortions, usualPortions, amountText, isBatch, isFitted, piecesFor, withPieces, oneWord, withoutDish, type PlannedMeal } from "../planned";
 import { PlanRow } from "../components/PlanRow";
@@ -28,7 +29,6 @@ import { NotCountedRow } from "../components/Served";
 import { DayEditor } from "../components/DayEditor";
 import { dayLog } from "../today";
 import { dayRecord } from "../record";
-import { giveEatAnswer } from "../cooking";
 import { livedByPlan } from "../metricsCalc";
 import { CalendarState, ShopOn, calendarNudge } from "../components/Calendar";
 import { useDayBusy, busyBefore, busyAfter, AskCard, SlotNotes } from "../components/BusyAsk";
@@ -138,7 +138,9 @@ export function PlanScreen(p: AppApi) {
   const ckPick = (ck?.plate as { pick?: string } | undefined)?.pick;
   const ckFree = isToday && !!ck && !ck.filling && !ckPick?.startsWith("meal:") && !!ck.recipeId && !ck.planAsked;
   const ckTime = ck?.cookedAt ? new Date(ck.cookedAt).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) : "";
-  const ckSlotId = isToday && ck && ckPick?.startsWith("meal:") ? ckPick.slice(5) : null;
+  // B187: a meal cooked before its time shows the cook's photo
+  const cookedPic = (id?: string) => (id ? p.state.feedback.find((f) => f.id === id)?.photo : undefined);
+  // the cooked dish given this meal ends its cook into it by itself (App, cookClosed)
   const useCooked = (s: Slot) => { p.setState((st) => (st.cook ? { ...st, cook: { ...st.cook, plate: { ...st.cook.plate, pick: `meal:${s.id}` }, planAsked: true } } : st)); setOpen(null); };
   const notCooked = (s: Slot, m: PlannedMeal) => { p.setState((st) => (st.cook ? { ...st, cook: { ...st.cook, planAsked: true } } : st)); put(s, m); };
   const put = (s: Slot, m: PlannedMeal) => { p.fill(key, s.id, m); setOpen(null); p.notify(w("plan.isSlot", { title: m.title, meal: mealV(s.name, true), day: dayV })); };
@@ -163,7 +165,7 @@ export function PlanScreen(p: AppApi) {
       </div>
       {/* 0.3.59 (Coach Milan 2 November 19:00): no cook strip on Plan; it stays on Today and the Plate */}
       <TripCard p={p} />
-      {isPast ? <PastDay p={p} date={date} dayKey={key} line={line} slots={slots} numbers={numbers} /> : ateOpened ? (
+      {isPast ? <PastDay p={p} date={date} dayKey={key} line={line} slots={slots} numbers={numbers} pick={setOpen} /> : ateOpened ? (
         <PastMeal p={p} f={ateOpened} day={w("plan.todayDate", { date: (l) => (l === "en" ? `${WEEKDAY_OF(date)}, ${date.getDate()} ${MONTH(date)}` : date.toLocaleDateString(locOf(l), { weekday: "long", day: "numeric", month: "long" })) })}
           slot={slots.find((x) => x.id === ateOpened.slot?.slotId)?.name} back={() => setAteId(null)}
           onChange={(ch) => p.changeCard(ateOpened.id, ch)} onDelete={() => { p.deleteCard(ateOpened.id, true); setAteId(null); }} />) : (<>
@@ -206,23 +208,11 @@ export function PlanScreen(p: AppApi) {
           const ate = eatenIn(p.state.feedback, key, r.slot.id);
           if (ate.length) return (
             <div key={r.slot.id} className="plan-slot-wrap plan-eaten-wrap">
-              {ate.map((f) => { const a = aggregate(f.meal.items), rr = recipeOfEaten(f, p.state.meals); return (
-                <div className="past-plate past-eaten plan-slot plan-slot-eaten" key={f.id} role="button" tabIndex={0} aria-label={w("plan.openMeal", { title: f.meal.title })}
-                  onClick={() => setAteId(f.id)} onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) setAteId(f.id); }}>
-                  <Picture src={f.photo ?? pictureOfRecipe(rr)} />
-                  <span><small>{mealName(r.slot.name)}, {r.slot.time}</small><b>{f.meal.title}</b>
-                    <small className="fit-ok plan-eaten-line">{w("plan.eatenAt", { time: new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })} · {w("plan.kcalProteinG", { kcal: fmt(Math.round(a.calories ?? 0), 0), protein: Math.round(a.protein ?? 0) })}</small></span>
-                  <ChevronRight size={18} />
-                </div>); })}
+              {ate.map((f) => <EatenCard key={f.id} p={p} f={f} label={`${mealName(r.slot.name)}, ${r.slot.time}`} open={() => setAteId(f.id)} out={() => p.takeOut({ date: key, slotId: r.slot.id, cardId: f.id })} />)}
             </div>);
-          // B177: the cooked dish given this meal (in Plan or on the Plate) stands in its slot, ready to eat
-          if (ckSlotId === r.slot.id && ck && !held[r.slot.id]) return (
-            <div key={r.slot.id} className="plan-slot-wrap">
-              <div className="menu-row plan-slot plan-slot-cooked">
-                <div className="menu-row-text"><small>{mealName(r.slot.name)}, {r.slot.time}</small><b>{ck.title}</b><small className="plan-slot-sub">{w("today.cookedReady")}</small></div>
-                <button type="button" className="pill pill-small pill-primary" onClick={() => { giveEatAnswer("ate"); p.goOnCook(); }}>{w("strip.iAteIt")}</button>
-              </div>
-            </div>);
+          // B187: cooked for this slot on another phone, whose plan is not here: it stands as planned, with its cross
+          const only = held[r.slot.id] ? [] : slotMeals(p.state.feedback, null, key, r.slot.id);
+          if (only.length) return <div key={r.slot.id} className="plan-slot-wrap plan-eaten-wrap">{only.map((c) => (c.kind === "planned" && <AheadCard key={c.key} label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={c.title} pic={p.state.feedback.find((f) => f.id === c.cooked)?.photo ?? null} kcal={c.kcal} protein={c.protein} out={() => p.takeOut({ date: key, slotId: r.slot.id, cardId: c.cooked })} />))}</div>;
           const m = held[r.slot.id];
           // a planned meal's mark is its protein; the size of the whole day is the head card's to say (plan-off)
           const fit = m ? fitOf(m, target, unit) : null;
@@ -233,13 +223,13 @@ export function PlanScreen(p: AppApi) {
                   A tap opens the dish; swipe to Empty takes that dish out and the meal keeps the rest; Swap is for the meal */}
               {m && !m.skipped && (m.dishes?.length ?? 0) >= 2
                 ? m.dishes!.map((d, k) => { const share = m.kcal / Math.max(1, m.dishes!.reduce((n, x) => n + x.kcal, 0)), dk = { kcal: Math.round(d.kcal * share), protein: Math.round(d.protein * share) }, df = fitOf(dk, target, unit);
-                    return <PlanRow key={`${d.title}-${k}`} className="plan-slot plan-slot-set plan-dish-row" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={d.title} photo={pictureOfRecipe(d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null)}
+                    return <PlanRow key={`${d.title}-${k}`} className="plan-slot plan-slot-set plan-dish-row" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={d.title} photo={cookedPic(d.cooked) ?? pictureOfRecipe(d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null)}
                       ariaLabel={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: d.title })}
                       sub={<>{SOURCE[d.source]} · {w("plan.kcalG", { kcal: fmt(dk.kcal, 0), protein: fmt(dk.protein, 0) })} · {pdText(df.pd)}{df.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : df.state === "close" ? <span className="fit-close"> · {df.text}</span> : df.state === "under" ? <span className="fit-under"> · {df.text}</span> : null}</>}
                       onOpen={() => { const rec = d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null; if (rec) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else setViewing(r.slot); }}
                       onSwap={() => setOpen(r.slot)} onRight={() => p.fill(key, r.slot.id, withoutDish(m, k))} rightLabel={w("plan.empty")} swapName={w("plan.swapMeal", { meal: mealV(r.slot.name, true) })} rightName={`${w("plan.emptyMeal", { meal: mealV(r.slot.name, true) })}: ${d.title}`} />; })
                 : m && !m.skipped
-                ? <PlanRow className="plan-slot plan-slot-set" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={plannedName(m, p.state.meals)} photo={pictureOfRecipe(m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null)}
+                ? <PlanRow className="plan-slot plan-slot-set" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={plannedName(m, p.state.meals)} photo={cookedPic(m.cooked) ?? pictureOfRecipe(m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null)}
                     ariaLabel={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: m.title })}
                     sub={fit ? <>{SOURCE[m.source]}{amountText(m) ? ` · ${amountText(m)}` : ""} · {w("plan.kcalG", { kcal: fmt(m.kcal, 0), protein: fmt(m.protein, 0) })} · {pdText(fit.pd)}{fit.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : fit.state === "close" ? <span className="fit-close"> · {fit.text}</span> : fit.state === "under" ? <span className="fit-under"> · {fit.text}</span> : null}</> : null}
                     onOpen={() => { const rec = m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null; if (rec) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else if (m.items?.length) setViewing(r.slot); else setOpen(r.slot); }}
@@ -309,17 +299,54 @@ export function PlanScreen(p: AppApi) {
   );
 }
 
+// the Plan's open slot, today and on a day gone by
+function OpenSlot({ slot, open }: { slot: Slot; open: () => void }) {
+  return <button type="button" className="menu-row plan-slot" aria-label={w("plan.slotAt", { meal: mealV(slot.name), time: slot.time, title: w("plan.pickAMealLow") })} onClick={open}>
+    <div className="menu-row-text"><small>{mealName(slot.name)}, {slot.time}</small><b className="plan-pick">{w("plan.pickAMeal")}</b></div>
+    <ChevronRight size={18} />
+  </button>;
+}
 // A past date (canvas board TW, TW5): the day's numbers against its target, what was eaten with Cook again, and whether the
 // day was lived by the plan (every planned meal closed, protein at least 90 %, energy within 10 %).
-function PastDay({ p, date, dayKey, line, slots, numbers }: { p: AppApi; date: Date; dayKey: string; line: string; slots: Slot[]; numbers: { kcal: number; protein: number } | null }) {
+// B187 (0.4.19, board Stories342, row 6): one card for a meal that counts and one open slot, on every day. The cross stands in the
+// place of the arrow: the meal leaves its slot and stays stored
+function EatenCard({ p, f, label, open, out }: { p: AppApi; f: Feedback; label: string; open: () => void; out: () => void }) {
+  const a = aggregate(f.meal.items);
+  return (
+    <div className="past-plate past-eaten plan-slot plan-slot-eaten" role="button" tabIndex={0} aria-label={w("plan.openMeal", { title: f.meal.title })}
+      onClick={(e) => { if ((e.target as HTMLElement).closest("button")) return; open(); }} onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) open(); }}>
+      <Picture src={f.photo ?? pictureOfRecipe(recipeOfEaten(f, p.state.meals))} />
+      <span><small>{label}</small><b>{f.meal.title}</b>
+        <small className="fit-ok plan-eaten-line">{f.asPlanned ? w("plan.byClock") : w("plan.eatenAt", { time: new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })} · {w("plan.kcalProteinG", { kcal: fmt(Math.round(a.calories ?? 0), 0), protein: Math.round(a.protein ?? 0) })}</small></span>
+      <button type="button" className="icon slot-x" aria-label={w("today.takeOut", { meal: label, title: f.meal.title })} onClick={out}><X size={18} /></button>
+    </div>);
+}
+function AheadCard({ label, title, pic, kcal, protein, open, out }: { label: string; title: string; pic: string | null; kcal: number; protein: number; open?: () => void; out: () => void }) {
+  return (
+    <div className="past-plate past-eaten plan-slot plan-slot-ahead" {...(open ? { role: "button", tabIndex: 0, onClick: (e: { target: EventTarget }) => { if ((e.target as HTMLElement).closest("button")) return; open(); } } : {})}>
+      <Picture src={pic} />
+      <span><small>{label}</small><b>{title}</b><small className="plan-ahead-line">{w("plate.livePlanned")} · {w("plan.kcalProteinG", { kcal: fmt(kcal, 0), protein: fmt(protein, 0) })}</small></span>
+      <button type="button" className="icon slot-x" aria-label={w("today.takeOut", { meal: label, title })} onClick={out}><X size={18} /></button>
+    </div>);
+}
+function PastDay({ p, date, dayKey, line, slots, numbers, pick }: { p: AppApi; date: Date; dayKey: string; line: string; slots: Slot[]; numbers: { kcal: number; protein: number } | null; pick: (s: Slot) => void }) {
   const log = dayLog(p.state.feedback, date);
   const rec = dayRecord(slots, p.planned[dayKey], log.logged, dayKey);
   const lived = livedByPlan({ planned: rec.planned, open: rec.open.length, kcal: rec.kcal, protein: rec.protein }, numbers).lived;
-  const slotName = (id?: string) => slots.find((s) => s.id === id)?.name;
-  const toAdd = slots.filter((sl) => rec.open.includes(sl) || rec.empty.includes(sl) || rec.skipped.includes(sl));
+  const slotName = (id?: string) => { return slots.find((s) => (s.id === id))?.name; };
   const [openId, setOpenId] = useState<string | null>(null);
   const opened = openId ? log.logged.find((f) => f.id === openId) ?? null : null;
   useEffect(() => { setOpenId(null); }, [dayKey]);
+  const hhmmOf = (f: Feedback) => new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const slotNode = (sl: Slot) => {
+    const label = `${mealName(sl.name)}, ${sl.time}`, ate = eatenIn(log.logged, dayKey, sl.id), m = p.planned[dayKey]?.[sl.id];
+    if (ate.length) return <>{ate.map((f) => <EatenCard key={f.id} p={p} f={f} label={label} open={() => setOpenId(f.id)} out={() => p.takeOut({ date: dayKey, slotId: sl.id, cardId: f.id })} />)}</>;
+    // DT340 (0.3.182, AC5): a meal skipped with nothing planned is kept as a skip with no title; Undo removes it
+    if (m?.skipped) return <div className="past-plate"><span><small>{label}</small><b>{w("plan.skipped")}</b></span><button type="button" className="pill pill-small pill-action" onClick={() => p.fill(dayKey, sl.id, m.title ? { ...m, skipped: false } : null)}>{w("plan.undo")}</button></div>;
+    // a day before the clock counted: the meal stands as planned and counts as it did, for nothing (AC10)
+    if (m) return <AheadCard label={label} title={m.title} pic={pictureOfRecipe(m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null)} kcal={m.kcal} protein={m.protein} open={() => pick(sl)} out={() => p.takeOut({ date: dayKey, slotId: sl.id, k: null })} />;
+    return <OpenSlot slot={sl} open={() => pick(sl)} />;
+  };
   if (opened) return <PastMeal p={p} f={opened} day={w("plan.date", { date: (l) => (l === "en" ? `${WEEKDAY_OF(date)}, ${date.getDate()} ${MONTH(date)}` : date.toLocaleDateString(locOf(l), { weekday: "long", day: "numeric", month: "long" })) })} slot={slotName(opened.slot?.slotId)} back={() => setOpenId(null)}
     onChange={(ch) => p.changeCard(opened.id, ch)} onDelete={() => { p.deleteCard(opened.id, true); setOpenId(null); }} />;
   return (
@@ -338,54 +365,16 @@ function PastDay({ p, date, dayKey, line, slots, numbers }: { p: AppApi; date: D
             <span><b>{Math.round(log.protein)}</b><small>{numbers ? w("plan.ofProtein", { g: numbers.protein }) : w("plan.gProtein")}</small></span>
             <span><b>{log.kcal ? dec(Math.round((log.protein / log.kcal) * 1000) / 10, 1) : "–"}</b><small>{w("plan.pdThatDay")}</small></span>
           </div>
-          <small className="setting-name past-label">{w("plan.whatYouAte")}</small>
-          {log.logged.map((f) => {
-            const a = aggregate(f.meal.items);
-            const name = slotName(f.slot?.slotId);
-            // DT267 (0.3.117, board Stories200): the meal's picture as on Today; the whole row opens the meal; Cook again
-            // only for a meal that came from a recipe
-            const r = recipeOfEaten(f, p.state.meals);
-            const again = () => { p.setState((s) => ({ ...s, items: f.meal.items.map((it) => ({ ...it, id: uid() })) })); p.setTab("journey"); };
-            return (
-              <div className="past-plate past-eaten" key={f.id} role="button" tabIndex={0} aria-label={w("plan.openMeal", { title: f.meal.title })}
-                onClick={(e) => { if ((e.target as HTMLElement).closest("button")) return; setOpenId(f.id); }} onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) setOpenId(f.id); }}>
-                <Picture src={f.photo ?? pictureOfRecipe(r)} />
-                <span><b>{f.meal.title}</b><small>{name ? `${mealName(name)}, ` : ""}{new Date(f.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · {w("plan.kcalProteinG", { kcal: Math.round(a.calories ?? 0), protein: Math.round(a.protein ?? 0) })}</small></span>
-                {r ? <button type="button" className="pill pill-small" onClick={again}>{hasSteps(r) ? w("plan.cookAgain") : w("plan.onThePlateAgain")}</button>
-                  : <button type="button" className="pill pill-small past-open" onClick={() => setOpenId(f.id)}>{w("plan.openIt")}</button>}
-              </div>
-            );
-          })}
-          {lived && <small className="past-lived">{w("plan.aDayLivedByThePlan")}</small>}
         </>
-      ) : !toAdd.length && <small className="setting-hint past-none">{w("plan.nothingWasLoggedOnThis")}</small>}
-      {/* DT149 (0.2.130, board Stories101 version 2; Coach Milan 00:14 "the past is recording what I ate"): each meal of a day gone
-          by can be added. A planned one is one tap, I ate it, at its time; I ate something else and Add what you ate open the
-          Plate for that meal, adding what you ate: no Fit, no steps, no rating */}
-      {toAdd.length > 0 && (
-        <div className="past-add" aria-label={w("plan.whatYouAte")}>
-          <small className="setting-name past-label">{log.logged.length ? w("plan.notAddedYet") : w("plan.whatYouAte")}</small>
-          {toAdd.map((sl) => {
-            const m = p.planned[dayKey]?.[sl.id], f = { date: dayKey, slotId: sl.id, name: sl.name, time: sl.time, dayName: WEEKDAY_OF(date) };
-            const slot = { date: dayKey, slotId: sl.id, name: sl.name, time: sl.time };
-            // DT340 (0.3.182, AC5): a meal skipped with nothing planned is kept as a skip with no title; Undo removes it
-            if (m?.skipped) return <div className="past-plate" key={sl.id}><span><small>{mealName(sl.name)}, {sl.time}</small><b>{w("plan.skipped")}</b></span><button type="button" className="pill pill-small pill-action" onClick={() => p.fill(dayKey, sl.id, m.title ? { ...m, skipped: false } : null)}>{w("plan.undo")}</button></div>;
-            if (m) return (
-              <div className="past-plate past-planned" key={sl.id}>
-                <span><small>{w("plan.slotPlanned", { meal: mealV(sl.name), time: sl.time })}</small><b>{m.title}</b></span>
-                <div className="button-row">
-                  <button type="button" className="pill pill-small pill-primary" onClick={() => { p.logPlanned(m, slot, atMeal(dayKey, sl.time)); }}>{w("plan.iAteIt")}</button>
-                  <button type="button" className="pill pill-small" onClick={() => p.fillOnPlate(f, null, "")}>{w("plan.iAteSomethingElse")}</button>
-                  <button type="button" className="pill pill-small" onClick={() => p.fill(dayKey, sl.id, { ...m, skipped: true })}>{w("plan.iSkippedIt")}</button>
-                </div>
-              </div>
-            );
-            // DT340 (0.3.182, board Stories282, AC5): a meal with nothing planned can be skipped on purpose too, so the day can be full
-            return <div className="past-plate past-planned" key={sl.id}><span><small>{mealName(sl.name)}, {sl.time}</small><b>{w("plan.nothingAdded")}</b></span><div className="button-row"><button type="button" className="pill pill-small" onClick={() => p.fillOnPlate(f, null, "")}>{w("plan.addWhatYouAte")}</button><button type="button" className="pill pill-small skip-unplanned" onClick={() => p.fill(dayKey, sl.id, { title: "", kcal: 0, protein: 0, source: "mine", skipped: true })}>{w("plan.iSkippedIt")}</button></div></div>;
-          })}
-          <small className="muted">{w("plan.aDayBeforeTodayIs")}</small>
-        </div>
-      )}
+      ) : null}
+      {/* B187 (AC7): the Plan's own card and the Plan's own open slot, in the order of the day; a meal eaten outside the slots at the
+          time it was eaten. A meal picked for an open slot of a day gone by counts at once, by the clock */}
+      {(log.logged.length > 0 || slots.length > 0) && <small className="setting-name past-label">{w("plan.whatYouAte")}</small>}
+      {[...slots.map((sl) => ({ at: sl.time, node: <div className="plan-slot-wrap" key={sl.id}>{slotNode(sl)}</div> })),
+        ...log.logged.filter((f) => !(f.slot?.date === dayKey && slots.some((x) => x.id === f.slot!.slotId))).map((f) => { const t = hhmmOf(f); return { at: t, node: <div className="plan-slot-wrap" key={f.id}><EatenCard p={p} f={f} label={`${mealName(f.slot?.name ?? f.which ?? "Snack")}, ${t}`} open={() => setOpenId(f.id)} out={() => p.takeOut({ date: dayKey, slotId: f.slot?.slotId ?? "", cardId: f.id })} /></div> }; })]
+        .sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)).map((x) => x.node)}
+      {lived && log.logged.length > 0 && <small className="past-lived">{w("plan.aDayLivedByThePlan")}</small>}
+      {!log.logged.length && !slots.length && <small className="setting-hint past-none">{w("plan.nothingWasLoggedOnThis")}</small>}
     </section>
   );
 }

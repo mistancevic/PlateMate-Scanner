@@ -8,7 +8,9 @@ import { uid, type Feedback, type Ingredient } from "./pilot";
 
 // what the app writes itself when a slot is tapped (liveLog in App.tsx). Every other field came later, so it counts as added:
 // a field a later release brings is kept too, with no list to remember.
-const OWN = new Set(["id", "meal", "status", "createdAt", "slot", "course", "dayType", "moment"]);
+const OWN = new Set(["id", "meal", "status", "createdAt", "slot", "course", "dayType", "moment",
+  // B187: the clock's own marks are not something I added
+  "asPlanned", "waits", "outOf"]);
 const holds = (v: unknown): boolean => (typeof v === "string" ? v.trim() !== "" : Array.isArray(v) ? v.some(holds) : v !== null && v !== undefined && v !== false);
 export const hasAdded = (f: Feedback | undefined | null): f is Feedback => !!f && Object.entries(f).some(([k, v]) => !OWN.has(k) && holds(v));
 

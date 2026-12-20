@@ -19,7 +19,7 @@ const IDS = { card: "n1", meal: "nm1" }, NOW = "2026-11-15T18:00:00.000Z";
 test("AC6: an eaten meal taken out keeps every field but its slot and its state", () => {
   const card = eaten(), s: any = { feedback: [card, eaten({ id: "c2" })], items: [] }, out = outOfSlot(s, "c1");
   const { slot: _s, ...rest } = card;
-  assert.deepEqual(out.feedback[0], { ...rest, status: "not-used" });
+  assert.deepEqual(out.feedback[0], { ...rest, status: "not-used", outOf: card.slot });
   assert.equal("slot" in out.feedback[0], false);
   assert.equal(out.feedback[1], s.feedback[1], "another meal in the same slot is not touched");
   assert.equal(outOfSlot(s, "nobody"), s);
@@ -44,7 +44,7 @@ test("AC6: a planned meal gets a record as it leaves the plan, with its foods as
   const half = recordOfPlanned(plan({ amount: 0.5 }), null, IDS, NOW);
   assert.deepEqual(half.meal.items.map((i) => i.grams), [125, 40], "half a portion in the plan is half a portion in the record");
   const bare = recordOfPlanned({ title: "Apple", kcal: 90, protein: 1, source: "coach" }, null, IDS, NOW);
-  assert.deepEqual([bare.meal.items.length, bare.meal.portion > 0, bare.gave], [0, true, { kcal: 90, protein: 1 }], "a meal with no foods keeps its name and its numbers");
+  assert.deepEqual([bare.meal.items.map((i) => i.food.name), bare.meal.portion > 0, bare.gave], [["Apple"], true, { kcal: 90, protein: 1 }], "a meal with no foods keeps its name and its numbers");
 });
 test("AC1, AC3: two dishes in one slot: a card each, and one taken out leaves the other", () => {
   const two = withDish(plan(), { title: "Rice", kcal: 260, protein: 5, source: "plate", items: [{ id: "i3", food: { ...rice }, grams: 200, locked: false }] as any, portion: 200 });

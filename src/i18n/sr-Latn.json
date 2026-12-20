@@ -1153,30 +1153,6 @@
       "text": "Poništi",
       "checked": true
     },
-    "plan.iAteIt": {
-      "text": "Pojeo sam|Pojela sam",
-      "checked": true
-    },
-    "plan.iAteSomethingElse": {
-      "text": "Pojeo sam nešto drugo|Pojela sam nešto drugo",
-      "checked": true
-    },
-    "plan.iSkippedIt": {
-      "text": "Preskočio sam|Preskočila sam",
-      "checked": true
-    },
-    "plan.nothingAdded": {
-      "text": "Ništa dodato",
-      "checked": true
-    },
-    "plan.addWhatYouAte": {
-      "text": "Dodaj pojedeno",
-      "checked": true
-    },
-    "plan.aDayBeforeTodayIs": {
-      "text": "Dan pre današnjeg je ono što si pojeo: računa se u vreme svog obroka. Ništa se ne pravi, ništa se ne ocenjuje.|Dan pre današnjeg je ono što si pojela: računa se u vreme svog obroka. Ništa se ne pravi, ništa se ne ocenjuje.",
-      "checked": true
-    },
     "plan.notThisTime": {
       "text": "Ne ovaj put",
       "checked": true
@@ -1343,10 +1319,6 @@
     },
     "plan.makeAShoppingList": {
       "text": "Napravi spisak za kupovinu",
-      "checked": true
-    },
-    "plan.notAddedYet": {
-      "text": "Još nije dodato",
       "checked": true
     },
     "plan.added": {
@@ -3034,7 +3006,7 @@
       "checked": true
     },
     "make.plannedNotEatenOnIts": {
-      "text": "Isplanirano, nije pojedeno. Tog dana se pojavljuje na Danas: tada dodirni Pojeo sam, i oceni ako želiš.",
+      "text": "Isplanirano. Računa se kad prođe vreme tog obroka.",
       "checked": true
     },
     "make.fitCalculatesTheAmountsWithout": {
@@ -11990,7 +11962,7 @@
       "checked": true
     },
     "recipes.plannedForHint": {
-      "text": "Isplanirano za: {day}, {meal}. Promeni namirnice ili količine za taj dan; recept ostaje kakav jeste. Napravi ga i Pojeo/Pojela sam dolaze na Danas, {day}.",
+      "text": "Isplanirano za: {day}, {meal}. Promeni namirnice ili količine za taj dan; recept ostaje kakav jeste. Računa se kad prođe vreme tog obroka.",
       "checked": true
     },
     "recipes.goneByHint": {
@@ -12995,10 +12967,6 @@
     },
     "plan.aDayLivedByThePlan": {
       "text": "✓ Dan proveden po planu",
-      "checked": true
-    },
-    "plan.slotPlanned": {
-      "text": "{meal}, {time} · isplanirano",
       "checked": true
     },
     "plan.batchCook": {
@@ -16353,10 +16321,6 @@
       "text": "Sledeće: {meal}, {time}",
       "checked": true
     },
-    "today.asPlanned": {
-      "text": "Po planu · {kcal} kcal · {protein} g proteina · {pd}",
-      "checked": true
-    },
     "today.eatenByPlan": {
       "text": "Pojedeno po planu: {meals}.",
       "checked": true
@@ -19370,7 +19334,7 @@
       "checked": true
     },
     "recipe.markLinePaper": {
-      "text": "Izračunato sa deklaracija i iz tablica namirnica, još nije skuvano. Skuvaj ga jednom, potvrdi da je pojedeno, i pisaće Iz kuhinje.",
+      "text": "Izračunato sa deklaracija i iz tablica namirnica, još nije skuvano. Skuvaj ga jednom, i pisaće Iz kuhinje.",
       "checked": true
     },
     "recipe.unit.portions": {
@@ -20537,10 +20501,6 @@
       "text": "Trenerima: kako da vode posao sa Chef Mealanom.",
       "checked": true
     },
-    "plan.openIt": {
-      "text": "Otvori ›",
-      "checked": true
-    },
     "plan.openMeal": {
       "text": "Otvori {title}",
       "checked": true
@@ -21283,10 +21243,6 @@
     },
     "today.changeOrDelete": {
       "text": "Izmeni ili obriši ›",
-      "checked": true
-    },
-    "today.undone": {
-      "text": "Poništeno: {title} više nije upisano.",
       "checked": true
     },
     "helper.dirGoal": {
@@ -22206,7 +22162,7 @@
       "checked": true
     },
     "plate.livePlan": {
-      "text": "Ovo ide u tvoj plan: {slot}. Još se ništa ne računa. Danas će pitati da li je pojedeno.",
+      "text": "Ovo ide u tvoj plan: {slot}. Računa se kad prođe vreme tog obroka.",
       "checked": true
     },
     "plate.liveLooking": {
@@ -22791,10 +22747,6 @@
     },
     "strip.iAteIt": {
       "text": "Pojeo sam ›|Pojela sam ›",
-      "checked": true
-    },
-    "today.cookedReady": {
-      "text": "Skuvano, spremno za jelo",
       "checked": true
     },
     "today.cookingStep": {
@@ -23442,7 +23394,7 @@
       "checked": true
     },
     "plate.liveDraft": {
-      "text": "Postavljeno za: {slot}. Računa se kad ga pojedeš.",
+      "text": "Postavljeno za: {slot}. Računa se kad prođe vreme tog obroka.",
       "checked": true
     },
     "open.draftOnPlate": {
@@ -23883,6 +23835,22 @@
     },
     "plate.clearSlot": {
       "text": "Oslobodi termin: {meal}",
+      "checked": true
+    },
+    "today.byClock": {
+      "text": "Kako je planirano",
+      "checked": true
+    },
+    "plan.byClock": {
+      "text": "✓ Kako je planirano",
+      "checked": true
+    },
+    "clientweek.asPlanned": {
+      "text": "Kako je planirano",
+      "checked": true
+    },
+    "today.takeOut": {
+      "text": "Izvadi: {title}, {meal}",
       "checked": true
     }
   }

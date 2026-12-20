@@ -4,6 +4,7 @@
 // buttons on the card (I ate it, Change it) or a swipe, as on the Plate: left to Swap, right to Skip (on Plan: Empty); the
 // swipe's actions are also buttons a screen reader reaches. A planned row has its photo, the slot and time in its line, the
 // title as the link. Never rewrite these lines to fit a change.
+// Changed by B187 (0.4.19, board Stories342): a meal of Today counts when its time has passed; its row carries a cross, not I ate it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -48,15 +49,16 @@ const U = "http://127.0.0.1:3236";
     // block. The next meal's row holds I ate it; a tap on a row shows the meal, with its slot on top and ‹ Today. Skip and Swap
     // are the Plan's (its swipes, below); tomorrow is the Plan's.
     const card = page.locator(".today-row.is-next");
-    ok(await card.getByRole("button", { name: /^I ate it/ }).count() === 1 && await page.locator("main .pill-wide").count() === 0, "the next meal's row carries I ate it; no wide button on Today");
+    ok(await card.locator(".slot-x").count() === 1 && await page.locator("main .pill-wide").count() === 0, "the next meal's row carries its cross; no wide button on Today");
     await card.locator(".today-row-text").click(); await page.waitForTimeout(800);
     ok(/Breakfast, 07:30 · by the plan · today/.test(await text(page, ".rq-slot")) && await page.getByRole("button", { name: /Today$/ }).first().count() === 1 && /DaaM good protein crêpes/.test(await text(page, "main")), "a tap on the row shows the meal, its slot on top, ‹ Today");
     await page.locator(".rq-back").click(); await page.waitForTimeout(600);
     ok(/^Breakfast, 07:30 · next/.test(await text(page, ".today-row.is-next .today-row-label")), "‹ Today goes back to Today");
     ok(/^Lunch, 13:45/.test(await text(page, ".today-row.is-planned:not(.is-next) .today-row-label")), "today's rows: the slot and its time in the line");
     await card.locator(".today-row-text").click(); await page.waitForTimeout(800);
-    await page.locator(".rq-slot").getByRole("button", { name: "I ate it" }).click(); await page.waitForTimeout(800);
-    ok(/Eaten/.test(await text(page, ".today-row.is-eaten")) && /DaaM good protein crêpes/.test(await text(page, ".today-row.is-eaten")), "the row shows the meal; I ate it there logs it by the plan and comes back to Today");
+    ok(await page.locator(".rq-slot").getByRole("button", { name: "I ate it" }).count() === 0, "B187: no I ate it on its page");
+    await page.locator(".rq-back").click(); await page.waitForTimeout(500); await at(page, "2026-10-19T07:31:00"); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(800);
+    ok(/As planned/.test(await text(page, ".today-row.is-eaten")) && /DaaM good protein crêpes/.test(await text(page, ".today-row.is-eaten")), "07:31: the row says As planned, and nothing was tapped");
     // B139 (0.3.141): today's meals: a tap opens the meal eaten; its recipe is linked there
     await page.locator(".today-row.is-eaten .today-row-text").first().click(); await page.waitForTimeout(800);
     ok(/DaaM good protein crêpes/.test(await text(page, ".past-meal")) && /Today/.test(await text(page, ".past-meal .pm-back")) && await page.locator(".past-meal .pm-change").count() === 1, "a meal eaten: a tap opens the meal, ‹ Today, Change it");

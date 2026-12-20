@@ -11,6 +11,7 @@
 // Added by story DT349 (Coach Milan 24 November 2026, 07:42; 25 November 13:16 and 14:26; written down as D14): I, every PD
 // card is PdCard, PD and its words on the left, the title and its rows on the right, its numbers under the card.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): rule E is checked on the Plate itself: the step pages with the bar (Prep, Make, Eat) are gone, so there is no step bar for Back to sit above.
+// Changed by B187 (0.4.19, board Stories342): the one button on a meal of Today is its cross.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -61,10 +62,10 @@ const U = "http://127.0.0.1:3242";
     // it? are rows of Today's meals. A row holds one button, at its right edge; How do you feel after it? is on the meal.
     const nr = page.locator(".today-row.is-next").first(), cb = await nr.boundingBox();
     const nb = await row(nr.locator("button"));
-    ok(nb.length === 1 && cb.x + cb.width - (nb[0][0] + nb[0][2]) <= 16, "B, DT373: the next meal's row holds one button, I ate it, at its right edge");
-    const pr = page.locator(".today-row.is-planned").filter({ hasText: /^Breakfast/ }).first(), ab = await pr.boundingBox(), mb = await row(pr.locator("button"));
-    ok(mb.length === 1 && ab.x + ab.width - (mb[0][0] + mb[0][2]) <= 16, "B, DT373: a planned meal whose time passed holds I ate it, one button, at the row's right edge");
-    await page.locator(".today-row.is-eaten").filter({ hasText: "crêpes" }).locator(".today-row-text").click(); await page.waitForTimeout(800);
+    ok(nb.length === 1 && cb.x + cb.width - (nb[0][0] + nb[0][2]) <= 16, "B, DT373: the next meal's row holds one button, its cross, at its right edge");
+    const pr = page.locator(".today-row.is-eaten").filter({ hasText: /^Breakfast/ }).first(), ab = await pr.boundingBox(), mb = await row(pr.locator("button"));
+    ok(mb.length === 1 && ab.x + ab.width - (mb[0][0] + mb[0][2]) <= 16, "B, DT373: a meal whose time passed holds its cross, one button, at the row's right edge");
+    await page.locator(".today-row.is-eaten").filter({ hasText: "crêpes" }).filter({ hasText: "Eaten" }).locator(".today-row-text").click(); await page.waitForTimeout(800);
     await page.locator(".pm-chef-ask").getByRole("button", { name: "Answer ›" }).click(); await page.waitForTimeout(300);
     const carry = page.locator(".pm-chef-ask .carry-acts button");
     ok(await carry.count() === 3 && (await carry.evaluateAll((bs) => bs.every((b) => b.classList.contains("choice") && !b.classList.contains("pill")))), "C: How do you feel after it? answers are chips");

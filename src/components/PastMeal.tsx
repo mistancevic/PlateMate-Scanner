@@ -121,7 +121,7 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
       {mode === "change" && onChange ? <ChangeMeal f={f} r={f.ask?.recipe && !f.recipeId ? null /* a dish that is no recipe yet, whatever recipe shares its name */ : r} dayKcal={p ? p.todayKcal ?? p.state.goals.calories ?? null : null} taken={p ? p.state.meals.map((m) => m.title) : []} cancel={() => (start ? back() : setMode("view"))} save={(ch, after) => {
           onChange(ch); afterSave(ch, after);
           setMode("view"); back(); }} /> : <>
-      <div className="pm-foods">{f.meal.items.map((it) => <div key={it.id} className="pm-food"><span>{it.food.name}</span><b>{Math.round(it.grams)} g</b></div>)}</div>
+      <div className="pm-foods">{f.meal.items.map((it) => <div key={it.id} className="pm-food"><span>{it.food.name}</span>{!f.gave && <b>{Math.round(it.grams)} g</b>}</div>)}</div>
       {p && !actions && <ChefAsks p={p} f={f} />}
       {words && f.notes?.trim() && <p className="pm-words"><b>{w("yourcooks.yourWords")}</b> {f.notes.trim()}</p>}
       {actions ? actions(all[at] ?? null) : <div className="button-row pm-actions">

@@ -5,6 +5,7 @@
 // its own snack; within an hour Dessert is the main button. Each dish keeps its own photo, foods and checks; the meal adds
 // them up. Fit to my target works on the dish you are on, and the other dish counts as it is.
 import type { Feedback, Ingredient } from "./pilot";
+import { touched } from "./clock";
 
 // B151 (0.3.171): live: the plate was logged by setting its meal with the pencil, and the Plate stays on it
 export type Recorded = { cardId: string; date: string; slot: string | null; at: string; live?: true };
@@ -34,7 +35,7 @@ export function followed(card: Feedback, items: Ingredient[], title: string): Fe
   const name = title && title !== "DaaM" ? title : card.meal.title;
   if (sig(card.meal.items) === sig(items) && name === card.meal.title) return null;
   const meal = { ...card.meal, title: name, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: items.reduce((n, i) => n + i.grams, 0) };
-  return { ...card, meal };
+  return { ...touched(card), meal };
 }
 
 // the dishes already eaten at this meal of this day, except the plate's own record

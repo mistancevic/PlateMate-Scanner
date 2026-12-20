@@ -1,3 +1,4 @@
+import { asOneFood } from "./oneFood";
 import { fibreOf } from "./fibre0";
 import { countOf, gramsOfOne, KINDS } from "./counted";
 import { obviousZero } from "./obvious0";
@@ -298,6 +299,13 @@ export type Feedback = {
   carry?: { how: "light" | "fine" | "heavy"; at: string; moment?: { meal: string; day?: "training" | "rest"; training?: "before" | "after" }; sig?: string };
   // B186 (0.4.18): a planned meal that had a title and numbers but no foods, taken out of its slot, keeps its numbers
   gave?: { kcal: number; protein: number };
+  // B187 (0.4.19, src/clock.ts): counted by the clock from the plan, and nobody touched it since: it says As planned
+  asPlanned?: true;
+  // B187: cooked for a slot whose time is still ahead (status prepared): it counts when that time has passed
+  waits?: true;
+  // B187: the slot the cross took it out of (status not-used, no slot): that slot was not eaten on purpose, so the day can still
+  // be a full day for the measured burn, and the meal can say where it stood
+  outOf?: { date: string; slotId: string; name?: string; time?: string };
   // eaten for a slot of the plan (0.2.3, canvas S Today through the day): by the plan; a card without a slot is extra
   slot?: { date: string; slotId: string; name: string; time: string };
   // DT247 (0.3.96): a dish you said is the dessert of its meal
@@ -690,6 +698,8 @@ export function repairState(v: any): any {
   // B178 (0.3.202, board B178; Coach Milan, Go 29 November 2026, 11:58): in 0.3.201 I ate it wrote a card with no taste, and
   // the check below refused the whole stored copy at the next open. No taste is the empty answer, as every other way of
   // logging writes it; How was it? fills it later.
+  // B187 (0.4.19): a meal taken out of the plan in 0.4.18 with its numbers and no food gets its food (src/oneFood.ts)
+  if (Array.isArray(v.feedback)) for (const f of v.feedback) if (f?.gave && f.meal && Array.isArray(f.meal.items) && !f.meal.items.length) { const items = asOneFood(String(f.meal.title ?? ""), Number(f.gave.kcal) || 0, Number(f.gave.protein) || 0, f.createdAt); f.meal = { ...f.meal, items, portion: items[0].grams }; }
   if (Array.isArray(v.feedback)) for (const f of v.feedback) if (f && typeof f === "object" && (f.taste === undefined || f.taste === null)) f.taste = "";
   return v;
 }

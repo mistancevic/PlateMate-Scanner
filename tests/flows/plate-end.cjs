@@ -14,6 +14,7 @@
 // for a plate with a photo, as before. So every plate here is skyr, oats and a banana with a photo's foods joined (chicken
 // and rice, Add to my plate); the checks are the same ones, with that plate's name, weight and kcal.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
+// Changed by B187 (0.4.19, board Stories342): the meal on Today has a cross, which keeps it stored, in the place of Undo.
 const start = require("./plate157.cjs");
 const PORT = "3562";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -50,12 +51,12 @@ const PORT = "3562";
   ok(s.feedback.length === 1 && s.feedback[0].status === "eaten" && s.feedback[0].slot?.slotId === "dinner" && s.feedback[0].slot.date === "2026-11-15" && Math.round(s.feedback[0].meal.items.reduce((n, i) => n + i.grams, 0)) === 778, "D8: logged at once as today's dinner, all of it: no amount is asked");
   ok(/Logged: Skyr, Oats, Banana, Chicken breast & Rice is today's dinner, 1,055 kcal\. It's on Today\./.test(body), "D8: I land on Today and the message says what was logged and where");
   ok(s.items.length === 0, "D8: the Plate is empty");
-  ok(await p.locator(".meal-undo").count() === 1, "D9: the meal's card on Today has Undo");
-  await p.locator(".meal-undo").click(); await p.waitForTimeout(700);
+  const dinner = p.locator(".today-row").filter({ hasText: "Skyr, Oats, Banana" });
+  ok(await p.locator(".meal-undo").count() === 0 && await dinner.locator(".slot-x").count() === 1, "D9, changed by B187: the meal's card on Today has its cross, no Undo");
+  await dinner.locator(".slot-x").click(); await p.waitForTimeout(700);
   s = await h.st(p);
-  ok(s.feedback.length === 0 && s.items.length === 5 && !s.pick, "D9: Undo: the meal leaves Today; the plate is back on the Plate with no meal set");
-  ok(/Undone: Skyr, Oats, Banana, Chicken breast & Rice is back on your Plate\./.test(await h.body(p)), "D9: the message says so");
-  await h.tab(p, "Plate");
+  ok(s.feedback.length === 1 && s.feedback[0].status === "not-used" && !s.feedback[0].slot && s.feedback[0].meal.items.length === 5 && await dinner.count() === 0, "D9, changed by B187: the cross: the meal leaves Today and stays stored with its foods");
+  await p.context().close(); p = await joined();
   ok(/^Pick a day and a time slot\b/.test(await h.line(p)) && /Skyr[\s\S]*Oats[\s\S]*Banana/.test(await h.main(p)), "D9: on the Plate the foods are there again, No meal selected");
   // ---- D10: Save it
   ok(await p.locator(".step-head input").first().evaluate((e) => e.value === "" && e.placeholder === "Skyr, Oats, Banana, Chicken breast & Rice"), "D10: no name typed: the top shows the foods' name in grey, not Meal title");

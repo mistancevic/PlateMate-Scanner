@@ -3,6 +3,7 @@
 // else. A meal taken out, eaten or planned, stays stored with its foods, note, taste and photo, in no slot, and not in the bin.
 // The app is closed and opened after every new write (learned from B178): after the cross on an eaten meal, after the cross on a
 // planned meal, and after my plate is in. No account here; the account is in src/b186.test.ts.
+// Changed by B187 (0.4.19, board Stories342): a planned meal whose time has passed says As planned.
 const start = require("./plate157.cjs");
 const fs = require("node:fs"), path = require("node:path");
 const PORT = "3663", DAY = "2026-11-15", PNG = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "plate.jpg")).toString("base64");
@@ -87,17 +88,17 @@ const PORT = "3663", DAY = "2026-11-15", PNG = "data:image/jpeg;base64," + fs.re
   // ---- a planned meal of two dishes, and my plate next to a meal from before (stored by 0.4.17)
   const two = { [DAY]: {} };
   p = await h.open({ seed: (sd) => { const a = items(sd, "a", [["Salmon", 150]]), b = items(sd, "b", [["Banana", 120]]); two[DAY].dinner = { title: "Salmon + Banana", kcal: 420, protein: 34, source: "plate", items: [...a, ...b], portion: 270, dishes: [{ title: "Salmon", kcal: 312, protein: 33, source: "plate", n: 1 }, { title: "Banana", kcal: 108, protein: 1, source: "plate", n: 1 }] }; two[DAY].lunch = { title: "Oats", kcal: 222, protein: 8, source: "plate", items: items(sd, "o", [["Oats", 60]]), portion: 60 }; }, planned: two }); await pen(p); c = await cards(p);
-  ok(c.length === 5 && /^Lunch, 13:45 Oats Planned/.test(c[1]) && /^Dinner, 20:00 Salmon Planned · 312/.test(c[2]) && /^Dinner, 20:00 Banana Planned · 108/.test(c[3]), "B186 AC1: two planned dishes are two cards; a planned meal whose time has passed still shows: " + JSON.stringify(c));
+  ok(c.length === 5 && /^Lunch, 13:45 Oats ✓ As planned · 225/.test(c[1]) && /^Dinner, 20:00 Salmon Planned · 312/.test(c[2]) && /^Dinner, 20:00 Banana Planned · 108/.test(c[3]), "B186 AC1: two planned dishes are two cards; changed by B187: a planned meal whose time has passed says As planned: " + JSON.stringify(c));
   await x(p, "Salmon"); s = await h.st(p);
-  ok(day(await h.plan(p)).dinner?.title === "Banana" && day(await h.plan(p)).dinner.items.length === 1 && s.feedback.length === 1 && s.feedback[0].meal.title === "Salmon" && s.feedback[0].meal.items[0].grams === 150, "B186 AC3: the cross on one dish leaves the other in the plan, and the one taken out is stored");
+  ok(day(await h.plan(p)).dinner?.title === "Banana" && day(await h.plan(p)).dinner.items.length === 1 && s.feedback.length === 2 && s.feedback.find((f) => f.meal.title === "Salmon").status === "not-used" && s.feedback.find((f) => f.meal.title === "Salmon").meal.items[0].grams === 150, "B186 AC3: the cross on one dish leaves the other in the plan, and the one taken out is stored");
   await x(p, "Banana"); await done(p); p = await reopen(p);
-  ok(!day(await h.plan(p)).dinner && (await h.st(p)).feedback.length === 2, "B186 AC6: both out, closed and opened: both stored"); await p.close();
+  ok(!day(await h.plan(p)).dinner && (await h.st(p)).feedback.length === 3, "B186 AC6: both out, closed and opened: both stored"); await p.close();
 
-  // ---- what I ate by the plan (I ate it on Today leaves the meal in the plan): one cross, and the slot is open
+  // ---- what counts by the plan (the clock leaves the meal in the plan): one cross, and the slot is open
   const by = { [DAY]: {} };
   p = await h.open({ seed: (sd) => { by[DAY].lunch = { title: "Oats", kcal: 222, protein: 8, source: "plate", items: items(sd, "o", [["Oats", 60]]), portion: 60 }; }, planned: by });
-  await h.tab(p, "Today"); await p.getByRole("button", { name: /^I ate it/ }).first().click(); await p.waitForTimeout(900); await h.tab(p, "Plate"); await pen(p); c = await cards(p);
-  ok(/^Lunch, 13:45 Oats ✓ Eaten/.test(c[1]) && c.length === 4, "a planned meal I ate shows once, as eaten: " + c[1]);
+  await h.tab(p, "Today"); await p.waitForTimeout(900); await h.tab(p, "Plate"); await pen(p); c = await cards(p);
+  ok(/^Lunch, 13:45 Oats ✓ As planned/.test(c[1]) && c.length === 4, "a planned meal that counts shows once: " + c[1]);
   await x(p, "Oats"); c = await cards(p); s = await h.st(p);
   ok(c[1] === "Lunch, 13:45 Not eaten" && !day(await h.plan(p)).lunch && s.feedback.length === 1 && s.feedback[0].status === "not-used", "B186 AC3: one cross and the slot is open, the meal stored once: " + JSON.stringify([c[1], ids(s)]));
   await done(p); p = await reopen(p); ok((await h.st(p)).feedback.length === 1 && !day(await h.plan(p)).lunch, "closed and opened: the same"); await p.close();

@@ -8,6 +8,7 @@
 // Changed by B183 (0.4.9, board Stories327, B183.2a; Coach Milan's Go, 12 December 2026, 22:39): the rows have their
 // picture again, 44 px. A cook's row: the cook's own photo, else the recipe's picture (AC4); a dish with no picture: the
 // knife-and-fork tile (AC5).
+// Changed by B187 (0.4.19, board Stories342): a dish cooked for Lunch stands in Lunch as planned or eaten, by the clock; Ready to eat is gone.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -42,28 +43,28 @@ seed.meals = [
   };
   const toEnd = async (p) => { for (let i = 0; i < 25 && !(await p.locator(".cook-to-eat").count()); i++) { const s1 = p.getByRole("button", { name: /Step 1 ›/ }).first(); if (await s1.count()) await s1.click(); else await p.locator(".cook-mode").getByRole("button", { name: /^Next ›|^Done/ }).first().click(); await sleep(300); } };
   const today = async (p) => { await p.goto(`${U}/today`); await sleep(1500); };
-  const pic = (p) => p.locator(".today-row.next-cook").evaluate((c) => { const i = c.querySelector("img.meal-thumb"); return { img: i ? i.getAttribute("src") : null, blank: !!c.querySelector(".recipe-tile-blank"), text: c.innerText.replace(/\s+/g, " ") }; });
+  const pic = (p) => p.locator(".today-row").filter({ hasText: /^Lunch/ }).first().evaluate((c) => { const i = c.querySelector("img.meal-thumb"); return { img: i ? i.getAttribute("src") : null, blank: !!c.querySelector(".recipe-tile-blank"), text: c.innerText.replace(/\s+/g, " ") }; });
+  const CE = require("./cook-eat.cjs");
   try {
     // ---- AC1 ----
     let { ctx, p } = await start("m-pic"); await toEnd(p); await p.locator(".cook-to-eat").click(); await sleep(1200); await today(p);
     let x = await pic(p);
-    ok(x.img === PHOTO && /^Lunch, .* (Cooked, ready to eat|Ready to eat)/.test(x.text), "B174 AC1, changed by B183 AC4: after Cooked ›, lunch's row on Today says the dish and Ready to eat, with the recipe's photo: " + x.text.slice(0, 80));
+    ok(x.img === PHOTO && /^Lunch, .* (Planned|As planned|Eaten)/.test(x.text), "B174 AC1, changed by B183 AC4 and B187: after Cooked ›, lunch's row on Today is the dish, with the recipe's photo: " + x.text.slice(0, 80));
     await ctx.close();
     // ---- AC2 ----
     ({ ctx, p } = await start("m-pic")); await toEnd(p);
     await p.locator(".cook-meal-take").click(); await p.locator(".pp-camera input").setInputFiles(path.resolve(__dirname, "plate.jpg")); await sleep(1200);
     const mine = await p.locator(".cook-meal-shot img").getAttribute("src");
     await p.locator(".cook-to-eat").click(); await sleep(1200); await today(p);
-    await p.locator(".today-row.next-cook .today-row-act").click(); await sleep(1500);
-    const asked = p.locator(".eat-ask, .open-which"); if (await asked.count()) { await asked.locator(".pcal-row").first().click(); await sleep(1500); }
-    await p.locator(".today-meals .today-row.is-eaten .today-row-text").first().click(); await sleep(900);
+    { const st = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback); ok(st.length === 1 && st[0].slot.slotId === "lunch", "B187 AC6: one meal, lunch's"); }
+    await CE.byClock(p); await p.locator(".today-meals .today-row.is-eaten .today-row-text").first().click(); await sleep(900);
     const shown = await p.locator(".past-meal img").evaluateAll((is) => is.map((i) => i.getAttribute("src")));
     ok(!!mine && shown.includes(mine) && !shown.includes(PHOTO), "B174 AC2, changed by DT373: a photo of my meal taken on the cook's last screen stays with the meal: the eaten lunch shows mine, not the recipe's");
     await ctx.close();
     // ---- AC3 ----
     ({ ctx, p } = await start("m-bare")); await toEnd(p); await p.locator(".cook-to-eat").click(); await sleep(1200); await today(p);
     x = await pic(p);
-    ok(x.img === null && x.blank && /Ready to eat|Cooked/.test(x.text), "B174 AC3, changed by B183 AC5: a dish with no picture: the knife-and-fork tile");
+    ok(x.img === null && x.blank && /Planned|As planned|Eaten/.test(x.text), "B174 AC3, changed by B183 AC5: a dish with no picture: the knife-and-fork tile");
     await ctx.close();
     // ---- AC4 ----
     ({ ctx, p } = await start("m-pic"));

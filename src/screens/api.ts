@@ -236,7 +236,7 @@ export interface AppApi {
   renameMeal: (id: string, title: string) => void;
   renamePlate: (title: string) => void;
   // Recipes, Open (0.2.3): the recipe on the Plate with its name as the title, nothing decided yet
-  openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan" }) => void;
+  openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan"; slot?: Filling }) => void;
   // DT174 (0.3.16): Cook it as written: the Plate takes the recipe as it is and goes straight to Make
   cookNow: boolean;
   // DT214 (0.3.53, board Stories162): the cook. startCook makes the plate as it is the cook's; goOnCook brings you back to where
@@ -281,6 +281,9 @@ export interface AppApi {
   // Chef Mealan's pictures (0.2.18, board IM, IM11): the day's count, the recipe being drawn, Draw a picture
   cover: { count: { used: number; limit: number } | null; drawing: string | null; draw: (meal: Meal) => void; refresh: () => void };
   fill: (date: string, slotId: string, meal: import("../planned").PlannedMeal | null) => void;
+  // B187 (0.4.19): the cross on a meal, eaten (cardId) or planned (k: which dish of it), and the end of a cook in a slot
+  takeOut: (x: { date: string; slotId: string; cardId?: string | null; k?: number | null }) => void;
+  cookedInSlot: (card: Feedback, slot: { date: string; slotId: string; name: string; time: string } | null, live: string | null, mine: boolean) => string;
   filling: Filling | null;
   setFilling: (f: Filling | null) => void;
   fillOnPlate: (f: Filling, meal?: Meal | null, title?: string, from?: "plan") => void;

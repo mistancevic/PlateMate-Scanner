@@ -118,7 +118,7 @@ export function ClientToday({ p, row, head, suggest, today }: { p: AppApi; row: 
       <section className="card cv-days" aria-label={w("client.namesDay", { name })}>
         <b>{longDay(today)}</b>
         {l ? <small className="muted">{l.target ? w("client.dayOfTarget", { kcal: Math.round(l.kcal).toLocaleString(numLocale()), target: l.target.kcal.toLocaleString(numLocale()), protein: l.protein, proteinTarget: l.target.protein }) : w("client.dayKcal", { kcal: Math.round(l.kcal).toLocaleString(numLocale()) })}</small> : <small className="muted">{w("client.nothingToday", { name })}</small>}
-        {l?.slots.map((s) => <div key={s.name} className="cv-day"><b>{s.name} {s.time}</b><small>{s.eaten ?? s.planned ?? w("client.nothingPlanned")}{s.eaten ? ` · ${w("client.eaten")}` : s.planned ? ` · ${w("client.planned")}` : ""}{s.mark !== "open" && s.mark !== "plan" ? ` · ${MARK[s.mark] ? w(MARK[s.mark]) : "undefined"}` : ""}</small></div>)}
+        {l?.slots.map((s) => <div key={s.name} className="cv-day"><b>{s.name} {s.time}</b><small>{s.eaten ?? s.planned ?? w("client.nothingPlanned")}{s.eaten ? ` · ${w(s.clock ? "clientweek.asPlanned" : "client.eaten")}` : s.planned ? ` · ${w("client.planned")}` : ""}{s.mark !== "open" && s.mark !== "plan" ? ` · ${MARK[s.mark] ? w(MARK[s.mark]) : "undefined"}` : ""}</small></div>)}
         {l?.training && <small className="muted cv-note">{w("client.training", { what: l.training })}</small>}
       </section>
       <section className="card cv-suggest" aria-label={w("client.suggest")}>

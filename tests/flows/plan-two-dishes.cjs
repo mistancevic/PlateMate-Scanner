@@ -16,6 +16,7 @@
 // Changed by B186 (0.4.18, board Stories341; Coach Milan, Go 20 December 2026): the question Replace it or Add as another dish is gone from the sheet
 // Plan it; D4, D6 and the question for an eaten meal went with it. Two dishes stored in one slot by an earlier release stay, and this walks
 // through what reads them (D5), and through the two cards the sheet shows for them.
+// Changed by B187 (0.4.19, board Stories342): Today shows each dish of a planned meal as a card of its own, and both count when the time has passed.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -80,10 +81,10 @@ const PORT = "3563";
   p = await h.open({ foods: [], time: "2026-11-16T12:00:00+01:00", planned: { "2026-11-16": { lunch: m } } });
   await h.tab(p, "Today");
   body = await h.body(p);
-  ok(/Rice & Chicken breast \+ Skyr, Oats & Banana/.test(body), "D5: Today shows the meal with both dishes");
-  await p.locator(".today-row").filter({ hasText: /^Lunch/ }).getByRole("button", { name: /^I ate it/ }).first().click(); await p.waitForTimeout(800); // changed by DT373: the meal's row
+  ok(await p.locator(".today-row.is-planned").filter({ hasText: /^Lunch/ }).count() === 2 && /Rice & Chicken breast/.test(body) && /Skyr, Oats & Banana/.test(body), "D5, changed by B187: Today shows both dishes of the meal, a card each with its own cross");
+  await p.clock.setSystemTime(new Date("2026-11-16T13:46:00+01:00")); await p.evaluate(() => window.dispatchEvent(new Event("focus"))); await p.waitForTimeout(800);
   let s = await h.st(p);
-  ok(s.feedback.length === 1 && s.feedback[0].meal.items.length === 5 && s.feedback[0].slot?.slotId === "lunch", "D5: I ate it on Today logs both dishes' foods as that lunch");
+  ok(s.feedback.length === 2 && s.feedback.reduce((n, f) => n + f.meal.items.length, 0) === 5 && s.feedback.every((f) => f.status === "eaten" && f.slot?.slotId === "lunch"), "D5, changed by B187: 13:46: both dishes count as that lunch, with all their foods");
   // a dish taken out again on Plan
   await p.context().close();
   p = await h.open({ foods: [], planned: { "2026-11-16": { lunch: m } } });

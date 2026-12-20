@@ -12,7 +12,9 @@ import { w, wn, mealName, numText } from "./words";
 import { getLang } from "./lang";
 
 export type SlotMark = "plan" | "swapped" | "skipped" | "missed" | "open";
-export type SlotLine = { name: string; time: string; planned: string | null; eaten: string | null; mark: SlotMark; kcal: number; protein: number };
+export type SlotLine = { name: string; time: string; planned: string | null; eaten: string | null; mark: SlotMark; kcal: number; protein: number;
+  // B187 (0.4.19): counted by the clock and nobody touched it: the coach reads As planned
+  clock?: true };
 export type DayLine = {
   date: string; when: "past" | "today" | "future";
   planned: number; byPlan: number; swapped: number; skipped: number; missed: number; open: number;
@@ -23,24 +25,30 @@ export type DayLine = {
 };
 const n = (f: Feedback) => { const a = aggregate(f.meal.items); return { kcal: Math.round(a.calories ?? 0), protein: Math.round(a.protein ?? 0) }; };
 
-export function dayLineOf(o: { date: string; today: string; slots: Slot[]; held: Record<string, PlannedMeal> | undefined; logged: Feedback[]; target: { kcal: number; protein: number } | null; training: string | null }): DayLine {
+// what was eaten is the meal the plan held there, or a dish of it
+export const asPlannedIn = (h: PlannedMeal, f: Feedback) => [h, ...(h.dishes ?? [])].some((m) => (m.mealId && f.meal.id ? m.mealId === f.meal.id || m.mealId === f.recipeId : f.meal.title === m.title));
+
+export function dayLineOf(o: { date: string; today: string; slots: Slot[]; held: Record<string, PlannedMeal> | undefined; logged: Feedback[]; target: { kcal: number; protein: number } | null; training: string | null; out?: Feedback[] }): DayLine {
   const when = o.date < o.today ? "past" : o.date === o.today ? "today" : "future";
   const rec = dayRecord(o.slots, o.held, when === "future" ? [] : o.logged, o.date);
-  const eatenBy = new Map(rec.eaten.map((f) => [f.slot!.slotId, f]));
-  const slots: SlotLine[] = [];
+  const slots: SlotLine[] = []; let crossed = 0;
   for (const s of o.slots) {
-    const h = o.held?.[s.id], e = eatenBy.get(s.id);
+    // B187 (0.4.19): a slot can hold more than one meal (each dish of the plan counts as its own); the line is all of them
+    const h = o.held?.[s.id], es = rec.eaten.filter((f) => f.slot!.slotId === s.id), e = es[0];
+    // B187: taken out with the cross, and nothing else eaten there: not eaten on purpose, as a skipped meal was
+    const x = !h && !e && when !== "future" ? o.out?.find((f) => f.status === "not-used" && f.outOf?.date === o.date && f.outOf.slotId === s.id) : undefined;
+    if (x) { crossed++; slots.push({ name: s.name, time: s.time, planned: x.meal.title, eaten: null, mark: "skipped", ...n(x) }); continue; }
     if (!h && !e) continue;
-    const swapped = !!(e && h && h.mealId && e.meal.id && h.mealId !== e.meal.id) || !!(e && h && !h.mealId && e.meal.title !== h.title);
+    const swapped = !!h && es.length > 0 && !es.some((f) => asPlannedIn(h, f));
     const mark: SlotMark = e ? (swapped ? "swapped" : "plan") : h?.skipped ? "skipped" : when === "past" ? "missed" : "open";
-    const nums = e ? n(e) : { kcal: Math.round(h?.kcal ?? 0), protein: Math.round(h?.protein ?? 0) };
-    slots.push({ name: s.name, time: s.time, planned: h?.title ?? null, eaten: e ? e.meal.title : null, mark, ...nums });
+    const nums = e ? es.map(n).reduce((a, b) => ({ kcal: a.kcal + b.kcal, protein: a.protein + b.protein })) : { kcal: Math.round(h?.kcal ?? 0), protein: Math.round(h?.protein ?? 0) };
+    slots.push({ name: s.name, time: s.time, planned: h?.title ?? null, eaten: e ? es.map((f) => f.meal.title).join(" + ") : null, mark, ...nums, ...(e && es.every((f) => f.asPlanned) ? { clock: true as const } : {}) });
   }
   const count = (m: SlotMark) => slots.filter((x) => x.mark === m).length;
   const target = o.target ? { kcal: Math.round(o.target.kcal), protein: Math.round(o.target.protein) } : null;
   const lived = when === "past" && livedByPlan({ planned: rec.planned, open: rec.open.length, kcal: rec.kcal, protein: rec.protein }, target).lived;
   const line: DayLine = {
-    date: o.date, when, planned: rec.planned, byPlan: count("plan"), swapped: count("swapped"), skipped: count("skipped"), missed: count("missed"), open: count("open"),
+    date: o.date, when, planned: rec.planned + crossed, byPlan: count("plan"), swapped: count("swapped"), skipped: count("skipped"), missed: count("missed"), open: count("open"),
     kcal: Math.round(rec.kcal), protein: Math.round(rec.protein), target, lived, slots,
     extras: rec.extras.map((f) => ({ title: f.meal.title, ...n(f) })), training: o.training, slotCount: o.slots.length,
   };

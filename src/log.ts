@@ -48,6 +48,7 @@ export type LogEvent =
   // covers and Members (0.2.15, Milan 16 October 2026, 19:23): the numbers that decide drawn or realistic, later
   | "same_photo"     // DT285: the same photo already a meal of that day: data.how = update | both
   | "past_meal"      // DT284: a past meal changed or deleted: data.did = change | delete
+  | "took_out"       // B187 (0.4.19): a meal taken out with the cross: data.how = as_planned | eaten | ahead
   | "cover"          // data.how = drawn (Chef Mealan drew a cover) | real (a real photo replaced a drawn cover)
   | "members"        // data.how = open | make | keep | share
   // a recipe from a screenshot or a link (0.2.16, board IM)

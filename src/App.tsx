@@ -13,6 +13,8 @@ import { endTravel, daysAway, sinceWords, placeName as travelPlace, kitchenName,
 import { idleOut, lastOpen, markOpen, setIdleOut } from "./idle";
 import { servingsOf } from "./pilot";
 import * as cooking from "./cooking";
+import { byTheClock, clockFrom, cookedInSlot, keepCook, outWaiting, settlePlan, settleState, slotOfCook, touched } from "./clock";
+import { takeOut as takeOutIn } from "./slotState";
 import { recordOf, followed, secondDish, stillSame } from "./dishes";
 import { recipeLangOf, trProblems, offerFrom, TR_V } from "./recipeLang";
 // DT242 (0.3.96): an answer lost on the way, not one the server gave: no signal, or the browser stopped it while away
@@ -91,6 +93,7 @@ import { installBack, pushTab, startTab, tabOfPath, useBack, pathOfTab, MENU_PAT
 import { clearKept } from "./kept";
 // DT168: which account this phone's data belongs to
 const PHONE_OWNER = "chefmealan-phone-owner";
+const minuteNow = () => { return Math.floor(Date.now() / 60_000); };
 import { RecipePage, RecipesPage, type MemberTools } from "./screens/RecipePages";
 import { logPhoto, photosOf, withPhotos, withoutStored, looseIn, loosePhotosOf, sig, fileOf, keyOf, isPreview, isOrphan, mayDropPhoto, storeOk, storeAll, storePut, storeDel, storeClear, photosWanted, realPhotosOf, isDrawn, recipePhotosOf, withRecipePhotos, recipeHasPhotos } from "./photos";
 import { coversFromCooks, needsCover, cardHasPhoto } from "./covers";
@@ -315,6 +318,9 @@ export default function App() {
     [where, setWhere] = useState<Food | null>(null),
     // what the chat opened for (0.2.4): "fill" shows the day filled at once
     [talkAsk, setTalkAsk] = useState<"fill" | "plate" | "around" | { q: string } | null>(null),
+    // B187 (0.4.19): the minute the clock shows, and whether the account's records were read (src/clock.ts)
+    [clockTick, setClockTick] = useState(minuteNow),
+    [recordsRead, setRecordsRead] = useState(false),
     // the slots' meals (0.2.2) and the slot a plate is being made for
     [planned, setPlannedState] = useState<Planned>(() => refreshPlanned(getPlanned(), state.meals)),
     [filling, setFilling] = useState<Filling | null>(null),
@@ -531,6 +537,7 @@ export default function App() {
       setCloudStatus({ ok: true, text: w("app.savedRecords", { why: explainCloudError(e) }), at: new Date().toISOString() });
     } finally {
       r.running = false;
+      if (pull) setRecordsRead(true); // B187: read, or not reachable: the clock counts from what is here
       if (r.again) { const p = r.againPull; r.again = false; r.againPull = false; void syncRecords(p); }
     }
   };
@@ -864,6 +871,7 @@ export default function App() {
         // never send this phone's copy over the account before the account was read: open on the phone's copy,
         // keep what is changed here, and try the account again in half a minute
         localMode.current = true;
+        setRecordsRead(true);
         setError(w("app.couldNotReach", { why }));
         setProfileReady(true);
         setTimeout(() => setLoadTry((n) => n + 1), 30000);
@@ -1054,7 +1062,7 @@ export default function App() {
       if (!(held && Object.keys(held).length) && !logged.length) continue;
       const t = numbersOfDate(d), pd = dayFor(personal, d)?.day;
       const training = pd && pd.kind !== "rest" ? `${planLineOf({ ...pd, when: undefined, pe: false }).toLowerCase()}${pd.minutes ? `, ${pd.minutes} min` : ""}` : null;
-      out[key] = dayLineOf({ date: key, today, slots, held, logged, target: t ? { kcal: t.kcal, protein: t.protein } : null, training });
+      out[key] = dayLineOf({ date: key, today, slots, held, logged, target: t ? { kcal: t.kcal, protein: t.protein } : null, training, out: state.feedback.filter((f) => f.outOf?.date === key) });
     }
     return out;
   }
@@ -1204,7 +1212,9 @@ export default function App() {
     open(); document.addEventListener("visibilitychange", open);
     return () => document.removeEventListener("visibilitychange", open);
   }, []);
-  const activitySig = `${state.feedback.length}|${state.feedback.map((f) => f.createdAt).join(",").length}|${JSON.stringify(planned).length}|${(personal.weighIns ?? []).length}`;
+  // B187: what the clock counted is not me doing something
+  const mineOnly = state.feedback.filter((f) => !f.asPlanned);
+  const activitySig = `${mineOnly.length}|${mineOnly.map((f) => f.createdAt).join(",").length}|${JSON.stringify(planned, (k, v) => (k === "settled" ? undefined : v)).length}|${(personal.weighIns ?? []).length}`;
   const activitySeen = useRef<string | null>(null);
   useEffect(() => {
     if (activitySeen.current === null) { activitySeen.current = activitySig; return; }
@@ -1212,13 +1222,42 @@ export default function App() {
     activitySeen.current = activitySig;
     if (markActive()) setActivityTick((n) => n + 1);
   }, [activitySig]);
+  // B187 (0.4.19, board Stories342; product model 3.9, R9): the clock decides (src/clock.ts). A meal whose slot's time has passed
+  // gets its record and counts. With an account this waits until the account's records were read, so a meal another phone logged
+  // in that slot is seen first.
+  useEffect(() => {
+    const look = () => setClockTick(minuteNow());
+    const t = setInterval(look, 10_000), vis = () => { if (document.visibilityState === "visible") look(); };
+    document.addEventListener("visibilitychange", vis); window.addEventListener("focus", look);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", vis); window.removeEventListener("focus", look); };
+  }, []);
+  const slotsFor = (date: string) => slotsOn(lifestyleOf(personal), personal.timesOn, date);
+  const clockReady = !cloudEnabled || (authReady && (!user || recordsRead));
+  useEffect(() => {
+    if (!clockReady) return;
+    const x = byTheClock(state.feedback, planned, { from: clockFrom(), now: new Date(), slotOf: (date, id) => slotsFor(date).find((s) => s.id === id) ?? null, dayType: dayModeOf(personal) === "each" && day.type ? day.type : undefined });
+    if (!x) return;
+    setState((s) => settleState(s, x));
+    if (x.plan.length) setPlannedState((prev) => { const next = settlePlan(prev, x); storePlanned(next); return next; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clockReady, clockTick, state.feedback, planned, personal]);
+  // a cook that waits for I ate it and has its meal (from before 0.4.19, from Saved for later, or given its meal in the Plan):
+  // it ends by itself into that meal, as Cooked does now. Tried once per cook
+  const cookClosed = useRef("");
+  useEffect(() => {
+    const c = state.cook;
+    if (!clockReady || !c || c.inView || c.stage !== "eat" || menuTrail.length || (tab !== "home" && tab !== "plan")) return;
+    const key = `${c.id}|${c.plate?.pick ?? ""}`; if (cookClosed.current === key || !slotOfCook(c, slotsFor)) return;
+    cookClosed.current = key; cooking.backAfterCook(tab); screenProps.goOnCook();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clockReady, state.cook, tab, menuTrail.length]);
   // DT246 (0.3.96, board Stories182; Coach Milan 6 November 10:30 and 10:31, a): a plate already recorded follows into its
   // meal: the foods, the amounts and the name the Plate shows are what that meal shows
   const recordNow = recordOf(state.feedback, state);
   useEffect(() => {
     if (!recordNow) return;
-    const next = followed(recordNow, state.items, state.title);
-    if (next) setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === next.id ? next : f)) }));
+    // B187: read against the meal as it stands at the write, so a cook that ends in the same moment keeps its photos on it
+    if (followed(recordNow, state.items, state.title)) setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === recordNow.id ? followed(f, state.items, state.title) ?? f : f)) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recordNow?.id, state.items, state.title]);
   async function api(url: string, body?: unknown) {
@@ -1654,7 +1693,7 @@ export default function App() {
   function dessertKcal(): number {
     const day = todayKcalOf(); if (!day) return 300;
     const todayStr = new Date().toDateString();
-    const eaten = state.feedback.filter((f) => f.status !== "not-used" && new Date(f.createdAt).toDateString() === todayStr)
+    const eaten = state.feedback.filter((f) => f.status !== "not-used" && !f.waits && new Date(f.createdAt).toDateString() === todayStr)
       .reduce((a, f) => a + f.meal.items.reduce((t, i) => t + ((i.food.calories ?? 0) * i.grams) / 100, 0), 0);
     return Math.max(100, Math.min(Math.round(day * 0.1), Math.max(100, day - eaten)));
   }
@@ -2041,7 +2080,7 @@ export default function App() {
     },
     eatenTodayKcal: (() => {
       const today = new Date().toDateString();
-      return state.feedback.filter((f) => f.status !== "not-used" && new Date(f.createdAt).toDateString() === today)
+      return state.feedback.filter((f) => f.status !== "not-used" && !f.waits && new Date(f.createdAt).toDateString() === today)
         .reduce((s, f) => s + f.meal.items.reduce((t, i) => t + ((i.food.calories ?? 0) * i.grams) / 100, 0), 0);
     })(),
     dayName: dayModeOf(personal) === "each" && day.type ? dayNameOf(day.type) : w("tab.today"),
@@ -2549,11 +2588,11 @@ export default function App() {
     openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null),
     // DT379 (0.4.14, AC8 to AC12): a recipe onto the Plate: a plate of its own at once, the plate before kept, and Put them
     // together in the message. Prepare it never touches my plate: it is set aside and is back when preparing closes
-    openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan" }) => {
+    openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan"; slot?: Filling }) => {
       if (opts?.cook) {
         const back = state.meals.some((m) => m.id === meal.id) ? meal.id : undefined;
         setState((s) => plateAside(s, { recipeId: plateRecipeId, back })); if (state.items.length) setPickState(null); setPlateAsk(null);
-        openOnPlateNow(meal, true); return;
+        openOnPlateNow(meal, true); if (opts.slot) setFilling(opts.slot); /* B187 (AC6): prepared from its slot, it is that meal */ return;
       }
       if (!isItNow(meal)) startNewPlate({ did: "dish", dish: meal.title, join: joinAsDish(meal, uid) });
       openOnPlateNow(meal);
@@ -2629,7 +2668,32 @@ export default function App() {
       if (changed) { storePlanned(next); setPlannedState(next); }
     },
     // from the latest state, so several fills in one go (Put them in the plan, 0.2.4) all land
-    fill: (date: string, slotId: string, meal: PlannedMeal | null) => setPlannedState((prev) => { const next = withPlanned(prev, date, slotId, meal); storePlanned(next); return next; }),
+    // B187: a meal put in a slot of a day before the clock counted is me saying it now, so it counts (late)
+    fill: (date: string, slotId: string, given: PlannedMeal | null) => {
+      const meal0 = keepCook(stateRef.current.feedback, date, slotId, given);
+      const meal = meal0 && date < clockFrom() && !meal0.late ? { ...meal0, late: true as const } : meal0;
+      setPlannedState((prev) => { const next = withPlanned(prev, date, slotId, meal); storePlanned(next); return next; });
+      setState((s) => outWaiting(s, date, slotId, meal));
+    },
+    // B187 (AC3): the cross on Today and in the Plan
+    takeOut: (x: { date: string; slotId: string; cardId?: string | null; k?: number | null }) => {
+      const entry = planned[x.date]?.[x.slotId] ?? null, ids = { card: uid(), meal: uid() }, at = new Date().toISOString(), st = stateRef.current;
+      const mine = (!!x.cardId && st.recorded?.cardId === x.cardId) || (!x.cardId && !!st.plannedAt && st.plannedAt.date === x.date && st.plannedAt.slotId === x.slotId);
+      const r = takeOutIn(st, entry, x, ids, at);
+      setState((s) => { const n = takeOutIn(s, entry, x, ids, at).state; return n.recorded && n.recorded.cardId === x.cardId ? { ...n, recorded: undefined } : n; });
+      if (r.entry !== undefined) screenProps.fill(x.date, x.slotId, r.entry);
+      // the plate on the Plate was this meal: it keeps its foods, and no meal is set
+      if (mine && !r.state.plannedAt) { setPick(null); setFilling(null); }
+      log("took_out", { how: x.cardId ? (st.feedback.find((f) => f.id === x.cardId)?.asPlanned ? "as_planned" : "eaten") : "ahead" });
+    },
+    // B187 (AC6): Cooked, for a meal in a slot: the cook's photos and answers go into that meal
+    cookedInSlot: (card: Feedback, slot: { date: string; slotId: string; name: string; time: string } | null, live: string | null, mine: boolean) => {
+      const entry = slot ? planned[slot.date]?.[slot.slotId] ?? null : null, now = new Date();
+      const r = cookedInSlot(stateRef.current, entry, card, { slot, live, mine, now });
+      setState((s) => cookedInSlot(s, entry, card, { slot, live, mine, now }).state);
+      if (slot && r.entry) screenProps.fill(slot.date, slot.slotId, r.entry);
+      return r.cardId;
+    },
     // DT379 (0.4.14, AC10): a meal from Plan onto the Plate: a plate of its own at once, the plate before kept. A slot with no
     // meal yet (Add what you ate) keeps it too; until 0.4.13 that emptied the plate with no word
     fillOnPlate: (f0: Filling, meal?: Meal | null, title?: string, from?: "plan") => {
@@ -2720,7 +2784,7 @@ export default function App() {
     deleteCard: (id: string, toBin = false) => { const fb = stateRef.current.feedback.find((f) => f.id === id); if (fb && toBin) binIt("cards", state.recorded?.cardId === id || stillSame(state.items, fb) ? apart(fb) : fb); // DT359: only the meal page's Delete goes to the bin; an undo or a replace does not
       setState((s) => deleteCardIn(s, id)); log("past_meal", { did: "delete" }); },
     setCardPhoto: (id: string, data: string) => {
-      setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...f, photo: data, photos: [...(f.photos ?? []), data] } : f)) }));
+      setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...touched(f), photo: data, photos: [...(f.photos ?? []), data] } : f)) }));
     },
     setCoverAsk: (id: string, v: "later" | "kept" | "used") => {
       setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...f, coverAsk: v } : f)) }));
@@ -2777,10 +2841,10 @@ export default function App() {
       const r = f ? state.meals.find((m) => m.id === f.recipeId) ?? state.meals.find((m) => m.id === f.meal?.id || m.title === f.meal?.title) : null;
       const sig = r ? recipeSig(r) : undefined;
       // DT214 v2 (0.3.53): the answer closes the cook: the strip goes, the card keeps it all
-      setState((s) => ({ ...s, ...(s.cook?.cardId === id ? { cook: undefined } : {}), feedback: s.feedback.map((x) => (x.id === id ? { ...x, carry: { how, at: new Date().toISOString(), ...(moment ? { moment } : {}), ...(sig ? { sig } : {}) } } : x)) }));
+      setState((s) => ({ ...s, ...(s.cook?.cardId === id ? { cook: undefined } : {}), feedback: s.feedback.map((x) => (x.id === id ? { ...touched(x), carry: { how, at: new Date().toISOString(), ...(moment ? { moment } : {}), ...(sig ? { sig } : {}) } } : x)) }));
     },
     shareCard: (id: string, reason: "look" | "ok" | "help") => {
-      setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...f, shared: { reason, at: new Date().toISOString() } } : f)) }));
+      setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...touched(f), shared: { reason, at: new Date().toISOString() } } : f)) }));
       notify(w("app.sharedWith", { coach: coachLabel(profile.coachName) }));
     },
     user, cloudEnabled, cloudStatus, profile: shownProf,

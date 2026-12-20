@@ -8,6 +8,7 @@
 // The checks name the acceptance criteria of the board (B150 AC1 to AC17).
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+// Changed by B187 (0.4.19, board Stories342): a day gone by has the card of the Plan: the slot with its time, the name, then Eaten with the time it was eaten.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -85,7 +86,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   ok(e.length === 1 && e[0].slot.date === "2026-11-14" && e[0].slot.slotId === "dinner" && day(e[0].createdAt) === "2026-11-14" && hm(e[0].createdAt) === "19:30", "B150 AC8: logged as eaten: one record, Saturday's dinner, on Saturday at 19:30");
   await p.locator("main button").filter({ hasText: /^Sat 14/ }).first().click(); await p.waitForTimeout(700);
   let sat = await h.main(p);
-  ok(/Grilled chicken with rice Dinner, 19:30/.test(sat) && !/Chicken rice bowl/.test(sat) && !/Dinner, \d\d:\d\d Nothing added/.test(sat), "B150 AC8: Saturday in the Plan shows my meal as Dinner, 19:30, and the planned Chicken rice bowl no longer asks");
+  ok(/Dinner, 19:30 Grilled chicken with rice ✓ Eaten 19:30/.test(sat) && !/Chicken rice bowl/.test(sat), "B150 AC8: Saturday in the Plan shows my meal as Dinner, 19:30, and the planned Chicken rice bowl no longer asks: " + sat.slice(sat.indexOf("What you ate"), sat.indexOf("What you ate") + 260));
   await p.locator("main button").filter({ hasText: /^Today 15/ }).first().click(); await p.waitForTimeout(700);
   ok(!/Grilled chicken with rice (Breakfast|Lunch|Dinner)/.test(await h.main(p)) && /Dinner, 20:00 Chicken rice bowl/.test(await h.main(p)) && (await eaten(p)).every((f) => f.slot.date !== "2026-11-15"), "B150 AC8: today shows nothing of it: its planned dinner is as it was");
   // ---- AC10: a meal of today, when I mean today
@@ -114,7 +115,7 @@ const hm = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Europ
   await p.goto(h.U + "/plan"); await p.waitForTimeout(1800);
   await p.locator("main button").filter({ hasText: /^Sat 14/ }).first().click(); await p.waitForTimeout(700);
   sat = await h.main(p);
-  ok(/Grilled chicken with rice Dinner, 20:00/.test(sat) && !/Chicken rice bowl/.test(sat) && !/Dinner, \d\d:\d\d Nothing added/.test(sat), "B150 AC12: after the app opens it is Saturday's dinner, and Saturday's planned dinner no longer asks");
+  ok(/Dinner, 20:00 Grilled chicken with rice ✓ Eaten/.test(sat) && !/Chicken rice bowl/.test(sat), "B150 AC12: after the app opens it is Saturday's dinner, and Saturday's planned dinner no longer asks");
   await p.locator("main button").filter({ hasText: /^Today 15/ }).first().click(); await p.waitForTimeout(700);
   ok(!/Grilled chicken with rice (Breakfast|Lunch|Dinner)/.test(await h.main(p)) && /Dinner, 20:00 Chicken rice bowl/.test(await h.main(p)), "B150 AC12: today's dinner is open again, with its planned Chicken rice bowl");
   // ---- AC13: a plate without a photo

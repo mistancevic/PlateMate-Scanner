@@ -9,6 +9,7 @@
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
 // Changed by B186 (0.4.18, board Stories341): each slot in the sheet Plan it is a card that says what it holds: Not eaten, Nothing planned, Now, or the meal.
+// Changed by B187 (0.4.19, board Stories342): the planned dinner counts when 20:00 has passed; there is no I ate it.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const { chromium } = require("playwright");
@@ -64,7 +65,7 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     await page.clock.setFixedTime(new Date("2026-10-18T20:30:00"));
     await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(400);
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(800);
-    await page.locator("main").getByRole("button", { name: /^I ate it/ }).first().click(); await page.waitForTimeout(1500);
+    await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(1500); // B187 (0.4.19): its time has passed, so it counts by itself
     await require("./cook-eat.cjs").how(page, { taste: "Good" }); await page.waitForTimeout(600);
     if (!/today/.test(page.url())) { await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(600); }
     // R5 (Milan 17:23 to 19:00, board RS13): which meal it was is its own line; By the plan is its mark
@@ -74,7 +75,7 @@ seed.items = []; seed.meals = []; seed.feedback = []; seed.goals = { ...seed.goa
     ok(/^Dinner\b/.test(nums) && /Eaten/.test(nums) && (await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback.find((f) => f.status === "eaten")?.slot?.slotId)) === "dinner", "Today counts it as dinner: " + nums);
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(600);
     // changed by DT371: the plate eaten on Today is no longer the plan's, and no meal is set on it (its foods stay; slice C)
-    { const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); ok(!st.plannedAt && !(st.recorded && st.recorded.live) && !st.pick, "after I ate it on Today, the plate on the Plate has no meal set again"); }
+    { const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1"))); ok(!st.plannedAt && st.recorded && st.recorded.live && st.recorded.cardId === st.feedback[0].id, "B187: the plate on the Plate is that dinner now; what I change on it goes on into it"); }
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }
   await b.close(); server.kill();

@@ -97,7 +97,6 @@
     "text": "I ate it ›",
     "gender": true
   },
-  "today.cookedReady": "Cooked, ready to eat",
   "today.cookingStep": "Cooking now · step {k} of {n}",
   "today.cookingNow": "Cooking now",
   "today.howWasIt": "How was it? ›",
@@ -343,7 +342,6 @@
   "plan.pdThatDay": "PD that day",
   "plan.whatYouAte": "What you ate",
   "plan.cookAgain": "Prepare it",
-  "plan.openIt": "Open ›",
   "served.mark": "Served",
   "served.keptHead": "Kept in Recipes, under Served",
   "served.name": "Name",
@@ -458,24 +456,6 @@
   "plan.nothingWasLoggedOnThis": "Nothing was logged on this day.",
   "plan.skipped": "Skipped",
   "plan.undo": "Undo",
-  "plan.iAteIt": {
-    "text": "I ate it",
-    "gender": true
-  },
-  "plan.iAteSomethingElse": {
-    "text": "I ate something else",
-    "gender": true
-  },
-  "plan.iSkippedIt": {
-    "text": "I skipped it",
-    "gender": true
-  },
-  "plan.nothingAdded": "Nothing added",
-  "plan.addWhatYouAte": "Add what you ate",
-  "plan.aDayBeforeTodayIs": {
-    "text": "A day before today is what you ate: it counts at its meal's time. Nothing to make, no rating asked.",
-    "gender": true
-  },
   "plan.notThisTime": "Not this time",
   "plan.tapAFoodOnceWhen": "Tap a food once when it is in the basket, twice for not this time.",
   "plan.thePlanChangedSinceThis": "The plan changed since this list was made",
@@ -518,7 +498,6 @@
   "plan.changedForThisDate": "Changed for this date",
   "plan.fromMyTrainingWeek": "From my Training week",
   "plan.makeAShoppingList": "Make a shopping list",
-  "plan.notAddedYet": "Not added yet",
   "plan.added": "Added · ",
   "plan.thisDayOnlyNoRecipe": "This day only. No recipe stands behind it.",
   "plan.lightForYou": "Light for you",
@@ -697,7 +676,7 @@
   "recipes.sharedWithCoach": "✓ Shared with {coach}",
   "recipes.shareWithCoach": "Share with {coach} ›",
   "recipes.whatShouldCoachDo": "What should {coach} do with it?",
-  "recipes.plannedForHint": "Planned for {day}'s {meal}. Change the foods or amounts for that day; the recipe stays as it is. Make it and I ate it come on {day}, on Today.",
+  "recipes.plannedForHint": "Planned for {day}'s {meal}. Change the foods or amounts for that day; the recipe stays as it is. It counts once its time has passed.",
   "recipes.goneByHint": "{day}'s {meal} is gone by: change it to what you ate, and it is added at {time}. The recipe stays as it is.",
   "recipes.isDeleted": "{title} is deleted.",
   "recipes.saveInMyRecipes": "Save in My recipes",
@@ -1358,7 +1337,7 @@
     "text": "I skipped it",
     "gender": true
   },
-  "make.plannedNotEatenOnIts": "Planned, not eaten. On its day it comes up on Today: tap I ate it then, and rate it if you like.",
+  "make.plannedNotEatenOnIts": "Planned. It counts once its time has passed.",
   "make.fitCalculatesTheAmountsWithout": "Fit calculates the amounts without the AI. Keep it as it is keeps yours.",
   "make.noSavedFoodsYetScan": "No saved foods yet. Scan or type one above.",
   "make.thisPlate": "This plate",
@@ -3091,7 +3070,6 @@
   "today.accept": "Accept",
   "today.andSep": "and",
   "today.nextHead": "Next: {meal}, {time}",
-  "today.asPlanned": "As planned · {kcal} kcal · {protein} g protein · {pd}",
   "today.eatenByPlan": "{meals} eaten, by the plan.",
   "today.fits": "fits",
   "today.travelling": "Travelling · {place}",
@@ -3808,7 +3786,6 @@
   "plan.whenWord.lateafternoon": "Late afternoon",
   "plan.fits": "fits",
   "plan.aDayLivedByThePlan": "✓ A day lived by the plan",
-  "plan.slotPlanned": "{meal}, {time} · planned",
   "plan.batchCook": "{title}: cook {cook}, for the {pieces} planned.",
   "plan.batchesOf": {
     "one": "{title}: one batch of {size}, for the {pieces} planned.",
@@ -5734,7 +5711,7 @@
   "recipe.markPaper": "On paper",
   "recipe.markLineCookedOn": "Cooked first on {date}, and weighed. The numbers come from labels and food tables.",
   "recipe.markLineCooked": "Cooked, and weighed. The numbers come from labels and food tables.",
-  "recipe.markLinePaper": "Calculated from labels and food tables, not cooked yet. Cook it once, tap I ate it, and it says From the kitchen.",
+  "recipe.markLinePaper": "Calculated from labels and food tables, not cooked yet. Cook it once, and it says From the kitchen.",
   "recipe.unit.portions": {
     "one": "serving",
     "other": "servings"
@@ -6101,7 +6078,6 @@
   "make.aPortion": "A portion",
   "today.eatenByThePlan": "✓ Eaten, by the plan",
   "today.changeOrDelete": "Change or delete ›",
-  "today.undone": "Undone: {title} is no longer logged.",
   "helper.dirGoal": "Better for my goal",
   "helper.dirProtein": "Another protein",
   "helper.dirCarbs": "Other carbs",
@@ -6305,7 +6281,7 @@
   "plate.didKept": "What you set stays as you set it.",
   "plate.didSame": "I see it the same way.",
   "plate.liveCounts": "This counts in {slot}. Your day is calculated again.",
-  "plate.livePlan": "This goes into {slot} in your plan. Nothing counts yet. Today will ask if you ate it.",
+  "plate.livePlan": "This goes into {slot} in your plan. It counts once its time has passed.",
   "plate.liveLooking": "Nothing counts. You are just looking.",
   "plate.liveBack": "Taken out again. Nothing counts. You are just looking.",
   "plate.liveEaten": "Eaten. Changes to this plate change this meal.",
@@ -6577,7 +6553,7 @@
   "plate.statusDraft": "Draft",
   "plate.statusSaved": "Saved",
   "plate.statusInPlan": "In Plan",
-  "plate.liveDraft": "Set for {slot}. It counts once you eat it.",
+  "plate.liveDraft": "Set for {slot}. It counts once its time has passed.",
   "open.draftOnPlate": "Draft on the Plate",
   "open.emptyThePlate": "Empty the plate",
   "open.cookedNoMeal": "Cooked at {time} · no meal yet",
@@ -6642,5 +6618,9 @@
   "plate.staysPlanned": "It stays in {meal} {day}, planned, with its {kcal} kcal and {protein} g protein.",
   "plate.staysEaten": "It stays in {meal} {day}, eaten, with its {kcal} kcal and {protein} g protein.",
   "plate.photoCheck": "This is what I see in your photo. The amounts are estimates. Check them, then add them to your plate.",
-  "plate.shortName": "{a}, {b} and {n} more"
+  "plate.shortName": "{a}, {b} and {n} more",
+  "today.byClock": "As planned",
+  "plan.byClock": "✓ As planned",
+  "clientweek.asPlanned": "As planned",
+  "today.takeOut": "Take it out: {title}, {meal}"
 }

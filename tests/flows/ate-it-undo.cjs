@@ -30,40 +30,38 @@ const PORT = "3505", U = `http://127.0.0.1:${PORT}`;
   };
   const cards = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).feedback);
   try {
-    // changed by DT373 (0.4.7, board Stories325): Next and its card are rows of Today's meals now; the next meal's row holds
-    // I ate it, and the row opens the meal (Change or delete was the card's way to it)
+    // changed by DT373 (0.4.7, board Stories325): Next and its card are rows of Today's meals now
+    // changed by B187 (0.4.19, board Stories342): I ate it, its Undo and the ✓ they carried are gone. A meal counts when its
+    // time has passed and says As planned with a ✓; before that it says Planned, with none; the cross is its one button
     let { ctx, page } = await open();
     const lunchRow = () => page.locator(".today-meals .today-row").filter({ hasText: /^Lunch/ }).first();
-    const ate = lunchRow().getByRole("button", { name: /^I ate it/ });
-    ok(await ate.count() === 1 && /Lunch, \d\d:\d\d · next/.test(await lunchRow().innerText()), "Next: the lunch's row says next and holds I ate it");
-    ok(await ate.locator("svg").count() === 0, "I ate it has no ✓");
-    ok(await page.locator("button.pill-primary").filter({ hasText: /I ate/ }).evaluateAll((xs) => xs.every((x) => !x.querySelector("svg"))), "no I ate it button on Today carries a ✓");
-    await ate.click(); await page.waitForTimeout(800);
-    const row = lunchRow();
-    ok(/Sarma with skyr/.test(await row.innerText()) && /Eaten 12:40/.test((await row.locator(".today-row-sub").innerText()).trim()), "the meal says ✓ Eaten 12:40");
-    ok(await row.getByRole("button", { name: "Undo" }).count() === 1, "on its row: Undo");
-    ok(await row.getByRole("button", { name: "Undo" }).evaluate((x) => x.getBoundingClientRect().height >= 32), "Undo is a button you can tap");
-    await row.getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(800);
-    ok((await cards(page)).length === 0 && await lunchRow().getByRole("button", { name: /^I ate it/ }).count() === 1, "Undo: nothing logged, lunch is next again");
-    await lunchRow().getByRole("button", { name: /^I ate it/ }).click(); await page.waitForTimeout(800);
-    await page.locator("nav button").filter({ hasText: /^Plan$/ }).click(); await page.waitForTimeout(600);
-    await page.locator("nav button").filter({ hasText: /^Today$/ }).click(); await page.waitForTimeout(800);
+    const later = async (page) => { await page.clock.setFixedTime(new Date("2026-11-12T13:50:00+01:00")); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(900); };
+    ok(/Lunch, \d\d:\d\d · next/.test(await lunchRow().innerText()) && /Planned · /.test(await lunchRow().innerText()) && await lunchRow().locator(".today-row-sub svg").count() === 0, "Next: the lunch's row says next and Planned, with no ✓");
+    ok(await page.locator("main").getByRole("button", { name: /I ate it|Undo/ }).count() === 0 && await lunchRow().locator("button").count() === 1, "no I ate it and no Undo on Today; the row has one button");
+    await later(page);
+    ok(/Sarma with skyr/.test(await lunchRow().innerText()) && /^As planned · /.test((await lunchRow().locator(".today-row-sub").innerText()).trim()) && await lunchRow().locator(".today-row-sub svg").count() === 1, "13:50: the meal says ✓ As planned");
+    const x = lunchRow().locator(".slot-x");
+    ok(await x.evaluate((e) => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.width >= 44; }) && /Sarma with skyr/.test(await x.getAttribute("aria-label")), "its cross is 44 px or more and says which meal it takes out");
     const row2 = lunchRow();
-    ok(await row2.getByRole("button", { name: "Undo" }).count() === 0 && /Eaten/.test(await row2.innerText()), "back on Today later: no Undo; the row says Eaten");
-    await row2.click(); await page.waitForTimeout(700);
+    await row2.locator(".today-row-text").click(); await page.waitForTimeout(700);
     const pm = page.locator(".past-meal");
     ok(/Sarma with skyr/.test(await pm.innerText()) && (await pm.locator(".pm-back").innerText()).trim() === "‹ Today" && await pm.getByRole("button", { name: "Change it" }).count() === 1, "the row opens the meal: ‹ Today, Change it");
     const del = pm.getByRole("button", { name: "Delete this meal" });
     ok(await del.evaluate((x) => x.classList.contains("pill") && getComputedStyle(x).borderTopWidth !== "0px" && x.getBoundingClientRect().height >= 44), "Delete this meal is a button with a border, 44 px or more");
     await del.click(); await page.waitForTimeout(200);
-    await pm.getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(800);
-    ok((await cards(page)).length === 0 && await page.locator(".past-meal").count() === 0 && await lunchRow().getByRole("button", { name: /^I ate it/ }).count() === 1, "deleted: back on Today, lunch is next again");
+    await pm.getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(900);
+    ok((await cards(page)).length === 0 && await page.locator(".past-meal").count() === 0 && /Pick a meal/.test(await lunchRow().innerText()), "deleted: back on Today, lunch is open, and the clock does not count it again");
+    await page.reload(); await page.waitForTimeout(1500);
+    ok((await cards(page)).length === 0 && /Pick a meal/.test(await lunchRow().innerText()), "closed and opened: it stays deleted");
     await ctx.close();
-    for (const [lang, width, re] of [["sr-Latn", 390, /Pojedeno u 12:40/], ["de", 360, /Gegessen um 12:40/]]) {
-      ({ ctx, page } = await open(lang, width));
-      await page.locator(".today-row.is-next .today-row-act").click(); await page.waitForTimeout(800);
+    // the cross: out of Today, stored
+    ({ ctx, page } = await open()); await later(page); await lunchRow().locator(".slot-x").click(); await page.waitForTimeout(900);
+    ok((await cards(page)).length === 1 && (await cards(page))[0].status === "not-used" && (await cards(page))[0].meal.items.length === 3 && /Pick a meal/.test(await lunchRow().innerText()), "the cross: lunch is open, and the meal stays stored with its foods");
+    await ctx.close();
+    for (const [lang, width, re] of [["sr-Latn", 390, /Kako je planirano · /], ["de", 360, /Wie geplant · /]]) {
+      ({ ctx, page } = await open(lang, width)); await later(page);
       const r = page.locator(".today-meals .today-row.is-eaten").first();
-      ok(re.test(await r.innerText()) && await r.locator("button.meal-undo").count() === 1 && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${lang}: ${re.source} with Undo, fits ${width} px`);
+      ok(re.test(await r.innerText()) && await r.locator(".slot-x").count() === 1 && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${lang}: ${re.source} with its cross, fits ${width} px`);
       await ctx.close();
     }
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }
