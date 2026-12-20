@@ -100,26 +100,32 @@ y = t.row(y, 7, "A meal of my day becomes a recipe", "", [
   ("b", "n-8a", "The meal", "new", N + "Add steps, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
   ("c", "n-4b", "Recipe builder", "new", "The same screen as 5b. The dinner stays in its day.")],
   ["Salmon &amp; Rice", "Add steps"])
+y = t.row(y, 8, "I plan a recipe from its page", "Salmon and rice are on the Plate", [
+  ("a", "n-7a", "Lentil soup", "new", "The recipe's page. I tap Plan it."),
+  ("b", "n-7b", "The sheet Plan it", "new", N + "the same sheet as from the Plate. Today another list unfolds here. I tap Dinner."),
+  ("c", "n-7c", "Dinner has it", "new", "The sheet stays open, as on the Plate, and shows what the slot holds. I tap Done."),
+  ("d", "q-d", "Lentil soup", "new", N + "I stay on the recipe's page. The Plan block says Dinner, Sunday, 20:00, with the pen. The soup is in the Plan, one portion, sized for me. I tap Plate."),
+  ("e", "q-e", "The Plate", "new", N + "Salmon and rice are still here, as I left them. Planning a recipe does not touch the Plate (Coach Milan 22:38).")],
+  ["Plan it", "Dinner", "Done", "Plate"])
 y = t.band(y, "New, second release: only what I keep", 7)
-y = t.row(y, 8, "I only wanted the numbers", "", [
+y = t.row(y, 9, "I only wanted the numbers", "", [
   ("a", "n-6a", "The Plate", "new", N + "no tag, and a + beside the menu. I tap it."),
   ("b", "n-6b", "An empty Plate", "new", N + "my plate waits in Saved for later, the block the Plate has today. It stays until I remove it. I tap Continue."),
   ("c", "n-6c", "It is back", "new", "As I left it. My recipes has nothing new."),
   ("d", "n-6d", "With more plates", "new", N + "the newest one shows, and Show all 3 opens the rest, so Add foods stays near the top.")],
   ["+", "Continue", None])
-y = t.row(y, 9, "A recipe for today, a bit different", "Salmon and rice are still on the Plate", [
-  ("a", "n-7a", "Lentil soup", "new", "The recipe's page. I tap Plan it."),
-  ("b", "n-7b", "The sheet Plan it", "new", N + "the same sheet as from the Plate. Today another list unfolds here. I tap Dinner."),
-  ("c", "n-7c", "Dinner has it", "new", "The sheet stays open, as on the Plate, and shows what the slot holds. I tap Done."),
-  ("d", "n-7d", "My portion, on the Plate", "new", N + "the Plate opens by itself, with Dinner set. One short message: my other plate waits in Saved for later. Under the name: changes here are for this meal only. I take the olive oil out."),
-  ("e", "n-7e", "For this meal", "new", N + "the note says the soup in My recipes stays as it is, with its ✕ and Undo. The Recipe builder block says the soup in My recipes stays as it is; Edit recipe opens the soup itself. I am not offered to make this portion a second recipe.")],
-  ["Plan it", "Dinner", "Done", "Swipe Olive oil to the right"])
-y = t.row(y, 10, "The Drafts I have already", "", [
+y = t.row(y, 10, "A recipe for today, a bit different", "Lentil soup is planned for Dinner; salmon and rice are on the Plate", [
+  ("a", "r-a", "The Plan", "same", "Dinner has Lentil soup. I tap it."),
+  ("b", "r-b", "Lentil soup, from the slot", "new", "The recipe's page as it opens from a slot today, without what moved to Recipe builder. I tap Change it on the Plate."),
+  ("c", "n-7d", "My portion, on the Plate", "new", N + "my portion of Dinner is on the Plate, with the Plan block filled. One short message: my other plate waits in Saved for later. Under the name: changes here are for this meal only. I take the olive oil out."),
+  ("d", "n-7e", "For this meal", "new", N + "the note says the soup in My recipes stays as it is, with its ✕ and Undo. The Recipe builder block says so too; Edit recipe opens the soup itself.")],
+  ["Lentil soup", "Change it on the Plate", "Swipe Olive oil to the right"])
+y = t.row(y, 11, "The Drafts I have already", "", [
   ("a", "n-9a", "My recipes, 0.4.19", "now", "A Draft the app filed by itself."),
   ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
   ["After the update"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "2800")); agreeH = int(os.environ.get("AGREE_H", "1660"))
+cardH = int(os.environ.get("CARD_H", "2800")); agreeH = int(os.environ.get("AGREE_H", "1720"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')
