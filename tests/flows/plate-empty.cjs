@@ -8,6 +8,7 @@
 // part left out keeps Put it back. AC14 Empty plate at the end, Sure? Empty it in place. AC15 Save it to My recipes last.
 // AC16 Srpski and German at 360 px. The metric: ways to add on the first screen of an empty plate; taps to some foods of a
 // past meal. Checks at 390 and at 360 px.
+// Changed by DT385 (0.4.20, board Stories340; model 3.10): no save button and no Steps card on the Plate; the Recipe row is its last row.
 const start = require("./plate157.cjs");
 const PORT = "3644";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -84,7 +85,7 @@ const PORT = "3644";
     ok((await endE.innerText()).trim() === "Empty plate", "DT372 AC14: a tap anywhere else takes the question back" + at);
     // ---- AC15: Save it to My recipes, the last thing
     const last = await p.evaluate(() => { const bs = [...document.querySelectorAll("main button")].filter((b) => b.offsetParent !== null); const l = bs[bs.length - 1]; return { cls: l?.className ?? "", text: (l?.textContent ?? "").trim() }; });
-    ok(last.text === "Save it to My recipes" && !/pill-primary/.test(last.cls), "DT372 AC15: Save it to My recipes is the last thing on the Plate, an outline button: " + last.text);
+    ok(last.text === "Make a recipe ›" && !/pill-primary/.test(last.cls), "DT372 AC15, changed by DT385: the Recipe row's Make a recipe › is the last thing on the Plate, not a filled button: " + last.text);
     ok(await p.locator("main .plate-end .pill-primary, main .plate-card .pill-primary").filter({ hasText: /Save|Eat it|I ate it/ }).count() === 0, "DT372 AC15: nothing on the Plate is a filled finish button" + at);
     // ---- AC10 to AC12: the grouping mode
     await go.click(); await p.waitForTimeout(400);
@@ -135,8 +136,8 @@ const PORT = "3644";
   // ---- AC15 with the Steps card: a plate to cook
   {
     const p = await h.open({ foods: ["Egg", "Oats"] });
-    const order = await p.evaluate(() => { const st = document.querySelector(".plate-steps"), sv = [...document.querySelectorAll(".pe-save")].find((b) => b.offsetParent !== null); return st && sv ? !!(st.compareDocumentPosition(sv) & Node.DOCUMENT_POSITION_FOLLOWING) : null; });
-    ok(order === true, "DT372 AC15: with a Steps card, Save it to My recipes stands after it");
+    // changed by DT385 (model 3.10): the Plate has no Steps card; its last row is Recipe
+    ok(await p.locator(".plate-steps").count() === 0 && await p.locator(".recipe-row").count() === 1, "DT372 AC15, changed by DT385: a plate to cook has no Steps card; the Recipe row ends it");
     await p.context().close();
   }
   // ---- AC16: Srpski and German at 360 px

@@ -9,6 +9,7 @@
 // a meal that passed is eaten at the tap, at its time; a meal ahead is planned; the tag says Draft or In Plan; there is no
 // Eat it. AC1, AC3, AC4 and AC5 check that; AC6 to AC11 are as they were.
 // Changed by B187 (0.4.19, board Stories342): a cooked dish given its meal in the Plan ends its cook into that meal, and counts when its time has passed.
+// Changed by DT385 (0.4.20, board Stories340; model 3.10): the Plate has no save button; its last row, Recipe, makes a recipe from the plate.
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const CE = require("./cook-eat.cjs");
@@ -21,7 +22,7 @@ const PORT = "3573";
   // ---- AC2: Draft from the first opening. AC5, changed by DT371: there is no Eat it; the end keeps Save it to My recipes
   let p = await h.open();
   ok(await status(p) === "Draft", "AC2: the bar says Draft beside Plate from the first opening");
-  ok(/^Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC5, changed by DT371: no Eat it; the end keeps Save it to My recipes: " + (await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim());
+  ok(/^$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC5, changed by DT385: no Eat it and no save button: " + (await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim());
   // ---- AC6, changed by DT373 (0.4.7, board Stories325, AC7; Coach Milan's Go, 12 December 2026, 14:48): no line on Today for
   // a draft; Chef carries its dot and the tag Draft on A meal (DT370), and A meal opens the Plate as I left it
   await h.tab(p, "Today");

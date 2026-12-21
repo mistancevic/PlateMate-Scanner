@@ -7,6 +7,8 @@
 // foods' name when none was typed, says which name, and the plate stays. With a meal already set with the pencil nothing is
 // asked again (Coach Milan, 18 November): Ate it and Plan it act at once on that meal.
 // The checks name the rows of the build brief (D1, D2, D8 to D10).
+// Changed by DT385 (0.4.20, board Stories340; model 3.10): the Plate has no save button. The end is Plan it and Ate it; the
+// Plate's last row, Recipe, Make a recipe ›, makes a recipe from the plate (tests/flows/dt385-recipe-builder.cjs).
 // Changed by B148 (0.3.158, board Stories252; Coach Milan, Go 18 November 15:45): new checks at the end, B148 AC1 to AC4.
 // Under Ate it and under Plan it a tap on another day opens that day; in 0.3.157 the tap was lost. Nothing else changed.
 // Changed by B151 (0.3.171, board B151; Coach Milan, Go 21 November 11:26): a plate you build yourself, with no photo, no
@@ -22,8 +24,8 @@ const PORT = "3562";
   // ---- D1: the end of the page
   let p = await joined();
   const end = p.locator(".plate-end");
-  ok(await end.count() === 1 && /^What do you do with it\? Save it Plan it Ate it$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "D1: foods on the plate, no photo, no meal set: What do you do with it? Save it, Plan it, Ate it");
-  ok(await end.locator(".pill-primary").count() === 0 && await end.locator("button").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44 && getComputedStyle(b).backgroundColor === "rgb(255, 255, 255)")), "D1: all three are white, and 44 high");
+  ok(await end.count() === 1 && /^What do you do with it\? Plan it Ate it$/.test((await end.innerText()).replace(/\s+/g, " ").trim()), "D1, changed by DT385: foods on the plate, no photo, no meal set: What do you do with it? Plan it, Ate it");
+  ok(await end.locator(".pill-primary").count() === 0 && await end.locator("button").evaluateAll((bs) => bs.every((b) => b.getBoundingClientRect().height >= 44 && getComputedStyle(b).backgroundColor === "rgb(255, 255, 255)")), "D1: both are white, and 44 high");
   ok(await p.evaluate(() => { const a = document.querySelector(".prepare-it"), e = document.querySelector(".plate-end"); return !!a && !!e && (a.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) > 0; }), "D1: it stands at the end, under Prepare it");
   // ---- D2: Plan it, then a free meal
   await p.locator(".pe-plan").click(); await p.waitForTimeout(400);
@@ -60,17 +62,12 @@ const PORT = "3562";
   ok(/^Pick a day and a time slot\b/.test(await h.line(p)) && /Skyr[\s\S]*Oats[\s\S]*Banana/.test(await h.main(p)), "D9: on the Plate the foods are there again, No meal selected");
   // ---- D10: Save it
   ok(await p.locator(".step-head input").first().evaluate((e) => e.value === "" && e.placeholder === "Skyr, Oats, Banana, Chicken breast & Rice"), "D10: no name typed: the top shows the foods' name in grey, not Meal title");
-  await p.locator(".pe-save").click(); await p.waitForTimeout(500);
-  s = await h.st(p);
-  ok(s.meals.length === 1 && s.meals[0].title === "Skyr, Oats, Banana, Chicken breast & Rice" && s.meals[0].items.length === 5, "D10: saved in My recipes under the foods' name, with its foods and amounts");
-  ok(await p.locator(".pe-save").isDisabled() && /✓ Saved in My recipes/.test(await p.locator(".pe-save").innerText()), "D10: the button says Saved in My recipes with a tick and cannot be tapped again");
-  ok(/Saved as Skyr, Oats, Banana, Chicken breast & Rice, the foods' name\. A name you type on top renames it\./.test(await p.locator(".plate-end").innerText()), "D10: a line says which name");
-  ok(s.items.length === 5 && s.feedback.length === 0 && /^Pick a day and a time slot\b/.test(await h.line(p)), "D10: the plate stays, nothing is counted, no meal is set");
+  // changed by DT385: no Save it; the Recipe row is the Plate's last row, Make a recipe ›
+  ok(await p.locator(".pe-save").count() === 0 && /Make a recipe ›/.test(await p.locator(".recipe-row").innerText()), "D10, changed by DT385: no Save it; the Plate ends with the Recipe row, Make a recipe ›");
   await p.locator(".step-head input").first().fill("Morning bowl"); await p.locator(".step-head input").first().blur(); await p.waitForTimeout(500);
-  ok((await h.st(p)).meals[0].title === "Morning bowl", "D10: a name typed on top renames the recipe");
   await p.locator(".pe-plan").click(); await p.waitForTimeout(300); await h.row(p, "Dinner", ".plate-end").click(); await p.waitForTimeout(1200);
   s = await h.st(p); plan = await h.plan(p);
-  ok(plan["2026-11-16"]?.dinner?.title === "Morning bowl" && s.meals.length === 1, "D10: Plan it still works after Save it, and makes no second recipe");
+  ok(plan["2026-11-16"]?.dinner?.title === "Morning bowl" && s.meals.length <= 1, "D10: Plan it takes the name typed on top, and makes no second recipe");
   await p.context().close();
 
   // ---- a meal set with the pencil: nothing is asked again (Coach Milan, 18 November)

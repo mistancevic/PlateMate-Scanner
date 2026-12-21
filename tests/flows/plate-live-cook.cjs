@@ -14,6 +14,7 @@
 // cook, so this walks a plate to cook, eggs and oats: Prepare it › is a normal button under the plate. The cook stays on the
 // Lunch already logged; I ate it › on Today writes into that Lunch; the day counts it once. A day gone by is eaten at the tap.
 // Changed by B187 (0.4.19, board Stories342): a meal in a slot counts by the clock, so its cook ends at Cooked and nothing waits for I ate it; Not after all is the cross, which keeps the meal stored.
+// Changed by DT385 (0.4.20, board Stories340; model 3.10): the Plate has no save button; its last row, Recipe, makes a recipe from the plate.
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3572";
@@ -32,7 +33,7 @@ const PORT = "3572";
     if (check) {
       const e = await eaten(p);
       ok(e.length === 1 && e[0].slot?.slotId === "lunch" && hhmm(e[0].createdAt) === "13:45" && (await p.locator(".plate-status").innerText()).trim() === "In Plan", "Given, changed by DT371: it is 13:50 and a tap on Lunch eats the plate at 13:45; the tag says In Plan");
-      ok(/^Prepare it › Save it to My recipes$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()) && await p.locator(".prepare-it.pill-primary:not(.in-flow)").count() === 0, "AC1, changed by DT371: the end says Prepare it ›, a normal button that is not pinned, with Save it to My recipes under it");
+      ok(/^Prepare it ›$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()) && await p.locator(".prepare-it.pill-primary:not(.in-flow)").count() === 0, "AC1, changed by DT371: the end says Prepare it ›, a normal button that is not pinned, with Save it to My recipes under it");
       ok(!/Prepare it again|Eat it/.test(await h.body(p)), "AC1: nothing says Prepare it again, and nothing says Eat it");
     }
     ok((await CE.start(p)) === "cook", "Prepare it › opens the cook");

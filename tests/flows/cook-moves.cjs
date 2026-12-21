@@ -2,6 +2,7 @@
 // cooked and never gets the bowl steps; a recipe that kept the bowl steps gets new ones, and Lock the recipe keeps them. Cook
 // mode keeps the whole step on top and reads it one move at a time under it: one food, or one action; Next and Back go move
 // by move, the last move ticks the step. The AI is off here: the steps are written by hand, the moves made in code.
+// Changed by DT385 (0.4.20, board Stories340; model 3.10): the steps are written in Recipe builder, from the Plate's Recipe row.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the crêpes get their steps in the Plate's Steps card; Prepare it › keeps them with the recipe and opens the cook at once; the cook ends with How did the cooking go? and Cooked ›, which leads to Today; I ate it › logs the meal with its photo.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -45,16 +46,19 @@ const PORT = "3345", B = `http://127.0.0.1:${PORT}`;
     let { ctx, page } = await open({ items: structuredClone(crepes), title: "Protein crepes", plateAt: "2026-11-02T11:50:00" });
     const main = () => page.locator("main").textContent();
     ok(await page.getByRole("button", { name: "Prepare it ›", exact: true }).count() === 1 && await page.getByRole("button", { name: /^Prepare it$|Lock the recipe/ }).count() === 0, "DT312: the Plate's main step says Prepare it ›; no Prepare it");
-    ok(await page.locator(".plate-steps").count() === 1 && !/How do you want to eat it/.test(await main()), "flour and eggs: the Steps card on the Plate, never the bowl ways (DT312: the steps are written on the Plate; the Prep page is gone)");
-    if (process.env.DEBUG) console.log("DEBUG", (await main()).slice(0, 900));
-    ok(!/stir until it's one colour/.test(await main()) && await page.getByRole("button", { name: "Write my own" }).count() === 1, "the bowl steps the recipe kept are not shown; Write my own is offered (the AI is off here)");
-    await page.getByRole("button", { name: "Write my own" }).click(); await page.waitForTimeout(200);
-    await page.getByLabel("Your steps, one per line").fill("Whisk 104 g eggs and 100 g milk and 35 g flour until smooth.\nHeat a pan and cook thin crêpes, 2 minutes a side.\nSpread 180 g quark and 81 g banana on top and roll them up.");
-    await page.getByRole("button", { name: "Keep my steps" }).click(); await page.waitForTimeout(400);
-    ok(/Whisk 104 g eggs/.test(await page.locator(".plate-steps").textContent()) && await page.locator(".plate-steps .st-field").count() === 3, "DT312, changed by DT364 B: the steps I kept show in the Plate's Steps card, in the steps editor (the two lines of the Prep page, DT220, went with it)");
-    await page.getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
-    let r = (await store(page)).meals.find((m) => m.id === "m-cr");
-    ok(r.steps.length === 3 && /Whisk 104 g eggs/.test(r.steps[0]) && !r.way, "Prepare it keeps the new steps with the recipe, as Lock it and cook did; the bowl way is gone");
+    // changed by DT385 (0.4.20, board Stories340; model 3.10): the Plate has no steps. The steps are written in Recipe builder,
+    // opened by the Plate's last row, Make a recipe › (a copy of the plate); its Prepare it opens the cook on that recipe
+    ok(await page.locator(".plate-steps").count() === 0 && !/How do you want to eat it/.test(await main()), "flour and eggs: no Steps card on the Plate, never the bowl ways (DT385: the steps are written in Recipe builder)");
+    await page.locator(".recipe-row .recipe-row-go").click(); await page.waitForTimeout(1200);
+    ok(await page.locator(".rb-steps .st-field").count() === 1 && !/stir until it's one colour/.test(await main()), "DT385: Make a recipe › opens Recipe builder with the first step open; the bowl steps the recipe kept are not shown");
+    await page.locator(".rb-steps .st-field").first().click();
+    const lines = ["Whisk 104 g eggs and 100 g milk and 35 g flour until smooth.", "Heat a pan and cook thin crêpes, 2 minutes a side.", "Spread 180 g quark and 81 g banana on top and roll them up."];
+    for (const [k, l] of lines.entries()) { await page.keyboard.type(l); if (k < lines.length - 1) { await page.keyboard.press("Enter"); await page.waitForTimeout(250); } }
+    await page.locator(".step-head").first().click(); await page.waitForTimeout(600);
+    ok(/Whisk 104 g eggs/.test(await page.locator(".rb-steps").textContent()) && await page.locator(".rb-steps .st-field").count() === 3, "DT385: the steps I wrote show in Recipe builder's steps editor");
+    await page.locator(".rb-prepare").click(); await page.waitForTimeout(1200);
+    let r = (await store(page)).meals.find((m) => m.fromPlate && m.title === "Protein crepes");
+    ok(r && r.steps.length === 3 && /Whisk 104 g eggs/.test(r.steps[0]) && !r.way && (await store(page)).meals.find((m) => m.id === "m-cr").way === "All in one", "Prepare it keeps the new steps with the recipe made from the plate; the recipe that kept the bowl way stays as it was");
     // ---- DT217 v2: the whole step on top, the moves under it ----
     // DT312: the cook is open already: no Make page and no second Prepare it
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
