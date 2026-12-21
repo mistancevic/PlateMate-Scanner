@@ -7,6 +7,7 @@
 // (Today went by the plan) and Today's meals says the extras.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by B187 (0.4.19, board Stories342): the planned dinner counts when its time has passed, not at a tap on I ate it.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -32,7 +33,7 @@ const U = "http://127.0.0.1:3238";
     const ctx = await b.newContext({ viewport: { width: 390, height: 1600 }, deviceScaleFactor: 1, timezoneId: "Europe/Berlin" });
     const page = await ctx.newPage();
     page.on("pageerror", (e) => errs.push(e.message));
-    await page.clock.setFixedTime(new Date("2026-10-19T18:30:00Z"));
+    await page.clock.setFixedTime(new Date("2026-10-19T17:30:00Z")); // 19:30, Dinner ahead: the recipe goes on the Plate from its slot; 20:30 below
     await page.addInitScript(([s, plan]) => { if (localStorage.getItem("seeded")) return; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s));
       localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-05T08:00:00Z", source: "exact" }));
       localStorage.setItem("chefmealan-personal", JSON.stringify({ dayMode: "same", sex: "male", birthYear: 1981, heightCm: 182, weightKg: 95, kitchens: ["Italian"], plan: Array(7).fill({ work: true, kind: "rest" }), lifestyle: { weekdays: "work", hours: "fixed", move: "sitting", meals: 3 } }));
@@ -61,7 +62,7 @@ const U = "http://127.0.0.1:3238";
     await page.getByRole("dialog").getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(400);
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
     await page.locator(".recipe-tile").filter({ hasText: "fritters" }).first().click(); await page.waitForTimeout(700);
-    await page.getByRole("button", { name: "Put it on the Plate" }).first().click(); await page.waitForTimeout(900);
+    await require("./on-plate.cjs")(page); await page.clock.setFixedTime(new Date("2026-10-19T18:30:00Z")); await page.evaluate(() => window.dispatchEvent(new Event("focus")));
     const one = page.getByRole("button", { name: /One fritter, as the recipe makes it/ }); if (await one.count()) { await one.click(); await page.waitForTimeout(700); }
     const plate = (await page.locator("main").textContent()) ?? "";
     ok(new RegExp(`One fritter is ${N} kcal`).test(plate), `the Plate: one fritter is ${N} kcal`);
@@ -71,7 +72,7 @@ const U = "http://127.0.0.1:3238";
     // ---- 3. Today: I ate it, the same number; the record keeps its line ----
     await page.locator("nav button").filter({ hasText: "Today" }).click(); await page.waitForTimeout(700);
     // changed by DT373 (0.4.7): the next meal's row holds I ate it; the meal eaten is a row with its numbers
-    // it is 20:30, so Dinner, 20:00, counts by itself
+    // it is 20:30, so Dinner, 20:00, counts by itself (the clock moves on just before)
     const meal = (await page.locator(".today-row.is-eaten").filter({ hasText: "fritters" }).first().textContent()) ?? "";
     ok(meal.includes(`${N} kcal`), `Today, the dinner planned before 0.2.49, once its time has passed: ${N} kcal, not ${old}`);
     ok(await page.locator(".day-record").count() === 0 && await page.locator(".today-meals .today-row.is-eaten").count() === 1, "the day's record: one meal eaten, a row of Today's meals (DT373: the plan card's line is gone)");

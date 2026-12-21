@@ -1,6 +1,7 @@
 // DT380 (0.4.16, board Stories334; Coach Milan 16 December 2026, Go 07:07; product model 3.5, R11): From My recipes in Add
 // foods. One serving of a recipe of mine stands next to my foods, on the same plate. AC1 to AC11, at 390 and at 360 in Srpski
 // and German, with the app closed and opened after a recipe is added. Run: node tests/flows/recipe-next.cjs (needs dist)
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const PORT = "3672";
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const start = require("./plate157.cjs"), more = require("./more.cjs");
@@ -78,7 +79,7 @@ const start = require("./plate157.cjs"), more = require("./more.cjs");
     p = await open({ empty: true }); ok(await p.locator(".add-box .way-past").count() === 1 && await p.locator(".add-box .way-recipes").count() === 1, "changed by DT383: an empty plate offers every way, From My recipes too"); await p.context().close();
     p = await open({ soup: true }); await more(p, "mp"); ok(await p.locator(".way-past").count() === 1 && await p.locator(".way-recipes").count() === 0, "must not change: Recipe builder, a plate with steps, has no third row"); await p.context().close();
     // ---- From Recipes: a plate of its own, as before ----
-    p = await open({}); await p.goto(h.U + "/my-recipes/m-tz"); await p.waitForTimeout(1200); await p.getByRole("button", { name: "Put it on the Plate", exact: true }).first().click(); await p.waitForTimeout(1200);
+    p = await open({}); await p.goto(h.U + "/my-recipes/m-tz"); await p.waitForTimeout(1200); await require("./on-plate.cjs")(p, { keep: true });
     ok(await p.getByRole("button", { name: /Put them together/ }).count() === 1, "must not change: from Recipes it starts a plate of its own, with Put them together"); await p.getByRole("button", { name: /Put them together/ }).click(); await p.waitForTimeout(900);
     ok(await p.locator(".dish-row").count() === 1 && await asksOil(p) === 0, "AC9: put together, the oil is not questioned either"); await p.context().close();
     // ---- AC11 ----

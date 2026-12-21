@@ -43,6 +43,7 @@ import { iconFor } from "../icons";
 import { CarryBlock } from "./CarryBlock";
 import { portionsIn } from "../pilot";
 import { forGoal } from "../portions";
+import { chefCount } from "../recipeBuilder";
 import { unitWord, unitV, partName, partLowV, ONE } from "../recipeWords";
 
 // The recipe's own page in the app (0.2.5+r11, canvas board S3, R8 to R11, approved 12 October 2026). Photos first: the
@@ -260,11 +261,13 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
       {fromDish && <button type="button" className="link rq-from-meal" onClick={fromDish.open}>{fromDish.label}</button>}
       {/* DT90 (0.2.87, board Stories58): Chef Mealan's dinner says who made it, around which food, and when */}
       {meal.byChef && <small className="rq-label rq-bychef">{w("recipe.byChef", { kitchen: meal.byChef.kitchen, meal: mealV(meal.byChef.meal, true), around: aroundV(meal.byChef.around), date: dateText(new Date(meal.byChef.at), { day: "numeric", month: "long" }) })}</small>}
+      {/* DT385 (AC17, board Stories340): how many it makes and For your goal stand as the last lines of Foods; a page opened from a
+          slot keeps them under the name (AC6) */}
       {/* DT81 (Milan 23 October 12:48 to 15:11): what the whole recipe makes is its label, under the name */}
-      {makesN ? <small className="rq-label">{w("recipe.wholeMakes", { n: makesN, unit: unitV(meal.makes!.unit, makesN), one: unitV(meal.makes!.unit, 1, ONE.ies), kcal: fmt((aggregate(meal.items).calories ?? 0) / makesN, 0) })}</small>
+      {planBlock ? null : makesN ? <small className="rq-label">{w("recipe.wholeMakes", { n: makesN, unit: unitV(meal.makes!.unit, makesN), one: unitV(meal.makes!.unit, 1, ONE.ies), kcal: fmt((aggregate(meal.items).calories ?? 0) / makesN, 0) })}</small>
         : serves > 1 ? <small className="rq-label muted">{w("recipe.wholeByWeight", { n: serves })}</small> : null}
       {/* DT376 (0.4.12, board Stories330; model 3.3): what the whole recipe gives me for my goal, calculated, never stored */}
-      {(() => { const t = aggregate(meal.items), g = forGoal(t.calories, t.weight, mealKcal); return g ? <small className="rq-label rq-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small> : null; })()}
+      {(() => { const t = aggregate(meal.items), g = forGoal(t.calories, t.weight, mealKcal); return g && !planBlock ? <small className="rq-label rq-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small> : null; })()}
       {top}
       {/* R8: the photos first; Recipe builder for a dish of My meals has none yet (DT346.6b) */}
       {(<>
@@ -413,7 +416,9 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
           return <small className="muted rq-count-note">{w("recipe.countedWholeHere", { pieces: k.many.charAt(0).toUpperCase() + k.many.slice(1), one: oneWord, share: countWord(share), piece: share > 1 ? k.many : k.one })}</small>;
         })()}
         {/* DT385 (AC17; model 3.10): Makes as the last line of the foods: Chef Mealan's count or Your count, and For your goal */}
-        {onBuilder && makesN > 0 && <small className="muted rq-makes-line"><b>{w("rbuild.makesN", { n: makesN, unit: unitWord(meal.makes!.unit, makesN, ONE.s) })}</b> · {meal.makes?.by === "chef" ? w("rbuild.chefCount") : w("rbuild.yourCount")}</small>}
+        {planBlock && items.length > 0 && (() => { const n = meal.makes?.n ?? chefCount(items, meal.kind), mine = !!meal.makes && meal.makes.by !== "chef", g = forGoal(sum.calories, sum.weight, mealKcal); return (
+          <div className="rq-makes-line"><b>{w("rbuild.makesN", { n, unit: unitWord(meal.makes?.unit ?? "portions", n, ONE.s) })}</b><small className="muted">{mine ? w("rbuild.yourCount") : w("rbuild.chefCount")}</small>
+            {g && <small className="muted rq-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small>}</div>); })()}
       </section>
       {/* IM8, IM14: optional foods stay with the recipe, out of the numbers; the plate adds them */}
       {(meal.optional?.length ?? 0) > 0 && (

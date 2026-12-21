@@ -190,3 +190,12 @@ test("B160: a recipe changed in Recipe builder knows the foods it had; a food ch
   assert.deepEqual([s.meals.length, foodsWere(s)], [2, null]);
   assert.deepEqual([s.meals.find((m: any) => m.id === "r1")!.items.map((i: any) => i.grams)], [[300, 500]], "R4: the recipe I opened has its own amounts back");
 });
+
+test("Data first: a recipe with no count, opened in Recipe builder and left, is stored as it was", () => {
+  const r = { id: "r1", title: "Salmon bowl", items: [it("a", salmon, 600), it("b", rice, 900)], portion: 1500, savedAt: "2026-12-01T10:00:00.000Z", steps: ["Cook."] } as any;
+  let s = saveRb(openRb(base({ meals: [r] }), r, { door: "edit", recipeId: "r1" }, x), NOW, newId);
+  assert.deepEqual([s.makes?.n, s.makes?.by, s.meals[0]], [4, "chef", r]);
+  assert.equal(closeRb(s, NOW, newId).meals[0], r);
+  s = saveRb({ ...s, steps: ["Cook.", "Serve."] }, NOW, newId);
+  assert.deepEqual([s.meals[0].makes, s.meals[0].portion], [{ n: 4, unit: "portions", by: "chef" }, 375]);
+});

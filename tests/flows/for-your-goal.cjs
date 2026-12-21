@@ -30,8 +30,8 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       // AC1, AC4: the page
       await page(p);
       ok(await line(p, ".rq-goal") === "For your goal: 3 servings, about 585 g each", "AC1: the sarma's page says " + await line(p, ".rq-goal") + at);
-      const labels = (await p.locator(".rq-label").allInnerTexts()).map((s) => s.trim());
-      ok(labels.indexOf("For your goal: 3 servings, about 585 g each") === labels.findIndex((s) => /^The whole recipe makes 8 servings/.test(s)) + 1, "AC1, AC4: it stands under The whole recipe makes 8 servings, which is as before: " + labels.join(" | ") + at);
+      const last = (await p.locator(".rq-foods .rq-makes-line > *").allInnerTexts()).map((s) => s.trim());
+      ok(last[0] === "Makes 8 servings" && last[1] === "Your count" && last[2] === "For your goal: 3 servings, about 585 g each" && await p.locator(".rq-label").count() === 0, "AC1, AC4, changed by DT385 AC17: it stands under Makes 8 servings, the last lines of Foods: " + last.join(" | ") + at);
       ok(await p.locator(".rq-goal").evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth), "AC1: the line fits" + at);
       // AC5: a recipe smaller than my meal
       await page(p, "Mince and rice");
@@ -53,7 +53,7 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       p = await h.open({ foods: [], seed: goals(2800, 180) });
       if (W === 360) await p.setViewportSize({ width: 360, height: 740 });
       await page(p);
-      ok(await line(p, ".rq-goal") === "For your goal: 2 servings, about 875 g each" && /^The whole recipe makes 8 servings/.test((await p.locator(".rq-label").allInnerTexts()).join("|")), "AC3: with 2,800 kcal a day: " + await line(p, ".rq-goal") + "; the recipe still makes 8" + at);
+      ok(await line(p, ".rq-goal") === "For your goal: 2 servings, about 875 g each" && /^Makes 8 servings/.test(await line(p, ".rq-makes-line b")), "AC3: with 2,800 kcal a day: " + await line(p, ".rq-goal") + "; the recipe still makes 8" + at);
       await p.context().close();
       // AC6: no goal, no line
       p = await h.open({ foods: [], seed: (s) => { s.meals = [sarma()]; } });
@@ -63,7 +63,7 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       { const no = p.getByRole("button", { name: "Not now" }); if (await no.count()) { await no.first().click(); await p.waitForTimeout(900); } }
       await p.getByText("Sarma", { exact: true }).last().click(); await p.waitForTimeout(900);
       const day = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).goals.calories);
-      ok(day === null && await p.locator(".rq-goal").count() === 0 && /^The whole recipe makes 8 servings/.test(await line(p, ".rq-label")), "AC6: no goal set: no line; the page is as before" + at);
+      ok(day === null && await p.locator(".rq-goal").count() === 0 && /^Makes 8 servings/.test(await line(p, ".rq-makes-line b")), "AC6: no goal set: no line; the page is as before" + at);
       await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1200);
       ok(await p.locator(".ps-goal").count() === 0 && await p.locator(".ps-each").count() === 1, "AC6: no line in Recipe builder either" + at);
       await p.context().close();

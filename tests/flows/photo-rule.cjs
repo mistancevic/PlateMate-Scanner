@@ -1,5 +1,6 @@
 // DT365 (0.3.217, board Stories321; design rule D15 in docs/rules/design.md; Coach Milan, Go 4 December 2026, 13:03).
 // AC1 the place, AC2 a photo, AC3 no photo, AC4 cards, AC5 one component, AC6 stored data, AC7 three languages.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): a recipe's page with no photo has the Add a photo row of the Plate, which opens Recipe builder (AC17).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -46,7 +47,7 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card(oats, day(1, 7)),
         return { h: b.height, radius: cs.borderTopLeftRadius, dash: cs.borderTopStyle, centre: Math.abs((t.left + t.right) / 2 - ((b.left + b.right) / 2 + 13)), w: b.width, words: e.innerText.trim(), inside: t.left - b.left >= 12 && b.right - t.right >= 12 }; });
       ok(Math.round(r.h) === 48 && r.radius === "14px" && r.dash === "dashed" && r.words === "Add a photo", `${width}: DT365 AC3: no photo, one row 48 high, dashed, corners 14 (${Math.round(r.h)}, ${r.radius}, ${r.dash})`);
       ok(r.centre < 16 && r.inside, `${width}: DT365 AC3: the camera and words centred, 12 or more from the edges (${Math.round(r.centre)})`);
-      ok(!(await p.locator(".rq-thumbs").isVisible()) && await p.locator(".rq-hero-empty").count() === 1 && !/A photo makes the recipe easy to find/.test(await p.locator("main").innerText()), `${width}: DT365 AC3: no tall block, no Add tile, one place to add a photo`);
+      ok(!(await p.locator(".rq-thumbs").isVisible()) && await p.locator(".rq .photo-add-row").count() === 1 && !/A photo makes the recipe easy to find/.test(await p.locator("main").innerText()), `${width}: DT365 AC3: no tall block, no Add tile, one place to add a photo`);
       await ctx.close();
       // ---- AC2, AC1: a recipe with a photo: full width, 4:3, filled, corners 20 ----
       ({ ctx, p } = await open("/my-recipes", { width })); await openRecipe(p, "Photo Pie");

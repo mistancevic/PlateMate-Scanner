@@ -2405,7 +2405,7 @@ input::placeholder { color: #8a93a6; font-style: italic; font-weight: 400; opaci
 .how-calc-line, .coach-later, .pd-said { display: block; margin: 4px 0 8px; }
 .pd-said { color: var(--muted, #5b6478); }
 /* DT140 (0.2.125): the week in setup; Move to on Training week */
-.week-setup .wk-day { border: 1px solid var(--line, #d9e2f2); border-left: 6px solid var(--line, #d9e2f2); border-radius: 12px; margin: 6px 0; background: var(--surface, #fff); }
+.week-setup .wk-day { border: 1px solid var(--line, #d9e2f2); border-left: 6px solid var(--line, #d9e2f2); border-radius: 12px; margin: 6px 0; background: var(--surface); }
 .week-setup .wk-day.on { border-left-color: #2e9d6a; }
 .week-setup .wk-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; background: none; border: 0; font: inherit; color: inherit; text-align: left; }
 .week-setup .wk-head span { color: var(--muted, #5b6478); }
@@ -2700,7 +2700,7 @@ input.another-day { margin: 6px 0 2px; max-width: 220px; }
 .slot-notes { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 2px; } .slot-notes > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .slot-notes small { font-size: 12.5px; font-weight: 700; color: #0f6b4e; } .slot-notes .link { min-height: 44px; }
 /* DT180 to DT187 (0.3.25, boards Stories129 to Stories136): Explorer's three parts, the search bar, The body's map, a situation page */
 .ex-search { position: relative; margin: 0 0 8px; } .ex-search-field { width: 100%; box-sizing: border-box; min-height: 44px; }
-.ex-hits { background: var(--surface, #fff); border: 1px solid var(--line); border-radius: var(--r-control); margin-top: 6px; overflow: hidden; }
+.ex-hits { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-control); margin-top: 6px; overflow: hidden; }
 .ex-hit { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .ex-hit:last-child { border-bottom: 0; } .ex-hit-part { flex: none; font-size: 12px; font-weight: 800; color: var(--brand-text); width: 72px; } .ex-hit-text { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ex-hit-text small { font-size: 12.5px; color: var(--muted); font-weight: 600; } .ex-hit-none { padding: 10px 12px; margin: 0; }
 .ex-parts { margin: 0 0 10px; } .ex-parts .choice { min-height: 44px; }
@@ -3360,7 +3360,7 @@ section.sv-menu .sv-menu-ask .sv-chips > .pill.pill-small { min-height: 44px; wh
 /* DT287 (0.3.142, board Stories215): Fill the open slots, choices with why, chips per slot */
 .fill-slot { border-top: 1px solid var(--line); padding: 10px 0; display: flex; flex-direction: column; gap: 6px; }
 .fill-slot-name { color: var(--muted); }
-.fill-choice { display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%; min-height: 56px; padding: 10px; background: var(--surface, #fff); border: 1.5px solid var(--line); border-radius: 12px; font: inherit; color: inherit; cursor: pointer; }
+.fill-choice { display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%; min-height: 56px; padding: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; font: inherit; color: inherit; cursor: pointer; }
 .fill-choice.on { background: var(--tint); border: 2px solid var(--brand); }
 .fill-choice .fill-dot { color: var(--brand); font-size: 18px; line-height: 1.2; }
 .fill-choice .fill-text { display: flex; flex-direction: column; gap: 2px; }
@@ -3372,10 +3372,10 @@ section.sv-menu .sv-menu-ask .sv-chips > .pill.pill-small { min-height: 44px; wh
    are buttons: main filled blue, second white with a blue border, delete white with a red border, filled red on Sure?; text links
    only go somewhere or back out */
 .button-row > .pill-primary, .button-row > .pill-danger { order: 99; margin-left: auto; }
-.button-row:has(> .pill-primary) > .pill:not(.pill-primary):not(.pill-danger):not(.pill-danger-line) { background: var(--surface, #fff); border-color: var(--brand); }
-.pill.pill-action { background: var(--surface, #fff); border: 1.5px solid var(--brand); color: var(--brand-text); font-weight: 700; }
+.button-row:has(> .pill-primary) > .pill:not(.pill-primary):not(.pill-danger):not(.pill-danger-line) { background: var(--surface); border-color: var(--brand); }
+.pill.pill-action { background: var(--surface); border: 1.5px solid var(--brand); color: var(--brand-text); font-weight: 700; }
 .pill.pill-small.pill-action, .pill.pill-small.pill-danger-line, .pill.pill-small.pill-danger { min-height: 44px; height: auto; }
-.pill.pill-danger-line { background: var(--surface, #fff); border: 1.5px solid var(--low-text); color: var(--low-text); font-weight: 700; }
+.pill.pill-danger-line { background: var(--surface); border: 1.5px solid var(--low-text); color: var(--low-text); font-weight: 700; }
 .pill.pill-danger-line:disabled, .pill.pill-action:disabled { opacity: .55; }
 .pill.pill-wide.pill-danger-line { min-height: 48px; width: 100%; }
 /* DT290 (0.3.144, board Stories217): Good for on the recipe */
@@ -3384,7 +3384,7 @@ section.sv-menu .sv-menu-ask .sv-chips > .pill.pill-small { min-height: 44px; wh
 .rq-goodfor-chips .choice { min-height: 44px; height: auto; flex-direction: row; padding: 0 14px; }
 /* DT278 (0.3.145, board Stories218): Don't count it; not counted plates on their day */
 .ca-go.ca-go-right { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-.ca-go.ca-go-right .pill:not(.pill-primary) { background: var(--surface, #fff); border: 1.5px solid var(--brand); color: var(--brand-text); }
+.ca-go.ca-go-right .pill:not(.pill-primary) { background: var(--surface); border: 1.5px solid var(--brand); color: var(--brand-text); }
 .sv-not-counted { align-self: flex-start; background: var(--brand); color: #fff; border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: 13px; }
 .not-counted-row { width: 100%; background: var(--tint); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; min-height: 56px; display: flex; align-items: center; gap: 8px; text-align: left; font: inherit; color: inherit; }
 .not-counted-row .menu-row-text { flex: 1; display: flex; flex-direction: column; }
@@ -3562,12 +3562,12 @@ section.photo-screen .pa-screen { border: 0; border-radius: 0; margin: 0; paddin
 .pcal { margin: 10px 0 0; }
 .pcal-q { display: block; font-size: var(--fs-body); font-weight: 700; color: var(--ink); margin: 0 0 10px; }
 .pcal-days { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; } .pcal-days::-webkit-scrollbar { display: none; }
-.pcal-day { flex: none; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: var(--fs-label); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.pcal-day { flex: none; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-label); font-weight: 700; white-space: nowrap; cursor: pointer; }
 .pcal-day.on { border-color: var(--brand); background: var(--tint); color: var(--navy); }
 .pcal-day:disabled { opacity: .45; cursor: default; }
 .pcal-date { margin: 10px 0 0; }
-.pcal-rows { margin: 10px 0 0; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface, #fff); }
-.pcal-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px; margin: 0; border: 0; border-top: 1px solid var(--line); background: var(--surface, #fff); font: inherit; text-align: left; cursor: pointer; }
+.pcal-rows { margin: 10px 0 0; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.pcal-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px; margin: 0; border: 0; border-top: 1px solid var(--line); background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
 .pcal-rows > .pcal-row:first-child { border-top: 0; }
 .pcal-row b { font-size: var(--fs-body); font-weight: 700; color: var(--ink); white-space: nowrap; } .pcal-row span { font-size: var(--fs-label); font-weight: 600; color: var(--muted); text-align: right; }
 .pcal-row.done b { color: var(--muted); }
@@ -3660,7 +3660,7 @@ section.read-view .button-row.rv-go.rv-end > .rv-done { min-width: 150px; }
 .ht-r1 { --face: #f48a78; --edge: var(--low-text); } .ht-r2 { --face: #f6b94a; --edge: var(--close-text); } .ht-r3 { --face: #78a9f0; --edge: var(--brand-text); }
 .ht-r4 { --face: #35cf9e; --edge: #12996c; } .ht-r5 { --face: #2fa37c; --edge: var(--top); }
 .ht-r { color: var(--ink); } .ht-r svg circle { fill: var(--face); } .ht-r svg { width: 32px; height: 32px; }
-.ht-r.on { background: var(--surface, #fff); border: 2.5px solid var(--edge); color: var(--ink); }
+.ht-r.on { background: var(--surface); border: 2.5px solid var(--edge); color: var(--ink); }
 .ht-saidface svg { color: var(--ink); } .ht-said1 svg circle { fill: #f48a78; } .ht-said2 svg circle { fill: #f6b94a; } .ht-said3 svg circle { fill: #78a9f0; } .ht-said4 svg circle { fill: #35cf9e; } .ht-said5 svg circle { fill: #2fa37c; }
 .ht-wait-what { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
 
@@ -4088,7 +4088,7 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .pcal-row.slot-card { justify-content: flex-start; min-height: 64px; padding: 10px 2px 10px 12px; cursor: default; }
 .pcal-row.slot-card.slot-open { min-height: 52px; padding-right: 12px; cursor: pointer; }
 .pcal-row.slot-card.slot-mine { padding: 0 2px 0 0; gap: 0; }
-.slot-mine .meal-thumb.recipe-tile-blank { background: var(--surface, #fff); }
+.slot-mine .meal-thumb.recipe-tile-blank { background: var(--surface); }
 .slot-card .slot-pick { min-height: 52px; justify-content: flex-start; padding: 10px 8px 10px 12px; }
 .slot-card .slot-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; text-align: left; }
 .slot-card .slot-text small, .slot-card .slot-text small span { color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
@@ -4102,29 +4102,29 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 /* DT385 (0.4.20, board Stories340; model 3.10): Recipe builder, a screen of its own, and the Plate's Recipe row */
 .rb-foods { margin: 4px 0 0; padding: 0; }
 .rb-ph-say { display: block; font-size: var(--fs-body); color: var(--muted); margin: 6px 0 8px; }
-.rb-ph-row { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border: 1.5px dashed var(--line); border-radius: 14px; margin: 0 0 8px; background: var(--surface, #fff); }
+.rb-ph-row { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border: 1.5px dashed var(--line); border-radius: var(--r-control); margin: 0 0 8px; background: var(--surface); }
 .rb-ph-row i { font-style: normal; display: block; flex: none; }
 .rb-ph-row .rb-ph-tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); }
-.rb-ph-row .rb-ph-pic { width: 44px; height: 44px; border-radius: 50%; background: #e8eef7; }
+.rb-ph-row .rb-ph-pic { width: 44px; height: 44px; border-radius: 50%; background: var(--tint); }
 .rb-ph-row .rb-ph-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.rb-ph-row .rb-ph-lines i { height: 12px; border-radius: 6px; background: #e3e9f2; }
-.rb-ph-row .rb-ph-lines i + i { height: 9px; background: #edf1f7; }
-.rb-ph-row .rb-ph-g { width: 64px; height: 44px; border-radius: 12px; border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; color: #8592a8; font-weight: 700; }
-.rb-ph-row .rb-ph-n { width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; color: #8592a8; font-weight: 800; font-size: 13px; }
+.rb-ph-row .rb-ph-lines i { height: 12px; border-radius: 6px; background: var(--line); }
+.rb-ph-row .rb-ph-lines i + i { height: 9px; background: var(--line); }
+.rb-ph-row .rb-ph-g { width: 64px; height: 44px; border-radius: 12px; border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 700; }
+.rb-ph-row .rb-ph-n { width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 700; font-size: var(--fs-label); }
 .rb-ph-go { display: flex; justify-content: flex-end; margin-top: 6px; }
-.pill.rb-add-steps { min-width: 120px; min-height: 44px; background: var(--surface, #fff); border: 1.5px solid var(--brand); color: var(--brand-text); font-weight: 700; }
+.pill.rb-add-steps { min-width: 120px; min-height: 44px; background: var(--surface); border: 1.5px solid var(--brand); color: var(--brand-text); font-weight: 700; }
 .rb-foods-empty .add-box { margin-top: 10px; }
 .rb-makes { margin: 10px 0 6px; display: flex; flex-direction: column; gap: 4px; }
 .rb-makes .rb-makes-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .rb-makes-words { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.rb-makes-words small { font-weight: 500; }
+.rb-makes-words small { font-weight: 400; }
 .rb-makes .rb-makes-pen { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--brand-text); }
 .rb-makes input { width: 72px; min-height: 44px; font-size: var(--fs-body); text-align: center; }
 .rb-done-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 16px 0 8px; }
 .rb-done-row .rb-delete { margin-right: auto; min-height: 48px; }
 .rb-done-row .rb-done { min-width: 140px; min-height: 48px; }
 .rb-del-ask { margin: 16px 0 8px; }
-.rb-del-ask .rb-del-how { display: block; margin-top: 4px; font-size: var(--fs-small); font-weight: 500; color: var(--muted); }
+.rb-del-ask .rb-del-how { display: block; margin-top: 4px; font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
 .rb-del-go { display: flex; justify-content: flex-end; margin-top: 8px; }
 .rb-del-go .rb-del-it { min-height: 44px; }
 .rb-drawn-mark { display: inline-block; margin-top: 6px; }
@@ -4133,7 +4133,7 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 /* the search of Add foods, as strong as the two ways above it (AC16) */
 .search-strong { position: relative; }
 .search-strong .search-strong-icon { position: absolute; left: 16px; top: 24px; transform: translateY(-50%); color: var(--brand-text); pointer-events: none; z-index: 1; }
-.search-strong input.search.plate-search { min-height: 48px; height: 48px; border: 1.5px solid var(--brand); border-radius: var(--r-control); background: #fff; padding-left: 46px; font-size: var(--fs-body); font-weight: 600; box-sizing: border-box; width: 100%; margin-top: 0; }
+.search-strong input.search.plate-search { min-height: 48px; height: 48px; border: 1.5px solid var(--brand); border-radius: var(--r-control); background: var(--surface); padding-left: 46px; font-size: var(--fs-body); font-weight: 600; box-sizing: border-box; width: 100%; margin-top: 0; }
 /* a step with + Add a step and + Photo side by side under it (AC11) */
 .st-under { display: flex; gap: 8px; margin: 8px 0 0; } /* 8 px above and below, as DT348 set it */
 .st-under .st-step { margin: 0; }
@@ -4145,7 +4145,8 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .photo-add-box .pb-line { display: block; margin-top: 10px; }
 /* the recipe's page (AC17): foods with their pictures, Makes as the last line */
 .rq-food .rq-food-pic { flex: none; margin-right: 10px; }
-.rq-makes-line { display: block; margin-top: 10px; }
+.rq-makes-line { margin-top: 10px; }
+.rq-makes-line b, .rq-makes-line small { display: block; }
 .rq-own-photo { margin: 8px 0 12px; }
 .readout.pd-empty .pd-line.pd-empty-say { display: block; color: var(--muted); font-weight: 700; }
 /* the Recipe row, in the Plan row's look (its own classes, so nothing that reads the Plan block finds it) */

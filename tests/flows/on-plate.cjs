@@ -9,6 +9,7 @@ async function onPlate(page, o = {}) {
   const title = await page.evaluate((id) => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === id)?.title, id);
   if (!title) throw new Error("on-plate: no recipe's page is open: " + page.url());
   await page.locator(".rq .plan-block").click(); await pause(page, o, 600);
+  await page.locator(".meal-sheet .pcal-day:not([disabled]):not(.pcal-more)").first().click(); await pause(page, o, 300); // today
   // it stands in a slot of today already: that one is the door, and it stays there
   const there = await page.locator(".meal-sheet .pcal-day.on").count() && !(await page.locator(".meal-sheet .slot-mine .slot-ate").count()) && await page.locator(".meal-sheet .slot-mine").count() ? await page.locator(".meal-sheet .slot-mine").first().innerText() : null;
   const slot = there ?? await page.evaluate(() => {

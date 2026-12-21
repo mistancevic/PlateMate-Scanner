@@ -1,5 +1,6 @@
 // 0.3.157 (DT311, board Stories246; Coach Milan, Go 18 November 11:14), changed by the story: Empty plate stands in the row above the foods, not at the top of the plate card.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate's grey PD card has + Add a food to see its PD and numbers, so the first food is added from its own row's + Add.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the line under the plate's name says what the Plate is for (AC19): two sentences, two lines at the most.
 
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -36,7 +37,7 @@ seed.items = [];
   // ways (no tiles); Empty plate stands alone at the end of the card, apart from the box, and asks Sure? Empty it
   await step("one line in, two ways in", async () => {
     const sub = page.locator(".step-head p, .step-head small").first();
-    const box = await sub.boundingBox(); if (!box || box.height > 24) throw new Error("the sub line wraps: " + (box && box.height));
+    const box = await sub.boundingBox(); if (!box || box.height > 46 || (await sub.innerText()).trim() !== "What you eat now. Changes count for this meal only.") throw new Error("the sub line: " + (box && box.height) + " " + (await sub.innerText()));
     const ways = (await page.locator(".add-more .add-ways .pill").allTextContents()).map((x) => x.trim()); if (ways.join(" | ") !== "Photo of a meal or a pack | From my past meals") throw new Error("ways: " + ways.join(" | "));
     if (!/Empty plate/.test(await page.locator(".plate-card .plate-empty-end").textContent()) || /Empty plate/.test(await page.locator(".plate-card .card-top").textContent())) throw new Error("Empty plate is not at the end of the card (DT372)");
   });

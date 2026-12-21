@@ -4,6 +4,7 @@
 // sarmas are that batch's share from then on.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs). no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the batch is cooked in the one cook and logged with I ate it › on Today; how many it made, how many you ate, what a dish from scratch makes and A portion are on the meal's page (How was it? ›). The Plate's guess of how many meals a big plate is, asked on the Eat page, is gone.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): how many the recipe makes is the last line of Foods on its page, Makes 8 sarmas, Your count (AC17); it stood under the name.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -18,6 +19,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const page = await b.newPage({ viewport: { width: 390, height: 1500 }, deviceScaleFactor: 1 });
   const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  await page.clock.install({ time: new Date("2026-12-21T11:00:00") }); // DT385: a slot is ahead at any hour it runs
   let fail = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fail++; };
   await page.addInitScript((s) => { if (!localStorage.getItem("seeded")) {
     localStorage.setItem("platemate-pilot-v1", JSON.stringify(s));
@@ -41,7 +43,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   // the recipe page: the label, and Cook it with what the plan takes
   await nav("Recipes");
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
-  ok(/The whole recipe makes 8 sarmas · one sarma \d+ kcal/.test(await txt(".rq-label")), "the label under the name: " + await txt(".rq-label"));
+  ok(/^Makes 8 sarmas/.test(await txt(".rq-foods .rq-makes-line")), "the last line of Foods: " + await txt(".rq-foods .rq-makes-line"));
   // changed by DT349 (0.3.193): the Cook it card is Servings, chips one tap; the plan's number is a chip of its own
   ok(/^8$/.test(await txt(".rq-howmuch .choice.on")) && /^8 sarmas: /.test(await txt(".rq-howmuch .rq-choice-line")), "Servings starts as written: " + (await txt(".rq-howmuch .rq-choice-line")).slice(0, 60));
   await page.locator(".rq-howmuch .rq-chips .choice").filter({ hasText: new RegExp(`^${planned}$`) }).click(); await page.waitForTimeout(500);
@@ -56,8 +58,8 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   // cook it on the Plate, count what it made: one more
   await nav("Recipes");
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
-  // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate
-  await page.getByRole("button", { name: "Put it on the Plate" }).first().click(); await page.waitForTimeout(900);
+  // changed by DT385: from a slot of Today (on-plate.cjs)
+  await require("./on-plate.cjs")(page, { keep: true });
   const plateG = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.reduce((s, i) => s + i.grams, 0));
   ok(Math.abs(plateG - 1060 * planned / 8) <= 2, `the Plate holds the batch for ${planned}: ${Math.round(plateG)} g`);
   // changed by DT312 (0.3.201, board DT312): the one cook, Cooked ›, I ate it › on Today, which logs one sarma; how many it made

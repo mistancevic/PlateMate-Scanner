@@ -111,6 +111,8 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
     }
   }
   if (sameRecipe(target, m) && picsSig(target) === picsSig(m)) return s;
+  // opening a recipe that has no count yet is no change: Chef Mealan's count shows, and is kept with the first change I make
+  if (!target.makes && m.makes?.by === "chef" && sameRecipe(target, { ...m, makes: undefined, portion: target.portion }) && picsSig(target) === picsSig(m)) return s;
   return { ...s, meals: s.meals.map((x) => (x.id === target.id ? stepsFollow(target, m) : x)) };
 }
 // R4: the recipe I opened stays as it was: amounts changed before the food that made a new recipe go with the new one, and the
@@ -121,8 +123,8 @@ const asOpened = (m: Meal, was?: Ingredient[]): Meal => {
   const items = m.items.map((i) => ({ ...i, grams: g.get(i.id)! })), total = items.reduce((n, i) => n + i.grams, 0);
   return { ...m, items, portion: m.makes ? Math.max(1, Math.round(total / m.makes.n)) : total };
 };
-// a step's photos changed is a change too (recipeSig does not hold them)
-const picsSig = (m: Meal) => JSON.stringify([(m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
+// a step's photos changed is a change too, and a tenth of a gram (recipeSig does not hold them)
+const picsSig = (m: Meal) => JSON.stringify([m.items.map((i) => Math.round(i.grams * 10)), (m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
 // R4: Update keeps the recipe's other parts; steps written anew drop the marks that belonged to the old ones
 const stepsFollow = (was: Meal, now: Meal): Meal => (JSON.stringify(was.steps ?? []) === JSON.stringify(now.steps ?? []) ? now : { ...now, stepMarks: undefined, moves: undefined, stepParts: undefined, stepsFor: undefined });
 const kindOf = (s: PilotState) => (s.builder?.recipeId ? s.meals.find((m) => m.id === s.builder!.recipeId)?.kind : undefined);

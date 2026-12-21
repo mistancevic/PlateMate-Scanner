@@ -15,6 +15,7 @@
 // gone. A photo taken with a plate there is checked on the photo screen and joins (E1 to E4, AC13). Start a new plate, its
 // line with Open it in My recipes and Undo, went with it (E5 to E8): a recipe by a link starts its own plate at once, with
 // Chef Mealan's message and Put them together (E10 to E12, AC10).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const start = require("./plate157.cjs");
 const PORT = "3567";
@@ -68,7 +69,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   // changed by DT372 (0.4.6, board Stories324): the tile Recipe link left the Plate; the recipe comes in from the Chef, A recipe, and
   // is read on Recipes (recipe-in.cjs); Save in My recipes, then Put it on the Plate, asks the question on a plate with foods
   const toRead = async (q) => { await require("./recipe-in.cjs")(q, { link: "https://www.kitchenstories.com/en/recipes/margherita-pizza", read: true }); };
-  const put = async (q) => { await q.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).click(); await q.waitForTimeout(1200); await q.getByRole("button", { name: "Put it on the Plate" }).first().click(); await q.waitForTimeout(800); };
+  const put = async (q) => { await q.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).click(); await q.waitForTimeout(1200); await require("./on-plate.cjs")(q); };
   p = await h.open(); await toRead(p);
   await put(p);
   m = await h.main(p); s = await h.st(p);

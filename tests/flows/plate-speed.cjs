@@ -2,6 +2,7 @@
 // over 150 days, 33 foods), with the processor slowed 4 times as a phone, the Plate never freezes for a second or more: open
 // it, add a food, tap the pencil of Meal and day, tap Dinner, tap another day. Frozen time is the sum of the tasks over 50 ms
 // from the tap until the screen is still. In 0.3.211 these were 2.6 to 7.1 seconds.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the Plate has no save button; its last row, Recipe, is what stands at its end once it has a food.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path");
@@ -32,7 +33,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.evaluate(() => { window.__lt = []; });
     const step = async (ac, what, f) => { await f(); const ms = await frozen(); ok(ms < LIMIT, `${ac} ${what}: frozen ${ms} ms (under ${LIMIT})`); };
     await step("AC1", "open the Plate", async () => { await p.goto(U + "/plate"); await p.locator(".plan-line-pen").waitFor(); });
-    await step("AC2", "add a food", async () => { await p.getByRole("button", { name: /^\+? ?Add$/ }).nth(7).click(); await p.locator(".plate-end").first().waitFor(); }); // DT371: no Eat it to wait for; the end of the plate
+    await step("AC2", "add a food", async () => { await p.getByRole("button", { name: /^\+? ?Add$/ }).nth(7).click(); await p.locator(".recipe-row").first().waitFor(); }); // DT371: no Eat it to wait for; the end of the plate
     await step("AC3", "tap the pencil", async () => { await p.locator(".plan-line-pen").click(); await p.locator(".meal-line-open .pcal-row").first().waitFor(); });
     await step("AC4", "tap Dinner", async () => { await p.locator(".meal-line-open .pcal-row").filter({ hasText: /Dinner/ }).first().click(); await p.locator(".meal-line-meal", { hasText: "Dinner" }).waitFor(); });
     // DT383 (0.4.17): the sheet stays open after the tap on Dinner

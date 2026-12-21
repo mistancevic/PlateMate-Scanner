@@ -5,6 +5,7 @@
 // and Foods follow it, saved with the recipe. At the end, What do you do with it?: Plan it opens the Plate's day and meal
 // block, shows my portion for the meal picked, and puts it in the plan, asking first when that meal holds something already;
 // Put it on the Plate was Change it first. A serving is the recipe's equal share; a portion is mine.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the page has the Add a photo row in the place of the placeholder picture; how many it makes is the last line of Foods; the Plan block opens the Plate's own sheet in the place of What do you do with it? (AC10, AC17). The Servings block stays (DT394). My portion for the meal I pick goes in at once, and a slot that holds a meal shows it with its cross, so nothing is asked about first.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -51,14 +52,13 @@ const PORT = "3618", U = `http://127.0.0.1:${PORT}`;
     await card.locator(".letters-row").click(); await p.waitForTimeout(300);
     const head = await txt(p.locator("section.nt-card .nt-row.nt-th"));
     ok(/1 SERVING/.test(head) && /ALL 4/.test(head) && /100/.test(head), "B168 AC3, AC6: the Nutrition table shows 1 SERVING, ALL 4 and 100 g: " + head);
-    ok(/The whole recipe makes 4 servings · one serving 549 kcal/.test(await txt(p.locator("main"))), "B168 AC6: The whole recipe makes 4 servings · one serving 549 kcal");
+    ok(/^Makes 4 servings\s*Your count/.test(await txt(p.locator(".rq-foods .rq-makes-line"))) && /549/.test(await txt(p.locator("section.nt-card"))), "B168 AC6: Makes 4 servings, Your count; the table says one serving is 549 kcal: " + await txt(p.locator(".rq-foods .rq-makes-line")));
     // ---- DT349: the Plate's card, the scale, the placeholder photo ----
     ok(await card.evaluate((x) => x.classList.contains("pd-card")) && /Energy.*Weight.*Protein/.test(rows), "DT349 AC1: the Plate's card, Energy, Weight and Protein as rows");
     await card.locator(".pd-tap").click(); await p.waitForTimeout(300);
     ok(await card.locator(".pd-scale-box").count() === 1, "DT349 AC3: a tap on PD opens the PD scale in the card");
     await card.locator(".pd-tap").click(); await p.waitForTimeout(300);
-    const ph = p.locator(".rq-nopic-ph");
-    ok(await ph.count() === 1 && await ph.locator("svg.rq-ph-art").count() === 1 && /No photo yet/.test(await txt(ph)) && await ph.getByRole("button").count() === 2, "DT349 AC4: a placeholder picture of a meal with No photo yet and its two buttons on it");
+    ok(await p.locator(".rq .plate-photo-add").count() === 1 && await p.locator(".rq-nopic").count() === 0, "DT349 AC4, changed by DT385 AC17: with no photo, the Add a photo row");
     // ---- DT349: Servings ----
     const chips = await HOW.locator(".rq-chips .choice").allTextContents();
     ok(JSON.stringify(chips.map((t) => t.trim())) === JSON.stringify(["1", "2", "3", "4", "5"]), "DT349 AC5: chips 1 to 5, only numbers: " + chips.join(","));
@@ -81,32 +81,25 @@ const PORT = "3618", U = `http://127.0.0.1:${PORT}`;
     await p.locator("section.rq-howmuch .rq-chips .choice").filter({ hasText: /^4$/ }).click(); await p.waitForTimeout(400);
     ok(await p.locator("section.rq-howmuch .rq-cook-row.idle").count() === 1, "DT349 AC8: a tap on a chip greys − and + again");
     // ---- DT349: What do you do with it? ----
-    const act = p.locator("section.rq-actions");
-    // changed by DT353 (0.3.195, AC10): Plan it carries its arrow, ⌄ closed
-    const acts = (await act.getByRole("button").allTextContents()).map((t) => t.replace(/[⌄⌃]/g, "").trim());
-    ok(/What do you do with it\?/.test(await txt(act)) && JSON.stringify(acts) === JSON.stringify(["Plan it", "Put it on the Plate"]) && !(await p.getByRole("button", { name: "Change it first" }).count()), "DT349 AC9: What do you do with it? Plan it, Put it on the Plate; no Change it first: " + acts.join(", "));
-    await act.getByRole("button", { name: "Plan it" }).click(); await p.waitForTimeout(500);
-    const days = await act.locator(".pcal-day:not(.pcal-more)").evaluateAll((ds) => ds.map((d) => [d.textContent.trim(), d.disabled]));
-    ok(await act.locator(".pcal").count() === 1 && days.some(([t, off]) => /Mon 23/.test(t) && off) && days.some(([t, off]) => /today/.test(t) && !off), "DT349 AC10: the days and the meals show in place; no day before today: " + JSON.stringify(days));
-    await act.locator(".pcal-rows").getByText("Dinner").first().click(); await p.waitForTimeout(500);
-    const portion = await txt(act.locator(".rq-choice-line"));
-    ok(portion === "Your dinner portion on Tuesday: 300 g · 733 kcal · 31 g protein · PD 4.3" && /The whole recipe is 3\.0 of these portions/.test(await txt(act)), "DT349 AC11: my dinner portion: " + portion);
-    await act.getByRole("button", { name: "Put it in the plan" }).click(); await p.waitForTimeout(500);
+    const block = p.locator(".rq .plan-block"), sheet = p.locator(".meal-sheet");
+    ok(await block.count() === 1 && !/What do you do with it\?/.test(await txt(p.locator("main"))) && !(await p.getByRole("button", { name: /^(Change it first|Put it on the Plate)$/ }).count()), "DT349 AC9, changed by DT385 AC10: the Plan block; no Put it on the Plate, no Change it first");
+    await block.click(); await p.waitForTimeout(500);
+    const days = await sheet.locator(".pcal-day:not(.pcal-more)").evaluateAll((ds) => ds.map((d) => [d.textContent.trim(), d.disabled]));
+    ok(await sheet.locator(".pcal").count() === 1 && days.some(([t, off]) => /Mon 23/.test(t) && off) && days.some(([t, off]) => /today/.test(t) && !off), "DT349 AC10: the days and the time slots show in the sheet; no day before today: " + JSON.stringify(days));
+    await sheet.locator("button.slot-open").filter({ hasText: /Dinner/ }).first().click(); await p.waitForTimeout(500);
     const planned = await p.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-planned") || "{}")["2026-11-24"] || {});
-    const din = Object.values(planned).find((m) => m && m.title === "Lazy Burek");
-    ok(/In the plan: Tuesday, dinner, 300 g/.test(await txt(act)) && din && din.kcal === 733, "DT349 AC12: in the plan, Tuesday's dinner, 733 kcal: " + JSON.stringify(din && { title: din.title, kcal: din.kcal }));
+    const din = Object.values(planned).find((m) => m && m.title === "Lazy Burek"), mine = await txt(sheet.locator(".slot-mine"));
+    ok(din && din.kcal === 733 && Math.round(din.portion) === 300 && din.mealId === "m-burek" && /Lazy Burek/.test(mine) && /Planned · 733 kcal · 31 g protein/.test(mine), "DT349 AC11, AC12: my dinner portion, 300 g and 733 kcal, is in Tuesday's dinner at the tap: " + mine);
+    // a slot that holds something: its card with the cross, no button, so nothing is replaced
+    ok(await sheet.locator("button.slot-open").filter({ hasText: /Dinner/ }).count() === 0 && await sheet.locator(".slot-mine .slot-x").count() === 1, "DT349: a planned meal is not written over: its slot shows it, with a cross to take it out");
+    await sheet.locator(".meal-sheet-done button").click(); await p.waitForTimeout(400);
     ok(/^4$/.test(await txt(p.locator("section.rq-howmuch .choice.on"))) && /^4 servings: 2,194 kcal/.test(await txt(p.locator("section.rq-howmuch .rq-choice-line"))), "DT349 AC12: the recipe's servings and foods are as they were");
-    // a meal that holds something already is asked about first (Coach Milan 25 November 14:42)
-    await act.getByRole("button", { name: "Plan it" }).click(); await p.waitForTimeout(300);
-    if (!(await act.locator(".pcal").count())) { await act.getByRole("button", { name: "Plan it" }).click(); await p.waitForTimeout(300); }
-    await act.locator(".pcal-rows").getByText("Dinner").first().click(); await p.waitForTimeout(500);
-    ok(/Tuesday's dinner already holds Lazy Burek\./.test(await txt(act)) && await act.getByRole("button", { name: "Put it in its place" }).count() === 1 && !(await act.getByRole("button", { name: "Put it in the plan" }).count()), "DT349: a planned meal is asked about first: Put it in its place");
     await p.context().close();
     // ---- B168 AC5: a recipe of one serving ----
     p = await open("/my-recipes/m-skyr");
     ok(/The whole recipe/.test(await txt(p.locator(".rq-readout .readout-top"))) && await p.locator("section.rq-howmuch").count() === 0, "B168 AC5: a recipe of one serving: the card says The whole recipe, no Servings");
     // ---- DT349 AC13: the card's columns on the Plate, a long line under both ----
-    await p.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await p.waitForTimeout(1500);
+    await require("./on-plate.cjs")(p);
     const pc = p.locator("main .readout.pd-card").first();
     if (await pc.count()) {
       const n = await pc.locator(".pd-num > b").boundingBox(), r = await pc.locator(".rd-rows").boundingBox(), line = pc.locator(".pd-line, .pd-short").first();
