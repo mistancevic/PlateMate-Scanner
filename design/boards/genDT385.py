@@ -104,9 +104,9 @@ y = t.row(y, 5, "A recipe from my plate", "", [
   ["Make a recipe ›", "I type", "Done", "Plate"])
 y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
   ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
-  ("b", "n-8a", "The meal", "new", N + "Add steps, in the place of Save in My recipes. I tap it."),
+  ("b", "n-8a", "The meal", "new", N + "the same Recipe row as on the Plate (16:25), in the place of Save in My recipes: Make a recipe ›. I tap it."),
   ("c", "n-6r", "Recipe builder", "new", "The same screen as 5b. The dinner stays in its day.")],
-  ["Salmon &amp; Rice", "Add steps"])
+  ["Salmon &amp; Rice", "Make a recipe ›"])
 y = t.row(y, 7, "I plan a recipe from its page", "Salmon and rice are on the Plate", [
   ("a", "n-7a", "Lentil soup", "new", "The recipe's page, with no Servings block: Makes 3 servings, Your count, is the last line of Foods. I tap Plan it."),
   ("b", "n-7b", "The sheet Plan it", "new", N + "the same sheet as from the Plate. Today another list unfolds here. I tap Dinner."),

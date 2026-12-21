@@ -33,7 +33,7 @@
   {
    "id": "AC6",
    "title": "Recipe builder · Every door",
-   "text": "Given Write my own, Draft the steps, Prep steps or Add steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (5b, 6a to 6c)"
+   "text": "Given a meal of my day, when I open it, then the same Recipe row as on the Plate stands in the place of Save in My recipes, with Make a recipe ›; it opens the same Recipe builder with the meal's foods and amounts; Write my own, Draft the steps and Prep steps open it too; the meal in its day does not change (5b, 6a to 6c)"
   },
   {
    "id": "AC7",
