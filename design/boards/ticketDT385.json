@@ -13,12 +13,12 @@
   {
    "id": "AC2",
    "title": "Recipe builder · It saves by itself",
-   "text": "Given Recipe builder, when I add the first food, then the recipe is in My recipes, and every change after it too, also after the app was closed and opened; an empty one I leave is not kept (3c to 3f)"
+   "text": "Given Recipe builder, when I add the first food, then the recipe is in My recipes, and every change after it too, also after the app was closed and opened; an empty one I leave is not kept (3c to 3g)"
   },
   {
    "id": "AC3",
    "title": "Recipe builder · Done",
-   "text": "Given Recipe builder, when I tap Done, then the recipe's page opens; Done only leaves (3f, 3g)"
+   "text": "Given Recipe builder, when I tap Done, then the recipe's page opens; Done only leaves (3g, 3h)"
   },
   {
    "id": "AC4",
@@ -58,7 +58,7 @@
   {
    "id": "AC11",
    "title": "Recipe builder · All that makes it",
-   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods; with no food yet it is there, greyed, does nothing, and the line under the tiles says it needs a food first; nothing else is added to the box; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4g, 5c)"
+   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods; with no food yet it is there, greyed, does nothing, and the line under the tiles says it needs a food first; nothing else is added to the box; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3g, 3h, 4a to 4g, 5c)"
   },
   {
    "id": "AC12",
@@ -73,12 +73,12 @@
   {
    "id": "AC14",
    "title": "Recipe builder · Makes under the numbers",
-   "text": "Given Recipe builder with at least one food, when I look at its foods, then the last line under the list says how many it makes: Chef Mealan's count from the foods, with a pen to change it, or Your count once I changed it; there is no empty box to type in; each serving and For your goal follow; the Steps block holds only the steps, and an empty step field says Write the first step; the Recipe builder block on the Plate says Add steps, and keep it in My recipes (3c, 3e, 5a, 5b)"
+   "text": "Given Recipe builder with at least one food, when I look at its foods, then the last line under the list says how many it makes: Chef Mealan's count from the foods, with a pen to change it, or Your count once I changed it; there is no empty box to type in; each serving and For your goal follow; the Steps block holds only the steps, and an empty step field says Write the first step; the Recipe builder block on the Plate says Add steps, and keep it in My recipes (3c, 3f, 5a, 5b)"
   },
   {
    "id": "AC15",
    "title": "Recipe builder · One Foods block",
-   "text": "Given Recipe builder, when I look at its foods, then the foods and Add foods are one block in In this recipe, with no frame of its own, so the foods keep their full width; with no food it says Your foods go here. over two empty rows in the shape of a food, Add foods is open in it with the same ways in the same order and no ✕, the PD card has no link, and Makes waits for the first food; with foods it shows Foods · N, the list, then Add foods in the same block, whose ✕ folds it to + Add foods (3b to 3e, 4c, 4d)"
+   "text": "Given Recipe builder, when I look at its foods, then the foods and Add foods are one block in In this recipe, with no frame of its own, so the foods keep their full width; with no food it says Your foods go here. over two empty rows in the shape of a food, Add foods is open in it with the same ways in the same order and no ✕, the PD card has no link, and Makes waits for the first food; with foods it shows Foods · N, the list, then Add foods in the same block, whose ✕ folds it to + Add foods (3b to 3f, 4c, 4d)"
   },
   {
    "id": "AC16",
@@ -88,12 +88,17 @@
   {
    "id": "AC17",
    "title": "The recipe's page · In the design of the other screens",
-   "text": "Given a recipe's page, when I look at it, then with no photo it shows the Add a photo row, which opens Recipe builder with the box; Foods shows each food with its picture, read-only, and Makes as its last line (Chef Mealan's count or Your count) with For your goal; with no steps, Steps shows Your steps go here over two empty step rows and Add steps on the right, which opens Recipe builder, and no grey Prepare it; the notes on step photos and the Servings block are gone (3g, 5c, 7a, 9a)"
+   "text": "Given a recipe's page, when I look at it, then with no photo it shows the Add a photo row, which opens Recipe builder with the box; Foods shows each food with its picture, read-only, and Makes as its last line (Chef Mealan's count or Your count) with For your goal; with no steps, Steps shows Your steps go here over two empty step rows and Add steps on the right, which opens Recipe builder, and no grey Prepare it; the notes on step photos and the Servings block are gone (3h, 5c, 7a, 9a)"
   },
   {
    "id": "AC18",
    "title": "Prepare it · How many servings",
    "text": "Given Prepare it on a recipe, when it opens, then its first card asks How many servings?, chips 1 to 5 with the count stored with the recipe picked (from a planned meal, the plan's count), and the amounts and the steps follow the pick; the count stored before stays stored (9a, 9b)"
+  },
+  {
+   "id": "AC19",
+   "title": "Steps · One empty block",
+   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right; on the page Add steps opens Recipe builder at Steps; in Recipe builder it opens the first row to type, with the keyboard (3e, 3f, 5b, 5c)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
@@ -110,7 +115,7 @@
  ],
  "details": [
   "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Add a photo as the title of the small box; Camera; My photos; Draw one; Chef Mealan draws it from the foods. Today: {n} of {limit}; Add steps (the Recipe builder block's action while a dish has no steps); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
-  "One release, 0.4.20: AC1 to AC18, rows 3 to 9. Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) is DT390, a ticket of its own.",
+  "One release, 0.4.20: AC1 to AC19, rows 3 to 9. Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) is DT390, a ticket of its own.",
   "While Recipe builder is open on one recipe and I open another, the first one is saved already, so nothing is asked.",
   "The board of 18 and 19 December, with 46 pictures, is in the repo: design/boards at commit 1da039d.",
   "Coach Milan, 20 December, 20:18: it is on the user to do with the recipe what they want; on us is to let them know. So a note informs and never stops: no question, and a ✕.",

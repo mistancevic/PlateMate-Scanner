@@ -59,7 +59,7 @@ card = [
 ]
 t.card("One place to build a recipe, and a list with only my recipes", card)
 y = 30
-y = t.band(y, "The app as it is, main 0.4.19", 7)
+y = t.band(y, "The app as it is, main 0.4.19", 8)
 y = t.row(y, 1, "I change a recipe while a plate is open", "", [
   ("a", "w-a", "The Plate", "now", "Salmon and rice, to see the numbers. Then I remember my lentil soup. I tap Recipes."),
   ("b", "w-b2", "Recipes", "now", "I tap Lentil soup."),
@@ -72,16 +72,17 @@ y = t.row(y, 2, "I write a new recipe", "", [
   ("a", "w-f", "Recipes", "now", "Add a recipe is open. I tap New recipe."),
   ("b", "w-g", "The Plate", "now", "I asked for a recipe and I am on the Plate, with Plan it and the tag Draft. Nothing here says Recipe builder.")],
   ["New recipe"])
-y = t.band(y, "New, first release: Recipe builder", 7)
+y = t.band(y, "New, first release: Recipe builder", 8)
 y = t.row(y, 3, "I write a new recipe", "One tap per arrow. What I type is in the note", [
   ("a", "n-3a", "Recipes", "same", "As 2a. I tap New recipe."),
   ("b", "n-3b", "Recipe builder", "new", N + "a screen of its own, and Recipes is lit. No Plan it. It holds all that makes the recipe. With no photo, the Add a photo row (D15). Foods is one block: two empty food rows show where the foods go, and Add foods is open in it, with every way. I type the name, Salmon bowl, and tap + Add on Salmon."),
   ("c", "n-3c", "Salmon is in", "new", N + "it is in My recipes from this tap. The food says Added, where the Plate says On plate. I tap + Add on Rice. (Chef Mealan's line calls it a meal: DT356.)"),
   ("d", "n-3d", "Rice is in", "new", "Two foods. I tap the ✕ of Add foods."),
-  ("e", "n-3e", "The steps", "new", "The list is closed. " + N + "Makes 1 serving, Chef Mealan's count from the foods, with a pen to change it; nothing to type. In Steps I type the first step, and tap + Add a step."),
-  ("f", "n-3f", "Two steps", "new", "I type the second step. " + N + "Add photos to the steps is here, at the steps. Then Delete recipe, and Done, alone on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
-  ("g", "n-3g", "The recipe's page", "new", N + "the page in the design of the other screens: the Add a photo row; Foods with pictures, Makes as its last line; steps with Prepare it; no Servings block. What builds is in Recipe builder.")],
-  ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "+ Add a step", "Done"])
+  ("e", "n-3e0", "The steps", "new", "The list is closed. " + N + "Makes 1 serving, Chef Mealan's count from the foods, with a pen to change it; nothing to type. Steps is the empty block of every screen (12:07): Your steps go here, two empty step rows, Add steps on the right. I tap Add steps."),
+  ("f", "n-3e", "The first step", "new", N + "Add steps opens the first row to type, with the keyboard. I type the first step, and tap + Add a step."),
+  ("g", "n-3f", "Two steps", "new", "I type the second step. " + N + "Add photos to the steps is here, at the steps. Then Delete recipe, and Done, alone on the right. The recipe saved itself on the way; Done only leaves. I tap it."),
+  ("h", "n-3g", "The recipe's page", "new", N + "the page in the design of the other screens: the Add a photo row; Foods with pictures, Makes as its last line; steps with Prepare it; no Servings block. What builds is in Recipe builder.")],
+  ["New recipe", "+ Add, Salmon", "+ Add, Rice", "✕", "Add steps", "+ Add a step", "Done"])
 y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. One tap per arrow (Coach Milan 23:06 to 23:23: with no food, Draw one is there, greyed, and does nothing; nothing is added to the box)", [
   ("a", "p-a", "Recipe builder", "new", "The photo row is the Plate's: one row, Add a photo (D15). I tap it."),
   ("b", "p-b", "Add a photo", "new", N + "the small box of Add a recipe, the same component: Camera, My photos, Draw one. With no food, Draw one is there, greyed, and does nothing; the line under the tiles says it needs a food first. Nothing else is added to the box. I close it with the ✕."),
@@ -122,7 +123,7 @@ y = t.row(y, 9, "I cook it, and pick how many", "The Servings block leaves the p
   ["Prepare it"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "3980")); agreeH = int(os.environ.get("AGREE_H", "2460"))
-W = t.X(7) - 90 + 40 + 36
+W = t.X(8) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.20.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
