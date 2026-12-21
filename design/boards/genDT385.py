@@ -94,7 +94,7 @@ y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. 
   ["Add a photo", "✕", "+ Add, Salmon", "+ Add, Rice", "Add a photo", "Draw one"])
 y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. The foods make it a dish already; what the tool adds is the steps, so the action says Add steps. I tap it."),
-  ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. Makes is the last line of the foods, with For your goal. Steps is empty: its field says Write the first step, a hint, not a step. The steps can wait. I tap Done."),
+  ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. I tapped Add steps, so Steps is open already: the first row waits for me to type, with the keyboard, and Draft the steps under it (12:23: no second Add steps). Makes is the last line of the foods. The steps can also wait. I tap Done."),
   ("c", "n-4c", "The recipe's page", "new", N + "the Plan block over the PD card; Put it on the Plate is gone. No steps yet: Your steps go here, two empty step rows, Add steps on the right, which opens Recipe builder. I tap Plate."),
   ("d", "n-4d", "My plate", "new", N + "my plate is as I left it. The same Recipe builder block as in 5a, in the same place. It is in My recipes now but has no steps yet, so its action is still Add steps. Once it has steps: Edit recipe. (The tag Draft goes with the second release.)")],
   ["Add steps", "Done", "Plate"])

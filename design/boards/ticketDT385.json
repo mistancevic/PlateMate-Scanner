@@ -98,7 +98,7 @@
   {
    "id": "AC19",
    "title": "Steps · One empty block",
-   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right; on the page Add steps opens Recipe builder at Steps; in Recipe builder it opens the first row to type, with the keyboard (3b to 3f, 4a to 4g, 5b, 5c)"
+   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right; in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps on the page and on the Plate's Recipe builder block open Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f, 4a to 4g, 5a to 5c)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
