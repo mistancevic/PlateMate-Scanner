@@ -28,12 +28,12 @@
   {
    "id": "AC5",
    "title": "Recipe builder · The Recipe builder block",
-   "text": "Given a plate with at least one food, when I look at its end, then while the dish has no steps a block Make it a recipe stands there: a line that a recipe keeps this plate for every time, with how to cook it; the recipe's parts as quiet previews (Steps with two empty rows, each with an empty photo tile, and Makes with Chef Mealan's count); and Add steps › on the right, which opens Recipe builder with the first step open. Once the dish has steps, the block is the row with Edit recipe. Add steps › keeps the plate's name, photo, foods and amounts in My recipes; the Plate keeps the plate. On my changed portion of a recipe, the row says the recipe stays as it is, with Edit recipe (5a to 5d)"
+   "text": "Given a plate with at least one food, when I look at its end, then while the dish has no steps a card Make it a recipe stands there: a line that a recipe keeps this plate for every time, with how to cook it; the recipe's parts as quiet previews (Steps with two empty rows, each with + Add a step and + Photo under it, and Makes with Chef Mealan's count); and Add steps on the right. Add steps opens the steps in the card, on the Plate: the first step to type, + Add a step and + Photo under each step, and Save to My recipes on the right. The Plate stays the Plate: its top bar, its tab, its purpose line. Save to My recipes keeps the plate's name, photo, foods, amounts and steps in My recipes; then the same card shows the steps, Makes, a line that the dish is in My recipes, and Edit recipe on the right. On my changed portion of a recipe, the card says the recipe stays as it is, with Edit recipe (5a to 5d)"
   },
   {
    "id": "AC6",
    "title": "Recipe builder · Every door",
-   "text": "Given Write my own, Draft the steps, Prep steps or Add steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (5b, 6a to 6c)"
+   "text": "Given Write my own, Draft the steps or Prep steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (6a to 6c)"
   },
   {
    "id": "AC7",
@@ -58,7 +58,7 @@
   {
    "id": "AC11",
    "title": "Recipe builder · All that makes it",
-   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, each step's photo tile on its row (a tap opens the small box of Add a photo, for that step), Add photos to the steps for several at once, and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods; with no food yet it is there, greyed, does nothing, and the line under the tiles says it needs a food first; nothing else is added to the box; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3g, 3h, 4a to 4g, 5c)"
+   "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, + Photo under each step, beside + Add a step, so the step keeps its width (a tap opens the small box of Add a photo, for that step), and Delete recipe; Add photos to the steps is gone, each step has its own; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods; with no food yet it is there, greyed, does nothing, and the line under the tiles says it needs a food first; nothing else is added to the box; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3g, 3h, 4a to 4g)"
   },
   {
    "id": "AC12",
@@ -98,12 +98,12 @@
   {
    "id": "AC19",
    "title": "Steps · One empty block",
-   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right (Add steps › where it moves me to Recipe builder); in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps on the page and on the Plate's Recipe builder block open Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f, 4a to 4g, 5a to 5c)"
+   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right (Add steps › on the page, where it moves me to Recipe builder); in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps › on the page opens Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f)"
   },
   {
    "id": "AC20",
    "title": "The Plate and Recipe builder · Each says what it is for",
-   "text": "Given the Plate and Recipe builder, when I look under the name, then the Plate says What you eat now. Changes count for this meal only., and Recipe builder says Your recipe, kept for every time. Changes go into the recipe.; a button that moves me from one to the other ends in ›, Add steps › on the Plate and on the recipe's page, and its line says it opens Recipe builder (3b, 5a to 5d)"
+   "text": "Given the Plate and Recipe builder, when I look under the name, then the Plate says What you eat now. Changes count for this meal only., and Recipe builder says Your recipe, kept for every time. Changes go into the recipe.; a button that moves me from one to the other ends in ›, as Add steps › on the recipe's page; Add steps on the Plate has no ›, it stays on the Plate (3b, 5a to 5d)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
