@@ -68,7 +68,7 @@
   {
    "id": "AC13",
    "title": "Recipe builder · Delete a recipe",
-   "text": "Given Recipe builder, when I tap Delete recipe at its end, then Chef Mealan's line asks under it, in the component for messages: Delete it? It goes to the bin for 30 days, with its photos, and Menu, Bin brings it back; the ✕ keeps the recipe; only Delete it deletes, and the recipe goes to the bin (0.3.205); Recipes then shows it gone, with no other message; Menu, Bin lists it with Restore; meals eaten or planned from it stay in their days (8a to 8e)"
+   "text": "Given Recipe builder, when I tap Delete recipe, a quiet secondary button on Done's row, on the left, then the button leaves and Chef Mealan's line stands in its place: Delete this recipe? in bold with the ✕, and in small words that it stays in the bin for 30 days, with its photos, and to bring it back: Menu, then Bin, then Restore; no title of the recipe and no icons in it; Delete it alone on its own row, on the right; the ✕ brings the button back and keeps the recipe; only Delete it deletes, and the recipe goes to the bin (0.3.205); Recipes then shows it gone, with no other message; Menu, Bin lists it with Restore; meals eaten or planned from it stay in their days (8a to 8e)"
   },
   {
    "id": "AC14",
@@ -117,7 +117,7 @@
   "Found while drawing row 8, in 0.4.19: a recipe put on the Plate unfolds the choice of day and slot in the page, with words of its own, and not in the sheet. With this ticket it is the sheet, and the slot counts from the tap, as for any plate (D16).",
   "Coach Milan, 22:38: Recipe builder does not plan, the recipe's page plans it; and Done in Plan it keeps me on the page. Planning Thursday's dinner while browsing must not move the plate I have on the Plate.",
   "A drawing is kept as the recipe's photo, with the mark Drawn by Chef Mealan; a photo of mine takes its place, and the drawing goes when I remove it, as a photo does.",
-  "Delete recipe: the ConfirmButton of Empty plate (src/components/Confirm.tsx), at the end of Recipe builder under Done; it is gone from the recipe's page. After Sure? Delete it the recipe goes to the bin of 0.3.205 for 30 days; no Undo block in Recipes.",
+  "Delete recipe: a secondary pill on the row of Done, on the left (in place of the ConfirmButton link of Empty plate). Its tap shows ChefLine with the question; Delete it calls the delete of 0.3.205 (to the bin). Empty plate on the Plate keeps its link look in this ticket; making it a button too is for its own ticket.",
   "Makes: the row ps-makes, ps-each and ps-goal leaves the Steps card for the Foods block, under the list and the swipe line. The hint steps.whiskTheEggsWithThe becomes Write the first step (Srpski and German too). Model 3.10: the Recipe builder line says In this recipe holds the portions under the numbers, Steps holds the steps.",
   "One Foods block: foods-row, rows, swipe-line and add-more in one container in the plate-card of Recipe builder; with no food the from-list goes into add-more with add-ways, under the line, and pd-empty-go is not shown.",
   "Makes: no input on first sight. The Chef's count is total weight over a usual serving for the kind of dish (calculated, no AI), at least 1; stored as the Chef's until I change it with the pen; a recipe with a count stored before 0.4.20 shows it as Your count. The model's row Table gets this text with the Go.",

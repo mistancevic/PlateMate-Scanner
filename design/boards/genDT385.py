@@ -110,8 +110,8 @@ y = t.row(y, 7, "I plan a recipe from its page", "Salmon and rice are on the Pla
   ("e", "q-e", "The Plate", "new", N + "Salmon and rice are still here, as I left them. Planning a recipe does not touch the Plate (Coach Milan 22:38).")],
   ["Plan it", "Dinner", "Done", "Plate"])
 y = t.row(y, 8, "I delete a recipe", "Quiet to start, asked by Chef Mealan's line, kept in the bin (Coach Milan 22:53 to 22:55, 21 December 10:08 and 10:44)", [
-  ("a", "d-a", "Recipe builder, its end", "new", N + "Delete recipe is a quiet line with the bin, under Done: the look of Empty plate on the Plate. Nothing on the recipe's page invites it. I tap it."),
-  ("b", "d-b", "Chef Mealan asks", "new", N + "the component for messages: Chef Mealan's line, with the ✕ on its words' row. Delete Lentil soup? It goes to the bin for 30 days, with its photos; Menu, Bin brings it back. Delete it stands alone on its own row, on the right. The ✕ keeps the recipe. I tap Delete it."),
+  ("a", "d-a", "Recipe builder, its end", "new", N + "Delete recipe is a button, a quiet secondary one on Done's row, on the left; Done stays the main action on the right (11:00 to 11:07). Nothing on the recipe's page invites it. I tap it."),
+  ("b", "d-b", "Chef Mealan asks", "new", N + "the button leaves and Chef Mealan's line stands in its place: the question in bold, with the ✕; in small words, the bin for 30 days and the way back, Menu, then Bin, then Restore. No title, no icons. Delete it on the right, not full width. I tap Delete it."),
   ("c", "d-c", "Recipes", "new", N + "Lentil soup is gone from the list, with no other message. Meals I ate from it keep their foods in their days, and a meal planned from it stays in its slot. I tap the menu."),
   ("d", "d-d", "Menu", "same", "The Bin row of 0.3.205 says 1 recipe, kept 30 days. I tap it."),
   ("e", "d-e", "Bin", "same", "Lentil soup, deleted today, 30 days left, with its foods, steps and photo. Restore puts it back in Recipes; Delete for good asks once.")],
