@@ -2,7 +2,7 @@
  "id": "DT385",
  "title": "Recipe builder has its own screen",
  "short": "I make and change a recipe in Recipe builder. The Plate is for a meal. Nothing lands in My recipes by itself",
- "rel": "Redrawn 20 and 21 December 2026 on main 0.4.19. No Go yet. One Go, one release: 0.4.20. Only what I keep moved to DT390 (Coach Milan, 21 December, 10:08).",
+ "rel": "Redrawn 20 and 21 December 2026 on main 0.4.19. No Go yet. One Go, one release: 0.4.20. Only what I keep moved to DT390 (21 December, 10:08); a recipe changed while a plate is open, with what Chef Mealan says about the dish, moved to DT391 (10:44).",
  "story": "When I build a recipe, I want one place for it and a list with only my recipes, so that I find them, and a meal I change today does not change them.",
  "ac": [
   {
@@ -23,7 +23,7 @@
   {
    "id": "AC4",
    "title": "Recipe builder · My plate stays",
-   "text": "Given Salmon and Rice on the Plate, when I make or change any recipe in Recipe builder, then the Plate still has Salmon and Rice, and there is no message and no new item in My recipes (5d, 6b)"
+   "text": "Given Salmon and Rice on the Plate, when I make or change any recipe in Recipe builder, then the Plate still has Salmon and Rice, and there is no message and no new item in My recipes (5d)"
   },
   {
    "id": "AC5",
@@ -32,88 +32,68 @@
   },
   {
    "id": "AC6",
-   "title": "Recipe builder · Change a recipe",
-   "text": "Given Edit recipe on Lentil soup, when I take the olive oil out, then the change is in Lentil soup, My recipes still has one Lentil soup, and one line says what it changed for a serving and which step still names the oil (6a to 6c)"
+   "title": "Recipe builder · Every door",
+   "text": "Given Write my own, Draft the steps, Prep steps or Add steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (5b, 6a to 6c)"
   },
   {
    "id": "AC7",
-   "title": "Recipe builder · Undo",
-   "text": "Given a recipe I changed, when I tap Undo in the note, then that change is taken back; when I tap Undo on the recipe's page the same day, then the recipe is as it was before today's changes; both also after the app was closed and opened (6c, 6e)"
-  },
-  {
-   "id": "AC8",
-   "title": "Recipe builder · Keep both",
-   "text": "Given a change in Edit recipe, when I tap Keep both, then Lentil soup is as it was and the changed one is a second recipe with a name of its own; the app makes no second recipe in any other way (6c)"
-  },
-  {
-   "id": "AC9",
-   "title": "Recipe builder · Every door",
-   "text": "Given Write my own, Draft the steps, Prep steps or Add steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (5b, 7a to 7c)"
-  },
-  {
-   "id": "AC10",
    "title": "Recipe builder · No steps yet",
    "text": "Given a recipe of mine with no steps, when I see it, then its mark says No steps yet in the place of Meal (5c)"
   },
   {
-   "id": "AC11",
+   "id": "AC8",
    "title": "What was stored stays",
    "text": "Given an account stored by 0.4.19, when each release opens it, then every recipe, Draft, meal, plate and saved plate is there with all it had"
   },
   {
-   "id": "AC12",
+   "id": "AC9",
    "title": "Three languages",
    "text": "Given Srpski and German at 360 px, when the new lines and buttons show, then every word fits in its row"
   },
   {
-   "id": "AC13",
-   "title": "The note goes",
-   "text": "Given a note about a food I took out, in Recipe builder or on the Plate, when I tap its ✕, then the note is gone and the change stays; without a tap it goes with my next change, which brings its own note, and when I leave the page (6c, 6d)"
-  },
-  {
-   "id": "AC14",
+   "id": "AC10",
    "title": "Recipe builder · Plan it on a recipe's page",
-   "text": "Given a recipe's page, mine or from Others, when I look over the PD card, then the Plate's own Plan block stands there, and the card What do you do with it? with Put it on the Plate is gone; Plan it opens the Plate's own sheet; Done keeps me on the recipe's page with the Plan block filled, the meal is in the Plan, and the Plate is not touched (5c, 8a to 8e)"
+   "text": "Given a recipe's page, mine or from Others, when I look over the PD card, then the Plate's own Plan block stands there, and the card What do you do with it? with Put it on the Plate is gone; Plan it opens the Plate's own sheet; Done keeps me on the recipe's page with the Plan block filled, the meal is in the Plan, and the Plate is not touched (5c, 7a to 7e)"
   },
   {
-   "id": "AC15",
+   "id": "AC11",
    "title": "Recipe builder · All that makes it",
    "text": "Given Recipe builder, when I look through it, then it holds the photo with the cover, Add photos to the steps and Delete recipe; with no photo it shows the Plate's Add a photo row (D15), and its tap opens the small box of Add a recipe with Camera, My photos and Draw one; Draw one draws from the foods; with no food yet it is there, greyed, does nothing, and the line under the tiles says it needs a food first; nothing else is added to the box; a recipe's page holds none of these, and Edit recipe there opens Recipe builder (3b, 3f, 3g, 4a to 4g, 5c)"
   },
   {
-   "id": "AC16",
+   "id": "AC12",
    "title": "Recipe builder · Good for goes",
    "text": "Given a recipe, when I look through Recipe builder and its page, then there is no Good for; what was set before stays stored, and Fill the open slots with Chef Mealan still uses it, and Chef Mealan's guess where nothing was set"
   },
   {
-   "id": "AC17",
+   "id": "AC13",
    "title": "Recipe builder · Delete a recipe",
-   "text": "Given Recipe builder, when I tap Delete recipe at its end, then it asks in place, Sure? Delete it, with the line It stays in the bin for 30 days, with its photos, Menu, Bin brings it back; only that second tap deletes, and the recipe goes to the bin (0.3.205); Recipes then shows it gone, with no other message; meals eaten or planned from it stay in their days (9a to 9c)"
+   "text": "Given Recipe builder, when I tap Delete recipe at its end, then Chef Mealan's line asks under it, in the component for messages: Delete it? It goes to the bin for 30 days, with its photos, and Menu, Bin brings it back; the ✕ keeps the recipe; only Delete it deletes, and the recipe goes to the bin (0.3.205); Recipes then shows it gone, with no other message; Menu, Bin lists it with Restore; meals eaten or planned from it stay in their days (8a to 8e)"
   },
   {
-   "id": "AC18",
+   "id": "AC14",
    "title": "Recipe builder · Makes under the numbers",
    "text": "Given Recipe builder with at least one food, when I look at its foods, then the last line under the list says how many it makes: Chef Mealan's count from the foods, with a pen to change it, or Your count once I changed it; there is no empty box to type in; each serving and For your goal follow; the Steps block holds only the steps, and an empty step field says Write the first step; the Recipe builder block on the Plate says Add steps, and keep it in My recipes (3c, 3e, 5a, 5b)"
   },
   {
-   "id": "AC19",
+   "id": "AC15",
    "title": "Recipe builder · One Foods block",
    "text": "Given Recipe builder, when I look at its foods, then the foods and Add foods are one block in In this recipe, with no frame of its own, so the foods keep their full width; with no food it says Your foods go here. over two empty rows in the shape of a food, Add foods is open in it with the same ways in the same order and no ✕, the PD card has no link, and Makes waits for the first food; with foods it shows Foods · N, the list, then Add foods in the same block, whose ✕ folds it to + Add foods (3b to 3e, 4c, 4d)"
   },
   {
-   "id": "AC20",
+   "id": "AC16",
    "title": "Add foods · The search as strong as its ways",
    "text": "Given Add foods, in Recipe builder and on the Plate, when I look at it, then its order stays (Photo of a meal or a pack, From my past meals, From My recipes, the search), and the search has a search icon, the height, corners and blue border of the two buttons, and the hint Search a food, like salmon (3b, 3c)"
   },
   {
-   "id": "AC21",
+   "id": "AC17",
    "title": "The recipe's page · In the design of the other screens",
-   "text": "Given a recipe's page, when I look at it, then with no photo it shows the Add a photo row, which opens Recipe builder with the box; Foods shows each food with its picture, read-only, and Makes as its last line (Chef Mealan's count or Your count) with For your goal; with no steps, Steps shows Your steps go here over two empty step rows and Add steps on the right, which opens Recipe builder, and no grey Prepare it; the notes on step photos and the Servings block are gone (3g, 5c, 6c, 8a, 10a)"
+   "text": "Given a recipe's page, when I look at it, then with no photo it shows the Add a photo row, which opens Recipe builder with the box; Foods shows each food with its picture, read-only, and Makes as its last line (Chef Mealan's count or Your count) with For your goal; with no steps, Steps shows Your steps go here over two empty step rows and Add steps on the right, which opens Recipe builder, and no grey Prepare it; the notes on step photos and the Servings block are gone (3g, 5c, 7a, 9a)"
   },
   {
-   "id": "AC22",
+   "id": "AC18",
    "title": "Prepare it · How many servings",
-   "text": "Given Prepare it on a recipe, when it opens, then its first card asks How many servings?, chips 1 to 5 with the count stored with the recipe picked (from a planned meal, the plan's count), and the amounts and the steps follow the pick; the count stored before stays stored (10a, 10b)"
+   "text": "Given Prepare it on a recipe, when it opens, then its first card asks How many servings?, chips 1 to 5 with the count stored with the recipe picked (from a planned meal, the plan's count), and the amounts and the steps follow the pick; the count stored before stays stored (9a, 9b)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
@@ -130,8 +110,7 @@
  ],
  "details": [
   "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Add a photo as the title of the small box; Camera; My photos; Draw one; Chef Mealan draws it from the foods. Today: {n} of {limit}; Add steps (the Recipe builder block's action while a dish has no steps); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
-  "One release, 0.4.20: AC1 to AC22, rows 3 to 10. Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) is DT390, a ticket of its own.",
-  "Undo on the recipe's page holds the version before the first change of that day, stored with the recipe. Undo in the note takes back the one change it names.",
+  "One release, 0.4.20: AC1 to AC18, rows 3 to 9. Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) is DT390, a ticket of its own.",
   "While Recipe builder is open on one recipe and I open another, the first one is saved already, so nothing is asked.",
   "The board of 18 and 19 December, with 46 pictures, is in the repo: design/boards at commit 1da039d.",
   "Coach Milan, 20 December, 20:18: it is on the user to do with the recipe what they want; on us is to let them know. So a note informs and never stops: no question, and a ✕.",

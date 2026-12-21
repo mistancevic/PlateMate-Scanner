@@ -410,6 +410,7 @@
       "story": "When I build a recipe, I want one place for it and a list with only my recipes, so that I find them, and a meal I change today does not change them.",
       "why": "Coach Milan, 18 December 2026, 10:18: we have an issue of making recipes against planning the day and using these recipes with small variations. 20 December, 11:04: users are more into recipe building and cooking than in planning. 18:59: draw or change what is needed to fit the current reality and the latest decisions.",
       "open": [
+        "21 December, 10:44: row 6, a recipe changed while a plate is open, moved to DT391; DT385 is rows 3 to 9, AC1 to AC18. 9 (now 8): Chef Mealan's line asks before deleting, Menu and the Bin are drawn.",
         "21 December, 10:08: Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) moved to DT390, as DT385 is already a big one. One release now, 0.4.20, rows 3 to 10, AC1 to AC22. No Go yet.",
         "22:36 to 22:38: how does a recipe get into the Plan if Recipe builder does not plan? The recipe's page plans it (and the Plan's Pick a meal). His yes to: Done in the sheet Plan it keeps me on the recipe's page with the Plan block filled; the Plate is not touched. Row 8 is now I plan a recipe from its page (8a to 8e, first release). The change for one meal is row 10, from the Plan: the slot, the recipe's page with Change it on the Plate (as in 0.4.19), my portion, the note. Rows now 1 to 11: 3 to 8 the first release, 9 to 11 the second. The board is H 24124.",
         "22:18 to 22:20: the photo row with two actions does not fit what we built and the rules (D15 one action, D16). Drawn instead, with his yes: the row stays Add a photo, and its tap opens the small box of Add a recipe (RecipeAddMenu), the same component, titled Add a photo, with Camera, My photos and, once there are foods, Draw one with the day's limit. A new row 4, I add a photo; the rows after it moved up by one, so the board now has rows 1 to 10: 3 to 7 the first release, 8 to 10 the second. The board is H 21598.",
@@ -434,6 +435,19 @@
         "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
       ],
       "board": "Stories343",
+      "where": "Page 6"
+    },
+    {
+      "id": "DT391",
+      "title": "Chef Mealan reads the whole dish when I change a recipe",
+      "epic": "plate",
+      "state": "later",
+      "story": "When I change a recipe, I want Chef Mealan to tell me what the change means for the dish and what is missing, so that my recipe stays a dish I can cook, with numbers that are true.",
+      "why": "Coach Milan, 21 December 2026, 10:44: move row 6 of DT385 to a separate ticket; here we need to resolve the flow; Chef Mealan's messages have to be meaningful. Lentil soup with the olive oil out has lentils, carrots and tomatoes: no water, no salt, no seasoning; what is it in the end?",
+      "open": [
+        "Drawn on main 0.4.19 with DT385's Recipe builder: Chef Mealan's line after the oil is out offers Change step 2, then Add them for the water, salt and pepper the steps use. Keep both, offered in DT385's note, is open. No Go yet."
+      ],
+      "board": "Stories344",
       "where": "Page 6"
     },
     {

@@ -1,0 +1,60 @@
+{
+ "id": "DT391",
+ "title": "Chef Mealan reads the whole dish when I change a recipe",
+ "short": "After a change in Recipe builder, Chef Mealan's line says what it means for the dish, and offers the one change that keeps it a dish",
+ "rel": "Moved out of DT385 on 21 December 2026, 10:44 (Coach Milan: here we need to resolve the flow; Chef Mealan's messages have to be meaningful). Drawn on main 0.4.19, on top of DT385's Recipe builder. No Go yet.",
+ "story": "When I change a recipe, I want Chef Mealan to tell me what the change means for the dish and what is missing, so that my recipe stays a dish I can cook, with numbers that are true.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Change a recipe",
+   "text": "Given Edit recipe on Lentil soup, when I take the olive oil out, then the change is in Lentil soup, My recipes still has one Lentil soup, and Chef Mealan's line says what I did and what it means for a serving (1b)"
+  },
+  {
+   "id": "AC2",
+   "title": "Undo",
+   "text": "Given a recipe I changed, when I tap Undo in the note, then that change is taken back; when I tap Undo on the recipe's page the same day, then the recipe is as it was before today's changes; both also after the app was closed and opened (1c, 1e)"
+  },
+  {
+   "id": "AC3",
+   "title": "Keep both",
+   "text": "Given a change in Edit recipe, when I tap Keep both, then Lentil soup is as it was and the changed one is a second recipe with a name of its own; the app makes no second recipe in any other way (1c)"
+  },
+  {
+   "id": "AC4",
+   "title": "The note goes",
+   "text": "Given a note about a food I took out, in Recipe builder or on the Plate, when I tap its ✕, then the note is gone and the change stays; without a tap it goes with my next change, which brings its own note, and when I leave the page (1c, 1d)"
+  },
+  {
+   "id": "AC5",
+   "title": "Chef Mealan reads the dish · A step names a food that is gone",
+   "text": "Given a change in Recipe builder, when a step still names or needs a food I took out, then Chef Mealan's line says which step and what it does now, and offers the change of that step; Change step N writes it, in the step, with Undo in the line (1b, 1c)"
+  },
+  {
+   "id": "AC6",
+   "title": "Chef Mealan reads the dish · Foods the steps use",
+   "text": "Given a recipe whose steps add foods that are not in Foods (water, salt, pepper), when it opens in Recipe builder or a change is made, then Chef Mealan's line names them and what they change (the weight, each serving), and Add them puts them in Foods with the amounts the steps give (1c, 1d)"
+  },
+  {
+   "id": "AC7",
+   "title": "Chef Mealan reads the dish · One line at a time",
+   "text": "Given Recipe builder, when Chef Mealan has more than one thing to say, then one line shows at a time, the next after the first is done or closed; each says what I did, what it means for the dish in numbers, and at most two actions on their own row, on the right; the ✕ closes it and nothing stops (1b to 1d)"
+  },
+  {
+   "id": "AC8",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the new lines and buttons show, then every word fits in its row"
+  }
+ ],
+ "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria. Full because it changes a recipe's foods and steps.",
+ "unchanged": [
+  "Recipe builder's look and blocks as DT385 builds them.",
+  "A note never stops: the ✕ closes it, and the change stays."
+ ],
+ "details": [
+  "Coach Milan, 21 December, 10:44: in this recipe three vegetables are unrelated to the end result as a soup; once the olive oil is out, what is this recipe anyway? No water, no salt, no seasoning: a raw salad? So Chef Mealan reads the name, the foods and the steps together, not one food.",
+  "Keep both, offered in DT385's 6c note, is open: where it is offered once the line speaks about the dish.",
+  "Undo on the recipe's page holds the version before the first change of that day, stored with the recipe. Undo in the line takes back the one change it names.",
+  "How Chef Mealan reads: the steps' text against the foods (a food named in a step and not in Foods, a food in Foods named in no step); a fat to cook in; a liquid for a soup or a stew. Calculated where it can be, Chef Mealan's AI only for the words of the step it rewrites."
+ ]
+}

@@ -33,6 +33,7 @@ moved = table(["Drawn here before", "Now"], [
   ["A planned meal opened on the Plate as itself", "DT386: one meal, one page"],
   ["The Plan block, one Add foods block", "Built: 0.4.17"],
   ["A meal I ate, no change", "Built anew: 0.4.19, the clock"],
+  ["I change a recipe while a plate is open: what Chef Mealan says about the dish", "DT391, a ticket of its own (Coach Milan, 21 December, 10:44)"],
   ["Only what I keep: another plate, a recipe for today a bit different, the Drafts I have", "DT390, a ticket of its own (Coach Milan, 21 December, 10:08: DT385 is already a big one)"]])
 card = [
   ("What this is", "The job: I build a recipe. Your decision of 20 December: the Plate keeps everything, and My recipes gets only what I put there. It ends DT382."),
@@ -45,7 +46,7 @@ card = [
   ("One block for one step", "Coach Milan, 20 December, 20:28 to 20:50: we have the Recipe builder block; we have a block for the plan; Make it a recipe is not quite true, the foods make it a kind of recipe already, and the tool is for adding steps. So both blocks look the same everywhere and keep their place: Plan over the PD card, on the Plate and on a recipe's page; Recipe builder at the end of every plate with foods. Its action follows the dish: Add steps while it has none, Edit recipe once it has."),
   ("Building in Recipe builder, using on the page", "20:44 and 20:50: 3g had more than 3f, though 3f is Recipe builder. So what changes the recipe is in Recipe builder: the photos and the cover, Add photos to the steps, Delete recipe. What uses it stays on its page: the photo to look at, Plan it, the numbers, the steps with Prepare it, Edit recipe, sharing. Photos taken while cooking still go to their steps by themselves. 21:29 to 21:50: Good for leaves both: it only steers which dish Fill the open slots suggests for which slot, so it is the Plan's to learn from where I plan a dish (DT389); what was set stays stored and counts. 21:05 to 21:19: with no photo, Recipe builder has the Plate's Add a photo row (D15: one photo component); the card No photo yet goes. 22:14 to 22:20: Chef Mealan's drawing is a way to a photo, so it is behind Add a photo: the row stays one action (D15), and its tap opens the small box of Add a recipe, the same component, with Camera, My photos and Draw one; with no food yet, Draw one leads to the food search, as an empty block's action leads to the step that fills it (D16)."),
   ("One Foods block", "23:40 and 23:41: the foods, Add foods and its search were not one block; with no food, a bare Search a food to add, and the PD card held a link. Now one Foods block in In this recipe, with no frame of its own, so the foods keep their full width to read and swipe (23:51). With no food: Foods, the line Your foods go here., two empty rows in the shape of a food, dashed, as the PD card is when empty (00:03), and Add foods open in it, the Plate's ways in the same order, with no ✕ (the empty-state rule, D16). With foods: Foods · N, the list, then Add foods in the same block; its ✕ folds it to + Add foods, still in the block. The PD card keeps only its dashes. Makes is the last line of the foods, under the list (23:51); it waits for the first food. The Plate keeps its own look in this ticket. 00:10 to 00:12: the order of Add foods stays (D16); its search gets as strong as its two ways: a search icon, the same height, corners and blue border, and the hint Search a food, like salmon. Add foods is one component, so the Plate gets the same field."),
-  ("The recipe's page, in the design of the other screens", "00:19 to 00:21: 3g and 5c had no photo block, and other blocks were not in tonight's design. The page now has: the Add a photo row with no photo (D15), a tap opens Recipe builder with the box, as a photo is an edit (R4); Foods with each food's picture, read-only (no box, no swipe), and Makes as its last line, the Chef's count with For your goal, no pen (a change goes through Edit recipe); Steps with no steps as a placeholder with Add steps; the notes on step photos go. The Servings block (DT349) leaves the page: how many I cook is asked in Prepare it (row 10); the count stored with a recipe stays and is its default."),
+  ("The recipe's page, in the design of the other screens", "00:19 to 00:21: 3g and 5c had no photo block, and other blocks were not in tonight's design. The page now has: the Add a photo row with no photo (D15), a tap opens Recipe builder with the box, as a photo is an edit (R4); Foods with each food's picture, read-only (no box, no swipe), and Makes as its last line, the Chef's count with For your goal, no pen (a change goes through Edit recipe); Steps with no steps as a placeholder with Add steps; the notes on step photos go. The Servings block (DT349) leaves the page: how many I cook is asked in Prepare it (row 9); the count stored with a recipe stays and is its default."),
   ("Makes is the Chef's count", "00:03 and 00:04: an empty box with a grey 4 looks like data, and a typed count is often wrong or missing. Makes is about the dish, so it is the Chef's (R10): Chef Mealan calculates it from the foods, their weight against a usual serving, and the line says Makes 1 serving, Chef Mealan's count, from the foods, with a pen to change it. A count I set says Your count and stays mine; one I did not set follows the foods. For your goal stays the Coach's: my portion from my goal, shown, never stored."),
   ("Makes is the cook's count, not a step", "23:28 to 23:32: 5b looked as if it had steps, and later not: the Steps block held Makes 4 servings and the hint Whisk the eggs with the milk. Makes is how many servings the whole recipe gives, the same for everyone (model row Table), so it stands with the foods: the last line under the list, with each serving and For your goal (23:51: a row of its own under the PD card stood alone and took space). The PD card stays the Plate's. Steps holds only the steps, and its empty field says Write the first step. The Recipe builder block on the Plate says Add steps, and keep it in My recipes."),
   ("No Plan block in Recipe builder", "Coach Milan, 22:35: yes. A dish still being written has nothing to plan. Done opens its page, where Plan it is the first block under the photo."),
@@ -96,36 +97,31 @@ y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("c", "n-4c", "The recipe's page", "new", N + "the Plan block over the PD card; Put it on the Plate is gone. No steps yet: Your steps go here, two empty step rows, Add steps on the right, which opens Recipe builder. I tap Plate."),
   ("d", "n-4d", "My plate", "new", N + "my plate is as I left it. The same Recipe builder block as in 5a, in the same place. It is in My recipes now but has no steps yet, so its action is still Add steps. Once it has steps: Edit recipe. (The tag Draft goes with the second release.)")],
   ["Add steps", "Done", "Plate"])
-y = t.row(y, 6, "I change a recipe while a plate is open", "The same job as row 1, from 1c on. Salmon and rice are on the Plate", [
-  ("a", "n-5a2", "Lentil soup", "new", "The page with the Plan block, as in 5c. I tap Edit recipe, near its end."),
-  ("b", "n-5b", "Recipe builder", "new", N + "no message, because my plate did not move. I take the olive oil out."),
-  ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup already. Chef Mealan's line tells me what it did and that step 2 still names the oil, with the ✕ on its first row and Keep both and Undo on their own row. I tap the ✕. The parts question of 6b went with the oil, as in 0.4.19."),
-  ("d", "n-5c2", "The note is gone", "new", "The change stays. The next change brings a note of its own. I tap Done."),
-  ("e", "n-5d", "Lentil soup", "new", N + "Changed today, with Undo, so I can still go back after the ✕. One soup in My recipes, and no question.")],
-  ["Edit recipe", "Swipe Olive oil to the right", "✕", "Done"])
-y = t.row(y, 7, "A meal of my day becomes a recipe", "", [
+y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
   ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
   ("b", "n-8a", "The meal", "new", N + "Add steps, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
   ("c", "n-4b", "Recipe builder", "new", "The same screen as 5b. The dinner stays in its day.")],
   ["Salmon &amp; Rice", "Add steps"])
-y = t.row(y, 8, "I plan a recipe from its page", "Salmon and rice are on the Plate", [
+y = t.row(y, 7, "I plan a recipe from its page", "Salmon and rice are on the Plate", [
   ("a", "n-7a", "Lentil soup", "new", "The recipe's page, with no Servings block: Makes 3 servings, Your count, is the last line of Foods. I tap Plan it."),
   ("b", "n-7b", "The sheet Plan it", "new", N + "the same sheet as from the Plate. Today another list unfolds here. I tap Dinner."),
   ("c", "n-7c", "Dinner has it", "new", "The sheet stays open, as on the Plate, and shows what the slot holds. I tap Done."),
   ("d", "q-d", "Lentil soup", "new", N + "I stay on the recipe's page. The Plan block says Dinner, Sunday, 20:00, with the pen. The soup is in the Plan, one portion, sized for me. I tap Plate."),
   ("e", "q-e", "The Plate", "new", N + "Salmon and rice are still here, as I left them. Planning a recipe does not touch the Plate (Coach Milan 22:38).")],
   ["Plan it", "Dinner", "Done", "Plate"])
-y = t.row(y, 9, "I delete a recipe", "Quiet, asked in place; the bin is said at the asking (Coach Milan 22:53 to 22:55, 21 December 10:08)", [
+y = t.row(y, 8, "I delete a recipe", "Quiet to start, asked by Chef Mealan's line, kept in the bin (Coach Milan 22:53 to 22:55, 21 December 10:08 and 10:44)", [
   ("a", "d-a", "Recipe builder, its end", "new", N + "Delete recipe is a quiet line with the bin, under Done: the look of Empty plate on the Plate. Nothing on the recipe's page invites it. I tap it."),
-  ("b", "d-b", "Sure?", "new", N + "the same line asks: Sure? Delete it, and says under it that the recipe stays in the bin for 30 days, with its photos, and Menu, Bin brings it back (10:08: said here, so there is no third step). A slip stops here; after a few seconds or a tap elsewhere it is Delete recipe again. I tap it."),
-  ("c", "d-c", "Recipes", "new", N + "Lentil soup is gone from the list, with no message and no Undo block. It is in the bin, as 0.3.205 does. Meals I ate from it keep their foods in their days, and a meal planned from it stays in its slot.")],
-  ["Delete recipe", "Sure? Delete it"])
-y = t.row(y, 10, "I cook it, and pick how many", "The Servings block leaves the page; Prepare it asks (Coach Milan 00:21)", [
+  ("b", "d-b", "Chef Mealan asks", "new", N + "the component for messages: Chef Mealan's line, with the ✕ on its words' row. Delete Lentil soup? It goes to the bin for 30 days, with its photos; Menu, Bin brings it back. Delete it stands alone on its own row, on the right. The ✕ keeps the recipe. I tap Delete it."),
+  ("c", "d-c", "Recipes", "new", N + "Lentil soup is gone from the list, with no other message. Meals I ate from it keep their foods in their days, and a meal planned from it stays in its slot. I tap the menu."),
+  ("d", "d-d", "Menu", "same", "The Bin row of 0.3.205 says 1 recipe, kept 30 days. I tap it."),
+  ("e", "d-e", "Bin", "same", "Lentil soup, deleted today, 30 days left, with its foods, steps and photo. Restore puts it back in Recipes; Delete for good asks once.")],
+  ["Delete recipe", "Delete it", "Menu", "Bin"])
+y = t.row(y, 9, "I cook it, and pick how many", "The Servings block leaves the page; Prepare it asks (Coach Milan 00:21)", [
   ("a", "z-a", "Lentil soup", "new", N + "no Servings block on the page: it shows the recipe as written, Makes 3 servings as the last line of Foods. I tap Prepare it."),
   ("b", "z-b", "Prepare it", "new", N + "the first card under Cook hands free? asks How many servings?, chips 1 to 5, with Lentil soup's 3 picked: the count stored with the recipe; from a planned meal, the plan's count. The amounts in Get it ready and the steps follow the pick. (Its own ticket draws the rest: DT375.)")],
   ["Prepare it"])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "3920")); agreeH = int(os.environ.get("AGREE_H", "2460"))
+cardH = int(os.environ.get("CARD_H", "3980")); agreeH = int(os.environ.get("AGREE_H", "2460"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.20.</div>')
