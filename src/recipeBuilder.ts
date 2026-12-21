@@ -44,7 +44,7 @@ export function withChefCount(s: PilotState, kind?: string): PilotState {
 export const isChefCount = (m: { makes?: { by?: string } } | undefined) => m?.makes?.by === "chef";
 
 // ---- open and leave ----
-const foodsOnly = (its: Ingredient[]) => its.filter((i) => i.grams > 0).map((i) => ({ id: i.id, food: { id: i.food.id, name: i.food.name }, grams: i.grams })) as unknown as Ingredient[];
+const foodsOnly = (its: Ingredient[]) => its.filter((i) => i.grams > 0).map((i) => ({ id: i.id, food: { id: i.food.id, name: i.food.name }, grams: i.grams, locked: i.locked })) as unknown as Ingredient[];
 // Recipe builder opens on a recipe (Edit recipe, Prep steps, Write my own, Draft the steps, Add steps ›), on a new one, or on my
 // plate (Make a recipe ›: a copy). My plate waits in rb.plate; a cook in view goes aside first. Already open: the recipe there is
 // saved already, so it gives way and my plate keeps waiting.
@@ -118,9 +118,9 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
 // R4: the recipe I opened stays as it was: amounts changed before the food that made a new recipe go with the new one, and the
 // one I opened has its own amounts back
 const asOpened = (m: Meal, was?: Ingredient[]): Meal => {
-  if (!was || foodsDiffer(m.items, was) || !foodsChanged(m.items, was)) return m;
-  const g = new Map(was.map((i) => [i.id, i.grams])); if (!m.items.every((i) => g.has(i.id))) return m;
-  const items = m.items.map((i) => ({ ...i, grams: g.get(i.id)! })), total = items.reduce((n, i) => n + i.grams, 0);
+  if (!was || foodsDiffer(m.items, was)) return m;
+  const g = new Map(was.map((i) => [i.id, i])); if (!m.items.every((i) => g.has(i.id))) return m;
+  const items = m.items.map((i) => ({ ...i, grams: g.get(i.id)!.grams, locked: g.get(i.id)!.locked })), total = items.reduce((n, i) => n + i.grams, 0);
   return { ...m, items, portion: m.makes ? Math.max(1, Math.round(total / m.makes.n)) : total };
 };
 // a step's photos changed is a change too, and a tenth of a gram (recipeSig does not hold them)

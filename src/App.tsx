@@ -272,9 +272,10 @@ export default function App() {
     [coachClient, setCoachClient] = useState<string | null>(null),
     [tab, setTab] = useState<Tab>(() => {
       // a reload keeps the screen; Clients only for a coach (Milan, 11 October 2026: a reload on Clients opened Today)
-      // DT385 (0.4.20): Recipe builder open when the app closed opens again, with my plate waiting
-      if (state.rb) return "builder";
       const tabs = ["home", "journey", "plan", "meal", "chef", "recipes", "foods", "clients", "explorer"] as Tab[];
+      // DT385 (0.4.20): Recipe builder open when the app closed opens again, with my plate waiting. The app's own start is Today;
+      // an address of another page (a link to a recipe, the Plan) is what I asked for, and the recipe is saved
+      if (state.rb && (typeof location === "undefined" || ["home", null].includes(tabOfPath(location.pathname, tabs)))) return "builder";
       if (typeof location !== "undefined" && menuTrailOf(location.pathname).length) return "home";
       const fromPath = typeof location !== "undefined" ? tabOfPath(location.pathname, tabs) : null;
       const h = (typeof location !== "undefined" ? location.hash : "").replace("#", "");

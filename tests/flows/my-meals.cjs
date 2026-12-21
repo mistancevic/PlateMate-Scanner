@@ -4,6 +4,7 @@
 // stays, says Has a recipe and opens it; the recipe's line of origin opens the dish. AC7 and AC11: a meal in its day points at
 // its recipe, or at the meal I saved. AC9: every recipe, meal and photo of the account is there after each write, with the
 // app closed and opened. The three lists stay on one line at 360 px in Srpski and German.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Prep steps opens Recipe builder, a screen of its own; the recipe is in My recipes from its foods and saves by itself; Done opens its page (AC2, AC3, AC6).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -82,20 +83,19 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     // changed by DT364 B (0.3.219, board Stories320, DT364.5b): Prep steps opens the Plate as Recipe builder, with the dish's
     // foods, its line and the Steps card open; nothing is written to My recipes before a step; Save to My recipes on the Plate
     await p.locator(".dish-prep-steps").click(); await sleep(1200);
-    ok(/\/plate/.test(p.url()) && /From my meal Skyr oats, eaten 3 times\. Write its steps and how many servings it makes\./.test(await text(p, "main")), "DT346 AC5, changed by DT364 B: Prep steps opens the Plate as Recipe builder, and says where the foods came from");
+    ok(/\/recipe-builder/.test(p.url()) && await p.locator(".step-head input.title-input").first().inputValue() === "Skyr oats", "DT346 AC5, changed by DT385: Prep steps opens Recipe builder with the dish's name");
     let st = await stored(p);
     const grams = st.items.map((i) => i.grams);
     ok(grams.join(",") === "60,200", "DT346 AC5: the foods and amounts are filled in: " + grams.join(","));
-    ok(st.meals.length === 2 && await p.locator(".plate-steps .st-field").count() === 1, "DT346 AC5, changed by DT364 B: before a step nothing is written to My recipes; the first step waits to be written");
-    // ---- AC5: Save to My recipes makes one recipe ----
-    await p.locator(".plate-steps .st-field").first().click(); await p.keyboard.type("Stir the oats into the skyr."); await p.locator(".ps-makes input").click(); await sleep(800);
-    await p.locator(".plate-end-recipe .rb-save").click(); await sleep(1200);
+    ok(await p.locator(".rb-steps").count() === 1 && await p.locator(".rb-foods, .rows").count() >= 1, "DT346 AC5: the Steps block waits for the steps");
+    // ---- AC5: one recipe, with its step ----
+    await require("./rb.cjs").write(p, ["Stir the oats into the skyr."]);
     st = await stored(p);
     const made = st.meals.filter((m) => m.fromMeal);
-    ok(made.length === 1 && st.meals.length === 3 && !made[0].draft && made[0].steps.length === 1 && made[0].title === "Skyr oats" && made[0].items.length === 2, "DT346 AC5: Save to My recipes makes one recipe, with its step and the dish's foods");
-    await p.locator(".plate-end-open").click(); await sleep(1200);
+    ok(made.length === 1 && st.meals.length === 3 && !made[0].draft && made[0].steps.length === 1 && made[0].title === "Skyr oats" && made[0].items.length === 2, "DT346 AC5: one recipe, with its step and the dish's foods");
+    await require("./rb.cjs").done(p); st = await stored(p);
     ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && /^Mine\. From my meal Skyr oats, eaten 3 times ›$/.test(await text(p, ".rq-from-meal")), "DT346.6c: the recipe opens, says Recipe and where it came from");
-    whole(st, seed, "after Save to My recipes");
+    whole(st, seed, "after Done");
     kept = JSON.stringify(st); await ctx.close();
     // ---- AC6: closed and opened; the dish stays and leads to the recipe, and back ----
     ({ ctx, p } = await open("/my-recipes?list=meals"));
@@ -120,7 +120,7 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     if (await p.locator(".past-meal").count()) {
       ok(/^Saved in My recipes, as a meal ›$/.test(await text(p, ".pm-recipe-link")), "DT346 AC11: a meal I saved with no steps says Saved in My recipes, as a meal");
       await p.locator(".pm-recipe-link").click(); await sleep(1200);
-      ok(await text(p, ".rq-mark .tile-kind") === "Meal", "DT346 AC11: a tap opens it in My recipes, as a meal");
+      ok(await text(p, ".rq-mark .tile-kind") === "No steps yet", "DT346 AC11, changed by DT385 AC7: a tap opens it in My recipes, where it says No steps yet");
     } else ok(false, "DT346 AC11: today's bowl opens");
     whole(await stored(p), seed, "after the links");
     await ctx.close();
