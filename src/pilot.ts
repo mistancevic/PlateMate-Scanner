@@ -225,6 +225,9 @@ export type Meal = {
   // DT346 release 2 (0.3.211, board Stories313): a recipe written in Recipe builder from a dish of My meals keeps that dish's
   // key and name, so the dish leads to the recipe and the recipe's line of origin leads back (src/myMeals.ts)
   fromMeal?: { key: string; title: string };
+  // DT385 (0.4.20): a recipe made from my plate (Make a recipe ›) keeps the plate's foods and amounts, so the plate's Recipe row
+  // says it is in My recipes while the plate is what it was made from
+  fromPlate?: string;
   // DT364 B (0.3.219): a recipe with steps not saved yet, kept in My recipes marked Draft. Private: never shared, never shown
   // to a coach or members, not counted as made or saved. Save to My recipes takes it off (src/plateRecipe.ts)
   draft?: true;
@@ -249,8 +252,9 @@ export type Meal = {
   // DT283 (0.3.137, board Stories210): the recipe's own photos drawn by AI, by fingerprint (sig); the photos are files
   photoAi?: string[];
   stepPicSigs?: string[];
-  // how many the whole recipe makes, as read or guessed (IM3)
-  makes?: { n: number; unit: string };
+  // how many the whole recipe makes, as read or guessed (IM3). DT385 (0.4.20; model 3.10): by chef, Chef Mealan's count from the
+  // foods, which follows them until I change it with the pen; a count with no mark is mine (Your count)
+  makes?: { n: number; unit: string; by?: "chef" };
   // DT81 (Milan 23 October 13:26 and 15:11): one recipe, a batch each time you cook it. cook: how many you will make next
   // time (10 sarmas of a recipe that makes 8: every food times 10/8). batch: the last batch, sized for cooked and counted
   // after: it made 11, so one sarma of it is a 11th of what was cooked
@@ -401,10 +405,14 @@ export type PilotState = {
   // makes: Makes [ ] portions; platePhoto: the plate's own photo (D15), the recipe's photo on Save; builder: the door that
   // opened the Plate as Recipe builder; draftId: the draft in My recipes this plate keeps (src/plateRecipe.ts)
   steps?: string[];
-  makes?: { n: number; unit: string };
+  makes?: { n: number; unit: string; by?: "chef" };
   platePhoto?: string;
   builder?: import("./plateRecipe").Builder;
   draftId?: string;
+  // DT385 (0.4.20, board Stories340; model 3.10): Recipe builder, a screen of its own. rb: it is open, its recipe in the Plate's
+  // fields, my plate waiting in rb.plate; rbBack: what it holds while it is not open (src/recipeBuilder.ts)
+  rb?: import("./recipeBuilder").Rb;
+  rbBack?: import("./recipeBuilder").RbBack;
   // DT268 (0.3.118, board Stories201): plates scanned to explore, kept: cooked in another kitchen, read from a photo (served.ts)
   served?: import("./served").Served[];
   // DT268 step 3 (0.3.120): the menu of a visit, as read from its photo

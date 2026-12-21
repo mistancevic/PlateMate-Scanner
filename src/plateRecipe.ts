@@ -11,12 +11,17 @@ import { w } from "./words";
 // the name a plate takes when none was typed: its foods (moved here from the Plate screen, one place for both)
 export const autoTitleOf = (its: Ingredient[]) => { const n = its.map((i) => i.food.name.split(",")[0].trim()); return n.length <= 1 ? n[0] ?? w("meal.meal") : `${n.slice(0, -1).join(", ")} & ${n[n.length - 1]}`; };
 
-export type Door = "edit" | "prep" | "draft" | "new";
+// DT385 (0.4.20): plate, Make a recipe › on the Plate (a copy of my plate)
+export type Door = "edit" | "prep" | "draft" | "new" | "plate";
 // which door opened the Plate: edit names the recipe of mine; prep the dish of My meals (its key, name and how many
 // times it was eaten, for the door's line); draft the draft in My recipes
 // base: the recipe as it stood on the Plate once the Plate had settled it (a counted food such as eggs is shown as whole
 // eggs), so a change is only what I change
-export type Builder = { door: Door; recipeId?: string; dish?: { key: string; title: string; n: number }; base?: string };
+// DT385 (0.4.20, src/recipeBuilder.ts): own, the recipe was made in Recipe builder this time (every change goes into it); copy,
+// a recipe stored by 0.4.19 with changes not saved (its first save is a copy); forkOf, the recipe of mine this one was made from
+// by a food changed (R4); from, the plate it was made from; step, the first step opens; box, the small box Add a photo opens
+export type Builder = { door: Door; recipeId?: string; dish?: { key: string; title: string; n: number }; base?: string;
+  own?: boolean; copy?: boolean; forkOf?: string; from?: string; step?: boolean; box?: "photo" };
 
 export const hasPlateSteps = (s: Pick<PilotState, "steps">) => (s.steps ?? []).some((x) => x.trim().length > 0);
 const weightOf = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
@@ -39,7 +44,8 @@ export function eachPortion(items: Ingredient[], makes: PilotState["makes"]): { 
 export function recipeOfPlate(s: PilotState, base: Partial<Meal> & { id: string; savedAt: string }, auto: string): Meal | null {
   const items = clean(s.items), total = weightOf(items);
   if (!items.length || total <= 0) return null;
-  const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
+  // DT385 (0.4.20): the Chef's count keeps its mark
+  const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions", ...(s.makes.by === "chef" ? { by: "chef" as const } : {}) } : undefined;
   const photo = s.platePhoto ? withRecipePhotos([s.platePhoto, ...recipePhotosOf(base as Meal).filter((x) => x !== s.platePhoto)]) : {};
   return { ...base, title: titleOf(s, auto), items, steps: stepsOf(s), makes, portion: makes ? Math.max(1, Math.round(total / makes.n)) : total, ...photo } as Meal;
 }

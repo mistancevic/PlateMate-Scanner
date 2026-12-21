@@ -99,6 +99,8 @@ export function settleState(s: PilotState, x: ClockSettled): PilotState {
   const n = rebind({ ...s, feedback } as PilotState & PlateSnap, x.mine, feedback) as PilotState;
   if (n.cook) { const plate = rebind(n.cook.plate, x.mine, feedback), free = rebind(n.cook.free, x.mine, feedback); if (plate !== n.cook.plate || free !== n.cook.free) n.cook = { ...n.cook, plate, free }; }
   if (n.aside) { const plate = rebind(n.aside.plate, x.mine, feedback); if (plate !== n.aside.plate) n.aside = { ...n.aside, plate }; }
+  // DT385 (0.4.20): my plate waiting while Recipe builder is open
+  if (n.rb) { const plate = rebind(n.rb.plate, x.mine, feedback); if (plate !== n.rb.plate) n.rb = { ...n.rb, plate }; }
   return n;
 }
 export function settlePlan(p: Planned, x: ClockSettled): Planned {
