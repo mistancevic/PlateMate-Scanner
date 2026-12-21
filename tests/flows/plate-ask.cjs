@@ -19,6 +19,7 @@
 // Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): no warning before the read and no
 // question after it. The photo screen shows what Chef Mealan sees, each food with its amount, and Add to my plate (AC13); a
 // recipe from Recipes starts its own plate at once (AC10).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -104,7 +105,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await typed();
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(1200);
   await page.getByText("Lentil soup").first().click(); await page.waitForTimeout(900);
-  await page.getByRole("button", { name: /^(Make it|Put it on the Plate)/ }).first().click(); await page.waitForTimeout(900);
+  await require("./on-plate.cjs")(page); await page.waitForTimeout(900);
   s = await st();
   ok(await page.locator(".plate-ask").count() === 0 && s.title === "Lentil soup" && s.meals.some((m) => m.draft && m.title === "Eggs and oats") && /Eggs and oats was on your Plate\. You put Lentil soup on the Plate/.test(await text(".plate-note")), "DT131, changed by DT379: a recipe asks nothing: its own plate, mine is a Draft in My recipes, the message says so");
   // an empty plate: no question

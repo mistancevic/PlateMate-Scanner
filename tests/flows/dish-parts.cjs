@@ -9,6 +9,7 @@
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the bowl is made in the one cook, logged with I ate it › on Today (the marked meal), and saved in My recipes from How was it? › on its card (cook-eat.cjs).
 // Changed by DT372 (0.4.6, board Stories324): Leave it out and Change left the part's head (IM16b and IM16 are checked as gone); the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -120,7 +121,7 @@ const U = "http://127.0.0.1:3211";
   ok(kept && JSON.stringify(kept.items.map((i) => i.part)) === JSON.stringify(["Rice", "Chicken", "Chicken", "Toppings"]) && kept.optional?.[0]?.name === "Sour cream" && kept.optional[0].part === "Toppings" && !s2.optional, "IM18b: the recipe keeps its parts and the optional sour cream; the plate is clear");
   await p2.locator("nav button").filter({ hasText: "Recipes" }).click(); await p2.waitForTimeout(700);
   await p2.getByText("Burrito bowl", { exact: true }).last().click(); await p2.waitForTimeout(900);
-  await p2.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await p2.waitForTimeout(1000);
+  await require("./on-plate.cjs")(p2); await p2.waitForTimeout(1000);
   ok(JSON.stringify(await heads(p2)) === JSON.stringify(["Rice", "Chicken", "Toppings"]) && await p2.getByRole("button", { name: "Add Sour cream" }).count() === 1, "IM18b: next time it opens like this");
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();

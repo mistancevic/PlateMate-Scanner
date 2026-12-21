@@ -9,6 +9,7 @@
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the dish is cooked in the one cook and logged with I ate it › on Today; the meal's page offers no Save in My recipes for a dish that is a recipe already.
 // Changed by B187 (0.4.19, board Stories342): the clock stands at 12:30, before the planned lunch: a meal whose time has passed opens its own page, not the Plate.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -59,7 +60,7 @@ seed.items = [];
   // from Recipes, Make it (0.2.5+r11, R10): the dish again, a side next to it; Fit moves the side, never the recipe
   await page.getByRole("button", { name: /^Recipes$/ }).first().click(); await page.waitForTimeout(500);
   await page.locator(".recipe-tile").first().click(); await page.waitForTimeout(500);
-  await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(600);
+  await require("./on-plate.cjs")(page); await page.waitForTimeout(600);
   await (await require("./more.cjs")(page)).fill("Skyr"); await page.waitForTimeout(300); // DT308 Release 2 (0.3.155): found under + Add more to your plate
   await page.locator(".row-food", { hasText: "Skyr" }).first().getByRole("button").click(); await page.waitForTimeout(300);
   await click(/^(Fit to my target|Make it an? \w+)$/); await page.waitForTimeout(1200);
