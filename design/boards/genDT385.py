@@ -100,8 +100,9 @@ y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("b", "n-4b", "The first step", "new", N + "the card opens in place, on the Plate (top bar and tab stay Plate). I type the first step; + Add a step and + Photo under it, so the step keeps its width. I tap + Add a step."),
   ("c", "n-4c", "The next step", "new", N + "the second step opens empty under the first: Write the next step. I type it."),
   ("d", "n-4d", "Two steps", "new", N + "two steps, each with + Add a step and + Photo. Makes, Chef Mealan's count. Add steps and Save to My recipes are quiet buttons: the recipe is optional on the Plate. I tap Save to My recipes."),
-  ("e", "n-4e", "Saved", "new", N + "said once, where I tapped (15:09): on the card's title row, Steps and a small ✓ In My recipes. The steps are read-only, Makes, Edit recipe in place of Save. No tag at the top, no toast, no extra line.")],
-  ["Add steps", "+ Add a step", "I type", "Save to My recipes"])
+  ("e", "n-4e", "Saved", "new", N + "the card's title turns from the goal to the result (15:17): ✓ In My recipes, over the whole card, the whole plate. Under it Steps, read-only, Makes, Edit recipe. No tag, no toast. I tap Recipes."),
+  ("f", "n-4f", "My recipes", "new", N + "Salmon & Rice is in My recipes too, at the top, with its steps: Recipe.")],
+  ["Add steps", "+ Add a step", "I type", "Save to My recipes", "Recipes"])
 y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
   ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
   ("b", "n-8a", "The meal", "new", N + "Add steps, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
