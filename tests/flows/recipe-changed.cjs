@@ -6,6 +6,7 @@
 // Changed by DT366 (0.4.10, board Stories328; Coach Milan's Go, 13 December 2026, 00:53): Edit recipe opens the Plate; the
 // change is made there and Update my recipe keeps it at once (DT364's way); the recipe's page then asks once about the
 // meals of today and yesterday. Save as a new recipe is Save as a new one. The Plate's Update says no line about older meals.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder, which saves by itself; Done leaves to the recipe's page. An amount is an edit of the recipe; a food taken out makes a new recipe and the first one stays (R4), in the place of Save as a new recipe (AC6). The question about meals eaten from it comes after Done.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -42,8 +43,8 @@ const PORT = "3612", U = `http://127.0.0.1:${PORT}`;
   const grams = (c) => c.meal.items.map((i) => `${i.food.id}${Math.round(i.grams)}`).join(" ");
   const E = require("./edit-on-plate.cjs");
   const cheese = async (page, g) => { await E.edit(page); await E.grams(page, "Grainy cream cheese", g); };
-  // Update my recipe on the Plate, then the recipe's page, where the question waits
-  const update = async (page) => { await E.save(page); await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1300); };
+  // Done, then the recipe's page, where the question waits
+  const update = async (page) => { await E.save(page); if (!/my-recipes.m-pie/.test(page.url())) ok(false, "Done opens the recipe's page: " + page.url()); };
   try {
     // AC1, AC2: tonight's dinner, asked once, Update it
     let page = await open([DINNER]);
@@ -51,7 +52,7 @@ const PORT = "3612", U = `http://127.0.0.1:${PORT}`;
     await update(page);
     const ask = page.locator(".recipe-ask");
     ok(/The meal of Monday,? 23 November, 18:00 was made from this recipe\. Was it made this way\?/.test(await ask.innerText()), "AC1: asked once: " + (await ask.innerText()).split("\n")[0]);
-    ok((await st(page)).meals[0].items[0].grams === 250 && grams((await st(page)).feedback[0]) === "q125 p94 s1 e31", "AC1, changed by DT366: Update my recipe keeps the recipe; the meal waits for the answer");
+    ok((await st(page)).meals[0].items[0].grams === 250 && grams((await st(page)).feedback[0]) === "q125 p94 s1 e31", "AC1, changed by DT385: the recipe is saved by itself; the meal waits for the answer");
     await page.getByRole("button", { name: "Update it" }).click(); await page.waitForTimeout(600);
     let s = await st(page);
     ok(s.meals[0].items[0].grams === 250 && grams(s.feedback[0]) === "q63 p94 s1 e31", "AC2: the recipe is saved; the dinner takes the new foods at its share: " + grams(s.feedback[0]));
@@ -82,10 +83,17 @@ const PORT = "3612", U = `http://127.0.0.1:${PORT}`;
     await update(page);
     ok(await page.locator(".recipe-ask").count() === 0 && /Well\./.test((await st(page)).meals[0].steps[0]) && await page.getByRole("button", { name: "Edit recipe" }).count() === 1, "AC5: a change of the steps alone asks nothing");
     await page.context().close();
-    // AC6: Save as a new recipe
+    // the question waits also when Recipe builder is left by another tab, and it keeps the foods of before for a second change
     page = await open([DINNER]);
-    await cheese(page, 250);
-    await page.locator(".rb-save-new").click(); await page.waitForTimeout(800); await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1200);
+    await cheese(page, 300); await page.locator('nav.bottom-nav [data-nav="home"]').click(); await page.waitForTimeout(900);
+    await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1300);
+    ok(await page.locator(".recipe-ask").count() === 1, "DT385: left by another tab, the question waits on the recipe's page, also after the app was closed and opened");
+    await cheese(page, 250); await update(page); await page.getByRole("button", { name: "Update it" }).click(); await page.waitForTimeout(600);
+    ok(grams((await st(page)).feedback[0]) === "q63 p94 s1 e31", "DT385: changed twice before the answer: the meal takes the new foods at its own share: " + grams((await st(page)).feedback[0]));
+    await page.context().close();
+    // AC6: a new recipe
+    page = await open([DINNER]);
+    await cheese(page, 250); await E.swipe(page, "Eggs", 120); await page.waitForTimeout(600); await E.save(page); await page.goto(U + "/my-recipes/m-pie"); await page.waitForTimeout(1200);
     s = await st(page);
     const fresh = s.meals.find((m) => m.id !== "m-pie"), first = s.meals.find((m) => m.id === "m-pie");
     ok(s.meals.length === 2 && fresh && fresh.items[0].grams === 250 && first.items[0].grams === 500 && grams(s.feedback[0]) === "q125 p94 s1 e31" && await page.locator(".recipe-ask").count() === 0, "AC6: a new recipe with the change; the first stays; no meal asked about: " + (fresh?.title ?? ""));

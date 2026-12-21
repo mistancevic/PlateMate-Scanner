@@ -5,6 +5,7 @@
 // for Greek yogurt, with Redraft; a change of amounts keeps them. The culinary gate reads the dish with its amounts and parts
 // and says when it won't hold.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the Plate has no steps. The dish is grouped and sized on the Plate; its recipe is made by the Plate's last row (rb.cjs), and the steps are drafted, kept and looked at in Recipe builder. There a food swapped says what changed, with Undo, as Recipe builder did since DT366; the line The steps were written before you changed the foods stood on a plate with steps only, and went with them.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -63,11 +64,12 @@ const PORT = "3323", U = `http://127.0.0.1:${PORT}`;
     // the culinary gate read the dish with its amounts and parts
     ok(dishBody && dishBody.cooked === true && dishBody.foods.some((f) => f.part === "Filling"), "Chef Mealan reads the dish with its parts and amounts");
     // the steps: drafted, then out of date when a food changes; a change of amounts keeps them
-    const draft = page.getByRole("button", { name: /Draft the steps with Chef Mealan/ });
-    if (await draft.count()) { await draft.click(); await page.waitForTimeout(800); }
-    ok(/Heat the oven to 180 °C/.test(await page.locator(".plate-steps").textContent()), "the steps are on the Plate, for a dish in parts too");
-    await page.getByRole("button", { name: /Fit to my target/ }).click(); await page.waitForTimeout(1000);
-    ok(await page.locator(".steps-stale").count() === 0 && /Heat the oven/.test(await page.locator(".plate-steps").textContent()), "a change of amounts keeps the steps");
+    const RB = require("./rb.cjs"); await RB.make(page);
+    s = await st(); ok(s.items.length === 6 && partOf(/^Quark/) === "Filling" && partOf(/^Oats/) === "Base" && partOf(/^Straw/) === "Topping", "Make a recipe ›: the recipe has the dish with its parts");
+    await page.getByRole("button", { name: /Draft the steps/ }).click(); await page.waitForTimeout(900);
+    ok(/Heat the oven to 180 °C/.test(await page.locator(".rb-steps").textContent()), "the steps are in Recipe builder, for a dish in parts too");
+    await page.locator(".swipe").filter({ hasText: "Oats" }).first().locator("input[type=number]").fill("90"); await page.waitForTimeout(700);
+    s = await st(); ok(g(/^Oats/) === 90 && /Heat the oven/.test(await page.locator(".rb-steps").textContent()) && s.meals.find((m) => m.fromPlate).steps.length === 4, "a change of amounts keeps the steps");
     // swap quark for Greek yogurt
     const row = page.locator(".swipe-fg").filter({ hasText: "Quark" }).first(); const bb = await row.boundingBox();
     // the swipe starts on the food's line: the name and the amount are a button and a field
@@ -82,11 +84,11 @@ const PORT = "3323", U = `http://127.0.0.1:${PORT}`;
     await page.locator(".sheet .rq-find input").fill("greek"); await page.waitForTimeout(400);
     await page.locator(".sheet .rq-find-row").filter({ hasText: "Greek yogurt" }).first().click(); await page.waitForTimeout(400);
     await page.locator(".sheet .rq-swap button.pill").first().click(); await page.waitForTimeout(700);
-    const stale = page.locator(".steps-stale");
-    ok(await stale.count() === 1 && /Quark.* out/.test(await stale.textContent()) && /Greek yogurt/.test(await stale.textContent()), "the steps say the foods changed: " + (await stale.textContent()));
-    ok(await page.getByRole("button", { name: "Redraft for these foods" }).count() === 1 && await page.getByRole("button", { name: "Keep them" }).count() === 1, "Redraft for these foods, or Keep them");
-    await page.getByRole("button", { name: "Keep them" }).click(); await page.waitForTimeout(300);
-    ok(await page.locator(".steps-stale").count() === 0, "Keep them: the steps stand for these foods");
+    const change = page.locator(".rq-change"); s = await st();
+    ok(await change.count() === 1 && /Quark/.test(await change.innerText()) && /Greek yogurt/.test(await change.innerText()) && await change.getByRole("button", { name: /Undo/ }).count() === 1, "the swap says what changed, with Undo: " + (await change.innerText()).replace(/\s+/g, " "));
+    ok(s.items.some((i) => /^Greek yogurt/.test(i.food.name)) && /Heat the oven/.test(await page.locator(".rb-steps").textContent()), "the steps stay");
+    await RB.done(page); await require("./chef.cjs").toPlate(page, 900); s = await st();
+    ok(s.items.length === 6 && g(/^Quark/) === q0 && g(/^Oats/) === 80, "DT385 AC5: my plate is as it was, with the quark");
     // the dish that won't hold
     await put([[id(/^Oats/), 80, "Base"], [BU.id, 20, "Base"], [id(/^Quark/), 380, "Filling"], [id(/^Eggs/), 50, "Filling"], [id(/^Honey/), 15, "Filling"], [ST.id, 80, "Topping"]], "Baked cheesecake cup");
     await page.waitForTimeout(800);

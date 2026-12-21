@@ -154,7 +154,8 @@ const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(n
 import { unseenFromCoach } from "./coachNotes";
 import { startNew, together, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
-import { closeRb, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
+import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
+import { closeRb, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
 import { activePlaces, inPlace, inferPlaces, placesOfNew, renameForPlace, usedIds, tripOn, tripOver, getPlacesOn, setPlacesOn, getTrip, setTrip, getStarted, setStarted, MIGRATED, type Trip } from "./places";
@@ -194,6 +195,17 @@ let startedEmpty = false;
 const fillingName = (f: { dayName: string; name: string }) => `${f.dayName === "today" ? "today's" : `${f.dayName}'s`} ${f.name.toLowerCase()}`;
 const withTimeout = <T,>(p: Promise<T>, ms: number) => new Promise<T>((res, rej) => { const t = setTimeout(() => rej(new Error("timeout")), ms); p.then((v) => { clearTimeout(t); res(v); }, (e) => { clearTimeout(t); rej(e); }); });
 // names say who is who: Coach Milan, Chef Mealan, Client Tester 1
+// B160 (0.3.187), moved by DT385 to leaving Recipe builder: a recipe of mine whose foods or amounts changed there: the meals
+// logged from it today or yesterday are asked about once, on the recipe's page. A question not answered yet keeps the foods it
+// was first asked with; back to those foods, there is nothing to ask
+const askMeals = (s: PilotState) => {
+  const f = foodsWere(s); if (!f) return;
+  const had = getRecipeAsk(), before = had?.recipeId === f.meal.id ? had.before : f.before;
+  if (!foodsChanged(before, f.meal.items)) { if (had?.recipeId === f.meal.id) setRecipeAsk(null); return; }
+  if (!f.changed) return;
+  const { recent } = mealsOf(f.meal, s.feedback);
+  if (recent.length) setRecipeAsk({ recipeId: f.meal.id, before, ids: recent.map((x) => x.id) });
+};
 const firstName = (n?: string | null) => (n ?? "").trim().split(/\s+/)[0] || "";
 const coachLabel = (n?: string | null) => (firstName(n) ? w("sheet.coachName", { name: firstName(n) }) : w("app.yourCoach"));
 // when the phone's copy last changed by a person's hand, and which foods left the library (merged away, removed)
@@ -1418,7 +1430,7 @@ export default function App() {
   // is in view once more (an overlay closed, a reload). Its screen with nothing to open leads to Recipes.
   useEffect(() => {
     const over = talkOpen || !!menuSection, now = () => new Date().toISOString();
-    if (state.rb && (tab !== "builder" || over)) setState((s) => closeRb(s, now(), uid));
+    if (state.rb && (tab !== "builder" || over)) { askMeals(saveRb(state, now(), uid)); setState((s) => closeRb(s, now(), uid)); }
     else if (!state.rb && tab === "builder" && !over) { if (state.rbBack) { setState((s) => reopenRb(s, { now: now(), newId: uid })); setRbKey((k) => k + 1); } else setTab("recipes"); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, talkOpen, menuSection, !!state.rb]);
@@ -2064,7 +2076,7 @@ export default function App() {
   // Prepare it in Recipe builder: the recipe is saved, Recipe builder is left and the cook opens on the recipe, as from its page
   const prepareFromRb = () => {
     const s = saveRb(stateRef.current, new Date().toISOString(), uid), id = s.builder?.recipeId, m = id ? s.meals.find((x) => x.id === id) : undefined;
-    setState((x) => closeRb(x, new Date().toISOString(), uid));
+    askMeals(s); setState((x) => closeRb(x, new Date().toISOString(), uid));
     if (m) screenProps.openOnPlate(m, { cook: true });
   };
   // Delete it in Recipe builder: Recipe builder is left and Recipes deletes the recipe the way its page does (to the bin)
@@ -2076,9 +2088,9 @@ export default function App() {
   };
   // Done: Recipe builder only leaves, to the recipe's page; with no food yet, to Recipes
   const doneRb = () => {
-    const s = stateRef.current, id = s.builder?.recipeId;
-    setState((x) => closeRb(x, new Date().toISOString(), uid));
-    const kept = id ? saveRb(s, new Date().toISOString(), uid).meals.some((m) => m.id === id) : false;
+    const s = stateRef.current, id = s.builder?.recipeId, now = saveRb(s, new Date().toISOString(), uid);
+    askMeals(now); setState((x) => closeRb(x, new Date().toISOString(), uid));
+    const kept = id ? now.meals.some((m) => m.id === id) : false;
     if (kept && id) { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); }
     else { setTab("recipes"); setRecipesHome((k) => k + 1); }
   };

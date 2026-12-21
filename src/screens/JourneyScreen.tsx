@@ -513,8 +513,9 @@ export function JourneyScreen(p: AppApi) {
   const dtOwn = useRef(false);
   const dtFollows = useRef(false);
   const dtReset = () => { setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); dtRemoved.current = null; };
-  // a new plate or another recipe on it starts with no line
-  useEffect(() => { dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.recipeId, state.draftId]);
+  // a new plate or another recipe on it starts with no line. DT385: a food changed makes a new recipe of the one I opened (R4);
+  // the line and its Undo stay, so the change can be undone
+  useEffect(() => { dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.forkOf ?? state.builder?.recipeId, state.draftId]);
   // a Remove, and the Add right after it, seen on the plate's foods whichever way they came (swipe, ✓ On plate, + Add, a hold)
   useEffect(() => {
     const prev = dtPrev.current, now = state.items; dtPrev.current = { items: now, steps: state.steps ?? [] };
@@ -2729,9 +2730,11 @@ export function JourneyScreen(p: AppApi) {
           </section>
         )}
         {/* the recipe's own Prepare it, as it was at the end of Recipe builder: the recipe is saved, and the cook opens on it */}
-        {rbOn && step === "in" && stepsOn && items.length > 0 && !partsMode && <button type="button" className="pill pill-wide prepare-it rb-prepare" onClick={() => p.prepareFromRb()}>{w("plate.startCooking")}</button>}
+        {rbOn && step === "in" && stepsOn && items.length > 0 && !partsMode && <button type="button" className="pill pill-wide prepare-it rb-prepare" onClick={() => { if (!dtWaits()) p.prepareFromRb(); }}>{w("plate.startCooking")}</button>}
         {/* DT385 (AC3, AC13): Done alone on the right; Delete recipe on its left, in the red line, once the recipe is in My
             recipes. Its tap puts Chef Mealan's line in its place: the question, how to bring it back, Delete it on its own row */}
+        {/* a food of its own still waits for its grams (DT83): said, not dropped, when I leave */}
+        {rbOn && step === "in" && dtNeed && <small className="rq-need" role="alert">{w("recipe.setTheGramsOf", { food: dtNeed })}</small>}
         {rbOn && step === "in" && (() => { const saved = !!state.builder?.recipeId && state.meals.some((m) => (m.id === state.builder!.recipeId));
           const text = <><b>{say("recipeDeleteAsk")}</b><small className="rb-del-how">{say("recipeDeleteHow")}</small></>;
           return delAsk && saved ? (
@@ -2742,7 +2745,7 @@ export function JourneyScreen(p: AppApi) {
         ) : (
           <div className="rb-done-row">
             {saved && <button type="button" className="pill pill-danger-line rb-delete" onClick={() => setDelAsk(true)}>{w("delrecipe.deleteRecipe")}</button>}
-            <button type="button" className="pill pill-primary rb-done" onClick={() => p.doneRb()}>{w("make.done")}</button>
+            <button type="button" className="pill pill-primary rb-done" onClick={() => { if (!dtWaits()) p.doneRb(); }}>{w("make.done")}</button>
           </div>); })()}
         {/* DT385 (AC5, AC19): the last row of the Plate, in the Plan row's look: Recipe, Make a recipe › (a copy of my plate in
             Recipe builder; the plate stays); once made, it says the recipe is in My recipes, with Open › */}

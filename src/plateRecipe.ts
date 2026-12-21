@@ -21,7 +21,9 @@ export type Door = "edit" | "prep" | "draft" | "new" | "plate";
 // a recipe stored by 0.4.19 with changes not saved (its first save is a copy); forkOf, the recipe of mine this one was made from
 // by a food changed (R4); from, the plate it was made from; step, the first step opens; box, the small box Add a photo opens
 export type Builder = { door: Door; recipeId?: string; dish?: { key: string; title: string; n: number }; base?: string;
-  own?: boolean; copy?: boolean; forkOf?: string; from?: string; step?: boolean; box?: "photo" };
+  own?: boolean; copy?: boolean; forkOf?: string; from?: string; step?: boolean; box?: "photo";
+  // the recipe's foods and amounts as Recipe builder opened it (ids and grams only): B160's question about meals eaten from it
+  was?: Ingredient[] };
 
 export const hasPlateSteps = (s: Pick<PilotState, "steps">) => (s.steps ?? []).some((x) => x.trim().length > 0);
 const weightOf = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);

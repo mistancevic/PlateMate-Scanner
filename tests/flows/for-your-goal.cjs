@@ -4,6 +4,7 @@
 // meals is about 667 kcal a meal; the sarma's 1,725 kcal is 3 of them, and 1,750 g over 3 is about 585 g. Someone with
 // 2,800 kcal a day reads 2 servings, about 875 g each, from the same recipe. No goal: no line. Nothing is stored: the
 // recipe is the same after the app closes and opens. AC1 to AC8 at 390 and 360 px; Srpski and German at 360 px.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder: Makes is the last line of the foods, a count with a pen (it was the field Makes [8] of the Steps card), and an amount changed there is saved in the recipe.
 const start = require("./plate157.cjs");
 const fs = require("node:fs"), path = require("node:path");
 const SEED = JSON.parse(fs.readFileSync(path.join(__dirname, "seed.json"), "utf8"));
@@ -38,14 +39,15 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       // AC2, AC4: the Plate's Steps card
       await page(p);
       await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1300);
-      ok(await line(p, ".ps-goal") === "For your goal: 3 servings, about 585 g each", "AC2: the Steps card says " + await line(p, ".ps-goal") + at);
-      ok(/Each serving: 216 kcal/.test(await line(p, ".ps-each")) && await p.locator(".ps-makes input").count() === 1 && await p.locator(".ps-makes input").inputValue() === "8", "AC4: Makes [8] servings and Each serving are as before; no new field" + at);
+      ok(await line(p, ".ps-goal") === "For your goal: 3 servings, about 585 g each", "AC2: Recipe builder says " + await line(p, ".ps-goal") + at);
+      ok(/Each serving: 216 kcal/.test(await line(p, ".ps-each")) && await p.locator(".ps-makes input").count() === 0 && /^Makes 8 servings/.test(await line(p, ".rb-makes-words")), "AC4: Makes 8 servings and Each serving are as before; no new field" + at);
       // AC2: it follows the foods: the mince from 500 g to 1,000 g
       await require("./edit-on-plate.cjs").grams(p, "Beef mince", 1000); await p.waitForTimeout(700);
       ok(await line(p, ".ps-goal") === "For your goal: 4 servings, about 565 g each", "AC2: with 1,000 g of mince it says " + await line(p, ".ps-goal") + at);
       // AC7: nothing stored: the recipe is the same after the app closes and opens
       await p.reload(); await p.waitForTimeout(1500);
-      ok(await saved(p) === before, "AC7: after the app closes and opens the saved recipes are unchanged" + at);
+      { const want = JSON.parse(before); want[0][2] = want[0][2].map(([n, g]) => [n, /^Beef mince/.test(n) ? 1000 : g]); const raw = JSON.stringify((await h.st(p)).meals);
+        ok(await saved(p) === JSON.stringify(want) && !/"(goal|forGoal|forYourGoal)[^"]*":/.test(raw), "AC7: after the app closes and opens the recipe has my 1,000 g of mince and still makes 8; nothing of the goal is stored" + at); }
       await p.context().close();
       // AC3: someone else's goal
       p = await h.open({ foods: [], seed: goals(2800, 180) });
@@ -63,7 +65,7 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       const day = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).goals.calories);
       ok(day === null && await p.locator(".rq-goal").count() === 0 && /^The whole recipe makes 8 servings/.test(await line(p, ".rq-label")), "AC6: no goal set: no line; the page is as before" + at);
       await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1200);
-      ok(await p.locator(".ps-goal").count() === 0 && await p.locator(".ps-each").count() === 1, "AC6: no line on the Steps card either" + at);
+      ok(await p.locator(".ps-goal").count() === 0 && await p.locator(".ps-each").count() === 1, "AC6: no line in Recipe builder either" + at);
       await p.context().close();
     }
     // AC8: Srpski and German at 360 px
@@ -73,7 +75,7 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       await page(p);
       ok(await line(p, ".rq-goal") === text && await p.locator(".rq-goal").evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth), `AC8 ${lang}: the page says ${await line(p, ".rq-goal")}, and it fits`);
       await p.locator("button").filter({ hasText: edit }).first().click(); await p.waitForTimeout(1300);
-      ok(await line(p, ".ps-goal") === text && await p.locator(".ps-goal").evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth), `AC8 ${lang}: the Steps card says ${await line(p, ".ps-goal")}, and it fits`);
+      ok(await line(p, ".ps-goal") === text && await p.locator(".ps-goal").evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth), `AC8 ${lang}: Recipe builder says ${await line(p, ".ps-goal")}, and it fits`);
       await p.context().close();
     }
   } catch (e) { ok(false, "the walkthrough ran to its end: " + e.message.split("\n")[0]); }

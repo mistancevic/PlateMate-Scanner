@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { changes, merge, forgetLost, type Known, type Remote, type Up, type Del } from "./records";
-import { chefCount, closeRb, foodsDiffer, openRb, openRbFromPlate, plateOffSteps, recipeFromPlate, reopenRb, saveRb, withChefCount } from "./recipeBuilder";
+import { chefCount, closeRb, foodsDiffer, foodsWere, openRb, openRbFromPlate, plateOffSteps, recipeFromPlate, reopenRb, saveRb, withChefCount } from "./recipeBuilder";
 import { snapOf } from "./cooking";
 import { syncDraft, autoTitleOf } from "./plateRecipe";
 
@@ -71,7 +71,7 @@ test("R4: Edit recipe changes the recipe in place; a food changed makes a new re
   assert.equal(s.meals.length, 2);
   const copy = s.meals[0];
   assert.deepEqual([copy.title, copy.basedOn, copy.members, s.builder!.recipeId], ["Salmon bowl without rice", { id: "r1", title: "Salmon bowl" }, undefined, copy.id]);
-  assert.equal(s.meals[1], before, "the recipe I opened stays as it was");
+  assert.deepEqual([s.meals[1].id, s.meals[1].items.map((i: any) => i.grams), s.meals[1].members, before.items[1].grams], ["r1", [300, 500], { id: "x" }, 400], "the recipe I opened stays as it was, its own amounts back; the amount I changed first goes with the new one");
   s = saveRb({ ...s, items: [...s.items, it("b2", rice, 400)] }, NOW, newId);
   assert.deepEqual([s.meals.length, s.meals[0].id, s.title, s.builder!.recipeId], [1, "r1", "Salmon bowl", "r1"], "back to its foods: the new one goes, the change is the one I opened");
   assert.equal(foodsDiffer([it("a", salmon, 1)] as any, [it("b", salmon, 2)] as any), false);
@@ -170,4 +170,23 @@ test("AC2, AC8: a recipe made in Recipe builder on one phone is on the account a
   for (const s of [a.s, b.s]) assert.deepEqual(s.meals.map((m: any) => m.title).sort(), ["Rice & Oil", "Salmon bowl", "Salmon bowl 2"]);
   const again = phone(acc, base({ foods: [] })); again.sync("2026-12-21T13:00:00.000Z");
   assert.deepEqual(again.s.meals.find((m: any) => m.title === "Salmon bowl 2").steps, ["Fry."], "signed out and in: it comes back whole");
+});
+
+test("B152: a plate whose photo is one portion keeps that count when it becomes a recipe", () => {
+  const s = openRbFromPlate(base({ ...myPlate(), photo: { image: "data:image/jpeg;base64,AAAA", at: NOW, unsure: null, joined: true, part: { n: 6, kcal: 500, of: 3080 } } } as any), { ...x, name: "Salmon & Rice" });
+  assert.deepEqual([s.makes?.n, s.makes?.by, s.meals[0].makes?.n], [6, undefined, 6]);
+});
+
+test("B160: a recipe changed in Recipe builder knows the foods it had; a food changed makes a new recipe and asks nothing", () => {
+  const r = { id: "r1", title: "Salmon bowl", items: [it("a", salmon, 300), it("b", rice, 500)], portion: 400, savedAt: "2026-12-01T10:00:00.000Z", steps: ["Cook."] } as any;
+  let s = openRb(base({ meals: [r] }), r, { door: "edit", recipeId: "r1" }, x);
+  assert.equal(foodsWere(s)!.changed, false);
+  s = saveRb({ ...s, items: s.items.map((i: any) => (i.food.id === "f-rice" ? { ...i, grams: 400 } : i)) }, NOW, newId);
+  assert.deepEqual([foodsWere(s)!.changed, foodsWere(s)!.before.map((i: any) => i.grams)], [true, [300, 500]]);
+  // left for another tab and opened again: still the foods of before
+  s = reopenRb(closeRb(s, NOW, newId), x);
+  assert.deepEqual(foodsWere(s)!.before.map((i: any) => i.grams), [300, 500]);
+  s = saveRb({ ...s, items: s.items.slice(0, 1) }, NOW, newId);
+  assert.deepEqual([s.meals.length, foodsWere(s)], [2, null]);
+  assert.deepEqual([s.meals.find((m: any) => m.id === "r1")!.items.map((i: any) => i.grams)], [[300, 500]], "R4: the recipe I opened has its own amounts back");
 });

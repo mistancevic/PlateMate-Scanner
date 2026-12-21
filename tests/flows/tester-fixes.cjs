@@ -3,6 +3,7 @@
 // (2) A recipe with no photo at all has one place to add one (the card), not three. (3) A pack's piece with no name of its
 // own says piece in the language, no English s, decimals in the language. (4) In Edit, eggs are counted. (5) The food
 // buttons under the steps say the amount as the step does (4 eggs (M)). (6) A tap on a food that is in a step takes it out.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder; a recipe with no steps gets its first row by Add steps; with no photo the page has the Add a photo row.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -57,7 +58,8 @@ const card = { id: "c1", meal: { ...sandwich }, recipeId: "m-s", status: "eaten"
     ok(/5 eggs/.test(await eggRow.textContent()), "(4) + makes it 5 eggs");
     await eggRow.locator(".ct-step button").first().click(); await page.waitForTimeout(200);
     // (5) the food buttons under the steps say the count
-    await page.getByRole("textbox", { name: "Step 1" }).click().catch(() => {});
+    await page.locator(".rb-add-steps").click(); await page.waitForTimeout(400);
+    await page.getByRole("textbox", { name: "Step 1" }).click();
     const chips = await page.locator(".st-chip").allTextContents();
     ok(chips.some((t) => /^\+ 4 eggs/.test(t.trim())) && !chips.some((t) => /208 g Eggs/.test(t)), "(5) the button says + 4 eggs (M), not 208 g Eggs: " + chips.join(" | "));
     // (6) put the bread in the step, then take it out again with the same button
@@ -74,7 +76,7 @@ const card = { id: "c1", meal: { ...sandwich }, recipeId: "m-s", status: "eaten"
     ({ ctx, page } = await open("/my-recipes/m-bare"));
     const card2 = await page.locator(".rq-nopic").count();
     ok(card2 === 0 || (await page.locator(".rq-hero-empty").count() === 0 && !(await page.locator(".rq-thumbs").isVisible())), `(2) no photo: ${card2 ? "the card is the one place to add one, no empty box, no Add tile" : "the empty box is the one place to add one"}`);
-    ok(await page.locator(".rq-hero-empty, .rq-nopic").count() === 1, "(2) exactly one place to add a photo");
+    ok(await page.locator(".rq .plate-photo-add, .rq-hero-empty, .rq-nopic").count() === 1 && await page.locator(".rq .plate-photo-add").count() === 1, "(2) exactly one place to add a photo: the Add a photo row (DT385 AC17)");
     await ctx.close();
     // (3) in Srpski: kom., a comma
     ({ ctx, page } = await open("/my-recipes/m-s", "sr-Latn"));

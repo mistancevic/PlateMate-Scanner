@@ -10,7 +10,7 @@
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
 import { EMPTY_PLATE, snapOf, withSnap, swapOut, type PlateSnap } from "./cooking";
-import { autoTitleOf, hasPlateSteps, plateChanged, plateOfRecipe, recipeOfPlate, recipeSig, sameRecipe, syncDraft, type Builder } from "./plateRecipe";
+import { autoTitleOf, hasPlateSteps, plateChanged, plateOfRecipe, recipeOfPlate, sameRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged } from "./recipeChange";
 import { newNameFor } from "./recipeDiff";
 
@@ -18,7 +18,7 @@ import { newNameFor } from "./recipeDiff";
 // as Chef Mealan or the menu, or a reload on another screen): the recipe it had open, or, when that recipe has no food yet and
 // so is not in My recipes, the builder's plate itself, so nothing typed is lost.
 export type Rb = { plate: PlateSnap; at: string };
-export type RbBack = { id?: string; own?: boolean; snap?: PlateSnap; at: string };
+export type RbBack = { id?: string; own?: boolean; was?: Ingredient[]; snap?: PlateSnap; at: string };
 
 const foodIds = (its: Ingredient[]) => its.filter((i) => i.grams > 0).map((i) => i.food.id).sort().join("|");
 // a food swapped, removed or added (R4: that makes a new recipe); an amount is not
@@ -44,6 +44,7 @@ export function withChefCount(s: PilotState, kind?: string): PilotState {
 export const isChefCount = (m: { makes?: { by?: string } } | undefined) => m?.makes?.by === "chef";
 
 // ---- open and leave ----
+const foodsOnly = (its: Ingredient[]) => its.filter((i) => i.grams > 0).map((i) => ({ id: i.id, food: { id: i.food.id, name: i.food.name }, grams: i.grams })) as unknown as Ingredient[];
 // Recipe builder opens on a recipe (Edit recipe, Prep steps, Write my own, Draft the steps, Add steps ›), on a new one, or on my
 // plate (Make a recipe ›: a copy). My plate waits in rb.plate; a cook in view goes aside first. Already open: the recipe there is
 // saved already, so it gives way and my plate keeps waiting.
@@ -53,14 +54,18 @@ export function openRb(s0: PilotState, m: Meal, b: Builder, x: { now: string; ne
   const base = withSnap(s1.rb ? saveRb(s1, x.now, x.newId) : s1, EMPTY_PLATE);
   // a recipe of mine opened by its card: it is the one Recipe builder saves into; a Draft of mine changes in place
   const b2: Builder = m.id && !b.recipeId ? { ...b, recipeId: m.id, ...(m.draft ? { own: true } : {}) } : m.draft && b.recipeId === m.id ? { ...b, own: true } : b;
-  const n = plateOfRecipe(base, m, b2, x.newId);
+  const b3: Builder = m.id && !b2.was && m.items.length ? { ...b2, was: foodsOnly(m.items) } : b2;
+  const n = plateOfRecipe(base, m, b3, x.newId);
   return { ...n, draftId: undefined, rb: { plate: waiting, at: x.now }, rbBack: undefined };
 }
 // Make a recipe ›: the plate's name, photo, foods and amounts, the first step open. A copy: the plate is not moved or changed
 export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => string; name: string }): PilotState {
   const items = structuredClone(s.items).filter((i) => i.grams > 0).map((i) => ({ ...i, est: undefined, locked: false, dish: undefined }));
   const photo = s.platePhoto ?? (s.photo && s.photo.who !== "idea" && !s.photo.image.startsWith("pf:") ? s.photo.image : undefined);
-  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
+  // a photo of one portion already said how many the plate makes (B152, 0.3.216): that count goes with the recipe, as Save it
+  // kept it until 0.4.19; it is no guess from the weight, so it stays until I change it
+  const part = s.photo?.joined ? s.photo.part : undefined;
+  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
   // the tap on Make a recipe › is the ask: the recipe is in My recipes at once
   return saveRb(openRb(s, m, { door: "plate", from: plateSigOf(s), step: true }, x), x.now, x.newId);
 }
@@ -96,7 +101,7 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
       const name = m.title === target.title ? newNameFor(target.title, target.items, m.items, taken) : m.title;
       const { draft: _d, members: _mb, publish: _p, cookedAt: _c, cover: _cv, coverSig: _cs, ...rest } = m as Meal & Record<string, unknown>;
       const copy = { ...rest, id, title: name, savedAt: now, basedOn: { id: target.id, title: target.title } } as Meal;
-      return { ...s, title: name, meals: [copy, ...s.meals], builder: { ...b, recipeId: id, own: true, forkOf: target.id, copy: undefined } };
+      return { ...s, title: name, meals: [copy, ...s.meals.map((x) => (x.id === target.id ? asOpened(x, b.was) : x))], builder: { ...b, recipeId: id, own: true, forkOf: target.id, copy: undefined } };
     }
   } else if (b.forkOf) {
     const orig = s.meals.find((x) => x.id === b.forkOf);
@@ -108,6 +113,14 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
   if (sameRecipe(target, m) && picsSig(target) === picsSig(m)) return s;
   return { ...s, meals: s.meals.map((x) => (x.id === target.id ? stepsFollow(target, m) : x)) };
 }
+// R4: the recipe I opened stays as it was: amounts changed before the food that made a new recipe go with the new one, and the
+// one I opened has its own amounts back
+const asOpened = (m: Meal, was?: Ingredient[]): Meal => {
+  if (!was || foodsDiffer(m.items, was) || !foodsChanged(m.items, was)) return m;
+  const g = new Map(was.map((i) => [i.id, i.grams])); if (!m.items.every((i) => g.has(i.id))) return m;
+  const items = m.items.map((i) => ({ ...i, grams: g.get(i.id)! })), total = items.reduce((n, i) => n + i.grams, 0);
+  return { ...m, items, portion: m.makes ? Math.max(1, Math.round(total / m.makes.n)) : total };
+};
 // a step's photos changed is a change too (recipeSig does not hold them)
 const picsSig = (m: Meal) => JSON.stringify([(m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
 // R4: Update keeps the recipe's other parts; steps written anew drop the marks that belonged to the old ones
@@ -120,7 +133,7 @@ export function closeRb(s0: PilotState, now: string, newId: () => string): Pilot
   if (!s0.rb) return s0;
   const s = saveRb(s0, now, newId), b = s.builder;
   const kept = b?.recipeId && s.meals.some((m) => m.id === b.recipeId);
-  const back: RbBack | undefined = kept ? { id: b!.recipeId, own: !!b!.own, at: now } : hasContent(s) ? { snap: snapOf(s), at: now } : undefined;
+  const back: RbBack | undefined = kept ? { id: b!.recipeId, own: !!b!.own, ...(b!.was && !b!.forkOf ? { was: b!.was } : {}), at: now } : hasContent(s) ? { snap: snapOf(s), at: now } : undefined;
   return { ...withSnap(s, s.rb!.plate), rb: undefined, rbBack: back };
 }
 // Recipe builder open again where it was (after an overlay or a reload)
@@ -129,7 +142,7 @@ export function reopenRb(s: PilotState, x: { now: string; newId: () => string })
   if (k.snap) { const n = withSnap(s, k.snap); return { ...n, rb: { plate: snapOf(s), at: x.now }, rbBack: undefined }; }
   const m = k.id ? s.meals.find((x) => x.id === k.id) : undefined;
   if (!m) return { ...s, rbBack: undefined };
-  return openRb({ ...s, rbBack: undefined }, m, { door: "edit", recipeId: m.id, own: k.own || undefined }, x);
+  return openRb({ ...s, rbBack: undefined }, m, { door: "edit", recipeId: m.id, own: k.own || undefined, ...(k.was ? { was: k.was } : {}) }, x);
 }
 // New recipe: a recipe that has no food yet and so is not in My recipes opens again as it was left; else an empty one
 export const leftNew = (s: PilotState) => (s.rbBack?.snap ? s.rbBack : null);
@@ -162,6 +175,10 @@ export function plateOffSteps(s: PilotState, now: string, newId: () => string): 
   return { state: { ...n, steps: undefined, makes: undefined, builder: undefined, draftId: undefined }, open: false };
 }
 
-// The changes since Recipe builder opened, for B160's question at Done: the foods as they were when it opened
-export const recipeSigOf = recipeSig;
-export const foodsMoved = foodsChanged;
+// B160 (0.3.187): a recipe of mine whose foods or amounts changed since Recipe builder opened it: the foods as they were, for the
+// question about the meals eaten from it, asked on the recipe's page. A food changed makes a new recipe (R4): the one I opened
+// stays, so there is nothing to ask
+export function foodsWere(s: PilotState): { meal: Meal; before: Ingredient[]; changed: boolean } | null {
+  const b = s.builder, meal = s.rb && b?.recipeId && b.was && !b.forkOf ? s.meals.find((m) => m.id === b.recipeId) : undefined;
+  return meal ? { meal, before: b!.was!, changed: foodsChanged(b!.was!, meal.items) } : null;
+}
