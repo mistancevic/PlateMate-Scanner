@@ -98,7 +98,7 @@
   {
    "id": "AC19",
    "title": "Steps · One empty block",
-   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right; on the page Add steps opens Recipe builder at Steps; in Recipe builder it opens the first row to type, with the keyboard (3e, 3f, 5b, 5c)"
+   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right; on the page Add steps opens Recipe builder at Steps; in Recipe builder it opens the first row to type, with the keyboard (3b to 3f, 4a to 4g, 5b, 5c)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
@@ -126,6 +126,7 @@
   "Makes: the row ps-makes, ps-each and ps-goal leaves the Steps card for the Foods block, under the list and the swipe line. The hint steps.whiskTheEggsWithThe becomes Write the first step (Srpski and German too). Model 3.10: the Recipe builder line says In this recipe holds the portions under the numbers, Steps holds the steps.",
   "One Foods block: foods-row, rows, swipe-line and add-more in one container in the plate-card of Recipe builder; with no food the from-list goes into add-more with add-ways, under the line, and pd-empty-go is not shown.",
   "Makes: no input on first sight. The Chef's count is total weight over a usual serving for the kind of dish (calculated, no AI), at least 1; stored as the Chef's until I change it with the pen; a recipe with a count stored before 0.4.20 shows it as Your count. The model's row Table gets this text with the Go.",
-  "The recipe's page: RecipePage loses rq-count (the Servings chips); meal.cook.n stays stored and is the default of How many servings? in Prepare it. The page's rq-food rows get the picture of iconFor. With no steps, the steps card's two buttons and the disabled Prepare it give way to the placeholder and Add steps."
+  "The recipe's page: RecipePage loses rq-count (the Servings chips); meal.cook.n stays stored and is the default of How many servings? in Prepare it. The page's rq-food rows get the picture of iconFor. With no steps, the steps card's two buttons and the disabled Prepare it give way to the placeholder and Add steps.",
+  "Draft the steps with Chef Mealan stays in Recipe builder: it shows once Add steps has opened the first row, as in 0.4.19 under an empty step; it is no longer on the recipe's page."
  ]
 }
