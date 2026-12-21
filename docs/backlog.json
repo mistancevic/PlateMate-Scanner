@@ -451,6 +451,17 @@
       "where": "Page 6"
     },
     {
+      "id": "DT392",
+      "title": "The ✕ of Chef Mealan's line in the top right corner",
+      "epic": "plate",
+      "state": "later",
+      "story": "When Chef Mealan's line shows, I want its ✕ where a close button usually is, at the top right beside his label, so that I find it at once and his words get the full width.",
+      "why": "Coach Milan, 21 December 2026, 11:20, on DT385's 8b: I would rather move it to the proper place, the top right corner, as per UX good practice; a separate ticket. Today the ✕ shares the words' row (DT379, the beside of ChefLine).",
+      "open": [
+        "Not drawn. One change in the component (src/components/ChefLine.tsx), so every Chef Mealan message moves together; DT385 and DT391 follow it once it is built."
+      ]
+    },
+    {
       "id": "DT388",
       "title": "The shopping list as a block of the Plan",
       "epic": "plate",
