@@ -1733,6 +1733,16 @@ export function JourneyScreen(p: AppApi) {
   };
   const livePlanAte = livePlan ? dishesOf(state.feedback, livePlan.date, livePlan.slotId, null).length : 0;
   const liveSig = `${items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|")}~${items.length ? liveTitle() : ""}`;
+  // DT385 (AC11): the recipe open in Recipe builder. This hook stands before the screen's first early return (Chef Mealan's ideas,
+  // Fit to my target): after it, the ideas crashed the app (found by the walkthroughs fit-range and past-and-plan)
+  const rbRecipe = rbOn && state.builder?.recipeId ? state.meals.find((m) => m.id === state.builder!.recipeId) ?? null : null;
+  // Draw one: the drawing lands on the recipe; Recipe builder shows it in the photo's place, with its mark
+  useEffect(() => {
+    if (!rbRecipe || state.platePhoto || !rbRecipe.coverSig) return;
+    const ph = recipePhotosOf(rbRecipe)[0];
+    if (typeof ph === "string" && ph.startsWith("data:") && sigOf(ph) === rbRecipe.coverSig) setState((x) => (x.rb && !x.platePhoto ? { ...x, platePhoto: ph } : x));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rbRecipe?.coverSig]);
   useEffect(() => {
     // B187 (0.4.19): a cook that ends goes into its meal in this very moment (cookedInSlot); the plate does not plan itself next to it
     if (inCook && step === "after") return;
@@ -2079,14 +2089,6 @@ export function JourneyScreen(p: AppApi) {
       </div>);
   })();
   // DT385 (AC11): the small box Add a photo in Recipe builder: for the recipe's photo (-1) with Draw one, or for a step
-  const rbRecipe = rbOn && state.builder?.recipeId ? state.meals.find((m) => m.id === state.builder!.recipeId) ?? null : null;
-  // Draw one: the drawing lands on the recipe; Recipe builder shows it in the photo's place, with its mark
-  useEffect(() => {
-    if (!rbRecipe || state.platePhoto || !rbRecipe.coverSig) return;
-    const ph = recipePhotosOf(rbRecipe)[0];
-    if (typeof ph === "string" && ph.startsWith("data:") && sigOf(ph) === rbRecipe.coverSig) setState((x) => (x.rb && !x.platePhoto ? { ...x, platePhoto: ph } : x));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rbRecipe?.coverSig]);
   const photoBoxEl = rbOn && photoBox !== null ? (
     <PhotoAddBox title={photoBox < 0 ? w("rbuild.addAPhoto") : w("rbuild.photoForStep", { n: photoBox + 1 })} close={() => setPhotoBox(null)}
       onPhoto={(f) => { const k = photoBox; void readFile(f).then((raw) => resizeImageBase64(raw, 1080, 1080).catch(() => raw)).then((d) => setState((x) => (k < 0 ? { ...x, platePhoto: d } : { ...x, ...addStepPic(x as never, k, { src: d, by: "me" }) }))).catch(() => {}); }}

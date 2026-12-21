@@ -12,6 +12,7 @@
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 // Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): a plate from yesterday opens as I left it, with
 // one line; Prepare it and Put it on the Plate ask nothing.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs). The page has no notes on step photos and no grey Prepare it: with no steps, the empty Steps block and Add steps ›.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -59,13 +60,12 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     const steps = page.locator(".rq-steps");
     ok(await steps.getByRole("button", { name: "Prepare it ›", exact: true }).count() === 1, "Prepare it sits at the end of the Steps block");
     ok(/4 steps, read aloud\. Say next, back or repeat\. A second phone can show them\./.test(await steps.textContent()), "its line says what it does");
-    ok(await page.getByRole("button", { name: "Cook it as written" }).count() === 0, "Cook it as written is gone; Put it on the Plate stays");
-    ok(await page.getByRole("button", { name: "Put it on the Plate" }).count() === 1, "Put it on the Plate is there");
-    ok(/Photos for the steps come from cooking/.test(await steps.textContent()) && await steps.locator(".rq-step-pic").count() === 0, "no + slots on the recipe; photos come from cooking");
+    ok(await page.getByRole("button", { name: "Cook it as written" }).count() === 0, "Cook it as written is gone");
+    ok(await page.locator(".rq .plan-block").count() === 1 && await page.getByRole("button", { name: "Put it on the Plate" }).count() === 0, "DT385 AC10: the Plan block is there, in the place of Put it on the Plate");
+    ok(!/Photos for the steps/.test(await steps.textContent()) && await steps.locator(".rq-step-pic").count() === 0 && await steps.getByRole("button", { name: /Add photos to the steps/ }).count() === 0, "no + slots on the recipe, no note and no Add photos to the steps (DT385 AC11, AC17)");
     ok(!/No picture yet|Draw a picture|\+ Picture/.test(await page.locator("main").textContent()), "Photo is the one word: no Picture on the recipe");
     await toRecipe(page, "Skyr bowl");
-    const grey = page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true });
-    ok(await grey.isDisabled() && /It opens once the steps are here/.test(await page.locator(".rq-steps").textContent()), "no steps: Prepare it is grey, with why");
+    ok(await page.locator(".rq-steps").getByRole("button", { name: /^Prepare it/ }).count() === 0 && /Your steps go here\./.test(await page.locator(".rq-steps").textContent()) && await page.locator(".rq-steps .rb-add-steps").count() === 1, "no steps: no Prepare it to tap; the empty Steps block with Add steps › (DT385 AC17, AC18; it was grey, with why)");
     // ---- 2. Prepare it opens cook mode; Make keeps every tick and photo ----
     await toRecipe(page);
     await steps.getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
@@ -206,7 +206,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     ({ ctx, page } = await open({ ...PLATE, plateAt: "2026-11-02T11:40:00" }));
     await page.setViewportSize({ width: 360, height: 780 });
     await toRecipe(page);
-    await page.getByRole("button", { name: "Put it on the Plate" }).click(); await page.waitForTimeout(900);
+    await require("./on-plate.cjs")(page);
     const box = await page.locator(".plate-note").boundingBox(), go = await page.locator(".plate-note-go button").boundingBox();
     ok(await page.locator(".plate-ask").count() === 0 && /was on your Plate\. You put .+ on the Plate, so this is a new plate\./.test(await page.locator(".plate-note").innerText()) && go.x >= box.x && go.x + go.width <= box.x + box.width && await page.locator(".plate-card").count() === 1, "changed by DT379: no question; the message and Put them together fit at 360 px, and the plate shows");
     await ctx.close();

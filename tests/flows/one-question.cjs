@@ -4,6 +4,7 @@
 // is in My recipes as a Draft, and Put them together brings it back with the new thing next to it. Also a meal to fill in from
 // the Plan (Add what you ate), which emptied my plate with no word until 0.4.13. One food joins, also a plate from earlier.
 // Changed by B187 (0.4.19, board Stories342): on a day gone by the way to the Plate is Pick a meal, as on every day.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const start = require("./plate157.cjs");
 const PORT = "3568";
 const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
@@ -12,7 +13,7 @@ const seedRec = (sd) => { sd.meals = [{ id: "r1", title: "Chicken and rice bowl"
 const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const toRecipe = async (p) => { await h.tab(p, "Recipes"); await p.locator(".recipe-tile").first().click(); await p.waitForTimeout(800); };
-  const change = async (p) => { await p.getByRole("button", { name: "Put it on the Plate" }).click(); await p.waitForTimeout(1000); };
+  const change = async (p) => { await require("./on-plate.cjs")(p); };
   const say = async (p) => ((await p.locator(".plate-note").first().innerText().catch(() => "")) || "").replace(/\s+/g, " ").replace(/^CHEF MEALAN\s*/i, "").trim();
   const NAME = "Skyr, Oats and 1 more", kept = (s) => s.meals.filter((m) => m.draft && m.title === NAME && m.items.length === 3);
   const calm = async (p) => await p.locator(".plate-ask, .chef-ask, .ask-back, .old-plate").count() === 0 && !/Your plate is not empty|Start a new plate/.test(await h.main(p));

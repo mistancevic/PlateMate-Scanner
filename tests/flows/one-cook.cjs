@@ -9,6 +9,7 @@
 // closing the app. The checks name the acceptance criteria of the board's agreement block: DT312 AC1 to AC17.
 // B178 (0.3.202, board B178): after I ate it › the app is closed and opened: no red message, the meal is there (AC1, AC4, AC5).
 // Changed by B187 (0.4.19, board Stories342): a dish cooked for a meal of the day ends its cook at Cooked, stands in that meal and counts by the clock; a dish cooked in no slot still has I ate it.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs). The steps of a new dish are written in Recipe builder, opened by the Plate's last row (rb.cjs), so AC5 and AC11 go that way; AC15, Save in My recipes from the meal's page, is a dish cooked with no steps written.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const CE = require("./cook-eat.cjs");
@@ -64,7 +65,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const grams = (f) => Math.round(f.meal.items.reduce((n, i) => n + i.grams, 0));
   try {
     // ---- AC1, AC3, AC4, AC6, AC8, AC10, AC13, AC14, AC15, AC17: Lazy Burek from My recipes, lunch set on the Plate ----
-    let p = await open("/my-recipes/m-burek"); await tap(p, "Put it on the Plate"); await setMeal(p, "Lunch");
+    let p = await open("/my-recipes/m-burek"); await require("./on-plate.cjs")(p); await setMeal(p, "Lunch");
     let ms = mainStep(p);
     ok((await ms.innerText()).trim() === "Prepare it ›" && (await box(p, ms)).filled && !/Prepare it(?! ›)/.test(await body(p)), "DT312 AC1: Lazy Burek from My recipes: the Plate's one filled button says Prepare it ›, and there is no Prepare it");
     ok(await p.locator(".mk-on-plate").count() === 1 && /What you make/.test(await main(p)) && await p.locator(".in-steps-plate").count() === 1, "DT312 AC1: What you make and the recipe's steps are on the Plate");
@@ -140,16 +141,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.getByRole("button", { name: "✕ Close" }).click(); await p.waitForTimeout(1200);
     await p.context().close();
     p = await open("/plate"); await addFood(p, "Eggs"); await addFood(p, "Salmon"); await closeMore(p);
-    await tap(p, "Write my own");
-    await p.getByLabel(/Your steps/).fill("Fry the salmon for 3 minutes on each side.\nScramble the eggs next to it.\nPut both on a warm plate.\nSalt at the table.");
-    { const ta = p.getByLabel(/Your steps/); await p.mouse.wheel(0, -3000); await p.waitForTimeout(200); await ta.focus(); await ta.evaluate((e) => e.scrollIntoView({ block: "nearest" })); await p.waitForTimeout(300);
-      const tb = await ta.evaluate((e) => Math.round(e.getBoundingClientRect().bottom)), bb = await box(p, mainStep(p));
-      ok(bb.pos !== "fixed", `DT312 AC3, changed by DT371 (Coach Milan 12 December 08:14): Prepare it › for a new dish sits in the flow, not pinned, so nothing covers the field I type the steps in (its end at ${tb})`); }
-    await tap(p, "Keep my steps");
-    const stepsCard = p.locator(".plate-steps");
-    // changed by DT364 B (0.3.219): kept steps make the plate a recipe; the Steps card shows them all in the steps editor
-    ok(/Fry the salmon for 3 minutes on each side\./.test(await stepsCard.innerText()) && await stepsCard.locator(".st-field").count() === 4 && /Salt at the table\./.test(await stepsCard.innerText()) && /\/plate/.test(p.url()) && await gone(p), "DT312 AC5, changed by DT364 B: Write my own, Keep my steps: the four steps show in the Plate's Steps card, in the steps editor");
-    await mainStep(p).click(); await p.waitForTimeout(1300);
+    ok((await box(p, mainStep(p))).pos !== "fixed", "DT312 AC3, changed by DT371 (Coach Milan 12 December 08:14): Prepare it › for a new dish sits in the flow, not pinned");
+    const RB = require("./rb.cjs"); await RB.make(p);
+    await RB.write(p, ["Fry the salmon for 3 minutes on each side.", "Scramble the eggs next to it.", "Put both on a warm plate.", "Salt at the table."]);
+    const stepsCard = p.locator(".rb-steps"), rbBtn = await p.locator(".rb-prepare").evaluate((e) => getComputedStyle(e).position);
+    ok(rbBtn !== "fixed", "DT312 AC3, changed by DT385: Prepare it in Recipe builder is not pinned, so nothing covers the field I type the steps in");
+    ok(await RB.isOpen(p) && await stepsCard.locator(".st-field").count() === 4 && /Fry the salmon for 3 minutes on each side\./.test(await stepsCard.innerText()) && /Salt at the table\./.test(await stepsCard.innerText()) && await gone(p), "DT312 AC5, changed by DT385: the four steps I wrote show in Recipe builder's steps editor");
+    let s0 = await st(p); const made = s0.meals.find((m) => m.fromPlate);
+    ok(!!made && !made.draft && made.steps.length === 4 && s0.meals.length === 3 && s0.rb.plate.items.length === 2, "DT385 AC5: the recipe is in My recipes once, with its four steps; my plate waits as it was");
+    await RB.prepare(p);
     ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && await gone(p), "DT312 AC6: the same cook on Get it ready for a new dish");
     await buttonsOnly(p); await toEnd(p); await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
     strip = p.locator(".cook-strip, .open-cook");
@@ -159,16 +159,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(/Which meal was it\?/.test(await body(p)) && await p.locator(".open-which .pcal-row").count() >= 3 && (await st(p)).feedback.length === 0, "DT312 AC11, B177 AC8: I ate it asks Which meal was it? in its line, before it logs");
     await p.locator(".open-which .pcal-row").filter({ hasText: /Lunch/ }).first().click(); await p.waitForTimeout(2200); await doneMeal(p);
     s = await st(p); f = s.feedback.find((x) => x.status === "eaten");
-    ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && (!f.recipeId || s.meals.some((m) => m.id === f.recipeId && m.draft)) && s.meals.filter((m) => !m.draft).length === 2 && s.meals.filter((m) => m.draft).length === 1, "DT312 AC11, changed by DT364 B: a tap on Lunch logs it as lunch; nothing is saved in My recipes by itself: the steps I wrote wait there as a Draft");
+    ok(!!f && f.slot?.slotId === "lunch" && f.meal.items.length === 2 && f.recipeId === made.id && s.meals.length === 3 && !s.meals.some((m) => m.draft), "DT312 AC11, changed by DT385: a tap on Lunch logs it as lunch, as a meal of the recipe I made; My recipes holds it once");
     await p.reload(); await p.waitForTimeout(1800); s = await st(p);
     ok(!/could not be read/.test(await body(p)) && s.feedback.filter((x) => x.status === "eaten").length === 1 && s.feedback[0].taste === "" && await p.locator(".today-meals .today-row.is-eaten").count() === 1, "B178 AC5: logged from the strip with Which meal was it?, the app closed and opened: no red message, the meal is there");
+    await p.context().close();
+
+    // ---- AC15: a new dish cooked with no steps written, and its meal's page ----
+    p = await open("/plate"); await addFood(p, "Eggs"); await addFood(p, "Salmon"); await closeMore(p); await setMeal(p, "Lunch");
+    await mainStep(p).click(); await p.waitForTimeout(1300); await buttonsOnly(p);
+    await p.locator(".cook-ready").getByRole("button", { name: "Done ›" }).first().click(); await p.waitForTimeout(600);
+    await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500); await CE.byClock(p); await p.waitForTimeout(600);
     await CE.how(p, { open: true });
     ok(/Save in My recipes/.test(await main(p)) && await p.getByRole("button", { name: "Yes, save it" }).count() === 1, "DT312 AC15: a new dish: the meal's page offers Save in My recipes");
     await p.getByRole("button", { name: "Yes, save it" }).click(); await p.waitForTimeout(300); await p.getByRole("button", { name: /It makes more than one/ }).click(); await p.waitForTimeout(300);
     ok(await p.locator(".pm-makes input").count() === 2 && /It makes/.test(await p.locator(".pm-makes").innerText()), "DT312 AC15: with It makes N");
     await p.locator(".pm-makes input").first().fill("2"); await p.getByRole("button", { name: "Good", exact: true }).click(); await p.locator(".pm-save-changes").click(); await p.waitForTimeout(1300);
     s = await st(p); const kept = s.meals.find((m) => !["m-burek", "m-om"].includes(m.id));
-    ok(!!kept && kept.makes?.n === 2 && kept.items.length === 2 && (kept.steps ?? []).length === 4 && !kept.draft && s.meals.length === 3, "DT312 AC15, DT364 B: Save: the dish is in My recipes once (its Draft taken off), it makes 2, with the steps written on the Plate");
+    ok(!!kept && kept.makes?.n === 2 && kept.items.length === 2 && !kept.draft && s.meals.length === 3, "DT312 AC15: Save: the dish is in My recipes once, and it makes 2");
     await p.context().close();
 
     // ---- AC2, AC12: skyr and a banana, nothing to cook ----
@@ -179,7 +186,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.context().close();
 
     // ---- AC15: Feta omelette changed for one plate ----
-    p = await open("/my-recipes/m-om"); await tap(p, "Put it on the Plate"); await setMeal(p, "Lunch");
+    p = await open("/my-recipes/m-om"); await require("./on-plate.cjs")(p); await setMeal(p, "Lunch");
     const g = p.getByLabel(/Grams of Feta/i).first(); await g.fill("80"); await g.press("Enter"); await p.waitForTimeout(800);
     await mainStep(p).click(); await p.waitForTimeout(1300); await buttonsOnly(p); await toEnd(p); await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
     await CE.byClock(p); await p.waitForTimeout(600);
@@ -192,7 +199,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // ---- AC16, changed by B187: a meal cooked for Lunch, 13:45, at 12:10: it stands as planned, counts at 13:45, and nothing is asked ----
     const asks = /I ate it|Did you eat|Not yet|Not after all/;
-    p = await open("/my-recipes/m-burek"); await tap(p, "Put it on the Plate"); await setMeal(p, "Lunch");
+    p = await open("/my-recipes/m-burek"); await require("./on-plate.cjs")(p); await setMeal(p, "Lunch");
     await mainStep(p).click(); await p.waitForTimeout(1300); await buttonsOnly(p); await toEnd(p); await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
     const lunch = p.locator(".today-meals .today-row").filter({ hasText: /^Lunch/ });
     ok(/Lazy Burek/.test(await lunch.innerText()) && /Planned · /.test(await lunch.innerText()) && (await st(p)).feedback.every((x) => x.status === "prepared") && !asks.test(await body(p)), "B187 AC6: at 12:10, cooked: Lunch says Planned, nothing counts yet, and nothing is asked");
@@ -211,7 +218,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const EN = /Prepare it ›|Eat it ›|Cooked ›|Ready to eat|I ate it|How was it\?|Not yet|Not after all|Did you eat|Planned|As planned|Which meal was it|Nothing is logged/;
     for (const [lang, x] of Object.entries(L)) {
       p = await open("/my-recipes/m-burek"); await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.reload(); await p.waitForTimeout(1800);
-      await p.locator(".rq").getByRole("button").filter({ hasText: /Plate|tanjir|Teller/i }).first().click(); await p.waitForTimeout(1200); await setMeal(p, lang === "de" ? "Mittag" : "Ru");
+      await require("./on-plate.cjs")(p); await setMeal(p, lang === "de" ? "Mittag" : "Ru");
       const seen = [];
       ms = mainStep(p); seen.push((await ms.innerText()).trim()); const okStart = seen[0] === x.start;
       await ms.click(); await p.waitForTimeout(1300);
