@@ -462,6 +462,20 @@
       ]
     },
     {
+      "id": "DT393",
+      "title": "The Plate's tag says where the plate counts, not Draft",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I build a plate, I want the top of the Plate to tell me the truth about it, so that after a long build, with steps written and the recipe kept in My recipes, I am not told it is a Draft.",
+      "why": "Coach Milan, 21 December 2026, 15:09 and 15:13, on DT385's 5e: how is it Draft even after 30 minutes of work and so many things done there? Open the ticket, that has to be resolved, and already add a suggestion. Found: the app's tag (src/plateStatus.ts, DT371, 0.4.5) says Draft for a plate in no meal and In Plan for one in a meal; the product model says otherwise since 3.6 (R9): nothing is ever unsaved, so there is no Draft. The word reads as unfinished work, while it only means the plate counts in no day yet.",
+      "open": [
+        "Suggestion, not drawn: the tag goes where it says nothing true. A plate in no slot has no tag; the Plan block under the name already says Pick a day and a time slot, and it counts there. A plate in a slot shows where it counts, for example Dinner, today, in place of In Plan; a tap opens the Plan block. One place says whether a plate counts, and the top bar says it only when it does.",
+        "Product model: R9 changes first (the tag), by Coach Milan's word on the board; the line on DT371 in the model goes with it.",
+        "Words: Srpski and German for the slot tag, as on the Plan block.",
+        "DT385 draws the Plate as 0.4.19 has it, Draft included; DT390 had the tag Draft of a recipe in My recipes, a different word in a different place."
+      ]
+    },
+    {
       "id": "DT388",
       "title": "The shopping list as a block of the Plan",
       "epic": "plate",
