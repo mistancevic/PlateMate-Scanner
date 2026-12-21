@@ -394,7 +394,7 @@ export function RecipesScreen(p: AppApi) {
   if (dishShown) return <DishPage p={p} d={dishShown} back={() => setDishOpen(null)} prep={() => { const dr = state.meals.find((m) => m.draft && m.fromMeal?.key === dishShown.key);
     if (dr) { p.openBuilder(dr, { door: "draft" }); return; }
     const ph = dishShown.cards.find((f) => f.photo)?.photo;
-    p.openBuilder({ ...draftOfDish(dishShown, uid(), new Date().toISOString()), ...(ph ? { photo: ph } : {}) }, { door: "prep", dish: { key: dishShown.key, title: dishShown.title, n: dishShown.n } }); }} />;
+    p.openBuilder({ ...draftOfDish(dishShown, uid(), new Date().toISOString()), ...(ph ? { photo: ph } : {}) }, { door: "prep", step: true, dish: { key: dishShown.key, title: dishShown.title, n: dishShown.n } }); }} />;
   // DT346.6c: a recipe made from a dish of My meals says so, and leads back to the dish
   const fromDishOf = (m: Meal) => { const k = m.fromMeal?.key; const d = k ? dishes.find((x) => x.key === k) : null;
     return d ? { label: wn("recipe.fromMyMeal", d.n, { title: d.title }), open: () => { setOpenId(null); setListState("meals"); toUrl(null, "meals"); setDishOpen(d.key); } } : null; };

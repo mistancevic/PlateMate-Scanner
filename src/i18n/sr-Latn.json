@@ -20270,11 +20270,11 @@
       "checked": true
     },
     "howto.bigBatch.s1": {
-      "text": "Otvori recept od više komada i dodirni Stavi na Tanjir.",
+      "text": "Otvori recept od više komada i izaberi koliko porcija kuvaš.",
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Na Tanjiru izaberi Ceo recept, pa Pripremi ›.",
+      "text": "Na kraju koraka dodirni Pripremi ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
@@ -20330,11 +20330,11 @@
       "checked": true
     },
     "howto.fitTarget.s1": {
-      "text": "Otvori recept i dodirni Stavi na Tanjir.",
+      "text": "Otvori recept, dodirni Planiraj i izaberi današnji termin.",
       "checked": true
     },
     "howto.fitTarget.s2": {
-      "text": "Na Tanjiru dodirni Uklopi u moj cilj.",
+      "text": "Na strani Danas dodirni taj obrok, pa Stavi na Tanjir, pa Uklopi u moj cilj.",
       "checked": true
     },
     "howto.fitTarget.s3": {
@@ -23538,7 +23538,7 @@
       "checked": true
     },
     "recipes.finishOnPlate": {
-      "text": "Završi ga na Tanjiru",
+      "text": "Završi ga u Kreatoru recepta",
       "checked": true
     },
     "recipes.openDraft": {

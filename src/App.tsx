@@ -155,7 +155,7 @@ import { unseenFromCoach } from "./coachNotes";
 import { startNew, together, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
-import { closeRb, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
+import { closeRb, doneRbState, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
 import { activePlaces, inPlace, inferPlaces, placesOfNew, renameForPlace, usedIds, tripOn, tripOver, getPlacesOn, setPlacesOn, getTrip, setTrip, getStarted, setStarted, MIGRATED, type Trip } from "./places";
@@ -2091,7 +2091,7 @@ export default function App() {
   // Done: Recipe builder only leaves, to the recipe's page; with no food yet, to Recipes
   const doneRb = () => {
     const s = stateRef.current, id = s.builder?.recipeId, now = saveRb(s, new Date().toISOString(), uid);
-    askMeals(now); setState((x) => closeRb(x, new Date().toISOString(), uid));
+    askMeals(now); setState((x) => doneRbState(x, new Date().toISOString(), uid));
     const kept = id ? now.meals.some((m) => m.id === id) : false;
     if (kept && id) { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); }
     else { setTab("recipes"); setRecipesHome((k) => k + 1); }

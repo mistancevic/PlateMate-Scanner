@@ -20270,11 +20270,11 @@
       "checked": true
     },
     "howto.bigBatch.s1": {
-      "text": "Öffne ein Rezept mit mehreren Stücken und tipp auf Auf den Teller legen.",
+      "text": "Öffne ein Rezept mit mehreren Stücken und wähl, wie viele Portionen du kochst.",
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Wähl auf dem Teller Das ganze Rezept, dann Zubereiten ›.",
+      "text": "Tipp am Ende der Schritte auf Zubereiten ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
@@ -20330,11 +20330,11 @@
       "checked": true
     },
     "howto.fitTarget.s1": {
-      "text": "Öffne das Rezept und tipp auf Auf den Teller legen.",
+      "text": "Öffne das Rezept, tipp auf Planen und wähl einen Termin von heute.",
       "checked": true
     },
     "howto.fitTarget.s2": {
-      "text": "Tipp auf dem Teller auf An mein Ziel anpassen.",
+      "text": "Tipp auf Heute auf diese Mahlzeit, dann auf Auf den Teller legen, dann auf An mein Ziel anpassen.",
       "checked": true
     },
     "howto.fitTarget.s3": {
@@ -23538,7 +23538,7 @@
       "checked": true
     },
     "recipes.finishOnPlate": {
-      "text": "Auf dem Teller fertig machen",
+      "text": "Im Rezeptbaukasten fertig machen",
       "checked": true
     },
     "recipes.openDraft": {

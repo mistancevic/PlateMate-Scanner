@@ -100,7 +100,7 @@ import { CountAmount, SizePicker, isCounted } from "../components/CountAmount";
 import { cookName, cookPhrase, weighLine, aroundWord, aroundSaved, needsCooking, cookedFood, rawHint, cookTitle } from "../cookWords";
 import { PlateNote } from "../components/PlateNote";
 import { sayParts, canTogether, isDishAsIs } from "../onePlate";
-import { recipeFromPlate } from "../recipeBuilder";
+import { chefCount, kindOf, recipeFromPlate } from "../recipeBuilder";
 import { PhotoAddBox } from "../components/RecipeAddMenu";
 import { PairedCookMode } from "../components/CookPair";
 import { stepPicOf, stepPicsOf, addStepPic, removeStepPic, firstStepPic, galleryOf, MAX_GALLERY, sig as sigOf } from "../photos";
@@ -2336,14 +2336,16 @@ export function JourneyScreen(p: AppApi) {
   </div>);
   // DT364 B (0.3.219, board Stories320): Makes [ ] portions at the top of the Steps card, and each portion's numbers. The unit
   // stays as the recipe has it (servings, sarmas); a new recipe says portions
-  const makesN = state.makes?.n ?? 0, makesUnit = state.makes?.unit || "portions";
-  const each = eachPortion(items, state.makes);
+  // (DT385: a recipe opened with no count shows Chef Mealan's, as its page does; it is stored with my first change, not by opening)
+  const makesHere = rbOn && !(state.makes && state.makes.n >= 1) && items.some((i) => i.grams > 0) ? { n: chefCount(items, kindOf(state)), unit: state.makes?.unit || "portions", by: "chef" as const } : state.makes;
+  const makesN = makesHere?.n ?? 0, makesUnit = state.makes?.unit || "portions";
+  const each = eachPortion(items, makesHere);
   // DT385 (0.4.20, AC14; model 3.10, the row Table): in Recipe builder Makes is the last line under the foods: Chef Mealan's count
   // from the foods with a pen, or Your count once I changed it. No empty box to type in; the pen opens the number
   const makesLine = items.some((i) => i.grams > 0) && makesN >= 1 ? (
     <div className="rb-makes" role="group" aria-label={w("plate.howManyItMakes")}>
       <div className="ps-makes rb-makes-row">
-        <span className="rb-makes-words"><b>{w("rbuild.makesN", { n: makesN, unit: unitWord(makesUnit, makesN, ONE.s) })}</b><small className="muted">{state.makes?.by === "chef" ? w("rbuild.chefCount") : w("rbuild.yourCount")}</small></span>
+        <span className="rb-makes-words"><b>{w("rbuild.makesN", { n: makesN, unit: unitWord(makesUnit, makesN, ONE.s) })}</b><small className="muted">{makesHere?.by === "chef" ? w("rbuild.chefCount") : w("rbuild.yourCount")}</small></span>
         {makesPen
           ? <input inputMode="numeric" autoFocus aria-label={w("plate.howManyItMakes")} defaultValue={String(makesN)} onBlur={(e) => { const n = Number(e.target.value.replace(/[^\d]/g, "").slice(0, 3)) || 0; if (n >= 1 && n !== makesN) setState((x) => ({ ...x, makes: { n, unit: x.makes?.unit || "portions" } })); setMakesPen(false); }} onKeyDown={(e) => { if (/^Enter$/.test(e.key)) (e.target as HTMLInputElement).blur(); }} />
           : <button type="button" className="icon rb-makes-pen" aria-label={w("rbuild.changeMakes")} onClick={() => setMakesPen(true)}><Pencil size={20} /></button>}

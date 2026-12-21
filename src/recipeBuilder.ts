@@ -127,7 +127,7 @@ const asOpened = (m: Meal, was?: Ingredient[]): Meal => {
 const picsSig = (m: Meal) => JSON.stringify([m.items.map((i) => Math.round(i.grams * 10)), (m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
 // R4: Update keeps the recipe's other parts; steps written anew drop the marks that belonged to the old ones
 const stepsFollow = (was: Meal, now: Meal): Meal => (JSON.stringify(was.steps ?? []) === JSON.stringify(now.steps ?? []) ? now : { ...now, stepMarks: undefined, moves: undefined, stepParts: undefined, stepsFor: undefined });
-const kindOf = (s: PilotState) => (s.builder?.recipeId ? s.meals.find((m) => m.id === s.builder!.recipeId)?.kind : undefined);
+export const kindOf = (s: PilotState) => (s.builder?.recipeId ? s.meals.find((m) => m.id === s.builder!.recipeId)?.kind : undefined);
 
 // Leaving Recipe builder (Done, another tab, Chef Mealan or the menu over it): the recipe is saved, my plate is back. What the
 // builder held stays in rbBack, so Recipe builder can open again where it was.
@@ -137,6 +137,11 @@ export function closeRb(s0: PilotState, now: string, newId: () => string): Pilot
   const kept = b?.recipeId && s.meals.some((m) => m.id === b.recipeId);
   const back: RbBack | undefined = kept ? { id: b!.recipeId, own: !!b!.own, ...(b!.was && !b!.forkOf ? { was: b!.was } : {}), at: now } : hasContent(s) ? { snap: snapOf(s), at: now } : undefined;
   return { ...withSnap(s, s.rb!.plate), rb: undefined, rbBack: back };
+}
+// Done: I am done with it, so a plate or a recipe kept as a Draft by 0.4.19 is a recipe of mine now, as Save to My recipes made it
+export function doneRbState(s0: PilotState, now: string, newId: () => string): PilotState {
+  const s = closeRb(s0, now, newId), id = s.rbBack?.id;
+  return id && s.meals.some((m) => m.id === id && m.draft) ? { ...s, meals: s.meals.map((m) => { if (m.id !== id) return m; const { draft: _d, ...rest } = m; return rest as Meal; }) } : s;
 }
 // Recipe builder open again where it was (after an overlay or a reload)
 export function reopenRb(s: PilotState, x: { now: string; newId: () => string }): PilotState {

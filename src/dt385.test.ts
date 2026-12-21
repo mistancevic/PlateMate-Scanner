@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { changes, merge, forgetLost, type Known, type Remote, type Up, type Del } from "./records";
-import { chefCount, closeRb, foodsDiffer, foodsWere, openRb, openRbFromPlate, plateOffSteps, recipeFromPlate, reopenRb, saveRb, withChefCount } from "./recipeBuilder";
+import { chefCount, closeRb, doneRbState, foodsDiffer, foodsWere, openRb, openRbFromPlate, plateOffSteps, recipeFromPlate, reopenRb, saveRb, withChefCount } from "./recipeBuilder";
 import { snapOf } from "./cooking";
 import { syncDraft, autoTitleOf } from "./plateRecipe";
 
@@ -198,4 +198,12 @@ test("Data first: a recipe with no count, opened in Recipe builder and left, is 
   assert.equal(closeRb(s, NOW, newId).meals[0], r);
   s = saveRb({ ...s, steps: ["Cook.", "Serve."] }, NOW, newId);
   assert.deepEqual([s.meals[0].makes, s.meals[0].portion], [{ n: 4, unit: "portions", by: "chef" }, 375]);
+});
+
+test("Data first: a Draft of 0.4.19 opened in Recipe builder stays a Draft when I only leave; Done makes it a recipe of mine", () => {
+  const d = { id: "d1", title: "Lentil soup", items: [it("b", rice, 300)], portion: 300, savedAt: "2026-12-19T10:00:00.000Z", steps: ["Boil."], makes: { n: 2, unit: "portions" }, draft: true } as any;
+  const s = openRb(base({ meals: [d] }), d, { door: "draft" }, x);
+  assert.equal(closeRb(s, NOW, newId).meals[0].draft, true);
+  const done = doneRbState(s, NOW, newId).meals;
+  assert.deepEqual([done.length, done[0].id, done[0].draft, done[0].steps, done[0].makes, done[0].savedAt], [1, "d1", undefined, ["Boil."], { n: 2, unit: "portions" }, d.savedAt]);
 });
