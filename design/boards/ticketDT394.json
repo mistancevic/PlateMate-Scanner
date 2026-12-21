@@ -1,0 +1,45 @@
+{
+ "id": "DT394",
+ "title": "Prepare it knows how many I cook",
+ "short": "Prepare it opens on Get it ready with the known count, said in one line with a pen; the Servings block leaves the recipe's page",
+ "rel": "Moved out of DT385 on 21 December 2026, 16:48 (Coach Milan: this can go to the other ticket and not block us to code what we have). Drawn on main 0.4.19 with DT385's recipe page. No Go yet.",
+ "story": "When I cook a recipe, I want to start at once with the right amounts, and change how many servings in one tap when I need to, so that no question stands between me and the cooking.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Prepare it · Asks nothing",
+   "text": "Given Prepare it on a recipe, when it opens, then it opens on Get it ready with the known count applied: the count stored with the recipe, or the plan's count for a planned meal; no card asks how many (1b)"
+  },
+  {
+   "id": "AC2",
+   "title": "Prepare it · One line",
+   "text": "Given Get it ready, when I look at its top, then one line says For N servings, with what the recipe makes under it, and a pen on the right (1b)"
+  },
+  {
+   "id": "AC3",
+   "title": "Prepare it · Change the count",
+   "text": "Given the pen, when I tap it, then chips 1 to 5 open under the line with the count picked; a tap on another chip changes the amounts and the steps at once; the count I picked is stored with the cook, as today (1c)"
+  },
+  {
+   "id": "AC4",
+   "title": "The recipe's page · No Servings block",
+   "text": "Given a recipe's page, when I look at it, then the Servings block is gone; Makes is the last line of Foods; the count stored with the recipe before stays stored and is Prepare it's count (1a)"
+  },
+  {
+   "id": "AC5",
+   "title": "Nothing lost",
+   "text": "Given a recipe with a count stored in 0.4.19, when the release arrives, then that count is still stored and Prepare it opens with it"
+  }
+ ],
+ "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, closed and opened after a count was changed. Full because it touches the count stored with a recipe and the cook.",
+ "unchanged": [
+  "The steps of Prepare it, Cook hands free?, voice, the photos of a cook.",
+  "Makes in Recipe builder: how many the recipe gives. This ticket is about how many I cook now."
+ ],
+ "details": [
+  "Coach Milan, 21 December, 16:46: is this the correct flow, asking about the number of portions during the step that is already for preparing it? The place is right, the count must be known before I weigh; the form is not, a full card stops me when I want to start. So nothing is asked: the known count is applied and said in one line, and the pen changes it.",
+  "Before, DT385's row 9 (00:21): the Servings block leaves the page and Prepare it's first card asks How many servings? That card is not built.",
+  "Code: RecipePage's rq-count goes; CookMode's first card gets the line; meal.cook.n stays the stored count.",
+  "New words, for your look: For {n} servings; Change how many servings (the pen's name for screen readers)."
+ ]
+}

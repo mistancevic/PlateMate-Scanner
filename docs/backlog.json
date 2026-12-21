@@ -476,6 +476,17 @@
       ]
     },
     {
+      "id": "DT394",
+      "title": "Prepare it knows how many I cook",
+      "epic": "cook",
+      "state": "next",
+      "story": "When I cook a recipe, I want to start at once with the right amounts, and change how many servings in one tap when I need to, so that no question stands between me and the cooking.",
+      "why": "Coach Milan, 21 December 2026, 16:46 to 16:48, on DT385's row 8: is it the correct flow to ask the number of portions in the step that is already for preparing it? Draw it; this can go to the other ticket and not block us to code what we have.",
+      "open": [
+        "Drawn: board Stories345, canvas Page 6. Prepare it asks nothing, one line For N servings with a pen, the pen opens the chips; the Servings block leaves the recipe's page. No Go yet."
+      ]
+    },
+    {
       "id": "DT388",
       "title": "The shopping list as a block of the Plan",
       "epic": "plate",
