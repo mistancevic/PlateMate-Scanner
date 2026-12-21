@@ -21,7 +21,7 @@ import { carriedLists } from "../carry";
 import { tasteForReq } from "../tasteChips";
 import { useState, useEffect, useLayoutEffect, useRef, Fragment } from "react";
 import { tempsIn } from "../units";
-import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Mic, TriangleAlert, X, History } from "lucide-react";
+import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Mic, TriangleAlert, X, History, Search } from "lucide-react";
 import { PartPicker } from "../components/PartPicker";
 import { PastMealsBox } from "../components/PastMealsBox";
 import { recipeOfEaten } from "../components/PastMeal";
@@ -99,9 +99,11 @@ import { countOf as countedOf, gramsOfOne } from "../counted";
 import { CountAmount, SizePicker, isCounted } from "../components/CountAmount";
 import { cookName, cookPhrase, weighLine, aroundWord, aroundSaved, needsCooking, cookedFood, rawHint, cookTitle } from "../cookWords";
 import { PlateNote } from "../components/PlateNote";
-import { sayParts, canTogether } from "../onePlate";
+import { sayParts, canTogether, isDishAsIs } from "../onePlate";
+import { recipeFromPlate } from "../recipeBuilder";
+import { PhotoAddBox } from "../components/RecipeAddMenu";
 import { PairedCookMode } from "../components/CookPair";
-import { stepPicOf, stepPicsOf, addStepPic, removeStepPic, firstStepPic, galleryOf, MAX_GALLERY } from "../photos";
+import { stepPicOf, stepPicsOf, addStepPic, removeStepPic, firstStepPic, galleryOf, MAX_GALLERY, sig as sigOf } from "../photos";
 import { kitchenName } from "../travel";
 import { type CookUi, type Later, stripWords, takeEatAnswer, takeBackAfterCook, plateSince, plateOldOf, whenIn, whenWords, dayWord, dayIn, foodsLineIn, laterRow } from "../cooking";
 import { ChefLine } from "../components/ChefLine";
@@ -194,6 +196,9 @@ export function JourneyScreen(p: AppApi) {
   // plate a photo's plate: the screen draws the one landing, the Plate with foods. The photo is kept beside it, for the
   // guess in the calendar when you say Ate it, and as the meal's photo when it is logged.
   const joinedPhoto = stateAll.photo?.joined ? stateAll.photo : null;
+  // DT385 (0.4.20, board Stories340; model 3.10): this screen is Recipe builder (a recipe: Foods, Steps, Makes, Done) or the Plate
+  // (a meal: Foods and the Plan, no steps). The same parts, one component; the place decides the outcome
+  const rbOn = p.rbOn;
   const state = joinedPhoto ? { ...stateAll, photo: undefined } : stateAll;
   // DT214 (0.3.53): what Make and Eat collected lives with the cook, so leaving the Plate or closing the app loses nothing
   const ui0: CookUi = state.cook?.inView ? state.cook.ui ?? {} : {};
@@ -217,6 +222,12 @@ export function JourneyScreen(p: AppApi) {
   // DT364 B (0.3.219): the steps editor on the Plate starts again (its key) when the steps change from elsewhere: Chef
   // Mealan's draft, Change the steps, a door; not when I type in it
   const [stepsEdKey, setStepsEdKey] = useState(0), stepsFromEd = useRef("");
+  // DT385 (0.4.20): Recipe builder's own: the pen of Makes; the Steps block opened by Add steps (or by the door that opened it);
+  // the small box Add a photo, for the recipe (-1) or for a step (its place); Delete recipe asked in Chef Mealan's line
+  const [makesPen, setMakesPen] = useState(false);
+  const [stepsOpen, setStepsOpen] = useState<boolean>(() => !!p.state.builder?.step);
+  const [photoBox, setPhotoBox] = useState<number | null>(() => (p.state.builder?.box === "photo" ? -1 : null));
+  const [delAsk, setDelAsk] = useState(false);
   const platePhotoIn = useRef<HTMLInputElement | null>(null);
   // DT312 (board DT312, Coach Milan 27 November 2026, 14:33): the Plate is where the dish and its steps are made; it ends with
   // Start cooking or Eat it. Cooked ends the cooking; the meal waits on every tab until I ate it, and only then How was it?
@@ -699,7 +710,9 @@ export function JourneyScreen(p: AppApi) {
   // DT148 (0.2.129, board Stories100 version 2; Tester 3 removed Quark and had to scroll to the bottom to add a food): + Add a
   // food sits right under the last food and opens the search there: your foods first, then the basic foods sold where you shop
   // DT308 Release 2 (0.3.155, board Stories238, DT308.7): + Add more to your plate opens the tiles and the list in place
-  const [moreOpen, setMoreOpen] = useState(false);
+  // DT385 (0.4.20, AC15): in Recipe builder Add foods stays open in the Foods block once the first food lands, so each food is
+  // seen landing (D16); its ✕ folds it to + Add foods
+  const [moreOpen, setMoreOpen] = useState(() => !!p.rbOn);
   // DT367 (0.4.1, finding F1): the row tapped in the list stays where it was on the screen after + Add or ✓ On plate
   // (hooks stand here, before the early returns of the ideas and the other steps)
   const keepRow = useRef<{ id: string; top: number } | null>(null);
@@ -1850,7 +1863,9 @@ export function JourneyScreen(p: AppApi) {
     </div>);
   const listBlock = (empty: boolean) => (<>
         {newEmpty && <b className="ways-head ways-head-second">{w("plate.foods")}</b>}
-        <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={newEmpty ? w("plate.searchAll") : w("plate.searchFoods")} placeholder={newEmpty ? w("plate.searchAFoodToAdd") : w("plate.searchFoods")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField>
+        {/* DT385 (0.4.20, AC16): the search as strong as the two ways: its icon, their height, corners and blue line, and the hint
+            Search a food, like salmon; one component, in Recipe builder and on the Plate */}
+        <div className="search-strong"><Search size={20} className="search-strong-icon" aria-hidden="true" />        <ClearField value={q} onClear={() => setQ("")} label={w("make.clearTheSearch")}><input className="search plate-search" aria-label={newEmpty ? w("plate.searchAll") : w("plate.searchFoods")} placeholder={w("rbuild.searchAFood")} value={q} onChange={(e) => setQ(e.target.value)} /></ClearField></div>
         {picks && <small className="muted pick-line">{picks.length ? wn("plate.nTicked", picks.length) : w("plate.tickThenAdd")}</small>}
         <div className="rows">
           {/* R9 (0.2.33, boards RS4 and RS5): while a recipe is on the plate, only foods that go with the dish; one line names what was held back */}
@@ -1868,7 +1883,7 @@ export function JourneyScreen(p: AppApi) {
                   {picks && !inList ? (
                     <button type="button" role="checkbox" aria-checked={picks.includes(f.id)} aria-label={w("plate.tickFood", { name: foodName(f) })} className={`pick-box${picks.includes(f.id) ? " on" : ""}`} onPointerDown={() => { downAt.current = Date.now(); }} onClick={() => togglePick(f.id)}><span aria-hidden="true">{picks.includes(f.id) ? "✓" : ""}</span></button>
                   ) : (
-                    <button className={`pill pill-small row-add${inList ? " pill-done" : ""}`} aria-label={inList ? w("plate.takeOffPlate", { name: foodName(f) }) : undefined} {...(inList ? {} : holdProps(f.id))} onClick={() => { if (afterHold()) return; if (inList) takeOff(f.id); else addFromList(f); }}>{inList ? <>✓ {w("plate.onPlate")}</> : <><Plus size={14} /> {w("plate.add")}</>}</button>
+                    <button className={`pill pill-small row-add${inList ? " pill-done" : ""}`} aria-label={inList ? w("plate.takeOffPlate", { name: foodName(f) }) : undefined} {...(inList ? {} : holdProps(f.id))} onClick={() => { if (afterHold()) return; if (inList) takeOff(f.id); else addFromList(f); }}>{inList ? <>✓ {rbOn ? w("rbuild.added") : w("plate.onPlate")}</> : <><Plus size={14} /> {w("plate.add")}</>}</button>
                   )}
                 </div>
               </Fragment>);
@@ -1909,13 +1924,16 @@ export function JourneyScreen(p: AppApi) {
   // DT364 B (board Stories320, D15): the plate's photo under its name and line: one row 48 high, Add a photo, until there is
   // one, then 4:3 across the page; a tap takes or chooses one. On Save it is the recipe's photo. A plate read from a photo has
   // its own photo screens, so the row is not there
+  const drawnNow = !!state.platePhoto && !!state.builder?.recipeId && state.meals.some((m) => (m.id === state.builder!.recipeId && m.coverSig === sigOf(state.platePhoto!)));
   const platePhotoRow = step === "in" && !photoScreen && !readView && !state.photo && !p.filling ? (
     <div className="plate-own-photo">
       <input ref={platePhotoIn} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
         void readFile(f).then((raw) => resizeImageBase64(raw, 1080, 1080).catch(() => raw)).then((d) => setState((x) => ({ ...x, platePhoto: d }))).catch(() => {}); }} />
       {state.platePhoto
         ? <button type="button" className="plate-photo-shown" aria-label={w("plate.changeThePhoto")} onClick={() => platePhotoIn.current?.click()}><PhotoShown src={state.platePhoto} alt={state.title || ""} /></button>
-        : <PhotoAdd className="plate-photo-add" onClick={() => platePhotoIn.current?.click()} />}
+        : <PhotoAdd className="plate-photo-add" onClick={() => (rbOn ? setPhotoBox(-1) : platePhotoIn.current?.click())} />}
+      {/* DT385 (AC11): a drawing is the recipe's photo with its mark; a photo of mine takes its place */}
+      {rbOn && state.platePhoto && drawnNow && <span className="rq-drawn rb-drawn-mark">{w("recipe.drawnByChef")}</span>}
     </div>) : null;
   const inHead = step === "in" ? (photoScreen ? stepHead({ n, title: "", bare: true, back: <button type="button" className="link ask-back pa-back" onClick={p.backToCamera}><ChevronLeft size={18} aria-hidden="true" />{w("plate.backToCamera")}</button>, nameField: { value: photoTitle, placeholder: w("photoask.namesIt"), onChange: (v: string) => setPhotoTitle(v), pen: true } })
           : readView ? stepHead({ n, title: "", bare: true, back: backToPhoto("rv-back-top"), sub: state.photo?.namedAs && (state.title ?? "").trim() === state.photo.namedAs ? w("plate.namedFromPhoto") : undefined, nameField: titleField(autoTitle(items)) })
@@ -1930,6 +1948,9 @@ export function JourneyScreen(p: AppApi) {
           // DT324 (0.3.162, board DT324; Coach Milan, Go 19 November 09:48): the Plate's screen of a photo says what the read
           // says, while the plate has the name Chef Mealan gave it; a name of your own has no line, as on the read
           // DT364 B (0.3.219, board Stories320): a door to Recipe builder says where the plate came from, in one line
+          // DT385 (AC19): each place says what it is for in one line under its name
+          : rbOn
+            ? Head({ name: true, title: "", sub: w("rbuild.purpose") })
           : state.builder
             ? Head({ name: true, title: "", sub: doorLine })
           : state.photo && items.length > 0
@@ -1937,7 +1958,7 @@ export function JourneyScreen(p: AppApi) {
           // DT308: a title you typed on the empty plate is yours, not a recipe's: From My recipes only when a recipe has that name
           : state.title && state.title !== "DaaM" && items.length > 0 && state.meals.some((m) => m.title === state.title)
             ? Head({ name: true, title: "", sub: w("plate.fromMyRecipes") })
-            : items.length > 0 ? Head({ name: true, title: "", sub: w("plate.nameItOrKeep") })
+            : items.length > 0 ? Head({ name: true, title: "", sub: w("plate.purpose") })
             // DT308 (0.3.154, board Stories236; Coach Milan 17 November 02:15 to 02:49): no second title under Plate; the meal's title as a placeholder
             : stepHead({ n, title: "", bare: true, nameField: { ...titleField(w("plate.mealTitle")), pen: true } })) : null;
   // ---- DT212 v4 and DT214 v2 (0.3.53): every question on the Plate is Chef Mealan's line and shows alone; the foods wait ----
@@ -2037,6 +2058,38 @@ export function JourneyScreen(p: AppApi) {
     ? <PlateNote className="plate-since">{w("plate.sinceLine", { when: (l) => whenIn(l, since) })}</PlateNote> : null;
   // ---- 0.3.157: What do you do with it? Save it, Plan it, Ate it (DT308.4 to DT308.6, DT308.11) ----
   const plateTitle = () => (state.title && state.title !== "DaaM" ? state.title.trim() : "") || autoTitle(items);
+  // DT385 (0.4.20, AC5): the last row of the Plate, in the Plan row's look. A plate that is a recipe of mine (put on the Plate, or
+  // made into one here) says so, with Open › to the recipe's page; my changed portion of a recipe says the recipe stays as it is
+  const recipeRow = (() => {
+    const one = items.length > 0 && items.every((i) => i.dish && i.dish.id === items[0].dish!.id) ? items[0].dish!.id : null;
+    const srcId = p.plateRecipeId ?? state.fromRecipe ?? one;
+    const src = srcId ? state.meals.find((m) => m.id === srcId && !m.from && !m.memberOf) ?? null : null;
+    const it = src ?? recipeFromPlate(state);
+    if (it) { const same = !src || isDishAsIs(items, src.items);
+      return (
+        <div className="plan-line meal-line plan-block is-set recipe-row" role="button" tabIndex={0} onClick={() => p.openRecipePage(it.id)} onKeyDown={(e) => { if (/^Enter$/.test(e.key)) p.openRecipePage(it.id); }}>
+          <div className="meal-line-text"><span className="meal-line-title">{w("rbuild.recipe")}</span><b className="meal-line-meal">{w(same ? "rbuild.isInMyRecipes" : "rbuild.staysAsItIs", { name: it.title })}</b></div>
+          <button type="button" className="plan-line-pen plan-block-go recipe-row-go">{w("rbuild.open")}</button>
+        </div>); }
+    return (
+      <div className="plan-line meal-line plan-block is-empty recipe-row" role="button" tabIndex={0} onClick={() => p.makeRecipe(plateTitle())} onKeyDown={(e) => { if (/^Enter$/.test(e.key)) p.makeRecipe(plateTitle()); }}>
+        <div className="meal-line-text"><b className="plan-block-name">{w("rbuild.recipe")}</b><small className="plan-block-gives">{w("rbuild.recipeGives")}</small></div>
+        <button type="button" className="plan-line-pen plan-block-go recipe-row-go">{w("rbuild.makeARecipe")}</button>
+      </div>);
+  })();
+  // DT385 (AC11): the small box Add a photo in Recipe builder: for the recipe's photo (-1) with Draw one, or for a step
+  const rbRecipe = rbOn && state.builder?.recipeId ? state.meals.find((m) => m.id === state.builder!.recipeId) ?? null : null;
+  // Draw one: the drawing lands on the recipe; Recipe builder shows it in the photo's place, with its mark
+  useEffect(() => {
+    if (!rbRecipe || state.platePhoto || !rbRecipe.coverSig) return;
+    const ph = recipePhotosOf(rbRecipe)[0];
+    if (typeof ph === "string" && ph.startsWith("data:") && sigOf(ph) === rbRecipe.coverSig) setState((x) => (x.rb && !x.platePhoto ? { ...x, platePhoto: ph } : x));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rbRecipe?.coverSig]);
+  const photoBoxEl = rbOn && photoBox !== null ? (
+    <PhotoAddBox title={photoBox < 0 ? w("rbuild.addAPhoto") : w("rbuild.photoForStep", { n: photoBox + 1 })} close={() => setPhotoBox(null)}
+      onPhoto={(f) => { const k = photoBox; void readFile(f).then((raw) => resizeImageBase64(raw, 1080, 1080).catch(() => raw)).then((d) => setState((x) => (k < 0 ? { ...x, platePhoto: d } : { ...x, ...addStepPic(x as never, k, { src: d, by: "me" }) }))).catch(() => {}); }}
+      draw={photoBox < 0 ? { can: items.some((i) => i.grams > 0) && !!rbRecipe, busy: !!rbRecipe && p.cover.drawing === rbRecipe.id, count: p.cover.count, go: () => { if (rbRecipe) p.cover.draw(rbRecipe); } } : undefined} />) : null;
   const kcalNow = () => Math.round(aggregate(items).calories ?? 0);
   const leavePlate = () => { p.setPick(null); if (p.filling) p.setFilling(null); if (p.moment !== "regular") p.setMoment("regular"); setEndCal(null); setLineOpen(false); setStep("in"); };
 
@@ -2243,17 +2296,17 @@ export function JourneyScreen(p: AppApi) {
   const toSearch = () => { setMoreOpen(true); window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('input.plate-search'); box?.scrollIntoView({ behavior: "smooth", block: "center" }); box?.focus({ preventScroll: true }); }, 60); };
   // DT372 (0.4.6, board Stories324, DT372.2a; AC1; point 6 of its Go): an empty plate of my own shows the empty state in the PD
   // card's place: a picture, Your plate is empty, one line, and the two ways one below the other. A photo's plate keeps the grey card
-  const plainEmpty = items.length === 0 && step === "in" && !newEmpty && !state.photo && !photoScreen;
+  const plainEmpty = items.length === 0 && step === "in" && !newEmpty && !rbOn && !state.photo && !photoScreen;
   const readoutEl = items.length === 0 ? (plainEmpty ? (
     <div className="plate-empty-state">
       <svg width="84" height="84" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" fill="#fff" stroke="#c9d6ee" strokeWidth="4" /><circle cx="66" cy="66" r="44" fill="#f4f7fd" stroke="#dbe4f4" strokeWidth="3" /></svg>
       <b className="pes-title">{w("plate.yourPlateIsEmpty")}</b>
       <small className="pes-line">{w("plate.addAFoodToSee")}</small>
       </div>) :
-    <PdCard fit="none" pd={null} kcal={null} grams={null} protein={null} title={w("plate.thisPlate")} line="" empty={{ label: w("plate.addAFoodToSee"), go: toSearch }} />
+    <PdCard fit="none" pd={null} kcal={null} grams={null} protein={null} title={rbOn ? w("make.theWholeRecipe") : w("plate.thisPlate")} line="" empty={rbOn ? { label: w("plate.addAFoodToSee") } : { label: w("plate.addAFoodToSee"), go: toSearch }} />
   ) : items.length > 0 ? (
     <PdCard fit={p.fitPd(pd)} pd={pd} kcal={t.calories ?? 0} grams={t.weight ?? 0} protein={t.protein ?? 0}
-      title={imported && pmode === "whole" && !way && (rec?.makes?.n ?? 1) >= 2 ? w("make.theWholeRecipe") : mealSlot ? mealName(mealSlot.name) : madeBy || (imported && mealNeed) ? w("plate.thisMeal", { meal: mealW }) : unset ? w("plate.thisPlate") : w("plate.asItStands")}
+      title={rbOn ? w("make.theWholeRecipe") : imported && pmode === "whole" && !way && (rec?.makes?.n ?? 1) >= 2 ? w("make.theWholeRecipe") : mealSlot ? mealName(mealSlot.name) : madeBy || (imported && mealNeed) ? w("plate.thisMeal", { meal: mealW }) : unset ? w("plate.thisPlate") : w("plate.asItStands")}
       /* DT93, rule 3: a plate far over the meal says so; DT338 AC4: above On plan the words say the band */
       line={tooBig ? w("plate.notYet", { meal: mealW }) : pd !== null && pdRef !== null ? (pd >= pdRef - 0.05 ? (p.fitPd(pd) === "high" ? w("plate.highPlan") : p.fitPd(pd) === "top" ? w("plate.topPlan") : w("plate.fitsPlan")) : w("plate.underYour", { gap: fixed(pdRef - pd), target: fixed(pdRef) })) : w("plate.noTarget")}
       /* DT338 (0.3.179): a tap on the PD number opens the scale; a second closes it */
@@ -2280,6 +2333,19 @@ export function JourneyScreen(p: AppApi) {
   // stays as the recipe has it (servings, sarmas); a new recipe says portions
   const makesN = state.makes?.n ?? 0, makesUnit = state.makes?.unit || "portions";
   const each = eachPortion(items, state.makes);
+  // DT385 (0.4.20, AC14; model 3.10, the row Table): in Recipe builder Makes is the last line under the foods: Chef Mealan's count
+  // from the foods with a pen, or Your count once I changed it. No empty box to type in; the pen opens the number
+  const makesLine = items.some((i) => i.grams > 0) && makesN >= 1 ? (
+    <div className="rb-makes" role="group" aria-label={w("plate.howManyItMakes")}>
+      <div className="ps-makes rb-makes-row">
+        <span className="rb-makes-words"><b>{w("rbuild.makesN", { n: makesN, unit: unitWord(makesUnit, makesN, ONE.s) })}</b><small className="muted">{state.makes?.by === "chef" ? w("rbuild.chefCount") : w("rbuild.yourCount")}</small></span>
+        {makesPen
+          ? <input inputMode="numeric" autoFocus aria-label={w("plate.howManyItMakes")} defaultValue={String(makesN)} onBlur={(e) => { const n = Number(e.target.value.replace(/[^\d]/g, "").slice(0, 3)) || 0; if (n >= 1 && n !== makesN) setState((x) => ({ ...x, makes: { n, unit: x.makes?.unit || "portions" } })); setMakesPen(false); }} onKeyDown={(e) => { if (/^Enter$/.test(e.key)) (e.target as HTMLInputElement).blur(); }} />
+          : <button type="button" className="icon rb-makes-pen" aria-label={w("rbuild.changeMakes")} onClick={() => setMakesPen(true)}><Pencil size={20} /></button>}
+      </div>
+      {each && <small className="muted ps-each">{w("plate.eachServing", { kcal: fmt(each.kcal, 0), protein: fmt(each.protein, 0) })}</small>}
+      {(() => { const t = aggregate(items), g = forGoal(t.calories, t.weight, p.goalMealKcal); return g ? <small className="muted ps-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small> : null; })()}
+    </div>) : null;
   const makesRow = (<>
     <div className="ps-makes"><span>{w("plate.makes")}</span>
       <input inputMode="numeric" aria-label={w("plate.howManyItMakes")} placeholder="4" value={makesN ? String(makesN) : ""} onChange={(e) => { const n = Number(e.target.value.replace(/[^\d]/g, "").slice(0, 3)) || 0; setState((x) => ({ ...x, makes: { n, unit: x.makes?.unit || "portions" } })); }} />
@@ -2294,18 +2360,19 @@ export function JourneyScreen(p: AppApi) {
       <>
         {/* the name as the title: for a slot, or for a recipe opened from Recipes (0.2.3); an empty plate asks what you are craving */}
         {inHead}
-        {oldOnTop && oldLine}
+        {!rbOn && oldOnTop && oldLine}
         {platePhotoRow}
-        {!p.cookOpenAsk && <CookStrip p={p} />}
-        {laterBlock}
+        {!rbOn && !p.cookOpenAsk && <CookStrip p={p} />}
+        {!rbOn && laterBlock}
         {/* DT379 (0.4.14, AC2): a plate from earlier says so in one quiet line, just above Meal and day */}
-        {sinceLine}
+        {!rbOn && sinceLine}
         {/* the meal line with everything behind its pencil (0.3.156: in PlateMealLine.tsx); its state stays here and is handed in */}
-        {plateMealLine({ calendar: lineOpen ? plateCal({ mode: "line", day: lineDayNow, setDay: setLineDay, more: lineMore, setMore: setLineMore, now: new Date(), today: todayKey, infoOf: calInfo, onPick: setMealFromLine,
+        {/* DT385 (AC1): Recipe builder has no Plan block; the recipe's page plans it */}
+        {!rbOn && plateMealLine({ calendar: lineOpen ? plateCal({ mode: "line", day: lineDayNow, setDay: setLineDay, more: lineMore, setMore: setLineMore, now: new Date(), today: todayKey, infoOf: calInfo, onPick: setMealFromLine,
             marked: lineMarked, refLine: photoRef, timeEdit: liveOn ? undefined : setMealTime, slots: liveOn ? slotRow : undefined, looking: { on: !mealSet, tap: clearMeal } }) : null,
           lineOpen, p, pdRef, pickTaste, set: p.pick === "exploring" && !p.filling ? null : mealSet, live: liveLine !== null ? { is: liveSet ? liveIs : null, line: liveLine } : undefined, setLineOpen: (v) => { setLineOpen(v); setLineMore(false); setLineDay(null); }, shownTaste, tasteHint })}
         {/* DT379 (0.4.14): the message about the plate that was there, under the meal line */}
-        {!oldOnTop && oldLine}
+        {!rbOn && !oldOnTop && oldLine}
         {/* the photo screen (0.3.156: in PlatePhoto.tsx): the card that asks about the photo, then what Chef Mealan sees in it */}
         {photoScreen ? platePhotoCard({ p, photoTitle }) : readView ? readCard : (<>
         {/* DT308.3 (0.3.154, board Stories236): What are you craving? is gone from the page; Chef Mealan is asked through his round icon */}
@@ -2409,7 +2476,7 @@ export function JourneyScreen(p: AppApi) {
         {plateChecks({ items, memberFoods: p.memberFoods, region: p.region, setState, state, uid, updateItem })}
         {/* DT308 (0.3.154): the empty plate has no heading; the small plate with its line says what the page is */}
         {/* DT364 A (0.3.218): the card's title stays, empty or not, so nothing pops in */}
-        {<div className="card-top"><span>{w("plate.onThePlate")}</span>{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}{items.length === 0 && !!state.photo && <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />}</div>}
+        {<div className="card-top"><span>{rbOn ? w("rbuild.inThisRecipe") : w("plate.onThePlate")}</span>{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}{items.length === 0 && !!state.photo && <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />}</div>}
         {/* DT176 (0.3.19, board Stories124): Travel mode on: the Plate says where it serves you, and what the kitchen there allows */}
         {p.travel && <small className="travel-plate-note">{placeName(p.travel.place)}, {kitchenName(p.travel.kitchen).toLowerCase()}: {p.travel.kitchen === "hotel" ? w("make.chefMealanSuggestsWhatYou") : p.travel.kitchen === "flat" ? w("make.chefMealanCooksWithA") : w("make.chefMealanCooksAsAt")} {w("plate.searchFindsThere")}</small>}
         {imported && rec && !way && rec.makes && (
@@ -2445,7 +2512,7 @@ export function JourneyScreen(p: AppApi) {
         {items.length > 0 && numbersOpen && p.rates && <NumbersTable n={numbersOfTotals(t)} rates={p.rates} extra={extrasText(items)} weight={t.weight ?? null} day={dayNums} plan={planNow} />}
         {/* DT308.7 and DT310.3 (0.3.155): Fit to my target directly under the result: solid blue with Chef Mealan's hat when the
             plate misses your target, white with a blue border when it fits */}
-        {plainWays && items.length > 0 && !partsMode && <button className={`pill pill-wide fit-top${fitsTarget ? " pill-action" : " pill-primary"}`} onClick={makeAMeal}><ChefHat size={18} className="hat" /> {fit ? w("plate.fitAgain") : w("plate.fit")}</button>}
+        {!rbOn && plainWays && items.length > 0 && !partsMode && <button className={`pill pill-wide fit-top${fitsTarget ? " pill-action" : " pill-primary"}`} onClick={makeAMeal}><ChefHat size={18} className="hat" /> {fit ? w("plate.fitAgain") : w("plate.fit")}</button>}
         {/* B152 (0.3.216, board Stories318): the photo that went with the plate shows, with how much of it the photo is */}
         {joinedPhoto && items.length > 0 && (() => { const text = photoLine(joinedPhoto.part); return <ChefLine className="photo-on-plate" image={joinedPhoto.image} text={text} side={<button type="button" className="pill pill-small pill-danger-line pa-keep" onClick={() => setState((s) => ({ ...s, photo: undefined }))}>{w("plate.dropPhoto")}</button>} />; })()}
         {/* DT301 (0.3.149, board Stories223): an empty plate shows a plate with Nothing on the plate yet, and the four ways as
@@ -2462,7 +2529,16 @@ export function JourneyScreen(p: AppApi) {
         {/* DT308: From the list, inside the card of an empty plate: the search of all foods, three of your foods for each
             macro, then See all foods and + Add manually */}
         {/* DT372 (0.4.6, AC2): under the empty state one box, Add foods, with no heading over its search; the same box as on a filled plate */}
-        {items.length === 0 && (plainEmpty
+        {/* DT385 (0.4.20, AC15): Recipe builder's one Foods block, empty: Your foods go here over two empty rows in the shape of a
+            food, and Add foods open in it with the same ways in the same order, no ✕ */}
+        {items.length === 0 && rbOn ? (
+          <div className="rb-foods rb-foods-empty">
+            <div className="foods-row"><b className="foods-row-h">{w("plate.foods")}</b></div>
+            <span className="rb-ph-say">{w("rbuild.foodsGoHere")}</span>
+            {[0.62, 0.44].map((k) => <span key={k} className="rb-ph-row rb-ph-food" aria-hidden="true"><i className="rb-ph-tick" /><i className="rb-ph-pic" /><i className="rb-ph-lines"><i style={{ width: `${k * 100}%` }} /><i style={{ width: `${k * 70}%` }} /></i><i className="rb-ph-g">– g</i></span>)}
+            <div className="add-more add-box" role="group" aria-label={w("plate.addFoods")}><div className="add-more-top"><b>{w("plate.addFoods")}</b></div>{boxBody()}</div>
+          </div>)
+        : items.length === 0 && (plainEmpty
           ? <div className="add-more add-box" role="group" aria-label={w("plate.addFoods")}><div className="add-more-top"><b>{w("plate.addFoods")}</b></div>{boxBody()}</div>
           : <div className="from-list">{listBlock(true)}</div>)}
         {items.length + opts.length > 0 && (() => {
@@ -2597,6 +2673,7 @@ export function JourneyScreen(p: AppApi) {
                 </>}
             </div>
             {items.length > 0 && !partsMode && <small className="muted swipe-line">{w("plate.swipe")}</small>}
+            {rbOn && !partsMode && makesLine}
             {/* DT372 (0.4.6, AC4): on a filled plate the box is one button, + Add foods; open, its first rows are the two ways */}
             {items.length > 0 && !partsMode && (moreOpen ? (
               <div className="add-more" role="group" aria-label={w("plate.addFoods")}>
@@ -2605,7 +2682,7 @@ export function JourneyScreen(p: AppApi) {
               </div>
             ) : <button type="button" className="pill pill-wide pill-action add-more-open" onClick={() => { setQ(""); setBoxView("foods"); setMoreOpen(true); }}>+ {w("plate.addFoods")}</button>)}
             {/* DT308.7: Prepare it stands right under + Add more to your plate */}
-            {!stepsOn && !state.builder && !liveOn && plainWays && items.length > 0 && !partsMode && !(finishedDish && (!p.filling || p.filling.mode === "eat")) && <button className={`pill pill-wide prepare-it${p.filling && p.filling.mode !== "eat" ? "" : " pill-primary"}`} onClick={keepAsIs}>{p.filling && p.filling.mode !== "eat" ? (fit ? w("plate.putItIn", { slot: slotV(p.filling) }) : w("plate.keepAsIs")) : w(readyNow() ? "plate.eatIt" : "plate.startCooking")}</button>}
+            {!rbOn && !stepsOn && !state.builder && !liveOn && plainWays && items.length > 0 && !partsMode && !(finishedDish && (!p.filling || p.filling.mode === "eat")) && <button className={`pill pill-wide prepare-it${p.filling && p.filling.mode !== "eat" ? "" : " pill-primary"}`} onClick={keepAsIs}>{p.filling && p.filling.mode !== "eat" ? (fit ? w("plate.putItIn", { slot: slotV(p.filling) }) : w("plate.keepAsIs")) : w(readyNow() ? "plate.eatIt" : "plate.startCooking")}</button>}
             {/* DT308.11 (0.3.157, board Stories242): the plate ends with What do you do with it? */}
             {endShown && !partsMode && !stepsOn && !state.builder && endEl}
             {/* IM12: a dish without parts: its optional foods in one list under the foods */}
@@ -2618,7 +2695,7 @@ export function JourneyScreen(p: AppApi) {
             )}
             {/* DT372 (0.4.6, board Stories324, DT372.8; AC14): Empty plate throws work away, so it stands alone at the end of the
                 card, under a line, quiet, apart from + Add foods. It asks in place, Sure? Empty it; a tap anywhere else takes it back */}
-            {items.length > 0 && !partsMode && <div className="plate-empty-end"><ConfirmButton outside className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.sureEmptyIt")} onConfirm={emptyPlate} /></div>}
+            {!rbOn && items.length > 0 && !partsMode && <div className="plate-empty-end"><ConfirmButton outside className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.sureEmptyIt")} onConfirm={emptyPlate} /></div>}
           </>);
         })()}
         {/* DT91 (0.2.88): the herbs and spices of Chef Mealan's dinner, under the foods, not counted */}
@@ -2627,35 +2704,47 @@ export function JourneyScreen(p: AppApi) {
         {cookingOn ? <small className="pt-cook"><b>{w("plate.forCooking")}</b> <span className="pt-chips">{state.cooking.map((c) => <button key={c} type="button" className="pt-chip on" aria-label={w("plate.takeOut", { food: c })} onClick={() => { setState((s) => ({ ...s, cooking: (s.cooking ?? []).filter((x) => x !== c) })); setPlateSteps(null); }}>{c} ✕</button>)}</span></small> : null}
         {/* two ways out (canvas S, A new meal for a slot and Off the plan, short, 11 October 2026): Fit moves one food; Make it as it is takes the plate as it stands */}
         {/* DT94: the steps on the Plate for a plate you cook: the first three, Show all opens them; the whole of Craft is one screen */}
-        {!imported && !p.filling && (cooksPlate(items) || stepsOn || !!state.builder) && (
-          <section className="card mk-card plate-steps" aria-label={w("make.steps")}>
+        {/* DT385 (0.4.20, board Stories340; model 3.10): the Plate has no steps; Recipe builder holds them. With none, the one
+            empty Steps block (AC18): Your steps go here over two empty step rows, Add steps on the right in the quiet style; Add
+            steps opens the first row to type. Under each step + Add a step and + Photo (AC11); Draft the steps with Chef Mealan
+            shows once the first row is open, as under an empty step before */}
+        {rbOn && step === "in" && (
+          <section className="card mk-card plate-steps rb-steps" aria-label={w("make.steps")}>
             <b>{w("make.steps")}</b>
-            {/* DT364 B (0.3.219, board Stories320, DT364.3b): with steps (or opened by a door) the Steps card holds Makes [ ]
-                portions at its top, each portion's numbers under it, then the steps */}
-            {(stepsOn || !!state.builder) && makesRow}
-            {/* DT150 (0.2.131, board Stories102): the foods changed after the steps were written: the steps say so and step back */}
-            {plateSteps && !stepsHold(items) && plateSteps.its ? (<>
-              <small className="steps-stale">{w("plate.stepsStale", { diff: recipeDiffLine(plateSteps.its, items) || wordV("plate.theFoodsChanged") })}</small>
-              <ol className="rp-steps steps-old">{plateSteps.steps.slice(0, 3).map((x, k) => <li key={k}><span>{k + 1}</span><div className="rp-step-text">{stepParts(tempsIn(x), plateSteps.its!).map((pt, j) => ("text" in pt ? pt.text : <b key={j} className="st-amt">{pt.label}</b>))}</div></li>)}</ol>
-              <div className="button-row">{p.ai.on && <button className="pill pill-small pill-primary" onClick={() => startPlateSteps(true)}>{w("make.redraftForTheseFoods")}</button>}<button className="link" onClick={() => setPlateSteps({ ...plateSteps, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) })}>{w("make.keepThem")}</button></div>
-            </>) : (stepsOn || !!state.builder) && plateDraft !== "working" ? (<>
-              {/* DT364 B (0.3.219): a plate that is a recipe writes its steps in the recipe's steps editor (DT345, DT348, B165):
-                  a step between steps, + Add a step, a food put in a step by a tap. Chef Mealan drafts them while there are none */}
-              <StepsEditor key={stepsEdKey} steps={(state.steps ?? []).length ? state.steps! : [""]} items={items} onChange={(st) => { stepsFromEd.current = JSON.stringify(st); setState((x) => ({ ...x, steps: st })); }} />
+            {!stepsOn && !stepsOpen && plateDraft !== "working" ? (
+              <div className="rb-steps-ph">
+                <span className="rb-ph-say">{w("rbuild.stepsGoHere")}</span>
+                {[0.7, 0.5].map((k, n) => <span key={k} className="rb-ph-row rb-ph-step" aria-hidden="true"><i className="rb-ph-n">{n + 1}</i><i className="rb-ph-lines"><i style={{ width: `${k * 100}%` }} /><i style={{ width: `${k * 60}%` }} /></i></span>)}
+                <div className="rb-ph-go"><button type="button" className="pill rb-add-steps" onClick={() => { setStepsOpen(true); requestAnimationFrame(() => { document.querySelector<HTMLElement>(".rb-steps .st-field")?.focus(); }); }}>{w("rbuild.addSteps")}</button></div>
+              </div>
+            ) : plateDraft === "working" ? <ThinkingCard className="rq-drafting" title={w("make.writingSteps")} /> : (<>
+              <StepsEditor key={stepsEdKey} steps={(state.steps ?? []).length ? state.steps! : [""]} items={items} onChange={(st) => { stepsFromEd.current = JSON.stringify(st); setState((x) => ({ ...x, steps: st })); }}
+                onPhoto={(k) => setPhotoBox(k)} pics={(state.steps ?? []).map((t) => stepPicOf(state as never, t)?.src ?? null)} />
               {p.ai.on && !stepsOn && <div className="button-row"><button className="pill pill-small pill-action ps-draft" onClick={() => startPlateSteps(true)}>{w("plate.draftTheSteps")}</button></div>}
               {plateDraft ? <small className="rq-drafting">{plateDraft}</small> : null}
-            </>) : stepsHold(items) && plateSteps ? (<>
-              <ol className="rp-steps">{plateSteps.steps.slice(0, stepsAll ? 99 : 3).map((x, k) => <li key={k}><span>{k + 1}</span><div className="rp-step-text">{stepParts(tempsIn(x), items).map((pt, j) => ("text" in pt ? pt.text : <b key={j} className="st-amt">{pt.label}</b>))}</div></li>)}</ol>
-              <div className="button-row">{plateSteps.steps.length > 3 && !stepsAll && <button className="link" onClick={() => setStepsAll(true)}>{w("plate.showAllN", { n: plateSteps.steps.length })}</button>}{ownSteps === null && <button className="pill pill-small pill-action" onClick={() => setOwnSteps(plateSteps.steps.join("\n"))}>{w("make.changeTheSteps")}</button>}</div>
-              {ownSteps !== null && OwnStepsBox}
-            </>) : (<>
-              {plateDraft === "working" ? <ThinkingCard className="rq-drafting" title={w("make.writingSteps")} /> : plateDraft ? <small className="rq-drafting">{plateDraft}</small> : <small className="muted">{p.ai.on ? w("make.writesAtAmounts") : w("make.writeThemBeforeYouLock")}</small>}
-              <div className="button-row">{p.ai.on && plateDraft !== "working" && <button className="pill pill-small pill-action" onClick={() => startPlateSteps(true)}><ChefHat size={16} /> {plateDraft ? w("make.tryAgain") : w("make.draftWithChef")}</button>}{ownSteps === null && <button className="pill pill-small pill-action" onClick={() => setOwnSteps("")}>{w("make.writeMyOwn")}</button>}</div>
-              {ownSteps !== null && OwnStepsBox}
             </>)}
           </section>
         )}
-        {recipeEndEl}
+        {/* the recipe's own Prepare it, as it was at the end of Recipe builder: the recipe is saved, and the cook opens on it */}
+        {rbOn && step === "in" && stepsOn && items.length > 0 && !partsMode && <button type="button" className="pill pill-wide prepare-it rb-prepare" onClick={() => p.prepareFromRb()}>{w("plate.startCooking")}</button>}
+        {/* DT385 (AC3, AC13): Done alone on the right; Delete recipe on its left, in the red line, once the recipe is in My
+            recipes. Its tap puts Chef Mealan's line in its place: the question, how to bring it back, Delete it on its own row */}
+        {rbOn && step === "in" && (() => { const saved = !!state.builder?.recipeId && state.meals.some((m) => (m.id === state.builder!.recipeId));
+          const text = <><b>{say("recipeDeleteAsk")}</b><small className="rb-del-how">{say("recipeDeleteHow")}</small></>;
+          return delAsk && saved ? (
+          <ChefLine className="rb-del-ask" text={text}
+            beside={<button type="button" className="icon rb-del-x" aria-label={w("plate.close")} onClick={() => setDelAsk(false)}><X size={18} /></button>}>
+            <div className="rb-del-go"><button type="button" className="pill pill-danger rb-del-it" onClick={() => p.deleteFromRb()}>{w("rbuild.deleteIt")}</button></div>
+          </ChefLine>
+        ) : (
+          <div className="rb-done-row">
+            {saved && <button type="button" className="pill pill-danger-line rb-delete" onClick={() => setDelAsk(true)}>{w("delrecipe.deleteRecipe")}</button>}
+            <button type="button" className="pill pill-primary rb-done" onClick={() => p.doneRb()}>{w("make.done")}</button>
+          </div>); })()}
+        {/* DT385 (AC5, AC19): the last row of the Plate, in the Plan row's look: Recipe, Make a recipe › (a copy of my plate in
+            Recipe builder; the plate stays); once made, it says the recipe is in My recipes, with Open › */}
+        {photoBoxEl}
+        {!rbOn && recipeEndEl}
         {/* DT97 (0.2.90, board Stories62): one place for Chef Mealan above the buttons, there from the second food on, so nothing
             below it moves when his answer comes. His verdict (DT93, rule 2), then Fit's line under it, then the three ways. */}
         {(dishWanted || (fit && !imported) || (ingredientsOn.length > 0 && !imported) || bigPlate || (gateOn && (!nutri.ok || !dayLine.ok)) || anyEdge) && (
@@ -2718,6 +2807,8 @@ export function JourneyScreen(p: AppApi) {
         {/* DT372 (0.4.6, board Stories324, DT372.9; AC15): Save it to My recipes ends the recipe, so it is the last thing on the
             Plate, after the Steps card when there is one, an outline button; Prepare it, for a plate to cook, stands with it */}
         {liveEndShown && !partsMode && !stepsOn && !state.builder && liveEndEl}
+        {/* DT385 (AC5): the Recipe row is the Plate's last row */}
+        {!rbOn && step === "in" && items.length > 0 && !photoScreen && !readView && !partsMode && recipeRow}
         {/* DT127: under the gates, one line what to do with the plate in front of you, by code, and the buttons, the advice first */}
         {/* DT268 (0.3.118, board Stories201): an Exploring plate is kept as Served; its name, its dish, the next plate */}
         {state.photo && state.photo.who === "idea" && state.photo.served && items.length > 0 && <ServedOnPlate p={p} items={items} title={state.title && state.title !== "DaaM" ? state.title : autoTitle(items)} done={clearPlate} />}
@@ -2938,7 +3029,7 @@ export function JourneyScreen(p: AppApi) {
         {!chefable && p.filling && p.filling.mode !== "eat" && plateWhen === "now" && items.length > 0 && <p className="small center">{w("plate.fitMovesOne", { slot: slotV(p.filling) })}</p>}
         {p.filling?.mode === "eat" && items.length > 0 && <p className="small center">{w("plate.fitSetsAmounts", { slot: slotV(p.filling) })}</p>}
         {!imported && !chefable && !p.filling && items.length === 1 && <p className="small center">{w("plate.oneProduct")}</p>}
-        {!imported && !chefable && !p.filling && items.length >= 2 && <p className="small center">{w("make.fitCalculatesTheAmountsWithout")}</p>}
+        {!rbOn && !imported && !chefable && !p.filling && items.length >= 2 && <p className="small center">{w("make.fitCalculatesTheAmountsWithout")}</p>}
         {!imported && !(state.photo?.who === "idea" && state.photo.served && !state.photo.served.mine) && <Tip list={items} refit={false} />}
         </section>)}
         {swapPanel}

@@ -412,6 +412,8 @@ export type PilotState = {
   // DT385 (0.4.20, board Stories340; model 3.10): Recipe builder, a screen of its own. rb: it is open, its recipe in the Plate's
   // fields, my plate waiting in rb.plate; rbBack: what it holds while it is not open (src/recipeBuilder.ts)
   rb?: import("./recipeBuilder").Rb;
+  stepPics?: Meal["stepPics"];
+  stepPicMeta?: Meal["stepPicMeta"];
   rbBack?: import("./recipeBuilder").RbBack;
   // DT268 (0.3.118, board Stories201): plates scanned to explore, kept: cooked in another kitchen, read from a photo (served.ts)
   served?: import("./served").Served[];

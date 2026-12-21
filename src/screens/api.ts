@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction, ReactNode, RefObject } from "react";
 import type { Food, Ingredient, Meal, PilotState, Feedback } from "../pilot";
 import type { ScannerMode } from "../types";
 
-export type Tab = "home" | "journey" | "plan" | "me" | "clients" | "meal" | "chef" | "foods" | "recipes" | "notes" | "more" | "explorer";
+export type Tab = "home" | "journey" | "plan" | "me" | "clients" | "meal" | "chef" | "foods" | "recipes" | "notes" | "more" | "explorer" | "builder";
 // DT285 (0.3.139): the same photo already a meal of that day: Update that meal, or Keep both
 // B167 (0.3.191): kind slot asks about a meal of the day already eaten, not about the same photo
 export type SameAsk = { earlier: import("../pilot").Feedback; update: () => void; both: () => void; kind?: "slot" };
@@ -275,6 +275,10 @@ export interface AppApi {
   openRecipePage: (id: string) => void;
   // DT364 B (0.3.219): Edit recipe, Prep steps and a draft's card open the Plate as Recipe builder
   openBuilder: (m: import("../pilot").Meal, b: import("../plateRecipe").Builder) => void;
+  // DT385 (0.4.20): Make a recipe › on the Plate (a copy of my plate in Recipe builder); Done in Recipe builder; Recipe builder is
+  // what the screen shows
+  makeRecipe: (name: string) => void; doneRb: () => void; rbOn: boolean;
+  prepareFromRb: () => void; deleteFromRb: () => void; rbDelete: string | null; takeRbDelete: () => void;
   // DT363 (0.4.0): a start from Add a recipe (New recipe, Screenshot, Link); Screenshot and Link wait here for Recipes, once
   startRecipe: (st: import("../components/RecipeAddMenu").RecipeStart) => void;
   recipeStart: (import("../components/RecipeAddMenu").RecipeStart & { n: number }) | null; takeRecipeStart: () => void;

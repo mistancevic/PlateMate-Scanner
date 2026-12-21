@@ -47,7 +47,9 @@ export function recipeOfPlate(s: PilotState, base: Partial<Meal> & { id: string;
   // DT385 (0.4.20): the Chef's count keeps its mark
   const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions", ...(s.makes.by === "chef" ? { by: "chef" as const } : {}) } : undefined;
   const photo = s.platePhoto ? withRecipePhotos([s.platePhoto, ...recipePhotosOf(base as Meal).filter((x) => x !== s.platePhoto)]) : {};
-  return { ...base, title: titleOf(s, auto), items, steps: stepsOf(s), makes, portion: makes ? Math.max(1, Math.round(total / makes.n)) : total, ...photo } as Meal;
+  // DT385 (0.4.20): the steps' photos added in Recipe builder go with the recipe
+  const pics = s.stepPics !== undefined ? { stepPics: s.stepPics, stepPicMeta: s.stepPicMeta } : {};
+  return { ...base, title: titleOf(s, auto), items, steps: stepsOf(s), makes, portion: makes ? Math.max(1, Math.round(total / makes.n)) : total, ...photo, ...pics } as Meal;
 }
 
 // A plate with steps that is not a recipe of mine being edited keeps a draft in My recipes (R9, added in DT364): it is made
@@ -142,6 +144,7 @@ export function plateOfRecipe(s: PilotState, m: Meal, b: Builder, newId: () => s
   return {
     ...s, items, title: m.title, portion: null, steps: [...(m.steps ?? [])], makes: m.makes ? { ...m.makes } : undefined,
     platePhoto: typeof photo === "string" && photo.startsWith("data:") ? photo : undefined, builder: b, draftId: m.draft ? m.id : undefined,
+    stepPics: m.stepPics ? [...m.stepPics] : undefined, stepPicMeta: m.stepPicMeta ? [...m.stepPicMeta] : undefined,
     pick: null, fromRecipe: undefined, openRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined,
     photo: undefined, savedPlate: undefined, plannedAt: undefined, recorded: undefined, course: undefined, cooking: undefined, cookingFor: undefined, plateAt: undefined,
   };

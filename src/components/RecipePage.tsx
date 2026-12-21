@@ -39,6 +39,7 @@ import { sig } from "../photos";
 import { CHEF_NAME } from "./Mark";
 import { partsOf, byParts } from "../parts";
 import { NutritionCard } from "./NutritionCard";
+import { iconFor } from "../icons";
 import { CarryBlock } from "./CarryBlock";
 import { portionsIn } from "../pilot";
 import { forGoal } from "../portions";
@@ -55,8 +56,12 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null }: {
+export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null, planBlock = null, onBuilder = null }: {
   plan?: import("./PlanIt").PlanApi | null;
+  // DT385 (0.4.20, board Stories340; AC10, AC17, AC18): the Plate's own Plan block over the PD card; Recipe builder opened from the
+  // page: Add steps › (the first step open) and Add a photo (the small box open). A recipe's page only shows and uses the recipe
+  planBlock?: ReactNode;
+  onBuilder?: ((o: { step?: boolean; box?: boolean }) => void) | null;
   // DT227 (0.3.61, board Stories167): a draft of this recipe saved for later on the Plate
   saved?: { sub: string; go: () => void } | null;
   // B160 (0.3.187): Save as a new recipe from Edit recipe: the changes become a new recipe, this one stays as it is
@@ -250,7 +255,7 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
         : <button type="button" className="rq-name" aria-label={w("recipe.rename", { title: meal.title })} onClick={() => setNaming(meal.title)}>{meal.title}</button>}
       {/* DT202 (0.3.75, board Stories174): From the kitchen, or On paper, and what it means */}
       {/* DT346 (0.3.210): Meal or Recipe, then the kitchen's mark */}
-      {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
+      {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{!rec && onBuilder ? w("rbuild.noStepsYet") : kindWord(rec)}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
       {became && <p className="insight rq-became" role="status">{w("recipe.becameRecipe", { title: meal.title })}</p>}
       {fromDish && <button type="button" className="link rq-from-meal" onClick={fromDish.open}>{fromDish.label}</button>}
       {/* DT90 (0.2.87, board Stories58): Chef Mealan's dinner says who made it, around which food, and when */}
@@ -271,12 +276,14 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
         ? <PhotoShown className="rq-hero" src={list[0]} alt={w("recipe.pictureOfBy", { title: meal.title })}><span className="rq-drawn">{w("recipe.drawnByChef")}</span></PhotoShown>
         : shown
         ? <PhotoShown className="rq-hero" src={shown} alt={shown === list[0] ? w("recipe.coverOf", { title: meal.title }) : w("recipe.photoOf", { n: gal.findIndex((g) => g.src === shown) + 1, title: meal.title })}>{shown === list[0] && <span className="rph-cover">{w("recipe.cover")}</span>}{isDrawnPhoto(meal, shown) ? <span className="rq-drawn">{w("recipe.drawnByChef")}</span> : gal.find((g) => g.src === shown)?.by === "ai" && <span className="rq-drawn">{w("steppics.aiBeta")}</span>}</PhotoShown>
+        // DT385 (AC17): with no photo, the Add a photo row; it opens Recipe builder with the small box Add a photo
+        : onBuilder ? <div className="plate-own-photo rq-own-photo"><PhotoAdd className="plate-photo-add" onClick={() => onBuilder({ box: true })} /></div>
         // 0.3.134: with no photo at all, the card below (Chef Mealan draws one, Add my photo) is the one place to add it
         : picture && gal.length === 0 ? null
         : <PhotoAdd className="rq-hero-empty" onClick={() => fileRef.current?.click()} />}
       {drawn && (<>
         <small className="muted rq-hint">{w("recipe.chefDrewIt")}</small>
-        <div className="button-row rq-drawn-row"><button className="pill pill-small" disabled={busy} onClick={() => fileRef.current?.click()}>{w("recipe.addMyPhoto")}</button></div>
+        {!onBuilder && <div className="button-row rq-drawn-row"><button className="pill pill-small" disabled={busy} onClick={() => fileRef.current?.click()}>{w("recipe.addMyPhoto")}</button></div>}
       </>)}
       {/* a drawn cover hides the row, unless the recipe has step photos: they are changed here too */}
       <div className="rq-thumbs" hidden={(drawn && gal.length <= list.length) || gal.length === 0}>
@@ -288,7 +295,7 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
             {g.by === "ai" && <span className="rq-ai-tag" aria-hidden="true">{w("recipe.aiTag")}</span>}
           </div>
         ))}
-        {!full && <button className="publish-photo add rph-add" disabled={busy} onClick={() => fileRef.current?.click()}><Camera size={18} /><span>{w("recipe.add")}</span></button>}
+        {!full && !onBuilder && <button className="publish-photo add rph-add" disabled={busy} onClick={() => fileRef.current?.click()}><Camera size={18} /><span>{w("recipe.add")}</span></button>}
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; void fromFile(f); }} />
       </div>
       {/* DT280: the picked photo's choices, right under the row */}
@@ -312,7 +319,7 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
           </div>
           <ConfirmButton className="pill pill-small pill-danger-line rq-gal-del" label={w("recipe.deleteThisPhoto")} confirmLabel={w("recipe.sure")} onConfirm={() => { onPatch(deletePhoto(meal, pk)); setPicked(null); }} />
         </div>); })()}
-      {picture && list.length === 0 && !drawn && (() => {
+      {picture && list.length === 0 && !drawn && !onBuilder && (() => {
         const c = picture.count, out = c ? c.used >= c.limit : false;
         return (
           // DT349: no photo yet is a placeholder picture of a meal in the photo's place (one drawn plate, never a real dish),
@@ -355,6 +362,7 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
       {meal.source && <SourceBox meal={meal} onPatch={onPatch} openOriginal={openOriginal ?? null} />}
       {/* R16 (0.2.44, board RS15): PD on top, under Where it came from, as on the Plate; it follows the grams while editing */}
       {plannedLine && <small className="muted rq-planned">{plannedLine}</small>}
+      {planBlock}
       <NutritionCard readoutOnly rates={rates} items={items} serves={serves} one={oneWord} all={allWord} stated={null} pdRef={pdRef ?? null} fitPd={fitPd} />
       {/* IM21: one serving first, when the recipe makes more than one */}
       {/* RP2 (0.2.25): the three tiles gave way to the PD readout above the Nutrition table */}
@@ -389,6 +397,8 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
           const head = (k === 0 || (arr[k - 1].part ?? "") !== (it.part ?? "")) && (it.part || partsOf(arr).length > 0) ? <div className="rq-part" key={`h${k}`}>{it.part ? partName(it.part) : w("recipe.otherPart")}</div> : null;
           return [head, (
           <div className="sheet-row rq-food" key={it.id}>
+            {/* DT385 (AC17): each food with its picture, read-only */}
+            {onBuilder && <span className="thumb thumb-sm rq-food-pic">{(() => { const f = foods.find((x) => x.id === it.food.id) as (Food & { photo?: string }) | undefined; return f?.photo ? <img src={f.photo} alt="" /> : (it.food as Food & { icon?: string }).icon || iconFor(it.food.name); })()}</span>}
             {/* DT346 (0.3.210; Coach Milan 17:06: Swap was off from the block): Swap is a round button beside the X */}
             {<small>{cookName(it.food.name).short}{weighLine(it.food.name) && <span className="rq-weigh"> · {weighLine(it.food.name)}</span>}{it.fry && <span className="rq-fry">{it.fry.written ? w("recipe.writtenForFrying", { written: it.fry.written }) : w("recipe.forFrying")}. {countedLine(`${fmt(it.grams, 0)} g`)}.</span>}</small>}            {
               isCounted(it) ? <CountAmount item={it} editable={false} whole onGrams={() => {}} /> : <b>{fmt(it.fry ? it.fry.pot : it.grams, 0)} g</b>}
@@ -402,6 +412,8 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
           const c = countOf(it)!, k = KINDS[c.kind], share = howMany(c, it.grams) / serves;
           return <small className="muted rq-count-note">{w("recipe.countedWholeHere", { pieces: k.many.charAt(0).toUpperCase() + k.many.slice(1), one: oneWord, share: countWord(share), piece: share > 1 ? k.many : k.one })}</small>;
         })()}
+        {/* DT385 (AC17; model 3.10): Makes as the last line of the foods: Chef Mealan's count or Your count, and For your goal */}
+        {onBuilder && makesN > 0 && <small className="muted rq-makes-line"><b>{w("rbuild.makesN", { n: makesN, unit: unitWord(meal.makes!.unit, makesN, ONE.s) })}</b> · {meal.makes?.by === "chef" ? w("rbuild.chefCount") : w("rbuild.yourCount")}</small>}
       </section>
       {/* IM8, IM14: optional foods stay with the recipe, out of the numbers; the plate adds them */}
       {(meal.optional?.length ?? 0) > 0 && (
@@ -453,11 +465,12 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
                 {/* DT281 (0.3.131, board Stories208): the number at the top left; to its right the step's photo, wide, then its words */}
                 <div className="rp-step-col"><StepPicWide pics={stepPicsOf(meal, x)} k={k} onOpen={(src) => { setPicked(src); requestAnimationFrame(() => document.querySelector(".rq-thumbs")?.scrollIntoView({ block: "center" })); }} />
                 <div className="rp-step-text">{stepParts(tempsIn(x), meal.items).map((p, j) => ("text" in p ? p.text : <b key={j} className={`st-amt${p.gone ? " gone" : ""}`}>{p.label}</b>))}<Mark m={meal.stepMarks?.[k]} /></div></div></li>])}</ol>
-              <small className="muted">{w("recipe.photosForTheSteps")}</small>
+              {/* DT385 (AC11, AC17): the steps' photos are added in Recipe builder, + Photo under each step; the notes go */}
+              {!onBuilder && <><small className="muted">{w("recipe.photosForTheSteps")}</small>
               {/* DT276 step 3 (0.3.130, board Stories205): several photos at once, then each on its step */}
               <button type="button" className="pill pill-wide rq-add-many" disabled={busy || full} onClick={() => manyRef.current?.click()}>{w("recipe.addPhotosToTheSteps")}</button>
               <input ref={manyRef} type="file" accept="image/*" multiple hidden onChange={(e) => { const fs = [...(e.target.files ?? [])]; e.target.value = ""; void pickMany(fs); }} />
-              <small className="muted">{w("recipe.addPhotosToTheStepsWhy")}</small>
+              <small className="muted">{w("recipe.addPhotosToTheStepsWhy")}</small></>}
             </>);
             // DT256: steps made the recipe's own from the original, word for word: one list, with the original's line
             if (own.length && orig.length && sameSteps(own, orig)) return <><small className="muted">{by}</small>{status}{ownList}</>;
@@ -484,6 +497,15 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
               {draft && <><div className="button-row"><button className="pill pill-small" disabled={drafting === "working"} onClick={askDraft}>{w("recipe.chefSWay")}</button></div>
                 <small className="muted">{w("recipe.chefWritesTheSteps")}</small></>}
             </>);
+            // DT385 (AC17, AC18): no steps: the one empty Steps block, Your steps go here over two empty step rows and Add steps ›,
+            // which opens Recipe builder with the first step open (Draft the steps with Chef Mealan is there, under it)
+            if (onBuilder) return (
+              <div className="rb-steps-ph">
+                <small className="muted">{w("rbuild.addStepsMoveLine")}</small>
+                <span className="rb-ph-say">{w("rbuild.stepsGoHere")}</span>
+                {[0.7, 0.5].map((k, n) => <span key={k} className="rb-ph-row rb-ph-step" aria-hidden="true"><i className="rb-ph-n">{n + 1}</i><i className="rb-ph-lines"><i style={{ width: `${k * 100}%` }} /><i style={{ width: `${k * 60}%` }} /></i></span>)}
+                <div className="rb-ph-go"><button type="button" className="pill rb-add-steps" onClick={() => onBuilder({ step: true })}>{w("rbuild.addStepsMove")}</button></div>
+              </div>);
             return draft ? (<>
               <small className="muted">{w("recipe.noStepsYetMeal")}</small>
               {status}
@@ -504,6 +526,8 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
           const orig = meal.source?.steps ?? [], useOrig = !(meal.steps?.length) && orig.length > 0 && !diffFoods(foodNames(meal.items), originalFoods ?? null);
           const n = meal.steps?.length || (useOrig ? orig.length : 0);
           const go = () => { if (!useOrig) return onCookIt(); const pt = { steps: orig, stepsFor: foodNames(meal.items) }; onPatch(pt); onCookIt({ ...meal, ...pt }); };
+          // DT385 (AC17): with no steps, no grey Prepare it: the empty Steps block leads to Recipe builder
+          if (!n && onBuilder) return null;
           return (
           <div className="rq-start">
             {atStart ?? <button className={`pill pill-wide${n ? " pill-primary" : ""}`} disabled={!n} onClick={go}>{w("recipe.startCooking")}</button>}
@@ -516,7 +540,8 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
           {/* DT174 (0.3.16, board Stories121; Milan 30 October 16:21 to 16:31): the recipe is for reading and deciding, the Plate
               is the editor. Two doors into the Plate's Make step: as written, or through the Plate's changes first */}
           {/* DT211 v8 (0.3.53): Cook it as written gave way to Start cooking, in the Steps block */}
-          {!makeAs && onCookIt ? (
+          {/* DT385 (AC10): the Plan block over the PD card takes the place of What do you do with it? and Put it on the Plate */}
+          {!makeAs && onCookIt && planBlock ? null : !makeAs && onCookIt ? (
             /* DT349: What do you do with it? Plan it (new) and Put it on the Plate (it was Change it first). My portion is
                calculated where a day and a meal exist: here once a meal is picked, or on the Plate. */
             <section className="card rq-actions" aria-label={w("recipe.whatDo")}>
@@ -530,7 +555,8 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
             <small className="muted rq-under">{makeAs ? makeAs.hint : w("recipe.cookItNowTheRecipe")}</small>
           </>)}
           {/* DT290 (0.3.144, board Stories217): the meals it suits; Chef Mealan's guess lit, a tap changes it, yours wins */}
-          {<GoodFor meal={meal} cards={cards} onPatch={onPatch} />}
+          {/* DT385 (AC12): Good for goes from the screen; what was set stays stored and the Plan still reads it */}
+          {!onBuilder && <GoodFor meal={meal} cards={cards} onPatch={onPatch} />}
           <button className="pill pill-wide" onClick={startEdit}>{w("recipe.editRecipe")}</button>
           <small className="muted rq-under">{w("recipe.changeTheRecipeItselfThe")}</small>
           {/* DT225 v2 (0.3.61, board Stories166): the log of every time you ate it, under the buttons: a log, not an action */}
@@ -554,7 +580,8 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
             </section>
           )}
           {membersPanel}
-          {onDelete}
+          {/* DT385 (AC11, AC13): Delete recipe is in Recipe builder, on Done's row */}
+          {!onBuilder && onDelete}
         </>
       )}
       {placing && meal.steps?.length && <StepPhotosPlace title={meal.title} steps={meal.steps} items={meal.items} has={meal.steps.map((t) => stepPicsOf(meal, t))} photos={placing}

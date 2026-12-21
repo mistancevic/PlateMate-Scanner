@@ -70,6 +70,9 @@ export const CHEF = {
   // ---- DT240 to DT247 (0.3.96, boards Stories182 and Stories183; Go 6 November 12:24) ----
   cookOpen: (cook: string, dish: string) => `You were cooking ${cook}. A new plate came in. Go on with ${dish}, or end it?`,
   photoLost: () => "The connection was lost. Your photo is kept.",
+  // DT385 (0.4.20, AC13): Delete recipe in Recipe builder asks in his line, with no title and no icons; the way back in words
+  recipeDeleteAsk: () => "Delete this recipe?",
+  recipeDeleteHow: () => "It stays in the bin for 30 days, with its photos. To bring it back: Menu, then Bin, then Restore.",
   plateFills: (meal: string, kcal: string) => `Your plate already fills this ${meal.toLowerCase()}: ${kcal} kcal, in its range.`,
   secondDish: (dish: string, minutes: number, prev: string, meal: string) => `${dish}, ${n(minutes, "minute")} after your ${prev}. Dessert to your ${meal.toLowerCase()}, or its own snack?`,
   // DT250 (0.3.99, board Stories185): a recipe in another language than the app's; from and to are languages (Lang)

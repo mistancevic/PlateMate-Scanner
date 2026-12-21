@@ -34,7 +34,9 @@ function serialize(el: HTMLElement): string {
 let rowSeq = 0;
 const newRow = () => `r${++rowSeq}`;
 
-export function StepsEditor({ steps, items, onChange }: { steps: string[]; items: Ingredient[]; onChange: (steps: string[]) => void }) {
+// DT385 (0.4.20, AC11): in Recipe builder each step has, under it, + Add a step and + Photo side by side, so the step keeps its
+// width; + Photo opens the small box Add a photo for that step (onPhoto), and a step with a photo shows it small (pics)
+export function StepsEditor({ steps, items, onChange, onPhoto, pics }: { steps: string[]; items: Ingredient[]; onChange: (steps: string[]) => void; onPhoto?: (k: number) => void; pics?: (string | null)[] }) {
   const [rows, setRows] = useState<string[]>(() => (steps.length ? steps : [""]).map(newRow));
   const values = useRef<string[]>(steps.length ? [...steps] : [""]);
   const els = useRef(new Map<string, HTMLDivElement>());
@@ -141,7 +143,7 @@ export function StepsEditor({ steps, items, onChange }: { steps: string[]; items
       {rows.map((key, k) => (<div key={key}>
         {/* DT345 (0.3.188, board Stories289; Go 23 November 2026, 20:36): a step can go between two steps */}
         {/* DT348 (0.3.197): one button to add a step, + Add a step, the round outlined button, between steps and after the last */}
-        {k > 0 && <button type="button" className="pill pill-small pill-action st-step st-between" aria-label={w("steps.addBetween", { a: k, b: k + 1 })} onMouseDown={(e) => e.preventDefault()} onClick={() => addRow(k - 1)}>{w("steps.addAStep")}</button>}
+        {k > 0 && !onPhoto && <button type="button" className="pill pill-small pill-action st-step st-between" aria-label={w("steps.addBetween", { a: k, b: k + 1 })} onMouseDown={(e) => e.preventDefault()} onClick={() => addRow(k - 1)}>{w("steps.addAStep")}</button>}
         <div className="st-row">
           <span className="st-n">{k + 1}</span>
           <div className="st-field" role="textbox" aria-label={w("steps.stepN", { n: k + 1 })} aria-multiline="false" contentEditable suppressContentEditableWarning
@@ -150,10 +152,15 @@ export function StepsEditor({ steps, items, onChange }: { steps: string[]; items
             onInput={(e) => { if (composing.current || (e.nativeEvent as InputEvent).isComposing) return; read(key); }}
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRow(k); } }}
             onPaste={(e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s*\n\s*/g, " ")); }}
-            data-placeholder={k === 0 ? w("steps.whiskTheEggsWithThe") : ""} />
+            data-placeholder={k === 0 ? w("steps.writeTheFirstStep") : ""} />
+          {onPhoto && pics?.[k] && <img className="st-pic" src={pics[k]!} alt="" />}
         </div>
+        {onPhoto && <div className="st-under">
+          <button type="button" className="pill pill-small pill-action st-step st-add" aria-label={w("steps.addAfter", { n: k + 1 })} onMouseDown={(e) => e.preventDefault()} onClick={() => addRow(k)}>{w("steps.addAStep")}</button>
+          <button type="button" className="pill pill-small pill-action st-step st-photo" aria-label={w("rbuild.photoForStep", { n: k + 1 })} onMouseDown={(e) => e.preventDefault()} onClick={() => { flush(); onPhoto(k); }}>{w("rbuild.photoStep")}</button>
+        </div>}
       </div>))}
-      <button type="button" className="pill pill-small pill-action st-step st-add" aria-label={w("steps.addAfter", { n: rows.length })} onMouseDown={(e) => e.preventDefault()} onClick={() => addRow(rows.length - 1)}>{w("steps.addAStep")}</button>
+      {!onPhoto && <button type="button" className="pill pill-small pill-action st-step st-add" aria-label={w("steps.addAfter", { n: rows.length })} onMouseDown={(e) => e.preventDefault()} onClick={() => addRow(rows.length - 1)}>{w("steps.addAStep")}</button>}
       {shown.length > 0 && (
         <div className="st-foods">
           <small>{w("steps.tapAFoodToPut")}</small>

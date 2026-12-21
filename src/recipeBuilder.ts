@@ -61,7 +61,8 @@ export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => st
   const items = structuredClone(s.items).filter((i) => i.grams > 0).map((i) => ({ ...i, est: undefined, locked: false, dish: undefined }));
   const photo = s.platePhoto ?? (s.photo && s.photo.who !== "idea" && !s.photo.image.startsWith("pf:") ? s.photo.image : undefined);
   const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
-  return openRb(s, m, { door: "plate", from: plateSigOf(s), step: true }, x);
+  // the tap on Make a recipe › is the ask: the recipe is in My recipes at once
+  return saveRb(openRb(s, m, { door: "plate", from: plateSigOf(s), step: true }, x), x.now, x.newId);
 }
 // the plate a recipe was made from, by its foods: the Recipe row then says it is in My recipes
 export const plateSigOf = (s: Pick<PilotState, "items">) => s.items.filter((i) => i.grams > 0).map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
@@ -104,9 +105,11 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
       if (back) return { ...s, title: back.title, meals: s.meals.filter((x) => x.id !== target.id).map((x) => (x.id === orig.id ? stepsFollow(orig, back) : x)), builder: { ...b, recipeId: orig.id, own: false, forkOf: undefined } };
     }
   }
-  if (sameRecipe(target, m)) return s;
+  if (sameRecipe(target, m) && picsSig(target) === picsSig(m)) return s;
   return { ...s, meals: s.meals.map((x) => (x.id === target.id ? stepsFollow(target, m) : x)) };
 }
+// a step's photos changed is a change too (recipeSig does not hold them)
+const picsSig = (m: Meal) => JSON.stringify([(m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
 // R4: Update keeps the recipe's other parts; steps written anew drop the marks that belonged to the old ones
 const stepsFollow = (was: Meal, now: Meal): Meal => (JSON.stringify(was.steps ?? []) === JSON.stringify(now.steps ?? []) ? now : { ...now, stepMarks: undefined, moves: undefined, stepParts: undefined, stepsFor: undefined });
 const kindOf = (s: PilotState) => (s.builder?.recipeId ? s.meals.find((m) => m.id === s.builder!.recipeId)?.kind : undefined);

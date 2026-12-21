@@ -4099,3 +4099,52 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .slot-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 /* B187 (0.4.19): the cross stands in the place of the arrow, so the line of numbers keeps its room */
 .today-row-x, .past-plate .slot-x { margin: -6px -8px -6px 0; }
+/* DT385 (0.4.20, board Stories340; model 3.10): Recipe builder, a screen of its own, and the Plate's Recipe row */
+.rb-foods { margin: 4px 0 0; padding: 0; }
+.rb-ph-say { display: block; font-size: var(--fs-body); color: var(--muted); margin: 6px 0 8px; }
+.rb-ph-row { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border: 1.5px dashed var(--line); border-radius: 14px; margin: 0 0 8px; background: var(--surface, #fff); }
+.rb-ph-row i { font-style: normal; display: block; flex: none; }
+.rb-ph-row .rb-ph-tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); }
+.rb-ph-row .rb-ph-pic { width: 44px; height: 44px; border-radius: 50%; background: #e8eef7; }
+.rb-ph-row .rb-ph-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.rb-ph-row .rb-ph-lines i { height: 12px; border-radius: 6px; background: #e3e9f2; }
+.rb-ph-row .rb-ph-lines i + i { height: 9px; background: #edf1f7; }
+.rb-ph-row .rb-ph-g { width: 64px; height: 44px; border-radius: 12px; border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; color: #8592a8; font-weight: 700; }
+.rb-ph-row .rb-ph-n { width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; color: #8592a8; font-weight: 800; font-size: 13px; }
+.rb-ph-go { display: flex; justify-content: flex-end; margin-top: 6px; }
+.pill.rb-add-steps { min-width: 120px; min-height: 44px; background: var(--surface, #fff); border: 1.5px solid var(--brand); color: var(--brand-text); font-weight: 700; }
+.rb-foods-empty .add-box { margin-top: 10px; }
+.rb-makes { margin: 10px 0 6px; display: flex; flex-direction: column; gap: 4px; }
+.rb-makes .rb-makes-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.rb-makes-words { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.rb-makes-words small { font-weight: 500; }
+.rb-makes .rb-makes-pen { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--brand-text); }
+.rb-makes input { width: 72px; min-height: 44px; font-size: var(--fs-body); text-align: center; }
+.rb-done-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 16px 0 8px; }
+.rb-done-row .rb-delete { margin-right: auto; min-height: 48px; }
+.rb-done-row .rb-done { min-width: 140px; min-height: 48px; }
+.rb-del-ask { margin: 16px 0 8px; }
+.rb-del-ask .rb-del-how { display: block; margin-top: 4px; font-size: var(--fs-small); font-weight: 500; color: var(--muted); }
+.rb-del-go { display: flex; justify-content: flex-end; margin-top: 8px; }
+.rb-del-go .rb-del-it { min-height: 44px; }
+.rb-drawn-mark { display: inline-block; margin-top: 6px; }
+.pill.rb-prepare { margin-top: 10px; }
+.recipe-row { margin: 14px 0 10px; }
+/* the search of Add foods, as strong as the two ways above it (AC16) */
+.search-strong { position: relative; }
+.search-strong .search-strong-icon { position: absolute; left: 16px; top: 24px; transform: translateY(-50%); color: var(--brand-text); pointer-events: none; z-index: 1; }
+.search-strong input.search.plate-search { min-height: 48px; height: 48px; border: 1.5px solid var(--brand); border-radius: var(--r-control); background: #fff; padding-left: 46px; font-size: var(--fs-body); font-weight: 600; box-sizing: border-box; width: 100%; margin-top: 0; }
+/* a step with + Add a step and + Photo side by side under it (AC11) */
+.st-under { display: flex; gap: 8px; margin: 8px 0 10px; }
+.st-under .st-step { margin: 0; }
+.st-row .st-pic { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; flex: none; margin-left: 8px; }
+/* the small box Add a photo: Camera, My photos, Draw one; Draw one greyed with no food */
+.photo-add-box .recipe-add-tiles > .pill.pill-small.plate-cam-mode { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 80px; min-height: 80px; box-sizing: border-box; line-height: 1.2; padding: 6px 2px; text-align: center; white-space: normal; cursor: pointer; }
+.photo-add-box { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+.photo-add-box .pb-off { opacity: .45; cursor: default; }
+.photo-add-box .pb-line { display: block; margin-top: 10px; }
+/* the recipe's page (AC17): foods with their pictures, Makes as the last line */
+.rq-food .rq-food-pic { flex: none; margin-right: 10px; }
+.rq-makes-line { display: block; margin-top: 10px; }
+.rq-own-photo { margin: 8px 0 12px; }
+.readout.pd-empty .pd-line.pd-empty-say { display: block; color: var(--muted); font-weight: 700; }

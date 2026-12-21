@@ -25,8 +25,7 @@ export type PlateEndIn = {
 };
 
 export function plateEnd(given: PlateEndIn) {
-  const { calendar, open, saved, savedAs, onSave, onPlan, onAte, live, asMeal, openSaved } = given;
-  const savedWord = asMeal ? w("plate.savedAsMeal") : w("recipes.savedInMyRecipes");
+  const { calendar, open, saved, savedAs, onPlan, onAte, live, asMeal, openSaved } = given;
   const after = saved && openSaved ? <>
     <button type="button" className="link plate-end-open" onClick={openSaved}>{w("plate.openInMyRecipes")}</button>
     <small className="muted plate-end-stay">{asMeal ? w("plate.youStayMeal") : w("plate.youStay")}</small></> : null;
@@ -34,7 +33,7 @@ export function plateEnd(given: PlateEndIn) {
   if (live) return (
     <div className="plate-end plate-end-live">
       {live.prepare && <button type="button" className={`pill pill-wide pill-primary prepare-it${live.inFlow ? " in-flow" : ""}`} onClick={live.prepare}>{live.label}</button>}
-      <button type="button" className="pill pill-wide pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveToMyRecipes")}</button>
+      {/* DT385 (0.4.20, model 3.10): the Plate has no save button; its last row, Recipe, makes a recipe from the plate */}
       {after}
       {saved && as && <small className="plate-end-saved">{as[0]}<b>{savedAs}</b>{as[1] ?? ""}</small>}
     </div>);
@@ -42,7 +41,6 @@ export function plateEnd(given: PlateEndIn) {
     <div className="pa-row rv-q plate-end">
       <small className="pa-row-q">{w("plate.whatDoYouDo")}</small>
       <div className={`plate-end-btns${saved ? " has-saved" : ""}`} role="group" aria-label={w("plate.whatDoYouDo")}>
-        <button type="button" className="pill pill-small pe-save" disabled={saved} onClick={onSave}>{saved ? savedWord : w("plate.saveIt")}</button>
         <button type="button" className={`pill pill-small pe-plan${open === "plan" ? " on" : ""}`} aria-expanded={open === "plan"} onClick={onPlan}>{w("plate.planIt")}</button>
         <button type="button" className={`pill pill-small pe-ate${open === "ate" ? " on" : ""}`} aria-expanded={open === "ate"} onClick={onAte}>{w("plate.ateIt")}</button>
       </div>
