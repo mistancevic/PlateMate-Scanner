@@ -98,7 +98,12 @@
   {
    "id": "AC19",
    "title": "Steps · One empty block",
-   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right; in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps on the page and on the Plate's Recipe builder block open Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f, 4a to 4g, 5a to 5c)"
+   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right (Add steps › where it moves me to Recipe builder); in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps on the page and on the Plate's Recipe builder block open Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f, 4a to 4g, 5a to 5c)"
+  },
+  {
+   "id": "AC20",
+   "title": "The Plate and Recipe builder · Each says what it is for",
+   "text": "Given the Plate and Recipe builder, when I look under the name, then the Plate says What you eat now. Changes count for this meal only., and Recipe builder says Your recipe, kept for every time. Changes go into the recipe.; a button that moves me from one to the other ends in ›, Add steps › on the Plate and on the recipe's page, and its line says it opens Recipe builder (3b, 5a to 5d)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
@@ -115,7 +120,7 @@
  ],
  "details": [
   "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Add a photo as the title of the small box; Camera; My photos; Draw one; Chef Mealan draws it from the foods. Today: {n} of {limit}; Add steps (the Recipe builder block's action while a dish has no steps); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
-  "One release, 0.4.20: AC1 to AC19, rows 3 to 9. Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) is DT390, a ticket of its own.",
+  "One release, 0.4.20: AC1 to AC20, rows 3 to 9. Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) is DT390, a ticket of its own.",
   "While Recipe builder is open on one recipe and I open another, the first one is saved already, so nothing is asked.",
   "The board of 18 and 19 December, with 46 pictures, is in the repo: design/boards at commit 1da039d.",
   "Coach Milan, 20 December, 20:18: it is on the user to do with the recipe what they want; on us is to let them know. So a note informs and never stops: no question, and a ✕.",
@@ -127,6 +132,7 @@
   "One Foods block: foods-row, rows, swipe-line and add-more in one container in the plate-card of Recipe builder; with no food the from-list goes into add-more with add-ways, under the line, and pd-empty-go is not shown.",
   "Makes: no input on first sight. The Chef's count is total weight over a usual serving for the kind of dish (calculated, no AI), at least 1; stored as the Chef's until I change it with the pen; a recipe with a count stored before 0.4.20 shows it as Your count. The model's row Table gets this text with the Go.",
   "The recipe's page: RecipePage loses rq-count (the Servings chips); meal.cook.n stays stored and is the default of How many servings? in Prepare it. The page's rq-food rows get the picture of iconFor. With no steps, the steps card's two buttons and the disabled Prepare it give way to the placeholder and Add steps.",
-  "Draft the steps with Chef Mealan stays in Recipe builder: it shows once Add steps has opened the first row, as in 0.4.19 under an empty step; it is no longer on the recipe's page."
+  "Draft the steps with Chef Mealan stays in Recipe builder: it shows once Add steps has opened the first row, as in 0.4.19 under an empty step; it is no longer on the recipe's page.",
+  "Pilot question, 12:52: does the name Recipe builder read right to a cold user? Asked of testers, not renamed now."
  ]
 }
