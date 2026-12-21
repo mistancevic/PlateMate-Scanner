@@ -2058,7 +2058,8 @@ export function JourneyScreen(p: AppApi) {
     ? <PlateNote className="plate-since">{w("plate.sinceLine", { when: (l) => whenIn(l, since) })}</PlateNote> : null;
   // ---- 0.3.157: What do you do with it? Save it, Plan it, Ate it (DT308.4 to DT308.6, DT308.11) ----
   const plateTitle = () => (state.title && state.title !== "DaaM" ? state.title.trim() : "") || autoTitle(items);
-  // DT385 (0.4.20, AC5): the last row of the Plate, in the Plan row's look. A plate that is a recipe of mine (put on the Plate, or
+  // DT385 (0.4.20, AC5): the last row of the Plate, in the Plan row's look (the whole row is the tap; its button is what a screen
+  // reader and a keyboard reach, as in the Plan block). A plate that is a recipe of mine (put on the Plate, or
   // made into one here) says so, with Open › to the recipe's page; my changed portion of a recipe says the recipe stays as it is
   const recipeRow = (() => {
     const one = items.length > 0 && items.every((i) => i.dish && i.dish.id === items[0].dish!.id) ? items[0].dish!.id : null;
@@ -2067,14 +2068,14 @@ export function JourneyScreen(p: AppApi) {
     const it = src ?? recipeFromPlate(state);
     if (it) { const same = !src || isDishAsIs(items, src.items);
       return (
-        <div className="plan-line meal-line plan-block is-set recipe-row" role="button" tabIndex={0} onClick={() => p.openRecipePage(it.id)} onKeyDown={(e) => { if (/^Enter$/.test(e.key)) p.openRecipePage(it.id); }}>
-          <div className="meal-line-text"><span className="meal-line-title">{w("rbuild.recipe")}</span><b className="meal-line-meal">{w(same ? "rbuild.isInMyRecipes" : "rbuild.staysAsItIs", { name: it.title })}</b></div>
-          <button type="button" className="plan-line-pen plan-block-go recipe-row-go">{w("rbuild.open")}</button>
+        <div className="recipe-row rr-set" onClick={() => p.openRecipePage(it.id)}>
+          <div className="rr-text"><span className="rr-title">{w("rbuild.recipe")}</span><b className="rr-meal">{w(same ? "rbuild.isInMyRecipes" : "rbuild.staysAsItIs", { name: it.title })}</b></div>
+          <button type="button" className="recipe-row-go">{w("rbuild.open")}</button>
         </div>); }
     return (
-      <div className="plan-line meal-line plan-block is-empty recipe-row" role="button" tabIndex={0} onClick={() => p.makeRecipe(plateTitle())} onKeyDown={(e) => { if (/^Enter$/.test(e.key)) p.makeRecipe(plateTitle()); }}>
-        <div className="meal-line-text"><b className="plan-block-name">{w("rbuild.recipe")}</b><small className="plan-block-gives">{w("rbuild.recipeGives")}</small></div>
-        <button type="button" className="plan-line-pen plan-block-go recipe-row-go">{w("rbuild.makeARecipe")}</button>
+      <div className="recipe-row rr-empty" onClick={() => p.makeRecipe(plateTitle())}>
+        <div className="rr-text"><b className="rr-name">{w("rbuild.recipe")}</b><small className="rr-gives">{w("rbuild.recipeGives")}</small></div>
+        <button type="button" className="recipe-row-go">{w("rbuild.makeARecipe")}</button>
       </div>);
   })();
   // DT385 (AC11): the small box Add a photo in Recipe builder: for the recipe's photo (-1) with Draw one, or for a step
