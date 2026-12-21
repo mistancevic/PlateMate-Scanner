@@ -1223,3 +1223,4 @@ DT357, release 2, is merged into main as 0.3.207 (merge commit ab70b2147e, tag v
 - Open from releases: DT340's skip on Today's page; DT319's Change it on Plan's meal card; DT335's words for the new goal's sheet and page (drafted, for Coach Milan's look); whether recipe fits should name Gain healthy weight.
 - Asked, no answer yet: whether the empty It makes field on Eat gets its own ticket.
 - The repo tracks `node_modules` as a symlink; after `npm ci` git shows it deleted. Never commit that: add files by name.
+- 13:20 to 13:34, DT385: the Plate and Recipe builder are the same parts; the cut, his words: the Plate holds foods and numbers, a recipe is a plate plus steps, made in Recipe builder in My recipes, the Plan mixes both; the Plate grows into a recipe. Drawn: the Plate's end block is Make it a recipe, with Steps, Makes (Chef Mealan's count) and Photos for the steps as quiet previews, and Add steps ›. 5a, 5d, 6a, 6c, 7e retaken; AC19 updated.

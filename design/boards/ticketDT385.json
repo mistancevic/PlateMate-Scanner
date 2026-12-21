@@ -28,7 +28,7 @@
   {
    "id": "AC5",
    "title": "Recipe builder · The Recipe builder block",
-   "text": "Given a plate with at least one food, when I look at its end, then while the dish has no steps the empty Steps block of every screen stands there (Steps, a line that with steps the plate becomes a recipe in My recipes, Your steps go here, two empty step rows, Add steps on the right), and once it has steps the Recipe builder row with Edit recipe. Add steps keeps the plate's name, photo, foods and amounts in My recipes and opens Recipe builder at the first step; the Plate keeps the plate. On my changed portion of a recipe, the row says the recipe stays as it is, with Edit recipe (5a to 5d)"
+   "text": "Given a plate with at least one food, when I look at its end, then while the dish has no steps a block Make it a recipe stands there: a line that a recipe keeps this plate for every time, with how to cook it; the recipe's parts as quiet previews (Steps with two empty rows, Makes with Chef Mealan's count, Photos for the steps with one empty tile); and Add steps › on the right, which opens Recipe builder with the first step open. Once the dish has steps, the block is the row with Edit recipe. Add steps › keeps the plate's name, photo, foods and amounts in My recipes; the Plate keeps the plate. On my changed portion of a recipe, the row says the recipe stays as it is, with Edit recipe (5a to 5d)"
   },
   {
    "id": "AC6",
