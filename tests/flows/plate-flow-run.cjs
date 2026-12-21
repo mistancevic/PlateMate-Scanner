@@ -130,14 +130,14 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     { const sd = JSON.parse(fs.readFileSync(require("node:path").join(__dirname, "seed.json"), "utf8")); p = await open({}, { planned: { "2026-11-16": planned(sd)["2026-11-15"] } }); } // Dinner today is my plate's, so the other meal comes from tomorrow's
     await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Dinner", ".meal-sheet").click(); await t(p, 1300);
     if (await p.locator(".meal-sheet").count()) { await p.locator(".meal-sheet .meal-sheet-done button").click(); await t(p, 500); }
-    await nav(p, "plan"); await p.getByText("Chicken bowl").first().click(); await t(p); await p.getByRole("button", { name: /on the Plate/ }).first().click(); await t(p, 1300); s = await h.st(p); let pl = (await h.plan(p))["2026-11-15"]?.dinner;
+    await nav(p, "plan"); await p.locator(".day-strip button").filter({ hasText: /16/ }).first().click(); await t(p, 500); await p.getByText("Chicken bowl").first().click(); await t(p); await p.getByRole("button", { name: /on the Plate/ }).first().click(); await t(p, 1300); s = await h.st(p); let pl = (await h.plan(p))["2026-11-15"]?.dinner;
     ok(/Chicken and rice is saved in My recipes as a Draft\. It stays in Dinner today, planned, with its \d+ kcal and \d+ g protein\.$/.test(await say(p)) && await p.locator(".plate-note-go").count() === 0, "AC14: planned for Dinner: " + (await say(p)).slice(-75) + at);
-    ok(pl?.title === "Chicken and rice" && pl.items.length === 2 && names(s) === "Rice, Eggs" && /Pick a day and a time slot/.test(await h.line(p)), "AC14: it stays in Dinner, and the new plate is in no meal" + at); await snap(p, "ac14");
+    ok(pl?.title === "Chicken and rice" && pl.items.length === 2 && names(s) === "Rice, Eggs" && /^Dinner Monday, 16 November/.test(await h.line(p)), "AC14: it stays in Dinner today, and the new plate has its own slot, Monday's Dinner" + at); await snap(p, "ac14");
     await reopen(p); pl = (await h.plan(p))["2026-11-15"]?.dinner; ok(pl?.title === "Chicken and rice" && pl.items.length === 2, "AC14: the same after the app closes and opens" + at); await p.context().close();
     p = await open(); await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Breakfast", ".meal-sheet").click(); await t(p, 1300); if (await p.locator(".meal-sheet").count()) { await p.locator(".meal-sheet .meal-sheet-done button").click(); await t(p, 500); }
     await newRecipe(p); s = await h.st(p); ok(await p.locator(".plate-note").count() === 0 && s.feedback.length === 1 && s.feedback[0].meal.items.length === 2, "AC14, changed by DT385: eaten at Breakfast, then New recipe: nothing is said, and the meal is there with its foods" + at);
     await put(p); s = await h.st(p);
-    ok(/It stays in Breakfast today, eaten, with its \d+ kcal and \d+ g protein\.$/.test(await say(p)) && s.feedback.length === 1 && s.feedback[0].meal.items.length === 2, "AC14: eaten at Breakfast, then another recipe on the Plate: " + (await say(p)).slice(-76) + at); await p.context().close();
+    ok(/It stays in Breakfast today, eaten, with its \d+ kcal and \d+ g protein\.$/.test(await say(p)) && s.feedback.filter((f) => f.status === "eaten").length === 1 && s.feedback.find((f) => f.status === "eaten").meal.title === "Chicken and rice" && s.feedback.find((f) => f.status === "eaten").meal.items.length === 2, "AC14: eaten at Breakfast, then another recipe on the Plate: " + (await say(p)).slice(-76) + at); await p.context().close();
 
     // ---- AC15: the name
     p = await open(FIVE); await put(p); s = await h.st(p); ok(/^Chicken breast, Rice and 3 more was on your Plate\./.test(await say(p)) && draft(s, "Chicken breast, Rice and 3 more").length === 1, "AC15: no name: the first two foods and a count, and the Draft has that name" + at); await p.context().close();
@@ -157,4 +157,4 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
       p = await inLang((sd) => ({ items: [{ id: "e1", food: F(sd, /^Eggs/), grams: 120, locked: false }] })); await h.toPhoto(p, false); await h.readIt(p); ok(check.test(await say(p)) && await fits(p, ".photo-check"), `AC18: ${lang}: the check of a photo fits: ` + await say(p)); await snap(p, "ac18-check-" + lang); await p.context().close();
     }
   }
-} catch (e) { ok(false, "the walkthrough stopped: " + e.message.slice(0, 600)); } await h.end(); };
+} catch (e) { ok(false, "the walkthrough stopped: " + e.message.slice(0, 600) + String(e.stack).split("\n").filter((l) => /tests.flows/.test(l)).join(" ")); } await h.end(); };
