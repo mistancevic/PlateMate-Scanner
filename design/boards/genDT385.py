@@ -97,9 +97,9 @@ y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. 
   ["Add a photo", "✕", "+ Add, Salmon", "+ Add, Rice", "Add a photo", "Draw one"])
 y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Plate's purpose line under the name. At its end, Make it a recipe (13:34): the recipe's parts as quiet previews: Steps, each with its photo tile (13:41), and Makes (Chef Mealan's count). I tap Add steps ›, it opens Recipe builder."),
-  ("b", "n-4b", "Recipe builder", "new", N + "Recipe builder, with its purpose line under the name: your recipe, kept for every time; changes go into the recipe. I tapped Add steps ›, so the first step is open, with the keyboard. New (13:46): a photo tile on each step row; its tap opens the small box of Add a photo for that step. The steps can also wait. I tap Done."),
-  ("c", "n-4c", "The recipe's page", "new", N + "the Plan block over the PD card; Put it on the Plate is gone. No steps yet: Your steps go here, two empty step rows, Add steps on the right, which opens Recipe builder. I tap Plate."),
-  ("d", "n-4d", "My plate", "new", N + "my plate as I left it, with the same Make it a recipe block: Salmon & Rice is in My recipes, without steps yet; Add steps › opens it in Recipe builder. Once it has steps, the block is the row with Edit recipe.")],
+  ("b", "n-4b", "Recipe builder", "new", N + "Recipe builder, with its purpose line. I tapped Add steps ›, so the first step was open; I wrote two steps (14:10), each with its photo tile. Done without a word written leaves the page with the empty Steps block. I tap Done."),
+  ("c", "n-4c", "The recipe's page", "new", N + "the page with the two steps I wrote and Prepare it ›; the Plan block over the PD card; Put it on the Plate is gone. I tap Plate."),
+  ("d", "n-4d", "My plate", "new", N + "my plate as I left it. Salmon & Rice has steps now, so Make it a recipe is gone: in its place the row with Edit recipe.")],
   ["Add steps", "Done", "Plate"])
 y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
   ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),

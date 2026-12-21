@@ -38,7 +38,7 @@
   {
    "id": "AC7",
    "title": "Recipe builder · No steps yet",
-   "text": "Given a recipe of mine with no steps, when I see it, then its mark says No steps yet in the place of Meal (5c)"
+   "text": "Given a recipe of mine with no steps, when I see it, then its mark says No steps yet in the place of Meal (3e; 5b when I tap Done without writing)"
   },
   {
    "id": "AC8",
