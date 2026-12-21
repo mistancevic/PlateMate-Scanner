@@ -97,14 +97,15 @@ y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. 
   ["Add a photo", "✕", "+ Add, Salmon", "+ Add, Rice", "Add a photo", "Draw one"])
 y = t.row(y, 5, "My plate becomes a recipe", "", [
   ("a", "n-4a", "The end of the Plate", "new", N + "the Plate's purpose line under the name. At its end, Make it a recipe: the recipe's parts as quiet previews, Steps (with + Add a step and + Photo under each) and Makes. I tap Add steps. No ›: I stay on the Plate (14:23)."),
-  ("b", "n-4b", "Steps, on the Plate", "new", N + "the card opens in place: the first step to type, + Add a step and + Photo under it, so the step keeps its width (14:21). Top bar and tab stay Plate. Save to My recipes on the right. I write two steps."),
-  ("c", "n-4c", "Two steps", "new", N + "two steps, each with + Add a step and + Photo under it. Makes, Chef Mealan's count. Add steps and Save to My recipes are quiet buttons (14:40): the recipe is optional on the Plate. I tap Save to My recipes."),
-  ("d", "n-4d", "My plate, a recipe too", "new", N + "the save shows (14:40): Chef Mealan's line on top of the card, Salmon & Rice is in My recipes, ✕ on its row, Open it › alone on the right. The steps are read-only now; Edit recipe in place of Save. No second block.")],
-  ["Add steps", "Done", "Plate"])
+  ("b", "n-4b", "The first step", "new", N + "the card opens in place, on the Plate (top bar and tab stay Plate). I type the first step; + Add a step and + Photo under it, so the step keeps its width. I tap + Add a step."),
+  ("c", "n-4c", "The next step", "new", N + "the second step opens empty under the first: Write the next step. I type it."),
+  ("d", "n-4d", "Two steps", "new", N + "two steps, each with + Add a step and + Photo. Makes, Chef Mealan's count. Add steps and Save to My recipes are quiet buttons: the recipe is optional on the Plate. I tap Save to My recipes."),
+  ("e", "n-4e", "Saved", "new", N + "the save is said at the top (15:01): under the name, the tag In My recipes ›, which opens the recipe's page. Where I tapped, the short toast Saved in My recipes. The card: steps read-only, Makes, Edit recipe.")],
+  ["Add steps", "+ Add a step", "I type", "Save to My recipes"])
 y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
   ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
   ("b", "n-8a", "The meal", "new", N + "Add steps, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
-  ("c", "n-4b", "Recipe builder", "new", "The same screen as 5b. The dinner stays in its day.")],
+  ("c", "n-6r", "Recipe builder", "new", N + "Recipe builder with the first step open. The dinner stays in its day.")],
   ["Salmon &amp; Rice", "Add steps"])
 y = t.row(y, 7, "I plan a recipe from its page", "Salmon and rice are on the Plate", [
   ("a", "n-7a", "Lentil soup", "new", "The recipe's page, with no Servings block: Makes 3 servings, Your count, is the last line of Foods. I tap Plan it."),
