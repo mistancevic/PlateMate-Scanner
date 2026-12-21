@@ -28,12 +28,12 @@
   {
    "id": "AC5",
    "title": "Recipe builder · The Recipe builder block",
-   "text": "Given a plate with at least one food, when I look at its end, then while the dish has no steps a card Make it a recipe stands there: a line that a recipe keeps this plate for every time, with how to cook it; the recipe's parts as quiet previews (Steps with two empty rows, each with + Add a step and + Photo under it, and Makes with Chef Mealan's count); and Add steps on the right, in the quiet style with a blue line, as + Add foods: making a recipe is optional on the Plate. Add steps opens the steps in the card, on the Plate: the first step to type, + Add a step and + Photo under each step, and Save to My recipes on the right. The Plate stays the Plate: its top bar, its tab, its purpose line. Save to My recipes keeps the plate's name, photo, foods, amounts and steps in My recipes; then the card's title turns from Make it a recipe to ✓ In My recipes, over the whole card, with no tag at the top and no toast, and the recipe stands in My recipes; the same card shows the steps read-only, Makes, and Edit recipe in place of Save to My recipes. On my changed portion of a recipe, the card says the recipe stays as it is, with Edit recipe (5a to 5f)"
+   "text": "Given a plate with at least one food, when I look at its end, then one row stands there in the Plan row's look: Recipe, Keep this plate for every time, with how to cook it, and Make a recipe › on the right. The Plate has no steps and no recipe card. Make a recipe › opens Recipe builder, in Recipes, with the plate's name, photo, foods and amounts and the first step open; the recipe saves itself there. The plate is not moved or changed and counts where I planned it. Once a recipe was made from this plate, the row says it is in My recipes, with Open › to the recipe's page; on my changed portion of a recipe, it says the recipe stays as it is, with Open › (5a to 5e, 7e)"
   },
   {
    "id": "AC6",
    "title": "Recipe builder · Every door",
-   "text": "Given Write my own, Draft the steps or Prep steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (6a to 6c)"
+   "text": "Given Write my own, Draft the steps, Prep steps or Add steps on a meal of my day, when I tap it, then the same Recipe builder opens; the meal in its day does not change (5b, 6a to 6c)"
   },
   {
    "id": "AC7",
@@ -98,12 +98,12 @@
   {
    "id": "AC19",
    "title": "Steps · One empty block",
-   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right, in the quiet style with a blue line (Add steps › on the page, where it moves me to Recipe builder); in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps › on the page opens Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f)"
+   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right, in the quiet style with a blue line (Add steps › on the page, where it moves me to Recipe builder); in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps › on the page and Make a recipe › on the Plate open Recipe builder with that first row already open (3b to 3f, 5b)"
   },
   {
    "id": "AC20",
    "title": "The Plate and Recipe builder · Each says what it is for",
-   "text": "Given the Plate and Recipe builder, when I look under the name, then the Plate says What you eat now. Changes count for this meal only., and Recipe builder says Your recipe, kept for every time. Changes go into the recipe.; a button that moves me from one to the other ends in ›, as Add steps › on the recipe's page; Add steps on the Plate has no ›, it stays on the Plate (3b, 5a to 5e)"
+   "text": "Given the Plate and Recipe builder, when I look under the name, then the Plate says What you eat now. Changes count for this meal only., and Recipe builder says Your recipe, kept for every time. Changes go into the recipe.; a button that moves me from one place to the other ends in ›: Make a recipe › and Open › on the Plate, Add steps › on the recipe's page (3b, 5a to 5e)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because both change what is stored and where. The walkthrough closes and opens the app after each new write: the first food of a recipe, a change, Undo, Keep both, + and Continue.",
