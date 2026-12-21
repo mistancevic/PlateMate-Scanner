@@ -1,0 +1,59 @@
+{
+ "id": "DT390",
+ "title": "My recipes holds only what I keep",
+ "short": "A plate I leave waits in Saved for later; a change on the Plate is for this meal only; nothing lands in My recipes by itself; the Drafts of before stay",
+ "rel": "Moved out of DT385 on 21 December 2026, 10:08 (Coach Milan: DT385 is already a big one). Drawn on main 0.4.19 on 20 December. No Go yet. After DT385 (0.4.20).",
+ "story": "When I leave a plate or change a recipe for one meal, I want My recipes to hold only what I put there, and nothing I make to get lost, so that I find my recipes and my plates.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Another plate",
+   "text": "Given foods on the Plate, when I tap +, then the Plate is empty and the plate I left is in Saved for later; Continue brings it back as it was; My recipes has nothing new (1a to 1c)"
+  },
+  {
+   "id": "AC2",
+   "title": "Something else on the Plate",
+   "text": "Given foods on the Plate, when I put a recipe, a meal, a photo or Chef Mealan's idea there, then my plate waits in Saved for later and one line says so; Put them together still brings it back next to the new one (2c)"
+  },
+  {
+   "id": "AC3",
+   "title": "Nothing runs out",
+   "text": "Given plates in Saved for later, when 7 days pass or a ninth one comes, then all are still there; the newest shows and Show all opens the rest; only the ✕ removes one (1b, 1d)"
+  },
+  {
+   "id": "AC4",
+   "title": "For this meal only",
+   "text": "Given a portion of Lentil soup on the Plate, when I change a food or an amount, then the change is this meal's, Lentil soup in My recipes stays as it is, nothing is added there, and one line says so with Undo (2c, 2d)"
+  },
+  {
+   "id": "AC5",
+   "title": "The Drafts of before",
+   "text": "Given Drafts an earlier version stored, when this release opens, then each is in My recipes in the same place with all it had, marked No steps yet, or Recipe if it has steps; none is removed, and no new one is made (3a, 3b)"
+  },
+  {
+   "id": "AC6",
+   "title": "No tag",
+   "text": "Given any plate, when I look at the top bar, then there is no Draft and no In Plan; the Plan block says whether it counts (1a, 2c)"
+  },
+  {
+   "id": "AC7",
+   "title": "What was stored stays",
+   "text": "Given an account stored by 0.4.19, when each release opens it, then every recipe, Draft, meal, plate and saved plate is there with all it had"
+  },
+  {
+   "id": "AC8",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the new lines and buttons show, then every word fits in its row"
+  }
+ ],
+ "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, and a test with an account in memory. Full because it changes where a plate is stored.",
+ "unchanged": [
+  "Recipe builder, the recipe's page and everything DT385 builds.",
+  "The Plan block, the sheet Plan it, Add foods, the PD card and Fit to my target on the Plate."
+ ],
+ "details": [
+  "Saved for later exists today. It keeps a plate for 7 days and eight at most, then drops it without a word. Once every plate I leave goes there, that would lose plates, so both limits go (AC13).",
+  "A second phone that still runs the older version drops a saved plate after 7 days, until it has updated itself.",
+  "It builds on product model 3.10, written with DT385's Go: Saved, My recipe and New plate, R6, R9, R11."
+ ]
+}

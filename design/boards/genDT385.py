@@ -1,4 +1,4 @@
-# DT385: Recipe builder has its own screen, and My recipes holds only what I keep. Redrawn 20 December 2026 on main 0.4.19
+# DT385: Recipe builder has its own screen. Only what I keep moved to DT390 on 21 December 2026 (genDT390.py). Redrawn 20 December 2026 on main 0.4.19
 # (Coach Milan 18:59). Pictures: shotDT385.cjs. The board of 18 and 19 December is in commit 1da039d.
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +17,7 @@ metric = table(["I have a plate open and change one recipe", "0.4.19", "New"], [
 where = table(["I want to", "Where", "It is kept in"], [
   ["See what foods are worth, or eat them", "The Plate", "The Plate; its day, once I Plan it"],
   ["Make or change a recipe", "Recipe builder, in Recipes", "My recipes, by itself"],
-  ["Start another plate", "+ on the Plate", "Saved for later, until I remove it"]])
+  ])
 model = table(["", "3.9, now", "3.10, written first"], [
   ["Recipe builder", "The Plate while it has steps.", "A screen of its own, in Recipes: all that makes a recipe, the name, the photos, the foods; how many it makes is the last line of the foods, Chef Mealan's count with a pen; Steps holds only the steps; Delete recipe. It saves by itself from the first food. It never touches the Plate. A recipe's page shows the recipe and uses it; Edit recipe is its one door to a change."],
   ["The Plate", "Steps written: it is a recipe.", "For a meal only. Its Recipe builder block opens Recipe builder on this dish: Add steps while it has none, Edit recipe once it has. The plate stays."],
@@ -32,7 +32,8 @@ moved = table(["Drawn here before", "Now"], [
   ["The Shopping list block", "DT388, a new ticket, with the planning jobs"],
   ["A planned meal opened on the Plate as itself", "DT386: one meal, one page"],
   ["The Plan block, one Add foods block", "Built: 0.4.17"],
-  ["A meal I ate, no change", "Built anew: 0.4.19, the clock"]])
+  ["A meal I ate, no change", "Built anew: 0.4.19, the clock"],
+  ["Only what I keep: another plate, a recipe for today a bit different, the Drafts I have", "DT390, a ticket of its own (Coach Milan, 21 December, 10:08: DT385 is already a big one)"]])
 card = [
   ("What this is", "The job: I build a recipe. Your decision of 20 December: the Plate keeps everything, and My recipes gets only what I put there. It ends DT382."),
   ("1. The request", ""),
@@ -49,7 +50,7 @@ card = [
   ("Makes is the cook's count, not a step", "23:28 to 23:32: 5b looked as if it had steps, and later not: the Steps block held Makes 4 servings and the hint Whisk the eggs with the milk. Makes is how many servings the whole recipe gives, the same for everyone (model row Table), so it stands with the foods: the last line under the list, with each serving and For your goal (23:51: a row of its own under the PD card stood alone and took space). The PD card stays the Plate's. Steps holds only the steps, and its empty field says Write the first step. The Recipe builder block on the Plate says Add steps, and keep it in My recipes."),
   ("No Plan block in Recipe builder", "Coach Milan, 22:35: yes. A dish still being written has nothing to plan. Done opens its page, where Plan it is the first block under the photo."),
   ("Put it on the Plate goes", "20:30: what to put on the Plate, if this is the plate already? Plan it opens the Plate by itself, with my portion in the slot I picked. To try a recipe with no slot: the Plate, Add foods, From My recipes."),
-  ("Nothing I make gets lost", "A recipe saves by itself. A plate I leave goes to Saved for later, the list the Plate has today. Today that list drops a plate after 7 days, and keeps eight at most. Both limits go."),
+  ("Nothing I make gets lost", "A recipe saves by itself, from its first food. Delete recipe asks first, and the bin keeps it 30 days."),
   ("Moved out, so this stays one job", moved),
   ("One box for an add with choices", "The small box that opens under + Add a recipe, and on a long press on Recipes, also opens under Add a photo in Recipe builder: its title repeats the tap, tiles for the choices, the ✕. A sheet stays for Plan it, with its many days and slots."),
   ("3. Product model: proposed change", model),
@@ -61,7 +62,7 @@ y = t.band(y, "The app as it is, main 0.4.19", 7)
 y = t.row(y, 1, "I change a recipe while a plate is open", "", [
   ("a", "w-a", "The Plate", "now", "Salmon and rice, to see the numbers. Then I remember my lentil soup. I tap Recipes."),
   ("b", "w-b2", "Recipes", "now", "I tap Lentil soup."),
-  ("c", "n-5a", "Lentil soup", "new", "The recipe's page as all pages are now (row 10). I tap Edit recipe, at the end of the page."),
+  ("c", "n-5a", "Lentil soup", "now", "I tap Edit recipe, at the end of the page."),
   ("d", "w-c", "The Plate again", "now", "My plate is gone from here. A message of five lines says where it is. I take the olive oil out."),
   ("e", "w-d", "The olive oil is out", "now", "The change is not in my recipe yet. At the end the app asks: Update my recipe, or Save as a new one. I tap Recipes."),
   ("f", "w-e", "My recipes", "now", "A Draft I never asked for stands above my soup.")],
@@ -98,7 +99,7 @@ y = t.row(y, 5, "My plate becomes a recipe", "", [
 y = t.row(y, 6, "I change a recipe while a plate is open", "The same job as row 1, from 1c on. Salmon and rice are on the Plate", [
   ("a", "n-5a2", "Lentil soup", "new", "The page with the Plan block, as in 5c. I tap Edit recipe, near its end."),
   ("b", "n-5b", "Recipe builder", "new", N + "no message, because my plate did not move. I take the olive oil out."),
-  ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup already. The note only tells me what it did, and that step 2 still names the oil. Undo, Keep both, or the ✕ when I have read it. I tap the ✕."),
+  ("c", "n-5c", "The olive oil is out", "new", N + "the change is in Lentil soup already. Chef Mealan's line tells me what it did and that step 2 still names the oil, with the ✕ on its first row and Keep both and Undo on their own row. I tap the ✕. The parts question of 6b went with the oil, as in 0.4.19."),
   ("d", "n-5c2", "The note is gone", "new", "The change stays. The next change brings a note of its own. I tap Done."),
   ("e", "n-5d", "Lentil soup", "new", N + "Changed today, with Undo, so I can still go back after the ✕. One soup in My recipes, and no question.")],
   ["Edit recipe", "Swipe Olive oil to the right", "✕", "Done"])
@@ -114,37 +115,20 @@ y = t.row(y, 8, "I plan a recipe from its page", "Salmon and rice are on the Pla
   ("d", "q-d", "Lentil soup", "new", N + "I stay on the recipe's page. The Plan block says Dinner, Sunday, 20:00, with the pen. The soup is in the Plan, one portion, sized for me. I tap Plate."),
   ("e", "q-e", "The Plate", "new", N + "Salmon and rice are still here, as I left them. Planning a recipe does not touch the Plate (Coach Milan 22:38).")],
   ["Plan it", "Dinner", "Done", "Plate"])
-y = t.row(y, 9, "I delete a recipe", "Quiet, asked in place, with Undo where it shows (Coach Milan 22:53 to 22:55)", [
+y = t.row(y, 9, "I delete a recipe", "Quiet, asked in place; the bin is said at the asking (Coach Milan 22:53 to 22:55, 21 December 10:08)", [
   ("a", "d-a", "Recipe builder, its end", "new", N + "Delete recipe is a quiet line with the bin, under Done: the look of Empty plate on the Plate. Nothing on the recipe's page invites it. I tap it."),
-  ("b", "d-b", "Sure?", "new", N + "the same line asks: Sure? Delete it. A slip stops here; after a few seconds or a tap elsewhere it is Delete recipe again. I tap it."),
-  ("c", "d-c", "Recipes", "new", N + "the first line says Lentil soup is deleted, with Undo on the right. Meals I ate from it keep their foods in their days, and a meal planned from it stays in its slot.")],
+  ("b", "d-b", "Sure?", "new", N + "the same line asks: Sure? Delete it, and says under it that the recipe stays in the bin for 30 days, with its photos, and Menu, Bin brings it back (10:08: said here, so there is no third step). A slip stops here; after a few seconds or a tap elsewhere it is Delete recipe again. I tap it."),
+  ("c", "d-c", "Recipes", "new", N + "Lentil soup is gone from the list, with no message and no Undo block. It is in the bin, as 0.3.205 does. Meals I ate from it keep their foods in their days, and a meal planned from it stays in its slot.")],
   ["Delete recipe", "Sure? Delete it"])
 y = t.row(y, 10, "I cook it, and pick how many", "The Servings block leaves the page; Prepare it asks (Coach Milan 00:21)", [
   ("a", "z-a", "Lentil soup", "new", N + "no Servings block on the page: it shows the recipe as written, Makes 3 servings as the last line of Foods. I tap Prepare it."),
   ("b", "z-b", "Prepare it", "new", N + "the first card under Cook hands free? asks How many servings?, chips 1 to 5, with Lentil soup's 3 picked: the count stored with the recipe; from a planned meal, the plan's count. The amounts in Get it ready and the steps follow the pick. (Its own ticket draws the rest: DT375.)")],
   ["Prepare it"])
-y = t.band(y, "New, second release: only what I keep", 7)
-y = t.row(y, 11, "I only wanted the numbers", "", [
-  ("a", "n-6a", "The Plate", "new", N + "no tag, and a + beside the menu. I tap it."),
-  ("b", "n-6b", "An empty Plate", "new", N + "my plate waits in Saved for later, the block the Plate has today. It stays until I remove it. I tap Continue."),
-  ("c", "n-6c", "It is back", "new", "As I left it. My recipes has nothing new."),
-  ("d", "n-6d", "With more plates", "new", N + "the newest one shows, and Show all 3 opens the rest, so Add foods stays near the top.")],
-  ["+", "Continue", None])
-y = t.row(y, 12, "A recipe for today, a bit different", "Lentil soup is planned for Dinner; salmon and rice are on the Plate", [
-  ("a", "r-a", "The Plan", "same", "Dinner has Lentil soup. I tap it."),
-  ("b", "r-b", "Lentil soup, from the slot", "new", "The recipe's page as it opens from a slot today, without what moved to Recipe builder. I tap Change it on the Plate."),
-  ("c", "n-7d", "My portion, on the Plate", "new", N + "my portion of Dinner is on the Plate, with the Plan block filled. One short message: my other plate waits in Saved for later. Under the name: changes here are for this meal only. I take the olive oil out."),
-  ("d", "n-7e", "For this meal", "new", N + "the note says the soup in My recipes stays as it is, with its ✕ and Undo. The Recipe builder block says so too; Edit recipe opens the soup itself.")],
-  ["Lentil soup", "Change it on the Plate", "Swipe Olive oil to the right"])
-y = t.row(y, 13, "The Drafts I have already", "", [
-  ("a", "n-9a", "My recipes, 0.4.19", "now", "A Draft the app filed by itself."),
-  ("b", "n-9b", "My recipes", "new", N + "it stays in the same place with all it had, and says No steps yet. If I do not want it, I delete it. The app makes no new ones.")],
-  ["After the update"])
 rowsEnd = y
 cardH = int(os.environ.get("CARD_H", "3920")); agreeH = int(os.environ.get("AGREE_H", "2460"))
 W = t.X(7) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, two releases.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.20.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT385 " + tk["title"],
   "Redrawn on 20 December 2026 on main 0.4.19. Every picture is the real app; what does not exist yet is set in. Checks: Full. Kanban: Next. No Go yet.",
