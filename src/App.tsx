@@ -1997,7 +1997,8 @@ export default function App() {
       // R22 fix (0.2.51): a recipe presets What is it? from its foods, a one-portion recipe too (the quark pudding: a DaaM)
     setPlateTaste(presetOf(dishTaste(meal.items.map((i) => i.food.name))));
     // a recipe that came in from a screenshot or a link opens as it did the first time (0.2.19, IM13): the Plate does it
-    if (meal.makes) setState((s) => ({ ...s, title: meal.title, items: [], portion: null, photo: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, openRecipe: meal.id }));
+    // DT385: Chef Mealan's count of one says the recipe is one plate: it opens as it did with no count, with Fit to my target
+    if (meal.makes && !(meal.makes.by === "chef" && meal.makes.n < 2)) setState((s) => ({ ...s, title: meal.title, items: [], portion: null, photo: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, openRecipe: meal.id }));
     // 0.3.126 (blind run 10 November, finding 1): a new plate lets go of the Served plate it was exploring. Its photo stayed,
     // so the Served plate kept saving and took the recipe's foods under a friend's cake.
     else setState((s) => ({ ...s, title: meal.title, items: asDish(meal), portion: null, fromRecipe: undefined, leftOut: undefined, emptyParts: undefined, optional: optAt(meal.optional, 1 / portionsIn(meal), uid), ...(s.photo?.served ? { photo: undefined } : {}) }));

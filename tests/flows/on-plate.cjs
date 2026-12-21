@@ -9,21 +9,23 @@ async function onPlate(page, o = {}) {
   const title = await page.evaluate((id) => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === id)?.title, id);
   if (!title) throw new Error("on-plate: no recipe's page is open: " + page.url());
   await page.locator(".rq .plan-block").click(); await pause(page, o, 600);
-  const slot = await page.evaluate(() => {
+  // it stands in a slot of today already: that one is the door, and it stays there
+  const there = await page.locator(".meal-sheet .pcal-day.on").count() && !(await page.locator(".meal-sheet .slot-mine .slot-ate").count()) && await page.locator(".meal-sheet .slot-mine").count() ? await page.locator(".meal-sheet .slot-mine").first().innerText() : null;
+  const slot = there ?? await page.evaluate(() => {
     const rows = [...document.querySelectorAll(".meal-sheet .pcal-row")].filter((r) => !r.disabled && !r.querySelector(".slot-x"));
     const now = new Date(), n = now.getHours() * 60 + now.getMinutes();
     const at = (r) => { const m = r.textContent.match(/(\d\d):(\d\d)/); return m ? +m[1] * 60 + +m[2] : -1; };
     const r = rows.filter((r) => at(r) > n).pop(); if (!r) return null; r.setAttribute("data-on-plate", "1"); return r.textContent;
   });
   if (!slot) throw new Error("on-plate: no open slot ahead today: " + (await page.locator(".meal-sheet").innerText()).replace(/\s+/g, " "));
-  await page.locator('.meal-sheet [data-on-plate="1"]').click(); await pause(page, o, 500);
+  if (!there) { await page.locator('.meal-sheet [data-on-plate="1"]').click(); await pause(page, o, 500); }
   await page.locator(".meal-sheet .meal-sheet-done button").click(); await pause(page, o, 500);
   const time = slot.match(/\d\d:\d\d/)[0]; // the same dish can stand in another slot today: this one's time tells it
   const row = () => page.locator(".today-row").filter({ hasText: title }).filter({ hasText: time }).filter({ has: page.locator(".slot-x") }).last();
   await page.locator('nav.bottom-nav [data-nav="home"]').click(); await pause(page, o, 800);
   await row().locator(".today-row-text").click(); await pause(page, o, 900);
   await page.locator(".rq-actions > .pill-wide").last().click(); await pause(page, o, 1300);
-  if (o.keep) return;
+  if (o.keep || there) return;
   // o.today: the cross on Today, for a walkthrough whose next step needs that slot open; then back to the Plate
   if (o.today) {
     await page.locator('nav.bottom-nav [data-nav="home"]').click(); await pause(page, o, 700);

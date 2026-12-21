@@ -2092,6 +2092,7 @@ export function JourneyScreen(p: AppApi) {
   // DT385 (AC11): the small box Add a photo in Recipe builder: for the recipe's photo (-1) with Draw one, or for a step
   const photoBoxEl = rbOn && photoBox !== null ? (
     <PhotoAddBox title={photoBox < 0 ? w("rbuild.addAPhoto") : w("rbuild.photoForStep", { n: photoBox + 1 })} close={() => setPhotoBox(null)}
+      full={rbRecipe && galleryOf({ ...rbRecipe, steps: state.steps ?? rbRecipe.steps, ...(state.stepPics ? { stepPics: state.stepPics, stepPicMeta: state.stepPicMeta } : {}) }).length >= MAX_GALLERY ? w("recipe.galleryFull", { max: MAX_GALLERY }) : undefined}
       onPhoto={(f) => { const k = photoBox; void readFile(f).then((raw) => resizeImageBase64(raw, 1080, 1080).catch(() => raw)).then((d) => setState((x) => (k < 0 ? { ...x, platePhoto: d } : { ...x, ...addStepPic(x as never, k, { src: d, by: "me" }) }))).catch(() => {}); }}
       draw={photoBox < 0 ? { can: items.some((i) => i.grams > 0) && !!rbRecipe, busy: !!rbRecipe && p.cover.drawing === rbRecipe.id, count: p.cover.count, go: () => { if (rbRecipe) p.cover.draw(rbRecipe); } } : undefined} />) : null;
   const kcalNow = () => Math.round(aggregate(items).calories ?? 0);

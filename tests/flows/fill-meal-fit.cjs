@@ -3,6 +3,7 @@
 // slots, on the goal and a different week. Each open slot has two or three choices, each with why; the protein of the week
 // rotates (chicken twice this week comes after fish); chips per slot: Another protein, Lighter, Something I crave; a tap picks;
 // Put them in the plan, on the right, puts the picks in. Serbian.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Good for left the recipe's page (AC12). What was set stays stored, and Fill the open slots still uses it, and Chef Mealan's guess where nothing was set.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -45,20 +46,18 @@ const PORT = "3508", U = `http://127.0.0.1:${PORT}`;
     const dinner = await fill.locator(".fill-slot").filter({ hasText: /Dinner/ }).first().locator(".fill-choice b").allInnerTexts();
     ok(dinner.some((n) => /and rice/.test(n)), "the rice dishes go to dinner: " + dinner.join(", "));
     await ctx.close();
-    // the recipe page: Good for, Chef Mealan's guess lit; a tap makes it yours
-    ({ ctx, page } = await open());
-    await page.goto(U + "/my-recipes/bea"); await page.waitForTimeout(1500);
-    const gf = page.locator(".rq-goodfor");
-    const lit = await gf.locator("button[aria-pressed=true]").allInnerTexts();
-    ok(lit.map((x) => x.replace("✓ ", "").trim()).join(",") === "Lunch,Dinner" && /from when you ate it and from its foods/.test(await gf.innerText()), "Good for: Lunch and Dinner, Chef Mealan's guess: " + lit.join(","));
-    ok(await gf.locator("button").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "the chips are 44 px or more");
-    await gf.getByRole("button", { name: "Breakfast" }).click(); await page.waitForTimeout(500);
-    const g = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "bea").goodFor);
-    ok(JSON.stringify(g) === JSON.stringify(["breakfast", "lunch", "dinner"]) && /You set these/.test(await gf.innerText()), "a tap: yours now, " + JSON.stringify(g));
-    await ctx.close();
-    ({ ctx, page } = await open("sr-Latn", 390));
-    await page.goto(U + "/my-recipes/bea"); await page.waitForTimeout(1500);
-    ok(/Odgovara za/.test(await page.locator(".rq-goodfor").innerText()) && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "sr-Latn: Odgovara za, fits 390 px");
+    // the recipe page: no Good for; what I set before 0.4.20 stays stored
+    const beaIs = async (goodFor) => { const x = await open(); await x.page.evaluate((g) => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.meals.find((m) => m.id === "bea").goodFor = g; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }, goodFor); await x.page.goto(U + "/my-recipes/bea"); await x.page.waitForTimeout(1500); return x; };
+    const stored = (page) => page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "bea").goodFor));
+    const inFill = async (page, slot) => { await page.goto(U + "/plan"); await page.waitForTimeout(1500); await page.locator("button.plan-fill").click(); await page.waitForTimeout(1500); return (await page.locator(".fill-rows").last().locator(".fill-slot").filter({ hasText: slot }).first().locator(".fill-choice b").allInnerTexts()); };
+    ({ ctx, page } = await beaIs(["breakfast"]));
+    ok(await page.locator(".rq").count() === 1 && await page.locator(".rq-goodfor").count() === 0, "DT385 AC12: the recipe's page has no Good for");
+    await require("./edit-on-plate.cjs").edit(page);
+    ok(!/Good for/.test(await page.locator("main").innerText()), "DT385 AC12: Recipe builder has none either");
+    await require("./edit-on-plate.cjs").save(page); await page.reload(); await page.waitForTimeout(1500);
+    ok(await stored(page) === JSON.stringify(["breakfast"]), "what I set stays stored after Edit recipe, Done and a reload: " + await stored(page));
+    const b1 = await inFill(page, /Breakfast/); const title = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "bea").title);
+    ok(b1.includes(title), `Fill still uses it: ${title}, set for breakfast, is offered for breakfast: ` + b1.join(", "));
     await ctx.close();
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }
   ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);

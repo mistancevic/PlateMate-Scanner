@@ -12,6 +12,7 @@
 // card is PdCard, PD and its words on the left, the title and its rows on the right, its numbers under the card.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): rule E is checked on the Plate itself: the step pages with the bar (Prep, Make, Eat) are gone, so there is no step bar for Back to sit above.
 // Changed by B187 (0.4.19, board Stories342): the one button on a meal of Today is its cross.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe's page has the Plan block in the place of What do you do with it? and Put it on the Plate, no Good for, and with no steps the empty Steps block with Add steps › in the place of the grey Prepare it and Write my own (AC10, AC12, AC17, AC18).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -73,9 +74,9 @@ const U = "http://127.0.0.1:3242";
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile, .recipe-card").filter({ hasText: "Sarma" }).first().click(); await page.waitForTimeout(900);
     // DT211 v8 (0.3.53): the one filled button is Prepare it, in the Steps block; grey while the recipe has no steps
-    ok((await filled(page)).length === 0 && await page.locator(".rq-start button").isDisabled(), "A: Sarma has no steps yet: Prepare it is grey, nothing else is filled: " + (await filled(page)).join(", "));
-    ok(await page.getByRole("button", { name: "Write my own" }).evaluate((b) => b.classList.contains("pill")), "A, B: Write my own is a button next to the other way, not a link");
-    const rb = await page.locator("main button").filter({ hasText: /^\s*Recipes\s*$/ }).first().boundingBox(), hero = await page.locator(".rq-hero, .rq-nopic").first().boundingBox(); // 0.3.134: a recipe with no photo shows the card in its place
+    ok((await filled(page)).length === 0 && await page.locator(".rq-start button").count() === 0, "A: Sarma has no steps yet: no Prepare it, and nothing is filled: " + (await filled(page)).join(", "));
+    { const g = page.locator(".rq-steps .rb-add-steps"), r = await g.boundingBox(), c = await page.locator(".rq-steps").boundingBox(); ok(await g.evaluate((b) => b.classList.contains("pill")) && r.height >= 44 && c.x + c.width - (r.x + r.width) <= 24, "A, B: Add steps › is a button, on the right, not a link"); }
+    const rb = await page.locator("main button").filter({ hasText: /^\s*Recipes\s*$/ }).first().boundingBox(), hero = await page.locator(".rq-hero, .rq-own-photo").first().boundingBox(); // 0.3.134: a recipe with no photo shows the card in its place
     ok(rb && hero && rb.y < hero.y && rb.x < 60, "E: the recipe page's Back, Recipes, sits top left above the photo");
     const nb2 = await page.locator(".rq-name").first().boundingBox();
     ok(nb2 && rb && hero && nb2.y > rb.y && nb2.y < hero.y, "G: the recipe's name comes first, under Back, before the photo");
@@ -98,7 +99,7 @@ const U = "http://127.0.0.1:3242";
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile, .recipe-card").filter({ hasText: "Sarma" }).first().click(); await page.waitForTimeout(900);
     // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
-    await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1200);
+    await require("./on-plate.cjs")(page);
     // ---- I (D14, DT349 AC7): the Plate's PD card is the same component ----
     const pc = page.locator("main .readout.pd-card").first();
     ok(await pc.count() === 1, "I: the Plate's PD card is PdCard");

@@ -172,6 +172,11 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
     ok(await p.locator(".meal-sheet").count() === 1, "DT385 AC10: Plan it opens the sheet");
     const slot = p.locator(".meal-sheet button").filter({ hasText: /Dinner/ }).first();
     await slot.click(); await sleep(700);
+    const mineCard = p.locator(".meal-sheet .slot-mine");
+    ok(await mineCard.count() === 1 && /Dinner/.test(await mineCard.innerText()) && /Salmon bowl/.test(await mineCard.innerText()) && /Planned/.test(await mineCard.innerText()) && await mineCard.locator(".slot-x").count() === 1, "DT385 AC10, R9: the sheet stays open and the slot is the Plate's card: what it holds, Planned, its cross");
+    await mineCard.locator(".slot-x").click(); await sleep(600);
+    ok(await p.locator(".meal-sheet .slot-mine").count() === 0 && await p.locator(".meal-sheet button.slot-open").filter({ hasText: /Dinner/ }).count() === 1, "DT385 AC10, R9: the cross takes it out again, in the same place");
+    await p.locator(".meal-sheet button.slot-open").filter({ hasText: /Dinner/ }).first().click(); await sleep(600);
     await p.locator(".meal-sheet .meal-sheet-done button").click(); await sleep(700);
     ok(await p.locator(".rq").count() === 1 && await p.locator(".rq .plan-block.is-set").count() === 1, "DT385 AC10: Done keeps me on the recipe's page with the Plan block filled");
     const planned = await p.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-planned") || localStorage.getItem("platemate-planned") || "{}"));
@@ -185,6 +190,14 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
     // Add steps › on the page opens Recipe builder with the first step open
     await p.locator(".rq .rb-add-steps").click(); await sleep(1200);
     ok(await head(p) === "Recipe builder" && await p.locator(".rb-steps .st-field").count() === 1, "DT385 AC18: Add steps › on the page opens Recipe builder with the first row open");
+    await ctx.close();
+
+    // a slot that holds another meal shows it, with its cross, and is no button for this recipe
+    ({ ctx, p } = await open(`/my-recipes/${bowl.id}`, { plate: myPlate, more: { title: "My salmon plate" } }));
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const i = structuredClone(s.items); localStorage.setItem("chefmealan-planned", JSON.stringify({ "2026-12-21": { dinner: { title: "Fish pie", kcal: 500, protein: 40, source: "plate", items: i, portion: 350 } } })); });
+    await reopen(p); await p.locator(".rq .plan-block").click(); await sleep(600);
+    const held = p.locator(".meal-sheet .slot-card").filter({ hasText: "Fish pie" });
+    ok(await held.count() === 1 && await held.evaluate((e) => e.tagName !== "BUTTON") && await held.locator(".slot-x").count() === 1, "DT385 AC10, R9: a slot that holds another meal shows it with its cross; nothing in it is replaced");
     await ctx.close();
 
     // ---- AC6: Prep steps on a dish of My meals opens the same Recipe builder ----

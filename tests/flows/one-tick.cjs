@@ -3,6 +3,7 @@
 // recipe's page, and, found while building, on Did you eat it? of the read (the same chip, the same two ticks).
 // The checks name the acceptance criteria of the board (B149 AC1, AC2) and the third place (AC3).
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Good for left the recipe's page (AC12), so its chips are not looked at any more; the ticks of the read stay.
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const PORT = "3573";
@@ -29,11 +30,11 @@ const F = (sd, n) => sd.foods.find((f) => f.name.startsWith(n));
   t = await ticks(p, ".rv-eat .pa-opt.on");
   ok(t.length === 1 && t[0].text === "All of it" && t[0].written === 0 && t[0].look === 1, "B149 AC3: Did you eat it? on the read: All of it shows one tick: " + JSON.stringify(t));
   await p.context().close();
-  // AC2: Good for on a recipe's page
+  // AC2 was Good for on a recipe's page: DT385 AC12 took it off the page
   p = await h.open({ foods: [], seed: (sd) => { sd.meals = [{ id: "r1", title: "Chicken and rice bowl", items: [{ id: "r1a", food: F(sd, "Rice"), grams: 200, locked: false }, { id: "r1b", food: F(sd, "Chicken"), grams: 190, locked: false }], portion: 390, savedAt: "2026-11-10T10:00:00Z", steps: ["Cook the rice.", "Grill the chicken.", "Put both in a bowl."] }]; } });
   await h.tab(p, "Recipes"); await p.locator(".recipe-tile").first().click(); await p.waitForTimeout(800);
-  t = await ticks(p, ".rq-goodfor-chips .choice.on");
-  ok(t.length >= 1 && t.every((x) => x.written === 0 && x.look === 1), "B149 AC2: Good for: each chosen meal shows one tick: " + JSON.stringify(t));
-  const off = p.locator(".rq-goodfor-chips .choice:not(.on)").first();
-  if (await off.count()) { const n0 = t.length; await off.click(); await p.waitForTimeout(400); t = await ticks(p, ".rq-goodfor-chips .choice.on"); ok(t.length === n0 + 1 && t.every((x) => x.written === 0 && x.look === 1), "B149: a tap chooses one more meal, as before, each with one tick: " + JSON.stringify(t)); }
+  ok(await p.locator(".rq").count() === 1 && await p.locator(".rq-goodfor").count() === 0, "B149 AC2, changed by DT385 AC12: no Good for, so no chips with ticks on the page");
+  // the slot I pick in the sheet Plan it: one tick
+  await p.locator(".rq .plan-block").click(); await p.waitForTimeout(500); await p.locator(".meal-sheet button.slot-open").last().click(); await p.waitForTimeout(500);
+  const sheet = await p.locator(".meal-sheet").innerText(); ok((sheet.match(/✓/g) ?? []).length <= 1, "B149: the sheet Plan it on the page shows no slot with two ticks");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();
