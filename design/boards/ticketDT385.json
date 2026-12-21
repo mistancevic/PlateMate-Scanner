@@ -28,7 +28,7 @@
   {
    "id": "AC5",
    "title": "Recipe builder · The Recipe builder block",
-   "text": "Given a plate with at least one food, when I look at its end, then while the dish has no steps a card Make it a recipe stands there: a line that a recipe keeps this plate for every time, with how to cook it; the recipe's parts as quiet previews (Steps with two empty rows, each with + Add a step and + Photo under it, and Makes with Chef Mealan's count); and Add steps on the right. Add steps opens the steps in the card, on the Plate: the first step to type, + Add a step and + Photo under each step, and Save to My recipes on the right. The Plate stays the Plate: its top bar, its tab, its purpose line. Save to My recipes keeps the plate's name, photo, foods, amounts and steps in My recipes; then the same card shows the steps, Makes, a line that the dish is in My recipes, and Edit recipe on the right. On my changed portion of a recipe, the card says the recipe stays as it is, with Edit recipe (5a to 5d)"
+   "text": "Given a plate with at least one food, when I look at its end, then while the dish has no steps a card Make it a recipe stands there: a line that a recipe keeps this plate for every time, with how to cook it; the recipe's parts as quiet previews (Steps with two empty rows, each with + Add a step and + Photo under it, and Makes with Chef Mealan's count); and Add steps on the right, in the quiet style with a blue line, as + Add foods: making a recipe is optional on the Plate. Add steps opens the steps in the card, on the Plate: the first step to type, + Add a step and + Photo under each step, and Save to My recipes on the right. The Plate stays the Plate: its top bar, its tab, its purpose line. Save to My recipes keeps the plate's name, photo, foods, amounts and steps in My recipes; then Chef Mealan's line on top of the card says the dish is in My recipes, the ✕ on its row and Open it › alone on the right, to the recipe's page; the same card shows the steps read-only, Makes, and Edit recipe in place of Save to My recipes. On my changed portion of a recipe, the card says the recipe stays as it is, with Edit recipe (5a to 5d)"
   },
   {
    "id": "AC6",
@@ -98,7 +98,7 @@
   {
    "id": "AC19",
    "title": "Steps · One empty block",
-   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right (Add steps › on the page, where it moves me to Recipe builder); in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps › on the page opens Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f)"
+   "text": "Given a recipe with no steps, in Recipe builder and on its page, when I look at Steps, then the same block shows: Your steps go here, two empty rows in the shape of a step, and Add steps on the right, in the quiet style with a blue line (Add steps › on the page, where it moves me to Recipe builder); in Recipe builder Add steps opens the first row to type, with the keyboard; Add steps › on the page opens Recipe builder with that first row already open, so I never tap Add steps twice (3b to 3f)"
   },
   {
    "id": "AC20",
