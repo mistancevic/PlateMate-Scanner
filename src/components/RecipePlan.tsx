@@ -16,23 +16,25 @@ import { lifestyleOf } from "../personal";
 import { ymd } from "../plan";
 import type { AppApi } from "../screens/api";
 
-// the next meal in the plan, from today, that holds this recipe
-export function nextSlotOf(p: Pick<AppApi, "planned" | "personal">, id: string, today = ymd(new Date())): { date: string; slotId: string; name: string; time: string | null } | null {
+// the next meal in the plan, from today, that holds this recipe. A recipe from Others is not in My recipes, so its meal in the plan
+// has no recipe of mine behind it: it is found by its name
+export function nextSlotOf(p: Pick<AppApi, "planned" | "personal">, of: { id?: string; title: string }, today = ymd(new Date())): { date: string; slotId: string; name: string; time: string | null } | null {
+  const is = (d: { mealId?: string; title: string }) => (of.id ? d.mealId === of.id : !d.mealId && d.title === of.title);
   for (const date of Object.keys(p.planned).filter((d) => d >= today).sort()) {
     const day = p.planned[date] ?? {};
     for (const sl of slotsOn(lifestyleOf(p.personal), p.personal.timesOn, date)) {
       const m = day[sl.id];
-      if (m && !m.skipped && (m.mealId === id || m.dishes?.some((d) => d.mealId === id))) return { date, slotId: sl.id, name: sl.name, time: sl.time ?? null };
+      if (m && !m.skipped && (is(m) || m.dishes?.some(is))) return { date, slotId: sl.id, name: sl.name, time: sl.time ?? null };
     }
   }
   return null;
 }
 
-export function RecipePlan({ p, meal, mealId }: { p: AppApi; meal: Meal; mealId?: string }) {
+export function RecipePlan({ p, meal, mealId }: { p: AppApi; meal: Pick<Meal, "title" | "items">; mealId?: string }) {
   const [open, setOpen] = useState(false), [day, setDay] = useState<string | null>(null), [more, setMore] = useState(false);
   const plan = planFor(p, meal.title, meal.items, mealId);
   if (!plan) return null;
-  const set = mealId ? nextSlotOf(p, mealId) : null, whole = aggregate(meal.items.filter((i) => i.grams > 0));
+  const set = nextSlotOf(p, { id: mealId, title: meal.title }), whole = aggregate(meal.items.filter((i) => i.grams > 0));
   return (<>
     <PlanBlock set={set ? { meal: mealName(set.name), day: mealDayText(set.date, set.time) } : null} open={open} onOpen={() => setOpen(true)} />
     {open && (

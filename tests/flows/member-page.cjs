@@ -4,6 +4,7 @@
 // Put it on the Plate (my portion for the meal ahead) and Save to My recipes. Plan it stays white, with ⌄ closed and ⌃ open,
 // on my own recipe's page too. The members' list is served by a mock: one recipe shared by Sam, an invented name.
 // B170 (0.3.196): a shared recipe keeps each food's source, barcode and basic food (AC1, AC3, AC4, AC6, AC7 at the end).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): What do you do with it?, its note and Put it on the Plate left the page of a member's recipe too (AC10, mine or from Others): the Plate's own Plan block stands over the PD card, and Save to My recipes stays at the end. A slot that holds a meal takes this one as one more dish, so nothing is asked about first. AC8, my portion for the meal ahead on the Plate, went with the button.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -75,8 +76,8 @@ const PORT = "3619", U = `http://127.0.0.1:${PORT}`;
     ok(kcal === 2194 && JSON.stringify(teigs) === JSON.stringify(["4000000000035", "4000000000042"]), `B170 AC4: my copy keeps Sam's pack, ${kcal} kcal; my foods hold both packs: ${teigs.join(", ")}`);
     await q.goto(U + "/my-recipes/" + copy.id); await q.waitForTimeout(1500);
     ok(/Lay out 375 g Frischer Blätterteig/.test(await txt(q.locator("section.rq-steps .rp-steps"))) && /Körniger Frischkäse Tworog/.test(await txt(q.locator("section.rq-steps .rp-steps"))), "B170 AC4: my copy's steps name the packs as printed");
-    await openSam();
-    await q.locator("section.rq-actions").getByRole("button", { name: "Put it on the Plate" }).click(); await q.waitForTimeout(1500);
+    // B170 AC6, changed by DT385: my copy goes on the Plate from a slot of Today
+    await q.goto(U + "/my-recipes/" + copy.id); await q.waitForTimeout(1500); await require("./on-plate.cjs")(q);
     s = await st(); const onPlate = s.items.find((i) => i.food.name === "Frischer Blätterteig");
     ok(onPlate && onPlate.food.calories === 400 && onPlate.food.barcode === "4000000000035" && s.foods.filter((f) => f.name === "Frischer Blätterteig").length === 2, "B170 AC6: the Plate holds Sam's pack, 400 kcal per 100 g, and no third pack is added");
     await c2.close();
@@ -121,31 +122,19 @@ const PORT = "3619", U = `http://127.0.0.1:${PORT}`;
     ok(/ALL/.test(head) && /897 g/.test(head) && /100 G/i.test(head), "DT353 AC3: the Nutrition table shows ALL 897 g and 100 g: " + head);
     const s1 = await txt(p.locator(".rp-steps li").first());
     ok(/250 g/.test(s1) && /2 eggs/.test(s1) && /150 g/.test(s1), "DT353 AC4: step 1 with the recipe's amounts: " + s1);
-    const act = p.locator("section.rq-actions");
-    const btns = (await act.getByRole("button").allTextContents()).map((t) => t.replace(/[⌄⌃]/g, "").trim());
-    ok(/^Sam's recipe, as written\. Plan it as it is/.test(await txt(act.locator(".mb-decide"))) && JSON.stringify(btns) === JSON.stringify(["Plan it", "Put it on the Plate", "Save to My recipes"]) && !(await p.getByRole("button", { name: /^(Make it|Keep in mine)$/ }).count()), "DT353 AC5: a note, then Plan it, Put it on the Plate, Save to My recipes: " + btns.join(", "));
-    // AC10: Plan it stays white, with its arrow
-    const pi = act.locator("button.plan-it");
-    const white = await pi.evaluate((x) => !x.classList.contains("pill-primary"));
-    ok(white && /⌄/.test(await pi.innerText()), "DT353 AC10: Plan it is white, with ⌄ when closed");
-    await pi.click(); await p.waitForTimeout(500);
-    ok(/⌃/.test(await pi.innerText()) && await pi.evaluate((x) => !x.classList.contains("pill-primary")) && await act.locator(".pcal").count() === 1, "DT353 AC10: open, it says Plan it ⌃, stays white, the days and meals under it");
-    await act.locator(".pcal-rows").getByText("Dinner").first().click(); await p.waitForTimeout(500);
-    const line = await txt(act.locator(".rq-choice-line"));
-    ok(line === "Your dinner portion on Wednesday: 300 g · 733 kcal · 31 g protein · PD 4.3" && /The whole recipe is 3\.0 of these portions/.test(await txt(act)), "DT353 AC6: my dinner portion: " + line);
-    ok(await act.locator("button.pill-primary").count() === 1 && /Put it in the plan/.test(await txt(act.locator("button.pill-primary"))), "DT353 AC10: the one filled button is Put it in the plan");
-    await act.getByRole("button", { name: "Put it in the plan" }).click(); await p.waitForTimeout(500);
+    const act = p.locator("section.rq-actions"), plan = p.locator(".rq .plan-block");
+    const btns = (await act.getByRole("button").allTextContents()).map((t) => t.trim());
+    ok(JSON.stringify(btns) === JSON.stringify(["Save to My recipes"]) && !/What do you do with it\?/.test(await txt(p.locator("main"))) && !(await p.getByRole("button", { name: /^(Make it|Keep in mine|Put it on the Plate)$/ }).count()), "DT353 AC5, changed by DT385 AC10: Save to My recipes at the end, with no Put it on the Plate: " + btns.join(", "));
+    ok(await plan.count() === 1 && !/is-set/.test(await plan.getAttribute("class")) && await plan.evaluate((e) => !!(e.compareDocumentPosition(document.querySelector(".rq-readout")) & Node.DOCUMENT_POSITION_FOLLOWING)), "DT385 AC10: the Plate's own Plan block over the PD card, on a member's recipe");
+    const plateWas = await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("platemate-pilot-v1")).items));
+    await plan.click(); await p.waitForTimeout(500);
+    ok(await p.locator(".meal-sheet .pcal").count() === 1, "DT385 AC10: Plan it opens the Plate's own sheet, the days and time slots");
+    await p.locator(".meal-sheet .pcal-row").filter({ hasText: /Dinner/ }).first().click(); await p.waitForTimeout(500);
+    await p.locator(".meal-sheet .meal-sheet-done button").click(); await p.waitForTimeout(500);
     const din = Object.values(await p.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-planned") || "{}")["2026-11-25"] || {})).find((m) => m && m.title === "Lazy Burek");
-    ok(din && din.kcal === 733 && /In the plan: Wednesday, dinner, 300 g/.test(await txt(act)), "DT353 AC7: in Wednesday's dinner at 733 kcal: " + JSON.stringify(din && { kcal: din.kcal }));
-    await pi.click(); await p.waitForTimeout(300); if (!(await act.locator(".pcal").count())) { await pi.click(); await p.waitForTimeout(300); }
-    await act.locator(".pcal-rows").getByText("Dinner").first().click(); await p.waitForTimeout(500);
-    ok(/Wednesday's dinner already holds Lazy Burek\./.test(await txt(act)) && await act.getByRole("button", { name: "Put it in its place" }).count() === 1, "DT353 AC7: a dinner that holds something is asked about first");
-    await pi.click(); await p.waitForTimeout(300);
-    ok(/⌄/.test(await pi.innerText()) && await act.locator(".pcal").count() === 0, "DT353 AC10: a second tap closes it: Plan it ⌄");
-    // AC8: Put it on the Plate, my portion for the meal ahead
-    await act.getByRole("button", { name: "Put it on the Plate" }).click(); await p.waitForTimeout(1500);
-    const plateG = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.reduce((s, i) => s + i.grams, 0));
-    ok(Math.abs(plateG - 300) <= 10, `DT353 AC8: my portion for the meal ahead is on the Plate: ${Math.round(plateG)} g`);
+    ok(din && din.kcal === 733 && Math.round(din.portion) === 300, "DT353 AC6, AC7: my dinner portion, 300 g and 733 kcal, is in Wednesday's dinner: " + JSON.stringify(din && { kcal: din.kcal, portion: din.portion }));
+    ok(await p.locator(".rq").count() === 1 && await p.locator(".rq .plan-block.is-set").count() === 1 && /Dinner/.test(await txt(plan)), "DT385 AC10: Done keeps me on the page with the Plan block filled: " + await txt(plan));
+    ok(await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("platemate-pilot-v1")).items)) === plateWas, "DT385 AC10: the Plate is not touched");
     // AC9: Save to My recipes
     await openShared();
     await p.locator("section.rq-actions").getByRole("button", { name: "Save to My recipes" }).click(); await p.waitForTimeout(1200);
@@ -153,8 +142,7 @@ const PORT = "3619", U = `http://127.0.0.1:${PORT}`;
     ok(mine.includes("Lazy Burek"), "DT353 AC9: a copy is in Mine: " + mine.join(", "));
     // AC10 on my own recipe's page
     await p.goto(U + "/my-recipes/m-own"); await p.waitForTimeout(1500);
-    const own1 = p.locator("section.rq-actions button.plan-it");
-    ok(await own1.count() === 1 && /⌄/.test(await own1.innerText()) && await own1.evaluate((x) => !x.classList.contains("pill-primary")), "DT353 AC10: my own recipe's Plan it, white, with ⌄");
+    ok(await p.locator(".rq .plan-block").count() === 1 && await p.locator("section.rq-actions").count() === 0, "DT353 AC10, changed by DT385: my own recipe's page has the same Plan block");
     await b170(); await b170old();
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   } catch (e) { ok(false, "ran to the end: " + e.message.split("\n")[0]); }

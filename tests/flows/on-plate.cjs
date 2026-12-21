@@ -18,7 +18,8 @@ async function onPlate(page, o = {}) {
   if (!slot) throw new Error("on-plate: no open slot ahead today: " + (await page.locator(".meal-sheet").innerText()).replace(/\s+/g, " "));
   await page.locator('.meal-sheet [data-on-plate="1"]').click(); await pause(page, o, 500);
   await page.locator(".meal-sheet .meal-sheet-done button").click(); await pause(page, o, 500);
-  const row = () => page.locator(".today-row").filter({ hasText: title }).filter({ has: page.locator(".slot-x") }).last();
+  const time = slot.match(/\d\d:\d\d/)[0]; // the same dish can stand in another slot today: this one's time tells it
+  const row = () => page.locator(".today-row").filter({ hasText: title }).filter({ hasText: time }).filter({ has: page.locator(".slot-x") }).last();
   await page.locator('nav.bottom-nav [data-nav="home"]').click(); await pause(page, o, 800);
   await row().locator(".today-row-text").click(); await pause(page, o, 900);
   await page.locator(".rq-actions > .pill-wide").last().click(); await pause(page, o, 1300);
@@ -34,7 +35,7 @@ async function onPlate(page, o = {}) {
   // small calendar in the place of the sheet, with no cross: the meal stays in its slot then
   if (await page.locator(".in-portion").count()) return;
   await page.locator(".plan-line-pen").first().click(); await pause(page, o, 500);
-  await page.locator(`.meal-sheet .slot-x[aria-label$=${JSON.stringify(": " + title)}]`).first().click(); await pause(page, o, 400);
+  await page.locator(".meal-sheet .pcal-row").filter({ hasText: time }).locator(`.slot-x[aria-label$=${JSON.stringify(": " + title)}]`).first().click(); await pause(page, o, 400);
   await page.locator(".meal-sheet .meal-sheet-done button").click(); await pause(page, o, 500);
 }
 module.exports = onPlate;

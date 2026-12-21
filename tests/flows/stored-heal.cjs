@@ -3,6 +3,7 @@
 // be read; the day empty). Here a phone opens with such a copy, as Coach Milan's backup of 29 November held it: three meals of
 // today without the field. The app reads it, shows no red message, gives each the empty taste and saves again (AC2, AC3).
 // Never rewrite these lines to fit a change: a stored copy the app wrote must always open.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
@@ -51,13 +52,14 @@ const C = require("./cook-eat.cjs");
     ok(!/could not be read/.test(t) && /Lazy Burek/.test(t) && /Feta omelette/.test(t) && await p.locator(".today-meals .today-row.is-eaten").count() === 3, "B178 AC2: Today shows the three meals, each a row (DT373) ›");
     ok(s.feedback.length === 3 && s.feedback.every((f) => f.taste === "") && s.meals.length === 2 && s.foods.length === stored.foods.length, `B178 AC2: nothing is lost: 3 meals, 2 recipes and ${stored.foods.length} foods, and each meal now has the empty taste`);
     // AC3: the phone saves again: one more meal, then the app closed and opened
-    await p.goto(U + "/my-recipes/m-om"); await p.waitForTimeout(1500); await p.getByRole("button", { name: "Put it on the Plate" }).first().click(); await p.waitForTimeout(1100);
+    await p.goto(U + "/my-recipes/m-om"); await p.waitForTimeout(1500); await require("./on-plate.cjs")(p);
     await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*(✓\s*)?Lunch/ }).first().click(); await p.waitForTimeout(600); await doneMeal(p);
     await C.all(p, {});
     s = await st();
-    ok(s.feedback.length === 4 && s.feedback[0].slot?.slotId === "lunch" && s.feedback[0].taste === "", "B178 AC3: one more meal, cooked and logged with I ate it ›, is stored with the empty taste");
+    const eaten = (x) => x.feedback.filter((f) => f.status === "eaten"); // the dish taken out of its slot with the cross stays stored as not used
+    ok(eaten(s).length === 4 && s.feedback[0].slot?.slotId === "lunch" && s.feedback[0].taste === "", "B178 AC3: one more meal, cooked and logged with I ate it ›, is stored with the empty taste");
     await p.reload(); await p.waitForTimeout(2000); t = await body(); s = await st();
-    ok(!/could not be read/.test(t) && s.feedback.length === 4 && await p.locator(".today-meals .today-row.is-eaten").count() === 4, "B178 AC3: the app closed and opened: no red message, and the four meals are there");
+    ok(!/could not be read/.test(t) && eaten(s).length === 4 && await p.locator(".today-meals .today-row.is-eaten").count() === 4, "B178 AC3: the app closed and opened: no red message, and the four meals are there");
     await ctx.close();
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); }
