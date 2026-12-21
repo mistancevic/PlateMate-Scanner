@@ -30,6 +30,7 @@ model = table(["", "3.9, now", "3.10, written first"], [
   ["R11", "A plate is in My recipes from its first food. New recipe, Edit recipe and Prep steps start a new plate.", "A plate I replace waits in Saved for later. New recipe, Edit recipe and Prep steps open Recipe builder; my plate stays. Plan it on a recipe's page puts my portion on the Plate, in the slot I picked."]])
 moved = table(["Drawn here before", "Now"], [
   ["The Shopping list block", "DT388, a new ticket, with the planning jobs"],
+  ["A meal of my day becomes a recipe (old row 6)", "DT386: a tap on a meal in the Plan opens the Plate, with no sheet in between; the Recipe row is there (Coach Milan, 21 December, 16:36)"],
   ["A planned meal opened on the Plate as itself", "DT386: one meal, one page"],
   ["The Plan block, one Add foods block", "Built: 0.4.17"],
   ["A meal I ate, no change", "Built anew: 0.4.19, the clock"],
@@ -102,26 +103,21 @@ y = t.row(y, 5, "A recipe from my plate", "", [
   ("d", "n-4d", "The recipe's page", "new", N + "the recipe, with its steps and Prepare it ›. My plate was not touched. I tap Plate."),
   ("e", "n-4e", "My plate", "new", N + "my plate as I left it. The same row says Salmon & Rice is in My recipes, with Open ›, to the recipe's page.")],
   ["Make a recipe ›", "I type", "Done", "Plate"])
-y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
-  ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
-  ("b", "n-8a", "The meal", "new", N + "the same Recipe row as on the Plate (16:25), in the place of Save in My recipes: Make a recipe ›. I tap it."),
-  ("c", "n-6r", "Recipe builder", "new", "The same screen as 5b. The dinner stays in its day.")],
-  ["Salmon &amp; Rice", "Make a recipe ›"])
-y = t.row(y, 7, "I plan a recipe from its page", "Salmon and rice are on the Plate", [
+y = t.row(y, 6, "I plan a recipe from its page", "Salmon and rice are on the Plate", [
   ("a", "n-7a", "Lentil soup", "new", "The recipe's page, with no Servings block: Makes 3 servings, Your count, is the last line of Foods. I tap Plan it."),
   ("b", "n-7b", "The sheet Plan it", "new", N + "the same sheet as from the Plate. Today another list unfolds here. I tap Dinner."),
   ("c", "n-7c", "Dinner has it", "new", "The sheet stays open, as on the Plate, and shows what the slot holds. I tap Done."),
   ("d", "q-d", "Lentil soup", "new", N + "I stay on the recipe's page. The Plan block says Dinner, Sunday, 20:00, with the pen. The soup is in the Plan, one portion, sized for me. I tap Plate."),
   ("e", "q-e", "The Plate", "new", N + "Salmon and rice are still here, as I left them. Planning a recipe does not touch the Plate (Coach Milan 22:38).")],
   ["Plan it", "Dinner", "Done", "Plate"])
-y = t.row(y, 8, "I delete a recipe", "Quiet to start, asked by Chef Mealan's line, kept in the bin (Coach Milan 22:53 to 22:55, 21 December 10:08 and 10:44)", [
+y = t.row(y, 7, "I delete a recipe", "Quiet to start, asked by Chef Mealan's line, kept in the bin (Coach Milan 22:53 to 22:55, 21 December 10:08 and 10:44)", [
   ("a", "d-a", "Recipe builder, its end", "new", N + "Delete recipe is a button on Done's row, on the left: red text and a red line, the design system's pill-danger-line (11:00 to 11:22). Done stays the main action on the right. Nothing on the recipe's page invites it. I tap it."),
   ("b", "d-b", "Chef Mealan asks", "new", N + "the button leaves and Chef Mealan's line stands in its place: the question in bold, with the ✕; in small words, the bin for 30 days and the way back, Menu, then Bin, then Restore. No title, no icons. Delete it on the right, not full width. I tap Delete it."),
   ("c", "d-c", "Recipes", "new", N + "Lentil soup is gone from the list, with no other message. Meals I ate from it keep their foods in their days, and a meal planned from it stays in its slot. I tap the menu."),
   ("d", "d-d", "Menu", "same", "The Bin row of 0.3.205 says 1 recipe, kept 30 days. I tap it."),
   ("e", "d-e", "Bin", "same", "Lentil soup, deleted today, 30 days left, with its foods, steps and photo. Restore puts it back in Recipes; Delete for good asks once.")],
   ["Delete recipe", "Delete it", "Menu", "Bin"])
-y = t.row(y, 9, "I cook it, and pick how many", "The Servings block leaves the page; Prepare it asks (Coach Milan 00:21)", [
+y = t.row(y, 8, "I cook it, and pick how many", "The Servings block leaves the page; Prepare it asks (Coach Milan 00:21)", [
   ("a", "z-a", "Lentil soup", "new", N + "no Servings block on the page: it shows the recipe as written, Makes 3 servings as the last line of Foods. I tap Prepare it."),
   ("b", "z-b", "Prepare it", "new", N + "the first card under Cook hands free? asks How many servings?, chips 1 to 5, with Lentil soup's 3 picked: the count stored with the recipe; from a planned meal, the plan's count. The amounts in Get it ready and the steps follow the pick. (Its own ticket draws the rest: DT375.)")],
   ["Prepare it"])

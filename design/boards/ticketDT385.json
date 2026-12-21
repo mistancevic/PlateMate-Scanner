@@ -28,12 +28,12 @@
   {
    "id": "AC5",
    "title": "Recipe builder · The Recipe builder block",
-   "text": "Given a plate with at least one food, when I look at its end, then one row stands there in the Plan row's look: Recipe, Keep this plate for every time, with how to cook it, and Make a recipe › on the right. The Plate has no steps and no recipe card. Make a recipe › opens Recipe builder, in Recipes, with the plate's name, photo, foods and amounts and the first step open; the recipe saves itself there. The plate is not moved or changed and counts where I planned it. Once a recipe was made from this plate, the row says it is in My recipes, with Open › to the recipe's page; on my changed portion of a recipe, it says the recipe stays as it is, with Open › (5a to 5e, 7e)"
+   "text": "Given a plate with at least one food, when I look at its end, then one row stands there in the Plan row's look: Recipe, Keep this plate for every time, with how to cook it, and Make a recipe › on the right. The Plate has no steps and no recipe card. Make a recipe › opens Recipe builder, in Recipes, with the plate's name, photo, foods and amounts and the first step open; the recipe saves itself there. The plate is not moved or changed and counts where I planned it. Once a recipe was made from this plate, the row says it is in My recipes, with Open › to the recipe's page; on my changed portion of a recipe, it says the recipe stays as it is, with Open › (5a to 5e, 6e)"
   },
   {
    "id": "AC6",
    "title": "Recipe builder · Every door",
-   "text": "Given a meal of my day, when I open it, then the same Recipe row as on the Plate stands in the place of Save in My recipes, with Make a recipe ›; it opens the same Recipe builder with the meal's foods and amounts; Write my own, Draft the steps and Prep steps open it too; the meal in its day does not change (5b, 6a to 6c)"
+   "text": "Given Write my own, Draft the steps or Prep steps, when I tap it, then the same Recipe builder opens (5b). A meal of my day opened from the Plan keeps its sheet as 0.4.19 has it in this release; DT386 opens it on the Plate, where the Recipe row stands"
   },
   {
    "id": "AC7",
@@ -53,7 +53,7 @@
   {
    "id": "AC10",
    "title": "Recipe builder · Plan it on a recipe's page",
-   "text": "Given a recipe's page, mine or from Others, when I look over the PD card, then the Plate's own Plan block stands there, and the card What do you do with it? with Put it on the Plate is gone; Plan it opens the Plate's own sheet; Done keeps me on the recipe's page with the Plan block filled, the meal is in the Plan, and the Plate is not touched (5c, 7a to 7e)"
+   "text": "Given a recipe's page, mine or from Others, when I look over the PD card, then the Plate's own Plan block stands there, and the card What do you do with it? with Put it on the Plate is gone; Plan it opens the Plate's own sheet; Done keeps me on the recipe's page with the Plan block filled, the meal is in the Plan, and the Plate is not touched (5c, 6a to 6e)"
   },
   {
    "id": "AC11",
@@ -68,7 +68,7 @@
   {
    "id": "AC13",
    "title": "Recipe builder · Delete a recipe",
-   "text": "Given Recipe builder, when I tap Delete recipe, a button on Done's row, on the left, in the design system's red line (pill-danger-line), then the button leaves and Chef Mealan's line stands in its place: Delete this recipe? in bold with the ✕, and in small words that it stays in the bin for 30 days, with its photos, and to bring it back: Menu, then Bin, then Restore; no title of the recipe and no icons in it; Delete it alone on its own row, on the right; the ✕ brings the button back and keeps the recipe; only Delete it deletes, and the recipe goes to the bin (0.3.205); Recipes then shows it gone, with no other message; Menu, Bin lists it with Restore; meals eaten or planned from it stay in their days (8a to 8e)"
+   "text": "Given Recipe builder, when I tap Delete recipe, a button on Done's row, on the left, in the design system's red line (pill-danger-line), then the button leaves and Chef Mealan's line stands in its place: Delete this recipe? in bold with the ✕, and in small words that it stays in the bin for 30 days, with its photos, and to bring it back: Menu, then Bin, then Restore; no title of the recipe and no icons in it; Delete it alone on its own row, on the right; the ✕ brings the button back and keeps the recipe; only Delete it deletes, and the recipe goes to the bin (0.3.205); Recipes then shows it gone, with no other message; Menu, Bin lists it with Restore; meals eaten or planned from it stay in their days (7a to 7e)"
   },
   {
    "id": "AC14",
@@ -88,12 +88,12 @@
   {
    "id": "AC17",
    "title": "The recipe's page · In the design of the other screens",
-   "text": "Given a recipe's page, when I look at it, then with no photo it shows the Add a photo row, which opens Recipe builder with the box; Foods shows each food with its picture, read-only, and Makes as its last line (Chef Mealan's count or Your count) with For your goal; with no steps, Steps shows Your steps go here over two empty step rows and Add steps on the right, which opens Recipe builder, and no grey Prepare it; the notes on step photos and the Servings block are gone (3h, 5c, 7a, 9a)"
+   "text": "Given a recipe's page, when I look at it, then with no photo it shows the Add a photo row, which opens Recipe builder with the box; Foods shows each food with its picture, read-only, and Makes as its last line (Chef Mealan's count or Your count) with For your goal; with no steps, Steps shows Your steps go here over two empty step rows and Add steps on the right, which opens Recipe builder, and no grey Prepare it; the notes on step photos and the Servings block are gone (3h, 5c, 6a, 8a)"
   },
   {
    "id": "AC18",
    "title": "Prepare it · How many servings",
-   "text": "Given Prepare it on a recipe, when it opens, then its first card asks How many servings?, chips 1 to 5 with the count stored with the recipe picked (from a planned meal, the plan's count), and the amounts and the steps follow the pick; the count stored before stays stored (9a, 9b)"
+   "text": "Given Prepare it on a recipe, when it opens, then its first card asks How many servings?, chips 1 to 5 with the count stored with the recipe picked (from a planned meal, the plan's count), and the amounts and the steps follow the pick; the count stored before stays stored (8a, 8b)"
   },
   {
    "id": "AC19",
@@ -119,7 +119,7 @@
   "The rest of a recipe's page: the photo to look at, Servings, Foods, Nutrition, Steps with Prepare it, Edit recipe, sharing. The photo editing, Add photos to the steps and Delete recipe move to Recipe builder as they are."
  ],
  "details": [
-  "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Add a photo as the title of the small box; Camera; My photos; Draw one; Chef Mealan draws it from the foods. Today: {n} of {limit}; Add steps (the Recipe builder block's action while a dish has no steps); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
+  "New words, for your look: In this recipe (over the foods in Recipe builder, where the Plate says On your plate); Added (on a food in Add foods, where the Plate says On plate); Add a photo as the title of the small box; Camera; My photos; Draw one; Chef Mealan draws it from the foods. Today: {n} of {limit}; Recipe, Keep this plate for every time, with how to cook it., Make a recipe › and Open › (the row at the end of the Plate); + Photo (under each step); Add steps (the empty Steps block); Done; Keep both; No steps yet; Show all; Keep it in My recipes, with steps and servings; Step 2 still names the oil; {name} is in My recipes; It waits in Saved for later; It stays until you remove it. Changed today and Recipe builder are already yours.",
   "One release, 0.4.20: AC1 to AC20, rows 3 to 9. Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) is DT390, a ticket of its own.",
   "While Recipe builder is open on one recipe and I open another, the first one is saved already, so nothing is asked.",
   "The board of 18 and 19 December, with 46 pictures, is in the repo: design/boards at commit 1da039d.",
