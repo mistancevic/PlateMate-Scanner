@@ -93,13 +93,10 @@ y = t.row(y, 4, "I add a photo", "A new recipe, Salmon bowl, with no foods yet. 
   ("g", "p-g", "The drawing", "new", N + "the drawing of salmon and rice stands where the row was, as my own photo would, marked Drawn by Chef Mealan. (A stand-in picture: the board draws no AI.)")],
   ["Add a photo", "✕", "+ Add, Salmon", "+ Add, Rice", "Add a photo", "Draw one"])
 y = t.row(y, 5, "My plate becomes a recipe", "", [
-  ("a", "n-4a", "The end of the Plate", "new", N + "the Recipe builder row, in the place of Save it to My recipes. It looks like the Plan row. The foods make it a dish already; what the tool adds is the steps, so the action says Add steps. I tap it."),
+  ("a", "n-4a", "The end of the Plate", "new", N + "the end of the Plate, in the place of Save it to My recipes: the empty Steps block of every screen (12:29: the block of 5c comes first). Steps, a line that with steps this plate becomes a recipe in My recipes, Your steps go here over two empty step rows, Add steps on the right. I tap Add steps."),
   ("b", "n-4b", "Recipe builder", "new", N + "my foods and amounts are here, and in My recipes. I tapped Add steps, so Steps is open already: the first row waits for me to type, with the keyboard, and Draft the steps under it (12:23: no second Add steps). Makes is the last line of the foods. The steps can also wait. I tap Done."),
   ("c", "n-4c", "The recipe's page", "new", N + "the Plan block over the PD card; Put it on the Plate is gone. No steps yet: Your steps go here, two empty step rows, Add steps on the right, which opens Recipe builder. I tap Plate."),
-  ("d", "n-4d", "My plate", "new", N + "my plate is as I left it. The same Recipe builder block as in 5a, in the same place. It is in My recipes now but has no steps yet, so its action is still Add steps. Once it has steps: Edit recipe. (The tag Draft goes with the second release.)")],
-  ["Add steps", "Done", "Plate"])
-y = t.row(y, 6, "A meal of my day becomes a recipe", "", [
-  ("a", "n-8plan", "The Plan", "same", "Dinner is planned. I tap it."),
+  ("d", "n-4d", "My plate", "new", N + "my plate is as I left it, with the same empty Steps block as in 5a: it is in My recipes now and has no steps yet. Once it has steps, the block is the row with Edit recipe. (The tag Draft goes with DT390.)"),
   ("b", "n-8a", "The meal", "new", N + "Add steps, in the place of Save in My recipes: the same words as on the Plate. I tap it."),
   ("c", "n-4b", "Recipe builder", "new", "The same screen as 5b. The dinner stays in its day.")],
   ["Salmon &amp; Rice", "Add steps"])
