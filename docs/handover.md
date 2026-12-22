@@ -102,7 +102,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - What was chosen before stays: the key chefmealan-cook-voice is not changed.
 - Checks: 985 unit tests, the build, 289 of 289 walkthroughs in one run. New: dt395-one-voice; tests/flows/cook-at.cjs reads the step from the lit number.
 - What the checks cannot show: how well a real phone hears Hey Chef in a kitchen, and the phone's own question about the microphone.
-- Open: the cook video (public/landing/way-cook, How to: Cook hands free) still shows the old card, with its old sentence that nothing goes to the AI. It needs a new clip; no ticket yet.
+- Open: the cook video (public/landing/way-cook, How to: Cook hands free) still shows the old card, with its old sentence that nothing goes to the AI. 23:45, his word: the videos and the Home page are recorded again, a ticket of its own: DT396 (opened, not drawn).
 - Language tables: 9 new lines, 1 changed, 10 gone. Canvas: board DT395 says built, Kanban with DT395 in Done.
 - Said at 21:12, no ticket: the position may change later, because Prepare it covers the whole screen and shows no menu and no home icon.
 

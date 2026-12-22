@@ -484,6 +484,20 @@
       ]
     },
     {
+      "id": "DT396",
+      "title": "The Home page and all videos, recorded again on today's app",
+      "epic": "home",
+      "state": "later",
+      "story": "When someone opens the Home page or How to, I want the videos and pictures to show the app as it is now, so that they find in the app what they saw.",
+      "why": "Coach Milan, 22 December 2026, 23:45, after DT395: videos and in general the Home page have to be recorded again; that is a ticket on its own.",
+      "open": [
+        "The videos show version 0.3.167. Since then the Plate, the Plan block, Today, Recipe builder and Prepare it changed (DT383, DT385, DT386, B186, B187, DT394, DT395).",
+        "The cook video still shows the card Cook hands free? with the sentence that Chef Mealan sends nothing to its own AI. That is not so for a question that starts with Chef (DT395, AC5).",
+        "To look at with it: the pictures and the lines on the Home page, the How to videos that use the same clips, and the rules docs/rules/home-clips.md (HC1 to HC13). The recorder is scripts/record-home-clips.cjs.",
+        "Not drawn. No Go yet."
+      ]
+    },
+    {
       "id": "DT394",
       "title": "Prepare it knows how many I cook",
       "epic": "cook",
