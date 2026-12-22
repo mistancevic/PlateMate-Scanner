@@ -8,6 +8,7 @@
 // Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): Prepare it starts at once; the plate that was
 // there is set aside, and nothing asks about it.
 // Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
+// Changed by DT395 (0.4.23, board Stories347): the microphone in the corner in place of the hands free card and the row below; the lit number says the step.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -78,35 +79,35 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     ok(await page.getByRole("button", { name: /Clear my plate|Save my plate/ }).count() === 0, "DT379: a plate with foods on it is not asked about");
     ok(await page.locator(".cook-mode").count() === 1 && await page.locator(".mk-check").count() === 0 && !/Make: /.test(await page.locator("h2").first().textContent().catch(() => "")), "DT312: Prepare it goes straight to the cook; there is no Make page with steps to tick");
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
-    ok(await cm.count() === 1 && /1 of 6/.test(await cm.locator(".cook-count").textContent()), "Prepare it opens cook mode on step 1 of 6");
+    ok(await cm.count() === 1 && /1 of 6/.test(await require("./cook-at.cjs")(cm)), "Prepare it opens cook mode on step 1 of 6");
     ok(await page.evaluate(() => window.__locks) >= 1, "cook mode asks the phone to keep the screen on");
-    ok(/Cook hands free\?/.test(await cm.textContent()) && /Google does it in Chrome, Apple in Safari/.test(await cm.textContent()), "the first time, voice is asked for, with where the voice goes");
+    ok(!/Cook hands free|Buttons only/.test(await cm.textContent()) && /Google or Apple turns your voice into words\./.test(await cm.locator(".cook-voice-row").textContent()), "DT395: nothing is asked; one line says who hears the voice");
     ok((await page.evaluate(() => window.__spoken.length)) === 0, "nothing is read aloud before voice is on");
     ok(/Start 12 min timer/.test(await cm.textContent()), "a step that names minutes offers its timer");
-    await cm.getByRole("button", { name: "Turn voice on" }).click(); await page.waitForTimeout(400);
+    await cm.getByRole("button", { name: "Voice on" }).click(); await page.waitForTimeout(400);
     ok((await page.evaluate(() => window.__spoken.at(-1))) === "Step 1. Rinse 80 grams rice and bring it to the boil in 200 millilitres water. Cover and cook on low heat for 12 minutes.", "voice on: the step is read aloud, amounts in words");
-    ok(await cm.locator(".cook-ask").count() === 0 && /Listening/.test(await cm.locator(".cook-listen").textContent()), "the ask goes, and the screen says it is listening");
+    ok(/Listening/.test(await cm.locator(".cook-voice-row").textContent()) && await cm.locator(".cook-mic.on").count() === 1, "DT395: the microphone is on, and the line says it is listening");
     await say("next");
-    ok(/2 of 6/.test(await cm.locator(".cook-count").textContent()) && /^Step 2\. Cut 160 grams chicken/.test(await page.evaluate(() => window.__spoken.at(-1))), "next: step 2, read aloud");
+    ok(/2 of 6/.test(await require("./cook-at.cjs")(cm)) && /^Step 2\. Cut 160 grams chicken/.test(await page.evaluate(() => window.__spoken.at(-1))), "next: step 2, read aloud");
     // 0.3.54 (Coach Milan 14:20): the microphone hears the phone read step 2; its own words are not a command, so no answer and no circle
     const told = await page.evaluate(() => window.__spoken.length);
     await say("Cut 160 grams chicken into strips. Season with salt and pepper.");
-    ok(/2 of 6/.test(await cm.locator(".cook-count").textContent()) && (await page.evaluate(() => window.__spoken.length)) === told, "its own words heard back: nothing said, nothing done, no circle");
+    ok(/2 of 6/.test(await require("./cook-at.cjs")(cm)) && (await page.evaluate(() => window.__spoken.length)) === told, "its own words heard back: nothing said, nothing done, no circle");
     // 0.3.55 (Coach Milan 14:47): while it reads, a command cuts in; its own words still do nothing
     await page.evaluate(() => { window.__holdVoice = true; window.__cancels = 0; });
     await cm.getByRole("button", { name: /Repeat/ }).click(); await page.waitForTimeout(250);
     const told2 = await page.evaluate(() => window.__spoken.length);
     await say("Cut 160 grams chicken into strips.");
-    ok(/2 of 6/.test(await cm.locator(".cook-count").textContent()) && (await page.evaluate(() => window.__spoken.length)) === told2, "while it reads, its own words do nothing");
+    ok(/2 of 6/.test(await require("./cook-at.cjs")(cm)) && (await page.evaluate(() => window.__spoken.length)) === told2, "while it reads, its own words do nothing");
     await say("next");
-    ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()) && (await page.evaluate(() => window.__cancels)) >= 1, "next cuts in: the reading stops, step 3");
+    ok(/3 of 6/.test(await require("./cook-at.cjs")(cm)) && (await page.evaluate(() => window.__cancels)) >= 1, "next cuts in: the reading stops, step 3");
     await page.evaluate(() => { window.__holdVoice = false; });
     await say("back");
-    ok(/2 of 6/.test(await cm.locator(".cook-count").textContent()), "back cuts in too: step 2");
+    ok(/2 of 6/.test(await require("./cook-at.cjs")(cm)), "back cuts in too: step 2");
     await say("How much rice?");
     ok(/80 g rice\. In step 1\.|80 g basmati rice\. In step 1\./.test(await cm.locator(".cook-heard").textContent()), "how much rice: the amount cooked, and its step");
     await say("back");
-    ok(/1 of 6/.test(await cm.locator(".cook-count").textContent()), "back: step 1");
+    ok(/1 of 6/.test(await require("./cook-at.cjs")(cm)), "back: step 1");
     await say("what's left");
     ok(/5 steps after this one\. Next: Cut 160 g chicken/.test(await cm.locator(".cook-heard").textContent()), "what's left: how many, and the next step");
     await cm.getByRole("button", { name: /Start 12 min timer/ }).click(); await page.waitForTimeout(300);
@@ -119,7 +120,7 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     ok(/Sorry, say that again\?/.test(await cm.locator(".cook-heard").textContent()) && spokenNow[spokenNow.length - 1] === "Sorry, say that again?" && /^You can say: next, back, repeat, how much \w+, timer 5 minutes, what's left, stop\. Start with Chef to ask about the dish\.$/.test(await cm.locator(".cook-can-say").textContent()), "DT221: something else said: the phone says only Sorry, say that again?; the words you can say stay on the screen, not read aloud"); }
     // close keeps the ticks
     await say("next"); await say("next");
-    ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()), "two steps on");
+    ok(/3 of 6/.test(await require("./cook-at.cjs")(cm)), "two steps on");
     await say("stop"); await page.waitForTimeout(300);
     await page.waitForTimeout(900);
     // changed by DT379 (AC8): stop leads back to the recipe, where the cook was started; Today says where it stands
@@ -128,7 +129,7 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     ok(await page.locator(".cook-mode").count() === 0 && /Cooking now/.test(await page.locator(".cook-strip, .open-cook").innerText()) && /step 3 of 6/.test(await page.locator(".cook-strip, .open-cook").innerText()), "DT312: Today: Cooking now, step 3 of 6 (the two finished steps are kept)");
     ok(/Go on ›/.test(await page.locator(".cook-strip, .open-cook").innerText()), "Today says Go on ›");
     await page.locator(".cook-strip .cs-main, .open-cook .open-go").click(); await page.waitForTimeout(1200);
-    ok(/3 of 6/.test(await cm.locator(".cook-count").textContent()) && await cm.locator(".cook-ask").count() === 0, "it goes on at step 3, and voice is not asked again");
+    ok(/3 of 6/.test(await require("./cook-at.cjs")(cm)) && await cm.locator(".cook-mic.on").count() === 1, "it goes on at step 3, and voice is still on");
     for (let i = 0; i < 4; i++) { await cm.getByRole("button", { name: /^(Next ›|Done ✓)$/ }).click(); await page.waitForTimeout(200); }
     ok(/Done\. Enjoy your meal\./.test(await cm.textContent()), "the last step's Done: done");
     ok(await cm.getByRole("button", { name: "Make: step photos and notes ›" }).count() === 0 && /How did the cooking go\?/.test(await cm.textContent()), "DT312: the link to the Make page is gone; How did the cooking go? is asked here");
@@ -143,9 +144,9 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     await p2.goto(B + "/"); await p2.waitForTimeout(900); await p2.locator("nav button").filter({ hasText: "Recipes" }).click(); await p2.waitForTimeout(500); await p2.locator(".recipe-tile").filter({ hasText: "Chicken rice bowl" }).click(); await p2.waitForTimeout(500);
     await p2.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await p2.waitForTimeout(1200);
     const c2 = p2.locator(".cook-mode"); await require("./ready.cjs")(p2);
-    ok(await c2.locator(".cook-ask").count() === 0 && /This browser can't listen/.test(await c2.textContent()), "no speech recognition: no ask, the buttons steer");
+    ok(await c2.locator(".cook-mic").count() === 0 && /This browser can't listen/.test(await c2.textContent()), "no speech recognition: no ask, the buttons steer");
     await c2.getByRole("button", { name: "Next ›" }).click(); await p2.waitForTimeout(200);
-    ok(/2 of 6/.test(await c2.locator(".cook-count").textContent()), "Next works without voice");
+    ok(/2 of 6/.test(await require("./cook-at.cjs")(c2)), "Next works without voice");
     await two.ctx.close();
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   } catch (e) { console.log("FAIL " + e.message); fail++; }

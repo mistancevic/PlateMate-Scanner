@@ -8,13 +8,14 @@ import { CookCount } from "./CookCount";
 import type { Makes } from "../servings";
 import { PhotoPick } from "./PhotoPick";
 import { say as chefSay } from "../chefScript";
+import { Mic } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Ingredient } from "../pilot";
 import { stepParts, stepText, tokenOf, TOKEN } from "../steps";
 import { tempsIn } from "../units";
 import { utterance, voiceSettings } from "../voiceSettings";
 import { VoiceSettingsPanel } from "./VoiceSettings";
-import { secondsIn, timerName, parseCommand, howMuch, shownName, leftSay, spoken, sayAgain, timeSaid, clock, voiceChoice, setVoiceChoice, isEcho, cutsIn, movesFor, SAY_AGAIN, canSayLine, type VoiceChoice } from "../cook";
+import { secondsIn, timerName, parseCommand, afterYes, howMuch, shownName, leftSay, spoken, sayAgain, timeSaid, clock, voiceChoice, setVoiceChoice, isEcho, cutsIn, movesFor, SAY_AGAIN, canSayLine, type VoiceChoice } from "../cook";
 
 // DT222: how many steps and, when the cook's start is known, how long it took
 export function tookLine(n: number, since?: string, now = Date.now()): string {
@@ -61,7 +62,7 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   const [done, setDone] = useState(steps.length === 0 && !(ticks.size === 0 && items.some((i) => i.grams > 0)));
   // DT251 (0.3.104, board Stories186; Coach Milan 7 November 08:07 to 12:28, Go): Get it ready. A cook that starts at the
   // beginning opens on the foods first: each with its amount, read aloud one at a time; next ticks it and goes on, repeat says
-  // it again, a tap ticks one too. All ticked: All ready, then step 1. Step 1 › skips it at any time.
+  // it again, a tap ticks one too. All ticked: All ready, then step 1. The 1 on top skips it at any time (DT395).
   const readyFoods = items.filter((i) => i.grams > 0);
   const [prep, setPrep] = useState(ticks.size === 0 && readyFoods.length > 0);
   const [put, setPut] = useState<Set<string>>(() => new Set());
@@ -73,14 +74,19 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   const [doneSet, setDoneSet] = useState<Set<number>>(() => new Set(ticks));
   const [voice, setVoice] = useState<VoiceChoice>(voiceChoice());
   const [voicePage, setVoicePage] = useState(false);
-  const [heard, setHeard] = useState<{ said: string; answer: string; chef?: boolean; step?: number; working?: boolean; hint?: string } | null>(null);
+  const [heard, setHeard] = useState<{ said: string; answer: string; chef?: boolean; step?: number; working?: boolean; hint?: string; wake?: boolean } | null>(null);
   const [typed, setTyped] = useState("");
   const asked = useRef<{ role: "cook" | "chef"; text: string }[]>([]);
   const [timers, setTimers] = useState<Timer[]>([]);
   const [now, setNow] = useState(Date.now());
   const [listenNote, setListenNote] = useState("");
   const hasEars = !!Speech();
-  const on = voice === "on";
+  // DT395 (0.4.23, board Stories347): one microphone, in the top right corner, turns voice on and off at one tap. When the dish is
+  // done nothing listens any more; a tap on the microphone there turns it on again
+  const [endOn, setEndOn] = useState(false);
+  useEffect(() => { setHeard(null); if (!done) setEndOn(false); }, [done]);
+  const on = voice === "on" && (!done || endOn), blocked = on && !!listenNote;
+  const [tries, setTries] = useState(0);
   // the newest values, for the speech callbacks
   const live = useRef({ k, m, done, on, steps, items, prep, put, pAt }); live.current = { k, m, done, on, steps, items, prep, put, pAt };
 
@@ -206,9 +212,14 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
     try { const a = await link.look(at); setHeard({ said: w("cookmode.chefLook"), answer: a, chef: true, step: at }); say(a); }
     catch (e: any) { const a = e?.message || w("cookmode.chefMealanCouldnTLook"); setHeard({ said: w("cookmode.chefLook"), answer: a, chef: true, step: at }); say(a); }
   };
+  // DT395 (AC13): Hey Chef and a pause: Yes?, and 8 seconds for the question; then the card goes and it listens on
+  const waiting = !!heard?.wake; const waitRef = useRef(false); waitRef.current = waiting;
+  useEffect(() => { if (!waiting) return; const t = setTimeout(() => setHeard((h) => (h?.wake ? null : h)), 8000); return () => clearTimeout(t); }, [heard, waiting]);
   // what was said
   const hear = (said: string) => {
-    const c = parseCommand(said), { k: at } = live.current;
+    const c = waiting ? afterYes(said) : parseCommand(said), { k: at } = live.current;
+    if (c.kind === "wake") { if (!ask) { const a = w("cookmode.chefCantAnswer"); setHeard({ said, answer: a }); say(a); return; } setHeard({ said, answer: w("cookmode.yes"), wake: true }); say(w("cookmode.yes")); return; }
+    if (live.current.done && (c.kind === "next" || c.kind === "repeat")) { setHeard(null); say(w("cookmode.doneEnjoyYourMeal")); return; }
     if (c.kind === "next") return next();
     if (c.kind === "back") return back();
     if (c.kind === "repeat") return repeat();
@@ -228,7 +239,7 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   // listening: the browser's own speech recognition, started again after each silence while voice is on
   useEffect(() => {
     const S = Speech();
-    if (!on || !S || done) return;
+    if (!on || !S) return;
     let stopped = false, r: any = null;
     const start = () => {
       if (stopped) return;
@@ -240,10 +251,14 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
           // 0.3.54: nothing while the phone speaks; just after, its own words are not the cook's
           // 0.3.55: a command of the cook's cuts in while the phone reads: the reading stops, the command is done
           // DT215 v3: Cut in off in Settings: the phone finishes the sentence first
+          // DT395: a question that starts before Yes? is over is taken too
+          if (waitRef.current && !isEcho(said, v.text)) { v.speaking = false; hearRef.current(said); return; }
           if (v.speaking) { if (!voiceSettings().cutIn || !cutsIn(said, v.text)) return; try { window.speechSynthesis.cancel(); } catch { /* nothing to stop */ } v.speaking = false; v.tail = true; hearRef.current(said); return; }
           if (v.tail && isEcho(said, v.text)) return;
           hearRef.current(said);
         };
+        // DT395: a question that has begun is waited for
+        r.onspeechstart = () => setHeard((h) => (h?.wake ? { ...h } : h));
         r.onerror = (e: any) => { if (e?.error === "not-allowed" || e?.error === "service-not-allowed") { stopped = true; setListenNote(w("cookmode.micBlocked")); } };
         r.onend = () => { if (!stopped) setTimeout(start, 300); };
         r.start(); setListenNote("");
@@ -251,32 +266,52 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
     };
     start();
     return () => { stopped = true; try { r?.stop(); } catch { /* already stopped */ } };
-  }, [on, done]);
+  }, [on, tries]);
   const close = () => { try { window.speechSynthesis?.cancel(); } catch { /* nothing to stop */ } onClose(); };
-  const choose = (v: "on" | "off") => { setVoiceChoice(v); setVoice(v); };
+  const choose = (v: "on" | "off") => { setListenNote(""); setVoiceChoice(v); setVoice(v); };
+  // one tap on, one tap off; blocked by the phone, a tap tries again
+  const tapMic = () => { if (blocked) { setListenNote(""); setTries((n) => n + 1); return; } if (on) return choose("off"); if (done) setEndOn(true); choose("on"); };
+  const mark = (x: string) => `\u0001${x}\u0001`, bold = (t: string) => t.split("\u0001").map((x, j) => (j % 2 ? <b key={j}>{x}</b> : x));
 
   const mvs = done ? [] : movesOf(k), mvNow = mvs[Math.min(m, mvs.length - 1)] ?? steps[k];
   const sec = done || !steps[k] ? null : secondsIn(mvs.length > 1 ? mvNow : steps[k]);
   const name = done || !steps[k] ? "" : timerName(steps[k], k);
   const running = timers.some((t) => !t.rang && t.name === name);
+  const heardCard = heard && (
+    <section className="cook-card cook-heard" aria-live="polite">
+      <small>{heard.chef ? w("cookmode.youAsked") : w("cookmode.youSaid")}</small><b>{heard.said}</b>
+      <small>{heard.chef ? w("cookmode.chefAboutStep", { n: (heard.step ?? k) + 1 }) : w("cookmode.chefCaps")}</small>
+      <b>{heard.working ? w("cookmode.chefMealanIsThinking") : heard.answer}</b>
+      {heard.chef && !heard.working && <small className="muted">{w("cookmode.readAloudNothingOnYour")}</small>}
+      {heard.hint && <small className="muted cook-can-say">{heard.hint}</small>}
+    </section>
+  );
   if (voicePage) return (
     <div className="cook-mode" role="dialog" aria-label={w("cookmode.voiceWhileCooking")}>
-      <div className="cook-top"><button className="pill pill-small" style={{ minHeight: 44 }} onClick={() => setVoicePage(false)}>{w("cookmode.backToCooking")}</button><b className="cook-title">{w("cookmode.voiceWhileCooking")}</b><small className="cook-count">{w("cookmode.nOf", { k: k + 1, n: steps.length })}</small></div>
+      <div className="cook-top"><button className="pill pill-small" style={{ minHeight: 44 }} onClick={() => setVoicePage(false)}>{w("cookmode.backToCooking")}</button><b className="cook-title">{w("cookmode.voiceWhileCooking")}</b>{!prep && !done && <small className="cook-count">{w("cookmode.nOf", { k: k + 1, n: steps.length })}</small>}</div>
       <VoiceSettingsPanel onChange={(o) => setVoice(o ? "on" : "off")} />
     </div>
   );
   return (
     <div className="cook-mode" role="dialog" aria-label={w("cookmode.cookingTitle", { title })}>
-      <div className="cook-top">
+      <div className="cook-top cook-top-mic">
         <button className="pill pill-small" style={{ minHeight: 44 }} onClick={close}>{link.closeLabel ?? w("cookmode.close")}</button>
         <b className="cook-title cook-steps-word">{w("cookmode.steps")}</b>
-        <small className="cook-count">{done ? w("cookmode.doneLow") : prep ? w("cookmode.readyCount") : w("cookmode.nOf", { k: k + 1, n: steps.length })}</small>
+        {/* DT395 (AC1, AC10): the corner; empty in a browser that cannot listen */}
+        {hasEars && <button type="button" className={`cook-mic${on && !blocked ? " on" : ""}`} aria-label={on && !blocked ? w("cookmode.voiceOff") : w("cookmode.voiceOn")} onClick={tapMic}><Mic size={22} aria-hidden="true" /></button>}
       </div>
       {/* DT175a (0.3.18, board Stories123 v2): the bar is the steps, each a button 44 px high: tap to jump, a tick when done */}
       <div className="cook-steps" role="tablist" aria-label={w("cookmode.steps")}>{steps.map((_, j) => { const cur = !done && !prep && j === k, d = doneSet.has(j); return (
         <button key={j} role="tab" aria-selected={cur} aria-label={d ? w("cookmode.stepNDone", { n: j + 1 }) : w("cookmode.stepN", { n: j + 1 })} className={`cook-step-btn${cur ? " on" : ""}${d ? " done" : ""}`} onClick={() => { setDone(false); setPrep(false); go(j); }}>{j + 1}{d && !cur ? " ✓" : ""}</button>); })}</div>
       {/* DT394 (0.4.22, AC10): Steps names the numbers; the recipe's name stands under them, in full */}
       <h2 className="cook-name">{title}</h2>
+      {/* DT395 (AC4 to AC6): one line: who hears the voice, or what can be said; Voice › has all of it and the settings */}
+      <div className="cook-voice-row">
+        <small className="muted" role="status">{!hasEars
+          ? <>{w("cookmode.thisBrowserCanTListen")} {canSpeak() ? w("cookmode.eachStepCanStillBe") : ""}{canSpeak() && <button className="link" onClick={() => choose(on ? "off" : "on")}>{on ? w("cookmode.stopReadingAloud") : w("cookmode.readStepsAloud")}</button>}</>
+          : blocked ? listenNote : on ? bold(w("cookmode.listeningLine", { next: mark(w("cookmode.cmdNext")), back: mark(w("cookmode.cmdBack")), chef: mark(w("cookmode.heyChef")) })) : w("cookmode.whoHears")}</small>
+        {(hasEars || canSpeak()) && <button type="button" className="link cook-voice-link" onClick={() => setVoicePage(true)}>{w("cookmode.voice")}</button>}
+      </div>
       {link.top}
       {timers.length > 0 && (
         <div className="cook-timers" aria-label={w("cookmode.timers")}>
@@ -285,13 +320,6 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
               ⏱ {t.name} {t.rang ? w("cookmode.timerRang") : clock(left)}
             </button>); })}
         </div>
-      )}
-      {voice === null && hasEars && !done && (
-        <section className="cook-card cook-ask">
-          <ChefLine text={chefSay("handsFree")} />
-          <small>{w("cookmode.yourPhoneListensWhileYou")}</small>
-          <div className="button-row"><button className="pill pill-primary" onClick={() => choose("on")}>{w("cookmode.turnVoiceOn")}</button><button className="pill" onClick={() => choose("off")}>{w("cookmode.buttonsOnly")}</button></div>
-        </section>
       )}
       {done ? (
         <>
@@ -302,6 +330,7 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
               ? <small>{tookLine(steps.length, link.since)} {w("cookmode.nowAPhotoOfYourPlate")}</small>
               : <small>{wn("cookmode.allStepsTicked", steps.length)}</small>}
           </section>
+          {heardCard}
           {link.eat ? (<>
             {/* DT222 (0.3.60, board Stories165): the next step is the meal's photo, then Eat; Make is a small link */}
             {link.mealPhoto && (link.mealPhoto.src
@@ -329,8 +358,9 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
           {prep ? (
           <section className="cook-card cook-ready" aria-live="polite">
             {count && <CookCount {...count} />}
-            <div className="cook-ready-top"><small>{w("cookmode.readyHead", { k: Math.min(put.size + 1, readyFoods.length), n: readyFoods.length })}</small>
-              {pAt >= 0 && <button type="button" className="pill pill-small cook-ready-skip" onClick={toSteps}>{w(noSteps ? "cookmode.toDone" : "cookmode.toStep1")}</button>}</div>
+            {/* DT395 (AC11, AC12): it counts the foods and says so; the 1 on top skips the list, so only a dish with no steps has a button */}
+            <div className="cook-ready-top"><small>{wn("cookmode.readyFoods", readyFoods.length, { k: put.size })}</small>
+              {noSteps && pAt >= 0 && <button type="button" className="pill pill-small cook-ready-skip" onClick={toSteps}>{w("cookmode.toDone")}</button>}</div>
             <b className="cook-ready-title">{w("cookmode.readyTitle")}</b>
             <div className="cook-ready-list" role="group" aria-label={w("cookmode.readyTitle")}>
               {readyFoods.map((i, j) => { const isPut = put.has(i.id), cur = j === pAt; return (
@@ -375,17 +405,9 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
           <div className="cook-buttons">
             <button className="pill" disabled={prep ? pAt === 0 : k === 0 && m === 0} onClick={back}>{w("cookmode.back")}</button>
             <button className="pill" onClick={repeat}>{w("cookmode.repeat")}</button>
-            <button className="pill pill-primary" onClick={next}>{prep ? (pAt < 0 ? w("cookmode.toStep1") : w("cookmode.next2")) : k === steps.length - 1 && m >= mvs.length - 1 ? w("cookmode.done") : w("cookmode.next2")}</button>
+            <button className="pill pill-primary" onClick={next}>{prep ? (pAt < 0 ? w(noSteps ? "cookmode.toDone" : "cookmode.toStep1") : w("cookmode.next2")) : k === steps.length - 1 && m >= mvs.length - 1 ? w("cookmode.done") : w("cookmode.next2")}</button>
           </div>
-          {heard && (
-            <section className="cook-card cook-heard" aria-live="polite">
-              <small>{heard.chef ? w("cookmode.youAsked") : w("cookmode.youSaid")}</small><b>{heard.said}</b>
-              <small>{heard.chef ? w("cookmode.chefAboutStep", { n: (heard.step ?? k) + 1 }) : w("cookmode.chefCaps")}</small>
-              <b>{heard.working ? w("cookmode.chefMealanIsThinking") : heard.answer}</b>
-              {heard.chef && !heard.working && <small className="muted">{w("cookmode.readAloudNothingOnYour")}</small>}
-              {heard.hint && <small className="muted cook-can-say">{heard.hint}</small>}
-            </section>
-          )}
+          {heardCard}
           {ask && <form className="cook-card cook-ask-form" onSubmit={(e) => { e.preventDefault(); const q = typed.trim(); if (!q) return; setTyped(""); void askChef(q); }}>
             <label htmlFor="cook-ask-field"><b>{w("cookmode.askChefMealanAboutThis")}</b></label>
             <div className="cook-ask-row">
@@ -393,17 +415,6 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
               <button type="submit" className="pill pill-primary" disabled={!typed.trim() || !!heard?.working}>{w("cookmode.ask")}</button>
             </div>
           </form>}
-          {hasEars ? (
-            <div className="cook-card cook-listen">
-              <span className={`cook-dot ${on ? "on" : ""}`} aria-hidden="true" />
-              <small>{listenNote || (on ? <>{w("cookmode.listeningSay")} <b>{w("cookmode.cmdNext")}</b>, <b>{w("cookmode.cmdBack")}</b>, <b>{w("cookmode.cmdRepeat")}</b>, <b>{w("cookmode.cmdHowMuch")}</b>, <b>{w("cookmode.cmdTimer")}</b>, <b>{w("cookmode.cmdWhatsLeft")}</b>, <b>{w("cookmode.cmdStop")}</b>. {w("cookmode.orAskStartWith")} <b>{w("cookmode.cmdChef")}</b>.</> : w("cookmode.voiceOffTheButtonsWork"))}</small>
-              <button className="pill pill-small" onClick={() => choose(on ? "off" : "on")}>{on ? w("cookmode.voiceOff") : w("cookmode.voiceOn")}</button>
-              {/* DT215 v3 (0.3.66, board Stories162b): Voice › opens Voice while cooking; cooking waits where it was */}
-              <button className="link cook-voice-link" onClick={() => setVoicePage(true)}>{w("cookmode.voice")}</button>
-            </div>
-          ) : (
-            <><small className="muted cook-under">{w("cookmode.thisBrowserCanTListen")} {canSpeak() ? w("cookmode.eachStepCanStillBe") : ""}{canSpeak() && <button className="link" onClick={() => choose(on ? "off" : "on")}>{on ? w("cookmode.stopReadingAloud") : w("cookmode.readStepsAloud")}</button>}</small>{canSpeak() && <button className="link cook-voice-link" onClick={() => setVoicePage(true)}>{w("cookmode.voice")}</button>}</>
-          )}
           <small className="muted cook-under">{w("cookmode.theScreenStaysOn")}{on ? ` ${w("cookmode.eachStepIsReadAloud")}` : ""}</small>
           {link.pair}
           <details className="cook-card cook-foods">

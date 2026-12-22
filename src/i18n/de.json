@@ -29,10 +29,6 @@
       "text": "Hat der Tausch gepasst?|Hat die Beilage gepasst?",
       "checked": true
     },
-    "handsFree": {
-      "text": "Freihändig kochen?",
-      "checked": true
-    },
     "howCooking": {
       "text": "Wie lief das Kochen?",
       "checked": true
@@ -5521,18 +5517,6 @@
       "text": "Stimme beim Kochen",
       "checked": true
     },
-    "cookmode.yourPhoneListensWhileYou": {
-      "text": "Dein Handy hört zu, während du kochst, so kannst du weiter, zurück, nochmal oder wie viel sagen. Dein Browser macht aus deiner Stimme Wörter: In Chrome macht das Google, in Safari Apple. Chef Mealan speichert keine Aufnahmen und schickt nichts an die eigene KI.",
-      "checked": true
-    },
-    "cookmode.turnVoiceOn": {
-      "text": "Stimme einschalten",
-      "checked": true
-    },
-    "cookmode.buttonsOnly": {
-      "text": "Nur Tasten",
-      "checked": true
-    },
     "cookmode.doneEnjoyYourMeal": {
       "text": "Fertig. Guten Appetit.",
       "checked": true
@@ -5571,10 +5555,6 @@
     },
     "cookmode.ask": {
       "text": "Fragen",
-      "checked": true
-    },
-    "cookmode.listeningSay": {
-      "text": "Ich höre zu. Sag",
       "checked": true
     },
     "cookmode.voice": {
@@ -5667,10 +5647,6 @@
     },
     "cookmode.chefMealanIsThinking": {
       "text": "Chef Mealan denkt nach.",
-      "checked": true
-    },
-    "cookmode.voiceOffTheButtonsWork": {
-      "text": "Stimme aus. Die Tasten funktionieren genauso.",
       "checked": true
     },
     "cookmode.voiceOff": {
@@ -14169,10 +14145,6 @@
       "text": "✕ Schließen",
       "checked": true
     },
-    "cookmode.doneLow": {
-      "text": "fertig",
-      "checked": true
-    },
     "cookmode.stepN": {
       "text": "Schritt {n}",
       "checked": true
@@ -14287,10 +14259,6 @@
     },
     "cookmode.cmdStop": {
       "text": "stopp",
-      "checked": true
-    },
-    "cookmode.orAskStartWith": {
-      "text": "Oder frag: beginne mit",
       "checked": true
     },
     "cookmode.cmdChef": {
@@ -19813,14 +19781,6 @@
       "text": "Wann wechseln",
       "checked": true
     },
-    "cookmode.readyCount": {
-      "text": "Alles bereitlegen",
-      "checked": true
-    },
-    "cookmode.readyHead": {
-      "text": "ALLES BEREITLEGEN · {k} VON {n}",
-      "checked": true
-    },
     "cookmode.readyTitle": {
       "text": "Leg dir zurecht, was du brauchst",
       "checked": true
@@ -20330,7 +20290,7 @@
       "checked": true
     },
     "howto.handsFree.s3": {
-      "text": "Tipp auf Stimme einschalten.",
+      "text": "Tipp auf das Mikrofon oben rechts in der Ecke.",
       "checked": true
     },
     "howto.handsFree.s4": {
@@ -23947,6 +23907,42 @@
     },
     "recipes.changeOnlyHint": {
       "text": "Nur für {day}, {meal}. Das Rezept bleibt, wie es ist.",
+      "checked": true
+    },
+    "cookmode.whoHears": {
+      "text": "Google oder Apple macht aus deiner Stimme Wörter.",
+      "checked": true
+    },
+    "cookmode.listeningLine": {
+      "text": "Ich höre zu. Sag {next}, {back} oder {chef} und deine Frage.",
+      "checked": true
+    },
+    "cookmode.heyChef": {
+      "text": "Hey Chef",
+      "checked": true
+    },
+    "cookmode.yes": {
+      "text": "Ja?",
+      "checked": true
+    },
+    "cookmode.whatHappens": {
+      "text": "Was mit meiner Stimme passiert",
+      "checked": true
+    },
+    "cookmode.voiceText": {
+      "text": "Dein Handy hört zu, während du kochst, so kannst du weiter, zurück, nochmal oder wie viel sagen. Dein Browser macht aus deiner Stimme Wörter: In Chrome macht das Google, in Safari Apple. Chef Mealan speichert keine Aufnahmen. Nur eine Frage, die mit Chef oder Koch beginnt, geht an die eigene KI, als Text.",
+      "checked": true
+    },
+    "cookmode.whatICanSay": {
+      "text": "Was ich sagen kann",
+      "checked": true
+    },
+    "cookmode.toAsk": {
+      "text": "Zum Fragen: {chef} und meine Frage, in einem oder nach einer Pause.",
+      "checked": true
+    },
+    "cookmode.readyFoods": {
+      "text": "ALLES BEREITLEGEN · {k} VON {n} LEBENSMITTEL|ALLES BEREITLEGEN · {k} VON {n} LEBENSMITTELN",
       "checked": true
     }
   }

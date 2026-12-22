@@ -70,7 +70,7 @@ const PORT = "3198", B = `http://127.0.0.1:${PORT}`;
     ok(/Kitchen screen/.test(await kp.textContent("body")) && await kp.locator("#kitchen-code").count() === 1, "/cook asks for the code, no sign-in");
     await kp.locator("#kitchen-code").fill(code.toLowerCase()); await kp.getByRole("button", { name: "Join" }).click(); await kp.waitForTimeout(800);
     const kc = kp.locator(".cook-mode");
-    ok(await kc.count() === 1 && /Chicken rice bowl/.test(await kc.locator(".cook-name").textContent()) && /1 of 6/.test(await kc.locator(".cook-count").textContent()), "joined: the recipe on step 1 of 6");
+    ok(await kc.count() === 1 && /Chicken rice bowl/.test(await kc.locator(".cook-name").textContent()) && /1 of 6/.test(await require("./cook-at.cjs")(kc)), "joined: the recipe on step 1 of 6");
     ok(/Rinse 80 g rice/.test(await kc.locator(".cook-text").textContent()), "with the amounts cooked");
     const body = await kp.textContent("body");
     ok(!/kcal|\bPD\b|g protein|Maintain|your goal/i.test(body), "nothing about the person: no kcal, protein, PD or goal: " + (body.match(/kcal|\bPD\b|g protein|Maintain|your goal/i) || [""])[0]);
@@ -82,10 +82,10 @@ const PORT = "3198", B = `http://127.0.0.1:${PORT}`;
     // both move together
     await kc.getByRole("button", { name: "Next ›" }).click(); await kp.waitForTimeout(300);
     await page.waitForTimeout(2600);
-    ok(/2 of 6/.test(await cm.locator(".cook-count").textContent()) && await cm.getByRole("tab", { name: "Step 1, done" }).count() === 1, "Next on the kitchen screen: the phone follows to step 2, step 1 ticked");
+    ok(/2 of 6/.test(await require("./cook-at.cjs")(cm)) && await cm.getByRole("tab", { name: "Step 1, done" }).count() === 1, "Next on the kitchen screen: the phone follows to step 2, step 1 ticked");
     await cm.getByRole("tab", { name: "Step 4" }).click(); await page.waitForTimeout(400);
     await kp.waitForTimeout(2600);
-    ok(/4 of 6/.test(await kc.locator(".cook-count").textContent()), "a step tapped on the phone: the kitchen screen follows to step 4");
+    ok(/4 of 6/.test(await require("./cook-at.cjs")(kc)), "a step tapped on the phone: the kitchen screen follows to step 4");
     ok(/step 4 of 6/.test(await cm.locator(".cook-link").textContent()), "the line says step 4");
     // Chef, look: one photo with the step
     let looked = null;

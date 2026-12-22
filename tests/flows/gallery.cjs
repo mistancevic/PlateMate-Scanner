@@ -98,7 +98,7 @@ const me = (k) => ({ by: "me", step: STEPS[k] });
     // a photo taken while cooking stays with the cook
     await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1300);
     const cm = page.locator(".cook-mode"); await cm.waitFor({ timeout: 8000 });
-    for (const n of ["Buttons only", "Step 1 ›"]) { const x = cm.getByRole("button", { name: n, exact: true }); if (await x.count()) { await x.click(); await page.waitForTimeout(300); } }
+    await require("./ready.cjs")(page);
     // changed by DT312 (0.3.201): the Make page is gone; a step's photo is taken in the cook, on the step
     for (let i = 0; i < 2; i++) { await cm.getByRole("button", { name: /^Next ›$/ }).click(); await page.waitForTimeout(300); }
     await cm.locator(".cook-add-pic").click(); await cm.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: png(90) }); await page.waitForTimeout(900);

@@ -19,7 +19,7 @@ export function usePhoneVoices(): PhoneVoice[] {
 }
 
 export function VoiceSettingsPanel({ onChange }: { onChange?: (on: boolean, s: VS) => void }) {
-  const [on, setOn] = useState(() => voiceChoice() !== "off");
+  const [on, setOn] = useState(() => voiceChoice() === "on");
   const [s, setS] = useState<VS>(() => voiceSettings());
   const [all, setAll] = useState(false);
   const voices = usePhoneVoices();
@@ -29,6 +29,13 @@ export function VoiceSettingsPanel({ onChange }: { onChange?: (on: boolean, s: V
   const shown = all ? voices : voices.slice(0, 5);
   return (
     <div className="voice-settings">
+      {/* DT395 (0.4.23, AC5): what happens with my voice, and all I can say; it stood on a card before the steps */}
+      {typeof window !== "undefined" && !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition) && <>
+        <section className="card vs-card vs-hears" aria-label={w("cookmode.whatHappens")}><b>{w("cookmode.whatHappens")}</b><small className="muted">{w("cookmode.voiceText")}</small></section>
+        <section className="card vs-card vs-say" aria-label={w("cookmode.whatICanSay")}><b>{w("cookmode.whatICanSay")}</b>
+          <small className="muted">{(["cmdNext", "cmdBack", "cmdRepeat", "cmdHowMuch", "cmdTimer", "cmdWhatsLeft", "cmdStop"] as const).map((x, j) => <span key={x}>{j ? ", " : ""}<b>{w(`cookmode.${x}`)}</b></span>)}.</small>
+          <small className="muted">{w("cookmode.toAsk", { chef: "\u0001" }).split("\u0001").map((x, j) => <span key={j}>{j ? <b>{w("cookmode.heyChef")}</b> : null}{x}</span>)}</small></section>
+      </>}
       <section className="card vs-card" aria-label={w("voice.readAloud")}>
         <b>{w("voice.readAloud")}</b>
         <div className="button-row" role="radiogroup" aria-label={w("voice.readAloud")}>
@@ -71,7 +78,7 @@ export function VoiceSettingsPanel({ onChange }: { onChange?: (on: boolean, s: V
 // Settings: how the app works for you, on this phone. A list like Me; the parts not built yet show, marked Coming soon.
 export function SettingsList({ open }: { open: (id: "voice" | "language") => void }) {
   const voices = usePhoneVoices();
-  const on = voiceChoice() !== "off";
+  const on = voiceChoice() === "on";
   const lang = useLang();
   return (
     <div className="menu-list me-rows settings-rows">

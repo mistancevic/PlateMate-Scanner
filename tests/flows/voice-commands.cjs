@@ -48,7 +48,7 @@ const DE = ["Schneide die [[i:i1|Zwiebel]] in dünne Halbringe und brate sie 10 
     await hear(page, "šta je ostalo");
     ok(/^Posle ovog još 1 korak\. Sledeći:/.test(await answer(page)), "šta je ostalo says what is left: " + await answer(page));
     await hear(page, "idi na korak dva");
-    ok(/2 od 2/.test(await cm.locator(".cook-count").textContent()), "idi na korak dva goes to step 2");
+    ok(/2 of 2/.test(await require("./cook-at.cjs")(cm)), "idi na korak dva goes to step 2");
     await page.context().close();
 
     page = await open("de", DE);
@@ -62,7 +62,7 @@ const DE = ["Schneide die [[i:i1|Zwiebel]] in dünne Halbringe und brate sie 10 
     await hear(page, "was fehlt noch");
     ok(/^Danach noch 1 Schritt\. Als Nächstes:/.test(await answer(page)), "was fehlt noch: " + await answer(page));
     await hear(page, "Schritt 2");
-    ok(/2 von 2/.test(await cd.locator(".cook-count").textContent()), "Schritt 2 goes to step 2");
+    ok(/2 of 2/.test(await require("./cook-at.cjs")(cd)), "Schritt 2 goes to step 2");
     await page.context().close();
   } finally { await b.close(); server.kill(); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));

@@ -71,9 +71,9 @@ const PORT = "3195", B = `http://127.0.0.1:${PORT}`;
     // DT211 v8 (0.3.53): Prepare it in the recipe's Steps block opens cook mode
     await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
     const cm = page.locator(".cook-mode"); await require("./ready.cjs")(page);
-    await cm.getByRole("button", { name: "Turn voice on" }).click(); await page.waitForTimeout(300);
+    await cm.getByRole("button", { name: "Voice on" }).click(); await page.waitForTimeout(300);
     await say("next"); await say("next"); await say("next");
-    ok(/4 of 6/.test(await cm.locator(".cook-count").textContent()), "on step 4");
+    ok(/4 of 6/.test(await require("./cook-at.cjs")(cm)), "on step 4");
     // a question without Chef stays on the phone
     await say("I only have 120 g chicken");
     ok(asked === null && /Sorry, say that again\?/.test(await cm.locator(".cook-heard").textContent()) && /Start with Chef/.test(await cm.locator(".cook-can-say").textContent()), "said without Chef: nothing sent; the screen says to start with Chef (DT221: small, under Sorry, say that again?)");
@@ -85,7 +85,7 @@ const PORT = "3195", B = `http://127.0.0.1:${PORT}`;
     const heard = await cm.locator(".cook-heard").textContent();
     ok(/YOU ASKED/.test(heard) && /CHEF MEALAN, ABOUT STEP 4/.test(heard) && /27 g protein instead of 36/.test(heard) && /Nothing on your plate changes/.test(heard), "the answer shows under the step, about step 4");
     ok((await page.evaluate(() => window.__spoken.at(-1))) === "Fry them the same way; thinner strips may need only five minutes, until no pink is left. Your bowl then has about 27 g protein instead of 36.", "and is read aloud");
-    ok(/4 of 6/.test(await cm.locator(".cook-count").textContent()) && await page.locator(".mk-check").count() === 0, "the step stays as it was (DT312: the Make page's list under the cook is gone; the amounts are in the question sent, checked above)");
+    ok(/4 of 6/.test(await require("./cook-at.cjs")(cm)) && await page.locator(".mk-check").count() === 0, "the step stays as it was (DT312: the Make page's list under the cook is gone; the amounts are in the question sent, checked above)");
     // typed, with voice off
     await cm.getByRole("button", { name: "Voice off" }).click(); await page.waitForTimeout(200);
     asked = null;
