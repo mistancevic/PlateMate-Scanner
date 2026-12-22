@@ -2,7 +2,7 @@
  "id": "DT386",
  "title": "One meal, one page: a tap on a meal opens the meal itself",
  "short": "A meal with no recipe opens on the Plate, with no sheet, and it is the meal itself, not a copy. A meal with a recipe opens the same page from Today and from the Plan",
- "rel": "Opened 20 December 2026, 15:45. Drawn 22 December 2026 on main 0.4.20. No Go yet. One Go, one release: 0.4.21",
+ "rel": "Opened 20 December 2026, 15:45. Drawn 22 December 2026 on main 0.4.20. Go 22 December 2026, 13:20. Built as 0.4.21, merged into main",
  "story": "When I tap a meal of my day, I want to land on that meal, so that what I change there is changed in my day, and I never have two of it.",
  "ac": [
   {

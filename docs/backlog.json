@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.21",
     "0.4.20",
     "0.4.19",
     "0.4.18",
@@ -435,6 +436,7 @@
       "story": "When I leave a plate or change a recipe for one meal, I want My recipes to hold only what I put there, and nothing I make to get lost, so that I find my recipes and my plates.",
       "why": "Coach Milan, 21 December 2026, 10:08: rows 11, 12 and 13 of DT385 may be moved out as a separate ticket; DT385 is already a big one. The rule is his of 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there.",
       "open": [
+        "0.4.21 (DT386): a meal opened from its slot leaves no Draft any more. The Drafts that earlier double openings left are still in My recipes; what happens to them is this ticket.",
         "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
       ],
       "board": "Stories343",
@@ -846,10 +848,12 @@
       "id": "DT386",
       "title": "One meal, one page: a tap on a meal opens the meal itself",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
       "story": "When I tap a meal of my day, I want to land on that meal, so that what I change there is changed in my day, and I never have two of it.",
       "why": "Coach Milan, 20 December 2026, 15:37, on B187's screen 3d: this is not clear to me; what kind of page is this; should this be the Plate with all the info of the meal and the Plan? 15:45: own ticket.",
       "open": [
+        "Go 22 December 2026, 13:20 (Coach Milan). Built as 0.4.21 (merge 90abf75cc3): src/slotPlate.ts (the meal of a slot on the Plate), App.tsx (openInSlot), JourneyScreen.tsx, PlanScreen.tsx, HomeScreen.tsx, RecipesScreen.tsx, RecipePage.tsx, planned.ts, clock.ts. Product model 3.11 written first. Checks Full: 980 unit tests, with an account in memory and a state stored by 0.4.20, the build, 287 walkthroughs. New walkthrough: dt386-one-meal.",
+        "Found and repaired in it: my portion of a recipe that makes several, planned from its page, got the numbers of another portion at the next look; and a portion put in the plan from the Plate counted as a share of itself once its time had passed.",
         "22 December 2026, 13:10, Coach Milan: How do you feel after it? is a question for the day and the Plan, not the Plate or the recipe. So the page of a meal I ate is not in this ticket. Row 3: the PD in the Plan and on the Plate differ (12.6 and 12.7); drawn as one PD for one meal, AC13.",
         "22 December 2026, drawn on main 0.4.20: board Stories346, canvas Page 6, y 518127. 08:03, Coach Milan: draw DT386, but for me already it works that way, only dinner had a sheet in between. Found while drawing: the sheet comes only for a meal with no recipe, and behind it the Plate gets a copy: opening the same dinner twice leaves a Draft of it in My recipes, and a change counts only after Put it in today's dinner. The board: the meal itself opens on the Plate; a planned recipe has one page from Today and the Plan; a recipe that makes several keeps its slot. AC1 to AC12, product model 3.11 proposed (R6, R11), checks Full, 0.4.21. Waits for his look, then the Go. The page of a meal I ate is proposed as a ticket of its own; he has not answered yet.",
         "22 December 2026, found while checking 0.4.20, the same in 0.4.19: a recipe that makes several, opened from its slot of today and put on the Plate, forgets the slot. Cooked, it stands on Today a second time as Ready to eat with I ate it, while the slot still says Planned. Also: a dish cooked for a slot still ahead shows the tile, not the recipe's photo, until its time passes. Neither is drawn.",
@@ -859,7 +863,8 @@
         "21 December 2026, 16:29 to 16:36, Coach Milan on DT385's old row 6: do we need this sheet to pop up? Simply open the screen that is either the plate or the recipe, and everything further is there. So a tap on a meal in the Plan opens the Plate (a meal with no recipe behind it) or the recipe's page; the sheet goes; Make it on the Plate goes with it; Save in My recipes is the Recipe row at the end of the Plate (DT385, Make a recipe ›); Swap needs a home, proposed in the Plan block's sheet; a plate that was open goes to Saved for later, as today. DT385's row 6, a meal of my day becomes a recipe, moved here. Draw it next, after DT385."
       ],
       "board": "Stories346",
-      "where": "Page 6"
+      "where": "Page 6",
+      "version": "0.4.21"
     },
     {
       "id": "B188",
