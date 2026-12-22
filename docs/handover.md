@@ -91,7 +91,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 22 December 2026, 17:24 (DT394 changed at 1f, DT395 drawn; both wait for a Go; no code)
+## State, 22 December 2026, 17:15 (DT394 changed at 1f, DT395 drawn; both wait for a Go; no code)
 
 - 17:10, his words on DT394 1f: no line that the last time was 8, because 6 this time would be one more thing to edit; the log is on the page. So the count belongs to one cook, Prepare it opens with what the recipe makes, and the row in Every time you ate it says cooked for 8. A count stored by 0.4.21 stays stored and is not read. The shopping list then buys whole batches (it read the count set on the page).
 - The log is not lost: Every time you ate it (EatLog in YourCooks.tsx) stands under Edit recipe and shows once the recipe was eaten.
