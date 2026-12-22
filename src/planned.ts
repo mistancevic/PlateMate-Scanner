@@ -34,7 +34,7 @@ export type PlannedMeal = { title: string; kcal: number; protein: number; source
   // DT386 (0.4.21, src/slotPlate.ts): a recipe changed on the Plate for this meal only: its foods are what I eat of it, and an edit
   // of the recipe leaves it alone. The number is how many of the recipe's portions it stands for
   own?: number };
-export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number; cooked?: string };
+export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number; cooked?: string; own?: number };
 export type Planned = Record<string, Record<string, PlannedMeal>>; // by date (ymd), then by slot id
 
 const KEY = "chefmealan-planned";
@@ -44,6 +44,11 @@ export const storePlanned = (p: Planned) => { try { localStorage.setItem(KEY, JS
 // fritter the recipe counts at 650); read again, it counts one of what the recipe makes, as every screen now does
 export const itemsSig = (items: Ingredient[] | undefined) => (items ?? []).map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
 const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const isShareOf = (items: Ingredient[] | undefined, whole: Ingredient[]): boolean => {
+  if (!items?.length || items.length !== whole.length) return false;
+  const g = (xs: Ingredient[]) => xs.reduce((n, i) => n + i.grams, 0), k = g(whole) > 0 ? g(items) / g(whole) : 1;
+  return k > 0 && k < 0.97 && items.every((x, i) => x.food.id === whole[i].food.id && Math.abs(x.grams - whole[i].grams * k) <= Math.max(1, whole[i].grams * k * 0.03));
+};
 export function refreshPlanned(p: Planned, meals: Meal[], today = localDay()): Planned {
   const byId = new Map(meals.map((m) => [m.id, m]));
   let changed = false;
@@ -57,6 +62,14 @@ export function refreshPlanned(p: Planned, meals: Meal[], today = localDay()): P
       // 0.2.121: a recipe edited after it was planned (egg whites out, cheese in): today's and later slots that still hold it as
       // planned take the recipe as it is now, at the same amount. A slot changed for one day, a past day or a skipped one stay.
       const rec = m.mealId ? byId.get(m.mealId) : undefined;
+      // DT386 (0.4.21): my portion of a recipe that makes several, planned from its page (DT385): its foods are my share, with no
+      // count and no sig. It is what I planned, so it stays. 0.4.20 read it as an old meal and gave it the recipe's count and
+      // another energy; that is put back from its foods
+      if (rec && !m.sig && servingsOf(rec) > 1 && isShareOf(m.items, rec.items)) {
+        if (!m.servings) { next[date][slot] = m; continue; }
+        const { servings: _s, unit: _u, amount: _a, usual: _w, ...own } = m, t = aggregate(own.items!); void _s; void _u; void _a; void _w;
+        next[date][slot] = { ...own, kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0) }; changed = true; continue;
+      }
       if (rec && m.items?.length && date >= today && !m.skipped && !m.note) {
         const sigNow = itemsSig(fromMeal(rec, m.source).items);
         const asPlanned = m.sig ?? (m.items.some((i) => i.dish) || m.source === "plate" ? null : itemsSig(m.items));
@@ -102,7 +115,7 @@ function withoutTwice(m: PlannedMeal): PlannedMeal {
 const oneDish = (m: PlannedMeal): { d: PlannedDish; items: Ingredient[] } => {
   const { dishes: _d, ...plain } = m; void _d;
   const items = plannedPortion(plain, "dish", "")?.items.map((i) => ({ ...i, grams: Math.round(i.grams * 10) / 10 })) ?? [];
-  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), ...(m.cooked ? { cooked: m.cooked } : {}), n: items.length }, items };
+  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), ...(m.cooked ? { cooked: m.cooked } : {}), ...(m.own ? { own: m.own } : {}), n: items.length }, items };
 };
 export const dishTitle = (ds: { title: string }[]) => ds.map((d) => d.title).join(" + ");
 export function dishItems(m: PlannedMeal, k: number): Ingredient[] {
@@ -122,7 +135,7 @@ export function withoutDish(m: PlannedMeal, k: number): PlannedMeal | null {
   const ds = m.dishes ?? []; if (!ds[k]) return m;
   const left = ds.map((d, j) => ({ d, items: dishItems(m, j) })).filter((_, j) => j !== k);
   if (!left.length) return null;
-  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
+  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(d.own ? { own: d.own } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
   return ofDishes(left.map((x) => x.d), left.flatMap((x) => x.items));
 }
 // put a meal in a slot, or empty it with null; a date with nothing left disappears
@@ -139,7 +152,11 @@ export function withPlanned(p: Planned, date: string, slotId: string, meal: Plan
 export function plannedPortion(m: PlannedMeal, id: string, savedAt: string): Meal | null {
   if (!m.items?.length) return null;
   const weight = m.items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
-  const ratio = (m.servings && m.servings > 1 ? 1 / m.servings : m.portion && weight > 0 ? Math.min(1, m.portion / weight) : 1) * (m.amount ?? 1);
+  // DT386 (0.4.21): foods that already are my portion, next to the recipe's count (a dish of a bigger recipe put in the plan from the
+  // Plate): the numbers the plan shows say so. Until 0.4.20 the clock counted a share of them, a quarter of my dinner
+  const batch = !!m.servings && m.servings > 1, k0 = batch ? aggregate(m.items).calories ?? 0 : 0, near = (x: number) => Math.abs(x - m.kcal) <= Math.max(2, m.kcal * 0.03);
+  const mine = batch && !near((k0 / m.servings!) * (m.amount ?? 1)) && near(k0);
+  const ratio = mine ? 1 : (batch ? 1 / m.servings! : m.portion && weight > 0 ? Math.min(1, m.portion / weight) : 1) * (m.amount ?? 1);
   // DT76: a meal cooked as one portion and fitted to another amount keeps eggs and bananas whole (3¾ eggs is 4); a share
   // of a batch recipe stays a share. The plan counts the meal at these grams (fitPortions, usualPortions).
   const whole = !!m.amount && m.amount !== 1 && !(m.servings && m.servings > 1);

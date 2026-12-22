@@ -2756,10 +2756,12 @@ export default function App() {
     renameMeal: (id: string, title: string) => {
       const t = title.trim(); if (!t) return;
       setState((s) => ({ ...s, meals: s.meals.map((m) => (m.id === id ? { ...m, title: t } : m)) }));
+      // DT386: a meal I named myself in its slot keeps my name
+      const old = stateRef.current.meals.find((m) => m.id === id)?.title, its = (m: { mealId?: string; title: string }) => m.mealId === id && m.title !== t && (!old || m.title === old);
       let next = planned, changed = false;
-      for (const [date, day] of Object.entries(planned)) for (const [slot, m] of Object.entries(day)) if (m.mealId === id && m.title !== t) { next = withPlanned(next, date, slot, { ...m, title: t }); changed = true; }
+      for (const [date, day] of Object.entries(planned)) for (const [slot, m] of Object.entries(day)) if (its(m)) { next = withPlanned(next, date, slot, { ...m, title: t }); changed = true; }
         // 0.3.157: a dish of a meal that holds more than one takes the new name too
-        else if (m.dishes?.some((d) => d.mealId === id && d.title !== t)) { const ds = m.dishes.map((d) => (d.mealId === id ? { ...d, title: t } : d)); next = withPlanned(next, date, slot, { ...m, dishes: ds, title: dishTitle(ds) }); changed = true; }
+        else if (m.dishes?.some(its)) { const ds = m.dishes.map((d) => (its(d) ? { ...d, title: t } : d)); next = withPlanned(next, date, slot, { ...m, dishes: ds, title: dishTitle(ds) }); changed = true; }
       if (changed) { storePlanned(next); setPlannedState(next); }
     },
     // from the latest state, so several fills in one go (Put them in the plan, 0.2.4) all land
@@ -2798,7 +2800,8 @@ export default function App() {
         if (!own) startNewPlate({ did: "dish", dish: held.title, join: plateOfSlot(held, s.meals, uid).map((i) => ({ ...i, id: uid() })), quiet: true });
         const had = dishesOf(s.feedback, date, slotId, null).length;
         setState((x) => placeSlot(x, { date, slotId }, held, had, uid));
-        setPlateRecipeId(null); setPlateKey((k) => k + 1); setKind("meal");
+        // taken out of its slot again, it is still that recipe on the Plate
+        setPlateRecipeId(held.mealId && s.meals.some((m) => m.id === held.mealId) ? held.mealId : null); setPlateKey((k) => k + 1); setKind("meal");
       }
       const today = date === ymd(new Date());
       setFilling(null); setPickState(today ? `meal:${slotId}` : null); setState((x) => ({ ...x, pick: today ? `meal:${slotId}` : null }));

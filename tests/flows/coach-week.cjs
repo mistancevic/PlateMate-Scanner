@@ -36,8 +36,8 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
   // CW7: skip on purpose
   const snack = page.locator(".today-row").filter({ hasText: "Cottage cheese" });
   // Changed by DT373 (0.4.7): the row opens the meal; Skip it today is there, and the row says Skipped on purpose, with Undo
-  await snack.locator(".today-row-text").click(); await page.waitForTimeout(800);
-  await page.locator(".rq-slot").getByRole("button", { name: "Skip it today" }).click(); await page.waitForTimeout(700);
+  // Changed by DT386 (0.4.21): Skip it today left the recipe's page with its slot card; a meal skipped before keeps its row and its Undo
+  await page.evaluate((t) => { const k = "chefmealan-planned", p = JSON.parse(localStorage.getItem(k)); p[t].snack.skipped = true; localStorage.setItem(k, JSON.stringify(p)); }, today); await page.reload(); await page.waitForTimeout(1400);
   ok(/Skipped on purpose/.test(await snack.textContent()) && await snack.getByRole("button", { name: "Undo" }).count() === 1, "Skip: the row says Skipped on purpose, with Undo");
   ok(await page.evaluate((t) => JSON.parse(localStorage.getItem("chefmealan-planned"))[t].snack.skipped === true, today), "the skip is kept with the plan");
   await snack.getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(300);

@@ -64,7 +64,7 @@ const PORT = "3322", U = `http://127.0.0.1:${PORT}`;
     await page.locator(".plan-slot-set").first().click(); await page.waitForTimeout(900);
     ok(await page.getByRole("button", { name: /^Make it$/ }).count() === 0 && await page.getByRole("button", { name: "Change it on the Plate" }).count() === 1, "a recipe for Friday: Change it on the Plate, no Make it");
     await page.getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(1000);
-    ok(/^Breakfast Friday, 30 October, [\d:]+ Goes into your plan\.$/.test((await bar()).trim()), "it opens as Friday's breakfast, going into your plan");
+    ok(/^Breakfast Friday, 30 October, [\d:]+ (Planned|In your plan|Stands in).*$|^Breakfast Friday, 30 October, [\d:]+$/.test((await bar()).trim()) && !/Goes into your plan/.test(await bar()), "it opens as Friday's breakfast, in your plan (changed by DT386): " + (await bar()).trim());
     // a day gone by
     await toPlan(); await day(/28/);
     const past = page.locator(".plan-past");

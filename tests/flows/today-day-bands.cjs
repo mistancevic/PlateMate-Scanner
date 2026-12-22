@@ -69,10 +69,10 @@ const U = "http://127.0.0.1:3240";
     // ---- 19:00: Skip it today, inside the meal, closes dinner on purpose; at 21:40 it stays skipped ----
     const p2 = await open("2026-10-19T17:00:00Z");
     ok(await p2.locator(".today-row.is-eaten").count() === 2 && await p2.locator(".today-row.is-planned").count() === 1, "19:00: breakfast and lunch count, dinner is ahead");
-    await p2.locator(".today-row").filter({ hasText: /^Dinner, 20:00/ }).locator(".today-row-text").click(); await p2.waitForTimeout(800);
-    await p2.locator(".rq-slot").getByRole("button", { name: "Skip it today" }).click(); await p2.waitForTimeout(700);
+    // changed by DT386 (0.4.21): Skip it today left the page with its slot card; a dinner skipped before keeps its words and its Undo
+    await p2.evaluate(() => { const k = "chefmealan-planned", p = JSON.parse(localStorage.getItem(k)); p["2026-10-19"].dinner.skipped = true; localStorage.setItem(k, JSON.stringify(p)); }); await p2.reload(); await p2.waitForTimeout(1500);
     const dRow = p2.locator(".today-row").filter({ hasText: /^Dinner, 20:00/ }).first();
-    ok(/Skipped on purpose/.test(await dRow.innerText()) && await dRow.getByRole("button", { name: "Undo" }).count() === 1 && await p2.locator(".today-row.is-eaten").count() === 2, "Skip it today: dinner is skipped on purpose, with Undo");
+    ok(/Skipped on purpose/.test(await dRow.innerText()) && await dRow.getByRole("button", { name: "Undo" }).count() === 1 && await p2.locator(".today-row.is-eaten").count() === 2, "a dinner skipped before is skipped on purpose, with Undo");
     await p2.clock.setFixedTime(new Date("2026-10-19T19:40:00Z")); await p2.evaluate(() => window.dispatchEvent(new Event("focus"))); await p2.waitForTimeout(900);
     ok(/Skipped on purpose/.test(await dRow.innerText()) && await p2.locator(".today-row.is-eaten").count() === 2, "21:40: a skipped dinner does not count");
     // ---- DS6 M, changed by DT373: one block, Today's meals, its heading inside; no Next card, no day cards ----

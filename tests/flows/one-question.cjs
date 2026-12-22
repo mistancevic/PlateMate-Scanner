@@ -13,7 +13,9 @@ const seedRec = (sd) => { sd.meals = [{ id: "r1", title: "Chicken and rice bowl"
 const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const toRecipe = async (p) => { await h.tab(p, "Recipes"); await p.locator(".recipe-tile").first().click(); await p.waitForTimeout(800); };
-  const change = async (p) => { await require("./on-plate.cjs")(p); };
+  // Changed by DT386 (0.4.21, board Stories346; model 3.11): the recipe stays in its slot, so it is on the Plate as that dinner; my foods
+  // put together with it join that dinner, and tapped again the same plate opens
+  const change = async (p) => { await require("./on-plate.cjs")(p, { keep: true }); };
   const say = async (p) => ((await p.locator(".plate-note").first().innerText().catch(() => "")) || "").replace(/\s+/g, " ").replace(/^CHEF MEALAN\s*/i, "").trim();
   const NAME = "Skyr, Oats and 1 more", kept = (s) => s.meals.filter((m) => m.draft && m.title === NAME && m.items.length === 3);
   const calm = async (p) => await p.locator(".plate-ask, .chef-ask, .ask-back, .old-plate").count() === 0 && !/Your plate is not empty|Start a new plate/.test(await h.main(p));
@@ -25,24 +27,25 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0]).join(", ");
   ok(await calm(p) && names(s) === "Rice, Chicken breast" && kept(s).length === 1, "AC10, AC12: a recipe: its own plate at once, no screen; my plate is a Draft in My recipes");
   ok((await say(p)).startsWith(`${NAME} was on your Plate. You put Chicken and rice bowl on the Plate, so this is a new plate. ${NAME} is saved in My recipes as a Draft. No meal and day were chosen for it`), "AC10: the message: " + await say(p));
   await together(p); s = await h.st(p);
-  ok(s.items.length === 5 && s.items.slice(3).every((i) => i.dish && i.dish.title === "Chicken and rice bowl") && !s.items.slice(0, 3).some((i) => i.dish) && !s.oldPlate && !s.title && !kept(s).length, "AC10b: Put them together: the recipe joins my foods as one dish, the plate keeps its name, the Draft copy is gone");
-  await toRecipe(p); await change(p); s = await h.st(p);
-  ok(await calm(p) && names(s) === "Rice, Chicken breast" && s.meals.some((m) => m.draft && m.items.length === 5), "AC10: the recipe again: a new plate at once, and the plate of five foods is a Draft");
+  ok(s.items.length === 5 && !s.oldPlate && !kept(s).length && (await h.plan(p))["2026-11-15"].dinner.items.length === 5 && s.meals.length === 1 && s.meals[0].items.length === 2, "AC10b: Put them together: my foods join that dinner, the Draft copy is gone, the recipe stays");
+  await h.tab(p, "Today"); await p.locator(".today-row").filter({ hasText: "Chicken and rice bowl" }).locator(".today-row-text").click(); await p.waitForTimeout(1200); s = await h.st(p);
+  ok(await calm(p) && s.items.length === 5 && s.meals.length === 1 && !(await say(p)), "DT386: the dinner tapped again: the same plate of five foods, nothing saved, nothing said");
   await p.context().close();
   // the same recipe onto a plate that is it, as it stands: nothing new starts, nothing is saved
   p = await h.open({ foods: [], seed: seedRec }); await toRecipe(p); await change(p); await toRecipe(p); await change(p); s = await h.st(p);
   ok(names(s) === "Rice, Chicken breast" && s.meals.length === 1 && await p.locator(".plate-note").count() === 0, "the same recipe onto its own plate: no second plate, no copy, no message");
   // and another recipe onto it: that plate is my recipe as it stands, so no copy is made of it
-  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = (n) => s.foods.find((x) => x.name.startsWith(n)); s.meals.push({ id: "r2", title: "Oat banana", items: [{ id: "q1", food: f("Oats"), grams: 60, locked: false }, { id: "q2", food: f("Banana"), grams: 120, locked: false }], portion: 180, savedAt: "2026-11-09T10:00:00Z" }); localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
-  await p.goto(h.U + "/my-recipes/r2"); await p.waitForTimeout(1500); await change(p); s = await h.st(p);
-  ok(names(s) === "Oats, Banana" && s.meals.length === 2 && /Chicken and rice bowl was on your Plate\. .*Chicken and rice bowl is saved in My recipes\. /.test(await say(p)) && !/as a Draft/.test(await say(p)), "no second copy: a plate that is my recipe as it stands is already in My recipes, and the message says just that: " + await say(p));
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = (n) => s.foods.find((x) => x.name.startsWith(n)); s.meals.push({ id: "r2", title: "Oat banana", items: [{ id: "q1", food: f("Oats"), grams: 60, locked: false }, { id: "q2", food: f("Banana"), grams: 120, locked: false }], portion: 180, savedAt: "2026-11-09T10:00:00Z" }); localStorage.setItem("platemate-pilot-v1", JSON.stringify(s));
+    const pl = JSON.parse(localStorage.getItem("chefmealan-planned")); pl["2026-11-15"].lunch = undefined; pl["2026-11-16"] = { lunch: { title: "Oat banana", kcal: 1, protein: 1, source: "mine", mealId: "r2", items: s.meals[s.meals.length - 1].items, portion: 180 } }; localStorage.setItem("chefmealan-planned", JSON.stringify(pl)); });
+  await p.goto(h.U + "/plan"); await p.waitForTimeout(1500); await p.locator(".day-strip button").filter({ hasText: "16" }).first().click(); await p.waitForTimeout(500); await p.locator(".plan-slot-set").filter({ hasText: "Oat banana" }).click(); await p.waitForTimeout(900); await p.locator(".rq-slot-change").click(); await p.waitForTimeout(1200); s = await h.st(p);
+  ok(names(s) === "Oats, Banana" && s.meals.length === 2 && !/as a Draft/.test(await say(p)), "no second copy: from one meal of my day to another nothing is saved: " + await say(p));
   await p.context().close();
   // ---- a meal from the Plan
   const sd0 = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "seed.json"), "utf8"));
   const planned = { "2026-11-15": { dinner: { title: "Chicken and rice bowl", kcal: 574, protein: 64, source: "plate", items: bowlItems(sd0), portion: 390 } } };
   p = await h.open({ planned });
   await h.tab(p, "Plan"); await p.getByText("Chicken and rice bowl").first().click(); await p.waitForTimeout(700);
-  await p.locator(".meal-view-make").click(); await p.waitForTimeout(1200); s = await h.st(p);
+  await p.waitForTimeout(700); s = await h.st(p); // DT386: no sheet in between
   ok(await calm(p) && names(s) === "Rice, Chicken breast" && kept(s).length === 1 && /You put Chicken and rice bowl on the Plate/.test(await say(p)) && /Dinner/.test(await h.line(p)), "AC10: a meal from the Plan: on the plate as today's dinner at once, my plate kept: " + await h.line(p));
   await together(p); s = await h.st(p);
   ok(s.items.length === 5 && !kept(s).length && (await h.plan(p))["2026-11-15"]?.dinner, "AC10b: put together: five foods on one plate; the dinner is still in the Plan");

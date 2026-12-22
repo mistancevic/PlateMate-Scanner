@@ -39,7 +39,7 @@ export function recordOfPlanned(m: PlannedMeal, k: number | null, ids: { card: s
   const d = k === null ? null : m.dishes?.[k] ?? null;
   const foods: Ingredient[] = d ? dishItems(m, k!) : plannedPortion(m, ids.meal, at)?.items ?? [];
   const one = d ?? m, items = foods.length ? foods : asOneFood(one.title, one.kcal, one.protein, at), weight = aggregate(items).weight;
-  return { id: ids.card, meal: { id: one.mealId ?? ids.meal, title: one.title, items: structuredClone(items), portion: weight || 1, savedAt: at }, status: "not-used", ...(one.mealId ? { recipeId: one.mealId } : {}),
+  return { id: ids.card, meal: { id: one.mealId ?? ids.meal, title: one.title, items: structuredClone(items), portion: weight || 1, savedAt: at }, status: "not-used", ...(one.mealId ? { recipeId: one.mealId } : {}), ...(one.own ? { own: true as const } : {}),
     taste: "", notes: "", createdAt: at, ...(foods.length ? {} : { gave: { kcal: one.kcal, protein: one.protein } }) };
 }
 // what is left of the plan's meal without that dish: null when the slot is open again

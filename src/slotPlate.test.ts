@@ -3,7 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { aggregate, density, freshState, type Ingredient, type Meal, type PilotState } from "./pilot";
 import { REFERENCE, referenceFood } from "./reference";
-import { STARTERS, batchUse, exactOf, fitOf, fromMeal, refreshPlanned, sumOf, withDish, withPieces, type PlannedMeal } from "./planned";
+import { STARTERS, batchUse, exactOf, fitOf, fromMeal, plannedPortion, refreshPlanned, sumOf, withDish, withoutDish, withPieces, type PlannedMeal } from "./planned";
+import { recordOfPlanned } from "./slotState";
 import { entryOfPlate, entrySig, isRecipeAsIs, openOf, placeSlot, plateOfSlot, recordFollows, syncSlot, plateSigOf } from "./slotPlate";
 import { startNew, together } from "./onePlate";
 
@@ -97,4 +98,27 @@ test("AC13: one PD, from the exact numbers of the foods", () => {
   assert.deepEqual(exactOf({ title: "a", kcal: 640, protein: 52, source: "coach" }), { kcal: 640, protein: 52 });
   assert.deepEqual(exactOf({ ...own, kcal: 300 }), { kcal: 300, protein: own.protein }, "stored numbers that are not its foods' stay");
   assert.equal(openOf(own, { title: "Dinner bowl", items: own.items! }).slot, undefined);
+});
+test("a recipe renamed on its page: the plate that is its meal takes the name, and nothing is mine by that", () => {
+  const s = placeSlot(st(), at, fromMeal(one, "mine"), 0, id), n = syncSlot(s, { [at.date]: { dinner: { ...s.plannedAt!.open!.held, title: "Noon bowl" } } }, id);
+  assert.equal(n.title, "Noon bowl"); assert.equal(n.plannedAt!.open!.sig, plateSigOf(n)); assert.equal(entryOfPlate(n.plannedAt!.open!.held, n.items, n.title, n.meals).title, "Noon bowl");
+});
+test("a meal I changed is counted as mine: two dishes, taken apart, and in its record", () => {
+  const r = rec(), s = placeSlot(st(), at, withPieces(fromMeal(r, "mine"), 1), 0, id), e = entryOfPlate(withPieces(fromMeal(r, "mine"), 1), s.items.map((i, j) => (j ? i : { ...i, grams: 90 })), r.title, s.meals);
+  const both = withDish(e, own); assert.equal(both.dishes![0].own, 1); assert.equal(withoutDish(both, 1)!.own, 1);
+  assert.equal(recordOfPlanned(e, null, { card: "c", meal: "m" }, "").own, true); assert.equal(recordOfPlanned(both, 0, { card: "c", meal: "m" }, "").own, true); assert.equal(recordOfPlanned(own, null, { card: "c", meal: "m" }, "").own, undefined);
+});
+test("my portion of a recipe that makes 4, planned from its page, stays my portion (0.4.20 turned it into another one at the next look)", () => {
+  const r = rec(), share = r.items.map((i) => ({ ...i, grams: i.grams * 0.35 })), m: PlannedMeal = { title: r.title, kcal: kcal(share), protein: Math.round(aggregate(share).protein!), source: "mine", mealId: "r1", items: share, portion: 630 }, p = { [at.date]: { dinner: m } };
+  assert.equal(refreshPlanned(p, [r], at.date), p, "nothing to change");
+  // as 0.4.20 left it in the plan: the count and the numbers of one portion over my foods. The foods are what I planned
+  const f = fromMeal(r, "mine"), broken: PlannedMeal = { ...m, kcal: f.kcal, protein: f.protein, servings: 4, unit: "portions" }, back = refreshPlanned({ [at.date]: { dinner: broken } }, [r], at.date)[at.date].dinner;
+  assert.equal(back.kcal, m.kcal); assert.equal(back.servings, undefined); assert.deepEqual(back.items, share);
+  assert.equal(kcal(plateOfSlot(back, [r], id)), m.kcal);
+  // a recipe planned by its count is not touched
+  const q = { [at.date]: { dinner: withPieces(f, 2) } }; assert.equal(refreshPlanned(q, [r], at.date), q);
+});
+test("a portion's foods next to the recipe's count are counted as they are, not a share of them", () => {
+  const its = rec().items.map((i) => ({ ...i, grams: i.grams / 4 })), old: PlannedMeal = { ...fromMeal(rec(), "mine"), items: its, kcal: kcal(its) };
+  assert.equal(kcal(plannedPortion(old, "x", "")!.items), old.kcal);
 });

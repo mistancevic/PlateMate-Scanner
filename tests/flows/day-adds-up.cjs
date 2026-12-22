@@ -91,9 +91,11 @@ seed.meals = []; seed.items = []; seed.feedback = [];
   const fittedRow = page.locator(".plan-slot-wrap", { hasText: /portions/ }).first();
   const fittedTitle = ((await fittedRow.locator(".plan-slot").first().getAttribute("aria-label")) ?? "").split(", ").slice(1).join(", ");
   await fittedRow.getByRole("button", { name: new RegExp(fittedTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }).first().click(); await page.waitForTimeout(500);
-  const sheet = (await page.locator(".meal-view").count()) ? await txt(".meal-view") : "";
-  ok(/Chef Mealan's starter, [\d½¼¾]+ portions?\. These are the foods to weigh\./.test(sheet) && /\d+ g/.test(sheet), "a fitted starter opens with the foods to weigh: " + sheet.slice(0, 140));
-  await page.locator(".meal-view").getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(300);
+  // changed by DT386 (0.4.21): no sheet; the meal opens on the Plate, at the grams of its fitted portion
+  await page.waitForTimeout(900); { const g = await page.locator('input[aria-label^="Grams of"]').evaluateAll((l) => l.map((x) => +x.value)), pl = await page.evaluate(() => ({ s: JSON.parse(localStorage.getItem("platemate-pilot-v1")), p: JSON.parse(localStorage.getItem("chefmealan-planned")) })), at = pl.s.plannedAt, m = pl.p[at.date][at.slotId];
+    const kcal = pl.s.items.reduce((n, i) => n + i.food.calories * i.grams / 100, 0);
+    ok(await page.locator(".meal-view").count() === 0 && g.length > 0 && m.title === fittedTitle && m.amount !== 1 && Math.abs(kcal - m.kcal) <= 2, `a fitted starter opens with the foods to weigh: ${m.title}, ${m.amount} portions, ${g.join(", ")} g`); }
+  await page.locator('nav.bottom-nav [data-nav="plan"]').click(); await page.waitForTimeout(900);
   await page.getByRole("button", { name: "Make a shopping list" }).click(); await page.waitForTimeout(500);
   const shop = await txt(".sheet");
   ok(!/0 foods/.test(shop) && await page.getByRole("button", { name: /^Make shopping list \d/ }).isEnabled(), "the shopping list has the starters' foods: " + shop.slice(0, 120));

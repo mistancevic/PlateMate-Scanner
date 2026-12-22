@@ -51,12 +51,12 @@ const U = "http://127.0.0.1:3236";
     const card = page.locator(".today-row.is-next");
     ok(await card.locator(".slot-x").count() === 1 && await page.locator("main .pill-wide").count() === 0, "the next meal's row carries its cross; no wide button on Today");
     await card.locator(".today-row-text").click(); await page.waitForTimeout(800);
-    ok(/Breakfast, 07:30 · by the plan · today/.test(await text(page, ".rq-slot")) && await page.getByRole("button", { name: /Today$/ }).first().count() === 1 && /DaaM good protein crêpes/.test(await text(page, "main")), "a tap on the row shows the meal, its slot on top, ‹ Today");
+    ok(/Breakfast\s*Monday, 19 October, 07:30/.test((await page.locator(".rq .plan-block").innerText()).replace(/\s+/g, " ")) && await page.getByRole("button", { name: /Today$/ }).first().count() === 1 && /DaaM good protein crêpes/.test(await text(page, "main")), "a tap on the row shows the meal, its slot in the Plan block (changed by DT386), ‹ Today");
     await page.locator(".rq-back").click(); await page.waitForTimeout(600);
     ok(/^Breakfast, 07:30 · next/.test(await text(page, ".today-row.is-next .today-row-label")), "‹ Today goes back to Today");
     ok(/^Lunch, 13:45/.test(await text(page, ".today-row.is-planned:not(.is-next) .today-row-label")), "today's rows: the slot and its time in the line");
     await card.locator(".today-row-text").click(); await page.waitForTimeout(800);
-    ok(await page.locator(".rq-slot").getByRole("button", { name: "I ate it" }).count() === 0, "B187: no I ate it on its page");
+    ok(await page.locator(".rq").getByRole("button", { name: "I ate it" }).count() === 0, "B187: no I ate it on its page");
     await page.locator(".rq-back").click(); await page.waitForTimeout(500); await at(page, "2026-10-19T07:31:00"); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(800);
     ok(/As planned/.test(await text(page, ".today-row.is-eaten")) && /DaaM good protein crêpes/.test(await text(page, ".today-row.is-eaten")), "07:31: the row says As planned, and nothing was tapped");
     // B139 (0.3.141): today's meals: a tap opens the meal eaten; its recipe is linked there
@@ -71,7 +71,7 @@ const U = "http://127.0.0.1:3236";
     // Plan: the time in the line; a tap shows the meal, ‹ Plan; a swipe right empties
     ok(await page.locator(".plan-slot .plan-time").count() === 0 && /Breakfast, 07:30/.test(await text(page, ".plan-slot-set")), "Plan: the slot's time is in its line, no column");
     await page.locator(".plan-slot-set").first().click(); await page.waitForTimeout(800);
-    ok(/Tuesday's breakfast, 07:30 · in the plan/.test(await text(page, ".rq-slot")) && /Plan/.test(await text(page, ".rq-back")), "a tap on Plan shows the meal, its slot, ‹ Plan");
+    ok(/Breakfast\s*Tuesday, 20 October, 07:30/.test((await page.locator(".rq .plan-block").innerText()).replace(/\s+/g, " ")) && /Plan/.test(await text(page, ".rq-back")), "a tap on Plan shows the meal, its slot, ‹ Plan");
     await page.locator(".rq-back").click(); await page.waitForTimeout(600);
     await swipe(page, page.locator(".plan-slot-set").first(), "right");
     // Changed by story SL2 (Milan 16:03 to 16:11, board SL2): the open slots are in the day's line in the head card at the top

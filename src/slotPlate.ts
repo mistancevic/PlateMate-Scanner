@@ -7,6 +7,7 @@ import { dishItems, dishTitle, fromMeal, itemsSig, plannedPortion, withDish, wit
 import { isDishAsIs } from "./onePlate";
 import { autoTitleOf } from "./plateRecipe";
 import { wholeOnPlate } from "./counted";
+import { optAt } from "./parts";
 
 import { diffLine } from "./recipeDiff";
 import { w } from "./words";
@@ -22,12 +23,8 @@ export const plateSig = (items: Ingredient[], title: string) => `${items.map((i)
 // a planned recipe as its cook wrote it opens its page; changed for this meal only, the meal is not that page any more: it opens on
 // the Plate, where its Recipe row leads to the recipe
 export const isRecipeAsIs = (m: PlannedMeal, rec: Meal | null | undefined) => !!rec && !m.own && !m.dishes?.length && (!m.items?.length || isDishAsIs(m.items, rec.items));
-// what the plan counts of the meal. A meal planned from the Plate before 0.4.17 can hold its portion's foods next to the recipe's
-// count: then the foods are what is eaten, not a share of them
-export function portionOf(m: PlannedMeal): Ingredient[] {
-  const its = plannedPortion(m, "p", "")?.items ?? [], k = (xs: Ingredient[]) => aggregate(xs).calories ?? 0, near = (x: number) => Math.abs(x - m.kcal) <= Math.max(2, m.kcal * 0.03);
-  return its.length && !near(k(its)) && near(k(m.items!)) ? m.items! : its;
-}
+// what the plan counts of the meal
+export const portionOf = (m: PlannedMeal): Ingredient[] => plannedPortion(m, "p", "")?.items ?? [];
 
 // the meal's foods as they stand on the Plate: what I eat of it, at the grams the plan counts. A recipe that makes several stands
 // as my portion of it (1 of 4); a meal of more dishes keeps them apart
@@ -50,11 +47,13 @@ export function plateOfSlot(m: PlannedMeal, meals: Meal[], newId: () => string):
 }
 
 // one meal, or one dish of it, as the plan holds it once its foods or amounts changed on the Plate
-function pieceOf(of: { mealId?: string; source: PlannedMeal["source"]; cooked?: string }, items: Ingredient[], title: string, meals: Meal[]): PlannedMeal {
+function pieceOf(of: { title?: string; items?: Ingredient[]; mealId?: string; source: PlannedMeal["source"]; cooked?: string }, items: Ingredient[], title: string, meals: Meal[]): PlannedMeal {
   const a = aggregate(items), rec = of.mealId ? meals.find((m) => m.id === of.mealId) : undefined, cooked = of.cooked ? { cooked: of.cooked } : {};
   const nums = { kcal: Math.round(a.calories ?? 0), protein: Math.round(a.protein ?? 0), items: clean(items), portion: sum(items) };
+  // a starter of Chef Mealan's stays his while its foods stand as he set them, at any size; changed, it is made on the Plate
+  const his = of.source === "starter" && title === of.title && !!of.items && isDishAsIs(items, of.items);
   // nothing of the recipe is left in it: it is a meal of its own
-  if (!rec || !rec.items.some((r) => items.some((i) => i.food.id === r.food.id))) return { title, ...nums, source: rec ? "plate" : of.source, ...cooked };
+  if (!rec || !rec.items.some((r) => items.some((i) => i.food.id === r.food.id))) return { title, ...nums, source: rec || (of.source === "starter" && !his) ? "plate" : of.source, ...cooked };
   const makes = servingsOf(rec), n = sum(rec.items) > 0 ? (sum(items) / sum(rec.items)) * makes : 1;
   // as the recipe has it, in whole portions: the plan holds the recipe, and follows it
   if (isDishAsIs(items, rec.items) && Math.abs(n - Math.round(n)) < 0.03 && Math.round(n) >= 1 && (makes > 1 || Math.round(n) === 1)) {
@@ -69,12 +68,13 @@ function pieceOf(of: { mealId?: string; source: PlannedMeal["source"]; cooked?: 
 }
 export function entryOfPlate(held: PlannedMeal, items: Ingredient[], title: string, meals: Meal[]): PlannedMeal {
   const late = held.late ? { late: held.late } : {}, name = title.trim() || held.title;
-  if (!held.dishes?.length) return { ...pieceOf(held, items, name, meals), ...late };
+  // a note says how the meal came to be (swapped from a shopping list): it stays with it
+  if (!held.dishes?.length) { const m = pieceOf(held, items, name, meals); return { ...(held.note && !held.own ? { note: held.note } : {}), ...m, ...late }; }
   // more dishes: each stays its own, and foods next to them are one more
   const keys: (string | null)[] = []; for (const i of items) { const k = i.dish?.id ?? null; if (!keys.includes(k)) keys.push(k); }
   const parts = keys.map((k) => { const its = items.filter((i) => (i.dish?.id ?? null) === k);
     const d = k === null ? undefined : held.dishes!.find((x, j) => x.mealId === k || `slot-dish-${j}` === k);
-    return pieceOf(d ?? { source: "plate" }, its, d?.title ?? its[0].dish?.title ?? autoTitleOf(its), meals); });
+    return pieceOf(d ? { ...d, items: dishItems(held, held.dishes!.indexOf(d)) } : { source: "plate" }, its, d?.title ?? its[0].dish?.title ?? autoTitleOf(its), meals); });
   const all = parts.length > 1 ? parts.slice(1).reduce((a, b) => withDish(a, b), parts[0]) : parts[0];
   return { ...all, ...(name !== held.title && name !== dishTitle(held.dishes) ? { title: name } : {}), ...late };
 }
@@ -88,8 +88,9 @@ export type SlotAt = { date: string; slotId: string };
 export const openOf = (held: PlannedMeal, s: Pick<PilotState, "title" | "items">, slot = false) => ({ held: structuredClone(held), sig: plateSigOf(s), entry: entrySig(held), title: held.title, ...(slot ? { slot: true as const } : {}) });
 // the meal goes onto the Plate, in one write; the plan is not touched. had: the dishes eaten there already
 export function placeSlot(s: PilotState, at: SlotAt, held: PlannedMeal, had: number, newId: () => string): PilotState {
-  const items = plateOfSlot(held, s.meals, newId), auto = autoTitleOf(items);
-  const n: PilotState = { ...s, items, title: held.title === auto ? "" : held.title, portion: null, photo: undefined, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, savedPlate: undefined, recorded: undefined, openRecipe: undefined };
+  const items = plateOfSlot(held, s.meals, newId), auto = autoTitleOf(items), rec = held.mealId && !held.own ? s.meals.find((m) => m.id === held.mealId) : undefined;
+  // the foods its recipe says are optional are offered as before, in my share of it
+  const n: PilotState = { ...s, items, title: held.title === auto ? "" : held.title, portion: null, photo: undefined, fromRecipe: undefined, recipeFoods: undefined, optional: rec?.optional?.length ? optAt(rec.optional, sum(items) / (sum(rec.items) || 1), newId) : undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, savedPlate: undefined, recorded: undefined, openRecipe: undefined };
   return { ...n, plannedAt: { date: at.date, slotId: at.slotId, was: null, had, open: openOf(held, n, true) } };
 }
 // The plan changed under the plate (portions fitted to the day, a count, an edit of its recipe, the other phone): the Plate shows
@@ -101,7 +102,11 @@ export function syncSlot(s: PilotState, planned: Planned, newId: () => string): 
   const cur = planned[at.date]?.[at.slotId];
   if (!cur || cur.skipped) return { ...s, plannedAt: undefined };
   if (!at.open) { const same = itemsSig(portionOf(cur)) === itemsSig(s.items); return { ...s, plannedAt: { ...at, open: { ...openOf(cur, s), ...(same ? {} : { sig: "" }) } } }; }
-  if (entrySig(cur) === at.open.entry) return s;
+  if (entrySig(cur) === at.open.entry) {
+    if (cur.title === at.open.title) return s;
+    // its recipe got another name: the meal has it, so the plate too
+    const n = { ...s, title: cur.title }; return { ...n, plannedAt: { ...at, open: { ...at.open, held: { ...at.open.held, title: cur.title }, title: cur.title, sig: plateSigOf(n) } } };
+  }
   if (cur.title !== at.open.title && !(cur.mealId && cur.mealId === at.open.held.mealId)) return { ...s, plannedAt: undefined };
   // the same foods and amounts, counted another way (the cook's record, a note): nothing moves on the Plate
   if (!cur.dishes?.length && itemsSig(portionOf(cur)) === itemsSig(s.items)) return { ...s, plannedAt: { ...at, open: { ...at.open, held: structuredClone(cur), entry: entrySig(cur), title: cur.title } } };

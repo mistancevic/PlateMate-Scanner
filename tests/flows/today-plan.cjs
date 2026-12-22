@@ -60,14 +60,15 @@ seed.items = [];
   ok(rs.length === 2 && /^Lunch, 08:00.* Morning skyr/.test(rs[0]) && /^Dinner, 19:00.* Chicken bowl/.test(rs[1]), "Today's meals shows the day's slots with their meals: " + rs.join(" | "));
   // a row opens the Plate for that slot, in eat mode
   await slotRow(/^Lunch, 08:00/).click(); await page.waitForTimeout(600);
-  if (await page.locator(".rq-slot").count()) { await page.locator(".rq-slot").getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(600); }
+  await page.locator(".rq-slot-change").click(); await page.waitForTimeout(900); // changed by DT386 (0.4.21)
   ok(/^Lunch \w+, \d+ \w+, 08:00$/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*plan\s*/i, "")) && await page.locator(".plan-line .plan-line-x").count() === 0, "changed by DT308.1 and B150: the Plate's line says Lunch, its day and 08:00, with its pencil and no X: " + (await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").replace(/^\s*plan\s*/i, ""));
   ok(await page.locator(".title-input").inputValue() === "Morning skyr", "the meal's name is the title");
   ok(await page.getByRole("button", { name: /Put it in/ }).count() === 0, "no Put it in: this is eating, not planning");
-  // a new name on the Plate reaches the recipe and the slot at once, before anything is saved (Milan, 11 October 2026)
+  // a new name on the Plate reaches the slot at once (Milan, 11 October 2026). Changed by DT386 (model 3.11, R6): in a slot it is for that
+  // meal only, so the recipe keeps its name
   await page.locator(".title-input").click(); await page.keyboard.press("Control+A"); await page.keyboard.type("Skyr at noon", { delay: 20 }); await page.keyboard.press("Enter"); await page.waitForTimeout(300);
   await page.getByRole("button", { name: /^Recipes$/ }).first().click(); await page.waitForTimeout(500);
-  ok(await page.getByRole("button", { name: "Open Skyr at noon" }).count() === 1 && await page.getByRole("button", { name: "Open Morning skyr" }).count() === 0, "Recipes shows the new name");
+  ok(await page.getByRole("button", { name: "Open Skyr at noon" }).count() === 0 && await page.getByRole("button", { name: "Open Morning skyr" }).count() === 1, "Recipes keeps the recipe's name");
   await page.getByRole("button", { name: /^Today$/ }).first().click(); await page.waitForTimeout(500);
   ok(/Skyr at noon/.test(await page.locator(".today-meals").textContent()), "Today's row shows the new name");
   await passes(8, 1); // B187: its time passes, and it counts by itself
@@ -78,7 +79,8 @@ seed.items = [];
   ok(await page.locator(".day-record").count() === 0, "no record yet, a slot is still to come");
   // a meal from outside: the Plate without a slot, saved: extra, Off the plan
   await require("./chef.cjs").toPlate(page, 0); /* changed by DT370 */ await page.waitForTimeout(500);
-  ok(/^Pick a day and a time slot\b/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*plan\s*/i, "")), "changed by DT308.1: the Plate on its own has no meal set");
+  // changed by DT386 (0.4.21): the plate opened for Lunch still is that lunch, counted by the clock; Empty plate starts the next one
+  ok(/^Lunch .*08:00/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*plan\s*/i, "")), "the Plate still is my lunch: " + (await page.locator(".plan-line").innerText()).replace(/\s+/g, " "));
   { const e = page.locator(".plate-empty-link").first(); if (await e.count()) { await e.click(); await page.waitForTimeout(300); await e.click(); await page.waitForTimeout(700); } await page.locator(".title-input").click(); await page.keyboard.press("Control+A"); await page.keyboard.press("Backspace"); await page.keyboard.press("Enter"); await page.waitForTimeout(400); } // the plate opened for Lunch is still there (B187: nothing was tapped to eat it)
   await page.getByRole("button", { name: /^Add$/ }).first().click(); await page.waitForTimeout(300);
   await cook(true);
@@ -92,12 +94,12 @@ seed.items = [];
   await page.getByRole("button", { name: /^Recipes$/ }).first().click(); await page.waitForTimeout(500);
   ok(await page.locator(".recipe-tile").count() >= 1 && await page.locator(".recipe-tile .pill").count() === 0, "a tile has no buttons; the tile itself opens the recipe");
   const meals = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.map((m) => m.title));
-  ok(meals.length === 3 && meals.filter((t) => t === "Skyr at noon").length === 1, "eating a planned recipe as it stands saves no copy; the extra was saved: " + meals.join(", "));
+  ok(meals.length === 3 && meals.filter((t) => t === "Morning skyr").length === 1, "eating a planned recipe as it stands saves no copy; the extra was saved: " + meals.join(", "));
   // DT385: a recipe goes on the Plate from a slot ahead, and today has none left: the next morning
   await page.clock.setSystemTime(new Date(new Date().setHours(30, 0, 0, 0))); await page.evaluate(() => window.dispatchEvent(new Event("focus"))); await page.waitForTimeout(900);
-  await page.locator(".recipe-tile", { hasText: "Skyr at noon" }).click(); await page.waitForTimeout(500);
+  await page.locator(".recipe-tile", { hasText: "Morning skyr" }).click(); await page.waitForTimeout(500);
   await require("./on-plate.cjs")(page); await page.waitForTimeout(600);
-  const head = await page.evaluate(() => { const i = document.querySelector(".title-input"); return i ? "input:" + i.value : "h2:" + (document.querySelector("h2")?.textContent ?? ""); }); ok(/Skyr at noon|Chicken bowl/.test(head), "the Plate opens with the recipe's name: " + head);
+  const head = await page.evaluate(() => { const i = document.querySelector(".title-input"); return i ? "input:" + i.value : "h2:" + (document.querySelector("h2")?.textContent ?? ""); }); ok(/Morning skyr|Chicken bowl/.test(head), "the Plate opens with the recipe's name: " + head);
   ok(await page.getByRole("button", { name: /^(Fit to my target|Make it an? \w+)$/ }).count() === 1, "on the first step, with Fit to my target");
   ok(errs.length === 0, errs.length ? "page errors: " + errs.join(" | ") : "no page errors");
   await b.close(); server.kill();

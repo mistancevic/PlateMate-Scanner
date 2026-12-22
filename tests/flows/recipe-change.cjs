@@ -38,7 +38,7 @@ const PORT = "3306", U = `http://127.0.0.1:${PORT}`;
   await page.locator(".pick-sheet").getByRole("button", { name: /^Skyr breakfast/ }).click(); await page.waitForTimeout(500);
   const bf = page.locator(".plan-slot-wrap").first();
   await bf.getByText("Skyr breakfast").first().click(); await page.waitForTimeout(800);
-  await page.getByRole("button", { name: /^(Make it|Put it on the Plate)$/ }).click(); await page.waitForTimeout(1000);
+  await page.getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(1000); // changed by DT386 (0.4.21)
   const oats = page.getByLabel("Grams of Oats").first();
   await oats.fill("60"); await oats.press("Enter"); await page.waitForTimeout(500);
   // changed by DT312 (0.3.201): the Plate's main step, I ate it › on Today, then the recipe question on the meal's page (How was it? ›)

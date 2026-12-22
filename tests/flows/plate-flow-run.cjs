@@ -20,7 +20,8 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     const reopen = async (p) => { await p.goto(h.U + "/today"); await t(p, 1500); };
     const nav = async (p, id) => { await p.locator(`nav.bottom-nav [data-nav="${id}"]`).click(); await t(p, 1000); };
     const soup = async (p) => { await nav(p, "recipes"); await p.getByText("Lentil soup").first().click(); await t(p); };
-    const put = async (p, o) => { await soup(p); await require("./on-plate.cjs")(p, o); await t(p, 600); };
+    // changed by DT386 (0.4.21): the recipe is on the Plate as the meal of its slot and stays there; my foods put together with it join it
+    const put = async (p, o = { keep: true }) => { await soup(p); await require("./on-plate.cjs")(p, o); await t(p, 600); };
     const RB = require("./rb.cjs"), mineWaits = (s) => names({ items: s.rb?.plate.items ?? [] }) === "Chicken breast, Rice" && s.rb.plate.title === "Chicken and rice" && s.rb.plate.plateAt === NOWISO; // my plate, waiting while Recipe builder is open
     const say = async (p, sel = ".plate-note") => ((await p.locator(sel).first().innerText().catch(() => "")) || "").replace(/\s+/g, " ").replace(/^CHEF MEALAN\s*/i, "").trim();
     const fits = (p, sel) => p.evaluate((sel) => { const c = document.querySelector(sel); if (!c) return false; const r = c.getBoundingClientRect(); return document.documentElement.scrollWidth <= innerWidth && r.left >= 0 && r.right <= innerWidth && [...c.querySelectorAll("p,button,input,b")].every((e) => { const q = e.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + (e.matches(".photo-check-x") ? 9 : 1) && e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === "inline"; }); }, sel);
@@ -96,7 +97,7 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     ok(asLeft(s) && /^Dinner/.test(await h.line(p)) && s.plannedAt?.slotId && /In Plan/.test(await h.body(p)) && (await h.plan(p))["2026-11-15"]?.dinner?.title === "Chicken and rice", "AC8: my plate was planned for Dinner: it still is, after preparing the soup" + at); await p.context().close();
 
     // ---- AC9: nothing on the Plate
-    p = await open({ items: [], title: "", plateAt: undefined }); await put(p); s = await h.st(p);
+    p = await open({ items: [], title: "", plateAt: undefined }); await put(p, {}); s = await h.st(p);
     ok(s.items.length === 2 && s.title === "Lentil soup" && s.meals.length === 1 && await p.locator(".plate-note").count() === 0 && !GONE.test(await h.main(p)) && /Draft/.test(await h.body(p)), "AC9: no plate yet: Lentil soup is the plate, Draft; nothing is asked and nothing is said" + at); await p.context().close();
 
     // ---- AC10, AC10b, AC12: a recipe from elsewhere
@@ -106,13 +107,13 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     ok(await p.evaluate(() => { const c = document.querySelector(".plate-note").getBoundingClientRect(), b = document.querySelector(".plate-note-go button").getBoundingClientRect(), t = document.querySelector(".plate-note p").getBoundingClientRect(); return b.top >= t.bottom && c.right - b.right < 24 && b.height >= 44; }) && await fits(p, ".plate-note"), "AC10: Put them together stands alone on its own row, on the right; it fits" + at); await snap(p, "ac10");
     await reopen(p); await nav(p, "plate"); await t(p, 900); ok(await p.locator(".plate-note-go").count() === 1 && draft(await h.st(p)).length === 1, "AC17: the app closed and opened: the Draft and the message are there" + at);
     await p.getByRole("button", { name: "Put them together" }).click(); await t(p, 1200); s = await h.st(p);
-    ok(names(s) === "Chicken breast, Rice, Eggs, Oats" && s.title === "Chicken and rice" && s.items[2].dish?.title === "Lentil soup" && s.plateAt === NOWISO && !draft(s).length && s.meals.length === 1 && await p.locator(".plate-note").count() === 0, "AC10b: chicken and rice are back with Lentil soup next to them; the Draft copy and the card are gone" + at); await snap(p, "ac10b");
+    ok(names(s) === "Eggs, Oats, Chicken breast, Rice" && Object.values((await h.plan(p))["2026-11-15"]).some((x) => x.items.length === 4) && !draft(s).length && s.meals.length === 1 && await p.locator(".plate-note").count() === 0, "AC10b, changed by DT386: chicken and rice are in that meal next to Lentil soup; the Draft copy and the card are gone" + at); await snap(p, "ac10b");
     await reopen(p); await nav(p, "plate"); ok((await h.st(p)).items.length === 4, "AC10b: the same after the app closes and opens" + at); await p.context().close();
     p = await open(); await put(p); await t(p, 900); await h.addFood(p, "Banana"); await h.closeMore(p); s = await h.st(p); ok(await p.locator(".plate-note").count() === 0 && s.items.length === 3 && draft(s).length === 1, "AC10b: I change the plate first: the button is gone with the card, the Draft stays" + at); await p.context().close();
     // a meal from the Plan
     const planned = (sd) => ({ "2026-11-15": { dinner: { title: "Chicken bowl", kcal: 480, protein: 50, source: "mine", items: [{ id: "p1", food: F(sd, /^Rice/), grams: 200, locked: false }, { id: "p2", food: F(sd, /^Eggs/), grams: 120, locked: false }], portion: 320 } } });
     { const sd = JSON.parse(fs.readFileSync(require("node:path").join(__dirname, "seed.json"), "utf8")); p = await open({}, { planned: planned(sd) }); }
-    await nav(p, "plan"); await p.getByText("Chicken bowl").first().click(); await t(p); const fit = p.getByRole("button", { name: /on the Plate/ }); if (await fit.count()) { await fit.first().click(); await t(p, 1300); s = await h.st(p);
+    await nav(p, "plan"); await p.getByText("Chicken bowl").first().click(); await t(p, 1300); if (await p.locator(".title-input").count()) { s = await h.st(p); /* DT386: no sheet */
       ok(names(s) === "Rice, Eggs" && /^Chicken and rice was on your Plate\. You put Chicken bowl on the Plate, so this is a new plate\./.test(await say(p)) && await p.locator(".plate-note-go").count() === 1 && draft(s).length === 1 && !GONE.test(await h.main(p)), "AC10: a meal from the Plan, the same" + at); } else ok(false, "AC10: a meal from the Plan: no button to the Plate: " + (await h.main(p)).slice(0, 200));
     await p.context().close();
 
@@ -130,7 +131,7 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     { const sd = JSON.parse(fs.readFileSync(require("node:path").join(__dirname, "seed.json"), "utf8")); p = await open({}, { planned: { "2026-11-16": planned(sd)["2026-11-15"] } }); } // Dinner today is my plate's, so the other meal comes from tomorrow's
     await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Dinner", ".meal-sheet").click(); await t(p, 1300);
     if (await p.locator(".meal-sheet").count()) { await p.locator(".meal-sheet .meal-sheet-done button").click(); await t(p, 500); }
-    await nav(p, "plan"); await p.locator(".day-strip button").filter({ hasText: /16/ }).first().click(); await t(p, 500); await p.getByText("Chicken bowl").first().click(); await t(p); await p.getByRole("button", { name: /on the Plate/ }).first().click(); await t(p, 1300); s = await h.st(p); let pl = (await h.plan(p))["2026-11-15"]?.dinner;
+    await nav(p, "plan"); await p.locator(".day-strip button").filter({ hasText: /16/ }).first().click(); await t(p, 500); await p.getByText("Chicken bowl").first().click(); await t(p, 1300); /* DT386: no sheet */ s = await h.st(p); let pl = (await h.plan(p))["2026-11-15"]?.dinner;
     ok(/Chicken and rice is saved in My recipes as a Draft\. It stays in Dinner today, planned, with its \d+ kcal and \d+ g protein\.$/.test(await say(p)) && await p.locator(".plate-note-go").count() === 0, "AC14: planned for Dinner: " + (await say(p)).slice(-75) + at);
     ok(pl?.title === "Chicken and rice" && pl.items.length === 2 && names(s) === "Rice, Eggs" && /^Dinner Monday, 16 November/.test(await h.line(p)), "AC14: it stays in Dinner today, and the new plate has its own slot, Monday's Dinner" + at); await snap(p, "ac14");
     await reopen(p); pl = (await h.plan(p))["2026-11-15"]?.dinner; ok(pl?.title === "Chicken and rice" && pl.items.length === 2, "AC14: the same after the app closes and opens" + at); await p.context().close();

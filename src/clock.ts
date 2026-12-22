@@ -186,9 +186,10 @@ export function cookedInSlot(s: PilotState, entry: PlannedMeal | null | undefine
   const k = dishOfCook(entry, cook, x.mine), was = entry && k !== null ? (k < 0 ? entry.cooked : entry.dishes![k].cooked) : undefined, rec = was ? s.feedback.find((f) => f.id === was && waitsFor(f)) : undefined;
   const planItems = entry && k !== null ? (k < 0 ? plannedPortion(entry, "x", at)?.items ?? [] : dishItems(entry, k)) : [];
   // DT386: a dinner I changed for myself, cooked by its recipe as written: what I eat of it stays as I set it
-  const rec0 = entry?.own && c.recipeId ? s.meals.find((m) => m.id === c.recipeId) : undefined;
+  const rec0 = entry && k !== null && (k < 0 ? entry.own : entry.dishes![k].own) && c.recipeId ? s.meals.find((m) => m.id === c.recipeId) : undefined;
   const asPlan = planItems.length > 0 && (sameShare(c.meal.items, planItems) || (!!rec0 && sameShare(c.meal.items, rec0.items))), items = asPlan ? planItems : c.meal.items, a = aggregate(items);
-  const card: Feedback = { ...c, slot, createdAt: at, status: "prepared", waits: true, meal: { ...c.meal, items: structuredClone(items), portion: (a.weight || 1) } };
+  const mineOf = entry && k !== null && (k < 0 ? entry.own : entry.dishes![k].own) && asPlan;
+  const card: Feedback = { ...c, slot, createdAt: at, status: "prepared", waits: true, ...(mineOf ? { own: true as const } : {}), meal: { ...c.meal, items: structuredClone(items), portion: (a.weight || 1) } };
   const id = rec?.id ?? c.id, feedback = rec ? s.feedback.map((f) => (f.id === rec.id ? { ...cookInto(f, card), waits: true as const } : f)) : [card, ...s.feedback];
   const made: PlannedMeal = { title: c.meal.title, kcal: Math.round(a.calories ?? 0), protein: Math.round(a.protein ?? 0), source: "plate", items: structuredClone(items), portion: (a.weight || 1), cooked: id };
   const next: PlannedMeal = !entry || entry.skipped ? made
@@ -199,6 +200,6 @@ export function cookedInSlot(s: PilotState, entry: PlannedMeal | null | undefine
 }
 // one dish of a meal of the plan, changed while cooking: the others stay, in their order
 function swapDish(m: PlannedMeal, k: number, to: PlannedMeal): PlannedMeal {
-  const all = m.dishes!.map((d, j): PlannedMeal => (j === k ? to : { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), items: dishItems(m, j), portion: dishItems(m, j).reduce((n, i) => n + i.grams, 0) }));
+  const all = m.dishes!.map((d, j): PlannedMeal => (j === k ? to : { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(d.own ? { own: d.own } : {}), items: dishItems(m, j), portion: dishItems(m, j).reduce((n, i) => n + i.grams, 0) }));
   return all.slice(1).reduce((a, b) => withDish(a, b), all[0]);
 }

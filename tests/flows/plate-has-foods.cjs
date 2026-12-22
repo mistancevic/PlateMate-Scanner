@@ -69,16 +69,16 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   // changed by DT372 (0.4.6, board Stories324): the tile Recipe link left the Plate; the recipe comes in from the Chef, A recipe, and
   // is read on Recipes (recipe-in.cjs); Save in My recipes, then Put it on the Plate, asks the question on a plate with foods
   const toRead = async (q) => { await require("./recipe-in.cjs")(q, { link: "https://www.kitchenstories.com/en/recipes/margherita-pizza", read: true }); };
-  const put = async (q) => { await q.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).click(); await q.waitForTimeout(1200); await require("./on-plate.cjs")(q); };
+  const put = async (q) => { await q.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).click(); await q.waitForTimeout(1200); await require("./on-plate.cjs")(q, { keep: true }); }; // changed by DT386 (0.4.21): it goes on as the meal of its slot
   p = await h.open(); await toRead(p);
   await put(p);
   m = await h.main(p); s = await h.st(p);
   ok(await p.locator(".plate-ask, .ask-back").count() === 0 && s.items.length === 5 && s.meals.some((x) => x.draft && x.title === "Skyr, Oats and 1 more") && /Skyr, Oats and 1 more was on your Plate\. You put Margherita pizza on the Plate, so this is a new plate\./.test(m), "E10, changed by DT379: the pizza on its own plate at once; my plate is a Draft; the message says so");
-  ok(s.items.every((i) => !/Skyr|Oats|Banana/.test(i.food.name)) && !s.pick && /^Pick a day and a time slot\b/.test(await h.line(p)), "E12: only the recipe is on the plate, with no meal set");
+  ok(s.items.every((i) => !/Skyr|Oats|Banana/.test(i.food.name)) && s.plannedAt?.slotId === "dinner" && /^Dinner Sunday/.test(await h.line(p)), "E12, changed by DT386: only the recipe is on the plate, as that dinner: " + await h.line(p));
   await p.getByRole("button", { name: "Put them together" }).click(); await p.waitForTimeout(1200);
   s = await h.st(p);
-  ok(names(s).startsWith("Skyr, Oats, Banana, ") && s.items.filter((i) => i.dish).length === 5 && s.items.filter((i) => !i.dish).length === 3, "E11: my foods stay; the recipe's five foods joined: " + names(s));
+  ok(names(s).endsWith(", Skyr, Oats, Banana") && s.items.filter((i) => i.dish).length === 5 && s.items.filter((i) => !i.dish).length === 3, "E11, changed by DT386: my foods join the recipe's five in that dinner: " + names(s));
   ok(await p.locator(".dish-row, .dish-head, [class*=dish]").filter({ hasText: "Margherita pizza" }).count() >= 1 && new Set(s.items.filter((i) => i.dish).map((i) => i.dish.id)).size === 1 && s.items.find((i) => i.dish).dish.title === "Margherita pizza", "E11: the recipe joined as one dish row, Margherita pizza");
-  ok(/^Pick a day and a time slot\b/.test(await h.line(p)) && s.meals.some((x) => x.title === "Margherita pizza"), "E11: the meal line is as it was; the recipe is in My recipes");
+  ok(/^Dinner Sunday/.test(await h.line(p)) && s.meals.some((x) => x.title === "Margherita pizza"), "E11: it is still that dinner; the recipe is in My recipes");
   await p.context().close();
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();
