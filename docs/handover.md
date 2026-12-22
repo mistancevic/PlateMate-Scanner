@@ -102,7 +102,8 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - Checks Full: 983 unit tests, the build, 288 of 288 walkthroughs (287 in the full pass; plate-speed, which measures seconds, passed alone). Changed walkthroughs: recipe-servings, batch-cook, second-screen. New: dt394-how-many.
 - What the checks cannot show: the number keyboard and its Done on a real phone; two real phones with one cook.
 - Language tables: 11 new lines, 6 gone. Canvas: board DT394 says built, Kanban with DT394 in Done.
-- DT395 redrawn at 17:40 after his words at 17:30 (the small card is cluttered; no popup once I tap voice): One button for voice, beside the recipe's name; one grey line under it; the long text and all I can say on Voice while cooking. Board Stories347, Page 6, y 539796, W 1986, H 6328. Middle, 0.4.23.
+- 19:11, his words on DT395: it is tight on the space. Redrawn at 19:15: the button is the microphone alone, the grey line has a row of its own with Voice › at its end, free space around both (AC9).
+- DT395 redrawn at 17:40 after his words at 17:30 (the small card is cluttered; no popup once I tap voice): One button for voice, beside the recipe's name; one grey line under it; the long text and all I can say on Voice while cooking. Board Stories347, Page 6, y 539796, W 1986, H 6507. Middle, 0.4.23.
 
 ### State, 22 December 2026, 17:15 (DT394 changed at 1f, DT395 drawn; both wait for a Go; no code)
 

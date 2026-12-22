@@ -2,13 +2,13 @@
  "id": "DT395",
  "title": "One button for voice",
  "short": "One button beside the recipe's name turns voice on and off, at one tap; one grey line under the name says who hears it; the long text moves to Voice while cooking; the card with two buttons and the lower row go",
- "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn at 17:40 after his look at 17:30, on 0.4.22. No Go yet. One release, 0.4.23",
+ "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn on 0.4.22 after his looks at 17:30 and 19:11. No Go yet. One release, 0.4.23",
  "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
  "ac": [
   {
    "id": "AC1",
    "title": "One button, one tap",
-   "text": "Given Prepare it on a phone that can listen, when I tap Voice on beside the recipe's name, then the phone listens at once; no box, no second button. The same button says Voice off, and one tap stops it (1a, 1b)"
+   "text": "Given Prepare it on a phone that can listen, when I tap the microphone beside the recipe's name, then the phone listens at once; no box, no second button. The button turns blue, and one more tap stops it (1a, 1b)"
   },
   {
    "id": "AC2",
@@ -23,7 +23,7 @@
   {
    "id": "AC4",
    "title": "One grey line",
-   "text": "Given voice off or on, when I look under the name, then one line stands there. Off: Google or Apple turns your voice into words. Voice ›. On: Listening. Say next, back, repeat. Voice › (1a, 1b)"
+   "text": "Given voice off or on, when I look under the name, then one line stands in a row of its own, with Voice › at its end. Off: Google or Apple turns your voice into words. On: Listening. Say next, back, repeat (1a, 1b)"
   },
   {
    "id": "AC5",
@@ -33,7 +33,7 @@
   {
    "id": "AC6",
    "title": "When the phone cannot listen",
-   "text": "Given the microphone is refused or fails, when I tap Voice on, then the grey line says why in the words the app has today. A browser that cannot listen has no Voice on button: the line says so, with Read the steps aloud"
+   "text": "Given the microphone is refused or fails, when I tap it, then the grey line says why in the words the app has today. A browser that cannot listen has no microphone button: the line says so, with Read the steps aloud"
   },
   {
    "id": "AC7",
@@ -44,6 +44,11 @@
    "id": "AC8",
    "title": "A long name",
    "text": "Given a long name, when Prepare it is open on a phone 360 wide, then the name breaks beside the button, in full, and the button keeps its size, in the three languages (3a)"
+  },
+  {
+   "id": "AC9",
+   "title": "Room to breathe",
+   "text": "Given Prepare it, when I look at it, then the name and the microphone have free space above them, the microphone is 48 px and Voice › has 44 px to tap, and nothing touches the card below, on 360 wide in the three languages (1a, 2a, 3a)"
   }
  ],
  "checks": "Middle: the unit tests, the build, the walkthroughs of Prepare it and voice, the German sweep, a new walkthrough for the criteria with a phone that has never chosen, one with voice on, one with voice off, closed and opened, on 360 wide in the three languages. The checks cannot show a real microphone: that needs a try on a phone.",
@@ -55,6 +60,7 @@
  "details": [
   "22 December, 17:07, Coach Milan: this is a big block for letting us know about hands free and two calls to action, and it is separated from the settings below. How to resolve this? 17:10: yes, open and draw it.",
   "22 December, 17:30, Coach Milan, on the first drawing (a row in a card, and a box at the first tap): the small card is cluttered, the info has to go somewhere where it takes no space; and once I tap voice it should be on, with no popup. So: the button beside the name, one line, the text behind Voice ›.",
+  "22 December, 19:11, Coach Milan: it is tight on the space. So the button is the microphone alone, without words; the line got a row of its own, with Voice › at its end under the microphone, and there is free space above the name and under the line. For screen readers the button says Voice on or Voice off.",
   "One line about Google and Apple stays on the screen, because I must be able to read it before the phone listens. The phone itself still asks once for the microphone: that question is the browser's, not ours.",
   "Buttons only goes: the buttons always work, so it was a second way to say no.",
   "New words, for your look: Google or Apple turns your voice into words; What happens with my voice; What I can say. The rest is in the app."

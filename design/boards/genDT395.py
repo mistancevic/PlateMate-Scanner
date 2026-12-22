@@ -13,7 +13,7 @@ card = [
   ("The request", "Coach Milan, 22 December, 17:07, on DT394 1b: this is a big block for letting us know about hands free and two calls to action. It is also separated from the settings below. How to resolve this? 17:10: yes, open and draw it."),
   ("Story", tk["story"]),
   ("What is wrong", "One setting stands in two places: a card on top asks, a row further down turns the same voice on and off. The first drawing put both into one row, but the row was cluttered and a box came after the tap. Coach Milan, 17:30: put the info somewhere where it takes no space, and once I tap voice, no popup."),
-  ("The idea", "A button beside the recipe's name. One tap and it listens, one tap and it stops. The rest is one grey line."),
+  ("The idea", "A microphone beside the recipe's name. One tap and it listens, one tap and it stops. The rest is one grey line. 19:11: it is tight on the space; so no words on the button, a row of its own for the line, and free space around both."),
   ("Where the text goes", "To Voice while cooking, behind Voice ›: what happens with my voice, and all I can say. One sentence stays in the grey line, because I must be able to read it before the phone listens."),
   ("What goes", "The card with two buttons, Buttons only, the row under Ask Chef Mealan."),
 ]
@@ -26,22 +26,22 @@ y = t.row(y, 0, "The same voice in two places", "", [
   ["Buttons only, Step 1 ›"])
 y = t.band(y, "New: a button beside the name", 4)
 y = t.row(y, 1, "Voice on, voice off", "One tap", [
-  ("a", "n-a", "Get it ready", "new", N + "Voice on stands beside the name. Under it one grey line. The list starts right below. I tap Voice on."),
-  ("b", "n-b", "Voice is on", "new", N + "it listens, with no box. The button is blue and says Voice off; the line says what I can say.")],
-  ["Voice on"])
+  ("a", "n-a", "Get it ready", "new", N + "a microphone beside the name, with free space around it. Under it one grey line, with Voice › at its end. I tap the microphone."),
+  ("b", "n-b", "Voice is on", "new", N + "it listens, with no box. The microphone is blue; the line says what I can say. One more tap stops it.")],
+  ["The microphone"])
 y = t.row(y, 2, "On a step, and all about voice", "One tap per arrow", [
   ("a", "s-a", "Step 2", "new", N + "the same place on every step. I tap Voice ›."),
   ("b", "s-b", "Voice while cooking", "new", N + "the text of today's card and all the words I can say are here, on top. The settings under them do not change. Back to cooking returns me to step 2.")],
   ["Voice ›"])
 y = t.row(y, 3, "A long name", "", [
-  ("a", "l-a", "Get it ready", "new", N + "the name breaks beside the button, in full. The button keeps its size.")],
+  ("a", "l-a", "Get it ready", "new", N + "the name breaks beside the button, in full. The microphone keeps its size.")],
   [])
 rowsEnd = y
-cardH = int(os.environ.get("CARD_H", "580")); agreeH = int(os.environ.get("AGREE_H", "970"))
+cardH = int(os.environ.get("CARD_H", "600")); agreeH = int(os.environ.get("AGREE_H", "1110"))
 W = t.X(4) - 90 + 40 + 36
 ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.23.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "DT395 " + tk["title"],
-  "Redrawn on 22 December 2026, 17:40, on 0.4.22. Every picture is the real app; the row and the box are set in. Checks: Middle. Kanban: Next. No Go yet.",
+  "Redrawn on 22 December 2026, 19:15, on 0.4.22. Every picture is the real app; the microphone and the line are set in. Checks: Middle. Kanban: Next. No Go yet.",
   W, end + 40, legend("Left: the request and the idea. Right: as it is, then the new flow. Bottom: the criteria."))
