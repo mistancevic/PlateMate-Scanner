@@ -47,7 +47,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT394, Prepare it knows how many I cook. It is drawn (board Stories345, canvas Page 6) and waits for my Go: ask "Go on DT394?". It was drawn before 0.4.21: check its pictures of a recipe's page against the app first.
+Next: DT394, Prepare it knows how many I cook. It is redrawn on main 0.4.21 (board Stories345, canvas Page 6, y 529832): a field for another number, a maximum, and its own chips for pieces. It waits for my look, then my Go: ask "Go on DT394?". Get it ready lists the amounts of the recipe, not of the count I picked: AC2 repairs it.
 
 After DT394, in this order: DT393 (the Plate's tag says where the plate counts, not Draft; a suggestion is in the ticket, not drawn; R9 changes first), DT390 (My recipes holds only what I keep; board Stories343), DT391 (Chef Mealan reads the whole dish when I change a recipe; board Stories344; where Keep both goes is open), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT356.
 
@@ -91,7 +91,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 22 December 2026, 16:40 (DT386 built: 0.4.21 is merged into main; next DT394, waits for the Go)
+## State, 22 December 2026, 17:15 (DT394 redrawn; waits for his look, then the Go; no code)
+
+- He asked at 16:50 for a field on the right of 5 for another number, with a maximum, and at 16:52 whether the count is servings or pieces. Drawn: the count is of what the recipe makes. Servings: 1 to 5 and the field Other, maximum 20. Pieces: half, one and two batches and the field, maximum 100. The amounts change at Done or a tap elsewhere, not while typing.
+- Found while drawing, in 0.4.20 and 0.4.21: a recipe that makes 3, set to 6 or 8 on its page, opens Get it ready with the amounts for 3 (JourneyScreen, stepItems takes rec.items). It is AC2 of DT394.
+- Pictures: design/boards/shotDT394.cjs. The board moved from y 511876 to 529832, because it grew.
+
+### State, 22 December 2026, 16:40 (DT386 built: 0.4.21 is merged into main; next DT394, waits for the Go)
 
 - 0.4.21 (DT386), merge 90abf75cc3: one meal, one page. A tap on a meal of today or ahead, on Today or in the Plan, opens the meal itself: a planned recipe its page, every other meal the Plate, with no sheet. What I change there is saved in its slot at once, for that meal only; the recipe stays. Opening writes nothing, and opened again it is the same plate. Product model 3.11 (R6, R11).
 - A planned recipe has the same page from both doors: the Plan block says the slot, Prepare it, and one button Change it on the Plate (hint new: For Sunday's dinner only. The recipe stays as it is.). A recipe planned by its count stands as 1 of 4.

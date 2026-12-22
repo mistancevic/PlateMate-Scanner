@@ -1,34 +1,54 @@
 {
  "id": "DT394",
  "title": "Prepare it knows how many I cook",
- "short": "Prepare it opens on Get it ready with the known count, said in one line with a pen; the Servings block leaves the recipe's page",
- "rel": "Moved out of DT385 on 21 December 2026, 16:48 (Coach Milan: this can go to the other ticket and not block us to code what we have). Drawn on main 0.4.19 with DT385's recipe page. No Go yet.",
+ "short": "Prepare it opens on Get it ready with the known count, said in one line with a pen; the pen opens chips and a field for another number; the Servings block leaves the recipe's page",
+ "rel": "Moved out of DT385 on 21 December 2026, 16:48 (Coach Milan: this can go to the other ticket and not block us to code what we have). Redrawn 22 December 2026 on main 0.4.21: a field for another number, a maximum, servings or pieces. No Go yet. One Go, one release: 0.4.22",
  "story": "When I cook a recipe, I want to start at once with the right amounts, and change how many servings in one tap when I need to, so that no question stands between me and the cooking.",
  "ac": [
   {
    "id": "AC1",
-   "title": "Prepare it · Asks nothing",
-   "text": "Given Prepare it on a recipe, when it opens, then it opens on Get it ready with the known count applied: the count stored with the recipe, or the plan's count for a planned meal; no card asks how many (1b)"
+   "title": "Prepare it asks nothing",
+   "text": "Given Prepare it on a recipe, when it opens, then it opens on Get it ready with the known count: the count stored with the recipe, or what the recipe makes; no card asks how many (1b)"
   },
   {
    "id": "AC2",
-   "title": "Prepare it · One line",
-   "text": "Given Get it ready, when I look at its top, then one line says For N servings, with what the recipe makes under it, and a pen on the right (1b)"
+   "title": "The amounts are for that count",
+   "text": "Given 8 servings of a recipe that makes 3, when Get it ready opens, then its foods and the amounts in the steps are for 8. Today the list shows the amounts of the recipe, whatever I picked (0b, 1e)"
   },
   {
    "id": "AC3",
-   "title": "Prepare it · Change the count",
-   "text": "Given the pen, when I tap it, then chips 1 to 5 open under the line with the count picked; a tap on another chip changes the amounts and the steps at once; the count I picked is stored with the cook, as today (1c)"
+   "title": "One line",
+   "text": "Given Get it ready, when I look at it, then one line says For 3 servings, or For 18 cookies, in the word of the recipe, with The recipe makes 3 under it and a pen on the right (1b, 2b)"
   },
   {
    "id": "AC4",
-   "title": "The recipe's page · No Servings block",
-   "text": "Given a recipe's page, when I look at it, then the Servings block is gone; Makes is the last line of Foods; the count stored with the recipe before stays stored and is Prepare it's count (1a)"
+   "title": "Servings: 1 to 5 and a field",
+   "text": "Given a recipe that makes servings, when I tap the pen, then 1 to 5 and a field with the grey word Other stand in one row; a tap on a number changes the amounts and the steps at once (1c)"
   },
   {
    "id": "AC5",
+   "title": "Pieces: half, one, two batches",
+   "text": "Given a recipe that makes 18 cookies, when I tap the pen, then the chips are 9, 18 and 36, and the field. An odd half is rounded up: 7 gives 4, 7, 14 (2c, 2d)"
+  },
+  {
+   "id": "AC6",
+   "title": "Another number",
+   "text": "Given the field, when I type 8 and tap Done, or tap anywhere else, then the field shows 8 with a blue line, no chip is lit, and everything is for 8. While I type nothing changes. Whole numbers only; empty or 0 brings the last count back (1d, 1e)"
+  },
+  {
+   "id": "AC7",
+   "title": "A maximum",
+   "text": "Given the field, when I type more than 20 servings or 100 pieces, then it takes 20 or 100, and one short line says so. A recipe that makes more than that can be cooked as it is, and a higher count stored before stays (2e)"
+  },
+  {
+   "id": "AC8",
+   "title": "No Servings block on the page",
+   "text": "Given a recipe's page, when I look at it, then the Servings block is gone, Foods shows the recipe's own amounts, and Makes is its last line (1a, 2a)"
+  },
+  {
+   "id": "AC9",
    "title": "Nothing lost",
-   "text": "Given a recipe with a count stored in 0.4.19, when the release arrives, then that count is still stored and Prepare it opens with it"
+   "text": "Given a count stored by 0.4.21, when the release arrives, then it is still stored and Prepare it opens with it. A count I pick is stored as before, also after the app is closed and opened"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, closed and opened after a count was changed. Full because it touches the count stored with a recipe and the cook.",
@@ -37,9 +57,11 @@
   "Makes in Recipe builder: how many the recipe gives. This ticket is about how many I cook now."
  ],
  "details": [
-  "Coach Milan, 21 December, 16:46: is this the correct flow, asking about the number of portions during the step that is already for preparing it? The place is right, the count must be known before I weigh; the form is not, a full card stops me when I want to start. So nothing is asked: the known count is applied and said in one line, and the pen changes it.",
-  "Before, DT385's row 9 (00:21): the Servings block leaves the page and Prepare it's first card asks How many servings? That card is not built.",
-  "Code: RecipePage's rq-count goes; CookMode's first card gets the line; meal.cook.n stays the stored count.",
-  "New words, for your look: For {n} servings; Change how many servings (the pen's name for screen readers)."
+  "22 December, 16:50, Coach Milan: a field for another number on the right of 5, with a maximum. It closes a gap of the first drawing: the app has − and + today, so I can cook 8; 1 to 5 alone took that away.",
+  "22 December, 16:52, Coach Milan: is it servings or pieces? The count is of what the recipe makes. Servings get 1 to 5; pieces get half, one and two batches, because nobody bakes 3 cookies.",
+  "Found while drawing, 22 December, in 0.4.21 and in 0.4.20: a recipe that makes 3, set to 6 or 8 on its page, opens Get it ready with the amounts for 3. The numbers of the meal are right, the list to weigh is not (JourneyScreen, stepItems takes the recipe's own foods). AC2 repairs it.",
+  "Coach Milan, 21 December, 16:46: is this the correct flow, asking about the number of portions during the step that is already for preparing it? The place is right, the count must be known before I weigh; the form is not. So nothing is asked: the known count is applied and said in one line, and the pen changes it.",
+  "Recipe builder's Makes keeps its own limit, up to 999. This ticket does not touch it.",
+  "New words, for your look: For {n} {unit}; The recipe makes {n}; Other; {n} {unit} is the most at once; for screen readers: Change how many, Another number."
  ]
 }
