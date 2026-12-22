@@ -3177,18 +3177,6 @@
       "text": "Neue Einkaufsliste",
       "checked": true
     },
-    "plan.swap": {
-      "text": "Tauschen",
-      "checked": true
-    },
-    "plan.saveInMyRecipes": {
-      "text": "In Meine Rezepte speichern",
-      "checked": true
-    },
-    "plan.makeItOnThePlate": {
-      "text": "Auf dem Teller zusammenstellen",
-      "checked": true
-    },
     "plan.createANewMealOn": {
       "text": "Neue Mahlzeit auf dem Teller erstellen",
       "checked": true
@@ -3295,10 +3283,6 @@
     },
     "plan.added": {
       "text": "Hinzugefügt · ",
-      "checked": true
-    },
-    "plan.thisDayOnlyNoRecipe": {
-      "text": "Nur dieser Tag. Dahinter steht kein Rezept.",
       "checked": true
     },
     "plan.lightForYou": {
@@ -3953,10 +3937,6 @@
       "text": "Chef Mealan fragen",
       "checked": true
     },
-    "plan.inMyRecipes": {
-      "text": "{title} ist unter Meine Rezepte gespeichert.",
-      "checked": true
-    },
     "plan.dateTraining": {
       "text": "{date}: Training",
       "checked": true
@@ -4457,32 +4437,12 @@
       "text": "Auf dem Teller ändern",
       "checked": true
     },
-    "recipes.swapIt": {
-      "text": "Tauschen",
-      "checked": true
-    },
-    "recipes.skipItToday": {
-      "text": "Heute auslassen",
-      "checked": true
-    },
     "recipes.iSkippedIt": {
       "text": "Ausgelassen",
       "checked": true
     },
-    "recipes.emptyTheSlot": {
-      "text": "Mahlzeit leeren",
-      "checked": true
-    },
-    "recipes.inTodaySPlan": {
-      "text": "Im heutigen Plan",
-      "checked": true
-    },
     "recipes.aMealGoneBy": {
       "text": "Eine vergangene Mahlzeit",
-      "checked": true
-    },
-    "recipes.inThePlan": {
-      "text": "Im Plan",
       "checked": true
     },
     "recipes.makeItPutsItOn": {
@@ -11969,10 +11929,6 @@
       "text": "Was soll {coach} damit machen?",
       "checked": true
     },
-    "recipes.plannedForHint": {
-      "text": "Geplant für {day}, {meal}. Ändere die Lebensmittel oder Mengen für diesen Tag; das Rezept bleibt, wie es ist. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
-      "checked": true
-    },
     "recipes.goneByHint": {
       "text": "{day}, {meal}: schon vorbei. Ändere es in das, was du gegessen hast, dann wird es um {time} eingetragen. Das Rezept bleibt, wie es ist.",
       "checked": true
@@ -11989,16 +11945,8 @@
       "text": "Lade, was Mitglieder geteilt haben…",
       "checked": true
     },
-    "recipes.slotByThePlanToday": {
-      "text": "{meal}, {time} · nach Plan · heute",
-      "checked": true
-    },
     "recipes.slotPlannedNotAdded": {
       "text": "{day}, {meal}, {time} · geplant, nicht hinzugefügt",
-      "checked": true
-    },
-    "recipes.slotInThePlan": {
-      "text": "{day}, {meal}, {time} · im Plan",
       "checked": true
     },
     "publish.partTime": {
@@ -12987,22 +12935,6 @@
     },
     "plan.leftOver": {
       "text": "{n} bleiben übrig.",
-      "checked": true
-    },
-    "plan.mealSheetHead": {
-      "text": "{day}, {meal}, {time}",
-      "checked": true
-    },
-    "plan.starterAmount": {
-      "text": "Startgericht von Chef Mealan, {amount}. Das sind die Lebensmittel zum Abwiegen.",
-      "checked": true
-    },
-    "plan.starterOnePortion": {
-      "text": "Startgericht von Chef Mealan, eine Portion. Das sind die Lebensmittel zum Abwiegen.",
-      "checked": true
-    },
-    "plan.chefMealanSEstimate": {
-      "text": "Schätzung von Chef Mealan",
       "checked": true
     },
     "plan.othersReachKcal": {
@@ -23991,6 +23923,10 @@
     },
     "steps.writeTheFirstStep": {
       "text": "Schreib den ersten Schritt.",
+      "checked": true
+    },
+    "recipes.changeOnlyHint": {
+      "text": "Nur für {day}, {meal}. Das Rezept bleibt, wie es ist.",
       "checked": true
     }
   }

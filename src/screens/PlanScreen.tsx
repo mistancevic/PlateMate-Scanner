@@ -19,7 +19,8 @@ import { rowsOf, slotsOf, slotsOn, trainingWhen, trainingShown, type Slot, type 
 import { fmt, pdVal, pdTag, pdText } from "../ui";
 import { density, aggregate, uid, type Feedback } from "../pilot";
 import { countOf, countLabel } from "../counted";
-import { STARTERS, fitOf, fromMeal, leftOf, sumOf, plannedPortion, dayOff, proteinOff, bandOf, fitPortions, usualPortions, amountText, isBatch, isFitted, piecesFor, withPieces, oneWord, withoutDish, type PlannedMeal } from "../planned";
+import { STARTERS, fitOf, fromMeal, leftOf, sumOf, plannedPortion, dayOff, proteinOff, bandOf, fitPortions, usualPortions, amountText, isBatch, isFitted, piecesFor, withPieces, oneWord, withoutDish, exactOf, dishItems, type PlannedMeal } from "../planned";
+import { isRecipeAsIs } from "../slotPlate";
 import { PlanRow } from "../components/PlanRow";
 import { ShortHelp } from "../components/ShortHelp";
 import { Picture, pictureOfRecipe } from "../components/MealPicture";
@@ -64,7 +65,6 @@ export function PlanScreen(p: AppApi) {
   const [editing, setEditing] = useState<PlanDay | null>(null);
   const [shopping, setShopping] = useState(false);
   // SL6: a planned meal with foods but no recipe behind it (changed for this day only) opens to show what it is
-  const [viewing, setViewing] = useState<Slot | null>(null);
   // B167: a meal eaten today, opened from Plan
   const [ateId, setAteId] = useState<string | null>(null);
   // SL3: the button names the open list; it is read again when the sheet closes
@@ -222,17 +222,18 @@ export function PlanScreen(p: AppApi) {
               {/* DT308.11 (0.3.157, board Stories242, frame g): a meal that holds more than one dish shows each as its own row.
                   A tap opens the dish; swipe to Empty takes that dish out and the meal keeps the rest; Swap is for the meal */}
               {m && !m.skipped && (m.dishes?.length ?? 0) >= 2
-                ? m.dishes!.map((d, k) => { const share = m.kcal / Math.max(1, m.dishes!.reduce((n, x) => n + x.kcal, 0)), dk = { kcal: Math.round(d.kcal * share), protein: Math.round(d.protein * share) }, df = fitOf(dk, target, unit);
+                ? m.dishes!.map((d, k) => { const share = m.kcal / Math.max(1, m.dishes!.reduce((n, x) => n + x.kcal, 0)), dex = exactOf({ kcal: d.kcal, protein: d.protein, items: dishItems(m, k) }), dk = { kcal: Math.round(d.kcal * share), protein: Math.round(d.protein * share) }, df = fitOf(Math.abs(share - 1) < 0.005 ? dex : dk, target, unit);
                     return <PlanRow key={`${d.title}-${k}`} className="plan-slot plan-slot-set plan-dish-row" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={d.title} photo={cookedPic(d.cooked) ?? pictureOfRecipe(d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null)}
                       ariaLabel={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: d.title })}
                       sub={<>{SOURCE[d.source]} · {w("plan.kcalG", { kcal: fmt(dk.kcal, 0), protein: fmt(dk.protein, 0) })} · {pdText(df.pd)}{df.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : df.state === "close" ? <span className="fit-close"> · {df.text}</span> : df.state === "under" ? <span className="fit-under"> · {df.text}</span> : null}</>}
-                      onOpen={() => { const rec = d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null; if (rec) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else setViewing(r.slot); }}
+                      onOpen={() => { const rec = d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null; if (rec && isRecipeAsIs({ ...m, own: undefined, dishes: undefined, items: dishItems(m, k) }, rec)) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else p.openInSlot(key, r.slot.id); }}
                       onSwap={() => setOpen(r.slot)} onRight={() => p.fill(key, r.slot.id, withoutDish(m, k))} rightLabel={w("plan.empty")} swapName={w("plan.swapMeal", { meal: mealV(r.slot.name, true) })} rightName={`${w("plan.emptyMeal", { meal: mealV(r.slot.name, true) })}: ${d.title}`} />; })
                 : m && !m.skipped
                 ? <PlanRow className="plan-slot plan-slot-set" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={plannedName(m, p.state.meals)} photo={cookedPic(m.cooked) ?? pictureOfRecipe(m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null)}
                     ariaLabel={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: m.title })}
                     sub={fit ? <>{SOURCE[m.source]}{amountText(m) ? ` · ${amountText(m)}` : ""} · {w("plan.kcalG", { kcal: fmt(m.kcal, 0), protein: fmt(m.protein, 0) })} · {pdText(fit.pd)}{fit.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : fit.state === "close" ? <span className="fit-close"> · {fit.text}</span> : fit.state === "under" ? <span className="fit-under"> · {fit.text}</span> : null}</> : null}
-                    onOpen={() => { const rec = m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null; if (rec) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else if (m.items?.length) setViewing(r.slot); else setOpen(r.slot); }}
+                    onOpen={() => { const rec = m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null; /* DT386 (0.4.21, board Stories346): the meal itself opens, its page or the Plate; no sheet in between */
+                      if (rec && isRecipeAsIs(m, rec)) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else if (!p.openInSlot(key, r.slot.id)) setOpen(r.slot); }}
                     onSwap={() => setOpen(r.slot)} onRight={() => p.fill(key, r.slot.id, null)} rightLabel={w("plan.empty")} swapName={w("plan.swapMeal", { meal: mealV(r.slot.name, true) })} rightName={w("plan.emptyMeal", { meal: mealV(r.slot.name, true) })} />
                 : <button type="button" className={`menu-row plan-slot ${m ? "plan-slot-set" : ""}`} aria-label={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: m ? m.title : w("plan.pickAMealLow") })} onClick={() => setOpen(r.slot)}>
                     <div className="menu-row-text">
@@ -253,7 +254,7 @@ export function PlanScreen(p: AppApi) {
               )}
               {m && fit?.state === "under" && (
                 <div className="button-row plan-slot-fix">
-                  <button type="button" className="pill pill-small pill-primary" onClick={() => p.fillOnPlate({ ...fillingOf(r.slot), mealId: m.mealId }, m.items ? { id: m.mealId ?? "", title: m.title, items: m.items, portion: (m.portion ?? 0) * (m.amount ?? 1), savedAt: "" } : null, m.title)}>{w("plan.fitItOnThePlate")}</button>
+                  <button type="button" className="pill pill-small pill-primary" onClick={() => { if (!p.openInSlot(key, r.slot.id)) p.fillOnPlate({ ...fillingOf(r.slot), mealId: m.mealId }, null, m.title); }}>{w("plan.fitItOnThePlate")}</button>
                   <button type="button" className="pill pill-small" onClick={() => p.openOut()}>{w("plan.askChef")}</button>
                 </div>
               )}
@@ -273,11 +274,6 @@ export function PlanScreen(p: AppApi) {
       </>)}
       <button type="button" className="pill pill-wide plan-shop" onClick={() => setShopping(true)}><ShoppingBasket size={18} /> {shopOpen ? w("plan.shopOpen", { n: shopOpen.n }) : shopEarlier ? w("plan.shoppingLists") : w("plan.makeAShoppingList")}</button>
       {shopping && <ShopSheet p={p} close={() => setShopping(false)} showDay={(d) => { setShopping(false); const n = Math.floor((isoWeek(new Date(`${d}T12:00:00`)).monday.getTime() - thisMonday.getTime()) / (7 * 864e5)); setOffsetState(n === 1 ? 0 : n); setPicked(d); }} />}
-      {viewing && held[viewing.id]?.items?.length ? <MealSheet p={p} slot={viewing} m={held[viewing.id]} day={dayV} target={target} unit={unit}
-        close={() => setViewing(null)} swap={() => { setOpen(viewing); setViewing(null); }}
-        onPlate={() => { const m = held[viewing.id]; setViewing(null); p.fillOnPlate(fillingOf(viewing), { id: "", title: m.title, items: m.items!, portion: (m.portion ?? 0) * (m.amount ?? 1), savedAt: "" }, m.title); }}
-        keep={() => { const m = held[viewing.id]; const meal = { id: uid(), title: m.title, items: m.items!, portion: m.portion ?? m.items!.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() };
-          p.setState((st) => ({ ...st, meals: [...st.meals, meal] })); p.fill(key, viewing.id, { ...m, mealId: meal.id, source: "mine", note: undefined }); setViewing(null); p.notify(w("plan.inMyRecipes", { title: m.title })); }} /> : null}
       {editing && (
         <div className="sheet-backdrop" onClick={() => setEditing(null)}>
           <div className="sheet date-sheet" role="dialog" aria-label={w("plan.dateTraining", { date: (l) => (l === "en" ? `${WEEKDAY_OF(date)}, ${date.getDate()} ${MONTH(date)}` : dateText(date, { weekday: "long", day: "numeric", month: "long" })) })} onClick={(e) => e.stopPropagation()}>
@@ -533,34 +529,6 @@ function ShopSheet({ p, close, showDay }: { p: AppApi; close: () => void; showDa
             </button>))}</div>
         </>)}
         {reading === null && !shown && !making && store.lists.some((l) => l.doneAt) && <button type="button" className="pill pill-wide pill-primary shop-new" onClick={() => setMaking(true)}>{w("plan.newShoppingList")}</button>}
-      </div>
-    </div>
-  );
-}
-
-// SL6 (0.2.64): a meal in the plan with its foods but no recipe behind it, changed from a shopping list: what it is,
-// why it is there, its foods and numbers; Make it on the Plate, Save in My recipes, or Swap it
-function MealSheet({ p, slot, m, day, target, unit, close, swap, onPlate, keep }: { p: AppApi; slot: Slot; m: PlannedMeal; day: Val; target: number | null; unit: "pd" | "pct"; close: () => void; swap: () => void; onPlate: () => void; keep: () => void }) {
-  const portion = plannedPortion(m, "view", "");
-  const fit = fitOf(m, target, unit);
-  return (
-    <div className="sheet-backdrop" onClick={close}>
-      <div className="sheet date-sheet meal-view" role="dialog" aria-label={`${mealName(slot.name)}, ${m.title}`} onClick={(e) => e.stopPropagation()}>
-        <div className="card-top"><span>{w("plan.mealSheetHead", { day: (l) => { const t = (day as (x: typeof l) => string | null)(l); return t && t.charAt(0).toUpperCase() + t.slice(1); }, meal: mealV(slot.name, true), time: slot.time })}</span><button type="button" className="link" onClick={close}>{w("plan.close")}</button></div>
-        <b className="shop-title">{m.title}</b>
-        {/* DT76: a starter says what it is and how much of it, then the foods to weigh, eggs and bananas counted */}
-        <p className="small shop-why">{m.note ?? (m.source === "starter" ? (amountText(m) ? w("plan.starterAmount", { amount: amountText(m) }) : w("plan.starterOnePortion")) : w("plan.thisDayOnlyNoRecipe"))}</p>
-        <div className="menu-list shop-list">
-          {(portion?.items ?? []).map((i) => {
-            const c = countOf(i), cl = c ? countLabel(c, i.grams) : null;
-            return (
-              <div key={i.id} className="menu-row meal-view-row"><div className="menu-row-text"><b>{i.food.name}</b>{i.food.source === "estimate" && <small>{w("plan.chefMealanSEstimate")}</small>}{cl && <small>{cl.small}</small>}</div><b className="shop-grams">{cl ? cl.main : `${Math.round(i.grams)} g`}</b></div>
-            );
-          })}
-        </div>
-        <p className="small meal-view-nums">{w("plan.kcalProteinG", { kcal: fmt(m.kcal, 0), protein: fmt(m.protein, 0) })} · {pdText(fit.pd)}{fit.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : fit.state === "close" ? <span className="fit-close"> · {fit.text}</span> : fit.state === "under" ? <span className="fit-under"> · {fit.text}</span> : null}</p>
-        <div className="button-row"><button type="button" className="pill pill-small" onClick={swap}>{w("plan.swap")}</button><button type="button" className="pill pill-small" onClick={keep}>{w("plan.saveInMyRecipes")}</button></div>
-        <button type="button" className="pill pill-wide pill-primary meal-view-make" onClick={onPlate}>{w("plan.makeItOnThePlate")}</button>
       </div>
     </div>
   );

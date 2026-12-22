@@ -290,6 +290,7 @@ export interface AppApi {
   cookedInSlot: (card: Feedback, slot: { date: string; slotId: string; name: string; time: string } | null, live: string | null, mine: boolean) => string;
   filling: Filling | null;
   setFilling: (f: Filling | null) => void;
+  openInSlot: (date: string, slotId: string) => boolean;
   fillOnPlate: (f: Filling, meal?: Meal | null, title?: string, from?: "plan") => void;
   goalLog: import("../goal").GoalEntry[];
   addFoodPhoto: (foodId: string, dataUrl: string) => Promise<void>;

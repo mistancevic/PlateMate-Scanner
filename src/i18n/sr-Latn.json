@@ -1213,18 +1213,6 @@
       "text": "Nov spisak za kupovinu",
       "checked": true
     },
-    "plan.swap": {
-      "text": "Zameni",
-      "checked": true
-    },
-    "plan.saveInMyRecipes": {
-      "text": "Sačuvaj u Moje recepte",
-      "checked": true
-    },
-    "plan.makeItOnThePlate": {
-      "text": "Napravi ga na Tanjiru",
-      "checked": true
-    },
     "plan.createANewMealOn": {
       "text": "Napravi nov obrok na Tanjiru",
       "checked": true
@@ -1331,10 +1319,6 @@
     },
     "plan.added": {
       "text": "Dodato · ",
-      "checked": true
-    },
-    "plan.thisDayOnlyNoRecipe": {
-      "text": "Samo ovaj dan. Iza njega ne stoji recept.",
       "checked": true
     },
     "plan.lightForYou": {
@@ -1601,32 +1585,12 @@
       "text": "Promeni ga na Tanjiru",
       "checked": true
     },
-    "recipes.swapIt": {
-      "text": "Zameni ga",
-      "checked": true
-    },
-    "recipes.skipItToday": {
-      "text": "Preskoči ga danas",
-      "checked": true
-    },
     "recipes.iSkippedIt": {
       "text": "Preskočio sam|Preskočila sam",
       "checked": true
     },
-    "recipes.emptyTheSlot": {
-      "text": "Isprazni obrok",
-      "checked": true
-    },
-    "recipes.inTodaySPlan": {
-      "text": "U današnjem planu",
-      "checked": true
-    },
     "recipes.aMealGoneBy": {
       "text": "Obrok koji je prošao",
-      "checked": true
-    },
-    "recipes.inThePlan": {
-      "text": "U planu",
       "checked": true
     },
     "recipes.makeItPutsItOn": {
@@ -8445,10 +8409,6 @@
       "text": "Pitaj Chef Mealana",
       "checked": true
     },
-    "plan.inMyRecipes": {
-      "text": "{title} je u Mojim receptima.",
-      "checked": true
-    },
     "plan.dateTraining": {
       "text": "{date}: trening",
       "checked": true
@@ -11969,10 +11929,6 @@
       "text": "Šta {coach} treba da uradi s njim?",
       "checked": true
     },
-    "recipes.plannedForHint": {
-      "text": "Isplanirano za: {day}, {meal}. Promeni namirnice ili količine za taj dan; recept ostaje kakav jeste. Računa se kad prođe vreme tog obroka.",
-      "checked": true
-    },
     "recipes.goneByHint": {
       "text": "{day}, {meal}: obrok je prošao. Promeni ga u ono što je pojedeno, i dodaje se u {time}. Recept ostaje kakav jeste.",
       "checked": true
@@ -11989,16 +11945,8 @@
       "text": "Učitava se ono što su članovi podelili…",
       "checked": true
     },
-    "recipes.slotByThePlanToday": {
-      "text": "{meal}, {time} · po planu · danas",
-      "checked": true
-    },
     "recipes.slotPlannedNotAdded": {
       "text": "{day}, {meal}, {time} · isplanirano, nije dodato",
-      "checked": true
-    },
-    "recipes.slotInThePlan": {
-      "text": "{day}, {meal}, {time} · u planu",
       "checked": true
     },
     "publish.partTime": {
@@ -12987,22 +12935,6 @@
     },
     "plan.leftOver": {
       "text": "Ostaje: {n}.",
-      "checked": true
-    },
-    "plan.mealSheetHead": {
-      "text": "{day}, {meal}, {time}",
-      "checked": true
-    },
-    "plan.starterAmount": {
-      "text": "Osnovno jelo od Chef Mealana, {amount}. Ovo su namirnice za merenje.",
-      "checked": true
-    },
-    "plan.starterOnePortion": {
-      "text": "Osnovno jelo od Chef Mealana, jedna porcija. Ovo su namirnice za merenje.",
-      "checked": true
-    },
-    "plan.chefMealanSEstimate": {
-      "text": "Procena od Chef Mealana",
       "checked": true
     },
     "plan.othersReachKcal": {
@@ -23991,6 +23923,10 @@
     },
     "steps.writeTheFirstStep": {
       "text": "Napiši prvi korak.",
+      "checked": true
+    },
+    "recipes.changeOnlyHint": {
+      "text": "Samo za: {day}, {meal}. Recept ostaje kakav jeste.",
       "checked": true
     }
   }

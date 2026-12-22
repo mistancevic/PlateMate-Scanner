@@ -89,7 +89,7 @@ const rebind = <T extends PlateSnap | undefined>(s: T, mine: ClockSettled["mine"
   const at = s?.plannedAt; if (!at) return s;
   const m = mine.find((x) => x.date === at.date && x.slotId === at.slotId), card = m && fb.find((f) => f.id === m.cardId);
   if (!card) return s;
-  return { ...s!, plannedAt: undefined, recorded: { cardId: card.id, date: at.date, slot: card.slot?.name ?? null, at: card.createdAt, live: true } };
+  return { ...s!, plannedAt: undefined, recorded: { cardId: card.id, date: at.date, slot: card.slot?.name ?? null, at: card.createdAt, live: true, ...(at.open?.slot ? { slotMeal: true as const } : {}) } };
 };
 // the records and the plates, written in one go. Read against the state as it stands, so running it twice adds nothing
 export function settleState(s: PilotState, x: ClockSettled): PilotState {
@@ -185,7 +185,9 @@ export function cookedInSlot(s: PilotState, entry: PlannedMeal | null | undefine
   // cooked again before its time: the same record takes the second cook too
   const k = dishOfCook(entry, cook, x.mine), was = entry && k !== null ? (k < 0 ? entry.cooked : entry.dishes![k].cooked) : undefined, rec = was ? s.feedback.find((f) => f.id === was && waitsFor(f)) : undefined;
   const planItems = entry && k !== null ? (k < 0 ? plannedPortion(entry, "x", at)?.items ?? [] : dishItems(entry, k)) : [];
-  const asPlan = planItems.length > 0 && sameShare(c.meal.items, planItems), items = asPlan ? planItems : c.meal.items, a = aggregate(items);
+  // DT386: a dinner I changed for myself, cooked by its recipe as written: what I eat of it stays as I set it
+  const rec0 = entry?.own && c.recipeId ? s.meals.find((m) => m.id === c.recipeId) : undefined;
+  const asPlan = planItems.length > 0 && (sameShare(c.meal.items, planItems) || (!!rec0 && sameShare(c.meal.items, rec0.items))), items = asPlan ? planItems : c.meal.items, a = aggregate(items);
   const card: Feedback = { ...c, slot, createdAt: at, status: "prepared", waits: true, meal: { ...c.meal, items: structuredClone(items), portion: (a.weight || 1) } };
   const id = rec?.id ?? c.id, feedback = rec ? s.feedback.map((f) => (f.id === rec.id ? { ...cookInto(f, card), waits: true as const } : f)) : [card, ...s.feedback];
   const made: PlannedMeal = { title: c.meal.title, kcal: Math.round(a.calories ?? 0), protein: Math.round(a.protein ?? 0), source: "plate", items: structuredClone(items), portion: (a.weight || 1), cooked: id };

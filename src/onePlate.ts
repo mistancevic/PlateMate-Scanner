@@ -71,14 +71,18 @@ export function keepPlate(s0: PilotState, now: string, newId: () => string): { s
 // A new plate starts: with foods on the Plate the plate before is kept and the message is written; the Plate is then empty
 // for what comes. With nothing on the Plate nothing is asked and nothing is said (AC9); an empty Recipe builder nobody wrote in
 // gives way
-export function startNew(s0: PilotState, x: { did: Did; dish?: string; join?: Ingredient[]; meal?: InMeal | null; recipeId?: string | null; kind?: KeptPlate["kind"]; now: string; newId: () => string }): PilotState {
+export function startNew(s0: PilotState, x: { did: Did; dish?: string; join?: Ingredient[]; meal?: InMeal | null; recipeId?: string | null; kind?: KeptPlate["kind"]; quiet?: boolean; now: string; newId: () => string }): PilotState {
   // a cook in view goes aside first: the Plate that counts here is my own
   const s1 = s0.cook?.inView ? swapOut(s0) : s0;
   if (!s1.items.length) {
     const blank = !named(s1) && !hasPlateSteps(s1) && !s1.platePhoto;
     return { ...s1, oldPlate: undefined, ...(blank ? { steps: undefined, makes: undefined, builder: undefined, draftId: undefined } : {}) };
   }
-  const k = keepPlate(s1, x.now, x.newId), t = aggregate(s1.items);
+  // DT386 (0.4.21, model 3.11): a meal opened from its slot is in the plan, or in my day once its time has passed: no copy of it goes
+  // into My recipes. quiet: from one meal of my day to another nothing is saved, so nothing is said
+  const inSlot = !!x.meal && !!(s1.plannedAt?.open?.slot || s1.recorded?.slotMeal);
+  if (inSlot && x.quiet) return { ...withSnap(s1, EMPTY_PLATE), oldPlate: undefined };
+  const k = inSlot ? { state: s1, id: x.newId(), title: named(s1) || nameOfFoods(s1.items), draft: false, made: false, kept: false } : keepPlate(s1, x.now, x.newId), t = aggregate(s1.items);
   const { recorded: _r, plannedAt: _p, plateAsked: _a, ...back } = snapOf(k.state);
   const say: Say = { did: x.did, ...(x.dish ? { dish: x.kind === "new" ? x.dish : cutName(x.dish) } : {}),
     // the first two foods and a count stay whole: the count is the point of them
@@ -97,6 +101,8 @@ export function together(s: PilotState): PilotState {
   const { recipeId: _r, ...back } = o.back, mineNow = back.items ?? [];
   const copy = o.made ? s.meals.find((m) => m.id === o.id) : undefined;
   const untouched = !!copy?.draft && copy.title === o.title && sameFoods(copy.items, mineNow);
+  // DT386: the new thing is a meal of the plan: my foods go into that meal, in its slot
+  if (s.plannedAt?.open) return { ...s, items: [...s.items, ...structuredClone(mineNow).map((i) => (s.items.some((y) => y.id === i.id) ? { ...i, id: `${i.id}-2` } : i))], portion: null, oldPlate: undefined, meals: untouched ? s.meals.filter((m) => m.id !== o.id) : s.meals };
   const n: PilotState = { ...withSnap(s, back), items: [...structuredClone(mineNow), ...structuredClone(o.join!)], portion: null, oldPlate: undefined, meals: untouched ? s.meals.filter((m) => m.id !== o.id) : s.meals };
   // it is one plate I just changed: no line about a plate from earlier
   const at = plateSince(n); return at ? { ...n, plateAsked: at.toISOString() } : n;

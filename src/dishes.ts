@@ -8,7 +8,9 @@ import type { Feedback, Ingredient } from "./pilot";
 import { touched } from "./clock";
 
 // B151 (0.3.171): live: the plate was logged by setting its meal with the pencil, and the Plate stays on it
-export type Recorded = { cardId: string; date: string; slot: string | null; at: string; live?: true };
+export type Recorded = { cardId: string; date: string; slot: string | null; at: string; live?: true;
+  // DT386 (0.4.21): the plate was a meal opened from its slot, and the clock has counted it since
+  slotMeal?: true };
 
 // the plate follows its record while it is still the same plate: at least one of its rows came from the record. A new plate
 // (a new photo, a recipe, a cleared plate) shares none, so the record stays as it was and the plate stops following it.

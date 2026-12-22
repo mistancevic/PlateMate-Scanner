@@ -100,6 +100,7 @@ import { CountAmount, SizePicker, isCounted } from "../components/CountAmount";
 import { cookName, cookPhrase, weighLine, aroundWord, aroundSaved, needsCooking, cookedFood, rawHint, cookTitle } from "../cookWords";
 import { PlateNote } from "../components/PlateNote";
 import { sayParts, canTogether, isDishAsIs } from "../onePlate";
+import { entryOfPlate, entrySig, openOf, plateSigOf, recordFollows } from "../slotPlate";
 import { chefCount, kindOf, recipeFromPlate } from "../recipeBuilder";
 import { PhotoAddBox } from "../components/RecipeAddMenu";
 import { PairedCookMode } from "../components/CookPair";
@@ -1673,6 +1674,8 @@ export function JourneyScreen(p: AppApi) {
   const liveIs: LiveStatus | null = liveRec ? "eaten" : livePlan ? "planned" : null;
   const liveTitle = () => (state.title && state.title !== "DaaM" ? state.title.trim() : "") || autoTitle(items);
   const liveMine = (): PlannedMeal => { const t = aggregate(items); return { title: liveTitle(), kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), source: "plate", items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: items.reduce((n, i) => n + i.grams, 0) }; };
+  // DT386 (0.4.21, model 3.11): the meal of this slot with what I changed; its recipe, its dishes and its cook stay what they are
+  const liveEntry = (): PlannedMeal => (livePlan?.open && !livePlan.add ? entryOfPlate(livePlan.open.held, items, liveTitle(), state.meals) : liveMine());
   // out of the meal, or out of the plan with what the slot held before back in it
   // DT383 (0.4.17, AC8): a meal that holds something I added on its page goes to the bin, not away; `moves`: it goes on in the
   // slot tapped now, with all of it
@@ -1689,8 +1692,9 @@ export function JourneyScreen(p: AppApi) {
     const here = liveRec ? state.feedback.find((f) => f.id === liveRec.cardId) : undefined;
     const waits = items.length > 0 && st === "eaten" && !hasAdded(here) ? waitingOf(currentBin(), items, state.feedback) : null;
     const kept = !items.length || st !== "eaten" ? null : hasAdded(here) ? here : waits ? (takenOff.current?.id === waits.id ? takenOff.current : waits) : null;
+    const mine = !items.length ? null : (({ cooked: _c, late: _l, ...m }) => { void _c; void _l; return m as PlannedMeal; })(liveEntry());
     liveUndo(!!kept && kept === here);
-    if (!items.length) return;
+    if (!items.length || !mine) return;
     // DT371 (0.4.5, board Stories323; product model 3.0, R9; Coach Milan, Go 12 December 00:06): a plate put into a meal
     // that has passed is me reporting what I ate: it is eaten at once, at the meal's own time (13:45, not the time of the tap).
     // A meal ahead is planned and counts for nothing until I ate it. (B177's wait for Eat it › is gone with Eat it.)
@@ -1700,8 +1704,8 @@ export function JourneyScreen(p: AppApi) {
     } else if (st === "planned" && sl) {
       const was = livePlan && livePlan.date === date && livePlan.slotId === sl.id ? livePlan.was : p.planned[date]?.[sl.id] ?? null;
       const add = !!was && !was.skipped;
-      p.fill(date, sl.id, add ? withDish(was!, liveMine()) : liveMine());
-      const at = { date, slotId: sl.id, was: was ? structuredClone(was) : null, ...(add ? { add: true as const } : {}), had: dishesOf(state.feedback, date, sl.id, null).length };
+      p.fill(date, sl.id, add ? withDish(was!, mine) : mine);
+      const at = { date, slotId: sl.id, ...(add ? {} : { open: openOf(mine, { title: liveTitle(), items }, !!livePlan?.open?.slot) }), was: was ? structuredClone(was) : null, ...(add ? { add: true as const } : {}), had: dishesOf(state.feedback, date, sl.id, null).length };
       setState((s) => ({ ...s, plannedAt: at }));
     }
   };
@@ -1724,7 +1728,7 @@ export function JourneyScreen(p: AppApi) {
     const cooked = k === null ? m.cooked : m.dishes?.[k]?.cooked; // B187: it has its record already (fill lets go of it)
     const rec = keep && !cooked ? { ...recordOfPlanned(m, k, { card: uid(), meal: uid() }, new Date().toISOString()), outOf: { date, slotId } } : null, left = planWithout(m, k);
     setState((s) => ({ ...s, ...(rec ? { feedback: [rec, ...s.feedback] } : {}), ...(mine && s.plannedAt ? { plannedAt: { ...s.plannedAt, was: left, add: left ? s.plannedAt.add : undefined } } : {}) }));
-    p.fill(date, slotId, mine ? (left ? withDish(left, liveMine()) : liveMine()) : left);
+    p.fill(date, slotId, mine ? (left ? withDish(left, liveMine()) : liveEntry()) : left);
   };
   const eatenOut = (date: string, slotId: string, card: Feedback) => {
     const mine = livePlan && livePlan.date === date && livePlan.slotId === slotId ? livePlan : null;
@@ -1768,7 +1772,8 @@ export function JourneyScreen(p: AppApi) {
       if (p.pick && p.pick !== "exploring") p.setPick(null); if (p.filling?.by === "line") p.setFilling(null);
       return;
     }
-    // a plan needs its meal: with no meal set (a new plate was started) the plate is no longer the plan's
+    // a plan needs its meal: with no meal set (a new plate was started) the plate is no longer the plan's. DT386: leaving the Plate
+    // or closing the app is no new plate: App keeps the meal of a plate that stands in the plan (slotLink)
     if (stateAll.plannedAt && !p.filling && !p.pick?.startsWith("meal:")) { setState((s) => ({ ...s, plannedAt: undefined })); return; }
     if (!liveOn || !liveSet) return;
     // the first food on a plate whose meal is already set
@@ -1782,7 +1787,14 @@ export function JourneyScreen(p: AppApi) {
     if (livePlan) {
       const cur = p.planned[livePlan.date]?.[livePlan.slotId];
       if (!cur) setState((s) => ({ ...s, plannedAt: undefined }));
-      else p.fill(livePlan.date, livePlan.slotId, livePlan.add && livePlan.was ? withDish(livePlan.was, liveMine()) : liveMine());
+      else if (livePlan.add || !livePlan.open) p.fill(livePlan.date, livePlan.slotId, livePlan.add && livePlan.was ? withDish(livePlan.was, liveMine()) : liveMine());
+      // DT386: only what I change is written. Opened and looked at, the meal in the plan is not touched
+      else { const sig = plateSigOf({ title: liveTitle(), items });
+        if (sig !== livePlan.open.sig && entrySig(cur) === livePlan.open.entry) {
+          const next = { ...liveEntry(), ...(cur.cooked ? { cooked: cur.cooked } : {}) };
+          if (entrySig(next) !== entrySig(cur) || next.title !== cur.title) p.fill(livePlan.date, livePlan.slotId, next);
+          setState((s) => (s.plannedAt?.open ? recordFollows({ ...s, plannedAt: { ...s.plannedAt, open: { ...s.plannedAt.open, sig, entry: entrySig(next), title: next.title } } }, next) : s));
+        } }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveSig, liveOn, liveSet?.date, liveSet?.name, !!liveRec, !!livePlan, !!p.recordNow, livePlanAte]);
@@ -2124,6 +2136,8 @@ export function JourneyScreen(p: AppApi) {
     setChef(null);
     if (liveIs === "eaten" && p.filling) { setState((s) => ({ ...s, recorded: undefined })); p.setFilling(null); }
     else if (liveIs === "eaten") { /* B154: the cook stays on the meal already logged */ }
+    // DT386 (AC10): the meal of a slot cooked from the Plate is that slot's meal, on another day too, as from its page (B187)
+    else if (livePlan && p.filling) p.setFilling({ ...p.filling, by: undefined, mode: "eat" });
     else if (p.filling) { setState((s) => ({ ...s, plannedAt: undefined })); p.setFilling(null); }
     setLineOpen(false);
     setState((s) => ({ ...s, portion: null, title: s.title || "DaaM" })); setMethod(null);
