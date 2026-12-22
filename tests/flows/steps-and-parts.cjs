@@ -2,6 +2,7 @@
 // burek: in Edit recipe, + Step here between two steps puts an empty step there with the cursor in it, saved in its place;
 // + Add a step still adds at the end; an empty step goes on save. The recipe page shows each part once, in the order the
 // parts first come; foods with no part last, under Other; a recipe with no parts shows no heading.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder; under each step + Add a step stands beside + Photo, its label says after which step; each food of the page has its picture first.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -33,7 +34,7 @@ const PORT = "3613", U = `http://127.0.0.1:${PORT}`;
     await page.goto(U + "/my-recipes/" + id); await page.waitForTimeout(1500);
     return page;
   };
-  const foodsOrder = (page) => page.evaluate(() => { const c = [...document.querySelectorAll("section.card")].find((x) => (x.querySelector("b")?.textContent || "").trim() === "Foods"); return [...c.querySelectorAll(".rq-part, .rq-food small:first-child")].map((e) => (e.classList.contains("rq-part") ? "#" : "") + e.textContent.trim()); });
+  const foodsOrder = (page) => page.evaluate(() => { const c = [...document.querySelectorAll("section.card")].find((x) => (x.querySelector("b")?.textContent || "").trim() === "Foods"); return [...c.querySelectorAll(".rq-part, .rq-food > small")].map((e) => (e.classList.contains("rq-part") ? "#" : "") + e.textContent.trim()); });
   const steps = async (page) => (await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "m-burek").steps));
   try {
     let page = await open("m-burek");
@@ -42,16 +43,16 @@ const PORT = "3613", U = `http://127.0.0.1:${PORT}`;
     ok((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals[0].items.map((i) => i.food.id).join(" "))) === "q p s e se f o", "B162: nothing stored changes");
     // Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; the same steps editor; Update my recipe keeps it
     await require("./edit-on-plate.cjs").edit(page);
-    const between = page.getByRole("button", { name: /^Add a step between step \d and step \d$/ });
-    ok(await between.count() === 4, "DT345: a button between each two of five steps (+ Add a step since DT348, 0.3.197): " + await between.count());
+    const between = page.getByRole("button", { name: /^Add a step after step \d$/ });
+    ok(await between.count() === 5 && await page.locator(".st-photo").count() === 5, "DT345: a button under each of five steps, with + Photo beside it (+ Add a step since DT348, 0.3.197): " + await between.count());
     ok(await between.first().evaluate((e) => e.getBoundingClientRect().height >= 44), "DT345: 44 px or more");
-    await page.getByRole("button", { name: "Add a step between step 3 and step 4" }).click(); await page.waitForTimeout(400);
+    await page.getByRole("button", { name: "Add a step after step 3" }).click(); await page.waitForTimeout(400);
     const focused = await page.evaluate(() => document.activeElement?.getAttribute("aria-label"));
     ok(focused === "Step 4", "DT345 AC1: an empty step 4, the cursor in it: " + focused);
     await page.keyboard.type("Spray the oil over the filling and sprinkle the sesame.");
     ok((await page.locator(".st-row").count()) === 6, "DT345 AC1: six steps now");
-    await page.getByRole("button", { name: "Add a step between step 1 and step 2" }).click(); await page.waitForTimeout(300);
-    await page.locator(".st-add").click(); await page.waitForTimeout(300); await page.keyboard.type("Serve warm."); await page.waitForTimeout(900);
+    await page.getByRole("button", { name: "Add a step after step 1" }).click(); await page.waitForTimeout(300);
+    await page.locator(".st-add").last().click(); await page.waitForTimeout(300); await page.keyboard.type("Serve warm."); await page.waitForTimeout(900);
     await require("./edit-on-plate.cjs").save(page);
     const st = await steps(page);
     ok(st.length === 7 && st[3] === "Spray the oil over the filling and sprinkle the sesame." && st[4] === "Bake at 200 °C for 25 minutes." && st[6] === "Serve warm.", "DT345 AC2, AC3, AC4: saved in its place, the end step at the end, the empty one gone: " + st.length);

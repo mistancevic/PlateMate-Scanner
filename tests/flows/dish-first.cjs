@@ -5,6 +5,7 @@
 // set of columns for the whole card: every number sits under its heading and none leaves the card. Never rewrite these lines
 // to fit a change.
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe goes on the Plate from a slot of Today (recipe-in.cjs, on-plate.cjs); Put it on the Plate left the page of a recipe opened from Recipes.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -69,7 +70,7 @@ const U = "http://127.0.0.1:3233";
     // ---- the recipe page: PD under Where it came from; the table fits ----
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile").first().click(); await page.waitForTimeout(900);
-    ok(await page.locator(".rq-readout").count() === 1 && await before(page, ".rq-readout", ".rq-foods") && /Where it came from/.test(await page.locator(".rq-readout").evaluate((r) => r.previousElementSibling?.textContent ?? "")), "the recipe page: PD right under Where it came from, before the foods");
+    ok(await page.locator(".rq-readout").count() === 1 && await before(page, ".rq-readout", ".rq-foods") && await page.locator(".rq-readout").evaluate((r) => { const plan = r.previousElementSibling, above = plan?.previousElementSibling, from = above?.classList.contains("rq-planned") ? above.previousElementSibling : above; return !!plan?.classList.contains("plan-block") && /Where it came from/.test(from?.textContent ?? ""); }), "the recipe page: PD under Where it came from, with only the Plan block and its line between them (DT385 AC10), before the foods");
     const pageFit = await tableFits(page, ""); ok(pageFit === "ok", "the recipe page's Nutrition table: numbers line up, none leaves the card " + pageFit);
     await page.context().close();
     // ---- screenshots: the first screenshot is the picture ----

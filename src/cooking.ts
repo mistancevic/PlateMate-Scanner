@@ -12,7 +12,9 @@ import type { PilotState } from "./pilot";
 // what the Plate holds: the foods and everything that belongs to them
 export const PLATE_KEYS = ["items", "pick", "title", "portion", "fromRecipe", "optional", "leftOut", "emptyParts", "cooking", "cookingFor", "recipeFoods", "openRecipe", "plateAt", "photo", "plateAsked", "recorded", "course",
   // DT379 (0.4.14): the recipe's parts of a plate and its place in the plan go with it, so a plate set aside is back as I left it
-  "steps", "makes", "platePhoto", "builder", "draftId", "savedPlate", "plannedAt"] as const;
+  "steps", "makes", "platePhoto", "builder", "draftId", "savedPlate", "plannedAt",
+  // DT385 (0.4.20): a step's photos, added in Recipe builder before or after the recipe is in My recipes
+  "stepPics", "stepPicMeta"] as const;
 export type PlateSnap = Partial<Pick<PilotState, (typeof PLATE_KEYS)[number]>>;
 export const EMPTY_PLATE: PlateSnap = { items: [], title: "", portion: null };
 

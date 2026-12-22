@@ -9,6 +9,7 @@
 // Moved by DT366 (0.4.10, board Stories328; Coach Milan's Go, 13 December 2026, 00:53): the recipe's own edit is the Plate
 // as Recipe builder now. Edit recipe opens it; Swap is a swipe left on the food; Remove a swipe right; + Add foods the list;
 // Save changes is Update my recipe. The lines above stand as they were.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder, which saves by itself; Done leaves to the recipe's page. A food swapped makes a new recipe and Sarma stays as it was (R4); the line and its Undo stand in Recipe builder.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -40,6 +41,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
     await page.goto(U + "/"); await page.waitForTimeout(900);
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
+    const SARMA0 = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "sarma").items.map((i) => `${i.food.name} ${i.grams}`).join(" | "));
     await E.edit(page);
     ok(await page.locator(".rq-change").count() === 0, "nothing changed yet, no line");
 
@@ -77,8 +79,8 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
 
     // Remove, then Add: in place of it, or a food of its own with its grams
     await E.swipe(page, "Onion", 120);
-    await page.getByRole("button", { name: /Add foods/ }).first().click(); await page.waitForTimeout(600);
-    const find = page.getByPlaceholder("Search foods"); if (await find.count()) { await find.first().fill("oats"); await page.waitForTimeout(500); }
+    { const add = page.getByRole("button", { name: /Add foods/ }).first(); if (await add.count()) { await add.click(); await page.waitForTimeout(600); } } // DT385 AC15: open already in Recipe builder
+    const find = page.getByPlaceholder("Search a food, like salmon"); if (await find.count()) { await find.first().fill("oats"); await page.waitForTimeout(500); }
     await page.locator(".row-food").filter({ hasText: "Oats" }).first().locator(".row-add").click(); await page.waitForTimeout(700);
     const box3 = page.getByRole("group", { name: "In place of Onion, raw" });
     ok(/removed just now\?/.test(await box3.textContent()) && await box3.getByRole("button", { name: "No, a food of its own" }).count() === 1, "Add after Remove asks if it takes the onion's place");
@@ -86,11 +88,13 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
     ok(/onion is in a step but no longer in the recipe\./i.test(await txt(".st")), "a removed food still named in a step is said: " + (await txt(".st")).slice(-160));
     ok(await grams("Oats") === "", "a food of its own comes without grams, not 100 g");
     await E.save(page);
-    ok(/Set the grams of Oats, or remove it\./.test(await txt("main")) && /\/plate/.test(page.url()), "Save waits for the grams");
+    ok(/Set the grams of Oats, or remove it\./.test(await txt("main")) && /\/recipe-builder/.test(page.url()), "Done waits for the grams");
     await E.grams(page, "Oats", 40);
     await E.save(page);
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "sarma").items.map((i) => `${i.food.name} ${i.grams}`));
-    ok(saved.join(" | ") === "Cabbage, raw 800 | Chicken breast, cooked 500 | Rice, cooked 300 | Oats 40", "saved in place: " + saved.join(" | "));
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.map((m) => [m.id, m.items.map((i) => `${i.food.name} ${i.grams}`).join(" | "), m.basedOn?.id]).filter((m) => m[0] === "sarma" || m[2] === "sarma"));
+    const fresh = saved.filter((m) => m[2] === "sarma"), mine = saved.find((m) => m[0] === "sarma");
+    ok(fresh.length === 1 && fresh[0][1] === "Cabbage, raw 800 | Chicken breast, cooked 500 | Rice, cooked 300 | Oats 40", "saved by itself as one new recipe: " + JSON.stringify(fresh.map((m) => m[1])));
+    ok(mine[1] === SARMA0, "R4: Sarma stays as it was: " + mine[1]);
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message); }
   await b.close(); server.kill();

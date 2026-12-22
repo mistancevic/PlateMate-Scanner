@@ -5,6 +5,7 @@
 // Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; Makes [ ] on its Steps card takes the number and
 // keeps the recipe's unit, so a recipe with no unit makes servings (Coach Milan 13 December 2026: merge as drawn; naming the
 // unit, sarmas, on the Plate is a ticket of its own). The search for a food without a label is the Plate's Swap.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder, where Makes is Chef Mealan's count with a pen (AC14); the page says it as the last line of Foods (AC17).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -44,18 +45,18 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", po
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
   const E = require("./edit-on-plate.cjs");
   await E.edit(page);
-  ok(/\/plate/.test(page.url()) && await page.getByLabel("How many servings it makes").count() === 1, "Edit recipe opens the Plate, which asks what it makes");
+  ok(/\/recipe-builder/.test(page.url()) && /Makes \d+ .*Chef Mealan's count/.test(await txt(".rb-makes")) && await page.locator(".rb-makes-pen").count() === 1, "Edit recipe opens Recipe builder, which says what it makes, with a pen: " + await txt(".rb-makes"));
   // Changed by story DT81 (Milan 23 October 15:51): the search finds foods without a label, words in any order
   await E.swipe(page, "Rice", -120);
   await page.locator(".sheet .rq-find input").fill("raw rice"); await page.waitForTimeout(300);
   ok(await page.locator(".sheet .rq-find-row", { hasText: "Rice, white, raw" }).count() === 1 && /a food without a label/.test(await txt(".sheet .rq-find")), "the search: raw rice finds Rice, white, raw, a food without a label");
   await page.locator(".sheet").getByRole("button", { name: "Close the search" }).click(); await page.waitForTimeout(300);
-  await page.getByLabel("How many servings it makes").fill("8"); await page.waitForTimeout(600);
+  await page.locator(".rb-makes-pen").click(); await page.locator(".rb-makes input").fill("8"); await page.locator(".rb-makes input").press("Enter"); await page.waitForTimeout(600);
   await E.save(page);
   await page.goto("http://127.0.0.1:3195/my-recipes"); await page.waitForTimeout(900);
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
   const pageText = await txt(".rq");
-  ok(/The whole recipe makes 8 servings · one serving \d+ kcal/.test(pageText) && /1 SERVING/.test(pageText), "the page: Makes 8 servings, and one serving's numbers in the Nutrition table: " + pageText.slice(0, 200));
+  ok(/Makes 8 servings\s*Your count/.test(pageText) && /1 SERVING/.test(pageText), "the page: Makes 8 servings, and one serving's numbers in the Nutrition table: " + pageText.slice(0, 200));
   ok(/^8 (servings|portions): \d+ on \w+ lunch\. \d+ (servings?|portions?) left\./.test(await txt(".rq-planned")), "the page says what the plan takes: " + await txt(".rq-planned"));
   // Plan: the lunch is now in sarmas, about the same kcal
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);

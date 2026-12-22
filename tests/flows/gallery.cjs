@@ -5,6 +5,7 @@
 // with the cook. Srpski and German fit 360 px. DT283 (0.3.137): a picked photo asks Who made it?; Drawn by AI shows as an
 // AI tag in the gallery, AI · Beta on the cover and on its step.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): a step's photo is taken in the cook, on the step; the Make page with its step list is gone.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): photos are added in Recipe builder (AC11): the small box Add a photo for the recipe, + Photo under each step; the page shows the gallery and picks in it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path"), zlib = require("node:zlib");
@@ -89,7 +90,11 @@ const me = (k) => ({ by: "me", step: STEPS[k] });
     const pics = Array.from({ length: 8 }, (_, i) => D(20 + i)), stepPics = [D(40), D(41), null, D(42), D(43)], stepPicMeta = [me(0), me(1), null, me(0), me(1)];
     ({ ctx, page } = await open(base({ photo: pics[0], photos: pics.slice(1), stepPics, stepPicMeta })));
     ok(await page.locator(".rq-thumbs .rq-thumb").count() === 12 && await page.locator(".rq-thumbs .rph-add").count() === 0, "12 photos: no Add in the gallery");
-    ok(/^Photos: 12 of 12, the gallery is full\. Delete one to add another\.$/.test(await page.locator(".rq-hint").textContent()) && await page.getByRole("button", { name: "Add photos to the steps" }).isDisabled(), "the line says the gallery is full; Add photos to the steps is off");
+    ok(/^Photos: 12 of 12, the gallery is full\. Delete one to add another\.$/.test(await page.locator(".rq-hint").textContent()) && await page.getByRole("button", { name: "Add photos to the steps" }).count() === 0, "the line says the gallery is full; no Add photos to the steps");
+    // DT385: in Recipe builder + Photo of a step says so too, and takes nothing
+    await require("./edit-on-plate.cjs").edit(page); await page.locator(".st-photo").first().click(); await page.waitForTimeout(400);
+    ok(/Photos: 12 of 12, the gallery is full\. Delete one to add another\./.test(await page.locator(".photo-add-box").innerText()) && await page.locator(".photo-add-box input:not([disabled])").count() === 0 && await page.locator(".photo-add-box .pb-off").count() === 2, "DT385: with 12 photos the small box is grey and says the gallery is full");
+    await page.locator(".photo-add-box .plate-cam-x").click(); await require("./edit-on-plate.cjs").save(page);
     // a photo taken while cooking stays with the cook
     await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1300);
     const cm = page.locator(".cook-mode"); await cm.waitFor({ timeout: 8000 });

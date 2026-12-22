@@ -7,6 +7,7 @@
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): What you make is on the Plate, so the whole recipe on the plate says there that all of it is made; How to make it is no page of its own.
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -63,7 +64,7 @@ const U = "http://127.0.0.1:3229";
     // Make it from Recipes starts whole too
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(600);
     await page.locator(".recipe-tile").filter({ hasText: "Homemade apple fritters" }).click(); await page.waitForTimeout(800);
-    await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1200);
+    await require("./on-plate.cjs")(page);
     c = await card();
     ok((await chipOn()).includes("The whole recipe") && /^The whole recipe/.test(c.title), "Make it from Recipes starts with the whole recipe too");
   } catch (e) { ok(false, "walkthrough error: " + e.message.split("\n").slice(0, 3).join(" / ")); }

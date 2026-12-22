@@ -19,7 +19,7 @@ const stateLine = (c: { ate?: string; byClock?: boolean; kcal: number; protein: 
 };
 const openWord = (r: CalRow) => (r.state === "notEaten" ? w("cal.notEaten") : r.id === null ? w("cal.now") : w("cal.free"));
 
-export function planItSlots(r: CalRow, cards: SlotCard[], mine: SlotMine | null, pick: () => void) {
+export function planItSlots(r: CalRow, cards: SlotCard[], mine: SlotMine | null, pick: () => void, off = false) {
   const name = mealName(r.name), head = r.time ? `${name}, ${r.time}` : name;
   return (<>
     {cards.map((c) => (
@@ -36,6 +36,6 @@ export function planItSlots(r: CalRow, cards: SlotCard[], mine: SlotMine | null,
           </button>
           <button type="button" className="icon pcal-clear slot-x" aria-label={w("plate.clearSlot", { meal: name })} onClick={mine.out}><X size={18} /></button>
         </div>
-      : cards.length === 0 && <button type="button" className="pcal-row slot-card slot-open" data-slot={r.id ?? "snack"} aria-pressed={false} onClick={pick}><span className="slot-text"><small>{head}</small><b className="slot-word">{openWord(r)}</b></span></button>}
+      : cards.length === 0 && <button type="button" className="pcal-row slot-card slot-open" data-slot={r.id ?? "snack"} aria-pressed={false} disabled={off} onClick={pick}><span className="slot-text"><small>{head}</small><b className="slot-word">{openWord(r)}</b></span></button>}
   </>);
 }

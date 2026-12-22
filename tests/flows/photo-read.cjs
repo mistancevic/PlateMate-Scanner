@@ -92,7 +92,7 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ok(st.photo.view === "read" && st.items.length === 2 && await page.locator(".read-view").count() === 1 && await title.inputValue() === "Pancakes with raspberries" && /Chef Mealan named it from your photo\./.test(await txt(page, ".step-head")), "d (changed by B150: under the title, Chef Mealan named it from your photo): the read alone, the title filled in: Pancakes with raspberries");
     t = await txt(page, ".read-view");
     ok(/Pancakes ~180 g/.test(t) && /Raspberries ~30 g/.test(t) && await page.locator(".read-view .readout").count() === 1 && t.includes("You said: " + YOU) && /Chef Mealan:/.test(t), "d: the photo's foods, always the result, what you said, and his word");
-    ok(/^Pick a day and a time slot\b/.test(await line(page)) && /What do you do with it\? Save it Plan it Ate it Back to the photo$/.test(t.trim()) && await page.locator(".rv-eat, .rv-go").count() === 0, "d: changed by DT308.4: no meal is guessed, so the read ends with What do you do with it? Save it, Plan it, Ate it");
+    ok(/^Pick a day and a time slot\b/.test(await line(page)) && /What do you do with it\? Plan it Ate it Back to the photo$/.test(t.trim()) && await page.locator(".rv-eat, .rv-go").count() === 0, "d: changed by DT308.4: no meal is guessed, so the read ends with What do you do with it? Save it, Plan it, Ate it");
     await ateIt(page);
     t = await txt(page, ".read-view");
     ok(/^Dinner \w+, \d+ \w+, 20:00$/.test(await line(page)) && /Main dish of your dinner/.test(t), "d: Ate it, then the marked meal: the dinner is set in the line, and his guess of the dish says Main dish of your dinner");
@@ -113,14 +113,12 @@ const photoAt = (d) => { const p = path.join(os.tmpdir(), `dt305-${d.getTime()}.
     ({ ctx, page } = await open(justNow()));
     ok(/A photo from 18:55 today, from Your photos\./.test(await txt(page, ".pa-screen")), "a photo from Your photos says so, with its time");
     await toRead(page);
-    await page.locator(".pe-save").click(); await page.waitForTimeout(500);
-    st = await store(page);
-    // changed by DT346 (0.3.210): a plate with no steps is saved as a meal, and the button says so
-    ok((await page.locator(".pe-save").textContent()).trim() === "✓ Saved in My recipes, as a meal" && await page.locator(".pe-save").isDisabled() && st.meals.length === 1 && st.meals[0].title === "Pancakes with raspberries" && st.meals[0].items.length === 2 && st.meals[0].idea?.from === "photo" && !!(st.meals[0].photo || st.meals[0].photoSigs?.length) && st.items.length === 2, "Save it (Save in My recipes until 0.3.157) keeps it as a recipe from your photo, with its foods and photo; the button says Saved; the read stays");
+    // changed by DT385 (0.4.20, model 3.10): the Plate has no save button; a recipe is made from the plate by its Recipe row
+    ok(await page.locator(".pe-save").count() === 0, "changed by DT385: the read has no Save it");
     await ateIt(page);
     await page.locator(".rv-done").click(); await page.waitForTimeout(900);
     st = await store(page);
-    ok(st.items.length === 0 && st.meals.length === 1 && st.feedback.length === 0, "Done: the recipe is kept, nothing counts");
+    ok(st.items.length === 0 && st.meals.length === 0 && st.feedback.length === 0, "Done, changed by DT385: nothing was kept and nothing counts");
     await ctx.close();
 
     // ---- 3. to count it for the day: All of it ----

@@ -7,6 +7,7 @@
 // Changed by story R16 (Milan 21:08, board RS15): the read's one-portion numbers are in the PD block, not a small line.
 // changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe goes on the Plate from a slot of Today (recipe-in.cjs, on-plate.cjs); Put it on the Plate left the page of a recipe opened from Recipes.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -29,6 +30,7 @@ const CAP = Math.round((240 + 85 + 563 + 360 + 100 + 31) * 0.15);
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const page = await b.newPage({ viewport: { width: 390, height: 900 } });
   const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  await page.clock.install({ time: new Date("2026-12-21T11:00:00") }); // DT385: a slot is ahead at any hour it runs
   let fail = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fail++; };
   await page.addInitScript((s) => { if (!localStorage.getItem("seeded")) { localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" })); localStorage.setItem("seeded", "1"); } }, seed);
   let next = fritters;

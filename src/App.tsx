@@ -154,6 +154,8 @@ const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(n
 import { unseenFromCoach } from "./coachNotes";
 import { startNew, together, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
+import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
+import { closeRb, doneRbState, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
 import { activePlaces, inPlace, inferPlaces, placesOfNew, renameForPlace, usedIds, tripOn, tripOver, getPlacesOn, setPlacesOn, getTrip, setTrip, getStarted, setStarted, MIGRATED, type Trip } from "./places";
@@ -193,6 +195,17 @@ let startedEmpty = false;
 const fillingName = (f: { dayName: string; name: string }) => `${f.dayName === "today" ? "today's" : `${f.dayName}'s`} ${f.name.toLowerCase()}`;
 const withTimeout = <T,>(p: Promise<T>, ms: number) => new Promise<T>((res, rej) => { const t = setTimeout(() => rej(new Error("timeout")), ms); p.then((v) => { clearTimeout(t); res(v); }, (e) => { clearTimeout(t); rej(e); }); });
 // names say who is who: Coach Milan, Chef Mealan, Client Tester 1
+// B160 (0.3.187), moved by DT385 to leaving Recipe builder: a recipe of mine whose foods or amounts changed there: the meals
+// logged from it today or yesterday are asked about once, on the recipe's page. A question not answered yet keeps the foods it
+// was first asked with; back to those foods, there is nothing to ask
+const askMeals = (s: PilotState) => {
+  const f = foodsWere(s); if (!f) return;
+  const had = getRecipeAsk(), before = had?.recipeId === f.meal.id ? had.before : f.before;
+  if (!foodsChanged(before, f.meal.items)) { if (had?.recipeId === f.meal.id) setRecipeAsk(null); return; }
+  if (!f.changed) return;
+  const { recent } = mealsOf(f.meal, s.feedback);
+  if (recent.length) setRecipeAsk({ recipeId: f.meal.id, before, ids: recent.map((x) => x.id) });
+};
 const firstName = (n?: string | null) => (n ?? "").trim().split(/\s+/)[0] || "";
 const coachLabel = (n?: string | null) => (firstName(n) ? w("sheet.coachName", { name: firstName(n) }) : w("app.yourCoach"));
 // when the phone's copy last changed by a person's hand, and which foods left the library (merged away, removed)
@@ -260,6 +273,9 @@ export default function App() {
     [tab, setTab] = useState<Tab>(() => {
       // a reload keeps the screen; Clients only for a coach (Milan, 11 October 2026: a reload on Clients opened Today)
       const tabs = ["home", "journey", "plan", "meal", "chef", "recipes", "foods", "clients", "explorer"] as Tab[];
+      // DT385 (0.4.20): Recipe builder open when the app closed opens again, with my plate waiting. The app's own start is Today;
+      // an address of another page (a link to a recipe, the Plan) is what I asked for, and the recipe is saved
+      if (state.rb && (typeof location === "undefined" || ["home", null].includes(tabOfPath(location.pathname, tabs)))) return "builder";
       if (typeof location !== "undefined" && menuTrailOf(location.pathname).length) return "home";
       const fromPath = typeof location !== "undefined" ? tabOfPath(location.pathname, tabs) : null;
       const h = (typeof location !== "undefined" ? location.hash : "").replace("#", "");
@@ -376,7 +392,7 @@ export default function App() {
     [pendingFood, setPendingFood] = useState<Food | null>(null),
     [useInCook, setUseInCook] = useState<Food | null>(null),
     // the Plate opens fresh when you go into a cook or come out of one: what Make and Eat show comes from the cook
-    [plateKey, setPlateKey] = useState(0),
+    [plateKey, setPlateKey] = useState(0), [rbKey, setRbKey] = useState(0),
     [mode, setMode] = useState<ScannerMode>("label"),
     [busy, setBusy] = useState(""),
     [message, setMessage] = useState(""),
@@ -1344,7 +1360,7 @@ export default function App() {
     return () => { document.removeEventListener("focusin", onFocus); document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown, true); document.removeEventListener("pointerup", onUp, true); };
   }, []);
   // DT137 (0.2.122): the recipe a plate came from is forgotten when the plate is emptied
-  useEffect(() => { if (!state.items.length && plateRecipeId) setPlateRecipeId(null); }, [state.items.length, plateRecipeId]);
+  useEffect(() => { if (!state.items.length && plateRecipeId && !state.rb) setPlateRecipeId(null); }, [state.items.length, plateRecipeId, state.rb]);
   // DT274 (0.3.122, board Stories203; Coach Milan 10 November 08:52 to 10:40, Yes): one Exploring, and the pencil decides.
   // A plate with a photo set to Exploring is an Exploring plate: kept as Served, with an Exploring plate's buttons. Set to a
   // meal, it is your meal again and leaves Served. Only a choice you make does this: emptying the Plate (null) changes nothing
@@ -1410,6 +1426,25 @@ export default function App() {
     else if (tab !== "journey" && state.aside) { setPickState(state.aside.plate.pick ?? null); setPlateRecipeId(state.aside.recipeId ?? null); setState(bringBack); setCookNow(false); setStep("in"); setPlateKey((k) => k + 1); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
+  // DT385 (0.4.20, board Stories340): Recipe builder is open while its screen is in view. Another tab, Chef Mealan or the menu
+  // over it: the recipe is saved and my plate is back, in one write; what it held waits in rbBack and opens again when its screen
+  // is in view once more (an overlay closed, a reload). Its screen with nothing to open leads to Recipes.
+  useEffect(() => {
+    const over = talkOpen || !!menuSection, now = () => new Date().toISOString();
+    if (state.rb && (tab !== "builder" || over)) { askMeals(saveRb(state, now(), uid)); setState((s) => closeRb(s, now(), uid)); }
+    else if (!state.rb && tab === "builder" && !over) { if (state.rbBack) { setState((s) => reopenRb(s, { now: now(), newId: uid })); setRbKey((k) => k + 1); } else setTab("recipes"); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, talkOpen, menuSection, !!state.rb]);
+  // DT385, data first: a plate stored by 0.4.19 with steps, or as Recipe builder, from this phone, the account or a backup. One in
+  // a meal stays my plate and its steps go to its recipe; one in no meal opens in Recipe builder as it was (src/recipeBuilder.ts)
+  useEffect(() => {
+    if (state.rb || state.cook?.inView) return;
+    const r = plateOffSteps(state, new Date().toISOString(), uid);
+    if (r.state === state) return;
+    setState((s) => plateOffSteps(s, new Date().toISOString(), uid).state);
+    if (r.open) { setRbKey((k) => k + 1); setTab("builder"); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.builder, state.steps, state.makes, state.draftId, !!state.rb, state.cook?.inView]);
   // DT379 (0.4.14): when a cook goes out of view my own plate is on the Plate again, with its own meal and its own recipe: the
   // meal and the recipe of the cook never stay on it
   const cookFree = useRef<{ recipe: string | null } | null>(null);
@@ -1433,11 +1468,13 @@ export default function App() {
   // DT135 (0.2.116): set by the Plate from the open meal; Add puts a food on at that meal's normal portion
   const mealScaleRef = useRef(1);
   // DT379 (0.4.14, AC16): a food always joins the plate that is there, of now or from earlier; nothing is asked
+  // DT385 (0.4.20): a food or a photo's foods added in Recipe builder go into the recipe there; Recipe builder stays
+  const plateTab = (t: Tab): Tab => (t === "builder" ? "builder" : "journey");
   function add(food0: Food, asked = false, notForCook = false) {
     // DT214 v2 (0.3.53, board Stories162): while a cook runs, the Plate is free; a food that would go on it asks first: use it in
     // the dish you are cooking, or keep it in your foods
-    if (!asked && !notForCook && state.cook?.stage === "make" && !state.cook.inView) {
-      setPendingFood(food0); setStep("in"); setMenuSection(null); setTalkOpen(false); setTab("journey");
+    if (!asked && !notForCook && !state.rb && state.cook?.stage === "make" && !state.cook.inView) {
+      setPendingFood(food0); setStep("in"); setMenuSection(null); setTalkOpen(false); setTab(plateTab);
       return;
     }
     // DT82 (Milan 20:51): a can whose values are per 100 g drained goes on as the drained food, under the can's name; My
@@ -1459,7 +1496,7 @@ export default function App() {
       portion: null,
     }));
     setStep("in");
-    setTab("journey");
+    setTab(plateTab);
     notify(food.serving ? w("app.addedServing", { name: food.serving.name, g: fmt(food.serving.grams, 0) }) : w("app.addedSetTheAmountYou"));
   }
   // the photo that shows the front goes first: it becomes the main photo and the card's picture
@@ -1556,7 +1593,7 @@ export default function App() {
     try {
       const local = state.foods.find((f) => f.barcode === code.trim());
       // DT82: a code scanned on the Plate for a food you have puts it on the plate (decided in 0.2.25, RP5)
-      if (local && tab === "journey") { setCamera(false); add(local); }
+      if (local && (tab === "journey" || tab === "builder")) { setCamera(false); add(local); }
       else if (local) {
         setOpenFoodId(local.id);
         setTab("foods");
@@ -1590,7 +1627,7 @@ export default function App() {
   async function lookupWithPhotos(code: string, images: string[]) {
     const c = code.trim();
     const local = state.foods.find((f) => f.barcode === c);
-    if (local && tab === "journey") { setCamera(false); add(local); return; }
+    if (local && (tab === "journey" || tab === "builder")) { setCamera(false); add(local); return; }
     if (local) { setCamera(false); setOpenFoodId(local.id); setTab("foods"); notify(w("app.alreadyInFoods")); return; }
     const run = ++runRef.current;
     setBusy(w("app.lookingUp")); setError(""); setCamera(false);
@@ -1926,7 +1963,8 @@ export default function App() {
   useEffect(() => {
     if (!ai.on || coverBusy.current || (cloudEnabled && !user)) return;
     // a recipe whose cards already hold a real plate photo shows that photo, so it never gets a drawing
-    const m = state.meals.find((x) => needsCover(x) && !cardHasPhoto(x, state.feedback));
+    // DT385 (0.4.20): nothing is drawn by itself while the recipe is open in Recipe builder; Draw one there draws it
+    const m = state.meals.find((x) => needsCover(x) && !cardHasPhoto(x, state.feedback) && !(state.rb && state.builder?.recipeId === x.id));
     if (m) void drawCover(m);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.meals, ai.on, user]);
@@ -1960,7 +1998,8 @@ export default function App() {
       // R22 fix (0.2.51): a recipe presets What is it? from its foods, a one-portion recipe too (the quark pudding: a DaaM)
     setPlateTaste(presetOf(dishTaste(meal.items.map((i) => i.food.name))));
     // a recipe that came in from a screenshot or a link opens as it did the first time (0.2.19, IM13): the Plate does it
-    if (meal.makes) setState((s) => ({ ...s, title: meal.title, items: [], portion: null, photo: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, openRecipe: meal.id }));
+    // DT385: Chef Mealan's count of one says the recipe is one plate: it opens as it did with no count, with Fit to my target
+    if (meal.makes && !(meal.makes.by === "chef" && meal.makes.n < 2)) setState((s) => ({ ...s, title: meal.title, items: [], portion: null, photo: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, openRecipe: meal.id }));
     // 0.3.126 (blind run 10 November, finding 1): a new plate lets go of the Served plate it was exploring. Its photo stayed,
     // so the Served plate kept saving and took the recipe's foods under a friend's cake.
     else setState((s) => ({ ...s, title: meal.title, items: asDish(meal), portion: null, fromRecipe: undefined, leftOut: undefined, emptyParts: undefined, optional: optAt(meal.optional, 1 / portionsIn(meal), uid), ...(s.photo?.served ? { photo: undefined } : {}) }));
@@ -2002,27 +2041,60 @@ export default function App() {
   const prevPlate = useRef(state);
   useEffect(() => {
     const prev = prevPlate.current; prevPlate.current = state;
-    setState((s) => syncDraft(endNotes(prev, newPlateParts(prev, s)), new Date().toISOString(), uid, autoTitleOf(s.items)));
+    // DT385 (0.4.20, model 3.10): the Plate has no steps; Recipe builder saves its recipe by itself. A swap between the two (Recipe
+    // builder opened or left) is no change of mine: nothing ends and nothing is cleared
+    setState((s) => (!!prev.rb !== !!s.rb ? s : s.rb ? saveRb(s, new Date().toISOString(), uid) : endNotes(prev, newPlateParts(prev, s))));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt]);
+  }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt, state.stepPics]);
   // DT364 B: a door opens the Plate as Recipe builder, with the Steps card open. DT379 (0.4.14, AC7): at once, with no
   // question; the plate before is kept in My recipes as a Draft and the message says so
+  // DT385 (0.4.20, board Stories340; model 3.10): every door opens Recipe builder, a screen of its own in Recipes; my plate waits
+  // in its own place and does not move, so nothing is asked and nothing is said
   const openBuilderNow = (m: Meal, b: Builder) => {
-    setFilling(null); setPlateRecipeId(null); setCookNow(false);
-    setState((s) => plateOfRecipe(s, m, b, uid));
-    setKind(m.kind ?? "meal"); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
+    setCookNow(false);
+    setState((s) => openRb(s, m, b, { now: new Date().toISOString(), newId: uid }));
+    setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder");
+  };
+  // Make a recipe ›, the Recipe row at the end of the Plate: a copy of my plate in Recipe builder; the plate stays
+  const makeRecipe = (name: string, chef?: Pick<Meal, "kitchen" | "byChef">) => {
+    setCookNow(false);
+    setState((s) => openRbFromPlate(s, { now: new Date().toISOString(), newId: uid, name, chef }));
+    setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder");
   };
   // DT363 (0.4.0): a start from Add a recipe. New recipe opens the empty Recipe builder on the Plate; Screenshot and Link go to
   // Recipes, which reads them as before
   const startRecipe = (st: RecipeStart) => {
-    if (st.kind === "new") { openBuilder({ id: "", title: "", items: [], portion: 0, savedAt: "", steps: [] } as Meal, { door: "new" }); return; }
+    // DT385: a new recipe that has no food yet opens again as it was left, so nothing typed is lost
+    if (st.kind === "new") { if (leftNew(stateRef.current)) { setState((s) => reopenRb(s, { now: new Date().toISOString(), newId: uid })); setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder"); return; }
+      openBuilder({ id: "", title: "", items: [], portion: 0, savedAt: "", steps: [] } as Meal, { door: "new" }); return; }
     setTalkOpen(false); setMenuSection(null); setMenuFrom(null); setFilling(null); setTab("recipes"); setRecipeStart({ ...st, n: Date.now() });
   };
   const openBuilder = (m: Meal, b: Builder) => {
-    const here = (b.door === "draft" && state.draftId === m.id) || (b.door === "edit" && state.builder?.door === "edit" && state.builder.recipeId === m.id);
-    if (here) { setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return; }
-    startNewPlate({ did: b.door === "new" ? "newRecipe" : "edit", dish: m.title });
+    // the recipe open in Recipe builder already: it stays as it is, with what was typed
+    const here = !!state.rb && !!m.id && state.builder?.recipeId === m.id;
+    if (here) { setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder"); return; }
     openBuilderNow(m, b);
+  };
+  // Prepare it in Recipe builder: the recipe is saved, Recipe builder is left and the cook opens on the recipe, as from its page
+  const prepareFromRb = () => {
+    const s = saveRb(stateRef.current, new Date().toISOString(), uid), id = s.builder?.recipeId, m = id ? s.meals.find((x) => x.id === id) : undefined;
+    askMeals(s); setState((x) => closeRb(x, new Date().toISOString(), uid));
+    if (m) screenProps.openOnPlate(m, { cook: true });
+  };
+  // Delete it in Recipe builder: Recipe builder is left and Recipes deletes the recipe the way its page does (to the bin)
+  const [rbDelete, setRbDelete] = useState<string | null>(null);
+  const deleteFromRb = () => {
+    const id = stateRef.current.builder?.recipeId; if (!id) return;
+    setState((x) => ({ ...closeRb(x, new Date().toISOString(), uid), rbBack: undefined }));
+    setRbDelete(id); setMenuSection(null); setTalkOpen(false); setTab("recipes");
+  };
+  // Done: Recipe builder only leaves, to the recipe's page; with no food yet, to Recipes
+  const doneRb = () => {
+    const s = stateRef.current, id = s.builder?.recipeId, now = saveRb(s, new Date().toISOString(), uid);
+    askMeals(now); setState((x) => doneRbState(x, new Date().toISOString(), uid));
+    const kept = id ? now.meals.some((m) => m.id === id) : false;
+    if (kept && id) { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); }
+    else { setTab("recipes"); setRecipesHome((k) => k + 1); }
   };
   // DT196 (0.3.37): a phone that has not opened the app for 30 days signs out, the usual way (saves first, clears the phone);
   // when the save cannot finish (offline) it stays signed in and tries at the next start. Every start marks the day.
@@ -2259,7 +2331,7 @@ export default function App() {
           if (!connectionLost(e)) throw e;
           await backInFront();
           try { d = await ask(); }
-          catch (e2) { if (!connectionLost(e2)) throw e2; setPhotoLost({ image, x }); setPhotoAsk(null); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); log("meal_photo_lost", {}); return false; }
+          catch (e2) { if (!connectionLost(e2)) throw e2; setPhotoLost({ image, x }); setPhotoAsk(null); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab(plateTab); log("meal_photo_lost", {}); return false; }
         }
         setPhotoLost(null);
         const read = cleanRead(d);
@@ -2285,7 +2357,7 @@ export default function App() {
         // not kept; Chef Mealan says so on the Plate, with Take it again and Add the foods myself
         if (!read || !items.length) {
           setPhotoAsk(null); setPhotoNoFoods(true); setKind("meal"); setStep("in");
-          setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
+          setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab(plateTab);
           log("meal_photo", { foods: 0, again: Boolean(x?.replace) });
           return true;
         }
@@ -2362,18 +2434,18 @@ export default function App() {
         if (!x?.replace && state.items.length && !ps) {
           if (!asked) setPhotoAsk({ image, at, ...(who === "ate" ? {} : { taken: true }) });
           setPhotoCheck({ items, land: (its) => { setPhotoAsk(null); setPhotoCheck(null); land("add", its); } });
-          setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setStep("in"); setTab("journey");
+          setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setStep("in"); setTab(plateTab);
           log("meal_photo", { foods: items.length, unsure: Boolean(read.unsure), who: x?.who ?? "camera" });
           return true;
         }
         setPhotoAsk(null);
-        if (x?.replace) { land("new"); setTab("journey"); log("meal_photo", { foods: items.length, again: true }); return true; }
+        if (x?.replace) { land("new"); setTab(plateTab); log("meal_photo", { foods: items.length, again: true }); return true; }
         { const parts = items.map((i) => `${i.food.name.split(",")[0].toLowerCase()} ~${Math.round(i.grams)} g`);
           // B146: what the photo holds, as a list in words (pancakes ~180 g and raspberries ~30 g), for the decision screen
           let holds = parts.join(", "); try { holds = new (Intl as any).ListFormat(locOf(getLang()), { style: "long", type: "conjunction" }).format(parts); } catch { /* an old phone: the commas */ }
           askPlate({ kind: "photo", dish: named || read.dishLocal || read.dish || undefined, image: thumb, holds, apply: land,
             ...(ps ? { same: { all: !ps.fresh.length, fresh: freshOf(ps.fresh), freshN: ps.fresh.length, sameN: ps.same.length, kcal: r10(ps.readKcal), of: r10(ps.plateKcal), n: ps.n } } : {}), back: asked ? () => { setPlateAsk(null); setPhotoAsk(asked); } : undefined }); }
-        setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
+        setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab(plateTab);
         log("meal_photo", { foods: items.length, unsure: Boolean(read.unsure), who: x?.who ?? "camera" });
         return true;
       } catch (e: any) { setError(e?.message || w("app.theReadDidnTWork")); return false; } finally { setBusy(""); }
@@ -2585,7 +2657,7 @@ export default function App() {
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
-    openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null),
+    openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null), makeRecipe, doneRb, rbOn: tab === "builder" && !!state.rb, prepareFromRb, deleteFromRb, rbDelete, takeRbDelete: () => setRbDelete(null),
     // DT379 (0.4.14, AC8 to AC12): a recipe onto the Plate: a plate of its own at once, the plate before kept, and Put them
     // together in the message. Prepare it never touches my plate: it is set aside and is back when preparing closes
     openOnPlate: (meal: Meal, opts?: { cook?: boolean; from?: "plan"; slot?: Filling }) => {
@@ -2654,6 +2726,8 @@ export default function App() {
     // a name typed on the Plate (Milan, 11 October 2026): the recipe it came from and the slot it is for take it at once
     renamePlate: (title: string) => {
       const t = title.trim(); if (!t) return;
+      // DT385: in Recipe builder the name is the recipe's; my plate's recipe and slot are not touched
+      if (stateRef.current.rb) { const id = stateRef.current.builder?.recipeId; if (id && stateRef.current.meals.some((m) => m.id === id && m.title !== t)) screenProps.renameMeal(id, t); return; }
       if (plateRecipeId && state.meals.some((m) => m.id === plateRecipeId && m.title !== t)) screenProps.renameMeal(plateRecipeId, t);
       if (filling) setPlannedState((prev) => { const m = prev[filling.date]?.[filling.slotId]; if (!m || m.title === t) return prev; const next = withPlanned(prev, filling.date, filling.slotId, { ...m, title: t }); storePlanned(next); return next; });
     },
@@ -2763,7 +2837,7 @@ export default function App() {
         const items = mix.items.map((i) => ({ ...i, food: byName(i.food.name) ?? i.food }));
         return { ...s, foods, items, portion: null };
       });
-      setStep("in"); setTab("journey");
+      setStep("in"); setTab(plateTab);
       notify(w("app.mixSet", { mix: mixLabel(mix), kind: mix.kind, kcal: mix.kcal }));
     },
     askAboutMix: (food: Food, tip: MixTip) => {
@@ -2772,7 +2846,7 @@ export default function App() {
       const offered = tip.mixes.length ? ` ${w("app.askYouSuggested", { mixes: tip.mixes.map(mixLabel).join("; ") })}` : "";
       setMixQuestion(`${w("app.askScanned", { food: foodV(food), meal: (l) => (l === "de" ? momentOf(moment).name : momentOf(moment).name.toLowerCase()) })}${offered} ${w("app.askWhatIdChange")} `);
       setState((s) => (s.items.some((i) => i.food.id === food.id) ? s : { ...s, items: [...s.items, { id: uid(), food, grams: PORTION[jobOf(food).job], locked: true } as Ingredient], portion: null }));
-      setStep("in"); setTab("journey");
+      setStep("in"); setTab(plateTab);
     },
     mixQuestion, mixQuestionTaken: () => setMixQuestion(null),
     recordTalk: (q: string, reply: string, plate: string[]) => setTalkTurns((t) => [...t, { role: "you", text: q, plate }, { role: "mealan", text: reply }]),
@@ -2969,7 +3043,7 @@ export default function App() {
     ),
   };
   // DT377 (0.4.11): the dot for a plate with foods in no meal stands on Plate (AC10)
-  const plateDot = draftWaits(state, !!recordNow);
+  const plateDot = draftWaits(state.rb ? { items: state.rb.plate.items ?? [], plannedAt: state.rb.plate.plannedAt } : state, !!recordNow && !state.rb);
   // DT377 AC3, AC4: a tap on Chef is the round button's rule of 0.4.2: on the Plate with foods (or the Plate open to build),
   // his suggestions for this plate; anywhere else the conversation over the page, with that page's suggestions. A second tap
   // closes the conversation where it opened.
@@ -3041,6 +3115,7 @@ export default function App() {
     notes: w("tab.recipes"),
     more: w("app.more"),
     explorer: w("tab.explorer"),
+    builder: w("rbuild.title"),
   };
   if (!authReady) return <Starting onLocal={null} />;
   // the legal pages are public: /impressum, /privacy, /disclaimer, /about, signed in or not
@@ -3147,7 +3222,10 @@ export default function App() {
         {/* Chef Mealan opens over a menu page too, and closing it comes back to the page (0.2.7+r2: the button vanished there) */}
         {menuSection && <div style={{ display: talkOpen ? "none" : "contents" }}><MenuScreen {...screenProps} section={menuSection} from={menuFrom} setSection={(s, up) => { setMenuFrom(null); setMenuSection(s, up); }} under={menuTrail.length > 1 ? menuTrail[menuTrail.length - 2] : null} close={() => { setMenuFrom(null); setMenuSection(null); }} /></div>}
         {!menuSection && !talkOpen && !clientsView && tab === "home" && <HomeScreen {...screenProps} />}
-        {!menuSection && !talkOpen && tab === "journey" && <JourneyScreen key={plateKey} {...screenProps} />}
+        {!menuSection && !talkOpen && tab === "journey" && !state.rb && <JourneyScreen key={plateKey} {...screenProps} />}
+        {/* DT385 (0.4.20, board Stories340): Recipe builder, a screen of its own in Recipes. The Plate's parts on the recipe's own
+            plate; nothing of my plate's meal, slot or plan reaches it */}
+        {!menuSection && !talkOpen && tab === "builder" && !!state.rb && <JourneyScreen key={`rb${rbKey}`} {...screenProps} pick={null} filling={null} plateRecipeId={null} recordNow={null} />}
         {!menuSection && !talkOpen && tab === "explorer" && <div className="explorer-tab">{/* 0.3.58 (Coach Milan 2 November 18:30): no cook strip on Explorer */}<ExplorerScreen {...screenProps} /></div>}
         {talkOpen && <div className="talk-overlay"><OutScreen {...screenProps} tab={tab} ask={talkAsk} clearAsk={() => setTalkAsk(null)} turns={talkTurns} setTurns={(f) => setTalkTurns(f)} close={() => setTalkOpen(false)} toPlate={() => { setTalkOpen(false); setMenuSection(null); setStep("in"); setTab("journey"); }} /></div>}
         {/* DT370 (0.4.3): no round button; Chef in the bottom menu opens every start (What should I eat now?, Ask Chef Mealan) */}
@@ -3182,7 +3260,7 @@ export default function App() {
         {NAV.map((n) => (
           <button
             key={n.id}
-            className={!talkOpen && !menuSection && (tab === n.id || (n.id === "journey" && (tab === "meal" || tab === "chef"))) ? "active" : ""}
+            className={!talkOpen && !menuSection && (tab === n.id || (n.id === "journey" && (tab === "meal" || tab === "chef")) || (n.id === "recipes" && tab === "builder")) ? "active" : ""}
             aria-current={!talkOpen && !menuSection && tab === n.id ? "page" : undefined}
             data-nav={n.id === "journey" ? "plate" : n.id}
             {...(n.id === "journey" ? plateHold : n.id === "recipes" ? recipesHold : {})}

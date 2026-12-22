@@ -3,6 +3,7 @@
 // pictures. A new photo is added next to the others, nothing is replaced, nothing is asked; the first is the one the recipe
 // page shows; a picture can be made the first or taken off the step; the step pictures show among the recipe's photos.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Make's tick list is gone with the Make page: a step's photo is taken in the cook, on the step, and a picture is made the first or taken off a step on the recipe's page.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): photos are added in Recipe builder (AC11): the small box Add a photo for the recipe, + Photo under each step; the page shows the gallery and picks in it.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -79,7 +80,7 @@ seed.meals = [{ id: "m-b", title: "Skyr bowl", items: [{ id: "b1", food: F(/^Sky
       await page.evaluate((l) => localStorage.setItem("chefmealan-lang", l), l);
       await page.setViewportSize({ width: l === "de" ? 360 : 390, height: 1400 });
       await page.goto(U + "/my-recipes/m-b"); await page.waitForTimeout(1500);
-      ok(!/Photos: \d+ of 12|Add photos to the steps|Make it the cover/.test(await page.locator(".rq").textContent()) && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${l}: the recipe page in the language, fits the width: ` + (await page.locator(".rq-add-many").textContent()));
+      ok(await page.locator(".rq-add-many").count() === 0 && !/Photos: \d+ of 12|Add photos to the steps|Make it the cover/.test(await page.locator(".rq").textContent()) && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${l}: the recipe page in the language, fits the width: ` + (await page.locator(".rq-hint").textContent()));
     }
     await ctx.close();
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }

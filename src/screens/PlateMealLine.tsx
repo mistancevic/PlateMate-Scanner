@@ -105,7 +105,7 @@ export function plateMealLine(given: PlateMealLineIn) {
 }
 
 // DT371: the sheet over the Plate; Back and a tap outside close it, as the ✕ does
-function MealSheet({ close, children }: { close: () => void; children: ReactNode }) {
+export function MealSheet({ close, children }: { close: () => void; children: ReactNode }) {
   useBack(true, close);
   return <div className="meal-sheet-back" onClick={close}><div className="meal-sheet" role="dialog" aria-label={w("plate.planIt")} onClick={(e) => e.stopPropagation()}>{children}</div></div>;
 }

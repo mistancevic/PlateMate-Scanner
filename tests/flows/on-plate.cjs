@@ -1,0 +1,44 @@
+// DT385 (0.4.20, board Stories340; AC6, AC10; product model 3.10): Put it on the Plate left the page of a recipe opened from
+// Recipes. A recipe still becomes a plate of its own from the page it has when it is opened from a slot of Today (until DT386).
+// A walkthrough about something else goes there as a person does: on the recipe's page the Plan block, the last open slot of
+// today, Done; Today, a tap on that meal, Put it on the Plate; then the cross in the Plate's sheet Plan it takes the meal out of the slot again,
+// so the plan is as the walkthrough had it (o.keep: it stays in its slot; so does a recipe that makes several, see below). o.tick(ms): a page with a paused clock.
+const pause = (page, o, ms) => (o && o.tick ? o.tick(ms) : page.waitForTimeout(ms));
+async function onPlate(page, o = {}) {
+  const id = decodeURIComponent(page.url().split("/my-recipes/")[1] ?? "").split(/[?#]/)[0];
+  const title = await page.evaluate((id) => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === id)?.title, id);
+  if (!title) throw new Error("on-plate: no recipe's page is open: " + page.url());
+  await page.locator(".rq .plan-block").click(); await pause(page, o, 600);
+  await page.locator(".meal-sheet .pcal-day:not([disabled]):not(.pcal-more)").first().click(); await pause(page, o, 300); // today
+  // it stands in a slot of today already: that one is the door, and it stays there
+  const there = await page.locator(".meal-sheet .pcal-day.on").count() && !(await page.locator(".meal-sheet .slot-mine .slot-ate").count()) && await page.locator(".meal-sheet .slot-mine").count() ? await page.locator(".meal-sheet .slot-mine").first().innerText() : null;
+  const slot = there ?? await page.evaluate(() => {
+    const rows = [...document.querySelectorAll(".meal-sheet .pcal-row")].filter((r) => !r.disabled && !r.querySelector(".slot-x"));
+    const now = new Date(), n = now.getHours() * 60 + now.getMinutes();
+    const at = (r) => { const m = r.textContent.match(/(\d\d):(\d\d)/); return m ? +m[1] * 60 + +m[2] : -1; };
+    const r = rows.filter((r) => at(r) > n).pop(); if (!r) return null; r.setAttribute("data-on-plate", "1"); return r.textContent;
+  });
+  if (!slot) throw new Error("on-plate: no open slot ahead today: " + (await page.locator(".meal-sheet").innerText()).replace(/\s+/g, " "));
+  if (!there) { await page.locator('.meal-sheet [data-on-plate="1"]').click(); await pause(page, o, 500); }
+  await page.locator(".meal-sheet .meal-sheet-done button").click(); await pause(page, o, 500);
+  const time = slot.match(/\d\d:\d\d/)[0]; // the same dish can stand in another slot today: this one's time tells it
+  const row = () => page.locator(".today-row").filter({ hasText: title }).filter({ hasText: time }).filter({ has: page.locator(".slot-x") }).last();
+  await page.locator('nav.bottom-nav [data-nav="home"]').click(); await pause(page, o, 800);
+  await row().locator(".today-row-text").click(); await pause(page, o, 900);
+  await page.locator(".rq-actions > .pill-wide").last().click(); await pause(page, o, 1300);
+  if (o.keep || there) return;
+  // o.today: the cross on Today, for a walkthrough whose next step needs that slot open; then back to the Plate
+  if (o.today) {
+    await page.locator('nav.bottom-nav [data-nav="home"]').click(); await pause(page, o, 700);
+    await row().locator(".slot-x").click(); await pause(page, o, 500);
+    await page.locator('nav.bottom-nav [data-nav="plate"]').click(); await pause(page, o, 900);
+    return;
+  }
+  // the cross in the Plate's own sheet Plan it, so the Plate is not left. A whole recipe with its portion still to pick has the
+  // small calendar in the place of the sheet, with no cross: the meal stays in its slot then
+  if (await page.locator(".in-portion").count()) return;
+  await page.locator(".plan-line-pen").first().click(); await pause(page, o, 500);
+  await page.locator(".meal-sheet .pcal-row").filter({ hasText: time }).locator(`.slot-x[aria-label$=${JSON.stringify(": " + title)}]`).first().click(); await pause(page, o, 400);
+  await page.locator(".meal-sheet .meal-sheet-done button").click(); await pause(page, o, 500);
+}
+module.exports = onPlate;

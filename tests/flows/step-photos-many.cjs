@@ -2,6 +2,7 @@
 // the steps on the recipe page takes several from the phone; Photos on the steps shows each on its step, one per step from
 // step 1, the rest on no step; a tap on a photo moves it. Save puts them on the steps (added, nothing replaced) and keeps the
 // ones on no step in the recipe's photos. Cancel saves nothing.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Add photos to the steps is gone; each step has its own + Photo in Recipe builder (AC11). This walkthrough keeps what it protected: a photo goes on the step I picked, added and nothing replaced, several on one step, ✕ saves nothing, 12 photos at the most, and all of it stays when the app closes and opens.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path"), zlib = require("node:zlib");
@@ -38,51 +39,38 @@ seed.meals = [{ id: "m-b", title: "Skyr bowl", items: [{ id: "b1", food: F(/^Sky
     const gallery = async () => { const m = await meal(); return m.photoSigs ? m.photoSigs.filter(Boolean).length : [m.photo, ...(m.photos || [])].filter(Boolean).length; };
     const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
     await page.goto(U + "/my-recipes/m-b"); await page.waitForTimeout(1500);
-    const add = page.locator(".rq-steps").getByRole("button", { name: "Add photos to the steps" });
-    ok(await add.count() === 1 && (await add.boundingBox()).height >= 44 && /Pick several at once from your phone\. Then you place each one on its step\./.test(await page.locator(".rq-steps").textContent()), "the recipe page has Add photos to the steps under the steps, and says what it does");
-    ok(await page.locator(".rq-steps input[type=file][multiple]").count() === 1, "it takes several photos at once");
-    const pick = async (list) => { await page.locator(".rq-steps input[type=file][multiple]").setInputFiles(list); await page.locator(".spp").waitFor({ timeout: 8000 }); await page.waitForTimeout(300); };
-    // ---- five photos, three steps ----
-    await pick(files(5));
-    const sheet = page.locator(".spp"), steps = sheet.locator(".spp-step");
-    ok(/Photos on the steps/.test(await sheet.textContent()) && await steps.count() === 4, "Photos on the steps opens: the three steps and On no step");
-    const counts = async () => Promise.all([0, 1, 2, 3].map((i) => steps.nth(i).locator(".publish-photo").count()));
-    ok((await counts()).join() === "1,1,1,2" && await steps.nth(0).locator(".spp-has").count() === 1, "one new photo on each step from step 1, two on no step; step 1's own picture stays: " + (await counts()).join());
-    ok(/No picture yet/.test(await steps.nth(1).textContent()) === false && /They stay in the recipe's gallery\./.test(await steps.nth(3).textContent()), "On no step says they stay in the recipe's gallery");
-    // a tap on a photo: Move this photo to, the steps and No step
-    await steps.nth(3).locator(".publish-photo").first().click(); await page.waitForTimeout(200);
-    const mv = sheet.locator(".spp-move");
-    ok(await mv.count() === 1 && (await mv.locator("button").allTextContents()).join() === "1,2,3,No step" && await mv.locator("button").evaluateAll((a) => a.every((x) => x.getBoundingClientRect().height >= 44 && x.getBoundingClientRect().width >= 44)), "a tap on a photo: Move this photo to 1, 2, 3 or No step, each 44 px or more");
-    await mv.getByRole("button", { name: "Step 1" }).click(); await page.waitForTimeout(200);
-    ok((await counts()).join() === "2,1,1,1" && await sheet.locator(".spp-move").count() === 0, "moved to step 1: two new photos there, one left on no step");
-    await steps.nth(2).locator(".publish-photo").first().click(); await sheet.locator(".spp-move").getByRole("button", { name: "No step" }).click(); await page.waitForTimeout(200);
-    ok((await counts()).join() === "2,1,0,2" && /No picture yet/.test(await steps.nth(2).textContent()), "step 3's photo moved to no step; step 3 says No picture yet");
-    ok(await onStep(0) === 1 && await gallery() === 0, "nothing is saved yet");
-    ok(/^2 photos are on no step\. They stay in the recipe's gallery\.$/.test(await sheet.locator(".spp-loose").textContent()), "DT280: above Save, the line says 2 photos are on no step");
-    await sheet.getByRole("button", { name: "Save the photos" }).click(); await page.waitForTimeout(900);
-    ok(await page.locator(".spp").count() === 0 && await onStep(0) === 3 && await onStep(1) === 1 && await onStep(2) === 0, "Save: step 1 has three pictures (its own and two new), step 2 one, step 3 none");
-    ok(await gallery() === 2, "the two on no step are in the recipe's photos: " + await gallery());
-    ok(await page.locator(".rq-thumbs .rq-thumb").count() === 6 && /Photos: 6 of 12\./.test(await page.locator(".rq-hint").textContent()) && /1 of 3/.test(await page.locator(".rq-step-wide-next").first().textContent()), "the recipe page shows them: one gallery of 6, 1 of 3 on step 1");
-    // ---- Cancel saves nothing ----
-    await pick(files(2, 20));
-    await page.locator(".spp").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(400);
-    ok(await page.locator(".spp").count() === 0 && await onStep(0) === 3 && await onStep(1) === 1 && await gallery() === 2, "Cancel saves nothing");
-    // ---- more photos than the recipe's photos have room for ----
-    await pick(files(12, 40));
-    ok(await page.locator(".spp .publish-photo").count() === 6, "DT280: twelve picked, the gallery has room for six: six come in");
-    await page.locator(".spp").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(400);
-    // ---- Srpski and German, with the page open ----
+    const E = require("./edit-on-plate.cjs"), box = page.locator(".photo-add-box");
+    ok(await page.getByRole("button", { name: "Add photos to the steps" }).count() === 0 && await page.locator(".rq-steps input[type=file]").count() === 0, "the recipe's page has no Add photos to the steps");
+    await E.edit(page);
+    const put = async (k, n) => { await page.locator(".st-photo").nth(k).click(); await page.waitForTimeout(300); await box.locator(".pb-mine input").setInputFiles(files(1, n)); await page.waitForTimeout(900); };
+    ok(await page.locator(".st-photo").count() === 3 && (await page.locator(".st-photo").first().boundingBox()).height >= 44, "Recipe builder: + Photo under each of the three steps, 44 px or more");
+    // ✕ saves nothing
+    await page.locator(".st-photo").first().click(); await page.waitForTimeout(300);
+    ok(/Step 1|step 1/.test(await box.innerText()) && await box.locator(".pb-draw").count() === 0, "the small box says which step it is for: " + (await box.innerText()).replace(/\s+/g, " "));
+    await box.locator(".plate-cam-x").click(); await page.waitForTimeout(300);
+    ok(await onStep(0) === 1 && await onStep(1) === 0 && await gallery() === 0, "the ✕ saves nothing");
+    // two more on step 1, one on step 2, none on step 3
+    await put(0, 1); await put(0, 2); await put(1, 3);
+    ok(await onStep(0) === 3 && await onStep(1) === 1 && await onStep(2) === 0, "step 1 has three pictures (its own and two new), step 2 one, step 3 none: " + [await onStep(0), await onStep(1), await onStep(2)].join());
+    await page.reload(); await page.waitForTimeout(1800);
+    ok(await onStep(0) === 3 && await onStep(1) === 1 && await page.locator(".rb-steps").count() === 1, "the app closed and opened: Recipe builder again, every photo on its step");
+    await E.save(page);
+    ok(await page.locator(".rq-thumbs .rq-thumb").count() === 4 && /Photos: 4 of 12\./.test(await page.locator(".rq-hint").textContent()) && /1 of 3/.test(await page.locator(".rq-step-wide-next").first().textContent()), "the recipe page shows them: one gallery of 4, 1 of 3 on step 1");
+    // no more than 12
+    await E.edit(page); for (let n = 0; n < 8; n++) await put(2, 40 + n);
+    await page.locator(".st-photo").nth(2).click(); await page.waitForTimeout(300);
+    ok(await onStep(2) === 8 && /Photos: 12 of 12, the gallery is full/.test(await box.innerText()) && await box.locator("input:not([disabled])").count() === 0, "DT280: with 12 photos the box takes no more and says the gallery is full");
+    await box.locator(".plate-cam-x").click(); await E.save(page);
+    // ---- Srpski and German ----
     for (const l of ["sr-Latn", "de"]) {
       await page.evaluate((l) => localStorage.setItem("chefmealan-lang", l), l);
       await page.setViewportSize({ width: l === "de" ? 360 : 390, height: 1500 });
       await page.goto(U + "/my-recipes/m-b"); await page.waitForTimeout(1500);
       ok(!/Add photos to the steps/.test(await page.locator(".rq-steps").textContent()) && await fits(), `${l}: the recipe page in the language, fits the width`);
-      await pick(files(5, 60 + (l === "de" ? 10 : 0)));
-      await page.locator(".spp .spp-step").nth(3).locator(".publish-photo").first().click(); await page.waitForTimeout(200);
-      const t = await page.locator(".spp").textContent();
-      ok(!/Photos on the steps|Move this photo to|No step|Save the photos|Cancel|On no step|Kept in/.test(t) && await fits(), `${l}: Photos on the steps in the language, fits the width: ` + (await page.locator(".spp .spp-title").textContent()));
-      if (process.env.SHOT && l === "de") await page.screenshot({ path: process.env.SHOT });
-      await page.locator(".spp .link").last().click(); await page.waitForTimeout(300);
+      await E.edit(page, l === "de" ? "Rezept bearbeiten" : "Uredi recept"); await page.locator(".st-photo").first().click(); await page.waitForTimeout(300);
+      const t = await box.innerText();
+      ok(!/Camera|My photos|Add a photo|gallery|Photos:/.test(t) && await fits(), `${l}: the small box in the language, fits the width: ` + t.replace(/\s+/g, " "));
+      await box.locator(".plate-cam-x").click(); await page.waitForTimeout(200); await E.save(page);
     }
     await ctx.close();
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }

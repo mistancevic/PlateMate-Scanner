@@ -8,6 +8,7 @@
 // Srpski and German at 360 px. The read is answered by the page (no AI).
 // Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): a photo of other foods is checked on the
 // photo screen and joins (AC6); a photo of foods on the plate already still asks.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the Plate has no Save it; the recipe is made by the Plate's last row, Make a recipe › (rb.cjs), and it keeps the portions the photo told.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -81,8 +82,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await line.locator("img").count() === 1 && await line.getByRole("button", { name: "Remove the photo" }).count() === 1, "AC3: the photo and Remove the photo");
     await reopen(p); s = await st(p);
     ok(grams(s) === DISH && s.photo?.part?.n === 6 && await p.locator(".photo-on-plate").count() === 1, "AC8: closed and opened, the plate and its photo are there");
-    // ---- AC4: Save it
-    await p.getByRole("button", { name: "Save it", exact: true }).click(); await sleep(900);
+    // ---- AC4: Make a recipe › (it was Save it)
+    await require("./rb.cjs").make(p); await require("./rb.cjs").done(p); await require("./chef.cjs").toPlate(p, 900);
     s = await st(p); let m = s.meals[0];
     ok(m && m.title === "Prawn fusilli" && m.makes?.n === 6 && m.portion === 292, "AC4: My recipes has Prawn fusilli, 6 portions: " + JSON.stringify(m && { t: m.title, makes: m.makes, portion: m.portion }));
     ok(m && m.items.map((i) => `${i.food.name} ${i.grams}`).join(", ") === DISH && m.items.every((i) => !i.est), "AC4: its foods are the whole dish");

@@ -9,6 +9,7 @@
 // picture again, 44 px. A cook's row: the cook's own photo, else the recipe's picture (AC4); a dish with no picture: the
 // knife-and-fork tile (AC5).
 // Changed by B187 (0.4.19, board Stories342): a dish cooked for Lunch stands in Lunch as planned or eaten, by the clock; Ready to eat is gone.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs). The walkthrough has a clock of its own (15:00): lunch has passed and dinner is ahead at any hour it runs. Found with it, and in 0.4.19 too: cooked for a slot still ahead, the row on Today shows the tile, not the recipe's photo, until the time has passed (cookedInSlot in src/clock.ts leaves out the recipe's id); told to Coach Milan, not in this ticket.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -30,11 +31,12 @@ seed.meals = [
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const start = async (id) => {
     const ctx = await b.newContext({ viewport: { width: 390, height: 900 } }); const p = await ctx.newPage(); p.on("pageerror", (e) => errs.push(e.message));
+    await p.clock.install({ time: new Date("2026-12-21T15:00:00") });
     await p.addInitScript((s) => { if (localStorage.getItem("seeded")) return; localStorage.setItem("seeded", "1"); localStorage.setItem("platemate-pilot-v1", JSON.stringify(s));
       localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" })); }, seed);
     await require("./adult.cjs")(p);
     await p.goto(`${U}/my-recipes/${id}`); await sleep(1500);
-    await p.getByRole("button", { name: "Put it on the Plate" }).first().click(); await sleep(900);
+    await require("./on-plate.cjs")(p);
     await p.locator(".plan-line-pen").click(); await sleep(400);
     await p.locator(".meal-line-open .pcal-row").filter({ hasText: /^\s*(✓\s*)?Lunch/ }).first().click(); await sleep(600);
     await p.getByRole("button", { name: "Prepare it ›" }).first().click(); await sleep(1000);

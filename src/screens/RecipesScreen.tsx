@@ -7,6 +7,7 @@ import { recipeName } from "../recipeDiff";
 import { portionOf, uid } from "../pilot";
 import { newNameFor } from "../recipeDiff";
 import { RecipeBar } from "../components/RecipeBar";
+import { RecipePlan } from "../components/RecipePlan";
 import { RecipeAddMenu, type RecipeStart } from "../components/RecipeAddMenu";
 import { EMPTY, ME, COACH, MEMBERS, isIdle, applyFilters, sortRows, kitchenLines, madeByLines, groupRows, type Filters, type Sort, type Context, type RecipeRow } from "../recipeFilter";
 import { membersFor } from "../members";
@@ -126,7 +127,10 @@ export function RecipesScreen(p: AppApi) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [published, state.meals.length]);
   useEffect(() => {
-    fetch("/api/my-recipes", { headers: localAs(client) }).then((r) => (r.ok ? r.json() : { recipes: [] })).then((d) => {
+    fetch("/api/my-recipes", { headers: localAs(client) }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      // DT385: Recipes opens again after every visit to Recipe builder; an answer that did not come (Please wait a minute) changes
+      // nothing that was known
+      if (!d) return;
       setCook({ cook: Boolean(d.cook), direct: Boolean(d.direct) });
       setPublished(Object.fromEntries((d.recipes ?? []).filter((r: Published) => r.mealId).map((r: Published) => [r.mealId!, r])));
     }).catch(() => {});
@@ -258,7 +262,7 @@ export function RecipesScreen(p: AppApi) {
           {m.draft ? <small className="tile-draft-line">{wn("recipes.nFoods", m.items.length)}, {wn("recipes.nSteps", (m.steps ?? []).length)} · {w("recipes.finishOnPlate")}</small> : <small>{(() => { const o = portionOf(m); return o ? w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n }) : wn("recipes.nFoods", m.items.length); })()}{rating ? ` · ${rating}` : ""}{n ? ` · ${wn("recipes.madeTimes", n)}` : ""}</small>}
           {/* DT202 (0.3.75): From the kitchen, or On paper */}
           {/* DT346 (0.3.210): Meal or Recipe first, then From the kitchen or On paper, side by side */}
-          {!m.draft && (() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</small><small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small></span>; })()}
+          {!m.draft && (() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{rec ? kindWord(true) : w("rbuild.noStepsYet") /* DT385 AC7 */}</small><small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small></span>; })()}
           {m.idea && <small className="tile-state">{m.idea.from === "photo" ? w("recipes.anIdeaFromAPhoto") : w("recipes.chefSIdea")}</small>}
           {m.members && <small className="tile-state live">{m.members.named ? w("recipes.sharedWithMembers") : w("recipes.sharedWithMembersNoName")}</small>}
           {st && <small className={`tile-state ${st}`}>{st === "live" ? w("recipes.liveOnChefmealanCom") : st === "down" ? w("recipes.takenDown") : st === "waiting" ? w("recipes.waitingFor", { who: approver }) : st === "back" ? w("recipes.sentBackBy", { who: approver }) : w("recipes.draft")}</small>}
@@ -321,12 +325,23 @@ export function RecipesScreen(p: AppApi) {
     setOpenId(id); p.clearOpenFromPath();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.openFromPath, state.meals]);
+  // DT385 (0.4.20, AC13): Delete it in Recipe builder: the recipe goes the way Delete recipe on its page takes, to the bin
+  useEffect(() => {
+    const id = p.rbDelete; if (!id) return;
+    p.takeRbDelete();
+    const m = state.meals.find((x) => x.id === id); if (!m) return;
+    // its live page is read first: Recipe builder can be open with Recipes never opened since the app started, and a page not known
+    // here would stay live
+    void fetch("/api/my-recipes", { headers: localAs(client) }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((d) => deleteRecipe(m, { members: true, page: true }, true, (d?.recipes ?? []).find((r: Published) => r.mealId === id))).catch((e: any) => p.setError(e?.message || w("delrecipe.itCouldnTBeDeleted")));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.rbDelete]);
   // IM22c (0.2.22): after Delete recipe, a line on Recipes says what was done
   const [deleted, setDeleted] = useState<{ title: string; line: string } | null>(null);
   // IM22 (0.2.22): what others see goes first; if that fails, nothing is deleted. The recipe then leaves the state, and its
   // photos and screenshots leave the phone and the account with the next save (isOrphan). Meals, portions left and foods stay.
-  const deleteRecipe = async (m: Meal, c: DeleteChoice) => {
-    const pub = published[m.id] ?? null, plan = deletePlan(m, state, pub);
+  const deleteRecipe = async (m: Meal, c: DeleteChoice, quiet = false, known?: Published) => {
+    const pub = known ?? published[m.id] ?? null, plan = deletePlan(m, state, pub);
     const did = { members: false, page: false };
     if (m.members && c.members) {
       const r = await fetch(`/api/members/${encodeURIComponent(m.members.id)}`, { method: "DELETE" }).catch(() => null);
@@ -349,7 +364,8 @@ export function RecipesScreen(p: AppApi) {
     setOpenId(null);
     setPublished((x) => { const y = { ...x }; delete y[m.id]; return y; });
     setState((s) => forgetRecipe(s, m));
-    setDeleted({ title: m.title, line: deletedLine(plan, did, approver) });
+    // DT385 (AC13): deleted from Recipe builder, Recipes shows it gone with no other message
+    if (!quiet) setDeleted({ title: m.title, line: deletedLine(plan, did, approver) });
     if (memberList && did.members) { forgetMembers(); setMemberList(memberList.filter((r) => r.id !== m.members!.id)); }
   };
 
@@ -378,14 +394,19 @@ export function RecipesScreen(p: AppApi) {
   if (dishShown) return <DishPage p={p} d={dishShown} back={() => setDishOpen(null)} prep={() => { const dr = state.meals.find((m) => m.draft && m.fromMeal?.key === dishShown.key);
     if (dr) { p.openBuilder(dr, { door: "draft" }); return; }
     const ph = dishShown.cards.find((f) => f.photo)?.photo;
-    p.openBuilder({ ...draftOfDish(dishShown, uid(), new Date().toISOString()), ...(ph ? { photo: ph } : {}) }, { door: "prep", dish: { key: dishShown.key, title: dishShown.title, n: dishShown.n } }); }} />;
+    p.openBuilder({ ...draftOfDish(dishShown, uid(), new Date().toISOString()), ...(ph ? { photo: ph } : {}) }, { door: "prep", step: true, dish: { key: dishShown.key, title: dishShown.title, n: dishShown.n } }); }} />;
   // DT346.6c: a recipe made from a dish of My meals says so, and leads back to the dish
   const fromDishOf = (m: Meal) => { const k = m.fromMeal?.key; const d = k ? dishes.find((x) => x.key === k) : null;
     return d ? { label: wn("recipe.fromMyMeal", d.n, { title: d.title }), open: () => { setOpenId(null); setListState("meals"); toUrl(null, "meals"); setDishOpen(d.key); } } : null; };
   // R8 to R11: the recipe's page; publishing opens the Publish sheet over it
   if (opened) return (
     <>
-      <LangRecipePage onEdit={() => p.openBuilder(opened, { door: "edit", recipeId: opened.id })} onSaveNew={(x) => { const m = { ...x, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id, true)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} plannedCount={plannedCountOf(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
+      <LangRecipePage onEdit={() => p.openBuilder(opened, { door: "edit", recipeId: opened.id })}
+        // DT385 (0.4.20, AC10, AC17, AC18): the Plan block over the PD card, mine or from Others; Add steps › and Add a photo open
+        // Recipe builder. A copy I saved from a member or the coach is mine too (R5): the same page, planned with its id
+        // AC6: a meal of my day, opened from its slot, keeps what 0.4.19 has; DT386 opens it on the Plate
+        planBlock={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot ? null : <RecipePlan p={p} meal={opened} mealId={opened.id} />}
+        onBuilder={(o: { step?: boolean; box?: boolean }) => p.openBuilder(opened, { door: "edit", recipeId: opened.id, ...(o.step ? { step: true } : {}), ...(o.box ? { box: "photo" as const } : {}) })} onSaveNew={(x) => { const m = { ...x, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id, true)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} plannedCount={plannedCountOf(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
         pub={published[opened.id] ?? null} approver={approver} direct={cook.direct} unpublished={isCoach ? unpublishedOf(opened, published[opened.id] ?? null, state.feedback) : []}
         onPatch={(patch) => patchMeal(opened.id, patch)} onRename={(t) => p.renameMeal(opened.id, t)} fromDish={fromDishOf(opened)}
         landing={landed && landed.id === opened.id ? (() => {

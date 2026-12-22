@@ -2,7 +2,8 @@
 // space at the end of a step dropped the cursor. The keyboard builds each word in a draft (composition); nothing is read while
 // a word is built, the steps go up a moment after the last key or when the field is left. Typed here with the browser's own
 // keyboard commands, a space then a word built letter by letter: the cursor stays, the word is kept, Save changes keeps it.
-// Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; the same steps editor is there; Update my recipe keeps it.
+// Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; the same steps editor is there; Recipe builder keeps it.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder, a screen of its own; it saves by itself (edit-on-plate.cjs).
 const { chromium, devices } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -40,7 +41,7 @@ const PORT = "3615", U = `http://127.0.0.1:${PORT}`;
     ok(await page.locator(".st-chip.used").count() === 1, "B161 AC3: the food's button keeps its tick");
     await page.waitForTimeout(900); await require("./edit-on-plate.cjs").save(page);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals[0].steps[1]);
-    ok(st === "Put baking paper and lay out [[i:b|frischer blätterteig]] on the tray.", "B161 AC2: Update my recipe keeps it: " + st);
+    ok(st === "Put baking paper and lay out [[i:b|frischer blätterteig]] on the tray.", "B161 AC2: Recipe builder keeps it: " + st);
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join("; ") : ""));
   } catch (e) { ok(false, "walkthrough error: " + e.message); }
   await b.close(); server.kill();

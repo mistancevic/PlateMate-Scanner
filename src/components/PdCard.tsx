@@ -20,7 +20,8 @@ export function PdCard({ fit, title, pd, line, kcal, grams, protein, scale, scal
   letters?: ReactNode; className?: string; label?: string; children?: ReactNode;
   // DT364 A (0.3.218, board Stories320.6c; Coach Milan 4 December 2026, 12:46): an empty plate shows the card complete in grey,
   // dashes for every value (no made up numbers or letters), and in the line's place the way to add a food
-  empty?: { label: string; go: () => void };
+  // DT385 (0.4.20, AC15): in Recipe builder the empty card has no link; its line only says it
+  empty?: { label: string; go?: () => void };
 }) {
   const [own, setOwn] = useState(false);
   const cols = useRef<HTMLDivElement>(null);
@@ -43,7 +44,7 @@ export function PdCard({ fit, title, pd, line, kcal, grams, protein, scale, scal
         <div className="pd-num"><b aria-hidden="true">–</b></div>
         <small className="rd-rows"><span>{w("plate.energy")}</span><b>–</b> <span>{w("plate.kcal")}</span><span>{w("plate.weight")}</span><b>–</b> <span>g</span><span>{w("plate.protein")}</span><b>–</b> <span>g</span></small>
       </div>
-      <button type="button" className="pd-line pd-empty-go" onClick={empty.go}><Plus size={16} aria-hidden="true" /> {empty.label}</button>
+      {empty.go ? <button type="button" className="pd-line pd-empty-go" onClick={empty.go}><Plus size={16} aria-hidden="true" /> {empty.label}</button> : <small className="pd-line pd-empty-say">{empty.label}</small>}
       <div className="readout-letters"><div className="letters-row pd-empty-letters" aria-hidden="true"><span className="letters-line">{[0, 1, 2, 3].map((k) => <span key={k} className="letters">–</span>)}</span></div></div>
     </section>
   );

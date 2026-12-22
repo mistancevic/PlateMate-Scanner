@@ -196,6 +196,14 @@
     "photoOnPlateAdded": {
       "text": "{added}: zu deinem Teller hinzugefügt, mit ~ markiert. Der Rest deines Fotos ist eine Portion dieses Tellers: etwa {kcal} kcal von seinen {of} kcal, also etwa {n} Portionen.",
       "checked": true
+    },
+    "recipeDeleteAsk": {
+      "text": "Dieses Rezept löschen?",
+      "checked": true
+    },
+    "recipeDeleteHow": {
+      "text": "Es bleibt 30 Tage im Mülleimer, mit seinen Fotos. Zurückholen: Menü, dann Mülleimer, dann Wiederherstellen.",
+      "checked": true
     }
   },
   "safety": {
@@ -20262,11 +20270,11 @@
       "checked": true
     },
     "howto.bigBatch.s1": {
-      "text": "Öffne ein Rezept mit mehreren Stücken und tipp auf Auf den Teller legen.",
+      "text": "Öffne ein Rezept mit mehreren Stücken und wähl, wie viele Portionen du kochst.",
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Wähl auf dem Teller Das ganze Rezept, dann Zubereiten ›.",
+      "text": "Tipp am Ende der Schritte auf Zubereiten ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
@@ -20322,11 +20330,11 @@
       "checked": true
     },
     "howto.fitTarget.s1": {
-      "text": "Öffne das Rezept und tipp auf Auf den Teller legen.",
+      "text": "Öffne das Rezept, tipp auf Planen und wähl einen Termin von heute.",
       "checked": true
     },
     "howto.fitTarget.s2": {
-      "text": "Tipp auf dem Teller auf An mein Ziel anpassen.",
+      "text": "Tipp auf Heute auf diese Mahlzeit, dann auf Auf den Teller legen, dann auf An mein Ziel anpassen.",
       "checked": true
     },
     "howto.fitTarget.s3": {
@@ -23530,7 +23538,7 @@
       "checked": true
     },
     "recipes.finishOnPlate": {
-      "text": "Auf dem Teller fertig machen",
+      "text": "Im Rezeptbaukasten fertig machen",
       "checked": true
     },
     "recipes.openDraft": {
@@ -23851,6 +23859,138 @@
     },
     "today.takeOut": {
       "text": "Herausnehmen: {title}, {meal}",
+      "checked": true
+    },
+    "rbuild.title": {
+      "text": "Rezeptbaukasten",
+      "checked": true
+    },
+    "rbuild.purpose": {
+      "text": "Dein Rezept, für jedes Mal aufbewahrt. Änderungen gehen ins Rezept.",
+      "checked": true
+    },
+    "plate.purpose": {
+      "text": "Was du jetzt isst. Änderungen gelten nur für diese Mahlzeit.",
+      "checked": true
+    },
+    "rbuild.makesN": {
+      "text": "Ergibt {n} {unit}",
+      "checked": true
+    },
+    "rbuild.chefCount": {
+      "text": "Chef Mealans Zahl, aus den Lebensmitteln",
+      "checked": true
+    },
+    "rbuild.yourCount": {
+      "text": "Deine Zahl",
+      "checked": true
+    },
+    "rbuild.changeMakes": {
+      "text": "Ändern, wie viel es ergibt",
+      "checked": true
+    },
+    "rbuild.inThisRecipe": {
+      "text": "In diesem Rezept",
+      "checked": true
+    },
+    "rbuild.foodsGoHere": {
+      "text": "Hier kommen deine Lebensmittel hin.",
+      "checked": true
+    },
+    "rbuild.stepsGoHere": {
+      "text": "Hier kommen deine Schritte hin.",
+      "checked": true
+    },
+    "rbuild.addSteps": {
+      "text": "Schritte hinzufügen",
+      "checked": true
+    },
+    "rbuild.addStepsMove": {
+      "text": "Schritte hinzufügen ›",
+      "checked": true
+    },
+    "rbuild.addStepsMoveLine": {
+      "text": "Schritte hinzufügen › öffnet dein Rezept im Rezeptbaukasten.",
+      "checked": true
+    },
+    "rbuild.deleteIt": {
+      "text": "Löschen",
+      "checked": true
+    },
+    "rbuild.recipe": {
+      "text": "Rezept",
+      "checked": true
+    },
+    "rbuild.recipeGives": {
+      "text": "Behalte diesen Teller für jedes Mal, mit der Zubereitung.",
+      "checked": true
+    },
+    "rbuild.makeARecipe": {
+      "text": "Rezept machen ›",
+      "checked": true
+    },
+    "rbuild.isInMyRecipes": {
+      "text": "{name} ist in Meine Rezepte.",
+      "checked": true
+    },
+    "rbuild.staysAsItIs": {
+      "text": "{name} bleibt, wie es ist.",
+      "checked": true
+    },
+    "rbuild.open": {
+      "text": "Öffnen ›",
+      "checked": true
+    },
+    "rbuild.added": {
+      "text": "Hinzugefügt",
+      "checked": true
+    },
+    "rbuild.addAPhoto": {
+      "text": "Foto hinzufügen",
+      "checked": true
+    },
+    "rbuild.camera": {
+      "text": "Kamera",
+      "checked": true
+    },
+    "rbuild.myPhotos": {
+      "text": "Meine Fotos",
+      "checked": true
+    },
+    "rbuild.drawOne": {
+      "text": "Zeichnen lassen",
+      "checked": true
+    },
+    "rbuild.drawLine": {
+      "text": "Chef Mealan zeichnet es aus den Lebensmitteln. Heute: {n} von {limit}.",
+      "checked": true
+    },
+    "rbuild.drawLineNoCount": {
+      "text": "Chef Mealan zeichnet es aus den Lebensmitteln.",
+      "checked": true
+    },
+    "rbuild.drawNeedsFood": {
+      "text": "Zum Zeichnen braucht es zuerst ein Lebensmittel.",
+      "checked": true
+    },
+    "rbuild.photoStep": {
+      "text": "＋ Foto",
+      "checked": true
+    },
+    "rbuild.photoForStep": {
+      "text": "Foto für Schritt {n} hinzufügen",
+      "checked": true
+    },
+    "rbuild.noStepsYet": {
+      "text": "Noch keine Schritte",
+      "checked": true
+    },
+    "rbuild.searchAFood": {
+      "text": "Lebensmittel suchen, zum Beispiel Lachs",
+      "checked": true
+    },
+    "steps.writeTheFirstStep": {
+      "text": "Schreib den ersten Schritt.",
       "checked": true
     }
   }

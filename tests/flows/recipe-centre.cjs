@@ -10,6 +10,7 @@
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the PD card's line always takes the card's whole width, under its columns, so it stands between Protein and the letters.
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the
 // Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -96,7 +97,7 @@ const U = "http://127.0.0.1:3217";
   await shot("rp1c", ".rq-steps");
 
   // RP3, RP1b: Make it, Change the dish, How to make it
-  await page.getByRole("button", { name: /^(Prepare it as it is ›|Put it on the Plate)$/ } /* DT346: the recipe page says Prepare it › too */).click(); await page.waitForTimeout(1200);
+  await require("./on-plate.cjs")(page); await page.waitForTimeout(1200);
   await page.getByRole("button", { name: "Change the recipe" }).click(); await page.waitForTimeout(1200);
   // changed by DT312 (0.3.201): How to make it is no page: the line about your dish, the original and What you make are on the Plate
   t = await text("main");
@@ -112,7 +113,7 @@ const U = "http://127.0.0.1:3217";
   // the original, made again: it ends on Today too
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
   await page.getByText("No-bake cheesecake", { exact: true }).last().click(); await page.waitForTimeout(800);
-  await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1200);
+  await require("./on-plate.cjs")(page); await page.waitForTimeout(1200);
   await CE.all(page, { taste: "Good" });
   { const s2 = await st(), orig = s2.meals.find((m) => m.title === "No-bake cheesecake");
     ok(s2.feedback.filter((f) => f.status === "eaten")[0]?.recipeId === orig.id && s2.meals.length === 2 && await page.locator(".rq-landed").count() === 0, "RP4, DT312: a recipe made again ends on Today, its meal pointing at the recipe"); }

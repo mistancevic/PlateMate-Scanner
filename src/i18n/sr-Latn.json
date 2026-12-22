@@ -196,6 +196,14 @@
     "photoOnPlateAdded": {
       "text": "{added}: dodato na tvoj tanjir, sa oznakom ~. Ostatak fotografije je jedna porcija ovog tanjira: oko {kcal} kcal od {of} kcal tanjira. Broj porcija: oko {n}.",
       "checked": true
+    },
+    "recipeDeleteAsk": {
+      "text": "Da obrišem ovaj recept?",
+      "checked": true
+    },
+    "recipeDeleteHow": {
+      "text": "Ostaje u kanti 30 dana, sa slikama. Da ga vratiš: Meni, pa Kanta, pa Vrati.",
+      "checked": true
     }
   },
   "safety": {
@@ -20262,11 +20270,11 @@
       "checked": true
     },
     "howto.bigBatch.s1": {
-      "text": "Otvori recept od više komada i dodirni Stavi na Tanjir.",
+      "text": "Otvori recept od više komada i izaberi koliko porcija kuvaš.",
       "checked": true
     },
     "howto.bigBatch.s2": {
-      "text": "Na Tanjiru izaberi Ceo recept, pa Pripremi ›.",
+      "text": "Na kraju koraka dodirni Pripremi ›.",
       "checked": true
     },
     "howto.bigBatch.s3": {
@@ -20322,11 +20330,11 @@
       "checked": true
     },
     "howto.fitTarget.s1": {
-      "text": "Otvori recept i dodirni Stavi na Tanjir.",
+      "text": "Otvori recept, dodirni Planiraj i izaberi današnji termin.",
       "checked": true
     },
     "howto.fitTarget.s2": {
-      "text": "Na Tanjiru dodirni Uklopi u moj cilj.",
+      "text": "Na strani Danas dodirni taj obrok, pa Stavi na Tanjir, pa Uklopi u moj cilj.",
       "checked": true
     },
     "howto.fitTarget.s3": {
@@ -23530,7 +23538,7 @@
       "checked": true
     },
     "recipes.finishOnPlate": {
-      "text": "Završi ga na Tanjiru",
+      "text": "Završi ga u Kreatoru recepta",
       "checked": true
     },
     "recipes.openDraft": {
@@ -23851,6 +23859,138 @@
     },
     "today.takeOut": {
       "text": "Izvadi: {title}, {meal}",
+      "checked": true
+    },
+    "rbuild.title": {
+      "text": "Kreator recepta",
+      "checked": true
+    },
+    "rbuild.purpose": {
+      "text": "Tvoj recept, sačuvan za svaki put. Izmene idu u recept.",
+      "checked": true
+    },
+    "plate.purpose": {
+      "text": "Ono što sada jedeš. Izmene važe samo za ovaj obrok.",
+      "checked": true
+    },
+    "rbuild.makesN": {
+      "text": "Daje {n} {unit}",
+      "checked": true
+    },
+    "rbuild.chefCount": {
+      "text": "Broj Chef Mealana, iz namirnica",
+      "checked": true
+    },
+    "rbuild.yourCount": {
+      "text": "Tvoj broj",
+      "checked": true
+    },
+    "rbuild.changeMakes": {
+      "text": "Promeni koliko daje",
+      "checked": true
+    },
+    "rbuild.inThisRecipe": {
+      "text": "U ovom receptu",
+      "checked": true
+    },
+    "rbuild.foodsGoHere": {
+      "text": "Ovde idu tvoje namirnice.",
+      "checked": true
+    },
+    "rbuild.stepsGoHere": {
+      "text": "Ovde idu tvoji koraci.",
+      "checked": true
+    },
+    "rbuild.addSteps": {
+      "text": "Dodaj korake",
+      "checked": true
+    },
+    "rbuild.addStepsMove": {
+      "text": "Dodaj korake ›",
+      "checked": true
+    },
+    "rbuild.addStepsMoveLine": {
+      "text": "Dodaj korake › otvara tvoj recept u Kreatoru recepta.",
+      "checked": true
+    },
+    "rbuild.deleteIt": {
+      "text": "Obriši ga",
+      "checked": true
+    },
+    "rbuild.recipe": {
+      "text": "Recept",
+      "checked": true
+    },
+    "rbuild.recipeGives": {
+      "text": "Sačuvaj ovaj tanjir za svaki put, sa načinom pripreme.",
+      "checked": true
+    },
+    "rbuild.makeARecipe": {
+      "text": "Napravi recept ›",
+      "checked": true
+    },
+    "rbuild.isInMyRecipes": {
+      "text": "{name} je u Mojim receptima.",
+      "checked": true
+    },
+    "rbuild.staysAsItIs": {
+      "text": "Recept {name} ostaje isti.",
+      "checked": true
+    },
+    "rbuild.open": {
+      "text": "Otvori ›",
+      "checked": true
+    },
+    "rbuild.added": {
+      "text": "Dodato",
+      "checked": true
+    },
+    "rbuild.addAPhoto": {
+      "text": "Dodaj sliku",
+      "checked": true
+    },
+    "rbuild.camera": {
+      "text": "Kamera",
+      "checked": true
+    },
+    "rbuild.myPhotos": {
+      "text": "Moje slike",
+      "checked": true
+    },
+    "rbuild.drawOne": {
+      "text": "Nacrtaj jednu",
+      "checked": true
+    },
+    "rbuild.drawLine": {
+      "text": "Chef Mealan je crta iz namirnica. Danas: {n} od {limit}.",
+      "checked": true
+    },
+    "rbuild.drawLineNoCount": {
+      "text": "Chef Mealan je crta iz namirnica.",
+      "checked": true
+    },
+    "rbuild.drawNeedsFood": {
+      "text": "Za crtež prvo treba namirnica.",
+      "checked": true
+    },
+    "rbuild.photoStep": {
+      "text": "＋ Slika",
+      "checked": true
+    },
+    "rbuild.photoForStep": {
+      "text": "Dodaj sliku za korak {n}",
+      "checked": true
+    },
+    "rbuild.noStepsYet": {
+      "text": "Još bez koraka",
+      "checked": true
+    },
+    "rbuild.searchAFood": {
+      "text": "Traži namirnicu, na primer losos",
+      "checked": true
+    },
+    "steps.writeTheFirstStep": {
+      "text": "Napiši prvi korak.",
       "checked": true
     }
   }

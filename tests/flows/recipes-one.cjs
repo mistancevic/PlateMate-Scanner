@@ -3,6 +3,7 @@
 // the same menu on a long press of Recipes from any tab, and New recipe as an empty Recipe builder on the Plate.
 // AC1 one list, AC2 + Add and New recipe, AC3 search and Source, AC4 Save and Draft, AC5 Screenshot and Link, AC6 the long
 // press, AC7 stored data (the app closed and opened), AC8 Srpski and German at 360 px. SHOTS=<dir> keeps pictures.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): New recipe opens Recipe builder, a screen of its own: the recipe is in My recipes from its first food and saves by itself, with no Draft and no Save button (AC1, AC2, AC15, AC18).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -91,11 +92,11 @@ seed.feedback = [card(1, skyrOats, "2026-12-04T07:30:00+01:00", { photo: PHOTO }
     await p.locator(".rb-top .rb-add").click(); await sleep(400);
     await p.locator(".recipe-add-menu .ra-new").click(); await sleep(1200);
     let s = await st(p);
-    ok(/\/plate/.test(p.url()) && s.builder?.door === "new" && s.items.length === 0 && !s.title && !(s.steps ?? []).length, "AC2: New recipe opens Recipe builder with no name, no foods and no steps");
-    ok(/New recipe\. Name it, add its foods, then how many servings it makes and the steps\./.test(await main(p)) && await p.locator(".title-input").getAttribute("placeholder") === "Name your recipe", "AC2: Recipe builder says its name at the door: Name your recipe");
-    ok(await p.locator(".readout.pd-empty").count() === 1 && await p.locator(".meal-line").count() === 1 && await p.locator(".plate-steps .st-field").count() === 1 && await p.locator(".ps-makes").count() === 1, "DT364.6c (redrawn, row 10): Meal and day and the grey PD card in their place; Steps with Makes and the first step");
-    ok(await p.locator(".plate-own-photo .photo-add-row").count() === 1 && /Foods/.test(await p.locator(".ways-head-second").innerText()) && await p.locator("input.plate-search").getAttribute("placeholder") === "Search a food to add", "DT364 AC8: Add a photo, Foods with the search");
-    ok(await p.locator(".rb-save").isDisabled() && /Save waits for a name and a food\./.test(await main(p)), "AC4: Save to My recipes is off until a name and a food");
+    ok(/\/recipe-builder/.test(p.url()) && s.builder?.door === "new" && s.items.length === 0 && !s.title && !(s.steps ?? []).length, "AC2: New recipe opens Recipe builder with no name, no foods and no steps");
+    ok(/Your recipe, kept for every time\. Changes go into the recipe\./.test(await main(p)) && await p.locator(".title-input").getAttribute("placeholder") === "Name your recipe", "AC2: Recipe builder says what it is for, and Name your recipe");
+    ok(await p.locator(".readout.pd-empty").count() === 1 && await p.locator(".plan-block").count() === 0 && await p.locator(".rb-steps .rb-add-steps").count() === 1 && await p.locator(".rb-makes").count() === 0, "DT364.6c, changed by DT385: the grey PD card, no Plan block, the empty Steps block; Makes waits for the first food");
+    ok(await p.locator(".plate-own-photo .photo-add-row").count() === 1 && /Your foods go here\./.test(await p.locator(".rb-foods").innerText()) && await p.locator("input.plate-search").getAttribute("placeholder") === "Search a food, like salmon", "DT364 AC8: Add a photo, Foods with the search");
+    ok(await p.locator(".rb-save, .rb-delete").count() === 0 && await p.locator(".rb-done").count() === 1, "AC4: no Save, only Done; nothing to delete yet");
     await shot(p, "new-recipe");
     // ---- AC4: no food, nothing written; then a name and a food: a Draft; Save ----
     await p.locator(".title-input").fill("Egg muffins"); await p.locator(".title-input").blur(); await sleep(600);
@@ -104,15 +105,12 @@ seed.feedback = [card(1, skyrOats, "2026-12-04T07:30:00+01:00", { photo: PHOTO }
     await p.locator("input.plate-search").fill("Eggs"); await sleep(500);
     await p.locator(".row-food").filter({ hasText: "Eggs" }).first().getByRole("button", { name: /Add/ }).click(); await sleep(900);
     s = await st(p);
-    ok(s.meals.filter((m) => m.draft).length === 1 && s.meals.find((m) => m.draft).title === "Egg muffins", "AC4: with a food and no Save it waits in My recipes once, marked Draft");
+    ok(s.meals.filter((m) => m.title === "Egg muffins").length === 1 && !s.meals.some((m) => m.draft), "AC4, changed by DT385 AC2: with its first food it is in My recipes once, no Draft");
     ok(await p.locator(".readout.pd-empty").count() === 0 && await p.locator(".readout.pd-card").count() === 1, "DT364 AC9: the first food fills the PD card in colour");
     await p.goto(U + "/my-recipes"); await sleep(1500);
-    ok((await names(p)).filter((x) => x === "Egg muffins").length === 1 && await p.locator(".recipe-tile-draft").count() === 1, "AC4, AC7: closed and opened, the draft is in My recipes once");
-    await p.locator(".recipe-tile-draft").click(); await sleep(1200);
-    ok(!(await p.locator(".rb-save").isDisabled()), "AC4: with a name and a food Save is on");
-    await p.locator(".rb-save").click(); await sleep(900);
+    ok((await names(p)).filter((x) => x === "Egg muffins").length === 1 && await p.locator(".recipe-tile-draft").count() === 0, "AC4, AC7: closed and opened, the recipe is in My recipes once, no Draft");
     s = await st(p);
-    ok(s.meals.filter((m) => m.title === "Egg muffins").length === 1 && !s.meals.find((m) => m.title === "Egg muffins").draft && s.meals.length === 4, "AC4: Save to My recipes: the recipe once, no draft");
+    ok(s.meals.filter((m) => m.title === "Egg muffins").length === 1 && s.meals.length === 4, "AC4: the recipe once");
     await p.goto(U + "/my-recipes"); await sleep(1500);
     s = await st(p);
     ok(s.meals.length === 4 && ["m-bowl", "c-pan", "m-om"].every((id) => s.meals.some((m) => m.id === id)) && s.feedback.length === 3, "AC7: opened again, the recipe is there once and every other recipe and meal is as it was");
@@ -140,7 +138,7 @@ seed.feedback = [card(1, skyrOats, "2026-12-04T07:30:00+01:00", { photo: PHOTO }
     await p.mouse.click(20, 120); await sleep(400);
     ok(await p.locator(".recipe-add-menu").count() === 0 && !/\/my-recipes/.test(p.url()), "AC6: a tap outside closes it, nothing else happens");
     await hold(p, '.bottom-nav [data-nav="recipes"]'); await p.locator(".recipe-add-menu .ra-new").click(); await sleep(1200);
-    ok(/\/plate/.test(p.url()) && (await st(p)).builder?.door === "new", "AC6: a tap on New recipe opens it");
+    ok(/\/recipe-builder/.test(p.url()) && (await st(p)).builder?.door === "new", "AC6: a tap on New recipe opens it");
     await p.locator('.bottom-nav [data-nav="recipes"]').click(); await sleep(900);
     ok(/\/my-recipes/.test(p.url()) && await p.locator(".recipe-add-menu").count() === 0, "AC6: a short tap opens Recipes as now");
     await ctx.close();

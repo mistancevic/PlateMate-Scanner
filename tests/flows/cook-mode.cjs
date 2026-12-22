@@ -7,6 +7,7 @@
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it opens the cook with no Make page under it. Stop leads to Today, where Go on › opens the cook again at the step left; the cook's last screen asks How did the cooking go? and ends with Cooked ›.
 // Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): Prepare it starts at once; the plate that was
 // there is set aside, and nothing asks about it.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -65,10 +66,10 @@ const PORT = "3194", B = `http://127.0.0.1:${PORT}`;
     const toRecipe = async () => { await page.goto(B + "/"); await page.waitForTimeout(900); await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500); await page.locator(".recipe-tile").filter({ hasText: "Chicken rice bowl" }).click(); await page.waitForTimeout(500); };
     await toRecipe();
     // DT211 v8 (0.3.53): Cook it as written gave way to Prepare it, at the end of the Steps block; it opens cook mode
-    ok(await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).count() === 1 && await page.getByRole("button", { name: "Put it on the Plate", exact: true }).count() === 1 && await page.getByRole("button", { name: "Cook it as written" }).count() === 0, "the recipe has Prepare it in its Steps block, and Put it on the Plate (changed by DT349, 0.3.193: it was Put it on the Plate)");
-    ok(await page.getByRole("button", { name: "Make it", exact: true }).count() === 0, "Make it is now Put it on the Plate");
+    ok(await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).count() === 1 && await page.locator(".rq .plan-block").count() === 1 && await page.getByRole("button", { name: /^(Put it on the Plate|Cook it as written)$/ }).count() === 0, "the recipe has Prepare it in its Steps block, and the Plan block (DT385 AC10: in the place of Put it on the Plate)");
+    ok(await page.getByRole("button", { name: "Make it", exact: true }).count() === 0, "no Make it");
     // Change it first: the Plate, to edit
-    await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1000);
+    await require("./on-plate.cjs")(page);
     ok(await page.getByRole("button", { name: "Fit to my target" }).count() > 0 && !/Make: /.test(await page.locator("h2").first().textContent().catch(() => "")), "Put it on the Plate opens the Plate to edit");
     // Prepare it: straight to Make, cook mode open
     await toRecipe();

@@ -8,6 +8,7 @@
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs).
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the Prep page is gone: the steps for the changed dish are drafted in the Plate's Steps card; the dish is cooked in the one cook and logged with I ate it › on Today; Save your changed dish and Did the swap work? are asked on the meal's page (How was it? ›); after Save I stay on Today, so the recipe is opened from Recipes.
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -118,8 +119,11 @@ const U = "http://127.0.0.1:3215";
 
   // a recipe you have made before ends on its page too (0.2.25, RP4, Milan 17:42)
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
+  // DT385: the original still stands in Dinner, where it went on the Plate from; its cross on Today frees the slot
+  await page.locator('nav.bottom-nav [data-nav="home"]').click(); await page.waitForTimeout(700); await page.locator(".today-row").filter({ hasText: /Dinner/ }).locator(".slot-x").first().click(); await page.waitForTimeout(500);
+  await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
   await page.getByText("No-bake cheesecake, more protein", { exact: true }).last().click(); await page.waitForTimeout(700);
-  await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1200);
+  await require("./on-plate.cjs")(page); await page.waitForTimeout(1200);
   // changed by DT312 (0.3.201): a recipe made before ends on Today too, as every cook does; its meal points at the recipe
   await CE.all(page, { taste: "Good" });
   { const s2 = await st(), last = s2.feedback.filter((f) => f.status === "eaten")[0];

@@ -10,6 +10,7 @@
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): Prepare it under + Add more to your plate is the Plate's main step now: Eat it › or Prepare it ›, filled and pinned above the tab bar.
 // Changed by DT372 (0.4.6, board Stories324): + Add more to your plate is + Add foods, the box Add foods starts with the two ways
 // (no tiles), its search is Search foods; Empty plate stands at the end of the card and asks Sure? Empty it.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -95,7 +96,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     await page.getByRole("button", { name: /Empty plate/ }).click(); await page.getByRole("button", { name: /Sure\? Empty it/ }).click(); await page.waitForTimeout(500);
     await page.locator("nav.bottom-nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile").filter({ hasText: "Oat bowl with banana" }).click(); await page.waitForTimeout(600);
-    await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(900);
+    await require("./on-plate.cjs")(page);
     const dish = page.locator(".plate-card .dish-one");
     ok(await dish.count() === 1 && (await dish.locator("b").textContent()) === "Oat bowl with banana" && /^\d+ g$/.test((await dish.locator("small").textContent()).trim()) && await page.locator(".plate-card .rows.dish-foods .swipe-fg, .plate-card .rows.dish-foods .row-food").count() >= 3, "DT308.3: a dish is one row with its name and weight; its foods stand under it: " + (await dish.textContent()));
     const db = await dish.boundingBox(), fr = await page.locator(".plate-card .rows.dish-foods").boundingBox();
@@ -109,7 +110,7 @@ const READ = { dish: "Grilled chicken with rice", foods: [
     await page.locator(".cam-analyze").click(); await page.waitForTimeout(1500);
     await page.getByRole("button", { name: "Read the plate" }).click(); await page.waitForTimeout(2000);
     // changed by DT308.4 (0.3.157): the read ends with What do you do with it?, three white choices; Ate it and the marked meal bring Did you eat it?
-    ok(await page.locator(".read-view .plate-end .pill").count() === 3 && await page.locator(".read-view .plate-end .pill-primary").count() === 0 && await page.locator(".read-view .plate-end .pill").evaluateAll((xs) => xs.every((x) => getComputedStyle(x).backgroundColor === "rgb(255, 255, 255)")), "DT310, DT308.4: Save it, Plan it and Ate it are choices: all three white");
+    ok(await page.locator(".read-view .plate-end .pill").count() === 2 && await page.locator(".read-view .plate-end .pill-primary").count() === 0 && await page.locator(".read-view .plate-end .pill").evaluateAll((xs) => xs.every((x) => getComputedStyle(x).backgroundColor === "rgb(255, 255, 255)")), "DT310, DT308.4, changed by DT385: Plan it and Ate it are choices, both white; Save it left the Plate");
     await page.locator(".read-view .pe-ate").click(); await page.waitForTimeout(300);
     ok(await page.locator(".read-view .pe-ate").evaluate((x) => getComputedStyle(x).backgroundColor === "rgb(218, 230, 251)"), "DT310: the choice tapped is light blue while its calendar is open");
     await page.locator(".read-view .pcal-row.on").click(); await page.waitForTimeout(500);

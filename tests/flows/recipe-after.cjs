@@ -6,6 +6,7 @@
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the
 // Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Draw one is in the small box Add a photo of Recipe builder, opened by the Add a photo row of the recipe's page; the steps are drafted there too when the page has none; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -63,13 +64,15 @@ const U = "http://127.0.0.1:3210";
   t = await text(".rq-steps");
   ok(await page.locator(".rq-steps .rp-orig li").count() > 0 && !/Original steps, from/.test(await text(".rq-source")), "RP1 (was IM9b): the original is the steps, no longer folded under Where it came from");
   ok(/Preheat oven to 175 °C\./.test(await text(".rq-steps .rp-orig")), "UN: the original's 350 degrees Fahrenheit shows as 175 °C (the account starts metric)");
-  t = await text(".rq-nopic");
-  ok(/No photo yet\./.test(t) && /Chef Mealan's drawings today: 3 of 10\. Your own photo is always better\./.test(t), "IM11: No picture yet, with the day's count: 3 of 10");
+  await page.locator(".rq .plate-photo-add").click(); await page.waitForTimeout(1200);
+  t = await text(".photo-add-box");
+  ok(/Draw one/.test(t) && /3 of 10/.test(t), "IM11: no photo yet: the small box Add a photo offers Draw one, with the day's count: " + t);
   ok(coverCalls === 1, "IM11: nothing tried again on its own");
   drawNow = true;
-  await page.getByRole("button", { name: "Let Chef Mealan draw one" }).click(); await page.waitForTimeout(1200);
+  await page.locator(".photo-add-box .pb-draw").click(); await page.waitForTimeout(1500);
+  ok(await page.locator(".rb-drawn-mark").count() === 1, "DT385 AC11: Recipe builder shows the drawing with its mark"); await require("./edit-on-plate.cjs").save(page);
   s = await st();
-  ok(coverCalls === 2 && s.meals[0].cover?.state === "drawn" && await page.locator(".rq-nopic").count() === 0 && await page.locator(".rq-hero img").count() === 1, "IM11: Draw a picture is one tap; the picture is the cover");
+  ok(coverCalls === 2 && s.meals[0].cover?.state === "drawn" && await page.locator(".rq .plate-photo-add").count() === 0 && await page.locator(".rq-hero img").count() === 1, "IM11: Draw a picture is one tap; the picture is the cover");
 
   // IM9: Chef Mealan's steps, marked against the original; °F in the original converted by code
   stepsAnswer = { steps: ["Heat the oven to 175 °C and line a tray with baking paper.", "Mix {1} and {2} in a bowl until smooth, about 1 minute.", "In a second bowl, mix {3} and {4}.", "Fold the wet into the dry, then fold in {5}. Shape 2 cookies about 1 cm thick.", "Bake 10 to 13 minutes and take them out slightly underdone."],
@@ -95,7 +98,7 @@ const U = "http://127.0.0.1:3210";
   await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("platemate-pilot-v1")); x.items = []; localStorage.setItem("platemate-pilot-v1", JSON.stringify(x)); });
   await page.goto(U + "/plate"); await page.waitForTimeout(900); await openRecipe();
   await require("./edit-on-plate.cjs").edit(page);
-  ok(/\/plate/.test(page.url()) && await page.locator(".pe-save").filter({ hasText: "Saved in My recipes" }).count() === 1, "DT366: Edit recipe opens the Plate; nothing changed, Saved in My recipes");
+  ok(/\/recipe-builder/.test(page.url()), "DT385: Edit recipe opens Recipe builder"); await require("./edit-on-plate.cjs").save(page);
   s = await st();
   ok(s.meals[0].stepMarks?.length === 5 && s.meals[0].portion === Math.round(s.meals[0].items.reduce((n, i) => n + i.grams, 0) / 2), "IM9: saving the recipe with the same steps keeps the marks, and its 2 servings");
   // the same recipe without steps, to draft again for a kitchen with no oven
@@ -109,7 +112,7 @@ const U = "http://127.0.0.1:3210";
   ok(steps.length === before + 1 && /This needs an oven; the air fryer would burn the top before the middle is done\./.test(await text(".rq-steps")) && !/didn't pass the checks/.test(await text(".rq-steps")), "IM10b: no sensible way: said plainly, asked once");
 
   // IM13, IM12, IM12b: Make it opens the plate of the first time, with the optional foods; + Add puts one on, Leave it out sends it back
-  await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(1200);
+  await require("./on-plate.cjs")(page);
   ok(await page.locator(".plate-card .in-portion").count() === 1 && await page.locator(".plate-card .dish-row").count() === 0 && await page.locator('.plate-card .rows input[aria-label^="Grams of"]').count() + await page.locator(".plate-card .rows .ct-num").count() === 5, "IM13: Make it from Recipes: the foods one by one, with the two portions, not one locked block");
   ok(/Optional, not on the plate/.test(await text(".pt-optlist")) && await page.locator(".pt-optlist .pt-opt").count() === 3, "IM12: the three optional foods under the foods, out of the numbers");
   const kcal0 = await text(".plate-card .readout");

@@ -13,6 +13,7 @@ import { slotsOn } from "../slots";
 import { lifestyleOf } from "../personal";
 import { ymd } from "../plan";
 import type { AppApi } from "../screens/api";
+import { withDish, type PlannedMeal } from "../planned";
 
 export type PlanApi = { today: string; infoOf: (date: string) => CalInfo; kcalFor: (date: string, slotId: string) => number | null; put: (date: string, slotId: string, share: number) => void };
 
@@ -24,7 +25,8 @@ export function planFor(p: AppApi, title: string, items: Ingredient[], mealId?: 
     today: ymd(new Date()),
     infoOf: (date) => { const eaten: Record<string, string[]> = {}; for (const f of p.state.feedback) if (f.status === "eaten" && f.slot?.date === date) (eaten[f.slot.slotId] ??= []).push(f.meal.title); return { slots: slotsOn(lifestyleOf(p.personal), p.personal.timesOn, date), eaten, planned: p.planned[date] }; },
     kcalFor: (date, slotId) => mealSizeOn(p, date, slotId),
-    put: (date, slotId, share) => { const its = items.map((i) => ({ ...i, grams: i.grams * share })), t = aggregate(its); p.fill(date, slotId, { title, kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), source: "mine", ...(mealId ? { mealId } : {}), items: its, portion: Math.round(t.weight ?? 0) }); },
+    // DT385 (0.4.20): a slot that holds a meal already takes this one as one more dish; nothing in it is replaced
+    put: (date, slotId, share) => { const its = items.map((i) => ({ ...i, grams: i.grams * share })), t = aggregate(its), held = p.planned[date]?.[slotId]; const fillIt = (m: PlannedMeal) => p.fill(date, slotId, held && !held.skipped ? withDish(held, m) : m); fillIt({ title, kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), source: "mine", ...(mealId ? { mealId } : {}), items: its, portion: Math.round(t.weight ?? 0) } as PlannedMeal); },
   };
 }
 

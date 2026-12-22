@@ -3,6 +3,7 @@
 // is the app's part: which recipes get a picture and when, the label, the photo ask on the meal card, Use as cover, the
 // For members panel, Share, a change reaching members, Take it back, the Members tab at your portion, allergies, the order,
 // a member's recipe, Make it, Keep in mine, and the owner's take down. Members runs on the real local server.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): a drawn cover's page has no Add my photo: photos are added in Recipe builder (AC11); a member's recipe has the Plan block in the place of Put it on the Plate (AC10), and my portion goes into the slot I pick.
 const { chromium } = require("playwright");
 const SRC = require("./source.cjs");
 const { spawn } = require("node:child_process");
@@ -68,7 +69,7 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
   if (!(await page.locator(".recipe-tile").filter({ hasText: "Tuna salad" }).count())) { await page.locator(".rc-more").first().click(); await page.waitForTimeout(400); }
   ok(/Picture tomorrow/.test(await page.locator(".recipe-tile").filter({ hasText: "Tuna salad" }).textContent()), "CO1: the waiting recipe's tile says Picture tomorrow");
   await page.locator(".recipe-tile").filter({ hasText: "Šopska" }).click(); await page.waitForTimeout(500);
-  ok(await page.locator(".rq-drawn").filter({ hasText: "Drawn by Chef Mealan" }).count() === 1 && await page.getByRole("button", { name: "Add my photo" }).count() === 1 && !(await page.locator(".rq-thumbs").isVisible()), "CO1: the page shows the drawn cover, labelled, with Add my photo");
+  ok(await page.locator(".rq-drawn").filter({ hasText: "Drawn by Chef Mealan" }).count() === 1 && await page.getByRole("button", { name: "Add my photo" }).count() === 0 && await page.getByRole("button", { name: "Edit recipe" }).count() === 1 && !(await page.locator(".rq-thumbs").isVisible()), "CO1: the page shows the drawn cover, labelled; my own photo is added in Recipe builder (DT385 AC11)");
   ok(/drew it from your foods and amounts/.test(await page.locator(".rq-hint").textContent()), "CO1: the line says how it was drawn");
 
   // CO4: For members, on a recipe of yours
@@ -144,11 +145,14 @@ const toast = { title: "Toast with peanut butter", kitchen: null, steps: [], ite
   ok(kept && kept.from === "members" && kept.title === "Chicken and broccoli stir-fry with rice" && kept.items[0].grams === 400 && coverOf(kept) === kept.coverSig, "CO3: Save to My recipes copies the recipe, its amounts and its drawn cover");
   await recipes(); await page.waitForTimeout(600);
   await tiles.filter({ hasText: "stir-fry" }).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: "Put it on the Plate" }).click(); await page.waitForTimeout(800);
-  const plate = await st();
-  const onPlate = plate.items.reduce((n, i) => n + i.grams, 0);
-  ok(plate.title === "Chicken and broccoli stir-fry with rice" && onPlate > 0 && onPlate < 1360, "CO3: Put it on the Plate puts your portion on the plate, not the whole 1,360 g: " + Math.round(onPlate) + " g");
-  ok((await api("/api/members")).d.recipes.find((r) => r.title.includes("stir-fry")).made === 1, "CO3: made counts once for the cook");
+  await page.locator(".rq .plan-block").click(); await page.waitForTimeout(500);
+  const planned = () => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("chefmealan-planned") || "{}")).flatMap((d) => Object.values(d ?? {})).filter((m) => m && /stir-fry/.test(m.title)));
+  await page.locator(".meal-sheet button.slot-open").filter({ hasText: /Dinner/ }).first().click(); await page.waitForTimeout(500);
+  await page.locator(".meal-sheet .meal-sheet-done button").click(); await page.waitForTimeout(500);
+  const mine = await planned(), g = mine[0]?.items.reduce((n, i) => n + i.grams, 0) ?? 0;
+  ok(mine.length === 1 && g > 0 && g < 1360 && await page.locator(".rq .plan-block.is-set").count() === 1, "CO3, changed by DT385: Plan it puts your portion in Dinner, not the whole 1,360 g: " + Math.round(g) + " g");
+  ok((await api("/api/members")).d.recipes.find((r) => r.title.includes("stir-fry")).made === 1, "CO3: made counts once for the cook, when the recipe goes into my day");
+  await page.locator(".rq-back").click(); await page.waitForTimeout(500); // Done kept me on the member's page
   // the owner's take down
   await recipes(); await page.waitForTimeout(600);
   await SRC(page, "Others"); // DT346: the members' recipes are in Others (changed by DT363 (0.4.0))

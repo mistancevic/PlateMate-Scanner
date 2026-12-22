@@ -2,6 +2,7 @@
 // screenshot whose original steps work with your foods as they are: Prepare it cooks them as written, and the first cook
 // makes them the recipe's own (one list, no Yours or Original). Foods that differ: Prepare it waits, as before. A step's
 // photo asks Camera or Gallery; the gallery opens the phone's photos (no camera only), Cancel closes the choice.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): AC17: with no steps that fit the recipe, there is no grey Prepare it; the Steps block says what is missing.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -55,7 +56,7 @@ const meal = (foods) => ({ id: "m-b", title: "Chicken rice bowl", items, portion
 
     // the foods differ from the original's: Prepare it waits
     page = await open(meal(["Chicken thigh", "Basmati rice", "Spinach"]));
-    ok(await page.locator(".rq-start button").isDisabled(), "foods that differ from the original's: Prepare it waits, as before");
+    ok(await page.locator(".rq-start button").count() === 0 && await page.locator(".rq-steps").count() === 1, "foods that differ from the original's: no Prepare it, as the steps do not fit; the original stays to read: " + (await page.locator(".rq-steps").innerText()).replace(/\s+/g, " ").slice(0, 200));
     await page.context().close();
   } finally { await b.close(); server.kill(); }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));

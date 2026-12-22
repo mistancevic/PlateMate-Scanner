@@ -15,6 +15,7 @@
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the slice is cooked in the one cook and logged with I ate it › on Today (cook-eat.cjs); the Prep, Make and Eat pages are gone.
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
 // Changed by B187 (0.4.19, board Stories342): the next planned meal counts when its time has passed.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe goes on the Plate from a slot of Today (recipe-in.cjs, on-plate.cjs); Put it on the Plate left the page of a recipe opened from Recipes.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -57,7 +58,7 @@ const open = async (state, at = "2026-10-18T12:20:00") => {
     await page.route("**/api/recipe/read", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(read) }));
     await page.goto(U + "/plate"); await page.waitForTimeout(1300);
     await require("./recipe-in.cjs")(page, { files: [{ name: "a.png", mimeType: "image/png", buffer: PNG }], read: true });
-    await require("./recipe-in.cjs").toPlate(page); await page.waitForTimeout(1300);
+    await require("./recipe-in.cjs").toPlate(page, { today: true }); await page.waitForTimeout(1300);
     await page.locator(".in-portion").getByRole("button", { name: "One slice, as the recipe makes it" }).click(); await page.waitForTimeout(500);
     // changed by DT312 (0.3.201): the one cook, Cooked ›, I ate it › on Today (the marked meal), How was it? › for the taste
     await require("./cook-eat.cjs").all(page, { taste: "DaaM good" }); await page.waitForTimeout(700);

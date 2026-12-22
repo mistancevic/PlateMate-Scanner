@@ -6,6 +6,7 @@
 // takes the page's photo once as its cover, and a removed cover never comes back from the page.
 // changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it?
 // changed by DT349 (0.3.193, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, whole grams
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): photos are added in Recipe builder (AC11), opened by the Add a photo row of the page; Edit recipe opens Recipe builder, which saves by itself; a food taken out and another put in make a new recipe and the first one stays (R4); the recipe goes on the Plate from a slot of Today (on-plate.cjs); Delete recipe is in Recipe builder, asked in Chef Mealan's line (AC13).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -20,6 +21,7 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const page = await b.newPage({ viewport: { width: 360, height: 900 } });
   const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  await page.clock.install({ time: new Date("2026-12-21T11:00:00") }); // DT385: a slot is ahead at any hour it runs
   let fail = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fail++; };
   await page.addInitScript(([s, plate]) => {
     if (localStorage.getItem("seeded")) return;
@@ -58,16 +60,19 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   await page.locator(".rq-gal-del").click(); await page.waitForTimeout(150);
   ok(await page.locator(".rq-hero img").count() === 1, "R9: × asks Sure? first; nothing is deleted on the first tap");
   await page.locator(".rq-gal-del").click(); await page.waitForTimeout(300);
-  ok(await page.locator(".rq-hero-empty").count() === 1, "R9: the second tap deletes the photo");
+  ok(await page.locator(".rq-hero").count() === 0 && await page.locator(".rq .plate-photo-add").count() === 1, "R9: the second tap deletes the photo; the Add a photo row is back");
   await page.getByRole("button", { name: "Recipes", exact: true }).first().click(); await page.waitForTimeout(300);
   await page.reload(); await page.waitForTimeout(1500);
   ok(await tile("Eggs, Milk").locator("img").count() === 0, "R4: a removed cover never comes back from the page");
   // Add twice; the second photo moves to first place and becomes the cover
   await tile("Eggs, Milk").click(); await page.waitForTimeout(400);
-  const add = page.locator('.rq input[type="file"]:not([multiple])');
-  await add.setInputFiles(PLATE); await page.waitForTimeout(800);
-  await add.setInputFiles(FRONT); await page.waitForTimeout(800);
-  ok(await page.locator(".rq-thumbs .publish-photo:not(.add)").count() === 2, "R8: Add adds a photo, twice");
+  const E = require("./edit-on-plate.cjs"), U = "http://127.0.0.1:3186";
+  await page.locator(".rq .plate-photo-add").click(); await page.waitForTimeout(1300);
+  await page.locator(".photo-add-box .pb-mine input").setInputFiles(PLATE); await page.waitForTimeout(1000);
+  await page.locator(".plate-own-photo > input[type=file]").setInputFiles(FRONT); await page.waitForTimeout(1000);
+  await E.save(page);
+  ok(await page.locator(".rq-thumbs .publish-photo:not(.add)").count() === 2, "R8: a photo added, twice: the recipe keeps both, the last one is the cover");
+  await page.locator(".rq-thumbs .publish-photo:not(.add)").nth(1).click(); await page.waitForTimeout(200);
   const second = await page.locator(".rq-thumbs .publish-photo.on img").getAttribute("src");
   // Changed by DT280 (0.3.132): the cover is chosen in the gallery: the picked photo, Make it the cover
   await page.locator(".rq-gal-pick").getByRole("button", { name: "Make it the cover" }).click(); await page.waitForTimeout(300);
@@ -75,16 +80,16 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   // R11: Edit recipe: chicken 80 to 100 g; the numbers follow; Cancel leaves the recipe as it was; Save changes keeps it.
   // Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate as Recipe builder; the recipe stays as it was
   // until Update my recipe; Remove is a swipe right, Add the Plate's list. The live page's line was the page's edit's, gone.
-  const E = require("./edit-on-plate.cjs"), U = "http://127.0.0.1:3186";
+  const emc0 = await meal("m-emc");
   await E.edit(page);
-  ok(/\/plate/.test(page.url()) && (await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).builder?.door)) === "edit", "R11, changed by DT366: Edit recipe opens the Plate as Recipe builder");
+  ok(/\/recipe-builder/.test(page.url()) && (await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).builder?.door)) === "edit", "R11, changed by DT385: Edit recipe opens Recipe builder");
   await E.grams(page, "Chicken breast", 100);
   { const t = (await page.locator("main").textContent()).replace(/\s+/g, " ");
     ok(/Energy\s*398\s*kcal/.test(t) && /Protein\s*50\s*g/.test(t) && /12[.,]6/.test(t), "R11: the numbers follow as you type: 398 kcal, 50 g protein, PD 12.6"); }
-  ok((await meal("m-emc")).items.find((i) => i.id === "c").grams === 80, "R11, changed by DT366: the recipe stays as it was until Update my recipe");
+  ok((await meal("m-emc")).items.find((i) => i.id === "c").grams === 100, "R11, changed by DT385: an amount is an edit of the recipe, saved by itself");
   await E.swipe(page, "Milk", 120);
-  await page.getByRole("button", { name: /Add foods/ }).first().click(); await page.waitForTimeout(600);
-  { const q = page.getByPlaceholder("Search foods"); if (await q.count()) { await q.first().fill("skyr"); await page.waitForTimeout(500); } }
+  { const a = page.getByRole("button", { name: /Add foods/ }).first(); if (await a.count()) { await a.click(); await page.waitForTimeout(600); } }
+  { const q = page.getByPlaceholder("Search a food, like salmon"); if (await q.count()) { await q.first().fill("skyr"); await page.waitForTimeout(500); } }
   await page.locator(".row-food").filter({ hasText: "Skyr" }).first().locator(".row-add").click(); await page.waitForTimeout(600);
   // Changed by story DT83 (Milan 23 October 2026): an Add right after a Remove asks whether the new food takes the removed
   // one's place; a food of its own asks for its grams instead of putting in 100 g
@@ -104,27 +109,26 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
   ok(/120 g chicken breast/.test(await page.getByRole("textbox", { name: "Step 2" }).textContent()), "R13b: the amount in the step follows the foods: 120 g");
   await E.grams(page, "Chicken breast", 100);
   await E.save(page);
-  await page.goto(U + "/my-recipes/m-emc"); await page.waitForTimeout(1300);
-  const m1 = await meal("m-emc");
+  ok(!/my-recipes.m-emc/.test(page.url()), "Done opens the new recipe's page");
+  { const w = await meal("m-emc"); ok(JSON.stringify(w.items.map((i) => [i.id, i.grams])) === JSON.stringify(emc0.items.map((i) => [i.id, i.grams])) && JSON.stringify(w.steps) === JSON.stringify(emc0.steps), "R4: the recipe I opened stays as it was: its foods, its amounts and its steps: " + JSON.stringify([w.items.map((i) => i.grams), w.steps])); }
+  const id1 = page.url().split("/my-recipes/")[1], m1 = await meal(id1);
   ok(m1.items.map((i) => `${i.food.name}:${i.grams}`).join(",") === "Eggs:120,Chicken breast, cooked:100,Skyr, natural:100" && m1.steps.length === 3 && /\[\[i:c\|chicken breast\]\]/.test(m1.steps[1]) && m1.portion === 320, "R11: Save changes keeps the foods, the grams and the steps: " + m1.items.map((i) => `${i.food.name} ${i.grams}`).join(", "));
   ok(/Whisk 2 eggs \(L\)/.test(await page.locator(".rq-steps").textContent()) && /Fold in 100 g chicken breast and cook slowly\./.test(await page.locator(".rq-steps").textContent()), "R13: the steps read with the amounts on the recipe's page: " + (await page.locator(".rq-steps").textContent()));
   // R10: Make it puts the recipe on the Plate and leaves the recipe as it is
-  await page.getByRole("button", { name: "Put it on the Plate", exact: true }).click(); await page.waitForTimeout(600);
-  // (DT366: the Plate still holds the recipe from Edit recipe, so it asks first; a new plate)
-  { const n = page.getByRole("button", { name: "Start a new plate" }); if (await n.count()) { await n.first().click(); await page.waitForTimeout(900); } }
+  await require("./on-plate.cjs")(page);
   ok(new URL(page.url()).pathname === "/plate" && await page.getByRole("button", { name: /^(Fit to my target|Make it an? \w+)$/ }).count() === 1, "R10: Make it opens the recipe on the Plate");
-  ok(JSON.stringify((await meal("m-emc")).items) === JSON.stringify(m1.items), "R10: Make it leaves the recipe as it is");
+  ok(JSON.stringify((await meal(id1)).items) === JSON.stringify(m1.items), "R10: Make it leaves the recipe as it is");
   // the photos stay after a reload, the cover first; the oats are offered their plate photo
   await page.goto("http://127.0.0.1:3186/my-recipes"); await page.waitForTimeout(1800);
-  ok(await tile("Eggs, Milk").locator("img").getAttribute("src") === second, "the photos stay after a reload, the cover first");
+  ok(await tile("Eggs, Milk 1.5% & Chicken").first().locator("img").getAttribute("src") === second, "the photos stay after a reload, the cover first");
   await tile("Oats").click(); await page.waitForTimeout(400);
   // Changed by 0.3.134: a recipe with no photo takes the plate photo of the time it was made as its cover, by itself
   ok(await page.locator(".rq-hero img").count() === 1 && /Cover/.test(await page.locator(".rq-hero").textContent()) && await page.locator(".rq-offer").count() === 0, "0.3.134: the plate photo from the time it was made is the cover by itself; nothing left to offer");
-  // Delete recipe says what goes first (0.2.22, IM22): its photos go with it
-  await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(150);
-  ok((await meal("m-oats")) !== undefined && /Its photo, from this phone and from your account\./.test(await page.locator(".dl-card").textContent()), "IM22: Delete recipe says what goes first: its photo");
-  await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(300);
-  ok((await meal("m-oats")) === undefined && await page.locator(".rq").count() === 0 && /It is in the bin for 30 days\./.test(await page.locator(".dl-done").textContent()), "IM22: Delete recipe deletes the recipe and goes back to Recipes, saying what was done");
+  // Delete recipe says where it goes: the bin, for 30 days, with its photos (DT385 AC13)
+  await E.edit(page); await page.locator(".rb-delete").click(); await page.waitForTimeout(300);
+  ok((await meal("m-oats")) !== undefined && /It stays in the bin for 30 days, with its photos\./.test(await page.locator(".rb-del-ask").textContent()), "IM22: Delete recipe says what happens first: the bin, with its photos");
+  await page.locator(".rb-del-it").click(); await page.waitForTimeout(1500);
+  ok((await meal("m-oats")) === undefined && await page.locator(".rq").count() === 0 && /recipes/.test(page.url()), "IM22: Delete it deletes the recipe and goes back to Recipes");
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();
   console.log(fail ? `\n${fail} FAILED` : "\nall passed");

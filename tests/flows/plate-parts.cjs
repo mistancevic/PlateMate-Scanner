@@ -9,6 +9,7 @@
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
 // Changed by DT372 (0.4.6, board Stories324; Coach Milan, Go 12 December 2026, 11:08): the empty Plate is the empty state in the
 // PD card's place, with Photo of a meal or a pack and From my past meals, then one box, Add foods. The tiles are gone.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the search of Add foods has its icon and the hint Search a food, like salmon (AC16).
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -47,7 +48,7 @@ const PORT = "3523", U = `http://127.0.0.1:${PORT}`;
     ok(!/What are you craving|Find ideas|Fit to my target|Empty plate|Quick picks|Recipe photo|Recipe link/.test(m) && await page.getByRole("button", { name: /^(Manual|Scan|Photo of my meal|Say what you have)$/ }).count() === 0 && await page.locator(".crave").count() === 0, "gone from the empty Plate: What are you craving?, Chef Mealan's field, Fit to my target, Empty plate, the old tiles");
     // the box Add foods (it was From the list)
     const list = card.locator(".add-box .from-list");
-    ok(await list.getByLabel("Search foods").count() === 1 && await list.locator("input.plate-search").getAttribute("placeholder") === "Search foods", "changed by DT372: the box Add foods: Search foods");
+    ok(await list.getByLabel("Search foods").count() === 1 && await list.locator("input.plate-search").getAttribute("placeholder") === "Search a food, like salmon" && await list.locator(".search-strong .search-strong-icon").count() === 1, "changed by DT385 AC16: the box Add foods: the search with its icon and Search a food, like salmon");
     const groups = await list.locator(".macro-group").allInnerTexts();
     const per = await list.evaluate((x) => { const out = []; for (const e of x.querySelectorAll(".rows > *")) { if (e.classList.contains("macro-group")) out.push(0); else if (e.classList.contains("row-food") && out.length) out[out.length - 1]++; } return out; });
     ok(groups.join(" | ") === "Protein | Carbs | Fat" && per.every((n) => n >= 1 && n <= 3), "three of your foods each for Protein, Carbs and Fat: " + groups.join(" | ") + " (" + per.join(", ") + ")");

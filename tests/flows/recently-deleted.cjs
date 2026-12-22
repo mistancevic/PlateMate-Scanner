@@ -3,6 +3,7 @@
 // remove it at once; after 30 days it goes by itself. A phone with no account, as here, keeps the list on the phone (AC9).
 // After every step the app is closed and opened again: what was written must read back (learned from B178).
 // AC1 to AC3, AC5, AC6, AC9, AC11 here; the exchange with the account (AC4, AC7, AC8) is in src/records.test.ts.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Delete recipe is in Recipe builder, asked in Chef Mealan's line, and Recipes shows it gone with no other message (AC13); the bin is opened from the Menu.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -58,17 +59,17 @@ const PORT = "3559", U = `http://127.0.0.1:${PORT}`;
 
     // ---- AC1: delete the recipe ----
     await page.getByText("Lazy Burek", { exact: true }).last().click(); await page.waitForTimeout(900);
-    await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
-    ok(/For 30 days you can bring it back, with its photos and screenshots: Menu, Bin\. After that it is removed from this phone and from your account\./.test(await text(".dl-card")), "DT359.2b: the card says it can be brought back for 30 days");
-    await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(1200);
-    const done = await text(".dl-done");
-    ok(/Lazy Burek is deleted\./.test(done) && /It is in the bin for 30 days\. Open the bin ›/.test(done), `AC1: Recipes says it is deleted and in the bin for 30 days (${done})`);
+    const askDel = async () => { await require("./edit-on-plate.cjs").edit(page); await page.locator(".rb-delete").click(); await page.waitForTimeout(300); }, del = async () => { await askDel(); await page.locator(".rb-del-it").click(); await page.waitForTimeout(1500); };
+    await askDel();
+    ok(/It stays in the bin for 30 days, with its photos\. To bring it back: Menu, then Bin, then Restore\./.test(await text(".rb-del-ask")), "DT359.2b, DT385 AC13: the line says it can be brought back for 30 days, and how");
+    await page.locator(".rb-del-it").click(); await page.waitForTimeout(1500);
+    ok(await page.locator(".dl-done").count() === 0 && !(await page.locator("main").innerText()).includes("Lazy Burek"), "AC1, DT385 AC13: Recipes shows it gone, with no other message");
     ok(!(await stateOf()).meals.some((m) => m.id === "m-b"), "AC1: the recipe left Recipes");
     let bin = await binOf();
     ok(bin.length === 1 && bin[0].k === "recipes/m-b" && bin[0].data.steps.length === 3 && bin[0].data.items.length === 4, "AC1: the bin's list on the phone holds the recipe with its foods and steps");
     ok((await photoKeys()).some((k) => k.startsWith("src:m-b")), "AC1: its screenshot stays in the photo store");
-    await page.locator(".dl-done .bin-open").click(); await page.waitForTimeout(600);
-    ok(/^Bin/.test(await text(".menu-title")) && /What you delete stays in the bin for 30 days, with its photos and screenshots\. Then it is removed from this phone\./.test(await text(".bin-intro")), "DT359.2e: Open the bin › opens the page Bin");
+    await openBin();
+    ok(/^Bin/.test(await text(".menu-title")) && /What you delete stays in the bin for 30 days, with its photos and screenshots\. Then it is removed from this phone\./.test(await text(".bin-intro")), "DT359.2e: Menu, Bin opens the page Bin");
     const row = await text(".bin-item");
     ok(/Lazy Burek/.test(row) && /Deleted today · 30 days left · 4 foods, 3 steps, 1 screenshot/.test(row), `AC1: listed with Deleted today, 30 days left and what it holds (${row})`);
     ok(await page.locator(".bin-item .bin-restore").count() === 1 && await page.locator(".bin-item .bin-purge").count() === 1 && await page.locator(".bin-empty").count() === 1, "each item has Restore and Delete for good; Empty the bin is under the list");
@@ -123,8 +124,7 @@ const PORT = "3559", U = `http://127.0.0.1:${PORT}`;
     // ---- AC6: Delete for good ----
     await page.goto(U + "/my-recipes"); await page.waitForTimeout(1200);
     await page.getByText("Lazy Burek", { exact: true }).last().click(); await page.waitForTimeout(900);
-    await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
-    await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(1200);
+    await del();
     await reopen("/my-recipes");
     await openBin();
     await page.locator(".bin-item .bin-purge").click(); await page.waitForTimeout(200);
@@ -160,8 +160,7 @@ const PORT = "3559", U = `http://127.0.0.1:${PORT}`;
 
     // ---- AC5: after 30 days ----
     await page.getByText("Egg sandwiches", { exact: true }).last().click(); await page.waitForTimeout(900);
-    await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
-    await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(1200);
+    await del();
     await reopen("/my-recipes", "2026-12-28T21:00:00+01:00");
     await openBin();
     ok(/Deleted 29 November · 2 days left/.test(await text(".bin-item")), `29 days later: the day it was deleted and the days left (${await text(".bin-item")})`);

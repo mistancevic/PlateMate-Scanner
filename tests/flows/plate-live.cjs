@@ -20,6 +20,7 @@
 // or Add as another dish; the chosen row tapped again takes the plate out. plate-saves.cjs checks the board's AC1 to AC8.
 // Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing.
 // Changed by B187 (0.4.19, board Stories342): a planned meal counts once its time has passed (product model 3.9, R9); it was the rule of 11 December that the clock alone changes nothing.
+// Changed by DT385 (0.4.20, board Stories340; model 3.10): the Plate has no save button; its last row, Recipe, makes a recipe from the plate.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -34,7 +35,7 @@ const PORT = "3571";
   const sheetOpen = async (p) => (await p.locator(".meal-line-open").count()) === 1;
   // ---- AC10 first: a plate with no meal (skyr, oats and a banana: nothing to cook)
   let p = await h.open();
-  ok(await endText(p) === "Save it to My recipes", "AC10, changed by DT371: no meal set: the end is Save it to My recipes, with no Eat it: " + await endText(p));
+  ok(await endText(p) === "" && /Make a recipe ›/.test(await p.locator(".recipe-row").innerText()), "AC10, changed by DT385: no meal set: no Eat it and no save button; the Recipe row ends the Plate: " + await endText(p));
   ok(!/What do you do with it|Ate it|Eat it/.test(await h.main(p)) && await p.locator(".plate-end").getByText("Plan it").count() === 0, "AC10, changed by DT383: no question, no Ate it, no Eat it; Plan it is the Plan block's only");
   ok(await p.locator(".prepare-it").count() === 0, "DT371: a plate with nothing to cook has no main step");
   ok(await status(p) === "Draft", "the tag says Draft from the first opening");
@@ -48,7 +49,7 @@ const PORT = "3571";
   // ---- AC7: the top line has the meal and its day; changes to the plate change this meal
   ok(/Lunch Sunday, 15 November, 13:45/.test(await h.line(p)) && !/Eaten|Planned/.test(await h.line(p)), "AC7, changed by DT371: the line says Lunch and its day, with no Eaten: " + await h.line(p));
   ok(await p.locator(".recorded-line").count() === 0, "AC7: there is no second line under it");
-  ok(await endText(p) === "Save it to My recipes", "DT371: an eaten plate ends with Save it to My recipes only");
+  ok(await endText(p) === "" && await p.locator(".recipe-row").count() === 1, "DT371, changed by DT385: an eaten plate ends with the Recipe row only");
   await h.addFood(p, "Egg"); await h.closeMore(p); await p.waitForTimeout(700);
   e = await eaten(p);
   ok(e.length === 1 && e[0].meal.items.length === 4 && (await h.st(p)).items.length === 4, "AC7: a food added on the Plate is in the eaten Lunch too, still once");
@@ -125,8 +126,7 @@ const PORT = "3571";
   await p.context().close();
   // ---- Save it to My recipes
   p = await h.open();
-  await p.locator(".plate-end .pe-save").click(); await p.waitForTimeout(600);
-  ok((await h.st(p)).meals.length === 1 && /Saved in My recipes/.test(await p.locator(".plate-end").innerText()) && (await h.st(p)).items.length === 3, "AC10: Save it to My recipes keeps the plate as a recipe, and the plate stays");
+  ok(await p.locator(".pe-save").count() === 0 && (await h.st(p)).items.length === 3, "AC10, changed by DT385: no save button; the plate stays");
   ok(await status(p) === "Draft", "DT371: the tag speaks of the meal: kept in My recipes, the plate is still a Draft");
   // ---- a snack, changed by DT371: Snack is now, so it is eaten at the tap
   await pen(p);

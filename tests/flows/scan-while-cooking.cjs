@@ -1,6 +1,7 @@
 // 0.3.69 (Coach Milan 3 November 13:31 to 13:34, Go): a food scanned while a cook runs. The question has three answers: use it in
 // the dish, put it on the Plate (the Plate is free while you cook), or keep it in your foods. And Make shows only steps written
 // for the foods it cooks: the Protein Pancake once read the steps Chef Mealan had drafted for a cucumber, feta and chicken plate.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the Plate has no steps: the dish back on the Plate ends with the Recipe row, Make a recipe ›, where its steps are written in Recipe builder.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -65,8 +66,8 @@ const PORT = "3395", U = `http://127.0.0.1:${PORT}`;
     await page.getByRole("button", { name: /Add it/ }).first().click().catch(() => {}); await page.waitForTimeout(900);
     const t2 = await main(page);
     ok(!/Dice|cucumber|Slice chicken/i.test(t2), "after the answer, still none of them");
-    // after the answer the dish is back in Craft: its Steps block offers to write them for these foods, none of the old ones show
-    ok(/Write my own/.test(t2) && await page.locator(".phase-bar").count() === 0, "the dish back on the Plate (Craft, no bar): write the steps for these foods");
+    // after the answer the dish is back in Craft: its last row offers to make a recipe of these foods, with no old steps
+    ok(await page.locator(".recipe-row .recipe-row-go").count() === 1 && await page.locator(".plate-steps").count() === 0 && await page.locator(".phase-bar").count() === 0, "the dish back on the Plate (Craft, no bar): write the steps for these foods");
     await ctx.close();
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.slice(0, 2).join(" | ") : ""}`);
   } catch (e) { ok(false, "walkthrough error: " + e.message); }

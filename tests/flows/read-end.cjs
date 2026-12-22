@@ -4,7 +4,7 @@
 // today, with the guess from the clock marked and its reason. On an older photo it opens on the photo's day with the guess
 // from the photo's time marked (this solves B147: the photo's day, not today's clock). A tap on a meal sets it in the line,
 // and the read goes on as before: Did you eat it? All of it, Half, Part of it, then Done. Plan it opens the calendar on
-// tomorrow with nothing marked; the tap plans it and you land on Plan on that day, with no Did you eat it?. Save it keeps it
+// tomorrow with nothing marked; (Changed by DT385, 0.4.20: Save it left the Plate, model 3.10.) the tap plans it and you land on Plan on that day, with no Did you eat it?. Save it keeps it
 // in My recipes with its photo; the plate stays and the button says Saved in My recipes.
 // The checks name the rows of the build brief (C1 to C6).
 // Changed by B150 (0.3.160, board B150; Coach Milan 19 November 01:00, Go): the meal line has a small title, Meal and day, and always a pencil; the X that took the meal off is gone (the row No meal selected, behind the pencil, does it); unset it says No meal selected; a tap on a meal keeps edit mode open, and the X in the pencil's place closes it.
@@ -20,7 +20,7 @@ const PORT = "3564";
   ok(await p.locator(".read-view").count() === 1 && /^Pick a day and a time slot\b/.test(await h.line(p)), "A2: the photo is read: the line did not change, no meal is guessed");
   ok(/This plate/.test(await p.locator(".read-view .readout-top").innerText()), "C1: the read's result says This plate");
   const end = p.locator(".read-view .plate-end");
-  ok(await end.count() === 1 && /^What do you do with it\? Save it Plan it Ate it$/.test((await end.innerText()).replace(/\s+/g, " ").trim()) && await end.locator(".pill-primary").count() === 0, "C1: the read ends with What do you do with it? Save it, Plan it, Ate it, all three white");
+  ok(await end.count() === 1 && /^What do you do with it\? Plan it Ate it$/.test((await end.innerText()).replace(/\s+/g, " ").trim()) && await end.locator(".pill-primary").count() === 0, "C1: the read ends with What do you do with it? Save it, Plan it, Ate it, all three white");
   ok(await p.locator(".rv-eat").count() === 0 && await p.locator(".rv-done").count() === 0, "C1: no Did you eat it? and no Done while no meal is set");
   await p.locator(".pe-ate").click(); await p.waitForTimeout(400);
   ok(/Which meal\? Based on the current time, 18:00:/.test(await end.innerText()) && (await end.locator(".pcal-day.on").innerText()).trim() === "Sun 15, today" && /Dinner/.test(await end.locator(".pcal-row.on").innerText()), "C2: Ate it: the calendar opens under the button on today; the guess from the clock, Dinner, is marked, with its reason");
@@ -69,9 +69,6 @@ const PORT = "3564";
 
   // ---- C6: Save it
   p = await h.open({ foods: [] }); await h.toPhoto(p, false); await h.readIt(p);
-  await p.locator(".pe-save").click(); await p.waitForTimeout(600);
-  s = await h.st(p);
-  ok(s.meals.length === 1 && s.meals[0].title === "Grilled chicken with rice" && ((s.meals[0].photos?.length ?? 0) + (s.meals[0].photoCount ?? 0) + (s.meals[0].photoSigs?.length ?? 0) + (s.meals[0].photo ? 1 : 0)) >= 1, "C6: saved in My recipes with its photo");
-  ok(s.items.length === 2 && !!s.photo && s.feedback.length === 0, "C6: the plate stays; nothing is counted");
-  ok(await p.locator(".pe-save").isDisabled() && /✓ Saved in My recipes/.test(await p.locator(".pe-save").innerText()), "C6: the button says Saved in My recipes with a tick");
+  // changed by DT385 (0.4.20, model 3.10): the Plate has no save button; a recipe is made from the plate by its Recipe row
+  ok(await p.locator(".pe-save").count() === 0, "C6, changed by DT385: no Save it at the end of the read");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

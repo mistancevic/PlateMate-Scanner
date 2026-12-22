@@ -8,6 +8,7 @@
 // the plate's foods are there after the app closes and opens.
 // Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): New recipe with foods on the plate opens
 // Recipe builder at once; the plate is kept in My recipes as a Draft.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): New recipe opens Recipe builder, a screen of its own; my plate waits in its own place, so there is no Draft and no message (AC1, AC4).
 const start = require("./plate157.cjs");
 const chef = require("./chef.cjs");
 (async () => {
@@ -81,9 +82,10 @@ const chef = require("./chef.cjs");
       await p.locator(".cam-round").first().click(); await p.waitForTimeout(500);
       // New recipe with Skyr and Oats on the plate: Recipe builder at once, and nothing is lost (DT379 AC7)
       await chef.tile(p, "plate", "new", 1300);
-      { const s = await h.st(p); ok(/\/plate/.test(p.url()) && await p.locator(".plate-ask").count() === 0 && s.items.length === 0 && s.builder?.door === "new" && s.meals.some((m) => m.draft && m.items.length === 2) && await p.locator(".plate-note").count() === 1, "AC7, changed by DT379: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats are a Draft in My recipes, and the message says so" + at); }
+      { const s = await h.st(p); ok(/\/recipe-builder/.test(p.url()) && await p.locator(".plate-ask, .plate-note").count() === 0 && s.items.length === 0 && s.builder?.door === "new" && s.rb.plate.items.map((i) => i.food.name.split(",")[0]).join() === "Skyr,Oats" && !s.meals.some((m) => m.draft), "AC7, changed by DT385: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats wait on my plate, with no Draft and no message" + at); }
       // AC8: a hold on Chef, from Today
-      await p.goto(h.U + "/today"); await p.waitForTimeout(1200);
+      await p.locator('nav.bottom-nav [data-nav="home"]').click(); await p.waitForTimeout(1200);
+      ok((await h.st(p)).items.length === 2, "DT385 AC4: Recipe builder left: Skyr and Oats are on my plate again" + at);
       await chef.hold(p, 400, "chef");
       ok(await menuOf(p, "chef").count() === 1 && (await menuOf(p, "chef").locator(".plate-cam-top b").innerText()) === "Chef Mealan" && await p.locator(".talk-overlay").count() === 0, "AC8: a hold on Chef opens the small menu Chef Mealan, not the conversation" + at);
       ok((await tiles(p, "chef")).join("|") === "What should I eat now?|What's left today?|Show me how", "AC8: What should I eat now?, What's left today?, Show me how: " + (await tiles(p, "chef")).join("|") + at);
@@ -101,7 +103,7 @@ const chef = require("./chef.cjs");
       // AC7: New recipe on an empty plate opens Recipe builder, empty
       { const q = await h.open({ foods: [] }); if (W === 360) await q.setViewportSize({ width: 360, height: 740 }); await q.goto(h.U + "/explorer"); await q.waitForTimeout(1200);
         await chef.tile(q, "plate", "new", 1300); const sNew = await h.st(q);
-        ok(/\/plate/.test(q.url()) && sNew.builder?.door === "new" && sNew.items.length === 0, "AC7: New recipe opens the Plate as Recipe builder, empty: door " + (sNew.builder?.door ?? "none") + at);
+        ok(/\/recipe-builder/.test(q.url()) && sNew.builder?.door === "new" && sNew.items.length === 0, "AC7: New recipe opens Recipe builder, empty: door " + (sNew.builder?.door ?? "none") + at);
         await q.context().close(); }
       // AC11 for a tester: no Clients anywhere, no count on ☰
       await p.goto(h.U + "/today"); await p.waitForTimeout(1200);

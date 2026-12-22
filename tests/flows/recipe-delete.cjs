@@ -2,6 +2,7 @@
 // what goes, what others still see, and what stays, before anything goes. Ticked: the Members share is taken back and the
 // live page goes down with its content. Unticked: the page stays live. The foods stay: a food holds nothing personal.
 // Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): Delete recipe is in Recipe builder, on Done's row (AC13): Chef Mealan's line asks, with the bin and how to bring it back, in the place of the card with its counts and ticks. A recipe shared with members and live on chefmealan.com is taken back and taken down with it, as both ticks were on by default; a tick to keep the page is gone. Recipes shows it gone with no other message.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -63,24 +64,15 @@ const U = "http://127.0.0.1:3214";
   const before = await stateOf();
   const meal = before.meals.find((m) => m.title === "Protein cheesecake");
   const used = before.foods.filter((f) => meal.items.some((i) => i.food.id === f.id)).length;
-  await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
-  const card = await text(".dl-card");
-  ok(/Delete Protein cheesecake\?/.test(card) && /GOES WITH IT/.test(card) && /SEEN BY OTHERS/.test(card) && /STAYS/.test(card), "IM22: the card says what goes, what others see, and what stays");
-  ok(/The recipe: its foods and grams, parts and the original steps\./.test(card), `IM22: what the recipe takes with it (${card.slice(0, 160)})`);
-  ok(/Your screenshot, from this phone and from your account\./.test(card), "IM22: exact count: one screenshot");
-  // DT359 (0.3.205, board DT359.2b): one more line on the card
-  ok(/For 30 days you can bring it back, with its photos and screenshots: Menu, Bin\. After that it is removed from this phone and from your account\./.test(card), "DT359: the card says it can be brought back for 30 days");
-  ok(new RegExp(`The ${used} foods it uses, in your Foods\\. A food holds nothing personal\\.`).test(card), `IM22: exact count: ${used} foods stay`);
-  ok(await page.getByRole("checkbox", { name: /Take it back from Members/ }).isChecked() && await page.getByRole("checkbox", { name: /Take the live page down/ }).isChecked(), "IM22: both ticks are on by default");
-  ok(new RegExp(`chefmealan.com/r/${slug} stops showing it`).test(card), "IM22: the tick names the page");
-  await shot("im22");
-  await page.locator(".dl-card").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(300);
-  ok(await page.locator(".dl-card").count() === 0 && (await stateOf()).meals.some((m) => m.title === "Protein cheesecake"), "Cancel: nothing goes");
-  await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
-  await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(1200);
-  const done = await text(".dl-done");
-  ok(/Protein cheesecake is deleted\./.test(done) && /Taken back from Members and down on chefmealan\.com\. It is in the bin for 30 days\. Open the bin ›/.test(done) && !/leaves your account/.test(done), `IM22c: the line on Recipes says what was done (${done})`);
-  await shot("im22c");
+  const E = require("./edit-on-plate.cjs"), ask = async () => { await E.edit(page); await page.locator(".rb-delete").click(); await page.waitForTimeout(400); };
+  ok(await page.getByRole("button", { name: "Delete recipe" }).count() === 0, "DT385 AC11: the recipe's page has no Delete recipe");
+  await ask(); const card = await text(".rb-del-ask");
+  ok(/Delete this recipe\?/.test(card) && /It stays in the bin for 30 days, with its photos\. To bring it back: Menu, then Bin, then Restore\./.test(card), "IM22, DT359, changed by DT385 AC13: the line asks, says the bin's 30 days and how to bring it back: " + card);
+  await page.locator(".rb-del-x").click(); await page.waitForTimeout(300);
+  ok(await page.locator(".rb-del-ask").count() === 0 && (await stateOf()).meals.some((m) => m.title === "Protein cheesecake"), "The ✕: nothing goes");
+  await page.locator(".rb-delete").click(); await page.waitForTimeout(300);
+  await page.locator(".rb-del-it").click(); await page.waitForTimeout(2200);
+  ok(await page.locator(".dl-done").count() === 0 && !/is deleted/.test(await text("main")), "DT385 AC13: Recipes shows it gone with no other message");
   const after = await stateOf();
   ok(!after.meals.some((m) => m.title === "Protein cheesecake"), "The recipe is gone");
   // DT358 (0.3.204, board DT358, AC6): a recipe deleted with its button is written down as deleted by hand; only such a
@@ -99,23 +91,15 @@ const U = "http://127.0.0.1:3214";
   ok(html === 410, "The page itself says taken down");
 
   // IM22b: the cookie, only yours: no ticks. Then live, with the page kept: the page stays live
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...s, items: [], title: "", portion: null, fromRecipe: undefined, optional: undefined, leftOut: undefined })); });
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...s, items: [], title: "", portion: null, fromRecipe: undefined, optional: undefined, leftOut: undefined })); localStorage.removeItem("chefmealan-planned"); }); // DT385: and Dinner is free for the next one
+  await page.setExtraHTTPHeaders({ "X-Forwarded-For": "10.50.1.2" }); // the server answers only so many requests a minute from one place
   await readIn(cookie);
   await openRecipe("Choc chip cookie");
-  await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
-  const c2 = await text(".dl-card");
-  ok(!/SEEN BY OTHERS/.test(c2) && (await page.locator(".dl-card input[type=checkbox]").count()) === 0 && /The 3 foods it uses/.test(c2), "IM22b: only yours: the same card, no ticks");
-  await shot("im22b");
-  await page.locator(".dl-card").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(300);
+  await ask(); await page.locator(".rb-del-x").click(); await page.waitForTimeout(200); await E.save(page);
   await publish();
   const slug2 = (await page.evaluate(() => fetch("/api/my-recipes").then((r) => r.json()))).recipes.find((r) => r.title === "Choc chip cookie")?.slug;
-  await page.getByRole("button", { name: "Delete recipe" }).click(); await page.waitForTimeout(300);
-  ok(!(await page.getByRole("checkbox", { name: /Take it back from Members/ }).count()) && await page.getByRole("checkbox", { name: /Take the live page down/ }).isChecked(), "Live, not shared: one tick");
-  await page.getByRole("checkbox", { name: /Take the live page down/ }).uncheck();
-  await page.locator(".dl-card .dl-go").click(); await page.waitForTimeout(1200);
-  const d2 = await text(".dl-done");
-  ok(/Choc chip cookie is deleted\./.test(d2) && !/chefmealan\.com/.test(d2), `Unticked: the line does not say it was taken down (${d2})`);
-  ok((await page.evaluate((s) => fetch(`/api/recipes/${s}`).then((r) => r.status), slug2)) === 200, "Unticked: the page stays live");
+  await ask(); await page.locator(".rb-del-it").click(); await page.waitForTimeout(2200);
+  ok(!(await stateOf()).meals.some((m) => m.title === "Choc chip cookie") && (await page.evaluate((s) => fetch(`/api/recipes/${s}`).then((r) => r.status), slug2)) === 410, "Live, not shared: deleted, and its live page is down");
   await page.reload(); await page.waitForTimeout(1300);
   ok(!/could not be read/.test(await text("main")), "The stored data reads back after deleting");
   ok(errs.length === 0, `No page errors${errs.length ? `: ${errs.join(" | ")}` : ""}`);

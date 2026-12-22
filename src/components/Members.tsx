@@ -1,6 +1,6 @@
 import { NutritionCard } from "./NutritionCard";
 import { kindWord } from "../recipeMark";
-import { PlanIt, planFor } from "./PlanIt";
+import { RecipePlan } from "./RecipePlan";
 // Members on the Recipes tab (0.2.11, canvas board CO, CO2 to CO4b; Milan 16 October 2026, 15:37 to 16:24).
 import { w, wn, wIn, wordV, mealV, dateText, type Val, type WordKey } from "../words";
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
@@ -10,7 +10,7 @@ import { tempsIn } from "../units";
 // kitchens; your kitchens filter the list. CO3: a member's recipe at your portion, with Make it and Keep in mine.
 // CO4 and CO4b: For members on a recipe of yours: the cover members see, your first name only when you switch it on,
 // Share with members, and Take it back. Sharing needs no coach's OK; Milan, as owner, can take any recipe down.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { log } from "../log";
 import { ChevronLeft, Utensils } from "lucide-react";
 import type { Meal } from "../pilot";
@@ -103,7 +103,9 @@ export function MemberPage({ r, ahead, p, owner, close, takeDown, toCook }: { r:
   // for the meal picked), Put it on the Plate (my portion for the meal ahead, as Make it did) and Save to My recipes (as Keep in
   // mine did). No Servings card: the servings to cook are chosen after Save to My recipes.
   const whole = portionOf(r, null);
-  const plan = planFor(p, r.title, whole.items);
+  // Made by members: counted when the recipe goes into my day, as Put it on the Plate counted it; once each time I open the page
+  const counted = useRef(false);
+  const made = () => { if (counted.current || r.mine) return; counted.current = true; void fetch(`/api/members/${encodeURIComponent(r.id)}/made`, { method: "POST" }).catch(() => {}); };
   return (
     <div className="rq">
       <button className="link rq-back" onClick={close}><ChevronLeft size={18} /> {w("members.members")}</button>
@@ -112,6 +114,9 @@ export function MemberPage({ r, ahead, p, owner, close, takeDown, toCook }: { r:
       {r.source && <small className="muted mb-by">{w("members.adaptedFrom", { source: r.source })}</small>}
       {r.name && !r.mine && toCook && <button className="link mb-cook-link" onClick={() => toCook(r.name)}>{w("members.allOfRecipes", { name: r.name })}</button>}
       {r.cover ? <figure className="rq-hero"><img src={r.cover} alt={w("members.theCoverOf", { title: r.title })} /><span className="rq-drawn">{tag(r)}</span></figure> : null}
+      {/* DT385 (0.4.20, AC10): the Plate's own Plan block over the PD card, as on my own recipe's page; What do you do with it?,
+          its note and Put it on the Plate go. Save to My recipes stays at the end */}
+      <RecipePlan p={p} meal={{ title: r.title, items: whole.items }} onPut={made} />
       <NutritionCard readoutOnly rates={p.rates} items={whole.items} serves={1} one="" all="" stated={null} pdRef={p.pdRef ?? null} fitPd={p.fitPd} />
       <section className="card rq-foods">
         <b>{w("members.foods")}</b>
@@ -124,15 +129,10 @@ export function MemberPage({ r, ahead, p, owner, close, takeDown, toCook }: { r:
           ? <ol className="rp-steps">{steps.map((s, k) => <li key={k}><span>{k + 1}</span><div className="rp-step-text">{stepParts(tempsIn(s), whole.items).map((pt, j) => ("text" in pt ? pt.text : <b key={j} className="st-amt">{pt.label}</b>))}</div></li>)}</ol>
           : <small className="muted">{w("members.sharedNoSteps", { name: r.name || wordV("members.theMember") })}</small>}
       </section>
-      <section className="card rq-actions" aria-label={w("recipe.whatDo")}>
-        <b>{w("recipe.whatDo")}</b>
-        <p className="mb-decide">{w("members.decideLine", { whose: r.name ? lineV("members.nameS", { name: r.name }) : wordV("members.theMemberS") })}</p>
-        {plan && <PlanIt items={whole.items} plan={plan} />}
-        <button className="pill pill-wide" onClick={() => { close(); p.takeMember(r, "make", x.items); }}>{w("recipe.putOnPlate")}</button>
-        <small className="muted rq-under">{w("members.yourPortionGoesOn", { grams: fmt(x.grams, 0), kcal: fmt(x.kcal, 0) })}</small>
-        {!r.mine && <><button className="pill pill-wide" onClick={() => { close(); p.takeMember(r, "keep"); }}>{w("members.saveToMine")}</button>
-          <small className="muted rq-under">{w("members.aCopyInMine", { whose: r.name ? lineV("members.nameS", { name: r.name }) : wordV("members.theMemberS") })}</small></>}
-      </section>
+      {!r.mine && <section className="card rq-actions" aria-label={w("members.saveToMine")}>
+        <button className="pill pill-wide" onClick={() => { close(); p.takeMember(r, "keep"); }}>{w("members.saveToMine")}</button>
+        <small className="muted rq-under">{w("members.aCopyInMine", { whose: r.name ? lineV("members.nameS", { name: r.name }) : wordV("members.theMemberS") })}</small>
+      </section>}
       {owner && !r.mine && <ConfirmButton className="pill pill-small pill-danger-line rq-delete" label={w("members.takeItDownOwner")} confirmLabel={w("members.sureItGoesForEvery")} onConfirm={takeDown} />}
     </div>
   );
