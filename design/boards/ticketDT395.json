@@ -1,8 +1,8 @@
 {
  "id": "DT395",
  "title": "One button for voice",
- "short": "The microphone in the top right corner turns voice on and off, at one tap, and the top row stays when I scroll; one grey line under the name; Hey Chef wakes Chef Mealan, also with a pause; the long text moves to Voice while cooking and is corrected; Get it ready counts foods, and its small Step 1 button goes",
- "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn on 0.4.22 after his looks at 17:30, 19:11, 19:26 and 19:53. No Go yet. One release, 0.4.23",
+ "short": "The microphone in the top right corner turns voice on and off, at one tap; one grey line under the name; Hey Chef wakes Chef Mealan, also with a pause; the long text moves to Voice while cooking and is corrected; Get it ready counts foods, and its small Step 1 button goes",
+ "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn on 0.4.22 after his looks at 17:30, 19:11, 19:26, 19:53 and 21:12. No Go yet. One release, 0.4.23",
  "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
  "ac": [
   {
@@ -53,30 +53,25 @@
   {
    "id": "AC10",
    "title": "The corner",
-   "text": "Given Get it ready, a step or the end, when I look at the top row, then it says Close, Steps and the microphone. Get it ready and 2 of 3 are not in the corner any more: the lit number and the card below say it. The kitchen screen, which has the same top, has its microphone there too; a browser that cannot listen keeps the corner empty (1a, 3a)"
+   "text": "Given Get it ready, a step or the end, when I look at the top row, then it says Close, Steps and the microphone. Get it ready and 2 of 3 are not in the corner any more: the lit number and the card below say it. The kitchen screen, which has the same top, has its microphone there too; a browser that cannot listen keeps the corner empty. The top row scrolls with the page, as today (1a, 3a)"
   },
   {
    "id": "AC11",
-   "title": "The top row stays",
-   "text": "Given a long list or a long step, when I scroll, then Close, Steps and the microphone stay on top, on Get it ready, on a step and at the end; the numbers, the name and the line scroll away (1c)"
+   "title": "Get it ready counts foods",
+   "text": "Given 4 foods, when Get it ready opens, then it says Get it ready · 0 of 4 foods; each tick adds one, each tick taken away takes one, up to 4 of 4 foods (1a, 1c)"
   },
   {
    "id": "AC12",
-   "title": "Get it ready counts foods",
-   "text": "Given 4 foods, when Get it ready opens, then it says Get it ready · 0 of 4 foods; each tick adds one, each tick taken away takes one, up to 4 of 4 foods (1a, 1c, 1d)"
+   "title": "One way to skip",
+   "text": "Given Get it ready, when I look at it, then the small Step 1 › beside the count is gone; a tap on 1 on top goes to the first step without ticking. With all foods ticked, Step 1 › comes under the list as today. A dish with no steps has no numbers, so its Done › stays (1a, 1c)"
   },
   {
    "id": "AC13",
-   "title": "One way to skip",
-   "text": "Given Get it ready, when I look at it, then the small Step 1 › beside the count is gone; a tap on 1 on top goes to the first step without ticking. With all foods ticked, Step 1 › comes under the list as today. A dish with no steps has no numbers, so its Done › stays (1a, 1d)"
-  },
-  {
-   "id": "AC14",
    "title": "Hey Chef, and a pause",
    "text": "Given voice is on, when I say Hey Chef and nothing more, then Chef Mealan says Yes? and waits 8 seconds; what I say next is my question, and the answer is on the screen and read aloud. A word like next or stop is still done as that word. With no question the card goes, and it listens on. Hey Chef and the question in one go works as today (2a, 2b)"
   },
   {
-   "id": "AC15",
+   "id": "AC14",
    "title": "Šefe",
    "text": "Given Srpski, when I say Hej šefe, Šefe, Kuvaru or Chef, then it wakes Chef Mealan; in German, Hey Chef"
   }
@@ -93,7 +88,7 @@
   "22 December, 17:30, Coach Milan, on the first drawing (a row in a card, and a box at the first tap): the small card is cluttered, the info has to go somewhere where it takes no space; and once I tap voice it should be on, with no popup. So: the button beside the name, one line, the text behind Voice ›.",
   "22 December, 19:11, Coach Milan: it is tight on the space. So the button is the microphone alone, without words; the line got a row of its own, with Voice › at its end. For screen readers the button says Voice on or Voice off.",
   "22 December, 19:26, Coach Milan: the microphone in the top right corner, instead of Get it ready? Yes. The corner said a thing twice; the name gets the full width. It changes AC10 of DT394, where the corner said where I am. Voice while cooking keeps 2 of 3 in its corner, because there no number is lit.",
-  "22 December, 19:46, Coach Milan: is this the best position? Yes, if the top row stays when I scroll; today it scrolls away. The row at the bottom is nearer to the thumb, but full, and a wet finger could hit the microphone in place of Next.",
+  "22 December, 19:46 and 21:12, Coach Milan: is this the best position? The corner, for now. The top row is not locked: it scrolls with the page, as today, because a locked row adds complexity in the browsers. The position may change later: Prepare it covers the whole screen, so the app's menu and home icon are not seen there. That is not part of this ticket.",
   "22 December, 19:53, Coach Milan: why 1 of 4, when the steps are 1, 2 and 3? It counted foods and did not say so. What is the small Step 1 button for? It skips the list, as the 1 on top does. And Chef Mealan should have the microphone on to be asked, with Hey Chef.",
   "Hey Chef and the question in one go works today; nothing on the screen said so. One microphone does both. It wakes only while Prepare it is open and voice is on: a web app cannot listen when it is closed.",
   "Found: the text says Chef Mealan sends nothing to its own AI. That is not so for a question that starts with Chef: its words go to the AI (api/cook-ask), the recording does not.",

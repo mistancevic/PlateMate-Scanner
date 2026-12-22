@@ -2,7 +2,7 @@
 // v2, 17:30: the row was cluttered and the box one tap too many: a button beside the name, one grey line, the text behind Voice ›.
 // v3, 19:11: tight on the space: the button is the microphone alone, the line has a row of its own with Voice › at its end, and air.
 // v4, 19:26: the microphone stands in the top right corner, in the place of Get it ready and 2 of 3.
-// v5, 19:53 to 19:56: 0 of 4 foods, no small Step 1 button, the top row stays when I scroll, Hey Chef and a pause, the corrected text.
+// v5, 19:53 to 19:56: 0 of 4 foods, no small Step 1 button, Hey Chef and a pause, the corrected text.
 // Real app, 0.4.22 (DT394 built); the row and the box are set in with the app's own classes, on the top of DT394 (Steps, the name, For 3 servings).
 // CHROME=/usr/bin/google-chrome BOARDS_SHOTS=<folder> node design/boards/shotDT395.cjs   (npm run build first)
 const fs = require("node:fs"), path = require("node:path"); const ROOT = path.resolve(__dirname, "../.."); process.chdir(ROOT);
@@ -29,9 +29,6 @@ const TAP = "outline:4px solid #f0a81c;outline-offset:2px";
   p = await prep(); await p.getByRole("button", { name: "Buttons only" }).click(); await p.waitForTimeout(400); await p.locator(".cook-step-btn").first().click(); await p.waitForTimeout(600); await mark(p.locator(".cook-listen"), TAP); await shot(p, "a-1"); await p.context().close();
   const tick = async (p, n) => { for (let i = 0; i < n; i++) { await p.locator(".cook-ready-food").nth(i).click(); await p.waitForTimeout(250); } };
   p = await prep(); await row(p, { tap: "btn", mark: true }); await shot(p, "n-a"); await row(p, { on: true, mark: true }); await shot(p, "n-b"); await p.context().close();
-  // scrolled on a small phone, two foods ticked: the top row stays
-  p = await prep(); await p.getByRole("button", { name: "Buttons only" }).click(); await p.waitForTimeout(300); await tick(p, 2); await row(p, { on: true }); await p.addStyleTag({ content: ".cook-top{position:sticky!important;top:-14px;z-index:5;background:var(--base);margin:-14px -16px 0;padding:14px 16px 10px;border-bottom:1px solid var(--line)}" });
-  await p.setViewportSize({ width: 390, height: 640 }); await p.evaluate(() => { document.querySelector(".cook-mode").scrollTop = 190; }); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector(".cook-top").style.cssText += ";outline:3px solid #2a72d9;outline-offset:-3px"; }); await p.screenshot({ path: `${R}/n-c.png` }); sizes["n-c"] = [390, 640]; await p.setViewportSize({ width: 390, height: 844 }); await p.context().close();
   p = await prep(); await p.getByRole("button", { name: "Buttons only" }).click(); await p.waitForTimeout(300); await tick(p, 4); await row(p, { on: true }); await shot(p, "n-d"); await p.context().close();
   // Hey Chef: a pause, then the question. The card is the app's own (cook-heard)
   const heard = (p, a) => p.evaluate((a) => { document.querySelector(".cook-heard")?.remove(); const c = document.createElement("section"); c.className = "cook-card cook-heard"; c.style.cssText = "outline:3px solid #2a72d9;outline-offset:2px"; c.innerHTML = `<small>${a[0]}</small><b>${a[1]}</b><small>${a[2]}</small><b>${a[3]}</b>`; document.querySelector(".cook-buttons").after(c); return c.offsetHeight; }, a);
