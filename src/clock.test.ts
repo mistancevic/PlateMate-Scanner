@@ -278,3 +278,12 @@ test("DT386: cooked before its time and changed after: the account's record has 
   const b = phone(acc, base()); b.sync(iso("18:30")); a.clock(at("20:01")); a.sync(iso("20:02")); b.sync(iso("20:03"));
   for (const x of [a, b]) assert.deepEqual([x.s.feedback.length, eats(x.s).length, eats(x.s)[0].meal.items.map((i) => Math.round(i.grams))], [1, 1, [150, 90]]);
 });
+test("DT394: a recipe with a count stored by 0.4.21 stays as it is in the account; cooked for 8 goes with the meal, to both phones", () => {
+  const acc = account(), had = { ...pot(), cook: { n: 6 } }; acc.write([{ kind: "recipes" as const, id: had.id, data: had, at: iso("09:00") }] as Up[], []);
+  const a = phone(acc, base(), { [D]: { dinner: entryPot() } }); a.sync(iso("10:00")); assert.equal((a.s.meals[0] as any).cook.n, 6);
+  const recipe = JSON.stringify(a.s.meals[0]), c = cookedInSlot(a.s, entryPot(), { ...cooked(), recipeId: "r-pot", cookedFor: { n: 8, unit: "portions" }, meal: { ...pot(), id: "mm" } } as any, { slot: slotD, now: at("18:00") });
+  a.s = c.state; a.plan = { [D]: { dinner: c.entry! } }; a.sync(iso("18:01")); assert.equal(a.plan[D].dinner.kcal, entryPot().kcal, "my dinner is as planned, whatever I cooked");
+  const b = phone(acc, base()); b.sync(iso("18:30")); a.clock(at("20:01")); a.sync(iso("20:02")); b.sync(iso("20:03"));
+  for (const x of [a, b]) { const o = openState(JSON.stringify(x.s)); assert.equal(o.aside.length, 0); assert.deepEqual([eats(o.state!).length, eats(o.state!)[0].cookedFor], [1, { n: 8, unit: "portions" }]); assert.equal((o.state!.meals[0] as any).cook.n, 6); }
+  assert.equal(JSON.stringify(a.s.meals[0]), recipe, "the recipe is not touched");
+});

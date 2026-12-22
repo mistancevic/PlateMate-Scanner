@@ -1153,6 +1153,8 @@
   "yourcooks.today": "Today",
   "yourcooks.yesterday": "Yesterday",
   "yourcooks.cooked": "cooked",
+  "yourcooks.cookedFor": "cooked for {n}",
+  "yourcooks.cookedForUnit": "cooked for {n} {unit}",
   "yourcooks.theRestOfABatch": "the rest of a batch",
   "yourcooks.logged": "logged",
   "yourcooks.onePortion": "1 portion, {g} g",
@@ -1207,6 +1209,21 @@
   "cookmode.voice": "Voice ›",
   "cookmode.whatSInIt": "What's in it",
   "cookmode.steps": "Steps",
+  "cookmode.forServings": {
+    "one": "For {n} serving",
+    "other": "For {n} servings"
+  },
+  "cookmode.forUnit": "For {n} {unit}",
+  "cookmode.recipeMakes": "The recipe makes {n}",
+  "cookmode.other": "Other",
+  "cookmode.amountsFollow": "The amounts and the steps follow what you pick.",
+  "cookmode.mostServings": {
+    "one": "{n} serving is the most at once.",
+    "other": "{n} servings is the most at once."
+  },
+  "cookmode.mostUnit": "{n} {unit} is the most at once.",
+  "cookmode.changeHowMany": "Change how many",
+  "cookmode.anotherNumber": "Another number",
   "cookmode.timers": "Timers",
   "cookmode.chefMealanCouldNotAnswer": "Chef Mealan could not answer. Ask again.",
   "cookmode.chefLook": "Chef, look",
@@ -3774,7 +3791,6 @@
   "plan.whenWord.lateafternoon": "Late afternoon",
   "plan.fits": "fits",
   "plan.aDayLivedByThePlan": "✓ A day lived by the plan",
-  "plan.batchCook": "{title}: cook {cook}, for the {pieces} planned.",
   "plan.batchesOf": {
     "one": "{title}: one batch of {size}, for the {pieces} planned.",
     "other": "{title}: {n} batches of {size}, for the {pieces} planned."
@@ -5595,11 +5611,6 @@
   "recipe.aPhotoMakesItEasy": "A photo makes the recipe easy to find, here and on its page.",
   "recipe.watchStepsLength": "{n} steps, about {seconds} seconds{ai}",
   "recipe.watchStepsAi": " · pictures drawn by AI, Beta",
-  "recipe.oneLess": "One {unit} less",
-  "recipe.oneMore": "One {unit} more",
-  "recipe.servingsLabel": "Servings",
-  "recipe.servingsLine": "{n} {unit}: {kcal} kcal · {grams} g · {protein} g protein · PD {pd}",
-  "recipe.foodsFor": "Foods for {what}",
   "recipe.whatDo": "What do you do with it?",
   "recipe.planIt": "Plan it",
   "recipe.putOnPlate": "Put it on the Plate",

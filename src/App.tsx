@@ -789,8 +789,7 @@ export default function App() {
   useEffect(() => {
     const rec = state.fromRecipe ? state.meals.find((m) => m.id === state.fromRecipe) : null;
     const weight = (xs: { grams: number }[]) => xs.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
-    const batch = rec?.cook && rec.makes ? rec.cook.n / rec.makes.n : 1;           // DT81: the whole batch as cooked
-    if (rec && servingsOf(rec) > 1 && weight(state.items) < weight(rec.items) * batch * 0.95) return;
+    if (rec && servingsOf(rec) > 1 && weight(state.items) < weight(rec.items) * 0.95) return;
     // DT364 B (0.3.219): a recipe opened as Recipe builder keeps its amounts as written; the Plate does not round them
     if (state.builder) return;
     const next = wholeOnPlate(state.items);

@@ -4,6 +4,8 @@
 import { w, wn, wIn, wnIn } from "../words";
 import { getLang, speechLang, textLang, langScore, type Lang } from "../lang";
 import { ChefLine } from "./ChefLine";
+import { CookCount } from "./CookCount";
+import type { Makes } from "../servings";
 import { PhotoPick } from "./PhotoPick";
 import { say as chefSay } from "../chefScript";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -35,7 +37,7 @@ export type CookLink = { remoteStep?: { k: number; rev: number } | null; onStep?
   eat?: () => void; mealPhoto?: { src: string; take: (file: File) => void }; since?: string;
   // DT223 (0.3.60): a photo of this step while cooking; kept says it goes with the recipe
   stepPhoto?: { take: (k: number, file: File) => void; kept: boolean } };
-export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = null, pics = [], allPics = [], link = {}, moves }: {
+export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = null, pics = [], allPics = [], link = {}, moves, count = null }: {
   title: string; steps: string[]; items: Ingredient[]; ticks: Set<number>;
   // DT217 (0.3.56): the moves of each step as Chef Mealan drafted them; a step without them gets them in code (movesFor)
   moves?: import("../pilot").StepMoves;
@@ -47,6 +49,8 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
   // DT276 step 2 (0.3.129): every picture of each step, the first first; a step with two or more shows them one after another
   allPics?: { src: string; by: "me" | "ai" }[][];
   link?: CookLink;
+  // DT394 (0.4.22): how many I cook, on Get it ready; null on the kitchen screen and for a dish with no count
+  count?: { n: number; makes: Makes; set: (n: number) => void } | null;
 }) {
   const first = Math.max(0, steps.findIndex((_, k) => !ticks.has(k)));
   const [k, setK] = useState(ticks.size >= steps.length ? 0 : first);
@@ -265,12 +269,14 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
     <div className="cook-mode" role="dialog" aria-label={w("cookmode.cookingTitle", { title })}>
       <div className="cook-top">
         <button className="pill pill-small" style={{ minHeight: 44 }} onClick={close}>{link.closeLabel ?? w("cookmode.close")}</button>
-        <b className="cook-title">{title}</b>
+        <b className="cook-title cook-steps-word">{w("cookmode.steps")}</b>
         <small className="cook-count">{done ? w("cookmode.doneLow") : prep ? w("cookmode.readyCount") : w("cookmode.nOf", { k: k + 1, n: steps.length })}</small>
       </div>
       {/* DT175a (0.3.18, board Stories123 v2): the bar is the steps, each a button 44 px high: tap to jump, a tick when done */}
       <div className="cook-steps" role="tablist" aria-label={w("cookmode.steps")}>{steps.map((_, j) => { const cur = !done && !prep && j === k, d = doneSet.has(j); return (
         <button key={j} role="tab" aria-selected={cur} aria-label={d ? w("cookmode.stepNDone", { n: j + 1 }) : w("cookmode.stepN", { n: j + 1 })} className={`cook-step-btn${cur ? " on" : ""}${d ? " done" : ""}`} onClick={() => { setDone(false); setPrep(false); go(j); }}>{j + 1}{d && !cur ? " ✓" : ""}</button>); })}</div>
+      {/* DT394 (0.4.22, AC10): Steps names the numbers; the recipe's name stands under them, in full */}
+      <h2 className="cook-name">{title}</h2>
       {link.top}
       {timers.length > 0 && (
         <div className="cook-timers" aria-label={w("cookmode.timers")}>
@@ -322,6 +328,7 @@ export function CookMode({ title, steps, items, ticks, onTick, onClose, ask = nu
         <>
           {prep ? (
           <section className="cook-card cook-ready" aria-live="polite">
+            {count && <CookCount {...count} />}
             <div className="cook-ready-top"><small>{w("cookmode.readyHead", { k: Math.min(put.size + 1, readyFoods.length), n: readyFoods.length })}</small>
               {pAt >= 0 && <button type="button" className="pill pill-small cook-ready-skip" onClick={toSteps}>{w(noSteps ? "cookmode.toDone" : "cookmode.toStep1")}</button>}</div>
             <b className="cook-ready-title">{w("cookmode.readyTitle")}</b>

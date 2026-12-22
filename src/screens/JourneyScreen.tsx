@@ -44,7 +44,7 @@ import { oneList, rowLine } from "../oneList";
 import { nutritionGate, dayGate, sizeOf, type GateLine, type GateWay } from "../gates";
 import { jobOf } from "../foodjob";
 import { WaitSteps, type WaitStep } from "../components/WaitSteps";
-import { aggregate, density, uid, solveIngredient, servingLabel, sizedFor, recipesToAdd, joinAsDish } from "../pilot";
+import { aggregate, density, uid, solveIngredient, servingLabel, recipesToAdd, joinAsDish } from "../pilot";
 import { fromMeal, plannedPortion, withDish, type PlannedMeal } from "../planned";
 import { showPlanOn } from "./PlanScreen";
 import { plateEnd } from "./PlateEnd";
@@ -97,6 +97,7 @@ import { foodNames, originalFoodsOf, diffFoods, diffLine } from "../stepsState";
 import { OriginalSteps, StepsHint } from "../components/StepsView";
 import { countOf as countedOf, gramsOfOne } from "../counted";
 import { CountAmount, SizePicker, isCounted } from "../components/CountAmount";
+import { foodsFor, withPlateFoods } from "../servings";
 import { cookName, cookPhrase, weighLine, aroundWord, aroundSaved, needsCooking, cookedFood, rawHint, cookTitle } from "../cookWords";
 import { PlateNote } from "../components/PlateNote";
 import { sayParts, canTogether, isDishAsIs } from "../onePlate";
@@ -296,7 +297,9 @@ export function JourneyScreen(p: AppApi) {
   const [madeN, setMadeN] = useState<number | null>(() => ui0.madeN ?? null), [keepMade, setKeepMade] = useState(() => ui0.keepMade ?? false);
   // null: not touched, so the Plate's own guess stands (about 3 of your meals: 3 portions); "": one plate
   const [newMakesN, setNewMakesN] = useState<string | null>(null), [newMakesUnit, setNewMakesUnit] = useState(""), [makesOpen, setMakesOpen] = useState(false);
-  const resetMade = () => { setPhotos([]); setStepPhotos({}); setWent("as"); setDifferent(""); setAte("all"); setSaveRecipe(true); setDrinkIn(false); setEatN(1); setBigAsk(false); setMadeN(null); setKeepMade(false); setNewMakesN(null); setNewMakesUnit(""); setMakesOpen(false); };
+  // DT394 (0.4.22): how many I cook, picked in Prepare it; null is what the recipe makes
+  const [forN, setForN] = useState<number | null>(() => ui0.forN ?? null);
+  const resetMade = () => { setPhotos([]); setStepPhotos({}); setWent("as"); setDifferent(""); setAte("all"); setSaveRecipe(true); setDrinkIn(false); setEatN(1); setBigAsk(false); setMadeN(null); setKeepMade(false); setNewMakesN(null); setNewMakesUnit(""); setMakesOpen(false); setForN(null); };
   const [method, setMethod] = useState<string | null>(() => ui0.method ?? null);
   // after Add in the tip at the recipe step, Mealan refits with the new food on the plate
   const [refit, setRefit] = useState(false);
@@ -1060,12 +1063,11 @@ export function JourneyScreen(p: AppApi) {
   const countUnit = (n: number, m: Meal | null | undefined) => { const u = ownUnit(m); return u ? countOf(n, u) : wn("plate.portionsN", n); };
   const portionItems = (m: Meal, mode: "whole" | "sized" | "recipe"): Ingredient[] => {
     const whole = m.items.map((i) => ({ ...i, dish: undefined }));
-    // DT81: the whole recipe goes on the plate as the batch you cook (Cook it on its page: 10 sarmas of 8)
-    const list = mode === "whole" ? (m.cook && m.makes ? sizedFor({ ...m, items: whole }, m.cook.n) : whole) : mode === "sized" && mealNeed ? scaleTo(whole, mealNeed) : onePortion(whole, m.makes?.n ?? 1);
+    const list = mode === "whole" ? whole : mode === "sized" && mealNeed ? scaleTo(whole, mealNeed) : onePortion(whole, m.makes?.n ?? 1);
     return list.map((i) => ({ ...i, id: uid(), locked: false }));
   };
   // the recipe on the plate at a portion: its foods, its optional foods at the same share, no part left out (IM12, IM13)
-  const factorOf = (m: Meal, mode: "whole" | "sized" | "recipe") => (mode === "whole" ? (m.cook && m.makes ? m.cook.n / m.makes.n : 1) : mode === "sized" && mealNeed && kcalOfItems(m.items) > 0 ? mealNeed / kcalOfItems(m.items) : 1 / (m.makes?.n ?? 1));
+  const factorOf = (m: Meal, mode: "whole" | "sized" | "recipe") => (mode === "whole" ? 1 : mode === "sized" && mealNeed && kcalOfItems(m.items) > 0 ? mealNeed / kcalOfItems(m.items) : 1 / (m.makes?.n ?? 1));
   const recipePlate = (m: Meal, mode: "whole" | "sized" | "recipe") => ({ items: portionItems(m, mode), optional: optAt(m.optional, factorOf(m, mode), uid), leftOut: undefined, emptyParts: undefined });
   // R15: a recipe starts whole, as mapped, unless the plate fills a meal of the Plan
   const modeFor = (m: Meal): "whole" | "sized" | "recipe" => (!p.filling && (m.makes?.n ?? 1) >= 2 ? "whole" : sizedFits(mealNeed, kcalOfItems(m.items) / (m.makes?.n ?? 1)) ? "sized" : "recipe");
@@ -1509,7 +1511,7 @@ export function JourneyScreen(p: AppApi) {
     if (!p.cookNow) return;
     if (step !== "in") { p.clearCookNow(); return; }
     if (!items.length || state.openRecipe) return;
-    p.clearCookNow(); setChef(null); setMethod(null); setTicks(new Set());
+    p.clearCookNow(); setChef(null); setMethod(null); setTicks(new Set()); setForN(null);
     setState((s) => ({ ...s, portion: null, title: s.title || "DaaM" }));
     setStep("made");
   }, [p.cookNow, step, items.length, state.openRecipe]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1616,7 +1618,7 @@ export function JourneyScreen(p: AppApi) {
   }, [step, inCook]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!inCook) return;
-    const ui: CookUi = { step, ticks: [...ticks], stepPhotos, ...(plate ? { final: plate } : {}), went, different, ate, eatN, madeN, keepMade, good, note, title, method, pmode, makeAll, way, plateSteps, madeBy, tried };
+    const ui: CookUi = { step, ticks: [...ticks], stepPhotos, ...(plate ? { final: plate } : {}), went, different, ate, eatN, madeN, keepMade, good, note, title, method, pmode, makeAll, way, plateSteps, madeBy, tried, ...(forN ? { forN } : {}) };
     setState((s) => {
       const c = s.cook; if (!c?.inView) return s;
       const stage = c.stage === "make" || c.stage === "eat" ? (step === "after" ? "eat" : "make") : c.stage;
@@ -1625,7 +1627,7 @@ export function JourneyScreen(p: AppApi) {
       if (stage === c.stage && n === c.steps && name === c.title && JSON.stringify(c.ui) === JSON.stringify(ui) && !(stage === "eat" && !c.cookedAt) && JSON.stringify(c.filling) === JSON.stringify(fl) && c.plateRecipeId === pr) return s;
       return { ...s, cook: { ...c, ui, stage, title: name, filling: fl, plateRecipeId: pr, ...(n ? { steps: n } : {}), ...(stage === "eat" && !c.cookedAt ? { cookedAt: new Date().toISOString() } : {}) } };
     });
-  }, [inCook, step, ticks, stepPhotos, plate, went, different, ate, eatN, madeN, keepMade, good, note, title, method, pmode, makeAll, way, plateSteps, madeBy, tried, stepsOfCook, p.filling, p.plateRecipeId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [inCook, step, ticks, stepPhotos, plate, went, different, ate, eatN, madeN, keepMade, good, note, title, method, pmode, makeAll, way, plateSteps, madeBy, tried, forN, stepsOfCook, p.filling, p.plateRecipeId]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT312: I ate it logs at once: the cook comes in, is saved with what is known (one portion of a recipe with servings, or
   // the plate), and Today shows it. Not after all ends the cook the same way and logs nothing. With no answer waiting, this
   // step has no screen: the cook goes to Today, where it waits as Ready to eat.
@@ -3164,7 +3166,15 @@ export function JourneyScreen(p: AppApi) {
   const yours = !rec?.makes || wholePlate ? 1 : sizedPlate ? yourPortions(kcalOfItems(rec.items), kcalOfItems(items)) : rec.makes.n;
   const leftK = yours - 1;
   // R25: the whole recipe on the plate, counted; what one is; what is eaten; the day's kcal for the big meal check
-  const cookCount = rec?.makes ? rec.cook?.n ?? rec.makes.n : 0;
+  // DT394 (0.4.22, AC2, AC9): the plate holds the recipe as it is, so my portion of it never changes with how many I cook. A cook
+  // begun before this release can hold the plate at the number set on the recipe's page then; it goes on with that number
+  const gramsIn = (xs: Ingredient[]) => xs.filter((i) => !i.optional).reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
+  const cookCount = !rec?.makes ? 0 : wholePlate && rec.cook && Math.abs(gramsIn(items) / Math.max(1, gramsIn(rec.items)) - rec.cook.n / rec.makes.n) < 0.03 ? rec.cook.n : rec.makes.n;
+  // how many I cook: what the recipe makes, or the number I picked; a portion of a small recipe put on the Plate and started there is 1
+  const cookMakes = rec?.makes && rec.makes.n >= 2 && !way ? rec.makes : null;
+  const cookAll = !!cookMakes && (madeWhole || !!state.cook?.back);
+  const cookBase = !cookMakes ? 0 : cookAll ? cookMakes.n : 1;
+  const cookN = cookMakes ? forN ?? (cookAll ? cookCount : 1) : 0;
   // DT81: a plate from scratch against one of your meals: about 3 of them is a batch, and the save step asks
   const plateMeals = mealNeed && mealNeed > 0 ? Math.max(1, Math.round(kcalOfItems(items) / mealNeed)) : 1;
   const plateBig = !!mealNeed && kcalOfItems(items) / mealNeed >= 1.6;
@@ -3187,7 +3197,7 @@ export function JourneyScreen(p: AppApi) {
     // DT217 (0.3.56): the moves cook mode reads, as drafted with these steps; a step without them gets them in code
     const madeMoves0: import("../pilot").StepMoves | undefined = chgSteps ? chgSteps.moves : rec?.steps?.length ? rec.moves : plateRecipe?.steps?.length ? plateRecipe.moves : heldSteps?.steps?.length ? heldSteps.moves : undefined;
     // DT174: the amounts the steps say: the whole recipe when you make all of it, else your plate
-    const stepItems: Ingredient[] = madeWhole && rec ? rec.items : items;
+    const stepItems: Ingredient[] = cookMakes && rec ? foodsFor(cookAll ? withPlateFoods(rec.items, items, wholePlate ? cookCount : 1, cookMakes.n) : items, cookBase, cookN) : madeWhole && rec ? rec.items : items;
     // DT214 v2: a food used in the dish in place of another takes its place in the steps; the recipe stays as it is
     const follow = (t: string) => (plateRecipe ? t.replace(TOKEN, (all, id: string) => { const it = stepItems.find((x) => x.id === id), was = plateRecipe.items.find((x) => x.id === id); return it && was && it.food.id !== was.food.id ? `[[i:${id}|${it.food.name.split(",")[0].trim().toLowerCase()}]]` : all; }) : t);
     const madeSteps = madeSteps0.map(follow);
@@ -3211,6 +3221,7 @@ export function JourneyScreen(p: AppApi) {
     );
     return (
       <PairedCookMode notify={p.notify} title={(state.title && state.title !== "DaaM" ? state.title : autoTitle(items))} steps={madeSteps} moves={madeMoves} items={stepItems}
+          count={cookMakes ? { n: cookN, makes: cookMakes, set: setForN } : null}
           ticks={new Set(madeSteps.map((_, k) => k).filter((k) => ticks.has(`s${k}`)))}
           onTick={(k) => setTicks((tk) => { const n = new Set(tk); n.add(`s${k}`); return n; })} onClose={() => { const b = state.cook?.back; if (b && state.meals.some((m) => m.id === b)) p.openRecipePage(b); else setTab("home"); }} /* DT379 (0.4.14, AC8): Close leads back to the recipe's page, where I started */
           ask={p.ai.on ? async (question, at, history) => {
@@ -3356,7 +3367,7 @@ export function JourneyScreen(p: AppApi) {
         const askRecipe: Meal | null = origin || changedFrom ? null : chgKept ?? { ...meal, items: structuredClone(items.filter((i) => !i.optional)), portion: items.filter((i) => !i.optional).reduce((n, i) => n + i.grams, 0), ...(keptOpt.length ? { optional: keptOpt } : {}) };
         const askDrinks = askRecipe && !chgKept ? items.filter((i) => !i.optional && isDrink(i.food)).map((i) => i.food.name) : [];
         const askLater: NonNullable<Feedback["ask"]> = { ...(askRecipe ? { recipe: askRecipe } : {}), ...(askRecipe && chgKept ? { changed: true } : {}), ...(askDrinks.length ? { drinks: askDrinks } : {}),
-          ...(tryCtx && fromRec ? { tried: { kind: tryCtx.kind, what: tryCtx.what, recipeId: fromRec.id } } : {}), ...(wholeN > 1 && rec?.makes ? { made: { recipeId: rec.id, cooked: cookCount, n: wholeN } } : {}) };
+          ...(tryCtx && fromRec ? { tried: { kind: tryCtx.kind, what: tryCtx.what, recipeId: fromRec.id } } : {}), ...(wholeN > 1 && rec?.makes ? { made: { recipeId: rec.id, cooked: cookN || cookCount, n: madeN ?? (cookN || cookCount) } } : {}) };
         const keep = false;
         const updateBase = null as Meal | null;
         if (triedNow) log("recipe_fit", { way: triedNow.kind, result: triedNow.result });
@@ -3368,9 +3379,9 @@ export function JourneyScreen(p: AppApi) {
         const firstTime = !!fromRec && !state.feedback.some((f) => f.status === "eaten" && (f.recipeId === fromRec.id || f.meal?.id === fromRec.id));
         // RP4 (0.2.25, Milan 17:42): every recipe you make ends on its page; a plate that is no recipe ends on Today
         const landId = keep ? kept.id : (fromRec ?? origin ?? updateBase ?? null)?.id ?? null;
-        const leftN = wholeN > 1 ? wholeN - eatN : madeWhole && rec?.makes ? Math.max(0, leftK) : 0;
+        const leftN = wholeN > 1 ? (madeN ?? (cookN || cookCount)) - eatN : madeWhole && rec?.makes ? Math.max(0, leftK) : 0;
         const landLine = status !== "eaten" ? "" : [w("make.youAte", { what: wholeN > 1 && rec ? (eatN === wholeN ? w("make.allNLow", { n: wholeN }) : countUnit(eatN, rec)) : rec && pmode === "recipe" && !way ? w("make.oneUnit", { one: oneOf(rec) }) : w("make.yourPlate") }), leftN > 0 ? wn("make.leftToEat", leftN, { count: sizedPlate ? leftWords(leftN) : countUnit(leftN, rec) }) : "", chgKept && fromRec ? w("make.originalStays", { title: fromRec.title }) : ""].filter(Boolean).join(" ");
-        const card = { id: cardId, meal: structuredClone(eatenMeal), ...(Object.keys(askLater).length ? { ask: structuredClone(askLater) } : {}), status, taste, notes: note, ...(triedNow ? { tried: triedNow } : {}), photo: allPhotos[allPhotos.length - 1] || undefined, photos: allPhotos.length ? allPhotos : undefined, ...(cookPhotos.length ? { photoSteps } : {}), ...(coverNow && landId && !ownPhotosOf(state.meals.find((m) => m.id === landId) ?? {}).length ? { coverAsk: "used" as const } : {}), prep: { went, different: different || undefined }, ate: ate === "portion" ? "portion" : "all", recipeId: keep || origin ? meal.id : undefined, shared, moment: p.moment, dayType: p.personal.dayMode === "follow" ? p.dayType : undefined, slot: eatAt ? eatAt.slot ?? undefined : p.filling?.mode === "eat" ? { date: p.filling.date, slotId: p.filling.slotId, name: p.filling.name, time: p.filling.time } : pickSlot ? { date: todayKey, slotId: pickSlot.id, name: pickSlot.name, time: pickSlot.time } : undefined, ...(p.filling?.mode !== "eat" && !pickSlot && mealSlot ? { which: capName(mealSlot.name) } : {}), createdAt: new Date().toISOString() } as Feedback;
+        const card = { id: cardId, meal: structuredClone(eatenMeal), ...(Object.keys(askLater).length ? { ask: structuredClone(askLater) } : {}), status, taste, notes: note, ...(triedNow ? { tried: triedNow } : {}), photo: allPhotos[allPhotos.length - 1] || undefined, photos: allPhotos.length ? allPhotos : undefined, ...(cookPhotos.length ? { photoSteps } : {}), ...(coverNow && landId && !ownPhotosOf(state.meals.find((m) => m.id === landId) ?? {}).length ? { coverAsk: "used" as const } : {}), prep: { went, different: different || undefined }, ...(cookMakes ? { cookedFor: { n: cookN, unit: cookMakes.unit } } : {}), ate: ate === "portion" ? "portion" : "all", recipeId: keep || origin ? meal.id : undefined, shared, moment: p.moment, dayType: p.personal.dayMode === "follow" ? p.dayType : undefined, slot: eatAt ? eatAt.slot ?? undefined : p.filling?.mode === "eat" ? { date: p.filling.date, slotId: p.filling.slotId, name: p.filling.name, time: p.filling.time } : pickSlot ? { date: todayKey, slotId: pickSlot.id, name: pickSlot.name, time: pickSlot.time } : undefined, ...(p.filling?.mode !== "eat" && !pickSlot && mealSlot ? { which: capName(mealSlot.name) } : {}), createdAt: new Date().toISOString() } as Feedback;
         // B187: written first, against the meal as it stands; the plate is emptied after it
         if (clock) p.cookedInSlot(card, cookLive ? cookLive.slot ?? null : cookSlot, cookLive?.cardId ?? null, !!p.filling || (!!stateAll.plannedAt && !stateAll.plannedAt.add));
         setState((s) => ({ ...s, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, meals: (keep ? [structuredClone(kept), ...s.meals] : s.meals).map((m) => (updateBase && m.id === updateBase.id ? { ...m, items: structuredClone(keptItems), portion: keptWeight } : m)).map((m) => (triedNow && fromRec && m.id === fromRec.id ? { ...m, tried: [...(m.tried ?? []).filter((x) => !(x.kind === triedNow.kind && x.what === triedNow.what)), { ...triedNow, at: new Date().toISOString() }] } : m)).map((m) => (m.idea && status === "eaten" && (m.id === origin?.id || m.id === fromRec?.id || m.id === landId) ? { ...m, idea: undefined } : m))
@@ -3379,10 +3390,10 @@ export function JourneyScreen(p: AppApi) {
           .map((m) => (coverNow && m.id === landId && !ownPhotosOf(m).length ? { ...m, ...withRecipePhotos([coverNow, ...recipePhotosOf(m).filter((x) => x !== coverNow)].slice(0, 6)) } : m)), ...(clock ? {} : { feedback: placeCard(card, s.feedback) }), items: [], portion: null, title: "" }));
         // DT81: the batch just made, counted: Plan's pieces of it are its share; or it always makes this many, the recipe's number
         if (status === "eaten" && wholeN > 1 && rec?.makes) {
-          const made = wholeN, cooked = cookCount, recId = rec.id;
+          const made = madeN ?? (cookN || cookCount), cooked = cookN || cookCount, recId = rec.id;
           setState((s) => ({ ...s, meals: s.meals.map((m) => m.id !== recId ? m
-            : keepMade ? { ...m, makes: { ...m.makes!, n: made }, portion: Math.round(m.items.reduce((k, i) => k + i.grams, 0) / made), batch: undefined, cook: undefined }
-            : { ...m, batch: { cooked, made, at: new Date().toISOString() }, cook: undefined }) }));
+            : keepMade ? { ...m, makes: { ...m.makes!, n: made }, portion: Math.round(m.items.reduce((k, i) => k + i.grams, 0) / made), batch: undefined }
+            : { ...m, batch: { cooked, made, at: new Date().toISOString() } }) }));
         }
         // DT214 v2: the cook waits for its last question, How did it carry you; not eaten after all, it closes
         // B187: a cook that ended into the meal of its slot is done; How do you feel after it? is on the meal's page, as for any meal

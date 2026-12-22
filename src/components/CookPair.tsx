@@ -49,6 +49,9 @@ export function PairedCookMode(x: Parameters<typeof CookMode>[0] & { notify: (m:
     return () => { stop = true; clearInterval(id); };
   }, [code, joined]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { const c = codeRef.current; if (c) void post("/api/cook/update", { code: c, end: true }).catch(() => {}); }, []);
+  // DT394 (0.4.22): another count changes the amounts, so the other screen gets them too
+  const slim = JSON.stringify(slimItems(cook.items)), sent = useRef(slim);
+  useEffect(() => { if (sent.current === slim) return; sent.current = slim; const c = codeRef.current; if (c) void post("/api/cook/update", { code: c, items: JSON.parse(slim) }).then((d) => { seen.current = Math.max(seen.current, d.session.rev); }).catch(() => {}); }, [slim]);
   // DT222, DT223 (0.3.60): what the screen that opened cook mode passes (Eat, the photos) stays with it
   const link: CookLink = {
     ...cook.link,

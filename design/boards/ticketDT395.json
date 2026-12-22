@@ -1,68 +1,62 @@
 {
  "id": "DT395",
- "title": "Cook hands free is one row",
- "short": "One voice row under the recipe's name turns voice on and off; the text about the microphone opens only at the first Voice on; the big card and the lower row go",
- "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Drawn on main 0.4.21 with the top of DT394. No Go yet. One release, 0.4.23, after DT394",
+ "title": "One button for voice",
+ "short": "One button beside the recipe's name turns voice on and off, at one tap; one grey line under the name says who hears it; the long text moves to Voice while cooking; the card with two buttons and the lower row go",
+ "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn at 17:40 after his look at 17:30, on 0.4.22. No Go yet. One release, 0.4.23",
  "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
  "ac": [
   {
    "id": "AC1",
-   "title": "One row, one place",
-   "text": "Given Prepare it on a phone that can listen, when it opens on Get it ready or on a step, then one voice row stands under the recipe's name: Cook hands free, Voice ›, and Voice on on the right. The big card with two buttons and the row under Ask Chef Mealan are gone (1a, 2a)"
+   "title": "One button, one tap",
+   "text": "Given Prepare it on a phone that can listen, when I tap Voice on beside the recipe's name, then the phone listens at once; no box, no second button. The same button says Voice off, and one tap stops it (1a, 1b)"
   },
   {
    "id": "AC2",
-   "title": "Nothing to choose first",
-   "text": "Given a first cook, when I tap nothing in the row, then voice stays off, the phone does not listen, and every button works (1a)"
+   "title": "No card, no lower row",
+   "text": "Given Prepare it, on Get it ready or on a step, when I look at it, then the big card with two buttons and the row under Ask Chef Mealan are gone; the button stands in the same place on every step (1a, 2a)"
   },
   {
    "id": "AC3",
-   "title": "The first time says what happens",
-   "text": "Given I never chose about voice, when I tap Voice on, then a box opens with the whole text of today's card: the phone listens, Google or Apple turns my voice into words, Chef Mealan keeps no recordings. The phone listens only after Turn voice on (1b)"
+   "title": "Nothing to choose first",
+   "text": "Given a first cook, when I tap nothing, then voice stays off, the phone does not listen, and every button works"
   },
   {
    "id": "AC4",
-   "title": "The ✕ changes nothing",
-   "text": "Given that box, when I tap the ✕ or beside it, then it closes, voice stays off, and the next Voice on shows the box again (1b)"
+   "title": "One grey line",
+   "text": "Given voice off or on, when I look under the name, then one line stands there. Off: Google or Apple turns your voice into words. Voice ›. On: Listening. Say next, back, repeat. Voice › (1a, 1b)"
   },
   {
    "id": "AC5",
-   "title": "After that, one tap",
-   "text": "Given I turned voice on once, or chose Turn voice on or Buttons only before this release, when I tap Voice on, then voice starts at once, with no box"
+   "title": "The long text has its place",
+   "text": "Given Voice ›, when I tap it, then Voice while cooking opens with What happens with my voice, the whole text of today's card, and What I can say, all the words; under them the settings as today; Back to cooking returns me to the same step (2b)"
   },
   {
    "id": "AC6",
-   "title": "Voice on",
-   "text": "Given voice is on, when I look at the row, then it says Listening. Say next, back, repeat, with a green dot, and Voice off on the right. A tap on the words opens all I can say, and a second tap closes it (1c, 1d)"
+   "title": "When the phone cannot listen",
+   "text": "Given the microphone is refused or fails, when I tap Voice on, then the grey line says why in the words the app has today. A browser that cannot listen has no Voice on button: the line says so, with Read the steps aloud"
   },
   {
    "id": "AC7",
-   "title": "When the phone cannot listen",
-   "text": "Given the microphone is refused or fails, when I tap Voice on, then the row says why in the words the app has today. A browser that cannot listen keeps its line and Read the steps aloud, in the same place"
+   "title": "My choice stays",
+   "text": "Given voice on or off from before this release, when the release arrives, or the app is closed and opened, then it is as I left it"
   },
   {
    "id": "AC8",
-   "title": "The settings stay",
-   "text": "Given Voice ›, when I tap it, then Voice while cooking opens as today, and Back to cooking returns me to the same step (2a, 2b)"
-  },
-  {
-   "id": "AC9",
-   "title": "My choice stays",
-   "text": "Given voice on or off from before this release, when the release arrives, or the app is closed and opened, then it is as I left it"
+   "title": "A long name",
+   "text": "Given a long name, when Prepare it is open on a phone 360 wide, then the name breaks beside the button, in full, and the button keeps its size, in the three languages (3a)"
   }
  ],
  "checks": "Middle: the unit tests, the build, the walkthroughs of Prepare it and voice, the German sweep, a new walkthrough for the criteria with a phone that has never chosen, one with voice on, one with voice off, closed and opened, on 360 wide in the three languages. The checks cannot show a real microphone: that needs a try on a phone.",
  "unchanged": [
   "What voice does: the words I can say, reading aloud, Chef, the timers.",
-  "Voice while cooking and all its settings.",
+  "The settings on Voice while cooking.",
   "Ask Chef Mealan about this step, Use another screen, What's in it."
  ],
  "details": [
   "22 December, 17:07, Coach Milan: this is a big block for letting us know about hands free and two calls to action, and it is separated from the settings below. How to resolve this? 17:10: yes, open and draw it.",
-  "The same setting stands in two places today: the card on top (Turn voice on, Buttons only) and the row under Ask Chef Mealan (Voice on). Both set the same choice.",
+  "22 December, 17:30, Coach Milan, on the first drawing (a row in a card, and a box at the first tap): the small card is cluttered, the info has to go somewhere where it takes no space; and once I tap voice it should be on, with no popup. So: the button beside the name, one line, the text behind Voice ›.",
+  "One line about Google and Apple stays on the screen, because I must be able to read it before the phone listens. The phone itself still asks once for the microphone: that question is the browser's, not ours.",
   "Buttons only goes: the buttons always work, so it was a second way to say no.",
-  "The text about the microphone cannot go: it says who turns my voice into words, and I must be able to read it before the phone listens.",
-  "The box opens from the bottom, with the words and the ✕ first, and the next step alone on the right.",
-  "Words: Cook hands free, in place of Cook hands free? and of Voice off. The buttons work the same. All other words are in the app. For screen readers: What I can say."
+  "New words, for your look: Google or Apple turns your voice into words; What happens with my voice; What I can say. The rest is in the app."
  ]
 }

@@ -1473,12 +1473,13 @@ async function cookWho(req: express.Request, s: CookSession): Promise<"owner" | 
   if (!id) return null;
   try { const u = await adminAuth().verifyIdToken(id); return u.uid === s.uid ? "owner" : null; } catch { return null; }
 }
+const cookItems = (x: unknown): CookItem[] => (Array.isArray(x) ? x : []).slice(0, 40).map((i: any) => ({ id: String(i?.id ?? "").slice(0, 60), grams: Number(i?.grams) > 0 ? Math.round(Number(i.grams) * 10) / 10 : 0, ...(i?.count && typeof i.count === "object" ? { count: { kind: String(i.count.kind ?? "").slice(0, 20), size: String(i.count.size ?? "").slice(0, 10) } } : {}), ...(i?.fry && typeof i.fry === "object" ? { fry: JSON.parse(JSON.stringify(i.fry).slice(0, 400)) } : {}), food: { name: String(i?.food?.name ?? "").slice(0, 80), ...(i?.food?.brand ? { brand: String(i.food.brand).slice(0, 60) } : {}) } })).filter((i: CookItem) => i.id && i.food.name);
 app.post("/api/cook/session", requireUser, requireMember, async (req, res) => {
   try {
     const b = req.body ?? {};
     const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 30).map((x: unknown) => String(x).slice(0, 600));
     if (!steps.length) return res.status(400).json({ error: "No steps to cook." });
-    const items: CookItem[] = (Array.isArray(b.items) ? b.items : []).slice(0, 40).map((i: any) => ({ id: String(i?.id ?? "").slice(0, 60), grams: Number(i?.grams) > 0 ? Math.round(Number(i.grams) * 10) / 10 : 0, ...(i?.count && typeof i.count === "object" ? { count: { kind: String(i.count.kind ?? "").slice(0, 20), size: String(i.count.size ?? "").slice(0, 10) } } : {}), ...(i?.fry && typeof i.fry === "object" ? { fry: JSON.parse(JSON.stringify(i.fry).slice(0, 400)) } : {}), food: { name: String(i?.food?.name ?? "").slice(0, 80), ...(i?.food?.brand ? { brand: String(i.food.brand).slice(0, 60) } : {}) } })).filter((i: CookItem) => i.id && i.food.name);
+    const items = cookItems(b.items);
     await cookDropOf(String((req as any).uid || "local")).catch(() => {});
     let code = cookCode();
     for (let n = 0; n < 5 && (await cookGet(code)); n++) code = cookCode();
@@ -1514,6 +1515,8 @@ app.post("/api/cook/update", async (req, res) => {
     if (!who) return res.status(403).json({ error: "Not your session." });
     const b = req.body ?? {};
     if (b.end) s.endedAt = Date.now();
+    // DT394: the cooking phone picked another count, so the amounts on the other screen follow
+    if (who === "owner" && Array.isArray(b.items) && b.items.length) s.items = cookItems(b.items);
     if (Number.isInteger(b.step) && b.step >= 0 && b.step < s.steps.length) { s.step = b.step; s.by = who; }
     if (Number.isInteger(b.tick) && b.tick >= 0 && b.tick < s.steps.length && !s.ticks.includes(b.tick)) s.ticks = [...s.ticks, b.tick];
     s.rev++; await cookPut(s);

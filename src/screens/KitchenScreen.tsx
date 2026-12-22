@@ -39,7 +39,7 @@ export function KitchenScreen() {
         if (stop) return;
         if (!r.ok || d.session?.ended) { setEnded(true); setToken(null); setS(null); return; }
         const n: Pub = d.session;
-        if (n.rev > seen.current) { seen.current = n.rev; if (n.by === "owner") setRemote({ k: n.step, rev: n.rev }); setS((o) => (o ? { ...o, ticks: n.ticks } : o)); }
+        if (n.rev > seen.current) { seen.current = n.rev; if (n.by === "owner") setRemote({ k: n.step, rev: n.rev }); setS((o) => (o ? { ...o, ticks: n.ticks, items: n.items ?? o.items } : o)); }
       } catch { /* offline for a moment */ }
     };
     const id = setInterval(tick, 2000);

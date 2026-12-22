@@ -2164,10 +2164,6 @@ button.ct-small { background: none; border: none; padding: 2px 0 0; font: inheri
 .rq-label { display: block; margin: -4px 0 10px; font-weight: 700; color: var(--brand-text); }
 .rq-label.muted { color: var(--muted); font-weight: 600; }
 .rq-cook { display: flex; flex-direction: column; gap: 8px; }
-.rq-cook-row { display: flex; align-items: center; gap: 12px; }
-.rq-cook-row button.icon { width: 36px; height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-size: 18px; font-weight: 900; line-height: 1; color: var(--brand-text); }
-.rq-cook-row button.icon:disabled { opacity: .4; }
-.rq-cook-row b { font-size: var(--fs-card); }
 .rq-cook .link { align-self: flex-start; }
 .rq-parts-open { align-self: flex-start; margin: 2px 0 8px; }
 /* DT82: the oil of a can, held with the can's row */
@@ -2626,6 +2622,17 @@ input.another-day { margin: 6px 0 2px; max-width: 220px; }
 .cook-top { display: flex; align-items: center; gap: 8px; }
 .cook-title { flex: 1; text-align: center; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cook-count { font-weight: 800; color: var(--muted); }
+/* DT394 (0.4.22): Steps over the numbers, the recipe's name under them in full; how many I cook, one line with a pen */
+.cook-title.cook-steps-word { font-size: 16px; }
+.cook-name { margin: 0 2px; font-size: 20px; line-height: 1.25; font-weight: 800; color: var(--navy); overflow-wrap: anywhere; }
+.cook-many { padding: 0 0 10px; margin: 0 0 4px; border-bottom: 1px solid var(--line); }
+.cook-many-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.cook-many-line > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.cook-many-pen { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--brand-text); }
+.cook-many-row { display: flex; gap: 6px; margin: 8px 0; }
+.cook-many-row .choice { flex: 1 1 0; min-width: 0; height: 44px; padding: 0; justify-content: center; }
+.cook-many-other { flex: 1.7 1 0; width: 0; min-width: 0; height: 44px; box-sizing: border-box; text-align: center; font: inherit; font-size: 16px; font-weight: 800; border-radius: var(--r-chip); border: 1.5px solid var(--line); background: var(--surface); color: var(--navy); padding: 0 4px; }
+.cook-many-other.on, .cook-many-other:focus { border-color: var(--brand); } .cook-many-other.on { background: var(--tint); }
 .cook-bar { display: flex; gap: 4px; } .cook-bar span { flex: 1; height: 5px; border-radius: 3px; background: var(--line); } .cook-bar span.on { background: var(--brand); }
 .cook-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
 .cook-card small { line-height: 1.45; font-weight: 600; }
@@ -3730,13 +3737,6 @@ section.read-view .button-row.rv-go.rv-end > .rv-done { min-width: 150px; }
 .rq-howmuch > b { font-size: var(--fs-card); }
 .rq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .rq-chips .choice { min-width: 44px; height: 44px; justify-content: center; }
-.rq-howmuch .rq-cook-row { display: flex; align-items: center; gap: 12px; }
-.rq-howmuch .rq-cook-row button.icon { width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-size: 18px; font-weight: 900; line-height: 1; color: var(--brand-text); }
-.rq-howmuch .rq-cook-row button.icon:disabled { opacity: .4; }
-.rq-howmuch .rq-cook-row b { font-size: var(--fs-card); }
-.rq-howmuch .rq-cook-row.idle b { color: var(--muted); font-weight: 700; }
-.rq-howmuch .rq-cook-row.idle button.icon { color: var(--muted); }
-.rq-choice-line { margin: 4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--tint); color: var(--navy); font-size: var(--fs-label); line-height: 1.4; }
 /* What do you do with it? */
 .rq-plan-holds { margin: 0; font-size: var(--fs-label); font-weight: 700; color: var(--ink); }
 .rq-actions { display: flex; flex-direction: column; gap: 10px; }

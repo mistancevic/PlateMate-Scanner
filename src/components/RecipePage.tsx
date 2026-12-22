@@ -15,10 +15,9 @@ import { cookName, weighLine, aroundV } from "../cookWords";
 import { tempsIn } from "../units";
 import { Camera, ChevronLeft } from "lucide-react";
 import type { Feedback, Food, Ingredient, Meal, StepMark } from "../pilot";
-import { aggregate, density, sizedFor } from "../pilot";
+import { aggregate, density } from "../pilot";
 import { fmt, pdText, pdVal } from "../ui";
 import { PlanIt } from "./PlanIt";
-import { servingChips, stepping } from "../servings";
 import { recipePhotosOf, withRecipePhotos } from "../photos";
 import { resizeImageBase64 } from "../utils/image";
 import { useBack, recipePath } from "../back";
@@ -57,7 +56,7 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null, planBlock = null, onBuilder = null }: {
+export function RecipePage({ slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT385 (0.4.20, board Stories340; AC10, AC17, AC18): the Plate's own Plan block over the PD card; Recipe builder opened from the
   // page: Add steps › (the first step open) and Add a photo (the small box open). A recipe's page only shows and uses the recipe
@@ -73,8 +72,6 @@ export function RecipePage({ slotChange = null, mealKcal = null, onEdit = null, 
   onEdit?: (() => void) | null;
   // DT284 (0.3.138): a past meal of this recipe changed in place, or deleted
   onCardChange?: (id: string, ch: import("../pastMeal").CardChange) => void; onCardDelete?: (id: string) => void;
-  // DT81: how many of its pieces the plan takes from today, for Cook it's suggestion
-  plannedCount?: number;
   // DT79: what the plan takes of this batch, 8 sarmas: 3 on Monday lunch, 1 left
   plannedLine?: string | null;
   // R19 (0.2.47): opened from Today or Plan, the way back says so
@@ -157,14 +154,9 @@ export function RecipePage({ slotChange = null, mealKcal = null, onEdit = null, 
   // ---- the name (rename on the page) ----
   const [naming, setNaming] = useState<string | null>(null);
   const saveName = () => { if (naming !== null) { const t = naming.trim(); if (t && t !== meal.title) onRename(t); setNaming(null); } };
-  // DT81: how many to cook next time; the foods below follow it, eggs and bananas whole
-  const makesN = meal.makes && meal.makes.n >= 2 ? meal.makes.n : 0;
-  const cookN = makesN ? meal.cook?.n ?? makesN : 0;
-  const [cookOther, setCookOther] = useState(false);
-  const shownItems = !cookN || cookN === makesN ? meal.items : sizedFor(meal, cookN);
-  const setCook = (n: number) => { if (!makesN) return; const c = Math.max(1, Math.min(200, n)); onPatch({ cook: c === makesN ? undefined : { n: c } }); };
   const items = meal.items;
   const sum = aggregate(items.filter((i) => i.grams > 0));
+  const makesN = meal.makes && meal.makes.n >= 2 ? meal.makes.n : 0;
   // how many servings the numbers are for (IM21): the recipe's own count, or the portions the plate divides it into
   const serves = meal.makes?.n ?? portionsIn(meal);
   // DT243 part two: a unit the app saved (portions) shows through its count line; the cook's own unit as before
@@ -371,34 +363,13 @@ export function RecipePage({ slotChange = null, mealKcal = null, onEdit = null, 
       <NutritionCard readoutOnly rates={rates} items={items} serves={serves} one={oneWord} all={allWord} stated={null} pdRef={pdRef ?? null} fitPd={fitPd} />
       {/* IM21: one serving first, when the recipe makes more than one */}
       {/* RP2 (0.2.25): the three tiles gave way to the PD readout above the Nutrition table */}
-      {/* DT349 (board B168 and DT349, canvas Page 6; Coach Milan 25 November 07:54 to 08:42): the top is the recipe as written
-          and never moves. Servings is the one choice on the page: chips 1 to 5, and − and + for an exact number; saved with
-          the recipe, as the Cook it card's count was. One line gives the numbers for the choice, and Foods below follows. */}
-      {makesN > 0 && (() => {
-        // 25 November 13:06: a chip is one tap. The − and + row is always under the chips, grey until it is used; no Other chip
-        const chips = servingChips(makesN, plannedCount), inUse = stepping(cookN, chips, cookOther);
-        const t = aggregate(shownItems.filter((i) => i.grams > 0));
-        return (
-          <section className="card rq-howmuch rq-portion-chips rq-count" role="group" aria-label={w("recipe.servingsLabel")}>
-            <b>{w("recipe.servingsLabel")}</b>
-            <div className="rq-chips">
-              {chips.map((c) => <button key={c} type="button" className={`choice ${!inUse && cookN === c ? "on" : ""}`} aria-pressed={!inUse && cookN === c} onClick={() => { setCookOther(false); setCook(c); }}>{c}</button>)}
-            </div>
-            <div className={`rq-cook-row${inUse ? "" : " idle"}`}>
-              <button type="button" className="icon" aria-label={w("recipe.oneLess", { unit: unitV(meal.makes!.unit, 1, ONE.notSs) })} disabled={cookN <= 1} onClick={() => { setCookOther(true); setCook(cookN - 1); }}>−</button>
-              <b>{cookN} {unitWord(meal.makes!.unit, cookN, ONE.s)}</b>
-              <button type="button" className="icon" aria-label={w("recipe.oneMore", { unit: unitV(meal.makes!.unit, 1, ONE.notSs) })} onClick={() => { setCookOther(true); setCook(cookN + 1); }}>+</button>
-            </div>
-            <p className="rq-choice-line"><b>{w("recipe.servingsLine", { n: cookN, unit: unitV(meal.makes!.unit, cookN, ONE.s), kcal: fmt(t.calories ?? 0, 0), grams: fmt(t.weight ?? 0, 0), protein: fmt(t.protein ?? 0, 0), pd: pdVal(density(t.protein, t.calories)) })}</b></p>
-          </section>
-        );
-      })()}
+      {/* DT394 (0.4.22, AC8): the page shows the recipe as written; how many I cook is set where I cook, in Prepare it */}
       <section className={`card rq-foods `}>
-        <b>{!makesN || cookN === makesN ? w("recipe.foods") : w("recipe.foodsFor", { what: `${cookN} ${unitWord(meal.makes!.unit, cookN, ONE.s)}` })}</b>
+        <b>{w("recipe.foods")}</b>
         {/* DT91 (0.2.88): what the dish uses for cooking, not counted */}
         {meal.cooking?.length ? <small className="muted rq-cook-line"><b>{w("recipe.forCookingNotCounted")}</b> {meal.cooking.join(", ")}.</small> : null}
         {/* B162 (0.3.188, board Stories288): each part once; foods with no part last, under Other; nothing stored changes */}
-        {byParts(shownItems).map((it, k, arr) => {
+        {byParts(meal.items).map((it, k, arr) => {
           const head = (k === 0 || (arr[k - 1].part ?? "") !== (it.part ?? "")) && (it.part || partsOf(arr).length > 0) ? <div className="rq-part" key={`h${k}`}>{it.part ? partName(it.part) : w("recipe.otherPart")}</div> : null;
           return [head, (
           <div className="sheet-row rq-food" key={it.id}>

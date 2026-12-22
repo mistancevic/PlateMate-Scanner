@@ -5589,6 +5589,42 @@
       "text": "Schritte",
       "checked": true
     },
+    "cookmode.forServings": {
+      "text": "Für {n} Portion|Für {n} Portionen",
+      "checked": true
+    },
+    "cookmode.forUnit": {
+      "text": "Für {n} {unit}",
+      "checked": true
+    },
+    "cookmode.recipeMakes": {
+      "text": "Das Rezept ergibt {n}",
+      "checked": true
+    },
+    "cookmode.other": {
+      "text": "Andere",
+      "checked": true
+    },
+    "cookmode.amountsFollow": {
+      "text": "Mengen und Schritte folgen deiner Auswahl.",
+      "checked": true
+    },
+    "cookmode.mostServings": {
+      "text": "Höchstens {n} Portion auf einmal.|Höchstens {n} Portionen auf einmal.",
+      "checked": true
+    },
+    "cookmode.mostUnit": {
+      "text": "Höchstens {n} {unit} auf einmal.",
+      "checked": true
+    },
+    "cookmode.changeHowMany": {
+      "text": "Anzahl ändern",
+      "checked": true
+    },
+    "cookmode.anotherNumber": {
+      "text": "Andere Zahl",
+      "checked": true
+    },
     "cookmode.timers": {
       "text": "Timer",
       "checked": true
@@ -12441,6 +12477,14 @@
       "text": "gekocht",
       "checked": true
     },
+    "yourcooks.cookedFor": {
+      "text": "gekocht für {n}",
+      "checked": true
+    },
+    "yourcooks.cookedForUnit": {
+      "text": "gekocht für {n} {unit}",
+      "checked": true
+    },
     "yourcooks.theRestOfABatch": {
       "text": "der Rest vom Vorrat",
       "checked": true
@@ -12923,10 +12967,6 @@
     },
     "plan.aDayLivedByThePlan": {
       "text": "✓ Ein Tag nach Plan",
-      "checked": true
-    },
-    "plan.batchCook": {
-      "text": "{title}: koche {cook}, für die geplanten {pieces}.",
       "checked": true
     },
     "plan.batchesOf": {
@@ -14655,14 +14695,6 @@
     },
     "recipe.watchStepsAi": {
       "text": " · Bilder von KI gezeichnet, Beta",
-      "checked": true
-    },
-    "recipe.oneLess": {
-      "text": "1 {unit} weniger",
-      "checked": true
-    },
-    "recipe.oneMore": {
-      "text": "1 {unit} mehr",
       "checked": true
     },
     "recipe.forCookingNotCounted": {
@@ -22539,18 +22571,6 @@
     },
     "nutrition.wholeRecipe": {
       "text": "Das ganze Rezept",
-      "checked": true
-    },
-    "recipe.servingsLabel": {
-      "text": "Portionen",
-      "checked": true
-    },
-    "recipe.servingsLine": {
-      "text": "{n} {unit}: {kcal} kcal · {grams} g · {protein} g Protein · PD {pd}",
-      "checked": true
-    },
-    "recipe.foodsFor": {
-      "text": "Lebensmittel für {what}",
       "checked": true
     },
     "recipe.whatDo": {

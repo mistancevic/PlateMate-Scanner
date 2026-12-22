@@ -497,12 +497,13 @@
     },
     {
       "id": "DT395",
-      "title": "Cook hands free is one row",
+      "title": "One button for voice",
       "epic": "cook",
       "state": "next",
       "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
       "why": "Coach Milan, 22 December 2026, 17:07, on DT394 1b: this is a big block for letting us know about hands free and two calls to action, and it is separated from the settings below.",
       "open": [
+        "22 December 2026, 17:30, Coach Milan: the small card is cluttered, and once I tap voice no popup. Redrawn: a button beside the recipe's name, one tap on, one tap off; one grey line under the name; the long text and all I can say move to Voice while cooking. AC1 to AC8. H 6328.",
         "Drawn 22 December 2026: board Stories347, canvas Page 6, y 539796. One voice row under the recipe's name; the text about the microphone opens only at the first Voice on; the card with two buttons and the lower row go. Checks Middle, 0.4.23, after DT394. No Go yet."
       ]
     },

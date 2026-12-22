@@ -258,6 +258,7 @@ export type Meal = {
   // DT81 (Milan 23 October 13:26 and 15:11): one recipe, a batch each time you cook it. cook: how many you will make next
   // time (10 sarmas of a recipe that makes 8: every food times 10/8). batch: the last batch, sized for cooked and counted
   // after: it made 11, so one sarma of it is a 11th of what was cooked
+  // DT394 (0.4.22): cook is not written any more, nor read by a screen; a number stored before stays stored
   cook?: { n: number };
   batch?: { cooked: number; made: number; at: string };
   // a swap or a side cooked and judged (IM5, IM5b): Did it work?
@@ -291,6 +292,8 @@ export type Feedback = {
   // the meal's photos and how making it went (M1 activity 6, 10 October 2026)
   photos?: string[];
   prep?: { went: "as" | "not"; different?: string };
+  // DT394 (0.4.22): how many it was cooked for, in the recipe's word; the log on the recipe's page says it
+  cookedFor?: { n: number; unit: string };
   ate?: "all" | "portion";
   // DT312.14 (0.3.201, board DT312; Coach Milan 27 November 2026, 19:17: DT312 moves what the Eat page already does): what the
   // Eat page asked is asked on the meal's page, after I ate it. Until How was it? is answered the meal keeps what those
