@@ -47,7 +47,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT386, one meal, one page: a tap on a meal opens the meal itself. It is drawn (board Stories346, canvas Page 6, y 518127) and waits for my look, then my Go: ask "Go on DT386?". Product model 3.11 is proposed on the board and is written first after the Go. Open: whether the page of a meal I ate becomes a ticket of its own.
+Next: DT386, one meal, one page: a tap on a meal opens the meal itself. It is drawn (board Stories346, canvas Page 6, y 518127) and waits for my look, then my Go: ask "Go on DT386?". Product model 3.11 is proposed on the board and is written first after the Go. The page of a meal I ate is not in it: How do you feel after it? belongs to the day and the Plan (my words, 22 December, 13:10).
 
 After DT386, in this order: DT394 (Prepare it knows how many I cook; board Stories345, drawn, no Go), DT393 (the Plate's tag says where the plate counts, not Draft; a suggestion is in the ticket, not drawn; R9 changes first), DT390 (My recipes holds only what I keep; board Stories343), DT391 (Chef Mealan reads the whole dish when I change a recipe; board Stories344; where Keep both goes is open), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT356.
 
@@ -97,7 +97,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - DT386 is drawn: board Stories346, canvas Page 6, y 518127, W 2686. Generator design/boards/genDT386.py, pictures shotDT386.cjs, ticket ticketDT386.json.
 - Found while drawing, on main 0.4.20: with a recipe behind a planned meal its page opens, with none the sheet does. Behind the sheet, and from Today, the Plate gets a copy of the meal: opened twice, the dinner is a Draft in My recipes, and a change counts only after Put it in today's dinner. A planned recipe has two pages, one from Today and one from the Plan (no Prepare it there). From Today, Put it on the Plate forgets the slot.
 - Proposed: a tap opens the meal itself (the Plate as it looks after Plan it); one page for a planned recipe, with the Plan block and Change it on the Plate; my portion stays in its slot. Product model 3.11 (R6 and R11). Checks Full. Release 0.4.21.
-- Asked, not answered: whether the page of a meal I ate becomes a ticket of its own. It was in the ticket's first idea of 20 December.
+- 13:10, Coach Milan: How do you feel after it? is a question for the day and the Plan, not the Plate or the recipe; so the page of a meal I ate stays out of DT386 (its own ticket, not opened yet). He found on row 3 that the PD in the Plan (12.6) and on the Plate (12.7) differ: the Plan divides rounded numbers. Drawn: one PD for one meal (3a, 3d, AC13).
 
 ### State, 22 December 2026 (DT385 built: 0.4.20 is merged into main; next DT386, to draw)
 

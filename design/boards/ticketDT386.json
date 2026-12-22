@@ -64,6 +64,11 @@
    "id": "AC12",
    "title": "Every meal with no recipe",
    "text": "Given a starter, a meal of two dishes, or a meal whose recipe I deleted, when I tap it, then it opens on the Plate the same way"
+  },
+  {
+   "id": "AC13",
+   "title": "One PD for one meal",
+   "text": "Given my dinner is on the Plate with PD 12.7, when I open the Plan, then its row and the day say PD 12.7 too, calculated from the exact numbers (3c, 3d)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough for the criteria, and a test with an account in memory. Full because the Plate now writes into meals already stored in the plan. The walkthrough opens each meal twice, changes it, and closes and opens the app after the change. The German sweep, because lines go and one hint is new.",
@@ -78,6 +83,7 @@
  ],
  "details": [
   "22 December, 08:03, Coach Milan: for me already it works that way. Only dinner had a sheet in between. The code says the same: with a recipe behind the meal the page opens, with none the sheet does.",
+  "22 December, 13:10, Coach Milan: there is a difference between PD in the meal block and the PD card on the Plate. The Plan divides rounded numbers (70 by 554 is 12.6), the Plate the exact ones (70.15 by 553.5 is 12.7). Built: one calculation for the row, the day and the Plate.",
   "The Plate of 3b is not a new design. It is how a plate looks since 0.4.17 after Plan it. New is only that a tap on the meal leads there.",
   "Data first: a meal in the plan is only changed by what I change on the Plate. Opening it writes nothing. A meal stored by 0.4.20 opens the same way. Drafts that earlier double openings left in My recipes stay there: nothing is deleted.",
   "Goes, because another place does it: the sheet with Swap, Save in My recipes and Make it on the Plate; on the recipe's page the slot card with Swap it, Empty the slot and Skip it today, and What do you do with it? with Plan it and Put it on the Plate. In their place: the Plan block and its sheet, the Recipe row at the end of the Plate, and a swipe in the Plan.",

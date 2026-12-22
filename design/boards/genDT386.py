@@ -33,9 +33,10 @@ card = [
   ("2. The idea", ""),
   ("No recipe: the Plate", "The tap opens the Plate with the dinner itself on it. It looks like any plate after Plan it. Every change is in the day at once (rows 3 and 4)."),
   ("A recipe: its page", "One page, whichever door I came from, with the Plan block of 0.4.20. Change it on the Plate opens my portion, in its slot (row 5)."),
+  ("One PD for one meal", "The Plan calculates the PD again from the rounded kcal and grams of protein, so it can differ by 0.1 from the Plate (14.7 and 14.8). New: every screen shows the PD of the exact numbers, as the Plate does. Found by Coach Milan on row 3, 22 December, 13:10."),
   ("What goes, and where it is", goes),
   ("3. Product model", model),
-  ("Not in it", "The page of a meal I ate (‹ Today, How do you feel after it?, Change it, Delete this meal). It was in this ticket's first idea on 20 December. It holds much the Plate does not have, so I propose a ticket of its own. Your word. Also not in it: the photo of a dish cooked for a slot still ahead."),
+  ("Not in it", "The page of a meal I ate, a ticket of its own. Coach Milan, 22 December, 13:10: How do you feel after it? is a question for the day and the Plan, not for the Plate or the recipe. Also not in it: the photo of a dish cooked for a slot still ahead."),
   ("4. The metric", metric),
 ]
 t.card("One meal of my day has one page, and it is the meal itself", card)
@@ -57,10 +58,10 @@ y = t.row(y, 2, "A recipe that makes 4, one portion for dinner", "The same eveni
   ["Dinner", "Put it on the Plate", None])
 y = t.band(y, "New: a tap opens the meal itself", 6)
 y = t.row(y, 3, "My dinner, made on the Plate", "The same taps as row 1", [
-  ("a", "w-1a", "The Plan", "same", "As 1a. I tap dinner."),
+  ("a", "n-3a", "The Plan", "new", N + "one number changes: PD 14.8, as on the Plate. In 1a it says 14.7 and the Plate 14.8, for the same dinner. I tap dinner."),
   ("b", "n-2b", "The Plate: my dinner", "new", N + "no sheet. The tag says In Plan and the Plan block says Dinner. No button puts it in the plan, because it is there. All of it is one plate you know from Plan it."),
   ("c", "n-2c", "I change the rice", "new", N + "150 g of rice in place of 80. It is saved in my dinner at once. I open the Plan."),
-  ("d", "n-2d", "The Plan", "new", N + "dinner has its new numbers, 554 kcal, and so does the day.")],
+  ("d", "n-2d", "The Plan", "new", N + "dinner has its new numbers, 554 kcal and PD 12.7, the same as on the Plate. So does the day.")],
   ["Dinner", "The amount of rice", "Plan"])
 y = t.row(y, 4, "The same dinner again, from Today", "Nothing new appears: one meal, one page", [
   ("a", "n-2e", "Today", "same", "The new numbers are here too. I tap dinner."),
