@@ -2,7 +2,7 @@
  "id": "DT395",
  "title": "One button for voice",
  "short": "The microphone in the top right corner turns voice on and off, at one tap; one grey line under the name; Hey Chef wakes Chef Mealan, also with a pause; the long text moves to Voice while cooking and is corrected; Get it ready counts foods, and its small Step 1 button goes",
- "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn on 0.4.22 after his looks at 17:30, 19:11, 19:26, 19:53 and 21:12. No Go yet. One release, 0.4.23",
+ "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn on 0.4.22 after his looks at 17:30, 19:11, 19:26, 19:53 and 21:12. Go 22 December 2026, 22:07. Built as 0.4.23, merged into main. One release, 0.4.23",
  "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
  "ac": [
   {

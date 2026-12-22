@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.23",
     "0.4.22",
     "0.4.21",
     "0.4.20",
@@ -502,17 +503,19 @@
       "id": "DT395",
       "title": "One button for voice",
       "epic": "cook",
-      "state": "next",
+      "state": "done",
       "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
       "why": "Coach Milan, 22 December 2026, 17:07, on DT394 1b: this is a big block for letting us know about hands free and two calls to action, and it is separated from the settings below.",
       "open": [
+        "Go 22 December 2026, 22:07 (Coach Milan). Built as 0.4.23 (merge 32345ccfb8): CookMode.tsx (the microphone, the line, Hey Chef), VoiceSettings.tsx (the two texts), cook.ts (wake, afterYes, šefe). No line of the product model changes. Checks Middle, and a full run at the end of the day. New walkthrough: dt395-one-voice.",
         "22 December 2026, 21:12, Coach Milan: do not lock the top row, it adds complexity in the browsers; maybe the position changes later, because Prepare it shows no menu and no home icon. The top row scrolls with the page, as today; its criterion is out. Now AC1 to AC14. No Go yet.",
         "22 December 2026, 19:46 to 19:56, Coach Milan: the top row stays when I scroll; Get it ready counts foods; the small Step 1 button goes; Hey Chef wakes Chef Mealan, also with a pause; the text about the microphone is corrected, because a question to Chef goes to the AI. Redrawn, AC1 to AC15. No Go yet.",
         "22 December 2026, 19:26, Coach Milan: the microphone in the top right corner, instead of Get it ready. Redrawn: Close, Steps, microphone; the name has the full width. AC10.",
         "22 December 2026, 19:11, Coach Milan: it is tight on the space. Redrawn: the button is the microphone alone, the grey line has a row of its own with Voice › at its end, free space around both. AC9.",
         "22 December 2026, 17:30, Coach Milan: the small card is cluttered, and once I tap voice no popup. Redrawn: a button beside the recipe's name, one tap on, one tap off; one grey line under the name; the long text and all I can say move to Voice while cooking. AC1 to AC8. H 8370.",
         "Drawn 22 December 2026: board Stories347, canvas Page 6, y 539796. One voice row under the recipe's name; the text about the microphone opens only at the first Voice on; the card with two buttons and the lower row go. Checks Middle, 0.4.23, after DT394. No Go yet."
-      ]
+      ],
+      "version": "0.4.23"
     },
     {
       "id": "DT388",
