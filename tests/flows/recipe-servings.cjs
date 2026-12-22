@@ -5,7 +5,8 @@
 // and Foods follow it, saved with the recipe. At the end, What do you do with it?: Plan it opens the Plate's day and meal
 // block, shows my portion for the meal picked, and puts it in the plan, asking first when that meal holds something already;
 // Put it on the Plate was Change it first. A serving is the recipe's equal share; a portion is mine.
-// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the page has the Add a photo row in the place of the placeholder picture; how many it makes is the last line of Foods; the Plan block opens the Plate's own sheet in the place of What do you do with it? (AC10, AC17). The Servings block stays (DT394). My portion for the meal I pick goes in at once, and a slot that holds a meal shows it with its cross, so nothing is asked about first.
+// Changed by DT394 (0.4.22, board Stories345): the Servings block left the page; dt394-how-many.cjs has the count in Prepare it.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the page has the Add a photo row in the place of the placeholder picture; how many it makes is the last line of Foods; the Plan block opens the Plate's own sheet in the place of What do you do with it? (AC10, AC17). My portion for the meal I pick goes in at once, and a slot that holds a meal shows it with its cross, so nothing is asked about first.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -59,27 +60,9 @@ const PORT = "3618", U = `http://127.0.0.1:${PORT}`;
     ok(await card.locator(".pd-scale-box").count() === 1, "DT349 AC3: a tap on PD opens the PD scale in the card");
     await card.locator(".pd-tap").click(); await p.waitForTimeout(300);
     ok(await p.locator(".rq .plate-photo-add").count() === 1 && await p.locator(".rq-nopic").count() === 0, "DT349 AC4, changed by DT385 AC17: with no photo, the Add a photo row");
-    // ---- DT349: Servings ----
-    const chips = await HOW.locator(".rq-chips .choice").allTextContents();
-    ok(JSON.stringify(chips.map((t) => t.trim())) === JSON.stringify(["1", "2", "3", "4", "5"]), "DT349 AC5: chips 1 to 5, only numbers: " + chips.join(","));
-    ok(/^4$/.test((await txt(HOW.locator(".choice.on")))) && await HOW.locator(".rq-cook-row.idle").count() === 1 && /4 servings/.test(await txt(HOW.locator(".rq-cook-row"))), "DT349 AC5: 4 chosen, − 4 servings + under the chips in grey");
-    ok((await txt(HOW.locator(".rq-choice-line"))) === "4 servings: 2,194 kcal · 897 g · 93 g protein · PD 4.3", "DT349 AC5: the line: " + (await txt(HOW.locator(".rq-choice-line"))));
-    ok(await p.locator("section.rq-cook").count() === 0 && !(await HOW.getByRole("button", { name: "Other" }).count()), "DT349 AC5: no Cook it card, no Other chip");
-    await HOW.locator(".rq-chips .choice").filter({ hasText: /^2$/ }).click(); await p.waitForTimeout(500);
-    const g2 = await grams(p);
-    ok(/^2 servings: 1,097 kcal · 449 g/.test(await txt(HOW.locator(".rq-choice-line"))) && /Foods for 2 servings/.test(await txt(p.locator("section.rq-foods > b"))), "DT349 AC6: 2 servings: 1,097 kcal · 449 g, Foods for 2 servings: " + (await txt(HOW.locator(".rq-choice-line"))));
-    ok(JSON.stringify(g2.map((x) => x.replace(/(eggs?)\s*[SML] · \d+ g$/, "$1"))) === JSON.stringify(["125 g", "1 egg", "75 g", "188 g"]), "DT349 AC6: the foods for 2: " + g2.join(", "));
-    // B168 AC4: the top stays the recipe as written
-    ok(/2,194 kcal/.test(await txt(card.locator(".rd-rows"))) && /549 kcal/.test(await txt(p.locator("section.nt-card"))), "B168 AC4: at 2 servings the card still says 2,194 kcal and the table 1 serving 549 kcal");
-    await p.reload(); await p.waitForTimeout(1500);
-    ok(/^2$/.test(await txt(p.locator("section.rq-howmuch .choice.on"))), "DT349 AC6: opened again, 2 is still chosen");
-    // AC8: + until 10
-    for (let i = 0; i < 8; i++) { await p.locator("section.rq-howmuch .rq-cook-row").getByRole("button").last().click(); await p.waitForTimeout(150); }
-    const g10 = await grams(p);
-    ok(await p.locator("section.rq-howmuch .rq-cook-row.idle").count() === 0 && await p.locator("section.rq-howmuch .choice.on").count() === 0 && /10 servings/.test(await txt(p.locator("section.rq-howmuch .rq-cook-row"))), "DT349 AC8: + until 10: − and + in use, no chip chosen, 10 servings");
-    ok(JSON.stringify(g10.map((x) => x.replace(/(eggs?)\s*[SML] · \d+ g$/, "$1"))) === JSON.stringify(["625 g", "6 eggs", "375 g", "938 g"]), "DT349 AC8: the foods for 10: " + g10.join(", "));
-    await p.locator("section.rq-howmuch .rq-chips .choice").filter({ hasText: /^4$/ }).click(); await p.waitForTimeout(400);
-    ok(await p.locator("section.rq-howmuch .rq-cook-row.idle").count() === 1, "DT349 AC8: a tap on a chip greys − and + again");
+    // ---- DT349: Servings, changed by DT394 (0.4.22, AC8): the block left the page; how many I cook is set in Prepare it ----
+    ok(await HOW.count() === 0 && /^Foods$/.test(await txt(p.locator("section.rq-foods > b"))), "DT394 AC8: no Servings block, Foods as written");
+    ok(JSON.stringify((await grams(p)).map((x) => x.replace(/(eggs?)\s*[SML] · \d+ g$/, "$1"))) === JSON.stringify(["250 g", "2 eggs", "150 g", "375 g"]), "DT394 AC8: the recipe's own amounts: " + (await grams(p)).join(", "));
     // ---- DT349: What do you do with it? ----
     const block = p.locator(".rq .plan-block"), sheet = p.locator(".meal-sheet");
     ok(await block.count() === 1 && !/What do you do with it\?/.test(await txt(p.locator("main"))) && !(await p.getByRole("button", { name: /^(Change it first|Put it on the Plate)$/ }).count()), "DT349 AC9, changed by DT385 AC10: the Plan block; no Put it on the Plate, no Change it first");
@@ -93,7 +76,7 @@ const PORT = "3618", U = `http://127.0.0.1:${PORT}`;
     // a slot that holds something: its card with the cross, no button, so nothing is replaced
     ok(await sheet.locator("button.slot-open").filter({ hasText: /Dinner/ }).count() === 0 && await sheet.locator(".slot-mine .slot-x").count() === 1, "DT349: a planned meal is not written over: its slot shows it, with a cross to take it out");
     await sheet.locator(".meal-sheet-done button").click(); await p.waitForTimeout(400);
-    ok(/^4$/.test(await txt(p.locator("section.rq-howmuch .choice.on"))) && /^4 servings: 2,194 kcal/.test(await txt(p.locator("section.rq-howmuch .rq-choice-line"))), "DT349 AC12: the recipe's servings and foods are as they were");
+    ok(/^Makes 4 servings/.test(await txt(p.locator(".rq-foods .rq-makes-line"))) && (await grams(p))[0] === "250 g", "DT349 AC12: the recipe's servings and foods are as they were");
     await p.context().close();
     // ---- B168 AC5: a recipe of one serving ----
     p = await open("/my-recipes/m-skyr");

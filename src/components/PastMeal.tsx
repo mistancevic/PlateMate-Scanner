@@ -97,8 +97,8 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
       p.setState((s0) => ({ ...s0, meals: s0.meals.map((m) => (m.id === rid ? { ...m, tried: [...(m.tried ?? []).filter((x) => !(x.kind === t.kind && x.what === t.what)), { ...t, at: now }] } : m)), feedback: s0.feedback.map((x) => (x.id === f.id ? { ...x, tried: t } : x)) })); }
     if (after?.made) { const md = after.made;
       p.setState((s0) => ({ ...s0, meals: s0.meals.map((m) => m.id !== md.recipeId || !m.makes ? m
-        : md.always ? { ...m, makes: { ...m.makes, n: md.n }, portion: Math.round(m.items.reduce((k, i) => k + i.grams, 0) / md.n), batch: undefined, cook: undefined }
-        : { ...m, batch: { cooked: md.cooked, made: md.n, at: m.batch?.at ?? now }, cook: undefined }) })); }
+        : md.always ? { ...m, makes: { ...m.makes, n: md.n }, portion: Math.round(m.items.reduce((k, i) => k + i.grams, 0) / md.n), batch: undefined }
+        : { ...m, batch: { cooked: md.cooked, made: md.n, at: m.batch?.at ?? now } }) })); }
     // asked once: the meal lets go of what the questions needed
     if (f.ask) p.setState((s0) => ({ ...s0, feedback: s0.feedback.map((x) => { if (x.id !== f.id || !x.ask) return x; const { ask: _a, ...rest } = x; return rest; }) }));
   };

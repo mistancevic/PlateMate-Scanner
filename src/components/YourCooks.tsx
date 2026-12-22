@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Feedback, Meal } from "../pilot";
 import { cardsOfRecipe } from "../carry";
 import { CARRY_WORDS } from "../carry";
+import { inServings } from "../servings";
+import { unitWord, ONE } from "../recipeWords";
 // the tastes as kept on a meal (English values); each is shown in the app's language
 const TASTES = ["DaaM good", "Good", "Not really"];
 export const tasteWord = (t: string) => (t === "Not really" ? w("yourcooks.notReally") : t === "Good" ? w("yourcooks.good") : t === "DaaM good" ? w("yourcooks.daamGood") : t);
@@ -52,7 +54,7 @@ export function eatRow(meal: Meal, f: Feedback, now = new Date()) {
   const ago = Math.round((today.getTime() - day.getTime()) / 86_400_000);
   const hm = at.toTimeString().slice(0, 5);
   const date = ago === 0 ? w("yourcooks.today") : ago === 1 ? w("yourcooks.yesterday") : dateText(at, { weekday: "long", day: "numeric", month: "long" });
-  const how = f.prep || f.photoSteps?.length ? w("yourcooks.cooked") : /, the other (half|portion|\d+ portions)/.test(f.meal?.title ?? "") ? w("yourcooks.theRestOfABatch") : w("yourcooks.logged");
+  const how = f.cookedFor ? (inServings(f.cookedFor.unit) ? w("yourcooks.cookedFor", { n: f.cookedFor.n }) : w("yourcooks.cookedForUnit", { n: f.cookedFor.n, unit: unitWord(f.cookedFor.unit, f.cookedFor.n, ONE.notSs) })) : f.prep || f.photoSteps?.length ? w("yourcooks.cooked") : /, the other (half|portion|\d+ portions)/.test(f.meal?.title ?? "") ? w("yourcooks.theRestOfABatch") : w("yourcooks.logged");
   const g = Math.round(gramsOf(f.meal?.items ?? [])), whole = gramsOf(meal.items), n = meal.makes?.n ?? 1, unit = meal.makes?.unit || "portions";
   let amount = `${g} g`;
   if (whole > 0 && g > 0) {

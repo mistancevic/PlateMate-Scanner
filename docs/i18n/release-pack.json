@@ -1,6 +1,6 @@
 {
-  "release": "0.4.21",
-  "at": "2026-12-22T12:38:42.798Z",
+  "release": "0.4.22",
+  "at": "2026-12-22T16:27:10.151Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -6749,27 +6749,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900315,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plan.batchCook",
-      "kind": "screen",
-      "key": "plan.batchCook",
-      "en": "{title}: cook {cook}, for the {pieces} planned.",
-      "forms": "plain",
-      "slots": [
-        "cook",
-        "pieces",
-        "title"
-      ],
-      "area": "Plan",
-      "where": "Plan",
-      "sr": "{title}: skuvaj {cook}, za {pieces} u planu.",
-      "de": "{title}: koche {cook}, für die geplanten {pieces}.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900317,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
@@ -14639,44 +14618,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900810,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.recipe.oneLess",
-      "kind": "screen",
-      "key": "recipe.oneLess",
-      "en": "One {unit} less",
-      "forms": "plain",
-      "slots": [
-        "unit"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "1 {unit} manje",
-      "de": "1 {unit} weniger",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900811,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.recipe.oneMore",
-      "kind": "screen",
-      "key": "recipe.oneMore",
-      "en": "One {unit} more",
-      "forms": "plain",
-      "slots": [
-        "unit"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "1 {unit} više",
-      "de": "1 {unit} mehr",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900812,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
@@ -50828,66 +50769,6 @@
       "at": "2026-11-25T13:50:25.681Z"
     },
     {
-      "id": "screen.recipe.servingsLabel",
-      "kind": "screen",
-      "key": "recipe.servingsLabel",
-      "en": "Servings",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Porcije",
-      "de": "Portionen",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.193",
-      "order": 900004,
-      "at": "2026-11-25T13:50:25.681Z"
-    },
-    {
-      "id": "screen.recipe.servingsLine",
-      "kind": "screen",
-      "key": "recipe.servingsLine",
-      "en": "{n} {unit}: {kcal} kcal · {grams} g · {protein} g protein · PD {pd}",
-      "forms": "plain",
-      "slots": [
-        "grams",
-        "kcal",
-        "n",
-        "pd",
-        "protein",
-        "unit"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "{n} {unit}: {kcal} kcal · {grams} g · {protein} g proteina · PD {pd}",
-      "de": "{n} {unit}: {kcal} kcal · {grams} g · {protein} g Protein · PD {pd}",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.193",
-      "order": 900005,
-      "at": "2026-11-25T13:50:25.681Z"
-    },
-    {
-      "id": "screen.recipe.foodsFor",
-      "kind": "screen",
-      "key": "recipe.foodsFor",
-      "en": "Foods for {what}",
-      "forms": "plain",
-      "slots": [
-        "what"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Namirnice za {what}",
-      "de": "Lebensmittel für {what}",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.193",
-      "order": 900006,
-      "at": "2026-11-25T13:50:25.681Z"
-    },
-    {
       "id": "screen.recipe.whatDo",
       "kind": "screen",
       "key": "recipe.whatDo",
@@ -57866,6 +57747,210 @@
       "release": "0.4.21",
       "order": 900000,
       "at": "2026-12-22T12:38:42.798Z"
+    },
+    {
+      "id": "screen.yourcooks.cookedFor",
+      "kind": "screen",
+      "key": "yourcooks.cookedFor",
+      "en": "cooked for {n}",
+      "forms": "plain",
+      "slots": [
+        "n"
+      ],
+      "area": "Recipes",
+      "where": "Recipes",
+      "sr": "skuvano za {n}",
+      "de": "gekocht für {n}",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900000,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.yourcooks.cookedForUnit",
+      "kind": "screen",
+      "key": "yourcooks.cookedForUnit",
+      "en": "cooked for {n} {unit}",
+      "forms": "plain",
+      "slots": [
+        "n",
+        "unit"
+      ],
+      "area": "Recipes",
+      "where": "Recipes",
+      "sr": "skuvano za {n} {unit}",
+      "de": "gekocht für {n} {unit}",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900001,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.forServings",
+      "kind": "screen",
+      "key": "cookmode.forServings",
+      "en": "For {n} serving|For {n} servings",
+      "forms": "count",
+      "slots": [
+        "n"
+      ],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Za {n} porciju|Za {n} porcije|Za {n} porcija",
+      "de": "Für {n} Portion|Für {n} Portionen",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900002,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.forUnit",
+      "kind": "screen",
+      "key": "cookmode.forUnit",
+      "en": "For {n} {unit}",
+      "forms": "plain",
+      "slots": [
+        "n",
+        "unit"
+      ],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Za {n} {unit}",
+      "de": "Für {n} {unit}",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900003,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.recipeMakes",
+      "kind": "screen",
+      "key": "cookmode.recipeMakes",
+      "en": "The recipe makes {n}",
+      "forms": "plain",
+      "slots": [
+        "n"
+      ],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Recept daje {n}",
+      "de": "Das Rezept ergibt {n}",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900004,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.other",
+      "kind": "screen",
+      "key": "cookmode.other",
+      "en": "Other",
+      "forms": "plain",
+      "slots": [],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Drugo",
+      "de": "Andere",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900005,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.amountsFollow",
+      "kind": "screen",
+      "key": "cookmode.amountsFollow",
+      "en": "The amounts and the steps follow what you pick.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Količine i koraci prate tvoj izbor.",
+      "de": "Mengen und Schritte folgen deiner Auswahl.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900006,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.mostServings",
+      "kind": "screen",
+      "key": "cookmode.mostServings",
+      "en": "{n} serving is the most at once.|{n} servings is the most at once.",
+      "forms": "count",
+      "slots": [
+        "n"
+      ],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Najviše {n} porcija odjednom.|Najviše {n} porcije odjednom.|Najviše {n} porcija odjednom.",
+      "de": "Höchstens {n} Portion auf einmal.|Höchstens {n} Portionen auf einmal.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900007,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.mostUnit",
+      "kind": "screen",
+      "key": "cookmode.mostUnit",
+      "en": "{n} {unit} is the most at once.",
+      "forms": "plain",
+      "slots": [
+        "n",
+        "unit"
+      ],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Najviše {n} {unit} odjednom.",
+      "de": "Höchstens {n} {unit} auf einmal.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900008,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.changeHowMany",
+      "kind": "screen",
+      "key": "cookmode.changeHowMany",
+      "en": "Change how many",
+      "forms": "plain",
+      "slots": [],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Promeni broj",
+      "de": "Anzahl ändern",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900009,
+      "at": "2026-12-22T16:27:10.151Z"
+    },
+    {
+      "id": "screen.cookmode.anotherNumber",
+      "kind": "screen",
+      "key": "cookmode.anotherNumber",
+      "en": "Another number",
+      "forms": "plain",
+      "slots": [],
+      "area": "Cooking",
+      "where": "Cooking",
+      "sr": "Drugi broj",
+      "de": "Andere Zahl",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.22",
+      "order": 900010,
+      "at": "2026-12-22T16:27:10.151Z"
     }
   ]
 }

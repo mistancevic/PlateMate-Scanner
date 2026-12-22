@@ -42,6 +42,8 @@ export type CookUi = {
   plateSteps?: unknown;
   madeBy?: unknown;
   tried?: "yes" | "ok" | "no" | null;
+  // DT394 (0.4.22): how many I cook, when I picked another number than the recipe makes; it goes with this cook only
+  forN?: number;
 };
 export type Cook = {
   id: string;

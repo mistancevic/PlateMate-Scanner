@@ -2597,6 +2597,42 @@
       "text": "Koraci",
       "checked": true
     },
+    "cookmode.forServings": {
+      "text": "Za {n} porciju|Za {n} porcije|Za {n} porcija",
+      "checked": true
+    },
+    "cookmode.forUnit": {
+      "text": "Za {n} {unit}",
+      "checked": true
+    },
+    "cookmode.recipeMakes": {
+      "text": "Recept daje {n}",
+      "checked": true
+    },
+    "cookmode.other": {
+      "text": "Drugo",
+      "checked": true
+    },
+    "cookmode.amountsFollow": {
+      "text": "Količine i koraci prate tvoj izbor.",
+      "checked": true
+    },
+    "cookmode.mostServings": {
+      "text": "Najviše {n} porcija odjednom.|Najviše {n} porcije odjednom.|Najviše {n} porcija odjednom.",
+      "checked": true
+    },
+    "cookmode.mostUnit": {
+      "text": "Najviše {n} {unit} odjednom.",
+      "checked": true
+    },
+    "cookmode.changeHowMany": {
+      "text": "Promeni broj",
+      "checked": true
+    },
+    "cookmode.anotherNumber": {
+      "text": "Drugi broj",
+      "checked": true
+    },
     "cookmode.timers": {
       "text": "Tajmeri",
       "checked": true
@@ -12441,6 +12477,14 @@
       "text": "skuvano",
       "checked": true
     },
+    "yourcooks.cookedFor": {
+      "text": "skuvano za {n}",
+      "checked": true
+    },
+    "yourcooks.cookedForUnit": {
+      "text": "skuvano za {n} {unit}",
+      "checked": true
+    },
     "yourcooks.theRestOfABatch": {
       "text": "ostatak veće količine",
       "checked": true
@@ -12923,10 +12967,6 @@
     },
     "plan.aDayLivedByThePlan": {
       "text": "✓ Dan proveden po planu",
-      "checked": true
-    },
-    "plan.batchCook": {
-      "text": "{title}: skuvaj {cook}, za {pieces} u planu.",
       "checked": true
     },
     "plan.batchesOf": {
@@ -14655,14 +14695,6 @@
     },
     "recipe.watchStepsAi": {
       "text": " · slike nacrtao AI, Beta",
-      "checked": true
-    },
-    "recipe.oneLess": {
-      "text": "1 {unit} manje",
-      "checked": true
-    },
-    "recipe.oneMore": {
-      "text": "1 {unit} više",
       "checked": true
     },
     "recipe.forCookingNotCounted": {
@@ -22539,18 +22571,6 @@
     },
     "nutrition.wholeRecipe": {
       "text": "Ceo recept",
-      "checked": true
-    },
-    "recipe.servingsLabel": {
-      "text": "Porcije",
-      "checked": true
-    },
-    "recipe.servingsLine": {
-      "text": "{n} {unit}: {kcal} kcal · {grams} g · {protein} g proteina · PD {pd}",
-      "checked": true
-    },
-    "recipe.foodsFor": {
-      "text": "Namirnice za {what}",
       "checked": true
     },
     "recipe.whatDo": {

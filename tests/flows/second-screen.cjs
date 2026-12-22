@@ -70,7 +70,7 @@ const PORT = "3198", B = `http://127.0.0.1:${PORT}`;
     ok(/Kitchen screen/.test(await kp.textContent("body")) && await kp.locator("#kitchen-code").count() === 1, "/cook asks for the code, no sign-in");
     await kp.locator("#kitchen-code").fill(code.toLowerCase()); await kp.getByRole("button", { name: "Join" }).click(); await kp.waitForTimeout(800);
     const kc = kp.locator(".cook-mode");
-    ok(await kc.count() === 1 && /Chicken rice bowl/.test(await kc.locator(".cook-title").textContent()) && /1 of 6/.test(await kc.locator(".cook-count").textContent()), "joined: the recipe on step 1 of 6");
+    ok(await kc.count() === 1 && /Chicken rice bowl/.test(await kc.locator(".cook-name").textContent()) && /1 of 6/.test(await kc.locator(".cook-count").textContent()), "joined: the recipe on step 1 of 6");
     ok(/Rinse 80 g rice/.test(await kc.locator(".cook-text").textContent()), "with the amounts cooked");
     const body = await kp.textContent("body");
     ok(!/kcal|\bPD\b|g protein|Maintain|your goal/i.test(body), "nothing about the person: no kcal, protein, PD or goal: " + (body.match(/kcal|\bPD\b|g protein|Maintain|your goal/i) || [""])[0]);
@@ -110,6 +110,13 @@ const PORT = "3198", B = `http://127.0.0.1:${PORT}`;
     await cm.getByRole("button", { name: "✕ Close" }).click(); await page.waitForTimeout(600);
     const after = await page.evaluate(async (c) => { const r = await fetch(`/api/cook/state?code=${c}`); const d = await r.json().catch(() => ({})); return r.status === 404 || Boolean(d.session && d.session.ended); }, code2);
     ok(after, "closing cook mode ends the session");
+    // DT394 (0.4.22): another count on the phone changes the amounts on the kitchen screen too
+    await page.goto(B + "/my-recipes/m-soup"); await page.waitForTimeout(1200); await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1200);
+    await cm.getByRole("button", { name: /Use another screen/ }).click(); await page.waitForTimeout(600);
+    const D = await open(true), code3 = (await cm.locator(".pair-code").textContent()).trim(); await D.page.goto(B + "/cook"); await D.page.waitForTimeout(700); await D.page.locator("#kitchen-code").fill(code3); await D.page.getByRole("button", { name: "Join" }).click(); await D.page.waitForTimeout(2600);
+    const dc = D.page.locator(".cook-mode"); ok(/300 g/.test(await dc.textContent()) && await dc.locator(".cook-many").count() === 0, "the soup for 4 on the kitchen screen: 300 g lentils, no pen there");
+    await cm.locator(".cook-many-pen").click(); await cm.locator(".cook-many-row .choice").filter({ hasText: /^2$/ }).click(); await page.waitForTimeout(400); await D.page.waitForTimeout(2600);
+    ok(/150 g/.test(await dc.textContent()) && !/300 g/.test(await dc.textContent()), "for 2 on the phone: 150 g on the kitchen screen");
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   } catch (e) { console.log("FAIL " + e.message); fail++; }
   await b.close(); server.kill();

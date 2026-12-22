@@ -44,16 +44,12 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   await nav("Recipes");
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
   ok(/^Makes 8 sarmas/.test(await txt(".rq-foods .rq-makes-line")), "the last line of Foods: " + await txt(".rq-foods .rq-makes-line"));
-  // changed by DT349 (0.3.193): the Cook it card is Servings, chips one tap; the plan's number is a chip of its own
-  ok(/^8$/.test(await txt(".rq-howmuch .choice.on")) && /^8 sarmas: /.test(await txt(".rq-howmuch .rq-choice-line")), "Servings starts as written: " + (await txt(".rq-howmuch .rq-choice-line")).slice(0, 60));
-  await page.locator(".rq-howmuch .rq-chips .choice").filter({ hasText: new RegExp(`^${planned}$`) }).click(); await page.waitForTimeout(500);
-  ok(new RegExp(`^${planned} sarmas: `).test(await txt(".rq-howmuch .rq-choice-line")) && new RegExp(`Foods for ${planned} sarmas`).test(await txt(".rq-foods")), "Servings takes the plan's number: " + (await txt(".rq-howmuch .rq-choice-line")).slice(0, 90));
-  ok(new RegExp(`${Math.round(400 * planned / 8)} g`).test(await txt(".rq-foods")), `the foods follow: rice ${Math.round(400 * planned / 8)} g for ${planned}`);
-  ok((await store()).cook?.n === planned, "the recipe keeps the batch to cook; the recipe itself stays at 8");
-  // the shopping list buys for that batch
+  // changed by DT394 (0.4.22, board Stories345): the Servings block left the page; how many I cook is set in Prepare it, for that cook only
+  ok(await page.locator(".rq-howmuch").count() === 0 && /400 g/.test(await txt(".rq-foods")), "no Servings block; Foods as written");
+  // changed by DT394: with no count kept, the list buys whole batches
   await nav("Plan");
   await page.getByRole("button", { name: "Make a shopping list" }).click(); await page.waitForTimeout(500);
-  ok(new RegExp(`Sarma: cook ${planned}, for the ${planned} planned\\.`).test(await txt(".sheet")), "the list buys for the batch: " + await txt(".shop-batch"));
+  ok(/Sarma: 2 batches of 8, for the/.test(await txt(".sheet")), "the list buys whole batches: " + await txt(".shop-batch"));
   await page.locator(".sheet").getByRole("button", { name: "Close" }).first().click(); await page.waitForTimeout(300);
   // cook it on the Plate, count what it made: one more
   await nav("Recipes");
@@ -62,11 +58,13 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   // changed by DT386 (0.4.21): from its slot it is one portion; this walkthrough is about the whole batch, on the Plate as the recipe
   await require("./on-plate.cjs")(page);
   const plateG = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.reduce((s, i) => s + i.grams, 0));
-  ok(Math.abs(plateG - 1060 * planned / 8) <= 2, `the Plate holds the batch for ${planned}: ${Math.round(plateG)} g`);
+  ok(Math.abs(plateG - 1060) <= 2, `the Plate holds the recipe as it is: ${Math.round(plateG)} g`);
   // changed by DT312 (0.3.201, board DT312): the one cook, Cooked ›, I ate it › on Today, which logs one sarma; how many it made
   // and how many you ate are asked on the meal's page (How was it? ›), where the Eat page had them
   const CE = require("./cook-eat.cjs");
-  await CE.all(page);
+  await CE.start(page); await page.locator(".cook-many-pen").click(); await page.locator(".cook-many-other").fill(String(planned)); await page.locator(".cook-many-other").press("Enter"); await page.waitForTimeout(300);
+  ok(new RegExp(`For ${planned} sarmas`).test(await txt(".cook-many")) && new RegExp(`${Math.round(400 * planned / 8)} g`).test(await txt(".cook-ready-list")), `Prepare it for ${planned}: ` + await txt(".cook-ready-list"));
+  await CE.toEnd(page); await CE.cooked(page); await CE.ate(page);
   await CE.how(page, { open: true });
   // B176 (0.3.209): what it made is a line, of 6 sarmas made · Change; Change opens the count, labelled The recipe made
   ok(new RegExp(`of ${planned} sarmas made`).test(await txt("main")), `of ${planned} sarmas made, as cooked`);
