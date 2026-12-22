@@ -1,8 +1,8 @@
 {
  "id": "DT395",
  "title": "One button for voice",
- "short": "The microphone in the top right corner turns voice on and off, at one tap; one grey line under the recipe's name says who hears it; the long text moves to Voice while cooking; the card with two buttons and the lower row go",
- "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn on 0.4.22 after his looks at 17:30, 19:11 and 19:26. No Go yet. One release, 0.4.23",
+ "short": "The microphone in the top right corner turns voice on and off, at one tap, and the top row stays when I scroll; one grey line under the name; Hey Chef wakes Chef Mealan, also with a pause; the long text moves to Voice while cooking and is corrected; Get it ready counts foods, and its small Step 1 button goes",
+ "rel": "Opened 22 December 2026, 17:07 (Coach Milan, on DT394 1b). Redrawn on 0.4.22 after his looks at 17:30, 19:11, 19:26 and 19:53. No Go yet. One release, 0.4.23",
  "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
  "ac": [
   {
@@ -13,7 +13,7 @@
   {
    "id": "AC2",
    "title": "No card, no lower row",
-   "text": "Given Prepare it, on Get it ready or on a step, when I look at it, then the big card with two buttons and the row under Ask Chef Mealan are gone; the microphone stands in the same corner on every step (1a, 2a)"
+   "text": "Given Prepare it, on Get it ready or on a step, when I look at it, then the big card with two buttons and the row under Ask Chef Mealan are gone; the microphone stands in the same corner on every step (1a, 3a)"
   },
   {
    "id": "AC3",
@@ -23,12 +23,12 @@
   {
    "id": "AC4",
    "title": "One grey line",
-   "text": "Given voice off or on, when I look under the name, then one line stands in a row of its own, with Voice › at its end. Off: Google or Apple turns your voice into words. On: Listening. Say next, back, repeat (1a, 1b)"
+   "text": "Given voice off or on, when I look under the name, then one line stands in a row of its own, with Voice › at its end. Off: Google or Apple turns your voice into words. On: Listening. Say next, back, or Hey Chef and your question (1a, 1b)"
   },
   {
    "id": "AC5",
    "title": "The long text has its place",
-   "text": "Given Voice ›, when I tap it, then Voice while cooking opens with What happens with my voice, the whole text of today's card, and What I can say, all the words; under them the settings as today; Back to cooking returns me to the same step (2b)"
+   "text": "Given Voice ›, when I tap it, then Voice while cooking opens with What happens with my voice and What I can say, all the words; under them the settings as today; Back to cooking returns me to the same step. The text is corrected: Chef Mealan keeps no recordings; only a question that starts with Chef goes to its own AI, as text (3b)"
   },
   {
    "id": "AC6",
@@ -43,32 +43,62 @@
   {
    "id": "AC8",
    "title": "A long name",
-   "text": "Given a long name, when Prepare it is open on a phone 360 wide, then the name has the full width, on as many lines as it needs, in the three languages (3a)"
+   "text": "Given a long name, when Prepare it is open on a phone 360 wide, then the name has the full width, on as many lines as it needs, in the three languages (4a)"
   },
   {
    "id": "AC9",
    "title": "Room to breathe",
-   "text": "Given Prepare it, when I look at it, then the name has free space above it, the microphone and Voice › have 44 px to tap, and nothing touches the card below, on 360 wide in the three languages (1a, 2a, 3a)"
+   "text": "Given Prepare it, when I look at it, then the name has free space above it, the microphone and Voice › have 44 px to tap, and nothing touches the card below, on 360 wide in the three languages (1a, 3a, 4a)"
   },
   {
    "id": "AC10",
    "title": "The corner",
-   "text": "Given Get it ready, a step or the end, when I look at the top row, then it says Close, Steps and the microphone. Get it ready and 2 of 3 are not in the corner any more: the lit number and the card below say it. The kitchen screen, which has the same top, has its microphone there too; a browser that cannot listen keeps the corner empty (1a, 2a)"
+   "text": "Given Get it ready, a step or the end, when I look at the top row, then it says Close, Steps and the microphone. Get it ready and 2 of 3 are not in the corner any more: the lit number and the card below say it. The kitchen screen, which has the same top, has its microphone there too; a browser that cannot listen keeps the corner empty (1a, 3a)"
+  },
+  {
+   "id": "AC11",
+   "title": "The top row stays",
+   "text": "Given a long list or a long step, when I scroll, then Close, Steps and the microphone stay on top, on Get it ready, on a step and at the end; the numbers, the name and the line scroll away (1c)"
+  },
+  {
+   "id": "AC12",
+   "title": "Get it ready counts foods",
+   "text": "Given 4 foods, when Get it ready opens, then it says Get it ready · 0 of 4 foods; each tick adds one, each tick taken away takes one, up to 4 of 4 foods (1a, 1c, 1d)"
+  },
+  {
+   "id": "AC13",
+   "title": "One way to skip",
+   "text": "Given Get it ready, when I look at it, then the small Step 1 › beside the count is gone; a tap on 1 on top goes to the first step without ticking. With all foods ticked, Step 1 › comes under the list as today. A dish with no steps has no numbers, so its Done › stays (1a, 1d)"
+  },
+  {
+   "id": "AC14",
+   "title": "Hey Chef, and a pause",
+   "text": "Given voice is on, when I say Hey Chef and nothing more, then Chef Mealan says Yes? and waits 8 seconds; what I say next is my question, and the answer is on the screen and read aloud. A word like next or stop is still done as that word. With no question the card goes, and it listens on. Hey Chef and the question in one go works as today (2a, 2b)"
+  },
+  {
+   "id": "AC15",
+   "title": "Šefe",
+   "text": "Given Srpski, when I say Hej šefe, Šefe, Kuvaru or Chef, then it wakes Chef Mealan; in German, Hey Chef"
   }
  ],
- "checks": "Middle: the unit tests, the build, the walkthroughs of Prepare it and voice, the German sweep, a new walkthrough for the criteria with a phone that has never chosen, one with voice on, one with voice off, closed and opened, on 360 wide in the three languages. The checks cannot show a real microphone: that needs a try on a phone.",
+ "checks": "Middle: the unit tests, the build, the walkthroughs of Prepare it and voice, the German sweep, a new walkthrough for the criteria with a phone that has never chosen, one with voice on, one with voice off, closed and opened, what goes to the AI (a question only, never next or back), on 360 wide in the three languages. The checks cannot show a real microphone: that needs a try on a phone.",
  "unchanged": [
-  "What voice does: the words I can say, reading aloud, Chef, the timers.",
+  "The other words I can say, reading aloud, the timers.",
+  "The answers of Chef Mealan, and that they are advice about this step only.",
   "The settings on Voice while cooking.",
-  "Ask Chef Mealan about this step, Use another screen, What's in it."
+  "Ask Chef Mealan about this step (typed), Use another screen, What's in it, Back, Repeat and Next."
  ],
  "details": [
   "22 December, 17:07, Coach Milan: this is a big block for letting us know about hands free and two calls to action, and it is separated from the settings below. How to resolve this? 17:10: yes, open and draw it.",
   "22 December, 17:30, Coach Milan, on the first drawing (a row in a card, and a box at the first tap): the small card is cluttered, the info has to go somewhere where it takes no space; and once I tap voice it should be on, with no popup. So: the button beside the name, one line, the text behind Voice ›.",
   "22 December, 19:11, Coach Milan: it is tight on the space. So the button is the microphone alone, without words; the line got a row of its own, with Voice › at its end. For screen readers the button says Voice on or Voice off.",
   "22 December, 19:26, Coach Milan: the microphone in the top right corner, instead of Get it ready? Yes. The corner said a thing twice; the name gets the full width. It changes AC10 of DT394, where the corner said where I am. Voice while cooking keeps 2 of 3 in its corner, because there no number is lit.",
+  "22 December, 19:46, Coach Milan: is this the best position? Yes, if the top row stays when I scroll; today it scrolls away. The row at the bottom is nearer to the thumb, but full, and a wet finger could hit the microphone in place of Next.",
+  "22 December, 19:53, Coach Milan: why 1 of 4, when the steps are 1, 2 and 3? It counted foods and did not say so. What is the small Step 1 button for? It skips the list, as the 1 on top does. And Chef Mealan should have the microphone on to be asked, with Hey Chef.",
+  "Hey Chef and the question in one go works today; nothing on the screen said so. One microphone does both. It wakes only while Prepare it is open and voice is on: a web app cannot listen when it is closed.",
+  "Found: the text says Chef Mealan sends nothing to its own AI. That is not so for a question that starts with Chef: its words go to the AI (api/cook-ask), the recording does not.",
   "One line about Google and Apple stays on the screen, because I must be able to read it before the phone listens. The phone itself still asks once for the microphone: that question is the browser's, not ours.",
   "Buttons only goes: the buttons always work, so it was a second way to say no.",
-  "New words, for your look: Google or Apple turns your voice into words; What happens with my voice; What I can say. The rest is in the app."
+  "New words, for your look: Google or Apple turns your voice into words; Listening. Say next, back, or Hey Chef and your question; What happens with my voice; Only a question that starts with Chef goes to its own AI, as text; What I can say; To ask: Hey Chef and my question, in one go or after a pause; {k} of {n} foods; Yes?"
  ]
 }

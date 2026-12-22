@@ -47,7 +47,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT395, one button for voice in Prepare it, the microphone in the top right corner. It is drawn on 0.4.22 (board Stories347, canvas Page 6, y 539796) and waits for my look, then my Go: ask "Go on DT395?". Checks Middle, 0.4.23.
+Next: DT395, one button for voice in Prepare it: the microphone in the top right corner, a top row that stays, Hey Chef with a pause, Get it ready counts foods. It is drawn on 0.4.22 (board Stories347, canvas Page 6, y 539796) and waits for my look, then my Go: ask "Go on DT395?". Checks Middle, 0.4.23.
 
 After DT395, in this order: DT393 (the Plate's tag says where the plate counts, not Draft; a suggestion is in the ticket, not drawn; R9 changes first), DT390 (My recipes holds only what I keep; board Stories343), DT391 (Chef Mealan reads the whole dish when I change a recipe; board Stories344; where Keep both goes is open), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT356.
 
@@ -102,9 +102,11 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - Checks Full: 983 unit tests, the build, 288 of 288 walkthroughs (287 in the full pass; plate-speed, which measures seconds, passed alone). Changed walkthroughs: recipe-servings, batch-cook, second-screen. New: dt394-how-many.
 - What the checks cannot show: the number keyboard and its Done on a real phone; two real phones with one cook.
 - Language tables: 11 new lines, 6 gone. Canvas: board DT394 says built, Kanban with DT394 in Done.
+- 19:46 to 19:56, his words on DT395, redrawn at 20:00 (AC11 to AC15): the top row (Close, Steps, microphone) stays when I scroll; Get it ready says 0 of 4 foods, because 1 of 4 read like steps; the small Step 1 button beside it goes, the 1 on top does the same (a dish with no steps keeps Done); Hey Chef and a pause: Chef Mealan says Yes? and waits 8 seconds for the question; Šefe in Srpski.
+- Found, to correct in DT395: the text cookmode.yourPhoneListensWhileYou says Chef Mealan sends nothing to its own AI. A question that starts with Chef goes to /api/cook-ask as text, the recording does not (AC5).
 - 19:26, his words on DT395: the microphone in the top right corner, instead of Get it ready. Redrawn at 19:30: Close, Steps, microphone; the lit number and the card say where I am; the name has the full width (AC8, AC10). It changes AC10 of DT394: walkthroughs that read .cook-count (dt394-how-many, second-screen and others) change with it.
 - 19:11, his words on DT395: it is tight on the space. Redrawn at 19:15: the button is the microphone alone, the grey line has a row of its own with Voice › at its end, free space around both (AC9).
-- DT395 redrawn at 17:40 after his words at 17:30 (the small card is cluttered; no popup once I tap voice): One button for voice, beside the recipe's name; one grey line under it; the long text and all I can say on Voice while cooking. Board Stories347, Page 6, y 539796, W 1986, H 6578. Middle, 0.4.23.
+- DT395 redrawn at 17:40 after his words at 17:30 (the small card is cluttered; no popup once I tap voice): One button for voice, beside the recipe's name; one grey line under it; the long text and all I can say on Voice while cooking. Board Stories347, Page 6, y 539796, W 1986, H 8410. Middle, 0.4.23.
 
 ### State, 22 December 2026, 17:15 (DT394 changed at 1f, DT395 drawn; both wait for a Go; no code)
 
