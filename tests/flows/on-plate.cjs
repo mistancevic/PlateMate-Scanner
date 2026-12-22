@@ -25,7 +25,8 @@ async function onPlate(page, o = {}) {
   const row = () => page.locator(".today-row").filter({ hasText: title }).filter({ hasText: time }).filter({ has: page.locator(".slot-x") }).last();
   await page.locator('nav.bottom-nav [data-nav="home"]').click(); await pause(page, o, 800);
   await row().locator(".today-row-text").click(); await pause(page, o, 900);
-  await page.locator(".rq-actions > .pill-wide").last().click(); await pause(page, o, 1300);
+  // changed by DT386 (0.4.21): the button there is Change it on the Plate; the plate is that slot's meal, one portion of the recipe
+  await page.locator(".rq-slot-change").click(); await pause(page, o, 1300);
   if (o.keep || there) return;
   // o.today: the cross on Today, for a walkthrough whose next step needs that slot open; then back to the Plate
   if (o.today) {

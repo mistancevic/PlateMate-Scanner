@@ -61,9 +61,11 @@ function pieceOf(of: { mealId?: string; source: PlannedMeal["source"]; cooked?: 
     const f = { ...fromMeal(rec, of.source), title };
     return { ...(makes > 1 ? withPieces(f, Math.round(n)) : f), ...cooked };
   }
+  // how many of its portions it stands for, by the recipe's own foods: what I added does not count, one amount changed does not either
+  const ks = rec.items.flatMap((r) => { const i = items.find((x) => x.food.id === r.food.id); return i && r.grams > 0 ? [i.grams / r.grams] : []; }).sort((x, y) => x - y), of1 = (ks[Math.floor((ks.length - 1) / 2)] ?? 1) * makes;
   // changed for this meal only: the recipe stays, and an edit of the recipe does not reach in here (own, src/planned.ts). note says
   // how, and it is what 0.4.20, still open on another phone, reads to leave the meal alone
-  return { title, ...nums, source: of.source, mealId: rec.id, own: Math.max(1, Math.round(n)), note: w("plate.changedForDay", { diff: diffLine(sizedAs(rec.items, n / makes), items) }), ...cooked };
+  return { title, ...nums, source: of.source, mealId: rec.id, own: Math.max(1, Math.round(of1)), note: w("plate.changedForDay", { diff: diffLine(sizedAs(rec.items, of1 / makes), items) }), ...cooked };
 }
 export function entryOfPlate(held: PlannedMeal, items: Ingredient[], title: string, meals: Meal[]): PlannedMeal {
   const late = held.late ? { late: held.late } : {}, name = title.trim() || held.title;
