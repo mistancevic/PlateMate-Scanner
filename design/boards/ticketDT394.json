@@ -1,14 +1,14 @@
 {
  "id": "DT394",
  "title": "Prepare it knows how many I cook",
- "short": "Prepare it opens on Get it ready with the known count, said in one line with a pen; the pen opens chips and a field for another number; the Servings block leaves the recipe's page",
+ "short": "Prepare it opens on Get it ready with what the recipe makes, said in one line with a pen; the pen opens chips and a field for another number; the Servings block leaves the recipe's page",
  "rel": "Moved out of DT385 on 21 December 2026, 16:48 (Coach Milan: this can go to the other ticket and not block us to code what we have). Redrawn 22 December 2026 on main 0.4.21: a field for another number, a maximum, servings or pieces; Steps on top and the name under the numbers. No Go yet. One Go, one release: 0.4.22",
  "story": "When I cook a recipe, I want to start at once with the right amounts, and change how many servings in one tap when I need to, so that no question stands between me and the cooking.",
  "ac": [
   {
    "id": "AC1",
    "title": "Prepare it asks nothing",
-   "text": "Given Prepare it on a recipe, when it opens, then it opens on Get it ready with the known count: the count stored with the recipe, or what the recipe makes; no card asks how many (1b)"
+   "text": "Given Prepare it on a recipe, when it opens, then it opens on Get it ready for what the recipe makes, every time; no card asks how many (1b)"
   },
   {
    "id": "AC2",
@@ -48,7 +48,7 @@
   {
    "id": "AC9",
    "title": "Nothing lost",
-   "text": "Given a count stored by 0.4.21, when the release arrives, then it is still stored and Prepare it opens with it. A count I pick is stored as before, also after the app is closed and opened"
+   "text": "Given a count stored with a recipe by 0.4.21, when the release arrives, then it stays stored, and no screen reads it any more. The count I pick belongs to this cook: it is there after the app is closed and opened, until I end the cook"
   },
   {
    "id": "AC10",
@@ -57,8 +57,8 @@
   },
   {
    "id": "AC11",
-   "title": "The recipe stays, the count is remembered",
-   "text": "Given I cooked Lentil soup for 8, when I am back on its page, then Foods is for 3 and it says Makes 3 servings, as before; one line over Prepare it says For 8 servings, as you set it last; with the count at 3 again there is no line (1f)"
+   "title": "The recipe stays, the log says how many",
+   "text": "Given I cooked Lentil soup for 8 and ate it, when I am on its page, then Foods is for 3 and it says Makes 3 servings; the row in Every time you ate it says cooked for 8; and Prepare it opens with 3 (1f)"
   }
  ],
  "checks": "Full: all walkthroughs, the unit tests, the build, the German sweep, a new walkthrough for the criteria, closed and opened after a count was changed, a long name in the three languages on a phone 360 wide. Full because it touches the count stored with a recipe and the cook.",
@@ -70,11 +70,13 @@
   "22 December, 16:50, Coach Milan: a field for another number on the right of 5, with a maximum. It closes a gap of the first drawing: the app has − and + today, so I can cook 8; 1 to 5 alone took that away.",
   "22 December, 16:52, Coach Milan: is it servings or pieces? The count is of what the recipe makes. Servings get 1 to 5; pieces get half, one and two batches, because nobody bakes 3 cookies.",
   "22 December, 16:58, Coach Milan: a long name breaks the top row; the name goes below the numbers of the steps, and the top says Steps, so I know what the numbers are for. Today a long name is cut with an ellipsis (0c). Steps is a word the app has.",
-  "22 December, 17:01, Coach Milan: what happens with the recipe once I change from 3 to 8, and what comes after 1e? The recipe stays as written: Makes is the cook's count, the same for everyone (product model, part 6). The 8 is mine, for cooking; it is stored with the recipe as today, so the shopping list keeps reading it.",
+  "22 December, 17:01, Coach Milan: what happens with the recipe once I change from 3 to 8, and what comes after 1e? The recipe stays as written: Makes is the cook's count, the same for everyone (product model, part 6). The 8 is for this cook only.",
+  "22 December, 17:10, Coach Milan: no line about the last count on the recipe's page. So the count is not kept for the next time: Prepare it opens with what the recipe makes. The log is not lost: Every time you ate it stands under Edit recipe and shows once the recipe was eaten. It says what I ate; new is cooked for 8.",
+  "The shopping list read the count set on the page. With no count kept it buys whole batches for what is planned, as for every recipe with no count set: 10 planned of a recipe that makes 8 is two batches.",
   "Found while drawing, 22 December, in 0.4.21 and in 0.4.20: a recipe that makes 3, set to 6 or 8 on its page, opens Get it ready with the amounts for 3. The numbers of the meal are right, the list to weigh is not (JourneyScreen, stepItems takes the recipe's own foods). AC2 repairs it.",
   "Limit, not solved here: an amount typed as plain words in a step, like 1 litre of water, does not grow with the count, because the water is no food of the recipe. DT391 (Chef Mealan reads the whole dish) finds such amounts and offers to add them to Foods.",
   "Coach Milan, 21 December, 16:46: is this the correct flow, asking about the number of portions during the step that is already for preparing it? The place is right, the count must be known before I weigh; the form is not. So nothing is asked: the known count is applied and said in one line, and the pen changes it.",
   "Recipe builder's Makes keeps its own limit, up to 999. This ticket does not touch it.",
-  "New words, for your look: For {n} {unit}; The recipe makes {n}; Other; For {n} {unit}, as you set it last; {n} {unit} is the most at once; for screen readers: Change how many, Another number."
+  "New words, for your look: For {n} {unit}; The recipe makes {n}; Other; cooked for {n}; {n} {unit} is the most at once; for screen readers: Change how many, Another number."
  ]
 }

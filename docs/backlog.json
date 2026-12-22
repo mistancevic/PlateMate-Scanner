@@ -489,9 +489,21 @@
       "story": "When I cook a recipe, I want to start at once with the right amounts, and change how many servings in one tap when I need to, so that no question stands between me and the cooking.",
       "why": "Coach Milan, 21 December 2026, 16:46 to 16:48, on DT385's row 8: is it the correct flow to ask the number of portions in the step that is already for preparing it? Draw it; this can go to the other ticket and not block us to code what we have.",
       "open": [
+        "22 December 2026, 17:10, Coach Milan: no line about the last count (1f). The count belongs to one cook, Prepare it opens with what the recipe makes, and the log on the page says cooked for 8. AC1, AC9 and AC11 changed. The hands free block of 1b is its own ticket, DT395.",
         "22 December 2026, 16:58 to 17:01, Coach Milan: a long name breaks the top row; Steps goes on top, over the numbers, and the name under them (3a, 3b). What happens with the recipe after 8 servings: it stays as written, makes 3, and one line at Prepare it says For 8 servings, as you set it last (1f). AC10 and AC11.",
         "22 December 2026, 16:50 to 16:53, Coach Milan: a field for another number on the right of 5, with a maximum; and is it servings or pieces? Redrawn on main 0.4.21: servings 1 to 5 and the field, maximum 20; pieces half, one and two batches and the field, maximum 100. Found while drawing: Get it ready lists the recipe's own amounts, whatever count I picked (0.4.20 and 0.4.21); AC2 repairs it. Board Stories345, canvas Page 6, y 529832. Waits for his look, then the Go.",
         "Drawn: board Stories345, canvas Page 6. Prepare it asks nothing, one line For N servings with a pen, the pen opens the chips; the Servings block leaves the recipe's page. No Go yet."
+      ]
+    },
+    {
+      "id": "DT395",
+      "title": "Cook hands free is one row",
+      "epic": "cook",
+      "state": "next",
+      "story": "When I cook with wet or full hands, I want one place that turns voice on and off, so that I find it on every step and nothing stands before my list.",
+      "why": "Coach Milan, 22 December 2026, 17:07, on DT394 1b: this is a big block for letting us know about hands free and two calls to action, and it is separated from the settings below.",
+      "open": [
+        "Drawn 22 December 2026: board Stories347, canvas Page 6, y 539796. One voice row under the recipe's name; the text about the microphone opens only at the first Voice on; the card with two buttons and the lower row go. Checks Middle, 0.4.23, after DT394. No Go yet."
       ]
     },
     {

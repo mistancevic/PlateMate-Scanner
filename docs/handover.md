@@ -47,9 +47,9 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT394, Prepare it knows how many I cook. It is redrawn on main 0.4.21 (board Stories345, canvas Page 6, y 529832): a field for another number, a maximum, and its own chips for pieces. It waits for my look, then my Go: ask "Go on DT394?". Get it ready lists the amounts of the recipe, not of the count I picked: AC2 repairs it.
+Next: DT394, Prepare it knows how many I cook. It is redrawn on main 0.4.21 (board Stories345, canvas Page 6, y 529832): a field for another number, a maximum, and its own chips for pieces, and no line about the last count. It waits for my look, then my Go: ask "Go on DT394?". Get it ready lists the amounts of the recipe, not of the count I picked: AC2 repairs it.
 
-After DT394, in this order: DT393 (the Plate's tag says where the plate counts, not Draft; a suggestion is in the ticket, not drawn; R9 changes first), DT390 (My recipes holds only what I keep; board Stories343), DT391 (Chef Mealan reads the whole dish when I change a recipe; board Stories344; where Keep both goes is open), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT356.
+After DT394, DT395, Cook hands free is one row (board Stories347, canvas Page 6, y 539796; drawn, no Go yet; 0.4.23). Then, in this order: DT393 (the Plate's tag says where the plate counts, not Draft; a suggestion is in the ticket, not drawn; R9 changes first), DT390 (My recipes holds only what I keep; board Stories343), DT391 (Chef Mealan reads the whole dish when I change a recipe; board Stories344; where Keep both goes is open), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT356.
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 (board Stories335) and DT381, Today by job (board Stories336); both need a new look after B187, because nothing asks I ate it about a meal in a slot any more. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -91,7 +91,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 22 December 2026, 17:08 (DT394 redrawn; waits for his look, then the Go; no code)
+## State, 22 December 2026, 17:24 (DT394 changed at 1f, DT395 drawn; both wait for a Go; no code)
+
+- 17:10, his words on DT394 1f: no line that the last time was 8, because 6 this time would be one more thing to edit; the log is on the page. So the count belongs to one cook, Prepare it opens with what the recipe makes, and the row in Every time you ate it says cooked for 8. A count stored by 0.4.21 stays stored and is not read. The shopping list then buys whole batches (it read the count set on the page).
+- The log is not lost: Every time you ate it (EatLog in YourCooks.tsx) stands under Edit recipe and shows once the recipe was eaten.
+- 17:07 to 17:10: DT395 opened and drawn, Cook hands free is one row: board Stories347, Page 6, y 539796, W 1986, H 5086; genDT395.py, shotDT395.cjs, ticketDT395.json. Middle, 0.4.23, after DT394.
+
+### State, 22 December 2026, 17:08 (DT394 redrawn; waits for his look, then the Go; no code)
 
 - He asked at 16:50 for a field on the right of 5 for another number, with a maximum, and at 16:52 whether the count is servings or pieces. Drawn: the count is of what the recipe makes. Servings: 1 to 5 and the field Other, maximum 20. Pieces: half, one and two batches and the field, maximum 100. The amounts change at Done or a tap elsewhere, not while typing.
 - Found while drawing, in 0.4.20 and 0.4.21: a recipe that makes 3, set to 6 or 8 on its page, opens Get it ready with the amounts for 3 (JourneyScreen, stepItems takes rec.items). It is AC2 of DT394.
