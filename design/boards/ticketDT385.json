@@ -2,7 +2,7 @@
  "id": "DT385",
  "title": "Recipe builder has its own screen",
  "short": "I make and change a recipe in Recipe builder. The Plate is for a meal. Nothing lands in My recipes by itself",
- "rel": "Redrawn 20 and 21 December 2026 on main 0.4.19. No Go yet. One Go, one release: 0.4.20. Only what I keep moved to DT390 (21 December, 10:08); a recipe changed while a plate is open, with what Chef Mealan says about the dish, moved to DT391 (10:44).",
+ "rel": "Redrawn 20 and 21 December 2026 on main 0.4.19. Go 21 December 2026, 17:08. Built as 0.4.20, merged into main. Only what I keep moved to DT390 (21 December, 10:08); a recipe changed while a plate is open, with what Chef Mealan says about the dish, moved to DT391 (10:44).",
  "story": "When I build a recipe, I want one place for it and a list with only my recipes, so that I find them, and a meal I change today does not change them.",
  "ac": [
   {

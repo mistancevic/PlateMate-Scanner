@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.20",
     "0.4.19",
     "0.4.18",
     "0.4.17",
@@ -406,10 +407,11 @@
       "id": "DT385",
       "title": "Recipe builder has its own screen",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
       "story": "When I build a recipe, I want one place for it and a list with only my recipes, so that I find them, and a meal I change today does not change them.",
       "why": "Coach Milan, 18 December 2026, 10:18: we have an issue of making recipes against planning the day and using these recipes with small variations. 20 December, 11:04: users are more into recipe building and cooking than in planning. 18:59: draw or change what is needed to fit the current reality and the latest decisions.",
       "open": [
+        "Go 21 December 2026, 17:08 (Coach Milan). Built as 0.4.20 (merge f014cd997c): src/recipeBuilder.ts (Recipe builder's own place in the state), App.tsx, JourneyScreen.tsx, RecipePage.tsx, RecipePlan.tsx, RecipesScreen.tsx, Members.tsx. Product model 3.10 written first. Checks Full: 963 unit tests (src/dt385.test.ts with an account in memory and a state stored by 0.4.19), the build, 286 walkthroughs. New walkthrough: dt385-recipe-builder.",
         "21 December, 10:44: row 6, a recipe changed while a plate is open, moved to DT391; DT385 is rows 3 to 9, AC1 to AC18. 9 (now 8): Chef Mealan's line asks before deleting, Menu and the Bin are drawn.",
         "21 December, 10:08: Only what I keep (another plate, a recipe for today a bit different, the Drafts I have) moved to DT390, as DT385 is already a big one. One release now, 0.4.20, rows 3 to 10, AC1 to AC22. No Go yet.",
         "22:36 to 22:38: how does a recipe get into the Plan if Recipe builder does not plan? The recipe's page plans it (and the Plan's Pick a meal). His yes to: Done in the sheet Plan it keeps me on the recipe's page with the Plan block filled; the Plate is not touched. Row 8 is now I plan a recipe from its page (8a to 8e, first release). The change for one meal is row 10, from the Plan: the slot, the recipe's page with Change it on the Plate (as in 0.4.19), my portion, the note. Rows now 1 to 11: 3 to 8 the first release, 9 to 11 the second. The board is H 24124.",
@@ -422,7 +424,8 @@
         "Opened 19 December 2026, 15:42, by moving rows 4, 5, 6, 7, 8, 10, 11, 12, 13, 14 and 16 out of DT383 to board Stories340, canvas Page 6, with their 21 criteria, the model's text for 3.8 and 3.9, and docs/to-build-dt385.md. No row is confirmed. The review goes on with row 5: my check found that the Shopping list block has no filled state on the board (0.4.16 says Shopping list 1, open, once a list exists), and that its sheet's title, Shopping lists, does not repeat the action point Make a list; my proposal, a filled block with Open and the title Make a list, is not answered yet. His to decide before B: where Done leads, and whether the Plate keeps my plate after Make it a recipe. Before C: one plate before, or more."
       ],
       "board": "Stories340",
-      "where": "Page 6"
+      "where": "Page 6",
+      "version": "0.4.20"
     },
     {
       "id": "DT390",
@@ -445,6 +448,7 @@
       "story": "When I change a recipe, I want Chef Mealan to tell me what the change means for the dish and what is missing, so that my recipe stays a dish I can cook, with numbers that are true.",
       "why": "Coach Milan, 21 December 2026, 10:44: move row 6 of DT385 to a separate ticket; here we need to resolve the flow; Chef Mealan's messages have to be meaningful. Lentil soup with the olive oil out has lentils, carrots and tomatoes: no water, no salt, no seasoning; what is it in the end?",
       "open": [
+        "0.4.20 (DT385): the line The steps were written before you changed the foods went with the Plate's steps. A food changed in Recipe builder makes a new recipe, with a line and Undo; what the steps still say about the old food is this ticket.",
         "Drawn on main 0.4.19 with DT385's Recipe builder: Chef Mealan's line after the oil is out offers Change step 2, then Add them for the water, salt and pepper the steps use. Keep both, offered in DT385's note, is open. No Go yet."
       ],
       "board": "Stories344",
@@ -846,6 +850,8 @@
       "story": "When I tap a meal of my day, before or after I ate it, I want the Plate with all of the meal and its Plan block, so that a meal has one page and I know where I am.",
       "why": "Coach Milan, 20 December 2026, 15:37, on B187's screen 3d: this is not clear to me; what kind of page is this; should this be the Plate with all the info of the meal and the Plan? 15:45: own ticket.",
       "open": [
+        "22 December 2026, found while checking 0.4.20, the same in 0.4.19: a recipe that makes several, opened from its slot of today and put on the Plate, forgets the slot. Cooked, it stands on Today a second time as Ready to eat with I ate it, while the slot still says Planned. Also: a dish cooked for a slot still ahead shows the tile, not the recipe's photo, until its time passes. Neither is drawn.",
+        "0.4.20 (DT385): a recipe opened from a slot of Today or the Plan still has the page of 0.4.19, with Put it on the Plate. This ticket changes it.",
         "20 December 2026: takes over from DT385 that a planned meal opened on the Plate is the meal itself: a change is that meal's, with no second plate and no button to put it into the slot it is in (DT385's row 11 of 19 December, commit 1da039d).",
         "Not drawn. The page of an eaten meal (PastMeal) opens from Today, the Plan, My meals and a recipe's cooks; a planned meal opens its recipe or the Plate. The Plate can open an eaten meal already and changes follow into it (openDish, DT246, DT247). What that page has and the Plate does not: How was it?, my words, How do you feel after it?, how much I ate, Share with my coach, Delete this meal. Idea: one block How was it? on the Plate, shown once the meal's time has passed. Nothing a person wrote may disappear. Belongs to the job I cook and I eat it.",
         "21 December 2026, 16:29 to 16:36, Coach Milan on DT385's old row 6: do we need this sheet to pop up? Simply open the screen that is either the plate or the recipe, and everything further is there. So a tap on a meal in the Plan opens the Plate (a meal with no recipe behind it) or the recipe's page; the sheet goes; Make it on the Plate goes with it; Save in My recipes is the Recipe row at the end of the Plate (DT385, Make a recipe ›); Swap needs a home, proposed in the Plan block's sheet; a plate that was open goes to Saved for later, as today. DT385's row 6, a meal of my day becomes a recipe, moved here. Draw it next, after DT385."

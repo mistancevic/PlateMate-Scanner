@@ -1,6 +1,6 @@
 # DT385, for the build
 
-DT385, Recipe builder has its own screen. One release, 0.4.20. The board Stories340 (canvas Page 6) and design/boards/ticketDT385.json say what to build: rows 3 to 7, AC1 to AC19. Coach Milan approved every row on 21 December 2026 (row 3 at 16:57). There is no Go yet: ask "Go on DT385?" first.
+DT385, Recipe builder has its own screen. One release, 0.4.20. The board Stories340 (canvas Page 6) and design/boards/ticketDT385.json say what to build: rows 3 to 7, AC1 to AC19. Coach Milan approved every row on 21 December 2026 (row 3 at 16:57). Go 21 December 2026, 17:08. Built and merged into main as 0.4.20 (f014cd997c); this page is kept as the record.
 
 ## What it is
 
@@ -86,3 +86,7 @@ How to adapt, by group:
 - The page: no Good for, no Delete recipe (it is in Recipe builder, on Done's row), no Add photos to the steps, the mark No steps yet for a recipe of mine with no steps, the Add a photo row opens Recipe builder with the small box; a recipe's photos as files are photoSigs in the stored copy.
 
 Run them with `CHROME=/usr/bin/google-chrome LANES=3 node scripts/run-flows.cjs <names>` after `npm run build`. Then the full run (a message at 50% and 90%), the merge into main as 0.4.20, the merge report.
+
+## Finished, 22 December 2026: merged into main as 0.4.20 (f014cd997c)
+
+The older walkthroughs are adapted; each changed one has a line Changed by DT385 (0.4.20). The full run is 286 of 286 (docs/qa/runs/0.4.20.json): 279 at the first pass, the last seven after they were adapted or, for one, after a repair. A recipe goes on the Plate in a walkthrough through tests/flows/on-plate.cjs, and Recipe builder is used through tests/flows/rb.cjs.
