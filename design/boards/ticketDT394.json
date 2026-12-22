@@ -2,7 +2,7 @@
  "id": "DT394",
  "title": "Prepare it knows how many I cook",
  "short": "Prepare it opens on Get it ready with what the recipe makes, said in one line with a pen; the pen opens chips and a field for another number; the Servings block leaves the recipe's page",
- "rel": "Moved out of DT385 on 21 December 2026, 16:48 (Coach Milan: this can go to the other ticket and not block us to code what we have). Redrawn 22 December 2026 on main 0.4.21: a field for another number, a maximum, servings or pieces; Steps on top and the name under the numbers. No Go yet. One Go, one release: 0.4.22",
+ "rel": "Moved out of DT385 on 21 December 2026, 16:48 (Coach Milan: this can go to the other ticket and not block us to code what we have). Redrawn 22 December 2026 on main 0.4.21: a field for another number, a maximum, servings or pieces; Steps on top and the name under the numbers. Go 22 December 2026, 17:17. Built as 0.4.22, merged into main",
  "story": "When I cook a recipe, I want to start at once with the right amounts, and change how many servings in one tap when I need to, so that no question stands between me and the cooking.",
  "ac": [
   {
