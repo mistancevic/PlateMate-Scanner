@@ -38,11 +38,13 @@ export function nextSlotOf(p: Pick<AppApi, "planned" | "personal">, of: { id?: s
 }
 
 // onPut: a member's recipe tells its cook it was taken into a day
-export function RecipePlan({ p, meal, mealId, onPut }: { onPut?: () => void; p: AppApi; meal: Pick<Meal, "title" | "items"> & { makes?: Meal["makes"] }; mealId?: string }) {
+// at: opened from a slot of Today or the Plan (DT386), the block says that slot while the recipe stands in it
+export function RecipePlan({ p, meal, mealId, onPut, at = null }: { onPut?: () => void; at?: { date: string; slotId: string; name: string; time: string | null } | null; p: AppApi; meal: Pick<Meal, "title" | "items"> & { makes?: Meal["makes"] }; mealId?: string }) {
   const [open, setOpen] = useState(false), [day, setDay] = useState<string | null>(null), [more, setMore] = useState(false);
   const plan = planFor(p, meal.title, meal.items, mealId);
   if (!plan) return null;
-  const set = nextSlotOf(p, { id: mealId, title: meal.title }), whole = aggregate(meal.items.filter((i) => i.grams > 0));
+  const here = at ? p.planned[at.date]?.[at.slotId] : undefined, holds = !!here && !here.skipped && (here.mealId === mealId || !!here.dishes?.some((d) => d.mealId === mealId));
+  const set = (holds ? at : null) ?? nextSlotOf(p, { id: mealId, title: meal.title }), whole = aggregate(meal.items.filter((i) => i.grams > 0));
   const date = day ?? set?.date ?? plan.today, planned = p.planned[date];
   // my portion for that meal; on a day with nothing left for it, one serving of the recipe
   const put = (slotId: string) => { const k = plan.kcalFor(date, slotId); plan.put(date, slotId, k ? portionShare(k, whole.calories) : 1 / Math.max(1, meal.makes?.n ?? 1)); onPut?.(); };

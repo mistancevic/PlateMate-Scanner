@@ -30,8 +30,11 @@ export type PlannedMeal = { title: string; kcal: number; protein: number; source
   dishes?: PlannedDish[];
   // B187 (0.4.19, src/clock.ts): the record the clock gave this meal when its time passed, so it is settled once; "other": another
   // meal was eaten there. cooked: the record of its cook, waiting for that time. late: put in a day before the clock counted
-  settled?: string; cooked?: string; late?: true };
-export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number; cooked?: string };
+  settled?: string; cooked?: string; late?: true;
+  // DT386 (0.4.21, src/slotPlate.ts): a recipe changed on the Plate for this meal only: its foods are what I eat of it, and an edit
+  // of the recipe leaves it alone. The number is how many of the recipe's portions it stands for
+  own?: number };
+export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number; cooked?: string; own?: number };
 export type Planned = Record<string, Record<string, PlannedMeal>>; // by date (ymd), then by slot id
 
 const KEY = "chefmealan-planned";
@@ -41,6 +44,11 @@ export const storePlanned = (p: Planned) => { try { localStorage.setItem(KEY, JS
 // fritter the recipe counts at 650); read again, it counts one of what the recipe makes, as every screen now does
 export const itemsSig = (items: Ingredient[] | undefined) => (items ?? []).map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
 const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const isShareOf = (items: Ingredient[] | undefined, whole: Ingredient[]): boolean => {
+  if (!items?.length || items.length !== whole.length) return false;
+  const g = (xs: Ingredient[]) => xs.reduce((n, i) => n + i.grams, 0), k = g(whole) > 0 ? g(items) / g(whole) : 1;
+  return k > 0 && k < 0.97 && items.every((x, i) => x.food.id === whole[i].food.id && Math.abs(x.grams - whole[i].grams * k) <= Math.max(1, whole[i].grams * k * 0.03));
+};
 export function refreshPlanned(p: Planned, meals: Meal[], today = localDay()): Planned {
   const byId = new Map(meals.map((m) => [m.id, m]));
   let changed = false;
@@ -50,10 +58,18 @@ export function refreshPlanned(p: Planned, meals: Meal[], today = localDay()): P
     for (const [slot, m0] of Object.entries(day)) {
       let m = m0;
       // B187: a meal the clock has counted has its record; the plan keeps it as it was
-      if (m.settled) { next[date][slot] = m; continue; }
+      if (m.settled || m.own) { next[date][slot] = m; continue; }
       // 0.2.121: a recipe edited after it was planned (egg whites out, cheese in): today's and later slots that still hold it as
       // planned take the recipe as it is now, at the same amount. A slot changed for one day, a past day or a skipped one stay.
       const rec = m.mealId ? byId.get(m.mealId) : undefined;
+      // DT386 (0.4.21): my portion of a recipe that makes several, planned from its page (DT385): its foods are my share, with no
+      // count and no sig. It is what I planned, so it stays. 0.4.20 read it as an old meal and gave it the recipe's count and
+      // another energy; that is put back from its foods
+      if (rec && !m.sig && servingsOf(rec) > 1 && isShareOf(m.items, rec.items)) {
+        if (!m.servings) { next[date][slot] = m; continue; }
+        const { servings: _s, unit: _u, amount: _a, usual: _w, ...own } = m, t = aggregate(own.items!); void _s; void _u; void _a; void _w;
+        next[date][slot] = { ...own, kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0) }; changed = true; continue;
+      }
       if (rec && m.items?.length && date >= today && !m.skipped && !m.note) {
         const sigNow = itemsSig(fromMeal(rec, m.source).items);
         const asPlanned = m.sig ?? (m.items.some((i) => i.dish) || m.source === "plate" ? null : itemsSig(m.items));
@@ -99,7 +115,7 @@ function withoutTwice(m: PlannedMeal): PlannedMeal {
 const oneDish = (m: PlannedMeal): { d: PlannedDish; items: Ingredient[] } => {
   const { dishes: _d, ...plain } = m; void _d;
   const items = plannedPortion(plain, "dish", "")?.items.map((i) => ({ ...i, grams: Math.round(i.grams * 10) / 10 })) ?? [];
-  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), ...(m.cooked ? { cooked: m.cooked } : {}), n: items.length }, items };
+  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), ...(m.cooked ? { cooked: m.cooked } : {}), ...(m.own ? { own: m.own } : {}), n: items.length }, items };
 };
 export const dishTitle = (ds: { title: string }[]) => ds.map((d) => d.title).join(" + ");
 export function dishItems(m: PlannedMeal, k: number): Ingredient[] {
@@ -119,7 +135,7 @@ export function withoutDish(m: PlannedMeal, k: number): PlannedMeal | null {
   const ds = m.dishes ?? []; if (!ds[k]) return m;
   const left = ds.map((d, j) => ({ d, items: dishItems(m, j) })).filter((_, j) => j !== k);
   if (!left.length) return null;
-  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
+  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(d.own ? { own: d.own } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
   return ofDishes(left.map((x) => x.d), left.flatMap((x) => x.items));
 }
 // put a meal in a slot, or empty it with null; a date with nothing left disappears
@@ -131,12 +147,20 @@ export function withPlanned(p: Planned, date: string, slotId: string, meal: Plan
   return next;
 }
 
+// DT386 (0.4.21): foods that already are my portion, next to the recipe's count (a dish of a bigger recipe put in the plan from the
+// Plate): the numbers the plan shows say so. Until 0.4.20 the clock counted a share of them, a quarter of my dinner
+export function holdsPortion(m: PlannedMeal): boolean {
+  if (!m.servings || m.servings < 2 || !m.items?.length) return false;
+  const k0 = aggregate(m.items).calories ?? 0, near = (x: number) => Math.abs(x - m.kcal) <= Math.max(2, m.kcal * 0.03);
+  return !near((k0 / m.servings) * (m.amount ?? 1)) && near(k0);
+}
 // R16 (0.2.44, board RS15): I ate it on Today logs the planned meal as it is in the plan: one portion of the recipe, its
 // foods scaled as the plan counts them (fromMeal). A meal without foods has nothing to log; the Plate makes it. DT76: starters have foods.
 export function plannedPortion(m: PlannedMeal, id: string, savedAt: string): Meal | null {
   if (!m.items?.length) return null;
   const weight = m.items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
-  const ratio = (m.servings && m.servings > 1 ? 1 / m.servings : m.portion && weight > 0 ? Math.min(1, m.portion / weight) : 1) * (m.amount ?? 1);
+  const batch = !!m.servings && m.servings > 1, mine = holdsPortion(m);
+  const ratio = mine ? 1 : (batch ? 1 / m.servings! : m.portion && weight > 0 ? Math.min(1, m.portion / weight) : 1) * (m.amount ?? 1);
   // DT76: a meal cooked as one portion and fitted to another amount keeps eggs and bananas whole (3¾ eggs is 4); a share
   // of a batch recipe stays a share. The plan counts the meal at these grams (fitPortions, usualPortions).
   const whole = !!m.amount && m.amount !== 1 && !(m.servings && m.servings > 1);
@@ -180,7 +204,7 @@ export function withPieces(m: PlannedMeal, count: number, byHand = true): Planne
 // DT79: what the plan takes of a batch recipe from a day on: 8 sarmas: 3 on Monday lunch, 4 on Wednesday lunch, 1 left
 export function batchUse(planned: Planned, mealId: string, from: string): { date: string; slot: string; n: number }[] {
   const out: { date: string; slot: string; n: number }[] = [];
-  for (const d of Object.keys(planned).sort()) if (d >= from) for (const [slot, m] of Object.entries(planned[d])) if (m.mealId === mealId && !m.skipped) out.push({ date: d, slot, n: m.amount ?? 1 });
+  for (const d of Object.keys(planned).sort()) if (d >= from) for (const [slot, m] of Object.entries(planned[d])) if (m.mealId === mealId && !m.skipped) out.push({ date: d, slot, n: m.own ?? m.amount ?? 1 });
   return out;
 }
 export const usualCount = (m: PlannedMeal) => (isBatch(m) ? m.usual ?? m.amount ?? 1 : 1);
@@ -238,8 +262,16 @@ export function leftOf(slots: Slot[], slot: Slot, day: { kcal: number; protein: 
 // screen) fits; within a point under is "close", landing around the target as Milan wants; further under says how far.
 // DT75 (board DT75, Anna's second run): no size mark; the size of the day is the range's to say (dayOff, fitPortions).
 export type Fit = { pd: number | null; state: "fits" | "close" | "under" | "none"; gap: number | null; text: string };
-export function fitOf(meal: { kcal: number; protein: number }, target: number | null, unit: "pd" | "pct" = "pd"): Fit {
-  const pd = density(meal.protein, meal.kcal);
+// DT386 (0.4.21, AC13; found by Coach Milan 22 December 2026, 13:10): one meal has one PD. It comes from the exact numbers of its
+// foods, as on the Plate (70.15 g by 553.5 kcal is 12.7), not again from the rounded ones shown (70 by 554 is 12.6). A meal whose
+// stored numbers are not its foods' (an old one, or no foods) keeps the stored ones
+export function exactOf(m: Pick<PlannedMeal, "kcal" | "protein"> & Partial<PlannedMeal>): { kcal: number; protein: number } {
+  const its = m.items?.length ? (m.dishes?.length ? m.items : plannedPortion(m as PlannedMeal, "x", "")?.items) : undefined;
+  if (its) { const a = aggregate(its), k = a.calories ?? 0, p = a.protein ?? 0; if (Math.abs(k - m.kcal) <= 1 && Math.abs(p - m.protein) <= 1) return { kcal: k, protein: p }; }
+  return { kcal: m.kcal, protein: m.protein };
+}
+export function fitOf(meal: { kcal: number; protein: number } & Partial<PlannedMeal>, target: number | null, unit: "pd" | "pct" = "pd"): Fit {
+  const e = exactOf(meal), pd = density(e.protein, e.kcal);
   if (pd === null || target === null) return { pd, state: "none", gap: null, text: "" };
   const gap = target - pd;
   if (gap <= 0.2) return { pd, state: "fits", gap: 0, text: "fits" };
@@ -355,7 +387,8 @@ export const amountText = (m: PlannedMeal) => {
 export function sumOf(day: Record<string, PlannedMeal> | undefined): { kcal: number; protein: number; pd: number | null; n: number } {
   const meals = Object.values(day ?? {});
   const kcal = meals.reduce((n, m) => n + m.kcal, 0), protein = meals.reduce((n, m) => n + m.protein, 0);
-  return { kcal, protein, pd: density(protein, kcal), n: meals.length };
+  const ex = meals.map((m) => exactOf(m));
+  return { kcal, protein, pd: density(ex.reduce((n, m) => n + m.protein, 0), ex.reduce((n, m) => n + m.kcal, 0)), n: meals.length };
 }
 
 // Fill a day (0.2.4, canvas S "Chef Mealan, about this screen", H5 and H6): the open slots filled from My recipes and the

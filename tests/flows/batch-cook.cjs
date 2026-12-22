@@ -59,7 +59,8 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   await nav("Recipes");
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
   // changed by DT385: from a slot of Today (on-plate.cjs)
-  await require("./on-plate.cjs")(page, { keep: true });
+  // changed by DT386 (0.4.21): from its slot it is one portion; this walkthrough is about the whole batch, on the Plate as the recipe
+  await require("./on-plate.cjs")(page);
   const plateG = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.reduce((s, i) => s + i.grams, 0));
   ok(Math.abs(plateG - 1060 * planned / 8) <= 2, `the Plate holds the batch for ${planned}: ${Math.round(plateG)} g`);
   // changed by DT312 (0.3.201, board DT312): the one cook, Cooked ›, I ate it › on Today, which logs one sarma; how many it made
@@ -82,7 +83,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
   const per = await page.evaluate(() => { const ms = Object.values(JSON.parse(localStorage.getItem("chefmealan-planned"))).flatMap((d) => Object.values(d)).filter((m) => m.mealId === "sarma"); return ms.map((x) => [x.servings, Math.round(x.kcal / (x.amount || 1))]); });
   const whole = await page.evaluate(() => { const r = JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === "sarma"); return r.items.reduce((s, i) => s + i.food.calories * i.grams / 100, 0); });
   const want = Math.round(whole * planned / 8 / (planned + 1));
-  ok(per.length === 3 /* two lunches, and today's slot it was opened from (DT385) */ && per.every(([s, k]) => s === planned + 1 && Math.abs(k - want) <= 1), `a planned sarma is now 1/${planned + 1} of the batch: ${JSON.stringify(per)}, about ${want} kcal`);
+  ok(per.length === 2 /* two lunches (DT386: no slot of today) */ && per.every(([s, k]) => s === planned + 1 && Math.abs(k - want) <= 1), `a planned sarma is now 1/${planned + 1} of the batch: ${JSON.stringify(per)}, about ${want} kcal`);
   // from scratch: no recipe yet; the foods on the Plate are what you cook, and the save asks what it made
   await nav("Plate");
   // changed by DT148 (0.2.129): + Add a food now sits under the foods; the quick picks' Add is the exact name

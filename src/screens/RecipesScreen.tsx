@@ -305,6 +305,13 @@ export function RecipesScreen(p: AppApi) {
   const [cameFrom, setCameFrom] = useState<{ id: string; from: MealFrom } | null>(null);
   // DT149 (0.2.130): the day of the meal the recipe was opened from: the moment, planning, or a day gone by
   const slotWhen = () => { const sl = cameFrom && openId && cameFrom.id === openId ? cameFrom.from.slot : null; return sl ? plateWhenOf({ date: sl.date, time: sl.time, ...(cameFrom!.from.tab === "home" ? { mode: "eat" as const } : {}) }) : null; };
+  // DT386 (0.4.21, board Stories346, AC8): a recipe opened from a slot of today or ahead has the same page as everywhere, with the
+  // slot in its Plan block and one button more, Change it on the Plate. A meal of a day gone by keeps its card (DT149)
+  const slotNow = (() => {
+    const sl = cameFrom && openId && cameFrom.id === openId ? cameFrom.from.slot : undefined; if (!sl || slotWhen() === "past") return null;
+    const m = p.planned[sl.date]?.[sl.slotId];
+    return { ...sl, held: !!m && !m.skipped && !m.settled && (m.mealId === openId || !!m.dishes?.some((d) => d.mealId === openId)) };
+  })();
   useEffect(() => {
     const l = p.landing; if (!l) return;
     if (state.meals.some((m) => m.id === l.id)) { setOpenId(l.id); if (!l.quiet) setLanded(l); setCameFrom(l.from ? { id: l.id, from: l.from } : null); }
@@ -404,8 +411,8 @@ export function RecipesScreen(p: AppApi) {
       <LangRecipePage onEdit={() => p.openBuilder(opened, { door: "edit", recipeId: opened.id })}
         // DT385 (0.4.20, AC10, AC17, AC18): the Plan block over the PD card, mine or from Others; Add steps › and Add a photo open
         // Recipe builder. A copy I saved from a member or the coach is mine too (R5): the same page, planned with its id
-        // AC6: a meal of my day, opened from its slot, keeps what 0.4.19 has; DT386 opens it on the Plate
-        planBlock={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot ? null : <RecipePlan p={p} meal={opened} mealId={opened.id} />}
+        planBlock={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot && !slotNow ? null : <RecipePlan p={p} meal={opened} mealId={opened.id} at={slotNow?.held ? slotNow : null} />}
+        slotChange={slotNow?.held ? { label: w("recipes.changeItOnThePlate"), hint: w("recipes.changeOnlyHint", { day: dateV(new Date(`${slotNow.date}T12:00:00`), { weekday: "long" }), meal: mealV(slotNow.name, true) }), go: () => { if (p.openInSlot(slotNow.date, slotNow.slotId)) setOpenId(null); } } : null}
         onBuilder={(o: { step?: boolean; box?: boolean }) => p.openBuilder(opened, { door: "edit", recipeId: opened.id, ...(o.step ? { step: true } : {}), ...(o.box ? { box: "photo" as const } : {}) })} onSaveNew={(x) => { const m = { ...x, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id, true)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} plannedCount={plannedCountOf(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
         pub={published[opened.id] ?? null} approver={approver} direct={cook.direct} unpublished={isCoach ? unpublishedOf(opened, published[opened.id] ?? null, state.feedback) : []}
         onPatch={(patch) => patchMeal(opened.id, patch)} onRename={(t) => p.renameMeal(opened.id, t)} fromDish={fromDishOf(opened)}
@@ -426,7 +433,7 @@ export function RecipesScreen(p: AppApi) {
             )}
           </section>); })() : null}
         coverToday={Boolean((() => { /* DT312 (0.3.201): a cook ends on Today, not on this page, so the line shows for the day the meal was eaten, however the page is opened */ const c = state.feedback.find((f) => f.status === "eaten" && (f.recipeId === opened.id || f.meal?.id === opened.id)); return c?.coverAsk === "used" && c.photo && recipePhotosOf(opened)[0] === c.photo && new Date(c.createdAt).toDateString() === new Date().toDateString(); })())}
-        top={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot ? <SlotBar p={p} from={cameFrom.from} back={() => { const tab = cameFrom.from.tab; setCameFrom(null); setOpenId(null); p.setTab(tab); }} /> : null}
+        top={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot && !slotNow ? <SlotBar p={p} from={cameFrom.from} back={() => { const tab = cameFrom.from.tab; setCameFrom(null); setOpenId(null); p.setTab(tab); }} /> : null}
         backLabel={cameFrom && cameFrom.id === opened.id ? (cameFrom.from.tab === "home" ? w("recipes.today") : cameFrom.from.tab === "journey" ? w("tab.plate") : w("recipes.plan")) : undefined}
         openOriginal={opened.basedOn && state.meals.some((m) => m.id === opened.basedOn!.id) ? () => { setLanded(null); setOpenId(opened.basedOn!.id); } : null}
         onMakeIt={() => { const w = slotWhen(); const sl = cameFrom?.from.slot; const m = sl ? p.planned[sl.date]?.[sl.slotId] : undefined;
@@ -437,9 +444,8 @@ export function RecipesScreen(p: AppApi) {
           // B187 (0.4.19, AC6): opened from a slot of Today or the Plan, the cook is that slot's meal
           const sl = cameFrom && cameFrom.id === opened.id ? cameFrom.from.slot : undefined, held = sl ? p.planned[sl.date]?.[sl.slotId] : undefined;
           p.openOnPlate(m ?? opened, { cook: true, ...(sl && held && !held.skipped && (held.mealId === opened.id || held.dishes?.some((d) => d.mealId === opened.id)) ? { slot: { date: sl.date, slotId: sl.slotId, name: sl.name, time: sl.time, dayName: sl.date === ymd(new Date()) ? "today" : new Date(`${sl.date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long" }), mealId: opened.id, mode: "eat" as const } } : {}) }); }}
-        makeAs={(() => { const sw = slotWhen(), sl = cameFrom?.from.slot; if (!sw || sw === "now" || !sl) return null; const d = dateV(new Date(`${sl.date}T12:00:00`), { weekday: "long" });
-          return sw === "plan" ? { label: w("recipes.changeItOnThePlate"), hint: w("recipes.plannedForHint", { day: d, meal: mealV(sl.name, true) }) }
-            : { label: w("recipes.changeItOnThePlate"), hint: w("recipes.goneByHint", { day: d, meal: mealV(sl.name, true), time: sl.time }) }; })()} onPublish={(now) => { setPublishNow(Boolean(now)); setPublishing(opened.id); }}
+        makeAs={(() => { const sl = cameFrom?.from.slot; if (!sl || slotWhen() !== "past") return null; const d = dateV(new Date(`${sl.date}T12:00:00`), { weekday: "long" });
+          return { label: w("recipes.changeItOnThePlate"), hint: w("recipes.goneByHint", { day: d, meal: mealV(sl.name, true), time: sl.time }) }; })()} onPublish={(now) => { setPublishNow(Boolean(now)); setPublishing(opened.id); }}
         onDelete={<DeleteRecipe key={`del-${opened.id}`} plan={deletePlan(opened, state, published[opened.id] ?? null)} slug={published[opened.id]?.slug ?? null} approver={approver} run={(c) => deleteRecipe(opened, c)} />}
         close={() => { const back = cameFrom && cameFrom.id === opened.id ? cameFrom.from.tab : null; setOpenId(null); setLanded(null); setCameFrom(null); if (back) p.setTab(back); }}
         tryPhoto={testOn ? async (model: string) => {
@@ -504,41 +510,21 @@ export function RecipesScreen(p: AppApi) {
   );
 }
 
-// R19 (0.2.47, board RS18): a meal opened from a slot says which slot, with that slot's buttons on top. From today's plan:
-// I ate it, Change it on the Plate, and Swap it, Skip it today for when you don't swipe. From Plan or tomorrow: Swap it,
-// Empty the slot. Each goes back where you came from.
+// A recipe opened from a day gone by that nothing counted yet (planned before the clock did, DT149): I ate it, or I skipped it.
+// DT386 (0.4.21): for today and the days ahead this card is gone: the Plan block says the slot, and its sheet changes it
 function SlotBar({ p, from, back }: { p: AppApi; from: MealFrom; back: () => void }) {
   const sl = from.slot;
   const m = sl ? p.planned[sl.date]?.[sl.slotId] : undefined;
   // B187 (0.4.19): a meal the clock has counted is no plan any more; what I ate stands on Today and in the Plan
   if (!sl || !m || m.skipped || m.settled) return null;
-  const swap = () => { showPlanOn(sl.date, sl.slotId); p.setTab("plan"); };
-  if (from.tab === "home" && sl.date === ymd(new Date())) return (
-    <section className="card rq-slot" aria-label={w("recipes.inTodaySPlan")}>
-      <small className="rq-slot-line">{w("recipes.slotByThePlanToday", { meal: slotV(sl.name), time: sl.time })}</small>
-      <div className="button-row">
-        <button type="button" className="pill pill-small" onClick={() => p.fillOnPlate({ date: sl.date, slotId: sl.slotId, name: sl.name, time: sl.time, dayName: "today", mealId: m.mealId, mode: "eat" }, m.items ? { id: m.mealId ?? "", title: m.title, items: m.items, portion: m.portion ?? 0, savedAt: "" } : null, m.title)}>{w("recipes.changeItOnThePlate")}</button>
-      </div>
-      <small><button type="button" className="link in-inline" onClick={swap}>{w("recipes.swapIt")}</button> · <button type="button" className="link in-inline" onClick={() => { p.fill(sl.date, sl.slotId, { ...m, skipped: true }); back(); }}>{w("recipes.skipItToday")}</button></small>
-    </section>
-  );
   const day = dateV(new Date(`${sl.date}T12:00:00`), { weekday: "long" }, "en");
   // DT149 (0.2.130): a meal of a day gone by is what you ate: I ate it adds it at its time
-  if (plateWhenOf({ date: sl.date, time: sl.time }) === "past") return (
+  return (
     <section className="card rq-slot" aria-label={w("recipes.aMealGoneBy")}>
       <small className="rq-slot-line">{w("recipes.slotPlannedNotAdded", { day, meal: mealV(sl.name, true), time: sl.time })}</small>
       <div className="button-row">
         {m.items?.length ? <button type="button" className="pill pill-small pill-primary" onClick={() => { p.logPlanned(m, sl, atMeal(sl.date, sl.time)); back(); }}>{w("recipes.iAteIt")}</button> : null}
         <button type="button" className="pill pill-small" onClick={() => { p.fill(sl.date, sl.slotId, { ...m, skipped: true }); back(); }}>{w("recipes.iSkippedIt")}</button>
-      </div>
-    </section>
-  );
-  return (
-    <section className="card rq-slot" aria-label={w("recipes.inThePlan")}>
-      <small className="rq-slot-line">{w("recipes.slotInThePlan", { day, meal: mealV(sl.name, true), time: sl.time })}</small>
-      <div className="button-row">
-        <button type="button" className="pill pill-small" onClick={swap}>{w("recipes.swapIt")}</button>
-        <button type="button" className="pill pill-small" onClick={() => { p.fill(sl.date, sl.slotId, null); back(); }}>{w("recipes.emptyTheSlot")}</button>
       </div>
     </section>
   );

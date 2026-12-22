@@ -161,7 +161,8 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
   const mk = f.ask?.made && r?.makes && r.id === f.ask.made.recipeId ? f.ask.made : null;
   const [madeN, setMadeN] = useState(mk?.n ?? 0), [always, setAlways] = useState(false);
   const recipeN = r?.makes?.n && r.makes.n >= 2 ? r.makes.n : 0;
-  const batchN = recipeN ? (mk ? madeN : recipeN) : 0;
+  // DT386 (0.4.21): a meal I changed for myself is not counted in pieces: that would put the recipe's foods in the place of mine
+  const batchN = recipeN && !f.own ? (mk ? madeN : recipeN) : 0;
   const onePiece = recipeN && batchN ? (mk ? mk.cooked / recipeN : 1) / batchN : 0;
   // DT243: a recipe's own unit (sarmas) stays as written; portions are the app's words
   const ownUnit = r?.makes?.unit && r.makes.unit !== "portions" ? r.makes.unit : null;
@@ -169,7 +170,7 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
   const [ateN, setAteN] = useState(() => (batchN && wholeG > 0 ? Math.max(1, Math.min(batchN, Math.round(loggedG / (wholeG * onePiece)))) : 1));
   const ateItems = batchN && r ? r.items.map((i) => ({ ...i, id: uid(), grams: i.grams * ateN * onePiece })) : null;
   const ateT = ateItems ? aggregate(ateItems) : null;
-  const changedFrom = r && !batchN && !f.recipeId && r.items.some((b) => f.meal.items.some((i) => i.food.id === b.food.id)) && !sameFoods(r.items, f.meal.items) ? r : null;
+  const changedFrom = r && !batchN && (!f.recipeId || (f.own && !recipeN)) && r.items.some((b) => f.meal.items.some((i) => i.food.id === b.food.id)) && !sameFoods(r.items, f.meal.items) ? r : null;
   const [choice, setChoice] = useState<"update" | "new" | "only">("only");
   const [newName, setNewName] = useState(() => (changedFrom ? newNameFor(changedFrom.title, changedFrom.items, f.meal.items, taken) : ""));
   const [keepIt, setKeepIt] = useState(false), [makesOpen, setMakesOpen] = useState(false), [makesN, setMakesN] = useState("2"), [makesUnit, setMakesUnit] = useState(""), [drinkIn, setDrinkIn] = useState(false);

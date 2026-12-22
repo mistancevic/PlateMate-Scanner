@@ -1,7 +1,7 @@
 // A shopping list from the plan (0.2.60, board SL1; Milan 15:48 to 15:50: as simple as possible, to try it). The planned
 // meals of seven days from today, one portion each as the plan counts it, every food added up by name. A meal with no
 // foods saved (a starter) can't be counted, so the list names it instead of leaving it out quietly.
-import { plannedPortion, isBatch, type Planned, type PlannedMeal } from "./planned";
+import { plannedPortion, holdsPortion, isBatch, type Planned, type PlannedMeal } from "./planned";
 import { rawOf } from "./reference";
 import { kindOf, KINDS, countName } from "./counted";
 import { w, numText } from "./words";
@@ -38,7 +38,7 @@ export function shoppingList(planned: Planned, days: string[], cookOf?: (mealId:
   // Only a recipe that says what it makes (8 sarmas); one the Plate divided into portions is bought as its share.
   const batch = new Map<string, { n: number; pieces: number; batches: number; title: string; items: PlannedMeal["items"]; cook?: number }>();
   for (const d of days) for (const m of Object.values(planned[d] ?? {})) {
-    if (m.skipped || !isBatch(m) || !m.unit || !m.mealId || !m.items?.length) continue;
+    if (m.skipped || !isBatch(m) || holdsPortion(m) || !m.unit || !m.mealId || !m.items?.length) continue;
     const b = batch.get(m.mealId) ?? { n: m.servings!, pieces: 0, batches: 0, title: m.title, items: m.items };
     b.pieces += m.amount ?? 1; batch.set(m.mealId, b);
   }
@@ -51,7 +51,7 @@ export function shoppingList(planned: Planned, days: string[], cookOf?: (mealId:
     for (const [slot, m] of Object.entries(planned[d] ?? {})) {
       if (m.skipped) continue;
       meals++;
-      const bt = isBatch(m) && m.mealId ? batch.get(m.mealId) : undefined;
+      const bt = isBatch(m) && !holdsPortion(m) && m.mealId ? batch.get(m.mealId) : undefined;
       const portion = bt ? { items: bt.items!.map((i) => ({ ...i, grams: i.grams * ((m.amount ?? 1) / bt.n) })) } : plannedPortion(m, "shop", "");
       if (!portion) { without.push({ date: d, title: m.title }); continue; }
       for (const i of portion.items) {

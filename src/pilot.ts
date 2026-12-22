@@ -282,6 +282,8 @@ export type Feedback = {
   dayType?: string;
   // Save in My recipes from the card (Y1, 10 October 2026)
   recipeId?: string;
+  // DT386 (0.4.21): the recipe changed on the Plate for this meal only: its foods are mine, not a share of the recipe
+  own?: true;
   // the photo ask on the card when the recipe's cover is drawn (0.2.11, board CO, CO1b, CO1c)
   coverAsk?: "later" | "kept" | "used";
   // the swap or side this meal was cooked with, and whether it worked (0.2.16, board IM)

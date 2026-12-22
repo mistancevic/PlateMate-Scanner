@@ -55,7 +55,7 @@ seed.items = [];
   // Fit it on the Plate: the Plate opens for this slot, the line says so; Put it in fills the slot and comes back
   await bf.getByRole("button", { name: "Fit it on the Plate" }).click(); await page.waitForTimeout(600);
   // changed by DT149 (0.2.130, board Stories101 version 2): a meal of a later day is planning, and the line says so
-  ok(/^Breakfast Monday, \d+ \w+, 07:30 Goes into your plan\.$/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*plan\s*/i, "")), "changed by DT308.1: the Plate's line names the meal and its day, going into your plan: " + (await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").replace(/^\s*plan\s*/i, ""));
+  ok(/^Breakfast Monday, \d+ \w+, 07:30$/.test((await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").trim().replace(/^\s*plan\s*/i, "")), "changed by DT308.1: the Plate's line names the meal and its day (changed by DT386: it is that breakfast, in the plan): " + (await page.locator(".plan-line").innerText()).replace(/\s+/g, " ").replace(/^\s*plan\s*/i, ""));
   // Changed by story DT76 (board DT76): a starter has its foods, so the Plate opens with Sarma's foods, not empty; the first
   // of Chef Mealan's lifters goes on, and the plate is made for the slot
   // DT88 (0.2.87): the plate's rows in a cook's words: Cabbage, weigh it raw
@@ -65,24 +65,20 @@ seed.items = [];
   const tipRows = await page.locator(".tip-row").count();
   ok(tipRows === 0 && await page.getByRole("button", { name: "Ask Chef Mealan what to add" }).count() === 1, "DT101: no lifter goes with sarma; the tip offers Ask Chef Mealan: rows " + tipRows);
   await page.getByRole("button", { name: /^(Fit to my target|Make it an? \w+)$/ }).click(); await page.waitForTimeout(800);
-  ok(await page.getByRole("button", { name: /Put it in Monday's breakfast/ }).count() === 1, "after Fit (in place, 0.2.88) the Plate offers Put it in Monday's breakfast");
+  ok(await page.getByRole("button", { name: /Put it in Monday's breakfast/ }).count() === 0, "changed by DT386: after Fit nothing is left to put in: the new amounts are in Monday's breakfast");
   ok(/readout-fit-(plan|top|close|below|high|mid|low)/.test(await page.locator(".readout").getAttribute("class")), "the box is coloured by the score");
   // the name is mine to change
   // typed letter by letter, as on a phone: the field keeps the focus (Milan, 11 October 2026)
   await page.locator(".title-input").click(); await page.keyboard.press("Control+A"); await page.keyboard.type("Morning skyr", { delay: 40 }); await page.waitForTimeout(200);
   const typed = await page.locator(".title-input").inputValue(), focused = await page.evaluate(() => document.activeElement?.className);
   ok(typed === "Morning skyr" && focused === "title-input", `the name keeps the focus while typing: "${typed}", focus on ${focused}`);
-  await page.getByRole("button", { name: /Put it in Monday's breakfast/ }).click(); await page.waitForTimeout(600);
+  await page.waitForTimeout(600); await page.locator('nav.bottom-nav [data-nav="plan"]').click(); await page.waitForTimeout(900);
   ok(await page.locator(".plan-day").count() === 1, "back on Plan");
   const bf2 = await page.locator(".plan-slot-wrap").first().textContent();
   ok(/Morning skyr/.test(bf2) && /made on the Plate/.test(bf2) && !/under/.test(bf2), "Breakfast holds the plate's meal under my name, no gap: " + bf2);
   let meals = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.length);
-  ok(meals === 3, "and it is saved to My recipes");
-  // back to the Plate from the slot and in again: the same recipe, not a second copy
-  await require("./swipe.cjs")(page, page.getByRole("button", { name: /Breakfast at .*Morning skyr/ }), "left"); // R19: a planned meal opens on a tap; a swipe left swaps
-  await page.locator(".pick-sheet").getByRole("button", { name: /Morning skyr/ }).click(); await page.waitForTimeout(400);
-  meals = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.length);
-  ok(meals === 3, "picking it again from the sheet keeps one copy");
+  // changed by DT386 (model 3.11, R6): a change in a slot is for that meal only; My recipes takes no copy
+  ok(meals === 2, "and My recipes has no copy of it: " + meals);
   // Make it as it is from the first step: a plate that cannot reach the target goes in as it stands
   await require("./swipe.cjs")(page, page.getByRole("button", { name: /Lunch at .*Chicken/ }), "left"); // R19: a planned meal opens on a tap; a swipe left swaps
   await page.getByRole("button", { name: "Create a new meal on the Plate" }).click(); await page.waitForTimeout(500);
@@ -105,7 +101,7 @@ seed.items = [];
   const lunch2 = await page.locator(".plan-slot-wrap").nth(1).textContent();
   ok(/made on the Plate/.test(lunch2) && /under/.test(lunch2), "Lunch holds the plate as it stands, with its gap: " + lunch2.slice(0, 70));
   meals = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.length);
-  ok(meals === 4, "saved once");
+  ok(meals === 3, "saved once");
   // Fit it on the Plate on that short meal: after Fit the box is coloured and the chef's line says what these foods reach
   await page.locator(".plan-slot-wrap").nth(1).getByRole("button", { name: "Fit it on the Plate" }).click(); await page.waitForTimeout(600);
   ok(await page.locator(".title-input").count() === 1 && /Fit to my target|Make it an? \w+/.test(await page.locator(".plate-card").textContent()), "Fit it on the Plate lands on the first step, the name as the title");
@@ -123,19 +119,17 @@ seed.items = [];
   const pdNow = Number((await page.locator(".readout b").first().textContent()).trim());
   ok(pdNow >= 6.9 && /fits your plan/.test(fitted) && await page.locator(".chef-tip").count() === 0, `after Fit the plate reaches the slot's target within the lifter's portion, no tip: PD ${pdNow}`);
   await page.getByRole("button", { name: /^Plan$/ }).first().click(); await page.waitForTimeout(400);
-  // a new name typed on the Plate for a meal that came from a recipe renames that recipe, no copy; Go closes the keyboard
+  // changed by DT386 (0.4.21, model 3.11, R6): the new amounts are in Lunch already, so it opens by a tap on its row; a new name typed
+  // on the Plate is for that lunch only, the recipe keeps its own, and nothing is copied into My recipes. Go closes the keyboard
   const countBefore = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.length);
-  await page.locator(".plan-slot-wrap").nth(1).getByRole("button", { name: "Fit it on the Plate" }).click(); await page.waitForTimeout(600);
-  await page.locator(".title-input").click(); await page.keyboard.press("Control+A"); await page.keyboard.type("Biscuit lunch", { delay: 30 }); await page.keyboard.press("Enter"); await page.waitForTimeout(200);
+  ok(!/under/.test(await page.locator(".plan-slot-wrap").nth(1).textContent()), "Lunch has the amounts of the Plate: no gap any more");
+  await page.locator(".plan-slot-wrap").nth(1).locator(".plan-slot").click(); await page.waitForTimeout(1000);
+  await page.locator(".title-input").click(); await page.keyboard.press("Control+A"); await page.keyboard.type("Biscuit lunch", { delay: 30 }); await page.keyboard.press("Enter"); await page.waitForTimeout(500);
   ok(await page.evaluate(() => document.activeElement?.className !== "title-input"), "Go on the keyboard leaves the name field");
-  await page.getByRole("button", { name: /^(Keep it as it is|Lock the recipe|How to make it ›|How to eat it ›|Lock it and cook ›|Prepare it ›|Put it in Monday's lunch)$/ }).click(); await page.waitForTimeout(600);
+  await page.getByRole("button", { name: /^Plan$/ }).first().click(); await page.waitForTimeout(700);
   ok(/Biscuit lunch/.test(await page.locator(".plan-slot-wrap").nth(1).textContent()), "Lunch shows the new name");
-  const countAfter = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals);
-  // changed by DT379 (0.4.14): the plate I left, with the quark added by the tip, is kept as a Draft when the meal is opened again
-  // from Plan (until 0.4.13 it was replaced with no word); the recipe itself is renamed, not copied
-  const recs = countAfter.filter((m) => !m.draft), drafts = countAfter.filter((m) => m.draft);
-  ok(recs.length === countBefore && recs.some((m) => m.title === "Biscuit lunch") && !recs.some((m) => m.title === "Nutella & Leibniz Butterkeks"), "the recipe is renamed, not copied");
-  ok(drafts.length === 1 && drafts[0].items.length === 3, "DT379: the changed plate I left is a Draft in My recipes, with its three foods");
+  const recs = await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals);
+  ok(recs.length === countBefore && !recs.some((m) => m.title === "Biscuit lunch" || m.draft) && recs.some((m) => m.title === "Nutella & Leibniz Butterkeks"), "the recipe keeps its name; no copy and no Draft");
   // my own recipe in a slot, then emptied
   await page.getByRole("button", { name: /Dinner at .*pick a meal/ }).click(); await page.waitForTimeout(400);
   await page.locator(".pick-sheet").getByRole("button", { name: /Skyr bowl/ }).first().click(); await page.waitForTimeout(400);
@@ -145,22 +139,24 @@ seed.items = [];
   ok(/Skyr bowl is in this slot/.test(await page.locator(".pick-why").textContent()), "the sheet says what is in the slot");
   await page.getByRole("button", { name: "Empty this slot" }).click(); await page.waitForTimeout(400);
   ok(/1 slot open/.test(await page.locator(".plan-head .plan-day-head small").textContent()), "emptied: 1 slot open");
+  await page.getByRole("button", { name: /Dinner at .*pick a meal/ }).click(); await page.waitForTimeout(400); await page.locator(".pick-sheet").getByRole("button", { name: /Skyr bowl/ }).first().click(); await page.waitForTimeout(400);
   // rename a recipe on its page (canvas S, Recipes keeps; 0.2.5+r11 R8: the name is renamed on the recipe's page): the slot that holds it follows
   await page.getByRole("button", { name: /^Recipes$/ }).first().click(); await page.waitForTimeout(500);
-  await page.getByRole("button", { name: "Open Morning skyr" }).click(); await page.waitForTimeout(300);
-  await page.getByRole("button", { name: "Rename Morning skyr" }).click(); await page.waitForTimeout(200);
+  await page.getByRole("button", { name: "Open Skyr bowl" }).click(); await page.waitForTimeout(300);
+  await page.getByRole("button", { name: "Rename Skyr bowl" }).click(); await page.waitForTimeout(200);
   await page.keyboard.press("Control+A"); await page.keyboard.type("Skyr at seven", { delay: 30 }); await page.keyboard.press("Enter"); await page.waitForTimeout(400);
   ok(await page.getByRole("button", { name: "Rename Skyr at seven" }).count() === 1, "the recipe's page shows the new name");
   await page.locator(".rq-back").click(); await page.waitForTimeout(300);
   ok(await page.getByRole("button", { name: "Open Skyr at seven" }).count() === 1, "the tile shows the new name");
   await page.getByRole("button", { name: /^Plan$/ }).first().click(); await page.waitForTimeout(500);
   await page.evaluate(() => document.querySelectorAll(".day-strip .choice")[7].click()); await page.waitForTimeout(300);
-  ok(/Skyr at seven/.test(await page.locator(".plan-slot-wrap").first().textContent()), "and the slot that holds it shows the new name");
+  ok(/Skyr at seven/.test(await page.locator(".plan-slot-wrap").nth(2).textContent()), "and the slot that holds it shows the new name");
   // it all stays after a reload
   await page.reload(); await page.waitForTimeout(900);
   await page.getByRole("button", { name: /^Plan$/ }).first().click(); await page.waitForTimeout(500);
   await page.evaluate(() => document.querySelectorAll(".day-strip .choice")[7].click()); await page.waitForTimeout(300);
-  ok(/1 slot open/.test(await page.locator(".plan-head .plan-day-head small").textContent()), "the slots keep their meals after a reload");
+  ok(/all slots set/.test(await page.locator(".plan-head .plan-day-head small").textContent()), "the slots keep their meals after a reload");
+  await require("./swipe.cjs")(page, page.getByRole("button", { name: /Dinner at .*Skyr at seven/ }), "right");
   // leaving the Plate another way drops the slot
   await page.getByRole("button", { name: /Dinner at .*pick a meal/ }).click(); await page.waitForTimeout(400);
   await page.getByRole("button", { name: "Create a new meal on the Plate" }).click(); await page.waitForTimeout(500);

@@ -206,7 +206,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     ({ ctx, page } = await open({ ...PLATE, plateAt: "2026-11-02T11:40:00" }));
     await page.setViewportSize({ width: 360, height: 780 });
     await toRecipe(page);
-    await require("./on-plate.cjs")(page);
+    await require("./on-plate.cjs")(page, { keep: true }); // DT386: the message goes when the meal is taken out of its slot
     const box = await page.locator(".plate-note").boundingBox(), go = await page.locator(".plate-note-go button").boundingBox();
     ok(await page.locator(".plate-ask").count() === 0 && /was on your Plate\. You put .+ on the Plate, so this is a new plate\./.test(await page.locator(".plate-note").innerText()) && go.x >= box.x && go.x + go.width <= box.x + box.width && await page.locator(".plate-card").count() === 1, "changed by DT379: no question; the message and Put them together fit at 360 px, and the plate shows");
     await ctx.close();

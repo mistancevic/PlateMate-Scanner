@@ -28,7 +28,8 @@ import { slotsOf, slotsOn, rowsOf, toMin, workHoursOf } from "../slots";
 import { closedSlots, WINDOW } from "../makeMeal";
 import { answersFor } from "../unlogged";
 import { ymd } from "../plan";
-import { type PlannedMeal } from "../planned";
+import { dishItems, type PlannedMeal } from "../planned";
+import { isRecipeAsIs } from "../slotPlate";
 import { dayRecord } from "../record";
 import { log } from "../log";
 import { Picture, pictureOfRecipe } from "../components/MealPicture";
@@ -122,7 +123,8 @@ export function HomeScreen(p: AppApi) {
   // and swipes. A planned meal without a recipe (a starter) opens the Plate, where Chef Mealan makes it.
   const recipeOf = (m: PlannedMeal | undefined) => (m?.mealId ? state.meals.find((x) => x.id === m.mealId) ?? null : null);
   const openSlotMeal = (date: string, sl: { id: string; name: string; time: string }, m: PlannedMeal, orElse: () => void) => {
-    const r = recipeOf(m); if (r) p.openMeal(r.id, { tab: "home", slot: { date, slotId: sl.id, name: sl.name, time: sl.time } }); else orElse();
+    // DT386 (0.4.21): the meal itself opens, its page or the Plate, the same as from the Plan
+    const r = recipeOf(m); if (r && isRecipeAsIs(m, r)) p.openMeal(r.id, { tab: "home", slot: { date, slotId: sl.id, name: sl.name, time: sl.time } }); else if (!p.openInSlot(date, sl.id)) orElse();
   };
   const swapOn = (date: string, slotId: string) => { showPlanOn(date, slotId); setTab("plan"); };
   void rowsOf;
@@ -206,7 +208,7 @@ export function HomeScreen(p: AppApi) {
       // a meal ahead: Planned, it counts for nothing yet. Each dish of it is a card with its own cross, as in the sheet Plan it
       const ahead = slotMeals(state.feedback, m, key, sl.id).filter((c) => c.kind === "planned");
       if (ahead.length) return <Fragment key={sl.id}>{ahead.map((c) => c.kind !== "planned" ? null : row({ k: `${sl.id}-${c.key}`, label, title: c.title, cls: `is-planned${isNext ? " is-next" : ""}`, aria: `${label}: ${c.title}`,
-        open: () => (m ? openSlotMeal(key, sl, c.k === null ? m : { ...m, mealId: c.mealId }, () => eatFrom(sl.id)) : undefined),
+        open: () => (m ? openSlotMeal(key, sl, c.k === null ? m : { ...m, dishes: undefined, items: dishItems(m, c.k), mealId: c.mealId }, () => eatFrom(sl.id)) : undefined),
         pic: (c.cooked ? state.feedback.find((f) => f.id === c.cooked)?.photo : undefined) ?? recipePic(c.mealId),
         sub: `${w("plate.livePlanned")} · ${w("today.kcalProtein", { kcal: fmt(c.kcal, 0), protein: fmt(c.protein, 0) })}`,
         act: cross(label, c.title, () => p.takeOut({ date: key, slotId: sl.id, k: c.k, ...(c.only ? { cardId: c.cooked } : {}) })) }))}</Fragment>;

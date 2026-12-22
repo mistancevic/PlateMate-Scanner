@@ -158,7 +158,8 @@ test("DT76: a fitted starter keeps eggs and bananas whole, and counts at those g
   assert.ok(fitted.d.kcal > Math.round(om.kcal * 1.25) && fitted.d.kcal - Math.round(om.kcal * 1.25) < egg, `counted at whole eggs: ${fitted.d.kcal}`);
   assert.equal(usualPortions(fitted).d.kcal, om.kcal);
   // a share of a batch recipe stays a share
-  const batch = { ...om, servings: 4, amount: 1.25 };
+  // changed by DT386 (0.4.21): its numbers are a portion's, as the plan stores them; with the whole omelette's, the foods are my portion
+  const batch = { ...om, servings: 4, amount: 1.25, kcal: Math.round((om.kcal / 4) * 1.25) };
   assert.ok(plannedPortion(batch, "x", "")!.items.find((i) => /^Egg, whole/.test(i.food.name))!.grams % 52 !== 0);
 });
 import { piecesFor, withPieces, isFitted } from "./planned";

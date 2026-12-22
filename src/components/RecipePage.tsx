@@ -57,11 +57,13 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null, planBlock = null, onBuilder = null }: {
+export function RecipePage({ slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, plannedCount, saved = null, plan = null, planBlock = null, onBuilder = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT385 (0.4.20, board Stories340; AC10, AC17, AC18): the Plate's own Plan block over the PD card; Recipe builder opened from the
   // page: Add steps › (the first step open) and Add a photo (the small box open). A recipe's page only shows and uses the recipe
   planBlock?: ReactNode;
+  // DT386 (0.4.21, AC8): opened from a slot: this meal onto the Plate, for that meal only
+  slotChange?: { label: string; hint: string; go: () => void } | null;
   onBuilder?: ((o: { step?: boolean; box?: boolean }) => void) | null;
   // DT227 (0.3.61, board Stories167): a draft of this recipe saved for later on the Plate
   saved?: { sub: string; go: () => void } | null;
@@ -546,6 +548,10 @@ export function RecipePage({ mealKcal = null, onEdit = null, fromDish = null, on
               is the editor. Two doors into the Plate's Make step: as written, or through the Plate's changes first */}
           {/* DT211 v8 (0.3.53): Cook it as written gave way to Start cooking, in the Steps block */}
           {/* DT385 (AC10): the Plan block over the PD card takes the place of What do you do with it? and Put it on the Plate */}
+          {slotChange && planBlock ? (<>
+            <button className="pill pill-wide rq-slot-change" onClick={slotChange.go}>{slotChange.label}</button>
+            <small className="muted rq-under">{slotChange.hint}</small>
+          </>) : null}
           {!makeAs && onCookIt && planBlock ? null : !makeAs && onCookIt ? (
             /* DT349: What do you do with it? Plan it (new) and Put it on the Plate (it was Change it first). My portion is
                calculated where a day and a meal exist: here once a meal is picked, or on the Plate. */

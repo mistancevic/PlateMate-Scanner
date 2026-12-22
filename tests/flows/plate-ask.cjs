@@ -105,7 +105,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await typed();
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(1200);
   await page.getByText("Lentil soup").first().click(); await page.waitForTimeout(900);
-  await require("./on-plate.cjs")(page); await page.waitForTimeout(900);
+  await require("./on-plate.cjs")(page, { keep: true }); await page.waitForTimeout(900); // DT386: it is the meal of its slot; taken out, the message goes
   s = await st();
   ok(await page.locator(".plate-ask").count() === 0 && s.title === "Lentil soup" && s.meals.some((m) => m.draft && m.title === "Eggs and oats") && /Eggs and oats was on your Plate\. You put Lentil soup on the Plate/.test(await text(".plate-note")), "DT131, changed by DT379: a recipe asks nothing: its own plate, mine is a Draft in My recipes, the message says so");
   // an empty plate: no question

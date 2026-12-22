@@ -15,7 +15,7 @@ import { servingsOf } from "./pilot";
 import * as cooking from "./cooking";
 import { byTheClock, clockFrom, cookedInSlot, keepCook, outWaiting, settlePlan, settleState, slotOfCook, touched } from "./clock";
 import { takeOut as takeOutIn } from "./slotState";
-import { recordOf, followed, secondDish, stillSame } from "./dishes";
+import { recordOf, followed, secondDish, stillSame, dishesOf } from "./dishes";
 import { recipeLangOf, trProblems, offerFrom, TR_V } from "./recipeLang";
 // DT242 (0.3.96): an answer lost on the way, not one the server gave: no signal, or the browser stopped it while away
 const connectionLost = (e: unknown) => { const m = String((e as any)?.message ?? ""), n = String((e as any)?.name ?? ""); return e instanceof TypeError || n === "AbortError" || n === "TimeoutError" || /failed to fetch|load failed|networkerror|network request failed|the internet connection/i.test(m); };
@@ -31,6 +31,7 @@ import { HoldMenu } from "./components/HoldMenu";
 import { CookStrip } from "./components/CookStrip";
 import { startMark, startWait } from "./startTimes";
 import { wholeOnPlate } from "./counted";
+import { placeSlot, plateOfSlot, syncSlot } from "./slotPlate";
 import { drainedOf, libraryId } from "./canned";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, useMemo } from "react";
 import { optAt } from "./parts";
@@ -302,7 +303,7 @@ export default function App() {
     // nothing; "snack" is off the plan, unsized; "meal:<slot>" is that meal of today, sized for it and counted by the plan
     // 0.2.121 (Tester 2, Milan 28 October 15:30): the meal you pick for the plate is kept with the plate, so a reload or the phone
     // dropping the tab in the background never turns your breakfast back into the meal of the clock
-    [pick, setPickState] = useState<string | null>(() => state.pick ?? null),
+    [pickSet, setPickState] = useState<string | null>(() => state.pick ?? null),
     [kind, setKind] = useState<PlateKind>("meal"),
     [plateTaste, setPlateTaste] = useState<import("./dishTaste").PlateTaste | null>(null),
     [usual, setUsualState] = useState<RhythmId[]>(getUsual),
@@ -339,9 +340,9 @@ export default function App() {
     [recordsRead, setRecordsRead] = useState(false),
     // the slots' meals (0.2.2) and the slot a plate is being made for
     [planned, setPlannedState] = useState<Planned>(() => refreshPlanned(getPlanned(), state.meals)),
-    [filling, setFilling] = useState<Filling | null>(null),
+    [fillingSet, setFilling] = useState<Filling | null>(null),
     // the recipe the plate came from (a slot or Recipes, Open), so a new name on the Plate renames it at once
-    [plateRecipeId, setPlateRecipeId] = useState<string | null>(null),
+    [plateRecipeSet, setPlateRecipeId] = useState<string | null>(null),
     // DT174 (0.3.16): Cook it as written, on its way to the Plate's Make step
     [cookNow, setCookNow] = useState(false),
     [goalFocus, setGoalFocus] = useState<"formula" | null>(null),
@@ -761,6 +762,23 @@ export default function App() {
   useEffect(() => {
     setOptions([]);
   }, [state.items, state.goals, limits]);
+  // DT386 (0.4.21, model 3.11): a plate that stands in the plan is that slot's meal wherever I went in between, another tab or the
+  // app closed. Until 0.4.20 a plate planned for another day lost its slot there, and opening the meal again made a second one
+  const slotLink: Filling | null = (() => {
+    const at = state.plannedAt; if (!at || fillingSet || pickSet || state.rb) return null;
+    const sl = planned[at.date]?.[at.slotId] ? slotsOn(lifestyleOf(personal), personal.timesOn, at.date).find((x) => x.id === at.slotId) : undefined;
+    return sl ? { date: at.date, slotId: sl.id, name: sl.name, time: sl.time, dayName: at.date === ymd(new Date()) ? "today" : new Date(`${at.date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long" }), by: "line" } : null;
+  })();
+  const pick = pickSet ?? (slotLink?.dayName === "today" ? `meal:${slotLink.slotId}` : null);
+  const filling = fillingSet ?? (slotLink && slotLink.dayName !== "today" ? slotLink : null);
+  const plateRecipeId = plateRecipeSet ?? (state.plannedAt?.open && !state.plannedAt.add && !state.cook?.inView ? state.plannedAt.open.held.mealId ?? null : null);
+  // the plan changed under the plate: the Plate shows the meal as the plan has it (src/slotPlate.ts)
+  useEffect(() => {
+    const n = syncSlot(state, planned, uid); if (n === state) return;
+    if (!n.plannedAt) { setPickState(null); setFilling(null); }
+    setState((s) => { const x = syncSlot(s, planned, uid); return x === s || x.plannedAt ? x : { ...x, pick: null }; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planned, state.plannedAt, state.cook?.inView, state.rb, state.aside]);
   // DT80: when a recipe changes what it makes, the meals planned from it follow
   useEffect(() => {
     setPlannedState((prev) => { const next = refreshPlanned(prev, state.meals); if (next !== prev) storePlanned(next); return next; });
@@ -2022,7 +2040,7 @@ export default function App() {
     const c = recordOf(s.feedback, s);
     return c ? { name: c.slot?.name ?? "Snack", date: c.slot?.date ?? ymd(new Date(c.createdAt)), how: "eaten" } : null;
   };
-  const startNewPlate = (x: { did: Did; dish?: string; join?: Ingredient[]; kind?: KeptPlate["kind"] }) => {
+  const startNewPlate = (x: { did: Did; dish?: string; join?: Ingredient[]; kind?: KeptPlate["kind"]; quiet?: boolean }) => {
     const now = new Date().toISOString(), id = uid(), had = state.cook?.inView ? (state.cook.free?.items?.length ?? 0) > 0 : state.items.length > 0;
     setState((s0) => { const s = s0.cook?.inView ? cooking.swapOut(s0) : s0; return startNew(s, { ...x, meal: s.items.length ? inMealNow(s) : null, recipeId: plateRecipeId, now, newId: () => id }); });
     setPlateAsk(null);
@@ -2574,7 +2592,8 @@ export default function App() {
     photoCheck: photoCheck ? { items: photoCheck.items, add: photoCheck.land } : null,
     startNewPlate, putTogether: () => {
       const o = state.oldPlate; if (!canTogether(o)) return;
-      setState(together); if (!filling) setPickState(o!.back.pick ?? null); setPlateRecipeId(o!.back.recipeId ?? null); setPlateKey((k) => k + 1); setStep("in");
+      const inSlot = !!state.plannedAt?.open; // DT386: my foods join the meal of that slot
+      setState(together); if (!inSlot) { if (!filling) setPickState(o!.back.pick ?? null); setPlateRecipeId(o!.back.recipeId ?? null); } setPlateKey((k) => k + 1); setStep("in");
     },
     plateAsk, answerPlateAsk: (how: "add" | "new" | "photo" | null) => { const x = plateAsk; setPlateAsk(null); if (x && how) x.apply(how); },
     saveIdea: (meal: Meal, photo: string | null, slot?: { date: string; slotId: string } | null) => {
@@ -2728,6 +2747,8 @@ export default function App() {
       const t = title.trim(); if (!t) return;
       // DT385: in Recipe builder the name is the recipe's; my plate's recipe and slot are not touched
       if (stateRef.current.rb) { const id = stateRef.current.builder?.recipeId; if (id && stateRef.current.meals.some((m) => m.id === id && m.title !== t)) screenProps.renameMeal(id, t); return; }
+      // DT386 (model 3.11): in a slot a change is for that meal only, its name too; the recipe keeps its own
+      if (stateRef.current.plannedAt?.open) return;
       if (plateRecipeId && state.meals.some((m) => m.id === plateRecipeId && m.title !== t)) screenProps.renameMeal(plateRecipeId, t);
       if (filling) setPlannedState((prev) => { const m = prev[filling.date]?.[filling.slotId]; if (!m || m.title === t) return prev; const next = withPlanned(prev, filling.date, filling.slotId, { ...m, title: t }); storePlanned(next); return next; });
     },
@@ -2735,10 +2756,12 @@ export default function App() {
     renameMeal: (id: string, title: string) => {
       const t = title.trim(); if (!t) return;
       setState((s) => ({ ...s, meals: s.meals.map((m) => (m.id === id ? { ...m, title: t } : m)) }));
+      // DT386: a meal I named myself in its slot keeps my name
+      const old = stateRef.current.meals.find((m) => m.id === id)?.title, its = (m: { mealId?: string; title: string }) => m.mealId === id && m.title !== t && (!old || m.title === old);
       let next = planned, changed = false;
-      for (const [date, day] of Object.entries(planned)) for (const [slot, m] of Object.entries(day)) if (m.mealId === id && m.title !== t) { next = withPlanned(next, date, slot, { ...m, title: t }); changed = true; }
+      for (const [date, day] of Object.entries(planned)) for (const [slot, m] of Object.entries(day)) if (its(m)) { next = withPlanned(next, date, slot, { ...m, title: t }); changed = true; }
         // 0.3.157: a dish of a meal that holds more than one takes the new name too
-        else if (m.dishes?.some((d) => d.mealId === id && d.title !== t)) { const ds = m.dishes.map((d) => (d.mealId === id ? { ...d, title: t } : d)); next = withPlanned(next, date, slot, { ...m, dishes: ds, title: dishTitle(ds) }); changed = true; }
+        else if (m.dishes?.some(its)) { const ds = m.dishes.map((d) => (its(d) ? { ...d, title: t } : d)); next = withPlanned(next, date, slot, { ...m, dishes: ds, title: dishTitle(ds) }); changed = true; }
       if (changed) { storePlanned(next); setPlannedState(next); }
     },
     // from the latest state, so several fills in one go (Put them in the plan, 0.2.4) all land
@@ -2767,6 +2790,23 @@ export default function App() {
       setState((s) => cookedInSlot(s, entry, card, { slot, live, mine, now }).state);
       if (slot && r.entry) screenProps.fill(slot.date, slot.slotId, r.entry);
       return r.cardId;
+    },
+    // DT386 (0.4.21, board Stories346; model 3.11, R11): a tap on a meal of my day opens that meal on the Plate, not a copy of it. It is
+    // there already: the same plate, and nothing is said. Another plate is there: it is kept as ever, and Chef Mealan says where
+    openInSlot: (date: string, slotId: string): boolean => {
+      const held = planned[date]?.[slotId]; if (!held || held.skipped || held.settled || !(held.items?.length)) return false;
+      const s = stateRef.current, at = s.plannedAt, own = !s.cook?.inView && !s.rb && !s.aside && !!at && at.date === date && at.slotId === slotId && s.items.length > 0;
+      if (!own || (at!.add && !s.photo)) {
+        if (!own) startNewPlate({ did: "dish", dish: held.title, join: plateOfSlot(held, s.meals, uid).map((i) => ({ ...i, id: uid() })), quiet: true });
+        const had = dishesOf(s.feedback, date, slotId, null).length;
+        setState((x) => placeSlot(x, { date, slotId }, held, had, uid));
+        // taken out of its slot again, it is still that recipe on the Plate
+        setPlateRecipeId(held.mealId && s.meals.some((m) => m.id === held.mealId) ? held.mealId : null); setPlateKey((k) => k + 1); setKind("meal");
+      }
+      const today = date === ymd(new Date());
+      setFilling(null); setPickState(today ? `meal:${slotId}` : null); setState((x) => ({ ...x, pick: today ? `meal:${slotId}` : null }));
+      setMomentState("regular"); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey");
+      return true;
     },
     // DT379 (0.4.14, AC10): a meal from Plan onto the Plate: a plate of its own at once, the plate before kept. A slot with no
     // meal yet (Add what you ate) keeps it too; until 0.4.13 that emptied the plate with no word

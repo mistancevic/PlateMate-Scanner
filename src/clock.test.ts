@@ -6,13 +6,14 @@ import assert from "node:assert/strict";
 import { byTheClock, cookedInSlot, keepCook, outWaiting, settlePlan, settleState, slotOfCook, touched, sameShare } from "./clock";
 import { changes, merge, forgetLost, type Known, type Remote, type Up, type Del } from "./records";
 import { outOfSlot, slotMeals, takeOut } from "./slotState";
-import { dishItems, refreshPlanned, withDish, withPlanned, type Planned } from "./planned";
+import { dishItems, fromMeal, refreshPlanned, withDish, withPieces, withPlanned, type Planned } from "./planned";
+import { entryOfPlate, openOf, placeSlot, recordFollows, syncSlot } from "./slotPlate";
 import { aggregate, parseState, openState, type PilotState } from "./pilot";
 import { changeCard } from "./pastMeal";
 import { dayLog } from "./today";
 import { dayLineOf } from "./dayLines";
 import { atMeal } from "./plateMode";
-import { followed } from "./dishes";
+import { followed, stillSame } from "./dishes";
 import { kitchenMark } from "./recipeMark";
 
 const food = (id: string, name: string, calories: number, protein: number): any => ({ id, name, brand: "", basis: "100g", source: "manual", notes: "", reviewedAt: "2026-11-01", readyToEat: true, calories, protein, fats: null, carbs: null, fiber: null });
@@ -246,4 +247,34 @@ test("cooked on one phone, the second one shows it as planned and counts it at i
   const b = phone(acc, base()); b.sync(iso("19:05")); assert.deepEqual(slotMeals(b.s.feedback, null, D, "dinner").map((x) => [x.kind, x.title, (x as any).only]), [["planned", "Salmon & Rice", true]]);
   b.clock(at("20:00")); b.sync(iso("20:01")); a.clock(at("20:02")); a.sync(iso("20:03")); b.sync(iso("20:04"));
   for (const x of [a, b]) assert.deepEqual([x.s.feedback.length, eats(x.s).length], [1, 1]);
+});
+
+// ---- DT386 (0.4.21, board Stories346; product model 3.11): a meal opened from its slot, against the account
+const pot = (): any => ({ id: "r-pot", title: "Salmon pot", items: [it("o1", salmon, 600), it("o2", rice, 800)], portion: 350, makes: { n: 4, unit: "portions" }, savedAt: iso("09:00"), steps: ["Bake it"] });
+const old = (): any => ({ id: "d1", title: "Salmon & Rice", items: [it("x1", salmon, 150), it("x2", rice, 200)], portion: 350, savedAt: iso("09:00"), steps: [], draft: true });
+const entryPot = (n = 1) => withPieces(fromMeal(pot(), "mine"), n), sl = { date: D, slotId: "dinner" };
+let ix = 0; const nid = () => `nx${ix++}`;
+test("DT386: an account stored by 0.4.20, its Drafts too: opening a dinner writes nothing; my change is in the plan, and in the record once it counts", () => {
+  const acc = account(); acc.write([pot(), old()].map((d) => ({ kind: "recipes" as const, id: d.id, data: d, at: iso("09:00") })) as Up[], []);
+  const before = JSON.stringify(acc.read()), a = phone(acc, base(), { [D]: { dinner: entryPot() } }); a.sync(iso("10:00")); assert.equal(a.s.meals.length, 2);
+  for (const t of ["10:01", "10:02"]) { a.s = placeSlot(a.s, sl, a.plan[D].dinner, 0, nid); assert.deepEqual(a.sync(iso(t)), { ups: 0, dels: 0 }); }
+  assert.equal(JSON.stringify(acc.read()), before, "opened twice: the account is as it was, the Draft of 0.4.20 is there");
+  const items = a.s.items.map((i) => (i.food.id === "f-rice" ? { ...i, grams: 250 } : i)), mine = entryOfPlate(a.plan[D].dinner, items, "Salmon pot", a.s.meals);
+  a.s = { ...a.s, items, plannedAt: { ...a.s.plannedAt!, open: openOf(mine, { items, title: "Salmon pot" }, true) } }; a.plan = withPlanned(a.plan, D, "dinner", mine);
+  assert.deepEqual(a.sync(iso("10:10")), { ups: 0, dels: 0 }); assert.equal(JSON.stringify(acc.read()), before, "the recipe is not touched");
+  // the app closed and opened: the plate is still that meal, nothing is set aside
+  const o = openState(JSON.stringify(a.s)); assert.equal(o.aside.length, 0); assert.equal(JSON.stringify(o.state!.plannedAt), JSON.stringify(a.s.plannedAt)); assert.equal(syncSlot(o.state!, refreshPlanned(a.plan, o.state!.meals, D), nid), o.state);
+  a.clock(at("20:01")); assert.deepEqual(a.sync(iso("20:02")), { ups: 1, dels: 0 });
+  assert.equal(a.s.plannedAt, undefined); assert.equal(a.s.recorded!.live, true); assert.equal(a.s.recorded!.slotMeal, true); assert.ok(stillSame(a.s.items, a.s.feedback.find((f) => f.id === a.s.recorded!.cardId)), "the Plate goes on into it");
+  const b = phone(acc, base()); b.sync(iso("20:05")); const f = eats(b.s)[0];
+  assert.deepEqual([f.meal.items.map((i) => Math.round(i.grams)), f.own, f.recipeId, b.s.meals.length], [[150, 250], true, "r-pot", 2]);
+  assert.equal(openState(JSON.stringify(b.s)).state!.feedback[0].own, true);
+});
+test("DT386: cooked before its time and changed after: the account's record has my foods, once, on both phones", () => {
+  const acc = account(), s0 = base({ meals: [pot()] }), c = cookedInSlot(s0, entryPot(), { ...cooked(), recipeId: "r-pot", meal: { ...pot(), id: "mm" } } as any, { slot: slotD, now: at("18:00") }), a = phone(acc, c.state, { [D]: { dinner: c.entry! } }); a.sync(iso("18:01"));
+  assert.equal(a.plan[D].dinner.kcal, entryPot().kcal, "the cook made 4, my dinner is one of them");
+  a.s = placeSlot(a.s, sl, a.plan[D].dinner, 0, nid); const items = a.s.items.map((i) => (i.food.id === "f-rice" ? { ...i, grams: 90 } : i)), mine = entryOfPlate(a.plan[D].dinner, items, "Salmon pot", a.s.meals);
+  assert.equal(mine.cooked, a.plan[D].dinner.cooked); a.plan = withPlanned(a.plan, D, "dinner", mine); a.s = recordFollows(a.s, mine); a.last = iso("18:20"); a.sync(iso("18:20"));
+  const b = phone(acc, base()); b.sync(iso("18:30")); a.clock(at("20:01")); a.sync(iso("20:02")); b.sync(iso("20:03"));
+  for (const x of [a, b]) assert.deepEqual([x.s.feedback.length, eats(x.s).length, eats(x.s)[0].meal.items.map((i) => Math.round(i.grams))], [1, 1, [150, 90]]);
 });

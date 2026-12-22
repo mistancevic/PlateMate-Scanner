@@ -46,7 +46,7 @@ const U = "http://127.0.0.1:3241";
   const toMade = async () => {
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(500);
     await require("./recipe-in.cjs")(page, { link: fritters.url, read: true });
-    await require("./recipe-in.cjs").toPlate(page, { keep: true }); await page.waitForTimeout(1200);
+    await require("./recipe-in.cjs").toPlate(page); // changed by DT386 (0.4.21): from its slot it is one portion; the whole recipe is this walkthrough's subject await page.waitForTimeout(1200);
     // changed by DT312 (0.3.201): the one cook, Cooked ›, I ate it › on Today, which logs one of them; how many you ate is
     // asked on the meal's page, How was it? ›
     whole = Number((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.reduce((s, i) => s + (i.food.calories * i.grams) / 100, 0))).toFixed(0));
@@ -85,7 +85,7 @@ const U = "http://127.0.0.1:3241";
     ok(await ask.count() === 0 && await page.getByRole("group", { name: "How many did you eat?" }).count() === 1, "How many I ate goes back to the count");
     await page.locator(".pm-save-changes").click(); await page.waitForTimeout(500);
     await page.getByRole("alertdialog", { name: "A big meal" }).getByRole("button", { name: "Yes, all 12" }).click(); await page.waitForTimeout(1000);
-    { const c2 = await cards(); /* yesterday: the 2, and the one that stood in its dinner slot (DT385) */ ok(c2.length === 3 && c2.some((k) => Math.abs(k - whole) <= 3), "Yes, all 12 saves it: nothing is blocked: " + c2.join(", ")); }
+    { const c2 = await cards(); /* yesterday: the 2 */ ok(c2.length === 2 && c2.some((k) => Math.abs(k - whole) <= 3), "Yes, all 12 saves it: nothing is blocked: " + c2.join(", ")); }
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);
   } catch (e) { ok(false, "ran to the end: " + e.message.split("\n")[0]); }
   finally { await b.close(); server.kill(); }

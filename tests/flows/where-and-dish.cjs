@@ -41,7 +41,7 @@ seed.items = [];
   await page.goto("http://127.0.0.1:3194/"); await page.waitForTimeout(900);
   // the dish: lunch opens the Plate with sarma as one row, 1 of 8
   await page.locator(".today-row").filter({ hasText: /^Lunch, .*Sarma/ }).first().locator(".today-row-text").click(); await page.waitForTimeout(600); // changed by DT373: the meal's row
-  if (await page.locator(".rq-slot").count()) { await page.locator(".rq-slot").getByRole("button", { name: "Change it on the Plate" }).click(); await page.waitForTimeout(600); }
+  await page.locator(".rq-slot-change").click(); await page.waitForTimeout(900); // changed by DT386 (0.4.21): the button is on the page itself
   ok(await page.locator(".dish-row").count() === 1 && /1 of 8/.test(await page.locator(".dish-portions").textContent()), "the recipe is one row, 1 of 8 portions");
   ok(/^Lunch\s/.test((await page.locator(".plan-line").innerText()).trim().replace(/^\s*plan\s*/i, "")) && !/A dish/.test(await page.locator(".plan-line").innerText()) && await page.locator(".plan-line .plan-line-x").count() === 0, "changed by DT308.1 and B150: the line says the meal and its day, with no X; it no longer names A dish (the dish is a row of the plate)");
   const kcalOf = async () => { const t = await page.locator(".readout .rd-rows").first().textContent(); const m = t.match(/([\d,.]+)\s*kcal/); if (!m) throw new Error("no kcal in: " + t); return Number(m[1].replace(/[,.]/g, "")); };
@@ -60,7 +60,9 @@ seed.items = [];
   // from Recipes, Make it (0.2.5+r11, R10): the dish again, a side next to it; Fit moves the side, never the recipe
   await page.getByRole("button", { name: /^Recipes$/ }).first().click(); await page.waitForTimeout(500);
   await page.locator(".recipe-tile").first().click(); await page.waitForTimeout(500);
-  await require("./on-plate.cjs")(page); await page.waitForTimeout(600);
+  // changed by DT386 (0.4.21): Lunch was that dish; planned again for a slot from the recipe's page, it is one portion there (its count, 1 of 8)
+  { const day = await page.evaluate(() => { const k = "chefmealan-planned", p = JSON.parse(localStorage.getItem(k)), d = Object.keys(p)[0], { settled, ...m } = p[d].lunch, t = new Date(`${d}T12:00:00`); t.setDate(t.getDate() + 1); const n = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; p[n] = { dinner: m }; localStorage.setItem(k, JSON.stringify(p)); return String(t.getDate()); });
+    await page.goto("http://127.0.0.1:3194/plan"); await page.waitForTimeout(1200); await page.locator(".day-strip button").filter({ hasText: new RegExp(`\\b${day}$`) }).first().click(); await page.waitForTimeout(500); await page.locator(".plan-slot-set").first().click(); await page.waitForTimeout(900); await page.locator(".rq-slot-change").click(); await page.waitForTimeout(1200); }
   await (await require("./more.cjs")(page)).fill("Skyr"); await page.waitForTimeout(300); // DT308 Release 2 (0.3.155): found under + Add more to your plate
   await page.locator(".row-food", { hasText: "Skyr" }).first().getByRole("button").click(); await page.waitForTimeout(300);
   await click(/^(Fit to my target|Make it an? \w+)$/); await page.waitForTimeout(1200);

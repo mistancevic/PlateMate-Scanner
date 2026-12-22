@@ -17,4 +17,7 @@ export function liveStatus(set: { date: string; time: string | null } | null, to
 // selected can take the plate out again; add: the plate is one more dish next to what was there
 // had: how many dishes were already eaten in that meal when the plate was planned; one more since then means Today's
 // question was answered, so the plate is no longer the plan's
-export type PlannedAt = { date: string; slotId: string; was: import("./planned").PlannedMeal | null; add?: true; had: number };
+export type PlannedAt = { date: string; slotId: string; was: import("./planned").PlannedMeal | null; add?: true; had: number;
+  // DT386 (0.4.21): the plate is a meal of the plan, opened from its slot: the meal as it was then, the plate as the
+  // plan has it, and what the plan holds of it (src/slotPlate.ts). slot: it came from its slot, so it needs no copy in My recipes
+  open?: { held: import("./planned").PlannedMeal; sig: string; entry: string; title: string; slot?: true } };

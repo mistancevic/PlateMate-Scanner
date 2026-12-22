@@ -1,6 +1,6 @@
 {
-  "release": "0.4.20",
-  "at": "2026-12-21T22:31:58.646Z",
+  "release": "0.4.21",
+  "at": "2026-12-22T12:38:42.798Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -2337,26 +2337,6 @@
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
-      "id": "screen.recipes.slotByThePlanToday",
-      "kind": "screen",
-      "key": "recipes.slotByThePlanToday",
-      "en": "{meal}, {time} · by the plan · today",
-      "forms": "plain",
-      "slots": [
-        "meal",
-        "time"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "{meal}, {time} · po planu · danas",
-      "de": "{meal}, {time} · nach Plan · heute",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900062,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
       "id": "screen.recipes.slotPlannedNotAdded",
       "kind": "screen",
       "key": "recipes.slotPlannedNotAdded",
@@ -2375,27 +2355,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900063,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.recipes.slotInThePlan",
-      "kind": "screen",
-      "key": "recipes.slotInThePlan",
-      "en": "{day}'s {meal}, {time} · in the plan",
-      "forms": "plain",
-      "slots": [
-        "day",
-        "meal",
-        "time"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "{day}, {meal}, {time} · u planu",
-      "de": "{day}, {meal}, {time} · im Plan",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900064,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
@@ -6852,80 +6811,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900319,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plan.mealSheetHead",
-      "kind": "screen",
-      "key": "plan.mealSheetHead",
-      "en": "{day}, {meal}, {time}",
-      "forms": "plain",
-      "slots": [
-        "day",
-        "meal",
-        "time"
-      ],
-      "area": "Plan",
-      "where": "Plan",
-      "sr": "{day}, {meal}, {time}",
-      "de": "{day}, {meal}, {time}",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900320,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plan.starterAmount",
-      "kind": "screen",
-      "key": "plan.starterAmount",
-      "en": "Chef Mealan's starter, {amount}. These are the foods to weigh.",
-      "forms": "plain",
-      "slots": [
-        "amount"
-      ],
-      "area": "Plan",
-      "where": "Plan",
-      "sr": "Osnovno jelo od Chef Mealana, {amount}. Ovo su namirnice za merenje.",
-      "de": "Startgericht von Chef Mealan, {amount}. Das sind die Lebensmittel zum Abwiegen.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900321,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plan.starterOnePortion",
-      "kind": "screen",
-      "key": "plan.starterOnePortion",
-      "en": "Chef Mealan's starter, one portion. These are the foods to weigh.",
-      "forms": "plain",
-      "slots": [],
-      "area": "Plan",
-      "where": "Plan",
-      "sr": "Osnovno jelo od Chef Mealana, jedna porcija. Ovo su namirnice za merenje.",
-      "de": "Startgericht von Chef Mealan, eine Portion. Das sind die Lebensmittel zum Abwiegen.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900322,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plan.chefMealanSEstimate",
-      "kind": "screen",
-      "key": "plan.chefMealanSEstimate",
-      "en": "Chef Mealan's estimate",
-      "forms": "plain",
-      "slots": [],
-      "area": "Plan",
-      "where": "Plan",
-      "sr": "Procena od Chef Mealana",
-      "de": "Schätzung von Chef Mealan",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900323,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
@@ -57117,27 +57002,6 @@
       "at": "2026-12-19T18:15:45.026Z"
     },
     {
-      "id": "screen.recipes.plannedForHint",
-      "kind": "screen",
-      "key": "recipes.plannedForHint",
-      "en": "Planned for {day}'s {meal}. Change the foods or amounts for that day; the recipe stays as it is. It counts once its time has passed.",
-      "forms": "plain",
-      "slots": [
-        "day",
-        "meal"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "enBefore": "Planned for {day}'s {meal}. Change the foods or amounts for that day; the recipe stays as it is. Make it and I ate it come on {day}, on Today.",
-      "sr": "Isplanirano za: {day}, {meal}. Promeni namirnice ili količine za taj dan; recept ostaje kakav jeste. Računa se kad prođe vreme tog obroka.",
-      "de": "Geplant für {day}, {meal}. Ändere die Lebensmittel oder Mengen für diesen Tag; das Rezept bleibt, wie es ist. Es zählt, sobald die Zeit der Mahlzeit vorbei ist.",
-      "checked": true,
-      "beta": true,
-      "release": "0.4.19",
-      "order": 900000,
-      "at": "2026-12-20T15:19:00.399Z"
-    },
-    {
       "id": "screen.make.plannedNotEatenOnIts",
       "kind": "screen",
       "key": "make.plannedNotEatenOnIts",
@@ -57982,6 +57846,26 @@
       "release": "0.4.20",
       "order": 900004,
       "at": "2026-12-21T22:31:58.646Z"
+    },
+    {
+      "id": "screen.recipes.changeOnlyHint",
+      "kind": "screen",
+      "key": "recipes.changeOnlyHint",
+      "en": "For {day}'s {meal} only. The recipe stays as it is.",
+      "forms": "plain",
+      "slots": [
+        "day",
+        "meal"
+      ],
+      "area": "Recipes",
+      "where": "Recipes",
+      "sr": "Samo za: {day}, {meal}. Recept ostaje kakav jeste.",
+      "de": "Nur für {day}, {meal}. Das Rezept bleibt, wie es ist.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.21",
+      "order": 900000,
+      "at": "2026-12-22T12:38:42.798Z"
     }
   ]
 }
