@@ -56,18 +56,22 @@ export function openRb(s0: PilotState, m: Meal, b: Builder, x: { now: string; ne
   const b2: Builder = m.id && !b.recipeId ? { ...b, recipeId: m.id, ...(m.draft ? { own: true } : {}) } : m.draft && b.recipeId === m.id ? { ...b, own: true } : b;
   const b3: Builder = m.id && !b2.was && m.items.length ? { ...b2, was: foodsOnly(m.items) } : b2;
   const n = plateOfRecipe(base, m, b3, x.newId);
-  return { ...n, draftId: undefined, rb: { plate: waiting, at: x.now }, rbBack: undefined };
+  // the herbs of Chef Mealan's dish (for cooking, not counted) are part of the recipe: shown here, and named to him for the steps
+  const herbs = m.cooking?.length ? { cooking: [...m.cooking], cookingFor: n.items.map((i) => i.food.id) } : {};
+  return { ...n, ...herbs, draftId: undefined, rb: { plate: waiting, at: x.now }, rbBack: undefined };
 }
 // Make a recipe ›: the plate's name, photo, foods and amounts, the first step open. A copy: the plate is not moved or changed
-export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => string; name: string }): PilotState {
+export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => string; name: string; chef?: Pick<Meal, "kitchen" | "byChef"> }): PilotState {
   const items = structuredClone(s.items).filter((i) => i.grams > 0).map((i) => ({ ...i, est: undefined, locked: false, dish: undefined }));
   const photo = s.platePhoto ?? (s.photo && s.photo.who !== "idea" && !s.photo.image.startsWith("pf:") ? s.photo.image : undefined);
   // a photo of one portion already said how many the plate makes (B152, 0.3.216): that count goes with the recipe, as Save it
   // kept it until 0.4.19; it is no guess from the weight, so it stays until I change it
   const part = s.photo?.joined ? s.photo.part : undefined;
-  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
+  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...(s.cooking?.length ? { cooking: s.cooking } : {}), ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
   // the tap on Make a recipe › is the ask: the recipe is in My recipes at once
-  return saveRb(openRb(s, m, { door: "plate", from: plateSigOf(s), step: true }, x), x.now, x.newId);
+  const n = saveRb(openRb(s, m, { door: "plate", from: plateSigOf(s), step: true }, x), x.now, x.newId), id = n.builder?.recipeId;
+  // a dinner Chef Mealan made keeps his kitchen and who made it, as How was it? keeps them
+  return x.chef && id ? { ...n, meals: n.meals.map((y) => (y.id === id ? { ...y, ...x.chef } : y)) } : n;
 }
 // the plate a recipe was made from, by its foods: the Recipe row then says it is in My recipes
 export const plateSigOf = (s: Pick<PilotState, "items">) => s.items.filter((i) => i.grams > 0).map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
@@ -90,9 +94,12 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
     const id = newId();
     const m = recipeOfPlate(s, { id, savedAt: now, ...(b.dish ? { fromMeal: { key: b.dish.key, title: b.dish.title } } : {}), ...(b.door === "plate" && b.from ? { fromPlate: b.from } : {}) } as Meal, auto);
     if (!m) return s;
+    if (s.cooking?.length) m.cooking = [...s.cooking];
     return { ...s, meals: [m, ...s.meals], builder: { ...b, recipeId: id, own: true } };
   }
   const m = recipeOfPlate(s, target, auto); if (!m) return s;
+  // a herb I took out here goes from the recipe; a list the screen let go of (another food) changes nothing in it
+  if (s.cooking && !foodsDiffer(target.items, m.items)) m.cooking = s.cooking.length ? [...s.cooking] : undefined;
   if (!b.own) {
     // a recipe stored by 0.4.19 with changes on the Plate never saved: a copy, never over the recipe (data first)
     const fork = b.copy ? !sameRecipe(target, m) : foodsDiffer(target.items, m.items);
@@ -124,7 +131,7 @@ const asOpened = (m: Meal, was?: Ingredient[]): Meal => {
   return { ...m, items, portion: m.makes ? Math.max(1, Math.round(total / m.makes.n)) : total };
 };
 // a step's photos changed is a change too, and a tenth of a gram (recipeSig does not hold them)
-const picsSig = (m: Meal) => JSON.stringify([m.items.map((i) => Math.round(i.grams * 10)), (m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
+const picsSig = (m: Meal) => JSON.stringify([m.cooking ?? [], m.items.map((i) => Math.round(i.grams * 10)), (m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
 // R4: Update keeps the recipe's other parts; steps written anew drop the marks that belonged to the old ones
 const stepsFollow = (was: Meal, now: Meal): Meal => (JSON.stringify(was.steps ?? []) === JSON.stringify(now.steps ?? []) ? now : { ...now, stepMarks: undefined, moves: undefined, stepParts: undefined, stepsFor: undefined });
 export const kindOf = (s: PilotState) => (s.builder?.recipeId ? s.meals.find((m) => m.id === s.builder!.recipeId)?.kind : undefined);

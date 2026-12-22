@@ -277,7 +277,7 @@ export interface AppApi {
   openBuilder: (m: import("../pilot").Meal, b: import("../plateRecipe").Builder) => void;
   // DT385 (0.4.20): Make a recipe › on the Plate (a copy of my plate in Recipe builder); Done in Recipe builder; Recipe builder is
   // what the screen shows
-  makeRecipe: (name: string) => void; doneRb: () => void; rbOn: boolean;
+  makeRecipe: (name: string, chef?: Pick<Meal, "kitchen" | "byChef">) => void; doneRb: () => void; rbOn: boolean;
   prepareFromRb: () => void; deleteFromRb: () => void; rbDelete: string | null; takeRbDelete: () => void;
   // DT363 (0.4.0): a start from Add a recipe (New recipe, Screenshot, Link); Screenshot and Link wait here for Recipes, once
   startRecipe: (st: import("../components/RecipeAddMenu").RecipeStart) => void;

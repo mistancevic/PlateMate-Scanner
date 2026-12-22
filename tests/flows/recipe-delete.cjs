@@ -91,7 +91,7 @@ const U = "http://127.0.0.1:3214";
   ok(html === 410, "The page itself says taken down");
 
   // IM22b: the cookie, only yours: no ticks. Then live, with the page kept: the page stays live
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...s, items: [], title: "", portion: null, fromRecipe: undefined, optional: undefined, leftOut: undefined })); });
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...s, items: [], title: "", portion: null, fromRecipe: undefined, optional: undefined, leftOut: undefined })); localStorage.removeItem("chefmealan-planned"); }); // DT385: and Dinner is free for the next one
   await page.setExtraHTTPHeaders({ "X-Forwarded-For": "10.50.1.2" }); // the server answers only so many requests a minute from one place
   await readIn(cookie);
   await openRecipe("Choc chip cookie");

@@ -1565,7 +1565,7 @@ export function JourneyScreen(p: AppApi) {
     const pr = rec ?? state.meals.find((m) => (p.filling?.mealId ? m.id === p.filling.mealId : !!state.title && m.title === state.title) && m.items.length > 0);
     return !!rec || (pr?.steps?.length ?? 0) > 0 || partsOf(its).length > 0 || cooksPlate(its);
   };
-  const plateMealNow = (): Meal => ({ id: "plate", title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), items, portion: aggregate(items).weight ?? 0, savedAt: new Date().toISOString(), ...(state.cooking?.length ? { cooking: state.cooking } : {}) });
+  const plateMealNow = (): Meal => ({ id: "plate", title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), items, portion: aggregate(items).weight ?? 0, savedAt: new Date().toISOString(), ...(state.cooking?.length ? { cooking: state.cooking } : {}), ...(p.rbOn && state.makes ? { makes: state.makes } : {}) });
   function startPlateSteps(force = false) {
     if (!cooksPlate(items)) return;
     const sig = plateSig(items);
@@ -2072,6 +2072,7 @@ export function JourneyScreen(p: AppApi) {
   // DT385 (0.4.20, AC5): the last row of the Plate, in the Plan row's look (the whole row is the tap; its button is what a screen
   // reader and a keyboard reach, as in the Plan block). A plate that is a recipe of mine (put on the Plate, or
   // made into one here) says so, with Open › to the recipe's page; my changed portion of a recipe says the recipe stays as it is
+  const chefMadeOf = () => (madeBy ? { kitchen: madeBy.kitchen, byChef: { kitchen: madeBy.kitchen, meal: mealWord, around: aroundSaved(madeBy.from.filter((i) => !isDrink(i.food)).map((i) => i.food.name)), at: new Date().toISOString() } } : undefined);
   const recipeRow = (() => {
     const one = items.length > 0 && items.every((i) => i.dish && i.dish.id === items[0].dish!.id) ? items[0].dish!.id : null;
     const srcId = p.plateRecipeId ?? state.fromRecipe ?? one;
@@ -2084,7 +2085,7 @@ export function JourneyScreen(p: AppApi) {
           <button type="button" className="recipe-row-go">{w("rbuild.open")}</button>
         </div>); }
     return (
-      <div className="recipe-row rr-empty" onClick={() => p.makeRecipe(plateTitle())}>
+      <div className="recipe-row rr-empty" onClick={() => p.makeRecipe(plateTitle(), chefMadeOf())}>
         <div className="rr-text"><b className="rr-name">{w("rbuild.recipe")}</b><small className="rr-gives">{w("rbuild.recipeGives")}</small></div>
         <button type="button" className="recipe-row-go">{w("rbuild.makeARecipe")}</button>
       </div>);

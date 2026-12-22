@@ -207,3 +207,13 @@ test("Data first: a Draft of 0.4.19 opened in Recipe builder stays a Draft when 
   const done = doneRbState(s, NOW, newId).meals;
   assert.deepEqual([done.length, done[0].id, done[0].draft, done[0].steps, done[0].makes, done[0].savedAt], [1, "d1", undefined, ["Boil."], { n: 2, unit: "portions" }, d.savedAt]);
 });
+
+test("a dinner Chef Mealan made becomes a recipe with his herbs, his kitchen and who made it; a herb taken out goes from it", () => {
+  const chef = { kitchen: "Italian", byChef: { kitchen: "Italian", meal: "dinner", around: "chicken breast", at: NOW } };
+  const s = openRbFromPlate(base({ items: [it("a", rice, 200)], cooking: ["oregano", "salt"], cookingFor: [rice.id] }), { ...x, name: "Rice dinner", chef });
+  assert.deepEqual([s.cooking, s.meals[0].cooking, s.meals[0].kitchen, s.meals[0].byChef?.around], [["oregano", "salt"], ["oregano", "salt"], "Italian", "chicken breast"]);
+  const t = saveRb({ ...s, cooking: ["salt"] }, NOW, newId);
+  assert.deepEqual([t.meals.length, t.meals[0].cooking, t.meals[0].byChef?.around], [1, ["salt"], "chicken breast"]);
+  const back = openRb(closeRb(t, NOW, newId), t.meals[0], { door: "edit", recipeId: t.meals[0].id }, x);
+  assert.deepEqual([back.cooking, closeRb(back, NOW, newId).meals], [["salt"], t.meals]);
+});

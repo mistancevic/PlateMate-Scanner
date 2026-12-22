@@ -3,6 +3,7 @@
 // the kitchen line and its three dishes, Another and Undo, the taste kept and sent to Chef Mealan, and for the steps, the
 // checks on the draft, the one retry with the reason, and the steps kept with the recipe's own amounts.
 // 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): a recipe with no steps has one door on its page, Add steps ›; Draft the steps with Chef Mealan is in Recipe builder, where the draft is kept as it comes and every word can be changed.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -73,18 +74,21 @@ const U = "http://127.0.0.1:3205";
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
   await page.locator(".recipe-tile").filter({ hasText: "High protein crepes" }).click(); await page.waitForTimeout(500);
   const steps = page.locator(".rq-steps");
-  ok(await steps.getByRole("button", { name: "Draft the steps with Chef Mealan" }).count() === 1 && await steps.getByRole("button", { name: "Write my own" }).count() === 1, "CH5: no steps yet: Draft the steps with Chef Mealan, or Write my own");
-  await steps.getByRole("button", { name: "Draft the steps with Chef Mealan" }).click(); await page.waitForTimeout(900);
+  ok(await steps.locator(".rb-add-steps").count() === 1, "CH5, DT385 AC18: no steps yet: Add steps › on the page");
+  await steps.locator(".rb-add-steps").click(); await page.waitForTimeout(1200);
+  const rbs = page.locator(".rb-steps"), stored = async () => JSON.parse(await page.evaluate(() => localStorage.getItem("platemate-pilot-v1"))).meals[0].steps;
+  ok(await rbs.getByRole("button", { name: "Draft the steps" }).count() === 1 && await rbs.locator(".st-field").count() === 1, "CH5: in Recipe builder: write my own in the first row, or Draft the steps with Chef Mealan");
+  ok(!(await stored())?.length, "CH5: nothing is saved before he answers");
+  await rbs.getByRole("button", { name: "Draft the steps" }).click(); await page.waitForTimeout(900);
   ok(sent.length === 2 && sent[0].title === "High protein crepes" && sent[0].items.map((i) => i.grams).join() === "200,500,180,50" && sent[0].kitchens.join() === "Balkan,Italian" && !sent[0].failed, "CH5: Chef Mealan gets the title, the foods in order with their amounts, and the kitchens");
   ok(/no step names mascarpone/.test(sent[1].failed || ""), "CH5: the draft that left a food out goes back once, with why: " + sent[1].failed);
-  ok(/Drafted by Chef Mealan from your foods and amounts\. Read it, change any word\./.test(await steps.textContent()), "CH5: the banner says who drafted it");
-  const li = (await steps.locator(".rp-steps li").allTextContents()).map((x) => x.replace(/\s+/g, " "));
+  const li = (await rbs.locator(".st-field").allTextContents()).map((x) => x.replace(/\s+/g, " "));
   ok(li.length === 4 && /Whisk 200 g protein flour into 500 g protein milk/i.test(li[0]) && /50 g mascarpone/i.test(li[3]), "CH5: the amounts in the steps are the recipe's: " + li[0]);
-  ok(JSON.parse(await page.evaluate(() => localStorage.getItem("platemate-pilot-v1"))).meals[0].steps == null, "CH5: nothing is saved before Keep these steps");
-  await steps.getByRole("button", { name: "Keep these steps" }).click(); await page.waitForTimeout(500);
+  ok(await rbs.locator('.st-field[contenteditable="true"]').count() === 4, "CH5: I can change any word of it");
   const kept = JSON.parse(await page.evaluate(() => localStorage.getItem("platemate-pilot-v1"))).meals[0].steps;
-  ok(kept?.length === 4 && kept[0].includes("[[i:i0|") && kept[3].includes("[[i:i3|"), "CH5: Keep these steps saves them as the recipe's food chips");
-  ok(await steps.getByRole("button", { name: "Draft the steps with Chef Mealan" }).count() === 0 && await steps.locator(".rp-steps li").count() === 4, "CH5: the steps are the recipe's now");
+  ok(kept?.length === 4 && kept[0].includes("[[i:i0|") && kept[3].includes("[[i:i3|"), "CH5: they are saved as the recipe's food chips");
+  await page.locator(".rb-done").click(); await page.waitForTimeout(1200);
+  ok(await steps.getByRole("button", { name: "Draft the steps with Chef Mealan" }).count() === 0 && await steps.locator(".rb-add-steps").count() === 0 && await steps.locator("li").count() === 4, "CH5: the steps are the recipe's now");
   ok(errs.length === 0, "no page errors " + errs.join(" | "));
   await b.close(); server.kill();
   console.log(fails.length ? `${fails.length} FAILED` : "all ok");

@@ -2056,9 +2056,9 @@ export default function App() {
     setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder");
   };
   // Make a recipe ›, the Recipe row at the end of the Plate: a copy of my plate in Recipe builder; the plate stays
-  const makeRecipe = (name: string) => {
+  const makeRecipe = (name: string, chef?: Pick<Meal, "kitchen" | "byChef">) => {
     setCookNow(false);
-    setState((s) => openRbFromPlate(s, { now: new Date().toISOString(), newId: uid, name }));
+    setState((s) => openRbFromPlate(s, { now: new Date().toISOString(), newId: uid, name, chef }));
     setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder");
   };
   // DT363 (0.4.0): a start from Add a recipe. New recipe opens the empty Recipe builder on the Plate; Screenshot and Link go to

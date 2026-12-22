@@ -18,7 +18,7 @@ const burek = { id: "m-burek", title: "Lazy Burek", items: [it("a", f0, 250), it
 const soup = { id: "m-coach", title: "Lentil soup", from: "coach", items: [it("l1", f0, 200), it("l2", f1, 150)], makes: { n: 2, unit: "portions" }, portion: 175, savedAt: "2026-11-18T10:00:00Z", steps: ["Simmer it.", "Blend half."] };
 const card = (m, at, extra = {}) => ({ id: `c-${m.id}-${at}`, meal: JSON.parse(JSON.stringify(m)), status: "eaten", taste: "DaaM good", notes: "", createdAt: at, ate: "all", slot: { date: at.slice(0, 10), slotId: "lunch", name: "Lunch", time: at.slice(11, 16) }, ...extra });
 seed.meals = [bowl, burek, soup];
-const today = new Date().toISOString().slice(0, 10);
+const today = "2026-12-21"; // the clock of this walkthrough (DT385)
 seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), card(burek, `${today}T07:30:00.000Z`, { recipeId: "m-burek" })];
 (async () => {
   const server = spawn(process.execPath, ["dist/server.cjs"], { cwd: path.resolve(__dirname, "../.."), env: { ...process.env, NODE_ENV: "production", PORT, GEMINI_API_KEY: "" }, stdio: "ignore" });

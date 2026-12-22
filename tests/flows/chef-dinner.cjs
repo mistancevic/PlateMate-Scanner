@@ -11,6 +11,7 @@
 // Changed by B167 (0.3.191): the third step names the chicken as on its pack since B163 (0.3.189), Chicken breast; the check reads it in any case.
 // Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it (the Prep page) is gone: Chef Mealan's steps are asked for in the Plate's Steps card; the dinner is cooked in the one cook, logged with I ate it › on Today, and saved in My recipes from How was it? › on its card; Save stays on Today.
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): an empty plate shows the grey PD card (.pd-empty) under On your plate, with Add a food to see its PD and numbers, in place of the drawn plate and Nothing on your plate yet.; Today's draft line says Finish it ›.
+// Changed by DT385 (0.4.20, board Stories340; product model 3.10): the Plate has no steps: Make a recipe › takes Chef Mealan's dinner to Recipe builder with its herbs, his kitchen and who made it; he drafts the steps there, and the recipe is kept by itself.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -94,17 +95,19 @@ const STEPS = { steps: [
   // changed by DT312 (0.3.201): no Prep page: the steps are asked for in the Plate's Steps card (Draft with Chef Mealan), the
   // dinner is cooked in the one cook, logged with I ate it › on Today, and saved from How was it? › on its card
   const CE = require("./cook-eat.cjs");
-  await page.locator(".plate-steps").getByRole("button", { name: /Draft the steps with Chef Mealan/ }).click(); await page.waitForTimeout(1300);
+  const RB = require("./rb.cjs"); await RB.make(page);
+  ok(/For cooking, not counted: ?dried oregano ✕salt and pepper ✕/.test(await text(page, ".plate-card")), "DT91, DT385: the herbs are with the dish in Recipe builder too");
+  await page.locator(".rb-steps .ps-draft").click(); await page.waitForTimeout(1300);
   let t = await text(page);
   ok(await page.getByRole("button", { name: "Prepare it ›" }).count() === 1 && !/How do you want to eat it/.test(t), "DT89, DT312: a dinner you cook ends with Prepare it ›, not the bowl ways");
   ok(asked && asked.items.length === 5 && asked.items[4].name === "Penne, dry" && JSON.stringify(asked.cooking) === JSON.stringify(["dried oregano", "salt and pepper"]), "DT89, DT91: Chef Mealan was asked for the steps of the five foods, with the herbs");
   // changed by DT364 B (0.3.219): Chef Mealan's steps make the plate a recipe; the Steps card shows them all in the steps editor
-  const steps = await page.locator(".plate-steps .st-field").allTextContents();
+  const steps = await page.locator(".rb-steps .st-field").allTextContents();
   ok(steps.length === 4 && /cook \d+ g penne for 11 minutes/.test(steps[0]) && /150 g chicken breast/i.test(steps[2]), "DT89: four steps, at the plate's amounts: " + steps[0] + " / " + steps[2]);
-  await CE.start(page); await CE.toEnd(page);
+  await RB.prepare(page); await CE.toEnd(page);
   // DT90: As the steps say; Save keeps the steps, the kitchen and who made it
   ok(await page.locator(".cook-went").getByRole("button", { name: /^\W*As the steps say$/ }).count() === 1 && !/as the recipe says/i.test(await text(page, ".cook-mode")), "DT90, DT312: How did the cooking go?, on the cook's last screen, says As the steps say");
-  await CE.cooked(page); await CE.ate(page); await CE.how(page, { taste: "DaaM good", keep: true });
+  await CE.cooked(page); await CE.ate(page); await CE.how(page, { taste: "DaaM good" });
   let s = await st(page);
   const m = s.meals[0];
   ok(m && m.title === "Pollo alla pizzaiola with penne" && m.steps?.length === 4 && m.kitchen === "Italian" && m.byChef?.around === "chicken breast" && m.cooking?.length === 2, "DT90, DT91: the recipe keeps the steps, its kitchen, who made it, the herbs");
