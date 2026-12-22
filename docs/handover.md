@@ -91,7 +91,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 22 December 2026, 17:15 (DT394 redrawn; waits for his look, then the Go; no code)
+## State, 22 December 2026, 16:57 (DT394 redrawn; waits for his look, then the Go; no code)
 
 - He asked at 16:50 for a field on the right of 5 for another number, with a maximum, and at 16:52 whether the count is servings or pieces. Drawn: the count is of what the recipe makes. Servings: 1 to 5 and the field Other, maximum 20. Pieces: half, one and two batches and the field, maximum 100. The amounts change at Done or a tap elsewhere, not while typing.
 - Found while drawing, in 0.4.20 and 0.4.21: a recipe that makes 3, set to 6 or 8 on its page, opens Get it ready with the amounts for 3 (JourneyScreen, stepItems takes rec.items). It is AC2 of DT394.
