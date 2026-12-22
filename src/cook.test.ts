@@ -45,7 +45,7 @@ test("what is said becomes a command", () => {
   assert.deepEqual(parseCommand("set a timer for ten minutes"), { kind: "timer", seconds: 600 });
   assert.deepEqual(parseCommand("Chef, I only have 120 g chicken. What do I change?"), { kind: "ask", question: "i only have 120 g chicken what do i change" });
   assert.deepEqual(parseCommand("Hey Chef Mealan can I use frozen spinach"), { kind: "ask", question: "can i use frozen spinach" });
-  assert.equal(k("chef"), "none", "Chef alone is not a question");
+  assert.equal(k("chef"), "wake", "DT395: Chef alone wakes Chef Mealan");
   assert.deepEqual(parseCommand("go to step 4"), { kind: "goto", step: 4 });
   assert.deepEqual(parseCommand("Step three"), { kind: "goto", step: 3 });
   assert.deepEqual(parseCommand("back to step 2"), { kind: "goto", step: 2 });
@@ -173,4 +173,19 @@ test("DT255: a food by voice whatever its ending", () => {
   assert.match(howMuch("luka", steps, items), /^120 g crni luk/);
   assert.match(howMuch("ulja", steps, items), /^15 g suncokretovo ulje/);
   assert.match(howMuch("Zwiebeln", steps, items), /^80 g zwiebel/);
+});
+
+// DT395 (0.4.23, board Stories347; Coach Milan, Go 22 December 2026, 22:07)
+import { afterYes } from "./cook";
+test("DT395 AC13, AC14: Hey Chef alone wakes Chef Mealan, in three languages; with a question it asks", () => {
+  for (const s of ["Hey Chef", "hey chef.", "Chef", "Ok Chef", "Hej šefe", "Šefe!", "Hej, šefe", "Kuvaru", "Koch", "Hey Koch"]) assert.equal(parseCommand(s).kind, "wake", s);
+  assert.deepEqual(parseCommand("Hey Chef, can I use butter?"), { kind: "ask", question: "can i use butter" });
+  assert.deepEqual(parseCommand("Hej šefe, mogu li puter?"), { kind: "ask", question: "mogu li puter" });
+  assert.equal(parseCommand("Šefe, mogu li da stanem?").kind, "ask"); assert.equal(parseCommand("kochen").kind, "none"); assert.equal(parseCommand("next").kind, "next");
+});
+test("DT395 AC13: after Yes? a sentence is the question, a short command is still done", () => {
+  assert.deepEqual(afterYes("Can I use butter?"), { kind: "ask", question: "Can I use butter?" });
+  assert.equal(afterYes("Can I stop the heat now and go back to it").kind, "ask"); assert.equal(afterYes("How much salt do I add if it is sea salt").kind, "ask");
+  assert.equal(afterYes("next").kind, "next"); assert.equal(afterYes("stop").kind, "stop"); assert.equal(afterYes("timer five minutes").kind, "timer"); assert.equal(afterYes("how much rice").kind, "howMuch");
+  assert.deepEqual(afterYes("Hey Chef, can I use butter?"), { kind: "ask", question: "can i use butter" }); assert.equal(afterYes("").kind, "none");
 });

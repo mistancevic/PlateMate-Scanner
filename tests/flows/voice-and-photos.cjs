@@ -53,7 +53,7 @@ const SECOND = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, 
     // DT248: Srpski, an English recipe
     let page = await open({ ...seed, meals: [recipe] }, "sr-Latn");
     await toCook(page, "Pripremi");
-    await page.locator(".cook-mode button").filter({ hasText: "Uključi glas" }).click(); await page.waitForTimeout(600);
+    await page.locator(".cook-mode .cook-mic").click(); await page.waitForTimeout(600);
     let spoken = await page.evaluate(() => window.__spoken);
     // a Srpski line waiting for Coach Milan's Confirm is still English, so it takes an English voice; once confirmed, Srpski
     const srOn = JSON.parse(fs.readFileSync(path.join(__dirname, "../../src/i18n/sr-Latn.json"), "utf8")).screens["cookmode.sayStep"].checked;
@@ -67,7 +67,7 @@ const SECOND = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, 
     // Deutsch (Beta, its lines are in): what cook mode says of its own is German
     page = await open({ ...seed, meals: [recipe] }, "de");
     await toCook(page, "Zubereiten");
-    await page.locator(".cook-mode button").filter({ hasText: /Stimme an|Stimme einschalten/ }).first().click(); await page.waitForTimeout(600);
+    await page.locator(".cook-mode .cook-mic").click(); await page.waitForTimeout(600);
     spoken = await page.evaluate(() => window.__spoken);
     ok(spoken[0]?.[0] === "Schritt 1." && /^de/.test(spoken[0][1]) && /^Cook the rice/.test(spoken[1]?.[0]) && /^en/.test(spoken[1][1]), "Schritt 1., German voice; the English recipe's step, English voice: " + JSON.stringify(spoken.slice(0, 2)));
     const hearDe = (t) => page.evaluate((t) => { const r = window.__recs.filter((x) => x.on).at(-1); r.onresult({ results: [{ 0: { transcript: t }, isFinal: true, length: 1 }] }); }, t);
@@ -82,7 +82,7 @@ const SECOND = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, 
     // English: as before, one utterance
     page = await open({ ...seed, meals: [recipe] }, null);
     await toCook(page, "Prepare it");
-    await page.locator(".cook-mode button").filter({ hasText: /^Voice on|Turn voice on/ }).first().click().catch(() => {}); await page.waitForTimeout(600);
+    await page.locator(".cook-mode .cook-mic").click(); await page.waitForTimeout(600);
     spoken = await page.evaluate(() => window.__spoken);
     ok(spoken.length >= 1 && /^Step 1\. Cook the rice/.test(spoken[0][0]), "in English: Step 1. and the step, as one: " + JSON.stringify(spoken[0]));
     await page.context().close();

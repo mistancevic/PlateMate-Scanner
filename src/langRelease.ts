@@ -18,7 +18,7 @@ const CHEF_WHERE: Record<string, [string, string]> = {
   plateOldAte: ["The Plate", "Opening the app with an old plate"], plateOldBeforeCook: ["The Plate", "Starting a cook with an old plate"],
   plateSaveOrClear: ["The Plate", "A recipe starts while the plate has foods"], plateHolds: ["The Plate", "A photo onto a plate that has foods: what the photo holds"], plateAddPhoto: ["The Plate", "Adding a photo's foods to a plate that has some"],
   whereGoes: ["The Plate", "A scanned food: where it goes"], scanWhileCooking: ["Cooking", "Scanning a food in the middle of a cook"],
-  useInCook: ["Cooking", "Using a scanned food in the cook"], handsFree: ["Cooking", "Before the steps: hands free"],
+  useInCook: ["Cooking", "Using a scanned food in the cook"],
   whoMadePhoto: ["Cooking", "A photo of a dish: who made it"], howCooking: ["Cooking", "After the last step"],
   resume: ["Cooking", "Opening the app in the middle of a cook"], howMuchAte: ["Eating", "After the cook: how much was eaten"],
   howManyAte: ["Eating", "Pieces made: how many eaten"], didYouEat: ["Today", "A cooked meal that waits, asked once"], eatWhichMeal: ["Today", "I ate it with no meal set"], howTaste: ["Eating", "How it tasted"],

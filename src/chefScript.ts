@@ -43,7 +43,6 @@ export const CHEF = {
   // ---- cooking ----
   scanWhileCooking: (dish: string, food: string) => `You are cooking ${dish}. Shall I use this ${food} in it, put it on the Plate, or keep it in your foods?`,
   useInCook: (food: string, dish: string) => `${food}: what does it replace in ${dish}, or does it add to it?`,
-  handsFree: () => "Cook hands free?",
   whoMadePhoto: () => "Who made it?",
   howCooking: () => "How did the cooking go?",
   resume: (dish: string, done: string) => `You were cooking ${dish}${done ? `: ${done}` : ""}. Go on where you left off?`,

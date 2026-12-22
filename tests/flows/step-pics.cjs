@@ -46,7 +46,7 @@ seed.meals = [{ id: "m-b", title: "Skyr bowl", items: [{ id: "b1", food: F(/^Sky
     // ---- cook mode: one after another ----
     await page.locator(".rq-steps").getByRole("button", { name: "Prepare it ›", exact: true }).click(); await page.waitForTimeout(1300);
     const cm = page.locator(".cook-mode"); await cm.waitFor({ timeout: 8000 });
-    for (const n of ["Buttons only", "Step 1 ›"]) { const x = cm.getByRole("button", { name: n, exact: true }); if (await x.count()) { await x.click(); await page.waitForTimeout(300); } }
+    await require("./ready.cjs")(page);
     const inCook = await cm.locator("img.cook-pic").getAttribute("src").catch(() => null);
     ok(!!inCook && /1 of 2/.test(await cm.locator(".cook-pic-next").textContent()), "cook mode shows step 1's first picture, 1 of 2");
     await cm.locator(".cook-pic-next").click(); await page.waitForTimeout(300);

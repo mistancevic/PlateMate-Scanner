@@ -40,17 +40,21 @@ export type Command =
   // DT175 (0.3.17): a question for Chef Mealan starts with Chef; everything else stays on the phone
   | { kind: "ask"; question: string }
   // DT175a (0.3.18): go to step 4
-  | { kind: "goto"; step: number };
+  | { kind: "goto"; step: number }
+  // DT395 (0.4.23): Hey Chef and nothing more: Chef Mealan says Yes? and waits for the question
+  | { kind: "wake" };
 export function parseCommand(said: string): Command {
   const s = said.toLowerCase().replace(/[.,!?]/g, " ").replace(/\s+/g, " ").trim();
   if (!s) return { kind: "none", said };
-  const chef = /^(?:hey |ok |okay )?chef(?: mealan| milan)?[,:]?\s*(.*)$/.exec(s);
-  if (chef) { const q = chef[1].trim(); return q.length >= 3 ? { kind: "ask", question: q } : { kind: "none", said }; }
+  const toChef = (rest: string): Command => { const q = rest.trim(); return q.length >= 3 ? { kind: "ask", question: q } : { kind: "wake" }; };
+  const chef = /^(?:(?:hey|hei|hej|ok|okay|hallo) )?chef(?: mealan| milan)?(?![\p{L}])\s*(.*)$/u.exec(s);
+  if (chef) return toChef(chef[1]);
   const much = /\bhow (?:much|many)(?: of)?(?: the)? (.+)$/.exec(s);
   if (much) return { kind: "howMuch", food: much[1].replace(/\b(do i need|is it|is there|again|please)\b/g, "").trim() };
   // DT203 (0.3.76): Srpski. Koliko (how much), dalje (next), nazad (back), ponovi (repeat), stani (stop); Chef, kuvaru for a question
-  const kuvar = /^(?:hej )?(?:kuvaru|chef)[,:]?\s*(.*)$/.exec(s);
-  if (kuvar && /^kuvaru/.test(s.replace(/^hej /, ""))) { const q = kuvar[1].trim(); return q.length >= 3 ? { kind: "ask", question: q } : { kind: "none", said }; }
+  // DT395: and šefe, as it is said: Hej šefe
+  const kuvar = /^(?:(?:hej|ej|hey) )?(?:kuvaru|šefe|sefe|šef|sef)(?![\p{L}])\s*(.*)$/u.exec(s);
+  if (kuvar) return toChef(kuvar[1]);
   // DT255: what is left, and a step by its number, before koliko takes the words
   if (/(^| )(šta|sta|koliko) je (još |jos )?ostalo( |$)|(^| )(šta|sta) (još |jos )?sledi( |$)/.test(s)) return { kind: "left" };
   const korak = new RegExp(`(?:^| )(?:idi na |pređi na |predji na |na )?korak (\\d+|${WORD_ALT})$`, "u").exec(s);
@@ -62,8 +66,8 @@ export function parseCommand(said: string): Command {
   if (/\b(nazad|prethodni|vrati)\b/.test(s)) return { kind: "back" };
   if (/\b(dalje|sledeći|sledeci|sledeće|sledece|gotovo|nastavi)\b/.test(s)) return { kind: "next" };
   // DT238 (0.3.92): Deutsch. Wie viel (how much), weiter (next), zurück (back), nochmal (repeat), stopp (stop); Koch, for a question
-  const koch = /^(?:hey |hallo )?koch[,:]?\s*(.*)$/.exec(s);
-  if (koch) { const q = koch[1].trim(); return q.length >= 3 ? { kind: "ask", question: q } : { kind: "none", said }; }
+  const koch = /^(?:(?:hey|hei|hallo) )?koch(?![\p{L}])\s*(.*)$/u.exec(s);
+  if (koch) return toChef(koch[1]);
   // DT255: was fehlt noch, and a step by its number, before wie viel takes the words
   if (/(^| )(was fehlt noch|was noch fehlt|was kommt noch|wie viele schritte noch|wie viel fehlt noch)( |$)/.test(s)) return { kind: "left" };
   const schritt = new RegExp(`(?:^| )(?:zu |gehe zu |geh zu |zum )?schritt (\\d+|${WORD_ALT})$`, "u").exec(s);
@@ -86,6 +90,15 @@ export function parseCommand(said: string): Command {
   if (/\b(back|previous|go back|last step|before)\b/.test(s)) return { kind: "back" };
   if (/\b(next|done|ok next|continue|go on|forward|finished)\b/.test(s)) return { kind: "next" };
   return { kind: "none", said };
+}
+
+// DT395 (0.4.23, AC13): what is said after Yes?. A short command stays a command (next, stop, timer 5 minutes); a sentence is the
+// question, also when a command's word stands in it (can I stop the heat now)
+export function afterYes(said: string): Command {
+  const c = parseCommand(said), n = said.trim().split(/\s+/).filter(Boolean).length;
+  if (c.kind === "ask" || c.kind === "wake") return c;
+  if (c.kind !== "none" && (n <= 3 || (n <= 6 && (c.kind === "howMuch" || c.kind === "timer" || c.kind === "goto" || c.kind === "left")))) return c;
+  const q = said.trim(); return q.length >= 3 ? { kind: "ask", question: q } : { kind: "none", said };
 }
 
 // how much of a food: from the amounts being cooked, and the step it first comes in

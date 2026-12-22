@@ -67,7 +67,7 @@ const PORT = "3394", B = `http://127.0.0.1:${PORT}`;
     await cm.getByRole("button", { name: "Voice ›" }).click(); await page.waitForTimeout(300);
     ok(/Voice while cooking/.test(await cm.locator(".cook-title").textContent()) && await cm.locator(".voice-settings").count() === 1, "Voice › opens Voice while cooking over the cook");
     await cm.getByRole("button", { name: "‹ Back to cooking" }).click(); await page.waitForTimeout(300);
-    ok(/2 of 3/.test(await cm.locator(".cook-count").textContent()), "Back to cooking: the same step");
+    ok(/2 of 3/.test(await require("./cook-at.cjs")(cm)), "Back to cooking: the same step");
     ok(errs.length === 0, `no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);
   } catch (e) { ok(false, "walkthrough crashed: " + (e && e.message)); }
   await ctx.close(); await b.close(); server.kill();

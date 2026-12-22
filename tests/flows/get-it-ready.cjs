@@ -1,6 +1,7 @@
 // DT251 (0.3.104, board Stories186; Coach Milan 7 November 08:07 to 12:28, Go): Get it ready. Cook mode opens on the foods
 // before step 1: each with its amount, read aloud one at a time; next ticks it and reads the next, repeat says it again, a tap
 // ticks one too. All ticked: All ready. Step 1 next. Then step 1. Step 1 › skips it at any time.
+// Changed by DT395 (0.4.23, board Stories347): the microphone in the corner in place of the hands free card and the row below; the lit number says the step.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs"), path = require("node:path");
@@ -45,15 +46,15 @@ const recipe = { id: "m-sa", title: "Salmon and rice", items, portion: 460, step
     let page = await open(null);
     const cm = page.locator(".cook-mode"), card = cm.locator(".cook-ready");
     ok(await card.count() === 1 && await cm.locator(".cook-step").count() === 0, "cook mode opens on Get it ready, before step 1");
-    ok(/Get it ready/.test(await cm.locator(".cook-count").textContent()) && await cm.locator(".cook-step-btn.on").count() === 0, "the top says Get it ready; no step is current yet");
-    ok(/GET IT READY · 1 OF 4/.test(await card.textContent()) && /Put out what you need/.test(await card.textContent()), "Get it ready · 1 of 4, Put out what you need");
+    ok(/Get it ready/.test(await require("./cook-at.cjs")(cm)) && await cm.locator(".cook-step-btn.on").count() === 0, "the top says Get it ready; no step is current yet");
+    ok(/GET IT READY · 0 OF 4 FOODS/.test(await card.textContent()) && /Put out what you need/.test(await card.textContent()), "Get it ready · 0 of 4 foods, Put out what you need");
     const foods = card.locator(".cook-ready-food");
     ok(await foods.count() === 4 && /180 g salmon fillet/.test(await foods.nth(0).textContent()) && /150 g basmati rice/.test(await foods.nth(1).textContent()) && /10 g olive oil/.test(await foods.nth(3).textContent()), "every food with its amount: 180 g salmon fillet … 10 g olive oil");
-    for (const x of [foods.nth(0), card.locator(".cook-ready-skip")]) { const r = await x.boundingBox(); ok(r && r.height >= 44, "44 px or more: " + (await x.textContent()).trim().slice(0, 20)); }
-    await cm.getByRole("button", { name: "Turn voice on" }).click(); await page.waitForTimeout(400);
+    for (const x of [foods.nth(0), cm.locator(".cook-step-btn").first()]) { const r = await x.boundingBox(); ok(r && r.height >= 44, "44 px or more: " + (await x.textContent()).trim().slice(0, 20)); }
+    await cm.getByRole("button", { name: "Voice on" }).click(); await page.waitForTimeout(400);
     ok((await spoken(page))[0] === "Get it ready. 180 grams salmon fillet", "voice on: Get it ready, then the first food, in words: " + JSON.stringify((await spoken(page))[0]));
     await hear(page, "next"); await page.waitForTimeout(300);
-    ok(await foods.nth(0).getAttribute("aria-pressed") === "true" && (await spoken(page)).at(-1) === "150 grams basmati rice" && /2 OF 4/.test(await card.textContent()), "next: the first is ticked, the second read");
+    ok(await foods.nth(0).getAttribute("aria-pressed") === "true" && (await spoken(page)).at(-1) === "150 grams basmati rice" && /1 OF 4 FOODS/.test(await card.textContent()), "next: the first is ticked, the second read");
     await hear(page, "repeat"); await page.waitForTimeout(300);
     ok((await spoken(page)).at(-1) === "150 grams basmati rice", "repeat says it again");
     await foods.nth(2).click(); await page.waitForTimeout(200);
@@ -64,13 +65,13 @@ const recipe = { id: "m-sa", title: "Salmon and rice", items, portion: 460, step
     ok((await spoken(page)).at(-1) === "All ready. Step 1 next." && /All ready\. Step 1 next\./.test(await card.textContent()), "all ticked: All ready. Step 1 next.");
     ok(await card.getByRole("button", { name: "Step 1 ›" }).count() === 1 && /Step 1 ›/.test(await cm.locator(".cook-buttons .pill-primary").textContent()), "Step 1 › to go on");
     await hear(page, "next"); await page.waitForTimeout(400);
-    ok(await cm.locator(".cook-ready").count() === 0 && /1 of 2/.test(await cm.locator(".cook-count").textContent()) && /^Step 1\. Cook the rice/.test((await spoken(page)).at(-1)), "next: step 1, read aloud as before");
+    ok(await cm.locator(".cook-ready").count() === 0 && /1 of 2/.test(await require("./cook-at.cjs")(cm)) && /^Step 1\. Cook the rice/.test((await spoken(page)).at(-1)), "next: step 1, read aloud as before");
     await page.context().close();
 
     // Step 1 › skips it at any time
     page = await open(null);
-    await page.locator(".cook-ready-skip").click(); await page.waitForTimeout(300);
-    ok(await page.locator(".cook-ready").count() === 0 && /1 of 2/.test(await page.locator(".cook-mode .cook-count").textContent()), "Step 1 › skips it: step 1");
+    ok(await page.locator(".cook-ready-skip").count() === 0, "DT395: no small Step 1 button"); await page.locator(".cook-step-btn").first().click(); await page.waitForTimeout(300);
+    ok(await page.locator(".cook-ready").count() === 0 && /1 of 2/.test(await require("./cook-at.cjs")(page.locator(".cook-mode"))), "the 1 on top skips it: step 1");
     await page.context().close();
 
     // a recipe shown translated: the foods as the German steps name them (0.3.106, Coach Milan 13:51)
@@ -82,7 +83,7 @@ const recipe = { id: "m-sa", title: "Salmon and rice", items, portion: 460, step
     // Deutsch at 360: the head and the voice in German, the food in the recipe's language
     page = await open("de", 360);
     ok(await page.locator(".cook-ready-food").count() === 4 && /180 g/.test(await page.locator(".cook-ready-food").first().textContent()), "Deutsch: the same four foods");
-    await page.locator(".cook-mode button").filter({ hasText: /Stimme an|Stimme einschalten/ }).first().click(); await page.waitForTimeout(400);
+    await page.locator(".cook-mode .cook-mic").click(); await page.waitForTimeout(400);
     const s = await page.evaluate(() => window.__spoken);
     ok(/^de/.test(s[0]?.[1]) && s[0][0] !== "Get it ready." && /^180 grams salmon fillet$/.test(s[1]?.[0]) && /^en/.test(s[1][1]), "Deutsch: the head in German, German voice; the English recipe's food in English: " + JSON.stringify(s.slice(0, 2)));
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "nothing scrolls sideways at 360");

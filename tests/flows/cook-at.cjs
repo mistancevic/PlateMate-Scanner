@@ -1,0 +1,2 @@
+// DT395 (0.4.23, board Stories347): the corner has the microphone, so the step stands in the lit number: "2 of 6", or "Get it ready"
+module.exports = async (cm) => { const t = cm.locator(".cook-step-btn"), n = await t.count(), on = cm.locator(".cook-step-btn.on"); return await on.count() ? `${parseInt(await on.first().textContent(), 10)} of ${n}` : await cm.locator(".cook-ready").count() ? "Get it ready" : "done"; };

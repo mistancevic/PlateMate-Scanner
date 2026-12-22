@@ -76,7 +76,7 @@ const PORT = "3344", B = `http://127.0.0.1:${PORT}`;
     const CE = require("./cook-eat.cjs"), cm = page.locator(".cook-mode");
     ok(await page.locator(".phase-bar").count() === 0 && await page.locator(".mk-check").count() === 0, "DT312: no Prep, Make, Eat bar, and no Make page with ticks under the cook");
     { const only = cm.getByRole("button", { name: "Buttons only" }); if (await only.count()) { await only.first().click(); await page.waitForTimeout(300); } }
-    await cm.locator(".cook-ready").getByRole("button", { name: "Step 1 ›" }).first().click(); await page.waitForTimeout(400);
+    await require("./ready.cjs")(page); await page.waitForTimeout(400);
     await cm.getByRole("button", { name: /^Next ›$/ }).click(); await page.waitForTimeout(400);
     await cm.locator(".cook-add-pic").click(); await cm.locator(".pp-camera input").setInputFiles({ name: "s.png", mimeType: "image/png", buffer: PNG }); await page.waitForTimeout(800);
     ok(await cm.locator("img.cook-pic").count() === 1, "the photo shows on its step, in the cook");

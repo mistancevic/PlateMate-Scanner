@@ -32,7 +32,7 @@ seed.meals = [{ id: "m-pin", title: "Pinned stew", kitchen: "Balkan", items: [it
     let r = await row(); tops.push(r.top);
     ok(r.bottom === 760 && r.bs.length === 3, `B173 AC1: on Get it ready the row ends at the bottom of the screen (top ${r.top})`);
     ok(r.bs.every((x) => x.h === 58) && r.bs[2].primary && !r.bs[0].primary && !r.bs[1].primary && r.bs[2].left > r.bs[1].left, `B173 AC5: each button is 58 px high, Next is the filled one on the right (${r.bs.map((x) => x.text + " " + x.h).join(", ")})`);
-    await page.getByRole("button", { name: /Step 1 ›/ }).first().click(); await page.waitForTimeout(500); r = await row(); tops.push(r.top);
+    await require("./ready.cjs")(page); await page.waitForTimeout(500); r = await row(); tops.push(r.top);
     for (const j of [1, 2]) { await page.locator(".cook-steps button").nth(j).click(); await page.waitForTimeout(500); r = await row(); tops.push(r.top);
       if (j === 1) {
         // ---- AC2: the long step: the page is longer than the screen, the row stays, the last line ends above it ----

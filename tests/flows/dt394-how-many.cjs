@@ -2,6 +2,7 @@
 // opens on Get it ready for what the recipe makes, says it in one line, and a pen opens the numbers and a field for another. The
 // count belongs to one cook; the recipe stays as written; the log on its page says cooked for 8. AC1 to AC11. The app is closed
 // and opened after the count is changed. SHOTS=<dir> keeps pictures.
+// Changed by DT395 (0.4.23, board Stories347): the microphone in the corner in place of the hands free card and the row below; the lit number says the step.
 const start = require("./plate157.cjs"), CE = require("./cook-eat.cjs"), path = require("node:path");
 const PORT = "3694", SHOTS = process.env.SHOTS || "", DAY = "2026-11-15";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -29,7 +30,7 @@ const PORT = "3694", SHOTS = process.env.SHOTS || "", DAY = "2026-11-15";
   await prep(p);
   ok(await p.locator(".cook-ready").count() === 1 && await line(p) === "For 3 servings The recipe makes 3" && await p.locator(".cook-many-row").count() === 0, "AC1, AC3: it opens on Get it ready for 3, one line, nothing asked: " + await line(p));
   ok(await list(p) === "300 g lentils, 200 g carrots, 400 g tomatoes, 15 g olive oil", "AC9: the 6 stored before is not read: " + await list(p));
-  ok(one(await p.locator(".cook-top").innerText()) === "✕ Close Steps Get it ready", "AC10: the top row: " + one(await p.locator(".cook-top").innerText()));
+  ok(one(await p.locator(".cook-top").innerText()) === "✕ Close Steps", "AC10 (DT395: the microphone in the corner): the top row: " + one(await p.locator(".cook-top").innerText()));
   { const s = await p.locator(".cook-steps").boundingBox(), n = await p.locator(".cook-name").boundingBox(); ok(one(await p.locator(".cook-name").innerText()) === "Lentil soup" && n.y >= s.y + s.height, "AC10: the name under the numbers"); } await shot(p, "1b");
   // ---- 1c ----
   await pen(p); ok(await chips(p) === "1,2,3,4,5" && await lit(p) === "3" && await field(p).getAttribute("placeholder") === "Other" && await field(p).inputValue() === "", "AC4: 1 to 5, 3 lit, and the field Other"); await shot(p, "1c");
@@ -45,8 +46,8 @@ const PORT = "3694", SHOTS = process.env.SHOTS || "", DAY = "2026-11-15";
   await field(p).fill("21"); await p.locator(".cook-name").click(); await p.waitForTimeout(200); ok(/^For 20/.test(await line(p)) && /20 servings is the most at once\./.test(one(await p.locator(".cook-many").innerText())), "AC7: 21 takes 20 and says so: " + one(await p.locator(".cook-many > small").innerText()));
   await field(p).fill("8"); await p.locator(".cook-name").click(); await p.waitForTimeout(200); ok(/^For 8/.test(await line(p)) && !/most at once/.test(await p.locator(".cook-many").innerText()), "AC6: a tap elsewhere is Done too");
   // the steps say it too, and the app is closed and opened
-  await p.getByRole("button", { name: "Buttons only" }).click(); await p.locator(".cook-ready-skip").click(); await p.waitForTimeout(400);
-  ok(/Rinse 800 g lentils/i.test(one(await p.locator(".cook-step").innerText())) && one(await p.locator(".cook-top").innerText()) === "✕ Close Steps 1 of 3" && await p.locator(".cook-many").count() === 0, "AC2, AC10: step 1 says 800 g lentils; the top says 1 of 3");
+  await p.locator(".cook-step-btn").first().click(); await p.waitForTimeout(400);
+  ok(/Rinse 800 g lentils/i.test(one(await p.locator(".cook-step").innerText())) && one(await p.locator(".cook-top").innerText()) === "✕ Close Steps" && await p.locator(".cook-step-btn.on").innerText() === "1" && await p.locator(".cook-many").count() === 0, "AC2, AC10: step 1 says 800 g lentils; 1 is lit on top");
   p = await reopen(p); let s = await h.st(p); ok(s.cook?.ui?.forN === 8 && recipe(s, "m-le").cook?.n === 6, "AC9: closed and opened: the cook has 8, the recipe still has the 6 stored before");
   await p.locator(".cook-strip .cs-main, .open-cook .open-go").first().click(); await p.waitForTimeout(1300);
   ok(/^For 8 servings/.test(await line(p)) && /^800 g lentils/.test(await list(p)), "AC9: gone on: For 8 servings, 800 g lentils");
@@ -88,5 +89,5 @@ const PORT = "3694", SHOTS = process.env.SHOTS || "", DAY = "2026-11-15";
     p = await open((sd) => [soup(sd, { title: LONG })]); await p.setViewportSize({ width: 360, height: 780 }); await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await page(p, "m-le"); await prep(p); { const q = p.locator(".rq-lang-cook .pill:not(.pill-primary)"); if (await q.count()) { await q.first().click(); await p.waitForTimeout(1300); } } await pen(p); await field(p).fill("21"); await field(p).blur(); await p.waitForTimeout(300);
     const w = await p.evaluate(() => ({ wide: document.documentElement.scrollWidth, name: document.querySelector(".cook-name").textContent, cut: [...document.querySelectorAll(".cook-top *, .cook-name, .cook-many *")].filter((e) => e.tagName !== "INPUT" && !e.closest("svg") && e.clientWidth && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent), small: [...document.querySelectorAll(".cook-many button, .cook-many input")].filter((e) => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 32; }).map((e) => e.outerHTML.slice(0, 60)) }));
     ok(w.wide <= 360 && w.name === LONG && !w.cut.length && !w.small.length, `AC10: ${lang}, 360 wide: the whole name, nothing cut: ` + JSON.stringify(w)); console.log("     " + one(await p.locator(".cook-top").innerText()) + " | " + one(await p.locator(".cook-many").innerText())); await shot(p, "3-" + lang);
-    await p.locator(".cook-ask button").last().click(); await p.locator(".cook-ready-skip").click(); await p.waitForTimeout(300); ok(one(await p.locator(".cook-name").innerText()) === LONG, `AC10: ${lang}: the same on a step`); await p.context().close(); }
+    await p.locator(".cook-step-btn").first().click(); await p.waitForTimeout(300); ok(one(await p.locator(".cook-name").innerText()) === LONG, `AC10: ${lang}: the same on a step`); await p.context().close(); }
 } catch (e) { ok(false, "ran to the end: " + e.message.split("\n").slice(0, 3).join(" ")); } await h.end(); })();

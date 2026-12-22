@@ -45,10 +45,6 @@
       "text": "{food}: šta to menja u jelu {dish}, ili se dodaje?",
       "checked": true
     },
-    "handsFree": {
-      "text": "Da kuvaš bez dodirivanja telefona?",
-      "checked": true
-    },
     "whoMadePhoto": {
       "text": "Ko je ovo spremio?",
       "checked": true
@@ -2529,18 +2525,6 @@
       "text": "Glas dok kuvaš",
       "checked": true
     },
-    "cookmode.yourPhoneListensWhileYou": {
-      "text": "Tvoj telefon sluša dok kuvaš, pa možeš da kažeš dalje, nazad, ponovi ili koliko. Pregledač pretvara tvoj glas u reči: u Chrome-u to radi Google, u Safariju Apple. Chef Mealan ne čuva snimke i ništa ne šalje svom AI-ju.",
-      "checked": true
-    },
-    "cookmode.turnVoiceOn": {
-      "text": "Uključi glas",
-      "checked": true
-    },
-    "cookmode.buttonsOnly": {
-      "text": "Samo dugmad",
-      "checked": true
-    },
     "cookmode.doneEnjoyYourMeal": {
       "text": "Gotovo. Prijatno.",
       "checked": true
@@ -2579,10 +2563,6 @@
     },
     "cookmode.ask": {
       "text": "Pitaj",
-      "checked": true
-    },
-    "cookmode.listeningSay": {
-      "text": "Slušam. Reci",
       "checked": true
     },
     "cookmode.voice": {
@@ -2677,16 +2657,12 @@
       "text": "Chef Mealan razmišlja.",
       "checked": true
     },
-    "cookmode.voiceOffTheButtonsWork": {
-      "text": "Glas isključen. Dugmad rade isto.",
-      "checked": true
-    },
     "cookmode.voiceOff": {
-      "text": "Glas isključen",
+      "text": "Isključi glas",
       "checked": true
     },
     "cookmode.voiceOn": {
-      "text": "Glas uključen",
+      "text": "Uključi glas",
       "checked": true
     },
     "cookmode.eachStepCanStillBe": {
@@ -14169,10 +14145,6 @@
       "text": "✕ Zatvori",
       "checked": true
     },
-    "cookmode.doneLow": {
-      "text": "gotovo",
-      "checked": true
-    },
     "cookmode.stepN": {
       "text": "Korak {n}",
       "checked": true
@@ -14287,10 +14259,6 @@
     },
     "cookmode.cmdStop": {
       "text": "stani",
-      "checked": true
-    },
-    "cookmode.orAskStartWith": {
-      "text": "Ili pitaj: počni sa",
       "checked": true
     },
     "cookmode.cmdChef": {
@@ -19813,14 +19781,6 @@
       "text": "Kada promeniti",
       "checked": true
     },
-    "cookmode.readyCount": {
-      "text": "Pripremi sve",
-      "checked": true
-    },
-    "cookmode.readyHead": {
-      "text": "PRIPREMI SVE · {k} OD {n}",
-      "checked": true
-    },
     "cookmode.readyTitle": {
       "text": "Izvadi ono što ti treba",
       "checked": true
@@ -20330,7 +20290,7 @@
       "checked": true
     },
     "howto.handsFree.s3": {
-      "text": "Dodirni Uključi glas.",
+      "text": "Dodirni mikrofon u gornjem desnom uglu.",
       "checked": true
     },
     "howto.handsFree.s4": {
@@ -23947,6 +23907,42 @@
     },
     "recipes.changeOnlyHint": {
       "text": "Samo za: {day}, {meal}. Recept ostaje kakav jeste.",
+      "checked": true
+    },
+    "cookmode.whoHears": {
+      "text": "Google ili Apple pretvara tvoj glas u reči.",
+      "checked": true
+    },
+    "cookmode.listeningLine": {
+      "text": "Slušam. Reci {next}, {back}, ili {chef} i svoje pitanje.",
+      "checked": true
+    },
+    "cookmode.heyChef": {
+      "text": "Hej šefe",
+      "checked": true
+    },
+    "cookmode.yes": {
+      "text": "Izvoli?",
+      "checked": true
+    },
+    "cookmode.whatHappens": {
+      "text": "Šta se dešava sa mojim glasom",
+      "checked": true
+    },
+    "cookmode.voiceText": {
+      "text": "Tvoj telefon sluša dok kuvaš, pa možeš da kažeš dalje, nazad, ponovi ili koliko. Pregledač pretvara tvoj glas u reči: u Chrome-u to radi Google, u Safariju Apple. Chef Mealan ne čuva snimke. Samo pitanje koje počinje sa Šefe ili Kuvaru ide njegovom AI-ju, kao tekst.",
+      "checked": true
+    },
+    "cookmode.whatICanSay": {
+      "text": "Šta mogu da kažem",
+      "checked": true
+    },
+    "cookmode.toAsk": {
+      "text": "Za pitanje: {chef} i moje pitanje, odjednom ili posle pauze.",
+      "checked": true
+    },
+    "cookmode.readyFoods": {
+      "text": "PRIPREMI SVE · {k} OD {n} NAMIRNICE|PRIPREMI SVE · {k} OD {n} NAMIRNICE|PRIPREMI SVE · {k} OD {n} NAMIRNICA",
       "checked": true
     }
   }

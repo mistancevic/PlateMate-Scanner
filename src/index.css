@@ -2636,7 +2636,6 @@ input.another-day { margin: 6px 0 2px; max-width: 220px; }
 .cook-bar { display: flex; gap: 4px; } .cook-bar span { flex: 1; height: 5px; border-radius: 3px; background: var(--line); } .cook-bar span.on { background: var(--brand); }
 .cook-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
 .cook-card small { line-height: 1.45; font-weight: 600; }
-.cook-ask b { font-size: 17px; }
 .cook-step { min-height: 250px; justify-content: center; }
 .cook-step > small, .cook-heard > small { font-weight: 800; color: var(--muted); letter-spacing: .04em; }
 .cook-text { font-size: 25px; line-height: 1.38; font-weight: 700; color: var(--ink); }
@@ -2645,8 +2644,6 @@ input.another-day { margin: 6px 0 2px; max-width: 220px; }
 .cook-timers { display: flex; flex-wrap: wrap; gap: 8px; }
 .cook-timer { border-radius: var(--r-chip); padding: 6px 12px; font-weight: 800; background: var(--good-soft); color: var(--good-text); }
 .cook-timer.rang { background: var(--low-soft); color: var(--low-text); }
-.cook-listen { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; } .cook-listen small { flex: 1; }
-.cook-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; } .cook-dot.on { background: var(--good-text); }
 .cook-under { display: block; }
 .cook-done { text-align: center; align-items: center; padding: 28px 16px; } .cook-done div { font-size: 40px; } .cook-done b { font-size: 24px; }
 .cook-foods summary { font-weight: 800; cursor: pointer; } .cook-foods ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
@@ -2983,6 +2980,12 @@ html:has(.l-photo) { overflow-x: hidden; }
 .lang-row { min-height: 56px; text-align: left; } .lang-row .menu-row-text { flex: 1; } .lang-row.on { border-color: var(--accent, currentColor); }
 .lang-note { display: block; margin-top: 10px; line-height: 1.45; }
 .cook-voice-link { min-height: 44px; flex: none; }
+/* DT395 (0.4.23, board Stories347): Close, Steps in the middle, the microphone in the corner; one line about voice under the name */
+.cook-top-mic { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 44px; } .cook-top-mic > .pill { justify-self: start; }
+.cook-mic { justify-self: end; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--line); background: var(--surface); color: var(--brand-text); }
+.cook-mic.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.cook-top-mic ~ .cook-name { margin-top: 10px; }
+.cook-voice-row { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: -8px 0 2px 2px; } .cook-voice-row small { flex: 1; min-width: 0; font-size: 14px; line-height: 1.4; }
 
 /* DT231 (0.3.70): Dev data, one number a line */
 .dev-block { margin-top: 12px; }

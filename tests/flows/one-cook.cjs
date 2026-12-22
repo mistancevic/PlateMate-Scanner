@@ -114,7 +114,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.locator(".rq-steps").getByRole("button", { name: "Prepare it" }).click(); await p.waitForTimeout(1600);
     ok(await p.locator(".cook-mode").count() === 1 && await p.locator(".cook-ready").count() === 1 && await gone(p), "DT312 AC6: Prepare it on Lazy Burek's page in My recipes opens the same cook on Get it ready");
     // ---- AC9: leaving the cook on step 1 of 3 ----
-    await buttonsOnly(p); await p.getByRole("button", { name: /Step 1 ›/ }).first().click(); await p.waitForTimeout(600);
+    await buttonsOnly(p); await require("./ready.cjs")(p); await p.waitForTimeout(600);
     ok(/STEP 1|Step 1/.test(await p.locator(".cook-mode").innerText()), "DT312 AC9, given: I am on step 1 of 3");
     await p.getByRole("button", { name: "✕ Close" }).click(); await p.waitForTimeout(1300);
     // changed by DT379 (0.4.14, AC8): closing leads back to the recipe's page, where the cook was started; Today says where it stands
@@ -124,7 +124,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await p.locator(".cook-mode").count() === 0 && await strip.count() === 1 && /Cooking now/.test(await strip.innerText()) && /step 1 of 3/.test(await strip.innerText()) && /Go on ›/.test(await strip.innerText()) && /Your day|Today/.test(await body(p)) && await gone(p), "DT312 AC9: Today says Cooking now with Go on ›");
     await strip.locator(".cs-main, .open-go").click(); await p.waitForTimeout(1400);
     ok(await p.locator(".cook-mode").count() === 1 && await gone(p), "DT312 AC9: Go on › opens the cook again, with no page between");
-    const s1 = p.getByRole("button", { name: /Step 1 ›/ }).first(); if (await s1.count()) { await s1.click(); await p.waitForTimeout(500); }
+    await require("./ready.cjs")(p);
     ok(/STEP 1|Step 1/.test(await p.locator(".cook-mode").innerText()) && /Mix 250 g/.test(await p.locator(".cook-mode").innerText()), "DT312 AC9: on step 1 again");
     await p.context().close();
 

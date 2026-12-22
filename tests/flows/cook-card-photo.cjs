@@ -70,7 +70,7 @@ seed.meals = [
     await ctx.close();
     // ---- AC4 ----
     ({ ctx, p } = await start("m-pic"));
-    await p.getByRole("button", { name: /Step 1 ›/ }).first().click(); await sleep(300); await p.locator(".cook-mode").getByRole("button", { name: /^Next ›/ }).first().click(); await sleep(300);
+    await require("./ready.cjs")(p); await sleep(300); await p.locator(".cook-mode").getByRole("button", { name: /^Next ›/ }).first().click(); await sleep(300);
     await today(p);
     x = await pic(p);
     ok(x.img === PHOTO && /Cooking|step/i.test(x.text), "B174 AC4, changed by B183 AC4: a cook left on step 2: the row says where the cook is, with the recipe's photo: " + x.text.slice(0, 80));
