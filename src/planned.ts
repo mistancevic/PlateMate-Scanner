@@ -147,15 +147,19 @@ export function withPlanned(p: Planned, date: string, slotId: string, meal: Plan
   return next;
 }
 
+// DT386 (0.4.21): foods that already are my portion, next to the recipe's count (a dish of a bigger recipe put in the plan from the
+// Plate): the numbers the plan shows say so. Until 0.4.20 the clock counted a share of them, a quarter of my dinner
+export function holdsPortion(m: PlannedMeal): boolean {
+  if (!m.servings || m.servings < 2 || !m.items?.length) return false;
+  const k0 = aggregate(m.items).calories ?? 0, near = (x: number) => Math.abs(x - m.kcal) <= Math.max(2, m.kcal * 0.03);
+  return !near((k0 / m.servings) * (m.amount ?? 1)) && near(k0);
+}
 // R16 (0.2.44, board RS15): I ate it on Today logs the planned meal as it is in the plan: one portion of the recipe, its
 // foods scaled as the plan counts them (fromMeal). A meal without foods has nothing to log; the Plate makes it. DT76: starters have foods.
 export function plannedPortion(m: PlannedMeal, id: string, savedAt: string): Meal | null {
   if (!m.items?.length) return null;
   const weight = m.items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
-  // DT386 (0.4.21): foods that already are my portion, next to the recipe's count (a dish of a bigger recipe put in the plan from the
-  // Plate): the numbers the plan shows say so. Until 0.4.20 the clock counted a share of them, a quarter of my dinner
-  const batch = !!m.servings && m.servings > 1, k0 = batch ? aggregate(m.items).calories ?? 0 : 0, near = (x: number) => Math.abs(x - m.kcal) <= Math.max(2, m.kcal * 0.03);
-  const mine = batch && !near((k0 / m.servings!) * (m.amount ?? 1)) && near(k0);
+  const batch = !!m.servings && m.servings > 1, mine = holdsPortion(m);
   const ratio = mine ? 1 : (batch ? 1 / m.servings! : m.portion && weight > 0 ? Math.min(1, m.portion / weight) : 1) * (m.amount ?? 1);
   // DT76: a meal cooked as one portion and fitted to another amount keeps eggs and bananas whole (3¾ eggs is 4); a share
   // of a batch recipe stays a share. The plan counts the meal at these grams (fitPortions, usualPortions).

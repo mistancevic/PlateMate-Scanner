@@ -77,8 +77,9 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   ok(s.items.every((i) => !/Skyr|Oats|Banana/.test(i.food.name)) && s.plannedAt?.slotId === "dinner" && /^Dinner Sunday/.test(await h.line(p)), "E12, changed by DT386: only the recipe is on the plate, as that dinner: " + await h.line(p));
   await p.getByRole("button", { name: "Put them together" }).click(); await p.waitForTimeout(1200);
   s = await h.st(p);
-  ok(names(s).endsWith(", Skyr, Oats, Banana") && s.items.filter((i) => i.dish).length === 5 && s.items.filter((i) => !i.dish).length === 3, "E11, changed by DT386: my foods join the recipe's five in that dinner: " + names(s));
-  ok(await p.locator(".dish-row, .dish-head, [class*=dish]").filter({ hasText: "Margherita pizza" }).count() >= 1 && new Set(s.items.filter((i) => i.dish).map((i) => i.dish.id)).size === 1 && s.items.find((i) => i.dish).dish.title === "Margherita pizza", "E11: the recipe joined as one dish row, Margherita pizza");
+  ok(names(s).endsWith(", Skyr, Oats, Banana") && s.items.length === 8 && (await h.plan(p))["2026-11-15"].dinner.items.length === 8, "E11, changed by DT386: my foods join the recipe's five in that dinner: " + names(s));
+  // changed by DT386 (0.4.21): planned from its page it is my portion of the pizza, foods I can change one by one; the plan keeps it as that recipe
+  ok((await h.plan(p))["2026-11-15"].dinner.title === "Margherita pizza" && (await h.plan(p))["2026-11-15"].dinner.mealId === s.meals.find((x) => x.title === "Margherita pizza").id, "E11: the dinner still is Margherita pizza");
   ok(/^Dinner Sunday/.test(await h.line(p)) && s.meals.some((x) => x.title === "Margherita pizza"), "E11: it is still that dinner; the recipe is in My recipes");
   await p.context().close();
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

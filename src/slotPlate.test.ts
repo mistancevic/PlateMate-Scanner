@@ -7,6 +7,7 @@ import { STARTERS, batchUse, exactOf, fitOf, fromMeal, plannedPortion, refreshPl
 import { recordOfPlanned } from "./slotState";
 import { entryOfPlate, entrySig, isRecipeAsIs, openOf, placeSlot, plateOfSlot, recordFollows, syncSlot, plateSigOf } from "./slotPlate";
 import { startNew, together } from "./onePlate";
+import { shoppingList } from "./shopping";
 
 let k = 0; const id = () => `n${k++}`;
 const of = (food: string, grams: number, i = food): Ingredient => ({ id: i, food: referenceFood(REFERENCE.find((r) => r.id === food)!, null, () => food), grams, locked: false });
@@ -121,4 +122,8 @@ test("my portion of a recipe that makes 4, planned from its page, stays my porti
 test("a portion's foods next to the recipe's count are counted as they are, not a share of them", () => {
   const its = rec().items.map((i) => ({ ...i, grams: i.grams / 4 })), old: PlannedMeal = { ...fromMeal(rec(), "mine"), items: its, kcal: kcal(its) };
   assert.equal(kcal(plannedPortion(old, "x", "")!.items), old.kcal);
+});
+test("the shopping list buys my portion as it is, not a share of it", () => {
+  const its = rec().items.map((i) => ({ ...i, grams: i.grams / 4 })), old: PlannedMeal = { ...fromMeal(rec(), "mine"), items: its, kcal: kcal(its) };
+  const l = shoppingList({ [at.date]: { dinner: old } }, [at.date]); assert.ok(l.lines.reduce((n, x) => n + x.grams, 0) > 200, JSON.stringify(l.lines.map((x) => [x.name, x.grams])));
 });
