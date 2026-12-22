@@ -844,18 +844,21 @@
     },
     {
       "id": "DT386",
-      "title": "One meal, one page: a tap on a meal opens the Plate",
+      "title": "One meal, one page: a tap on a meal opens the meal itself",
       "epic": "plate",
       "state": "next",
-      "story": "When I tap a meal of my day, before or after I ate it, I want the Plate with all of the meal and its Plan block, so that a meal has one page and I know where I am.",
+      "story": "When I tap a meal of my day, I want to land on that meal, so that what I change there is changed in my day, and I never have two of it.",
       "why": "Coach Milan, 20 December 2026, 15:37, on B187's screen 3d: this is not clear to me; what kind of page is this; should this be the Plate with all the info of the meal and the Plan? 15:45: own ticket.",
       "open": [
+        "22 December 2026, drawn on main 0.4.20: board Stories346, canvas Page 6, y 518127. 08:03, Coach Milan: draw DT386, but for me already it works that way, only dinner had a sheet in between. Found while drawing: the sheet comes only for a meal with no recipe, and behind it the Plate gets a copy: opening the same dinner twice leaves a Draft of it in My recipes, and a change counts only after Put it in today's dinner. The board: the meal itself opens on the Plate; a planned recipe has one page from Today and the Plan; a recipe that makes several keeps its slot. AC1 to AC12, product model 3.11 proposed (R6, R11), checks Full, 0.4.21. Waits for his look, then the Go. The page of a meal I ate is proposed as a ticket of its own; he has not answered yet.",
         "22 December 2026, found while checking 0.4.20, the same in 0.4.19: a recipe that makes several, opened from its slot of today and put on the Plate, forgets the slot. Cooked, it stands on Today a second time as Ready to eat with I ate it, while the slot still says Planned. Also: a dish cooked for a slot still ahead shows the tile, not the recipe's photo, until its time passes. Neither is drawn.",
         "0.4.20 (DT385): a recipe opened from a slot of Today or the Plan still has the page of 0.4.19, with Put it on the Plate. This ticket changes it.",
         "20 December 2026: takes over from DT385 that a planned meal opened on the Plate is the meal itself: a change is that meal's, with no second plate and no button to put it into the slot it is in (DT385's row 11 of 19 December, commit 1da039d).",
         "Not drawn. The page of an eaten meal (PastMeal) opens from Today, the Plan, My meals and a recipe's cooks; a planned meal opens its recipe or the Plate. The Plate can open an eaten meal already and changes follow into it (openDish, DT246, DT247). What that page has and the Plate does not: How was it?, my words, How do you feel after it?, how much I ate, Share with my coach, Delete this meal. Idea: one block How was it? on the Plate, shown once the meal's time has passed. Nothing a person wrote may disappear. Belongs to the job I cook and I eat it.",
         "21 December 2026, 16:29 to 16:36, Coach Milan on DT385's old row 6: do we need this sheet to pop up? Simply open the screen that is either the plate or the recipe, and everything further is there. So a tap on a meal in the Plan opens the Plate (a meal with no recipe behind it) or the recipe's page; the sheet goes; Make it on the Plate goes with it; Save in My recipes is the Recipe row at the end of the Plate (DT385, Make a recipe ›); Swap needs a home, proposed in the Plan block's sheet; a plate that was open goes to Saved for later, as today. DT385's row 6, a meal of my day becomes a recipe, moved here. Draw it next, after DT385."
-      ]
+      ],
+      "board": "Stories346",
+      "where": "Page 6"
     },
     {
       "id": "B188",

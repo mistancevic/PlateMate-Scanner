@@ -1,0 +1,87 @@
+{
+ "id": "DT386",
+ "title": "One meal, one page: a tap on a meal opens the meal itself",
+ "short": "A meal with no recipe opens on the Plate, with no sheet, and it is the meal itself, not a copy. A meal with a recipe opens the same page from Today and from the Plan",
+ "rel": "Opened 20 December 2026, 15:45. Drawn 22 December 2026 on main 0.4.20. No Go yet. One Go, one release: 0.4.21",
+ "story": "When I tap a meal of my day, I want to land on that meal, so that what I change there is changed in my day, and I never have two of it.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "No sheet",
+   "text": "Given a dinner made on the Plate stands in the Plan, when I tap it, then the Plate opens with its foods, and no sheet comes in between (3a, 3b)"
+  },
+  {
+   "id": "AC2",
+   "title": "It is the meal itself",
+   "text": "Given that Plate, when it opens, then it says In Plan, its Plan block says Dinner with its day and time, and there is no Put it in today's dinner and no Eat it (3b)"
+  },
+  {
+   "id": "AC3",
+   "title": "A change is saved in its slot",
+   "text": "Given that Plate, when I change the rice from 80 g to 150 g, then the Plan and Today show the new numbers at once, also after the app is closed and opened (3c, 3d)"
+  },
+  {
+   "id": "AC4",
+   "title": "Opened twice, still one meal",
+   "text": "Given I opened my dinner before, when I tap it again on Today or in the Plan, then the same Plate opens, Chef Mealan says nothing, and nothing new is in My recipes (4a, 4b)"
+  },
+  {
+   "id": "AC5",
+   "title": "The same from Today",
+   "text": "Given a meal with no recipe on Today, when I tap it, then the same Plate opens as from the Plan (4a, 4b)"
+  },
+  {
+   "id": "AC6",
+   "title": "Another plate was open",
+   "text": "Given foods of another meal are on my Plate, when I tap my dinner, then those foods are kept and Chef Mealan's message says where they are, as in 0.4.20"
+  },
+  {
+   "id": "AC7",
+   "title": "I take it out",
+   "text": "Given my dinner is on the Plate, when I tap its Plan block and then the cross, then the slot is open again and the meal stays stored, as in 0.4.20 (4b, 4c)"
+  },
+  {
+   "id": "AC8",
+   "title": "One page for a recipe",
+   "text": "Given a recipe planned for dinner, when I tap it on Today or in the Plan, then the same page opens: the Plan block says Dinner, the steps have Prepare it, and one button says Change it on the Plate (5a, 5b)"
+  },
+  {
+   "id": "AC9",
+   "title": "My portion, in its slot",
+   "text": "Given a recipe that makes 4 and one portion of it planned for dinner, when I tap Change it on the Plate, then the Plate holds 1 of 4 and its Plan block says Dinner. A change is for that dinner only, and the recipe stays as it is (5b, 5c)"
+  },
+  {
+   "id": "AC10",
+   "title": "Cooked once, on Today once",
+   "text": "Given that dinner, when I prepare it from the page or from the Plate, then Dinner holds the cooked meal, and Today shows it once"
+  },
+  {
+   "id": "AC11",
+   "title": "Fit it on the Plate",
+   "text": "Given a meal in the Plan that says under, when I tap Fit it on the Plate, then the same Plate opens, and the new amounts are saved in its slot"
+  },
+  {
+   "id": "AC12",
+   "title": "Every meal with no recipe",
+   "text": "Given a starter, a meal of two dishes, or a meal whose recipe I deleted, when I tap it, then it opens on the Plate the same way"
+  }
+ ],
+ "checks": "Full: all walkthroughs, the unit tests, the build, a new walkthrough for the criteria, and a test with an account in memory. Full because the Plate now writes into meals already stored in the plan. The walkthrough opens each meal twice, changes it, and closes and opens the app after the change. The German sweep, because lines go and one hint is new.",
+ "unchanged": [
+  "A meal with a recipe already opens its page with no sheet, as you saw. That stays.",
+  "Swap and Empty by a swipe on a row of the Plan.",
+  "A tap on an open slot opens Pick a meal.",
+  "The message about another plate that was open, and where that plate is kept. DT390 changes that.",
+  "The Plan it sheet, its cards and its cross.",
+  "The tag's words, In Plan and Draft. DT393 changes them.",
+  "The page of a meal I ate."
+ ],
+ "details": [
+  "22 December, 08:03, Coach Milan: for me already it works that way. Only dinner had a sheet in between. The code says the same: with a recipe behind the meal the page opens, with none the sheet does.",
+  "The Plate of 3b is not a new design. It is how a plate looks since 0.4.17 after Plan it. New is only that a tap on the meal leads there.",
+  "Data first: a meal in the plan is only changed by what I change on the Plate. Opening it writes nothing. A meal stored by 0.4.20 opens the same way. Drafts that earlier double openings left in My recipes stay there: nothing is deleted.",
+  "Goes, because another place does it: the sheet with Swap, Save in My recipes and Make it on the Plate; on the recipe's page the slot card with Swap it, Empty the slot and Skip it today, and What do you do with it? with Plan it and Put it on the Plate. In their place: the Plan block and its sheet, the Recipe row at the end of the Plate, and a swipe in the Plan.",
+  "Change it on the Plate is a label the app has already. The hint under it is new: For Sunday's dinner only. The recipe stays as it is.",
+  "5c: the tag, the Plan block, the photo row and Fit are set in as on 3b; the rest is the app's own."
+ ]
+}

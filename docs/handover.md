@@ -47,7 +47,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT386, one meal, one page: a tap on a meal in the Plan opens the Plate or the recipe's page, with no sheet. It is not drawn: draw it as a board first (next name Stories346, canvas Page 6), then ask me for the Go. Read its entry in docs/backlog.json: it also holds what was found while checking 0.4.20 (a recipe that makes several, put on the Plate from its slot, forgets the slot).
+Next: DT386, one meal, one page: a tap on a meal opens the meal itself. It is drawn (board Stories346, canvas Page 6, y 518127) and waits for my look, then my Go: ask "Go on DT386?". Product model 3.11 is proposed on the board and is written first after the Go. Open: whether the page of a meal I ate becomes a ticket of its own.
 
 After DT386, in this order: DT394 (Prepare it knows how many I cook; board Stories345, drawn, no Go), DT393 (the Plate's tag says where the plate counts, not Draft; a suggestion is in the ticket, not drawn; R9 changes first), DT390 (My recipes holds only what I keep; board Stories343), DT391 (Chef Mealan reads the whole dish when I change a recipe; board Stories344; where Keep both goes is open), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT356.
 
@@ -91,7 +91,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 22 December 2026 (DT385 built: 0.4.20 is merged into main; next DT386, to draw)
+## State, 22 December 2026, 08:30 (DT386 drawn; waits for his look, then the Go; no code)
+
+- His words. 08:03: Draw dt386. But for me already it works that way. Only dinner had a sheet in between.
+- DT386 is drawn: board Stories346, canvas Page 6, y 518127, W 2686. Generator design/boards/genDT386.py, pictures shotDT386.cjs, ticket ticketDT386.json.
+- Found while drawing, on main 0.4.20: with a recipe behind a planned meal its page opens, with none the sheet does. Behind the sheet, and from Today, the Plate gets a copy of the meal: opened twice, the dinner is a Draft in My recipes, and a change counts only after Put it in today's dinner. A planned recipe has two pages, one from Today and one from the Plan (no Prepare it there). From Today, Put it on the Plate forgets the slot.
+- Proposed: a tap opens the meal itself (the Plate as it looks after Plan it); one page for a planned recipe, with the Plan block and Change it on the Plate; my portion stays in its slot. Product model 3.11 (R6 and R11). Checks Full. Release 0.4.21.
+- Asked, not answered: whether the page of a meal I ate becomes a ticket of its own. It was in the ticket's first idea of 20 December.
+
+### State, 22 December 2026 (DT385 built: 0.4.20 is merged into main; next DT386, to draw)
 
 - 0.4.20 (DT385), merge f014cd997c: Recipe builder has its own screen, in Recipes. The Plate crafts a meal and has no steps; its last row, Recipe, makes a recipe from it (Make a recipe ›), a copy; the plate stays. Recipe builder saves by itself, Done leaves to the recipe's page. The recipe's page plans the recipe with the Plan block. Product model 3.10.
 - Data first, proved in src/dt385.test.ts and the walkthrough, with a state stored by 0.4.19: a plate with steps in no meal opens at the first start in Recipe builder as it was; its Draft in My recipes holds its steps and Makes; the Plate is empty. A recipe of mine changed on the Plate and not saved becomes a copy; the recipe stays as it was. A plate with steps in a meal stays my plate and counts where it was; its steps are in its Draft in My recipes. Done in Recipe builder takes Draft off; leaving without Done keeps it.
