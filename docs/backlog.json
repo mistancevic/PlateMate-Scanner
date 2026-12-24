@@ -318,12 +318,25 @@
       "version": "0.4.19"
     },
     {
+      "id": "B189",
+      "title": "Health counts only after the foods have arrived",
+      "epic": "home",
+      "state": "next",
+      "board": "Stories348",
+      "where": "Tickets",
+      "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
+      "why": "Coach Milan, 24 December 2026, 15:22, on an open alarm Records missing, foods: 20 to 0: what is this one? 15:33: the foods are there.",
+      "open": [
+        "Drawn 24 December 2026: board Stories348 on the canvas Chef Mealan, open tickets. A phone that starts without its stored copy counted before the account's records were on it and reported 0 (healthTick in src/App.tsx, since 0.3.207). New: the count waits, and the alarm and the log say if the phone's copy was there. Checks Full. 0.4.24, before DT391. No Go yet."
+      ]
+    },
+    {
       "id": "DT375",
       "title": "Prepare it starts from the meal in the Plan and on Today",
       "epic": "plate",
       "state": "next",
       "board": "Stories335",
-      "where": "Page 6",
+      "where": "Tickets",
       "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
       "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
       "open": [
@@ -339,7 +352,7 @@
       "epic": "plate",
       "state": "next",
       "board": "Stories336",
-      "where": "Page 6",
+      "where": "Tickets",
       "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
       "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
       "open": [
@@ -442,7 +455,7 @@
         "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
       ],
       "board": "Stories343",
-      "where": "Page 6"
+      "where": "Tickets"
     },
     {
       "id": "DT391",
@@ -456,7 +469,7 @@
         "Drawn on main 0.4.19 with DT385's Recipe builder: Chef Mealan's line after the oil is out offers Change step 2, then Add them for the water, salt and pepper the steps use. Keep both, offered in DT385's note, is open. No Go yet."
       ],
       "board": "Stories344",
-      "where": "Page 6"
+      "where": "Tickets"
     },
     {
       "id": "DT392",
@@ -481,19 +494,6 @@
         "Product model: R9 changes first (the tag), by Coach Milan's word on the board; the line on DT371 in the model goes with it.",
         "Words: Srpski and German for the slot tag, as on the Plan block.",
         "DT385 draws the Plate as 0.4.19 has it, Draft included; DT390 had the tag Draft of a recipe in My recipes, a different word in a different place."
-      ]
-    },
-    {
-      "id": "B189",
-      "title": "Health counts only after the foods have arrived",
-      "epic": "home",
-      "state": "next",
-      "board": "Stories348",
-      "where": "boards from B189",
-      "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
-      "why": "Coach Milan, 24 December 2026, 15:22, on an open alarm Records missing, foods: 20 to 0: what is this one? 15:33: the foods are there.",
-      "open": [
-        "Drawn 24 December 2026: board Stories348 on the new canvas, Chef Mealan, boards from B189. A phone that starts without its stored copy counted before the account's records were on it and reported 0 (healthTick in src/App.tsx, since 0.3.207). New: the count waits, and the alarm and the log say if the phone's copy was there. Checks Full. 0.4.24, before DT391. No Go yet."
       ]
     },
     {
@@ -593,7 +593,7 @@
         "18 December 2026, 15:28 and 15:42, Coach Milan: different ways are open, by PD, by food kind, by weights only; asked or random; or relative numbers for culinary, nutrition and the plan. Yes, draw. Redrawn 15:49: what is off (the size, the PD or both) picks the way; three ways, the smallest change to the food first (all scaled; one food moved, then all scaled; a food added); every proposal shows three readings for mine and the fitted plate (The dish, Nutrition, The plan); two chips when the ways differ (PD right, Same proportions); after Use it, Undo in the same place. Rows 4 to 8, screens to 8c, 15 criteria. To decide by him: the order of the ways and the first chip; which food is added; a cooked dish whose PD is off is not drawn."
       ],
       "board": "Stories339",
-      "where": "Page 6"
+      "where": "Tickets"
     },
     {
       "id": "DT371",
@@ -949,8 +949,9 @@
       "title": "A reaction on every claim in Explorer",
       "epic": "explorer",
       "state": "later",
-      "board": 143,
-      "why": "Drawn, parked by Milan."
+      "board": "Stories144",
+      "why": "Drawn, parked by Milan.",
+      "where": "Later and parked"
     },
     {
       "id": "f17",
@@ -1475,7 +1476,9 @@
       "title": "Accessibility: WCAG 2.2 AA, checked area by area",
       "epic": "trust",
       "state": "parked",
-      "why": "7 November 21:03: not a legal duty for now (BFSG: microenterprises exempt for services; a free beta is no consumer contract). Done in 0.3.109: text contrast 4.5:1 and axe in every release (accessibility.cjs). Parked: the manual pass (screen readers, large text) until a paying customer, an institution or growth past the exemption. Earlier: Coach Milan 4 November 06:01 to 06:09. Not checked yet: contrast, colour alone (PD verdict, letters), screen readers in practice, large text, photo descriptions, the page's language (lang sr for Srpski, English parts marked). Plan: axe in the walkthroughs on every release, a manual pass with VoiceOver and TalkBack on the Plate, Today and cooking, fixes area by area. Whether the European Accessibility Act applies is a question for a lawyer."
+      "why": "7 November 21:03: not a legal duty for now (BFSG: microenterprises exempt for services; a free beta is no consumer contract). Done in 0.3.109: text contrast 4.5:1 and axe in every release (accessibility.cjs). Parked: the manual pass (screen readers, large text) until a paying customer, an institution or growth past the exemption. Earlier: Coach Milan 4 November 06:01 to 06:09. Not checked yet: contrast, colour alone (PD verdict, letters), screen readers in practice, large text, photo descriptions, the page's language (lang sr for Srpski, English parts marked). Plan: axe in the walkthroughs on every release, a manual pass with VoiceOver and TalkBack on the Plate, Today and cooking, fixes area by area. Whether the European Accessibility Act applies is a question for a lawyer.",
+      "where": "Later and parked",
+      "board": "Stories189"
     },
     {
       "id": "DT248",
@@ -1620,7 +1623,9 @@
       "title": "A demo account a coach can open: a real week, a real client, before any pitch",
       "epic": "coach",
       "state": "parked",
-      "why": "Coach Milan 8 November 15:12: yes, demo account. Today a prospect sees only the home page. Brainstormed with PR1; a board comes next. Board 196 drawn 15:59, the seat rule and day 15 added 16:05. 16:21: waits until the app is ready for random users; the waiting list stays the door until then. Built without checkout: the price as a line, Get my coach code as the door. 16:44: parked; unlocked phase by phase with PR2 and PR3."
+      "why": "Coach Milan 8 November 15:12: yes, demo account. Today a prospect sees only the home page. Brainstormed with PR1; a board comes next. Board 196 drawn 15:59, the seat rule and day 15 added 16:05. 16:21: waits until the app is ready for random users; the waiting list stays the door until then. Built without checkout: the price as a line, Get my coach code as the door. 16:44: parked; unlocked phase by phase with PR2 and PR3.",
+      "where": "Later and parked",
+      "board": "Stories196"
     },
     {
       "id": "PR2",
@@ -1648,7 +1653,9 @@
       "title": "Creator: hands-free recording while cooking, then the recipe, the photos, the video, the post and a recipe book, in the creator's look",
       "epic": "cook",
       "state": "later",
-      "why": "Coach Milan 8 November 18:53 to 18:56: recipe and meal creators and influencers are a separate niche with separate pricing, a monthly fee plus credits. Outputs: recipe, photos, video, post, a published recipe book with its own design. In the pricing paper under Creator. Brainstorm, then a board, after the gate opens."
+      "why": "Coach Milan 8 November 18:53 to 18:56: recipe and meal creators and influencers are a separate niche with separate pricing, a monthly fee plus credits. Outputs: recipe, photos, video, post, a published recipe book with its own design. In the pricing paper under Creator. Brainstorm, then a board, after the gate opens.",
+      "where": "Later and parked",
+      "board": "Stories198"
     },
     {
       "id": "DT267",
@@ -1820,7 +1827,8 @@
       "epic": "cook",
       "state": "next",
       "board": "Stories199",
-      "why": "Coach Milan 9 November: the first Creator phase. Drawn; waits for Go. It starts 0.4.0. Roles and pricing go to a new chat. Coach Milan 26 November 2026, 10:32: to Next; 0.4.0 comes after the current fixes."
+      "why": "Coach Milan 9 November: the first Creator phase. Drawn; waits for Go. It starts 0.4.0. Roles and pricing go to a new chat. Coach Milan 26 November 2026, 10:32: to Next; 0.4.0 comes after the current fixes.",
+      "where": "Later and parked"
     },
     {
       "id": "B133",
@@ -2019,7 +2027,8 @@
       "epic": "trust",
       "state": "later",
       "why": "Coach Milan 15 November 19:04: in general the whole page is a bit messy with what can be done here. Seen on his screenshot: Chef Mealan says the same thing about fat three times, and about 14 buttons (Retake, Photo, four ways to add, Add a food, five in the checks card, four under his line, Fit to my target). To brainstorm. 15 and 16 November: drawn four times (Stories227, with Stories228 as an earlier drawing), then parked by Coach Milan 16 November 08:26 for DT305: finish one flow properly. What stays here for later cards: the pot question as All of it or A part of it with grams; Correct the read with another photo, voice or text; Chef Mealan's one question alone before the read; the plate cleanup (Empty plate and Done as buttons, the ways to add behind + Add a food, Chef Mealan speaking once); correcting one food by a tap (It was something else, It was not in it, Add a food he missed); What time? behind the pencil.",
-      "board": "Stories227"
+      "board": "Stories227",
+      "where": "Later and parked"
     },
     {
       "id": "DT305",
@@ -2389,7 +2398,8 @@
       "epic": "trust",
       "state": "later",
       "board": "Stories229",
-      "why": "Coach Milan 16 November 00:06 to 00:14: the plate is filled in several ways and from several entry points; the meal and when should be one line on top of every plate, asked only when the app cannot know. A map of 13 ways in, from reading the code. Parked 07:39 (too much drafted). Note from 07:46: the meal line and its pencil already hold most of it."
+      "why": "Coach Milan 16 November 00:06 to 00:14: the plate is filled in several ways and from several entry points; the meal and when should be one line on top of every plate, asked only when the app cannot know. A map of 13 ways in, from reading the code. Parked 07:39 (too much drafted). Note from 07:46: the meal line and its pencil already hold most of it.",
+      "where": "Later and parked"
     },
     {
       "id": "DT306",
@@ -2435,7 +2445,7 @@
       "state": "later",
       "why": "Coach Milan 18 November 12:59: most likely the repo goes private. The findings are on the board.",
       "board": "Stories247",
-      "where": "Page 5",
+      "where": "Later and parked",
       "opportunity": {
         "from": "Coach Milan, 18 November 2026, 12:59: \"Most likely I will turn the project to private. It grew a lot and most of info can be published online without keeping repo public.\" He first weighed it on 24 October and kept the repo public then.",
         "job": "Decide what of Chef Mealan the public can read, and keep the site, the releases and the job search working.",
@@ -2471,7 +2481,7 @@
       "state": "later",
       "why": "Coach Milan 18 November 12:20 and 12:53: an internal Kanban board as a tool. The findings are on the board.",
       "board": "Stories248",
-      "where": "Page 5",
+      "where": "Later and parked",
       "opportunity": {
         "from": "Coach Milan, 18 November 2026, 12:20: \"We dont have Jira. Maybe that can be the project on its own.\" And 12:53: \"we will built internal Kanban board as a tool\". His own experience with the drawn Kanban page; no tester is involved.",
         "job": "See where the work stands, open one ticket, and move a card.",
@@ -2502,7 +2512,7 @@
       "state": "later",
       "why": "Coach Milan 18 November 12:28 and 12:59: the request, the design and the decision belong to a page, and strategic information to documentation. The findings are on the board.",
       "board": "Stories249",
-      "where": "Page 5",
+      "where": "Later and parked",
       "opportunity": {
         "from": "Coach Milan, 18 November 2026, 12:28: the steps before the ticket \"belong to Confluence page as a brainstorm and design documentation\". And 12:59: \"we will have to think about storing strategic info in documentation and maybe not at all on github. Just like Confluence store it nowadays in orgs\". His own view; no tester is involved.",
         "job": "Find why something was decided: the request, what was looked at, the design, and the decision with its date.",

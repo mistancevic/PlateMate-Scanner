@@ -6,13 +6,15 @@ bl = json.load(open("/home/claude/platemate-scanner/docs/backlog.json"))
 E = bl["epics"]; T = bl["tickets"]; V = bl["versions"]
 COL = {"home": "#d35400", "setup": "#2e7be8", "plate": "#1e8e5a", "cook": "#8e44ad", "coach": "#123a7a", "explorer": "#c0392b", "trust": "#5b6b8a", "lang": "#b7950b", "ops": "#16a085", "chef": "#a04000"}
 CW, G, PAD = 268, 18, 18
-cols = [("todo", "To do", "Now, Next and Later, one below the other."), ("progress", "In progress", "Branch open, tests running."), ("done", "Done", f"Merged. The last {len(V)} versions, newest first.")]
+# 24 December 2026, the new canvas: a frame is 8000 high at most, and To do alone was 18,795. So Next stands in two columns, Later in three, and Done holds the last 7 versions (his words of 2 November); all others: docs/versions.md
+DONE = 7
+cols = [("todo1", "Next, 1 of 2", "Brainstormed or ready to draw, in order."), ("todo2", "Next, 2 of 2", "The same list, going on."), ("later1", "Later, 1 of 3", "An idea, not yet talked through."), ("later2", "Later, 2 of 3", "The same list, going on."), ("later3", "Later, 3 of 3", "The end of the list."), ("progress", "In progress", "Branch open, tests running."), ("done", "Done", f"Merged. The last {DONE} versions, newest first. All {len(V)}: docs/versions.md.")]
 LEGEND = ('<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#172742;margin-top:8px;padding:8px 10px;background:#f4f7fc;border-radius:10px">'
   '<b style="color:#5b6b8a">CODES</b>'
   '<span><b>P1 to P11</b> a person\'s happy paths</span><span><b>C1 to C7</b> a coach\'s happy paths</span>'
   '<span><b>DT</b> a design ticket (Draw, then Go)</span><span><b>B</b> a bug fix (Reproduce, then Go)</span><span><b>HP</b> a home page ticket</span>'
   '<span><b>EX</b> Explorer, <b>EV</b> evals, <b>OP</b> operations, <b>R</b> recipes, <b>f</b> a privacy finding</span>'
-  '<span><b>Stories N</b> the board on Page 2</span><span><b>v0.3.50</b> the version it shipped in</span></div>')
+  '<span><b>canvas Tickets</b>, <b>canvas Later and parked</b> pages of this canvas</span><span><b>canvas Page 1</b> to <b>Page 6</b> the old canvas, closed on 24 December 2026</span><span><b>v0.3.50</b> the version it shipped in</span></div>')
 def chip(e): return f'<span style="display:inline-block;background:{COL[e]};color:#fff;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800">{html.escape(E[e]["name"])}</span>'
 def card(t):
     meta = []
@@ -40,14 +42,15 @@ def card(t):
 def column(key, name, sub):
     rows = [t for t in T if t["state"] == key]
     body = ""
-    if key == "todo":
-        rows = [t for t in T if t["state"] in ("now", "next", "later")]
-        for k, n, d in [("now", "Now", "Board drawn and approved. Waits for Go."), ("next", "Next", "Brainstormed, your answer is in. No board yet."), ("later", "Later", "One line. An idea, not yet talked through.")]:
-            vs = [t for t in rows if t["state"] == k]
-            body += (f'<div style="margin:6px 0 8px;padding:6px 8px;border-radius:8px;background:{"#2e7be8" if k == "now" else "#d1dcf0"};color:{"#fff" if k == "now" else "#172742"}"><b style="font-size:13.5px">{n}</b> <span style="font-size:12px;opacity:.85">{len(vs)}</span><div style="font-size:11.5px;line-height:1.35;opacity:.9">{d}</div></div>'
-                     + ("".join(card(t) for t in vs) or '<div style="font-size:13px;color:#8a97b0;padding:4px 2px 10px">Nothing here.</div>'))
+    if key[-1].isdigit():
+        n = sum(k[0][:-1] == key[:-1] for k in cols)
+        L = [t for st in (("now", "next") if key.startswith("todo") else ("later",)) for t in T if t["state"] == st]
+        size = [len(card(t)) + 900 for t in L]; part = sum(size) / n; k = int(key[-1]) - 1
+        rows = [t for i, t in enumerate(L) if min(n - 1, int((sum(size[:i]) + size[i] / 2) // part)) == k]
+        body = "".join(card(t) for t in rows)
     elif key == "done":
-        for v in V:
+        rows = [t for t in rows if t.get("version") in V[:DONE]]
+        for v in V[:DONE]:
             vs = [t for t in rows if t.get("version") == v]
             body += f'<div style="font-size:12px;font-weight:900;color:#5b6b8a;letter-spacing:.04em;margin:6px 0 6px">{v} · {len(vs)}</div>' + "".join(card(t) for t in vs)
     else:
@@ -57,7 +60,7 @@ def column(key, name, sub):
             f'<div style="background:{hd};color:#fff;border-radius:10px;padding:7px 10px"><b style="font-size:15px">{name}</b> <span style="opacity:.8;font-size:13px">{len(rows)}</span><div style="font-size:11.5px;opacity:.9;line-height:1.35;margin-top:2px">{sub}</div></div>'
             f'<div style="margin-top:10px">{body}</div></div>')
 epics = "".join(f'<div style="width:{CW}px;flex:none;border:1.5px solid {COL[k]};border-radius:10px;padding:8px 10px;background:#fff"><div>{chip(k)}</div><div style="font-size:12.5px;line-height:1.4;color:#172742;margin-top:5px">{html.escape(e["why"])}</div></div>' for k, e in E.items())
-W = PAD * 2 + 3 * CW + 2 * G
+W = PAD * 2 + len(cols) * CW + (len(cols) - 1) * G
 # the page is as tall as its longest column; measure it in a browser and give it as KANBAN_H (13,700 on 18 November 2026, 13:15)
 H = int(os.environ.get("KANBAN_H", "13700"))
 page = f'''<!doctype html>
@@ -75,7 +78,7 @@ page = f'''<!doctype html>
 </helmet>
 <div style="width:{W}px;box-sizing:border-box;padding:{PAD}px;background:#fff;color:#172742;font-family:'Nunito',ui-sans-serif,system-ui,sans-serif;font-size:15px">
 <b style="font-size:22px;font-weight:900">Chef Mealan Kanban</b>
-<div style="font-size:14px;color:#3d4a63;font-weight:600;line-height:1.45;margin-top:4px">Drawn from docs/backlog.json in the repo. A card moves right only when its step is done: an idea, then your answer, then a board, then Go, then a version. Say the word and the card moves. Done shows the last {len(V)} versions.</div>
+<div style="font-size:14px;color:#3d4a63;font-weight:600;line-height:1.45;margin-top:4px">Drawn from docs/backlog.json in the repo. A card moves right only when its step is done: an idea, then your answer, then a board, then Go, then a version. Say the word and the card moves. Done shows the last {DONE} versions.</div>
 {LEGEND}
 <div style="font-size:12px;font-weight:900;color:#5b6b8a;letter-spacing:.05em;margin-top:16px">EPICS, AND WHY</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">{epics}</div>
