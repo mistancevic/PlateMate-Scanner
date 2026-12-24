@@ -141,6 +141,7 @@ function HealthPanel() {
           <div className="dev-row"><span>{w("health.first")}</span><b>{healthWhen(a.first)}</b></div>
           <div className="dev-row"><span>{w("health.last")}</span><b>{healthWhen(a.last)}</b></div>
           <div className="dev-row"><span>{w("health.phones")}</span><b>{a.phones}</b></div>
+          {a.copy && <div className="dev-row health-copy"><span>{w("health.copy")}</span><b>{w(a.copy === "gone" ? "health.copyGone" : "health.copyThere")}</b></div>}
           {(a.accounts.length ? a.accounts : [{ email: "", you: false }]).map((x, i) => <div key={i} className="dev-row health-mail"><span>{w("health.email")}</span><b>{x.email || w("health.noEmail")}{x.you ? ` ${w("health.you")}` : ""}</b></div>)}
           <div className="button-row health-acts"><button type="button" className="pill pill-small pill-primary" onClick={() => void close(a)}>{w("health.close")}</button></div>
         </section>))}
@@ -148,6 +149,7 @@ function HealthPanel() {
     <section className="card health-log">
       {h && h.log.length > 0 ? <ul>{h.log.map((l) => (
         <li key={l.id} className={mine && l.id === mine ? "mine" : ""}><b>{healthWhen(l.at)}</b> · {l.v || "–"}<br />{alarmName(l.kind)} · {l.what}<br />
+          {l.copy && <span className="health-copy">{w(l.copy === "gone" ? "health.logGone" : "health.logThere")}<br /></span>}
           <span className={l.state === "open" ? "open" : "closed"}>{l.state === "open" ? w("health.open") : l.closedAt ? w("health.closedBy", { when: healthWhen(l.closedAt) }) : w("health.closed")}</span></li>))}</ul>
         : h ? <small className="muted">{w("health.logEmpty")}</small> : null}
       <small className="muted health-log-note">{w("health.logNote")}</small>

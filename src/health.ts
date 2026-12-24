@@ -6,7 +6,7 @@
 // Numbers, the version and a random number for this phone. Never a name, a food or a photo. A failed report is tried
 // again at the next open; nothing in the app waits for it.
 import type { AsideEntry } from "./aside";
-import type { Kinds } from "./healthCore";
+import type { Copy, Kinds } from "./healthCore";
 const DEV = "chefmealan-device", SENT = "chefmealan-health-aside", DAY = "chefmealan-health-day", LAST = "chefmealan-health-last";
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* reported again next time */ } };
@@ -48,10 +48,14 @@ export function addDeleted(t: Kinds, keys: string[]): Kinds {
   return { recipes: t.recipes + n("recipes"), foods: t.foods + n("foods"), meals: t.meals + n("cards") };
 }
 export const noteDeleted = (keys: string[]) => { if (keys.length) write(DEL, JSON.stringify(addDeleted(deletedTally(), keys))); };
-export async function reportCounts(counts: Kinds, today: string): Promise<void> {
-  if (read(DAY) === today) return;
+// copy (B189, 0.4.24): whether the phone's own stored copy was there when the app opened. One report at a time: a second look
+// while the first is on its way sends nothing.
+let counting = false;
+export async function reportCounts(counts: Kinds, today: string, copy?: Copy): Promise<void> {
+  if (counting || read(DAY) === today) return;
+  counting = true;
   const del = deletedTally();
-  const ans = await post({ kind: "counts", v: version(), dev: deviceId(), counts, del });
+  const ans = await post({ kind: "counts", v: version(), dev: deviceId(), counts, del, ...(copy ? { copy } : {}) }).finally(() => { counting = false; });
   if (!ans?.ok) return;
   write(DAY, today); if (ans.id) write(LAST, ans.id);
   // what was deleted while the report was on its way stays for the next one
@@ -61,8 +65,8 @@ export async function reportCounts(counts: Kinds, today: string): Promise<void> 
 export const lastReported = (): string | null => read(LAST);
 
 // ---- the owner's page ----
-export type HealthAlarm = { id: string; kind: "aside" | "missing"; v: string; what: string; first: string; last: string; state: "open" | "closed"; closedAt?: string; phones: number; accounts: { email: string; you: boolean }[] };
-export type HealthLog = { id: string; at: string; kind: "aside" | "missing"; v: string; what: string; alarm: string; mine: boolean; state: "open" | "closed"; closedAt?: string };
+export type HealthAlarm = { id: string; kind: "aside" | "missing"; v: string; what: string; first: string; last: string; state: "open" | "closed"; closedAt?: string; copy?: Copy; phones: number; accounts: { email: string; you: boolean }[] };
+export type HealthLog = { id: string; at: string; kind: "aside" | "missing"; v: string; what: string; alarm: string; mine: boolean; state: "open" | "closed"; closedAt?: string; copy?: Copy };
 export type HealthData = { open: number; alarms: HealthAlarm[]; log: HealthLog[] };
 export async function loadHealth(): Promise<HealthData | null> {
   try { const r = await fetch("/api/health"); return r.ok ? await r.json() : null; } catch { return null; }
