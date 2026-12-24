@@ -124,3 +124,15 @@ test("DT357 AC6: deletes by hand are counted by kind as they happen", () => {
   assert.deepEqual(t, { recipes: 2, foods: 0, meals: 1 });
   assert.deepEqual(addDeleted(t, ["foods/f"]), { recipes: 2, foods: 1, meals: 1 });
 });
+
+test("B189 AC5 to AC7: the alarm has the last report's answer about the phone's copy, each log line its own, an old report none", () => {
+  const a = account(), c = (foods: number, copy?: string, dev = "d1", v = "0.4.24") => ({ ...counts(8, foods, 9, undefined, v, dev), ...(copy ? { copy } : {}) });
+  a.send(c(20, "there")); assert.equal(a.st.alarms.length, 0);
+  a.send(c(0, "gone")); assert.equal(a.st.alarms[0].copy, "gone"); assert.equal(a.st.log[0].copy, "gone");
+  a.send(c(20, "there", "d2")); a.send(c(0, "there", "d2"));
+  assert.equal(a.st.alarms.length, 1); assert.equal(a.st.alarms[0].copy, "there"); assert.deepEqual(a.st.log.map((l) => l.copy), ["gone", "there"]);
+  a.st.alarms = [closeAlarm(a.st.alarms[0], "2026-12-24T17:00:00.000Z")]; assert.equal(a.st.log[1].copy, "there");
+  a.send(c(20, undefined, "d3", "0.4.20")); a.send(c(0, undefined, "d3", "0.4.20"));
+  assert.equal("copy" in a.st.alarms[1], false, "nothing undefined goes to the account's store"); assert.equal("copy" in a.st.log[2], false);
+  assert.equal("copy" in cleanSignal(c(3, "<b>secret</b>"), "u1", "x")!, false, "only the two words get in");
+});

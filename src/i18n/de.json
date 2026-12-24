@@ -23034,7 +23034,7 @@
       "checked": true
     },
     "health.logNote": {
-      "text": "90 Tage aufbewahrt. Eine Zeile enthält die Version, die Art und die Zahlen. Nur du siehst die E-Mail. Kein Lebensmittel, kein Rezept, kein Foto.",
+      "text": "90 Tage aufbewahrt. Eine Zeile enthält die Version, die Art, die Zahlen und ob die Kopie auf dem Telefon da war. Nur du siehst die E-Mail. Kein Lebensmittel, kein Rezept, kein Foto.",
       "checked": true
     },
     "health.openHealth": {
@@ -23943,6 +23943,26 @@
     },
     "cookmode.readyFoods": {
       "text": "ALLES BEREITLEGEN · {k} VON {n} LEBENSMITTEL|ALLES BEREITLEGEN · {k} VON {n} LEBENSMITTELN",
+      "checked": true
+    },
+    "health.copy": {
+      "text": "Kopie auf dem Telefon",
+      "checked": true
+    },
+    "health.copyThere": {
+      "text": "War da",
+      "checked": true
+    },
+    "health.copyGone": {
+      "text": "War weg",
+      "checked": true
+    },
+    "health.logThere": {
+      "text": "Die Kopie auf dem Telefon war da",
+      "checked": true
+    },
+    "health.logGone": {
+      "text": "Die Kopie auf dem Telefon war weg",
       "checked": true
     }
   }

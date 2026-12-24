@@ -5738,7 +5738,7 @@
     "screen.health.notRead": {"en":"Health could not be read. Open the page again.","area":"Words used across the app","where":"Across the app","release":"0.3.207"},
     "screen.health.log": {"en":"The critical log","area":"Words used across the app","where":"Across the app","release":"0.3.207"},
     "screen.health.logEmpty": {"en":"Nothing was reported in the last 90 days.","area":"Words used across the app","where":"Across the app","release":"0.3.207"},
-    "screen.health.logNote": {"en":"Kept for 90 days. A line holds the version, the kind and the counts. Only you see the e-mail. No food, no recipe, no photo.","area":"Words used across the app","where":"Across the app","release":"0.3.207"},
+    "screen.health.logNote": {"en":"Kept for 90 days. A line holds the version, the kind, the counts, and if the phone's copy was there. Only you see the e-mail. No food, no recipe, no photo.","area":"Words used across the app","where":"Across the app","release":"0.4.24"},
     "screen.health.openHealth": {"en":"Open Health ›","area":"Words used across the app","where":"Across the app","release":"0.3.207"},
     "screen.health.alarmsN": {"en":"{n} alarm|{n} alarms","area":"Words used across the app","where":"Across the app","release":"0.3.207"},
     "screen.health.openAlarmsN": {"en":"{n} open alarm|{n} open alarms","area":"Words used across the app","where":"Across the app","release":"0.3.207"},
@@ -5985,6 +5985,11 @@
     "screen.cookmode.voiceText": {"en":"Your phone listens while you cook, so you can say next, back, repeat or how much. Your browser turns your voice into words: Google does it in Chrome, Apple in Safari. Chef Mealan keeps no recordings. Only a question that starts with Chef goes to its own AI, as text.","area":"Cooking","where":"Cooking","release":"0.4.23"},
     "screen.cookmode.whatICanSay": {"en":"What I can say","area":"Cooking","where":"Cooking","release":"0.4.23"},
     "screen.cookmode.toAsk": {"en":"To ask: {chef} and my question, in one go or after a pause.","area":"Cooking","where":"Cooking","release":"0.4.23"},
-    "screen.cookmode.readyFoods": {"en":"GET IT READY · {k} OF {n} FOOD|GET IT READY · {k} OF {n} FOODS","area":"Cooking","where":"Cooking","release":"0.4.23"}
+    "screen.cookmode.readyFoods": {"en":"GET IT READY · {k} OF {n} FOOD|GET IT READY · {k} OF {n} FOODS","area":"Cooking","where":"Cooking","release":"0.4.23"},
+    "screen.health.copy": {"en":"Copy on the phone","area":"Words used across the app","where":"Across the app","release":"0.4.24"},
+    "screen.health.copyThere": {"en":"Was there","area":"Words used across the app","where":"Across the app","release":"0.4.24"},
+    "screen.health.copyGone": {"en":"Was gone","area":"Words used across the app","where":"Across the app","release":"0.4.24"},
+    "screen.health.logThere": {"en":"The phone's copy was there","area":"Words used across the app","where":"Across the app","release":"0.4.24"},
+    "screen.health.logGone": {"en":"The phone's copy was gone","area":"Words used across the app","where":"Across the app","release":"0.4.24"}
   }
 }

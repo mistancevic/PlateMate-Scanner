@@ -343,13 +343,17 @@ export function stripPhotos<T>(state: T, fileUp?: (key: string) => boolean): T {
 // deleted, { data: null, at, deletedAt }. Cards keep their own shape under users/{uid}/cards, with "at" and "deletedAt"
 // added, so the coach's reading of shared cards is unchanged. Only the owner reads foods and recipes.
 const cardOf = (x: any) => { const { shared, reason, sharedAt, at: _at, deletedAt: _d, ...rest } = x; return { ...rest, shared: shared ? { reason, at: sharedAt } : undefined }; };
-export async function loadRecords(uid: string): Promise<import("./records").Remote> {
-  const read = async (sub: string) => (await getDocs(collection(db(), "users", uid, sub))).docs.map((d) => ({ id: d.id, x: d.data() as any }));
+export async function loadRecords(uid: string): Promise<import("./records").Remote & { cached: boolean }> {
+  // B189 (0.4.24): without a connection getDocs may answer from the phone's memory, with an empty list. `cached` says so: such an
+  // answer is no count of what the account holds
+  let cached = false;
+  const read = async (sub: string) => { const snap = await getDocs(collection(db(), "users", uid, sub)); if (snap.metadata.fromCache) cached = true; return snap.docs.map((d) => ({ id: d.id, x: d.data() as any })); };
   const [foods, recipes, cards] = await Promise.all([read("foods"), read("recipes"), read("cards")]);
   // DT359: a deleted note carries the content it keeps for 30 days (bin), or that it was removed for good (purged)
   const kept = (x: any) => (x.deletedAt ? { bin: x.bin ?? null, purged: x.purged === true } : {});
   const plain = (r: { id: string; x: any }) => ({ id: r.id, data: r.x.deletedAt ? null : r.x.data ?? null, at: String(r.x.at ?? ""), deletedAt: r.x.deletedAt ?? null, ...kept(r.x) });
   return {
+    cached,
     foods: foods.map(plain), recipes: recipes.map(plain),
     cards: cards.map((r) => ({ id: r.id, data: r.x.deletedAt ? null : cardOf(r.x), at: String(r.x.at ?? r.x.createdAt ?? ""), deletedAt: r.x.deletedAt ?? null, ...kept(r.x) })),
   };

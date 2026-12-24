@@ -23034,7 +23034,7 @@
       "checked": true
     },
     "health.logNote": {
-      "text": "Čuva se 90 dana. Red sadrži verziju, vrstu i brojeve. Samo ti vidiš e-poštu. Bez namirnica, bez recepata, bez fotografija.",
+      "text": "Čuva se 90 dana. Red sadrži verziju, vrstu, brojeve i da li je kopija na telefonu bila tu. Samo ti vidiš e-poštu. Bez namirnica, bez recepata, bez fotografija.",
       "checked": true
     },
     "health.openHealth": {
@@ -23943,6 +23943,26 @@
     },
     "cookmode.readyFoods": {
       "text": "PRIPREMI SVE · {k} OD {n} NAMIRNICE|PRIPREMI SVE · {k} OD {n} NAMIRNICE|PRIPREMI SVE · {k} OD {n} NAMIRNICA",
+      "checked": true
+    },
+    "health.copy": {
+      "text": "Kopija na telefonu",
+      "checked": true
+    },
+    "health.copyThere": {
+      "text": "Bila je tu",
+      "checked": true
+    },
+    "health.copyGone": {
+      "text": "Nestala je",
+      "checked": true
+    },
+    "health.logThere": {
+      "text": "Kopija na telefonu je bila tu",
+      "checked": true
+    },
+    "health.logGone": {
+      "text": "Kopija na telefonu je nestala",
       "checked": true
     }
   }

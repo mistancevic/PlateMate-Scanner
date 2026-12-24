@@ -191,6 +191,9 @@ const STORE = "platemate-pilot-v1";
 // B179 (0.3.203): the state started from empty (no stored copy, or one that could not be read): this phone's list of
 // records is not about this copy, so it starts empty too and the account's records all come in, as on a new phone
 let startedEmpty = false;
+// B189 (0.4.24), only for the report to Health: the phone opened with no records of its own; also after a sign-out, when the
+// sign-in page has stored an empty copy since
+let startedBare = true;
 // a request that does not answer in time ends with "timeout" instead of waiting forever
 // 0.3.62: a meal of the plan by its day: today's lunch, Sunday's dinner
 const fillingName = (f: { dayName: string; name: string }) => `${f.dayName === "today" ? "today's" : `${f.dayName}'s`} ${f.name.toLowerCase()}`;
@@ -232,6 +235,7 @@ const load = () => {
     const o = openState(raw);
     if (!o.state) { saveAside(addAside(currentAside(), [], raw, new Date().toISOString())); startedEmpty = true; return freshState(); }
     if (o.aside.length) saveAside(addAside(currentAside(), o.aside, null, new Date().toISOString()));
+    startedBare = isEmptyState(o.state);
     return o.state;
   } catch {
     startedEmpty = true;
@@ -491,14 +495,18 @@ export default function App() {
     return { state: slim ? { ...b, foods: [], meals: [] } : b, recordsOnly: slim, foodsCount: st.foods.length };
   };
   // Storage release 2: read the account's records, take the newest of each, then send what changed here.
-  const recRef = useRef({ uid: "", known: {} as Known, pulled: false, running: false, again: false, againPull: false });
+  const recRef = useRef({ uid: "", known: {} as Known, pulled: false, counted: false, running: false, again: false, againPull: false });
   // DT357, release 2 (0.3.207): this phone's report to Health: what it set aside, each record once, and once a day how many
   // recipes, foods and meals it holds. With an account only after the account was read, so a phone that is still filling
   // up never reports an empty copy as a loss.
+  // B189 (0.4.24): "after the account was read" is after the app holds what came: the state is set first and drawn after, so the
+  // count waits for that (healthDue). Until 0.4.23 a phone that started without its copy counted 0 foods while they were coming
+  const [healthDue, setHealthDue] = useState(0);
   const healthTick = () => {
     const st = stateRef.current;
-    void reportAside(currentAside()).then(() => reportCounts({ recipes: st.meals.filter((m) => !m.draft).length, foods: st.foods.length, meals: st.feedback.length }, ymd(new Date())));
+    void reportAside(currentAside()).then(() => reportCounts({ recipes: st.meals.filter((m) => !m.draft).length, foods: st.foods.length, meals: st.feedback.length }, ymd(new Date()), startedBare ? "gone" : "there"));
   };
+  useEffect(() => { if (healthDue && recRef.current.uid) healthTick(); }, [healthDue]);
   useEffect(() => { if (!cloudEnabled) healthTick(); }, []);
   const syncRecords = async (pull: boolean) => {
     const r = recRef.current, uid = r.uid;
@@ -527,6 +535,7 @@ export default function App() {
           void pullFiles();
         }
         r.pulled = true;
+        r.counted = !remote.cached; // B189: an answer that did not come from the account itself is not counted
       }
       const hand = getByHand();
       const c = recordChanges(cur, r.known, new Date().toISOString(), r.pulled, new Set(Object.keys(hand)));
@@ -549,7 +558,7 @@ export default function App() {
         for (const k of Object.keys(h)) if (sent.has(k) || new Date(h[k]).getTime() < old) { delete h[k]; ch = true; }
         if (ch) setByHand(h); }
       if (r.pulled && !remoteMeta.current.recordsMovedAt) { await markRecordsMoved(uid); remoteMeta.current = { ...remoteMeta.current, recordsMovedAt: new Date().toISOString() }; }
-      if (r.pulled) healthTick();
+      if (r.pulled && r.counted) setHealthDue((n) => n + 1);
     } catch (e) {
       setCloudStatus({ ok: true, text: w("app.savedRecords", { why: explainCloudError(e) }), at: new Date().toISOString() });
     } finally {
@@ -913,7 +922,7 @@ export default function App() {
       cloudLoaded.current = true;
       setProfileReady(true);
       setFilesFor(user.uid);
-      recRef.current = { uid: user.uid, known: startedEmpty ? {} : loadKnown(user.uid), pulled: false, running: false, again: false, againPull: false };
+      recRef.current = { uid: user.uid, known: startedEmpty ? {} : loadKnown(user.uid), pulled: false, counted: false, running: false, again: false, againPull: false };
       void syncRecords(true);
     })();
     return () => { stale = true; };
@@ -2985,6 +2994,7 @@ export default function App() {
         })();
         if (!saved) return false;
       }
+      recRef.current.uid = ""; // B189: no report from a phone that is being cleared
       clearKept(); try { localStorage.clear(); sessionStorage.clear(); await storeClear(); } catch { /* cleared what could be */ }
       if (idleRef.current) setIdleOut();   // DT196: the sign-in page says why, once
       await signOutCloud(); cloudLoaded.current = false; location.reload();

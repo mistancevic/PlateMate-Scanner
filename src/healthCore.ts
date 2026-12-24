@@ -6,13 +6,15 @@
 //   missing  an account has far fewer recipes, foods or meals than the last time it reported, and deleted fewer by hand
 // An alarm stays open until the owner closes it. The same kind on the same version joins the open alarm (AC9).
 export type Kinds = { recipes: number; foods: number; meals: number };
+// B189 (0.4.24): how the phone started: its own stored copy was there, or it was gone and everything came from the account
+export type Copy = "there" | "gone";
 export type Signal = {
   kind: "aside" | "counts"; v: string; uid: string; dev: string; at: string;
-  aside?: Kinds & { whole?: boolean }; counts?: Kinds; del?: Kinds;
+  aside?: Kinds & { whole?: boolean }; counts?: Kinds; del?: Kinds; copy?: Copy;
 };
 export type CountsDoc = { uid: string; at: string; counts: Kinds };
-export type Alarm = { id: string; kind: "aside" | "missing"; v: string; what: string; first: string; last: string; uids: string[]; devs: string[]; state: "open" | "closed"; closedAt?: string };
-export type LogLine = { id: string; at: string; kind: "aside" | "missing"; v: string; what: string; uid: string; dev: string; alarm: string };
+export type Alarm = { id: string; kind: "aside" | "missing"; v: string; what: string; first: string; last: string; uids: string[]; devs: string[]; state: "open" | "closed"; closedAt?: string; copy?: Copy };
+export type LogLine = { id: string; at: string; kind: "aside" | "missing"; v: string; what: string; uid: string; dev: string; alarm: string; copy?: Copy };
 export const HEALTH_DAYS = 90;
 const KINDS = ["recipes", "foods", "meals"] as const;
 const num = (x: unknown) => { const n = Number(x); return Number.isFinite(n) && n >= 0 ? Math.min(100000, Math.floor(n)) : 0; };
@@ -25,7 +27,7 @@ export function cleanSignal(body: any, uid: string, at: string): Signal | null {
   if (!kind) return null;
   const s: Signal = { kind, v: short(body?.v, 24), uid, dev: short(body?.dev, 24) || "phone", at };
   if (kind === "aside") { s.aside = { ...kinds(body?.aside), ...(body?.aside?.whole === true ? { whole: true } : {}) }; if (!s.aside.recipes && !s.aside.foods && !s.aside.meals && !s.aside.whole) return null; }
-  else { s.counts = kinds(body?.counts); s.del = kinds(body?.del); }
+  else { s.counts = kinds(body?.counts); s.del = kinds(body?.del); if (body?.copy === "there" || body?.copy === "gone") s.copy = body.copy; }
   return s;
 }
 export const asideWhat = (a: Kinds & { whole?: boolean }) => [a.whole ? "the whole copy" : "", ...KINDS.filter((k) => a[k] > 0).map((k) => `${k}: ${a[k]}`)].filter(Boolean).join(", ");
@@ -44,12 +46,14 @@ export function takeSignal(s: Signal, prev: CountsDoc | null, open: Alarm[], new
     if (w) { kind = "missing"; what = w; }
   }
   if (!kind) return out;
+  // B189: on the alarm the last report's answer, on each log line its own; a phone from before 0.4.24 says nothing
+  const copy = kind === "missing" && s.copy ? { copy: s.copy } : {};
   const old = open.find((a) => a.state === "open" && a.kind === kind && a.v === s.v);
   const alarm: Alarm = old
-    ? { ...old, last: s.at, uids: [...new Set([...old.uids, s.uid])], devs: [...new Set([...old.devs, s.dev])] }
-    : { id: newId(), kind, v: s.v, what, first: s.at, last: s.at, uids: [s.uid], devs: [s.dev], state: "open" };
+    ? { ...old, last: s.at, uids: [...new Set([...old.uids, s.uid])], devs: [...new Set([...old.devs, s.dev])], ...copy }
+    : { id: newId(), kind, v: s.v, what, first: s.at, last: s.at, uids: [s.uid], devs: [s.dev], state: "open", ...copy };
   out.alarm = alarm;
-  out.log = { id: newId(), at: s.at, kind, v: s.v, what, uid: s.uid, dev: s.dev, alarm: alarm.id };
+  out.log = { id: newId(), at: s.at, kind, v: s.v, what, uid: s.uid, dev: s.dev, alarm: alarm.id, ...copy };
   return out;
 }
 export const closeAlarm = (a: Alarm, at: string): Alarm => (a.state === "closed" ? a : { ...a, state: "closed", closedAt: at });
