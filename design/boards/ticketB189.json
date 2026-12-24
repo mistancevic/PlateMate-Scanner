@@ -1,0 +1,66 @@
+{
+ "id": "B189",
+ "title": "Health counts only after the foods have arrived",
+ "short": "The daily report to Health counts what the phone holds after the account's records are on it, so a phone that starts without its copy no longer opens Records missing; the alarm and the log say whether the phone's copy was there",
+ "rel": "Opened 24 December 2026, 15:33, on an alarm Coach Milan showed at 15:22. Drawn on 0.4.23. One release, 0.4.24",
+ "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "No false alarm",
+   "text": "Given an account with 20 foods and a phone that starts without its copy (stored data cleared, a second browser, signed out and in again, a new phone), when Chef Mealan opens, then the report says 20 foods and no alarm opens (2a, 2b)"
+  },
+  {
+   "id": "AC2",
+   "title": "All three kinds",
+   "text": "Given recipes, foods and meals in the account, when the phone reports, then all three are counted after they are on the phone"
+  },
+  {
+   "id": "AC3",
+   "title": "No answer, no report",
+   "text": "Given the phone loses its connection while it reads the account, when the answer did not come from the account itself, then nothing is reported that time; the report goes out at the next open that reads the account"
+  },
+  {
+   "id": "AC4",
+   "title": "A real loss still opens an alarm",
+   "text": "Given an account that had 20 foods, when its records are read and there are 0, and fewer were deleted by hand, then Records missing opens as today (3a, 3b)"
+  },
+  {
+   "id": "AC5",
+   "title": "The alarm says how the phone started",
+   "text": "Given a new alarm Records missing, when I open Health, then a row says Copy on the phone: Was there, or Was gone; the line in the critical log says the same and keeps it after I close the alarm (3a, 3b)"
+  },
+  {
+   "id": "AC6",
+   "title": "Several phones",
+   "text": "Given a second phone joins an open alarm, when I look at it, then the row shows the last report, and each line in the log shows its own"
+  },
+  {
+   "id": "AC7",
+   "title": "Old reports",
+   "text": "Given an alarm or a log line from before this release, when I open Health, then it stands as it was, without the new row"
+  },
+  {
+   "id": "AC8",
+   "title": "Nothing stored changes",
+   "text": "Given any of these starts, when the app has opened, then the foods, recipes and meals on the phone and in the account are the same as before; nothing is deleted and nothing is sent that was not sent before"
+  }
+ ],
+ "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, and a new test that opens the built app on an account in memory: stored data cleared, a second browser, signed out and in, a new phone, the connection lost while it reads, a real loss, each closed and opened again. The checks cannot show the real server store.",
+ "unchanged": [
+  "When an alarm opens: more than five and more than half of a kind gone, and fewer deleted by hand.",
+  "Close alarm, the critical log of 90 days, Records set aside.",
+  "One report a day from each phone. Never a food, a recipe or a photo in it; the new part is one yes or no.",
+  "How foods, recipes and meals are stored and exchanged with the account."
+ ],
+ "details": [
+  "24 December, 15:22, Coach Milan: what is this one? Records missing, foods: 20 to 0, version 0.4.20, 23 December, 19:03. 15:33: the foods are there, and there was no sign in on a new phone. 15:52: draw.",
+  "Found with an account in memory: when a phone starts without its copy and has nothing to save, it reported 0 foods, every time, while all 20 were on the phone a moment later. The next day it reported 20.",
+  "Which start it was on 23 December cannot be told: the alarm did not keep it. That is why AC5 is here.",
+  "A false 0 also hides a real loss: the next report is compared with 0. The first right report puts the number back.",
+  "In the code since 0.3.207 (DT357): the count read the app before the account's records were put into it (healthTick in src/App.tsx).",
+  "AC3 is from reading the code of the account's library, not seen yet: without a connection it may answer with an empty list.",
+  "A phone still on an older version can open a false alarm until it has the new one.",
+  "New words, for your look: Copy on the phone; Was there; Was gone; The phone's copy was there; The phone's copy was gone."
+ ]
+}

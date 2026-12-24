@@ -47,7 +47,11 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT393, the Plate's tag says where the plate counts, not Draft. A suggestion is in the ticket (docs/backlog.json); it is not drawn. R9 of the product model changes first, by my word. Draw it, show me, then ask "Go on DT393?".
+Next: B189, Health counts only after the foods have arrived (board Stories348, checks Full, 0.4.24). Drawn on 24 December; it waits for my Go. Ask "Go on B189?". It comes before every other ticket, because it is protection.
+
+Then the order below, unless I took your proposal of 22 December, 23:46: DT391, DT393, DT390, DT392, then DT396 (the Home page and all videos, recorded again). I have not answered it yet; ask me once B189 is merged.
+
+DT393, the Plate's tag says where the plate counts, not Draft. A suggestion is in the ticket (docs/backlog.json); it is not drawn. R9 of the product model changes first, by my word. Draw it, show me, then ask "Go on DT393?".
 
 After DT393, in this order: DT390 (My recipes holds only what I keep; board Stories343), DT391 (Chef Mealan reads the whole dish when I change a recipe; board Stories344; where Keep both goes is open), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT356.
 
@@ -91,7 +95,18 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 22 December 2026, 23:28 (DT395 built: 0.4.23 is merged into main; next is DT393, not drawn)
+## State, 24 December 2026, 16:05 (main is 0.4.23; B189 drawn, waits for Go)
+
+- 15:22: Coach Milan showed an open alarm on Health: Records missing, foods: 20 to 0, 0.4.20, 23 December, 19:03, one phone. 15:33: the foods are there, no sign in on a new phone. He was told he can close it.
+- Found with the built app on an account in memory (20 foods): a phone that starts without its stored copy and has nothing to save reports 0 foods every time, while all 20 are on the phone a moment later and nothing is deleted in the account. Seen with stored data cleared, a second browser and a new phone; sign out and in by reading the code. The cause: healthTick in src/App.tsx reads stateRef.current right after setState in syncRecords, before the app has drawn the new state. When records are sent first, the wait hides it. In the code since 0.3.207. Which start it was on 23 December cannot be told.
+- A false 0 also becomes the number the next report is compared with, so a real loss before the next right report would open nothing.
+- B189 opened and drawn (15:52: Draw): board Stories348, Page 6, y 548366, W 1636, H 4731; genB189.py, shotB189.cjs, ticketB189.json. The count waits for the records; an answer that did not come from the account itself is not counted (AC3, from reading getDocs, not seen); the alarm and the log line say Copy on the phone: Was there or Was gone. Checks Full, 0.4.24. The next board goes at y 553297.
+- For the build: the test page with an account in memory is a build with src/cloud replaced by a module that keeps the account on window (loadCloud, saveCloud, loadRecords, saveRecords, watchUser); it becomes part of the ticket's new walkthrough.
+- His Menu showed 2 on 24 December: a second open alarm may exist; asked, not answered.
+
+What follows is the state of 22 December, still true.
+
+### 22 December 2026, 23:28 (DT395 built: 0.4.23 is merged into main)
 
 - 0.4.23 (DT395), merge 32345ccfb8: Prepare it has one button for voice, the microphone in the top right corner. One tap on, one tap off, no card and no box. The card with two buttons, the row under Ask Chef Mealan, Get it ready and 2 of 3 in the corner, and the small Step 1 button are gone. The top row scrolls with the page (his word, 21:12).
 - One line under the name: Google or Apple turns your voice into words; with voice on, Listening. Say next, back, or Hey Chef and your question; blocked by the phone, why. Voice › opens Voice while cooking, which starts with What happens with my voice and What I can say. The same two texts stand in Settings, Voice while cooking.

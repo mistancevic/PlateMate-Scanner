@@ -484,6 +484,19 @@
       ]
     },
     {
+      "id": "B189",
+      "title": "Health counts only after the foods have arrived",
+      "epic": "home",
+      "state": "next",
+      "board": "Stories348",
+      "where": "Page 6",
+      "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
+      "why": "Coach Milan, 24 December 2026, 15:22, on an open alarm Records missing, foods: 20 to 0: what is this one? 15:33: the foods are there.",
+      "open": [
+        "Drawn 24 December 2026: board Stories348, canvas Page 6, y 548366. A phone that starts without its stored copy counted before the account's records were on it and reported 0 (healthTick in src/App.tsx, since 0.3.207). New: the count waits, and the alarm and the log say if the phone's copy was there. Checks Full. 0.4.24, before DT391. No Go yet."
+      ]
+    },
+    {
       "id": "DT396",
       "title": "The Home page and all videos, recorded again on today's app",
       "epic": "home",
