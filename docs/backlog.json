@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.24",
     "0.4.23",
     "0.4.22",
     "0.4.21",
@@ -321,14 +322,16 @@
       "id": "B189",
       "title": "Health counts only after the foods have arrived",
       "epic": "home",
-      "state": "next",
+      "state": "done",
       "board": "Stories348",
       "where": "Tickets",
       "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
       "why": "Coach Milan, 24 December 2026, 15:22, on an open alarm Records missing, foods: 20 to 0: what is this one? 15:33: the foods are there.",
       "open": [
-        "Drawn 24 December 2026: board Stories348 on the canvas Chef Mealan, open tickets. A phone that starts without its stored copy counted before the account's records were on it and reported 0 (healthTick in src/App.tsx, since 0.3.207). New: the count waits, and the alarm and the log say if the phone's copy was there. Checks Full. 0.4.24, before DT391. No Go yet."
-      ]
+        "Go 24 December 2026, 17:06 (Coach Milan). Built as 0.4.24 (merge 71d8717b99): App.tsx (healthDue: the count runs after the app holds the account's records; startedBare), cloud.ts (cached), health.ts, healthCore.ts (copy), MenuScreen.tsx. The product model does not change. Checks Full. New walkthrough: health-count, on an account in memory (tests/account).",
+        "Drawn 24 December 2026: board Stories348 on the canvas Chef Mealan, open tickets. A phone that starts without its stored copy counted before the account's records were on it and reported 0 (healthTick in src/App.tsx, since 0.3.207). New: the count waits, and the alarm and the log say if the phone's copy was there. Checks Full. 0.4.24, before DT391."
+      ],
+      "version": "0.4.24"
     },
     {
       "id": "DT375",

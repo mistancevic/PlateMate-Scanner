@@ -2,7 +2,7 @@
  "id": "B189",
  "title": "Health counts only after the foods have arrived",
  "short": "The daily report to Health counts what the phone holds after the account's records are on it, so a phone that starts without its copy no longer opens Records missing; the alarm and the log say whether the phone's copy was there",
- "rel": "Opened 24 December 2026, 15:33, on an alarm Coach Milan showed at 15:22. Drawn on 0.4.23. One release, 0.4.24",
+ "rel": "Opened 24 December 2026, 15:33, on an alarm Coach Milan showed at 15:22. Drawn on 0.4.23. Go 24 December 2026, 17:06. Built as 0.4.24, merged into main",
  "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
  "ac": [
   {
@@ -60,6 +60,7 @@
   "A false 0 also hides a real loss: the next report is compared with 0. The first right report puts the number back.",
   "In the code since 0.3.207 (DT357): the count read the app before the account's records were put into it (healthTick in src/App.tsx).",
   "AC3 is from reading the code of the account's library, not seen yet: without a connection it may answer with an empty list.",
+  "Built, 24 December: AC3 was seen in the test, 0.4.23 did report 0 without a connection. Signed out and in again reported 0 too.",
   "A phone still on an older version can open a false alarm until it has the new one.",
   "New words, for your look: Copy on the phone; Was there; Was gone; The phone's copy was there; The phone's copy was gone."
  ]

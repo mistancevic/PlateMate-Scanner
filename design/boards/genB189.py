@@ -18,7 +18,7 @@ card = [
     ["The browser cleared its stored data", "0", "20"],
     ["In a second browser on the same phone", "0", "20"],
     ["On a new phone", "0", "20"],
-    ["Signed out and in again", "0, by the code", "20"]])),
+    ["Signed out and in again", "0", "20"]])),
   ("The idea", "Count after the foods, recipes and meals have arrived. And let the alarm say if the phone's copy was there, so the next one tells us more."),
   ("Your data", "Nothing you stored changes. Only the count waits."),
 ]
@@ -45,5 +45,5 @@ ya = max(rowsEnd, 30 + cardH + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.24.</div>')
 end = t.agreement(ya + 70, W - 76, tk, agreeH)
 write(t, sys.argv[1], "B189 " + tk["title"],
-  "Drawn on 24 December 2026 on 0.4.23. Every picture is the real app; the new row and line are set in. Checks: Full. Kanban: Next, before DT391. Waits for your Go.",
+  "Drawn on 24 December 2026 on 0.4.23. Every picture is the real app; the new row and line are set in. Checks: Full. Kanban: Done. Built as 0.4.24, merged into main.",
   W, end + 40, legend("Left: the request and the idea. Right: as it is, then new. Bottom: the criteria."))
