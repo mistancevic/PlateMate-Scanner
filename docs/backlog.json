@@ -325,7 +325,7 @@
       "epic": "home",
       "state": "done",
       "board": "Stories348",
-      "where": "Tickets",
+      "where": "Done",
       "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
       "why": "Coach Milan, 24 December 2026, 15:22, on an open alarm Records missing, foods: 20 to 0: what is this one? 15:33: the foods are there.",
       "open": [
@@ -340,7 +340,7 @@
       "epic": "plate",
       "state": "done",
       "board": "Stories349",
-      "where": "Tickets",
+      "where": "Done",
       "story": "When I change a recipe of mine, I want a correction to stay in it and another dish to become its own recipe, so that I have one Beef chili that is right, and the people with its link never find something else there.",
       "why": "Coach Milan, 25 December 2026, 08:12: when can a saved recipe be changed, when not, when is a new one created, especially a published one; 08:22: a missing pinch of salt is one thing, beef for soya another; once published, that's it?",
       "open": [
@@ -354,7 +354,7 @@
       "id": "DT391",
       "title": "Chef Mealan reads the whole dish when I change a recipe",
       "epic": "plate",
-      "state": "next",
+      "state": "progress",
       "story": "When I change a recipe, I want Chef Mealan to tell me what the change means for the dish and what is missing, so that my recipe stays a dish I can cook, with numbers that are true.",
       "why": "Coach Milan, 21 December 2026, 10:44: move row 6 of DT385 to a separate ticket; here we need to resolve the flow; Chef Mealan's messages have to be meaningful. Lentil soup with the olive oil out has lentils, carrots and tomatoes: no water, no salt, no seasoning; what is it in the end?",
       "open": [
@@ -363,7 +363,77 @@
         "Drawn on main 0.4.19 with DT385's Recipe builder: Chef Mealan's line after the oil is out offers Change step 2, then Add them for the water, salt and pepper the steps use. Keep both, offered in DT385's note, is open. No Go yet."
       ],
       "board": "Stories344",
-      "where": "Tickets"
+      "where": "In progress",
+      "step": "Drawing"
+    },
+    {
+      "id": "DT390",
+      "title": "My recipes holds only what I keep",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I leave a plate or change a recipe for one meal, I want My recipes to hold only what I put there, and nothing I make to get lost, so that I find my recipes and my plates.",
+      "why": "Coach Milan, 21 December 2026, 10:08: rows 11, 12 and 13 of DT385 may be moved out as a separate ticket; DT385 is already a big one. The rule is his of 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there.",
+      "open": [
+        "0.4.21 (DT386): a meal opened from its slot leaves no Draft any more. The Drafts that earlier double openings left are still in My recipes; what happens to them is this ticket.",
+        "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
+      ],
+      "board": "Stories343",
+      "where": "To do"
+    },
+    {
+      "id": "DT393",
+      "title": "The Plate's tag says where the plate counts, not Draft",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I build a plate, I want the top of the Plate to tell me the truth about it, so that after a long build, with steps written and the recipe kept in My recipes, I am not told it is a Draft.",
+      "why": "Coach Milan, 21 December 2026, 15:09 and 15:13, on DT385's 5e: how is it Draft even after 30 minutes of work and so many things done there? Open the ticket, that has to be resolved, and already add a suggestion. Found: the app's tag (src/plateStatus.ts, DT371, 0.4.5) says Draft for a plate in no meal and In Plan for one in a meal; the product model says otherwise since 3.6 (R9): nothing is ever unsaved, so there is no Draft. The word reads as unfinished work, while it only means the plate counts in no day yet.",
+      "open": [
+        "Suggestion, not drawn: the tag goes where it says nothing true. A plate in no slot has no tag; the Plan block under the name already says Pick a day and a time slot, and it counts there. A plate in a slot shows where it counts, for example Dinner, today, in place of In Plan; a tap opens the Plan block. One place says whether a plate counts, and the top bar says it only when it does.",
+        "Product model: R9 changes first (the tag), by Coach Milan's word on the board; the line on DT371 in the model goes with it.",
+        "Words: Srpski and German for the slot tag, as on the Plan block.",
+        "DT385 draws the Plate as 0.4.19 has it, Draft included; DT390 had the tag Draft of a recipe in My recipes, a different word in a different place."
+      ],
+      "where": "Brainstorm",
+      "ask": "Is it right that the Plate shows no tag while it is in no slot, and the slot's name (Dinner, today) when it is in one?",
+      "askOpen": [
+        "Draft goes: nothing on the Plate is ever unsaved.",
+        "The product model's R9 changes first, on the board, with your Go."
+      ]
+    },
+    {
+      "id": "DT392",
+      "title": "The ✕ of Chef Mealan's line in the top right corner",
+      "epic": "plate",
+      "state": "next",
+      "story": "When Chef Mealan's line shows, I want its ✕ where a close button usually is, at the top right beside his label, so that I find it at once and his words get the full width.",
+      "why": "Coach Milan, 21 December 2026, 11:20, on DT385's 8b: I would rather move it to the proper place, the top right corner, as per UX good practice; a separate ticket. Today the ✕ shares the words' row (DT379, the beside of ChefLine).",
+      "open": [
+        "Not drawn. One change in the component (src/components/ChefLine.tsx), so every Chef Mealan message moves together; DT385 and DT391 follow it once it is built."
+      ],
+      "where": "Brainstorm",
+      "ask": "Does the ✕ move to the top right corner, beside Chef Mealan's name, in every message of his?",
+      "askOpen": [
+        "Today the ✕ shares the row with his words. That is also one of your design rules, so the rule would change with it.",
+        "One change moves all his messages together."
+      ]
+    },
+    {
+      "id": "DT381",
+      "title": "Today by job: Did you eat it?, To do, Eaten",
+      "epic": "plate",
+      "state": "next",
+      "board": "Stories336",
+      "where": "Brainstorm",
+      "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
+      "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
+      "open": [
+        "0.4.19 (B187) is built: nothing asks Did you eat it? about a meal in a slot. The three versions need their new look now.",
+        "20 December 2026: B187, redrawn after 15:10, settles the question Did you eat it? (the clock counts, a cross takes out). The three versions need a new look after B187.",
+        "16 December 2026, 12:30 and 12:31, Coach Milan: I could not connect the steps and the transition in version 3; if there is a space for the photo in the smallest card, we need a placeholder when there is no photo. Yes to the redraw. Row 7 redrawn, one screen per tap (7a to 7e): the card Now always has the same build (picture, job, name, answers on the right), it is the first card of To do, which is marked Now, and To do lists the question too. Rows 5 to 7: every card has a picture or the placeholder; an eaten card has its tick on the right. New criterion: a picture on every card. No Go asked yet.",
+        "16 December 2026, 11:36 and 11:38, Coach Milan: in general I like the new approach; just the buttons are breaking the card design and look; where to have the action points, on Today or on the page where the recipe is. Draw it as an additional case, keep the current one, add one more: three versions to discuss. Drawn on the same board: row 5 is version 1 (the first To do card is open with its button), row 6 is version 2 (no buttons on cards; the button is on the meal's page; a cooked meal moves up into Did you eat it?), row 7 is version 3 (one card on top, Now: the question first, then the next job with its photo and one button). AC4, AC5 and AC6 are one per version. Claude's take told before the drawing: version 2. No Go asked yet.",
+        "16 December 2026, 11:22 and 11:26, Coach Milan: C takes space from the tiny card, B is better; organize Today by the job: Did you eat it?, Planned (to cook, to buy, to eat out), Eaten; the calendar view is the Plan's. Draw, I need to see it. Drawn as row 5 of the same board, the same day in four moments: Did you eat it? (B's block), To do (sorted by time, each meal with its job To cook, To eat or To plan, the first one open with its button; To buy as one row to the shopping list), Eaten (tick, one time, no button). 8 criteria. To settle: the words; To buy; a meal out (the Plan does not store it); a meal answered later keeps its time; an empty meal that has passed. The word Today in the product model changes: proposed with the final board. No Go asked yet.",
+        "Drawn 16 December 2026 as board Stories336, canvas Page 6, to talk about: three ways for Today. A: a To do list on top, the day as status below (his idea). B: one block that asks one thing at a time. C: the day itself is the checklist, a circle on the left of each meal. Claude's take: C. Four criteria hold for every way (eaten is a tick with no button, one time on the row, no Go on, one filled button). To settle: which way; the words of the answers; a past meal answered later keeps the meal's time; whether DT375 waits for it. No Go asked yet."
+      ]
     },
     {
       "id": "DT375",
@@ -371,7 +441,7 @@
       "epic": "plate",
       "state": "next",
       "board": "Stories335",
-      "where": "Tickets",
+      "where": "Brainstorm",
       "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
       "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
       "open": [
@@ -382,21 +452,223 @@
       ]
     },
     {
-      "id": "DT381",
-      "title": "Today by job: Did you eat it?, To do, Eaten",
+      "id": "B185",
+      "title": "From a slot in the Plan, the Plate says Planned before it is, and loses the slot when I leave",
       "epic": "plate",
       "state": "next",
-      "board": "Stories336",
-      "where": "Tickets",
-      "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
-      "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
+      "story": "When I start a meal from a slot in the Plan, I want it to be in that slot by one rule, the same as when I plan from the Plate, so that what the Plate says and what the Plan shows agree.",
+      "why": "Found 19 December 2026 on main 0.4.16 while checking DT383's row 9, told to Coach Milan at 15:30; his Yes at 15:33 to open it as its own ticket.",
       "open": [
-        "0.4.19 (B187) is built: nothing asks Did you eat it? about a meal in a slot. The three versions need their new look now.",
-        "20 December 2026: B187, redrawn after 15:10, settles the question Did you eat it? (the clock counts, a cross takes out). The three versions need a new look after B187.",
-        "16 December 2026, 12:30 and 12:31, Coach Milan: I could not connect the steps and the transition in version 3; if there is a space for the photo in the smallest card, we need a placeholder when there is no photo. Yes to the redraw. Row 7 redrawn, one screen per tap (7a to 7e): the card Now always has the same build (picture, job, name, answers on the right), it is the first card of To do, which is marked Now, and To do lists the question too. Rows 5 to 7: every card has a picture or the placeholder; an eaten card has its tick on the right. New criterion: a picture on every card. No Go asked yet.",
-        "16 December 2026, 11:36 and 11:38, Coach Milan: in general I like the new approach; just the buttons are breaking the card design and look; where to have the action points, on Today or on the page where the recipe is. Draw it as an additional case, keep the current one, add one more: three versions to discuss. Drawn on the same board: row 5 is version 1 (the first To do card is open with its button), row 6 is version 2 (no buttons on cards; the button is on the meal's page; a cooked meal moves up into Did you eat it?), row 7 is version 3 (one card on top, Now: the question first, then the next job with its photo and one button). AC4, AC5 and AC6 are one per version. Claude's take told before the drawing: version 2. No Go asked yet.",
-        "16 December 2026, 11:22 and 11:26, Coach Milan: C takes space from the tiny card, B is better; organize Today by the job: Did you eat it?, Planned (to cook, to buy, to eat out), Eaten; the calendar view is the Plan's. Draw, I need to see it. Drawn as row 5 of the same board, the same day in four moments: Did you eat it? (B's block), To do (sorted by time, each meal with its job To cook, To eat or To plan, the first one open with its button; To buy as one row to the shopping list), Eaten (tick, one time, no button). 8 criteria. To settle: the words; To buy; a meal out (the Plan does not store it); a meal answered later keeps its time; an empty meal that has passed. The word Today in the product model changes: proposed with the final board. No Go asked yet.",
-        "Drawn 16 December 2026 as board Stories336, canvas Page 6, to talk about: three ways for Today. A: a To do list on top, the day as status below (his idea). B: one block that asks one thing at a time. C: the day itself is the checklist, a circle on the left of each meal. Claude's take: C. Four criteria hold for every way (eaten is a tick with no button, one time on the row, no Go on, one filled button). To settle: which way; the words of the answers; a past meal answered later keeps the meal's time; whether DT375 waits for it. No Go asked yet."
+        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
+        "Found on main 0.4.16. From the Plate, a slot counts from the tap. From a slot in the Plan (Pick a meal, Create a new meal on the Plate) the slot is only an intention: the row says Goes into your plan, and the meal is in the Plan only after the button Put it in today's dinner. With one food on, the Plate already says Planned, not eaten, while the Plan still shows the slot as open. If I open the Plan before the button and come back, the slot is gone from the Plate and nothing says so. The empty Plate in this flow shows a greyed Fit to my target with Add one food first, against the empty-state rule of D16.",
+        "Not drawn yet. My first thought, to draw: coming from a slot, the slot counts at once, as a tap in the sheet does; the button goes. It moves the moment a meal is written into the Plan, so the checks would be Full."
+      ],
+      "where": "Brainstorm",
+      "ask": "When I start from a slot in the Plan, is the meal in that slot from the first food, with no button to tap?",
+      "askOpen": [
+        "Your word of 19 December: a slot picked on an empty Plate is not in the plan until the first food, and the Plate should say so.",
+        "Today the slot is lost when I leave before the button."
+      ]
+    },
+    {
+      "id": "DT384",
+      "title": "Fit to my target is a proposal: what is off decides the way, I compare, then use it or keep mine",
+      "epic": "plate",
+      "state": "next",
+      "story": "When my plate does not match the target of its slot, I want to see what a fitted plate would be next to mine before anything changes, so that I decide with both in front of me and my own amounts are never replaced without my word.",
+      "why": "Coach Milan, 18 December 2026, 14:59 to 15:09, on DT383: 3c and 7c show Fit to my target differently; it compares the food on the plate with the plan and should be a suggestion before any change on the plate, so I can compare the proposal; it may be nutritional or taste wise. Yes, a new ticket for Fit to my target.",
+      "open": [
+        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
+        "Opened 18 December 2026, not drawn yet. From the talk: Fit opens a proposal under the PD card and changes nothing until I say; my plate and the fitted one side by side, food by food and in the numbers; Use it, or Keep mine; no separate plate, since that would be a copy made by the app. One proposal with two roles (R10): the goal is nutritional, the slot's size and PD from the Coach; the limits are culinary, the Chef keeps the dish's proportions (parts, and a recipe scaled as a whole, which is Sized for your dinner today). A target row under the PD card that puts target and plate side by side. Found in the code: the PD card's verdict compares PD only (five bands, goal.ts). Corrected at drawing: Fit does not recalculate size and PD together, as first noted; it moves one food to the PD target (makeAMeal, solveIngredient) and leaves the size alone. To settle there: one place for Fit to my target and Sized for your dinner; whether Chef Mealan's Nutrition card (Add a protein base, Make it a snack, Keep it as it is) and Fit become one proposal.",
+        "Drawn 18 December 2026 as board Stories339, canvas Page 6, on a build of main 0.4.16; no Go asked. Rows 1 to 3, real taps: Fit to my target took the salmon from 190 to 80 g (PD 6.6 to 5.0, 655 to 426 kcal for a dinner of about 733); Sized for your dinner scaled the whole soup to 733 kcal; Add a protein base put 190 g chicken on a salmon plate, PD 13.7, High+. Rows 4 to 6: a target row under the PD card, then a proposal with Mine and Fitted side by side, one line saying what it did, Keep mine and Use it; the same for a recipe's portion and for Chef Mealan's ideas. 10 criteria. To decide by him as the coach: what Fit aims at, the PD as today or the size too.",
+        "18 December 2026, 15:28 and 15:42, Coach Milan: different ways are open, by PD, by food kind, by weights only; asked or random; or relative numbers for culinary, nutrition and the plan. Yes, draw. Redrawn 15:49: what is off (the size, the PD or both) picks the way; three ways, the smallest change to the food first (all scaled; one food moved, then all scaled; a food added); every proposal shows three readings for mine and the fitted plate (The dish, Nutrition, The plan); two chips when the ways differ (PD right, Same proportions); after Use it, Undo in the same place. Rows 4 to 8, screens to 8c, 15 criteria. To decide by him: the order of the ways and the first chip; which food is added; a cooked dish whose PD is off is not drawn."
+      ],
+      "board": "Stories339",
+      "where": "Brainstorm"
+    },
+    {
+      "id": "DT396",
+      "title": "The Home page and all videos, recorded again on today's app",
+      "epic": "home",
+      "state": "next",
+      "story": "When someone opens the Home page or How to, I want the videos and pictures to show the app as it is now, so that they find in the app what they saw.",
+      "why": "Coach Milan, 22 December 2026, 23:45, after DT395: videos and in general the Home page have to be recorded again; that is a ticket on its own.",
+      "open": [
+        "The videos show version 0.3.167. Since then the Plate, the Plan block, Today, Recipe builder and Prepare it changed (DT383, DT385, DT386, B186, B187, DT394, DT395).",
+        "The cook video still shows the card Cook hands free? with the sentence that Chef Mealan sends nothing to its own AI. That is not so for a question that starts with Chef (DT395, AC5).",
+        "To look at with it: the pictures and the lines on the Home page, the How to videos that use the same clips, and the rules docs/rules/home-clips.md (HC1 to HC13). The recorder is scripts/record-home-clips.cjs.",
+        "Not drawn. No Go yet."
+      ],
+      "where": "Brainstorm",
+      "ask": "Which videos do we record again, and does it wait until the open tickets on the app's screens are done?",
+      "askOpen": [
+        "The videos show 0.3.167. The Plate, the Plan, Today, Recipe builder and Prepare it have changed since.",
+        "The cook video still says that nothing I say goes to Chef Mealan's AI. That is no longer so for a question to him."
+      ]
+    },
+    {
+      "id": "DT356",
+      "title": "The Plate's warnings say what they judge: a meal, my portion, or a whole recipe",
+      "epic": "plate",
+      "state": "next",
+      "why": "Coach Milan 27 November 2026, 16:01, on the DT312 board: we need to distinguish between the meal and the portion in the warning messages for the listed foods; on a plate I am creating, or with a recipe that came from another place, the message may be misleading. 16:08: yes, a ticket in Next. Found in main 0.3.200: the warnings (src/gates.ts, gateOn in src/screens/JourneyScreen.tsx) are off while the plate is a recipe as opened; any other plate is judged as one meal and the words say this meal with its grams (More than half of this meal's energy is fat: 58 percent, 30 g), also for a whole recipe I changed, a new dish that makes several servings (asked only at the end, It makes more than one), and a recipe from a member or a link once it is changed. The shares (fat, supplement protein, carbs) are the same for the whole and for one serving; the word meal, the grams and the size check (sizeOf, against one of my meals) are not. Proposed: the warning names what it judges, this recipe with its servings or my portion (nutrition rule N17), and a new dish can say on the Plate how many servings it makes. After DT312. Not drawn.",
+      "open": [
+        "20 December 2026: after DT385 the two places answer half of it: Recipe builder holds a whole recipe, the Plate a meal. Draw it after DT385."
+      ],
+      "where": "Brainstorm",
+      "ask": "What does a warning on a food judge: the whole recipe, or my portion?",
+      "askOpen": [
+        "Recipe builder now holds a whole recipe and the Plate holds a meal, so half of it is answered.",
+        "A recipe from a member or a link that I change on the Plate is still judged as one meal."
+      ]
+    },
+    {
+      "id": "DT388",
+      "title": "The shopping list as a block of the Plan",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I planned my days, I want the shopping list as a block of the Plan, so that each next step looks the same and I find it.",
+      "why": "Cut out of DT385 on 20 December 2026, so that DT385 is one job, I build a recipe. It belongs to the job I plan. The Plan block on a recipe's page went back to DT385 the same evening (Coach Milan 20:30).",
+      "open": [
+        "Drawn already as row 5 of DT385: design/boards at commit 1da039d (genDT385.py, ticketDT385.json AC2). Open since 19 December: what the block shows once there is a list."
+      ],
+      "where": "Brainstorm",
+      "ask": "What does the Shopping list block show once there is a list?",
+      "askOpen": [
+        "It was drawn as row 5 of DT385 and cut out on 20 December. That drawing needs a new look."
+      ]
+    },
+    {
+      "id": "DT389",
+      "title": "The Plan learns what a dish is good for from where I plan it",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I plan a dish into a slot, or swap a suggestion away, I want Chef Mealan to learn from it, so that Fill the open slots suggests the right dish for the right meal without my setting it.",
+      "why": "Coach Milan, 20 December 2026, 21:29 to 21:50, on DT385: Good for is alone on a recipe and does not serve its purpose; yes to taking it out. It only steers Fill the open slots (suitsOf in src/mealFit.ts). Today Chef Mealan guesses from when I ate a dish and from its foods.",
+      "open": [
+        "Not drawn. To learn from: Plan it into a slot, and Swap on a suggested meal. What was set by hand before (goodFor on a recipe) stays and still wins."
+      ],
+      "where": "Brainstorm",
+      "ask": "Does Chef Mealan learn from where I plan a dish, and from the suggestions I swap away?",
+      "askOpen": [
+        "It takes the place of Good for, which went out of the recipe.",
+        "What was set by hand before stays and still wins."
+      ]
+    },
+    {
+      "id": "CR1a",
+      "title": "Creator: Make a post from a cooked meal (0.4.0)",
+      "epic": "cook",
+      "state": "next",
+      "board": "Stories199",
+      "why": "Coach Milan 9 November: the first Creator phase. Drawn; waits for Go. It starts 0.4.0. Roles and pricing go to a new chat. Coach Milan 26 November 2026, 10:32: to Next; 0.4.0 comes after the current fixes.",
+      "where": "Brainstorm"
+    },
+    {
+      "id": "PR1",
+      "title": "Pricing and the way to a profitable business",
+      "epic": "ops",
+      "state": "next",
+      "why": "Coach Milan 8 November 13:23: the next big topic. Cost basis in the doc Chef Mealan: running costs; its open questions: who pays, price, free part, cap, payment and VAT, what testers get at launch.",
+      "where": "Brainstorm",
+      "ask": "Who pays, for what, and what stays free?",
+      "askOpen": [
+        "Price, the cap, payment and VAT, and what testers get at launch."
+      ]
+    },
+    {
+      "id": "OP8",
+      "title": "The app under chefmealan.com/app; everything outside it is public",
+      "epic": "ops",
+      "state": "next",
+      "why": "Coach Milan 21 November 2026, 10:56 and 11:12: chefmealan.com is the main domain and the app is still under it; recipes are public, Explorer content and blog pages may become public; should the app sit in a folder or on app.chefmealan.com? Agreed direction: a folder. Prepare the ticket.",
+      "opportunity": {
+        "from": "Coach Milan's own question, 21 November 2026, 10:56.",
+        "job": "Grow the public side of chefmealan.com (recipes, Explorer, a blog) next to the app, with one clear line between what anyone can read and what needs an account.",
+        "kind": "Could not do it, the feature is missing: public pages and app screens share one level of addresses, so the line between them is not visible and every new public page needs its own exception.",
+        "why_now": "Public Explorer pages and a blog are coming; the address plan should stand before they are built and before more people keep app links."
+      },
+      "problem": "Today /today, /plate, /recipes (in the app) and the public pages (/, /about, /built, the public recipe pages) all sit side by side on chefmealan.com. A search engine, a visitor and the code cannot tell from an address whether a page is public or part of the app.",
+      "story": "When I add public content to chefmealan.com, I want the app to live under one address of its own, so that everything outside it is public by rule and nothing in the app is found or indexed by accident.",
+      "proposed": "Public pages stay at the top level in folders: /, /recipes and a recipe's page, /explorer, /blog, /about, /built, the legal pages. The app moves under /app: /app/today, /app/plan, /app/plate, /app/recipes, /app/explorer, /app/clients, with the Menu. The old app addresses redirect to the new ones. Search engines are told to leave /app alone. A folder, not app.chefmealan.com: the phones keep their sign-in, the photos kept on the phone and the home-screen icon, one sign-in serves both sides, and it stays one server and one deploy. A subdomain stays possible later with a redirect.",
+      "open": [
+        "Explorer: which pages become public, at which addresses, and whether a public Explorer page is the same page as in the app or a version of its own.",
+        "The blog: where its pages are written and kept, who writes them, and in which languages.",
+        "Recipes: /recipes is the public list and a recipe's public page; the app's own Recipes moves to /app/recipes. Is one word for both places clear enough?",
+        "Languages: today the language is in the address (/sr, /de). How it combines with the folder: /sr/app, /app with the language from the settings, or both.",
+        "The first address: where chefmealan.com sends a signed-in person, the home page or straight to /app/today.",
+        "The installed app on a phone's home screen: whether its start address and scope move to /app without a reinstall.",
+        "Links already out: invites, the coach code link, the join form's emails, shared recipe links, the Share QR codes. Each needs its redirect, and a decision on how long redirects stay.",
+        "Sign-in and connections: the return addresses of the sign-in provider and of the Google Calendar connection have to name the new addresses.",
+        "Search engines: the sitemap, which public pages are listed, /app marked as not to be indexed, and what happens to app addresses already indexed.",
+        "Metrics: whether page counts are split into public and app.",
+        "How to texts and the walkthroughs that name or open addresses: all change with the move.",
+        "Preview: the same address plan there, so a release can be checked before it is promoted.",
+        "Timing: before the first public Explorer or blog page, or together with it."
+      ],
+      "checks": "Full, when built: every walkthrough opens the app by address, so all of them run, plus a new one for the redirects.",
+      "decision": "Direction agreed 21 November 2026. To be drawn (the address map, now and new) before any code.",
+      "notes": [
+        "21 November 2026, Coach Milan thinking aloud, not a request: a second label for women on its own domain. A coloured theme alone makes no sense, and Chef Mealan in pink is not appealing. If ever needed it is another character, maybe a second chef, Chef Mealena, or some other way to a pink theme. No ticket. What it asks of OP8, if anything: the app does not name its own brand or domain in code."
+      ],
+      "where": "Brainstorm",
+      "ask": "Do we move the app to chefmealan.com/app before the first public Explorer or blog page?",
+      "askOpen": [
+        "You agreed the direction: a folder.",
+        "The app on a phone's home screen, links already sent out, sign-in and search engines each need an answer."
+      ]
+    },
+    {
+      "id": "OP9",
+      "title": "The app sends mail by itself",
+      "epic": "ops",
+      "state": "next",
+      "why": "Coach Milan 22 November 2026, 13:40 to 13:47, from B155: when a person whose email is already in the system sends the form again, the answer should go to their inbox with the steps and the code, and I do nothing. The app cannot send mail today: Invite opens my own mail app.",
+      "opportunity": {
+        "from": "B155, a tester who asked for a code twice.",
+        "job": "A person who lost the mail or the code gets it again at once, without waiting for me.",
+        "kind": "Missing: the server has no mail service.",
+        "why_now": "New testers are joining; B155 is the solution in between and still needs my tap."
+      },
+      "problem": "Every mail the app wants to send goes through my own mail app and my tap. A person who asks again waits until I look.",
+      "story": "When a person whose email is already in the system asks again, I want the app to answer into their inbox by itself, so that they are not left waiting and I am not the step in between.",
+      "proposed": "A mail service the server calls. First use: the answer to a repeated request (the same code again, or how to sign in). Later, to decide: the invite mail itself. The form on the home page says the same to everyone; only the inbox gets the answer.",
+      "open": [
+        "Which service. Looked up 22 November 2026: Resend has a permanent free plan, 3,000 emails a month and at most 100 a day, no card needed; its first paid step is 20 dollars a month for 50,000. Others have free plans that move (Amazon SES has none for new accounts since July 2026). Check the prices again before choosing.",
+        "Where the service keeps the data: EU or not, and what the privacy page then has to say.",
+        "The sender address, for example hello@chefmealan.com, and who reads the replies.",
+        "The records in the domain settings of chefmealan.com so the mail is trusted (SPF, DKIM, DMARC): Coach Milan sets them. The domain is registered at Namecheap (Coach Milan, 22 November 2026). Records go in under Domain List, Manage, Advanced DNS, as long as the domain uses Namecheap's own name servers; to check on his account before the step.",
+        "Does Invite also send by itself then, or stay in my mail app so I can add my own words.",
+        "The mails in three languages: which language a mail takes when the person has no account yet.",
+        "A limit so the form cannot be used to send mail to a stranger's inbox again and again."
+      ],
+      "checks": "To agree with the board.",
+      "decision": "Open. In Next. No board yet.",
+      "steps": [
+        "Coach Milan: choose the service and make the account; add the domain chefmealan.com there.",
+        "Coach Milan: copy the three records the service shows into the domain's DNS at Namecheap; wait until the service confirms them.",
+        "Coach Milan: make a key in the service and put it into the server's settings.",
+        "Together: the sender address and where replies go; the texts of the two mails in three languages.",
+        "Claude: the board (from the form to the inbox), the code with a limit against flooding an inbox, one line on the privacy page."
+      ],
+      "where": "Brainstorm",
+      "ask": "Which mail service sends for us, and does Invite send by itself too?",
+      "askOpen": [
+        "Where the service keeps the data, and what the privacy page then says.",
+        "The sender's address, and who reads the replies."
+      ]
+    },
+    {
+      "id": "DT354",
+      "title": "Design rules checked while drawing and in code: spacing, button shape and height",
+      "epic": "trust",
+      "state": "next",
+      "why": "Coach Milan 26 November 2026, 08:00, after DT348's spacing check: how do we make sure design rules are considered during drawing and especially during coding? 08:03: yes, make a ticket. Found: only D1 to D5 are guarded by design-rules.cjs; D8 to D13 are written down, not checked; spacing is no rule. So DT345's dashed + Step here (fully round, like a chip) and the 36 px + Add a step got through, drawn and built, and + Step here sat 10 px under one step and 2 px over the next. Proposed, 08:00: 1. write D15 (an item in a list has the same space above and below) and D16 (a button has 14 px corners; fully round is a chip); 2. design-rules.cjs walks the main screens and fails on a button under 44 px (D10), a fully round button (D16), uneven space (D15), in every check level; 3. each board's shot script measures the new elements against the rules and prints it on the board; 4. the ticket form's agreement gets Design rules touched. The first run lists where the app breaks them today, one bug ticket each. Not drawn; draw after DT348. 08:23 (Coach Milan): it should just map, page by page; the rule blocks only on pages cleared of such design issues, the blocker list; all other pages are not blocked, as they are not part of the approved checker. Agreed: 1. the first run maps page by page, findings marked on pictures, the map is the board; 2. one bug ticket per page, cleared as a whole through the normal flow; 3. a cleared page goes on the blocker list in design-rules.cjs and fails every check level from then on; 4. the rest is mapped, not blocked. A new or redrawn page is measured on its board before Go. 08:43: put it in Next; first the recently reported bugs and features, with the design rules applied to the parts they touch.",
+      "where": "Brainstorm",
+      "ask": "Which design rules should a check stop by itself: spacing, button shape, button height?",
+      "askOpen": [
+        "Only D1 to D5 are checked in code today. D8 to D13 are written down.",
+        "Spacing is no rule yet."
       ]
     },
     {
@@ -479,59 +751,6 @@
       "version": "0.4.20"
     },
     {
-      "id": "DT390",
-      "title": "My recipes holds only what I keep",
-      "epic": "plate",
-      "state": "later",
-      "story": "When I leave a plate or change a recipe for one meal, I want My recipes to hold only what I put there, and nothing I make to get lost, so that I find my recipes and my plates.",
-      "why": "Coach Milan, 21 December 2026, 10:08: rows 11, 12 and 13 of DT385 may be moved out as a separate ticket; DT385 is already a big one. The rule is his of 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there.",
-      "open": [
-        "0.4.21 (DT386): a meal opened from its slot leaves no Draft any more. The Drafts that earlier double openings left are still in My recipes; what happens to them is this ticket.",
-        "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
-      ],
-      "board": "Stories343",
-      "where": "Tickets"
-    },
-    {
-      "id": "DT392",
-      "title": "The ✕ of Chef Mealan's line in the top right corner",
-      "epic": "plate",
-      "state": "later",
-      "story": "When Chef Mealan's line shows, I want its ✕ where a close button usually is, at the top right beside his label, so that I find it at once and his words get the full width.",
-      "why": "Coach Milan, 21 December 2026, 11:20, on DT385's 8b: I would rather move it to the proper place, the top right corner, as per UX good practice; a separate ticket. Today the ✕ shares the words' row (DT379, the beside of ChefLine).",
-      "open": [
-        "Not drawn. One change in the component (src/components/ChefLine.tsx), so every Chef Mealan message moves together; DT385 and DT391 follow it once it is built."
-      ]
-    },
-    {
-      "id": "DT393",
-      "title": "The Plate's tag says where the plate counts, not Draft",
-      "epic": "plate",
-      "state": "next",
-      "story": "When I build a plate, I want the top of the Plate to tell me the truth about it, so that after a long build, with steps written and the recipe kept in My recipes, I am not told it is a Draft.",
-      "why": "Coach Milan, 21 December 2026, 15:09 and 15:13, on DT385's 5e: how is it Draft even after 30 minutes of work and so many things done there? Open the ticket, that has to be resolved, and already add a suggestion. Found: the app's tag (src/plateStatus.ts, DT371, 0.4.5) says Draft for a plate in no meal and In Plan for one in a meal; the product model says otherwise since 3.6 (R9): nothing is ever unsaved, so there is no Draft. The word reads as unfinished work, while it only means the plate counts in no day yet.",
-      "open": [
-        "Suggestion, not drawn: the tag goes where it says nothing true. A plate in no slot has no tag; the Plan block under the name already says Pick a day and a time slot, and it counts there. A plate in a slot shows where it counts, for example Dinner, today, in place of In Plan; a tap opens the Plan block. One place says whether a plate counts, and the top bar says it only when it does.",
-        "Product model: R9 changes first (the tag), by Coach Milan's word on the board; the line on DT371 in the model goes with it.",
-        "Words: Srpski and German for the slot tag, as on the Plan block.",
-        "DT385 draws the Plate as 0.4.19 has it, Draft included; DT390 had the tag Draft of a recipe in My recipes, a different word in a different place."
-      ]
-    },
-    {
-      "id": "DT396",
-      "title": "The Home page and all videos, recorded again on today's app",
-      "epic": "home",
-      "state": "later",
-      "story": "When someone opens the Home page or How to, I want the videos and pictures to show the app as it is now, so that they find in the app what they saw.",
-      "why": "Coach Milan, 22 December 2026, 23:45, after DT395: videos and in general the Home page have to be recorded again; that is a ticket on its own.",
-      "open": [
-        "The videos show version 0.3.167. Since then the Plate, the Plan block, Today, Recipe builder and Prepare it changed (DT383, DT385, DT386, B186, B187, DT394, DT395).",
-        "The cook video still shows the card Cook hands free? with the sentence that Chef Mealan sends nothing to its own AI. That is not so for a question that starts with Chef (DT395, AC5).",
-        "To look at with it: the pictures and the lines on the Home page, the How to videos that use the same clips, and the rules docs/rules/home-clips.md (HC1 to HC13). The recorder is scripts/record-home-clips.cjs.",
-        "Not drawn. No Go yet."
-      ]
-    },
-    {
       "id": "DT394",
       "title": "Prepare it knows how many I cook",
       "epic": "cook",
@@ -564,57 +783,6 @@
         "Drawn 22 December 2026: board Stories347, canvas Page 6, y 539796. One voice row under the recipe's name; the text about the microphone opens only at the first Voice on; the card with two buttons and the lower row go. Checks Middle, 0.4.23, after DT394. No Go yet."
       ],
       "version": "0.4.23"
-    },
-    {
-      "id": "DT388",
-      "title": "The shopping list as a block of the Plan",
-      "epic": "plate",
-      "state": "later",
-      "story": "When I planned my days, I want the shopping list as a block of the Plan, so that each next step looks the same and I find it.",
-      "why": "Cut out of DT385 on 20 December 2026, so that DT385 is one job, I build a recipe. It belongs to the job I plan. The Plan block on a recipe's page went back to DT385 the same evening (Coach Milan 20:30).",
-      "open": [
-        "Drawn already as row 5 of DT385: design/boards at commit 1da039d (genDT385.py, ticketDT385.json AC2). Open since 19 December: what the block shows once there is a list."
-      ]
-    },
-    {
-      "id": "DT389",
-      "title": "The Plan learns what a dish is good for from where I plan it",
-      "epic": "plate",
-      "state": "later",
-      "story": "When I plan a dish into a slot, or swap a suggestion away, I want Chef Mealan to learn from it, so that Fill the open slots suggests the right dish for the right meal without my setting it.",
-      "why": "Coach Milan, 20 December 2026, 21:29 to 21:50, on DT385: Good for is alone on a recipe and does not serve its purpose; yes to taking it out. It only steers Fill the open slots (suitsOf in src/mealFit.ts). Today Chef Mealan guesses from when I ate a dish and from its foods.",
-      "open": [
-        "Not drawn. To learn from: Plan it into a slot, and Swap on a suggested meal. What was set by hand before (goodFor on a recipe) stays and still wins."
-      ]
-    },
-    {
-      "id": "B185",
-      "title": "From a slot in the Plan, the Plate says Planned before it is, and loses the slot when I leave",
-      "epic": "plate",
-      "state": "next",
-      "story": "When I start a meal from a slot in the Plan, I want it to be in that slot by one rule, the same as when I plan from the Plate, so that what the Plate says and what the Plan shows agree.",
-      "why": "Found 19 December 2026 on main 0.4.16 while checking DT383's row 9, told to Coach Milan at 15:30; his Yes at 15:33 to open it as its own ticket.",
-      "open": [
-        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
-        "Found on main 0.4.16. From the Plate, a slot counts from the tap. From a slot in the Plan (Pick a meal, Create a new meal on the Plate) the slot is only an intention: the row says Goes into your plan, and the meal is in the Plan only after the button Put it in today's dinner. With one food on, the Plate already says Planned, not eaten, while the Plan still shows the slot as open. If I open the Plan before the button and come back, the slot is gone from the Plate and nothing says so. The empty Plate in this flow shows a greyed Fit to my target with Add one food first, against the empty-state rule of D16.",
-        "Not drawn yet. My first thought, to draw: coming from a slot, the slot counts at once, as a tap in the sheet does; the button goes. It moves the moment a meal is written into the Plan, so the checks would be Full."
-      ]
-    },
-    {
-      "id": "DT384",
-      "title": "Fit to my target is a proposal: what is off decides the way, I compare, then use it or keep mine",
-      "epic": "plate",
-      "state": "next",
-      "story": "When my plate does not match the target of its slot, I want to see what a fitted plate would be next to mine before anything changes, so that I decide with both in front of me and my own amounts are never replaced without my word.",
-      "why": "Coach Milan, 18 December 2026, 14:59 to 15:09, on DT383: 3c and 7c show Fit to my target differently; it compares the food on the plate with the plan and should be a suggestion before any change on the plate, so I can compare the proposal; it may be nutritional or taste wise. Yes, a new ticket for Fit to my target.",
-      "open": [
-        "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
-        "Opened 18 December 2026, not drawn yet. From the talk: Fit opens a proposal under the PD card and changes nothing until I say; my plate and the fitted one side by side, food by food and in the numbers; Use it, or Keep mine; no separate plate, since that would be a copy made by the app. One proposal with two roles (R10): the goal is nutritional, the slot's size and PD from the Coach; the limits are culinary, the Chef keeps the dish's proportions (parts, and a recipe scaled as a whole, which is Sized for your dinner today). A target row under the PD card that puts target and plate side by side. Found in the code: the PD card's verdict compares PD only (five bands, goal.ts). Corrected at drawing: Fit does not recalculate size and PD together, as first noted; it moves one food to the PD target (makeAMeal, solveIngredient) and leaves the size alone. To settle there: one place for Fit to my target and Sized for your dinner; whether Chef Mealan's Nutrition card (Add a protein base, Make it a snack, Keep it as it is) and Fit become one proposal.",
-        "Drawn 18 December 2026 as board Stories339, canvas Page 6, on a build of main 0.4.16; no Go asked. Rows 1 to 3, real taps: Fit to my target took the salmon from 190 to 80 g (PD 6.6 to 5.0, 655 to 426 kcal for a dinner of about 733); Sized for your dinner scaled the whole soup to 733 kcal; Add a protein base put 190 g chicken on a salmon plate, PD 13.7, High+. Rows 4 to 6: a target row under the PD card, then a proposal with Mine and Fitted side by side, one line saying what it did, Keep mine and Use it; the same for a recipe's portion and for Chef Mealan's ideas. 10 criteria. To decide by him as the coach: what Fit aims at, the PD as today or the size too.",
-        "18 December 2026, 15:28 and 15:42, Coach Milan: different ways are open, by PD, by food kind, by weights only; asked or random; or relative numbers for culinary, nutrition and the plan. Yes, draw. Redrawn 15:49: what is off (the size, the PD or both) picks the way; three ways, the smallest change to the food first (all scaled; one food moved, then all scaled; a food added); every proposal shows three readings for mine and the fitted plate (The dish, Nutrition, The plan); two chips when the ways differ (PD right, Same proportions); after Use it, Undo in the same place. Rows 4 to 8, screens to 8c, 15 criteria. To decide by him: the order of the ways and the first chip; which food is added; a cooked dish whose PD is off is not drawn."
-      ],
-      "board": "Stories339",
-      "where": "Tickets"
     },
     {
       "id": "DT371",
@@ -827,7 +995,7 @@
       "id": "DT362",
       "title": "Navigator: jobs to be done, shown step by step on the real screens",
       "epic": "trust",
-      "state": "next",
+      "state": "later",
       "why": "Coach Milan 1 December 2026, 15:45: the logic and flows are complex, confusing even for him. 16:01: craft the ticket with what was discussed, as a record; expand it when the right moment comes.",
       "opportunity": {
         "from": "Coach Milan, 1 December 2026, 15:45, after the product model 1.5 changes (R9, Open, Draft or Saved): Since we have very complex logic and flows and it is confusing even for me, I want to build happy paths as jobs to be done from the outcome perspective as a Navigator in the app.",
@@ -997,7 +1165,7 @@
       "id": "EV1",
       "title": "Photo evals: about 20 weighed plates from Milan and Tester 3",
       "epic": "ops",
-      "state": "next",
+      "state": "later",
       "why": "7 November 20:59: Coach Milan and Goran collect about 20 weighed plates on the page Weighed plates (artifact 7f329dcc-3307-4df2-90ba-a798e2334749: db plates, photos as assets). Then Claude runs the photo reading on each and compares food by food. Coach Milan 26 November 2026, 10:32: to Next; it waits on the weighed plates being collected."
     },
     {
@@ -1633,13 +1801,6 @@
       "why": "Board 195, open for later: invite a client, see a client's week, answer a card."
     },
     {
-      "id": "PR1",
-      "title": "Pricing and the way to a profitable business",
-      "epic": "ops",
-      "state": "next",
-      "why": "Coach Milan 8 November 13:23: the next big topic. Cost basis in the doc Chef Mealan: running costs; its open questions: who pays, price, free part, cap, payment and VAT, what testers get at launch."
-    },
-    {
       "id": "DT265",
       "title": "A demo account a coach can open: a real week, a real client, before any pitch",
       "epic": "coach",
@@ -1707,7 +1868,7 @@
       "id": "DT270",
       "title": "Photo eval cases for Served: the dish guess, the ranges against weighed plates, the menu match",
       "epic": "plate",
-      "state": "next",
+      "state": "later",
       "why": "DT268 was built and tested with a stand-in for the AI (0.3.118 to 0.3.120). The board says each of the three needs cases in the photo eval before it is trusted. Needs real plates and a real menu from Coach Milan; the ranges need the weighed plates the photo eval already waits for. Two figures are ours and not calibrated: 25 percent more fat on the high side, and 15 percent either way with a menu weight."
     },
     {
@@ -1841,15 +2002,6 @@
       "why": "Coach Milan 11 November: the news that someone applied to be a beta tester sits near the bottom of the Clients page; it is great news and must not be missed. To draw. Drawn 12 November (Coach Milan 13:24: a full card, moved from the bottom to the top): the first thing in Waiting for you, and it counts there. Redrawn 13:44 (beta tester application; Invite on the right; Mark as handled on its own line with a second tap). Go 13:49.",
       "board": "Stories213",
       "version": "0.3.140"
-    },
-    {
-      "id": "CR1a",
-      "title": "Creator: Make a post from a cooked meal (0.4.0)",
-      "epic": "cook",
-      "state": "next",
-      "board": "Stories199",
-      "why": "Coach Milan 9 November: the first Creator phase. Drawn; waits for Go. It starts 0.4.0. Roles and pricing go to a new chat. Coach Milan 26 November 2026, 10:32: to Next; 0.4.0 comes after the current fixes.",
-      "where": "Later and parked"
     },
     {
       "id": "B133",
@@ -2558,76 +2710,6 @@
       ]
     },
     {
-      "id": "OP8",
-      "title": "The app under chefmealan.com/app; everything outside it is public",
-      "epic": "ops",
-      "state": "next",
-      "why": "Coach Milan 21 November 2026, 10:56 and 11:12: chefmealan.com is the main domain and the app is still under it; recipes are public, Explorer content and blog pages may become public; should the app sit in a folder or on app.chefmealan.com? Agreed direction: a folder. Prepare the ticket.",
-      "opportunity": {
-        "from": "Coach Milan's own question, 21 November 2026, 10:56.",
-        "job": "Grow the public side of chefmealan.com (recipes, Explorer, a blog) next to the app, with one clear line between what anyone can read and what needs an account.",
-        "kind": "Could not do it, the feature is missing: public pages and app screens share one level of addresses, so the line between them is not visible and every new public page needs its own exception.",
-        "why_now": "Public Explorer pages and a blog are coming; the address plan should stand before they are built and before more people keep app links."
-      },
-      "problem": "Today /today, /plate, /recipes (in the app) and the public pages (/, /about, /built, the public recipe pages) all sit side by side on chefmealan.com. A search engine, a visitor and the code cannot tell from an address whether a page is public or part of the app.",
-      "story": "When I add public content to chefmealan.com, I want the app to live under one address of its own, so that everything outside it is public by rule and nothing in the app is found or indexed by accident.",
-      "proposed": "Public pages stay at the top level in folders: /, /recipes and a recipe's page, /explorer, /blog, /about, /built, the legal pages. The app moves under /app: /app/today, /app/plan, /app/plate, /app/recipes, /app/explorer, /app/clients, with the Menu. The old app addresses redirect to the new ones. Search engines are told to leave /app alone. A folder, not app.chefmealan.com: the phones keep their sign-in, the photos kept on the phone and the home-screen icon, one sign-in serves both sides, and it stays one server and one deploy. A subdomain stays possible later with a redirect.",
-      "open": [
-        "Explorer: which pages become public, at which addresses, and whether a public Explorer page is the same page as in the app or a version of its own.",
-        "The blog: where its pages are written and kept, who writes them, and in which languages.",
-        "Recipes: /recipes is the public list and a recipe's public page; the app's own Recipes moves to /app/recipes. Is one word for both places clear enough?",
-        "Languages: today the language is in the address (/sr, /de). How it combines with the folder: /sr/app, /app with the language from the settings, or both.",
-        "The first address: where chefmealan.com sends a signed-in person, the home page or straight to /app/today.",
-        "The installed app on a phone's home screen: whether its start address and scope move to /app without a reinstall.",
-        "Links already out: invites, the coach code link, the join form's emails, shared recipe links, the Share QR codes. Each needs its redirect, and a decision on how long redirects stay.",
-        "Sign-in and connections: the return addresses of the sign-in provider and of the Google Calendar connection have to name the new addresses.",
-        "Search engines: the sitemap, which public pages are listed, /app marked as not to be indexed, and what happens to app addresses already indexed.",
-        "Metrics: whether page counts are split into public and app.",
-        "How to texts and the walkthroughs that name or open addresses: all change with the move.",
-        "Preview: the same address plan there, so a release can be checked before it is promoted.",
-        "Timing: before the first public Explorer or blog page, or together with it."
-      ],
-      "checks": "Full, when built: every walkthrough opens the app by address, so all of them run, plus a new one for the redirects.",
-      "decision": "Direction agreed 21 November 2026. To be drawn (the address map, now and new) before any code.",
-      "notes": [
-        "21 November 2026, Coach Milan thinking aloud, not a request: a second label for women on its own domain. A coloured theme alone makes no sense, and Chef Mealan in pink is not appealing. If ever needed it is another character, maybe a second chef, Chef Mealena, or some other way to a pink theme. No ticket. What it asks of OP8, if anything: the app does not name its own brand or domain in code."
-      ]
-    },
-    {
-      "id": "OP9",
-      "title": "The app sends mail by itself",
-      "epic": "ops",
-      "state": "next",
-      "why": "Coach Milan 22 November 2026, 13:40 to 13:47, from B155: when a person whose email is already in the system sends the form again, the answer should go to their inbox with the steps and the code, and I do nothing. The app cannot send mail today: Invite opens my own mail app.",
-      "opportunity": {
-        "from": "B155, a tester who asked for a code twice.",
-        "job": "A person who lost the mail or the code gets it again at once, without waiting for me.",
-        "kind": "Missing: the server has no mail service.",
-        "why_now": "New testers are joining; B155 is the solution in between and still needs my tap."
-      },
-      "problem": "Every mail the app wants to send goes through my own mail app and my tap. A person who asks again waits until I look.",
-      "story": "When a person whose email is already in the system asks again, I want the app to answer into their inbox by itself, so that they are not left waiting and I am not the step in between.",
-      "proposed": "A mail service the server calls. First use: the answer to a repeated request (the same code again, or how to sign in). Later, to decide: the invite mail itself. The form on the home page says the same to everyone; only the inbox gets the answer.",
-      "open": [
-        "Which service. Looked up 22 November 2026: Resend has a permanent free plan, 3,000 emails a month and at most 100 a day, no card needed; its first paid step is 20 dollars a month for 50,000. Others have free plans that move (Amazon SES has none for new accounts since July 2026). Check the prices again before choosing.",
-        "Where the service keeps the data: EU or not, and what the privacy page then has to say.",
-        "The sender address, for example hello@chefmealan.com, and who reads the replies.",
-        "The records in the domain settings of chefmealan.com so the mail is trusted (SPF, DKIM, DMARC): Coach Milan sets them. The domain is registered at Namecheap (Coach Milan, 22 November 2026). Records go in under Domain List, Manage, Advanced DNS, as long as the domain uses Namecheap's own name servers; to check on his account before the step.",
-        "Does Invite also send by itself then, or stay in my mail app so I can add my own words.",
-        "The mails in three languages: which language a mail takes when the person has no account yet.",
-        "A limit so the form cannot be used to send mail to a stranger's inbox again and again."
-      ],
-      "checks": "To agree with the board.",
-      "decision": "Open. In Next. No board yet.",
-      "steps": [
-        "Coach Milan: choose the service and make the account; add the domain chefmealan.com there.",
-        "Coach Milan: copy the three records the service shows into the domain's DNS at Namecheap; wait until the service confirms them.",
-        "Coach Milan: make a key in the service and put it into the server's settings.",
-        "Together: the sender address and where replies go; the texts of the two mails in three languages.",
-        "Claude: the board (from the form to the inbox), the code with a limit against flooding an inbox, one line on the privacy page."
-      ]
-    },
-    {
       "id": "DT313",
       "title": "Whatever arrives on a plate with foods gets the question a photo gets",
       "epic": "plate",
@@ -3294,7 +3376,7 @@
       "id": "DT322",
       "title": "A smarter read: where the meal was eaten decides how Chef Mealan reads it",
       "epic": "plate",
-      "state": "next",
+      "state": "later",
       "why": "Coach Milan, 19 November 00:38 and 00:46: home made food is one selection of our food list; at other people's tables is another; a restaurant is a different read. A new ticket. Today a photo is not asked where it was taken. Idea, not agreed: the photo says where it is from (home, someone's home, a restaurant), and the whole read follows that: at home the member's own foods and brands, at someone's table generic foods, at a restaurant the dish as served, with a menu when there is one. Not drawn."
     },
     {
@@ -4927,7 +5009,7 @@
       "id": "DT344",
       "title": "The table's line names in every EU language",
       "epic": "plate",
-      "state": "next",
+      "state": "later",
       "why": "Coach Milan 23 November 2026, 12:22 to 12:43, after DT339: the line names are a fixed family of about 10 to 20; a pack in a language the app does not read yet still shows Fat twice. 12:43: yes, a small ticket.",
       "opportunity": {
         "from": "The board DT339, 23 November 2026.",
@@ -5588,13 +5670,6 @@
       "version": "0.3.197"
     },
     {
-      "id": "DT354",
-      "title": "Design rules checked while drawing and in code: spacing, button shape and height",
-      "epic": "trust",
-      "state": "next",
-      "why": "Coach Milan 26 November 2026, 08:00, after DT348's spacing check: how do we make sure design rules are considered during drawing and especially during coding? 08:03: yes, make a ticket. Found: only D1 to D5 are guarded by design-rules.cjs; D8 to D13 are written down, not checked; spacing is no rule. So DT345's dashed + Step here (fully round, like a chip) and the 36 px + Add a step got through, drawn and built, and + Step here sat 10 px under one step and 2 px over the next. Proposed, 08:00: 1. write D15 (an item in a list has the same space above and below) and D16 (a button has 14 px corners; fully round is a chip); 2. design-rules.cjs walks the main screens and fails on a button under 44 px (D10), a fully round button (D16), uneven space (D15), in every check level; 3. each board's shot script measures the new elements against the rules and prints it on the board; 4. the ticket form's agreement gets Design rules touched. The first run lists where the app breaks them today, one bug ticket each. Not drawn; draw after DT348. 08:23 (Coach Milan): it should just map, page by page; the rule blocks only on pages cleared of such design issues, the blocker list; all other pages are not blocked, as they are not part of the approved checker. Agreed: 1. the first run maps page by page, findings marked on pictures, the map is the board; 2. one bug ticket per page, cleared as a whole through the normal flow; 3. a cleared page goes on the blocker list in design-rules.cjs and fails every check level from then on; 4. the rest is mapped, not blocked. A new or redrawn page is measured on its board before Go. 08:43: put it in Next; first the recently reported bugs and features, with the design rules applied to the parts they touch."
-    },
-    {
       "id": "DT355",
       "title": "Merged into DT312: cooking with voice, every way in, then one way",
       "epic": "cook",
@@ -5604,16 +5679,6 @@
       "where": "Page 6",
       "version": "0.3.201",
       "rel": "Built in 0.3.201 as part of DT312"
-    },
-    {
-      "id": "DT356",
-      "title": "The Plate's warnings say what they judge: a meal, my portion, or a whole recipe",
-      "epic": "plate",
-      "state": "next",
-      "why": "Coach Milan 27 November 2026, 16:01, on the DT312 board: we need to distinguish between the meal and the portion in the warning messages for the listed foods; on a plate I am creating, or with a recipe that came from another place, the message may be misleading. 16:08: yes, a ticket in Next. Found in main 0.3.200: the warnings (src/gates.ts, gateOn in src/screens/JourneyScreen.tsx) are off while the plate is a recipe as opened; any other plate is judged as one meal and the words say this meal with its grams (More than half of this meal's energy is fat: 58 percent, 30 g), also for a whole recipe I changed, a new dish that makes several servings (asked only at the end, It makes more than one), and a recipe from a member or a link once it is changed. The shares (fat, supplement protein, carbs) are the same for the whole and for one serving; the word meal, the grams and the size check (sizeOf, against one of my meals) are not. Proposed: the warning names what it judges, this recipe with its servings or my portion (nutrition rule N17), and a new dish can say on the Plate how many servings it makes. After DT312. Not drawn.",
-      "open": [
-        "20 December 2026: after DT385 the two places answer half of it: Recipe builder holds a whole recipe, the Plate a meal. Draw it after DT385."
-      ]
     },
     {
       "id": "B171",

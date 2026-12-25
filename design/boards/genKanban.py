@@ -8,19 +8,22 @@ COL = {"home": "#d35400", "setup": "#2e7be8", "plate": "#1e8e5a", "cook": "#8e44
 CW, G, PAD = 268, 18, 18
 # 24 December 2026, the new canvas: a frame is 8000 high at most, and To do alone was 18,795. So Next stands in two columns, Later in three, and Done holds the last 7 versions (his words of 2 November); all others: docs/versions.md
 DONE = 7
-cols = [("todo1", "Next, 1 of 2", "Brainstormed or ready to draw, in order."), ("todo2", "Next, 2 of 2", "The same list, going on."), ("later1", "Later, 1 of 3", "An idea, not yet talked through."), ("later2", "Later, 2 of 3", "The same list, going on."), ("later3", "Later, 3 of 3", "The end of the list."), ("progress", "In progress", "Branch open, tests running."), ("done", "Done", f"Merged. The last {DONE} versions, newest first. All {len(V)}: docs/versions.md.")]
+# 25 December 2026, 12:50: Next is Brainstorm and To do, the same names and the same tickets as the canvas pages (pages.py)
+cols = [("brain1", "Brainstorm, 1 of 2", "Ideas and open questions. It leaves when you agree the scope."), ("brain2", "Brainstorm, 2 of 2", "The same list, going on."), ("todo", "To do", "Scope agreed, in the order we take them."), ("progress", "In progress", "The one ticket we draw, discuss or build."), ("done", "Done", f"Merged. The last {DONE} versions, newest first. All {len(V)}: docs/versions.md."), ("later1", "Later, 1 of 3", "An idea, not yet talked through."), ("later2", "Later, 2 of 3", "The same list, going on."), ("later3", "Later, 3 of 3", "The end of the list.")]
 LEGEND = ('<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#172742;margin-top:8px;padding:8px 10px;background:#f4f7fc;border-radius:10px">'
   '<b style="color:#5b6b8a">CODES</b>'
   '<span><b>P1 to P11</b> a person\'s happy paths</span><span><b>C1 to C7</b> a coach\'s happy paths</span>'
   '<span><b>DT</b> a design ticket (Draw, then Go)</span><span><b>B</b> a bug fix (Reproduce, then Go)</span><span><b>HP</b> a home page ticket</span>'
   '<span><b>EX</b> Explorer, <b>EV</b> evals, <b>OP</b> operations, <b>R</b> recipes, <b>f</b> a privacy finding</span>'
-  '<span><b>canvas Tickets</b>, <b>canvas Later and parked</b> pages of this canvas</span><span><b>canvas Page 1</b> to <b>Page 6</b> the old canvas, closed on 24 December 2026</span><span><b>v0.3.50</b> the version it shipped in</span></div>')
+  '<span><b>canvas Brainstorm</b>, <b>To do</b>, <b>In progress</b>, <b>Done</b>, <b>Later and parked</b> pages of this canvas</span><span><b>canvas Page 1</b> to <b>Page 6</b> the old canvas, closed on 24 December 2026</span><span><b>v0.3.50</b> the version it shipped in</span></div>')
 def chip(e): return f'<span style="display:inline-block;background:{COL[e]};color:#fff;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800">{html.escape(E[e]["name"])}</span>'
 def card(t):
     meta = []
     own = t.get("board") and t.get("where")
     if own: meta.append(f'<span style="display:inline-block;background:#eaf1fd;color:#123a7a;border:1px solid #b9cdf0;border-radius:6px;padding:1px 7px">Board: {t.get("boardName", t["id"])}, canvas {t["where"]}</span>')
     elif t.get("board"): meta.append("Board " + (t["board"] if str(t["board"]).startswith("Stories") else f"Stories{t['board']}") + (f", canvas {t['where']}" if t.get("where") else ""))
+    elif t.get("where") == "Brainstorm": meta.append("Small card, canvas Brainstorm")
+    if t.get("step"): meta.append(html.escape(t["step"]))
     if t.get("version"): meta.append(f"v{t['version']}")
     why = f'<div style="font-size:12.5px;line-height:1.4;color:#3d4a63;margin-top:5px">{html.escape(t["why"])}</div>' if t.get("why") else ""
     m = f'<div style="font-size:11.5px;color:#5b6b8a;margin-top:5px;font-weight:700">{" · ".join(meta)}</div>' if meta else ""
@@ -40,11 +43,11 @@ def card(t):
             f'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:12.5px;color:#123a7a">{t["id"]}</b>{chip(t["epic"])}</div>'
             f'<div style="font-size:13.5px;font-weight:700;line-height:1.35;color:#172742;margin-top:4px">{html.escape(t["title"])}</div>{why}{m}{ac}</div>')
 def column(key, name, sub):
-    rows = [t for t in T if t["state"] == key]
+    rows = [t for t in T if t["state"] == key or key == "todo" and t["state"] == "next" and t.get("where") == "To do"]
     body = ""
     if key[-1].isdigit():
         n = sum(k[0][:-1] == key[:-1] for k in cols)
-        L = [t for st in (("now", "next") if key.startswith("todo") else ("later",)) for t in T if t["state"] == st]
+        L = [t for t in T if (t["state"] == "later" if key.startswith("later") else t["state"] == "next" and t.get("where") != "To do")]
         size = [len(card(t)) + 900 for t in L]; part = sum(size) / n; k = int(key[-1]) - 1
         rows = [t for i, t in enumerate(L) if min(n - 1, int((sum(size[:i]) + size[i] / 2) // part)) == k]
         body = "".join(card(t) for t in rows)
@@ -78,7 +81,7 @@ page = f'''<!doctype html>
 </helmet>
 <div style="width:{W}px;box-sizing:border-box;padding:{PAD}px;background:#fff;color:#172742;font-family:'Nunito',ui-sans-serif,system-ui,sans-serif;font-size:15px">
 <b style="font-size:22px;font-weight:900">Chef Mealan Kanban</b>
-<div style="font-size:14px;color:#3d4a63;font-weight:600;line-height:1.45;margin-top:4px">Drawn from docs/backlog.json in the repo. A card moves right only when its step is done: an idea, then your answer, then a board, then Go, then a version. Say the word and the card moves. Done shows the last {DONE} versions.</div>
+<div style="font-size:14px;color:#3d4a63;font-weight:600;line-height:1.45;margin-top:4px">Drawn from docs/backlog.json in the repo. A card moves right when its step is done: a brainstorm, then an agreed scope, then the board and your Go, then a version. The canvas pages have the same names. Say the word and the card moves. Done shows the last {DONE} versions.</div>
 {LEGEND}
 <div style="font-size:12px;font-weight:900;color:#5b6b8a;letter-spacing:.05em;margin-top:16px">EPICS, AND WHY</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">{epics}</div>
