@@ -200,6 +200,62 @@
     "recipeDeleteHow": {
       "text": "Es bleibt 30 Tage im Mülleimer, mit seinen Fotos. Zurückholen: Menü, dann Mülleimer, dann Wiederherstellen.",
       "checked": true
+    },
+    "recipeAdded": {
+      "text": "{food}, ist jetzt in {title}.",
+      "checked": true
+    },
+    "recipeAddedMore": {
+      "text": "Neu in {title}: {list}.",
+      "checked": true
+    },
+    "recipeOut": {
+      "text": "Nicht mehr in {title}: {food}.",
+      "checked": true
+    },
+    "recipeSwapped": {
+      "text": "In {title} ist jetzt: {food}. An dieser Stelle war: {old}.",
+      "checked": true
+    },
+    "recipeMixed": {
+      "text": "{title} hat sich geändert. Neu: {added}. Raus: {gone}.",
+      "checked": true
+    },
+    "recipePageLater": {
+      "text": "Die Seite auf chefmealan.com zeigt es, sobald du die Änderungen veröffentlichst.",
+      "checked": true
+    },
+    "recipeKeepWithout": {
+      "text": "Auch das Rezept ohne diese Zutat behalten: {food}?",
+      "checked": true
+    },
+    "recipeKeepWith": {
+      "text": "Auch das Rezept mit dieser Zutat behalten: {food}?",
+      "checked": true
+    },
+    "recipeKeepBefore": {
+      "text": "Auch das Rezept von vorher behalten?",
+      "checked": true
+    },
+    "recipeOtherDish": {
+      "text": "Neu: {food}, statt: {old}. Das ist ein anderes Gericht, also jetzt ein neues Rezept: {name}. {title} bleibt, wie es war.",
+      "checked": true
+    },
+    "recipeOtherLive": {
+      "text": "Neu: {food}, statt: {old}. Das ist ein anderes Gericht, also jetzt ein neues Rezept: {name}. {title} und die Seite dazu bleiben, wie sie waren.",
+      "checked": true
+    },
+    "recipeOtherOut": {
+      "text": "Raus: {old}. Das ist ein anderes Gericht, also jetzt ein neues Rezept: {name}. {title} bleibt, wie es war.",
+      "checked": true
+    },
+    "recipeOtherOutLive": {
+      "text": "Raus: {old}. Das ist ein anderes Gericht, also jetzt ein neues Rezept: {name}. {title} und die Seite dazu bleiben, wie sie waren.",
+      "checked": true
+    },
+    "recipeBoth": {
+      "text": "{title} ist, wie es war. Das hier ist jetzt ein eigenes Rezept: {name}.",
+      "checked": true
     }
   },
   "safety": {
@@ -14694,7 +14750,7 @@
       "checked": true
     },
     "recipe.moreThanAFifthApart": {
-      "text": "Mehr als ein Fünftel Unterschied: Prüf, ob das Rezept noch tut, wofür es gedacht war.",
+      "text": "Mehr als ein Fünftel Unterschied.",
       "checked": true
     },
     "recipe.swapFood": {
@@ -23963,6 +24019,26 @@
     },
     "health.logGone": {
       "text": "Die Kopie auf dem Telefon war weg",
+      "checked": true
+    },
+    "recipe.keepBoth": {
+      "text": "Beide behalten",
+      "checked": true
+    },
+    "recipe.changedToday": {
+      "text": "Heute geändert",
+      "checked": true
+    },
+    "recipe.partName": {
+      "text": "der Name",
+      "checked": true
+    },
+    "recipe.partSteps": {
+      "text": "die Schritte",
+      "checked": true
+    },
+    "recipe.partMakes": {
+      "text": "die Portionen",
       "checked": true
     }
   }

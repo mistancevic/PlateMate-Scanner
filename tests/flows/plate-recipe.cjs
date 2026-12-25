@@ -114,7 +114,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(await p.locator(".recipe-tile-draft").count() === 0 && await p.locator(".tile-name").filter({ hasText: /^Chicken pot/ }).count() === 1, "AC13: opened again, the recipe is in My recipes once, no longer a draft");
     await ctx.close(); seed.meals = [omelette];
 
-    // ---- R4: a recipe of mine changed: a step or an amount is an edit in place; another food makes a new recipe ----
+    // ---- R4: a recipe of mine changed: a step or an amount is an edit in place. Changed by DT397 (0.4.25, board Stories349, Coach Milan's Go, 25 December 2026, 09:27; product model 3.12, R4): a food added is a correction too, and stays in it ----
     ({ ctx, p } = await open("/my-recipes/m-omelette"));
     await RB.edit(p);
     await stepsCard(p).locator(".st-add").last().click(); await sleep(300); await p.keyboard.type("Serve warm."); await p.locator(".step-head").first().click(); await sleep(800);
@@ -125,11 +125,11 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     if (!(await p.locator(".row-food").filter({ hasText: "Skyr" }).count())) { await p.getByRole("button", { name: /Add foods/ }).first().click(); await sleep(600); }
     if (!(await p.locator(".row-food").filter({ hasText: "Skyr" }).count())) { await p.locator("input.plate-search").first().fill("skyr"); await sleep(900); }
     await p.locator(".row-food").filter({ hasText: "Skyr" }).first().getByRole("button", { name: /Add/ }).click(); await sleep(900); await RB.done(p); s = await st(p);
-    const nw = s.meals.find((m) => m.id !== "m-omelette"), old = s.meals.find((m) => m.id === "m-omelette");
-    ok(s.meals.length === 2 && nw?.items.length === 3 && nw.basedOn?.id === "m-omelette" && nw.steps.length === 4, "R4: a food added makes a new recipe, based on the one I opened");
-    ok(old.items.map((i) => i.grams).join() === "180,40" && old.items.length === 2 && old.steps.length === 4, "R4: the one I opened keeps its foods and its amounts");
+    const old = s.meals.find((m) => m.id === "m-omelette");
+    ok(s.meals.length === 1 && old.items.length === 3 && old.steps.length === 4 && old.makes.n === 3, "R4: a food added stays in the recipe I opened, with its steps and its count");
+    ok(old.before?.was.items.map((i) => i.grams).join() === "180,40" && old.before.was.steps.length === 3, "R4: its foods, amounts and steps from before today stay stored with it");
     await reopen(p, "/my-recipes"); s = await st(p);
-    ok(s.meals.length === 2 && s.meals.every((m) => !m.draft), "AC13: opened again: two recipes, each once, no draft");
+    ok(s.meals.length === 1 && s.meals.every((m) => !m.draft), "AC13: opened again: one recipe, no draft");
     await shot(p, "r4");
     await ctx.close();
 

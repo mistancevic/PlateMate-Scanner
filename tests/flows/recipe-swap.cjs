@@ -10,6 +10,7 @@
 // as Recipe builder now. Edit recipe opens it; Swap is a swipe left on the food; Remove a swipe right; + Add foods the list;
 // Save changes is Update my recipe. The lines above stand as they were.
 // Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder, which saves by itself; Done leaves to the recipe's page. A food swapped makes a new recipe and Sarma stays as it was (R4); the line and its Undo stand in Recipe builder.
+// Changed by DT397 (0.4.25, board Stories349, Coach Milan's Go, 25 December 2026, 09:27; product model 3.12, R4): the line is Chef Mealan's: which recipe has the food and what it took the place of, then the same numbers for one portion; past a fifth the numbers turn amber. Rice raw for cooked is a correction and stays in Sarma until Undo; beef for chicken is another dish.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -61,7 +62,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", ma
     ok(!/not in any step/.test(await txt(".st")), "no food is left out of the steps");
     ok(/The steps follow: one step names Rice, white, raw where it named Rice, cooked\./.test(await txt(".rq-change")), "the line says the steps followed");
     let line = await txt(".rq-change");
-    ok(/Out: Rice, cooked, 300 g\. In: Rice, white, raw, 105 g\./.test(line) && /One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6\.6 to 6\.5\./.test(line), "the line says what changed for one sarma: " + line);
+    ok(/Rice, white, raw is in Sarma now, in the place of Rice, cooked\./.test(line) && /One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6\.6 to 6\.5\./.test(line), "the line says what changed for one sarma: " + line);
     await page.locator(".rq-change").getByRole("button", { name: "Undo" }).click(); await page.waitForTimeout(500);
     ok(await grams("Rice") === "300" && await page.locator(".rq-change").count() === 0 && /300 g rice/i.test(await step2()), "Undo takes it back, in the steps too");
 

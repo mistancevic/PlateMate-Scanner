@@ -2178,9 +2178,10 @@ button.ct-small { background: none; border: none; padding: 2px 0 0; font: inheri
 /* DT83: swap a food in a recipe, and what changed for one portion */
 .rq-swap-link { margin-left: 8px; font-size: var(--fs-small); }
 .rq-swap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; margin: 8px 0; border-radius: var(--r-control); background: var(--tint); }
-.rq-change { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; margin: 8px 0; border-radius: var(--r-control); background: var(--tint); }
-.rq-change-big { background: var(--close-soft); color: var(--close-text); }
-.rq-change .link { align-self: flex-start; }
+/* DT397: Chef Mealan's line over the foods; past a fifth its numbers turn amber */
+.bubble.mealan.chef-line.rq-change { margin: 8px 0 12px; max-width: none; } .rq-change-nums { display: block; margin-top: 6px; color: var(--muted); } .rq-change-big .rq-change-nums { color: var(--close-text); }
+.rq-change-ask { margin: 8px 0 0; } .rq-change-go { gap: 8px; flex-wrap: wrap; }
+.rq-today { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin: 10px 0; border-radius: var(--r-control); background: var(--tint); } .rq-today > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .rq-today b, .rq-today small { display: block; } .rq-today .pill { flex: none; min-height: 44px; }
 .rq-find-h { display: block; margin-bottom: 6px; }
 .rq-need { display: block; color: var(--close-text); margin: 6px 0; }
 .rq-g-need { border-color: var(--close-text) !important; }

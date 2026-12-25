@@ -12,16 +12,18 @@ import { aggregate } from "./pilot";
 import { EMPTY_PLATE, snapOf, withSnap, swapOut, type PlateSnap } from "./cooking";
 import { autoTitleOf, hasPlateSteps, plateChanged, plateOfRecipe, recipeOfPlate, sameRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged } from "./recipeChange";
-import { newNameFor } from "./recipeDiff";
+import { dishNameFor, newNameFor } from "./recipeDiff";
+import { recipeHasPhotos, recipePhotosOf, withRecipePhotos } from "./photos";
+import { anotherDish, contentOf, sameContent, withBefore, withContent } from "./recipeCorrect";
 
 // rb: Recipe builder is open; plate: my plate, waiting. rbBack: what Recipe builder holds while it is not open (an overlay such
 // as Chef Mealan or the menu, or a reload on another screen): the recipe it had open, or, when that recipe has no food yet and
 // so is not in My recipes, the builder's plate itself, so nothing typed is lost.
 export type Rb = { plate: PlateSnap; at: string };
-export type RbBack = { id?: string; own?: boolean; was?: Ingredient[]; snap?: PlateSnap; at: string };
+export type RbBack = { id?: string; own?: boolean; was?: Ingredient[]; open?: Builder["open"]; snap?: PlateSnap; at: string };
 
 const foodIds = (its: Ingredient[]) => its.filter((i) => i.grams > 0).map((i) => i.food.id).sort().join("|");
-// a food swapped, removed or added (R4: that makes a new recipe); an amount is not
+// a food swapped, removed or added; an amount is not
 export const foodsDiffer = (a: Ingredient[], b: Ingredient[]) => foodIds(a) !== foodIds(b);
 const hasContent = (s: Pick<PilotState, "items" | "title" | "steps" | "platePhoto">) => s.items.length > 0 || !!(s.title ?? "").trim() || hasPlateSteps(s) || !!s.platePhoto;
 
@@ -54,7 +56,7 @@ export function openRb(s0: PilotState, m: Meal, b: Builder, x: { now: string; ne
   const base = withSnap(s1.rb ? saveRb(s1, x.now, x.newId) : s1, EMPTY_PLATE);
   // a recipe of mine opened by its card: it is the one Recipe builder saves into; a Draft of mine changes in place
   const b2: Builder = m.id && !b.recipeId ? { ...b, recipeId: m.id, ...(m.draft ? { own: true } : {}) } : m.draft && b.recipeId === m.id ? { ...b, own: true } : b;
-  const b3: Builder = m.id && !b2.was && m.items.length ? { ...b2, was: foodsOnly(m.items) } : b2;
+  const b3: Builder = m.id && m.items.length ? { ...b2, ...(b2.was ? {} : { was: foodsOnly(m.items) }), ...(b2.own || b2.open ? {} : { open: openOf(m) }) } : b2;
   const n = plateOfRecipe(base, m, b3, x.newId);
   // the herbs of Chef Mealan's dish (for cooking, not counted) are part of the recipe: shown here, and named to him for the steps
   const herbs = m.cooking?.length ? { cooking: [...m.cooking], cookingFor: n.items.map((i) => i.food.id) } : {};
@@ -82,9 +84,9 @@ export function recipeFromPlate(s: PilotState): Meal | null {
 }
 
 // Save by itself (AC2). Nothing is kept while the recipe has no food (a recipe's portion would be 0). A recipe made here, or
-// from my plate, is written in place. A recipe of mine opened to edit: its name, photo, steps, Makes and amounts change in
-// place; a food swapped, removed or added makes a new recipe and the one I opened stays as it was (R4). Undo back to its foods
-// puts the change into the one I opened again, and the new one goes.
+// from my plate, is written in place. A recipe of mine opened to edit (R4, model 3.12, DT397): a correction changes it in place, and
+// what it was before today stays with it; a main food swapped or taken out makes a new recipe and the one I opened stays as it
+// was. The main food back (Undo) puts the change into the one I opened again, and the new one goes.
 export function saveRb(s0: PilotState, now: string, newId: () => string): PilotState {
   if (!s0.rb || !s0.builder) return s0;
   const s = withChefCount(s0, kindOf(s0));
@@ -97,34 +99,78 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
     if (s.cooking?.length) m.cooking = [...s.cooking];
     return { ...s, meals: [m, ...s.meals], builder: { ...b, recipeId: id, own: true } };
   }
-  const m = recipeOfPlate(s, target, auto); if (!m) return s;
+  const m = recipeOfPlate(typing(s, b), target, auto); if (!m) return s;
   // a herb I took out here goes from the recipe; a list the screen let go of (another food) changes nothing in it
   if (s.cooking && !foodsDiffer(target.items, m.items)) m.cooking = s.cooking.length ? [...s.cooking] : undefined;
   if (!b.own) {
     // a recipe stored by 0.4.19 with changes on the Plate never saved: a copy, never over the recipe (data first)
-    const fork = b.copy ? !sameRecipe(target, m) : foodsDiffer(target.items, m.items);
+    const fork = b.copy ? !sameRecipe(target, m) : anotherDish((b.open ?? target).items, m.items);
     if (fork) {
       const id = newId(), taken = s.meals.map((x) => x.title);
-      const name = m.title === target.title ? newNameFor(target.title, target.items, m.items, taken) : m.title;
-      const { draft: _d, members: _mb, publish: _p, cookedAt: _c, cover: _cv, coverSig: _cs, ...rest } = m as Meal & Record<string, unknown>;
-      const copy = { ...rest, id, title: name, savedAt: now, basedOn: { id: target.id, title: target.title } } as Meal;
-      return { ...s, title: name, meals: [copy, ...s.meals.map((x) => (x.id === target.id ? asOpened(x, b.was) : x))], builder: { ...b, recipeId: id, own: true, forkOf: target.id, copy: undefined } };
+      const old = b.open ?? target, given = m.title === old.title, name = !given ? m.title : b.copy ? newNameFor(old.title, target.items, m.items, taken) : dishNameFor(old.title, old.items, m.items, taken);
+      return { ...s, title: name, meals: [ownCopy(m, { id, title: name, savedAt: now, basedOn: { id: target.id, title: old.title } }), ...s.meals.map((x) => (x.id === target.id ? asOpened(x, b, s.foods) : x))],
+        builder: { ...b, recipeId: id, own: true, forkOf: target.id, copy: undefined, ...(given ? { named: name } : {}) } };
     }
-  } else if (b.forkOf) {
+  } else if (b.forkOf && !b.apart) {
     const orig = s.meals.find((x) => x.id === b.forkOf);
-    if (orig && !foodsDiffer(orig.items, m.items)) {
+    // the name the app gave follows the foods until I change it (beef taken out, then soya added)
+    if (orig && b.named && m.title === b.named && b.open && anotherDish(b.open.items, m.items)) {
+      const name = dishNameFor(b.open.title, b.open.items, m.items, s.meals.filter((x) => x.id !== target.id).map((x) => x.title));
+      if (name !== b.named) return { ...s, title: name, meals: s.meals.map((x) => (x.id === target.id ? stepsFollow(target, { ...m, title: name }) : x)), builder: { ...b, named: name } };
+    }
+    if (orig && (b.open ? !anotherDish(b.open.items, m.items) : !foodsDiffer(orig.items, m.items))) {
       const back = recipeOfPlate({ ...s, title: s.title === target.title ? orig.title : s.title }, orig, auto);
-      if (back) return { ...s, title: back.title, meals: s.meals.filter((x) => x.id !== target.id).map((x) => (x.id === orig.id ? stepsFollow(orig, back) : x)), builder: { ...b, recipeId: orig.id, own: false, forkOf: undefined } };
+      if (back) return { ...s, title: back.title, meals: s.meals.filter((x) => x.id !== target.id).map((x) => (x.id === orig.id ? edited(orig, back, now) : x)), builder: { ...b, recipeId: orig.id, own: false, forkOf: undefined, named: undefined } };
     }
   }
   if (sameRecipe(target, m) && picsSig(target) === picsSig(m)) return s;
   // opening a recipe that has no count yet is no change: Chef Mealan's count shows, and is kept with the first change I make
   if (!target.makes && m.makes?.by === "chef" && sameRecipe(target, { ...m, makes: undefined, portion: target.portion }) && picsSig(target) === picsSig(m)) return s;
-  return { ...s, meals: s.meals.map((x) => (x.id === target.id ? stepsFollow(target, m) : x)) };
+  return { ...s, meals: s.meals.map((x) => (x.id === target.id ? (b.own ? stepsFollow(target, m) : edited(target, m, now)) : x)) };
+}
+// a correction written into the recipe I opened; what it was before today stays with it
+const edited = (was: Meal, m: Meal, now: string): Meal => withBefore(was, stepsFollow(was, m), now);
+// the recipe as Recipe builder opened it: its content, and which photos it had (not said while its photos are still loading)
+const photoMark = (x: string) => `${x.length}:${x.slice(-24)}`;
+const openOf = (m: Meal): NonNullable<Builder["open"]> => ({ ...contentOf(m), ...(recipeHasPhotos(m) && !recipePhotosOf(m).length ? {} : { pics: recipePhotosOf(m).map((x) => photoMark(x)) }) });
+// a food of the recipe whose amount is being typed has no number for a moment: until it has one, the recipe keeps the amount it had
+const typing = (s: PilotState, b: Builder): PilotState => {
+  if (!b.open || !s.items.some((i) => !(i.grams > 0))) return s;
+  const had = new Map(b.open.items.map((i) => [i.food.id, i.grams]));
+  return { ...s, items: s.items.map((i) => (!(i.grams > 0) && had.has(i.food.id) ? { ...i, grams: had.get(i.food.id)! } : i)) };
+};
+// a recipe of its own made from this one: its page, its members, its marks of a cook and its cover drawn by Chef Mealan do not go with it
+function ownCopy(m: Meal, x: Pick<Meal, "id" | "title" | "savedAt" | "basedOn">): Meal {
+  const { draft: _d, members: _mb, publish: _p, cookedAt: _c, cover: _cv, coverSig: _cs, before: _b, ...rest } = m as Meal & Record<string, unknown>;
+  return { ...rest, ...x } as Meal;
+}
+// Keep both (DT397 AC5): the recipe I opened is as it was, and the corrected one is a recipe of its own, named with its food
+export const canKeepBoth = (s: PilotState) => !!s.rb && !!s.builder?.open && !s.builder.own && !!s.builder.recipeId && foodsDiffer(s.builder.open.items, s.items);
+export function keepBothRb(s0: PilotState, now: string, newId: () => string): PilotState {
+  const s = saveRb(s0, now, newId), b = s.builder, target = b?.recipeId ? s.meals.find((m) => m.id === b.recipeId) : undefined;
+  if (!b?.open || !target || b.own || !foodsDiffer(b.open.items, target.items)) return s;
+  const id = newId(), name = target.title === b.open.title ? newNameFor(b.open.title, b.open.items, target.items, s.meals.map((x) => x.title)) : target.title;
+  return { ...s, title: name, meals: [ownCopy(target, { id, title: name, savedAt: now, basedOn: { id: target.id, title: b.open.title } }), ...s.meals.map((x) => (x.id === target.id ? asOpened(x, b, s.foods) : x))],
+    builder: { ...b, recipeId: id, own: true, forkOf: target.id, apart: { title: target.title } } };
+}
+// its Undo: one recipe again, with the correction in it
+export function undoKeepBoth(s: PilotState, now: string, newId: () => string): PilotState {
+  const b = s.builder; if (!b?.apart || !b.forkOf || !s.meals.some((m) => m.id === b.forkOf)) return s;
+  const own = s.meals.find((m) => m.id === b.recipeId), title = own && s.title === own.title ? b.apart.title : s.title;
+  return saveRb({ ...s, title, meals: s.meals.filter((m) => m.id !== b.recipeId), builder: { ...b, recipeId: b.forkOf, own: false, forkOf: undefined, apart: undefined, named: undefined } }, now, newId);
 }
 // R4: the recipe I opened stays as it was: amounts changed before the food that made a new recipe go with the new one, and the
 // one I opened has its own amounts back
-const asOpened = (m: Meal, was?: Ingredient[]): Meal => {
+// DT397: with all it had: its name, foods, amounts, steps and count, and its own photos
+const asOpened = (m: Meal, b: Builder, foods: PilotState["foods"]): Meal => {
+  if (!b.open) return amountsAsOpened(m, b.was);
+  // a cover added in Recipe builder since then goes with the other recipe; no other photo is touched
+  const mine = recipePhotosOf(m), pics = b.open.pics; let n = 0; if (pics) while (n < mine.length && !pics.includes(photoMark(mine[n]))) n++;
+  const same = sameContent(b.open, contentOf(m)), back = same ? m : withContent(m, b.open, foods), x: Meal = n ? { ...back, photo: undefined, photos: undefined, ...(mine.length > n ? withRecipePhotos(mine.slice(n)) : {}) } : back;
+  if (!x.before || !sameContent(x.before.was, contentOf(x))) return x;
+  const { before: _b, ...rest } = x; return rest as Meal;
+};
+const amountsAsOpened = (m: Meal, was?: Ingredient[]): Meal => {
   if (!was || foodsDiffer(m.items, was)) return m;
   const g = new Map(was.map((i) => [i.id, i])); if (!m.items.every((i) => g.has(i.id))) return m;
   const items = m.items.map((i) => ({ ...i, grams: g.get(i.id)!.grams, locked: g.get(i.id)!.locked })), total = items.reduce((n, i) => n + i.grams, 0);
@@ -142,7 +188,7 @@ export function closeRb(s0: PilotState, now: string, newId: () => string): Pilot
   if (!s0.rb) return s0;
   const s = saveRb(s0, now, newId), b = s.builder;
   const kept = b?.recipeId && s.meals.some((m) => m.id === b.recipeId);
-  const back: RbBack | undefined = kept ? { id: b!.recipeId, own: !!b!.own, ...(b!.was && !b!.forkOf ? { was: b!.was } : {}), at: now } : hasContent(s) ? { snap: snapOf(s), at: now } : undefined;
+  const back: RbBack | undefined = kept ? { id: b!.recipeId, own: !!b!.own, ...(b!.was && !b!.forkOf ? { was: b!.was, ...(b!.open ? { open: b!.open } : {}) } : {}), at: now } : hasContent(s) ? { snap: snapOf(s), at: now } : undefined;
   return { ...withSnap(s, s.rb!.plate), rb: undefined, rbBack: back };
 }
 // Done: I am done with it, so a plate or a recipe kept as a Draft by 0.4.19 is a recipe of mine now, as Save to My recipes made it
@@ -156,7 +202,7 @@ export function reopenRb(s: PilotState, x: { now: string; newId: () => string })
   if (k.snap) { const n = withSnap(s, k.snap); return { ...n, rb: { plate: snapOf(s), at: x.now }, rbBack: undefined }; }
   const m = k.id ? s.meals.find((x) => x.id === k.id) : undefined;
   if (!m) return { ...s, rbBack: undefined };
-  return openRb({ ...s, rbBack: undefined }, m, { door: "edit", recipeId: m.id, own: k.own || undefined, ...(k.was ? { was: k.was } : {}) }, x);
+  return openRb({ ...s, rbBack: undefined }, m, { door: "edit", recipeId: m.id, own: k.own || undefined, ...(k.was ? { was: k.was } : {}), ...(k.open ? { open: k.open } : {}) }, x);
 }
 // New recipe: a recipe that has no food yet and so is not in My recipes opens again as it was left; else an empty one
 export const leftNew = (s: PilotState) => (s.rbBack?.snap ? s.rbBack : null);

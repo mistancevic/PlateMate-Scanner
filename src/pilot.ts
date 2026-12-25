@@ -222,6 +222,9 @@ export type Meal = {
   stepParts?: string[];
   // a dish changed on the plate and kept as its own recipe (0.2.23, IM23b): the recipe it was adapted from
   basedOn?: { id: string; title: string };
+  // DT397 (0.4.25): the recipe as it was before today's corrections, so they can be undone (src/recipeCorrect.ts). For the person
+  // only: never shared, never published
+  before?: import("./recipeCorrect").RecipeBefore;
   // DT346 release 2 (0.3.211, board Stories313): a recipe written in Recipe builder from a dish of My meals keeps that dish's
   // key and name, so the dish leads to the recipe and the recipe's line of origin leads back (src/myMeals.ts)
   fromMeal?: { key: string; title: string };

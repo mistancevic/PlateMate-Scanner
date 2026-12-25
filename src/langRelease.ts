@@ -48,7 +48,8 @@ function chefTemplate(k: string): string {
     plateAddPhoto: [2, "{title}", "{what}"], plateHolds: ["{list}"], plateRecipe: ["{title}", 2], plateRecipeFor: ["{title}", 2, "{makes}"], scanWhileCooking: ["{dish}", "{food}"], useInCook: ["{food}", "{dish}"], resume: ["{dish}", "{done}"],
     howManyAte: ["{made}"], didYouEat: ["{dish}"], carryNow: [7], busyMeal: ["{meal}", "{time}", "{block}", "{day}"], busyLate: ["{until}", "{meal}", "{time}", 7, "{quick}"], busyLateAhead: ["{until}", "{meal}", "{time}", 7, "{quick}", "{day}"],
     busyCarry: ["{block}", "{meal}"], busyTraining: ["{time}", "{block}", "{day}"],
-    cookOpen: ["{cook}", "{dish}"], plateFills: ["{meal}", "{kcal}"], secondDish: ["{dish}", 7, "{prev}", "{meal}"], recipeOther: ["sr-Latn", "en"], cookOther: ["sr-Latn", "en"],
+    cookOpen: ["{cook}", "{dish}"], plateFills: ["{meal}", "{kcal}"], secondDish: ["{dish}", 7, "{prev}", "{meal}"], recipeAdded: ["{food}", "{title}"], recipeAddedMore: ["{list}", "{title}"], recipeOut: ["{food}", "{title}"], recipeSwapped: ["{food}", "{old}", "{title}"], recipeMixed: ["{title}", "{added}", "{gone}"], recipeKeepWithout: ["{food}"], recipeKeepWith: ["{food}"], recipeOtherDish: ["{food}", "{old}", "{name}", "{title}"], recipeOtherLive: ["{food}", "{old}", "{name}", "{title}"], recipeOtherOut: ["{old}", "{name}", "{title}"], recipeOtherOutLive: ["{old}", "{name}", "{title}"], recipeBoth: ["{title}", "{name}"], 
+    recipeOther: ["sr-Latn", "en"], cookOther: ["sr-Latn", "en"],
     plateSameAll: ["{list}"], plateSameAllPart: ["{list}", "{kcal}", "{of}", "{n}"], plateSameSome: ["{list}", "{fresh}", 2], plateSameSomePart: ["{list}", "{fresh}", 2, "{kcal}", "{of}", "{n}"],
     photoOnPlatePart: ["{kcal}", "{of}", "{n}"], photoOnPlateAdded: ["{added}", "{kcal}", "{of}", "{n}"],
   };

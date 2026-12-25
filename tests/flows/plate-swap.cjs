@@ -5,6 +5,7 @@
 // its own waits for its grams; AC11 a take-off with ✓ On plate is a Remove; AC12 Write my own; AC13 the page has no edit of
 // its own; AC14 stored, the app closed and opened after Update my recipe; AC15 Srpski and German at 360 px. At 390 and 360.
 // Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder, a screen of its own, which saves by itself. A food swapped, taken out or added makes a new recipe and Sarma stays as it was (R4). A recipe with no steps opens by Add steps › in the place of Write my own.
+// Changed by DT397 (0.4.25, board Stories349, Coach Milan's Go, 25 December 2026, 09:27; product model 3.12, R4): the line over the foods is Chef Mealan's.
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
@@ -66,7 +67,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       // ---- AC5, AC7
       ok(await p.locator(".sheet").count() === 0 && await grams(p, "Rice, white") === "105" && (await st(p)).items.every((i) => i.food.name !== "Rice, cooked"), "DT366 AC3: raw rice takes its place, 105 g" + at);
       let line = await txt(p, ".rq-change");
-      ok(/Out: Rice, cooked, 300 g\. In: Rice, white, raw, 105 g\./.test(line) && /One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6\.6 to 6\.5\./.test(line), "DT366 AC5: the line over the foods: " + line.slice(0, 140) + at);
+      ok(/Rice, white, raw is in Sarma now, in the place of Rice, cooked\./.test(line) && /One sarma: 216 to 215 kcal, 14 to 14 g protein, PD 6\.6 to 6\.5\./.test(line), "DT366 AC5: the line over the foods: " + line.slice(0, 140) + at);
       ok(/105 g rice/.test(await step2(p)) && /The steps follow/.test(line), "DT366 AC7: step 2 says 105 g rice: " + (await step2(p)).slice(0, 80) + at);
       // ---- AC6
       await p.locator(".rq-change").getByRole("button", { name: "Undo" }).click(); await sleep(600);

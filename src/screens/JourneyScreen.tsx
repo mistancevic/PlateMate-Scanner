@@ -119,7 +119,9 @@ import { autoTitleOf, canSaveNew, eachPortion, editedRecipe, hasPlateSteps, plat
 import { PhotoAdd, PhotoShown } from "../components/Photo";
 import { StepsEditor } from "../components/StepsEditor";
 import { ONE, unitWord } from "../recipeWords";
-import { FoodFind, InPlaceOf, ChangeLine, followSteps, followedLine, placed } from "../components/RecipeSwap";
+import { canKeepBoth, keepBothRb, undoKeepBoth } from "../recipeBuilder";
+import { keptNow } from "../kept";
+import { type RecipeLine, FoodFind, InPlaceOf, ChangeLine, followSteps, followedLine, placed } from "../components/RecipeSwap";
 
 // Make it a meal (0.2.9, canvas board CH, CH1 to CH3): an idea from Chef Mealan, checked and with the app's grams
 // DT91 (0.2.88): cooking: the herbs and spices the dish uses, not counted; failed: the ideas that missed the range, with why
@@ -507,7 +509,12 @@ export function JourneyScreen(p: AppApi) {
   // the removed food's place (it never stops + Add: F1). A take-off with ✓ On plate is a Remove too.
   const dtOn = !!state.builder || (hasPlateSteps(state) && !state.items.some((i) => !!i.dish));
   const [dtPick, setDtPick] = useState<{ food: Food; old: Ingredient; at: number; mode: "swap" | "after-remove"; newId?: string } | null>(null);
-  const [dtUndo, setDtUndo] = useState<{ items: Ingredient[]; steps: string[] }[]>([]);
+  // steps: the steps before the change; then: right after it; by: the food that took another's place. Undo puts the foods back and
+  // never the words I wrote in the steps since (DT397)
+  const [dtUndo, setDtUndo] = useState<{ items: Ingredient[]; steps: string[]; then?: string[]; by?: { old: Ingredient; next: Ingredient } }[]>([]);
+  // DT397: the line closed with its ✕ until the next change; Keep both tapped, with what its Undo brings back
+  const [dtShut, setDtShut] = useState(false);
+  const [dtBoth, setDtBoth] = useState<{ undo: typeof dtUndo; base: Ingredient[] | null } | null>(null);
   const [dtBase, setDtBase] = useState<Ingredient[] | null>(null);
   const [dtFollowed, setDtFollowed] = useState<string | null>(null);
   const [dtFresh, setDtFresh] = useState<string[]>([]);
@@ -516,7 +523,7 @@ export function JourneyScreen(p: AppApi) {
   const dtPrev = useRef<{ items: Ingredient[]; steps: string[] }>({ items: state.items, steps: state.steps ?? [] });
   const dtOwn = useRef(false);
   const dtFollows = useRef(false);
-  const dtReset = () => { setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); dtRemoved.current = null; };
+  const dtReset = () => { setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); setDtShut(false); setDtBoth(null); dtRemoved.current = null; };
   // a new plate or another recipe on it starts with no line. DT385: a food changed makes a new recipe of the one I opened (R4);
   // the line and its Undo stay, so the change can be undone
   useEffect(() => { dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.forkOf ?? state.builder?.recipeId, state.draftId]);
@@ -528,24 +535,29 @@ export function JourneyScreen(p: AppApi) {
     const ids = now.map((i) => i.id), was = prev.items.map((i) => i.id);
     const gone = prev.items.filter((i) => !ids.includes(i.id) && !i.from), came = now.filter((i) => !was.includes(i.id) && !i.from);
     if (!gone.length && !came.length) return;
+    const step1 = { ...prev, then: state.steps ?? [] }; setDtShut(false); setDtBoth(null);
     if (gone.length === 1 && !came.length) {
       dtRemoved.current = { item: gone[0], at: was.indexOf(gone[0].id) };
-      setDtUndo((u) => [...u, prev]); setDtBase((b) => b ?? prev.items); setDtPick(null); return;
+      setDtUndo((u) => [...u, step1]); setDtBase((b) => b ?? prev.items); setDtPick(null); return;
     }
     if (came.length && !gone.length && dtRemoved.current && now.length < 60) {
       const r = dtRemoved.current; dtRemoved.current = null;
-      setDtUndo((u) => [...u, prev]); setDtPick({ food: came[0].food, old: r.item, at: r.at, mode: "after-remove", newId: came[0].id }); return;
+      setDtUndo((u) => [...u, step1]); setDtBase((b) => b ?? prev.items); setDtPick({ food: came[0].food, old: r.item, at: r.at, mode: "after-remove", newId: came[0].id }); return;
     }
     dtRemoved.current = null;
+    // DT397: a food added is a change of the recipe too, with its Undo. The first food of a new recipe is its start
+    if (prev.items.length && now.length) { setDtUndo((u) => [...u, step1]); setDtBase((b) => b ?? prev.items); setDtPick(null); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.items]);
-  const dtChange = (items2: Ingredient[], steps2?: string[]) => {
-    setDtUndo((u) => [...u, { items: state.items, steps: state.steps ?? [] }]); setDtBase((b) => b ?? state.items); setDtNeed(null);
+  const dtChange = (items2: Ingredient[], steps2?: string[], by?: { old: Ingredient; next: Ingredient }) => {
+    setDtUndo((u) => [...u, { items: state.items, steps: state.steps ?? [], then: steps2 ?? state.steps ?? [], by }]); setDtShut(false); setDtBoth(null); setDtBase((b) => b ?? state.items); setDtNeed(null);
     dtOwn.current = true; setState((s) => ({ ...s, items: items2, portion: null, ...(steps2 ? { steps: steps2 } : {}) }));
   };
   const dtBack = () => {
     const last = dtUndo[dtUndo.length - 1]; if (!last) return;
-    dtOwn.current = true; setState((s) => ({ ...s, items: last.items, steps: last.steps, portion: null }));
+    // the steps go back with it while they are what the change left; written on since, my words stay and only the food's name follows
+    const now = state.steps ?? [], steps = !last.then || JSON.stringify(now) === JSON.stringify(last.then) ? last.steps : last.by ? followSteps(now, last.by.next.id, last.by.old) : now;
+    dtOwn.current = true; setState((s) => ({ ...s, items: last.items, steps, portion: null })); setDtShut(false);
     const rest = dtUndo.slice(0, -1); setDtUndo(rest); if (!rest.length) setDtBase(null);
     setDtFollowed(null); setDtPick(null); setDtNeed(null); dtRemoved.current = null;
   };
@@ -559,10 +571,19 @@ export function JourneyScreen(p: AppApi) {
     const steps2 = followSteps(steps, old.id, next);
     setDtFollowed(followedLine(steps, steps2, food.name, old.food.name));
     if (steps2.some((x, j) => x !== steps[j])) dtFollows.current = true;
-    if (mode === "swap") dtChange(state.items.map((i) => (i.id === old.id ? next : i)), steps2);
-    else { const rest = state.items.filter((i) => i.id !== newId); dtChange([...rest.slice(0, dtPick.at), next, ...rest.slice(dtPick.at)], steps2); }
+    if (mode === "swap") dtChange(state.items.map((i) => (i.id === old.id ? next : i)), steps2, { old, next });
+    else { const rest = state.items.filter((i) => i.id !== newId); dtChange([...rest.slice(0, dtPick.at), next, ...rest.slice(dtPick.at)], steps2, { old, next }); }
     setDtPick(null); setSwapId(null);
   };
+  // DT397 (0.4.25, board Stories349, R4): Chef Mealan's line says which recipe has the change
+  const dtOpen = state.builder?.open, dtFork = !!state.builder?.forkOf;
+  const dtLive = (() => { const id = state.builder?.forkOf ?? state.builder?.recipeId; if (!rbOn || !id) return false; const x = keptNow<Record<string, { status?: string }>>(`published-${p.user?.uid ?? (!p.user && !p.coach ? "client" : "local")}`)?.[id]; return !!x && (!x.status || x.status === "live"); })();
+  const dtTitle = (state.title ?? "").trim() || autoTitleOf(items);
+  const dtLine: RecipeLine | null = dtShut ? null : dtBoth && state.builder?.apart ? { kind: "both", before: [], title: dtTitle, was: dtOpen?.title ?? "", live: dtLive }
+    : !dtBase ? null : dtFork && !state.builder?.apart && dtOpen ? { kind: "dish", before: dtOpen.items, title: dtTitle, was: dtOpen.title, live: dtLive }
+    : dtOpen && !state.builder?.own ? { kind: "in", before: dtOpen.items, title: dtTitle, was: dtOpen.title, live: dtLive } : { kind: "own", before: dtBase, title: dtTitle, was: "", live: false };
+  const dtKeepBoth = () => { setDtBoth({ undo: dtUndo, base: dtBase }); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtPick(null); dtRemoved.current = null; setState((s) => keepBothRb(s, new Date().toISOString(), uid)); };
+  const dtOne = () => { if (!dtBoth) return; setDtUndo(dtBoth.undo); setDtBase(dtBoth.base); setDtBoth(null); setState((s) => undoKeepBoth(s, new Date().toISOString(), uid)); };
   // a food of its own waits for its grams before the recipe is kept
   const dtWaits = () => { const it = state.items.find((i) => dtFresh.includes(i.id) && !(i.grams > 0)); if (it) { setDtNeed(it.food.name); return true; } return false; };
   const t = aggregate(items);
@@ -2681,7 +2702,8 @@ export function JourneyScreen(p: AppApi) {
               : <div className="foods-row"><b className="foods-row-h">{w("plate.foodsRow", { n: items.length })}</b>
                   {!dishes && items.length + opts.length >= 2 && <button type="button" className="pill pill-small pill-action pt-open" onClick={() => setPartsMode(true)}>{plateParts.length ? w("plate.editParts") : w("plate.groupIntoParts")}</button>}</div>)}
             {partsMode && <small className="muted pt-line">{w("plate.choosePart")}</small>}
-            {dtOn && dtBase && !partsMode && <ChangeLine before={dtBase} after={items} serves={state.makes?.n ?? 1} oneWord={state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion")} followed={dtFollowed} onUndo={dtUndo.length ? dtBack : null} />}
+            {dtOn && dtLine && !partsMode && <ChangeLine line={dtLine} after={items} serves={state.makes?.n ?? 1} oneWord={state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion")} followed={dtLine.kind === "both" ? null : dtFollowed}
+              onBoth={dtLine.kind === "in" && canKeepBoth(state) ? dtKeepBoth : null} onUndo={dtLine.kind === "both" ? dtOne : dtUndo.length ? dtBack : null} onClose={() => setDtShut(true)} />}
             {/* DT308 Release 2 (0.3.155, board Stories236, DT308.3): a dish is one row with its name and weight; its foods stand under it */}
             {dishTitle && !dishes && !grouped && !partsMode && <div className="dish-one"><b>{dishTitle}</b><small>{fmt(items.reduce((n, i) => n + i.grams, 0), 0)} g</small></div>}
             <div className={`rows${dishTitle && !dishes && !grouped && !partsMode ? " dish-foods" : ""}`}>

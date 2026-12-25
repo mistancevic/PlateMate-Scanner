@@ -33,7 +33,7 @@ export function clean(kind: Kind, x: any): any {
     // the screenshots are files too (0.2.16, board IM): the record names them by fingerprint
     stripStepPics(c); // DT175a (0.3.18): step pictures are files too
     if (Array.isArray(c.shots)) { if (c.source) c.source.shotSigs = c.shots.map((x: unknown) => (typeof x === "string" && x.startsWith("data:") ? sig(x) : "")); delete c.shots; } }
-  if (kind === "cards") { const ps = photoSigsOf({ photo: c.photo }); if (ps) c.photoSigs = ps; delete c.photo; (c.meal?.items ?? []).forEach((i: any) => stripFood(i?.food)); }
+  if (kind === "cards") { const ps = photoSigsOf({ photo: c.photo }); if (ps) c.photoSigs = ps; delete c.photo; if (c.meal) delete c.meal.before; /* DT397: a recipe's own, not a meal's */ (c.meal?.items ?? []).forEach((i: any) => stripFood(i?.food)); }
   return c;
 }
 // a short fingerprint of a record's content, enough to see that it changed
