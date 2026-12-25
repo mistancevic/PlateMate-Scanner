@@ -1,0 +1,62 @@
+{
+ "id": "DT393",
+ "title": "The Plate's tag says where the plate counts, not Draft",
+ "short": "The tag beside Plate names the time slot and the day where the plate counts. A plate in no slot has no tag. The word Draft goes",
+ "rel": "Opened 21 December 2026, 15:13. Drawn 25 December on main 0.4.26. One release, 0.4.27. No Go yet",
+ "story": "When I build a plate, I want the top of the Plate to tell me the truth about it, so that after a long build, with steps written and the recipe kept in My recipes, I am not told it is a Draft.",
+ "ac": [
+  {
+   "title": "No slot, no tag",
+   "text": "Given a plate in no slot, empty or with foods, when the Plate is open, then nothing stands beside Plate, and the Plan block says Pick a day and a time slot, as today (2a, 2b)",
+   "id": "AC1"
+  },
+  {
+   "title": "In a slot",
+   "text": "Given a plate with foods, when I pick a slot in Plan it, then the tag says that slot and its day, for example Dinner, today, at once (2c, 2d)",
+   "id": "AC2"
+  },
+  {
+   "title": "The day",
+   "text": "Given a plate in a slot, when its day is yesterday, today or tomorrow, then the tag uses that word; for any other day it uses the short day, for example Dinner, Thu 19 (3a)",
+   "id": "AC3"
+  },
+  {
+   "title": "The tag is a button",
+   "text": "Given a plate in a slot, when I tap the tag, from any place on the page, then Plan it opens on that day, and closing it leaves me where I was (2e, 2f)",
+   "id": "AC4"
+  },
+  {
+   "title": "Moved or taken out",
+   "text": "Given a plate in a slot, when I move it to another slot or take it out with the cross, then the tag changes with it, or goes (2f, 3a)",
+   "id": "AC5"
+  },
+  {
+   "title": "A meal whose time has passed",
+   "text": "Given a meal I ate, opened on the Plate, when the Plate shows, then the tag names its slot and its day in the same way (3b)",
+   "id": "AC6"
+  },
+  {
+   "title": "Closed and opened",
+   "text": "Given a plate in a slot, when I close the app and open it again, then the tag is right; after midnight the day word is right too",
+   "id": "AC7"
+  },
+  {
+   "title": "Three languages",
+   "text": "Given Srpski or German at 360 px, when the tag shows, then its words are those of the Plan block and fit beside Plate; a slot name too long for the row ends with three dots (3c, 3d)",
+   "id": "AC8"
+  }
+ ],
+ "checks": "Middle: the unit tests, the build, a new walkthrough for these criteria, every walkthrough that reads the tag (about 12), and the German sweep. Nothing that is stored changes. The full run comes at the end of the day.",
+ "unchanged": [
+  "How and when a plate counts, and the clock.",
+  "The Plan block and the sheet Plan it.",
+  "The orange dot on Plate in the bottom menu: a plate with foods waits in no slot.",
+  "Recipe builder. Its screen has its own name and no tag.",
+  "Draft on an old recipe in My recipes: that is DT390."
+ ],
+ "details": [
+  "Coach Milan, 21 December, 15:09: how is it Draft even after 30 minutes of work and so many things done there?",
+  "The tag keeps its place and its green color. The place to tap is 44 px high.",
+  "The product model's R9 and the word My recipe, New change first, version 3.13, then the code."
+ ]
+}

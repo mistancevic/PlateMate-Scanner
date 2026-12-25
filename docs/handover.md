@@ -48,7 +48,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT393, the Plate's tag says where the plate counts, not Draft. A suggestion is in the ticket (docs/backlog.json); it is not drawn. R9 of the product model changes first, by my word. Draw it, show me, then ask "Go on DT393?".
+Next: DT393, the Plate's tag says where the plate counts, not Draft. It is drawn (board Stories350, page In progress) on 0.4.26 and waits for my Go. Ask "Go on DT393?". After my Go R9 of the product model changes first (3.13, the text is on the board), then the code.
 
 After DT393: DT390 (My recipes holds only what I keep; board Stories343), DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
@@ -92,7 +92,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 25 December 2026, 21:44 (DT391 built: 0.4.26 is merged into main; next is DT393)
+## State, 25 December 2026, 23:49 (main is 0.4.26; DT393 drawn, waits for Go)
+
+- DT393 is drawn: board Stories350, canvas page In progress, ticket in design/boards/ticketDT393.json, pictures by shotDT393.cjs. One release, 0.4.27, checks Middle.
+- The rule: a plate in no slot has no tag; in a slot the tag says the slot and its day (Dinner, today); a tap on it opens Plan it.
+- R9 and the word My recipe, New of the product model change after the Go (3.13). Nothing in the model or the code has changed yet.
+- The orange dot on Plate in the bottom menu stays. Draft on an old recipe in My recipes belongs to DT390.
+
+### State, 25 December 2026, 21:44 (DT391 built: 0.4.26 is merged into main; next is DT393)
 
 - 0.4.26 (DT391), merge a4e19ce135, Go 19:28. src/dishRead.ts compares the steps with the foods in the language of the steps, with no AI. It finds water with its amount, salt and pepper, and the first step that still needs a food I took out.
 - Water is not missing when it is poured off (drain, abgießen, ocedi), only rinses or soaks, or when a food is only cooked in water with no amount. Without an amount in the steps the water is a guess: a splash 50 g, dry lentils, beans or rice two and a half times their weight, else 100 g a serving. Salt 1.5 g and pepper 0.3 g a serving.
