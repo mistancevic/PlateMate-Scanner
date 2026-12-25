@@ -27,13 +27,13 @@
   },
   {
    "id": "AC5",
-   "title": "He guessed wrong: Keep both",
-   "text": "Given a correction, when I tap Keep both, then the recipe I opened is as it was, and the changed one is a recipe of its own (4a, 4b)"
+   "title": "Keep both",
+   "text": "Given a correction that changes the foods, when his line shows, then it ends with the question if I want to keep the recipe without it too; when I tap Keep both, then the recipe I opened is as it was, and the changed one is a recipe of its own (4a, 4b)"
   },
   {
    "id": "AC6",
-   "title": "He guessed wrong: Same recipe",
-   "text": "Given another dish made from a recipe that is not published or shared, when I tap Same recipe, then the change is in the recipe I opened and the new one is gone (4c, 4d)"
+   "title": "Another dish: no question",
+   "text": "Given another dish, from a recipe published or not, when his line shows, then its only button is Undo; when I tap it, then the new recipe is gone and the one I opened is as it was (3d, 4c)"
   },
   {
    "id": "AC7",
@@ -48,7 +48,7 @@
   {
    "id": "AC9",
    "title": "Published: never another dish",
-   "text": "Given a published recipe, or one shared with members, when I swap a main food, then the new recipe has no page yet, the old page stays, and Same recipe is not offered (3d, 3f)"
+   "text": "Given a published recipe, or one shared with members, when I swap a main food, then the new recipe has no page yet and the old page stays (3d, 3f)"
   },
   {
    "id": "AC10",
@@ -78,7 +78,7 @@
   {
    "id": "AC15",
    "title": "Three languages",
-   "text": "Given Srpski and German at 360 px, when the new lines, Keep both, Same recipe and Changed today show, then every word fits"
+   "text": "Given Srpski and German at 360 px, when the new lines, Keep both and Changed today show, then every word fits"
   }
  ],
  "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, a new walkthrough for the criteria with the app closed and opened after each write, and one on an account in memory, because it changes what is stored. The checks cannot show the real chefmealan.com page.",
@@ -93,9 +93,10 @@
   "Coach Milan, 25 December, 08:12: we need a solution for when a saved recipe has a change, especially published ones. When the current one can be changed, when not, when a new one is created.",
   "08:22: a pinch of salt that was missing is one thing, beef for soya or protein powder for wheat is another. Or: once published, that's it, like a post on Instagram.",
   "08:25: Yes, to this rule, published recipes included.",
+  "09:03: what is the question in 4c? 09:23: redraw. Same recipe is out; Keep both follows a question.",
   "It changes his word of 17 December (3.6): every food changed made a new recipe.",
   "Why published is not closed for good: a wrong oven temperature or a missing allergen could then only be fixed by deleting the page, and the link people saved would be dead.",
   "In the app since 0.4.20: saveRb in src/recipeBuilder.ts, foodsDiffer.",
-  "New words, for your look: Same recipe; Keep both; Changed today; and the lines in 2b, 3d, 4b, 4c and 4d."
+  "New words, for your look: Keep both; Changed today; and the lines in 2b, 3d, 4b and 4c."
  ]
 }

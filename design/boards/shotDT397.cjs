@@ -37,7 +37,7 @@ const REC = { id: "r1", title: "Beef chili", makes: { n: 4, unit: "portions" }, 
   await closeMore(p); await mark(p.locator("main input.title-input"), "outline:4px solid #c0392b;outline-offset:2px"); await shot(p, "w-1c", { max: 1300 }); await clear(p);
   const nameNow = (await h.st(p)).meals.map((m) => m.title); console.log("NOW", nameNow);
   // ---- new, 2: the same screen, the salt is in the same recipe ----
-  await line(p, "Salt, 3 g, is in Beef chili now. The page on chefmealan.com shows it once you publish the changes.", ["Keep both", "Undo"], { title: "Beef chili" });
+  await line(p, "Salt, 3 g, is in Beef chili now. The page on chefmealan.com shows it once you publish the changes. Keep the one without salt too?", ["Keep both", "Undo"], { title: "Beef chili" });
   await p.evaluate(() => document.querySelectorAll(".rq-change, .plate-note").forEach((e) => (e.style.display = "none"))); await shot(p, "n-2b", { max: 1500 });
   await mark(p.locator(".x-keep-both"), TAP); await shot(p, "n-4a", { max: 1300 }); await clear(p);
   await line(p, "Beef chili is as it was. This one is a recipe of its own: Beef chili with salt.", ["Undo"], { title: "Beef chili with salt" }); await shot(p, "n-4b", { max: 1300 });
@@ -55,7 +55,6 @@ const REC = { id: "r1", title: "Beef chili", makes: { n: 4, unit: "portions" }, 
   const name = () => p.evaluate(() => { const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/Beef chili with soya[^·]*/i.test(n.textContent)) n.textContent = n.textContent.replace(/Beef chili with soya( mince)?/gi, "Soya chili"); });
   await p.getByRole("button", { name: /^Done/ }).first().click(); await p.waitForTimeout(900); await p.locator('nav.bottom-nav [data-nav="recipes"]').click(); await p.waitForTimeout(900); await quiet(p); await name(); await mark(p.locator(".recipe-tile"), NEWO); await shot(p, "n-3e", { max: 1100 }); await clear(p);
   await page(p, soy); await name(); await mark(p.locator(".rq-pub"), NEWO); await shot(p, "n-3f"); await clear(p); await p.context().close();
-  // ---- 4: not published: Same recipe ----
-  { const q = await open(); await page(q); await edit(q); await swapBeef(q); await line(q, "Soya for beef is another dish. This is a new recipe now: Soya chili. Beef chili stays as it was.<br><small>One serving: 467 to 334 kcal, 43 to 31 g protein, PD 9.2 to 9.4. More than a fifth apart.</small>", ["Same recipe", "Undo"], { title: "Soya chili" }); await mark(q.locator(".x-same-recipe"), TAP); await shot(q, "n-4c", { max: 1300 }); await clear(q);
-    await line(q, "Soya mince is in Beef chili now, in the place of beef mince.<br><small>One serving: 467 to 334 kcal, 43 to 31 g protein, PD 9.2 to 9.4. More than a fifth apart.</small>", ["Keep both", "Undo"], { title: "Beef chili" }); await shot(q, "n-4d", { max: 1300 }); await q.context().close(); }
+  // ---- 4: not published: the same rule, only Undo (Coach Milan, 25 December, 09:23) ----
+  { const q = await open(); await page(q); await edit(q); await swapBeef(q); await line(q, "Soya for beef is another dish. This is a new recipe now: Soya chili. Beef chili stays as it was.<br><small>One serving: 467 to 334 kcal, 43 to 31 g protein, PD 9.2 to 9.4. More than a fifth apart.</small>", ["Undo"], { title: "Soya chili" }); await shot(q, "n-4c", { max: 1300 }); await q.context().close(); }
   fs.writeFileSync(path.join(__dirname, "sizesDT397.json"), JSON.stringify(sizes, null, 1)); h.kill(); process.exit(0); })().catch((e) => { console.log(e); process.exit(1); });

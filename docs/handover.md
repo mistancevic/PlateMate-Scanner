@@ -95,14 +95,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 25 December 2026, 08:36 (main is 0.4.24; DT397 drawn, waits for Go)
+## State, 25 December 2026, 09:35 (main is 0.4.24; DT397 drawn, waits for Go)
 
 - The alarm of 23 December (foods: 20 to 0) is a tester's account. "My foods are there" (24 December) was about Coach Milan's own foods (his word, 25 December, 08:07). So it is not known yet if the tester's foods are there: he asks the tester, and the alarm stays open until then. If they are missing, that comes before everything else.
 - The number on the Menu is not the alarms: it counts what clients shared and he has not looked at. The open alarms stand on the row Owner.
 - DT391's scope agreed (08:12), in docs/backlog.json.
 - DT397 opened and drawn (08:12 to 08:25: Yes, to the rule, published recipes included): board Stories349 (W 2336, H 5007) and Stories349-2 (x 2416, W 2686, H 5202), y 37073; genDT397.py with PART=1 and PART=2, shotDT397.cjs, ticketDT397.json. The next board goes at y 42475.
 - Seen in 0.4.24 with a recipe published on a local server: salt added to a published Beef chili makes "Beef chili with salt", nothing says so, and the line under the name still says Changes go into the recipe. Publish the changes on the recipe's page publishes with one tap.
-- Told to him as different from what he agreed to: the limit of a main food is a third, not the big part left open; a published recipe has no Same recipe; Undo on the recipe's page for the rest of the day (Changed today) is part of it, because the app has none today.
+- Told to him as different from what he agreed to: the limit of a main food is a third, not the big part left open; Undo on the recipe's page for the rest of the day (Changed today) is part of it, because the app has none today.
+- 09:03 to 09:23, row 4 redrawn: Same recipe is out, because the line in 4c asked nothing. Another dish has only Undo, published or not. A correction's line ends with a question (Keep the one without salt too?), answered by Keep both.
 
 ### State, 24 December 2026, 18:35 (B189 built: 0.4.24 is merged into main; next is DT391)
 
