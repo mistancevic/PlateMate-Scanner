@@ -334,6 +334,34 @@
       "version": "0.4.24"
     },
     {
+      "id": "DT397",
+      "title": "A correction stays in the recipe, another dish is a new one",
+      "epic": "plate",
+      "state": "next",
+      "board": "Stories349",
+      "where": "Tickets",
+      "story": "When I change a recipe of mine, I want a correction to stay in it and another dish to become its own recipe, so that I have one Beef chili that is right, and the people with its link never find something else there.",
+      "why": "Coach Milan, 25 December 2026, 08:12: when can a saved recipe be changed, when not, when is a new one created, especially a published one; 08:22: a missing pinch of salt is one thing, beef for soya another; once published, that's it?",
+      "open": [
+        "Drawn 25 December 2026 on main 0.4.24: board Stories349 in two parts, page Tickets, y 37073. A correction stays in the recipe; a main food (a third or more of the weight without water, or of the protein) swapped or taken out makes a new recipe; a published recipe takes corrections and never another dish. R4 of the product model changes (3.12), written first after the Go. Checks Full. 0.4.25, before DT391. No Go yet."
+      ]
+    },
+    {
+      "id": "DT391",
+      "title": "Chef Mealan reads the whole dish when I change a recipe",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I change a recipe, I want Chef Mealan to tell me what the change means for the dish and what is missing, so that my recipe stays a dish I can cook, with numbers that are true.",
+      "why": "Coach Milan, 21 December 2026, 10:44: move row 6 of DT385 to a separate ticket; here we need to resolve the flow; Chef Mealan's messages have to be meaningful. Lentil soup with the olive oil out has lentils, carrots and tomatoes: no water, no salt, no seasoning; what is it in the end?",
+      "open": [
+        "25 December 2026, 08:12, scope agreed with Coach Milan: (1) a step needs a food I took out: Change step N, with Undo; (2) the steps use something not in Foods (water): Add them; missing salt and pepper alone bring no line, they come along with the water; (3) one line at a time; (4) when Recipe builder opens and after each change. Also when steps are written by Chef Mealan or read in: his prompt lets him name salt, pepper and water that are not in Foods (/api/steps). Out: AC1 and AC3 (DT397 decides them); Undo later that day is DT397's. The board is redrawn on the app after DT397.",
+        "0.4.20 (DT385): the line The steps were written before you changed the foods went with the Plate's steps. A food changed in Recipe builder makes a new recipe, with a line and Undo; what the steps still say about the old food is this ticket.",
+        "Drawn on main 0.4.19 with DT385's Recipe builder: Chef Mealan's line after the oil is out offers Change step 2, then Add them for the water, salt and pepper the steps use. Keep both, offered in DT385's note, is open. No Go yet."
+      ],
+      "board": "Stories344",
+      "where": "Tickets"
+    },
+    {
       "id": "DT375",
       "title": "Prepare it starts from the meal in the Plan and on Today",
       "epic": "plate",
@@ -458,20 +486,6 @@
         "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
       ],
       "board": "Stories343",
-      "where": "Tickets"
-    },
-    {
-      "id": "DT391",
-      "title": "Chef Mealan reads the whole dish when I change a recipe",
-      "epic": "plate",
-      "state": "later",
-      "story": "When I change a recipe, I want Chef Mealan to tell me what the change means for the dish and what is missing, so that my recipe stays a dish I can cook, with numbers that are true.",
-      "why": "Coach Milan, 21 December 2026, 10:44: move row 6 of DT385 to a separate ticket; here we need to resolve the flow; Chef Mealan's messages have to be meaningful. Lentil soup with the olive oil out has lentils, carrots and tomatoes: no water, no salt, no seasoning; what is it in the end?",
-      "open": [
-        "0.4.20 (DT385): the line The steps were written before you changed the foods went with the Plate's steps. A food changed in Recipe builder makes a new recipe, with a line and Undo; what the steps still say about the old food is this ticket.",
-        "Drawn on main 0.4.19 with DT385's Recipe builder: Chef Mealan's line after the oil is out offers Change step 2, then Add them for the water, salt and pepper the steps use. Keep both, offered in DT385's note, is open. No Go yet."
-      ],
-      "board": "Stories344",
       "where": "Tickets"
     },
     {

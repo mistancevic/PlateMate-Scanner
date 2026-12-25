@@ -1,0 +1,101 @@
+{
+ "id": "DT397",
+ "title": "A correction stays in the recipe, another dish is a new one",
+ "short": "A forgotten food goes into the same recipe; a main food swapped or taken out makes a new recipe; a published recipe takes corrections and never becomes another dish",
+ "rel": "Opened 25 December 2026, 08:12, on Coach Milan's words about DT391. Drawn on main 0.4.24. One release, 0.4.25, before DT391",
+ "story": "When I change a recipe of mine, I want a correction to stay in it and another dish to become its own recipe, so that I have one Beef chili that is right, and the people with its link never find something else there.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "A correction",
+   "text": "Given a recipe of mine in Recipe builder, when I change its name, photo, steps, portions or an amount, add a food, or swap or take out a small food, then the change is in that recipe, My recipes still has one, and it is the same after the app was closed and opened (2a, 2b)"
+  },
+  {
+   "id": "AC2",
+   "title": "Another dish",
+   "text": "Given a recipe of mine, when I swap or take out a main food, then a new recipe is made, and the one I opened keeps its foods, amounts, steps, photos and page (3a to 3e)"
+  },
+  {
+   "id": "AC3",
+   "title": "A main food",
+   "text": "Given the recipe as I opened it, when a food gives a third or more of its weight, without water, or of its protein, then it is a main food. The same food, raw or cooked or of another brand, is a correction"
+  },
+  {
+   "id": "AC4",
+   "title": "Chef Mealan says it",
+   "text": "Given one of these changes, when it is made, then his line over the foods says what changed and which recipe has it, with Undo; for a swap also the numbers of one serving, which the yellow box shows today. The ✕ closes the line and the change stays (2b, 3d)"
+  },
+  {
+   "id": "AC5",
+   "title": "He guessed wrong: Keep both",
+   "text": "Given a correction, when I tap Keep both, then the recipe I opened is as it was, and the changed one is a recipe of its own (4a, 4b)"
+  },
+  {
+   "id": "AC6",
+   "title": "He guessed wrong: Same recipe",
+   "text": "Given another dish made from a recipe that is not published or shared, when I tap Same recipe, then the change is in the recipe I opened and the new one is gone (4c, 4d)"
+  },
+  {
+   "id": "AC7",
+   "title": "Published: not yet",
+   "text": "Given a published recipe, when I correct it, then its live page shows the version before, and its page in the app says Changes not published yet (2c)"
+  },
+  {
+   "id": "AC8",
+   "title": "Published: the correction",
+   "text": "Given a correction not published yet, when I tap Publish the changes, then the same link shows it. A client's change goes to the coach first, as today (2d)"
+  },
+  {
+   "id": "AC9",
+   "title": "Published: never another dish",
+   "text": "Given a published recipe, or one shared with members, when I swap a main food, then the new recipe has no page yet, the old page stays, and Same recipe is not offered (3d, 3f)"
+  },
+  {
+   "id": "AC10",
+   "title": "The new recipe's name",
+   "text": "Given Beef chili with soya for beef, when the new recipe is made, then it is called Soya chili: the new food takes the old one's place in the name. When the name does not have the old food, it is the name with the new food, as today. I can change it"
+  },
+  {
+   "id": "AC11",
+   "title": "Undo in the line",
+   "text": "Given a correction, when I tap Undo in the line, then the recipe is as I opened it (2b)"
+  },
+  {
+   "id": "AC12",
+   "title": "Undo later that day",
+   "text": "Given a recipe corrected today, when I tap Undo on its page, then it is as it was before today's changes, also after the app was closed and opened (2c)"
+  },
+  {
+   "id": "AC13",
+   "title": "Nothing stored is lost",
+   "text": "Given a correction that changes foods, when it is made, then the recipe as it was stays stored with it until a later day's change, in the account too"
+  },
+  {
+   "id": "AC14",
+   "title": "Meals",
+   "text": "Given meals from this recipe, when it is corrected, then a meal I ate keeps its foods, the question about meals of today and yesterday comes once, and a meal planned ahead follows, all as today. Another dish changes no meal"
+  },
+  {
+   "id": "AC15",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the new lines, Keep both, Same recipe and Changed today show, then every word fits"
+  }
+ ],
+ "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, a new walkthrough for the criteria with the app closed and opened after each write, and one on an account in memory, because it changes what is stored. The checks cannot show the real chefmealan.com page.",
+ "unchanged": [
+  "A recipe from others: a coach, a member, a link. My change makes my own copy (R5).",
+  "A meal opened from its slot: a change is for that meal only (R6).",
+  "A plate of mine changed on the Plate (R6).",
+  "How publishing works: one tap, the same link, the coach first for a client.",
+  "What the steps say about a food that went out: that is DT391."
+ ],
+ "details": [
+  "Coach Milan, 25 December, 08:12: we need a solution for when a saved recipe has a change, especially published ones. When the current one can be changed, when not, when a new one is created.",
+  "08:22: a pinch of salt that was missing is one thing, beef for soya or protein powder for wheat is another. Or: once published, that's it, like a post on Instagram.",
+  "08:25: Yes, to this rule, published recipes included.",
+  "It changes his word of 17 December (3.6): every food changed made a new recipe.",
+  "Why published is not closed for good: a wrong oven temperature or a missing allergen could then only be fixed by deleting the page, and the link people saved would be dead.",
+  "In the app since 0.4.20: saveRb in src/recipeBuilder.ts, foodsDiffer.",
+  "New words, for your look: Same recipe; Keep both; Changed today; and the lines in 2b, 3d, 4b, 4c and 4d."
+ ]
+}

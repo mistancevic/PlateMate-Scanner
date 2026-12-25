@@ -47,7 +47,9 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT391, Chef Mealan reads the whole dish when I change a recipe (board Stories344, page Tickets). Drawn on 0.4.19 with DT385's Recipe builder, which is in main since 0.4.20: look at the board against the app first, redraw what changed; where Keep both goes is open. Show me, then ask "Go on DT391?".
+Next: DT397, a correction stays in the recipe, another dish is a new one (board Stories349, two parts, page Tickets; checks Full; 0.4.25). Drawn on 25 December; it waits for my Go. Ask "Go on DT397?". After the Go the product model gets R4 as the board has it (3.12), then code.
+
+Then DT391, Chef Mealan reads the whole dish when I change a recipe (board Stories344). Its scope was agreed on 25 December, 08:12, and stands in docs/backlog.json; redraw it on the app after DT397, show me, then ask "Go on DT391?".
 
 Then, one at a time, all in this chat: DT393, the Plate's tag says where the plate counts, not Draft. A suggestion is in the ticket (docs/backlog.json); it is not drawn. R9 of the product model changes first, by my word. Draw it, show me, then ask "Go on DT393?".
 
@@ -85,7 +87,7 @@ Protection still comes before every other ticket (my words, 29 November 13:37): 
 
 ## Release steps (short)
 
-Branch pmNNN, bump package.json; words via `npx tsx scripts/lang-release.ts` then `apply <drafts>` (Srpski goes in confirmed: Claude translates and confirms it, the app shows it at once; Coach Milan 23 November 00:19); built-facts, words-baseline, app-sr scripts; `npm test`; `npm run build`; walkthroughs `LANES=n node scripts/run-flows.cjs [names]` (REDUCED="why" for Light and Middle); commit the qa run separately; push the branch; `git merge --no-ff` into main; tag; a line in docs/versions.md (10-character hash); docs/backlog.json (version first in the list, ticket done with its version); Kanban `CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=4860 python3 design/boards/genKanban.py`; publish Kanban and boards to the canvas; Srpski and Deutsch tables; this handover.
+Branch pmNNN, bump package.json; words via `npx tsx scripts/lang-release.ts` then `apply <drafts>` (Srpski goes in confirmed: Claude translates and confirms it, the app shows it at once; Coach Milan 23 November 00:19); built-facts, words-baseline, app-sr scripts; `npm test`; `npm run build`; walkthroughs `LANES=n node scripts/run-flows.cjs [names]` (REDUCED="why" for Light and Middle); commit the qa run separately; push the branch; `git merge --no-ff` into main; tag; a line in docs/versions.md (10-character hash); docs/backlog.json (version first in the list, ticket done with its version); Kanban `CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=5080 python3 design/boards/genKanban.py`; publish Kanban and boards to the canvas; Srpski and Deutsch tables; this handover.
 
 Commit trailer:
 
@@ -93,7 +95,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 24 December 2026, 18:35 (B189 built: 0.4.24 is merged into main; next is DT391)
+## State, 25 December 2026, 08:55 (main is 0.4.24; DT397 drawn, waits for Go)
+
+- The alarm of 23 December (foods: 20 to 0) is a tester's account. "My foods are there" (24 December) was about Coach Milan's own foods (his word, 25 December, 08:07). So it is not known yet if the tester's foods are there: he asks the tester, and the alarm stays open until then. If they are missing, that comes before everything else.
+- The number on the Menu is not the alarms: it counts what clients shared and he has not looked at. The open alarms stand on the row Owner.
+- DT391's scope agreed (08:12), in docs/backlog.json.
+- DT397 opened and drawn (08:12 to 08:25: Yes, to the rule, published recipes included): board Stories349 (W 2336, H 5007) and Stories349-2 (x 2416, W 2686, H 5202), y 37073; genDT397.py with PART=1 and PART=2, shotDT397.cjs, ticketDT397.json. The next board goes at y 42475.
+- Seen in 0.4.24 with a recipe published on a local server: salt added to a published Beef chili makes "Beef chili with salt", nothing says so, and the line under the name still says Changes go into the recipe. Publish the changes on the recipe's page publishes with one tap.
+- Told to him as different from what he agreed to: the limit of a main food is a third, not the big part left open; a published recipe has no Same recipe; Undo on the recipe's page for the rest of the day (Changed today) is part of it, because the app has none today.
+
+### State, 24 December 2026, 18:35 (B189 built: 0.4.24 is merged into main; next is DT391)
 
 - One chat from now on (16:32 to 17:06): every open ticket is worked on here, one after the other, also B185 and DT384, which another chat drew before. Order: DT391, DT393, DT390, DT392; DT381, DT375 (both need a new look after B187); B185; DT384 (drawn on 0.4.16, check it against the app first); DT396 last. He did not object to the order; he said Go on B189.
 - 0.4.24 (B189), merge 71d8717b99: the daily report to Health counts after the app holds what came from the account (healthDue in src/App.tsx, an effect after the state is drawn). A phone that starts without its copy reports its real numbers.
@@ -112,7 +123,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - A false 0 also becomes the number the next report is compared with, so a real loss before the next right report would open nothing.
 - B189 opened and drawn (15:52: Draw): board Stories348 on the canvas Chef Mealan, open tickets, page Tickets, x 0, y 0, W 1636, H 4731; genB189.py, shotB189.cjs, ticketB189.json. The count waits for the records; an answer that did not come from the account itself is not counted (AC3, from reading getDocs, not seen); the alarm and the log line say Copy on the phone: Was there or Was gone. Checks Full, 0.4.24.
 - Two canvases since 24 December (Coach Milan, 16:00 and 16:03: we will need more boards anyway; move the unresolved tickets' boards, a clean start, the previous one closed).
-  - The canvas we work on: Chef Mealan, open tickets, https://claude.ai/artifact/JpEEkmMCUhZH3FgCaJ4B37, slug 904378db-037b-43e0-93a3-7581f50c9a4a, version 1798124826-c92f. Pages: Tickets (B189, DT391, DT390, DT375, DT381, DT384, one below the other; the next board goes at y 37073), Kanban, Later and parked (CR1a, CR1, DT195, DT235, DT265, DT303 twice, DT304, OP5, OP6, OP7), System (Build, Happy paths). My copy: /home/claude/canvas2/project. Kanban: `CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=4860 python3 design/boards/genKanban.py`, frame 2020 x 4860. Pictures are uploaded to the canvas that shows them.
+  - The canvas we work on: Chef Mealan, open tickets, https://claude.ai/artifact/JpEEkmMCUhZH3FgCaJ4B37, slug 904378db-037b-43e0-93a3-7581f50c9a4a, version 1798124826-c92f. Pages: Tickets (B189, DT391, DT390, DT375, DT381, DT384, one below the other; the next board goes at y 37073), Kanban, Later and parked (CR1a, CR1, DT195, DT235, DT265, DT303 twice, DT304, OP5, OP6, OP7), System (Build, Happy paths). My copy: /home/claude/canvas2/project. Kanban: `CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=5080 python3 design/boards/genKanban.py`, frame 2020 x 4860. Pictures are uploaded to the canvas that shows them.
   - The archive: Chef Mealan, Goal and days, slug e64aff2b-3860-4382-bfce-7c39eba82b65, version 1798124876-9291. It is full (a canvas holds 512 files over all pages). A yellow note on every page says closed; the 19 boards that moved say Moved to the new canvas in their title and are not to be changed there. Nothing was deleted. Its page Testing Navigator (DT362) still counts there: that page belongs to the Navigator chat.
   - A frame is 8000 high at most: the canvas app cut 18 taller boards on the archive to 8000 when he added Page 7 (files whole; heights put back; it can happen again when he edits that canvas). So DT375, DT381, DT390 (2 parts) and DT384 (3 parts) stand in parts side by side; the contents are the same. Their generators (genDT375.py and so on) still write one tall board with the archive's pictures: after a change, split again and use the pictures' new addresses (design/boards/canvas2-pictures.json, old address to new).
   - The Kanban was cut at 8000 too, so Later was not to be seen. It now has Next in two columns, Later in three, In progress, and Done with the last 7 versions.
