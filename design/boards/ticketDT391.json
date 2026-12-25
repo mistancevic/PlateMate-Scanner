@@ -2,7 +2,7 @@
  "id": "DT391",
  "title": "Chef Mealan reads the whole dish when I change a recipe",
  "short": "In Recipe builder Chef Mealan checks the steps against the foods: a step that needs a food I took out, and water the steps use that Foods does not have. One line at a time, with the one tap that puts it right",
- "rel": "Moved out of DT385 on 21 December 2026, 10:44. Scope agreed 25 December, 08:12. Redrawn 25 December on main 0.4.25, on top of DT397. One release, 0.4.26. No Go yet",
+ "rel": "Moved out of DT385 on 21 December 2026, 10:44. Scope agreed 25 December, 08:12. Redrawn 25 December on main 0.4.25, on top of DT397. Go 25 December 2026, 19:28. Built as 0.4.26, merged into main",
  "story": "When I change a recipe, I want Chef Mealan to tell me what the change means for the dish and what is missing, so that my recipe stays a dish I can cook, with numbers that are true.",
  "ac": [
   {
@@ -79,6 +79,7 @@
   "25 December, 18:42: add whom, what is to be added? 18:43: a universal call to action, no matter what we are adding. So the button says Add to Foods, and the line names what is missing first.",
   "25 December, 18:54: what I need to decide about is in the first sentence, and the decision comes after some time and new info; too heavy to carry. So what I decide about stands right over the button. News and numbers come before it or after the tap. This holds for every line of this ticket.",
   "How he reads: the app itself compares the steps with the foods, in the language of the steps, with no AI. His AI writes only the words of the step he changes.",
-  "Not in it: an oven dish with no fat, or a soup with neither water in Foods nor in the steps."
+  "Not in it: an oven dish with no fat, or a soup with neither water in Foods nor in the steps.",
+  "Built, 25 December: water that is poured off, or that only rinses or soaks a food, is not missing. After a link or a screenshot the line stands over the steps on the recipe's page. Chef Mealan's count of servings does not change with the water."
  ]
 }

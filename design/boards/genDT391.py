@@ -41,7 +41,7 @@ if PART == "1":
     ("d", "n-2d", "The recipe's page", "new", "One serving is 640 g now, and For your goal says about 960 g. The row Changed today is there since 0.4.25.")],
     ["Edit recipe", "Add to Foods", "Done"])
   write(t, sys.argv[1], "DT391 " + tk["title"] + ", part 1 of 2",
-    "Redrawn on 25 December 2026 on main 0.4.25. Every picture is the real app; Chef Mealan's new lines are set in, with the app's own numbers. Checks: Full. Waits for your Go.",
+    "Redrawn on 25 December 2026 on main 0.4.25. Every picture is the real app; Chef Mealan's new lines are set in, with the app's own numbers. Checks: Full. Built as 0.4.26, merged into main.",
     W, max(y, 30 + int(os.environ.get("CARD_H", "1100"))) + 40, legend("Left: the request and what he checks. Right: as it is, then the water. Part 2: the oil, steps written by him, the agreement."))
 else:
   t.card("Part 2: the oil, and steps he writes", [
@@ -69,7 +69,7 @@ else:
     ("c", "n-4c", "They are in Foods", "new", N + "the soup is right from its first day.")],
     ["Draft the steps", "Add to Foods"])
   ya = max(y, 30 + int(os.environ.get("CARD_H", "1100")) + 60)
-  t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.26.</div>')
+  t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Built as 0.4.26.</div>')
   end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1190")))
   write(t, sys.argv[1], "DT391 " + tk["title"] + ", part 2 of 2",
     "A step that needs a food I took out, steps he writes, and the agreement.", W, end + 40, legend("Left: the rules. Right: the new flows. Bottom: the criteria."))
