@@ -86,7 +86,7 @@ Protection still comes before every other ticket (my words, 29 November 13:37): 
 
 ## Release steps (short)
 
-Branch pmNNN, bump package.json; words via `npx tsx scripts/lang-release.ts` then `apply <drafts>` (Srpski goes in confirmed: Claude translates and confirms it, the app shows it at once; Coach Milan 23 November 00:19); built-facts, words-baseline, app-sr scripts; `npm test`; `npm run build`; walkthroughs `LANES=n node scripts/run-flows.cjs [names]` (REDUCED="why" for Light and Middle); commit the qa run separately; push the branch; `git merge --no-ff` into main; tag; a line in docs/versions.md (10-character hash); docs/backlog.json (version first in the list, ticket done with its version); Kanban `CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=5420 python3 design/boards/genKanban.py`; publish Kanban and boards to the canvas; Srpski and Deutsch tables; this handover.
+Branch pmNNN, bump package.json (only that one line; never package-lock.json); words via `npx tsx scripts/lang-release.ts` then `apply <drafts>` (Srpski goes in confirmed: Claude translates and confirms it, the app shows it at once; Coach Milan 23 November 00:19); built-facts, words-baseline, app-sr scripts; `npm test`; `npm run build`; walkthroughs `LANES=n node scripts/run-flows.cjs [names]` (REDUCED="why" for Light and Middle); commit the qa run separately; `./scripts/clean-build.sh` (a clean copy, installed and built as Preview does; it must say clean build ok); push the branch; `git merge --no-ff` into main; tag; a line in docs/versions.md (10-character hash); docs/backlog.json (version first in the list, ticket done with its version); Kanban `CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=5420 python3 design/boards/genKanban.py`; publish Kanban and boards to the canvas; Srpski and Deutsch tables; this handover.
 
 Commit trailer:
 
@@ -100,6 +100,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - Made by design/boards/pages.py from docs/backlog.json: state, where (the page), step (in progress), ask and askOpen (the small card). To move a ticket: change these, run pages.py and genKanban.py (CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=5420, measure it), publish canvas.json, Kanban.dc.html and new Card files. pages.py gives every board its place, so no next free y any more.
 - In progress: DT391 (Drawing). To do: DT390. Done: DT397, B189. Brainstorm: DT393, DT392, DT381, DT375, B185, DT384, DT396, DT356, DT388, DT389, CR1a, PR1, OP8, OP9, DT354.
 - The Kanban's column Next is now Brainstorm and To do, the same tickets as on the pages. DT322, DT344, EV1, DT270 and DT362 went from Next to Later, as the agreed order says. CR1a's drawing moved from Later and parked to Brainstorm, because he had put it in Next on 26 November.
+- 13:04: Preview #134 and #135 failed on 0.4.25. Cause: the version bump had also changed iconv-lite from 0.4.24 to 0.4.25 in package-lock.json, a version that does not exist, so npm ci stopped in the Docker build. Put back; scripts/clean-build.sh builds from a clean copy and is a release step now. Nothing was deployed by the two failed runs.
 - No app code changed; main is still 0.4.25.
 
 ### State, 25 December 2026, 11:21 (DT397 built: 0.4.25 is merged into main; next is DT391)
