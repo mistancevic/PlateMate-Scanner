@@ -7,12 +7,12 @@
  "ac": [
   {
    "title": "The steps use what Foods does not have",
-   "text": "Given a recipe of mine whose steps use water that is not in Foods, when Recipe builder opens or after a change, then Chef Mealan's line names what is missing in Foods, the salt and pepper too, and says what one serving weighs here and in the pot (2b)",
+   "text": "Given a recipe of mine whose steps use water that is not in Foods, when Recipe builder opens or after a change, then Chef Mealan's line lists what Foods does not have, the salt and pepper too, right over the button Add to Foods, with nothing in between (2b)",
    "id": "AC1"
   },
   {
    "title": "Add to Foods",
-   "text": "Given that line, when I tap Add to Foods, then they are in Foods with the amounts the steps give; where the steps give none, the amount is Chef Mealan's guess and the line says so. The weights are right on the recipe's page too, and they grow with the count (2c, 2d)",
+   "text": "Given that line, when I tap Add to Foods, then they are in Foods with the amounts the steps give; the line says what was added and what one serving weighs now, and which amounts are Chef Mealan's guess. The weights are right on the recipe's page too, and they grow with the count (2c, 2d)",
    "id": "AC2"
   },
   {
@@ -22,7 +22,7 @@
   },
   {
    "title": "A step needs a food I took out",
-   "text": "Given a correction that takes a food out, when a step still needs it, then the line says that the food is out and which step needs it, with the numbers of one serving, and offers Undo and Change step 2 (3b)",
+   "text": "Given a correction that takes a food out, when a step still needs it, then the line says first that the food is out, with the numbers of one serving, and then, right over Undo and Change step 2, which step needs it (3b)",
    "id": "AC4"
   },
   {
@@ -77,6 +77,7 @@
   "Coach Milan, 21 December, 10:44: Chef Mealan's messages have to be meaningful. Once the olive oil is out, what is this recipe? No water, no salt, no seasoning: a raw salad?",
   "25 December, 08:12: the scope, one line at a time. 08:22: how is it possible that salt was missing in the first place? So the line comes also when steps are written or read in.",
   "25 December, 18:42: add whom, what is to be added? 18:43: a universal call to action, no matter what we are adding. So the button says Add to Foods, and the line names what is missing first.",
+  "25 December, 18:54: what I need to decide about is in the first sentence, and the decision comes after some time and new info; too heavy to carry. So what I decide about stands right over the button. News and numbers come before it or after the tap. This holds for every line of this ticket.",
   "How he reads: the app itself compares the steps with the foods, in the language of the steps, with no AI. His AI writes only the words of the step he changes.",
   "Not in it: an oven dish with no fat, or a soup with neither water in Foods nor in the steps."
  ]

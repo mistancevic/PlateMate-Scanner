@@ -22,6 +22,7 @@ if PART == "1":
       ["Only salt or pepper is missing", "Nothing, no line"]])),
     ("When", "When Recipe builder opens, after each change, and when steps are written or read in."),
     ("One line at a time", "The news of my last change comes first. His question about parts waits until the line is done or closed."),
+    ("Easy to decide", "What I decide about stands right over the button. News and numbers come before it, or after the tap."),
     ("Why it was missing", "When Chef Mealan writes steps, he may name water, salt and pepper that are not in Foods, and nothing told you. Row 4 catches it there."),
   ])
   y = 30
@@ -35,8 +36,8 @@ if PART == "1":
   y = t.band(y, "New: the steps use what Foods does not have", 4)
   y = t.row(y, 2, "The water, the salt and the pepper", "", [
     ("a", "w-1a", "The recipe's page", "same", "I tap Edit recipe."),
-    ("b", "n-2b", "Recipe builder", "new", N + "Chef Mealan's line names what is missing and what it changes: 305 g here, 640 g in the pot. The button is the same for one thing or many: Add to Foods. His question about parts waits."),
-    ("c", "n-2c", "They are in Foods", "new", N + "the water with the amount of step 3, the salt and pepper with his guess, and he says so. Undo takes all three out again. The kcal stay."),
+    ("b", "n-2b", "Recipe builder", "new", N + "what the steps use and Foods does not have stands right over the button. The button is the same for one thing or many: Add to Foods. His question about parts waits."),
+    ("c", "n-2c", "They are in Foods", "new", N + "what was added, the new weight of one serving, and that the salt and pepper are his guess. Undo takes all three out again. The kcal stay."),
     ("d", "n-2d", "The recipe's page", "new", "One serving is 640 g now, and For your goal says about 960 g. The row Changed today is there since 0.4.25.")],
     ["Edit recipe", "Add to Foods", "Done"])
   write(t, sys.argv[1], "DT391 " + tk["title"] + ", part 1 of 2",
@@ -57,7 +58,7 @@ else:
   y = t.band(y, "New: a step needs a food I took out", 4)
   y = t.row(y, 3, "The olive oil goes out", "", [
     ("a", "n-3a", "Recipe builder", "same", "Lentil soup with its water. I swipe the olive oil out."),
-    ("b", "n-3b", "Step 2 needs it", "new", N + "the line says that the oil is out and that step 2 still needs it, with the step's words and the numbers of one serving. I tap Change step 2."),
+    ("b", "n-3b", "Step 2 needs it", "new", N + "first the news: the oil is out, with the numbers of one serving. Then, right over the buttons, what I decide about: step 2 still needs it. I tap Change step 2."),
     ("c", "n-3c", "Step 2 is changed", "new", N + "the step has its new words, and the line shows them. Then the question of DT397, with Keep both and Undo."),
     ("d", "n-3d", "The recipe's page", "same", "The steps can be cooked. Changed today names the oil and the steps, as since 0.4.25.")],
     ["Swipe right", "Change step 2", "Done"])
@@ -69,6 +70,6 @@ else:
     ["Draft the steps", "Add to Foods"])
   ya = max(y, 30 + int(os.environ.get("CARD_H", "1100")) + 60)
   t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.26.</div>')
-  end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1110")))
+  end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1190")))
   write(t, sys.argv[1], "DT391 " + tk["title"] + ", part 2 of 2",
     "A step that needs a food I took out, steps he writes, and the agreement.", W, end + 40, legend("Left: the rules. Right: the new flows. Bottom: the criteria."))
