@@ -4,7 +4,7 @@
 // that differ. Once written, his steps stay with the recipe beside the original; foods changed after: write them again.
 import { w, wIn, type Val } from "./words";
 const norm = (s: string) => s.trim().toLowerCase();
-export const foodNames = (items: { grams: number; food: { name: string } }[]) => items.filter((i) => i.grams > 0).map((i) => i.food.name);
+export const foodNames = (items: { grams: number; season?: boolean; food: { name: string } }[]) => items.filter((i) => i.grams > 0 && !i.season).map((i) => i.food.name);
 export type FoodDiff = { added: string[]; gone: string[] };
 // how the foods now differ from the foods the steps were written for; null when they are the same
 export function diffFoods(now: string[], then: string[] | null | undefined): FoodDiff | null {

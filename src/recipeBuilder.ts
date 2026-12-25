@@ -31,7 +31,7 @@ const hasContent = (s: Pick<PilotState, "items" | "title" | "steps" | "platePhot
 // total weight over a usual serving for the kind of dish, calculated, no AI; at least 1. A dessert's serving is smaller.
 export const USUAL_SERVING = { meal: 400, dessert: 150 } as const;
 export function chefCount(items: Ingredient[], kind?: string): number {
-  const g = aggregate(items.filter((i) => i.grams > 0)).weight;
+  const g = aggregate(items.filter((i) => i.grams > 0 && !i.season)).weight;
   return Math.max(1, Math.round(g / (kind === "dessert" ? USUAL_SERVING.dessert : USUAL_SERVING.meal)));
 }
 // the count follows the foods while it is the Chef's; a count I set stays mine. A recipe with no count yet gets the Chef's at

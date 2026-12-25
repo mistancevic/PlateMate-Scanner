@@ -256,6 +256,42 @@
     "recipeBoth": {
       "text": "Recept {title} je kakav je bio. Ovo je sada poseban recept: {name}.",
       "checked": true
+    },
+    "dishMissing": {
+      "text": "U koracima se koristi ovo, a nema ga u namirnicama:",
+      "checked": true
+    },
+    "dishWrote": {
+      "text": "Koraci su od mene. U njima se koristi ovo, a nema ga u namirnicama:",
+      "checked": true
+    },
+    "dishAdded": {
+      "text": "Dodato: {list}.",
+      "checked": true
+    },
+    "dishServing": {
+      "text": "1 {one}: sada {now} g, a bilo je {was} g.",
+      "checked": true
+    },
+    "dishGuess": {
+      "text": "Ove količine su moja procena: {foods}.",
+      "checked": true
+    },
+    "dishGuessOne": {
+      "text": "Ova količina je moja procena: {food}.",
+      "checked": true
+    },
+    "dishNeeds": {
+      "text": "Koraku {n} to i dalje treba: {step}",
+      "checked": true
+    },
+    "dishNeedsFood": {
+      "text": "Za korak {n} i dalje treba {food}: {step}",
+      "checked": true
+    },
+    "dishStepNow": {
+      "text": "Korak {n} je izmenjen: {step}",
+      "checked": true
     }
   },
   "safety": {
@@ -24039,6 +24075,34 @@
     },
     "recipe.partMakes": {
       "text": "broj porcija",
+      "checked": true
+    },
+    "recipe.addToFoods": {
+      "text": "Dodaj u namirnice",
+      "checked": true
+    },
+    "recipe.changeStep": {
+      "text": "Izmeni korak {n}",
+      "checked": true
+    },
+    "recipe.missWater": {
+      "text": "Voda",
+      "checked": true
+    },
+    "recipe.missSalt": {
+      "text": "So",
+      "checked": true
+    },
+    "recipe.missPepper": {
+      "text": "Biber",
+      "checked": true
+    },
+    "recipe.missMl": {
+      "text": "{food}, {n} ml",
+      "checked": true
+    },
+    "recipe.missLitres": {
+      "text": "{food}, {n} litar|{food}, {n} litra|{food}, {n} litara",
       "checked": true
     }
   }

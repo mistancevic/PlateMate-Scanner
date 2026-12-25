@@ -68,6 +68,10 @@ export const missingFoods = (steps: string[], items: Ingredient[]) => {
 // A draft from Chef Mealan (0.2.10, canvas board CH, CH5): the foods are written {1}, {2} in the recipe's order and become the
 // recipe's own food chips, so the amounts are the recipe's. The app checks the draft: three to eight steps, every food in a
 // step, no number that is not a food, no amount typed in the words, no food from their library that is not in the recipe.
+// DT391 (0.4.26): water that stays in the dish has its amount in the words (1 litre of water, 300 ml of water), and water, salt and
+// pepper may be named though they are not in the recipe
+export const waterOut = (t: string) => t.replace(/\b\d+(?:[.,]\d+)?\s?(?:g|kg|ml|l|litres?|liters?|liter|litar|litra|litara)\b(?=(?:\s+[\p{L}]+){0,2}\s+(?:water|wasser|vod[aeuo]m?)\b)/giu, " ");
+const SEASON = /^(water|salt|black pepper|pepper|wasser|salz|schwarzer pfeffer|pfeffer|voda|so|crni biber|biber)$/i;
 export type Draft = { ok: true; steps: string[] } | { ok: false; why: string };
 export function fromDraft(draft: string[], items: Ingredient[], library: string[]): Draft {
   const steps = draft.map((x) => String(x).replace(/\s+/g, " ").trim()).filter(Boolean);
@@ -77,10 +81,10 @@ export function fromDraft(draft: string[], items: Ingredient[], library: string[
   const missing = items.map((it, k) => (used.has(k + 1) ? null : it.food.name)).filter(Boolean);
   if (missing.length) return { ok: false, why: `no step names ${missing.join(", ").toLowerCase()}` };
   const words = steps.map((st) => st.replace(/\{\d+\}/g, " ")).join(" ");
-  if (/\b\d+\s?(g|grams?|kg|ml)\b/i.test(words)) return { ok: false, why: "an amount is typed in the words; the recipe's amounts are the chips" };
+  if (/\b\d+\s?(g|grams?|kg|ml)\b/i.test(waterOut(words))) return { ok: false, why: "an amount is typed in the words; the recipe's amounts are the chips" };
   const mine = new Set(items.map((i) => shortName(i.food)));
   const lower = words.toLowerCase();
-  const sneaked = library.map((n) => shortName({ name: n })).filter((n) => n.length >= 4 && !mine.has(n) && ![...mine].some((x) => x.includes(n) || n.includes(x)) && new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(lower));
+  const sneaked = library.filter((n) => !SEASON.test(n.trim())).map((n) => shortName({ name: n })).filter((n) => n.length >= 4 && !mine.has(n) && ![...mine].some((x) => x.includes(n) || n.includes(x)) && new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(lower));
   if (sneaked.length) return { ok: false, why: `${sneaked[0]} is not in this recipe` };
   return { ok: true, steps: steps.map((st) => st.replace(/\{(\d+)\}/g, (_, n: string) => tokenOf(items[Number(n) - 1]))) };
 }

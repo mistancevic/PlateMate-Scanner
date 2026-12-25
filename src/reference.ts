@@ -156,6 +156,10 @@ const R: [string, string, string, string, string, number, number, number, number
   ["mayonnaise", "Mayonnaise", "Mayonnaise", "Majonez", "Мајонез", 680, 1.0, 74.9, 0.6, 0, true],
   ["ajvar", "Ajvar", "Ajvar", "Ajvar", "Ајвар", 80, 1.5, 5.0, 8.0, 2.0, true, T],
   ["tomato-passata", "Tomato passata", "Passierte Tomaten", "Pasirani paradajz", "Пасирани парадајз", 38, 1.6, 0.2, 7.0, 1.5, true, T],
+  // DT391 (0.4.26): what the steps of a recipe use and Add to Foods puts into Foods. A pinch of pepper has no numbers that count
+  ["water", "Water", "Wasser", "Voda", "Вода", 0, 0, 0, 0, 0, true],
+  ["salt", "Salt", "Salz", "So", "Со", 0, 0, 0, 0, 0, true],
+  ["black-pepper", "Black pepper", "Schwarzer Pfeffer", "Crni biber", "Црни бибер", 0, 0, 0, 0, 0, true, "a seasoning, counted as 0"],
 ];
 // the groups, by the first id of each: the table is written in this order
 // Cyprus, for Limassol (0.2.58): fifty foods from Cypriot shops, grills, tavernas and home kitchens. Same columns, plus the
@@ -304,7 +308,7 @@ export function referenceFood(r: RefFood, region: string | null | undefined, uid
   return {
     id: uid(), name, brand: "", basis: "100g", refId: r.id, aliases: namesOf(r).filter((x) => x !== name), calories: r.kcal, protein: r.protein, fats: r.fats, carbs: Math.max(0, Math.round((r.carbsTotal - r.fiber) * 10) / 10), fiber: r.fiber,
     readyToEat: r.ready, notes: `Reference table: ${r.source}. Per 100 g${/raw|sirov|roh|sveže/i.test(name) ? ", raw" : ""}. Carbohydrate without fibre. Also: ${namesOf(r).filter((x) => x !== name).join(" · ")}.`,
-    source: "Reference table", reviewedAt: new Date().toISOString(),
+    source: "Reference table", reviewedAt: new Date().toISOString(), ...(r.id === "water" || r.id === "salt" ? { zeroKind: r.id } : {}),
   } as Food;
 }
 

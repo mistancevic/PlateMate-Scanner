@@ -13,7 +13,7 @@ export function usageCounts(feedback: Feedback[], now = Date.now()): Map<string,
 }
 export function quickPicks(foods0: Food[], feedback: Feedback[], now = Date.now()): { picks: Food[]; why: Map<string, "favourite" | "often" | "new"> } {
   // C6 (DT103, 0.2.91): quick picks are foods you eat as they are; an ingredient (yeast, flour, oil) stays in the list and the search
-  const foods = foods0.filter((f) => !isIngredient(f));
+  const foods = foods0.filter((f) => !isIngredient(f) && f.refId !== "water"); // DT391: water is no food to offer
   const used = usageCounts(feedback, now);
   const why = new Map<string, "favourite" | "often" | "new">();
   const favs = foods.filter((f) => f.favorite).sort((a, b) => (used.get(b.id) ?? 0) - (used.get(a.id) ?? 0) || a.name.localeCompare(b.name));
@@ -37,7 +37,7 @@ export function macroOf(f: Pick<Food, "protein" | "carbs" | "fats">): MacroKey {
 }
 // DT372 (0.4.6, AC7): each, how many per group; See all foods opens the whole list in place
 export function macroPicks(foods0: Food[], feedback: Feedback[], now = Date.now(), each = MACRO_EACH): { key: MacroKey; foods: Food[] }[] {
-  const foods = foods0.filter((f) => !isIngredient(f));
+  const foods = foods0.filter((f) => !isIngredient(f) && f.refId !== "water"); // DT391: water is no food to offer
   const used = usageCounts(feedback, now);
   const rank = (f: Food) => (f.favorite ? 1e6 : 0) + (used.get(f.id) ?? 0);
   return (["protein", "carbs", "fat"] as MacroKey[]).map((key) => ({ key, foods: foods.map((f, i) => ({ f, i })).filter((x) => macroOf(x.f) === key).sort((a, b) => rank(b.f) - rank(a.f) || a.i - b.i).slice(0, each).map((x) => x.f) })).filter((g) => g.foods.length > 0);

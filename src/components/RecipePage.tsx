@@ -56,7 +56,7 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ todayRow = null, slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
+export function RecipePage({ dishLine = null, todayRow = null, slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT385 (0.4.20, board Stories340; AC10, AC17, AC18): the Plate's own Plan block over the PD card; Recipe builder opened from the
   // page: Add steps › (the first step open) and Add a photo (the small box open). A recipe's page only shows and uses the recipe
@@ -92,6 +92,8 @@ export function RecipePage({ todayRow = null, slotChange = null, mealKcal = null
   top?: ReactNode; openOriginal?: (() => void) | null;
   // DT250 (0.3.99): the recipe's language, over its steps; and Start cooking's question, which takes the button's place
   beforeSteps?: ReactNode; atStart?: ReactNode;
+  // DT391 (0.4.26, AC8): Chef Mealan's line over steps just written or read in: what they use and Foods does not have
+  dishLine?: ReactNode;
   // DT84 and DT85: the Made today card, under the photos; and whether the cover is the photo from the meal just made
   landing?: ReactNode; coverToday?: boolean;
   // RP1b (0.2.25): the foods the original steps were written for, so the page can say what differs
@@ -421,6 +423,7 @@ export function RecipePage({ todayRow = null, slotChange = null, mealKcal = null
         </section>
       )}
       {beforeSteps}
+      {!drafted && dishLine}
       <section className={`card rq-steps `}>
         <b>{w("recipe.steps")}</b>
         {drafted ? (<>

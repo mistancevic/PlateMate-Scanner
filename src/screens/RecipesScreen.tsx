@@ -9,6 +9,7 @@ import { newNameFor } from "../recipeDiff";
 import { undoToday } from "../recipeCorrect";
 import { getRecipeAsk, setRecipeAsk } from "../recipeChange";
 import { ChangedToday } from "../components/RecipeSwap";
+import { DishOnPage } from "../components/DishLine";
 import { RecipeBar } from "../components/RecipeBar";
 import { RecipePlan } from "../components/RecipePlan";
 import { RecipeAddMenu, type RecipeStart } from "../components/RecipeAddMenu";
@@ -300,6 +301,9 @@ export function RecipesScreen(p: AppApi) {
   const opened = openId ? state.meals.find((m) => m.id === openId) ?? null : null;
   // IM23c (0.2.23): after How was it, the recipe the meal made or changed opens here, with one line for today
   const [landed, setLanded] = useState<{ id: string; line: string; title?: string; back?: "recipes" } | null>(null);
+  // DT391 (0.4.26, AC8): the recipe whose steps were just read from a link or a screenshot, or just written by Chef Mealan and kept
+  const [dishAt, setDishAt] = useState<{ id: string; wrote: boolean } | null>(null);
+  useEffect(() => { if (landed?.back === "recipes" && state.meals.find((m) => m.id === landed.id)?.source?.steps?.length) setDishAt({ id: landed.id, wrote: false }); }, [landed]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT84 (Milan 23 October 20:58, 24 October 00:46 to 09:44): after a meal is made, the Made today card sits under the photos
   // and its line ends with Share with Coach Milan; a tap asks what the coach should do with it, as on Today
   const [askShare, setAskShare] = useState(false);
@@ -418,7 +422,8 @@ export function RecipesScreen(p: AppApi) {
         slotChange={slotNow?.held ? { label: w("recipes.changeItOnThePlate"), hint: w("recipes.changeOnlyHint", { day: dateV(new Date(`${slotNow.date}T12:00:00`), { weekday: "long" }), meal: mealV(slotNow.name, true) }), go: () => { if (p.openInSlot(slotNow.date, slotNow.slotId)) setOpenId(null); } } : null}
         onBuilder={(o: { step?: boolean; box?: boolean }) => p.openBuilder(opened, { door: "edit", recipeId: opened.id, ...(o.step ? { step: true } : {}), ...(o.box ? { box: "photo" as const } : {}) })} onSaveNew={(x) => { const m = { ...x, before: undefined, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id, true)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
         pub={published[opened.id] ?? null} approver={approver} direct={cook.direct} unpublished={isCoach ? unpublishedOf(opened, published[opened.id] ?? null, state.feedback) : []}
-        onPatch={(patch) => patchMeal(opened.id, patch)} onRename={(t) => p.renameMeal(opened.id, t)} fromDish={fromDishOf(opened)}
+        onPatch={(patch) => { patchMeal(opened.id, patch); if (patch.steps?.length && "stepMarks" in patch) setDishAt({ id: opened.id, wrote: true }); }}
+        dishLine={dishAt?.id === opened.id ? <DishOnPage meal={opened} wrote={dishAt.wrote} own={!dishAt.wrote} setState={setState} newId={uid} /> : null} onRename={(t) => p.renameMeal(opened.id, t)} fromDish={fromDishOf(opened)}
         landing={landed && landed.id === opened.id ? (() => {
           const card = landed.title === "✓ Made today" ? state.feedback.find((f) => f.status === "eaten" && (f.recipeId === opened.id || f.meal?.id === opened.id)) : undefined;
           const canShare = Boolean(card && p.profile.coachId);

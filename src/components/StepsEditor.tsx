@@ -4,6 +4,7 @@ import type { Ingredient } from "../pilot";
 import { amountOf } from "../recipes";
 import { amountFor, chipKeep, missingFoods, stepParts, tokenOf, usedIds } from "../steps";
 import { countOf } from "../counted";
+import { namedInWords } from "../dishRead";
 
 // The steps, one field each, and the foods as chips (0.2.5+r16, canvas board S4, R13a and R13b). A tap on a food puts
 // the food and its amount into the step where the cursor is, as a blue chip; the amount is read from the recipe, so a
@@ -135,7 +136,7 @@ export function StepsEditor({ steps, items, onChange, onPhoto, pics }: { steps: 
   const flushRef = useRef(flush); flushRef.current = flush;
   useEffect(() => () => { flushRef.current(); els.current.clear(); }, []);
   const used = usedIds(values.current);
-  const missing = missingFoods(values.current, items);
+  const missing = missingFoods(values.current, items).filter((i) => !namedInWords(values.current, i));
   // DT83 fix (Milan 21:56): a food taken out of the recipe and still named in a step is said, so the steps don't keep it
   const gone = [...new Set(values.current.flatMap((x) => stepParts(x, items).filter((p): p is Extract<typeof p, { gone: boolean }> => "gone" in p && p.gone).map((p) => p.name)))];
   return (

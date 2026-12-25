@@ -256,6 +256,42 @@
     "recipeBoth": {
       "text": "{title} ist, wie es war. Das hier ist jetzt ein eigenes Rezept: {name}.",
       "checked": true
+    },
+    "dishMissing": {
+      "text": "Die Schritte brauchen das hier, und in den Lebensmitteln fehlt es:",
+      "checked": true
+    },
+    "dishWrote": {
+      "text": "Ich habe die Schritte geschrieben. Sie brauchen das hier, und in den Lebensmitteln fehlt es:",
+      "checked": true
+    },
+    "dishAdded": {
+      "text": "Hinzugefügt: {list}.",
+      "checked": true
+    },
+    "dishServing": {
+      "text": "1 {one} wiegt jetzt {now} g, nicht {was} g.",
+      "checked": true
+    },
+    "dishGuess": {
+      "text": "Diese Mengen sind meine Schätzung: {foods}.",
+      "checked": true
+    },
+    "dishGuessOne": {
+      "text": "Diese Menge ist meine Schätzung: {food}.",
+      "checked": true
+    },
+    "dishNeeds": {
+      "text": "Schritt {n} braucht es noch: {step}",
+      "checked": true
+    },
+    "dishNeedsFood": {
+      "text": "Schritt {n} braucht noch {food}: {step}",
+      "checked": true
+    },
+    "dishStepNow": {
+      "text": "Schritt {n} ist geändert: {step}",
+      "checked": true
     }
   },
   "safety": {
@@ -24039,6 +24075,34 @@
     },
     "recipe.partMakes": {
       "text": "die Portionen",
+      "checked": true
+    },
+    "recipe.addToFoods": {
+      "text": "Zu Lebensmitteln",
+      "checked": true
+    },
+    "recipe.changeStep": {
+      "text": "Schritt {n} ändern",
+      "checked": true
+    },
+    "recipe.missWater": {
+      "text": "Wasser",
+      "checked": true
+    },
+    "recipe.missSalt": {
+      "text": "Salz",
+      "checked": true
+    },
+    "recipe.missPepper": {
+      "text": "Pfeffer",
+      "checked": true
+    },
+    "recipe.missMl": {
+      "text": "{food}, {n} ml",
+      "checked": true
+    },
+    "recipe.missLitres": {
+      "text": "{food}, {n} Liter|{food}, {n} Liter",
       "checked": true
     }
   }
