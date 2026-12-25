@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.25",
     "0.4.24",
     "0.4.23",
     "0.4.22",
@@ -337,15 +338,17 @@
       "id": "DT397",
       "title": "A correction stays in the recipe, another dish is a new one",
       "epic": "plate",
-      "state": "next",
+      "state": "done",
       "board": "Stories349",
       "where": "Tickets",
       "story": "When I change a recipe of mine, I want a correction to stay in it and another dish to become its own recipe, so that I have one Beef chili that is right, and the people with its link never find something else there.",
       "why": "Coach Milan, 25 December 2026, 08:12: when can a saved recipe be changed, when not, when is a new one created, especially a published one; 08:22: a missing pinch of salt is one thing, beef for soya another; once published, that's it?",
       "open": [
-        "Drawn 25 December 2026 on main 0.4.24: board Stories349 in two parts, page Tickets, y 37073. A correction stays in the recipe; a main food (a third or more of the weight without water, or of the protein) swapped or taken out makes a new recipe; a published recipe takes corrections and never another dish. R4 of the product model changes (3.12), written first after the Go. Checks Full. 0.4.25, before DT391. No Go yet.",
-        "25 December 2026, 09:23, redrawn: his question what 4c asks. Same recipe is out: another dish has only Undo, for every recipe. The line of a correction ends with the question if the recipe without it stays too, answered by Keep both. No Go yet."
-      ]
+        "Go 25 December 2026, 09:27 (Coach Milan). Built as 0.4.25 (merge a8d2dccb6a): src/recipeCorrect.ts (the rule, the recipe as it was, Undo of the day), recipeBuilder.ts (saveRb, keepBothRb, undoKeepBoth), recipeDiff.ts (dishNameFor), RecipeSwap.tsx (his line, Changed today). Product model 3.12, R4. Checks Full. New walkthrough: recipe-correct.",
+        "Drawn 25 December 2026 on main 0.4.24: board Stories349 in two parts, page Tickets, y 37073. A correction stays in the recipe; a main food (a third or more of the weight without water, or of the protein) swapped or taken out makes a new recipe; a published recipe takes corrections and never another dish. R4 of the product model changes (3.12), written first after the Go. Checks Full. 0.4.25, before DT391.",
+        "25 December 2026, 09:23, redrawn: his question what 4c asks. Same recipe is out: another dish has only Undo, for every recipe. The line of a correction ends with the question if the recipe without it stays too, answered by Keep both."
+      ],
+      "version": "0.4.25"
     },
     {
       "id": "DT391",

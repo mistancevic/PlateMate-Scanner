@@ -45,7 +45,7 @@ if PART == "1":
     ["Add", "Done", "Publish the changes"])
   W = t.X(5) - 90 + 40 + 36
   write(t, sys.argv[1], "DT397 " + tk["title"] + ", part 1 of 2",
-    "Drawn on 25 December 2026 on main 0.4.24. Every picture is the real app with a recipe published on a test server; what is new is set in. Checks: Full. Kanban: Next, before DT391. Waits for your Go.",
+    "Drawn on 25 December 2026 on main 0.4.24. Every picture is the real app with a recipe published on a test server; what is new is set in. Checks: Full. Kanban: Done. Built as 0.4.25, merged into main.",
     W, y + 40, legend("Left: the request and the rule. Right: as it is, then a correction. Part 2: another dish, the question, the agreement."))
 else:
   t.card("Part 2: another dish", [
@@ -74,7 +74,7 @@ else:
     ["Keep both", ""])
   W = t.X(6) - 90 + 40 + 36
   ya = max(y, 30 + int(os.environ.get("CARD_H", "1100")) + 60)
-  t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.25.</div>')
+  t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Built as 0.4.25.</div>')
   end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1230")))
   write(t, sys.argv[1], "DT397 " + tk["title"] + ", part 2 of 2",
     "Another dish, the question, the product model's new text and the agreement.", W, end + 40, legend("Left: the rule and the model's text. Right: the new flows. Bottom: the criteria."))

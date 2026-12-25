@@ -2,7 +2,7 @@
  "id": "DT397",
  "title": "A correction stays in the recipe, another dish is a new one",
  "short": "A forgotten food goes into the same recipe; a main food swapped or taken out makes a new recipe; a published recipe takes corrections and never becomes another dish",
- "rel": "Opened 25 December 2026, 08:12, on Coach Milan's words about DT391. Drawn on main 0.4.24. One release, 0.4.25, before DT391",
+ "rel": "Opened 25 December 2026, 08:12, on Coach Milan's words about DT391. Drawn on main 0.4.24. Go 25 December 2026, 09:27. Built as 0.4.25, merged into main, before DT391",
  "story": "When I change a recipe of mine, I want a correction to stay in it and another dish to become its own recipe, so that I have one Beef chili that is right, and the people with its link never find something else there.",
  "ac": [
   {
@@ -97,6 +97,7 @@
   "It changes his word of 17 December (3.6): every food changed made a new recipe.",
   "Why published is not closed for good: a wrong oven temperature or a missing allergen could then only be fixed by deleting the page, and the link people saved would be dead.",
   "In the app since 0.4.20: saveRb in src/recipeBuilder.ts, foodsDiffer.",
-  "New words, for your look: Keep both; Changed today; and the lines in 2b, 3d, 4b and 4c."
+  "New words, for your look: Keep both; Changed today; and the lines in 2b, 3d, 4b and 4c.",
+  "Built, 25 December: when the numbers of a serving show, the question stands under them, right over the buttons. Undo on the page keeps what it took back: the row shows it, and Undo there brings it back."
  ]
 }
