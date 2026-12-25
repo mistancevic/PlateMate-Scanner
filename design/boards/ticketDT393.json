@@ -12,7 +12,7 @@
   },
   {
    "title": "In a slot",
-   "text": "Given a plate with foods, when I pick a slot in Plan it, then the tag says that slot and its day, for example Dinner, today, at once (2c, 2d)",
+   "text": "Given a plate with foods, when I pick a slot in Plan it, then the tag says that slot and its day, for example Dinner, today, at once; an empty plate gets it with its first food, because it is not in the plan before (2c, 2d)",
    "id": "AC2"
   },
   {
