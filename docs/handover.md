@@ -95,7 +95,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 25 December 2026, 08:55 (main is 0.4.24; DT397 drawn, waits for Go)
+## State, 25 December 2026, 08:36 (main is 0.4.24; DT397 drawn, waits for Go)
 
 - The alarm of 23 December (foods: 20 to 0) is a tester's account. "My foods are there" (24 December) was about Coach Milan's own foods (his word, 25 December, 08:07). So it is not known yet if the tester's foods are there: he asks the tester, and the alarm stays open until then. If they are missing, that comes before everything else.
 - The number on the Menu is not the alarms: it counts what clients shared and he has not looked at. The open alarms stand on the row Owner.
