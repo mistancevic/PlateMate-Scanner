@@ -48,7 +48,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT391, Chef Mealan reads the whole dish when I change a recipe (board Stories344). Its scope was agreed on 25 December, 08:12, and stands in docs/backlog.json; redraw it on today's app, 0.4.25, show me, then ask "Go on DT391?".
+Next: DT391, Chef Mealan reads the whole dish when I change a recipe (board Stories344). Its scope was agreed on 25 December, 08:12, and stands in docs/backlog.json; it is redrawn on 0.4.25 in two parts and waits for my Go. Ask "Go on DT391?".
 
 Then, one at a time, all in this chat: DT393, the Plate's tag says where the plate counts, not Draft. A suggestion is in the ticket (docs/backlog.json); it is not drawn. R9 of the product model changes first, by my word. Draw it, show me, then ask "Go on DT393?".
 
@@ -94,7 +94,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 25 December 2026, 12:51 (the canvas has one page per state; next is DT391)
+## State, 25 December 2026, 17:44 (main is 0.4.25; DT391 drawn, waits for Go)
+
+- DT391 redrawn on 0.4.25: board Stories344, two parts, page In progress; genDT391.py (PART=1, PART=2), shotDT391.cjs, ticketDT391.json. 0.4.26, checks Full, no change of the product model.
+- One line at a time: the news of the last change first; the question about parts (Is this one dish?) waits. A food out that a step needs: Undo and Change step 2 first, then DT397's question. After Add them no Keep both question.
+- The app compares steps and foods itself, in the steps' language; Chef Mealan's AI writes only the changed step. What stands under For cooking (Meal.cooking) counts as known.
+- Seen while drawing, not in DT391: a recipe with olive oil and no steps yet shows, at the end of Recipe builder, that olive oil is an ingredient, not a food, and offers to take it out (ingredientsOn in JourneyScreen.tsx, off once there are steps). In a soup that is wrong. It fits DT356.
+- DT398 opened in Brainstorm (17:37): Chef Mealan says when a newer version is there.
+
+### State, 25 December 2026, 12:51 (the canvas has one page per state; next is DT391)
 
 - Coach Milan, 12:46: organize the boards like a Kanban, with a page only for brainstorming, and archive later. 12:50: Yes to four pages. The rule stands in the starter prompt.
 - Made by design/boards/pages.py from docs/backlog.json: state, where (the page), step (in progress), ask and askOpen (the small card). To move a ticket: change these, run pages.py and genKanban.py (CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=5420, measure it), publish canvas.json, Kanban.dc.html and new Card files. pages.py gives every board its place, so no next free y any more.
