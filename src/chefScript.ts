@@ -72,6 +72,22 @@ export const CHEF = {
   // DT385 (0.4.20, AC13): Delete recipe in Recipe builder asks in his line, with no title and no icons; the way back in words
   recipeDeleteAsk: () => "Delete this recipe?",
   recipeDeleteHow: () => "It stays in the bin for 30 days, with its photos. To bring it back: Menu, then Bin, then Restore.",
+  // DT397 (0.4.25, board Stories349): what a change made of a recipe, over the foods in Recipe builder; a correction that can be a
+  // recipe of its own ends with the question Keep both answers
+  recipeAdded: (food: string, title: string) => `${cap1(food)}, is in ${title} now.`,
+  recipeAddedMore: (list: string, title: string) => `New in ${title}: ${list}.`,
+  recipeOut: (food: string, title: string) => `${cap1(food)} is out of ${title} now.`,
+  recipeSwapped: (food: string, old: string, title: string) => `${cap1(food)} is in ${title} now, in the place of ${old}.`,
+  recipeMixed: (title: string, added: string, gone: string) => `${title} has changed. In: ${added}. Out: ${gone}.`,
+  recipePageLater: () => "The page on chefmealan.com shows it once you publish the changes.",
+  recipeKeepWithout: (food: string) => `Keep the one without ${food} too?`,
+  recipeKeepWith: (food: string) => `Keep the one with ${food} too?`,
+  recipeKeepBefore: () => "Keep the one from before too?",
+  recipeOtherDish: (food: string, old: string, name: string, title: string) => `${cap1(food)} for ${old} is another dish. This is a new recipe now: ${name}. ${title} stays as it was.`,
+  recipeOtherLive: (food: string, old: string, name: string, title: string) => `${cap1(food)} for ${old} is another dish. This is a new recipe now: ${name}. ${title} and its page stay as they were.`,
+  recipeOtherOut: (old: string, name: string, title: string) => `Without ${old} it is another dish. This is a new recipe now: ${name}. ${title} stays as it was.`,
+  recipeOtherOutLive: (old: string, name: string, title: string) => `Without ${old} it is another dish. This is a new recipe now: ${name}. ${title} and its page stay as they were.`,
+  recipeBoth: (title: string, name: string) => `${title} is as it was. This one is a recipe of its own: ${name}.`,
   plateFills: (meal: string, kcal: string) => `Your plate already fills this ${meal.toLowerCase()}: ${kcal} kcal, in its range.`,
   secondDish: (dish: string, minutes: number, prev: string, meal: string) => `${dish}, ${n(minutes, "minute")} after your ${prev}. Dessert to your ${meal.toLowerCase()}, or its own snack?`,
   // DT250 (0.3.99, board Stories185): a recipe in another language than the app's; from and to are languages (Lang)
@@ -140,6 +156,18 @@ export const SR_SLOTS: Partial<Record<ChefLineName, SrSlots>> = {
   plateSaveOrClear: (foods: number, since: Date | null, dish: string) => ({ foods: wnIn(local(), "plate.foodsCount", foods), ago: since ? agoIn(local(), since) : wIn(local(), "ago.now"), dish }),
   // DT240 to DT247 (0.3.96): the meal's name and the minutes in the language on this phone
   cookOpen: (cook: string, dish: string) => ({ cook, dish }),
+  recipeAdded: (food: string, title: string) => ({ food: cap1(food), title }),
+  recipeAddedMore: (list: string, title: string) => ({ list, title }),
+  recipeOut: (food: string, title: string) => ({ food: cap1(food), title }),
+  recipeSwapped: (food: string, old: string, title: string) => ({ food: cap1(food), old, title }),
+  recipeMixed: (title: string, added: string, gone: string) => ({ title, added, gone }),
+  recipeKeepWithout: (food: string) => ({ food }),
+  recipeKeepWith: (food: string) => ({ food }),
+  recipeOtherDish: (food: string, old: string, name: string, title: string) => ({ food: cap1(food), old, name, title }),
+  recipeOtherLive: (food: string, old: string, name: string, title: string) => ({ food: cap1(food), old, name, title }),
+  recipeOtherOut: (old: string, name: string, title: string) => ({ old, name, title }),
+  recipeOtherOutLive: (old: string, name: string, title: string) => ({ old, name, title }),
+  recipeBoth: (title: string, name: string) => ({ title, name }),
   plateFills: (meal: string, kcal: string) => ({ meal: (mealV(meal, true) as (l: Lang) => string | null)(local()) ?? meal, kcal }),
   recipeOther: (from: Lang, to: Lang) => ({ from: inLangWord(local(), from), to: inLangWord(local(), to) }),
   cookOther: (from: Lang, to: Lang) => ({ from: inLangWord(local(), from), to: inLangWord(local(), to) }),
@@ -152,6 +180,8 @@ export const SR_ALLOWED: Partial<Record<ChefLineName, string[]>> = {
   photoOnPlatePart: ["kcal", "of", "n"], photoOnPlateAdded: ["added", "kcal", "of", "n"], plateRecipe: ["title", "foods"], plateRecipeFor: ["title", "foods", "makes"], scanWhileCooking: ["dish", "food"], useInCook: ["food", "dish"], resume: ["dish", "done"],
   howManyAte: ["made"], didYouEat: ["dish"], carryNow: ["minutes"], busyMeal: ["meal", "time", "block", "day"], busyLate: ["until", "meal", "time", "free", "quick"], busyLateAhead: ["until", "meal", "time", "free", "quick", "day"],
   busyCarry: ["block", "meal"], busyTraining: ["time", "block", "day"],
+  recipeAdded: ["food", "title"], recipeAddedMore: ["list", "title"], recipeOut: ["food", "title"], recipeSwapped: ["food", "old", "title"], recipeMixed: ["title", "added", "gone"],
+  recipeKeepWithout: ["food"], recipeKeepWith: ["food"], recipeOtherDish: ["food", "old", "name", "title"], recipeOtherLive: ["food", "old", "name", "title"], recipeOtherOut: ["old", "name", "title"], recipeOtherOutLive: ["old", "name", "title"], recipeBoth: ["title", "name"],
   cookOpen: ["cook", "dish"], plateFills: ["meal", "kcal"], secondDish: ["dish", "minutes", "prev", "meal"], recipeOther: ["from", "to"], cookOther: ["from", "to"],
 };
 export const slotsOf = (t: string) => [...new Set([...t.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();

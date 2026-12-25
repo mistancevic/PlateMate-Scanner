@@ -16,6 +16,8 @@ export function useKept<T>(key: string, initial: T): [T, (next: T | ((prev: T) =
   });
   return [value, set];
 }
+// what a screen kept, read once by another (DT397: which recipes are live on the site)
+export const keptNow = <T,>(key: string): T | null => { try { return JSON.parse(localStorage.getItem(PREFIX + key) || "null") as T | null; } catch { return null; } };
 // on sign-out and on deleting the account the kept copies go too
 export function clearKept() {
   try { Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k)); } catch {}

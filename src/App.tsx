@@ -2528,7 +2528,7 @@ export default function App() {
       if (earlier) { setSameAsk({ earlier, update: () => screenProps.ateNow(meal, slot, { ...x, same: earlier }), both: () => screenProps.ateNow(meal, slot, { ...x, same: "both" }) }); return false; }
       const into = x.same && x.same !== "both" ? x.same : null;
       const n = x.portions && x.portions >= 2 ? x.portions : x.half ? 2 : 1;
-      const part = (m: Meal, k: number): Meal => ({ ...m, id: uid(), items: m.items.map((i) => ({ ...i, grams: Math.round((i.grams * k) / n), est: undefined })), portion: Math.round(((m.portion ?? 0) * k) / n) });
+      const part = (m: Meal, k: number): Meal => ({ ...m, before: undefined, id: uid(), items: m.items.map((i) => ({ ...i, grams: Math.round((i.grams * k) / n), est: undefined })), portion: Math.round(((m.portion ?? 0) * k) / n) });
       // DT305: Half or Part of it on the read: the grams you ate of the whole, as one eaten meal
       const frac = x.part && x.part > 0 && x.part < 1 ? x.part : 1;
       const cardId = uid();

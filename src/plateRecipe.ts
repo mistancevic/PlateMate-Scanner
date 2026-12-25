@@ -23,7 +23,11 @@ export type Door = "edit" | "prep" | "draft" | "new" | "plate";
 export type Builder = { door: Door; recipeId?: string; dish?: { key: string; title: string; n: number }; base?: string;
   own?: boolean; copy?: boolean; forkOf?: string; from?: string; step?: boolean; box?: "photo";
   // the recipe's foods and amounts as Recipe builder opened it (ids and grams only): B160's question about meals eaten from it
-  was?: Ingredient[] };
+  was?: Ingredient[];
+  // DT397 (0.4.25, src/recipeCorrect.ts): open, the recipe as Recipe builder opened it (with its photos' marks), so another dish or
+  // Keep both leaves it as it was; apart, Keep both made this one a recipe of its own (and the name it had before); named, the name
+  // the app gave another dish, which follows the foods until I change it
+  open?: import("./recipeCorrect").RecipeWas & { pics?: string[] }; apart?: { title: string }; named?: string };
 
 export const hasPlateSteps = (s: Pick<PilotState, "steps">) => (s.steps ?? []).some((x) => x.trim().length > 0);
 const weightOf = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);

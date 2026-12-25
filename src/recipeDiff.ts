@@ -2,6 +2,7 @@
 // recipe and the plate made from it, in one plain line, and a name for a new recipe that is never the old one's.
 import type { Ingredient } from "./pilot";
 import { w, dateText } from "./words";
+import { mainGone, nameInPlace } from "./recipeCorrect";
 // DT243 part two: the words in src/i18n/en.json (recipe.diff*, recipe.name*)
 
 const short = (n: string) => n.split(",")[0].trim();
@@ -22,11 +23,21 @@ export function diffLine(before: Ingredient[], after: Ingredient[]): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 // Skyr breakfast with cheese; without the food taken out; or changed. Never a name already taken.
+// DT397 (0.4.25): the name of another dish: the new food takes the old one's place in it (Beef chili, Soya chili); when the name
+// does not have the old food, the name with the new food, as before
+export function dishNameFor(title: string, before: Ingredient[], after: Ingredient[], taken: string[]): string {
+  const g = mainGone(before, after), base = g?.by ? nameInPlace(title, short(g.old.food.name), short(g.by.food.name)) : null;
+  if (!g || !base || base.toLowerCase() === title.toLowerCase()) return newNameFor(title, g?.by ? before.filter((i) => i.food.id !== g.by!.food.id) : before, g?.by ? [g.by, ...after] : after, taken);
+  return freeName(base, taken);
+}
 export function newNameFor(title: string, before: Ingredient[], after: Ingredient[], taken: string[]): string {
   const b = new Set(before.map((i) => i.food.id)), a = new Set(after.map((i) => i.food.id));
   const added = after.find((i) => !b.has(i.food.id)), gone = before.find((i) => !a.has(i.food.id));
   const word = (n: string) => short(n).toLowerCase().replace(/^(gouda|edamer|emmentaler|cheddar)\s+/, "");
   const base = added ? w("recipe.nameWith", { title, food: word(added.food.name) }) : gone ? w("recipe.nameWithout", { title, food: word(gone.food.name) }) : w("recipe.nameChanged", { title });
+  return freeName(base, taken);
+}
+function freeName(base: string, taken: string[]): string {
   const used = new Set(taken.map((t) => t.toLowerCase()));
   if (!used.has(base.toLowerCase())) return base;
   for (let n = 2; n < 50; n++) if (!used.has(`${base} ${n}`.toLowerCase())) return `${base} ${n}`;

@@ -200,6 +200,62 @@
     "recipeDeleteHow": {
       "text": "Ostaje u kanti 30 dana, sa slikama. Da ga vratiš: Meni, pa Kanta, pa Vrati.",
       "checked": true
+    },
+    "recipeAdded": {
+      "text": "Sada je i ovo u receptu {title}: {food}.",
+      "checked": true
+    },
+    "recipeAddedMore": {
+      "text": "Novo u receptu {title}: {list}.",
+      "checked": true
+    },
+    "recipeOut": {
+      "text": "Više nije u receptu {title}: {food}.",
+      "checked": true
+    },
+    "recipeSwapped": {
+      "text": "U receptu {title} je sada: {food}. Na tom mestu je bilo: {old}.",
+      "checked": true
+    },
+    "recipeMixed": {
+      "text": "Recept {title} je izmenjen. Dodato: {added}. Izbačeno: {gone}.",
+      "checked": true
+    },
+    "recipePageLater": {
+      "text": "Stranica na chefmealan.com to pokazuje kad objaviš izmene.",
+      "checked": true
+    },
+    "recipeKeepWithout": {
+      "text": "Da zadržim i recept bez ovog sastojka: {food}?",
+      "checked": true
+    },
+    "recipeKeepWith": {
+      "text": "Da zadržim i recept sa ovim sastojkom: {food}?",
+      "checked": true
+    },
+    "recipeKeepBefore": {
+      "text": "Da zadržim i recept od pre?",
+      "checked": true
+    },
+    "recipeOtherDish": {
+      "text": "Novo: {food}, umesto: {old}. To je drugo jelo, pa je sada novi recept: {name}. Recept {title} ostaje kakav je bio.",
+      "checked": true
+    },
+    "recipeOtherLive": {
+      "text": "Novo: {food}, umesto: {old}. To je drugo jelo, pa je sada novi recept: {name}. Recept {title} i njegova stranica ostaju kakvi su bili.",
+      "checked": true
+    },
+    "recipeOtherOut": {
+      "text": "Izbačeno: {old}. To je drugo jelo, pa je sada novi recept: {name}. Recept {title} ostaje kakav je bio.",
+      "checked": true
+    },
+    "recipeOtherOutLive": {
+      "text": "Izbačeno: {old}. To je drugo jelo, pa je sada novi recept: {name}. Recept {title} i njegova stranica ostaju kakvi su bili.",
+      "checked": true
+    },
+    "recipeBoth": {
+      "text": "Recept {title} je kakav je bio. Ovo je sada poseban recept: {name}.",
+      "checked": true
     }
   },
   "safety": {
@@ -14694,7 +14750,7 @@
       "checked": true
     },
     "recipe.moreThanAFifthApart": {
-      "text": "Razlika veća od petine: proveri da li recept i dalje služi svojoj svrsi.",
+      "text": "Razlika veća od petine.",
       "checked": true
     },
     "recipe.swapFood": {
@@ -23963,6 +24019,26 @@
     },
     "health.logGone": {
       "text": "Kopija na telefonu je nestala",
+      "checked": true
+    },
+    "recipe.keepBoth": {
+      "text": "Zadrži oba",
+      "checked": true
+    },
+    "recipe.changedToday": {
+      "text": "Izmenjeno danas",
+      "checked": true
+    },
+    "recipe.partName": {
+      "text": "naziv",
+      "checked": true
+    },
+    "recipe.partSteps": {
+      "text": "koraci",
+      "checked": true
+    },
+    "recipe.partMakes": {
+      "text": "broj porcija",
       "checked": true
     }
   }
