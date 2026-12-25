@@ -17,7 +17,7 @@ if PART == "1":
     ("Story", tk["story"]),
     ("What is wrong", "The steps and the foods are not checked against each other. The steps of this soup use 1 litre of water, salt and pepper, and Foods has none. So one serving is 305 g in the app and 640 g in the pot, and For your goal says about 460 g where it is about 960 g."),
     ("What he checks", table(["He finds", "He offers"], [
-      ["The steps use water that Foods does not have", "Add them, with the salt and pepper that are missing too"],
+      ["The steps use water that Foods does not have", "Add to Foods, with the salt and pepper that are missing too"],
       ["A step needs a food I took out", "Change step 2"],
       ["Only salt or pepper is missing", "Nothing, no line"]])),
     ("When", "When Recipe builder opens, after each change, and when steps are written or read in."),
@@ -35,10 +35,10 @@ if PART == "1":
   y = t.band(y, "New: the steps use what Foods does not have", 4)
   y = t.row(y, 2, "The water, the salt and the pepper", "", [
     ("a", "w-1a", "The recipe's page", "same", "I tap Edit recipe."),
-    ("b", "n-2b", "Recipe builder", "new", N + "Chef Mealan's line names what is missing and what it changes: 305 g here, 640 g in the pot. I tap Add them. His question about parts waits."),
+    ("b", "n-2b", "Recipe builder", "new", N + "Chef Mealan's line names what is missing and what it changes: 305 g here, 640 g in the pot. The button is the same for one thing or many: Add to Foods. His question about parts waits."),
     ("c", "n-2c", "They are in Foods", "new", N + "the water with the amount of step 3, the salt and pepper with his guess, and he says so. Undo takes all three out again. The kcal stay."),
     ("d", "n-2d", "The recipe's page", "new", "One serving is 640 g now, and For your goal says about 960 g. The row Changed today is there since 0.4.25.")],
-    ["Edit recipe", "Add them", "Done"])
+    ["Edit recipe", "Add to Foods", "Done"])
   write(t, sys.argv[1], "DT391 " + tk["title"] + ", part 1 of 2",
     "Redrawn on 25 December 2026 on main 0.4.25. Every picture is the real app; Chef Mealan's new lines are set in, with the app's own numbers. Checks: Full. Waits for your Go.",
     W, max(y, 30 + int(os.environ.get("CARD_H", "1100"))) + 40, legend("Left: the request and what he checks. Right: as it is, then the water. Part 2: the oil, steps written by him, the agreement."))
@@ -51,7 +51,7 @@ else:
     ("Close it", "The ✕ closes the line and changes nothing. It comes back when you open the recipe again, if it is still so."),
     ("Published", "As in DT397: the page shows a correction once you publish the changes."),
     ("The product model", "Nothing changes in it. This builds on R4 (a correction stays in the recipe) and R10 (the Chef is the food itself)."),
-    ("New words", "Add them. Change step 2. And the lines in 2b, 2c, 3b, 3c, 4b and 4c."),
+    ("New words", "Add to Foods. Change step 2. And the lines in 2b, 2c, 3b, 3c, 4b and 4c."),
   ])
   y = 30
   y = t.band(y, "New: a step needs a food I took out", 4)
@@ -64,9 +64,9 @@ else:
   y = t.band(y, "New: also when Chef Mealan writes the steps", 4)
   y = t.row(y, 4, "Steps written or read in", "", [
     ("a", "n-4a", "No steps yet", "same", "I tap Draft the steps."),
-    ("b", "n-4b", "He wrote them", "new", N + "his line stands over the steps, where I am. The steps use water, salt and pepper that Foods does not have. I tap Add them. The same comes after a link or a screenshot."),
+    ("b", "n-4b", "He wrote them", "new", N + "his line stands over the steps, where I am. The steps use water, salt and pepper that Foods does not have. I tap Add to Foods. The same comes after a link or a screenshot."),
     ("c", "n-4c", "They are in Foods", "new", N + "the soup is right from its first day.")],
-    ["Draft the steps", "Add them"])
+    ["Draft the steps", "Add to Foods"])
   ya = max(y, 30 + int(os.environ.get("CARD_H", "1100")) + 60)
   t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.26.</div>')
   end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1110")))

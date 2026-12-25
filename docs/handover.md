@@ -97,7 +97,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 ## State, 25 December 2026, 17:44 (main is 0.4.25; DT391 drawn, waits for Go)
 
 - DT391 redrawn on 0.4.25: board Stories344, two parts, page In progress; genDT391.py (PART=1, PART=2), shotDT391.cjs, ticketDT391.json. 0.4.26, checks Full, no change of the product model.
-- One line at a time: the news of the last change first; the question about parts (Is this one dish?) waits. A food out that a step needs: Undo and Change step 2 first, then DT397's question. After Add them no Keep both question.
+- One line at a time: the news of the last change first; the question about parts (Is this one dish?) waits. A food out that a step needs: Undo and Change step 2 first, then DT397's question. After Add to Foods no Keep both question. 18:43: that button is universal, Add to Foods for one thing or many; the line names what is missing first.
 - The app compares steps and foods itself, in the steps' language; Chef Mealan's AI writes only the changed step. What stands under For cooking (Meal.cooking) counts as known.
 - Seen while drawing, not in DT391: a recipe with olive oil and no steps yet shows, at the end of Recipe builder, that olive oil is an ingredient, not a food, and offers to take it out (ingredientsOn in JourneyScreen.tsx, off once there are steps). In a soup that is wrong. It fits DT356.
 - DT398 opened in Brainstorm (17:37): Chef Mealan says when a newer version is there.

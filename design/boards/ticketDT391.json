@@ -7,12 +7,12 @@
  "ac": [
   {
    "title": "The steps use what Foods does not have",
-   "text": "Given a recipe of mine whose steps use water that is not in Foods, when Recipe builder opens or after a change, then Chef Mealan's line names it with the salt and pepper that are missing too, and says what one serving weighs here and in the pot (2b)",
+   "text": "Given a recipe of mine whose steps use water that is not in Foods, when Recipe builder opens or after a change, then Chef Mealan's line names what is missing in Foods, the salt and pepper too, and says what one serving weighs here and in the pot (2b)",
    "id": "AC1"
   },
   {
-   "title": "Add them",
-   "text": "Given that line, when I tap Add them, then they are in Foods with the amounts the steps give; where the steps give none, the amount is Chef Mealan's guess and the line says so. The weights are right on the recipe's page too, and they grow with the count (2c, 2d)",
+   "title": "Add to Foods",
+   "text": "Given that line, when I tap Add to Foods, then they are in Foods with the amounts the steps give; where the steps give none, the amount is Chef Mealan's guess and the line says so. The weights are right on the recipe's page too, and they grow with the count (2c, 2d)",
    "id": "AC2"
   },
   {
@@ -76,6 +76,7 @@
  "details": [
   "Coach Milan, 21 December, 10:44: Chef Mealan's messages have to be meaningful. Once the olive oil is out, what is this recipe? No water, no salt, no seasoning: a raw salad?",
   "25 December, 08:12: the scope, one line at a time. 08:22: how is it possible that salt was missing in the first place? So the line comes also when steps are written or read in.",
+  "25 December, 18:42: add whom, what is to be added? 18:43: a universal call to action, no matter what we are adding. So the button says Add to Foods, and the line names what is missing first.",
   "How he reads: the app itself compares the steps with the foods, in the language of the steps, with no AI. His AI writes only the words of the step he changes.",
   "Not in it: an oven dish with no fat, or a soup with neither water in Foods nor in the steps."
  ]
