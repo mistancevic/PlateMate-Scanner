@@ -9,6 +9,7 @@ import type { Food, Ingredient, Meal } from "../pilot";
 import { findReference, foodName, referenceFood } from "../reference";
 import { ChefLine } from "./ChefLine";
 import { say } from "../chefScript";
+import { getLang } from "../lang";
 import { addedIn, changedToday, goneIn, mainGone, shortName, twoFoods } from "../recipeCorrect";
 import { fmt } from "../ui";
 import { w, wn, wIn, wordV, type Val, type WordKey } from "../words";
@@ -67,7 +68,7 @@ export function InPlaceOf({ old, food, mode, onPlace, onCancel }: { old: Ingredi
 // answers. The words and the ✕ share the first row; the actions stand under them, on the right.
 export type RecipeLine = { kind: "in" | "own" | "dish" | "both"; before: Ingredient[]; title: string; was: string; live: boolean };
 const names = (l: Ingredient[]) => l.map((i) => lowFood(i)).join(", ");
-const lowFood = (i: Ingredient) => { const n = shortName({ name: foodName(i.food) }); return n.charAt(0).toLowerCase() + n.slice(1); };
+const lowFood = (i: Ingredient) => { const n = shortName({ name: foodName(i.food) }); return getLang() === "de" ? n : n.charAt(0).toLowerCase() + n.slice(1); };
 const amountOf = (i: Ingredient) => `${shortName({ name: foodName(i.food) })}, ${whole(i.grams)} g`;
 // what: the news; ask: the question Keep both answers, last, right over the buttons
 export function recipeLineText(x: RecipeLine, after: Ingredient[]): { what: string; ask?: string } | null {
@@ -91,21 +92,23 @@ export function recipeLineText(x: RecipeLine, after: Ingredient[]): { what: stri
   const ask = one && !alike ? say("recipeKeepWith", lowFood(gone[0])) : came.length === 1 && !gone.length ? say("recipeKeepWithout", lowFood(came[0])) : gone.length === 1 && !came.length ? say("recipeKeepWith", lowFood(gone[0])) : say("recipeKeepBefore");
   return { what: x.live ? `${what} ${say("recipePageLater")}` : what, ask };
 }
-export function ChangeLine({ line, after, serves, oneWord, followed, onBoth, onUndo, onClose }: { line: RecipeLine; after: Ingredient[]; serves: number; oneWord: string; followed?: string | null; onBoth?: (() => void) | null; onUndo?: (() => void) | null; onClose: () => void }) {
-  const said = recipeLineText(line, after);
-  if (!said) return null;
+export function ChangeLine({ line, after, serves, oneWord, followed, need, onBoth, onUndo, onClose }: { line: RecipeLine; /* DT391: a step still needs the food that is out: said in bold over Undo and Change step 2, in the place of the question */ need?: { text: string; label: string; busy: boolean; go: () => void } | null; after: Ingredient[]; serves: number; oneWord: string; followed?: string | null; onBoth?: (() => void) | null; onUndo?: (() => void) | null; onClose: () => void }) {
+  const got = recipeLineText(line, after);
+  if (!got) return null;
+  const said = need ? { what: got.what, ask: need.text } : got;
   const d = line.kind === "both" ? null : changeOf(line.before, after, serves);
-  const numbers = d && (d.out.length > 0 || whole(d.kcal[0]) !== whole(d.kcal[1]) || whole(d.protein[0]) !== whole(d.protein[1])) ? d : null, more = !!numbers || !!followed;
+  const numbers = d && (d.out.length > 0 || whole(d.kcal[0]) !== whole(d.kcal[1]) || whole(d.protein[0]) !== whole(d.protein[1])) ? d : null, more = !!numbers || !!followed || !!need;
   const text = said.ask && !more ? `${said.what} ${said.ask}` : said.what;
   return (
     <ChefLine className={`plate-note rq-change${numbers?.big ? " rq-change-big" : ""}`} text={text}
       beside={<button type="button" className="icon plate-note-x" aria-label={w("plate.close")} onClick={onClose}><X size={20} /></button>}>
       {numbers && <small className="rq-change-nums">{w("recipe.deltaOne", { one: oneWord, kcalFrom: whole(numbers.kcal[0]), kcalTo: whole(numbers.kcal[1]), proteinFrom: whole(numbers.protein[0]), proteinTo: whole(numbers.protein[1]), pd: numbers.pd[0] !== null && numbers.pd[1] !== null ? lineV("recipe.deltaPd", { from: fmt(numbers.pd[0], 1), to: fmt(numbers.pd[1], 1) }) : "" })}{numbers.big ? ` ${w("recipe.moreThanAFifthApart")}` : ""}</small>}
       {followed && <small className="rq-change-nums">{followed}</small>}
-      {said.ask && more && <p className="rq-change-ask">{said.ask}</p>}
-      {(onBoth || onUndo) && <div className="plate-note-go rq-change-go">
-        {onBoth && <button type="button" className="pill pill-small rq-keep-both" onClick={onBoth}>{w("recipe.keepBoth")}</button>}
+      {said.ask && more && <p className={`rq-change-ask${need ? " rq-change-need" : ""}`}>{said.ask}</p>}
+      {(onBoth || onUndo || need) && <div className="plate-note-go rq-change-go">
+        {onBoth && !need && <button type="button" className="pill pill-small rq-keep-both" onClick={onBoth}>{w("recipe.keepBoth")}</button>}
         {onUndo && <button type="button" className="pill pill-small rq-undo" onClick={onUndo}>{w("recipe.undo")}</button>}
+        {need && <button type="button" className="pill pill-small rq-step-go" disabled={need.busy} aria-busy={need.busy} onClick={need.go}>{need.label}</button>}
       </div>}
     </ChefLine>
   );
@@ -113,7 +116,8 @@ export function ChangeLine({ line, after, serves, oneWord, followed, onBoth, onU
 // the row on the recipe's page until the end of the day: what changed today, and Undo (AC12)
 export function ChangedToday({ meal, onUndo }: { meal: Meal; onUndo: () => void }) {
   const b = changedToday(meal); if (!b) return null;
-  const d = changeOf(b.was.items, meal.items, 1), same = (a: unknown, c: unknown) => JSON.stringify(a ?? null) === JSON.stringify(c ?? null), mine = (m?: Meal["makes"]) => (m && m.by !== "chef" ? m.n : null);
+  const own = (l: Ingredient[]) => l.map((i) => ({ ...i, food: { ...i.food, name: foodName(i.food) } })); // each food by its name in my language
+  const d = changeOf(own(b.was.items), own(meal.items), 1), same = (a: unknown, c: unknown) => JSON.stringify(a ?? null) === JSON.stringify(c ?? null), mine = (m?: Meal["makes"]) => (m && m.by !== "chef" ? m.n : null);
   const other = [b.was.title !== meal.title ? w("recipe.partName") : "", !same(b.was.steps ?? [], meal.steps ?? []) ? w("recipe.partSteps") : "", mine(b.was.makes) !== mine(meal.makes) ? w("recipe.partMakes") : ""].filter(Boolean), moved = [...(d?.moved ?? []), ...other];
   return (
     <div className="rq-today" role="group" aria-label={w("recipe.changedToday")}>

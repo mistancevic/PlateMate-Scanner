@@ -6009,6 +6009,22 @@
     "screen.recipe.changedToday": {"en":"Changed today","area":"Recipes","where":"Recipes","release":"0.4.25"},
     "screen.recipe.partName": {"en":"the name","area":"Recipes","where":"Recipes","release":"0.4.25"},
     "screen.recipe.partSteps": {"en":"the steps","area":"Recipes","where":"Recipes","release":"0.4.25"},
-    "screen.recipe.partMakes": {"en":"how many it makes","area":"Recipes","where":"Recipes","release":"0.4.25"}
+    "screen.recipe.partMakes": {"en":"how many it makes","area":"Recipes","where":"Recipes","release":"0.4.25"},
+    "chef.dishMissing": {"en":"The steps use these, and Foods does not have them:","area":"Chef Mealan","where":"dishMissing","release":"0.4.26"},
+    "chef.dishWrote": {"en":"I wrote the steps. They use these, and Foods does not have them:","area":"Chef Mealan","where":"dishWrote","release":"0.4.26"},
+    "chef.dishAdded": {"en":"Added: {list}.","area":"Chef Mealan","where":"dishAdded","release":"0.4.26"},
+    "chef.dishServing": {"en":"One {one} is now {now} g, not {was} g.","area":"Chef Mealan","where":"dishServing","release":"0.4.26"},
+    "chef.dishGuess": {"en":"The amounts of {foods} are my guess.","area":"Chef Mealan","where":"dishGuess","release":"0.4.26"},
+    "chef.dishGuessOne": {"en":"The amount of {food} is my guess.","area":"Chef Mealan","where":"dishGuessOne","release":"0.4.26"},
+    "chef.dishNeeds": {"en":"Step {n} still needs it: {step}","area":"Chef Mealan","where":"dishNeeds","release":"0.4.26"},
+    "chef.dishNeedsFood": {"en":"Step {n} still needs {food}: {step}","area":"Chef Mealan","where":"dishNeedsFood","release":"0.4.26"},
+    "chef.dishStepNow": {"en":"Step {n} is changed: {step}","area":"Chef Mealan","where":"dishStepNow","release":"0.4.26"},
+    "screen.recipe.addToFoods": {"en":"Add to Foods","area":"Recipes","where":"Recipes","release":"0.4.26"},
+    "screen.recipe.changeStep": {"en":"Change step {n}","area":"Recipes","where":"Recipes","release":"0.4.26"},
+    "screen.recipe.missWater": {"en":"Water","area":"Recipes","where":"Recipes","release":"0.4.26"},
+    "screen.recipe.missSalt": {"en":"Salt","area":"Recipes","where":"Recipes","release":"0.4.26"},
+    "screen.recipe.missPepper": {"en":"Pepper","area":"Recipes","where":"Recipes","release":"0.4.26"},
+    "screen.recipe.missMl": {"en":"{food}, {n} ml","area":"Recipes","where":"Recipes","release":"0.4.26"},
+    "screen.recipe.missLitres": {"en":"{food}, {n} litre|{food}, {n} litres","area":"Recipes","where":"Recipes","release":"0.4.26"}
   }
 }

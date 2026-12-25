@@ -51,7 +51,8 @@ export function shoppingList(planned: Planned, days: string[]): ShopList {
       const portion = bt ? { items: bt.items!.map((i) => ({ ...i, grams: i.grams * ((m.amount ?? 1) / bt.n) })) } : plannedPortion(m, "shop", "");
       if (!portion) { without.push({ date: d, title: m.title }); continue; }
       for (const i of portion.items) {
-        if (!(i.grams > 0) || !i.food?.name) continue;
+        // DT391 (0.4.26): water comes from the tap
+        if (!(i.grams > 0) || !i.food?.name || i.food.refId === "water") continue;
         const b = buyAs(i.food.name, i.food.brand ?? "", i.grams, i.food.calories);
         const key = `${b.name}|${b.brand}`.toLowerCase();
         const line = by.get(key) ?? { key, name: b.name, brand: b.brand, grams: 0, meals: 0, uses: [] as ShopUse[], seen: new Set<string>() };

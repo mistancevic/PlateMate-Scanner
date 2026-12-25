@@ -108,6 +108,9 @@ export type Ingredient = {
   role?: string;
   // the dish's part it belongs to (0.2.19, boards IM15 to IM18): Base, Filling, Topping; none when the dish is one list
   part?: string;
+  // DT391 (0.4.26): water, salt or pepper the steps use, put into Foods by Add to Foods: Chef Mealan's count of servings and the
+  // foods the steps were written for do not change with it
+  season?: boolean;
   // a counted food (0.2.24, board CT): eggs and bananas by size; the grams stay the truth for the numbers
   count?: import("./counted").Count;
   // an optional food added to the plate (0.2.19, IM12b): Leave it out sends it back to the optional list

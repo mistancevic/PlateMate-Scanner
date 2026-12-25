@@ -19,7 +19,7 @@ import { say } from "../chefScript";
 import { ThinkingCard } from "../components/ThinkingCard";
 import { carriedLists } from "../carry";
 import { tasteForReq } from "../tasteChips";
-import { useState, useEffect, useLayoutEffect, useRef, Fragment } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, Fragment, useMemo } from "react";
 import { tempsIn } from "../units";
 import { Camera, Pencil, Plus, Trash2, ChevronLeft, ChefHat, ThumbsUp, ThumbsDown, Mic, TriangleAlert, X, History, Search } from "lucide-react";
 import { PartPicker } from "../components/PartPicker";
@@ -53,7 +53,7 @@ import { canOil, isDrained, libraryId, lastOnPlate, pickToggle, oilChoices, oilF
 import { ownPhotosOf } from "../covers";
 import { isLooseRef, recipePhotosOf, withRecipePhotos } from "../photos";
 import { pairItems, partsOf, optAt, optToItem, itemToOpt, canLeaveOut, leanFood } from "../parts";
-import { draftSteps } from "../draftSteps";
+import { draftSteps, rewriteStep } from "../draftSteps";
 import { equipmentOf } from "../personal";
 import { stepParts, stepText, TOKEN } from "../steps";
 import { fmt, fixed, pdText, pdVal, pdTag, pdRange } from "../ui";
@@ -121,7 +121,10 @@ import { StepsEditor } from "../components/StepsEditor";
 import { ONE, unitWord } from "../recipeWords";
 import { canKeepBoth, keepBothRb, undoKeepBoth } from "../recipeBuilder";
 import { keptNow } from "../kept";
-import { type RecipeLine, FoodFind, InPlaceOf, ChangeLine, followSteps, followedLine, placed } from "../components/RecipeSwap";
+import { DishLine, addedWords, missingWords, type Added } from "../components/DishLine";
+import { addMissing, missingIn, picsFollow, stepBack, stepNeeds, stepWords } from "../dishRead";
+import { goneIn, shortName as foodShort } from "../recipeCorrect";
+import { type RecipeLine, recipeLineText, FoodFind, InPlaceOf, ChangeLine, followSteps, followedLine, placed } from "../components/RecipeSwap";
 
 // Make it a meal (0.2.9, canvas board CH, CH1 to CH3): an idea from Chef Mealan, checked and with the app's grams
 // DT91 (0.2.88): cooking: the herbs and spices the dish uses, not counted; failed: the ideas that missed the range, with why
@@ -193,6 +196,9 @@ const BIG_MEAL = 2000;
 
 // B152 (0.3.216, board Stories318): his line beside the photo that went with the plate
 const photoLine = (part?: { n: number; kcal: number; of: number; added?: string }) => !part ? say("photoOnPlate") : part.added ? say("photoOnPlateAdded", part.added, numText(part.kcal), numText(part.of), part.n) : say("photoOnPlatePart", numText(part.kcal), numText(part.of), part.n);
+// DT391: what a tap in his line did: foods put into Foods, or one step written again
+type DishNews = ({ kind: "added"; at: "foods" | "steps" } & Added) | { kind: "step"; n: number; from: string; to: string };
+const isWaterFood = (n: string) => /^(water|voda|wasser|leitungswasser)\b/i.test(n.trim());
 export function JourneyScreen(p: AppApi) {
   const { state: stateAll, setState, setTab, step, setStep, setCamera, setMode, blank, updateItem,
     setAdjustId, mixWith, options, pdRef, saveMeal, notify, setError, setFeedback, add } = p;
@@ -511,9 +517,12 @@ export function JourneyScreen(p: AppApi) {
   const [dtPick, setDtPick] = useState<{ food: Food; old: Ingredient; at: number; mode: "swap" | "after-remove"; newId?: string } | null>(null);
   // steps: the steps before the change; then: right after it; by: the food that took another's place. Undo puts the foods back and
   // never the words I wrote in the steps since (DT397)
-  const [dtUndo, setDtUndo] = useState<{ items: Ingredient[]; steps: string[]; then?: string[]; by?: { old: Ingredient; next: Ingredient } }[]>([]);
+  const [dtUndo, setDtUndo] = useState<{ items: Ingredient[]; steps: string[]; then?: string[]; by?: { old: Ingredient; next: Ingredient }; news?: DishNews }[]>([]);
   // DT397: the line closed with its ✕ until the next change; Keep both tapped, with what its Undo brings back
   const [dtShut, setDtShut] = useState(false);
+  // DT391: his lines about the steps and the foods, closed until I open the recipe again; wrote: the steps are his, written just now;
+  // a step he is writing; a step I am in
+  const [missShut, setMissShut] = useState(false), [needShut, setNeedShut] = useState<string[]>([]), [wrote, setWrote] = useState(false), [stepBusy, setStepBusy] = useState(false), [stepTyping, setStepTyping] = useState(false);
   const [dtBoth, setDtBoth] = useState<{ undo: typeof dtUndo; base: Ingredient[] | null } | null>(null);
   const [dtBase, setDtBase] = useState<Ingredient[] | null>(null);
   const [dtFollowed, setDtFollowed] = useState<string | null>(null);
@@ -523,7 +532,7 @@ export function JourneyScreen(p: AppApi) {
   const dtPrev = useRef<{ items: Ingredient[]; steps: string[] }>({ items: state.items, steps: state.steps ?? [] });
   const dtOwn = useRef(false);
   const dtFollows = useRef(false);
-  const dtReset = () => { setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); setDtShut(false); setDtBoth(null); dtRemoved.current = null; };
+  const dtReset = () => { setMissShut(false); setNeedShut([]); setWrote(false); setStepBusy(false); setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); setDtShut(false); setDtBoth(null); dtRemoved.current = null; };
   // a new plate or another recipe on it starts with no line. DT385: a food changed makes a new recipe of the one I opened (R4);
   // the line and its Undo stay, so the change can be undone
   useEffect(() => { dtReset(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state.builder?.door, state.builder?.forkOf ?? state.builder?.recipeId, state.draftId]);
@@ -555,6 +564,14 @@ export function JourneyScreen(p: AppApi) {
   };
   const dtBack = () => {
     const last = dtUndo[dtUndo.length - 1]; if (!last) return;
+    // DT391 (AC7): what Add to Foods put there goes out again, or only the step he changed goes back; amounts and words of mine
+    // written since stay. The next Undo is the change before it
+    if (last.news) {
+      const nw = last.news; setDtShut(false); setDtUndo((u) => u.slice(0, -1)); if (dtUndo.length === 1) setDtBase(null);
+      if (nw.kind === "added") { dtOwn.current = true; setState((s) => ({ ...s, items: s.items.filter((i) => !nw.ids.includes(i.id)), portion: null })); }
+      else setState((s) => ({ ...s, steps: stepBack(s.steps ?? [], nw.n, nw.from, nw.to), ...((s.steps ?? []).includes(nw.to) ? picsFollow(s, nw.to, nw.from) : {}) }));
+      return;
+    }
     // the steps go back with it while they are what the change left; written on since, my words stay and only the food's name follows
     const now = state.steps ?? [], steps = !last.then || JSON.stringify(now) === JSON.stringify(last.then) ? last.steps : last.by ? followSteps(now, last.by.next.id, last.by.old) : now;
     dtOwn.current = true; setState((s) => ({ ...s, items: last.items, steps, portion: null })); setDtShut(false);
@@ -584,6 +601,63 @@ export function JourneyScreen(p: AppApi) {
     : dtOpen && !state.builder?.own ? { kind: "in", before: dtOpen.items, title: dtTitle, was: dtOpen.title, live: dtLive } : { kind: "own", before: dtBase, title: dtTitle, was: "", live: false };
   const dtKeepBoth = () => { setDtBoth({ undo: dtUndo, base: dtBase }); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtPick(null); dtRemoved.current = null; setState((s) => keepBothRb(s, new Date().toISOString(), uid)); };
   const dtOne = () => { if (!dtBoth) return; setDtUndo(dtBoth.undo); setDtBase(dtBoth.base); setDtBoth(null); setState((s) => undoKeepBoth(s, new Date().toISOString(), uid)); };
+  // DT391 (0.4.26, boards Stories344 and Stories344-2): Recipe builder reads the steps against the foods. While a step is being typed
+  // nothing moves above it: the line comes when I leave the step
+  const dishServes = state.makes?.n ?? 1, dishOne = state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion");
+  const dishStepsSig = JSON.stringify(state.steps ?? []);
+  const dishMiss = useMemo(() => (p.rbOn ? missingIn(state.steps ?? [], state.items, state.cooking ?? [], dishServes) : []), [p.rbOn, dishStepsSig, state.items, state.cooking, dishServes]); // eslint-disable-line react-hooks/exhaustive-deps
+  // water, salt and pepper that he added are no news of mine: the line says what I changed
+  const dishAfter = useMemo(() => state.items.filter((i) => !i.season || !!dtLine?.before.some((b) => b.food.id === i.food.id)), [state.items, dtLine?.before]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dishTop = dtUndo[dtUndo.length - 1], dishNews = !dtShut && !dtBoth ? dishTop?.news : undefined;
+  // a food another one took the place of is a swap: DT397's line and its question, as before
+  const swappedOut = new Set(dtUndo.flatMap((u) => (u.by ? [u.by.old.food.id] : [])));
+  const dishGone = p.rbOn && dtLine && (dtLine.kind === "in" || dtLine.kind === "own") ? goneIn(dtLine.before, state.items).filter((i) => !needShut.includes(i.food.id) && !swappedOut.has(i.food.id)) : [];
+  const dishNeed = dishGone.length ? stepNeeds(state.steps ?? [], dishGone, state.items) : null;
+  // the steps name water that I took out myself: that is my change, not a thing I forgot
+  const waterOut = !!dtLine && goneIn(dtLine.before, state.items).some((i) => i.food.refId === "water" || isWaterFood(i.food.name));
+  const lowName = (i: Ingredient) => { const n = foodShort({ name: foodName(i.food) }); return getLang() === "de" ? n : n.charAt(0).toLowerCase() + n.slice(1); };
+  const openStepToWrite = (n: number) => { const el = document.querySelectorAll<HTMLElement>(".rb-steps .st-field")[n]; if (!el) return; el.scrollIntoView({ block: "center" }); el.focus(); const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); const g = window.getSelection(); g?.removeAllRanges(); g?.addRange(r); };
+  const stepsNow = useRef<string[]>([]); stepsNow.current = state.steps ?? [];
+  const changeStep = async () => {
+    if (!dishNeed || stepBusy) return;
+    const { n, food } = dishNeed, was = stepsNow.current, from = was[n];
+    if (!p.ai.on || (typeof navigator !== "undefined" && navigator.onLine === false)) { openStepToWrite(n); return; }
+    setStepBusy(true);
+    const to = await rewriteStep({ title: dtTitle, steps: was, n, items: state.items, gone: food, name: food.food.name });
+    setStepBusy(false);
+    // written on, or taken back, while he wrote: my words stay
+    if (stepsNow.current[n] !== from) return;
+    if (!to) { openStepToWrite(n); return; }
+    const steps = stepsNow.current.map((x, k) => (k === n ? to : x));
+    setDtUndo((u) => [...u, { items: state.items, steps: stepsNow.current, then: steps, news: { kind: "step", n, from, to } }]); setDtShut(false); setDtFollowed(null); setDtPick(null);
+    setState((s) => ({ ...s, steps: (s.steps ?? []).map((x, k) => (k === n && x === from ? to : x)), ...picsFollow(s, from, to) }));
+  };
+  const addDish = () => {
+    const r = addMissing(state.items, state.foods, dishMiss, uid), was = state.items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
+    setDtUndo((u) => [...u, { items: state.items, steps: state.steps ?? [], news: { kind: "added", ids: r.ids, guess: r.ids.filter((_, k) => dishMiss[k].guess), was, at: wrote ? "steps" : "foods" } }]);
+    setDtShut(false); setDtPick(null); dtRemoved.current = null; dtOwn.current = true;
+    setState((s) => ({ ...s, foods: [...s.foods, ...r.foods.filter((f) => !s.foods.some((x) => x.id === f.id))], items: r.items, portion: null }));
+  };
+  const closeDt = () => { if (dishNeed) setNeedShut((l) => [...l, ...dishGone.map((i) => i.food.id)]); setDtShut(true); };
+  // one line at a time (AC9): the news of my last change, then what the steps use and Foods does not have
+  const dishLine: { at: "foods" | "steps"; el: React.ReactNode } | null = (() => {
+    if (!dtOn) return null;
+    const undo = <button type="button" className="pill pill-small rq-undo" onClick={dtBack}>{w("recipe.undo")}</button>;
+    const need = dishNeed && { text: dishGone.length > 1 ? say("dishNeedsFood", dishNeed.n + 1, lowName(dishNeed.food), stepWords((state.steps ?? [])[dishNeed.n])) : say("dishNeeds", dishNeed.n + 1, stepWords((state.steps ?? [])[dishNeed.n])),
+      label: stepBusy ? w("make.writingSteps") : w("recipe.changeStep", { n: dishNeed.n + 1 }), busy: stepBusy, go: () => void changeStep() };
+    if (p.rbOn && dishNews?.kind === "added") { const text = addedWords(dishNews, state.items, dishServes, dishOne, dishNews.at !== "steps"); if (text) return { at: dishNews.at, el: <DishLine text={text} onClose={() => setDtShut(true)}>{undo}</DishLine> }; }
+    if (p.rbOn && dishNews?.kind === "step" && (state.steps ?? []).includes(dishNews.to)) {
+      const both = dtLine?.kind === "in" && canKeepBoth(state), ask = need ? need.text : both ? recipeLineText(dtLine!, dishAfter)?.ask : undefined;
+      return { at: "foods", el: <DishLine text={say("dishStepNow", dishNews.n + 1, stepWords(dishNews.to))} ask={ask} onClose={closeDt}>
+        {!need && ask && <button type="button" className="pill pill-small rq-keep-both" onClick={dtKeepBoth}>{w("recipe.keepBoth")}</button>}{undo}
+        {need && <button type="button" className="pill pill-small rq-step-go" disabled={need.busy} aria-busy={need.busy} onClick={need.go}>{need.label}</button>}</DishLine> };
+    }
+    if (dtLine && recipeLineText(dtLine, dishAfter) && !(wrote && dishMiss.length && !missShut)) return { at: "foods", el: <ChangeLine line={dtLine} after={dishAfter} serves={dishServes} oneWord={dishOne} followed={dtLine.kind === "both" ? null : dtFollowed} need={need}
+      onBoth={dtLine.kind === "in" && canKeepBoth(state) ? dtKeepBoth : null} onUndo={dtLine.kind === "both" ? dtOne : dtUndo.length ? dtBack : null} onClose={closeDt} /> };
+    if (dishMiss.length && !missShut && !stepTyping && !waterOut) return { at: wrote ? "steps" : "foods", el: <DishLine text={say(wrote ? "dishWrote" : "dishMissing")} ask={missingWords(dishMiss)} onClose={() => setMissShut(true)}>
+      <button type="button" className="pill pill-small dish-add" onClick={addDish}>{w("recipe.addToFoods")}</button></DishLine> };
+    return null;
+  })();
   // a food of its own waits for its grams before the recipe is kept
   const dtWaits = () => { const it = state.items.find((i) => dtFresh.includes(i.id) && !(i.grams > 0)); if (it) { setDtNeed(it.food.name); return true; } return false; };
   const t = aggregate(items);
@@ -1523,7 +1597,7 @@ export function JourneyScreen(p: AppApi) {
   // DT127: a food read from a photo of the meal is part of the dish (oil in a dressing, butter in a sauce), so C6 lets it be
   // DT364 B: olive oil in a recipe with steps is an ingredient of it, no warning
   // DT380 (0.4.16, AC9): a food inside a recipe on the plate is part of that dish (the olive oil of a tzatziki)
-  const ingredientsOn = stepsOn ? [] : items.filter((i) => !i.dish && !i.optional && !i.est && !state.photo && isIngredient(i.food));
+  const ingredientsOn = stepsOn ? [] : items.filter((i) => !i.dish && !i.optional && !i.est && !i.season && !state.photo && isIngredient(i.food));
   const [dishKept, setDishKept] = useState<string>("");
   // DT93: after Fit, when the foods cannot reach the target within their portions, three ways out
   const fitShort = !!fit && fit.id !== null && pd !== null && pdRef !== null && pd < pdRef - 0.05 && !imported;
@@ -1599,7 +1673,7 @@ export function JourneyScreen(p: AppApi) {
     setPlateDraft("working");
     draftSteps(plateMealNow(), { library: state.foods.map((f) => f.name), equipment: equipmentOf(p.personal), kitchens: p.personal.kitchens ?? [], tastes: tasteForReq(p.personal.tasteChips, state.preferences) })
       .then((d) => {
-        if (d.ok) { setPlateSteps({ steps: d.steps, sig, foods: foodsSig(items), its: structuredClone(items), ...(d.moves ? { moves: d.moves } : {}) }); setPlateDraft(""); }
+        if (d.ok) { setPlateSteps({ steps: d.steps, sig, foods: foodsSig(items), its: structuredClone(items), ...(d.moves ? { moves: d.moves } : {}) }); setPlateDraft(""); if (p.rbOn) { setWrote(true); setMissShut(false); } }
         else { const f = d as { why: string; cannot?: boolean }; setPlateDraft(f.cannot ? f.why : w("make.draftFailedWrite", { why: f.why })); }
       })
       .catch((e: any) => setPlateDraft(e?.message || w("make.couldNotAnswerAgain")));
@@ -2677,11 +2751,11 @@ export function JourneyScreen(p: AppApi) {
           const noPart = items.filter((i) => !i.part), noPartOpts = opts.filter((o) => !o.part);
           // C52 (DT150, 0.2.131, board Stories102): a cooked plate of your own with no parts asks once whether it is one dish, with the
           // parts suggested; grouped, Fit keeps each part's proportions and the steps go part by part
-          const sugg = !dishes && !partsMode && !imported && !rec && plateParts.length === 0 && items.length >= 3 && plateWhen !== "past" && dishNo !== foodsSig(items) && items.some((i) => needsCooking(i.food.name) || bindsADish(i.food)) ? suggestParts(items.map((i) => i.food)) : [];
+          const sugg = !dishes && !partsMode && !imported && !rec && plateParts.length === 0 && items.length >= 3 && plateWhen !== "past" && dishNo !== foodsSig(items.filter((i) => !i.season)) && items.some((i) => needsCooking(i.food.name) || bindsADish(i.food)) ? suggestParts(items.filter((i) => !i.season).map((i) => i.food)) : [];
           const nameOf = (id: string) => cookName(items.find((i) => i.food.id === id)?.food.name ?? "").short.split(/[,(]/)[0].trim().toLowerCase();
           const groupIt = () => setState((st) => ({ ...st, items: st.items.map((i) => { const g = sugg.find((x) => x.ids.includes(i.food.id)); return g ? { ...i, part: g.part } : i; }) }));
           return (<>
-            {sugg.length > 0 && (
+            {sugg.length > 0 && !dishLine && (
               <div className="one-dish" role="group" aria-label={w("make.isThisOneDish")}>
                 {/* DT213 (0.3.74): his question, his reason inside it */}
                 <ChefLine text={say("oneDish")} />
@@ -2689,7 +2763,7 @@ export function JourneyScreen(p: AppApi) {
                 <div className="button-row">
                   <button type="button" className="pill pill-small pill-primary" onClick={() => { groupIt(); log("parts", { how: "suggested" }); }}>{w("plate.groupLikeThis")}</button>
                   <button type="button" className="pill pill-small" onClick={() => { groupIt(); setPartsMode(true); }}>{w("plate.changeParts")}</button>
-                  <button type="button" className="pill pill-small" onClick={() => setDishNo(foodsSig(items))}>{w("plate.separateFoods")}</button>
+                  <button type="button" className="pill pill-small" onClick={() => setDishNo(foodsSig(items.filter((i) => !i.season)))}>{w("plate.separateFoods")}</button>
                 </div>
               </div>
             )}
@@ -2702,8 +2776,7 @@ export function JourneyScreen(p: AppApi) {
               : <div className="foods-row"><b className="foods-row-h">{w("plate.foodsRow", { n: items.length })}</b>
                   {!dishes && items.length + opts.length >= 2 && <button type="button" className="pill pill-small pill-action pt-open" onClick={() => setPartsMode(true)}>{plateParts.length ? w("plate.editParts") : w("plate.groupIntoParts")}</button>}</div>)}
             {partsMode && <small className="muted pt-line">{w("plate.choosePart")}</small>}
-            {dtOn && dtLine && !partsMode && <ChangeLine line={dtLine} after={items} serves={state.makes?.n ?? 1} oneWord={state.makes ? unitWord(state.makes.unit, 1, ONE.s) : w("recipe.portion")} followed={dtLine.kind === "both" ? null : dtFollowed}
-              onBoth={dtLine.kind === "in" && canKeepBoth(state) ? dtKeepBoth : null} onUndo={dtLine.kind === "both" ? dtOne : dtUndo.length ? dtBack : null} onClose={() => setDtShut(true)} />}
+            {dishLine?.at === "foods" && !partsMode && dishLine.el}
             {/* DT308 Release 2 (0.3.155, board Stories236, DT308.3): a dish is one row with its name and weight; its foods stand under it */}
             {dishTitle && !dishes && !grouped && !partsMode && <div className="dish-one"><b>{dishTitle}</b><small>{fmt(items.reduce((n, i) => n + i.grams, 0), 0)} g</small></div>}
             <div className={`rows${dishTitle && !dishes && !grouped && !partsMode ? " dish-foods" : ""}`}>
@@ -2755,8 +2828,11 @@ export function JourneyScreen(p: AppApi) {
             steps opens the first row to type. Under each step + Add a step and + Photo (AC11); Draft the steps with Chef Mealan
             shows once the first row is open, as under an empty step before */}
         {rbOn && step === "in" && (
-          <section className="card mk-card plate-steps rb-steps" aria-label={w("make.steps")}>
+          <section className="card mk-card plate-steps rb-steps" aria-label={w("make.steps")} onFocus={(e) => { if ((e.target as HTMLElement).classList.contains("st-field")) setStepTyping(true); }}
+            onBlur={(e) => { const box = e.currentTarget; window.setTimeout(() => { if (!box.contains(document.activeElement) || !(document.activeElement as HTMLElement | null)?.classList.contains("st-field")) setStepTyping(false); }, 600); }}>
             <b>{w("make.steps")}</b>
+            {/* DT391 (AC8): steps he has just written use what Foods does not have: his line stands here, over them */}
+            {dishLine?.at === "steps" && dishLine.el}
             {!stepsOn && !stepsOpen && plateDraft !== "working" ? (
               <div className="rb-steps-ph">
                 <span className="rb-ph-say">{w("rbuild.stepsGoHere")}</span>

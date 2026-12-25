@@ -4,6 +4,7 @@
 // saving, one line says what changed for one portion, and Undo takes the last change back.
 import type { Food, Ingredient } from "./pilot";
 import { aggregate, density } from "./pilot";
+import { getLang, locOf } from "./lang";
 
 export type SwapWay = "energy" | "weight";
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -27,7 +28,7 @@ export function swapChoices(old: Pick<Ingredient, "grams" | "food">, f: Pick<Foo
   return sameKind(old.food, f) ? [energy, weight] : [weight, energy];
 }
 
-const g = (n: number) => `${Math.round(n).toLocaleString("en-US")} g`;
+const g = (n: number) => `${Math.round(n).toLocaleString(locOf(getLang()))} g`;
 // what changed between the recipe as saved and as edited, for one portion; null when nothing did
 export function changeOf(before: Ingredient[], after: Ingredient[], serves: number) {
   const on = (l: Ingredient[]) => l.filter((i) => i.grams > 0);

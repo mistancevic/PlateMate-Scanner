@@ -2,7 +2,7 @@
 // voice or by tap. Everything here runs on the phone: the browser's own speech recognition and the phone's own voice. Nothing
 // goes to Gemini. This file is the part without a screen: what a step's timer is, what was said, how much of a food.
 import type { Ingredient, StepMoves } from "./pilot";
-import { TOKEN, stepText, shortName } from "./steps";
+import { TOKEN, stepText, shortName, waterOut } from "./steps";
 import { w, wn } from "./words";
 
 // a timer from the step's own words: "for 12 minutes", "6 to 8 minutes" (the first, to check early), "1 hour", "30 seconds"
@@ -235,7 +235,7 @@ export function movesFromDraft(moves: unknown, draftSteps: string[], items: Ingr
     const ms = mv.map((x) => String(x ?? "").replace(/\s+/g, " ").trim()).filter(Boolean);
     const want = new Set([...st.matchAll(/\{(\d+)\}/g)].map((m) => m[1]));
     const got: string[] = [];
-    for (const m of ms) { const ns = [...m.matchAll(/\{(\d+)\}/g)].map((x) => x[1]); if (ns.length > 1) return null; got.push(...ns); if (/\b\d+\s?(g|grams?|kg|ml)\b/i.test(m.replace(/\{\d+\}/g, " "))) return null; }
+    for (const m of ms) { const ns = [...m.matchAll(/\{(\d+)\}/g)].map((x) => x[1]); if (ns.length > 1) return null; got.push(...ns); if (/\b\d+\s?(g|grams?|kg|ml)\b/i.test(waterOut(m.replace(/\{\d+\}/g, " ")))) return null; }
     if (got.some((n) => !want.has(n)) || [...want].some((n) => !got.includes(n))) return null;
     return ms.map((m) => m.replace(/\{(\d+)\}/g, (_, n: string) => token(items[Number(n) - 1])));
   });

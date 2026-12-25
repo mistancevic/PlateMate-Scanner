@@ -88,7 +88,7 @@ C36. A side Chef Mealan names goes with the dish by the same rules as every offe
 
 C40. A plate with a food you cook gets steps, never the bowl ways. A food you cook: one whose name says raw, dry or uncooked, flour (a batter or a dough), or a raw egg (DT216). The bowl ways (All in one, Topped, Protein first) are for ready foods only, such as skyr with fruit. A recipe that kept bowl steps from an earlier save gets Chef Mealan's steps the next time it is made on the Plate; Lock the recipe keeps them. Code: `cookedFood` and `needsCooking` in src/cookWords.ts, the Plate.
 
-C41. Chef Mealan writes the method: three to eight steps, in the order a cook works, what to prepare first, the heat, the time, how to tell it is done, how to serve. Heat in °C, time in minutes. One or two short sentences per step, second person. Chef Mealan: /api/steps in server.ts.
+C41. Chef Mealan writes the method: three to eight steps, in the order a cook works, what to prepare first, the heat, the time, how to tell it is done, how to serve. Heat in °C, time in minutes. One or two short sentences per step, second person. Water that stays in the dish and is not in the foods is written with its amount (1 litre of water); water poured off has none (DT391, 0.4.26). One step written again without a food that is out keeps its order, heat and times: /api/step. Chef Mealan: /api/steps in server.ts.
 
 C42. The steps name every food of the recipe and no other, except salt, pepper, water and what For cooking names. Never an amount in the words: the app shows each food's amount from the recipe, so the steps follow a swap or a change of grams. A draft that breaks this goes back once with why. Code: `fromDraft` in src/steps.ts.
 

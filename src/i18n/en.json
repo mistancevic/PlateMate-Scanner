@@ -5632,6 +5632,16 @@
   "recipe.forCookingNotCounted": "For cooking, not counted:",
   "recipe.sarmasPlaceholder": "sarmas",
   "recipe.keepBoth": "Keep both",
+  "recipe.addToFoods": "Add to Foods",
+  "recipe.changeStep": "Change step {n}",
+  "recipe.missWater": "Water",
+  "recipe.missSalt": "Salt",
+  "recipe.missPepper": "Pepper",
+  "recipe.missMl": "{food}, {n} ml",
+  "recipe.missLitres": {
+    "one": "{food}, {n} litre",
+    "other": "{food}, {n} litres"
+  },
   "recipe.changedToday": "Changed today",
   "recipe.partName": "the name",
   "recipe.partSteps": "the steps",
