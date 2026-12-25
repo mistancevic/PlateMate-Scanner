@@ -98,9 +98,10 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 - Coach Milan, 12:46: organize the boards like a Kanban, with a page only for brainstorming, and archive later. 12:50: Yes to four pages. The rule stands in the starter prompt.
 - Made by design/boards/pages.py from docs/backlog.json: state, where (the page), step (in progress), ask and askOpen (the small card). To move a ticket: change these, run pages.py and genKanban.py (CANVAS_DIR=/home/claude/canvas2/project KANBAN_H=5420, measure it), publish canvas.json, Kanban.dc.html and new Card files. pages.py gives every board its place, so no next free y any more.
-- In progress: DT391 (Drawing). To do: DT390. Done: DT397, B189. Brainstorm: DT393, DT392, DT381, DT375, B185, DT384, DT396, DT356, DT388, DT389, CR1a, PR1, OP8, OP9, DT354.
+- In progress: DT391 (Drawing). To do: DT390. Done: DT397, B189. Brainstorm: DT393, DT392, DT381, DT375, B185, DT384, DT396, DT356, DT388, DT389, CR1a, PR1, OP8, OP9, DT354, and DT398.
 - The Kanban's column Next is now Brainstorm and To do, the same tickets as on the pages. DT322, DT344, EV1, DT270 and DT362 went from Next to Later, as the agreed order says. CR1a's drawing moved from Later and parked to Brainstorm, because he had put it in Next on 26 November.
 - 13:04: Preview #134 and #135 failed on 0.4.25. Cause: the version bump had also changed iconv-lite from 0.4.24 to 0.4.25 in package-lock.json, a version that does not exist, so npm ci stopped in the Docker build. Put back; scripts/clean-build.sh builds from a clean copy and is a release step now. Nothing was deployed by the two failed runs.
+- 17:36: his phone shows Version 0.4.25 · 7a4e190, after a fresh start. 17:37: DT398 opened in Brainstorm (his Yes): Chef Mealan says when a newer version is there.
 - No app code changed; main is still 0.4.25.
 
 ### State, 25 December 2026, 11:21 (DT397 built: 0.4.25 is merged into main; next is DT391)

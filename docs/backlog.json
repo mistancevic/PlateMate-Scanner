@@ -418,6 +418,24 @@
       ]
     },
     {
+      "id": "DT398",
+      "title": "Chef Mealan says when a newer version is there",
+      "epic": "trust",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When a newer version of the app is live, I want Chef Mealan to tell me and load it with one tap, so that I use what is fixed and do not report what is already solved.",
+      "why": "Coach Milan, 25 December 2026, 16:43 to 17:37: his phone showed 0.4.24 for hours after 0.4.25 was live; it came only after the app was started fresh. Nothing in the app says that a newer version is there. 17:37: yes, open it.",
+      "ask": "Where does the line stand, and when does it wait: while I cook, while I type, or also while something is not sent to the account yet?",
+      "askOpen": [
+        "The app loads a new version only when it starts fresh. An app left open can stay on the old one for days.",
+        "The site already answers which version is live (/api/version). The app would ask when I come back to it.",
+        "Loading deletes nothing stored on the phone. It must wait until everything is saved."
+      ],
+      "open": [
+        "Not drawn. No Go yet. Checks at least Middle; Full if it touches how the app saves before it loads."
+      ]
+    },
+    {
       "id": "DT381",
       "title": "Today by job: Did you eat it?, To do, Eaten",
       "epic": "plate",
