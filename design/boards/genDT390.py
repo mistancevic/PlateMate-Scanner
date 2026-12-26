@@ -65,4 +65,4 @@ t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "DT390 " + tk["title"],
   "One topic. Redrawn on 26 December 2026 on main 0.4.27. Every picture is the real app; what does not exist yet is set in. Checks: Full. Waits for your Go.",
-  W, end + 40, legend("Left: the rule and the model's text. Right: as it is, then the new flows. Bottom: the criteria."))
+  W, end + 20, legend("Left: the rule and the model's text. Right: as it is, then the new flows. Bottom: the criteria."))
