@@ -1,64 +1,74 @@
 {
  "id": "DT390",
  "title": "The plate I leave",
- "short": "A plate I leave waits in Saved for later on the empty Plate, not in My recipes. It never runs out, and a removed one comes back with Undo",
+ "short": "All my plates are in one place, Plates, in the top bar. A plate I leave waits there, not in My recipes, and never runs out",
  "rel": "Moved out of DT385 on 21 December 2026. Split on 26 December, 17:19: one ticket, one topic. One release, 0.4.28. No Go yet",
- "story": "When I leave a plate before I finish it, I want it to wait in one place until I come back or remove it, so that nothing I make gets lost.",
+ "story": "When I leave a plate before I finish it, I want to find it again in one place, with one tap, so that nothing I make gets lost.",
  "ac": [
   {
    "id": "AC1",
-   "title": "I start another plate",
-   "text": "Given foods on the Plate in no slot, when I tap + New, then the Plate is empty and the plate I left stands in Saved for later as a card, with the ✕ in its top right corner and Continue alone at the bottom right; Continue brings it back as it was (2a to 2c, 3d)"
+   "title": "One place",
+   "text": "Given foods on the Plate, when I look at the top bar, then Plates stands left of the menu with the number of my plates, the open one included; with no plate it is not there (2a, 2c)"
   },
   {
    "id": "AC2",
-   "title": "Something else comes",
-   "text": "Given foods on the Plate in no slot, when a meal, a recipe, a photo or Chef Mealan's idea comes there, then my plate waits in Saved for later and one short line says so; Put them together brings it next to the new one and takes it out of the list (3b)"
+   "title": "The sheet",
+   "text": "Given one plate or more, when I tap Plates, then the sheet shows all of them, the open one first and marked, the newest after it, each with its photo or its place and a ✕ at the end (2b, 4b)"
   },
   {
    "id": "AC3",
-   "title": "A plate in a slot",
-   "text": "Given a plate in a slot, when I tap + New or something else comes, then it stays in its slot, and no second one stands in Saved for later (3c)"
+   "title": "I start another plate",
+   "text": "Given foods on the Plate in no slot, when I tap + New plate, then the Plate is empty and the plate I left is in Plates; a tap on it brings it back as it was (2b to 2e)"
   },
   {
    "id": "AC4",
-   "title": "Not in My recipes",
-   "text": "Given a plate I leave, in either way, when I open Recipes, then My recipes has nothing new"
+   "title": "Something else comes",
+   "text": "Given foods on the Plate in no slot, when a meal, a recipe, a photo or Chef Mealan's idea comes there, then my plate waits in Plates and one short line says so; Put them together brings it next to the new one and takes it out of the list (3b)"
   },
   {
    "id": "AC5",
-   "title": "More than one",
-   "text": "Given up to three plates, when the Plate is empty, then all of them show with no extra tap; from the fourth on, the newest three show and Show all opens the rest (4a, 5a, 5b)"
+   "title": "A plate in a slot",
+   "text": "Given a plate in a slot is open, when I open Plates, then it stands there with its slot and no ✕; when I open another one, it stays in its slot and leaves the list (3c, 3d)"
   },
   {
    "id": "AC6",
    "title": "I switch",
-   "text": "Given three plates in Saved for later, when I tap Continue on one, then only that one is on the Plate and the other two wait; when I then tap + New, all three are in the list, the one I left first (6a to 6c)"
+   "text": "Given three plates, when I tap one that waits, then the sheet closes, that plate is open, and the one I had waits in Plates with all it had (4a to 4c)"
   },
   {
    "id": "AC7",
-   "title": "Nothing runs out",
-   "text": "Given plates or an open cook in Saved for later, when 7 days pass or a ninth one comes, then all are still there"
+   "title": "I remove one",
+   "text": "Given a plate in Plates, when I tap its ✕, then a line with Undo stands in its place until I close the sheet, and Undo brings the plate back with all it had; the same for the open one (5a, 5b)"
   },
   {
    "id": "AC8",
-   "title": "Undo",
-   "text": "Given a plate in Saved for later, when I tap its ✕, then a line with Undo stands in its place until I leave the Plate, and Undo brings the plate back with all it had (4a, 4b)"
+   "title": "Many, and none runs out",
+   "text": "Given nine plates or more, or 7 days gone by, when I open Plates, then all are there, the list scrolls and + New plate stays in sight (6a)"
   },
   {
    "id": "AC9",
-   "title": "What was stored stays",
-   "text": "Given an account stored by 0.4.27, when this version opens it, on one phone and on two, then every recipe, meal, plate and saved plate is there with all it had"
+   "title": "A dish I cook",
+   "text": "Given a dish I started to cook, when I start another one, then the first is in Plates, and a tap goes on with its cooking (6a)"
   },
   {
    "id": "AC10",
-   "title": "Closed and opened",
-   "text": "Given a plate I just left, when I close the app and open it again, or open a second phone, then it is in Saved for later"
+   "title": "Not in My recipes",
+   "text": "Given a plate I leave, in either way, when I open Recipes, then My recipes has nothing new"
   },
   {
    "id": "AC11",
+   "title": "What was stored stays",
+   "text": "Given an account stored by 0.4.27, when this version opens it, on one phone and on two, then every recipe, meal and plate is there with all it had, and what was in Saved for later is in Plates"
+  },
+  {
+   "id": "AC12",
+   "title": "Closed and opened",
+   "text": "Given a plate I just left, when I close the app and open it again, or open a second phone, then it is in Plates"
+  },
+  {
+   "id": "AC13",
    "title": "Three languages",
-   "text": "Given Srpski and German at 360 px, when the new lines show, then every word fits; where the tag is too long for + New beside it, the tag ends with three dots"
+   "text": "Given Srpski and German at 360 px, when the new lines show, then every word fits; where the tag is too long for Plates beside it, the tag ends with three dots"
   }
  ],
  "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, a new walkthrough for the criteria with the app closed and opened after each write, and one on an account in memory with two phones, because it changes where a plate is stored. The checks cannot show your real account. That is for your phone, on Preview.",
@@ -70,11 +80,11 @@
   "A meal in a slot is one meal (DT386)."
  ],
  "details": [
-  "Coach Milan, 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there. 26 December, 17:17: one ticket, one topic.",
-  "Today Saved for later drops a plate after 7 days, and the ninth one too, with no word. Both limits go, for plates and for open cooks.",
-  "The saved plate's card follows docs/rules/design.md (D2, D8, D9, D10); the walkthrough measures the ✕ and the button in their corners.",
+  "Coach Milan, 26 December, 23:35: Saved for later on the empty Plate is not easy to follow. 23:42: yes to one place for all plates.",
+  "The sheet is the app's own (meal-sheet, the rows of Plan it), not a new look.",
+  "Today a plate is dropped after 7 days, and the ninth one too, with no word. Both limits go, for plates and for dishes I cook.",
   "The ✕ takes one tap, because Undo replaces the second tap of today.",
-  "A long list must not fill the account's document, so the build stores the saved plates so that they do not grow it.",
-  "A second phone on an older version still drops saved plates after 7 days, until it has updated itself."
+  "A long list must not fill the account's document, so the build stores the plates so that they do not grow it.",
+  "A second phone on an older version still drops plates after 7 days, until it has updated itself."
  ]
 }

@@ -50,7 +50,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT390, The plate I leave. It is redrawn on 0.4.27 with one topic (board Stories343, page In progress) and waits for my Go. Ask "Go on DT390?". After my Go the product model changes first (3.14, the text is on the board), then the code. Checks Full.
+Next: DT390, The plate I leave. It is redrawn on 0.4.27: one place for all plates, the button Plates in the top bar and its sheet (board Stories343, page In progress) and waits for my Go. Ask "Go on DT390?". After my Go the product model changes first (3.14, the text is on the board), then the code. Checks Full.
 
 After DT390: DT399 (the old Drafts in My recipes) and DT400 (a recipe changed for one meal), both cut out of DT390 on 26 December, small cards in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
@@ -94,7 +94,15 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 26 December 2026, 23:45 (main is 0.4.27; DT390 has row 6, waits for Go)
+## State, 26 December 2026, 23:55 (main is 0.4.27; DT390 redrawn: one place for all plates, waits for Go)
+
+- Coach Milan, 23:35: the block Saved for later on the empty Plate is weird and not easy to follow. I sketched one place for all plates; 23:42: yes.
+- DT390 now (Stories343): a button Plates with the number of plates in the Plate's top bar, left of the menu. A tap opens the app's own sheet (meal-sheet, the rows of Plan it) with all plates, the open one marked. A tap on a plate opens it and closes the sheet. ✕ with Undo until the sheet closes. + New plate in the sheet. With no plate the button is not there. A plate in a slot has no ✕ there and leaves the list when another one opens.
+- This replaces what the states below say about Saved for later, + New, Continue and Show all. Gone from the board: that block and its cards. The word Saved for later goes from the app's messages too (en.json: make.savedForLater, app.oldSavedForLater, app.savedForLaterTop, app.plateSavedForLater, dish.savedForLater, plate.plusOtherLine, recipe.savedForLaterOnThe).
+- 13 criteria, checks Full, release 0.4.28. Product model 3.14 on the board: Plates (new), Saved, New plate, R11.
+- DT390's Full run also covers the full run owed for 0.4.27 (told to him, 23:33).
+
+### State, 26 December 2026, 23:45 (main is 0.4.27; DT390 has row 6, waits for Go)
 
 - Coach Milan, 23:30: ok, the plates that wait show only on the empty Plate. Board: row 6, I switch from one plate to another (Continue, then + New); AC6 I switch, 11 criteria now. Pictures of rows 2 to 6 are one phone screen high, so the board stays under 8000.
 - He asked where the ones that started are. Started plates: Saved for later. A dish started to cook (Prepare it): Today, with Go on; a second cook sends the first to Saved for later. No change to that in DT390, the cook only gets the same card.
