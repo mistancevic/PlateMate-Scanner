@@ -8,7 +8,7 @@
   {
    "id": "AC1",
    "title": "I start another plate",
-   "text": "Given foods on the Plate in no slot, when I tap + New, then the Plate is empty and the plate I left stands in Saved for later; Continue brings it back as it was (2a to 2c)"
+   "text": "Given foods on the Plate in no slot, when I tap + New, then the Plate is empty and the plate I left stands in Saved for later as a card, with the ✕ in its top right corner and Continue alone at the bottom right; Continue brings it back as it was (2a to 2c)"
   },
   {
    "id": "AC2",
@@ -28,7 +28,7 @@
   {
    "id": "AC5",
    "title": "More than one",
-   "text": "Given up to three plates, when the Plate is empty, then all of them show with no extra tap; from the fourth on, the newest three show and Show all opens the rest (4a, 4c, 4d)"
+   "text": "Given up to three plates, when the Plate is empty, then all of them show with no extra tap; from the fourth on, the newest three show and Show all opens the rest (4a, 5a, 5b)"
   },
   {
    "id": "AC6",
@@ -67,6 +67,7 @@
  "details": [
   "Coach Milan, 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there. 26 December, 17:17: one ticket, one topic.",
   "Today Saved for later drops a plate after 7 days, and the ninth one too, with no word. Both limits go, for plates and for open cooks.",
+  "The saved plate's card follows docs/rules/design.md (D2, D8, D9, D10); the walkthrough measures the ✕ and the button in their corners.",
   "The ✕ takes one tap, because Undo replaces the second tap of today.",
   "A long list must not fill the account's document, so the build stores the saved plates so that they do not grow it.",
   "A second phone on an older version still drops saved plates after 7 days, until it has updated itself."

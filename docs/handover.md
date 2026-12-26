@@ -38,6 +38,7 @@ How we work:
 - Every handover goes to docs/handover.md in the repo and to this Project as claude/chef-mealan-handover-<date>-<what>.md, a new file name each time.
 - Draw is for design, Go is for code. Never take an unclear word of mine as a Go: ask "Go on <id>?". The product model changes only with my Go on a board that shows its new text; then the model is written first, then code.
 - One ticket, one topic (26 December, 17:17). More flows and cases of the same topic are fine, different topics are not. Languages are a check in the criteria, not a drawing; a language that breaks a screen gets its own marked row.
+- Before you show me a board, check every block on it against docs/rules/design.md, also a block the app has already (26 December, 19:25).
 - Design rules I set: a call to action sits on the right; in a message box the words and the ✕ share the first row and a next step stands alone on its own row, on the right; photos wherever possible; a call to action is never shrunk into a link; what I do in one place I undo in that place; no new label without proposing it.
 - After each change, say what changed and what did not. Run a full run at the end of a day when lighter runs were merged.
 - Git: add files by name, never git add -A, never git stash. node_modules is a tracked symlink: never commit it. Tags are local; keep docs/versions.md.
@@ -93,7 +94,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 26 December 2026, 17:25 (main is 0.4.27; DT390 split, one topic, waits for Go)
+## State, 26 December 2026, 19:32 (main is 0.4.27; DT390 redrawn by the design rules, waits for Go)
+
+- Coach Milan, 19:25: the block Saved for later on the board broke the design rules (I had copied today's block from the app and not checked it). The ✕ belongs in the top right corner, Continue at the bottom right. And more than three plates is another case, so its own row.
+- Redrawn (Stories343): each saved plate is a card of its own: its photo or the photo's place on the left, the ✕ in the top right corner, Continue alone at the bottom right. Row 4: I remove one. Row 5: more than three wait. The messages name no plate (This plate is removed. The plate you had here waits in Saved for later, on the empty Plate.).
+- Before a board is shown: check every block on it, also one that exists in the app, against docs/rules/design.md.
+- 3b: the ✕ of Chef Mealan's message stays as it is until DT392 moves it in all his messages.
+
+### State, 26 December 2026, 17:25 (main is 0.4.27; DT390 split, one topic, waits for Go)
 
 - Coach Milan, 17:17: the board mixed topics; one ticket, one topic. 17:19: yes to the split.
 - DT390 is now The plate I leave: board Stories343, H 6756, ticketDT390.json (10 criteria), shotDT390.cjs. Two flows: I tap + New, or something else comes on the Plate. One release, 0.4.28, checks Full.
