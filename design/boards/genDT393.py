@@ -21,7 +21,7 @@ t.card("The Plate's tag says where it counts", [
     ["In a slot of another day", "Dinner, Thu 19"]])),
   ("Why no tag in no slot", "The Plan block under the name already says it: Pick a day and a time slot, and it counts there. One place says it, once."),
   ("Why it helps in a slot", "The top bar stays when I scroll. So I see where my changes count while I add foods, and one tap opens Plan it."),
-  ("The product model changes", "R9, version 3.13, written first after your Go:<br><br><b>The tag at the top says where the plate counts: its time slot and its day (Dinner, today). A tap on it opens Plan it. A plate in no slot has no tag.</b><br><br>And the word <b>My recipe, New</b> goes from the list of words. In its place: <b>Tag of the Plate</b>: the slot and the day where the plate counts."),
+  ("The product model changes", "R9, version 3.13, written first:<br><br><b>The tag at the top says where the plate counts: its time slot and its day (Dinner, today). A tap on it opens Plan it. A plate in no slot has no tag.</b><br><br>And the word <b>My recipe, New</b> goes from the list of words. In its place: <b>Tag of the Plate</b>: the slot and the day where the plate counts."),
   ("What R9 says today", "The tag at the top says where my changes go: My recipe while I edit one of mine, New for everything else. (3.6.) It was never built, and Recipe builder has its own screen since 3.10."),
   ("New words", "None. The slots and the days have their words in all three languages."),
 ])
@@ -50,8 +50,8 @@ y = t.row(y, 3, "Another day, a meal that has passed, 360 px", "", [
   ("d", "n-3d", "German, 360 px", "new", N + "the longest one. It fits.")],
   ["", "", ""])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1100")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.27.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Built as 0.4.27.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "700")))
 write(t, sys.argv[1], "DT393 " + tk["title"],
-  "Drawn on 25 December 2026 on main 0.4.26. Every picture is the real app; only the tag's words are changed in the new screens. Checks: Middle. Waits for your Go.",
+  "Drawn on 25 December 2026 on main 0.4.26. Every picture is the real app; only the tag's words are changed in the new screens. Checks: Middle. Built as 0.4.27, merged into main.",
   W, end + 40, legend("Left: the rule and the model's text. Right: as it is, then the new flow. Bottom: the criteria."))

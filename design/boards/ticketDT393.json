@@ -2,7 +2,7 @@
  "id": "DT393",
  "title": "The Plate's tag says where the plate counts, not Draft",
  "short": "The tag beside Plate names the time slot and the day where the plate counts. A plate in no slot has no tag. The word Draft goes",
- "rel": "Opened 21 December 2026, 15:13. Drawn 25 December on main 0.4.26. One release, 0.4.27. No Go yet",
+ "rel": "Opened 21 December 2026, 15:13. Drawn 25 December on main 0.4.26. Go 26 December 2026, 16:14. Built as 0.4.27, merged into main",
  "story": "When I build a plate, I want the top of the Plate to tell me the truth about it, so that after a long build, with steps written and the recipe kept in My recipes, I am not told it is a Draft.",
  "ac": [
   {
