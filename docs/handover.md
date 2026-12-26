@@ -48,7 +48,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT390, My recipes holds only what I keep (board Stories343, page To do). It is drawn on an older version: check it on 0.4.27 first, show me, then ask "Go on DT390?".
+Next: DT390, My recipes holds only what I keep. It is redrawn on 0.4.27 (board Stories343, page In progress) and waits for my Go. Ask "Go on DT390?". After my Go the product model changes first (3.14, the text is on the board), then the code. Checks Full.
 
 After DT390: DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
@@ -92,7 +92,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 26 December 2026, 16:36 (DT393 built: 0.4.27 is merged into main; next is DT390)
+## State, 26 December 2026, 17:00 (main is 0.4.27; DT390 redrawn, waits for Go)
+
+- DT390 is redrawn on 0.4.27: board Stories343, one part now, canvas page In progress; ticketDT390.json (10 criteria), shotDT390.cjs. One release, 0.4.28, checks Full.
+- Scope: a plate I leave waits in Saved for later, not in My recipes; + in the Plate's top bar; no 7 days and no eight plates limit; one short line in place of the message of five; the word Draft goes, the old Drafts stay as normal items; nothing is added to My recipes by itself.
+- Left the ticket: No tag (built in DT393), a change to a meal in a slot (built in DT386), the second line with Undo after a change (told to him).
+- Product model 3.14 is on the board: Saved, Saved for later (new), New plate, R6, R11.
+- For the build: src/cooking.ts tidyCooks drops after 7 days, slice(0, 8) stands in three places (cooking.ts twice, onePlate.ts); keepPlate and startNew in onePlate.ts make the Draft; planPlate in JourneyScreen.tsx writes a plate with a photo into My recipes when it is planned; state.later lies in the account's main document, so a list with no limit must not grow it; words made of the library's names stay.
+- The full run on 0.4.27 is still to do: end of the day.
+
+### State, 26 December 2026, 16:36 (DT393 built: 0.4.27 is merged into main; next is DT390)
 
 - 0.4.27 (DT393), merge 426a902a4d, Go 16:14. Product model 3.13: R9 and the word Tag of the Plate, written first.
 - The tag beside Plate says the slot and its day (Dinner, today). In no slot, or with no food, there is no tag. plateTag in src/plateStatus.ts makes the words; inMealNow in App.tsx says where the plate stands.

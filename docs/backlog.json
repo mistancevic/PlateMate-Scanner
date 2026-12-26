@@ -374,15 +374,17 @@
       "id": "DT390",
       "title": "My recipes holds only what I keep",
       "epic": "plate",
-      "state": "next",
+      "state": "progress",
       "story": "When I leave a plate or change a recipe for one meal, I want My recipes to hold only what I put there, and nothing I make to get lost, so that I find my recipes and my plates.",
       "why": "Coach Milan, 21 December 2026, 10:08: rows 11, 12 and 13 of DT385 may be moved out as a separate ticket; DT385 is already a big one. The rule is his of 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there.",
       "open": [
+        "Redrawn 26 December 2026 on main 0.4.27 (Coach Milan, 16:50: let me know the scope and when the drawing is ready). Left the board: No tag (built in DT393), and the second line with Undo after a change (the line under the name says it before). Checks Full. No Go yet.",
         "0.4.21 (DT386): a meal opened from its slot leaves no Draft any more. The Drafts that earlier double openings left are still in My recipes; what happens to them is this ticket.",
         "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
       ],
       "board": "Stories343",
-      "where": "To do"
+      "where": "In progress",
+      "step": "Waits for your Go"
     },
     {
       "id": "DT393",
