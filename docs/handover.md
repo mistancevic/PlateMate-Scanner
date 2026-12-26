@@ -94,7 +94,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 26 December 2026, 19:32 (main is 0.4.27; DT390 redrawn by the design rules, waits for Go)
+## State, 26 December 2026, 23:45 (main is 0.4.27; DT390 has row 6, waits for Go)
+
+- Coach Milan, 23:30: ok, the plates that wait show only on the empty Plate. Board: row 6, I switch from one plate to another (Continue, then + New); AC6 I switch, 11 criteria now. Pictures of rows 2 to 6 are one phone screen high, so the board stays under 8000.
+- He asked where the ones that started are. Started plates: Saved for later. A dish started to cook (Prepare it): Today, with Go on; a second cook sends the first to Saved for later. No change to that in DT390, the cook only gets the same card.
+- The full run on 0.4.27 is still to do.
+
+### State, 26 December 2026, 19:32 (main is 0.4.27; DT390 redrawn by the design rules, waits for Go)
 
 - Coach Milan, 19:25: the block Saved for later on the board broke the design rules (I had copied today's block from the app and not checked it). The ✕ belongs in the top right corner, Continue at the bottom right. And more than three plates is another case, so its own row.
 - Redrawn (Stories343): each saved plate is a card of its own: its photo or the photo's place on the left, the ✕ in the top right corner, Continue alone at the bottom right. Row 4: I remove one. Row 5: more than three wait. The messages name no plate (This plate is removed. The plate you had here waits in Saved for later, on the empty Plate.).

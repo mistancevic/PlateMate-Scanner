@@ -32,26 +32,31 @@
   },
   {
    "id": "AC6",
+   "title": "I switch",
+   "text": "Given three plates in Saved for later, when I tap Continue on one, then only that one is on the Plate and the other two wait; when I then tap + New, all three are in the list, the one I left first (6a to 6c)"
+  },
+  {
+   "id": "AC7",
    "title": "Nothing runs out",
    "text": "Given plates or an open cook in Saved for later, when 7 days pass or a ninth one comes, then all are still there"
   },
   {
-   "id": "AC7",
+   "id": "AC8",
    "title": "Undo",
    "text": "Given a plate in Saved for later, when I tap its ✕, then a line with Undo stands in its place until I leave the Plate, and Undo brings the plate back with all it had (4a, 4b)"
   },
   {
-   "id": "AC8",
+   "id": "AC9",
    "title": "What was stored stays",
    "text": "Given an account stored by 0.4.27, when this version opens it, on one phone and on two, then every recipe, meal, plate and saved plate is there with all it had"
   },
   {
-   "id": "AC9",
+   "id": "AC10",
    "title": "Closed and opened",
    "text": "Given a plate I just left, when I close the app and open it again, or open a second phone, then it is in Saved for later"
   },
   {
-   "id": "AC10",
+   "id": "AC11",
    "title": "Three languages",
    "text": "Given Srpski and German at 360 px, when the new lines show, then every word fits; where the tag is too long for + New beside it, the tag ends with three dots"
   }

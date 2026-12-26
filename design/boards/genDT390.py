@@ -21,6 +21,8 @@ t.card("The plate I leave", [
     ["Something else comes on the Plate", "Saved for later"],
     ["It is in a slot", "In its slot"]])),
   ("How three plates come up", "I left them one at a time. Each time something else came on the Plate, the plate that was there went to wait. The names in rows 4 and 5 are examples."),
+  ("When a plate is open", "Coach Milan, 26 December, 23:30: the plates that wait show only on the empty Plate."),
+  ("A dish I started to cook", "No change: it waits on Today, with Go on. When I start another one, the first goes to Saved for later, and there it gets the same card."),
   ("+ New", "From DT382, 17 December: New plate in the top bar, left of the menu. It was never built. It is only on the Plate. Recipes has its own button, + Add a recipe."),
   ("The card, by the design rules", "Every saved plate is a card of its own. The photo or its place on the left (photos wherever possible), the ✕ in the top right corner, one button alone on its row at the bottom right, white with a border, 44 high (D2, D8, D9, D10). Today's block has the button and the ✕ beside the name; it goes."),
   ("Not in this ticket", "3b: the ✕ of Chef Mealan's message moves up beside his name with DT392, in all his messages at once."),
@@ -61,6 +63,12 @@ y = t.row(y, 5, "Five plates wait", "", [
   ("a", "n-5a", "The newest three", "new", N + "from the fourth on, only the newest three show, so Add foods does not go far down. I tap Show all 5."),
   ("b", "n-5b", "All five", "new", N + "the oldest is from 30 October. Today it is dropped after 7 days.")],
   ["Show all 5"])
+y = t.band(y, "New, case 3: I continue with one, the others wait", 5)
+y = t.row(y, 6, "I switch from one plate to another", "Only one plate is open at a time.", [
+  ("a", "n-6a", "Three plates", "new", "Nothing is open. I tap Continue on Eggs & Oats."),
+  ("b", "n-6b", "Eggs & Oats is open", "new", N + "the other two stay in Saved for later. They do not show here and do not come along. For another plate I tap + New. Chef Mealan's message is today's."),
+  ("c", "n-6c", "All three again", "new", N + "Eggs & Oats is back in the list, first, because I left it last. Now I can continue with another one.")],
+  ["Continue", "+ New"])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1500")) + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.28.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
