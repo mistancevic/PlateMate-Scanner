@@ -99,6 +99,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - Coach Milan, 19:25: the block Saved for later on the board broke the design rules (I had copied today's block from the app and not checked it). The ✕ belongs in the top right corner, Continue at the bottom right. And more than three plates is another case, so its own row.
 - Redrawn (Stories343): each saved plate is a card of its own: its photo or the photo's place on the left, the ✕ in the top right corner, Continue alone at the bottom right. Row 4: I remove one. Row 5: more than three wait. The messages name no plate (This plate is removed. The plate you had here waits in Saved for later, on the empty Plate.).
 - Before a board is shown: check every block on it, also one that exists in the app, against docs/rules/design.md.
+- 19:32: 3c ended on a tap on Continue with no screen after it. Added 3d: Salmon and rice is back on the Plate, the soup stays in Dinner. No row ends on a tap.
 - 3b: the ✕ of Chef Mealan's message stays as it is until DT392 moves it in all his messages.
 
 ### State, 26 December 2026, 17:25 (main is 0.4.27; DT390 split, one topic, waits for Go)

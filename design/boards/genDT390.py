@@ -48,8 +48,9 @@ y = t.band(y, "New, flow 2: something else comes on the Plate", 5)
 y = t.row(y, 3, "I open my dinner while a plate is there", "Salmon and rice is on the Plate. The recipe's page (1c) does not change.", [
   ("a", "n-3a", "The Plan", "same", "I tap Lentil soup, and on its page Change it on the Plate (1c)."),
   ("b", "n-3b", "The Plate", "new", N + "one short line says where my plate waits. Put them together stays, as today. I am done with the soup and tap + New."),
-  ("c", "n-2b", "An empty Plate", "new", "The soup stays in Dinner, so it is not in the list. Salmon and rice waits here. I tap Continue.")],
-  ["Lentil soup, Change it on the Plate", "+ New"])
+  ("c", "n-2b", "An empty Plate", "new", "The soup stays in Dinner, so it is not in the list. Salmon and rice waits here. I tap Continue."),
+  ("d", "n-2c", "It is back", "new", "Salmon and rice is on the Plate as I left it, and out of Saved for later. The soup is still in Dinner.")],
+  ["Lentil soup, Change it on the Plate", "+ New", "Continue"])
 y = t.band(y, "New, case 1: I remove one", 5)
 y = t.row(y, 4, "Three plates wait", "", [
   ("a", "n-4a", "Three plates", "new", N + "up to three show at once, no extra tap. I tap the ✕ of Skyr bowl."),
