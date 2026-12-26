@@ -8,7 +8,7 @@
   {
    "id": "AC1",
    "title": "I start another plate",
-   "text": "Given foods on the Plate in no slot, when I tap + New, then the Plate is empty and the plate I left stands in Saved for later as a card, with the ✕ in its top right corner and Continue alone at the bottom right; Continue brings it back as it was and takes it out of the list (2a to 2c, 3c, 3d)"
+   "text": "Given foods on the Plate in no slot, when I tap + New, then the Plate is empty and the plate I left stands in Saved for later as a card, with the ✕ in its top right corner and Continue alone at the bottom right; Continue brings it back as it was (2a to 2c, 3d)"
   },
   {
    "id": "AC2",
