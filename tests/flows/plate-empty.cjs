@@ -9,6 +9,7 @@
 // AC16 Srpski and German at 360 px. The metric: ways to add on the first screen of an empty plate; taps to some foods of a
 // past meal. Checks at 390 and at 360 px.
 // Changed by DT385 (0.4.20, board Stories340; model 3.10): no save button and no Steps card on the Plate; the Recipe row is its last row.
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const start = require("./plate157.cjs");
 const PORT = "3644";
 (async () => { const h = await start(PORT); const { ok } = h; try {
@@ -58,7 +59,7 @@ const PORT = "3644";
     ok((await box(p).locator(".past-add").innerText()).trim() === "Add 2 foods", "DT372 AC6: the button counts the ticks: Add 2 foods" + at);
     await box(p).locator(".past-add").click(); taps++; await p.waitForTimeout(700);
     let s = await h.st(p);
-    ok(s.items.map((i) => `${i.food.name.split(",")[0]}:${Math.round(i.grams)}`).join() === "Skyr:200,Oats:50" && (await p.locator(".plate-status").innerText()).trim() === "Draft", "DT372 AC6: Skyr and Oats are on the plate with their amounts, and the plate is a Draft" + at);
+    ok(s.items.map((i) => `${i.food.name.split(",")[0]}:${Math.round(i.grams)}`).join() === "Skyr:200,Oats:50" && await p.locator(".plate-status").count() === 0, "DT372 AC6: Skyr and Oats are on the plate with their amounts, and the plate is in no slot, so no tag" + at);
     ok(s.feedback.find((f) => f.id === "e2").meal.items.length === 3, "DT372 AC6: the past meal stays as it is" + at);
     ok(taps === 5, `DT372 metric: taps to some foods of a past meal: ${taps} (0.4.2: no way on the Plate)` + at);
     // ---- AC3: the PD card came; the box stayed open

@@ -2,6 +2,7 @@
 // of my day opens the meal itself: a planned recipe has one page from Today and from the Plan, every other meal opens on the Plate,
 // with no sheet and no copy. A change there is saved in its slot. Rows 3 to 5 of the board, AC1 to AC13. Each meal is opened twice;
 // opening writes nothing; the app is closed and opened after each new write. SHOTS=<dir> keeps pictures.
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const start = require("./plate157.cjs"), CE = require("./cook-eat.cjs"), swipe = require("./swipe.cjs");
 const path = require("node:path");
 const PORT = "3686", DAY = "2026-11-15", NEXT = "2026-11-16", SHOTS = process.env.SHOTS || "";
@@ -30,7 +31,7 @@ const PORT = "3686", DAY = "2026-11-15", NEXT = "2026-11-16", SHOTS = process.en
   let p = await open((sd, pl) => { pl[DAY] = { dinner: meal("Salmon dinner", its(sd, "d", DIN)) }; });
   let was = JSON.stringify(await h.plan(p)); await tapPlan(p, "Salmon dinner"); let t = await h.main(p), s = await h.st(p);
   ok(await p.locator(".sheet").count() === 0 && foods(s) === "Salmon 180, Rice 80", "AC1: a tap in the Plan: the Plate opens with its foods, no sheet: " + foods(s));
-  ok(/In Plan/.test(await tag(p)) && /^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && !/Put it in|Eat it|Goes into your plan/.test(t), "AC2: In Plan, the Plan block says Dinner with its day and time, no Put it in, no Eat it: " + await tag(p) + " | " + await h.line(p));
+  ok(/Dinner, today/.test(await tag(p)) && /^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && !/Put it in|Eat it|Goes into your plan/.test(t), "AC2: the tag says Dinner, today, the Plan block says Dinner with its day and time, no Put it in, no Eat it: " + await tag(p) + " | " + await h.line(p));
   ok(JSON.stringify(await h.plan(p)) === was && s.meals.length === 0 && !await note(p), "Opening it writes nothing: the plan is the same, My recipes too, Chef Mealan says nothing"); await shot(p, "3b");
   const plateOf = async () => one(await p.locator(".target-card, .pd-card, .plate-card").first().innerText().catch(async () => h.main(p)));
   await set(p, "Rice", 150); s = await h.st(p); let m = (await h.plan(p))[DAY].dinner;
@@ -40,13 +41,13 @@ const PORT = "3686", DAY = "2026-11-15", NEXT = "2026-11-16", SHOTS = process.en
   ok(await pd(inPlan(p, "Salmon dinner")) === bigPd && one(await p.locator(".plan-row").first().innerText()).startsWith(bigPd), `AC13: PD ${bigPd} on the Plate, in the row and for the day: ` + one(await p.locator(".plan-row").first().innerText())); await shot(p, "3d");
   await h.tab(p, "Today"); ok(one(await onToday(p, "Salmon dinner").innerText()).includes(`Planned · ${m.kcal} kcal`), "AC3: Today shows it");
   p = await reopen(p, "Today"); was = JSON.stringify(await h.plan(p)); ok(JSON.parse(was)[DAY].dinner.items[1].grams === 150, "AC3: closed and opened: it is there");
-  await tapToday(p, "Salmon dinner"); s = await h.st(p); ok(foods(s) === "Salmon 180, Rice 150" && /In Plan/.test(await tag(p)) && /^Dinner Sunday/.test(await h.line(p)), "AC5: from Today the same Plate opens: " + foods(s));
+  await tapToday(p, "Salmon dinner"); s = await h.st(p); ok(foods(s) === "Salmon 180, Rice 150" && /Dinner, today/.test(await tag(p)) && /^Dinner Sunday/.test(await h.line(p)), "AC5: from Today the same Plate opens: " + foods(s));
   await h.tab(p, "Plan"); await tapPlan(p, "Salmon dinner"); await h.tab(p, "Today"); await tapToday(p, "Salmon dinner"); s = await h.st(p);
   ok(s.meals.length === 0 && !s.oldPlate && !await note(p) && JSON.stringify(await h.plan(p)) === was, "AC4: opened three times: one meal, nothing new in My recipes, no message: " + kept(s)); await shot(p, "4b");
   // AC7: the Plan block, then the cross
   await p.locator(".meal-line .plan-line-pen").first().click(); await p.waitForTimeout(600); await h.row(p, "Dinner", ".meal-sheet").locator(".slot-x").click(); await p.waitForTimeout(600); await shot(p, "4c");
   await p.locator(".meal-sheet .meal-sheet-done button").click(); await p.waitForTimeout(600); s = await h.st(p);
-  ok(!(await h.plan(p))[DAY]?.dinner && foods(s) === "Salmon 180, Rice 150" && !/In Plan/.test(await tag(p)), "AC7: the cross: the slot is open and the meal stays, on the Plate: " + foods(s));
+  ok(!(await h.plan(p))[DAY]?.dinner && foods(s) === "Salmon 180, Rice 150" && !/, (today|tomorrow)/.test(await tag(p)), "AC7: the cross: the slot is open and the meal stays, on the Plate: " + foods(s));
   p = await reopen(p, "Today"); s = await h.st(p); ok(/Dinner, 20:00.* Pick a meal/.test(one(await p.locator(".today-meals").innerText())) && s.items.length === 2, "AC7: closed and opened: the slot is open, the meal is stored"); await p.context().close();
 
   // ---- AC6: another plate was open ----
@@ -57,17 +58,17 @@ const PORT = "3686", DAY = "2026-11-15", NEXT = "2026-11-16", SHOTS = process.en
   ok(foods(s) === "Rice 250, Eggs 104" && s.meals.length === 1 && !await note(p) && (await h.plan(p))[DAY].dinner.items.length === 2, "From one meal of my day to another: no copy, no message: " + kept(s) + " | " + foods(s) + " | " + await note(p));
   // a meal of another day, left and opened again, also after the app was closed
   await set(p, "Rice", 200); await h.tab(p, "Recipes"); await h.tab(p, "Plate"); s = await h.st(p);
-  ok(/In Plan/.test(await tag(p)) && /^Lunch .*16 November/.test(await h.line(p)), "Another tab and back: tomorrow's lunch is still that meal: " + await h.line(p));
-  p = await reopen(p, "Plate"); ok(/In Plan/.test(await tag(p)) && /^Lunch /.test(await h.line(p)), "Closed and opened: it still is: " + await h.line(p)); await set(p, "Rice", 220);
+  ok(/Lunch, tomorrow/.test(await tag(p)) && /^Lunch .*16 November/.test(await h.line(p)), "Another tab and back: tomorrow's lunch is still that meal: " + await h.line(p));
+  p = await reopen(p, "Plate"); ok(/Lunch, tomorrow/.test(await tag(p)) && /^Lunch /.test(await h.line(p)), "Closed and opened: it still is: " + await h.line(p)); await set(p, "Rice", 220);
   ok((await h.plan(p))[NEXT].lunch.items[0].grams === 220 && (await h.st(p)).meals.length === 1, "and a change goes into tomorrow's lunch");
   // emptied in the Plan: the plate does not put itself back
   await h.tab(p, "Plan"); await day(p, 16); await swipe(p, inPlan(p, "Rice lunch"), "right"); await p.waitForTimeout(700); await h.tab(p, "Plate"); s = await h.st(p);
-  ok(!(await h.plan(p))[NEXT] && s.items.length === 2 && !/In Plan/.test(await tag(p)), "Emptied by a swipe in the Plan: it stays out, its foods stay on the Plate"); await p.context().close();
+  ok(!(await h.plan(p))[NEXT] && s.items.length === 2 && !/, (today|tomorrow)/.test(await tag(p)), "Emptied by a swipe in the Plan: it stays out, its foods stay on the Plate"); await p.context().close();
 
   // Put them together: my foods join that dinner
   p = await open((sd, pl) => { sd.items = its(sd, "x", [["Skyr", 250]]); pl[DAY] = { dinner: meal("Salmon dinner", its(sd, "d", DIN)) }; }); await tapPlan(p, "Salmon dinner");
   await p.locator(".plate-was").getByRole("button", { name: /Put them together/ }).click(); await p.waitForTimeout(1200); s = await h.st(p); m = (await h.plan(p))[DAY].dinner;
-  ok(m.items.length === 3 && m.items.some((i) => /^Skyr/.test(i.food.name)) && /In Plan/.test(await tag(p)) && s.meals.length === 0, "Put them together: my skyr is in that dinner, one meal: " + foods(s)); await p.context().close();
+  ok(m.items.length === 3 && m.items.some((i) => /^Skyr/.test(i.food.name)) && /Dinner, today/.test(await tag(p)) && s.meals.length === 0, "Put them together: my skyr is in that dinner, one meal: " + foods(s)); await p.context().close();
 
   // ---- row 5: a recipe that makes 4, planned. AC8, AC9 ----
   p = await open((sd, pl) => { const r = pot(sd); sd.meals = [r]; pl[DAY] = { dinner: ofPot(r) }; pl[NEXT] = { dinner: ofPot(r) }; });
@@ -82,7 +83,7 @@ const PORT = "3686", DAY = "2026-11-15", NEXT = "2026-11-16", SHOTS = process.en
   ok(m.amount === 2 && m.servings === 4 && m.mealId === "r-pot" && m.kcal === 2 * JSON.parse(was)[DAY].dinner.kcal, "AC9: 2 of 4 is two portions of the recipe in that dinner: " + m.kcal);
   p = await reopen(p, "Today"); await h.tab(p, "Plate"); await (async () => { await h.addFood(p, "Skyr"); await h.closeMore(p); })(); m = (await h.plan(p))[DAY].dinner; s = await h.st(p);
   ok(m.own === 2 && m.mealId === "r-pot" && m.items.length === 3 && s.meals.length === 1 && s.meals[0].items.map((i) => i.grams).join() === "600,800" && (await h.plan(p))[NEXT].dinner.amount === 1, "AC9: a food more is for that dinner only: the recipe and tomorrow's dinner stay");
-  p = await reopen(p, "Plan"); await tapPlan(p, "Salmon pot"); s = await h.st(p); ok(s.items.length === 3 && /In Plan/.test(await tag(p)) && s.meals.length === 1 && (await h.plan(p))[DAY].dinner.own === 2, "AC9: closed, opened, tapped: my dinner as I changed it: " + foods(s));
+  p = await reopen(p, "Plan"); await tapPlan(p, "Salmon pot"); s = await h.st(p); ok(s.items.length === 3 && /Dinner, today/.test(await tag(p)) && s.meals.length === 1 && (await h.plan(p))[DAY].dinner.own === 2, "AC9: closed, opened, tapped: my dinner as I changed it: " + foods(s));
   ok(/stays as it is/.test(one(await p.locator(".recipe-row").innerText())), "AC9: the Recipe row leads to the recipe: " + one(await p.locator(".recipe-row").innerText())); await p.context().close();
 
   // ---- AC10: cooked once, on Today once ----

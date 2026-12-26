@@ -26,7 +26,7 @@ const backInFront = (): Promise<void> => new Promise((done) => {
   const t = window.setInterval(() => { if (ok()) { window.clearInterval(t); done(); } }, 500);
   window.setTimeout(() => { window.clearInterval(t); done(); }, 120000);
 });
-import { plateStatus, draftWaits } from "./plateStatus";
+import { plateTag, draftWaits } from "./plateStatus";
 import { HoldMenu } from "./components/HoldMenu";
 import { CookStrip } from "./components/CookStrip";
 import { startMark, startWait } from "./startTimes";
@@ -1296,6 +1296,8 @@ export default function App() {
   // DT246 (0.3.96, board Stories182; Coach Milan 6 November 10:30 and 10:31, a): a plate already recorded follows into its
   // meal: the foods, the amounts and the name the Plate shows are what that meal shows
   const recordNow = recordOf(state.feedback, state);
+  // DT393: a tap on the tag beside Plate opens Plan it
+  const [planTap, setPlanTap] = useState(0);
   useEffect(() => {
     if (!recordNow) return;
     // B187: read against the meal as it stands at the write, so a cook that ends in the same moment keeps its photos on it
@@ -2563,6 +2565,7 @@ export default function App() {
     photoAsk, dropPhotoAsk: () => { setPhotoAsk(null); setPhotoCheck(null); },
     photoNoFoods, dropNoFoods: () => setPhotoNoFoods(false), exploreLeft,
     photoLost, dropPhotoLost: () => setPhotoLost(null),
+    planTap,
     recordNow: recordNow ? { cardId: recordNow.id, at: recordNow.createdAt, slot: recordNow.slot ?? null, live: state.recorded?.cardId === recordNow.id && !!state.recorded.live } : null,
     // B151 (0.3.171, board B151): the pencil set a meal whose time is now or earlier, so the plate counts there. The same
     // record as Ate it made, at the meal's time; the plate stays on the Plate and follows into it (DT246)
@@ -3226,8 +3229,8 @@ export default function App() {
           <Mark size={28} color="var(--brand)" />
         </button>
         <h1>{menuSection ? (ME_PAGES.includes(menuSection) ? w("menu.me") : w("app.menu")) : TITLES[tab]}</h1>
-        {/* B177 (0.3.214): the Plate's status beside its name. DT371 (0.4.5, product model 3.0, R9): Draft or In Plan */}
-        {!menuSection && tab === "journey" && view === "me" && (() => { const st = plateStatus(state, !!recordNow); return <span className={`plate-status ${st}`} role="status">{w(st === "draft" ? "plate.statusDraft" : "plate.statusInPlan")}</span>; })()}
+        {/* DT393 (0.4.27, product model 3.13, R9): beside Plate, where the plate counts, its slot and its day; a tap opens Plan it. In no slot there is no tag */}
+        {!menuSection && tab === "journey" && view === "me" && (() => { const t = plateTag(inMealNow(state), state.items.length, ymd(new Date())); return t && <button type="button" className="plate-tag" aria-label={`${w("plate.planIt")}: ${t}`} onClick={() => setPlanTap((n) => n + 1)}><span className="plate-status inplan">{t}</span></button>; })()}
         {/* DT232 (0.3.72): while the app is viewed as Coach or User, the header says so and leads back, on every page */}
         {/* DT364 A (0.3.218, board Stories320.8, Coach Milan 4 December 2026): the title line holds where you are, Draft or Saved, and the menu; Your daily reference moved into the menu, under Me */}
         {view !== "me" && <button className="ref view-as" onClick={() => setViewAs("me")}>{w("app.viewAsBack", { who: viewWord(view) })}</button>}

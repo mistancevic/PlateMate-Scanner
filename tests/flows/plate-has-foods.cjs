@@ -16,6 +16,7 @@
 // line with Open it in My recipes and Undo, went with it (E5 to E8): a recipe by a link starts its own plate at once, with
 // Chef Mealan's message and Put them together (E10 to E12, AC10).
 // Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const start = require("./plate157.cjs");
 const PORT = "3567";
@@ -46,7 +47,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)), "E4: an older photo (Saturday 15:57) on the photo screen: the meal line still says Sunday's dinner (changed by DT371: no word Planned; the tag says it)");
   await h.readIt(p); await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1000);
   s = await h.st(p);
-  ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan" && s.pick === "meal:dinner" && (await h.plan(p))["2026-11-15"]?.dinner?.items.length === 5, "E4: after Add to my plate the meal line still says the meal I set, In Plan; changed by B151: the planned Dinner holds the joined foods too");
+  ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "Dinner, today" && s.pick === "meal:dinner" && (await h.plan(p))["2026-11-15"]?.dinner?.items.length === 5, "E4: after Add to my plate the meal line still says the meal I set, the tag says Dinner, today; changed by B151: the planned Dinner holds the joined foods too");
   ok(await p.locator(".chef-ask").count() === 0 && !/Did you eat it\?|Saturday/.test(await h.main(p)) && names(s) === "Skyr, Oats, Banana, Chicken breast~, Rice~", "E4: nothing asks about the photo's day; the foods joined");
   await p.context().close();
   // no meal set, an older photo joined: its day and time are the guess only when I say Ate it

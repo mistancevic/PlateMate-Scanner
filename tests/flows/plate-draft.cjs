@@ -10,18 +10,19 @@
 // Eat it. AC1, AC3, AC4 and AC5 check that; AC6 to AC11 are as they were.
 // Changed by B187 (0.4.19, board Stories342): a cooked dish given its meal in the Plan ends its cook into that meal, and counts when its time has passed.
 // Changed by DT385 (0.4.20, board Stories340; model 3.10): the Plate has no save button; its last row, Recipe, makes a recipe from the plate.
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
 const CE = require("./cook-eat.cjs");
 const PORT = "3573";
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const eaten = async (p) => (await h.st(p)).feedback.filter((f) => f.status === "eaten");
-  const status = async (p) => ((await p.locator(".plate-status").innerText().catch(() => "")) ?? "").trim();
+  const status = async (p) => (await p.locator(".plate-status").count()) ? (await p.locator(".plate-status").first().innerText()).trim() : "";
   const reopen = async (p) => { await p.reload(); await p.waitForTimeout(1600); };
   const pen = async (p) => { await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); };
   // ---- AC2: Draft from the first opening. AC5, changed by DT371: there is no Eat it; the end keeps Save it to My recipes
   let p = await h.open();
-  ok(await status(p) === "Draft", "AC2: the bar says Draft beside Plate from the first opening");
+  ok(await status(p) === "", "AC2: the bar has no tag beside Plate from the first opening");
   ok(/^$/.test((await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim()), "AC5, changed by DT385: no Eat it and no save button: " + (await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim());
   // ---- AC6, changed by DT373 (0.4.7, board Stories325, AC7; Coach Milan's Go, 12 December 2026, 14:48): no line on Today for
   // a draft; Chef carries its dot and the tag Draft on A meal (DT370), and A meal opens the Plate as I left it
@@ -30,22 +31,22 @@ const PORT = "3573";
   ok(await p.locator(".open-draft, .open-block").count() === 0 && await p.locator('nav [data-nav="plate"] .chef-dot').count() === 1, "AC6, DT373, DT377: no draft line on Today; Plate carries its dot");
   ok((await eaten(p)).length === 0, "AC6: the day's numbers have not moved");
   await require("./chef.cjs").toPlate(p, 800);
-  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3 && await status(p) === "Draft", "AC6, DT377: Plate opens the plate as I left it, Draft");
+  ok(/\/plate/.test(p.url()) && (await h.st(p)).items.length === 3 && await status(p) === "", "AC6, DT377: Plate opens the plate as I left it, no tag");
   // ---- AC1 and AC3, changed by DT371 (0.4.5, board Stories323; product model 3.0, R9): Lunch, its time passed, is eaten
   // at the tap, once, at the meal's time; there is no Eat it and no I ate it on the Plate. plate-saves.cjs checks the rest.
   await pen(p); await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p);
   let e = await eaten(p);
-  ok(e.length === 1 && e[0].slot?.slotId === "lunch" && e[0].meal.items.length === 3 && new Date(e[0].createdAt).getHours() === 13 && new Date(e[0].createdAt).getMinutes() === 45 && await status(p) === "In Plan", "AC1, changed by DT371: Lunch set at 18:00 (it was at 13:45) is eaten at 13:45, once, with every food; the tag says In Plan");
+  ok(e.length === 1 && e[0].slot?.slotId === "lunch" && e[0].meal.items.length === 3 && new Date(e[0].createdAt).getHours() === 13 && new Date(e[0].createdAt).getMinutes() === 45 && await status(p) === "Lunch, today", "AC1, changed by DT371: Lunch set at 18:00 (it was at 13:45) is eaten at 13:45, once, with every food; the tag says Lunch, today");
   await reopen(p);
-  ok((await eaten(p)).length === 1 && /^Lunch/.test(await h.line(p)) && await status(p) === "In Plan", "AC3, changed by DT371: the app closed and opened: Lunch holds it once, still In Plan");
+  ok((await eaten(p)).length === 1 && /^Lunch/.test(await h.line(p)) && await status(p) === "Lunch, today", "AC3, changed by DT371: the app closed and opened: Lunch holds it once, still Lunch, today");
   await p.context().close();
   // ---- AC4: a meal ahead is planned at the tap; changed by DT371: the tag says In Plan, the line has no word Planned
   p = await h.open();
   await pen(p); await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(700); await closeMeal(p);
   let plan = await h.plan(p);
-  ok((await eaten(p)).length === 0 && plan["2026-11-15"]?.dinner?.items?.length === 3 && !/Planned/.test(await h.line(p)) && await status(p) === "In Plan", "AC4: Dinner (20:00): in the plan at the tap; changed by DT371: the tag says In Plan; nothing counts");
+  ok((await eaten(p)).length === 0 && plan["2026-11-15"]?.dinner?.items?.length === 3 && !/Planned/.test(await h.line(p)) && await status(p) === "Dinner, today", "AC4: Dinner (20:00): in the plan at the tap; changed by DT371: the tag says Dinner, today; nothing counts");
   await reopen(p);
-  ok((await h.plan(p))["2026-11-15"]?.dinner?.items?.length === 3 && await status(p) === "In Plan", "AC4: closed and opened: still planned, still In Plan");
+  ok((await h.plan(p))["2026-11-15"]?.dinner?.items?.length === 3 && await status(p) === "Dinner, today", "AC4: closed and opened: still planned, still Dinner, today");
   await p.context().close();
   // ---- AC6, changed by DT373: Today has no line to empty the draft; it stays on the Plate until I empty it there
   p = await h.open();
@@ -104,6 +105,6 @@ const PORT = "3573";
   // ---- German
   p = await h.open({ seed: () => {} });
   await p.evaluate(() => localStorage.setItem("chefmealan-lang", "de")); await reopen(p);
-  ok(await status(p) === "Entwurf", "German: the bar says Entwurf");
+  ok(await status(p) === "", "German, changed by DT393: in no slot there is no tag, no Entwurf");
   await p.context().close();
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

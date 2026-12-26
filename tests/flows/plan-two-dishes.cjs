@@ -17,6 +17,7 @@
 // Plan it; D4, D6 and the question for an eaten meal went with it. Two dishes stored in one slot by an earlier release stay, and this walks
 // through what reads them (D5), and through the two cards the sheet shows for them.
 // Changed by B187 (0.4.19, board Stories342): Today shows each dish of a planned meal as a card of its own, and both count when the time has passed.
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -65,7 +66,7 @@ const PORT = "3563";
   await p.context().close();
   // ---- D5: what reads a slot that holds both
   p = await h.open({ foods: [], seed: two, planned: stored });
-  ok(/^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan" && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says In Plan");
+  ok(/^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "Dinner, today" && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says Dinner, today");
   await h.tab(p, "Plan"); await p.locator("[role=tab]").filter({ hasText: /Mon\s*16/ }).first().click(); await p.waitForTimeout(600);
   let body = await h.body(p);
   ok(await p.locator(".plan-dish-row").count() === 2 && /Lunch, 13:45 Rice & Chicken breast[\s\S]*Lunch, 13:45 Skyr, Oats & Banana/.test(body), "D5: Plan shows both, each as its own row under Lunch, 13:45");

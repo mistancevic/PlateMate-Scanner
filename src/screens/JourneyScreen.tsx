@@ -1374,6 +1374,11 @@ export function JourneyScreen(p: AppApi) {
   // come for that meal
   const [fitWaits, setFitWaits] = useState(false);
   // DT383 (0.4.17): the sheet stays open after the tap, so Fit goes on when Done closes it
+  // DT393 (AC4): a tap on the tag beside Plate opens Plan it on the plate's day; a plate with no sheet shows it in the Plan block
+  const tapSeen = useRef(p.planTap);
+  useEffect(() => { if (rbOn || p.planTap === tapSeen.current) return; tapSeen.current = p.planTap; setLineMore(false); setLineDay(null); setLineOpen(true);
+    window.setTimeout(() => { if (!document.querySelector(".meal-sheet")) document.querySelector(".plan-block")?.scrollIntoView({ block: "start" }); }, 60); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.planTap]);
   useEffect(() => { if (fitWaits && share && mealSlot && !lineOpen) { setFitWaits(false); window.setTimeout(() => makeAMeal(), 300); } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitWaits, share, mealSlot, lineOpen]);
   function makeAMeal() {
