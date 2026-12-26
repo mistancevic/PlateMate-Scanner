@@ -1,44 +1,44 @@
 {
  "id": "DT390",
- "title": "My recipes holds only what I keep",
- "short": "A plate I leave waits in Saved for later, not in My recipes. Nothing there runs out. The word Draft goes, and the old Drafts stay as normal items",
- "rel": "Moved out of DT385 on 21 December 2026, 10:08. Drawn on 0.4.19, redrawn 26 December on main 0.4.27. One release, 0.4.28. No Go yet",
- "story": "When I leave a plate or change a recipe for one meal, I want My recipes to hold only what I put there, and nothing I make to get lost, so that I find my recipes and my plates.",
+ "title": "The plate I leave",
+ "short": "A plate I leave waits in Saved for later on the empty Plate, not in My recipes. It never runs out, and a removed one comes back with Undo",
+ "rel": "Moved out of DT385 on 21 December 2026. Split on 26 December, 17:19: one ticket, one topic. One release, 0.4.28. No Go yet",
+ "story": "When I leave a plate before I finish it, I want it to wait in one place until I come back or remove it, so that nothing I make gets lost.",
  "ac": [
   {
    "id": "AC1",
-   "title": "Another plate",
-   "text": "Given foods on the Plate in no slot, when I tap +, then the Plate is empty and the plate I left stands in Saved for later; Continue brings it back as it was; My recipes has nothing new (2a to 2c)"
+   "title": "I start another plate",
+   "text": "Given foods on the Plate in no slot, when I tap + New, then the Plate is empty and the plate I left stands in Saved for later; Continue brings it back as it was (2a to 2c)"
   },
   {
    "id": "AC2",
-   "title": "Something else on the Plate",
+   "title": "Something else comes",
    "text": "Given foods on the Plate in no slot, when a meal, a recipe, a photo or Chef Mealan's idea comes there, then my plate waits in Saved for later and one short line says so; Put them together brings it next to the new one and takes it out of the list (3b)"
   },
   {
    "id": "AC3",
    "title": "A plate in a slot",
-   "text": "Given a plate in a slot, when I tap + or something else comes, then it stays in its slot, and no second one stands in Saved for later"
+   "text": "Given a plate in a slot, when I tap + New or something else comes, then it stays in its slot, and no second one stands in Saved for later (3c)"
   },
   {
    "id": "AC4",
-   "title": "Nothing runs out",
-   "text": "Given plates in Saved for later, when 7 days pass or a ninth one comes, then all are still there; the newest shows and Show all opens the rest; only the ✕ removes one, after a second tap (2d, 2e)"
+   "title": "Not in My recipes",
+   "text": "Given a plate I leave, in either way, when I open Recipes, then My recipes has nothing new"
   },
   {
    "id": "AC5",
-   "title": "For this meal only",
-   "text": "Given a recipe in a slot, opened with Change it on the Plate, when the Plate shows, then the line under the name says it is for this meal only and the recipe stays as it is; a change goes into that meal, and My recipes has nothing new (3b to 3d)"
+   "title": "More than one",
+   "text": "Given up to three plates, when the Plate is empty, then all of them show with no extra tap; from the fourth on, the newest three show and Show all opens the rest (4a, 4c, 4d)"
   },
   {
    "id": "AC6",
-   "title": "Nothing by itself",
-   "text": "Given any way I use the Plate, when I plan, change, leave or empty a plate, also one with a photo, then no item is added to My recipes; only New recipe, Make a recipe, Edit recipe, Save and a recipe I read in add or change one"
+   "title": "Nothing runs out",
+   "text": "Given plates or an open cook in Saved for later, when 7 days pass or a ninth one comes, then all are still there"
   },
   {
    "id": "AC7",
-   "title": "The Drafts of before",
-   "text": "Given Drafts an earlier version stored, when this version opens, then each stands in the same place with all it had, says No steps yet, or Recipe if it has steps, and opens its own page; none is removed, and no new Draft is made (4a to 4c)"
+   "title": "Undo",
+   "text": "Given a plate in Saved for later, when I tap its ✕, then a line with Undo stands in its place until I leave the Plate, and Undo brings the plate back with all it had (4a, 4b)"
   },
   {
    "id": "AC8",
@@ -53,19 +53,21 @@
   {
    "id": "AC10",
    "title": "Three languages",
-   "text": "Given Srpski and German at 360 px, when the new lines, + and the tag show, then every word fits and nothing covers another (4d)"
+   "text": "Given Srpski and German at 360 px, when the new lines show, then every word fits; where the tag is too long for + New beside it, the tag ends with three dots"
   }
  ],
- "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, a new walkthrough for the criteria with the app closed and opened after each write, and one on an account in memory with two phones, because it changes where a plate is stored. The checks cannot show your real account and your old Drafts. That is for your phone, on Preview.",
+ "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, a new walkthrough for the criteria with the app closed and opened after each write, and one on an account in memory with two phones, because it changes where a plate is stored. The checks cannot show your real account. That is for your phone, on Preview.",
  "unchanged": [
-  "Recipe builder, Make a recipe and the recipe's page.",
+  "My recipes and the Drafts that are there already (DT399).",
+  "What a change to a recipe on the Plate does (DT400).",
   "The Plan block, Plan it, the tag, Add foods and Fit to my target.",
   "Empty plate: it clears the Plate after a second tap, and keeps nothing.",
   "A meal in a slot is one meal (DT386)."
  ],
  "details": [
-  "Coach Milan, 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there.",
-  "Today Saved for later drops a plate after 7 days, and the ninth one too, with no word. Both limits go for plates and for open cooks.",
+  "Coach Milan, 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there. 26 December, 17:17: one ticket, one topic.",
+  "Today Saved for later drops a plate after 7 days, and the ninth one too, with no word. Both limits go, for plates and for open cooks.",
+  "The ✕ takes one tap, because Undo replaces the second tap of today.",
   "A long list must not fill the account's document, so the build stores the saved plates so that they do not grow it.",
   "A second phone on an older version still drops saved plates after 7 days, until it has updated itself."
  ]

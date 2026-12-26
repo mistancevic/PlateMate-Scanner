@@ -37,6 +37,7 @@ How we work:
 - Merge report: it starts with "B165 is merged into main as 0.4.N - <commit>" and ends with https://github.com/mistancevic/PlateMate-Scanner/actions/workflows/preview.yml and the line "The last line of the Preview step should say version 0.4.N - <commit>".
 - Every handover goes to docs/handover.md in the repo and to this Project as claude/chef-mealan-handover-<date>-<what>.md, a new file name each time.
 - Draw is for design, Go is for code. Never take an unclear word of mine as a Go: ask "Go on <id>?". The product model changes only with my Go on a board that shows its new text; then the model is written first, then code.
+- One ticket, one topic (26 December, 17:17). More flows and cases of the same topic are fine, different topics are not. Languages are a check in the criteria, not a drawing; a language that breaks a screen gets its own marked row.
 - Design rules I set: a call to action sits on the right; in a message box the words and the ✕ share the first row and a next step stands alone on its own row, on the right; photos wherever possible; a call to action is never shrunk into a link; what I do in one place I undo in that place; no new label without proposing it.
 - After each change, say what changed and what did not. Run a full run at the end of a day when lighter runs were merged.
 - Git: add files by name, never git add -A, never git stash. node_modules is a tracked symlink: never commit it. Tags are local; keep docs/versions.md.
@@ -48,9 +49,9 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT390, My recipes holds only what I keep. It is redrawn on 0.4.27 (board Stories343, page In progress) and waits for my Go. Ask "Go on DT390?". After my Go the product model changes first (3.14, the text is on the board), then the code. Checks Full.
+Next: DT390, The plate I leave. It is redrawn on 0.4.27 with one topic (board Stories343, page In progress) and waits for my Go. Ask "Go on DT390?". After my Go the product model changes first (3.14, the text is on the board), then the code. Checks Full.
 
-After DT390: DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
+After DT390: DT399 (the old Drafts in My recipes) and DT400 (a recipe changed for one meal), both cut out of DT390 on 26 December, small cards in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 (board Stories335) and DT381, Today by job (board Stories336); both need a new look after B187, because nothing asks I ate it about a meal in a slot any more. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -92,7 +93,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 26 December 2026, 17:00 (main is 0.4.27; DT390 redrawn, waits for Go)
+## State, 26 December 2026, 17:25 (main is 0.4.27; DT390 split, one topic, waits for Go)
+
+- Coach Milan, 17:17: the board mixed topics; one ticket, one topic. 17:19: yes to the split.
+- DT390 is now The plate I leave: board Stories343, H 6756, ticketDT390.json (10 criteria), shotDT390.cjs. Two flows: I tap + New, or something else comes on the Plate. One release, 0.4.28, checks Full.
+- New on the board: + New in words, not a + alone; up to three saved plates show with no extra tap, Show all from the fourth on; the ✕ takes one tap and leaves a line with Undo until I leave the Plate (told to him).
+- DT399, The old Drafts in My recipes, and DT400, A recipe changed for one meal: opened in Brainstorm, small cards, not drawn. DT399 also holds: planning a plate (with a photo) writes it into My recipes today (planPlate in JourneyScreen). DT400 holds R6. Their old pictures and texts are in git, commit "DT390 redrawn on 0.4.27".
+- Product model 3.14 on the board: Saved for later (new), Saved, New plate, R11.
+- For the build: src/cooking.ts tidyCooks drops after 7 days, slice(0, 8) stands in three places (cooking.ts twice, onePlate.ts); keepPlate and startNew in onePlate.ts make the Draft; state.later lies in the account's main document, so a list with no limit must not grow it. At 360 px in German the long tag leaves 32 px, so it ends with three dots beside + New.
+- The full run on 0.4.27 is still to do: end of the day.
+
+### State, 26 December 2026, 17:00 (main is 0.4.27; DT390 redrawn, waits for Go)
 
 - DT390 is redrawn on 0.4.27: board Stories343, one part now, canvas page In progress; ticketDT390.json (10 criteria), shotDT390.cjs. One release, 0.4.28, checks Full.
 - Scope: a plate I leave waits in Saved for later, not in My recipes; + in the Plate's top bar; no 7 days and no eight plates limit; one short line in place of the message of five; the word Draft goes, the old Drafts stay as normal items; nothing is added to My recipes by itself.
