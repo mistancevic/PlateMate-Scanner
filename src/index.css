@@ -3900,8 +3900,10 @@ section.today-meals .eat-ask .button-row.eat-ask-acts > .pill.pill-small, sectio
 .open-extra .which-meal { margin-top: 2px; }
 /* B177 (0.3.214, board Stories314): the Plate's status beside Plate in the bar; the goal line gives way and ends with ... */
 .plate-status { flex: none; display: inline-block; padding: 2px 8px; border-radius: var(--r-chip); font-size: var(--fs-small); font-weight: 700; white-space: nowrap; }
-.plate-status.draft { background: var(--close-soft); color: var(--close-text); }
-.plate-status.saved, .plate-status.inplan { background: var(--good-soft); color: var(--good-text); }
+.plate-status.inplan { background: var(--good-soft); color: var(--good-text); }
+/* DT393 (0.4.27): the tag is a button, 44 px high; a name too long for the row ends with three dots, the menu keeps its place */
+.plate-tag { flex: none; display: inline-flex; align-items: center; height: 44px; margin: -8px 0; padding: 0 4px; background: none; border: 0; max-width: calc(100vw - 195px); cursor: pointer; }
+.plate-tag .plate-status { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .plan-cook-ask { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 12px; }
 .plan-cook-ask .button-row { margin-top: 6px; }
 .plan-slot-cooked { align-items: center; gap: 10px; }

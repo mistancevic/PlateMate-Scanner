@@ -1,5 +1,6 @@
 // Helper of plate-flow.cjs (390 wide) and plate-flow-360.cjs (360 wide, with Srpski and German): DT379, every criterion.
 // Changed by DT385 (0.4.20, board Stories340; product model 3.10): New recipe and Edit recipe open Recipe builder, a screen of its own: my plate waits as it was, so there is no message and no Draft (AC7); Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const start = require("./plate157.cjs");
 const fs = require("node:fs");
 const F = (sd, re) => sd.foods.find((f) => re.test(f.name));
@@ -29,7 +30,7 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
 
     // ---- AC1, AC2: a plate from earlier, as I left it, with one quiet line
     let p = await open(OLD), s = await h.st(p), m = await h.main(p);
-    ok(!GONE.test(m) && /^Quark.*Rice$/.test(names(s)) && s.items.length === 5 && /Draft/.test(await h.body(p)) && await p.locator(".pd-num").count() >= 1 && await p.locator(".meal-line").count() === 1, "AC1: the Plate shows my five foods, Draft, the PD card and Meal and day; no Did you eat it? and no four buttons" + at);
+    ok(!GONE.test(m) && /^Quark.*Rice$/.test(names(s)) && s.items.length === 5 && await p.locator(".plate-status").count() === 0 && await p.locator(".pd-num").count() >= 1 && await p.locator(".meal-line").count() === 1, "AC1: the Plate shows my five foods, no tag, the PD card and Meal and day; no Did you eat it? and no four buttons" + at);
     ok(await say(p, ".plate-since") === "This plate is from today, 08:10. No day and time slot are picked for it, so it does not count in any day's kcal and protein. If you ate it, tap Plan it, just below." && await p.locator(".plate-since button").count() === 0, "AC2: Chef Mealan's line, with no button: " + await say(p, ".plate-since") + at);
     ok(await p.evaluate(() => { const a = document.querySelector(".plate-since").getBoundingClientRect(), b = document.querySelector(".meal-line").getBoundingClientRect(); return a.bottom <= b.top + 1 && b.top - a.bottom < 40; }) && await fits(p, ".plate-since"), "AC2: it stands just above Meal and day, and fits" + at);
     await snap(p, "ac2");
@@ -37,13 +38,13 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     await reopen(p); await nav(p, "plate"); ok(/^This plate is from today, 08:10\./.test(await say(p, ".plate-since")) && (await h.st(p)).items.length === 5, "AC1, AC2: the app closed and opened: the same plate, the same line" + at);
     // ---- AC3: Ate it is choosing its meal
     await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Breakfast", ".meal-sheet").click(); await t(p, 1300); s = await h.st(p);
-    ok(s.feedback.length === 1 && s.feedback[0].slot?.name === "Breakfast" && s.feedback[0].status === "eaten" && /In Plan/.test(await h.body(p)) && await p.locator(".plate-since").count() === 0, "AC3: Breakfast chosen: In Plan, eaten at its time, and the line is gone" + at);
+    ok(s.feedback.length === 1 && s.feedback[0].slot?.name === "Breakfast" && s.feedback[0].status === "eaten" && /Breakfast, today/.test(await h.body(p)) && await p.locator(".plate-since").count() === 0, "AC3: Breakfast chosen: Breakfast, today, eaten at its time, and the line is gone" + at);
     await snap(p, "ac3"); await p.context().close();
     // the same for every plate from earlier: a recipe that came in by a link, whose one way to a meal was Did you eat it?
     p = await open((sd) => { const items = [{ id: "c1", food: F(sd, /^Chicken breast/), grams: 150, locked: false }, { id: "c2", food: F(sd, /^Rice/), grams: 180, locked: false }]; return { items, title: "Link bowl", fromRecipe: "m-i", plateAt: "2026-11-14T12:11:00.000Z", meals: [{ id: "m-i", title: "Link bowl", items, portion: 330, makes: { n: 1, unit: "portions" }, savedAt: "2026-11-01T10:00:00Z", steps: ["Cook."], source: { from: "link", name: "Blog", at: "2026-11-01T10:00:00Z" } }] }; });
     ok(/^This plate is from yesterday, 13:11\./.test(await say(p, ".plate-since")), "AC2: a recipe from a link, on the Plate since yesterday: the same line" + at);
     await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Lunch", ".meal-sheet").click(); await t(p, 1300); s = await h.st(p);
-    ok(s.feedback.length === 1 && s.feedback[0].slot?.date === "2026-11-14" && s.feedback[0].slot.slotId === "lunch" && /In Plan/.test(await h.body(p)) && await p.getByRole("button", { name: /^Prepare it/ }).count() === 1, "AC3: yesterday's Lunch chosen: it counts there, In Plan; one Prepare it" + at);
+    ok(s.feedback.length === 1 && s.feedback[0].slot?.date === "2026-11-14" && s.feedback[0].slot.slotId === "lunch" && /Lunch, yesterday/.test(await h.body(p)) && await p.getByRole("button", { name: /^Prepare it/ }).count() === 1, "AC3: yesterday's Lunch chosen: it counts there, Lunch, yesterday; one Prepare it" + at);
     await reopen(p); ok((await h.st(p)).feedback.length === 1, "AC3: the same after the app closes and opens" + at); await p.context().close();
     // ---- AC4: a change ends the line, for good
     p = await open(OLD); await p.getByLabel(/^Remove|^Take/).first().count(); await h.addFood(p, "Banana"); await h.closeMore(p); s = await h.st(p);
@@ -94,11 +95,11 @@ module.exports = async (PORT, width) => { const h = await start(PORT); const { o
     await nav(p, "plate"); s = await h.st(p); ok(asLeft(s) && s.feedback[0].meal.title === "Lentil soup" && s.feedback[0].meal.items.length === 2 && /Pick a day and a time slot/.test(await h.line(p)), "AC8: after the meal is recorded: my plate as I left it, in no meal; the record holds the soup only" + at); await p.context().close();
     // a plate planned for Dinner is still planned for Dinner after preparing something else
     p = await open(); await p.locator(".meal-line .plan-line-pen").first().click(); await t(p); await h.row(p, "Dinner", ".meal-sheet").click(); await t(p, 1300); await prep(p); await p.getByRole("button", { name: /Close/ }).first().click(); await t(p, 1200); await nav(p, "plate"); s = await h.st(p);
-    ok(asLeft(s) && /^Dinner/.test(await h.line(p)) && s.plannedAt?.slotId && /In Plan/.test(await h.body(p)) && (await h.plan(p))["2026-11-15"]?.dinner?.title === "Chicken and rice", "AC8: my plate was planned for Dinner: it still is, after preparing the soup" + at); await p.context().close();
+    ok(asLeft(s) && /^Dinner/.test(await h.line(p)) && s.plannedAt?.slotId && /Dinner, today/.test(await h.body(p)) && (await h.plan(p))["2026-11-15"]?.dinner?.title === "Chicken and rice", "AC8: my plate was planned for Dinner: it still is, after preparing the soup" + at); await p.context().close();
 
     // ---- AC9: nothing on the Plate
     p = await open({ items: [], title: "", plateAt: undefined }); await put(p, {}); s = await h.st(p);
-    ok(s.items.length === 2 && s.title === "Lentil soup" && s.meals.length === 1 && await p.locator(".plate-note").count() === 0 && !GONE.test(await h.main(p)) && /Draft/.test(await h.body(p)), "AC9: no plate yet: Lentil soup is the plate, Draft; nothing is asked and nothing is said" + at); await p.context().close();
+    ok(s.items.length === 2 && s.title === "Lentil soup" && s.meals.length === 1 && await p.locator(".plate-note").count() === 0 && !GONE.test(await h.main(p)) && await p.locator(".plate-status").count() === 0, "AC9: no plate yet: Lentil soup is the plate, no tag; nothing is asked and nothing is said" + at); await p.context().close();
 
     // ---- AC10, AC10b, AC12: a recipe from elsewhere
     p = await open(); await put(p); s = await h.st(p); m = await h.main(p);

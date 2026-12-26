@@ -13,6 +13,7 @@
 // Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the unset meal line says Choose a meal and a day, with Nothing counts until you choose. under it; the row No meal selected is gone, and a tap on the chosen meal again (.pcal-off) takes it off.
 // Changed by DT371 (0.4.5, board Stories323): Meal and day on a plate you build is a sheet that closes by itself after a tap; close-meal.cjs closes the sheet or edit mode, whichever is open.
 // Changed by B186 (0.4.18, board Stories341): each slot in the sheet Plan it is a card that says what it holds: Not eaten, Nothing planned, Now, or the meal.
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const closeMeal = require("./close-meal.cjs");
 const start = require("./plate157.cjs");
@@ -50,7 +51,7 @@ const PORT = "3561";
   await p.locator(".plan-line-pen").click(); await p.waitForTimeout(300);
   await h.row(p, "Dinner", ".meal-line-open").click(); await p.waitForTimeout(500); await doneMeal(p);
   ok(await p.locator(".meal-line-open .pcal").count() === 0, "A4, changed by DT383: after the tap on Dinner, Done closes the sheet");
-  ok(/^Dinner Sunday, 15 November, 20:00 Before training/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: the line says the meal, then day, date and time, and the moment; changed by DT371: the tag says In Plan (20:00 is still ahead): " + await h.line(p));
+  ok(/^Dinner Sunday, 15 November, 20:00 Before training/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "Dinner, today", "A4: the line says the meal, then day, date and time, and the moment; changed by DT371: the tag says where (20:00 is still ahead): " + await h.line(p));
   ok(await p.locator(".meal-line .plan-line-x").count() === 0 && await p.locator(".meal-line .plan-line-close").count() === 0 && await p.locator(".meal-line .plan-line-pen").count() === 1, "A4, changed by DT371: no X on the line; the pencil opens the sheet again");
   // ---- A8: the plate works for that meal as in 0.3.156
   ok(/Dinner/.test(await p.locator(".readout-top").innerText()) && (await h.st(p)).pick === "meal:dinner", "A8: the result is for the dinner, as in 0.3.156");
@@ -66,7 +67,7 @@ const PORT = "3561";
   rows = await h.rows(p, ".meal-line-open");
   ok(rows.join(" | ") === "Breakfast, 07:30 Nothing planned | Lunch, 13:45 Nothing planned | Dinner, 20:00 Nothing planned", "A3: Monday's meals as they stand in the plan; no Snack row on a coming day with no snack among its meals: " + rows.join(" | "));
   await h.row(p, "Lunch", ".meal-line-open").click(); await p.waitForTimeout(500); await doneMeal(p);
-  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "In Plan", "A4: Monday's lunch is set; changed by DT371: the tag says In Plan: " + await h.line(p));
+  ok(/^Lunch Monday, 16 November, 13:45/.test(await h.line(p)) && !/Goes into your plan\./.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "Lunch, tomorrow", "A4: Monday's lunch is set; changed by DT371: the tag says where: " + await h.line(p));
   ok(await p.getByRole("button", { name: /^Put it in/ }).count() === 0, "D2: the button Put it in Monday's lunch no longer exists");
   await p.locator(".meal-line .plan-line-pen").click(); await p.waitForTimeout(300); await p.locator(".meal-line-open .pcal-day").filter({ hasText: "Mon 16" }).click(); await p.waitForTimeout(300);
   await p.locator(".meal-line-open .pcal-off, .meal-line-open .pcal-pick").first().click(); await p.waitForTimeout(400); await doneMeal(p);

@@ -4,11 +4,12 @@
 // Draft again; a banana goes into Lunch at once; the time is text. The app is opened again after each write. AC1 to AC8 at
 // 390 and 360, and the metric: taps to an eaten lunch, words about eating on the Plate.
 // Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing.
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const start = require("./plate157.cjs");
 (async () => {
   const h = await start(3643); const { ok } = h;
-  const tag = async (p) => (await p.locator("header .plate-status").innerText().catch(() => "")).trim();
+  const tag = async (p) => (await p.locator("header .plate-status").count()) ? (await p.locator("header .plate-status").innerText()).trim() : "";
   const pen = (p) => p.locator(".meal-line .plan-line-pen");
   const meal = (p, name) => p.locator(".meal-sheet .pcal-row").filter({ hasText: new RegExp(`^\\s*(✓ )?${name}`) }).first();
   const lineText = async (p) => (await p.locator(".meal-line-text").innerText()).replace(/\s*\n\s*/g, " / ");
@@ -21,7 +22,7 @@ const start = require("./plate157.cjs");
     ok(!eatWords.test(page) && !/(^|\n)Save(\n|$)/.test(page) && await p.locator(".plate-end .prepare-it, .prepare-it.pill-primary").count() === 0, "AC1: no Save, no Save changes, no Eat it, no I ate it");
     ok(await p.evaluate(() => [...document.querySelectorAll("main *")].every((e) => getComputedStyle(e).position !== "fixed" || !e.textContent.trim() || e.closest(".toast"))), "AC1: nothing pinned at the bottom (the toast after Add aside)");
     // AC2
-    ok(await tag(p) === "Draft" && /Pick a day and a time slot, and it counts there/.test(await lineText(p)), "AC2, changed by DT383: Draft, and the Plan block, empty: " + await lineText(p));
+    ok(await tag(p) === "" && /Pick a day and a time slot, and it counts there/.test(await lineText(p)), "AC2, changed by DT383: no tag, and the Plan block, empty: " + await lineText(p));
     // AC3: Lunch, passed
     let taps = 0;
     await pen(p).click(); taps++; await p.waitForTimeout(500);
@@ -31,13 +32,13 @@ const start = require("./plate157.cjs");
     await meal(p, "Lunch").click(); taps++; await p.waitForTimeout(800);
     ok(await p.locator(".meal-sheet").count() === 1, "AC3, changed by DT383: the sheet stays open after the tap on Lunch");
     await doneMeal(p); taps++; ok(await p.locator(".meal-sheet").count() === 0, "AC3, changed by DT383: Done closes it");
-    ok(await tag(p) === "In Plan" && (await lineText(p)) === "PLAN / Lunch / Sunday, 15 November, 13:45", "AC3: In Plan, Lunch, Sunday, 15 November, 13:45, no line under it: " + await lineText(p));
+    ok(await tag(p) === "Lunch, today" && (await lineText(p)) === "PLAN / Lunch / Sunday, 15 November, 13:45", "AC3: Lunch, today, Lunch, Sunday, 15 November, 13:45, no line under it: " + await lineText(p));
     let s = await h.st(p); const c = s.feedback.find((f) => f.status === "eaten" && f.slot?.slotId === "lunch");
     ok(!!c && new Date(c.createdAt).getHours() === 13 && new Date(c.createdAt).getMinutes() === 45 && c.meal.items.length === 2, "AC3: Lunch is eaten at 13:45, with Skyr and Oats");
     ok(taps === 3, `metric: taps from the last food to an eaten lunch, ${taps} (0.4.2: 6; 0.4.16: 2; Done is the one more, DT383)`);
     ok(!eatWords.test(await h.main(p)), "metric: words about eating on the Plate, 0");
     await again(p);
-    ok(await tag(p) === "In Plan" && (await h.st(p)).feedback.filter((f) => f.slot?.slotId === "lunch").length === 1, "AC3: opened again, Lunch is eaten once, the tag In Plan");
+    ok(await tag(p) === "Lunch, today" && (await h.st(p)).feedback.filter((f) => f.slot?.slotId === "lunch").length === 1, "AC3: opened again, Lunch is eaten once, the tag Lunch, today");
     await h.tab(p, "Plan");
     const lunchRow = (await p.locator(".plan-day .plan-slot-eaten").first().innerText().catch(() => "")).replace(/\s+/g, " ");
     ok(/Lunch/.test(lunchRow) && /Eaten 13:45/.test(lunchRow), "AC3: the Plan shows Lunch eaten at 13:45: " + lunchRow);
@@ -49,21 +50,21 @@ const start = require("./plate157.cjs");
     // AC5: undo in place
     await meal(p, "Lunch").click(); await p.waitForTimeout(800); await doneMeal(p);
     s = await h.st(p);
-    ok(await p.locator(".meal-sheet").count() === 0 && await tag(p) === "Draft" && s.feedback.filter((f) => f.slot?.slotId === "lunch").length === 0 && s.items.length === 2, "AC5: Lunch tapped again: Draft, Lunch empty, the foods stay");
+    ok(await p.locator(".meal-sheet").count() === 0 && await tag(p) === "" && s.feedback.filter((f) => f.slot?.slotId === "lunch").length === 0 && s.items.length === 2, "AC5: Lunch tapped again: no tag, Lunch empty, the foods stay");
     await again(p);
-    ok(await tag(p) === "Draft" && (await h.st(p)).feedback.length === 0, "AC5: opened again, still a Draft and Lunch still empty");
+    ok(await tag(p) === "" && (await h.st(p)).feedback.length === 0, "AC5: opened again, still no tag and Lunch still empty");
     // AC6: a change saves at once
     await pen(p).click(); await p.waitForTimeout(400); await meal(p, "Lunch").click(); await p.waitForTimeout(700); await doneMeal(p);
     await h.addFood(p, "Banana"); await h.closeMore(p); await p.waitForTimeout(600);
     s = await h.st(p);
-    ok(await tag(p) === "In Plan" && s.feedback.find((f) => f.slot?.slotId === "lunch")?.meal.items.some((i) => /Banana/.test(i.food.name)), "AC6: the banana is in Lunch at once, the tag stays In Plan");
+    ok(await tag(p) === "Lunch, today" && s.feedback.find((f) => f.slot?.slotId === "lunch")?.meal.items.some((i) => /Banana/.test(i.food.name)), "AC6: the banana is in Lunch at once, the tag stays");
     await again(p);
     ok((await h.st(p)).feedback.find((f) => f.slot?.slotId === "lunch")?.meal.items.length === 3, "AC6: opened again, Lunch holds three foods");
     // AC4: Dinner, ahead
     await pen(p).click(); await p.waitForTimeout(400); await meal(p, "Lunch").click(); await p.waitForTimeout(700); await doneMeal(p);
     await pen(p).click(); await p.waitForTimeout(400); await meal(p, "Dinner").click(); await p.waitForTimeout(800); await doneMeal(p);
     s = await h.st(p);
-    ok(await tag(p) === "In Plan" && s.plannedAt?.slotId === "dinner" && s.feedback.filter((f) => f.status === "eaten").length === 0, "AC4: Dinner: In Plan, planned, nothing eaten");
+    ok(await tag(p) === "Dinner, today" && s.plannedAt?.slotId === "dinner" && s.feedback.filter((f) => f.status === "eaten").length === 0, "AC4: Dinner, today, planned, nothing eaten");
     await again(p);
     await h.tab(p, "Plan");
     const plan = (await p.locator(".plan-day").first().innerText()).replace(/\s+/g, " ");
@@ -79,7 +80,7 @@ const start = require("./plate157.cjs");
       await p.locator(".meal-sheet .pcal-row").nth(1).click(); await p.waitForTimeout(800); await doneMeal(p);
       const ip = await tag(p);
       const tagFits = await p.locator("header .plate-status").evaluate((e) => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth + 1);
-      ok(d && ip && d !== ip && fit && tagFits, `AC8 ${lang}: ${d}, ${ip} and every meal row fit at 360 px`);
+      ok(!d && ip && fit && tagFits, `AC8 ${lang}: no tag, then ${ip}, and every meal row fit at 360 px`);
       await p.close();
     }
   } catch (e) { ok(false, "the walkthrough ran to its end: " + e.message.split("\n")[0]); }

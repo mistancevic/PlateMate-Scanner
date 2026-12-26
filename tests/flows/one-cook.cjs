@@ -10,6 +10,7 @@
 // B178 (0.3.202, board B178): after I ate it › the app is closed and opened: no red message, the meal is there (AC1, AC4, AC5).
 // Changed by B187 (0.4.19, board Stories342): a dish cooked for a meal of the day ends its cook at Cooked, stands in that meal and counts by the clock; a dish cooked in no slot still has I ate it.
 // Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs). The steps of a new dish are written in Recipe builder, opened by the Plate's last row (rb.cjs), so AC5 and AC11 go that way; AC15, Save in My recipes from the meal's page, is a dish cooked with no steps written.
+// Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const CE = require("./cook-eat.cjs");
@@ -237,7 +238,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       ok(!EN.test(endT) && !EN.test(cardT) && askT.length > 20 && !EN.test(askT) && !EN.test(pageT), `DT312 AC18, ${lang}: no new English line on the cook's end, Today's card, the meal once it counts, or the meal's page: ` + askT.replace(/\s+/g, " ").slice(0, 90));
       await p.context().close();
       p = await open("/plate"); await p.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const st0 = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const sk = st0.foods.find((f) => /Skyr/.test(f.name)); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...st0, items: [{ id: "sk1", food: sk, grams: 200, locked: false }], title: "" })); }, lang); await p.reload(); await p.waitForTimeout(1800);
-      ok(await mainStep(p).count() === 0 && await p.locator(".plate-status").count() === 1, `DT312 AC18, changed by DT371, ${lang}: a plate ready to eat has no Eat it in any language`);
+      ok(await mainStep(p).count() === 0 && await p.locator(".meal-line").count() === 1, `DT312 AC18, changed by DT371, ${lang}: a plate ready to eat has no Eat it in any language`);
       await p.context().close();
     }
     ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
