@@ -38,40 +38,45 @@
   {
    "id": "AC7",
    "title": "A meal becomes a recipe",
-   "text": "Given a meal, when I tap Make a recipe, then it says Meal as long as it has no steps, also when I began it in Recipe builder; with the first step it says Recipe, on one tile, and the meal I ate stays in its day (5c to 5f)"
+   "text": "Given a meal, when I tap Make a recipe, then it says Meal as long as it has no steps, also when I began it in Recipe builder; with the first step it says Recipe, on one tile (5c to 5f)"
   },
   {
    "id": "AC8",
+   "title": "What I ate stays",
+   "text": "Given a recipe made from a meal I ate, when I open, rename or change the recipe, then the meal stands under Every time you ate it as I ate it, and does not change; the recipe says On paper until I cook it (5f to 5h)"
+  },
+  {
+   "id": "AC9",
    "title": "The search",
    "text": "Given meals and recipes, when I type a name, then all with that name show"
   },
   {
-   "id": "AC9",
+   "id": "AC10",
    "title": "The old Drafts",
    "text": "Given Drafts in My recipes, when this version opens, then each stays with all it has: Meal when it has no steps, Recipe when it has; the word Draft is nowhere (6a, 6b)"
   },
   {
-   "id": "AC10",
+   "id": "AC11",
    "title": "Saved for later",
    "text": "Given plates in Saved for later, when this version opens, then all of them are in Recipes as meals, and none runs out after 7 days or by the ninth one"
   },
   {
-   "id": "AC11",
+   "id": "AC12",
    "title": "I do not need it",
    "text": "Given a meal with no date, when I open it and tap Empty plate twice, then it is gone from the Plate and from Recipes"
   },
   {
-   "id": "AC12",
+   "id": "AC13",
    "title": "What was stored stays",
    "text": "Given an account stored by 0.4.27, when this version opens it, on one phone and on two, then every recipe, meal, plate and photo is there with all it had"
   },
   {
-   "id": "AC13",
+   "id": "AC14",
    "title": "Closed and opened",
    "text": "Given a meal I just left, when I close the app and open it again, or open a second phone, then it is in Recipes"
   },
   {
-   "id": "AC14",
+   "id": "AC15",
    "title": "Three languages",
    "text": "Given Srpski and German at 360 px, when the new words show, then every word fits; where the tag is too long for + New beside it, the tag ends with three dots"
   }
@@ -88,10 +93,11 @@
  "details": [
   "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet. 11:06: the words people use, meals and recipes. 11:14: Plate and Recipes stay. 11:16: a restaurant meal is an inspiration to craft a recipe for home.",
   "27 December, 17:15 and 17:55: three statuses are too much. Two kinds, meal and recipe. The Plate is a place, nothing I save is called a plate, and a date is no kind.",
+  "27 December, 19:17 to 19:21: a restaurant meal does not turn into the recipe. No mark for where I ate it; that is DT322's. What I ate before I made the recipe is no cook of it.",
   "27 December, 19:08: how a meal becomes a recipe was not on the board. The first step does it (5e).",
   "27 December, 19:05: no line with a day or a count on a tile. That is in Today, and it would have to be managed.",
   "27 December, 11:33: a long press on Plate has New plate in the place of New recipe.",
-  "One tile: the same name with the same foods, the rule My meals has. A meal with other amounts than its recipe keeps a tile of its own.",
+  "One tile: the same name with the same foods, the rule My meals has. A recipe and the meal I made it from are one tile, also when I change the recipe.",
   "A second phone on an older version still drops plates in Saved for later after 7 days, until it has updated itself."
  ]
 }
