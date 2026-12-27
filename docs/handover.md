@@ -50,9 +50,9 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: the brainstorm on the places of the app (State, 27 December, 11:05). DT390 waits for it: its board on the canvas is overtaken, do not ask for a Go on it.
+Next: DT401, Recipes holds every meal and recipe. It is drawn on 0.4.27 (board Stories351, page In progress) and waits for my Go. Ask "Go on DT401?". After my Go the product model changes first (3.14, the text is on the board), then the code. Checks Full. It takes in DT390 and DT399.
 
-After DT390: DT399 (the old Drafts in My recipes) and DT400 (a recipe changed for one meal), both cut out of DT390 on 26 December, small cards in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
+After DT401: DT400 (a recipe changed for one meal), a small card in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 (board Stories335) and DT381, Today by job (board Stories336); both need a new look after B187, because nothing asks I ate it about a meal in a slot any more. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -94,7 +94,18 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 27 December 2026, 11:05 (main is 0.4.27; brainstorm on the places of the app, no Go on anything)
+## State, 27 December 2026, 11:25 (main is 0.4.27; DT401 drawn, waits for Go)
+
+- Coach Milan, 11:06: no one talks about dishes or plates; people say kitchen, meals, recipes. 11:14: Plate keeps its name, it is the lab where I build, calculate and scan (PlateMate), with Recipe builder and the Plate as one place in mind; Recipes keeps its name in the menu, because people want recipes to make them. Chef or Cook as a name for the Plate mixes with the AI. Restaurant meals are part of the Plan and the daily intake. 11:16: a restaurant meal is an inspiration to craft a recipe for home.
+- DT401, Recipes holds every meal and recipe: board Stories351 (genDT401.py, shotDT401.cjs, ticketDT401.json, 12 criteria), page In progress. It takes in DT390 and DT399; both are on Later and parked, and close with DT401. DT390's drawing (Stories343) is parked there too.
+- The idea: only two words, Meal and Recipe. What is on the Plate is a meal from its first food and is in Recipes at once. One tile for each; its mark goes from To plan to Planned to Eaten; with steps it says Recipe. + New in the Plate's top bar. The word Draft goes. Plates in Saved for later move to Recipes, the limits of 7 days and 8 plates go.
+- "To plan" and not "Not planned yet": his rule of 17 December, a mark says what a thing is.
+- Product model 3.14 on the board: The Plate, Recipes, Saved, My meals, New plate, R11.
+- For the build: a tile of a Draft opens Recipe builder today, it must open the Plate; planned meals are not in the list yet (dishesOf in src/myMeals.ts counts eaten ones only); planPlate in JourneyScreen writes a plate with a photo into My recipes; keepPlate and startNew in src/onePlate.ts make the Draft; tidyCooks and slice(0, 8) in src/cooking.ts hold the limits.
+- Later tickets he pointed at: Recipe builder and the Plate in one place; where I ate it as a mark.
+- The full run on 0.4.27 is still to do; DT401's Full run covers it.
+
+### State, 27 December 2026, 11:05 (main is 0.4.27; brainstorm on the places of the app, no Go on anything)
 
 - DT390's board (Stories343, the button Plates with a number and its sheet) is overtaken by this brainstorm. Do not build it and do not ask for a Go on it.
 - Coach Milan, 09:36: a counter for the same plate makes no sense; collecting many plates is not reasonable, they should be cleaned up as soon as possible; the problem is three states, plate, meal, recipe, for almost the same thing.
