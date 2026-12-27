@@ -66,8 +66,8 @@ for name, pid in P.items():
     for t in (t for t in L if parts(t)):  # then the drawings, one ticket under the other, its parts side by side
         x = 0; ps = parts(t)
         for k, f in enumerate(ps):
-            step = f'{t["step"]}: ' if name == "In progress" and t.get("step") else ""
-            B[f] = {**B[f], "x": x, "y": y, "page": pid, "title": f'{step}{t["id"]} {t["title"]}' + (f", part {k + 1} of {len(ps)}" if len(ps) > 1 else "")}; x += B[f]["w"] + 80; order.append(f)
+            # the ticket id first, no step before it: the page says where it stands (Coach Milan, 27 December 2026, 11:27)
+            B[f] = {**B[f], "x": x, "y": y, "page": pid, "title": f'{t["id"]} {t["title"]}' + (f", part {k + 1} of {len(ps)}" if len(ps) > 1 else "")}; x += B[f]["w"] + 80; order.append(f)
         y += max(B[f]["h"] for f in ps) + ROW
     print(name, len(L), [t["id"] for t in L])
 for f in [f for f in B if f.startswith("Card") and f not in made]: del B[f]; gone.append(f)
