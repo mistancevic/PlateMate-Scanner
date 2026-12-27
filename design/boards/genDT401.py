@@ -27,7 +27,7 @@ t.card("Recipes holds every meal and recipe", [
   ("A restaurant meal", "It is part of the Plan and of my day. In Recipes it is an inspiration: Make a recipe writes it down for home."),
   ("How it stays clean", "A meal is one tile, however often I change, plan or eat it. One I do not need goes with Empty plate."),
   ("The product model changes", "Version 3.14, written first after your Go:<br><br><b>The Plate.</b> Where I build, calculate and scan. A place, not a thing: what is on it is a meal from its first food.<br><br><b>Recipes.</b> Where I find every meal and recipe of mine, done or half way. One tile each: Recipe when it has steps, else Meal. A date is no kind: a plain line says it.<br><br><b>Saved.</b> What is on the Plate is in Recipes from its first food, as a meal. The word Draft is gone there too.<br><br><b>Meal.</b> Foods together, from the first food. It needs no title, no day and no slot.<br><br><b>My meals.</b> What I put together, planned or ate.<br><br><b>New plate.</b> + New in the Plate's top bar, left of the menu, or a long press on Plate. The meal I left is in Recipes.<br><br><b>R8.</b> A long press on Plate opens Barcode, Label and New plate.<br><br><b>R11.</b> A meal I leave on the Plate is in Recipes, until I plan it, make a recipe of it or remove it."),
-  ("New words", "+ New. New plate. Meal. Today's dinner. Keep this meal for every time, with how to cook it. The meal you had here is in Recipes now, as you left it."),
+  ("New words", "+ New. New plate. Meal. Today's dinner. Keep this meal for every time, with how to cook it. You started a new plate. The meal that was on the Plate is in Recipes. You put another meal on the Plate. The one that was there before is in Recipes."),
   ("What goes away", "The word Draft. The plates in Saved for later: they move to Recipes, none is lost. The old page of a meal I ate: the Plate takes its place (5b, 5c)."),
   ("Not in this ticket", "DT400, a recipe changed for one meal. DT392, the ✕ of Chef Mealan's message (3b). Where I ate it, as a mark. Recipe builder and the Plate in one place."),
 ])
@@ -51,16 +51,18 @@ y = t.row(y, 2, "Salmon and rice, from the first food", "", [
 y = t.band(y, "New, flow 2: something else comes on the Plate", 5)
 y = t.row(y, 3, "I open my dinner while a meal is there", "Salmon and rice is on the Plate. The recipe's page (1c) does not change.", [
   ("a", "n-3a", "The Plan", "same", "I tap Lentil soup, and on its page Change it on the Plate (1c)."),
-  ("b", "n-3b", "The Plate", "new", N + "the same line, instead of five. Put them together stays. I tap Recipes."),
+  ("b", "n-3b", "The Plate", "new", N + "a short line, instead of five. Put them together stays. I tap Recipes."),
   ("c", "n-2c", "Recipes", "new", "Salmon and rice is here, as in 2d. I tap it."),
   ("d", "n-2d", "The Plate", "new", "As I left it. The soup stays in Dinner.")],
   ["Lentil soup, Change it on the Plate", "Recipes", "Salmon and rice"])
 y = t.band(y, "New, flow 3: I plan it and eat it", 5)
 y = t.row(y, 4, "The same meal, now with a date", "", [
-  ("a", "n-4a", "The Plate", "new", "I tap Plan it and pick today's dinner, as today."),
-  ("b", "n-4b", "Recipes", "new", N + "a plain line, Today's dinner. The same tile, still a Meal."),
-  ("c", "n-4c", "Recipes, after dinner", "new", N + "Eaten once, today. Still the same tile.")],
-  ["Plan it, Dinner", "20:00 has passed"])
+  ("a", "n-4a", "The Plate", "same", "Salmon and rice has no date yet. I tap Plan it."),
+  ("b", "n-4d", "Plan it", "same", "Today is picked. I tap Dinner, and close the sheet."),
+  ("c", "n-4e", "The Plate", "same", "It is in Dinner now, and the tag says so. I tap Recipes to see it there."),
+  ("d", "n-4b", "Recipes", "new", N + "a plain line, Today's dinner. The same tile, still a Meal."),
+  ("e", "n-4c", "Recipes, after dinner", "new", N + "Eaten once, today. I tapped nothing: 20:00 has passed.")],
+  ["Plan it", "Dinner, then ✕", "Recipes", "20:00 passes"])
 y = t.band(y, "New, flow 4: a restaurant meal becomes my recipe", 5)
 y = t.row(y, 5, "I ate a burger out, and want to make it at home", "", [
   ("a", "n-5a", "Recipes", "new", N + "the mark Meal. The rest is as today. I tap it."),

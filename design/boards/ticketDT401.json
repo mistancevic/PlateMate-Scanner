@@ -28,7 +28,7 @@
   {
    "id": "AC5",
    "title": "A date",
-   "text": "Given a meal in Recipes, when I plan it or its time has passed, then it stays one tile with the mark Meal, and a plain line says the day and the slot, or how often I ate it (4a to 4c)"
+   "text": "Given a meal in Recipes, when I plan it or its time has passed, then it stays one tile with the mark Meal, and a plain line says the day and the slot, or how often I ate it (4a to 4e)"
   },
   {
    "id": "AC6",
