@@ -102,7 +102,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - An item begun in Recipe builder with no steps says Meal too (AC7); the mark No steps yet goes with it.
 - The old page of a meal I ate (src/components/DishPage.tsx) goes: a tap opens the normal Plate with its foods and no slot; its days stay as they were; only looking makes nothing new. Every time you ate it (EatLog) stands at the end of the Plate, and a tap on a day opens that day's page (PastMeal) with the notes and How do you feel after it. Make a recipe takes the place of Prep steps there.
 - "Keep this plate for every time" (rbuild.recipeGives) becomes "Keep this meal for every time".
-- 18:38 (Coach Milan): the empty Plate after + New says where the meal went (2c, 7c), with the same Chef Mealan line as 3b, without Put them together. It goes with the ✕ or with the next food. For a meal in a slot there is no line, because it stays in its slot.
+- 18:38 (Coach Milan): the empty Plate after + New says where the meal went (2c, 7c), with the same Chef Mealan line as 3b, with Undo in the place of Put them together (18:43: Undo and opening the meal do the same here, so one button). Undo brings the meal back on the Plate as it was. The line goes with the ✕ or with the next food. For a meal in a slot there is no line, because it stays in its slot.
 - Board Stories351: row 2 starts at the empty Plate, row 5 has five screens, 14 criteria.
 - This replaces what the state below says about To plan, Planned and Eaten as marks.
 

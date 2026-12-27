@@ -13,7 +13,7 @@
   {
    "id": "AC2",
    "title": "I start another meal",
-   "text": "Given a meal on the Plate, when I tap + New, then the Plate is empty, one short line says it is in Recipes, and a tap there opens it as I left it (2b to 2e)"
+   "text": "Given a meal on the Plate, when I tap + New, then the Plate is empty, a short line says it is in Recipes; Undo, or a tap there, opens it as I left it (2b to 2e)"
   },
   {
    "id": "AC3",
