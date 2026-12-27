@@ -4,7 +4,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
 from genNavTicket import T, table, legend, write
-GN.NH = 80
+GN.NH = 67
 GN.CH["now"] = ("#53627f", "As it is, 0.4.27")
 GN.CH["new"] = ("#2a72d9", "New, drawn for your approval")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,17 +17,18 @@ t.card("Recipes holds every meal and recipe", [
   ("The request", "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet, to find whatever was created on the Plate, eaten at home, in a restaurant or on the go, or cooked."),
   ("Story", tk["story"]),
   ("What is wrong", "Something I put together is a plate, a Draft, a meal or a recipe, and it can lie in Saved for later, in My recipes or in the Plan. I have to know which one it is to find it."),
-  ("The rule", "I make it on the <b>Plate</b>. I find it in <b>Recipes</b>. There are only two words: <b>Meal</b>, what I eat, and <b>Recipe</b>, how I make it."),
-  ("What a tile says", table(["What happened", "The marks"], [
-    ["I put it together", "Meal, To plan"],
-    ["I planned it", "Meal, Planned, today's dinner"],
-    ["Its time has passed", "Meal, Eaten once, today"],
-    ["It has steps", "Recipe, as today"]])),
-  ("A restaurant meal", "It is part of the Plan and of my day. In Recipes it is an inspiration: Prep steps makes a recipe of it, for home."),
+  ("The rule", "I make it on the <b>Plate</b>. I find it in <b>Recipes</b>. There are only two kinds: a <b>Meal</b> is foods together, and a <b>Recipe</b> is a meal with steps, so I can make it again."),
+  ("Nothing converts, I only add", table(["What I do", "What it is", "Its tile says"], [
+    ["I add my first food", "a meal", "Meal"],
+    ["I give it a day and a slot", "the same meal", "Meal, Today's dinner"],
+    ["I ate it", "the same meal", "Meal, Eaten once, today"],
+    ["I add steps", "a recipe", "Recipe, as today"]])),
+  ("When there is no meal", "An empty Plate, or a title alone. When I take the last food out, or tap Empty plate, the meal is gone from Recipes too."),
+  ("A restaurant meal", "It is part of the Plan and of my day. In Recipes it is an inspiration: Make a recipe writes it down for home."),
   ("How it stays clean", "A meal is one tile, however often I change, plan or eat it. One I do not need goes with Empty plate."),
-  ("The product model changes", "Version 3.14, written first after your Go:<br><br><b>The Plate.</b> Where I build, calculate and scan. A place, not a thing: what is on it is a meal from its first food.<br><br><b>Recipes.</b> Where I find every meal and recipe of mine, done or half way. One tile each: Recipe when it has steps, else Meal, with To plan, Planned or Eaten.<br><br><b>Saved.</b> What is on the Plate is in Recipes from its first food, as a meal. The word Draft is gone there too.<br><br><b>My meals.</b> What I put together, planned or ate.<br><br><b>New plate.</b> + New in the Plate's top bar, left of the menu, or a long press on Plate. The meal I left is in Recipes.<br><br><b>R8.</b> A long press on Plate opens Barcode, Label and New plate.<br><br><b>R11.</b> A meal I leave on the Plate is in Recipes, until I plan it, make a recipe of it or remove it."),
-  ("New words", "+ New. New plate. Meal. To plan. Planned, today's dinner. The meal you had here is in Recipes now, as you left it."),
-  ("What goes away", "The word Draft. The plates in Saved for later: they move to Recipes, none is lost."),
+  ("The product model changes", "Version 3.14, written first after your Go:<br><br><b>The Plate.</b> Where I build, calculate and scan. A place, not a thing: what is on it is a meal from its first food.<br><br><b>Recipes.</b> Where I find every meal and recipe of mine, done or half way. One tile each: Recipe when it has steps, else Meal. A date is no kind: a plain line says it.<br><br><b>Saved.</b> What is on the Plate is in Recipes from its first food, as a meal. The word Draft is gone there too.<br><br><b>Meal.</b> Foods together, from the first food. It needs no title, no day and no slot.<br><br><b>My meals.</b> What I put together, planned or ate.<br><br><b>New plate.</b> + New in the Plate's top bar, left of the menu, or a long press on Plate. The meal I left is in Recipes.<br><br><b>R8.</b> A long press on Plate opens Barcode, Label and New plate.<br><br><b>R11.</b> A meal I leave on the Plate is in Recipes, until I plan it, make a recipe of it or remove it."),
+  ("New words", "+ New. New plate. Meal. Today's dinner. Keep this meal for every time, with how to cook it. The meal you had here is in Recipes now, as you left it."),
+  ("What goes away", "The word Draft. The plates in Saved for later: they move to Recipes, none is lost. The old page of a meal I ate: the Plate takes its place (5b, 5c)."),
   ("Not in this ticket", "DT400, a recipe changed for one meal. DT392, the ✕ of Chef Mealan's message (3b). Where I ate it, as a mark. Recipe builder and the Plate in one place."),
 ])
 y = 30
@@ -39,33 +40,35 @@ y = t.row(y, 1, "I open my dinner while a plate is there", "", [
   ("d", "w-1c", "The Plate", "now", "A message of five lines says where my plate is."),
   ("e", "w-1d", "Recipes", "now", "My plate is here now, as a Draft I never asked for.")],
   ["Plan", "Lentil soup", "Change it on the Plate", "Recipes"])
-y = t.band(y, "New, flow 1: I start another meal", 5)
-y = t.row(y, 2, "I leave Salmon and rice, and find it again", "", [
-  ("a", "n-2a", "The Plate", "new", N + "+ New, left of the menu. I tap it."),
-  ("b", "n-2b", "An empty Plate", "new", "Ready for new foods. Later I look for my salmon. I tap Recipes."),
-  ("c", "n-2c", "Recipes", "new", N + "it is here, first in the list: Meal, To plan. I tap it."),
-  ("d", "n-2d", "The Plate", "new", "As I left it.")],
-  ["+ New", "Recipes", "Salmon and rice"])
+y = t.band(y, "New, flow 1: I make a meal, then start another one", 5)
+y = t.row(y, 2, "Salmon and rice, from the first food", "", [
+  ("a", "n-2e", "An empty Plate", "new", "No meal yet, and nothing new in Recipes. I add salmon, then rice."),
+  ("b", "n-2a", "The Plate", "new", N + "a meal from the first food, named from its foods. It is in Recipes now. I tap + New."),
+  ("c", "n-2b", "An empty Plate", "new", "Ready for the next one. Later I look for my salmon. I tap Recipes."),
+  ("d", "n-2c", "Recipes", "new", N + "here it is, with the mark Meal. Leaving the Plate changed nothing. I tap it."),
+  ("e", "n-2d", "The Plate", "new", "As I left it.")],
+  ["Salmon, rice", "+ New", "Recipes", "Salmon and rice"])
 y = t.band(y, "New, flow 2: something else comes on the Plate", 5)
 y = t.row(y, 3, "I open my dinner while a meal is there", "Salmon and rice is on the Plate. The recipe's page (1c) does not change.", [
   ("a", "n-3a", "The Plan", "same", "I tap Lentil soup, and on its page Change it on the Plate (1c)."),
   ("b", "n-3b", "The Plate", "new", N + "one short line instead of five. Put them together stays. I tap Recipes."),
-  ("c", "n-2c", "Recipes", "new", "Salmon and rice is here, as in 2c. I tap it."),
+  ("c", "n-2c", "Recipes", "new", "Salmon and rice is here, as in 2d. I tap it."),
   ("d", "n-2d", "The Plate", "new", "As I left it. The soup stays in Dinner.")],
   ["Lentil soup, Change it on the Plate", "Recipes", "Salmon and rice"])
 y = t.band(y, "New, flow 3: I plan it and eat it", 5)
-y = t.row(y, 4, "One tile, its mark changes", "", [
+y = t.row(y, 4, "The same meal, now with a date", "", [
   ("a", "n-4a", "The Plate", "new", "I tap Plan it and pick today's dinner, as today."),
-  ("b", "n-4b", "Recipes", "new", N + "Planned, today's dinner. The same tile."),
+  ("b", "n-4b", "Recipes", "new", N + "a plain line, Today's dinner. The same tile, still a Meal."),
   ("c", "n-4c", "Recipes, after dinner", "new", N + "Eaten once, today. Still the same tile.")],
   ["Plan it, Dinner", "20:00 has passed"])
 y = t.band(y, "New, flow 4: a restaurant meal becomes my recipe", 5)
 y = t.row(y, 5, "I ate a burger out, and want to make it at home", "", [
-  ("a", "n-5a", "Recipes", "new", N + "the mark Meal. Eaten once, Friday stands there today too. I tap it."),
-  ("b", "n-5b", "The meal's page", "same", "I tap Prep steps."),
-  ("c", "n-5c", "Recipe builder", "same", "The foods are filled in. I write the steps."),
-  ("d", "n-5d", "Recipes", "same", "One tile, now Recipe. The burger I ate stays in Friday.")],
-  ["Burger and fries", "Prep steps", "Done"])
+  ("a", "n-5a", "Recipes", "new", N + "the mark Meal. The rest is as today. I tap it."),
+  ("b", "n-5b", "The Plate", "new", N + "the normal Plate, not a page of its own. The burger of Friday stays as it was. I scroll down."),
+  ("c", "n-5e", "The Plate, its end", "new", N + "Every time you ate it moves here. I tap Make a recipe, the row the Plate has."),
+  ("d", "n-5c", "Recipe builder", "same", "The foods are filled in. I write the steps."),
+  ("e", "n-5d", "Recipes", "same", "It has steps, so it says Recipe.")],
+  ["Burger and fries", "I scroll", "Make a recipe", "Done"])
 y = t.band(y, "New, case: the old Drafts", 5)
 y = t.row(y, 6, "A Draft from before", "", [
   ("a", "n-6a", "As it is", "now", "Skyr & Oats is a Draft."),

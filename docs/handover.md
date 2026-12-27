@@ -95,7 +95,17 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 27 December 2026, 11:25 (main is 0.4.27; DT401 drawn, waits for Go)
+## State, 27 December 2026, 18:05 (main is 0.4.27; DT401 redrawn on two kinds, waits for Go)
+
+- Coach Milan, 12:08: what is the page 5b, should it not be the normal Plate; when does a plate become a meal. 17:15: do not convert things without a logic; maybe three statuses is too much. 17:55: yes to two kinds.
+- Two kinds only. A meal is foods together, from the first food (no title, no day needed; a title alone makes none). A recipe is a meal with steps. The Plate is a place; nothing I save is called a plate. A date is no kind: a plain line on the tile says it (Today's dinner; Eaten once, today). The marks To plan and Planned are gone from the board.
+- An item begun in Recipe builder with no steps says Meal too (AC7); the mark No steps yet goes with it.
+- The old page of a meal I ate (src/components/DishPage.tsx) goes: a tap opens the normal Plate with its foods and no slot; its days stay as they were; only looking makes nothing new. Every time you ate it (EatLog) stands at the end of the Plate, and a tap on a day opens that day's page (PastMeal) with the notes and How do you feel after it. Make a recipe takes the place of Prep steps there.
+- "Keep this plate for every time" (rbuild.recipeGives) becomes "Keep this meal for every time".
+- Board Stories351: row 2 starts at the empty Plate, row 5 has five screens, 14 criteria.
+- This replaces what the state below says about To plan, Planned and Eaten as marks.
+
+### State, 27 December 2026, 11:25 (main is 0.4.27; DT401 drawn, waits for Go)
 
 - Coach Milan, 11:06: no one talks about dishes or plates; people say kitchen, meals, recipes. 11:14: Plate keeps its name, it is the lab where I build, calculate and scan (PlateMate), with Recipe builder and the Plate as one place in mind; Recipes keeps its name in the menu, because people want recipes to make them. Chef or Cook as a name for the Plate mixes with the AI. Restaurant meals are part of the Plan and the daily intake. 11:16: a restaurant meal is an inspiration to craft a recipe for home.
 - DT401, Recipes holds every meal and recipe: board Stories351 (genDT401.py, shotDT401.cjs, ticketDT401.json, 13 criteria), page In progress. It takes in DT390 and DT399; both are on Later and parked, and close with DT401. DT390's drawing (Stories343) is parked there too.
