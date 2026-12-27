@@ -7,6 +7,7 @@
 // and my plate waits in rb.plate, untouched. Leaving Recipe builder puts my plate back in one write. This is the swap the cook
 // uses (cooking.ts), so a phone that closes in between opens with both as they were.
 // Plain state in, state out, so the unit tests read it without a screen.
+import { besideOf } from "./onePlate";
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
 import { EMPTY_PLATE, snapOf, withSnap, swapOut, type PlateSnap } from "./cooking";
@@ -14,6 +15,7 @@ import { autoTitleOf, hasPlateSteps, plateChanged, plateOfRecipe, recipeOfPlate,
 import { foodsChanged } from "./recipeChange";
 import { dishNameFor, newNameFor } from "./recipeDiff";
 import { recipeHasPhotos, recipePhotosOf, withRecipePhotos } from "./photos";
+import { dishKey } from "./dishKey";
 import { anotherDish, contentOf, sameContent, withBefore, withContent } from "./recipeCorrect";
 
 // rb: Recipe builder is open; plate: my plate, waiting. rbBack: what Recipe builder holds while it is not open (an overlay such
@@ -22,6 +24,7 @@ import { anotherDish, contentOf, sameContent, withBefore, withContent } from "./
 export type Rb = { plate: PlateSnap; at: string };
 export type RbBack = { id?: string; own?: boolean; was?: Ingredient[]; open?: Builder["open"]; snap?: PlateSnap; at: string };
 
+const weightOf = (its: Ingredient[]) => its.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
 const foodIds = (its: Ingredient[]) => its.filter((i) => i.grams > 0).map((i) => i.food.id).sort().join("|");
 // a food swapped, removed or added; an amount is not
 export const foodsDiffer = (a: Ingredient[], b: Ingredient[]) => foodIds(a) !== foodIds(b);
@@ -69,9 +72,18 @@ export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => st
   // a photo of one portion already said how many the plate makes (B152, 0.3.216): that count goes with the recipe, as Save it
   // kept it until 0.4.19; it is no guess from the weight, so it stays until I change it
   const part = s.photo?.joined ? s.photo.part : undefined;
-  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...(s.cooking?.length ? { cooking: s.cooking } : {}), ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
+  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...besideOf(s), ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
+  // DT401 (0.4.28, AC7): the meal and its recipe are one tile. A meal of my recipes with no steps grows into the recipe, in place; a
+  // meal I ate or have on the Plate gives the recipe its key, and what I ate until now stays my history (at, src/carry.ts)
+  const dish = { key: dishKey({ title: x.name, items }), title: x.name, n: 0 }, from = plateSigOf(s);
+  const own = s.ofMeal?.id && items.length ? s.meals.find((y) => y.id === s.ofMeal!.id && !y.from && !y.memberOf && !y.steps?.length) : undefined;
+  if (own) {
+    const total = weightOf(items), of = own.makes?.n && own.makes.n > 1 ? own.makes.n : 1, grown: Meal = { ...own, title: x.name, items: structuredClone(items), portion: of > 1 ? Math.min(total, Math.max(1, Math.round(total / of))) : total, fromPlate: from, fromMeal: own.fromMeal ?? { key: dish.key, title: dish.title, at: x.now }, ...(photo && photo.startsWith("data:") && !recipePhotosOf(own).includes(photo) ? withRecipePhotos([photo, ...recipePhotosOf(own)]) : {}) };
+    const s2 = { ...s, ofMeal: { dish: dish.key, ...(s.ofMeal!.out ? { out: s.ofMeal!.out } : {}) }, meals: s.meals.map((y) => (y.id === own.id ? grown : y)) };
+    return saveRb(openRb(s2, grown, { door: "plate", recipeId: own.id, own: true, from, step: true }, x), x.now, x.newId);
+  }
   // the tap on Make a recipe › is the ask: the recipe is in My recipes at once
-  const n = saveRb(openRb(s, m, { door: "plate", from: plateSigOf(s), step: true }, x), x.now, x.newId), id = n.builder?.recipeId;
+  const n = saveRb(openRb(s, m, { door: "plate", from, step: true, dish }, x), x.now, x.newId), id = n.builder?.recipeId;
   // a dinner Chef Mealan made keeps his kitchen and who made it, as How was it? keeps them
   return x.chef && id ? { ...n, meals: n.meals.map((y) => (y.id === id ? { ...y, ...x.chef } : y)) } : n;
 }
@@ -94,7 +106,7 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
   const target = b.recipeId ? s.meals.find((m) => m.id === b.recipeId) : undefined;
   if (!target) {
     const id = newId();
-    const m = recipeOfPlate(s, { id, savedAt: now, ...(b.dish ? { fromMeal: { key: b.dish.key, title: b.dish.title } } : {}), ...(b.door === "plate" && b.from ? { fromPlate: b.from } : {}) } as Meal, auto);
+    const m = recipeOfPlate(s, { id, savedAt: now, ...(b.dish ? { fromMeal: { key: b.dish.key, title: b.dish.title, ...(b.door === "plate" ? { at: now } : {}) } } : {}), ...(b.door === "plate" && b.from ? { fromPlate: b.from } : {}) } as Meal, auto);
     if (!m) return s;
     if (s.cooking?.length) m.cooking = [...s.cooking];
     return { ...s, meals: [m, ...s.meals], builder: { ...b, recipeId: id, own: true } };
@@ -126,8 +138,10 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
   if (sameRecipe(target, m) && picsSig(target) === picsSig(m)) return s;
   // opening a recipe that has no count yet is no change: Chef Mealan's count shows, and is kept with the first change I make
   if (!target.makes && m.makes?.by === "chef" && sameRecipe(target, { ...m, makes: undefined, portion: target.portion }) && picsSig(target) === picsSig(m)) return s;
-  return { ...s, meals: s.meals.map((x) => (x.id === target.id ? (b.own ? stepsFollow(target, m) : edited(target, m, now)) : x)) };
+  return { ...s, meals: s.meals.map((x) => (x.id === target.id ? (b.own ? withSteps(stepsFollow(target, m)) : edited(target, m, now)) : x)) };
 }
+// DT401: with its first step a meal is a recipe: the mark an app of 0.4.27 shows as Draft goes
+const withSteps = (m: Meal): Meal => { if (!m.draft || !m.steps?.length) return m; const { draft: _d, ...rest } = m; void _d; return rest as Meal; };
 // a correction written into the recipe I opened; what it was before today stays with it
 const edited = (was: Meal, m: Meal, now: string): Meal => withBefore(was, stepsFollow(was, m), now);
 // the recipe as Recipe builder opened it: its content, and which photos it had (not said while its photos are still loading)

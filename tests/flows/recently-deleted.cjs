@@ -101,9 +101,9 @@ const PORT = "3559", U = `http://127.0.0.1:${PORT}`;
     await foodRow.getByRole("button", { name: "Tap again to remove" }).click(); await page.waitForTimeout(800);
     ok(!(await stateOf()).foods.some((f) => f.id === "f-nutella") && (await binOf()).some((e) => e.k === "foods/f-nutella"), "AC3: a food I removed is in the bin");
     await reopen("/my-recipes/m-s");
-    await page.locator(".rq-eats .re-open").first().click(); await page.waitForTimeout(600);
-    await page.locator(".past-meal").getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
-    await page.locator(".past-meal").getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(900);
+    await page.locator(".rq-eats .re-open").first().click(); await page.waitForTimeout(1000); // changed by DT401: it opens on the Plate
+    await page.locator(".how-delete").getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
+    await page.locator(".how-delete").getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(900);
     ok((await stateOf()).feedback.length === 0 && (await binOf()).some((e) => e.k === "cards/c1"), "AC3: a meal I deleted is in the bin");
     ok((await photoKeys()).some((k) => k.startsWith("fb:c1")), "AC3: the meal's photo stays in the photo store");
     await reopen("/my-recipes");
@@ -141,9 +141,9 @@ const PORT = "3559", U = `http://127.0.0.1:${PORT}`;
     await fr2.getByRole("button", { name: "Remove" }).click(); await page.waitForTimeout(200);
     await fr2.getByRole("button", { name: "Tap again to remove" }).click(); await page.waitForTimeout(800);
     await page.goto(U + "/my-recipes/m-s"); await page.waitForTimeout(1300);
-    await page.locator(".rq-eats .re-open").first().click(); await page.waitForTimeout(600);
-    await page.locator(".past-meal").getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
-    await page.locator(".past-meal").getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(900);
+    await page.locator(".rq-eats .re-open").first().click(); await page.waitForTimeout(1000); // changed by DT401: it opens on the Plate
+    await page.locator(".how-delete").getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
+    await page.locator(".how-delete").getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(900);
     await reopen("/my-recipes");
     await page.locator("header .menu-button").click(); await page.waitForTimeout(500);
     ok(/1 meal, 1 food · kept 30 days/.test(await text(".bin-row")), `the Menu row counts by kind (${await text(".bin-row")})`);

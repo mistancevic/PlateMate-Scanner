@@ -56,7 +56,7 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ dishLine = null, todayRow = null, slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
+export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT385 (0.4.20, board Stories340; AC10, AC17, AC18): the Plate's own Plan block over the PD card; Recipe builder opened from the
   // page: Add steps › (the first step open) and Add a photo (the small box open). A recipe's page only shows and uses the recipe
@@ -66,6 +66,8 @@ export function RecipePage({ dishLine = null, todayRow = null, slotChange = null
   onBuilder?: ((o: { step?: boolean; box?: boolean }) => void) | null;
   // DT227 (0.3.61, board Stories167): a draft of this recipe saved for later on the Plate
   saved?: { sub: string; go: () => void } | null;
+  // DT401 (0.4.28, AC8): a day under Every time you ate it opens that meal on the Plate, in its slot
+  onEaten?: (f: Feedback) => void;
   // B160 (0.3.187): Save as a new recipe from Edit recipe: the changes become a new recipe, this one stays as it is
   onSaveNew?: (m: Pick<Meal, "items" | "makes" | "portion" | "steps" | "optional">) => void;
   // DT366 (0.4.10, board Stories328): Edit recipe and Write my own open the Plate as Recipe builder, by its edit door
@@ -252,7 +254,7 @@ export function RecipePage({ dishLine = null, todayRow = null, slotChange = null
         : <button type="button" className="rq-name" aria-label={w("recipe.rename", { title: meal.title })} onClick={() => setNaming(meal.title)}>{meal.title}</button>}
       {/* DT202 (0.3.75, board Stories174): From the kitchen, or On paper, and what it means */}
       {/* DT346 (0.3.210): Meal or Recipe, then the kitchen's mark */}
-      {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{rec ? kindWord(true) : w("rbuild.noStepsYet")}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
+      {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
       {became && <p className="insight rq-became" role="status">{w("recipe.becameRecipe", { title: meal.title })}</p>}
       {fromDish && <button type="button" className="link rq-from-meal" onClick={fromDish.open}>{fromDish.label}</button>}
       {/* DT90 (0.2.87, board Stories58): Chef Mealan's dinner says who made it, around which food, and when */}
@@ -546,7 +548,7 @@ export function RecipePage({ dishLine = null, todayRow = null, slotChange = null
           <button className="pill pill-wide" onClick={startEdit}>{w("recipe.editRecipe")}</button>
           <small className="muted rq-under">{w("recipe.changeTheRecipeItselfThe")}</small>
           {/* DT225 v2 (0.3.61, board Stories166): the log of every time you ate it, under the buttons: a log, not an action */}
-          {<EatLog meal={meal} cards={cards} onOpen={(f) => { setChangedId(null); setCookAt(f); }} changedId={changedId} />}
+          {<EatLog meal={meal} cards={cards} onOpen={(f) => { setChangedId(null); if (onEaten) onEaten(f); else setCookAt(f); }} changedId={changedId} />}
           {cook && (
             <section className="card rq-pub">
               <div className="card-top"><b>{w("recipe.onChefmealanCom")}</b>{state && <small className={`pub-state ${state}`}>{state === "live" ? w("recipe.live") : state === "down" ? w("recipe.takenDown") : state === "waiting" ? w("recipe.waitingFor", { who: approver }) : state === "back" ? w("recipe.sentBack") : w("recipe.draft")}</small>}</div>

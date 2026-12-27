@@ -14,7 +14,9 @@ export const PLATE_KEYS = ["items", "pick", "title", "portion", "fromRecipe", "o
   // DT379 (0.4.14): the recipe's parts of a plate and its place in the plan go with it, so a plate set aside is back as I left it
   "steps", "makes", "platePhoto", "builder", "draftId", "savedPlate", "plannedAt",
   // DT385 (0.4.20): a step's photos, added in Recipe builder before or after the recipe is in My recipes
-  "stepPics", "stepPicMeta"] as const;
+  "stepPics", "stepPicMeta",
+  // DT401 (0.4.28): which meal of Recipes this plate is
+  "ofMeal"] as const;
 export type PlateSnap = Partial<Pick<PilotState, (typeof PLATE_KEYS)[number]>>;
 export const EMPTY_PLATE: PlateSnap = { items: [], title: "", portion: null };
 
@@ -118,12 +120,15 @@ export function cookNow(s: PilotState): Cook | undefined {
   return c.inView ? { ...c, plate: snapOf(s), free: undefined, inView: false } : c;
 }
 
+// DT401 (0.4.28): a meal I put together never runs out and is never pushed out by another one. The eight, and the 7 days in tidyCooks,
+// are for cooks that were started and left, as before
+const capCooks = (list: Later[]): Later[] => { let n = 0; return list.filter((x) => x.kind === "plate" || ++n <= 8); };
 // A cook that is not done yet waits in Saved for later; one already eaten closes (its card keeps everything)
 function putAway(s: PilotState, now: string): PilotState {
   const c = cookNow(s);
   if (!c) return s;
   const base = s.cook?.inView ? withSnap(s, s.cook.free) : s;
-  if (c.stage === "make" || c.stage === "eat") return { ...base, cook: undefined, later: [{ id: uid(), at: now, kind: "cook" as const, cook: { ...c, free: undefined, inView: false } }, ...(s.later ?? [])].slice(0, 8) };
+  if (c.stage === "make" || c.stage === "eat") return { ...base, cook: undefined, later: capCooks([{ id: uid(), at: now, kind: "cook" as const, cook: { ...c, free: undefined, inView: false } }, ...(s.later ?? [])]) };
   return { ...base, cook: undefined };
 }
 
@@ -147,7 +152,7 @@ export function closeCook(s: PilotState): PilotState {
 // DT212: Save for later keeps the plate as it is; the Plate is free
 export function savePlate(s: PilotState, now = new Date().toISOString()): PilotState {
   if (plateEmpty(snapOf(s))) return s;
-  return { ...withSnap(s, EMPTY_PLATE), later: [{ id: uid(), at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])].slice(0, 8) };
+  return { ...withSnap(s, EMPTY_PLATE), later: capCooks([{ id: uid(), at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])]) };
 }
 export function saveCookForLater(s: PilotState, now = new Date().toISOString()): PilotState { return putAway(s, now); }
 
@@ -165,7 +170,7 @@ export const removeLater = (s: PilotState, id: string): PilotState => ({ ...s, l
 
 // Kept 7 days; a cook eaten on an earlier day whose last question was never answered closes at the end of its day
 export function tidyCooks(s: PilotState, now = new Date()): PilotState {
-  const keep = (s.later ?? []).filter((x) => now.getTime() - Date.parse(x.at) < LATER_DAYS * 86_400_000);
+  const keep = (s.later ?? []).filter((x) => x.kind === "plate" || now.getTime() - Date.parse(x.at) < LATER_DAYS * 86_400_000);
   let n: PilotState = keep.length !== (s.later ?? []).length ? { ...s, later: keep } : s;
   const c = n.cook;
   if (c && (c.stage === "carry" || c.stage === "later")) {

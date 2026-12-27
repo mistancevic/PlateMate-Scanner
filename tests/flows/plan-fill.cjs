@@ -14,7 +14,7 @@ const { spawn } = require("node:child_process");
 const path = require("node:path"), fs = require("node:fs");
 const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "utf8"));
 const skyr = seed.foods.find((f) => /skyr/i.test(f.name));
-seed.meals = [{ id: "m1", title: "Skyr bowl", items: [{ id: "i1", food: skyr, grams: 300, locked: true }], portion: 300, savedAt: "2026-10-01T08:00:00Z" }, { id: "m2", title: "Coach's chicken", items: [{ id: "i2", food: skyr, grams: 200, locked: true }], portion: 200, savedAt: "2026-10-01T08:00:00Z", from: "coach" }];
+seed.meals = [{ id: "m1", title: "Skyr bowl", items: [{ id: "i1", food: skyr, grams: 300, locked: true }], portion: 300, savedAt: "2026-10-01T08:00:00Z", steps: ["Serve cold."] } /* DT401: a recipe has steps */, { id: "m2", title: "Coach's chicken", items: [{ id: "i2", food: skyr, grams: 200, locked: true }], portion: 200, savedAt: "2026-10-01T08:00:00Z", from: "coach" }];
 seed.items = [];
 (async () => {
   const server = spawn(process.execPath, ["dist/server.cjs"], { cwd: path.resolve(__dirname, "../.."), env: { ...process.env, NODE_ENV: "production", PORT: "3198" }, stdio: ["ignore", "pipe", "pipe"] });

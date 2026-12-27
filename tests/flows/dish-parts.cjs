@@ -86,7 +86,7 @@ const U = "http://127.0.0.1:3211";
     steps: ["Crush {1} and mix with {2}, melted; press into a tin.", "Heat the oven to 160 °C.", "Beat {3}, {4}, {5}, {6} and {7} until smooth; pour over the base and bake 45 minutes.", "Chill 4 hours, then top with {8}. If you add the dark chocolate, melt it and drizzle it over."],
     marks: [{ kind: "same", why: "" }, { kind: "adapted", why: "320 °F in the original" }, { kind: "same", why: "" }, { kind: "added", why: "how long to chill it" }], parts: ["Base", "Filling", "Filling", "Topping"] }) }); });
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
-  await page.getByText("Protein cheesecake", { exact: true }).last().click(); await page.waitForTimeout(900);
+  await page.getByText("Protein cheesecake", { exact: true }).first().click(); await page.waitForTimeout(900); // changed by DT401: the plate, one slice with the chocolate in it, is a meal of its own next to it
   ok(JSON.stringify(await page.locator(".rq-foods .rq-part").allTextContents()) === JSON.stringify(["Base", "Filling", "Topping"]), "IM15: the recipe page lists the foods in their parts");
   await page.getByRole("button", { name: /^(Draft the steps with Chef Mealan|Chef Mealan's way|Write the steps for my dish)$/ }).click(); await page.waitForTimeout(800);
   ok(stepsReq && stepsReq.items.every((i) => i.part) && stepsReq.optional?.[0]?.name === "Dark chocolate" && stepsReq.optional[0].part === "Topping", "IM17: Chef Mealan gets the parts and the optional chocolate in the topping");

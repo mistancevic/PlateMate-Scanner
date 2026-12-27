@@ -137,7 +137,7 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
     ({ ctx, p } = await open("/plate", { plate: myPlate, more: { title: "My salmon plate", plannedAt: { date: "2026-12-21", slotId: "dinner" } } }));
     const plateBefore = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); return JSON.stringify([s.items, s.title, s.plannedAt]); });
     const row = p.locator(".recipe-row");
-    ok(await row.count() === 1 && /Recipe/.test(await row.innerText()) && /Keep this plate for every time, with how to cook it\./.test(await row.innerText()) && /Make a recipe ›/.test(await row.innerText()), "DT385 AC5: the last row of the Plate: Recipe, Keep this plate for every time, with how to cook it, Make a recipe ›");
+    ok(await row.count() === 1 && /Recipe/.test(await row.innerText()) && /Write how to make it, so you can make it again\./.test(await row.innerText()) && /Make a recipe ›/.test(await row.innerText()), "DT385 AC5: the last row of the Plate: Recipe, Write how to make it, so you can make it again (DT401), Make a recipe ›");
     await shot(p, "5a-row");
     await row.locator(".recipe-row-go").click(); await sleep(1200);
     ok(await head(p) === "Recipe builder" && await lit(p) === "Recipes", "DT385 AC5: Make a recipe › opens Recipe builder, in Recipes");
@@ -151,7 +151,7 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
     const plateAfter = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); return JSON.stringify([s.items, s.title, s.plannedAt]); });
     ok(plateAfter === plateBefore, "DT385 AC5: the plate is not moved or changed and counts where I planned it");
     const row2 = (await p.locator(".recipe-row").innerText()).replace(/\s+/g, " ");
-    ok(/My salmon plate is in My recipes\./.test(row2) && /Open ›/.test(row2), "DT385 AC5: once made, the row says it is in My recipes, with Open ›: " + row2);
+    ok(/My salmon plate is in Recipes\./.test(row2) && /Open ›/.test(row2), "DT385 AC5: once made, the row says it is in Recipes (DT401), with Open ›: " + row2);
     await p.locator(".recipe-row").click(); await sleep(1000);
     ok(/My salmon plate/.test(await main(p)) && await p.locator(".rq").count() === 1, "DT385 AC5: Open › opens the recipe's page");
     await ctx.close();
@@ -164,7 +164,7 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
     ok(await p.locator(".rq .plate-photo-add").count() === 1 && await p.locator(".rq-nopic").count() === 0, "DT385 AC17: with no photo the page shows the Add a photo row");
     ok(await p.locator(".rq-food .rq-food-pic").count() === 2 && /Makes 2 servings/.test(await p.locator(".rq-makes-line").innerText()) && /Your count/.test(await p.locator(".rq-makes-line").innerText()), "DT385 AC17: Foods with pictures, Makes as the last line, a count stored before 0.4.20 is Your count");
     ok(/Your steps go here\./.test(page) && await p.locator(".rq .rb-add-steps").count() === 1 && /Add steps ›/.test(await p.locator(".rq .rb-add-steps").innerText()) && await p.getByRole("button", { name: /^Prepare it/ }).count() === 0, "DT385 AC17, AC18: no steps: the empty Steps block and Add steps ›, no grey Prepare it");
-    ok(/No steps yet/.test(await p.locator(".rq-mark").innerText()), "DT385 AC7: the mark says No steps yet in the place of Meal");
+    ok(/Meal/.test(await p.locator(".rq-mark").innerText()) && !/No steps yet/.test(await p.locator(".rq-mark").innerText()), "DT385 AC7, changed by DT401: with no steps the mark says Meal");
     ok(await p.locator(".rq-delete, .dl-card").count() === 0 && await p.locator(".rq-add-many").count() === 0, "DT385 AC11: the page holds no Delete recipe and no Add photos to the steps");
     await shot(p, "6a-page");
     const plateNow = plateFoods(await st(p));
@@ -202,8 +202,8 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
 
     // ---- AC6: Prep steps on a dish of My meals opens the same Recipe builder ----
     ({ ctx, p } = await open("/my-recipes"));
-    await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(700);
-    await p.locator(".dish-prep-steps").click(); await sleep(1200);
+    await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(1100); // changed by DT401: on the Plate, then Make a recipe ›
+    await p.locator(".recipe-row").click(); await sleep(1200);
     ok(await head(p) === "Recipe builder" && await p.locator(".rb-steps").count() === 1, "DT385 AC6: Prep steps opens the same Recipe builder");
     await ctx.close();
 

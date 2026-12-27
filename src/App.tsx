@@ -26,7 +26,7 @@ const backInFront = (): Promise<void> => new Promise((done) => {
   const t = window.setInterval(() => { if (ok()) { window.clearInterval(t); done(); } }, 500);
   window.setTimeout(() => { window.clearInterval(t); done(); }, 120000);
 });
-import { plateTag, draftWaits } from "./plateStatus";
+import { draftWaits } from "./plateStatus";
 import { HoldMenu } from "./components/HoldMenu";
 import { CookStrip } from "./components/CookStrip";
 import { startMark, startWait } from "./startTimes";
@@ -153,7 +153,8 @@ import { plateWhenOf, mealAt } from "./plateMode";
 const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(now); y.setDate(y.getDate() - 1); const time = d.toTimeString().slice(0, 5);
   return d.toDateString() === now.toDateString() ? w("app.loggedAt", { time }) : d.toDateString() === y.toDateString() ? w("app.loggedForYesterday", { time }) : w("app.loggedForDay", { day: dateText(d, { weekday: "long", day: "numeric", month: "long" }), time }); };
 import { unseenFromCoach } from "./coachNotes";
-import { startNew, together, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
+import { bringMealsHome, emptiedAway, opensOnPlate, placeDish, placeEaten, placeOwn, slotAhead, type MineMeal } from "./mealsOfMine";
+import { startNew, together, undoNew, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
 import { closeRb, doneRbState, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
@@ -774,6 +775,9 @@ export default function App() {
   // DT386 (0.4.21, model 3.11): a plate that stands in the plan is that slot's meal wherever I went in between, another tab or the
   // app closed. Until 0.4.20 a plate planned for another day lost its slot there, and opening the meal again made a second one
   const slotLink: Filling | null = (() => {
+    // DT401 (0.4.28): a meal I ate, opened from Recipes, stands in the slot and on the day it was eaten
+    const ate = state.ofMeal?.eaten && state.recorded && !fillingSet && !pickSet && !state.rb ? state.feedback.find((f) => f.id === state.recorded!.cardId)?.slot : null;
+    if (ate) return { date: ate.date, slotId: ate.slotId, name: ate.name, time: ate.time, dayName: ate.date === ymd(new Date()) ? "today" : new Date(`${ate.date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long" }), by: "line" };
     const at = state.plannedAt; if (!at || fillingSet || pickSet || state.rb) return null;
     const sl = planned[at.date]?.[at.slotId] ? slotsOn(lifestyleOf(personal), personal.timesOn, at.date).find((x) => x.id === at.slotId) : undefined;
     return sl ? { date: at.date, slotId: sl.id, name: sl.name, time: sl.time, dayName: at.date === ymd(new Date()) ? "today" : new Date(`${at.date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long" }), by: "line" } : null;
@@ -801,9 +805,11 @@ export default function App() {
     if (rec && servingsOf(rec) > 1 && weight(state.items) < weight(rec.items) * 0.95) return;
     // DT364 B (0.3.219): a recipe opened as Recipe builder keeps its amounts as written; the Plate does not round them
     if (state.builder) return;
+    // DT401: a meal of mine opened from Recipes, or one I ate, stands with its own amounts; only looking changes nothing
+    if (state.ofMeal) return;
     const next = wholeOnPlate(state.items);
     if (next) setState((s) => ({ ...s, items: wholeOnPlate(s.items) ?? s.items }));
-  }, [state.items, state.fromRecipe, state.meals, state.builder]);
+  }, [state.items, state.fromRecipe, state.meals, state.builder, state.ofMeal]);
   // the counter (0.2.5+r17, board M): what may leave the phone is sent while signed in, every minute and when the app hides
   useEffect(() => {
     // signed in on the live app; without accounts (local, walkthroughs) the local server counts
@@ -1296,8 +1302,6 @@ export default function App() {
   // DT246 (0.3.96, board Stories182; Coach Milan 6 November 10:30 and 10:31, a): a plate already recorded follows into its
   // meal: the foods, the amounts and the name the Plate shows are what that meal shows
   const recordNow = recordOf(state.feedback, state);
-  // DT393: a tap on the tag beside Plate opens Plan it
-  const [planTap, setPlanTap] = useState(0);
   useEffect(() => {
     if (!recordNow) return;
     // B187: read against the meal as it stands at the write, so a cook that ends in the same moment keeps its photos on it
@@ -1485,6 +1489,12 @@ export default function App() {
   }, [state.cook]);
   // saved plates and cooks go after 7 days; a cook eaten on an earlier day closes, its card keeps everything
   useEffect(() => { setState((s) => cooking.tidyCooks(s)); }, [todayKeyP]); // eslint-disable-line react-hooks/exhaustive-deps
+  // DT401 (0.4.28, AC10, AC11), data first: plates kept in Saved for later by 0.4.27, on this phone, in the account or in a backup, are
+  // meals in Recipes, each with all it had. It waits until the account's records have arrived, so nothing is made twice
+  useEffect(() => { if (clockReady) setState((s) => bringMealsHome(s)); }, [clockReady, state.later, state.meals.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a meal I ate, opened from Recipes to look at it, leaves the Plate with me: it stands in its day, and the next food I add belongs
+  // to a meal of today
+  useEffect(() => { if (tab !== "journey") setState((s) => (s.ofMeal?.eaten && !s.rb && !s.cook?.inView && !s.aside ? { ...cooking.withSnap(s, cooking.EMPTY_PLATE), oldPlate: undefined } : s)); }, [tab, !!state.rb]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT206: the plate's start, kept with it; a plate from before 0.3.48 takes its photo's time, else now
   useEffect(() => {
     if (state.items.length && !state.plateAt) setState((s) => ({ ...s, plateAt: s.photo?.at ?? new Date().toISOString() }));
@@ -2059,6 +2069,35 @@ export default function App() {
     // the Plate in view draws itself new: nothing of the plate before stays on the screen
     if (tab === "journey" && (state.items.length || state.cook?.inView)) { setStep("in"); setPlateKey((k) => k + 1); }
   };
+  // DT401 (0.4.28, board Stories351): + New in the top bar and New plate under a long press on Plate; its Undo
+  const newPlate = () => { setCookNow(false); startNewPlate({ did: "new" }); setKind("meal"); setStep("in"); setPlateKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); };
+  const undoNewPlate = () => { const back = state.oldPlate?.back; setState(undoNew); setPickState(back?.pick ?? null); setPlateRecipeId(back?.recipeId ?? null); setFilling(null); setPlateKey((k) => k + 1); setStep("in"); };
+  // a tap on a meal in Recipes opens it on the Plate (AC6): one with a slot still to come in its slot; my own as I left it; one I ate
+  // with its foods, in no slot. The meal that was on the Plate stays in Recipes, and the line says so
+  const toPlate = (recipe: string | null = null) => { setFilling(null); setPickState(null); setPlateRecipeId(recipe); setMomentState("regular"); setPlateKey((k) => k + 1); setKind("meal"); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); };
+  const openMine = (x: { meal: Meal } | { dish: MineMeal }) => {
+    const s = stateRef.current, today = ymd(new Date());
+    if ("meal" in x) {
+      const m = x.meal, at = slotAhead(m, planned, today);
+      if (at && screenProps.openInSlot(at.date, at.slotId)) return;
+      if (s.ofMeal?.id === m.id && s.items.length && !s.rb && !s.cook?.inView) { toPlate(); return; }
+      startNewPlate({ did: "dish", dish: m.title, join: m.items.map((i) => ({ ...structuredClone(i), id: uid() })) }); setState((n) => placeOwn(n, n.meals.find((y) => y.id === m.id) ?? m)); toPlate(); return;
+    }
+    const d = x.dish, f = d.from;
+    if (f.is === "plate") { if (state.cook?.inView) setState((n) => cooking.swapOut(n)); setStep("in"); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("journey"); return; }
+    if (f.is === "slot" && screenProps.openInSlot(f.date, f.slotId)) return;
+    if (f.is === "later") { startNewPlate({ did: "dish", dish: d.title }); setState((n) => cooking.continueLater(n, f.id)); toPlate(); return; }
+    startNewPlate({ did: "dish", dish: d.title, join: d.items.map((i) => ({ ...structuredClone(i), id: uid() })) }); setState((n) => placeDish(n, d, uid)); toPlate();
+  };
+  // a day under Every time you ate it: that meal, on the Plate, in its slot (AC8)
+  const openEaten = (cardId: string) => { startNewPlate({ did: "dish" }); setState((n) => placeEaten(n, cardId, (iso) => ymd(new Date(iso)))); toPlate(); };
+  // Empty plate, or the last food taken out: a meal with no date goes from Recipes too, into the bin (AC12)
+  const mealEmptied = () => {
+    const s = stateRef.current, r = emptiedAway(s, s.ofMeal, planned, ymd(new Date()));
+    if (r.meal) binIt("recipes", r.meal); for (const c of r.cards) binIt("cards", c);
+    const gone = new Set(r.cards.map((c) => c.id));
+    if (s.ofMeal) setState((n) => ({ ...n, ofMeal: undefined, meals: r.meal ? n.meals.filter((m) => m.id !== r.meal!.id) : n.meals, feedback: gone.size ? n.feedback.filter((f) => !gone.has(f.id)) : n.feedback }));
+  };
   // the same dish onto the plate that already is it, as it stands: nothing new starts
   const isItNow = (meal: Meal) => (state.fromRecipe === meal.id || plateRecipeId === meal.id) && !!meal.id && isDishAsIs(state.items, meal.items);
   // DT131 (0.2.113): foods about to land on a plate that has foods wait for one answer; on an empty plate they land at once.
@@ -2565,7 +2604,6 @@ export default function App() {
     photoAsk, dropPhotoAsk: () => { setPhotoAsk(null); setPhotoCheck(null); },
     photoNoFoods, dropNoFoods: () => setPhotoNoFoods(false), exploreLeft,
     photoLost, dropPhotoLost: () => setPhotoLost(null),
-    planTap,
     recordNow: recordNow ? { cardId: recordNow.id, at: recordNow.createdAt, slot: recordNow.slot ?? null, live: state.recorded?.cardId === recordNow.id && !!state.recorded.live } : null,
     // B151 (0.3.171, board B151): the pencil set a meal whose time is now or earlier, so the plate counts there. The same
     // record as Ate it made, at the meal's time; the plate stays on the Plate and follows into it (DT246)
@@ -2591,17 +2629,17 @@ export default function App() {
     openDish: (cardId: string) => {
       const c = state.feedback.find((f) => f.id === cardId); if (!c) return;
       const keep = state.items.length > 0 && !recordNow;
-      setState((s0) => { const s = keep ? cooking.savePlate(s0) : s0;
+      if (keep) startNewPlate({ did: "dish", dish: c.meal.title });
+      setState((s) => {
         return { ...s, items: structuredClone(c.meal.items), title: c.meal.title, portion: null, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined,
           photo: c.photo ? { image: c.photo, at: c.createdAt, who: "ate" } : undefined, plateAt: c.createdAt, plateAsked: c.createdAt,
           recorded: { cardId: c.id, date: c.slot?.date ?? ymd(new Date(c.createdAt)), slot: c.slot?.name ?? null, at: c.createdAt }, course: c.course, pick: c.slot ? `meal:${c.slot.slotId}` : s.pick }; });
       if (c.slot) setPickState(`meal:${c.slot.slotId}`);
       setPlateKey((k) => k + 1); setKind("meal"); setStep("in"); setTab("journey");
-      if (keep) notify(w("dish.savedForLater"));
     },
     carryNow,
     photoCheck: photoCheck ? { items: photoCheck.items, add: photoCheck.land } : null,
-    startNewPlate, putTogether: () => {
+    startNewPlate, newPlate, undoNewPlate, openMine, openEaten, mealEmptied, mealGone: () => { setState((s) => ({ ...cooking.withSnap(s, cooking.EMPTY_PLATE), oldPlate: undefined })); setTab("recipes"); }, putTogether: () => {
       const o = state.oldPlate; if (!canTogether(o)) return;
       const inSlot = !!state.plannedAt?.open; // DT386: my foods join the meal of that slot
       setState(together); if (!inSlot) { if (!filling) setPickState(o!.back.pick ?? null); setPlateRecipeId(o!.back.recipeId ?? null); } setPlateKey((k) => k + 1); setStep("in");
@@ -2686,7 +2724,7 @@ export default function App() {
     openFromPath: backReady ? recipeFromPath : null, clearOpenFromPath: () => setRecipeFromPath(null), recipesHome,
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
-    openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
+    openRecipePage: (id: string) => { const own = stateRef.current.meals.find((m) => m.id === id); if (own && opensOnPlate(own)) { openMine({ meal: own }); return; } /* DT401: a meal has no page of its own */ setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null), makeRecipe, doneRb, rbOn: tab === "builder" && !!state.rb, prepareFromRb, deleteFromRb, rbDelete, takeRbDelete: () => setRbDelete(null),
     // DT379 (0.4.14, AC8 to AC12): a recipe onto the Plate: a plate of its own at once, the plate before kept, and Put them
     // together in the message. Prepare it never touches my plate: it is set aside and is back when preparing closes
@@ -2732,15 +2770,15 @@ export default function App() {
     cookAsked: () => setState((s) => (s.cook && !s.cook.staleAsked ? { ...s, cook: { ...s.cook, staleAsked: true } } : s)),
     setCookSteps: (n: number) => setState((s) => (s.cook && s.cook.steps !== n ? { ...s, cook: { ...s.cook, steps: n } } : s)),
     // DT212 v4: Save for later, Continue, swipe to remove; Keep working on it
-    savePlate: () => { setPlateAsk(null); setState((s) => cooking.savePlate(s)); setPlateKey((k) => k + 1); notify(w("app.savedForLaterTop")); },
+    // DT401: the meal is in Recipes, and the line on the empty Plate says so, with Undo
+    savePlate: () => { startNewPlate({ did: "new" }); setPlateKey((k) => k + 1); },
     continueLater: (id: string) => {
       const it = (state.later ?? []).find((x) => x.id === id); if (!it) return;
       // a plate on the Plate already waits in its place, so nothing is lost
-      const swap = it.kind === "plate" && state.items.length > 0 && !state.cook?.inView;
-      setState((s) => cooking.continueLater(swap ? cooking.savePlate(s) : s, id));
+      if (it.kind === "plate" && state.items.length > 0 && !state.cook?.inView) startNewPlate({ did: "dish" });
+      setState((s) => cooking.continueLater(s, id));
       setPlateKey((k) => k + 1);
       if (it.kind === "cook") setStep(it.cook!.ui.step ?? (it.cook!.stage === "eat" ? "after" : "made")); else setStep("in");
-      if (swap) notify(w("app.plateSavedForLater"));
     },
     removeLater: (id: string) => setState((s) => cooking.removeLater(s, id)),
     pendingFood, answerPendingFood: (how) => {
@@ -3130,7 +3168,7 @@ export default function App() {
   const plateTiles = [
     { id: "barcode", icon: CAM_ICON.barcode, label: w("camera.modeBarcode"), pick: () => { setHoldMenu(null); camAt("barcode"); } },
     { id: "label", icon: CAM_ICON.label, label: w("camera.modeLabel"), pick: () => { setHoldMenu(null); camAt("label"); } },
-    { id: "new", icon: <Plus size={24} aria-hidden="true" />, label: w("recipes.newRecipe"), pick: () => { setHoldMenu(null); startRecipe({ kind: "new" }); } },
+    { id: "new", icon: <Plus size={24} aria-hidden="true" />, label: w("plate.newPlate"), pick: () => { setHoldMenu(null); newPlate(); } },
   ];
   const chefTiles = [
     { id: "now", icon: <Utensils size={24} aria-hidden="true" />, label: w("chef.whatNow"), pick: () => { setHoldMenu(null); setMenuSection(null); setTalkOpen(false); setTab("journey"); setMealanAsk((n) => n + 1); } },
@@ -3229,12 +3267,12 @@ export default function App() {
           <Mark size={28} color="var(--brand)" />
         </button>
         <h1>{menuSection ? (ME_PAGES.includes(menuSection) ? w("menu.me") : w("app.menu")) : TITLES[tab]}</h1>
-        {/* DT393 (0.4.27, product model 3.13, R9): beside Plate, where the plate counts, its slot and its day; a tap opens Plan it. In no slot there is no tag */}
-        {!menuSection && tab === "journey" && view === "me" && (() => { const t = plateTag(inMealNow(state), state.items.length, ymd(new Date())); return t && <button type="button" className="plate-tag" aria-label={`${w("plate.planIt")}: ${t}`} onClick={() => setPlanTap((n) => n + 1)}><span className="plate-status inplan">{t}</span></button>; })()}
         {/* DT232 (0.3.72): while the app is viewed as Coach or User, the header says so and leads back, on every page */}
         {/* DT364 A (0.3.218, board Stories320.8, Coach Milan 4 December 2026): the title line holds where you are, Draft or Saved, and the menu; Your daily reference moved into the menu, under Me */}
         {view !== "me" && <button className="ref view-as" onClick={() => setViewAs("me")}>{w("app.viewAsBack", { who: viewWord(view) })}</button>}
         {/* DT377 AC11: for a coach the ☰ button carries the count of what waits on Clients, which is the menu's first row */}
+        {/* DT401 (0.4.28, product model 3.14): + New, left of the menu: an empty Plate; the meal I left is in Recipes */}
+        {!menuSection && tab === "journey" && view === "me" && !state.cook?.inView && !state.aside && <button type="button" className="pill pill-small plate-new" aria-label={w("plate.newPlate")} onClick={newPlate}>{w("plate.newShort")}</button>}
         <button className="icon menu-button" style={{ marginLeft: "auto" }} aria-label={w("app.menu")} onClick={() => setMenuSection(menuSection ? null : "list")}><span className="nav-icon"><Menu size={22} />{screenProps.isCoach && newShared > 0 && <span className="badge menu-badge">{newShared}</span>}</span></button>
       </header>
       <main>

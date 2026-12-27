@@ -9,7 +9,7 @@ const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open afte
 const start = require("./plate157.cjs");
 (async () => {
   const h = await start(3643); const { ok } = h;
-  const tag = async (p) => (await p.locator("header .plate-status").count()) ? (await p.locator("header .plate-status").innerText()).trim() : "";
+  const tag = async (p) => require("./slot-of.cjs")(p) /* changed by DT401: the Plan block says it */;
   const pen = (p) => p.locator(".meal-line .plan-line-pen");
   const meal = (p, name) => p.locator(".meal-sheet .pcal-row").filter({ hasText: new RegExp(`^\\s*(✓ )?${name}`) }).first();
   const lineText = async (p) => (await p.locator(".meal-line-text").innerText()).replace(/\s*\n\s*/g, " / ");
@@ -79,7 +79,7 @@ const start = require("./plate157.cjs");
       const fit = await p.locator(".meal-sheet").evaluate((x) => [...x.querySelectorAll(".pcal-row, .pcal-row *")].every((e) => { const b = e.getBoundingClientRect(); return b.right <= innerWidth + 0.5 && e.scrollWidth <= e.clientWidth + 1; }));
       await p.locator(".meal-sheet .pcal-row").nth(1).click(); await p.waitForTimeout(800); await doneMeal(p);
       const ip = await tag(p);
-      const tagFits = await p.locator("header .plate-status").evaluate((e) => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth + 1);
+      const tagFits = await p.locator(".plan-block").first().evaluate((e) => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth + 1); // DT401: the Plan block says it
       ok(!d && ip && fit && tagFits, `AC8 ${lang}: no tag, then ${ip}, and every meal row fit at 360 px`);
       await p.close();
     }

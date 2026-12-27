@@ -52,8 +52,8 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     ok(await p.getByRole("button", { name: /^Made by/ }).count() === 0, "DT346 AC1: no filter Made by");
     ok(await p.locator(".rc-group-title").count() === 0 && await p.locator(".rc-list-line").count() === 0 && await p.locator(".recipe-add").count() === 0 && await p.locator(".rb-add").count() === 1, "DT363 AC1: no heading, no What I kept line, no Add a recipe card; one row + Add a recipe");
     const kind = (name) => p.locator(".recipe-tile:not(.dish-tile)").filter({ hasText: name }).locator(".tile-kind").innerText();
-    ok(await kind("Chicken rice bowl") === "No steps yet" && await kind("Lazy Burek") === "Recipe", "DT346 AC2, changed by DT385 AC7: a saved plate says No steps yet, a recipe with steps says Recipe");
-    const sizes = await p.locator(".recipe-tile").first().evaluate((t) => { const a = t.querySelector(".tile-kind"), c = t.querySelector(".tile-mark"), A = getComputedStyle(a), C = getComputedStyle(c);
+    ok(await kind("Chicken rice bowl") === "Meal" && await kind("Lazy Burek") === "Recipe", "DT346 AC2, changed by DT401 AC10: one with no steps says Meal, a recipe with steps says Recipe");
+    const sizes = await p.locator(".recipe-tile").filter({ hasText: "Lazy Burek" }).first().evaluate((t) => { const a = t.querySelector(".tile-kind"), c = t.querySelector(".tile-mark"), A = getComputedStyle(a), C = getComputedStyle(c);
       return { same: A.fontSize === C.fontSize && A.fontWeight === C.fontWeight && A.paddingTop === C.paddingTop && A.paddingLeft === C.paddingLeft && Math.abs(a.getBoundingClientRect().height - c.getBoundingClientRect().height) < 1, row: Math.abs(a.getBoundingClientRect().top - c.getBoundingClientRect().top) < 1 }; });
     ok(sizes.same && sizes.row, "the mark has the size of the app's chip, side by side with From the kitchen");
     await SRC(p, "Others");
@@ -64,7 +64,7 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     await ctx.close();
     // ---- AC2, AC12, Swap and AC3: a saved meal becomes a recipe ----
     ({ ctx, p } = await open("/my-recipes/m-bowl"));
-    ok(await text(p, ".rq-mark .tile-kind") === "No steps yet", "DT346 AC2, changed by DT385 AC7: the page of a saved plate says No steps yet");
+    ok(await text(p, ".rq-mark .tile-kind") === "Meal", "DT346 AC2, changed by DT401: opened by its address, the page of one with no steps says Meal");
     ok(/Add steps › opens your recipe in Recipe builder\./.test(await text(p, ".rq-steps")) && /Your steps go here\./.test(await text(p, ".rq-steps")), "DT346 AC12, changed by DT385 AC18: the empty Steps block says where Add steps › leads");
     ok(await p.locator(".rq-start button").count() === 0, "DT346 AC10, changed by DT385 AC17: no Prepare it while there are no steps");
     ok(/Opens Recipe builder/.test(await p.locator(".rq-under").filter({ hasText: "Recipe builder" }).first().innerText()), "DT346 AC12: the line under Edit recipe says it opens Recipe builder");
@@ -110,9 +110,9 @@ seed.feedback = [card(bowl, `${today}T11:40:00.000Z`, { recipeId: "m-bowl" }), c
     ({ ctx, p } = await open("/plate"));
     await p.getByRole("button", { name: /^\+? ?Add$/ }).first().click(); await sleep(800);
     await require("./rb.cjs").make(p); await require("./rb.cjs").done(p);
-    ok(/\/my-recipes\//.test(p.url()) && await text(p, ".rq-mark .tile-kind") === "No steps yet", "DT346 AC8, changed by DT385: Make a recipe ›, then Done with no steps: it is in My recipes, with the mark No steps yet");
-    await require("./chef.cjs").toPlate(p, 900);
-    ok((await stored(p)).items.length === 1 && / is in My recipes\./.test(await text(p, ".recipe-row")), "DT346 AC8: my plate stayed, and its last row says it is in My recipes: " + await text(p, ".recipe-row"));
+    // changed by DT401 (0.4.28, AC7): with no steps it is still a meal: Done leads to the Plate, and its last row still makes the recipe
+    await require("./chef.cjs").toPlate(p, 900); const sd8 = await stored(p);
+    ok(sd8.items.length === 1 && sd8.meals.filter((m) => !m.steps?.length && m.savedAt > "2026-12").length === 1 && await p.locator(".recipe-row").count() === 1, "DT346 AC8, changed by DT401 AC7: Make a recipe ›, then Done with no steps: my plate stayed, one meal in Recipes: " + await text(p, ".recipe-row"));
     await ctx.close();
     // ---- AC13: How to names where it goes ----
     ({ ctx, p } = await open("/today"));

@@ -27,7 +27,7 @@ process.on("unhandledRejection", (e) => { console.log("FAIL " + (e && e.message 
     if (localStorage.getItem("seeded")) return;
     const f = (id) => s.foods.find((x) => x.id === id);
     const emc = { id: "m-emc", title: "Eggs, Milk 1.5% & Chicken", items: [{ id: "a", food: f("f-egg"), grams: 120, locked: true }, { id: "b", food: f("f-milk"), grams: 100, locked: true }, { id: "c", food: f("f-chicken"), grams: 80, locked: false }], portion: 300, savedAt: "2026-10-11T08:00:00Z", steps: ["Whisk the eggs with the milk."] };
-    const oats = { id: "m-oats", title: "Oats, skyr and banana", items: [{ id: "d", food: f("f-oats"), grams: 60, locked: true }, { id: "e", food: f("f-skyr"), grams: 150, locked: false }], portion: 210, savedAt: "2026-10-10T08:00:00Z" };
+    const oats = { id: "m-oats", title: "Oats, skyr and banana", items: [{ id: "d", food: f("f-oats"), grams: 60, locked: true }, { id: "e", food: f("f-skyr"), grams: 150, locked: false }], portion: 210, savedAt: "2026-10-10T08:00:00Z", steps: ["Mix them."] }; // DT401: a recipe has steps; a meal with none opens on the Plate
     s.meals = [emc, oats];
     // a card from the time the oats were made, with its plate photo
     s.feedback = [{ id: "c1", meal: oats, status: "eaten", taste: "Good", notes: "", createdAt: "2026-10-10T09:00:00Z", photo: plate }];

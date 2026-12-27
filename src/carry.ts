@@ -5,6 +5,7 @@
 // shown, marked, and stop counting.
 import type { Feedback, Meal } from "./pilot";
 import { w } from "./words";
+import { dishKey } from "./dishKey";
 
 export type CarryHow = "light" | "fine" | "heavy";
 export type CarryMoment = { meal: string; day?: "training" | "rest"; training?: "before" | "after" };
@@ -45,8 +46,12 @@ export function momentText(at: string, moment: CarryMoment | undefined, which: s
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export const cardsOfRecipe = (m: Pick<Meal, "id" | "title">, cards: Feedback[]) =>
-  cards.filter((f) => f.status === "eaten" && (f.recipeId === m.id || (!f.recipeId && (f.meal?.id === m.id || f.meal?.title === m.title))));
+export const cardsOfRecipe = (m: Pick<Meal, "id" | "title"> & Partial<Pick<Meal, "fromMeal">>, cards: Feedback[]) =>
+  cards.filter((f) => f.status === "eaten" && (f.recipeId === m.id || (!f.recipeId && (f.meal?.id === m.id || f.meal?.title === m.title || (!!m.fromMeal?.at && !!f.meal?.items && dishKey(f.meal) === m.fromMeal.key)))));
+// DT401 (0.4.28, AC8): the cooks among them. What I ate before Make a recipe made this one (a burger in a restaurant) is my history,
+// not a cook of it. Only a recipe made from 0.4.28 on says when that was, so no mark of an older recipe changes
+export const cookedCardsOf = (m: Pick<Meal, "id" | "title" | "fromMeal">, cards: Feedback[]) =>
+  cardsOfRecipe(m, cards).filter((f) => !m.fromMeal?.at || !!f.prep || f.createdAt >= m.fromMeal.at);
 
 export type CarryRow = { id: string; at: string; how: CarryHow | null; moment?: CarryMoment; before: boolean; counted: boolean };
 export type CarryRead = { read: "light" | "heavy" | null; light: number; heavy: number; fine: number; rows: CarryRow[]; eaten: number };

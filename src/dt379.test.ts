@@ -3,9 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { freshState, parseState, type Food, type Ingredient, type Meal, type PilotState } from "./pilot";
-import { bringBack, canTogether, cutName, endNotes, isDishAsIs, keepPlate, nameOfFoods, sayParts, setAside, startNew, together } from "./onePlate";
+import { bringBack, canTogether, cutName, endNotes, isDishAsIs, keepPlate, nameOfFoods, sayLine, setAside, startNew, together } from "./onePlate";
 import { closeCook, startCook, swapIn, swapOut } from "./cooking";
-import { newPlateParts, syncDraft } from "./plateRecipe";
+import { autoTitleOf, newPlateParts, syncDraft } from "./plateRecipe";
 import { stripPhotos } from "./cloud";
 import { changes, merge, type Known, type Remote, type Up, type Del } from "./records";
 import { looseIn, loosePhotosOf } from "./photos";
@@ -24,7 +24,8 @@ const ok = (s: PilotState) => parseState(JSON.stringify(s));
 test("AC10: a new plate starts; mine is in My recipes as a Draft, whole, and the store reads it", () => {
   const s = ok(go(base())), d = s.meals[0];
   assert.equal(d.title, "Chicken and rice"); assert.equal(d.draft, true); assert.equal(d.items.length, 2); assert.equal(d.portion, 330);
-  assert.deepEqual(sayParts(s.oldPlate!), { before: "", name: "Chicken and rice", after: " was on your Plate. You put Lentil soup on the Plate, so this is a new plate. Chicken and rice is saved in My recipes as a Draft. No meal and day were chosen for it, so it does not count in any day's kcal and protein." });
+  // DT401 (0.4.28): the line starts with what I did, then where the meal is
+  assert.equal(sayLine(s.oldPlate!), "You put another meal on the Plate. The one that was there before is in Recipes.");
   assert.ok(canTogether(s.oldPlate));
 });
 test("AC10b: Put them together: my plate with its time and photo, the new dish next to it, the Draft copy gone", () => {
@@ -42,7 +43,7 @@ test("no second copy: a plate that is my recipe as it stands, at any size, or it
   const k = keepPlate(base({ items: asDish, title: "Lentil soup" }), NOW, newId);
   assert.equal(k.made, false); assert.equal(k.draft, false); assert.equal(k.state.meals.length, 1);
   const s = go(base({ items: asDish, title: "Lentil soup" }), { dish: "Pancakes" });
-  assert.match(sayParts(s.oldPlate!).after, /Lentil soup is saved in My recipes\. No meal/);
+  assert.match(sayLine(s.oldPlate!), /is in Recipes\.$/); assert.equal(s.meals.length, 1);
   const changed = keepPlate(base({ items: [asDish[0], { ...asDish[1], grams: 90 }], title: "Lentil soup" }), NOW, newId);
   assert.equal(changed.made, true); assert.equal(changed.state.meals.length, 2); assert.equal(changed.state.meals[1].items[1].grams, 60);
   const drafted = syncDraft(base({ steps: ["Cook."] }), NOW, newId, "x"), k2 = keepPlate(drafted, NOW, newId);
@@ -54,9 +55,9 @@ test("nothing lost: the steps, Makes and photo of a changed recipe of mine go in
   assert.equal(d.draft, true); assert.deepEqual(d.steps, ["Simmer.", "Add lemon."]); assert.equal(d.makes?.n, 2); assert.ok(d.photo); assert.deepEqual(d.basedOn, { id: "m-soup", title: "Lentil soup" });
   assert.deepEqual(k.state.meals.find((m) => m.id === "m-soup"), soup); ok(k.state);
 });
-test("a plate whose foods have no amount cannot be a recipe: it waits in Saved for later", () => {
+test("a plate whose foods have no amount cannot be an item: it is put aside, and Recipes shows it from there (DT401)", () => {
   const k = keepPlate(base({ items: [it("z", chicken, 0)] }), NOW, newId);
-  assert.equal(k.kept, false); assert.equal(k.state.later?.length, 1); assert.equal(k.state.meals.length, 1); ok(k.state);
+  assert.equal(k.kept, true); assert.equal(k.state.later?.length, 1); assert.equal(k.state.meals.length, 1); ok(k.state);
 });
 test("a new recipe that takes the name of a Draft never writes over that Draft", () => {
   const s0 = go(base()), d = s0.meals[0];
@@ -73,16 +74,16 @@ test("AC9: with nothing on the Plate nothing is said and nothing is saved; an em
   assert.equal(s.oldPlate, undefined); assert.equal(s.meals.length, 1); assert.equal(s.builder, undefined);
   assert.deepEqual(startNew(base({ items: [], title: "", builder: { door: "new" }, steps: ["Rinse."] }), { did: "dish", now: NOW, newId }).steps, ["Rinse."]);
 });
-test("AC14: a plate in a meal: the last sentence says where it stays, and there is no Put them together", () => {
+test("DT401: a plate in a meal stays in its slot: no copy, no line, no Put them together", () => {
   const s = go(base({ recorded: { cardId: "x", date: "2026-12-15", slot: "Lunch", at: AT } as any }), { meal: { name: "Lunch", date: "2026-12-15", how: "planned" } });
   assert.equal(canTogether(s.oldPlate), false); assert.equal(s.recorded, undefined);
-  assert.match(sayParts(s.oldPlate!, new Date("2026-12-15T13:00:00")).after, /as a Draft\. It stays in Lunch today, planned, with its \d+ kcal and \d+ g protein\.$/);
+  assert.equal(s.oldPlate, undefined); assert.equal(s.meals.length, 1);
 });
 test("AC15: the name", () => {
   const five = [chicken, rice, eggs, oats, oats].map((f, i) => it("m" + i, f, 100));
   assert.equal(nameOfFoods(five), "Chicken breast, Rice and 3 more"); assert.equal(nameOfFoods(five.slice(0, 2)), "Chicken breast & Rice");
   assert.equal(cutName("Sunday roast with potatoes, carrots and gravy"), "Sunday roast with potatoes…"); assert.equal(cutName("Lentil soup"), "Lentil soup"); assert.equal(cutName("A".repeat(40)).length, 31);
-  const s = go(base({ items: five, title: "" })); assert.equal(s.meals[0].title, "Chicken breast, Rice and 3 more"); assert.equal(s.oldPlate!.say!.name, "Chicken breast, Rice and 3 more");
+  const s = go(base({ items: five, title: "" })); assert.equal(s.meals[0].title, autoTitleOf(five), "named from its foods, as everywhere (DT401)");
   const long = go(base({ title: "Sunday roast with potatoes, carrots and gravy" })); assert.equal(long.meals[0].title, "Sunday roast with potatoes, carrots and gravy"); assert.equal(long.oldPlate!.say!.name, "Sunday roast with potatoes…");
 });
 test("AC3, AC4: a food changed or a meal chosen ends the line for this plate, for good", () => {

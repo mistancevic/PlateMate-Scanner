@@ -86,7 +86,7 @@ const PHOTO = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "
     ok(await p.locator(".mp-plus-ask").count() === 0 && await p.locator("button.mp-add-photo").count() === 1, "under the photo: ＋ Photo, a button");
     await p.locator(".mp-add-photo").click(); await p.waitForTimeout(300);
     const plusAsk = p.locator(".mp-plus-ask");
-    ok(/What is the new photo\?/.test(await plusAsk.innerText()) && /Another photo of this meal\s*The inside, another side, the menu\. Read together as one plate\./.test(await plusAsk.locator(".mp-plus-same").innerText()) && /A different meal\s*A new plate\. This one is saved for later\./.test(await plusAsk.locator(".mp-plus-other").innerText()), "it asks what the new photo is: this meal, or a different meal");
+    ok(/What is the new photo\?/.test(await plusAsk.innerText()) && /Another photo of this meal\s*The inside, another side, the menu\. Read together as one plate\./.test(await plusAsk.locator(".mp-plus-same").innerText()) && /A different meal\s*A new plate\. This one is in Recipes\./.test(await plusAsk.locator(".mp-plus-other").innerText()), "it asks what the new photo is: this meal, or a different meal");
     const lowP = await plusAsk.locator("button, label").evaluateAll((xs) => xs.filter((x) => x.getBoundingClientRect().height < 44).map((x) => x.className));
     ok(lowP.length === 0, "every choice at least 44 px: " + lowP.join(", "));
     await plusAsk.getByRole("button", { name: "Cancel" }).click(); await p.waitForTimeout(200);
@@ -98,11 +98,11 @@ const PHOTO = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "
     await p.locator(".mp-add-photo").click(); await p.waitForTimeout(200);
     await p.locator(".mp-plus-other").click(); await p.waitForTimeout(1500);
     let d273 = await saved(p);
-    ok((d273.later || []).length === 1 && d273.later[0].kind === "plate" && d273.items.length === 0 && !d273.photo, "A different meal: the plate that was there is saved for later, the Plate is free");
+    ok(!(d273.later || []).length && d273.meals.length === 1 && d273.meals[0].items.length === 5 && (d273.meals[0].photo || d273.meals[0].photoSigs?.length || d273.meals[0].photoSig) && d273.items.length === 0 && !d273.photo, "A different meal, changed by DT401: the meal that was there is in Recipes, with its photo; the Plate is free");
     ok(await p.locator("#camera-shutter-button").count() === 1, "and the camera opens for the new plate");
     await p.locator("#camera-shutter-button").click(); await p.waitForTimeout(400); if (await p.locator(".cam-analyze").count()) await p.locator(".cam-analyze").click(); await p.waitForTimeout(2500); if (await p.locator(".pa-screen").count()) { await p.getByRole("button", { name: "Read the plate" }).click(); await p.waitForTimeout(2500); }
     d273 = await saved(p);
-    ok(d273.items.length === 5 && !!d273.photo && !d273.photo.more && (d273.later || []).length === 1, "the new photo is read as a new plate, one photo; the other still waits");
+    ok(d273.items.length === 5 && !!d273.photo && !d273.photo.more && d273.meals.length === 1, "the new photo is read as a new plate, one photo; the other is in Recipes");
     await p.context().close();
 
     // DT273: a cook left open for more than a day is asked about once, in place of the strip
@@ -163,7 +163,7 @@ const PHOTO = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "
     await p.locator(".plate-card .fit-top").click(); await p.waitForTimeout(800);
     const fills = p.locator(".fills-ask");
     ok(await fills.count() === 1 && /Your plate already fills this dinner: 639 kcal, in its range\./.test(await fills.innerText()), "Fit says first that the plate fills the dinner: " + (await fills.count() ? (await fills.innerText()).replace(/\s+/g, " ") : "none"));
-    ok(await fills.getByRole("button", { name: "Ate it" }).count() === 1 && await fills.getByRole("button", { name: "Save for later" }).count() === 1 && await fills.getByRole("button", { name: "Ideas anyway ›" }).count() === 1, "I ate it, Save for later, Ideas anyway");
+    ok(await fills.getByRole("button", { name: "Ate it" }).count() === 1 && await fills.getByRole("button", { name: "New plate" }).count() === 1 && await fills.getByRole("button", { name: "Ideas anyway ›" }).count() === 1, "I ate it, New plate (changed by DT401: what I leave is in Recipes), Ideas anyway");
     ok(p.mealAsked.length === 0, "no ideas asked for yet");
     await fills.getByRole("button", { name: "Ideas anyway ›" }).click(); await p.waitForTimeout(2500);
     ok(p.mealAsked.length >= 1 && p.mealAsked.every((x) => x.small === true), "Ideas anyway asks for small additions");

@@ -68,7 +68,7 @@ const chef = require("./chef.cjs");
       await chef.NAV(p, "recipes").click(); await p.waitForTimeout(600);
       await chef.hold(p, 400, "plate");
       ok(await menuOf(p, "plate").count() === 1 && (await menuOf(p, "plate").locator(".plate-cam-top b").innerText()) === "Plate" && /\/my-recipes/.test(p.url()) && await p.locator(".camera-modal").count() === 0, "AC6: a hold on Plate opens the small menu Plate; Recipes stays under it" + at);
-      ok((await tiles(p, "plate")).join("|") === "Barcode|Label|New recipe" && await menuOf(p, "plate").locator(".plate-cam-mode svg").count() === 3, "AC6: three tiles, Barcode, Label, New recipe: " + (await tiles(p, "plate")).join("|") + at);
+      ok((await tiles(p, "plate")).join("|") === "Barcode|Label|New plate" && await menuOf(p, "plate").locator(".plate-cam-mode svg").count() === 3, "AC6, changed by DT401: three tiles, Barcode, Label, New plate: " + (await tiles(p, "plate")).join("|") + at);
       ok(await above(p, "plate") && await fits(menuOf(p, "plate")), "AC6: it stands above Plate, every word fits" + at);
       await p.mouse.click(30, 160); await p.waitForTimeout(300);
       ok(await p.locator(".hold-menu").count() === 0 && /\/my-recipes/.test(p.url()), "AC6: a tap outside closes it, nothing else happens" + at);
@@ -81,7 +81,7 @@ const chef = require("./chef.cjs");
       ok(await p.locator(".camera-modal").count() === 1 && (await p.locator(".cam-modes button[aria-pressed=true]").innerText()).trim() === "Label", "AC7: Label opens the camera in Label mode" + at);
       await p.locator(".cam-round").first().click(); await p.waitForTimeout(500);
       // New recipe with Skyr and Oats on the plate: Recipe builder at once, and nothing is lost (DT379 AC7)
-      await chef.tile(p, "plate", "new", 1300);
+      await chef.newRecipe(p, 1300); // changed by DT401 (0.4.28, AC3): New recipe is behind a long press on Recipes
       { const s = await h.st(p); ok(/\/recipe-builder/.test(p.url()) && await p.locator(".plate-ask, .plate-note").count() === 0 && s.items.length === 0 && s.builder?.door === "new" && s.rb.plate.items.map((i) => i.food.name.split(",")[0]).join() === "Skyr,Oats" && !s.meals.some((m) => m.draft), "AC7, changed by DT385: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats wait on my plate, with no Draft and no message" + at); }
       // AC8: a hold on Chef, from Today
       await p.locator('nav.bottom-nav [data-nav="home"]').click(); await p.waitForTimeout(1200);
@@ -102,7 +102,7 @@ const chef = require("./chef.cjs");
       ok(/\/plate/.test(p.url()) && await p.locator(".talk-overlay").count() === 0, "AC9: What should I eat now? opens the Plate with Chef Mealan, as that start did" + at);
       // AC7: New recipe on an empty plate opens Recipe builder, empty
       { const q = await h.open({ foods: [] }); if (W === 360) await q.setViewportSize({ width: 360, height: 740 }); await q.goto(h.U + "/explorer"); await q.waitForTimeout(1200);
-        await chef.tile(q, "plate", "new", 1300); const sNew = await h.st(q);
+        await chef.newRecipe(q, 1300); const sNew = await h.st(q);
         ok(/\/recipe-builder/.test(q.url()) && sNew.builder?.door === "new" && sNew.items.length === 0, "AC7: New recipe opens Recipe builder, empty: door " + (sNew.builder?.door ?? "none") + at);
         await q.context().close(); }
       // AC11 for a tester: no Clients anywhere, no count on ☰
@@ -128,8 +128,8 @@ const chef = require("./chef.cjs");
     }
     // AC12: Srpski and German at 360 px
     for (const [lang, words, plate, chefT] of [
-      ["sr-Latn", "Danas,Plan,Tanjir,Recepti,Istraživač,Chef", "Bar kod|Deklaracija|Nov recept", "Šta da jedem sada?|Šta je ostalo za danas?|Pokaži mi kako"],
-      ["de", "", "Barcode|Etikett|Neues Rezept", "Was soll ich jetzt essen?|Was ist heute noch übrig?|Zeig mir, wie"]]) {
+      ["sr-Latn", "Danas,Plan,Tanjir,Recepti,Istraživač,Chef", "Bar kod|Deklaracija|Novi tanjir", "Šta da jedem sada?|Šta je ostalo za danas?|Pokaži mi kako"],
+      ["de", "", "Barcode|Etikett|Neuer Teller", "Was soll ich jetzt essen?|Was ist heute noch übrig?|Zeig mir, wie"]]) {
       const p = await h.open({ foods: [] });
       await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.setViewportSize({ width: 360, height: 740 }); await p.goto(h.U + "/today?coachdemo"); await p.waitForTimeout(1600);
       const got = (await navText(p)).join(",");

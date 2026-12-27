@@ -31,7 +31,7 @@ const PORT = "3571";
   const eaten = async (p) => (await h.st(p)).feedback.filter((f) => f.status === "eaten");
   const day = async (p, name) => { await p.locator(".meal-line-open .pcal-day").filter({ hasText: name }).click(); await p.waitForTimeout(400); };
   const at = (iso) => { const d = new Date(iso); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
-  const status = async (p) => (await p.locator(".plate-status").count()) ? (await p.locator(".plate-status").first().innerText()).trim() : "";
+  const status = async (p) => require("./slot-of.cjs")(p) /* changed by DT401: the Plan block says it */;
   const endText = async (p) => (await p.locator(".plate-end").innerText()).replace(/\s+/g, " ").trim();
   const sheetOpen = async (p) => (await p.locator(".meal-line-open").count()) === 1;
   // ---- AC10 first: a plate with no meal (skyr, oats and a banana: nothing to cook)

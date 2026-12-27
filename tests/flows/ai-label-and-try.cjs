@@ -10,7 +10,7 @@ const seed = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/flows/seed.json")
 const pic = "data:image/jpeg;base64," + fs.readFileSync(path.join(ROOT, "tests/flows/plate.jpg")).toString("base64");
 const photo = "data:image/jpeg;base64," + fs.readFileSync(path.join(ROOT, "tests/flows/front.jpg")).toString("base64");
 const F = (id, name, calories, protein) => ({ ...seed.foods[0], id, name, brand: "", calories, protein, carbs: 10, fats: 5, fiber: 0, photo: undefined, photos: undefined, icon: "🥣" });
-const R = (id, title, list) => ({ id, title, items: list.map(([g, f], i) => ({ id: `${id}-i${i}`, grams: g, locked: false, food: f })), portion: list.reduce((n, [g]) => n + g, 0), savedAt: "2026-10-15T10:00:00Z" });
+const R = (id, title, list) => ({ id, title, items: list.map(([g, f], i) => ({ id: `${id}-i${i}`, grams: g, locked: false, food: f })), portion: list.reduce((n, [g]) => n + g, 0), savedAt: "2026-10-15T10:00:00Z", steps: ["Mix and bake."] /* DT401: a recipe has steps; a meal with none has no page */ });
 seed.items = []; seed.feedback = [];
 seed.meals = [R("m-pancakes", "Quark protein pancakes", [[200, F("f-q", "Quark", 67, 12)], [50, F("f-o", "Oats", 375, 13)]]), R("m-nutella", "Nutella and apple", [[50, F("f-n", "Nutella", 539, 6.3)], [150, F("f-a", "Apple", 52, 0.3)]])];
 const U = "http://127.0.0.1:3208";

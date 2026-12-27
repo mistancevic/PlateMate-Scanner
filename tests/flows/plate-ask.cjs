@@ -27,7 +27,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const seed = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/flows/seed.json"), "utf8"));
 seed.items = []; seed.meals = []; seed.feedback = [];
 const Fd = (re) => seed.foods.find((f) => re.test(f.name));
-seed.meals = [{ id: "m-lentil", title: "Lentil soup", items: [{ id: "l1", food: Fd(/^Eggs/), grams: 120, locked: true }, { id: "l2", food: Fd(/^Oats/), grams: 60, locked: true }], portion: 180, savedAt: "2026-10-20T10:00:00Z" }];
+seed.meals = [{ id: "m-lentil", title: "Lentil soup", items: [{ id: "l1", food: Fd(/^Eggs/), grams: 120, locked: true }, { id: "l2", food: Fd(/^Oats/), grams: 60, locked: true }], portion: 180, savedAt: "2026-10-20T10:00:00Z", steps: ["Simmer it."] }]; // DT401: a recipe has steps
 seed.goals = { ...seed.goals, calories: 2750, protein: 180, fats: 90, carbs: 300 };
 const PORT = "3278", U = `http://127.0.0.1:${PORT}`;
 const PLATE = fs.readFileSync(path.join(ROOT, "tests/flows/plate.jpg"));
@@ -107,7 +107,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await page.getByText("Lentil soup").first().click(); await page.waitForTimeout(900);
   await require("./on-plate.cjs")(page, { keep: true }); await page.waitForTimeout(900); // DT386: it is the meal of its slot; taken out, the message goes
   s = await st();
-  ok(await page.locator(".plate-ask").count() === 0 && s.title === "Lentil soup" && s.meals.some((m) => m.draft && m.title === "Eggs and oats") && /Eggs and oats was on your Plate\. You put Lentil soup on the Plate/.test(await text(".plate-note")), "DT131, changed by DT379: a recipe asks nothing: its own plate, mine is a Draft in My recipes, the message says so");
+  ok(await page.locator(".plate-ask").count() === 0 && s.title === "Lentil soup" && s.meals.some((m) => m.draft && m.title === "Eggs and oats") && /You put another meal on the Plate\. The one that was there before is in Recipes\./.test(await text(".plate-note")), "DT131, changed by DT379: a recipe asks nothing: its own plate, mine is in Recipes, and one line says so (DT401)");
   // an empty plate: no question
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = []; s.title = ""; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); }); await page.reload(); await page.waitForTimeout(1500);
   await shoot();

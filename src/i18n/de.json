@@ -20946,7 +20946,7 @@
       "checked": true
     },
     "plate.plusOtherLine": {
-      "text": "Ein neuer Teller. Dieser wird für später gespeichert.",
+      "text": "Ein neuer Teller. Dieser ist in Rezepte.",
       "checked": true
     },
     "served.whose": {
@@ -21946,7 +21946,7 @@
       "checked": true
     },
     "plate.oldSavedSoft": {
-      "text": "Unter Meine Rezepte gespeichert: {plate}. Es geht nichts verloren.",
+      "text": "{plate} ist in Rezepte. Es geht nichts verloren.",
       "checked": true
     },
     "plate.oldSaved": {
@@ -23370,7 +23370,7 @@
       "checked": true
     },
     "pastmeal.savedAsMeal": {
-      "text": "In Meine Rezepte gespeichert, als Mahlzeit ›",
+      "text": "In Rezepte, als Mahlzeit ›",
       "checked": true
     },
     "open.title": {
@@ -23926,7 +23926,7 @@
       "checked": true
     },
     "rbuild.recipeGives": {
-      "text": "Behalte diesen Teller für jedes Mal, mit der Zubereitung.",
+      "text": "Schreib auf, wie es geht, damit du es wieder machen kannst.",
       "checked": true
     },
     "rbuild.makeARecipe": {
@@ -23934,7 +23934,7 @@
       "checked": true
     },
     "rbuild.isInMyRecipes": {
-      "text": "{name} ist in Meine Rezepte.",
+      "text": "{name} ist in Rezepte.",
       "checked": true
     },
     "rbuild.staysAsItIs": {
@@ -24103,6 +24103,34 @@
     },
     "recipe.missLitres": {
       "text": "{food}, {n} Liter|{food}, {n} Liter",
+      "checked": true
+    },
+    "plate.startedNew": {
+      "text": "Du hast einen neuen Teller begonnen. Die Mahlzeit, die auf dem Teller war, ist in Rezepte.",
+      "checked": true
+    },
+    "plate.startedNewBare": {
+      "text": "Du hast einen neuen Teller begonnen.",
+      "checked": true
+    },
+    "plate.putAnother": {
+      "text": "Du hast eine andere Mahlzeit auf den Teller gelegt. Die vorherige ist in Rezepte.",
+      "checked": true
+    },
+    "plate.newShort": {
+      "text": "+ Neu",
+      "checked": true
+    },
+    "plate.newPlate": {
+      "text": "Neuer Teller",
+      "checked": true
+    },
+    "plate.whatYouAte": {
+      "text": "Was du gegessen hast. Änderungen gelten nur für diese Mahlzeit.",
+      "checked": true
+    },
+    "rbuild.purposeNoSteps": {
+      "text": "Schreib die Schritte auf, und diese Mahlzeit ist ein Rezept.",
       "checked": true
     }
   }

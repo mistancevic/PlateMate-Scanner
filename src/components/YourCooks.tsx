@@ -3,14 +3,17 @@
 import { w, wn, dateText } from "../words";
 import { useEffect, useRef, useState } from "react";
 import type { Feedback, Meal } from "../pilot";
-import { cardsOfRecipe } from "../carry";
+import { cardsOfRecipe, cookedCardsOf } from "../carry";
 import { CARRY_WORDS } from "../carry";
 import { inServings } from "../servings";
 import { unitWord, ONE } from "../recipeWords";
 // the tastes as kept on a meal (English values); each is shown in the app's language
 const TASTES = ["DaaM good", "Good", "Not really"];
 export const tasteWord = (t: string) => (t === "Not really" ? w("yourcooks.notReally") : t === "Good" ? w("yourcooks.good") : t === "DaaM good" ? w("yourcooks.daamGood") : t);
-export const cooksOf = (meal: Meal, cards: Feedback[]) => cardsOfRecipe(meal, cards).filter((f) => f.status === "eaten").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+const newest = (cards: Feedback[]) => cards.filter((f) => f.status === "eaten").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+export const cooksOf = (meal: Meal, cards: Feedback[]) => newest(cookedCardsOf(meal, cards));
+// DT401 (0.4.28): every time I ate it, what I ate before it was a recipe too
+export const timesOf = (meal: Meal, cards: Feedback[]) => newest(cardsOfRecipe(meal, cards));
 // the photos taken on step k while cooking this recipe, newest first
 export function cookPhotosFor(meal: Meal, cards: Feedback[], k: number): string[] {
   const out: string[] = [];
@@ -67,7 +70,7 @@ export function eatRow(meal: Meal, f: Feedback, now = new Date()) {
 // DT284 (0.3.138, board Stories211): each row opens its meal
 // DT346 release 2 (0.3.211): a dish of My meals gives its own meals (list), which need not share the recipe's name
 export function EatLog({ meal, cards, onOpen, changedId = null, list }: { meal: Meal; cards: Feedback[]; onOpen?: (f: Feedback) => void; changedId?: string | null; list?: Feedback[] }) {
-  const all = list ?? cooksOf(meal, cards);
+  const all = list ?? timesOf(meal, cards);
   const [open, setOpen] = useState(false);
   // DT284 v5 (0.3.140): after Save changes, the changed row is shown, marked, and scrolled to
   const mark = useRef<HTMLDivElement | null>(null);

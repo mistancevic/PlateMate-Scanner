@@ -3901,9 +3901,14 @@ section.today-meals .eat-ask .button-row.eat-ask-acts > .pill.pill-small, sectio
 /* B177 (0.3.214, board Stories314): the Plate's status beside Plate in the bar; the goal line gives way and ends with ... */
 .plate-status { flex: none; display: inline-block; padding: 2px 8px; border-radius: var(--r-chip); font-size: var(--fs-small); font-weight: 700; white-space: nowrap; }
 .plate-status.inplan { background: var(--good-soft); color: var(--good-text); }
-/* DT393 (0.4.27): the tag is a button, 44 px high; a name too long for the row ends with three dots, the menu keeps its place */
-.plate-tag { flex: none; display: inline-flex; align-items: center; height: 44px; margin: -8px 0; padding: 0 4px; background: none; border: 0; max-width: calc(100vw - 195px); cursor: pointer; }
-.plate-tag .plate-status { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* DT401 (0.4.28): + New, left of the menu; its place to tap is 44 px high */
+.topbar .plate-new { flex: none; margin: -6px 4px -6px auto; min-height: 44px; padding: 0 14px; white-space: nowrap; }
+.topbar .plate-new + .menu-button { margin-left: 0 !important; }
+/* the end of a meal I ate, on the Plate */
+.plan-line.meal-line.plan-block.how-block { margin: 18px 0 0; }
+.how-delete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 24px; }
+.how-delete .pill { min-height: 48px; padding: 0 20px; }
+.how-delete small { flex-basis: 100%; }
 .plan-cook-ask { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 12px; }
 .plan-cook-ask .button-row { margin-top: 6px; }
 .plan-slot-cooked { align-items: center; gap: 10px; }

@@ -122,9 +122,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await ctx.close();
       // ---- AC12: Write my own
       ({ ctx, p } = await open(W)); await p.getByText("Chicken rice bowl", { exact: true }).last().click(); await sleep(900);
-      await p.locator(".rq .rb-add-steps").click(); await sleep(1300);
+      await p.locator(".recipe-row").click(); await sleep(1300); // changed by DT401 (0.4.28, AC6, AC7): a meal with no steps opens on the Plate; Make a recipe › goes on in it
       s = await st(p);
-      ok(/\/recipe-builder/.test(p.url()) && s.builder?.door === "edit" && s.builder.recipeId === "bowl" && await p.getByRole("textbox", { name: "Step 1" }).count() === 1, "DT366 AC12: Add steps › (it was Write my own) opens Recipe builder on step 1" + at);
+      ok(/\/recipe-builder/.test(p.url()) && s.builder?.recipeId === "bowl" && s.meals.length === 2 && await p.getByRole("textbox", { name: "Step 1" }).count() === 1, "DT366 AC12: Make a recipe › (it was Write my own, then Add steps ›) opens Recipe builder on step 1" + at);
       await ctx.close();
     }
     // ---- AC15: Srpski and German at 360 px

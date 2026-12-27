@@ -20946,7 +20946,7 @@
       "checked": true
     },
     "plate.plusOtherLine": {
-      "text": "Novi tanjir. Ovaj se čuva za kasnije.",
+      "text": "Novi tanjir. Ovaj je u Receptima.",
       "checked": true
     },
     "served.whose": {
@@ -21946,7 +21946,7 @@
       "checked": true
     },
     "plate.oldSavedSoft": {
-      "text": "Sačuvano u Mojim receptima: {plate}. Ništa se ne gubi.",
+      "text": "{plate}: u Receptima je. Ništa se ne gubi.",
       "checked": true
     },
     "plate.oldSaved": {
@@ -23370,7 +23370,7 @@
       "checked": true
     },
     "pastmeal.savedAsMeal": {
-      "text": "Sačuvano u Mojim receptima, kao obrok ›",
+      "text": "U Receptima, kao obrok ›",
       "checked": true
     },
     "open.title": {
@@ -23926,7 +23926,7 @@
       "checked": true
     },
     "rbuild.recipeGives": {
-      "text": "Sačuvaj ovaj tanjir za svaki put, sa načinom pripreme.",
+      "text": "Zapiši kako se pravi, da možeš ponovo da ga napraviš.",
       "checked": true
     },
     "rbuild.makeARecipe": {
@@ -23934,7 +23934,7 @@
       "checked": true
     },
     "rbuild.isInMyRecipes": {
-      "text": "{name} je u Mojim receptima.",
+      "text": "{name} je u Receptima.",
       "checked": true
     },
     "rbuild.staysAsItIs": {
@@ -24103,6 +24103,34 @@
     },
     "recipe.missLitres": {
       "text": "{food}, {n} litar|{food}, {n} litra|{food}, {n} litara",
+      "checked": true
+    },
+    "plate.startedNew": {
+      "text": "Počinješ novi tanjir. Obrok koji je bio na tanjiru je u Receptima.",
+      "checked": true
+    },
+    "plate.startedNewBare": {
+      "text": "Počinješ novi tanjir.",
+      "checked": true
+    },
+    "plate.putAnother": {
+      "text": "Na tanjir ide drugi obrok. Onaj koji je bio tu je u Receptima.",
+      "checked": true
+    },
+    "plate.newShort": {
+      "text": "+ Novi",
+      "checked": true
+    },
+    "plate.newPlate": {
+      "text": "Novi tanjir",
+      "checked": true
+    },
+    "plate.whatYouAte": {
+      "text": "Pojedeni obrok. Izmene važe samo za ovaj obrok.",
+      "checked": true
+    },
+    "rbuild.purposeNoSteps": {
+      "text": "Upiši korake i ovaj obrok postaje recept.",
       "checked": true
     }
   }
