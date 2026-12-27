@@ -12,56 +12,61 @@
   },
   {
    "id": "AC2",
+   "title": "A long press on Plate",
+   "text": "Given any page, when I hold Plate in the bottom menu, then it opens Barcode, Label and New plate; New plate does the same as + New, and New recipe stays under a long press on Recipes (7a to 7c)"
+  },
+  {
+   "id": "AC3",
    "title": "Something else comes",
    "text": "Given a meal on the Plate in no slot, when a meal, a recipe, a photo or Chef Mealan's idea comes there, then one short line says that my meal is in Recipes, and it is there; Put them together works as today (3a, 3b)"
   },
   {
-   "id": "AC3",
+   "id": "AC4",
    "title": "One tile",
    "text": "Given a meal in Recipes, when I plan it or its time has passed, then it stays one tile, and its mark goes from To plan to Planned to Eaten (4a to 4c)"
   },
   {
-   "id": "AC4",
+   "id": "AC5",
    "title": "I tap a meal",
    "text": "Given meals in Recipes, when I tap one, then a meal to plan opens on the Plate, a planned one opens in its slot as from the Plan, and an eaten one opens its page as today"
   },
   {
-   "id": "AC5",
+   "id": "AC6",
    "title": "A meal becomes a recipe",
    "text": "Given a meal I ate, in a restaurant or at home, when I tap Prep steps and write the steps, then it is one tile with Recipe; the meal stays in its day (5a to 5d)"
   },
   {
-   "id": "AC6",
+   "id": "AC7",
    "title": "The search",
    "text": "Given meals to plan, planned and eaten, and recipes, when I type a name, then all with that name show"
   },
   {
-   "id": "AC7",
+   "id": "AC8",
    "title": "The old Drafts",
    "text": "Given Drafts in My recipes, when this version opens, then each stays with all it has: Meal when it has no steps, Recipe when it has; the word Draft is nowhere (6a, 6b)"
   },
   {
-   "id": "AC8",
+   "id": "AC9",
    "title": "Saved for later",
    "text": "Given plates in Saved for later, when this version opens, then all of them are in Recipes as meals to plan, and none runs out after 7 days or by the ninth one"
   },
   {
-   "id": "AC9",
+   "id": "AC10",
    "title": "I do not need it",
    "text": "Given a meal to plan, when I open it and tap Empty plate twice, then it is gone from the Plate and from Recipes"
   },
   {
-   "id": "AC10",
+   "id": "AC11",
    "title": "What was stored stays",
    "text": "Given an account stored by 0.4.27, when this version opens it, on one phone and on two, then every recipe, meal, plate and photo is there with all it had"
   },
   {
-   "id": "AC11",
+   "id": "AC12",
    "title": "Closed and opened",
    "text": "Given a meal I just left, when I close the app and open it again, or open a second phone, then it is in Recipes"
   },
   {
-   "id": "AC12",
+   "id": "AC13",
    "title": "Three languages",
    "text": "Given Srpski and German at 360 px, when the new words show, then every word fits; where the tag is too long for + New beside it, the tag ends with three dots"
   }
@@ -77,6 +82,7 @@
  ],
  "details": [
   "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet. 11:06: the words people use, meals and recipes. 11:14: Plate and Recipes stay. 11:16: a restaurant meal is an inspiration to craft a recipe for home.",
+  "27 December, 11:33: a long press on Plate has New plate in the place of New recipe.",
   "Two words on the tiles, Meal and Recipe. Plate is a place, not a thing.",
   "To plan and not Not planned yet: a mark says what a thing is (rule of 17 December).",
   "One tile: the same name with the same foods, the rule My meals has. A meal with other amounts than its recipe keeps a tile of its own.",

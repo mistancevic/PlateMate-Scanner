@@ -98,11 +98,12 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 ## State, 27 December 2026, 11:25 (main is 0.4.27; DT401 drawn, waits for Go)
 
 - Coach Milan, 11:06: no one talks about dishes or plates; people say kitchen, meals, recipes. 11:14: Plate keeps its name, it is the lab where I build, calculate and scan (PlateMate), with Recipe builder and the Plate as one place in mind; Recipes keeps its name in the menu, because people want recipes to make them. Chef or Cook as a name for the Plate mixes with the AI. Restaurant meals are part of the Plan and the daily intake. 11:16: a restaurant meal is an inspiration to craft a recipe for home.
-- DT401, Recipes holds every meal and recipe: board Stories351 (genDT401.py, shotDT401.cjs, ticketDT401.json, 12 criteria), page In progress. It takes in DT390 and DT399; both are on Later and parked, and close with DT401. DT390's drawing (Stories343) is parked there too.
+- DT401, Recipes holds every meal and recipe: board Stories351 (genDT401.py, shotDT401.cjs, ticketDT401.json, 13 criteria), page In progress. It takes in DT390 and DT399; both are on Later and parked, and close with DT401. DT390's drawing (Stories343) is parked there too.
 - The idea: only two words, Meal and Recipe. What is on the Plate is a meal from its first food and is in Recipes at once. One tile for each; its mark goes from To plan to Planned to Eaten; with steps it says Recipe. + New in the Plate's top bar. The word Draft goes. Plates in Saved for later move to Recipes, the limits of 7 days and 8 plates go.
 - "To plan" and not "Not planned yet": his rule of 17 December, a mark says what a thing is.
 - Product model 3.14 on the board: The Plate, Recipes, Saved, My meals, New plate, R11.
 - For the build: a tile of a Draft opens Recipe builder today, it must open the Plate; planned meals are not in the list yet (dishesOf in src/myMeals.ts counts eaten ones only); planPlate in JourneyScreen writes a plate with a photo into My recipes; keepPlate and startNew in src/onePlate.ts make the Draft; tidyCooks and slice(0, 8) in src/cooking.ts hold the limits.
+- 11:33 (Coach Milan): a long press on Plate opens New plate in the place of New recipe. Row 7 and AC2 on the board, R8 in the model's text, 13 criteria now. New recipe stays under a long press on Recipes. tests/flows/plate-hold.cjs checks the old menu and changes with it.
 - Later tickets he pointed at: Recipe builder and the Plate in one place; where I ate it as a mark.
 - The full run on 0.4.27 is still to do; DT401's Full run covers it.
 
