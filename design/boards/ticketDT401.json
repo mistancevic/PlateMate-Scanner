@@ -38,7 +38,7 @@
   {
    "id": "AC7",
    "title": "A meal becomes a recipe",
-   "text": "Given a meal, when I tap Make a recipe and write the steps, then it is one tile with Recipe, and the meal stays in its day; as long as it has no steps it says Meal, also when I began it in Recipe builder (5c to 5e)"
+   "text": "Given a meal, when I tap Make a recipe, then it says Meal as long as it has no steps, also when I began it in Recipe builder; with the first step it says Recipe, on one tile, and the meal I ate stays in its day (5c to 5f)"
   },
   {
    "id": "AC8",
@@ -88,6 +88,7 @@
  "details": [
   "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet. 11:06: the words people use, meals and recipes. 11:14: Plate and Recipes stay. 11:16: a restaurant meal is an inspiration to craft a recipe for home.",
   "27 December, 17:15 and 17:55: three statuses are too much. Two kinds, meal and recipe. The Plate is a place, nothing I save is called a plate, and a date is no kind.",
+  "27 December, 19:08: how a meal becomes a recipe was not on the board. The first step does it (5e).",
   "27 December, 19:05: no line with a day or a count on a tile. That is in Today, and it would have to be managed.",
   "27 December, 11:33: a long press on Plate has New plate in the place of New recipe.",
   "One tile: the same name with the same foods, the rule My meals has. A meal with other amounts than its recipe keeps a tile of its own.",

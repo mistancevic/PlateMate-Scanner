@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT401", json.load(open(f"{HERE}/assetsDT401.json")), json.load(open(f"{HERE}/sizesDT401.json")))
 tk = json.load(open(f"{HERE}/ticketDT401.json"))
 N = "<b>New:</b> "
-W = t.X(5) - 90 + 40 + 36
+W = t.X(6) - 90 + 40 + 36
 t.card("Recipes holds every meal and recipe", [
   ("Topic", "One topic: where I find what I made or ate."),
   ("The request", "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet, to find whatever was created on the Plate, eaten at home, in a restaurant or on the go, or cooked."),
@@ -32,7 +32,7 @@ t.card("Recipes holds every meal and recipe", [
   ("Not in this ticket", "DT400, a recipe changed for one meal. DT392, the ✕ of Chef Mealan's message (3b). Where I ate it, as a mark. Recipe builder and the Plate in one place."),
 ])
 y = 30
-y = t.band(y, "As it is: 0.4.27", 5)
+y = t.band(y, "As it is: 0.4.27", 6)
 y = t.row(y, 1, "I open my dinner while a plate is there", "", [
   ("a", "w-1a", "The Plate", "now", "Salmon and rice, not finished. I go to the Plan."),
   ("b", "w-1b", "The Plan", "now", "Dinner has Lentil soup. I tap it."),
@@ -40,7 +40,7 @@ y = t.row(y, 1, "I open my dinner while a plate is there", "", [
   ("d", "w-1c", "The Plate", "now", "A message of five lines says where my plate is."),
   ("e", "w-1d", "Recipes", "now", "My plate is here now, as a Draft I never asked for.")],
   ["Plan", "Lentil soup", "Change it on the Plate", "Recipes"])
-y = t.band(y, "New, flow 1: I make a meal, then start another one", 5)
+y = t.band(y, "New, flow 1: I make a meal, then start another one", 6)
 y = t.row(y, 2, "Salmon and rice, from the first food", "", [
   ("a", "n-2e", "An empty Plate", "new", "No meal yet, and nothing new in Recipes. I add salmon, then rice."),
   ("b", "n-2a", "The Plate", "new", N + "a meal from the first food, named from its foods. It is in Recipes now. I tap + New."),
@@ -48,34 +48,35 @@ y = t.row(y, 2, "Salmon and rice, from the first food", "", [
   ("d", "n-2c", "Recipes", "new", N + "here it is, with the mark Meal. Leaving the Plate changed nothing. I tap it."),
   ("e", "n-2d", "The Plate", "new", "As I left it.")],
   ["Salmon, rice", "+ New", "Recipes", "Salmon and rice"])
-y = t.band(y, "New, flow 2: something else comes on the Plate", 5)
+y = t.band(y, "New, flow 2: something else comes on the Plate", 6)
 y = t.row(y, 3, "I open my dinner while a meal is there", "Salmon and rice is on the Plate. The recipe's page (1c) does not change.", [
   ("a", "n-3a", "The Plan", "same", "I tap Lentil soup, and on its page Change it on the Plate (1c)."),
   ("b", "n-3b", "The Plate", "new", N + "a short line, instead of five. Put them together stays. I tap Recipes."),
   ("c", "n-2c", "Recipes", "new", "Salmon and rice is here, as in 2d. I tap it."),
   ("d", "n-2d", "The Plate", "new", "As I left it. The soup stays in Dinner.")],
   ["Lentil soup, Change it on the Plate", "Recipes", "Salmon and rice"])
-y = t.band(y, "New, flow 3: I plan it", 5)
+y = t.band(y, "New, flow 3: I plan it", 6)
 y = t.row(y, 4, "The same meal, now in the Plan", "", [
   ("a", "n-4a", "The Plate", "same", "Salmon and rice has no date yet. I tap Plan it."),
   ("b", "n-4d", "Plan it", "same", "Today is picked. I tap Dinner, and close the sheet."),
   ("c", "n-4e", "The Plate", "same", "It is in Dinner now, and the tag says so. I tap Recipes to see it there."),
   ("d", "n-4b", "Recipes", "new", "The same tile as before I planned it, and the same after I ate it. When I eat it stands in the Plan and on Today.")],
   ["Plan it", "Dinner, then ✕", "Recipes"])
-y = t.band(y, "New, flow 4: a restaurant meal becomes my recipe", 5)
+y = t.band(y, "New, flow 4: a restaurant meal becomes my recipe", 6)
 y = t.row(y, 5, "I ate a burger out, and want to make it at home", "", [
   ("a", "n-5a", "Recipes", "new", N + "the mark Meal. The line Eaten once, Friday goes. I tap it."),
   ("b", "n-5b", "The Plate", "new", N + "the normal Plate, not a page of its own. The burger of Friday stays as it was. I scroll down."),
   ("c", "n-5e", "The Plate, its end", "new", N + "Every time you ate it moves here. I tap Make a recipe, the row the Plate has."),
-  ("d", "n-5c", "Recipe builder", "same", "The foods are filled in. I write the steps."),
-  ("e", "n-5d", "Recipes", "same", "It has steps, so it says Recipe.")],
-  ["Burger and fries", "I scroll", "Make a recipe", "Done"])
-y = t.band(y, "New, case: the old Drafts", 5)
+  ("d", "n-5c", "Recipe builder", "same", "The foods are filled in, and there are no steps yet. So it is still a Meal. I scroll down to Steps."),
+  ("e", "n-5f", "Recipe builder, Steps", "same", "I write the first step. Here the meal becomes a recipe. I tap Done."),
+  ("f", "n-5d", "Recipes", "same", "The mark is Recipe now. The burger of Friday stays in my day as it was.")],
+  ["Burger and fries", "I scroll", "Make a recipe", "I scroll", "Done"])
+y = t.band(y, "New, case: the old Drafts", 6)
 y = t.row(y, 6, "A Draft from before", "", [
   ("a", "n-6a", "As it is", "now", "Skyr & Oats is a Draft."),
   ("b", "n-6b", "With 0.4.28", "new", N + "a meal like any other, with all it had. A Draft with steps says Recipe.")],
   [None])
-y = t.band(y, "New, case: a long press on Plate", 5)
+y = t.band(y, "New, case: a long press on Plate", 6)
 y = t.row(y, 7, "New plate, from any page", "", [
   ("a", "n-7a", "As it is", "now", "I am on Today and hold Plate. The menu has New recipe."),
   ("b", "n-7b", "With 0.4.28", "new", N + "New plate in its place. New recipe stays under a long press on Recipes. I tap New plate."),
