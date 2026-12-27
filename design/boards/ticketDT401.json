@@ -28,7 +28,7 @@
   {
    "id": "AC5",
    "title": "A date",
-   "text": "Given a meal in Recipes, when I plan it, eat it or take it out of the Plan, then its tile stays the same: name, numbers, Meal; it says no day and no count (4a to 4d, 5a)"
+   "text": "Given a meal in Recipes, when I plan it, eat it or take it out of the Plan, then its tile stays the same: name, numbers, Meal; it says no day and no count (4a to 4d, 5a); on the Plate only the Plan block says the slot and the day"
   },
   {
    "id": "AC6",
@@ -78,14 +78,14 @@
   {
    "id": "AC15",
    "title": "Three languages",
-   "text": "Given Srpski and German at 360 px, when the new words show, then every word fits; where the tag is too long for + New beside it, the tag ends with three dots"
+   "text": "Given Srpski and German at 360 px, when the new words show, then every word fits"
   }
  ],
  "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, a new walkthrough for the criteria with the app closed and opened after each write, and one on an account in memory with two phones, because it changes where a plate is stored. The checks cannot show your real account. That is for your phone, on Preview.",
  "unchanged": [
   "The bottom menu: Plate and Recipes keep their names.",
   "A recipe's tile, its page and Recipe builder.",
-  "The Plan block, Plan it, the tag, Add foods and Fit to my target.",
+  "The Plan block, Plan it, Add foods, and Fit to my target on a meal I have not eaten yet.",
   "A dish I started to cook: on Today, with Go on.",
   "The filter in Recipes, with its lists.",
   "How do you feel after it, my words and my photo of a meal I ate: all of it stays, now at the end of its Plate (5i).",
@@ -94,6 +94,7 @@
  "details": [
   "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet. 11:06: the words people use, meals and recipes. 11:14: Plate and Recipes stay. 11:16: a restaurant meal is an inspiration to craft a recipe for home.",
   "27 December, 17:15 and 17:55: three statuses are too much. Two kinds, meal and recipe. The Plate is a place, nothing I save is called a plate, and a date is no kind.",
+  "27 December, 19:57: the tag beside Plate says the same as the Plan block, so it goes. It came with DT393 (0.4.27). How was it? uses the Plan block's component (D16).",
   "27 December, 19:38: a meal I ate has no page of its own. It opens on the normal Plate. Change it opens what the old page asks: how much, how it was, my words, the photo.",
   "27 December, 19:37: the row Recipe on the Plate may not say Keep this meal, it is saved anyway. It says what a recipe adds: how to make it.",
   "27 December, 19:17 to 19:21: a restaurant meal does not turn into the recipe. No mark for where I ate it; that is DT322's. What I ate before I made the recipe is no cook of it.",

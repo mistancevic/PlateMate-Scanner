@@ -26,9 +26,9 @@ t.card("Recipes holds every meal and recipe", [
   ("When there is no meal", "An empty Plate, or a title alone. When I take the last food out, or tap Empty plate, the meal is gone from Recipes too."),
   ("A restaurant meal", "It is part of the Plan and of my day. In Recipes it is an inspiration: Make a recipe writes it down for home. The app does not ask where I ate. What I ate is my history and never changes. The recipe is what I make from now on."),
   ("How it stays clean", "A meal is one tile, however often I change, plan or eat it. One I do not need goes with Empty plate."),
-  ("The product model changes", "Version 3.14, written first after your Go:<br><br><b>The Plate.</b> Where I build, calculate and scan. A place, not a thing: what is on it is a meal from its first food.<br><br><b>Recipes.</b> Where I find every meal and recipe of mine, done or half way. One tile each: Recipe when it has steps, else Meal. A tile says no day and no count: that is in the Plan and on Today.<br><br><b>Saved.</b> What is on the Plate is in Recipes from its first food, as a meal. The word Draft is gone there too.<br><br><b>Meal.</b> Foods together, from the first food. It needs no title, no day and no slot.<br><br><b>My meals.</b> What I put together, planned or ate.<br><br><b>New plate.</b> + New in the Plate's top bar, left of the menu, or a long press on Plate. The meal I left is in Recipes.<br><br><b>R8.</b> A long press on Plate opens Barcode, Label and New plate.<br><br><b>R11.</b> A meal I leave on the Plate is in Recipes, until I plan it, make a recipe of it or remove it."),
+  ("The product model changes", "Version 3.14, written first after your Go:<br><br><b>The Plate.</b> Where I build, calculate and scan. A place, not a thing: what is on it is a meal from its first food.<br><br><b>Recipes.</b> Where I find every meal and recipe of mine, done or half way. One tile each: Recipe when it has steps, else Meal. A tile says no day and no count: that is in the Plan and on Today.<br><br><b>Saved.</b> What is on the Plate is in Recipes from its first food, as a meal. The word Draft is gone there too.<br><br><b>Meal.</b> Foods together, from the first food. It needs no title, no day and no slot.<br><br><b>My meals.</b> What I put together, planned or ate.<br><br><b>New plate.</b> + New in the Plate's top bar, left of the menu, or a long press on Plate. The meal I left is in Recipes.<br><br><b>R8.</b> A long press on Plate opens Barcode, Label and New plate.<br><br><b>R9.</b> The Plan block says where a meal counts, its slot and its day. There is no tag in the top bar.<br><br><b>R11.</b> A meal I leave on the Plate is in Recipes, until I plan it, make a recipe of it or remove it."),
   ("New words", "+ New. New plate. Meal. Write how to make it, so you can make it again. Write the steps, and this meal is a recipe. What you ate. Changes count for this meal only. You started a new plate. The meal that was on the Plate is in Recipes. You put another meal on the Plate. The one that was there before is in Recipes."),
-  ("What goes away", "The word Draft. The plates in Saved for later: they move to Recipes, none is lost. The old page of a meal I ate, when I come from Recipes: the Plate takes its place (5b, 5c, 5h, 5i). The line Eaten once, Friday on its tile (5a)."),
+  ("What goes away", "The word Draft. The tag beside Plate (Dinner, today): the Plan block says the same. The plates in Saved for later: they move to Recipes, none is lost. The old page of a meal I ate, when I come from Recipes: the Plate takes its place (5b, 5c, 5h, 5i). The line Eaten once, Friday on its tile (5a)."),
   ("Not in this ticket", "DT400, a recipe changed for one meal. DT392, the ✕ of Chef Mealan's message (3b). DT322, where I ate it. The old page of a meal I ate, when I come from Today or the Plan. Recipe builder and the Plate in one place."),
 ])
 y = 30
@@ -59,7 +59,7 @@ y = t.band(y, "New, flow 3: I plan it", 9)
 y = t.row(y, 4, "The same meal, now in the Plan", "", [
   ("a", "n-4a", "The Plate", "same", "Salmon and rice has no date yet. I tap Plan it."),
   ("b", "n-4d", "Plan it", "same", "Today is picked. I tap Dinner, and close the sheet."),
-  ("c", "n-4e", "The Plate", "same", "It is in Dinner now, and the tag says so. I tap Recipes to see it there."),
+  ("c", "n-4e", "The Plate", "new", N + "the tag beside Plate is gone. The Plan block says Dinner. I tap Recipes to see it there."),
   ("d", "n-4b", "Recipes", "new", "The same tile as before I planned it, and the same after I ate it. When I eat it stands in the Plan and on Today.")],
   ["Plan it", "Dinner, then ✕", "Recipes"])
 y = t.band(y, "New, flow 4: a restaurant meal becomes my recipe", 9)
@@ -72,7 +72,7 @@ y = t.row(y, 5, "I ate a burger out, and want to make it at home", "", [
   ("f", "n-5i", "My recipe", "new", N + "it says On paper: I have not cooked it yet. Today it says I cooked it on Friday. In Recipes it is one tile."),
   ("g", "n-5g", "My recipe, its end", "same", "I can prepare it and change it. Friday is under Every time you ate it. I tap it."),
   ("h", "n-5h", "The Plate, Friday's burger", "new", N + "the normal Plate, in its slot: Dinner, Friday. As I ate it. A change here is for this meal only."),
-  ("i", "n-5j", "Its end", "new", N + "How was it? and Delete this meal, from the old page. No Fit and no advice: I ate it already.")],
+  ("i", "n-5j", "Its end", "new", N + "How was it?, the same block as Plan: the pencil changes it. Delete this meal. No Fit and no advice.")],
   ["Burger and fries", "I scroll", "Make a recipe", "I scroll", "Done", "I scroll", "Friday 13 November", "I scroll"])
 y = t.band(y, "New, case: the old Drafts", 9)
 y = t.row(y, 6, "A Draft from before", "", [
