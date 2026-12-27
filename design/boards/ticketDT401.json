@@ -38,12 +38,12 @@
   {
    "id": "AC7",
    "title": "A meal becomes a recipe",
-   "text": "Given a meal, when I tap Make a recipe, then it says Meal as long as it has no steps, also when I began it in Recipe builder; with the first step it says Recipe, on one tile; no line says Keep or Save, because the meal is in Recipes already (5c to 5f)"
+   "text": "Given a meal, when I tap Make a recipe, then it says Meal as long as it has no steps, also when I began it in Recipe builder; with the first step it says Recipe, on one tile; no line says Keep or Save, because the meal is in Recipes already (5c to 5g)"
   },
   {
    "id": "AC8",
    "title": "What I ate stays",
-   "text": "Given a recipe made from a meal I ate, when I open, rename or change the recipe, then the meal stands under Every time you ate it as I ate it; a tap opens it on the normal Plate, in its slot, with How was it? and Delete this meal, no Fit and no advice; the recipe says On paper until I cook it (5f to 5i)"
+   "text": "Given a recipe made from a meal I ate, when I open or rename the recipe, or change its foods, then the meal stands under Every time you ate it as I ate it; a tap opens it on the normal Plate, in its slot, with How was it? and Delete this meal, no Fit and no advice; the recipe says On paper until I cook it (5g to 5j)"
   },
   {
    "id": "AC9",
@@ -88,17 +88,18 @@
   "The Plan block, Plan it, Add foods, and Fit to my target on a meal I have not eaten yet.",
   "A dish I started to cook: on Today, with Go on.",
   "The filter in Recipes, with its lists.",
-  "How do you feel after it, my words and my photo of a meal I ate: all of it stays, now at the end of its Plate (5i).",
+  "How do you feel after it, my words and my photo of a meal I ate: all of it stays, now at the end of its Plate (5j).",
   "A meal I ate, opened from Today or the Plan: the page it has today."
  ],
  "details": [
   "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet. 11:06: the words people use, meals and recipes. 11:14: Plate and Recipes stay. 11:16: a restaurant meal is an inspiration to craft a recipe for home.",
   "27 December, 17:15 and 17:55: three statuses are too much. Two kinds, meal and recipe. The Plate is a place, nothing I save is called a plate, and a date is no kind.",
+  "27 December, 20:44: at home the burger starts from raw meat and spices, not from a patty. I swap and add foods in Recipe builder (5e), as today; it stays one tile with the meal it came from. The photo of the meal comes along.",
   "27 December, 19:57: the tag beside Plate says the same as the Plan block, so it goes from the whole Plate (yes at 20:04). It came with DT393 (0.4.27). How was it? uses the Plan block's component (D16).",
   "27 December, 19:38: a meal I ate has no page of its own. It opens on the normal Plate. Change it opens what the old page asks: how much, how it was, my words, the photo.",
   "27 December, 19:37: the row Recipe on the Plate may not say Keep this meal, it is saved anyway. It says what a recipe adds: how to make it.",
   "27 December, 19:17 to 19:21: a restaurant meal does not turn into the recipe. No mark for where I ate it; that is DT322's. What I ate before I made the recipe is no cook of it.",
-  "27 December, 19:08: how a meal becomes a recipe was not on the board. The first step does it (5e).",
+  "27 December, 19:08: how a meal becomes a recipe was not on the board. The first step does it (5f).",
   "27 December, 19:05: no line with a day or a count on a tile. That is in Today, and it would have to be managed.",
   "27 December, 11:33: a long press on Plate has New plate in the place of New recipe.",
   "One tile: the same name with the same foods, the rule My meals has. A recipe and the meal I made it from are one tile, also when I change the recipe.",
