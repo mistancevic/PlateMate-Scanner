@@ -2,7 +2,7 @@
  "id": "DT401",
  "title": "Recipes holds every meal and recipe",
  "short": "Recipes is the one place where I find what I made or ate. There are two kinds: a meal, and a recipe, which is a meal with steps",
- "rel": "Opened on 27 December 2026. It takes in DT390 (the plate I leave) and DT399 (the old Drafts). One release, 0.4.28. No Go yet",
+ "rel": "Opened on 27 December 2026. It takes in DT390 (the plate I leave) and DT399 (the old Drafts). Go 27 December 2026, 21:04. Built as 0.4.28, merged into main",
  "story": "When I remember only the name of something I made or ate, I want to find it in Recipes, whether it is half way, planned, eaten or a recipe, so that nothing gets lost and I can make it again.",
  "ac": [
   {

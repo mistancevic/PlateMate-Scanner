@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.28",
     "0.4.27",
     "0.4.26",
     "0.4.25",
@@ -374,24 +375,26 @@
       "id": "DT401",
       "title": "Recipes holds every meal and recipe",
       "epic": "plate",
-      "state": "progress",
+      "state": "done",
       "story": "When I remember only the name of something I made or ate, I want to find it in Recipes, whether it is half way, planned, eaten or a recipe, so that nothing gets lost and I can make it again.",
       "why": "Coach Milan, 27 December 2026, 10:51: turn the Recipes page into the place where all of them meet and everything is found. 11:14: Plate and Recipes keep their names.",
       "open": [
+        "Go 27 December 2026, 21:04 (Coach Milan). Built as 0.4.28 (merge 733e8d42c3): src/mealsOfMine.ts gives the list of meals and opens one on the Plate, src/dishKey.ts, EatenEnd.tsx; onePlate.ts keeps the meal I leave. Product model 3.14. Checks Full. New walkthrough: dt401-recipes-hold-all. A dish that makes several portions keeps its page, with what the plan takes of it; so does one read from a link, shared or published.",
         "Drawn 27 December 2026 on main 0.4.27 (board Stories351). It takes in DT390 and DT399. Checks Full. No Go yet."
       ],
       "board": "Stories351",
-      "where": "In progress",
-      "step": "Waits for your Go"
+      "where": "Done",
+      "version": "0.4.28"
     },
     {
       "id": "DT390",
       "title": "The plate I leave",
       "epic": "plate",
-      "state": "later",
+      "state": "done",
       "story": "When I leave a plate before I finish it, I want to find it again in one place, with one tap, so that nothing I make gets lost.",
       "why": "Coach Milan, 21 December 2026, 10:08: rows 11, 12 and 13 of DT385 may be moved out as a separate ticket; DT385 is already a big one. The rule is his of 20 December, 18:59: the Plate keeps everything, and My recipes gets only what I put there.",
       "open": [
+        "Closed with DT401 (0.4.28, 28 December 2026): its topic is built there.",
         "27 December 2026: its topic is in DT401 now (Recipes holds every meal and recipe). Nothing to build here on its own; it closes with DT401.",
         "26 December 2026, 23:42 (Coach Milan: yes, after a sketch; 23:35: the block on the empty Plate is weird and not easy to follow). One place for all plates: Plates and their number in the top bar, a tap opens the sheet of Plan it with all plates, + New plate in it. Saved for later, Continue, + New and Show all go. No Go yet.",
         "26 December 2026, 19:25 (Coach Milan): the saved plate's block did not follow the design rules; the ✕ belongs in the top right corner, Continue at the bottom right; more than three plates is another case, so its own row. Redrawn: each saved plate is a card, rows 4 and 5 apart. No Go yet.",
@@ -401,14 +404,15 @@
         "Drawn on main 0.4.19 on 20 December (as DT385's second release). Comes after DT385 (0.4.20), which writes product model 3.10. No Go yet."
       ],
       "board": "Stories343",
-      "where": "Later and parked"
+      "where": "Later and parked",
+      "version": "0.4.28"
     },
     {
       "id": "DT399",
       "title": "The old Drafts in My recipes",
       "epic": "plate",
-      "state": "later",
-      "where": "Later and parked",
+      "state": "done",
+      "where": "Closed with DT401",
       "story": "When I open My recipes, I want every item there to be one I can open, plan, change or delete like any other, so that no half item stands there with a word I do not use.",
       "why": "Moved out of DT390 on 26 December 2026, 17:19 (Coach Milan: one ticket, one topic). His rule of 20 December, 18:59: My recipes gets only what I put there.",
       "ask": "Do the old Drafts stay in My recipes as normal items, each with its own page?",
@@ -417,9 +421,11 @@
         "The app also puts a plate into My recipes when I plan one, for example one with a photo. That ends here too."
       ],
       "open": [
+        "Closed with DT401 (0.4.28, 28 December 2026): its topic is built there.",
         "27 December 2026: its topic is in DT401 now (Recipes holds every meal and recipe). Nothing to build here on its own; it closes with DT401.",
         "Drawn once as part of DT390 (row 4 of its board of 26 December, 17:00). Needs its own board. Product model: Saved. Checks Full. Comes after DT390."
-      ]
+      ],
+      "version": "0.4.28"
     },
     {
       "id": "DT402",
