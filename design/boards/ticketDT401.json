@@ -1,0 +1,85 @@
+{
+ "id": "DT401",
+ "title": "Recipes holds every meal and recipe",
+ "short": "Recipes is the one place where I find what I made or ate. Each tile says Meal or Recipe, and what happened with it",
+ "rel": "Opened on 27 December 2026. It takes in DT390 (the plate I leave) and DT399 (the old Drafts). One release, 0.4.28. No Go yet",
+ "story": "When I remember only the name of something I made or ate, I want to find it in Recipes, whether it is half way, planned, eaten or a recipe, so that nothing gets lost and I can make it again.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "I start another meal",
+   "text": "Given a meal on the Plate in no slot, when I tap + New, then the Plate is empty, and Recipes has the meal I left with Meal and To plan; a tap opens it on the Plate as I left it (2a to 2d)"
+  },
+  {
+   "id": "AC2",
+   "title": "Something else comes",
+   "text": "Given a meal on the Plate in no slot, when a meal, a recipe, a photo or Chef Mealan's idea comes there, then one short line says that my meal is in Recipes, and it is there; Put them together works as today (3a, 3b)"
+  },
+  {
+   "id": "AC3",
+   "title": "One tile",
+   "text": "Given a meal in Recipes, when I plan it or its time has passed, then it stays one tile, and its mark goes from To plan to Planned to Eaten (4a to 4c)"
+  },
+  {
+   "id": "AC4",
+   "title": "I tap a meal",
+   "text": "Given meals in Recipes, when I tap one, then a meal to plan opens on the Plate, a planned one opens in its slot as from the Plan, and an eaten one opens its page as today"
+  },
+  {
+   "id": "AC5",
+   "title": "A meal becomes a recipe",
+   "text": "Given a meal I ate, in a restaurant or at home, when I tap Prep steps and write the steps, then it is one tile with Recipe; the meal stays in its day (5a to 5d)"
+  },
+  {
+   "id": "AC6",
+   "title": "The search",
+   "text": "Given meals to plan, planned and eaten, and recipes, when I type a name, then all with that name show"
+  },
+  {
+   "id": "AC7",
+   "title": "The old Drafts",
+   "text": "Given Drafts in My recipes, when this version opens, then each stays with all it has: Meal when it has no steps, Recipe when it has; the word Draft is nowhere (6a, 6b)"
+  },
+  {
+   "id": "AC8",
+   "title": "Saved for later",
+   "text": "Given plates in Saved for later, when this version opens, then all of them are in Recipes as meals to plan, and none runs out after 7 days or by the ninth one"
+  },
+  {
+   "id": "AC9",
+   "title": "I do not need it",
+   "text": "Given a meal to plan, when I open it and tap Empty plate twice, then it is gone from the Plate and from Recipes"
+  },
+  {
+   "id": "AC10",
+   "title": "What was stored stays",
+   "text": "Given an account stored by 0.4.27, when this version opens it, on one phone and on two, then every recipe, meal, plate and photo is there with all it had"
+  },
+  {
+   "id": "AC11",
+   "title": "Closed and opened",
+   "text": "Given a meal I just left, when I close the app and open it again, or open a second phone, then it is in Recipes"
+  },
+  {
+   "id": "AC12",
+   "title": "Three languages",
+   "text": "Given Srpski and German at 360 px, when the new words show, then every word fits; where the tag is too long for + New beside it, the tag ends with three dots"
+  }
+ ],
+ "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep, a new walkthrough for the criteria with the app closed and opened after each write, and one on an account in memory with two phones, because it changes where a plate is stored. The checks cannot show your real account. That is for your phone, on Preview.",
+ "unchanged": [
+  "The bottom menu: Plate and Recipes keep their names.",
+  "A recipe's tile, its page and Recipe builder.",
+  "The page of a meal I ate, with Prep steps.",
+  "The Plan block, Plan it, the tag, Add foods and Fit to my target.",
+  "A dish I started to cook: on Today, with Go on.",
+  "The filter in Recipes, with its lists."
+ ],
+ "details": [
+  "Coach Milan, 27 December, 10:51: Recipes is the place where all of them meet. 11:06: the words people use, meals and recipes. 11:14: Plate and Recipes stay. 11:16: a restaurant meal is an inspiration to craft a recipe for home.",
+  "Two words on the tiles, Meal and Recipe. Plate is a place, not a thing.",
+  "To plan and not Not planned yet: a mark says what a thing is (rule of 17 December).",
+  "One tile: the same name with the same foods, the rule My meals has. A meal with other amounts than its recipe keeps a tile of its own.",
+  "A second phone on an older version still drops plates in Saved for later after 7 days, until it has updated itself."
+ ]
+}
