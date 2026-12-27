@@ -22,7 +22,7 @@ const PORT = "3686", DAY = "2026-11-15", NEXT = "2026-11-16", SHOTS = process.en
   const tapPlan = async (p, t) => { await inPlan(p, t).click(); await p.waitForTimeout(1300); }, tapToday = async (p, t) => { await onToday(p, t).locator(".today-row-text").click(); await p.waitForTimeout(1300); };
   const grams = (p, n) => p.locator(`input[aria-label^="Grams of ${n}"]`).first();
   const set = async (p, n, g) => { await grams(p, n).fill(String(g)); await grams(p, n).blur(); await p.waitForTimeout(900); };
-  const tag = async (p) => one(await p.locator("header.topbar").innerText()), foods = (s) => s.items.map((i) => `${i.food.name.split(",")[0]} ${Math.round(i.grams)}`).join(", ");
+  const tag = (p) => require("./slot-of.cjs")(p) /* DT401: the Plan block says it, no tag */, foods = (s) => s.items.map((i) => `${i.food.name.split(",")[0]} ${Math.round(i.grams)}`).join(", ");
   const kept = (s) => s.meals.map((m) => m.title + (m.draft ? " (Draft)" : "")).join(", "), pd = async (l) => (one(await l.innerText()).match(/PD ([\d.]+)/) || [])[1];
   const note = (p) => p.locator(".plate-was").count();
   let shotN = 0; const shot = async (p, n) => { if (SHOTS) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: path.join(SHOTS, `${String(++shotN).padStart(2, "0")}-${n}.png`), fullPage: true }); } };
@@ -53,7 +53,7 @@ const PORT = "3686", DAY = "2026-11-15", NEXT = "2026-11-16", SHOTS = process.en
   // ---- AC6: another plate was open ----
   p = await open((sd, pl) => { sd.items = its(sd, "x", [["Skyr", 250], ["Oats", 40]]); pl[DAY] = { dinner: meal("Salmon dinner", its(sd, "d", DIN)) }; pl[NEXT] = { lunch: meal("Rice lunch", its(sd, "l", [["Rice", 250], ["Egg", 104]])) }; });
   await tapPlan(p, "Salmon dinner"); s = await h.st(p); t = one(await p.locator(".plate-was").first().innerText().catch(() => ""));
-  ok(foods(s) === "Salmon 180, Rice 80" && s.meals.length === 1 && s.meals[0].draft && /saved in My recipes/.test(t), "AC6: my skyr and oats are kept, and the message says where: " + t); await shot(p, "6");
+  ok(foods(s) === "Salmon 180, Rice 80" && s.meals.length === 1 && s.meals[0].draft && /The one that was there before is in Recipes\./.test(t), "AC6: my skyr and oats are kept, and the message says where: " + t); await shot(p, "6");
   await h.tab(p, "Plan"); await day(p, 16); await tapPlan(p, "Rice lunch"); s = await h.st(p);
   ok(foods(s) === "Rice 250, Eggs 104" && s.meals.length === 1 && !await note(p) && (await h.plan(p))[DAY].dinner.items.length === 2, "From one meal of my day to another: no copy, no message: " + kept(s) + " | " + foods(s) + " | " + await note(p));
   // a meal of another day, left and opened again, also after the app was closed

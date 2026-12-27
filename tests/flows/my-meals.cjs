@@ -65,10 +65,11 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     ok(chips.slice(1).join(" | ") === "My recipes 2 | Others 0 | My meals 3", `DT346 AC1, changed by DT363: three lists in Source, each with its number (${chips.join(" | ")})`);
     await toMeals(p);
     ok(/list=meals/.test(p.url()) && await p.locator(".dish-tile").count() === 3, "DT346 AC4, changed by DT363: My meals: 3 dishes");
-    const tiles = await p.locator(".dish-tile").evaluateAll((ts) => ts.map((t) => ({ name: t.querySelector(".tile-name").innerText.trim(), eaten: t.querySelector(".dish-eaten").innerText.trim(), mark: t.querySelector(".dish-has")?.innerText.trim() ?? "", img: !!t.querySelector("img") })));
+    const tiles = await p.locator(".dish-tile").evaluateAll((ts) => ts.map((t) => ({ name: t.querySelector(".tile-name").innerText.trim(), text: t.innerText.replace(/\s+/g, " "), kind: t.querySelector(".tile-kind").innerText.trim(), img: !!t.querySelector("img") })));
     ok(tiles.map((t) => t.name).join(" | ") === "Skyr oats | Chicken rice bowl | Lazy Burek", "DT346 AC4: one line per dish, the most eaten first: " + tiles.map((t) => t.name).join(" | "));
-    ok(tiles[0].eaten === "Eaten 3 times · last today" && tiles[2].eaten.startsWith("Eaten once"), `DT346 AC4: how often and when last; capitals and spaces aside one dish; the prepared meal not counted (${tiles[0].eaten}; ${tiles[2].eaten})`);
-    ok(tiles[0].img && tiles[0].mark === "" && tiles[1].mark === "Saved in My recipes ›" && tiles[2].mark === "Has a recipe ›", "a dish shows its photo; the bowl is saved as a meal, Lazy Burek has a recipe");
+    // changed by DT401 (0.4.28, board Stories351, AC5): a tile says no day and no count; two kinds, Meal and Recipe
+    ok(tiles.every((t) => !/Eaten|last today|Saved in/.test(t.text)) && tiles.every((t) => t.kind === "Meal") && /Has a recipe ›$/.test(tiles[2].text), "DT346 AC4, changed by DT401 AC5: no day and no count on a tile; Lazy Burek has a recipe: " + tiles.map((t) => t.text).join(" | "));
+    ok(tiles[0].img, "a dish shows its photo");
     await p.reload(); await sleep(1500);
     ok((await SRC.on(p)).startsWith("My meals"), "a reload keeps My meals open");
     whole(await stored(p), seed, "opening My meals");
@@ -78,11 +79,9 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     await p.getByLabel("Search recipes").fill(""); await sleep(300);
     // ---- AC5: Prep steps, and Cancel makes nothing ----
     await p.locator(".dish-tile").first().click(); await sleep(900);
-    ok(/Eaten 3 times, the last today/.test(await text(p, ".pm-when")) && /My meals/.test(await text(p, ".pm-back")), "DT346.6a: the dish's page says how often, with the way back to My meals");
-    ok(await p.locator(".dish-prep-steps").innerText() === "Prep steps ›" && /Opens Recipe builder/.test(await text(p, ".dish-prep small")) && await p.locator(".rq-eats .re-row").count() === 3, "DT346 AC5: Prep steps ›, the line under it, and every time I ate it");
-    // changed by DT364 B (0.3.219, board Stories320, DT364.5b): Prep steps opens the Plate as Recipe builder, with the dish's
-    // foods, its line and the Steps card open; nothing is written to My recipes before a step; Save to My recipes on the Plate
-    await p.locator(".dish-prep-steps").click(); await sleep(1200);
+    // changed by DT401 (AC6, AC7): it opens on the Plate, with Every time you ate it; Make a recipe › opens Recipe builder
+    ok(/\/plate/.test(p.url()) && await p.locator(".title-input").first().inputValue() === "Skyr oats" && await p.locator(".rq-eats .re-row").count() === 3 && await p.locator(".recipe-row").count() === 1, "DT346 AC5, changed by DT401: a tap opens it on the Plate, with every time I ate it and Make a recipe ›");
+    await p.locator(".recipe-row").click(); await sleep(1200);
     ok(/\/recipe-builder/.test(p.url()) && await p.locator(".step-head input.title-input").first().inputValue() === "Skyr oats", "DT346 AC5, changed by DT385: Prep steps opens Recipe builder with the dish's name");
     let st = await stored(p);
     const grams = st.items.map((i) => i.grams);
@@ -94,18 +93,18 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     const made = st.meals.filter((m) => m.fromMeal);
     ok(made.length === 1 && st.meals.length === 3 && !made[0].draft && made[0].steps.length === 1 && made[0].title === "Skyr oats" && made[0].items.length === 2, "DT346 AC5: one recipe, with its step and the dish's foods");
     await require("./rb.cjs").done(p); st = await stored(p);
-    ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && /^Mine\. From my meal Skyr oats, eaten 3 times ›$/.test(await text(p, ".rq-from-meal")), "DT346.6c: the recipe opens, says Recipe and where it came from");
+    ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && await p.locator(".rq-from-meal").count() === 0 && await p.locator(".rq-eats .re-row").count() === 3, "DT346.6c, changed by DT401 AC8: the recipe opens, says Recipe, and has every time I ate it");
     whole(st, seed, "after Done");
     kept = JSON.stringify(st); await ctx.close();
     // ---- AC6: closed and opened; the dish stays and leads to the recipe, and back ----
     ({ ctx, p } = await open("/my-recipes?list=meals"));
     const t2 = await p.locator(".dish-tile").evaluateAll((ts) => ts.map((t) => [t.querySelector(".tile-name").innerText.trim(), t.querySelector(".dish-has")?.innerText.trim() ?? ""]));
-    ok(t2.length === 3 && t2[0][0] === "Skyr oats" && t2[0][1] === "Has a recipe ›", "DT346 AC6: closed and opened, the dish is still there and says Has a recipe");
+    ok(t2.length === 3 && t2[0][0] === "Skyr oats" && t2[0][1] === "Has a recipe ›", "DT346 AC6: closed and opened, the dish is still in My meals and says Has a recipe");
     ok((await sources(p))[1] === "My recipes 3", "the recipe is in My recipes");
     await p.locator(".dish-tile").first().click(); await sleep(900);
     ok(await text(p, ".rq-mark .tile-kind") === "Recipe" && await p.locator(".rq-editing").count() === 0, "DT346 AC6: a tap opens the recipe");
-    await p.locator(".rq-from-meal").click(); await sleep(900);
-    ok(/Eaten 3 times/.test(await text(p, ".pm-when")) && await p.locator(".dish-prep-steps").count() === 0 && /Has a recipe: Skyr oats/.test(await text(p, ".pm-recipe-link")), "DT346 AC6: the line of origin opens the dish, which now points at its recipe");
+    // changed by DT401 (AC8): the dish has no page of its own; its days stand on the recipe's page
+    ok(await p.locator(".rq-eats .re-row").count() === 3, "DT346 AC6, changed by DT401 AC8: the recipe's page has every time I ate it");
     whole(await stored(p), seed, "closed and opened");
     await ctx.close();
     // ---- AC7 and AC11: a meal in its day ----
@@ -118,9 +117,9 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card({ ...oats, title:
     ({ ctx, p } = await open("/today"));
     await p.locator(".today-row").filter({ hasText: "Chicken rice bowl" }).first().locator(".today-row-text").click(); await sleep(900); // changed by DT373: the meal's row
     if (await p.locator(".past-meal").count()) {
-      ok(/^Saved in My recipes, as a meal ›$/.test(await text(p, ".pm-recipe-link")), "DT346 AC11: a meal I saved with no steps says Saved in My recipes, as a meal");
+      ok(/^In Recipes, as a meal ›$/.test(await text(p, ".pm-recipe-link")), "DT346 AC11: a meal I saved with no steps says In Recipes, as a meal");
       await p.locator(".pm-recipe-link").click(); await sleep(1200);
-      ok(await text(p, ".rq-mark .tile-kind") === "No steps yet", "DT346 AC11, changed by DT385 AC7: a tap opens it in My recipes, where it says No steps yet");
+      ok(/\/plate/.test(p.url()) && await p.locator(".title-input").first().inputValue() === "Chicken rice bowl", "DT346 AC11, changed by DT401 AC6: a tap opens it on the Plate");
     } else ok(false, "DT346 AC11: today's bowl opens");
     whole(await stored(p), seed, "after the links");
     await ctx.close();

@@ -66,7 +66,7 @@ const PORT = "3563";
   await p.context().close();
   // ---- D5: what reads a slot that holds both
   p = await h.open({ foods: [], seed: two, planned: stored });
-  ok(/^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "Dinner, today" && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says Dinner, today");
+  ok(/^Dinner Sunday, 15 November, 20:00/.test(await h.line(p)) && (await require("./slot-of.cjs")(p)) === "Dinner, today" && (await h.st(p)).items.length === 3, "D5, changed by B151: the plate stays on the Plate; changed by DT371: its tag says Dinner, today");
   await h.tab(p, "Plan"); await p.locator("[role=tab]").filter({ hasText: /Mon\s*16/ }).first().click(); await p.waitForTimeout(600);
   let body = await h.body(p);
   ok(await p.locator(".plan-dish-row").count() === 2 && /Lunch, 13:45 Rice & Chicken breast[\s\S]*Lunch, 13:45 Skyr, Oats & Banana/.test(body), "D5: Plan shows both, each as its own row under Lunch, 13:45");

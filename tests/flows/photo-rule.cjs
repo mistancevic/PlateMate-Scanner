@@ -55,8 +55,9 @@ seed.feedback = [card(oats, day(0, 7), { photo: PHOTO }), card(oats, day(1, 7)),
       ok(Math.abs(im.h / im.w - 0.75) < 0.01 && im.radius === "20px" && im.fit === "cover" && im.inShown && im.w >= im.mainW - 48, `${width}: DT365 AC2: a recipe's photo full width, 4:3, filled, corners 20 (${Math.round(im.w)} × ${Math.round(im.h)}, ${im.radius})`);
       await ctx.close();
       // ---- AC2 on a dish's page ----
-      ({ ctx, p } = await open("/my-recipes?list=meals", { width })); await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(900);
-      im = await box(p, "img.pm-photo");
+      // changed by DT401 (0.4.28, AC6): a meal I ate opens on the Plate, with its photo there
+      ({ ctx, p } = await open("/my-recipes?list=meals", { width })); await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(1100);
+      im = await box(p, ".plate-photo-shown img");
       ok(Math.abs(im.h / im.w - 0.75) < 0.01 && im.radius === "20px" && im.fit === "cover" && im.inShown, `${width}: DT365 AC2: a dish's photo 4:3, filled, corners 20, not a square (${Math.round(im.w)} × ${Math.round(im.h)})`);
       // ---- AC4: cards 150 high, a photo or none ----
       await p.goto(U + "/my-recipes?list=meals"); await sleep(1200);

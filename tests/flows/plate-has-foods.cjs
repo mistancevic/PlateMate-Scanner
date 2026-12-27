@@ -47,7 +47,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)), "E4: an older photo (Saturday 15:57) on the photo screen: the meal line still says Sunday's dinner (changed by DT371: no word Planned; the tag says it)");
   await h.readIt(p); await p.getByRole("button", { name: "Add to my plate" }).click(); await p.waitForTimeout(1000);
   s = await h.st(p);
-  ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)) && (await p.locator(".plate-status").first().innerText()).trim() === "Dinner, today" && s.pick === "meal:dinner" && (await h.plan(p))["2026-11-15"]?.dinner?.items.length === 5, "E4: after Add to my plate the meal line still says the meal I set, the tag says Dinner, today; changed by B151: the planned Dinner holds the joined foods too");
+  ok(/^Dinner Sunday, 15 November, 20:00$/.test(await h.line(p)) && (await require("./slot-of.cjs")(p)) === "Dinner, today" && s.pick === "meal:dinner" && (await h.plan(p))["2026-11-15"]?.dinner?.items.length === 5, "E4: after Add to my plate the meal line still says the meal I set, the tag says Dinner, today; changed by B151: the planned Dinner holds the joined foods too");
   ok(await p.locator(".chef-ask").count() === 0 && !/Did you eat it\?|Saturday/.test(await h.main(p)) && names(s) === "Skyr, Oats, Banana, Chicken breast~, Rice~", "E4: nothing asks about the photo's day; the foods joined");
   await p.context().close();
   // no meal set, an older photo joined: its day and time are the guess only when I say Ate it
@@ -74,7 +74,7 @@ const names = (s) => s.items.map((i) => i.food.name.split(",")[0] + (i.est ? "~"
   p = await h.open(); await toRead(p);
   await put(p);
   m = await h.main(p); s = await h.st(p);
-  ok(await p.locator(".plate-ask, .ask-back").count() === 0 && s.items.length === 5 && s.meals.some((x) => x.draft && x.title === "Skyr, Oats and 1 more") && /Skyr, Oats and 1 more was on your Plate\. You put Margherita pizza on the Plate, so this is a new plate\./.test(m), "E10, changed by DT379: the pizza on its own plate at once; my plate is a Draft; the message says so");
+  ok(await p.locator(".plate-ask, .ask-back").count() === 0 && s.items.length === 5 && s.meals.some((x) => x.draft && x.title === "Skyr, Oats & Banana") && /You put another meal on the Plate\. The one that was there before is in Recipes\./.test(m), "E10, changed by DT379: the pizza on its own plate at once; my meal is in Recipes; one short line says so (DT401)");
   ok(s.items.every((i) => !/Skyr|Oats|Banana/.test(i.food.name)) && s.plannedAt?.slotId === "dinner" && /^Dinner Sunday/.test(await h.line(p)), "E12, changed by DT386: only the recipe is on the plate, as that dinner: " + await h.line(p));
   await p.getByRole("button", { name: "Put them together" }).click(); await p.waitForTimeout(1200);
   s = await h.st(p);

@@ -92,7 +92,7 @@ const U = "http://127.0.0.1:3266";
   // DT113: the letters on the recipe page
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(900);
   await page.getByText(/Clean Protein Bar Peanut Love, Peanut butter/).first().click().catch(async () => { await page.locator(".tile, .recipe-row").first().click(); }); await page.waitForTimeout(1200);
-  const rl = (await page.locator(".rq-readout .letters").allTextContents().catch(() => [])).join(" ");
+  const rl = (await page.locator("main .letters-row").first().locator(".letters").allTextContents().catch(() => [])).join(" "); // changed by DT401: a meal with no steps opens on the Plate
   ok(/^[Ff][+?-]? [Cc][+?-]? [Ff]i[+?-]? [Pp][+?-]?$/.test((rl || "").trim()), "DT113: four letters under the recipe's PD: " + JSON.stringify(rl));
   // DT112: the chat's field
   await require("./chef.cjs").now(page, 800); /* changed by DT370: Chef, then What should I eat now? */

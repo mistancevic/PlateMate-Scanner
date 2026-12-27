@@ -6,7 +6,7 @@
 // Draft); one in the plan, one I ate, one I took out of its slot and the one on the Plate are read where they are. One tile for each
 // dish (its name and its foods), however often I change, plan or eat it.
 // Plain state in, state out, so the unit tests read it without a screen.
-import { type Feedback, type Ingredient, type Meal, type PilotState } from "./pilot";
+import { servingsOf, type Feedback, type Ingredient, type Meal, type PilotState } from "./pilot";
 import type { Later, PlateSnap } from "./cooking";
 import { EMPTY_PLATE, snapOf, withSnap } from "./cooking";
 import { keepPlate, plateStands } from "./onePlate";
@@ -16,7 +16,9 @@ import { portionOf as slotPortion } from "./slotPlate";
 import { dishesOf, type MealDish } from "./myMeals";
 import { dishKey } from "./dishKey";
 import { hasSteps } from "./recipeMark";
-import { isLooseRef, recipePhotosOf } from "./photos";
+import { optAt } from "./parts";
+import { ownPhotosOf } from "./covers";
+import { isLooseRef } from "./photos";
 
 const data = (x: unknown): x is string => typeof x === "string" && x.startsWith("data:");
 export const isMineMeal = (m: Meal) => !m.from && !m.memberOf;
@@ -73,18 +75,20 @@ export function slotAhead(m: Meal, planned: Planned, today: string): { date: str
 }
 
 // ---- a tap on a meal opens it on the Plate ----
+// a pot of several portions, as it says or by its weight
+const isPot = (m: Meal) => servingsOf(m) > 1;
 // a meal of my recipes with no steps opens on the Plate as I left it. One with a page of its own (shared, published, cooked, an idea,
-// from others) keeps its page
-export const opensOnPlate = (m: Meal) => isMineMeal(m) && !hasSteps(m) && !m.publish && !m.members && !m.idea && !m.cookedAt && !m.source;
-// a pot of several portions: a portion of it goes on the Plate, as a recipe's does, and the pot stays as it is
-export const isPot = (m: Meal) => (m.makes?.n ?? 1) >= 2;
+// from others, read from a link, or a pot that makes several, with what the plan takes of it) keeps its page
+export const opensOnPlate = (m: Meal) => isMineMeal(m) && !hasSteps(m) && !isPot(m) && !m.publish && !m.members && !m.idea && !m.cookedAt && !m.source;
 // the meal on the Plate, with its photo. of says what it is, so leaving it makes nothing new
 export function placeMeal(s: PilotState, x: { title: string; items: Ingredient[]; photo?: string | null; of?: PilotState["ofMeal"] }): PilotState {
   const items = structuredClone(x.items).map((i) => ({ ...i, est: undefined, locked: i.dish ? i.locked : false }));
   const title = x.title === autoTitleOf(items) ? "" : x.title;
   return { ...withSnap(s, { ...EMPTY_PLATE, items, title, ...(data(x.photo) ? { platePhoto: x.photo } : {}), ...(x.of ? { ofMeal: x.of } : {}) }) };
 }
-export const placeOwn = (s: PilotState, m: Meal): PilotState => placeMeal(s, { title: m.title, items: m.items, photo: recipePhotosOf(m)[0], of: { id: m.id } });
+export const placeOwn = (s: PilotState, m: Meal): PilotState => ({ ...placeMeal(s, { title: m.title, items: m.items, photo: ownPhotosOf(m)[0], of: { id: m.id } }),
+  // a picture drawn by Chef Mealan stays with the tile, where it says so. Its optional foods in their parts, and the herbs and spices it was written with
+  ...(m.optional?.length ? { optional: optAt(m.optional, 1, () => crypto.randomUUID()) } : {}), ...(m.cooking?.length ? { cooking: m.cooking, cookingFor: m.items.filter((i) => !i.optional).map((i) => i.food.id) } : {}) });
 export const placeDish = (s: PilotState, d: MineMeal | MealDish, newId: () => string): PilotState => {
   const from = "from" in d ? d.from : null, meal = d.last.meal;
   return placeMeal(s, { title: d.title, items: meal.items.map((i) => ({ ...i, id: newId() })), photo: ("photo" in d ? d.photo : undefined) ?? d.cards.find((c) => c.photo)?.photo, of: { dish: d.key, ...(from?.is === "out" ? { out: [...from.ids] } : {}) } });

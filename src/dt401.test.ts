@@ -55,6 +55,14 @@ test("AC2: a tap on it opens it as I left it, and leaving it again makes no seco
   const more = startNew({ ...on, items: [...on.items, it("x", oats, 30)], title: "Chicken bowl" }, { did: "new", now: NOW, newId });
   assert.equal(more.meals.length, 2); assert.equal(more.meals[0].id, m.id); assert.equal(more.meals[0].items.length, 3); assert.equal(more.meals[0].title, "Chicken bowl"); assert.equal(more.meals[0].photo, PHOTO); ok(more);
 });
+test("AC2, AC13: optional foods, parts and spices stay with a meal I leave, and are there when I open it", () => {
+  const s0 = base({ items: [it("c1", chicken, 150, { part: "Bowl" }), it("c2", rice, 180, { part: "Bowl" })], optional: [{ id: "o1", name: "Oats", grams: 30, food: oats, part: "Topping", note: "to sprinkle" }], leftOut: [{ part: "Side", items: [it("e1", eggs, 60)] }], cooking: ["Cumin"], cookingFor: [chicken.id] });
+  const s = ok(startNew(s0, { did: "new", now: NOW, newId })), m = s.meals[0], on = ok(placeOwn(s, m));
+  assert.deepEqual(m.optional?.map((o) => [o.name.split(",")[0], o.grams, o.part]), [["Oats", 30, "Topping"], [eggs.name.split(",")[0], 60, "Side"]]); assert.deepEqual(m.cooking, ["Cumin"]);
+  assert.deepEqual(on.optional?.map((o) => [o.grams, o.part]), [[30, "Topping"], [60, "Side"]]); assert.deepEqual(on.items.map((i) => i.part), ["Bowl", "Bowl"]); assert.deepEqual(on.cooking, ["Cumin"]);
+  same(ok(startNew(on, { did: "new", now: NOW, newId })).meals[0], m, "only looked at, nothing is written");
+  const less = ok(startNew({ ...on, optional: on.optional!.slice(0, 1) }, { did: "new", now: NOW, newId })).meals[0]; assert.equal(less.id, m.id); assert.equal(less.optional?.length, 1);
+});
 test("AC4: in a slot there is no copy and no line; its photo goes with it", () => {
   const planned = startNew(base({ plannedAt: { date: TODAY, slotId: "dinner", was: null, had: 0 } }), { did: "dish", meal: { name: "Dinner", date: TODAY, how: "planned" }, now: NOW, newId });
   assert.equal(planned.oldPlate, undefined); assert.equal(planned.meals.length, 1);
@@ -93,7 +101,7 @@ test("AC6: one I ate opens with its foods in no slot; only looking makes nothing
 test("AC7: Make a recipe: no steps yet is a meal, the first step makes it a recipe, on one tile", () => {
   const s0 = { ...base({ items: [], title: "" }), feedback: [burger()] }, on = placeDish(s0, mealsOfMine(s0, {}, TODAY)[0], newId);
   const rb = openRbFromPlate(on, { now: NOW, newId, name: "Burger and fries" }), r0 = rb.meals.find((m) => m.id === rb.builder!.recipeId)!;
-  assert.ok(opensOnPlate(r0)); assert.equal(r0.fromMeal?.at, NOW);
+  assert.ok(opensOnPlate(r0)); assert.equal(opensOnPlate({ ...r0, makes: { n: 8, unit: "sarmas" } }), false); assert.equal(r0.fromMeal?.at, NOW);
   assert.deepEqual(names(rb), [], "the meal and its recipe are one tile");
   const home = saveRb({ ...rb, items: [it("h1", chicken, 180), it("h2", rice, 80)], steps: ["Form a patty."] }, NOW, newId), r = home.meals.find((m) => m.id === r0.id)!;
   assert.equal(opensOnPlate(r), false); assert.equal(r.items.length, 2); assert.deepEqual(names(closeRb(home, NOW, newId)), []);

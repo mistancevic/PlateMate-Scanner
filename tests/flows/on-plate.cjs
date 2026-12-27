@@ -7,6 +7,16 @@ const pause = (page, o, ms) => (o && o.tick ? o.tick(ms) : page.waitForTimeout(m
 async function onPlate(page, o = {}) {
   const id = decodeURIComponent(page.url().split("/my-recipes/")[1] ?? "").split(/[?#]/)[0];
   const title = await page.evaluate((id) => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === id)?.title, id);
+  // DT401 (0.4.28, AC6): a meal of mine with no steps has no page: the tap in Recipes has put it on the Plate already, in no slot.
+  // A walkthrough that needs it in a slot (o.keep) plans it there, in the last open slot of today, as a person does
+  if (!title && /\/plate/.test(page.url()) && await page.locator(".plate-card").count()) {
+    if (!o.keep || await page.locator(".plan-block.is-set").count()) return;
+    await page.locator(".plan-block").first().click(); await pause(page, o, 700);
+    const row = await page.evaluate(() => { const now = new Date(), n = now.getHours() * 60 + now.getMinutes(), at = (r) => { const m = r.textContent.match(/(\d\d):(\d\d)/); return m ? +m[1] * 60 + +m[2] : -1; };
+      const r = [...document.querySelectorAll(".meal-sheet .pcal-row")].filter((r) => !r.disabled && !r.querySelector(".slot-x") && at(r) > n).pop(); if (!r) return false; r.setAttribute("data-on-plate", "1"); return true; });
+    if (!row) throw new Error("on-plate: no open slot ahead today for the meal on the Plate");
+    await page.locator('.meal-sheet [data-on-plate="1"]').click(); await pause(page, o, 500); await page.locator(".meal-sheet .meal-sheet-done button").click(); await pause(page, o, 600); return;
+  }
   if (!title) throw new Error("on-plate: no recipe's page is open: " + page.url());
   // DT386 (0.4.21): from its slot a recipe that makes several is my portion of it, 1 of 4. The whole recipe comes onto the Plate from
   // Chef Mealan's sheet alone (+ Add, on an empty Plate; walked in plate-chef.cjs). A walkthrough about the whole recipe starts from

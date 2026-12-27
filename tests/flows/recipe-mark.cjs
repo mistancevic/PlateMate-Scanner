@@ -10,7 +10,7 @@ const it = (rows) => rows.map(([g, f], i) => ({ id: "i" + f.id + i, grams: g, lo
 const crepes = it([[200, food("pf", "Protein flour", 357, 21, 59, 2.4, 5)], [500, food("pm", "Protein milk", 51, 7.5, 5, 0.1, 0)], [180, food("eg", "Eggs", 143, 12.6, 0.7, 9.5, 0)]]);
 const salmon = it([[180, food("sa", "Salmon fillet, raw", 208, 20, 0, 13, 0)], [150, food("rc", "Basmati rice, dry", 356, 8.5, 78, 0.9, 1.3)]]);
 seed.items = [];
-seed.meals = [{ id: "m-cr", title: "Protein crepes", items: crepes, portion: 880, savedAt: "2026-10-07T10:00:00Z" }, { id: "m-sa", title: "Salmon and rice", items: salmon, portion: 330, savedAt: "2026-10-20T10:00:00Z" }];
+seed.meals = [{ id: "m-cr", title: "Protein crepes", items: crepes, portion: 880, savedAt: "2026-10-07T10:00:00Z", steps: ["Bake them."] }, { id: "m-sa", title: "Salmon and rice", items: salmon, portion: 330, savedAt: "2026-10-20T10:00:00Z", steps: ["Cook both."] }]; // DT401: a recipe has steps; a meal with none opens on the Plate
 seed.feedback = [{ id: "fb1", meal: seed.meals[0], recipeId: "m-cr", status: "eaten", taste: "Good", notes: "", createdAt: "2026-10-08T12:00:00Z" }];
 const PORT = "3398", U = `http://127.0.0.1:${PORT}`;
 (async () => {

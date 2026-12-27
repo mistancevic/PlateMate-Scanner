@@ -73,7 +73,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   const menu = page.locator('.hold-menu[data-hold="plate"]');
   ok(await menu.count() === 1 && /Today/.test(await onToday()) && await page.locator(".camera-modal").count() === 0, "DT309, DT377: a long press on Plate opens the menu; the Plate and the camera stay closed");
   const names = (await menu.locator(".plate-cam-mode").allTextContents()).map((s) => s.trim());
-  ok(names.join() === "Barcode,Label,New recipe" && (await menu.locator(".plate-cam-top b").textContent()) === "Plate" && await menu.locator(".plate-cam-mode svg").count() === 3, "DT377 AC6: Plate, with Barcode, Label, New recipe, each with its icon: " + names.join());
+  ok(names.join() === "Barcode,Label,New plate" && (await menu.locator(".plate-cam-top b").textContent()) === "Plate" && await menu.locator(".plate-cam-mode svg").count() === 3, "DT377 AC6, changed by DT401: Plate, with Barcode, Label, New plate, each with its icon: " + names.join());
   const xb = await menu.locator(".plate-cam-x").boundingBox(), sizes = await menu.locator(".plate-cam-mode").evaluateAll((xs) => xs.map((x) => x.getBoundingClientRect().height));
   ok(xb.width >= 44 && xb.height >= 44 && sizes.every((h) => h >= 44) && await menu.locator(".plate-cam-x").getAttribute("aria-label") === "Close", "DT309: the X and the tiles are at least 44 px; the X says Close");
   const mb = await menu.boundingBox(), pb = await plateBtn().boundingBox();
@@ -115,7 +115,7 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   ok(await page.locator(".pa-screen").count() === 1 && /Plate/.test(await onToday()) && sent.length === 0, "DT309: a photo taken this way waits on the Plate's photo screen, as from Photo of my meal");
 
   // in Serbian and German
-  for (const [lang, title, list] of [["sr-Latn", "Tanjir", "Bar kod,Deklaracija,Nov recept"], ["de", "Teller", "Barcode,Etikett,Neues Rezept"]]) {
+  for (const [lang, title, list] of [["sr-Latn", "Tanjir", "Bar kod,Deklaracija,Novi tanjir"], ["de", "Teller", "Barcode,Etikett,Neuer Teller"]]) {
     await page.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await page.goto(U + "/"); await page.waitForTimeout(1500);
     await hold(700);
     const got = (await page.locator(".hold-menu .plate-cam-mode").allTextContents()).map((s) => s.trim()).join();

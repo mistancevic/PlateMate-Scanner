@@ -96,22 +96,14 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     const DRAFT = { id: "m-draft", title: "Chicken pot", items: bowl.map((i) => structuredClone(i)), portion: 230, makes: { n: 4, unit: "portions" }, savedAt: "2026-12-03T08:00:00Z", steps: LINES, draft: true };
     seed.meals = [omelette, DRAFT];
     ({ ctx, p } = await open("/my-recipes"));
-    let tile = p.locator(".recipe-tile-draft");
-    ok(await tile.count() === 1 && (await tile.locator(".tile-draft-tag").innerText()).trim() === "Draft", "AC6: the draft's card is in My recipes, Draft on its picture");
-    const tag = await tile.locator(".tile-draft-tag").boundingBox(), tb = await tile.boundingBox();
-    ok(tag && tb && tb.x + tb.width - (tag.x + tag.width) <= 16 && tag.y - tb.y <= 16, "AC6: Draft stands in the top right corner of the picture");
-    ok(/3 foods, 3 steps · Finish it in Recipe builder/.test(await tile.innerText()), "AC6: its line: " + (await tile.innerText()).replace(/\s+/g, " "));
-    await shot(p, "draft-card");
-    await tile.click(); await sleep(1200);
-    ok(/\/recipe-builder/.test(p.url()) && await RB.isOpen(p) && (await st(p)).items.length === 3, "AC6: a tap on the card opens the draft in Recipe builder");
-    ok(await stepsCard(p).locator(".st-field").count() === 3 && /Makes 4 /.test((await p.locator(".rb-makes").innerText()).replace(/\s+/g, " ")), "AC6: with its steps and Makes 4");
-    await reopen(p, "/my-recipes"); s = await st(p);
-    ok(s.meals.find((m) => m.id === "m-draft")?.draft === true && await p.locator(".recipe-tile-draft").count() === 1, "AC6, AC13: left without Done, it is still a Draft, whole");
-    await p.locator(".recipe-tile-draft").click(); await sleep(1200); await RB.done(p); s = await st(p);
-    const saved = s.meals.find((m) => m.id === "m-draft");
-    ok(saved && !saved.draft && saved.makes?.n === 4 && JSON.stringify(saved.steps) === JSON.stringify(LINES) && s.meals.length === 2, "AC6: Done takes Draft off; the recipe makes 4 and has its steps");
-    await reopen(p, "/my-recipes");
-    ok(await p.locator(".recipe-tile-draft").count() === 0 && await p.locator(".tile-name").filter({ hasText: /^Chicken pot/ }).count() === 1, "AC13: opened again, the recipe is in My recipes once, no longer a draft");
+    // changed by DT401 (0.4.28, board Stories351, AC10; product model 3.14): there is no Draft; one with steps is a recipe
+    const tile = p.locator(".recipe-tile").filter({ hasText: "Chicken pot" });
+    ok(await tile.count() === 1 && await p.locator(".recipe-tile-draft, .tile-draft-tag").count() === 0 && (await tile.locator(".tile-kind").innerText()).trim() === "Recipe" && !/Draft/.test(await main(p)), "AC6, DT401 AC10: the old Draft with steps is a recipe; the word Draft is nowhere");
+    await shot(p, "draft-card"); await tile.click(); await sleep(1200);
+    ok(/m-draft/.test(p.url()) && /Brown the onion/.test(await main(p)), "AC6, DT401: a tap opens its page, with its steps");
+    await RB.edit(p); ok(await stepsCard(p).locator(".st-field").count() === 3 && /Makes 4 /.test((await p.locator(".rb-makes").innerText()).replace(/\s+/g, " ")), "AC6: Recipe builder has its steps and Makes 4"); await RB.done(p);
+    await reopen(p, "/my-recipes"); s = await st(p); const saved = s.meals.find((m) => m.id === "m-draft");
+    ok(saved && !saved.draft && saved.makes?.n === 4 && saved.items.length === 3 && JSON.stringify(saved.steps) === JSON.stringify(LINES) && s.meals.length === 2 && await tile.count() === 1, "AC6, AC13: opened again, it is there once, whole");
     await ctx.close(); seed.meals = [omelette];
 
     // ---- R4: a recipe of mine changed: a step or an amount is an edit in place. Changed by DT397 (0.4.25, board Stories349, Coach Milan's Go, 25 December 2026, 09:27; product model 3.12, R4): a food added is a correction too, and stays in it ----
@@ -135,8 +127,9 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
 
     // ---- AC7 and AC2: Prep steps on a dish of My meals ----
     ({ ctx, p } = await open("/my-recipes?list=meals"));
-    await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(900);
-    await p.locator(".dish-prep-steps").click(); await sleep(1200);
+    // changed by DT401 (0.4.28, AC6, AC7): a meal I ate opens on the Plate; Make a recipe › opens Recipe builder
+    await p.locator(".dish-tile").filter({ hasText: "Skyr oats" }).first().click(); await sleep(1100);
+    await p.locator(".recipe-row").click(); await sleep(1200);
     s = await st(p);
     ok(/\/recipe-builder/.test(p.url()) && await RB.isOpen(p) && s.items.length === 2 && !!(s.platePhoto || s.meals.find((m) => m.title === "Skyr oats")), "AC7: Prep steps opens Recipe builder with the dish's foods and its photo");
     const img = p.locator(".plate-own-photo img, .photo-shown img").first(), ph = await img.boundingBox();
@@ -158,11 +151,11 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     seed.meals = [omelette, { ...structuredClone(omelette), id: "m-draft", title: "Oat pancake", draft: true }];
     ({ ctx, p } = await open("/my-recipes", { plate: [it("x1", skyr, 150), it("x2", oats, 60)] }));
     seed.meals = [omelette];
-    await p.locator(".recipe-tile-draft").click(); await sleep(1000);
-    await sleep(200);
+    // changed by DT401: an old Draft with steps opens its page; Edit recipe opens Recipe builder over a plate that waits
+    await p.locator(".recipe-tile").filter({ hasText: "Oat pancake" }).click(); await sleep(1000); await RB.edit(p);
     ok(await p.locator(".plate-ask").count() === 0 && await p.locator(".plate-note").count() === 0 && await RB.isOpen(p), "AC10, changed by DT385: no question and no message: Recipe builder opens over a plate that waits");
     s = await st(p);
-    ok(s.builder?.recipeId === "m-draft" && s.meals.length === 2 && !s.oldPlate && plateOf(s).map((i) => i.grams).join() === "150,60", "AC10: the draft is in Recipe builder; my plate waits, and nothing new is in My recipes");
+    ok(s.builder?.recipeId === "m-draft" && s.meals.length === 2 && !s.oldPlate && plateOf(s).map((i) => i.grams).join() === "150,60", "AC10: the recipe is in Recipe builder; my plate waits, and nothing new is in my recipes");
     await tab(p, "Plate"); s = await st(p); ok(s.items.map((i) => i.grams).join() === "150,60" && /Skyr/.test(await main(p)), "AC10: the Plate shows my plate as it was");
     await ctx.close();
 
@@ -170,9 +163,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     seed.meals = [omelette, DRAFT];
     for (const lang of ["sr-Latn", "de"]) {
       ({ ctx, p } = await open("/my-recipes", { lang, width: 360, plate: bowl }));
-      const t = await p.locator(".recipe-tile-draft").evaluate((e) => { const a = e.querySelector(".tile-draft-tag").getBoundingClientRect(), l = e.querySelector(".tile-draft-line"); return { inside: a.right <= e.getBoundingClientRect().right, line: l.scrollWidth <= l.clientWidth + 1, text: l.innerText }; });
-      ok(t.inside && t.line, `AC14: ${lang} at 360 px: the draft's card fits: ${t.text}`);
-      await p.locator(".recipe-tile-draft").click(); await sleep(1300);
+      await p.locator(".recipe-tile").filter({ hasText: "Chicken pot" }).click(); await sleep(1000); await p.locator("button.pill-wide:has(+ .rq-under)").first().click(); await sleep(1300);
       const fit = await p.evaluate(() => [".rb-makes", ".ps-each", ".rb-done", ".rb-prepare", ".plate-photo-add"].map((sel) => { const e = document.querySelector(sel); if (!e) return `${sel}: missing`;
         const r = e.getBoundingClientRect(); return r.right <= innerWidth && r.left >= 0 && e.scrollWidth <= e.clientWidth + 1 ? "" : `${sel}: cut (${e.innerText.trim()})`; }).filter(Boolean));
       ok(fit.length === 0, `AC14: ${lang} at 360 px: Makes, Each portion, Done, Prepare it and Add a photo fit: ` + fit.join(" | "));

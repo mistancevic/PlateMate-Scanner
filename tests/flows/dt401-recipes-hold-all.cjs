@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path");
 const start = require("./plate157.cjs"), SHOTS = process.env.SHOTS || "";
 const sd = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "utf8"));
 const mk = (id, name, k, p, f, c, fi, icon) => ({ ...sd.foods[0], id, name, brand: "", notes: "", source: "reference", calories: k, protein: p, fats: f, carbs: c, fiber: fi, icon, photo: undefined, photos: undefined });
-const F = [mk("sal", "Salmon", 208, 20, 13, 0, 0, "🐟"), mk("ric", "Rice, cooked", 130, 2.7, 0.3, 28, 0.4, "🍚"), mk("len", "Lentils, dry", 350, 25, 1.5, 52, 15, "🫘"), mk("car", "Carrots", 41, 0.9, 0.2, 9.6, 2.8, "🥕"), mk("bun", "Burger bun", 270, 9, 4, 48, 3, "🍞"), mk("bee", "Beef patty", 250, 18, 20, 0, 0, "🍔"), mk("fri", "French fries", 312, 3.4, 15, 41, 3.8, "🍟"), mk("sky", "Skyr, natural", 63, 11, 0.2, 4, 0, "🥛")];
+const F = [mk("sal", "Salmon", 208, 20, 13, 0, 0, "🐟"), mk("ric", "Rice, cooked", 130, 2.7, 0.3, 28, 0.4, "🍚"), mk("len", "Lentils, dry", 350, 25, 1.5, 52, 15, "🫘"), mk("car", "Carrots", 41, 0.9, 0.2, 9.6, 2.8, "🥕"), mk("bun", "Burger bun", 270, 9, 4, 48, 3, "🍞"), mk("bee", "Beef patty", 250, 18, 20, 0, 0, "🍔"), mk("fri", "French fries", 312, 3.4, 15, 41, 3.8, "🍟"), mk("sky", "Skyr, natural", 63, 11, 0.2, 4, 0, "🥛"), mk("egg", "Eggs", 143, 12.6, 9.5, 0.7, 0, "🥚")];
 const it = (l, a = "i") => l.map(([k, g], i) => ({ id: a + i + k, food: F.find((f) => f.id === k), grams: g, locked: false }));
 const POT = "data:image/jpeg;base64," + fs.readFileSync(path.resolve(__dirname, "pot.jpg")).toString("base64"), PLATE = "data:image/jpeg;base64," + fs.readFileSync(path.resolve(__dirname, "plate.jpg")).toString("base64");
 const DAY = "2026-11-15", SAL = [["sal", 150], ["ric", 150]], BUR = [["bun", 80], ["bee", 150], ["fri", 150]], SOUP = [["len", 100], ["car", 100]];
@@ -107,6 +107,11 @@ const STEPS = { steps: ["Heat the oven to 200 °C and bake {3}, 20 minutes.", "F
     ok(["Lentil soup", "Burger and fries", "Salmon and rice"].every((x) => t.includes(x)) && s.meals.find((m) => m.id === "m-le").steps.length === 1 && s.feedback.length === 1, "AC13: every recipe and meal is there"); }
   const n1 = (await st(p)).meals.length; await again(p); ok((await st(p)).meals.length === n1, "AC13: opened again, nothing is made twice"); await h.tab(p, "Plate"); ok((await name(p)) === "Salmon and rice" && !/Saved for later/.test(await main(p)), "AC13: my plate stands as it was; no block Saved for later");
   await recipes(p); await tile(p, "Skyr bowl").click(); await wait(p, 1000); ok(/^Plate/.test(await bar(p)) && (await st(p)).items.length === 2, "AC6: the old Draft opens on the Plate"); await recipes(p); await tile(p, "Half a stew").click(); await wait(p, 900); ok(/Cut the carrots/.test(await main(p)), "AC10: the one with steps opens its page"); await p.context().close();
+
+  // only looking changes no amount: 92 g of eggs stay 92 g, in a meal of mine and in one I ate (the Plate makes whole eggs of a new meal)
+  p = await open({ seed: (s) => { s.meals.push({ id: "m-om", title: "Omelette", items: it([["egg", 92], ["car", 40]], "o"), portion: 132, savedAt: "2026-11-11T10:00:00Z" }); const c = structuredClone(ate); c.meal.title = "Eggs and fries"; c.meal.portion = 242; c.meal.items = it([["egg", 92], ["fri", 150]], "q"); s.feedback = [c]; } });
+  await recipes(p); await tile(p, "Omelette").click(); await wait(p, 1300); await recipes(p); await tile(p, "Eggs and fries").click(); await wait(p, 1200); await p.locator(".rq-eats .re-row").first().click(); await wait(p, 1500); await again(p);
+  { const s = await st(p); ok(s.meals.find((m) => m.id === "m-om").items[0].grams === 92 && s.feedback[0].meal.items[0].grams === 92 && s.meals.length === 2 && s.feedback.length === 1, "AC6, AC8, AC13: only looked at, every amount is as it was"); } await p.context().close();
 
   // ---- row 7, AC3: a long press on Plate ----
   p = await open({ seed: sal }); await p.locator('nav button').first().click(); await wait(p);

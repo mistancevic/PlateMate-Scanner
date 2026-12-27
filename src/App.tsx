@@ -153,7 +153,7 @@ import { plateWhenOf, mealAt } from "./plateMode";
 const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(now); y.setDate(y.getDate() - 1); const time = d.toTimeString().slice(0, 5);
   return d.toDateString() === now.toDateString() ? w("app.loggedAt", { time }) : d.toDateString() === y.toDateString() ? w("app.loggedForYesterday", { time }) : w("app.loggedForDay", { day: dateText(d, { weekday: "long", day: "numeric", month: "long" }), time }); };
 import { unseenFromCoach } from "./coachNotes";
-import { bringMealsHome, emptiedAway, isPot, placeDish, placeEaten, placeOwn, slotAhead, type MineMeal } from "./mealsOfMine";
+import { bringMealsHome, emptiedAway, opensOnPlate, placeDish, placeEaten, placeOwn, slotAhead, type MineMeal } from "./mealsOfMine";
 import { startNew, together, undoNew, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
@@ -805,9 +805,11 @@ export default function App() {
     if (rec && servingsOf(rec) > 1 && weight(state.items) < weight(rec.items) * 0.95) return;
     // DT364 B (0.3.219): a recipe opened as Recipe builder keeps its amounts as written; the Plate does not round them
     if (state.builder) return;
+    // DT401: a meal of mine opened from Recipes, or one I ate, stands with its own amounts; only looking changes nothing
+    if (state.ofMeal) return;
     const next = wholeOnPlate(state.items);
     if (next) setState((s) => ({ ...s, items: wholeOnPlate(s.items) ?? s.items }));
-  }, [state.items, state.fromRecipe, state.meals, state.builder]);
+  }, [state.items, state.fromRecipe, state.meals, state.builder, state.ofMeal]);
   // the counter (0.2.5+r17, board M): what may leave the phone is sent while signed in, every minute and when the app hides
   useEffect(() => {
     // signed in on the live app; without accounts (local, walkthroughs) the local server counts
@@ -2079,7 +2081,6 @@ export default function App() {
       const m = x.meal, at = slotAhead(m, planned, today);
       if (at && screenProps.openInSlot(at.date, at.slotId)) return;
       if (s.ofMeal?.id === m.id && s.items.length && !s.rb && !s.cook?.inView) { toPlate(); return; }
-      if (isPot(m)) { startNewPlate({ did: "dish", dish: m.title, join: joinAsDish(m, uid) }); setState((n) => ({ ...cooking.withSnap(n, { ...cooking.EMPTY_PLATE, items: joinAsDish(m, uid), title: m.title }) })); toPlate(m.id); return; }
       startNewPlate({ did: "dish", dish: m.title, join: m.items.map((i) => ({ ...structuredClone(i), id: uid() })) }); setState((n) => placeOwn(n, n.meals.find((y) => y.id === m.id) ?? m)); toPlate(); return;
     }
     const d = x.dish, f = d.from;
@@ -2723,7 +2724,7 @@ export default function App() {
     openFromPath: backReady ? recipeFromPath : null, clearOpenFromPath: () => setRecipeFromPath(null), recipesHome,
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
-    openRecipePage: (id: string) => { setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
+    openRecipePage: (id: string) => { const own = stateRef.current.meals.find((m) => m.id === id); if (own && opensOnPlate(own)) { openMine({ meal: own }); return; } /* DT401: a meal has no page of its own */ setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null), makeRecipe, doneRb, rbOn: tab === "builder" && !!state.rb, prepareFromRb, deleteFromRb, rbDelete, takeRbDelete: () => setRbDelete(null),
     // DT379 (0.4.14, AC8 to AC12): a recipe onto the Plate: a plate of its own at once, the plate before kept, and Put them
     // together in the message. Prepare it never touches my plate: it is set aside and is back when preparing closes

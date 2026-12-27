@@ -17,7 +17,7 @@ const CE = require("./cook-eat.cjs");
 const PORT = "3573";
 (async () => { const h = await start(PORT); const { ok } = h; try {
   const eaten = async (p) => (await h.st(p)).feedback.filter((f) => f.status === "eaten");
-  const status = async (p) => (await p.locator(".plate-status").count()) ? (await p.locator(".plate-status").first().innerText()).trim() : "";
+  const status = async (p) => require("./slot-of.cjs")(p) /* changed by DT401: the Plan block says it */;
   const reopen = async (p) => { await p.reload(); await p.waitForTimeout(1600); };
   const pen = async (p) => { await p.locator(".plan-line-pen").click(); await p.waitForTimeout(400); };
   // ---- AC2: Draft from the first opening. AC5, changed by DT371: there is no Eat it; the end keeps Save it to My recipes

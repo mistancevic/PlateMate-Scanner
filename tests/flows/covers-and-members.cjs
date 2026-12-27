@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const seed = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/flows/seed.json"), "utf8"));
 const pic = "data:image/jpeg;base64," + fs.readFileSync(path.join(ROOT, "tests/flows/plate.jpg")).toString("base64");
 const F = (id, name, calories, protein) => ({ ...seed.foods[0], id, name, brand: "", calories, protein, carbs: 10, fats: 5, fiber: 0, photo: undefined, photos: undefined, icon: "🥣" });
-const R = (id, title, list) => ({ id, title, items: list.map(([g, f], i) => ({ id: `${id}-i${i}`, grams: g, locked: false, food: f })), portion: list.reduce((n, [g]) => n + g, 0), savedAt: "2026-10-15T10:00:00Z" });
+const R = (id, title, list) => ({ id, title, items: list.map(([g, f], i) => ({ id: `${id}-i${i}`, grams: g, locked: false, food: f })), portion: list.reduce((n, [g]) => n + g, 0), savedAt: "2026-10-15T10:00:00Z", steps: ["Cook it."] /* DT401: a recipe has steps; a meal with none opens on the Plate */ });
 const sopska = R("m-sopska", "Šopska plate with bread", [[200, F("f-ch", "Chicken breast, cooked", 165, 31)], [150, F("f-co", "Cottage cheese", 98, 12)], [150, F("f-to", "Tomato", 18, 0.9)], [150, F("f-cu", "Cucumber", 15, 0.7)], [10, F("f-oi", "Olive oil", 884, 0)], [125, F("f-br", "Wholegrain bread", 250, 9)]]);
 const crepes = R("m-crepes", "High protein crepes", [[200, F("f-pf", "Protein flour", 357, 21)], [500, F("f-pm", "Protein milk", 51, 7.5)]]);
 const salad = R("m-salad", "Tuna salad", [[150, F("f-tu", "Tuna", 116, 26)], [200, F("f-le", "Lettuce", 15, 1.4)]]);

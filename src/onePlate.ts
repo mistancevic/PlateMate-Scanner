@@ -8,6 +8,7 @@ import { EMPTY_PLATE, plateOldOf, plateSince, snapOf, swapOut, withSnap, type Pl
 import { autoTitleOf, hasPlateSteps, plateChanged, syncDraft } from "./plateRecipe";
 import { recipePhotosOf, withRecipePhotos } from "./photos";
 import { dishKey } from "./dishKey";
+import { itemToOpt } from "./parts";
 import { w } from "./words";
 
 // what brought the new plate: a dish (a recipe, a meal, the chat's idea, a photo's foods), New recipe, a recipe opened to
@@ -64,13 +65,21 @@ const titleNow = (s: Pick<PilotState, "title" | "items">) => named(s) || autoTit
 const ownOf = (s: PilotState) => (s.ofMeal?.id && !s.items.some((i) => i.dish) ? s.meals.find((m) => m.id === s.ofMeal!.id && mine(m) && !(m.steps?.length)) : undefined);
 // the foods and amounts of a meal I ate, or took out of its slot
 const asLastEaten = (s: PilotState) => s.feedback.some((f) => (f.status === "eaten" || f.status === "not-used") && f.meal?.items && dishKey(f.meal) === s.ofMeal!.dish && sameFoods(f.meal.items, s.items));
+// what the plate holds beside its foods: optional foods in their parts, a part left out (0.4.5 and before), and the herbs and spices
+// that are not counted. They go into the meal with its foods, so it opens as I left it (DT401)
+export function besideOf(s: Pick<PilotState, "optional" | "leftOut" | "cooking">): Pick<Meal, "optional" | "cooking"> {
+  const opt = [...(s.optional ?? []), ...(s.leftOut ?? []).flatMap((l) => l.items.map((i) => ({ ...itemToOpt(i), part: i.part ?? l.part })))]
+    .map((o) => ({ name: o.name, written: o.written ?? "", ...(o.note ? { note: o.note } : {}), grams: o.grams, food: o.food, ...(o.part ? { part: o.part } : {}) }));
+  return { ...(opt.length ? { optional: opt } : {}), ...(s.cooking?.length ? { cooking: s.cooking } : {}) };
+}
 function intoOwn(s: PilotState, own: Meal): PilotState {
   const total = aggregate(s.items).weight; if (!(total > 0)) return s;
   const n = own.makes && own.makes.n >= 1 ? own.makes.n : 1, had = recipePhotosOf(own), title = titleNow(s);
   const items = structuredClone(s.items).map((i) => ({ ...i, est: undefined }));
   const pic = s.platePhoto && s.platePhoto.startsWith("data:") && !had.includes(s.platePhoto) ? withRecipePhotos([s.platePhoto, ...had]) : {};
-  if (sameFoods(own.items, items) && own.title === title && !Object.keys(pic).length) return s;
-  return { ...s, meals: s.meals.map((m) => (m.id === own.id ? { ...m, title, items, portion: n > 1 ? Math.min(total, Math.max(1, Math.round(total / n))) : total, ...pic } : m)) };
+  const beside = besideOf(s), optSig = (x: Pick<Meal, "optional" | "cooking">) => JSON.stringify([(x.optional ?? []).map((o) => [o.name, Math.round(o.grams), o.part ?? ""]), x.cooking ?? []]), partSig = (xs: Ingredient[]) => xs.map((i) => i.part ?? "").join("|");
+  if (sameFoods(own.items, items) && own.title === title && !Object.keys(pic).length && optSig(own) === optSig(beside) && partSig(own.items) === partSig(items)) return s;
+  return { ...s, meals: s.meals.map((m) => (m.id === own.id ? { ...m, title, items, optional: beside.optional, cooking: beside.cooking, portion: n > 1 ? Math.min(total, Math.max(1, Math.round(total / n))) : total, ...pic } : m)) };
 }
 
 // The meal on the Plate goes into Recipes, with no second copy: into its own item, or it is a recipe of mine as it stands; else a new
@@ -91,7 +100,7 @@ export function keepPlate(s0: PilotState, now: string, newId: () => string, apar
   const photos = [s.platePhoto, ph].filter((x): x is string => !!x);
   const base = changed ? s.meals.find((m) => m.id === s.builder!.recipeId) : undefined;
   const meal: Meal = { id, title, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: makes ? Math.min(total, Math.max(1, Math.round(total / makes.n))) : total, savedAt: now,
-    steps: (s.steps ?? []).map((x) => x.trim()).filter(Boolean), ...(makes ? { makes } : {}), ...(photos.length ? withRecipePhotos(photos) : {}), ...(base ? { basedOn: { id: base.id, title: base.title } } : {}), draft: true };
+    steps: (s.steps ?? []).map((x) => x.trim()).filter(Boolean), ...(makes ? { makes } : {}), ...besideOf(s), ...(photos.length ? withRecipePhotos(photos) : {}), ...(base ? { basedOn: { id: base.id, title: base.title } } : {}), draft: true };
   return { state: { ...s, meals: [meal, ...s.meals] }, id, title, draft: true, made: true, kept: true };
 }
 
@@ -195,6 +204,6 @@ export function endNotes(prev: PilotState, s0: PilotState): PilotState {
 // DT401 (0.4.28; Coach Milan, 27 December, 19:00): the line starts with what I did, then where the meal is
 export function sayLine(o: NonNullable<PilotState["oldPlate"]>): string {
   const x = o.say!;
-  if (x.did === "new") return x.kept ? w("plate.startedNew") : w("plate.startedNewBare");
+  if (x.did === "new" || x.did === "slot") return x.kept ? w("plate.startedNew") : w("plate.startedNewBare");
   return w("plate.putAnother");
 }

@@ -74,8 +74,9 @@ const U = "http://127.0.0.1:3205";
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(500);
   await page.locator(".recipe-tile").filter({ hasText: "High protein crepes" }).click(); await page.waitForTimeout(500);
   const steps = page.locator(".rq-steps");
-  ok(await steps.locator(".rb-add-steps").count() === 1, "CH5, DT385 AC18: no steps yet: Add steps › on the page");
-  await steps.locator(".rb-add-steps").click(); await page.waitForTimeout(1200);
+  // changed by DT401 (0.4.28, AC6, AC7): a meal with no steps opens on the Plate; Make a recipe › opens Recipe builder in that same meal
+  ok(/\/plate/.test(page.url()) && await page.locator(".recipe-row").count() === 1, "CH5, DT401 AC6: no steps yet: it is on the Plate, with Make a recipe ›");
+  await page.locator(".recipe-row").click(); await page.waitForTimeout(1200);
   const rbs = page.locator(".rb-steps"), stored = async () => JSON.parse(await page.evaluate(() => localStorage.getItem("platemate-pilot-v1"))).meals[0].steps;
   ok(await rbs.getByRole("button", { name: "Draft the steps" }).count() === 1 && await rbs.locator(".st-field").count() === 1, "CH5: in Recipe builder: write my own in the first row, or Draft the steps with Chef Mealan");
   ok(!(await stored())?.length, "CH5: nothing is saved before he answers");

@@ -7,6 +7,7 @@
 // and my plate waits in rb.plate, untouched. Leaving Recipe builder puts my plate back in one write. This is the swap the cook
 // uses (cooking.ts), so a phone that closes in between opens with both as they were.
 // Plain state in, state out, so the unit tests read it without a screen.
+import { besideOf } from "./onePlate";
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
 import { EMPTY_PLATE, snapOf, withSnap, swapOut, type PlateSnap } from "./cooking";
@@ -71,7 +72,7 @@ export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => st
   // a photo of one portion already said how many the plate makes (B152, 0.3.216): that count goes with the recipe, as Save it
   // kept it until 0.4.19; it is no guess from the weight, so it stays until I change it
   const part = s.photo?.joined ? s.photo.part : undefined;
-  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...(s.cooking?.length ? { cooking: s.cooking } : {}), ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
+  const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...besideOf(s), ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
   // DT401 (0.4.28, AC7): the meal and its recipe are one tile. A meal of my recipes with no steps grows into the recipe, in place; a
   // meal I ate or have on the Plate gives the recipe its key, and what I ate until now stays my history (at, src/carry.ts)
   const dish = { key: dishKey({ title: x.name, items }), title: x.name, n: 0 }, from = plateSigOf(s);

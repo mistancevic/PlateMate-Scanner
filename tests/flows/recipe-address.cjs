@@ -10,8 +10,8 @@ const food = (id, name, calories, protein, carbs, fats) => ({ ...seed.foods[0], 
 const items = [[200, food("pf", "Protein flour", 357, 21, 59, 2.4)], [500, food("pm", "Protein milk", 51, 7.5, 5, 0.1)], [180, food("eg", "Eggs", 143, 12.6, 0.7, 9.5)]].map(([g, f], i) => ({ id: "i" + i, food: f, grams: g, locked: false }));
 seed.items = [];
 seed.meals = [
-  { id: "m-crepes", title: "High protein crepes", items, portion: 880, savedAt: "2026-10-07T10:00:00Z" },
-  { id: "m-bowl", title: "Breakfast bowl", items: items.slice(1), portion: 680, savedAt: "2026-10-06T10:00:00Z" }];
+  { id: "m-crepes", title: "High protein crepes", items, portion: 880, savedAt: "2026-10-07T10:00:00Z", steps: ["Bake them."] }, // DT401: a recipe has steps; a meal with none opens on the Plate
+  { id: "m-bowl", title: "Breakfast bowl", items: items.slice(1), portion: 680, savedAt: "2026-10-06T10:00:00Z", steps: ["Mix it."] }];
 seed.feedback = [];
 (async () => {
   const server = spawn(process.execPath, ["dist/server.cjs"], { cwd: path.resolve(__dirname, "../.."), env: { ...process.env, NODE_ENV: "production", PORT: "3219", GEMINI_API_KEY: "" }, stdio: "ignore" });

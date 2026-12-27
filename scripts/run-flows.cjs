@@ -40,7 +40,7 @@ const run = (file, port) => new Promise((resolve) => {
     resolve();
   });
 });
-const lane = async (i) => { while (next < pick.length) { const f = pick[next++]; await run(f, 3400 + i * 10 + (next % 10)); } };
+const lane = async (i) => { while (next < pick.length) { const f = pick[next++]; await run(f, Number(process.env.PORT0 || 3400) + i * 10 + (next % 10)); } }; // PORT0: a second run beside this one
 Promise.all(Array.from({ length: LANES }, (_, i) => lane(i))).then(() => {
   try {
     const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../package.json"), "utf8"));

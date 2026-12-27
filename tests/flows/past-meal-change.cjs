@@ -42,21 +42,23 @@ const PORT = "3501", U = `http://127.0.0.1:${PORT}`;
     const rows = page.locator(".rq-eats .re-open");
     ok(await rows.count() === 2 && /21:13 · cooked/.test(await rows.nth(0).innerText()) && /10:08 · logged/.test(await rows.nth(1).innerText()), "Every time you ate it: two rows, each a button");
     ok(await rows.evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "the rows are 44 px or more");
-    await rows.nth(0).click(); await page.waitForTimeout(600);
-    const pm = page.locator(".past-meal");
-    ok(await pm.count() === 1 && /21:13/.test(await pm.locator(".pm-when").innerText()), "a row opens its meal");
-    ok(await pm.getByRole("button", { name: "Change it" }).count() === 1 && await pm.getByRole("button", { name: "Delete this meal" }).count() === 1, "the meal offers Change it and Delete this meal");
-    await pm.getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(300);
-    ok((await cards(page)).length === 2 && await pm.getByRole("button", { name: "Sure? Delete this meal" }).count() === 1 && /It leaves Wednesday,? 11 November in Plan/.test(await pm.innerText()), "Delete asks Sure? first and says where it leaves");
-    await pm.getByRole("button", { name: "Keep it" }).click(); await page.waitForTimeout(300);
-    ok(await pm.getByRole("button", { name: "Delete this meal" }).count() === 1 && (await cards(page)).length === 2, "Keep it: nothing deleted");
-    await pm.getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
-    await pm.getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(800);
+    // changed by DT401 (0.4.28, board Stories351, 5j, 5k; AC8): a row opens that meal on the Plate; How was it? asks what Change it asked, and
+    // Delete this meal stands at its end. The meal's page opened from Today and the Plan is as before (below)
+    const gone = page.locator(".how-delete"), pm = page.locator(".past-meal"), how = page.locator(".how-block"), toRecipe = async () => { await page.goto(U + "/my-recipes/m-s"); await page.waitForTimeout(1400); };
+    await rows.nth(0).click(); await page.waitForTimeout(900);
+    ok(/\/plate/.test(page.url()) && /11 November, 21:13/.test(await page.locator(".plan-block").first().innerText()), "a row opens its meal on the Plate, on its day");
+    ok(await how.count() === 1 && await gone.getByRole("button", { name: "Delete this meal" }).count() === 1, "the meal offers How was it? and Delete this meal");
+    await gone.getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(300);
+    ok((await cards(page)).length === 2 && await gone.getByRole("button", { name: "Sure? Delete this meal" }).count() === 1 && /It leaves Wednesday,? 11 November in Plan/.test(await gone.innerText()), "Delete asks Sure? first and says where it leaves");
+    await gone.getByRole("button", { name: "Keep it" }).click(); await page.waitForTimeout(300);
+    ok(await gone.getByRole("button", { name: "Delete this meal" }).count() === 1 && (await cards(page)).length === 2, "Keep it: nothing deleted");
+    await gone.getByRole("button", { name: "Delete this meal" }).click(); await page.waitForTimeout(200);
+    await gone.getByRole("button", { name: "Sure? Delete this meal" }).click(); await page.waitForTimeout(800);
     { const bin = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-bin") || "[]")); ok(bin.length === 1 && /^cards\//.test(bin[0].k), `DT359: the meal deleted from the recipe is in the bin (${bin.map((e) => e.k).join(", ")})`); }
-    let cs = await cards(page);
-    ok(cs.length === 1 && cs[0].id === "c1" && await page.locator(".past-meal").count() === 0 && await rows.count() === 1, "Sure: the double is gone; back on the recipe, one row");
-    await rows.nth(0).click(); await page.waitForTimeout(600);
-    await pm.getByRole("button", { name: "Change it" }).click(); await page.waitForTimeout(400);
+    let cs = await cards(page); await toRecipe();
+    ok(cs.length === 1 && cs[0].id === "c1" && await page.locator(".past-meal").count() === 0 && await rows.count() === 1, "Sure: the double is gone; the recipe has one row");
+    await rows.nth(0).click(); await page.waitForTimeout(900);
+    await how.click(); await page.waitForTimeout(500);
     const form = pm.locator(".pm-form");
     const chips = await form.locator(".pm-chips").first().locator("button").allInnerTexts();
     ok(chips.join(" | ") === "Half a portion, 162 g | 1 portion, 324 g | As logged, 443 g", "How much: " + chips.join(" | "));
@@ -64,7 +66,7 @@ const PORT = "3501", U = `http://127.0.0.1:${PORT}`;
     ok(await form.locator("button, textarea").evaluateAll((xs) => xs.every((x) => x.getBoundingClientRect().height >= 44)), "every control in the form is 44 px or more");
     await form.getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(300);
     ok(await form.count() === 0 && (await cards(page))[0].meal.portion === 443, "Cancel: nothing changed");
-    await pm.getByRole("button", { name: "Change it" }).click(); await page.waitForTimeout(300);
+    await how.click(); await page.waitForTimeout(400);
     await form.getByRole("button", { name: "Half a portion, 162 g" }).click();
     await form.getByRole("button", { name: "DaaM good" }).click();
     await form.locator("textarea").fill("Half a portion, changed on the call.");
@@ -75,15 +77,10 @@ const PORT = "3501", U = `http://127.0.0.1:${PORT}`;
     cs = await cards(page);
     ok(cs.length === 1 && cs[0].id === "c1" && cs[0].createdAt === "2026-11-11T09:08:00.000Z", "Save changes: still one meal, at its own time");
     ok(cs[0].meal.portion === 162 && cs[0].meal.items.map((x) => x.grams).join() === "50,92,20" && cs[0].taste === "DaaM good" && cs[0].notes === "Half a portion, changed on the call." && cs[0].photo !== PIC, "the amount, the taste, the words and the photo changed");
-    // DT284 v5 (0.3.140): after Save changes, back on the recipe; the row is marked and says it; no Change it again
-    ok(await page.locator(".past-meal").count() === 0, "Save changes: back on the recipe, no Change it again");
+    // DT284 v5 (0.3.140), changed by DT401: after Save the meal is on the Plate with the change; the recipe's row says it too
+    ok(await page.locator(".past-meal").count() === 0 && /DaaM good/.test(await how.innerText()) && /Half a portion, changed on the call\./.test(await how.innerText()), "Save: How was it? shows what I said");
+    ok((await page.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).items.map((x) => x.grams))).join() === "50,92,20", "and the Plate has the half portion"); await toRecipe();
     ok(/10:08 · logged/.test(await rows.nth(0).innerText()) && /Half a portion, 162 g · DaaM good/.test(await rows.nth(0).innerText()), "the row says it: " + (await rows.nth(0).innerText()).replace(/\n/g, " "));
-    ok(await page.locator(".rq-eats .re-changed").count() === 1 && (await page.locator(".rq-eats .re-changed-note").innerText()).trim() === "✓ Changed. Still one meal, at 10:08.", "the row is marked: ✓ Changed. Still one meal, at 10:08.");
-    ok(await page.locator(".rq-eats .re-changed-note").evaluate((x) => { const r = x.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }), "the marked row is on screen");
-    await rows.nth(0).click(); await page.waitForTimeout(600);
-    ok(/Wholegrain bread\s*50 g/.test((await pm.locator(".pm-foods").innerText()).replace(/\n/g, " ")) && /DaaM good/.test(await pm.locator(".pm-when").innerText()), "opened again, the meal shows the change");
-    await pm.locator(".pm-back").click(); await page.waitForTimeout(500);
-    ok(await page.locator(".rq-eats .re-changed-note").count() === 0, "opened and back again: the mark is gone");
     await page.reload(); await page.waitForTimeout(1500);
     ok(/Half a portion, 162 g/.test(await rows.nth(0).innerText()), "opened again: still changed");
     await ctx.close();
@@ -108,11 +105,10 @@ const PORT = "3501", U = `http://127.0.0.1:${PORT}`;
     // ---- Srpski and German ----
     for (const [lang, width] of [["sr-Latn", 390], ["de", 360]]) {
       ({ ctx, page } = await open([logged], width, lang));
-      await page.locator(".rq-eats .re-open").first().click(); await page.waitForTimeout(600);
-      await page.locator(".past-meal .pm-change").click(); await page.waitForTimeout(300);
-      await page.locator(".past-meal").evaluate((x) => x); const t = await page.locator(".pm-form").innerText();
-      await page.locator(".pm-form .pm-cancel").click(); await page.locator(".past-meal .pm-delete").click(); await page.waitForTimeout(200);
-      const t2 = await page.locator(".past-meal .pm-edit").innerText();
+      await page.locator(".rq-eats .re-open").first().click(); await page.waitForTimeout(900);
+      await page.locator(".how-block").click(); await page.waitForTimeout(400); const t = await page.locator(".pm-form").innerText();
+      await page.locator(".pm-form .pm-cancel").click(); await page.locator(".how-delete .pm-delete").click(); await page.waitForTimeout(200);
+      const t2 = await page.locator(".how-delete").innerText();
       ok(!/Change this meal|How much|As logged|Save changes|Cancel|Sure\?|Keep it|It leaves/.test(t + t2) && await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${lang}: in the language and fits ${width} px: ` + (t + " " + t2).replace(/\n/g, " ").slice(0, 110));
       await ctx.close();
     }
