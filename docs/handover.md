@@ -50,7 +50,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT390, The plate I leave. It is redrawn on 0.4.27: one place for all plates, the button Plates in the top bar and its sheet (board Stories343, page In progress) and waits for my Go. Ask "Go on DT390?". After my Go the product model changes first (3.14, the text is on the board), then the code. Checks Full.
+Next: the brainstorm on the places of the app (State, 27 December, 11:05). DT390 waits for it: its board on the canvas is overtaken, do not ask for a Go on it.
 
 After DT390: DT399 (the old Drafts in My recipes) and DT400 (a recipe changed for one meal), both cut out of DT390 on 26 December, small cards in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
@@ -94,7 +94,25 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 26 December 2026, 23:55 (main is 0.4.27; DT390 redrawn: one place for all plates, waits for Go)
+## State, 27 December 2026, 11:05 (main is 0.4.27; brainstorm on the places of the app, no Go on anything)
+
+- DT390's board (Stories343, the button Plates with a number and its sheet) is overtaken by this brainstorm. Do not build it and do not ask for a Go on it.
+- Coach Milan, 09:36: a counter for the same plate makes no sense; collecting many plates is not reasonable, they should be cleaned up as soon as possible; the problem is three states, plate, meal, recipe, for almost the same thing.
+- 09:42: plates are needed, but they need a proper place to be saved. One page to edit and one page that lists, as Recipe builder and My recipes. Popup sheets were removed so that there is one place to work, not two.
+- 10:49: a link row on the Plate pushes the content down. And: is Salmon and rice a plate, a meal or a recipe, where do I look for it?
+- 10:51: turn the Recipes page into the place where all of them meet and everything is found: made on the Plate, eaten at home, in a restaurant or on the go, cooked, whatever the situation is.
+- 11:03, his direction ("that may be the direction"):
+  - Today: the daily activity.
+  - Plan: the overview of the system.
+  - (Plate): the space for building and crafting. The word may not be known for calculating, but it is ok.
+  - (Recipes): the space for storing the work from the Plate: a whole job done, or half way but still of value. All the files, a library of food and meals in whichever form.
+  - Explorer: learning, and general knowledge applied for me.
+  - Chef: support and discussion on everything around food and the lifestyle tied to wellness goals (nutrition, training, recovery), through the prism of food intake.
+- The name of the storing page is open. Library sounds like books; Cookbook leaves out restaurants and on the go; Dishes (my proposal) is the closest for him, he asks if there is another one.
+- My proposal, not decided: one tile for each dish, its labels say what happened with it (Not planned yet, Recipe, Cooked twice, Eaten 3 times). DT401 One place for every dish, first; DT390 gets small (a plate I leave is found there and never runs out); DT399 goes into DT401; where I ate it (restaurant, on the go) is a later ticket, no such field was found in the code.
+- Sketches were sent in the chat only, not on the canvas.
+
+### State, 26 December 2026, 23:55 (main is 0.4.27; DT390 redrawn: one place for all plates, waits for Go)
 
 - Coach Milan, 23:35: the block Saved for later on the empty Plate is weird and not easy to follow. I sketched one place for all plates; 23:42: yes.
 - DT390 now (Stories343): a button Plates with the number of plates in the Plate's top bar, left of the menu. A tap opens the app's own sheet (meal-sheet, the rows of Plan it) with all plates, the open one marked. A tap on a plate opens it and closes the sheet. ✕ with Undo until the sheet closes. + New plate in the sheet. With no plate the button is not there. A plate in a slot has no ✕ there and leaves the list when another one opens.
