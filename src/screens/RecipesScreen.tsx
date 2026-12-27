@@ -69,9 +69,8 @@ import { foodNames, originalFoodsOf, diffFoods } from "../stepsState";
 import { useRecipeIn, RecipeInFlow, StartWays, mealFromRead } from "../components/RecipeInBlock";
 import { log } from "../log";
 import type { InFlow } from "../components/RecipeIn";
-import { whenWords, stepsTicked, dayIn, dayWord } from "../cooking";
-import { dishesOf, draftOfDish, type MealDish } from "../myMeals";
-import { DishPage } from "../components/DishPage";
+import { whenWords, stepsTicked } from "../cooking";
+import { mealsOfMine, opensOnPlate, type MineMeal } from "../mealsOfMine";
 import { RecipePage } from "../components/RecipePage";
 
 export function RecipesScreen(p: AppApi) {
@@ -214,24 +213,24 @@ export function RecipesScreen(p: AppApi) {
   // R17 (0.2.45): Chef Mealan's ideas wait at the top of Mine until made once or removed
   const mine = [...state.meals.filter((m) => m.from !== "coach" && m.idea), ...state.meals.filter((m) => m.from !== "coach" && !m.idea)], fromCoach = state.meals.filter((m) => m.from === "coach");
   const photoOf = (m: Meal) => state.feedback.find((f) => f.meal.id === m.id && f.photo)?.photo ?? state.feedback.find((f) => f.meal.title === m.title && f.photo)?.photo ?? null;
-  const madeTimes = (m: Meal) => state.feedback.filter((f) => (f.meal.id === m.id || f.meal.title === m.title) && f.status === "eaten").length;
+  const madeTimes = (m: Meal) => state.feedback.filter((f) => (f.meal.id === m.id || f.meal.title === m.title) && f.status === "eaten" && (!m.fromMeal?.at || !!f.prep || f.createdAt >= m.fromMeal.at)).length;
   const lastRating = (m: Meal) => state.feedback.find((f) => (f.meal.id === m.id || f.meal.title === m.title) && f.taste)?.taste ?? "";
   // DT126 and DT126c: the one filter set, the rows of every source, the groups
   const [bar, setBarState] = useState<Filters>(() => ({ ...EMPTY, madeBy: madeFromUrl() }));
   const [list, setListState] = useState<List>(listFromUrl);
   // DT346 release 2: the dishes of My meals, made from the meals in my days each time; nothing of it is stored
-  const dishes = useMemo(() => { return dishesOf(state.feedback, state.meals); }, [state.feedback, state.meals]);
-  const [dishOpen, setDishOpen] = useState<string | null>(null);
+  // DT401 (0.4.28, product model 3.14): every meal of mine that is no recipe yet: on the Plate, planned, eaten or put aside
+  const dishes = useMemo(() => mealsOfMine(state, p.planned, todayKey()), [state, p.planned]);
   const othersOf = (made: string | null) => Boolean(made && made !== ME);
   const setBar = (f: Filters) => { setBarState(f); const lst = f.madeBy === ME ? "mine" : othersOf(f.madeBy) ? "others" : list; if (lst !== list) setListState(lst); if (f.madeBy !== bar.madeBy || lst !== list) toUrl(f.madeBy, lst); };
-  const setList = (lst: List) => { setDishOpen(null); setListState(lst); if (lst === "meals" && sort === "new") setSort("made"); setBarState((f) => ({ ...f, madeBy: null })); toUrl(null, lst); };
+  const setList = (lst: List) => { setListState(lst); if (lst === "meals" && sort === "new") setSort("made"); setBarState((f) => ({ ...f, madeBy: null })); toUrl(null, lst); };
   // DT363 (0.4.0): My meals keeps its order of before, the most eaten first, as Most made in Sort
   const [sort, setSort] = useState<Sort>(() => (listFromUrl() === "meals" ? "made" : "new")); // DT347 (0.3.199, Coach Milan 26 November 10:43): Newest is the default; For your day keeps each source's own order
-  const rowOfMeal = (m: Meal): RecipeRow => { const o = portionOf(m); return { id: m.id, title: m.title, foods: m.items.map((i) => i.food.name), steps: m.steps ?? [], kitchen: m.kitchen ?? null, source: m.from === "coach" ? "coach" : "me", cook: "", unnamed: Boolean(m.members && !m.members.named), at: m.savedAt, made: madeTimes(m), kcal: o ? Math.round(o.kcal) : null, pd: o?.pd ?? null }; };
+  const rowOfMeal = (m: Meal): RecipeRow => { const o = portionOf(m); return { id: m.id, title: m.title, foods: m.items.map((i) => i.food.name), steps: m.steps ?? [], kitchen: m.kitchen ?? null, source: m.from === "coach" ? "coach" : m.draft ? "meal" : "me", cook: "", unnamed: Boolean(m.members && !m.members.named), at: m.savedAt, made: madeTimes(m), kcal: o ? Math.round(o.kcal) : null, pd: o?.pd ?? null }; };
   // the members' rows: the allergy filter and the rank for your day first (membersFor); a recipe of yours shared with members is one row, under me
   const safeMembers = memberList ? membersFor(memberList.filter((r) => !r.mine), { target: ahead?.target ?? null, kitchens: p.personal.kitchens ?? [], allergies: p.safety.allergies ?? [], kitchen: null }) : [];
   // DT363: a dish of My meals is a row of the one list, unless it has a recipe: then the recipe shows, once
-  const rowOfDish = (d: MealDish): RecipeRow => { const o = portionOf(d.last.meal); return { id: `dish:${d.key}`, title: d.title, foods: d.last.meal.items.map((i) => i.food.name), steps: [], kitchen: null, source: "meal", cook: "", at: d.last.createdAt, made: d.n, kcal: o ? Math.round(o.kcal) : null, pd: o?.pd ?? null }; };
+  const rowOfDish = (d: MineMeal): RecipeRow => { const o = portionOf(d.last.meal); return { id: `dish:${d.key}`, title: d.title, foods: d.last.meal.items.map((i) => i.food.name), steps: [], kitchen: null, source: "meal", cook: "", at: d.at, made: d.n, kcal: o ? Math.round(o.kcal) : null, pd: o?.pd ?? null }; };
   const isMemberRow = (r: RecipeRow) => r.source === "member";
   // DT363 (0.4.0, board Stories319): in the one list a dish saved as a recipe shows once, as the recipe; My meals (Source)
   // stays as it was, every dish with Has a recipe ›, as the board's Already works, must not change says
@@ -239,7 +238,7 @@ export function RecipesScreen(p: AppApi) {
   const rows: RecipeRow[] = [...mine.map(rowOfMeal), ...fromCoach.map(rowOfMeal), ...safeMembers.map(rowOfShared), ...dishRows];
   const ctx: Context = { target: ahead?.target ?? null, dayKcal: p.numbersFor(new Date())?.kcal ?? null, myFoods: state.foods.map((x) => x.name), needsCooking };
   const inList = (r: RecipeRow) => (list === "all" ? !withRecipe.has(r.id) : list === "mine" ? r.source === "me" : list === "meals" ? r.source === "meal" : r.source === "coach" || r.source === "member");
-  const listRows = rows.filter(inList), nMine = rows.filter((r) => r.source === "me").length, nMeals = dishRows.length, nOthers = rows.length - nMine - nMeals, nAll = rows.length - withRecipe.size;
+  const listRows = rows.filter(inList), nMine = rows.filter((r) => r.source === "me").length, nMeals = rows.filter((r) => r.source === "meal").length, nOthers = rows.length - nMine - nMeals, nAll = rows.length - withRecipe.size;
   const kept = sortRows(applyFilters(listRows, bar, ctx), sort);
   const idle = isIdle(bar);
   const mealOf = new Map(state.meals.map((m) => [m.id, m])), sharedOfId = new Map(safeMembers.map((r) => [r.id, r]));
@@ -249,10 +248,7 @@ export function RecipesScreen(p: AppApi) {
     const vid = (m.steps?.length ?? 0) > 0 && allStepPics(m, m.steps!) ? stepPicOf(m, m.steps![m.steps!.length - 1])!.src : null;
     const st = isCoach ? pubState(m.id, Boolean(m.publish)) : null;
     return (
-      <button type="button" className={`card recipe-tile${m.draft ? " recipe-tile-draft" : ""}`} key={m.id} onClick={() => (m.draft ? p.openBuilder(m, { door: "draft" }) : setOpenId(m.id))} aria-label={m.draft ? w("recipes.openDraft", { title: m.title }) : w("recipes.open", { title: m.title })}>
-        {/* DT364 B (0.3.219, board Stories320, DT364.7a): a draft: Draft in the top right corner of its picture; the whole
-            card opens it on the Plate, one place to go */}
-        {m.draft && <span className="tile-draft-tag">{w("recipes.draft")}</span>}
+      <button type="button" className="card recipe-tile" key={m.id} onClick={() => (opensOnPlate(m) ? p.openMine({ meal: m }) : setOpenId(m.id))} aria-label={w("recipes.open", { title: m.title })}>
         {/* DT254 (0.3.105, board Stories187; Coach Milan 13:06): a recipe with a steps video has ▶ in the middle of its cover */}
         {vid
           ? <span className="recipe-tile-cover"><img src={photo ?? vid} alt="" />{coverIsDrawn(m) && own[0] === photo && <span className="tile-drawn">{w("recipes.drawnByChef")}</span>}<span className="tile-play" aria-hidden="true">▶</span></span>
@@ -262,10 +258,11 @@ export function RecipesScreen(p: AppApi) {
         <div className="recipe-tile-body">
           <div className="card-top"><b className="tile-name">{recipeName(m, p.state.meals)}</b><ChevronRight size={20} className="tile-go" /></div>
           {/* R21 (0.2.49, board RS20): a tile says what one portion is; the foods are on the recipe's page */}
-          {m.draft ? <small className="tile-draft-line">{wn("recipes.nFoods", m.items.length)}, {wn("recipes.nSteps", (m.steps ?? []).length)} · {w("recipes.finishOnPlate")}</small> : <small>{(() => { const o = portionOf(m); return o ? w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n }) : wn("recipes.nFoods", m.items.length); })()}{rating ? ` · ${rating}` : ""}{n ? ` · ${wn("recipes.madeTimes", n)}` : ""}</small>}
+          {<small>{(() => { const o = portionOf(m); return o ? w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n }) : wn("recipes.nFoods", m.items.length); })()}{rating ? ` · ${rating}` : ""}{n ? ` · ${wn("recipes.madeTimes", n)}` : ""}</small>}
           {/* DT202 (0.3.75): From the kitchen, or On paper */}
           {/* DT346 (0.3.210): Meal or Recipe first, then From the kitchen or On paper, side by side */}
-          {!m.draft && (() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{rec ? kindWord(true) : w("rbuild.noStepsYet") /* DT385 AC7 */}</small><small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small></span>; })()}
+          {/* DT401 (0.4.28): a meal says Meal, and nothing of a day or a count */}
+          {(() => { const k = kitchenMark(m, state.feedback), rec = hasSteps(m); return <span className="tile-marks"><small className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</small>{!opensOnPlate(m) && <small className={`tile-mark ${k.cooked ? "cooked" : "paper"}`}>{markWord(k)}</small>}</span>; })()}
           {m.idea && <small className="tile-state">{m.idea.from === "photo" ? w("recipes.anIdeaFromAPhoto") : w("recipes.chefSIdea")}</small>}
           {m.members && <small className="tile-state live">{m.members.named ? w("recipes.sharedWithMembers") : w("recipes.sharedWithMembersNoName")}</small>}
           {st && <small className={`tile-state ${st}`}>{st === "live" ? w("recipes.liveOnChefmealanCom") : st === "down" ? w("recipes.takenDown") : st === "waiting" ? w("recipes.waitingFor", { who: approver }) : st === "back" ? w("recipes.sentBackBy", { who: approver }) : w("recipes.draft")}</small>}
@@ -273,16 +270,15 @@ export function RecipesScreen(p: AppApi) {
       </button>
     );
   };
-  // DT346.5c, in the one list since DT363: a dish of My meals with how often and when last; it opens its own page (Prep steps)
-  const dishTile = (d: MealDish) => { const o = portionOf(d.last.meal), at = new Date(d.last.createdAt), photo = d.cards.find((c) => Boolean(c.photo))?.photo;
+  // a meal of mine that is no item of my recipes: the same tile, one for each dish; it opens on the Plate (DT401, 0.4.28)
+  const dishTile = (d: MineMeal) => { const o = portionOf(d.last.meal), photo = d.photo;
     return (
-      <button type="button" className="card recipe-tile dish-tile" key={d.key} onClick={() => (d.recipe ? setOpenId(d.recipe.id) : setDishOpen(d.key))} aria-label={w("recipes.open", { title: d.title })}>
+      <button type="button" className="card recipe-tile dish-tile" key={d.key} onClick={() => (d.recipe ? (opensOnPlate(d.recipe) ? p.openMine({ meal: d.recipe }) : setOpenId(d.recipe.id)) : p.openMine({ dish: d }))} aria-label={w("recipes.open", { title: d.title })}>
         {photo ? <img src={photo} alt="" /> : <div className="recipe-tile-blank"><span><Utensils size={28} /></span></div>}
         <div className="recipe-tile-body">
           <div className="card-top"><b className="tile-name">{d.title}</b><ChevronRight size={20} className="tile-go" /></div>
-          <small className="dish-eaten"><b>{wn("recipes.dishEaten", d.n, { day: (l) => dayIn(l, at) ?? dayWord(at) })}</b></small>
           {o && <small>{w(o.n > 1 ? "recipes.tileOneMakes" : "recipes.tileOne", { word: o.word, kcal: fmt(o.kcal, 0), protein: fmt(o.protein, 0), pd: pdText(o.pd), n: o.n })}</small>}
-          {d.recipe && <span className="tile-marks"><small className="tile-mark cooked dish-has">{d.hasRecipe ? w("recipes.hasRecipe") : w("recipes.savedInMyRecipesLink")}</small></span>}
+          <span className="tile-marks"><small className="tile-kind meal">{kindWord(false)}</small>{d.hasRecipe && <small className="tile-mark cooked dish-has">{w("recipes.hasRecipe")}</small>}</span>
         </div>
       </button>); };
   // DT363: the small menu of + Add a recipe, under the row; Screenshot and Link read here, as Use a screenshot and Paste a link did
@@ -295,7 +291,7 @@ export function RecipesScreen(p: AppApi) {
   const started = useRef(0);
   useEffect(() => {
     const st = p.recipeStart; if (!st || st.n === started.current) return;
-    started.current = st.n; p.takeRecipeStart(); setOpenId(null); setDishOpen(null); startRecipe(st);
+    started.current = st.n; p.takeRecipeStart(); setOpenId(null); startRecipe(st);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.recipeStart]);
   const opened = openId ? state.meals.find((m) => m.id === openId) ?? null : null;
@@ -400,21 +396,14 @@ export function RecipesScreen(p: AppApi) {
     takeDown={() => { fetch(`/api/members/${encodeURIComponent(member.id)}`, { method: "DELETE" }).then(() => { setMemberOpen(null); loadMembers(true); p.notify(w("recipes.takenDownForEveryMember")); }).catch(() => {}); }} />;
   if (servedOpen && !opened) return <ServedOne p={p} id={servedOpen} back={() => setServedOpen(null)} />;
   if (menuOpen && !opened && (p.state.servedMenus ?? []).some((m) => m.visit === menuOpen)) return <ServedMenu p={p} visit={menuOpen} back={() => setMenuOpen(null)} />;
-  // DT364 B (0.3.219): Recipe builder for a dish of My meals is the Plate now (Prep steps below); the page in edit is gone
-  const dishShown = dishOpen && !opened ? dishes.find((x) => { return x.key === dishOpen; }) ?? null : null;
-  // DT364 B (0.3.219, board Stories320, DT364.5b): Prep steps opens the Plate as Recipe builder with the dish's foods and photo;
-  // a dish that has a draft opens its draft
-  if (dishShown) return <DishPage p={p} d={dishShown} back={() => setDishOpen(null)} prep={() => { const dr = state.meals.find((m) => m.draft && m.fromMeal?.key === dishShown.key);
-    if (dr) { p.openBuilder(dr, { door: "draft" }); return; }
-    const ph = dishShown.cards.find((f) => f.photo)?.photo;
-    p.openBuilder({ ...draftOfDish(dishShown, uid(), new Date().toISOString()), ...(ph ? { photo: ph } : {}) }, { door: "prep", step: true, dish: { key: dishShown.key, title: dishShown.title, n: dishShown.n } }); }} />;
   // DT346.6c: a recipe made from a dish of My meals says so, and leads back to the dish
-  const fromDishOf = (m: Meal) => { const k = m.fromMeal?.key; const d = k ? dishes.find((x) => x.key === k) : null;
-    return d ? { label: wn("recipe.fromMyMeal", d.n, { title: d.title }), open: () => { setOpenId(null); setListState("meals"); toUrl(null, "meals"); setDishOpen(d.key); } } : null; };
+  // DT401: one made with Make a recipe has the meal under Every time you ate it, so it needs no line
+  const fromDishOf = (m: Meal) => { const k = m.fromMeal?.at ? undefined : m.fromMeal?.key; const d = k ? dishes.find((x) => x.key === k && x.n > 0) : null;
+    return d ? { label: wn("recipe.fromMyMeal", d.n, { title: d.title }), open: () => { setOpenId(null); p.openMine({ dish: { ...d, from: { is: "eaten" } } }); } } : null; };
   // R8 to R11: the recipe's page; publishing opens the Publish sheet over it
   if (opened) return (
     <>
-      <LangRecipePage onEdit={() => p.openBuilder(opened, { door: "edit", recipeId: opened.id })}
+      <LangRecipePage onEaten={(f) => { setOpenId(null); p.openEaten(f.id); }} onEdit={() => p.openBuilder(opened, { door: "edit", recipeId: opened.id })}
         // DT385 (0.4.20, AC10, AC17, AC18): the Plan block over the PD card, mine or from Others; Add steps › and Add a photo open
         // Recipe builder. A copy I saved from a member or the coach is mine too (R5): the same page, planned with its id
         planBlock={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot && !slotNow ? null : <RecipePlan p={p} meal={opened} mealId={opened.id} at={slotNow?.held ? slotNow : null} />}
@@ -507,7 +496,7 @@ export function RecipesScreen(p: AppApi) {
             <section className="rc-group rc-one" aria-label={w("recipes.recipes")}>
               {kept.some(isMemberRow) && <small className="muted rc-lead">{membersLead(ahead)}</small>}
               {kept.map((r) => (r.source === "member" ? <MemberTile key={r.id} r={sharedOfId.get(r.id)!} ahead={ahead} open={setMemberOpen} />
-                : r.source === "meal" ? dishTile(dishOfRow.get(r.id)!) : mealTile(mealOf.get(r.id)!)))}
+                : dishOfRow.has(r.id) ? dishTile(dishOfRow.get(r.id)!) : mealTile(mealOf.get(r.id)!)))}
             </section>
           )}
           {loadingMembers && !memberList && <small className="muted">{w("recipes.loadingWhatMembersShared")}</small>}

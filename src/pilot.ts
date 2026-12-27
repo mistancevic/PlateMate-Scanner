@@ -149,8 +149,8 @@ export function joinAsDish(m: Meal, newId: () => string): Ingredient[] {
 // DT380 (0.4.16, board Stories334; Coach Milan 16 December 2026, Go 07:07): what From My recipes in Add foods lists: my recipes
 // with a food in them, newest first, Drafts too; never the Draft that is this plate itself. A recipe from others is not mine
 // until Save to mine (R5)
-export const recipesToAdd = (meals: Meal[], plateDraftId?: string | null): Meal[] =>
-  meals.filter((m) => m.from !== "coach" && m.items.length > 0 && m.id !== plateDraftId).sort((a, b) => (b.savedAt ?? "").localeCompare(a.savedAt ?? ""));
+export const recipesToAdd = (meals: Meal[], plateDraftId?: string | null, plateMealId?: string | null): Meal[] =>
+  meals.filter((m) => m.from !== "coach" && m.items.length > 0 && m.id !== plateDraftId && m.id !== plateMealId).sort((a, b) => (b.savedAt ?? "").localeCompare(a.savedAt ?? ""));
 // one portion's numbers, for a tile or a line: One fritter · 650 kcal · 8 g protein · PD 1.2
 export function portionOf(m: Meal): { n: number; word: string; kcal: number; protein: number; pd: number | null } | null {
   const t = aggregate(m.items);
@@ -230,7 +230,8 @@ export type Meal = {
   before?: import("./recipeCorrect").RecipeBefore;
   // DT346 release 2 (0.3.211, board Stories313): a recipe written in Recipe builder from a dish of My meals keeps that dish's
   // key and name, so the dish leads to the recipe and the recipe's line of origin leads back (src/myMeals.ts)
-  fromMeal?: { key: string; title: string };
+  // DT401 (0.4.28): at, when Make a recipe made it from a meal: what I ate before that is my history and no cook of this recipe
+  fromMeal?: { key: string; title: string; at?: string };
   // DT385 (0.4.20): a recipe made from my plate (Make a recipe ›) keeps the plate's foods and amounts, so the plate's Recipe row
   // says it is in My recipes while the plate is what it was made from
   fromPlate?: string;
@@ -420,6 +421,10 @@ export type PilotState = {
   platePhoto?: string;
   builder?: import("./plateRecipe").Builder;
   draftId?: string;
+  // DT401 (0.4.28, product model 3.14): what the meal on the Plate is, when it was opened from Recipes: an item of my recipes with
+  // no steps (id: a change goes into it), a dish I ate or took out of its slot (dish, its key; out, its records), or a meal I ate, in
+  // its slot (eaten, with recorded). Leaving it as it was makes nothing new
+  ofMeal?: { id?: string; dish?: string; out?: string[]; eaten?: true };
   // DT385 (0.4.20, board Stories340; model 3.10): Recipe builder, a screen of its own. rb: it is open, its recipe in the Plate's
   // fields, my plate waiting in rb.plate; rbBack: what it holds while it is not open (src/recipeBuilder.ts)
   rb?: import("./recipeBuilder").Rb;

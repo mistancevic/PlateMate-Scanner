@@ -84,7 +84,7 @@ test("AC6 and R11: a plate of mine is kept as ever; a meal opened from its slot 
   assert.equal(j.items.length, 5); assert.equal(j.plannedAt!.slotId, "dinner"); assert.equal(j.meals.length, 2, "its Draft goes with it, as before");
   const inMeal = { name: "Dinner", date: at.date, how: "planned" as const }, s = placeSlot(st(), at, own, 0, id);
   const b = startNew(s, { did: "dish", dish: "Lunch", meal: inMeal, now, newId: id, quiet: true }); assert.equal(b.meals.length, 2); assert.equal(b.oldPlate, undefined); assert.equal(b.plannedAt, undefined);
-  const c = startNew(s, { did: "slot", meal: inMeal, now, newId: id }); assert.equal(c.meals.length, 2); assert.equal(c.oldPlate!.say!.kept, false); assert.equal(c.oldPlate!.say!.meal!.name, "Dinner");
+  const c = startNew(s, { did: "slot", meal: inMeal, now, newId: id }); assert.equal(c.meals.length, 2); assert.equal(c.oldPlate, undefined, "it stays in its slot, so nothing is said (DT401)");
   assert.equal(startNew(s, { did: "slot", meal: null, now, newId: id }).meals.length, 3, "out of the plan it is kept in My recipes");
 });
 test("cooked before its time: my change is in the record that waits for the clock", () => {

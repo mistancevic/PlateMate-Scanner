@@ -6,13 +6,11 @@
 // it leave, it may feel lost). The recipe made from it keeps the dish's key (Meal.fromMeal), so the two find each other.
 import type { Feedback, Meal } from "./pilot";
 import { hasSteps } from "./recipeMark";
+import { dishKey } from "./dishKey";
 
 export type MealDish = { key: string; title: string; cards: Feedback[]; last: Feedback; n: number; recipe: Meal | null; hasRecipe: boolean };
 
-const fold = (x: string) => x.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
-// the dish a meal I ate belongs to: its name and the set of its foods, amounts left out
-export const dishKey = (meal: Pick<Meal, "title" | "items">) =>
-  `${fold(meal.title || "")}|${[...new Set((meal.items ?? []).map((i) => fold(i.food?.name ?? "")).filter(Boolean))].sort().join("+")}`;
+export { dishKey };
 
 // the recipe of a dish: one made from it (fromMeal), one a meal of it points at, or one I saved with the same name and foods
 export function recipeOfDish(key: string, cards: Feedback[], meals0: Meal[]): Meal | null {

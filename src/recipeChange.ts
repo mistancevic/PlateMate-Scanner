@@ -4,7 +4,7 @@
 // recipe's new foods at the share it had of the recipe; Keep leaves them. Older meals are not asked; the save says how many
 // keep their foods.
 import { uid, type Feedback, type Ingredient, type Meal } from "./pilot";
-import { cardsOfRecipe } from "./carry";
+import { cookedCardsOf } from "./carry";
 import { dateText } from "./words";
 
 const DAY = 864e5;
@@ -14,7 +14,7 @@ const sig = (its: Ingredient[]) => JSON.stringify(its.filter((i) => i.grams > 0)
 export const foodsChanged = (before: Ingredient[], after: Ingredient[]) => sig(before) !== sig(after);
 // the meals eaten from the recipe: those to ask about, and how many older ones keep their foods
 export function mealsOf(meal: Pick<Meal, "id" | "title">, cards: Feedback[], now = new Date(), except?: string): { recent: Feedback[]; older: number } {
-  const all = cardsOfRecipe(meal, cards).filter((f) => f.id !== except), from = askFrom(now);
+  const all = cookedCardsOf(meal, cards).filter((f) => f.id !== except), from = askFrom(now);
   const recent = all.filter((f) => Date.parse(f.createdAt) >= from).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1));
   return { recent, older: all.length - recent.length };
 }

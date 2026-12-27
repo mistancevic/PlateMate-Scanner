@@ -1,17 +1,19 @@
 // DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46; product model 3.4, R11): one plate at a time, and
-// no screen in its way. What I put on the Plate from elsewhere starts a plate of its own at once; the plate that was there is
-// kept in My recipes as a Draft, with no second copy, and Chef Mealan's message says so. Put them together brings it back
+// no screen in its way. What I put on the Plate from elsewhere starts a plate of its own at once; the meal that was there is
+// in Recipes, with no second copy, and Chef Mealan's message says so (DT401, 0.4.28: two short lines, and Undo after + New). Put them together brings it back
 // with the new thing next to it. Plain state in, state out, so the unit tests read it without a screen.
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
-import { EMPTY_PLATE, dayIn, plateOldOf, plateSince, snapOf, swapOut, withSnap, type PlateSnap } from "./cooking";
+import { EMPTY_PLATE, plateOldOf, plateSince, snapOf, swapOut, withSnap, type PlateSnap } from "./cooking";
 import { autoTitleOf, hasPlateSteps, plateChanged, syncDraft } from "./plateRecipe";
-import { withRecipePhotos } from "./photos";
-import { w, mealV, numText, type Val } from "./words";
+import { recipePhotosOf, withRecipePhotos } from "./photos";
+import { dishKey } from "./dishKey";
+import { w } from "./words";
 
 // what brought the new plate: a dish (a recipe, a meal, the chat's idea, a photo's foods), New recipe, a recipe opened to
 // edit, or a meal to fill in (nothing new is on the Plate yet)
-export type Did = "dish" | "newRecipe" | "edit" | "slot";
+// new: + New, or New plate under a long press on Plate (DT401)
+export type Did = "dish" | "newRecipe" | "edit" | "slot" | "new";
 // the meal the plate was in when the new one started
 export type InMeal = { name: string; date: string; how: "planned" | "eaten" };
 export type Say = { did: Did; dish?: string; name: string; draft: boolean; kept: boolean; meal?: InMeal & { kcal: number; protein: number } };
@@ -43,22 +45,47 @@ export function isDishAsIs(items: Ingredient[], of: Ingredient[]): boolean {
 }
 const mine = (m: Meal) => !m.from && !m.memberOf;
 
-// The plate kept in My recipes, with no second copy: its own draft, or a recipe of mine it is as it stands; else a new Draft
-// with everything the plate holds. A plate whose foods have no grams cannot be a recipe (a stored recipe has a weight): it
-// waits in Saved for later, so nothing is lost
-export function keepPlate(s0: PilotState, now: string, newId: () => string): { state: PilotState; id: string; title: string; draft: boolean; made: boolean; kept: boolean } {
-  const s = syncDraft(s0, now, newId, autoTitleOf(s0.items)), items = s.items;
-  const own = s.draftId ? s.meals.find((m) => m.id === s.draftId && m.draft) : undefined;
-  if (own && !items.some((i) => i.dish)) return { state: s, id: own.id, title: own.title, draft: true, made: false, kept: true };
-  const title = named(s) || nameOfFoods(items), auto = autoTitleOf(items);
+// The item of my recipes this plate is already, with nothing to write: a recipe of mine as it stands, a meal opened from Recipes
+// and not changed, or a dish I ate and only looked at
+export function plateStands(s: PilotState): { id: string; title: string; draft: boolean } | null {
+  const items = s.items, own = ownOf(s);
+  if (own) return { id: own.id, title: own.title, draft: !!own.draft };
+  if (s.ofMeal?.dish && s.ofMeal.dish === dishKey({ title: titleNow(s), items }) && asLastEaten(s)) return { id: "", title: titleNow(s), draft: false };
+  const title = titleNow(s), auto = autoTitleOf(items);
   const dishId = items[0]?.dish?.id, dish = dishId && items.every((i) => i.dish?.id === dishId) ? s.meals.find((m) => m.id === dishId && mine(m)) : undefined;
-  const changed = s.builder?.door === "edit" && plateChanged(s, auto);
-  const found = changed ? undefined : (dish && (!named(s) || named(s) === dish.title) && isDishAsIs(items, dish.items) ? dish : undefined)
+  if (s.builder?.door === "edit" && plateChanged(s, auto)) return null;
+  const found = (dish && (!named(s) || named(s) === dish.title) && isDishAsIs(items, dish.items) ? dish : undefined)
     ?? s.meals.find((m) => mine(m) && (m.title === title || m.title === auto || m.id === s.fromRecipe || m.id === s.savedPlate?.id || m.id === s.photo?.saved || m.id === s.builder?.recipeId) && sameFoods(m.items, items) && (!hasPlateSteps(s) || (m.steps?.length ?? 0) > 0))
     ?? (s.fromRecipe ? s.meals.find((m) => m.id === s.fromRecipe && mine(m) && isDishAsIs(items, m.items)) : undefined);
-  if (found) return { state: s, id: found.id, title: found.title, draft: !!found.draft, made: false, kept: true };
+  return found ? { id: found.id, title: found.title, draft: !!found.draft } : null;
+}
+const titleNow = (s: Pick<PilotState, "title" | "items">) => named(s) || autoTitleOf(s.items);
+// the meal of my recipes with no steps that this plate was opened from: what I change here goes into it (DT401)
+const ownOf = (s: PilotState) => (s.ofMeal?.id && !s.items.some((i) => i.dish) ? s.meals.find((m) => m.id === s.ofMeal!.id && mine(m) && !(m.steps?.length)) : undefined);
+// the foods and amounts of a meal I ate, or took out of its slot
+const asLastEaten = (s: PilotState) => s.feedback.some((f) => (f.status === "eaten" || f.status === "not-used") && f.meal?.items && dishKey(f.meal) === s.ofMeal!.dish && sameFoods(f.meal.items, s.items));
+function intoOwn(s: PilotState, own: Meal): PilotState {
+  const total = aggregate(s.items).weight; if (!(total > 0)) return s;
+  const n = own.makes && own.makes.n >= 1 ? own.makes.n : 1, had = recipePhotosOf(own), title = titleNow(s);
+  const items = structuredClone(s.items).map((i) => ({ ...i, est: undefined }));
+  const pic = s.platePhoto && s.platePhoto.startsWith("data:") && !had.includes(s.platePhoto) ? withRecipePhotos([s.platePhoto, ...had]) : {};
+  if (sameFoods(own.items, items) && own.title === title && !Object.keys(pic).length) return s;
+  return { ...s, meals: s.meals.map((m) => (m.id === own.id ? { ...m, title, items, portion: n > 1 ? Math.min(total, Math.max(1, Math.round(total / n))) : total, ...pic } : m)) };
+}
+
+// The meal on the Plate goes into Recipes, with no second copy: into its own item, or it is a recipe of mine as it stands; else a new
+// item with everything the plate holds (draft: what an app of 0.4.27 on another phone reads as a Draft). A plate whose foods have no
+// grams cannot be an item (an item has a weight): it is put aside, and shows in Recipes from there, so nothing is lost
+export function keepPlate(s0: PilotState, now: string, newId: () => string, apart = false): { state: PilotState; id: string; title: string; draft: boolean; made: boolean; kept: boolean } {
+  const s1 = syncDraft(s0, now, newId, autoTitleOf(s0.items)), mineNow = ownOf(s1), s = mineNow ? intoOwn(s1, mineNow) : s1, items = s.items;
+  const own = s.draftId ? s.meals.find((m) => m.id === s.draftId && m.draft) : undefined;
+  if (own && !items.some((i) => i.dish)) return { state: s, id: own.id, title: own.title, draft: true, made: false, kept: true };
+  const title = titleNow(s), auto = autoTitleOf(items);
+  const changed = s.builder?.door === "edit" && plateChanged(s, auto);
+  const found = apart ? null : plateStands(s);
+  if (found) return { state: s, ...found, made: false, kept: true };
   const total = aggregate(items).weight, id = newId();
-  if (!(total > 0)) return { state: { ...s, later: [{ id, at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])].slice(0, 8) }, id, title, draft: false, made: false, kept: false };
+  if (!(total > 0)) return { state: { ...s, later: [{ id, at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])] }, id, title, draft: false, made: false, kept: true };
   const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
   const ph = s.photo && !s.photo.joined && s.photo.who !== "idea" ? s.photo.image : undefined;
   const photos = [s.platePhoto, ph].filter((x): x is string => !!x);
@@ -76,21 +103,40 @@ export function startNew(s0: PilotState, x: { did: Did; dish?: string; join?: In
   const s1 = s0.cook?.inView ? swapOut(s0) : s0;
   if (!s1.items.length) {
     const blank = !named(s1) && !hasPlateSteps(s1) && !s1.platePhoto;
+    // DT401: + New on a Plate with no food opens an empty one: a title alone is no meal. A photo with no foods yet comes back with Undo
+    if (x.did === "new" && (s1.photo || s1.platePhoto)) return { ...withSnap(s1, EMPTY_PLATE), oldPlate: { id: x.newId(), title: "", kind: "new", made: false, back: snapOf(s1), at: x.now, say: { did: "new", name: "", draft: false, kept: false } } };
+    if (x.did === "new") return { ...withSnap(s1, EMPTY_PLATE), oldPlate: undefined };
     return { ...s1, oldPlate: undefined, ...(blank ? { steps: undefined, makes: undefined, builder: undefined, draftId: undefined } : {}) };
   }
-  // DT386 (0.4.21, model 3.11): a meal opened from its slot is in the plan, or in my day once its time has passed: no copy of it goes
-  // into My recipes. quiet: from one meal of my day to another nothing is saved, so nothing is said
-  const inSlot = !!x.meal && !!(s1.plannedAt?.open?.slot || s1.recorded?.slotMeal);
-  if (inSlot && x.quiet) return { ...withSnap(s1, EMPTY_PLATE), oldPlate: undefined };
-  const k = inSlot ? { state: s1, id: x.newId(), title: named(s1) || nameOfFoods(s1.items), draft: false, made: false, kept: false } : keepPlate(s1, x.now, x.newId), t = aggregate(s1.items);
+  // DT386 (0.4.21, model 3.11), DT401 (0.4.28): a meal that stands in a slot, planned or eaten, stays in its slot, and Recipes finds it
+  // there: no copy of it is made, so nothing is said
+  if (x.meal) return { ...withSnap(photoStays(s1, x), EMPTY_PLATE), oldPlate: undefined };
+  // a meal I ate and only looked at was never mine to keep here: it stands in its day, and nothing is said
+  if (x.did !== "new" && s1.ofMeal?.dish && s1.ofMeal.dish === dishKey({ title: titleNow(s1), items: s1.items }) && asLastEaten(s1)) return { ...withSnap(s1, EMPTY_PLATE), oldPlate: undefined };
+  const k = keepPlate(s1, x.now, x.newId);
   const { recorded: _r, plannedAt: _p, plateAsked: _a, ...back } = snapOf(k.state);
-  const say: Say = { did: x.did, ...(x.dish ? { dish: x.kind === "new" ? x.dish : cutName(x.dish) } : {}),
-    // the first two foods and a count stay whole: the count is the point of them
-    name: k.title === nameOfFoods(s1.items) ? k.title : cutName(k.title), draft: k.draft, kept: k.kept,
-    ...(x.meal ? { meal: { ...x.meal, kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0) } } : {}) };
+  const say: Say = { did: x.did, ...(x.dish ? { dish: x.kind === "new" ? x.dish : cutName(x.dish) } : {}), name: cutName(k.title), draft: k.draft, kept: k.kept };
   return { ...withSnap(k.state, EMPTY_PLATE), oldPlate: { id: k.id, title: k.title, kind: x.kind ?? "recipe", made: k.made, back: { ...back, recipeId: x.recipeId ?? null }, at: x.now, say,
-    // a plate in a meal is changed from the Plan: it is not put together here (AC14)
-    ...(x.join?.length && !x.meal ? { join: structuredClone(x.join) } : {}) } };
+    ...(x.join?.length ? { join: structuredClone(x.join) } : {}) } };
+}
+
+// the plan holds foods and no photo, and a meal logged with the pencil has none yet: a photo I put on the Plate goes with the meal,
+// into what I ate, or for a planned meal into an item of my recipes with its name and foods (one tile, mealsOfMine.ts)
+function photoStays(s: PilotState, x: { now: string; newId: () => string }): PilotState {
+  const ph = s.platePhoto ?? (s.photo && s.photo.who !== "idea" ? s.photo.image : undefined); if (!ph) return s;
+  const id = s.recorded?.cardId;
+  if (id) return s.feedback.some((f) => f.id === id && !f.photo && !f.photos?.length) ? { ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...f, photo: ph, photos: [ph] } : f)) } : s;
+  return s.meals.some((m) => recipePhotosOf(m).includes(ph)) ? s : keepPlate(s, x.now, x.newId, true).state;
+}
+
+// after + New: Undo brings the meal back on the Plate as it was, and takes out the item this made, unless I changed it since
+export const canUndoNew = (o: PilotState["oldPlate"]) => o?.say?.did === "new";
+export function undoNew(s: PilotState): PilotState {
+  const o = s.oldPlate; if (!o || !canUndoNew(o)) return s;
+  const { recipeId: _r, ...back } = o.back;
+  const copy = o.made ? s.meals.find((m) => m.id === o.id) : undefined, untouched = !!copy?.draft && copy.title === o.title && sameFoods(copy.items, back.items ?? []);
+  const later = (s.later ?? []).filter((x) => x.id !== o.id);
+  return { ...withSnap(s, back), oldPlate: undefined, meals: untouched ? s.meals.filter((m) => m.id !== o.id) : s.meals, ...(s.later ? { later } : {}) };
 }
 
 export const canTogether = (o: PilotState["oldPlate"]) => !!o?.say && !!o.join?.length && !o.say.meal;
@@ -134,6 +180,8 @@ export function endNotes(prev: PilotState, s0: PilotState): PilotState {
     const was = plateSince(prev)?.toISOString(), at = plateSince(s)?.toISOString();
     if (at && ((moved && plateOldOf(prev)) || (was !== at && prev.plateAsked === was && !!was)) && s.plateAsked !== at) s = { ...s, plateAsked: at };
   }
+  // DT401: the line after + New goes with the first food of the new meal
+  if (s.oldPlate && s.oldPlate.at === prev.oldPlate?.at && canUndoNew(s.oldPlate) && moved) return { ...s, oldPlate: undefined };
   // the message with Put them together goes with the first change of mine (AC10b)
   const o = s.oldPlate;
   if (o && o.at === prev.oldPlate?.at && o.say?.did === "dish" && !prev.openRecipe && prev.photo?.view !== "read") {
@@ -144,15 +192,9 @@ export function endNotes(prev: PilotState, s0: PilotState): PilotState {
 }
 
 // ---- the words ----
-// The message, with the plate's name marked for bold where it comes first: what was on my Plate, that a new plate started as I
-// asked, where the old one is, and whether it counts
-const BOLD = "\u0001";
-export function sayParts(o: NonNullable<PilotState["oldPlate"]>, now = new Date()): { before: string; name: string; after: string } {
-  const x = o.say!, dish = x.dish ?? "";
-  const did = x.did === "newRecipe" ? w("plate.did.newRecipe") : x.did === "edit" ? w("plate.did.edit", { new: dish }) : x.did === "dish" && dish ? w("plate.did.dish", { new: dish }) : "";
-  const where = !x.kept ? "" : x.draft ? w("plate.keptAs", { plate: x.name }) : w("plate.oldSaved", { plate: x.name });
-  const counts = x.meal ? w(x.meal.how === "eaten" ? "plate.staysEaten" : "plate.staysPlanned", { meal: mealV(x.meal.name), day: dayV(x.meal.date, now), kcal: numText(x.meal.kcal), protein: numText(x.meal.protein) }) : w("plate.notInMeal");
-  const [before, rest = ""] = w("plate.was", { plate: BOLD }).split(BOLD);
-  return { before, name: x.name, after: `${rest} ${[did, where, counts].filter(Boolean).join(" ")}` };
+// DT401 (0.4.28; Coach Milan, 27 December, 19:00): the line starts with what I did, then where the meal is
+export function sayLine(o: NonNullable<PilotState["oldPlate"]>): string {
+  const x = o.say!;
+  if (x.did === "new") return x.kept ? w("plate.startedNew") : w("plate.startedNewBare");
+  return w("plate.putAnother");
 }
-const dayV = (date: string, now: Date): Val => (l) => dayIn(l, new Date(`${date}T12:00:00`), now);

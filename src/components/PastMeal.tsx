@@ -35,10 +35,8 @@ const isPic = (x: unknown): x is string => typeof x === "string" && /^(data:imag
 // DT282 (0.3.135, board Stories209; Coach Milan 11 November 21:40, Go): the same page opens a cook from the recipe's Your
 // cooks. There it knows its recipe, says when and how it tasted, shows your words, and its buttons are the recipe page's
 // (actions, given the photo shown large)
-export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, actions, onChange, onDelete, start, extra }: { p?: AppApi; f: Feedback; day: string; slot?: string; back: () => void; start?: "change";
+export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, actions, onChange, onDelete, start, bare = false }: { /* DT401 (0.4.28): the questions alone, at the end of the Plate */ bare?: boolean; p?: AppApi; f: Feedback; day: string; slot?: string; back: () => void; start?: "change";
   recipe?: Meal; when?: string; words?: boolean; actions?: (shown: string | null) => ReactNode;
-  // DT346 release 2 (0.3.211): a dish of My meals adds Prep steps under the buttons
-  extra?: ReactNode;
   // DT284 (0.3.138, board Stories211): Change it and Delete this meal
   onChange?: (ch: CardChange) => void; onDelete?: () => void }) {
   const r = recipe ?? (p ? recipeOfEaten(f, p.state.meals) : null);
@@ -102,6 +100,12 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
     // asked once: the meal lets go of what the questions needed
     if (f.ask) p.setState((s0) => ({ ...s0, feedback: s0.feedback.map((x) => { if (x.id !== f.id || !x.ask) return x; const { ask: _a, ...rest } = x; return rest; }) }));
   };
+  if (bare && p && onChange) return (
+    <section className="card past-meal pm-bare">
+      <ChefAsks p={p} f={f} />
+      <ChangeMeal f={f} noKeep r={f.ask?.recipe && !f.recipeId ? null : r} dayKcal={p.todayKcal ?? p.state.goals.calories ?? null} taken={p.state.meals.map((m) => m.title)} cancel={back}
+        save={(ch, after) => { onChange(ch); afterSave(ch, after); back(); }} />
+    </section>);
   return (
     <section className="card plan-day past-meal">
       <button type="button" className="link pm-back" onClick={back}>‹ {day}</button>
@@ -129,7 +133,6 @@ export function PastMeal({ p, f, day, slot, back, recipe, when, words = false, a
         {!r && <button type="button" className="pill pill-small pm-save" onClick={() => { p?.saveCardAsRecipe(f.id); }}>{w("today.saveInMyRecipes")}</button>}
       </div>}
       {!actions && !r && mode !== "replace" && <small className="muted pm-copy-line">{w("pastmeal.copyLine")}</small>}
-      {extra}
       {!actions && mode === "replace" && <div className="warn-box pm-replace" role="alertdialog" aria-label={w("plan.onThePlateAgain")}>
         <b>{wn("pastmeal.replaceAsk", held.length, { foods: held.map((i) => i.food.name).join(", "), title: f.meal.title })}</b>
         <div className="button-row"><button type="button" className="pill pill-small pm-replace-no" onClick={() => setMode("view")}>{w("pastmeal.keepMyPlate")}</button>
@@ -155,7 +158,7 @@ const TASTES = ["DaaM good", "Good", "Not really"];
 // the recipe question for a changed copy of a recipe for one plate, and Save in My recipes with It makes more than one
 export type MealAfter = { recipe?: { choice: "update" | "new" | "only"; name: string }; keep?: { makes: number | null; unit: string; drinkIn: boolean }; tried?: "yes" | "ok" | "no"; made?: { recipeId: string; cooked: number; n: number; always: boolean } };
 const BIG_MEAL = 2000;
-function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Feedback; r: Meal | null; save: (ch: CardChange, after?: MealAfter) => void; cancel: () => void; taken?: string[]; dayKcal?: number | null }) {
+function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null, noKeep = false }: { noKeep?: boolean; f: Feedback; r: Meal | null; save: (ch: CardChange, after?: MealAfter) => void; cancel: () => void; taken?: string[]; dayKcal?: number | null }) {
   // the batch this meal came from, when the cooking made the whole recipe (R25): cooked for 6 of the recipe's 8 makes 6, and
   // counting them can say 7 (DT81). Otherwise the recipe's own number. One piece is then its share of the recipe's foods.
   const mk = f.ask?.made && r?.makes && r.id === f.ask.made.recipeId ? f.ask.made : null;
@@ -183,7 +186,8 @@ function ChangeMeal({ f, r, save, cancel, taken = [], dayKcal = null }: { f: Fee
   const [madeOpen, setMadeOpen] = useState(false);
   // Save in My recipes: a dish that is no recipe yet. A dish Chef Mealan changed is kept as the whole recipe it is now.
   const keepAsk = f.ask?.recipe && !f.recipeId ? f.ask.recipe : null, changedDish = keepAsk && f.ask?.changed ? keepAsk : null;
-  const canKeep = !!keepAsk || !r;
+  // DT401 (0.4.28): a meal opened from Recipes is there already, so nothing asks to save it
+  const canKeep = !!keepAsk || (!r && !noKeep);
   // DT371 (0.4.5): a plate eaten with the pencil has no cook, so nothing set ask.recipe. The meal as logged is the whole dish,
   // so All of it or A portion is still asked when it makes more than one, as after a cook.
   const wholeDish = keepAsk ?? (!r && !f.recipeId ? f.meal : null);

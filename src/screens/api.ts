@@ -93,7 +93,6 @@ export interface AppApi {
   translateRecipe: (id: string, auto?: boolean) => Promise<boolean>;
   // DT246 (0.3.96): the meal this plate is recorded in, while it follows the Plate
   // DT393: counts the taps on the tag beside Plate, which opens Plan it
-  planTap: number;
   recordNow: { cardId: string; at: string; slot: { date: string; slotId: string; name: string; time: string } | null; live?: boolean } | null;
   // B151 (0.3.171): the plate logged where the pencil set it, at that meal's time; the Plate stays on it and its changes follow
   liveLog: (meal: Meal, slot: Feedback["slot"] | null, at: string, kept?: Feedback) => void;
@@ -293,6 +292,13 @@ export interface AppApi {
   filling: Filling | null;
   setFilling: (f: Filling | null) => void;
   openInSlot: (date: string, slotId: string) => boolean;
+  // DT401 (0.4.28): + New and its Undo; a meal of Recipes, or one I ate, on the Plate; the meal on the Plate emptied
+  newPlate: () => void;
+  undoNewPlate: () => void;
+  openMine: (x: { meal: Meal } | { dish: import("../mealsOfMine").MineMeal }) => void;
+  openEaten: (cardId: string) => void;
+  mealEmptied: () => void;
+  mealGone: () => void;
   fillOnPlate: (f: Filling, meal?: Meal | null, title?: string, from?: "plan") => void;
   goalLog: import("../goal").GoalEntry[];
   addFoodPhoto: (foodId: string, dataUrl: string) => Promise<void>;

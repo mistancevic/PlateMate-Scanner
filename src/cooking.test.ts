@@ -57,7 +57,7 @@ test("DT214: a second cook puts the first one away to Saved for later; Continue 
   assert.equal(s.later?.[0].cook?.title, "Rice bowl", "the one that ran waits now");
 });
 
-test("DT212: Save for later keeps the plate 7 days; Continue puts it back", () => {
+test("DT212: Save for later keeps the plate; Continue puts it back; DT401 (0.4.28): a meal I put together never runs out", () => {
   let s = c.savePlate(base([it("a", "Chicken breast"), it("b", "Peas, green"), it("c", "Rice")], { plateAt: "2026-11-01T13:11:00Z" }), "2026-11-02T08:00:00Z");
   assert.equal(s.items.length, 0);
   assert.equal(s.later?.length, 1);
@@ -68,7 +68,7 @@ test("DT212: Save for later keeps the plate 7 days; Continue puts it back", () =
   assert.equal(kept.items.length, 3);
   assert.equal(kept.plateAt, "2026-11-01T13:11:00Z");
   s = c.tidyCooks(s, new Date("2026-11-09T09:00:00Z"));
-  assert.equal(s.later?.length, 0, "gone after 7 days");
+  assert.equal(s.later?.length, 1, "it stays, until it goes into Recipes as a meal (mealsOfMine.ts)");
 });
 
 test("DT214: an eaten cook whose last question was never answered closes at the end of its day", () => {

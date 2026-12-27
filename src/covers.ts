@@ -4,7 +4,7 @@
 // member, and the rest wait for the next day ("Picture tomorrow"). The server keeps both counts.
 import { sig, recipePhotosOf, recipeHasPhotos, withRecipePhotos } from "./photos";
 import type { Feedback, Meal } from "./pilot";
-import { cardsOfRecipe } from "./carry";
+import { cookedCardsOf } from "./carry";
 import { w } from "./words";
 
 export const COVER_DAILY = 10;
@@ -86,7 +86,7 @@ export function coversFromCooks(meals: Meal[], cards: Feedback[]): { meals: Meal
   for (const m of meals) {
     // only a recipe with no picture at all: one with a drawn cover keeps its question on Today (Use as cover, Keep it just for me)
     if (recipePhotosOf(m).length) continue;
-    const c = cardsOfRecipe(m, cs).filter((f) => f.status === "eaten" && !f.coverAsk).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+    const c = cookedCardsOf(m, cs).filter((f) => f.status === "eaten" && !f.coverAsk).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
       .find((f) => realPhoto(f.photo) || (f.photos ?? []).some(realPhoto));
     if (!c) continue;
     const photo = realPhoto(c.photo) ? c.photo : [...(c.photos ?? [])].reverse().find(realPhoto)!;
