@@ -44,14 +44,14 @@ y = t.band(y, "New, flow 1: I make a meal, then start another one", 5)
 y = t.row(y, 2, "Salmon and rice, from the first food", "", [
   ("a", "n-2e", "An empty Plate", "new", "No meal yet, and nothing new in Recipes. I add salmon, then rice."),
   ("b", "n-2a", "The Plate", "new", N + "a meal from the first food, named from its foods. It is in Recipes now. I tap + New."),
-  ("c", "n-2b", "An empty Plate", "new", "Ready for the next one. Later I look for my salmon. I tap Recipes."),
+  ("c", "n-2b", "An empty Plate", "new", N + "one short line says where my meal is. It goes with the ✕ or my next food. I tap Recipes."),
   ("d", "n-2c", "Recipes", "new", N + "here it is, with the mark Meal. Leaving the Plate changed nothing. I tap it."),
   ("e", "n-2d", "The Plate", "new", "As I left it.")],
   ["Salmon, rice", "+ New", "Recipes", "Salmon and rice"])
 y = t.band(y, "New, flow 2: something else comes on the Plate", 5)
 y = t.row(y, 3, "I open my dinner while a meal is there", "Salmon and rice is on the Plate. The recipe's page (1c) does not change.", [
   ("a", "n-3a", "The Plan", "same", "I tap Lentil soup, and on its page Change it on the Plate (1c)."),
-  ("b", "n-3b", "The Plate", "new", N + "one short line instead of five. Put them together stays. I tap Recipes."),
+  ("b", "n-3b", "The Plate", "new", N + "the same line, instead of five. Put them together stays. I tap Recipes."),
   ("c", "n-2c", "Recipes", "new", "Salmon and rice is here, as in 2d. I tap it."),
   ("d", "n-2d", "The Plate", "new", "As I left it. The soup stays in Dinner.")],
   ["Lentil soup, Change it on the Plate", "Recipes", "Salmon and rice"])
@@ -78,7 +78,7 @@ y = t.band(y, "New, case: a long press on Plate", 5)
 y = t.row(y, 7, "New plate, from any page", "", [
   ("a", "n-7a", "As it is", "now", "I am on Today and hold Plate. The menu has New recipe."),
   ("b", "n-7b", "With 0.4.28", "new", N + "New plate in its place. New recipe stays under a long press on Recipes. I tap New plate."),
-  ("c", "n-7c", "An empty Plate", "new", "The same as + New. The meal I had on the Plate is in Recipes.")],
+  ("c", "n-7c", "An empty Plate", "new", "The same as + New, with the same line.")],
   [None, "New plate"])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1500")) + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.28.</div>')

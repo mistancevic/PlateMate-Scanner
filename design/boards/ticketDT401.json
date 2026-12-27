@@ -8,12 +8,12 @@
   {
    "id": "AC1",
    "title": "The first food",
-   "text": "Given an empty Plate, when I add the first food, then it is a meal, named from its foods, and it is in Recipes with the mark Meal; a title alone makes none (2a, 2b)"
+   "text": "Given an empty Plate, when I add the first food, then it is a meal, named from its foods, in Recipes with the mark Meal; a title alone is none (2a, 2b)"
   },
   {
    "id": "AC2",
    "title": "I start another meal",
-   "text": "Given a meal on the Plate, when I tap + New, then the Plate is empty, and a tap on the meal in Recipes opens it on the Plate as I left it (2b to 2e)"
+   "text": "Given a meal on the Plate, when I tap + New, then the Plate is empty, one short line says it is in Recipes, and a tap there opens it as I left it (2b to 2e)"
   },
   {
    "id": "AC3",
