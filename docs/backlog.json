@@ -422,6 +422,28 @@
       ]
     },
     {
+      "id": "DT402",
+      "title": "Chef Mealan writes the raw foods for home",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I make a recipe from a meal I ate out, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
+      "why": "Coach Milan, 27 December 2026, 20:44: at home the burger patty is made from raw meat and spices, it cannot be like in the restaurant. 20:57: prepare the ticket. Today Make a recipe copies the foods as I ate them, and I change them one by one (DT401, 5e).",
+      "ask": "When I tap Make a recipe on a meal I ate, should Chef Mealan offer the raw foods, and change nothing until I say yes?",
+      "askOpen": [
+        "My proposal: yes. He shows a list, for example Beef patty, 150 g: beef mince, raw, 180 g, onion, paprika, pepper. I take it or leave it.",
+        "The burger I ate stays as it is. Only my recipe gets the raw foods.",
+        "Raw meat and potatoes lose weight in the pan: he calculates the raw weight for the portion I ate.",
+        "A food I buy ready, like the bun, stays a food.",
+        "Draft the steps comes after it, from the raw foods. That button has no chef's hat today, and rule D11 asks for one."
+      ],
+      "open": [
+        "Not drawn. After DT401, which has to be there first. It asks the AI, so the checks need test cases with real answers.",
+        "A meal made at home from raw foods already: nothing to offer, so nothing shows."
+      ],
+      "cardH": 560
+    },
+    {
       "id": "DT400",
       "title": "A recipe changed for one meal",
       "epic": "plate",
