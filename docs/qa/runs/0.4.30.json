@@ -1,0 +1,1733 @@
+{
+ "version": "0.4.30",
+ "commit": "5dadc79",
+ "at": "2026-12-28T09:58:07.097Z",
+ "minutes": 2,
+ "flows": [
+  {
+   "file": "bottom-menu.cjs",
+   "about": "Story DT377 (0.4.11, board Stories329; Coach Milan, Go 13 December 2026, 17:32; product model 3.2, R8): the bottom menu is Today, Plan, Plate, Recipes, Explorer, Chef, the same for everyone, and nothing floats over a page. Plate opens the Plate in one tap, with the plate left on it; a plate with foods in no meal puts the dot on Plate. Chef opens the conversation with Chef Mealan over the page, or on the Plate with foods his suggestions for the plate, as the round button of 0.4.2 did; the Chef's sheet of starts is gone. A hold on Plate opens Plate: Barcode, Label, New recipe. A hold on Chef opens Chef Mealan: What should I eat now?, What's left today?, Show me how. A coach's Clients is the first row of the menu ☰, with what waits, and the ☰ button carries the count. AC1 to AC12 at 390 and 360 px; Srpski and German at 360 px. Nothing stored changes: the plate's foods are there after the app closes and opens. Changed by story DT379 (0.4.14, board Stories332; Coach Milan, Go 15 December 2026, 16:46): New recipe with foods on the plate opens Recipe builder at once; the plate is kept in My recipes as a Draft. Changed by DT385 (0.4.20, board Stories340; product model 3.10): New recipe opens Recipe builder, a screen of its own; my plate waits in its own place, so there is no Draft and no message (AC1, AC4).",
+   "pass": true,
+   "seconds": 126,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: the bottom menu reads Today,Plan,Plate,Recipes,Explorer,Chef (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Plate has its plate, Chef the hat (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: nothing floats over Today, Plan, Recipes, Explorer; the menu fits (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: a tap on Chef opens no sheet of starts (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the conversation opens over Today, with its questions and the field: What is planned today? | What's left today? | I'm out, what do I take? (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: Chef is the open item while the conversation shows (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: a second tap on Chef closes it where it opened (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: from Plan, Plan's questions: Fill today | Make it a vegetarian day | Lunch from what I have at home | Something quick for dinner (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: one tap on Plate opens the Plate (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC4: on the Plate with Skyr and Oats, Chef opens his suggestions for this plate (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on home (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on plan (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on recipes (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on explorer (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: after the app closes and opens, Plate opens with Skyr and Oats on it (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a hold on Plate opens the small menu Plate; Recipes stays under it (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6, changed by DT401: three tiles, Barcode, Label, New plate: Barcode|Label|New plate (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: it stands above Plate, every word fits (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a tap outside closes it, nothing else happens (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Barcode opens the camera in Barcode mode (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: closing the camera brings me back to Recipes (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Label opens the camera in Label mode (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7, changed by DT385: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats wait on my plate, with no Draft and no message (390)"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: Recipe builder left: Skyr and Oats are on my plate again (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: a hold on Chef opens the small menu Chef Mealan, not the conversation (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: What should I eat now?, What's left today?, Show me how: What should I eat now?|What's left today?|Show me how (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: it stands above Chef, every word fits (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: the X closes it, nothing else happens (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What's left today? opens the conversation with that question asked (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: Show me how opens How to (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What should I eat now? opens the Plate with Chef Mealan, as that start did (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: New recipe opens Recipe builder, empty: door new (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's ☰ carries no count (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's menu ☰ has no Clients (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC11: a coach has the same six, no Clients in the bottom menu: Today,Plan,Plate,Recipes,Explorer,Chef (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the ☰ button carries the count, 7 (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: Clients is the first row of the menu ☰, with what waits: Clients Waiting for you (7) (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tap opens Clients (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the bottom menu reads Today,Plan,Plate,Recipes,Explorer,Chef (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Plate has its plate, Chef the hat (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: nothing floats over Today, Plan, Recipes, Explorer; the menu fits (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: a tap on Chef opens no sheet of starts (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the conversation opens over Today, with its questions and the field: What is planned today? | What's left today? | I'm out, what do I take? (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: Chef is the open item while the conversation shows (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: a second tap on Chef closes it where it opened (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: from Plan, Plan's questions: Fill today | Make it a vegetarian day | Lunch from what I have at home | Something quick for dinner (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: one tap on Plate opens the Plate (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC4: on the Plate with Skyr and Oats, Chef opens his suggestions for this plate (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on home (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on plan (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on recipes (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC10: Skyr and Oats in no meal: the dot stands on Plate, on explorer (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: after the app closes and opens, Plate opens with Skyr and Oats on it (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a hold on Plate opens the small menu Plate; Recipes stays under it (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6, changed by DT401: three tiles, Barcode, Label, New plate: Barcode|Label|New plate (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: it stands above Plate, every word fits (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a tap outside closes it, nothing else happens (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Barcode opens the camera in Barcode mode (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: closing the camera brings me back to Recipes (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: Label opens the camera in Label mode (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7, changed by DT385: New recipe with foods on the plate: Recipe builder at once; Skyr and Oats wait on my plate, with no Draft and no message (360)"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: Recipe builder left: Skyr and Oats are on my plate again (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: a hold on Chef opens the small menu Chef Mealan, not the conversation (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: What should I eat now?, What's left today?, Show me how: What should I eat now?|What's left today?|Show me how (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: it stands above Chef, every word fits (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8: the X closes it, nothing else happens (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What's left today? opens the conversation with that question asked (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: Show me how opens How to (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC9: What should I eat now? opens the Plate with Chef Mealan, as that start did (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: New recipe opens Recipe builder, empty: door new (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's ☰ carries no count (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tester's menu ☰ has no Clients (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC11: a coach has the same six, no Clients in the bottom menu: Today,Plan,Plate,Recipes,Explorer,Chef (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the ☰ button carries the count, 7 (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: Clients is the first row of the menu ☰, with what waits: Clients Waiting for you (7) (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC11: a tap opens Clients (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: the bottom menu fits at 360: Danas,Plan,Tanjir,Recepti,Istraživač,Chef"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: the hold on Plate fits: Bar kod|Deklaracija|Novi tanjir"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: the hold on Chef fits: Šta da jedem sada?|Šta je ostalo za danas?|Pokaži mi kako"
+    },
+    {
+     "ok": true,
+     "text": "AC12 sr-Latn: Clients in the menu ☰ fits, and the ☰ count stands inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: the bottom menu fits at 360: Heute,Plan,Teller,Rezepte,Entdecken,Chef"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: the hold on Plate fits: Barcode|Etikett|Neuer Teller"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: the hold on Chef fits: Was soll ich jetzt essen?|Was ist heute noch übrig?|Zeig mir, wie"
+    },
+    {
+     "ok": true,
+     "text": "AC12 de: Clients in the menu ☰ fits, and the ☰ count stands inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "save check: 192 account writes from 8 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "built.cjs",
+   "about": "/built and the scroll fix (0.2.5+r9, canvas board B, 12 October 2026; BP1, 0.3.51, board Stories160): How Chef Mealan is built opens for anyone; the blueprint answers a tap and walks a craving; the Worth Building loops (B8: PlateMate, Chef Mealan's six cards, loop 3 with the preview step); the books with the cover, the notify box inside its frame on a phone; the product role first. Every tab and Plate step opens at the top.",
+   "pass": true,
+   "seconds": 10,
+   "checks": [
+    {
+     "ok": true,
+     "text": "desktop: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.30 today 483 releases since 2 October, about 6 a day 1028 · 294 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the graph is scaled to its box (0 outside)"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "desktop: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "desktop: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "desktop: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "desktop: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "desktop: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.30 today 483 releases since 2 October, about 6 a day 1028 · 294 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, on a phone the system stands in a column"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "phone: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "phone: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "phone: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "phone: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "phone: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "phone: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "phone: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "phone: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "phone: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.30 today 483 releases since 2 October, about 6 a day 1028 · 294 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, on a phone the system stands in a column"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "small phone: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "small phone: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "small phone: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "small phone: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "small phone: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, /built opens without signing in, the title names no month"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the lead names the product role first"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.30 today 483 releases since 2 October, about 6 a day 1028 · 294 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the two buttons have room between them, 44 px tall"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1 v5, See it work (no timing in the label) opens the new video in place"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the system's eight parts each hold their words (0 overflow)"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the graph is scaled to its box (0 outside)"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, Code, Rules, LLM, Human in one row"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, Photo of my meal in seven steps, one below the other"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, how a change is made ends on production"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the three boards load as pictures"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, how we know it works, with the counted numbers"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, the loops start folded"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B8, loop 1 is PlateMate, the Product Faculty capstone, then loop 3"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B8, loop 2 has the six Worth Building decisions: Direction, Discovery, Design, Develop, Deploy, Delta"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B8, each card has the question, the record, the decision, the verdict and what was carried forward"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, loop 4 is named, now"
+    },
+    {
+     "ok": true,
+     "text": "tablet: the page is never wider than the screen, the loops open"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B6, the Worth Building cover loads"
+    },
+    {
+     "ok": true,
+     "text": "tablet: B6, Notify me sits inside its box, and the page has no sideways scroll"
+    },
+    {
+     "ok": true,
+     "text": "tablet: Notify me waits for an email"
+    },
+    {
+     "ok": true,
+     "text": "tablet: BP1, Email Milan with the subject, and Connect on LinkedIn"
+    },
+    {
+     "ok": true,
+     "text": "tablet: no page errors "
+    },
+    {
+     "ok": true,
+     "text": "the book sign-up checks the email and the book (400, 400)"
+    },
+    {
+     "ok": true,
+     "text": "HP12: a request with a wrong mobile number is refused (400)"
+    },
+    {
+     "ok": true,
+     "text": "a tab opens at the top (Today was at 243, Plan at 0)"
+    },
+    {
+     "ok": true,
+     "text": "back on Today, Today opens at the top"
+    },
+    {
+     "ok": true,
+     "text": "save check: 40 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "coach-badge.cjs",
+   "about": "JOURNEY (0.2.121, Tester 2, Milan 28 October 15:24): a note from the coach waits on Today, and the Today tab says how many. Got it clears it.",
+   "pass": true,
+   "seconds": 7,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the Today tab shows 1: a note from the coach waits"
+    },
+    {
+     "ok": true,
+     "text": "the note is on Today"
+    },
+    {
+     "ok": true,
+     "text": "Got it clears the badge"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "design-rules.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 20 October 2026, 07:06 to 07:30, boards DS1 and DS2): the design system's button rules. A: one filled, wide button per screen, the main step; every other action is outlined. B: a card's buttons share one row under everything else in the card, the card's full width. C: an answer is a chip, never a button. D: Today has no wide button; a next meal with nothing planned is a card with Pick a meal and Make it on the Plate. E: Back sits top left, above the step bar, and says where it goes. Never rewrite these lines to fit a change. Added by stories DS4 G and DS5 H (Milan 08:49 to 09:30, boards DS4 and DS5): a page's title comes first, under Back: a recipe's name before its photo. On /built a link inside a sentence is underlined, and each part has one filled button. Added by story DT305 (Coach Milan 16 November 2026, 10:04 to 10:49, boards Stories230 and Stories231; written down in docs/rules/design.md as D6 and D7): an answer to tick sits under its question in its own block; the buttons of a section sit under the whole section in one row. Guarded on the read of a photo, in photo-read.cjs. Added by story DT349 (Coach Milan 24 November 2026, 07:42; 25 November 13:16 and 14:26; written down as D14): I, every PD card is PdCard, PD and its words on the left, the title and its rows on the right, its numbers under the card. Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): rule E is checked on the Plate itself: the step pages with the bar (Prep, Make, Eat) are gone, so there is no step bar for Back to sit above. Changed by B187 (0.4.19, board Stories342): the one button on a meal of Today is its cross. Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe's page has the Plan block in the place of What do you do with it? and Put it on the Plate, no Good for, and with no steps the empty Steps block with Add steps › in the place of the grey Prepare it and Write my own (AC10, AC12, AC17, AC18).",
+   "pass": true,
+   "seconds": 32,
+   "checks": [
+    {
+     "ok": true,
+     "text": "B, DT373: the next meal's row holds one button, its cross, at its right edge"
+    },
+    {
+     "ok": true,
+     "text": "B, DT373: a meal whose time passed holds its cross, one button, at the row's right edge"
+    },
+    {
+     "ok": true,
+     "text": "C: How do you feel after it? answers are chips"
+    },
+    {
+     "ok": true,
+     "text": "A: Sarma has no steps yet: no Prepare it, and nothing is filled: "
+    },
+    {
+     "ok": true,
+     "text": "A, B: Add steps › is a button, on the right, not a link"
+    },
+    {
+     "ok": true,
+     "text": "E: the recipe page's Back, Recipes, sits top left above the photo"
+    },
+    {
+     "ok": true,
+     "text": "G: the recipe's name comes first, under Back, before the photo"
+    },
+    {
+     "ok": true,
+     "text": "I: the recipe page's PD card is PdCard"
+    },
+    {
+     "ok": true,
+     "text": "I: the recipe page: PD and its number on the left, the title and Energy, Weight, Protein on the right: [[\"The whole recipe\",252],[\"PD\",34]]"
+    },
+    {
+     "ok": true,
+     "text": "I: the recipe's numbers open under the card, not inside it"
+    },
+    {
+     "ok": true,
+     "text": "A: on the Plate no Add in the food list is filled: "
+    },
+    {
+     "ok": true,
+     "text": "I: the Plate's PD card is PdCard"
+    },
+    {
+     "ok": true,
+     "text": "I: the Plate: PD and its number on the left, the title and Energy, Weight, Protein on the right: [[\"Lunch\",319],[\"PD\",35]]"
+    },
+    {
+     "ok": true,
+     "text": "I: no numbers inside the Plate's card"
+    },
+    {
+     "ok": true,
+     "text": "E, DT312: the Plate has no step bar; changed by DT371: no Eat it, and nothing pinned at the bottom (Prepare it ›, for a plate to cook, stays in the flow)"
+    },
+    {
+     "ok": true,
+     "text": "E: a Back on the Plate sits top left: []"
+    },
+    {
+     "ok": true,
+     "text": "E: no Back at the bottom of the step"
+    },
+    {
+     "ok": true,
+     "text": "D: in the evening Today has no wide button"
+    },
+    {
+     "ok": true,
+     "text": "D, DT373: tomorrow is in the Plan, not on Today"
+    },
+    {
+     "ok": true,
+     "text": "D: lunch with nothing planned is a row, Pick a meal, not a wide button"
+    },
+    {
+     "ok": true,
+     "text": "D, DT373: Pick a meal opens the Plan on lunch: http://127.0.0.1:3424/plan"
+    },
+    {
+     "ok": true,
+     "text": "F: 11+ of 93 g fat, and the note: Why the +: Protein bar has no fat or carbs value, so fat and carbs are counted without it."
+    },
+    {
+     "ok": true,
+     "text": "F: its name opens it in Foods"
+    },
+    {
+     "ok": true,
+     "text": "H: a link inside a sentence is underlined"
+    },
+    {
+     "ok": true,
+     "text": "H: one filled button per part: [[\"Try it: the calculator on the home page\",true],[\"See it work\",false],[\"Read Worth Building\",false],[\"Notify me\",true],[\"Email Milan\",true],[\"Connect on LinkedIn\",false]]"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 124 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "dt385-recipe-builder.cjs",
+   "about": "DT385 (0.4.20, board Stories340; Coach Milan, Go 21 December 2026, 17:08; product model 3.10): Recipe builder has its own screen. One builder, two places. The Plate crafts a meal (Foods and the Plan, no steps). Recipe builder is a screen of its own in Recipes and crafts a recipe (Foods, Steps, Makes); it saves by itself and Done leaves; my plate does not move. A recipe is made from my plate by the last row of the Plate (Recipe, Make a recipe ›); the plate stays. Rows 3 to 7 of the board, AC1 to AC19. Stored data: the app is closed and opened again after each new write (the first food, a change, a step, a photo, Make a recipe, Plan it, Delete it), and a phone stored by 0.4.19 with a plate that had steps. SHOTS=<dir> keeps pictures.",
+   "pass": true,
+   "seconds": 80,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT385 AC19: the Plate says what it is for under its name"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the Plate has no steps and no recipe card"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC1: New recipe opens Recipe builder: its name in the top bar, Recipes lit"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC19: Recipe builder says what it is for under its name"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC1: no Plan block and no Fit to my target"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC15: one Foods block: Your foods go here over two empty rows, Add foods open with no ✕"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC15: the empty PD card has no link"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC16: the search has its icon and the hint Search a food, like salmon"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC18: the one empty Steps block with Add steps"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: an empty recipe is not kept; my plate waits as it was"
+    },
+    {
+     "ok": true,
+     "text": "DT385: a food in Recipe builder's Add foods says Added"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: the first food puts the recipe in My recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: closed and opened, Recipe builder opens again with the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC14: Makes is the last line under the foods, Chef Mealan's count with a pen, no box to type in: Makes 1 serving Chef Mealan's count, from the foods Each serving: 655 kcal · 43 g protein For your goal: 1 serving, about 390 g"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: every change after the first food is in My recipes, the Chef's count with it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC14: the pen sets my count: Your count"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC18: Add steps opens the first row to type"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC14: an empty step field says Write the first step."
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: + Photo beside + Add a step under the step"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: the step and my count are in the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: closed and opened, the step is kept"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: my plate still has Salmon and Rice; no message and no other new item in My recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC3: Done opens the recipe's page"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: Done gives the Plate back as it was"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: the Plate shows my plate, not the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: Add a photo opens the small box: Camera, My photos"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: with no food, Draw one is there, greyed, and the line says it needs a food first"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: greyed Draw one does nothing"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: with a food, Draw one draws from the foods"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: the photo I chose is the recipe's photo, kept by itself"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: + Photo opens the small box for that step, with no Draw one"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: the step's photo is the recipe's, on that step"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: closed and opened, the step's photo is kept"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the last row of the Plate: Recipe, Write how to make it, so you can make it again (DT401), Make a recipe ›"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: Make a recipe › opens Recipe builder, in Recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: with the plate's name and foods, and the first step open"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the recipe saves itself there"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the plate is not moved or changed and counts where I planned it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: once made, the row says it is in Recipes (DT401), with Open ›: RECIPE My salmon plate is in Recipes. Open ›"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: Open › opens the recipe's page"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the Plate's own Plan block on the recipe's page; What do you do with it? and Put it on the Plate are gone"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC12: no Good for on the page"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC17: with no photo the page shows the Add a photo row"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC17: Foods with pictures, Makes as the last line, a count stored before 0.4.20 is Your count"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC17, AC18: no steps: the empty Steps block and Add steps ›, no grey Prepare it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC7, changed by DT401: with no steps the mark says Meal"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: the page holds no Delete recipe and no Add photos to the steps"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: Plan it opens the sheet"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10, R9: the sheet stays open and the slot is the Plate's card: what it holds, Planned, its cross"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10, R9: the cross takes it out again, in the same place"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: Done keeps me on the recipe's page with the Plan block filled"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the meal is in the Plan"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the Plate is not touched"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: closed and opened, the block is still filled"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC12: Good for stays stored"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC18: Add steps › on the page opens Recipe builder with the first row open"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10, R9: a slot that holds another meal shows it with its cross; nothing in it is replaced"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC6: Prep steps opens the same Recipe builder"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: Edit recipe on the page opens Recipe builder"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Delete recipe on Done's row, on its left"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Chef Mealan's line in its place: the question, the bin, how to bring it back; no title: CHEF MEALAN Delete this recipe? It stays in the bin for 30 days, with its photos. To bring it back: Menu, then Bin, then Restore. Delete it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: the ✕ brings the button back and keeps the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Delete it puts the recipe in the bin"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Recipes shows it gone, with no other message"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: meals eaten stay in their days"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: closed and opened, it stays in the bin"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC8: a 0.4.19 plate with steps opens in Recipe builder"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC8: its steps and Makes are in its recipe in My recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC8: the Plate has no steps; every recipe is there with all it had"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: sr-Latn, the Recipe row and the purpose line fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: sr-Latn, Recipe builder's new rows fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: de, the Recipe row and the purpose line fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: de, Recipe builder's new rows fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 277 account writes from 10 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "dt402-raw-foods-evals.cjs",
+   "about": "DT402 step 1 (0.4.29 and 0.4.30, board Stories352, row 8, AC14 to AC18): ten meals on Menu, Evals, raw foods. The AI is a stand-in here: the real answers come only from Preview.",
+   "pass": true,
+   "seconds": 25,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC14: raw foods has ten meals, none run yet"
+    },
+    {
+     "ok": true,
+     "text": "AC14, AC15: ten answers; nine checks pass, the wrong schnitzel says check failed: checks pass | checks pass | checks pass | checks pass | check failed | checks pass | checks pass | checks pass | checks pass | checks pass"
+    },
+    {
+     "ok": true,
+     "text": "AC2: a food with a label is sent as bought; nothing says where the meal is from: {\"title\":\"Burger and fries\",\"items\":[{\"name\":\"Burger bun\",\"grams\":80},{\"name\":\"Beef patty, grilled\",\"grams\":150},{\"name\":\"French fries\",\"grams\":150}]}"
+    },
+    {
+     "ok": true,
+     "text": "AC15, AC18: the meal and what he wrote, also for the bun: The meal: Burger bun 80 g; Beef patty, grilled 150 g; French fries 150 g. Look for: would you cook it from this? The bun has its raw foods too and starts on It's ready. Run Output, 13 ms Burger bun, 80 g: Wheat flour 55 g. Starts on It's ready Beef patty, grilled, 150 g: Beef mince, raw 208 g French fries, 150 g: Potatoes, raw 3"
+    },
+    {
+     "ok": true,
+     "text": "AC15: six checks, all right"
+    },
+    {
+     "ok": true,
+     "text": "AC16: Raw foods: you passed 1 of 10. 9 left to judge."
+    },
+    {
+     "ok": true,
+     "text": "AC16: Raw foods: you passed 9 of 10. That is enough for the offer in Recipe builder."
+    },
+    {
+     "ok": true,
+     "text": "AC16: closed and opened, my answers are there"
+    },
+    {
+     "ok": true,
+     "text": "nothing is wider than the phone"
+    },
+    {
+     "ok": true,
+     "text": "AC16: a new answer has to be judged again: Raw foods: you passed 8 of 10. 1 left to judge."
+    },
+    {
+     "ok": true,
+     "text": "no answer: it says so, and it is no pass"
+    },
+    {
+     "ok": true,
+     "text": "AC18: with the answers of 0.4.29, three meals say not run, seven keep their mark: Raw foods: you passed 6 of 10. 3 left to judge."
+    },
+    {
+     "ok": true,
+     "text": "AC18: Run asks only the three"
+    },
+    {
+     "ok": true,
+     "text": "AC18: three new answers, the seven marks stay: checks pass | checks pass · you: pass | checks pass · you: pass | checks pass · you: pass | check failed · you: fail | checks pass · you: pass | checks pass | checks pass · you: pass | checks pass · you: pass | checks pass"
+    },
+    {
+     "ok": true,
+     "text": "AC17: Make a recipe is as in 0.4.28: no question to the AI, no offer"
+    },
+    {
+     "ok": true,
+     "text": "the server answers nothing without foods or a key: 400"
+    },
+    {
+     "ok": true,
+     "text": "no errors on the page "
+    },
+    {
+     "ok": true,
+     "text": "save check: 25 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "evals-page.cjs",
+   "about": "The evals page: open it from the menu, run the code scenarios, see output and checks, label one.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "87 scenarios listed: ten numbers, nine chat (0.2.8), eight goal chats, ten raw foods (DT402, 0.4.29), ten Pro tips -> 87"
+    },
+    {
+     "ok": true,
+     "text": "eight goal chat cases, each against a goal -> 8"
+    },
+    {
+     "ok": true,
+     "text": "all ten numbers cases pass their checks -> [\"checks pass\",\"checks pass\",\"checks pass\"]"
+    },
+    {
+     "ok": true,
+     "text": "a numbers case shows what to look for, the numbers and the days -> \"Look for: Small surplus over maintenance, about 5 %. Protein in the trained range. Hard day clearly above the rest days.\""
+    },
+    {
+     "ok": true,
+     "text": "the coach's label and number are kept -> {\"label\":\"pass\",\"kcal\":2900}"
+    },
+    {
+     "ok": true,
+     "text": "all ten code scenarios pass their checks -> [\"checks pass\",\"checks pass\",\"checks pass\"]"
+    },
+    {
+     "ok": true,
+     "text": "output visible -> [\"Quark, low fat (Magerquark), 60 g\",\"Cottage cheese (Hüttenkäse), 76 g\",\"Greek yogurt 2%, 84 g\"]"
+    },
+    {
+     "ok": true,
+     "text": "label saved "
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "home-languages.cjs",
+   "about": "DT236 v3 (0.3.93, boards Stories177 and Stories180; Coach Milan 5 November 11:36, Go): the home page in English, Srpski and Deutsch (Beta). chefmealan.com stays English; /sr and /de carry their own language, title and search line; the switch in the header shows the language that is on and opens all three; a phone in Serbian or German sees the box once; the choice is the app's too. The header fits on a phone in every language. The clips stay English (Coach Milan 11:26).",
+   "pass": true,
+   "seconds": 18,
+   "checks": [
+    {
+     "ok": true,
+     "text": "/de says lang=de, with its German title"
+    },
+    {
+     "ok": true,
+     "text": "/sr says lang=sr-Latn"
+    },
+    {
+     "ok": true,
+     "text": "chefmealan.com stays English and names the three addresses"
+    },
+    {
+     "ok": true,
+     "text": "an English phone sees no box"
+    },
+    {
+     "ok": true,
+     "text": "the switch shows EN"
+    },
+    {
+     "ok": true,
+     "text": "the switch is 44 px"
+    },
+    {
+     "ok": true,
+     "text": "it opens English, Srpski (latinica), Deutsch (Beta): ✓English · Srpski (latinica) · Deutsch (Beta)"
+    },
+    {
+     "ok": true,
+     "text": "Deutsch goes to chefmealan.com/de"
+    },
+    {
+     "ok": true,
+     "text": "the page is in German: Lebe deinen Ernährungsplan, Tag für Tag."
+    },
+    {
+     "ok": true,
+     "text": "the app takes the same choice"
+    },
+    {
+     "ok": true,
+     "text": "in German the header fits a 390 px phone"
+    },
+    {
+     "ok": true,
+     "text": "the clips stay as they are"
+    },
+    {
+     "ok": true,
+     "text": "in German the languages block still names English, Srpski, Deutsch · Beta"
+    },
+    {
+     "ok": true,
+     "text": "a German phone sees the box above the English page"
+    },
+    {
+     "ok": true,
+     "text": "Auf Deutsch opens /de, the box goes"
+    },
+    {
+     "ok": true,
+     "text": "chefmealan.com opens the German page for this phone from now on"
+    },
+    {
+     "ok": true,
+     "text": "a Serbian phone sees the box in Srpski"
+    },
+    {
+     "ok": true,
+     "text": "Continue in English: English stays, the box does not come back"
+    },
+    {
+     "ok": true,
+     "text": "English: the header fits a 360 px phone"
+    },
+    {
+     "ok": true,
+     "text": "English: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "Srpski: the header fits a 360 px phone"
+    },
+    {
+     "ok": true,
+     "text": "Srpski: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "German: the header fits a 360 px phone"
+    },
+    {
+     "ok": true,
+     "text": "German: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 6 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    }
+   ]
+  },
+  {
+   "file": "kitchens-and-steps.cjs",
+   "about": "What a kitchen means, and recipe steps drafted by Chef Mealan (0.2.10, canvas board CH, CH5, CH7 and CH7b; Milan, 16 October 2026). Chef Mealan's answers are fixed here (no AI in the walkthroughs); what is checked is the app's part: the kitchen line and its three dishes, Another and Undo, the taste kept and sent to Chef Mealan, and for the steps, the checks on the draft, the one retry with the reason, and the steps kept with the recipe's own amounts. 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters. Changed by DT385 (0.4.20, board Stories340; product model 3.10): a recipe with no steps has one door on its page, Add steps ›; Draft the steps with Chef Mealan is in Recipe builder, where the draft is kept as it comes and every word can be changed.",
+   "pass": true,
+   "seconds": 15,
+   "checks": [
+    {
+     "ok": true,
+     "text": "CH7: a block for each kitchen picked: 2"
+    },
+    {
+     "ok": true,
+     "text": "CH7: Balkan, with the line on what it means"
+    },
+    {
+     "ok": true,
+     "text": "CH7: the three Balkan dishes: Šopska salad with grilled chicken, Sarma, Ćevapi with ajvar and onion"
+    },
+    {
+     "ok": true,
+     "text": "CH7b: Another puts stuffed peppers in its place and says what is not for you"
+    },
+    {
+     "ok": true,
+     "text": "CH7b: the taste is kept"
+    },
+    {
+     "ok": true,
+     "text": "CH7b: Undo brings it back"
+    },
+    {
+     "ok": true,
+     "text": "CH7b: Another on Sarma instead"
+    },
+    {
+     "ok": true,
+     "text": "CH7b: when the dishes run out, it says so and Another goes"
+    },
+    {
+     "ok": true,
+     "text": "Undo walks back one dish at a time, Sarma stays swapped away"
+    },
+    {
+     "ok": true,
+     "text": "the taste is sent: cook toward the dishes kept, leave out Sarma"
+    },
+    {
+     "ok": true,
+     "text": "CH5, DT401 AC6: no steps yet: it is on the Plate, with Make a recipe ›"
+    },
+    {
+     "ok": true,
+     "text": "CH5: in Recipe builder: write my own in the first row, or Draft the steps with Chef Mealan"
+    },
+    {
+     "ok": true,
+     "text": "CH5: nothing is saved before he answers"
+    },
+    {
+     "ok": true,
+     "text": "CH5: Chef Mealan gets the title, the foods in order with their amounts, and the kitchens"
+    },
+    {
+     "ok": true,
+     "text": "CH5: the draft that left a food out goes back once, with why: no step names mascarpone"
+    },
+    {
+     "ok": true,
+     "text": "CH5: the amounts in the steps are the recipe's: Whisk 200 g Protein flour into 500 g Protein milk until smooth."
+    },
+    {
+     "ok": true,
+     "text": "CH5: I can change any word of it"
+    },
+    {
+     "ok": true,
+     "text": "CH5: they are saved as the recipe's food chips"
+    },
+    {
+     "ok": true,
+     "text": "CH5: the steps are the recipe's now"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 25 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "menu-version.cjs",
+   "about": "DT331 (0.3.168, redrawn and built in 0.3.169, board DT331): the app's version moves from About to the bottom of the Menu, between the links line and Sign out. AC1 the line is in the Menu under the links; AC2 it stands between the links and Sign out (a local run has no sign-in, so the order against Sign out is read from the Menu's code); AC3 it is this release's number and commit; AC4 About has it no more. Unchanged: About's other lines, the links and every Menu row stay.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "phone: DT331 AC1, the Menu has one version line"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC1, the version line comes right under the links line"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC1, the line sits below the links and inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331, the line is the links' size (12.5px)"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC3, the line reads Version 0.4.30 and the commit: Version 0.4.30 · preview"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 unchanged, the Menu rows are there (9)"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 AC4, About has no version line: Who's behind it · Impressum · Privacy notice · Disclaimer"
+    },
+    {
+     "ok": true,
+     "text": "phone: DT331 unchanged, About keeps the email and the links"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC1, the Menu has one version line"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC1, the version line comes right under the links line"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC1, the line sits below the links and inside the screen"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331, the line is the links' size (12.5px)"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC3, the line reads Version 0.4.30 and the commit: Version 0.4.30 · preview"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 unchanged, the Menu rows are there (9)"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 AC4, About has no version line: Who's behind it · Impressum · Privacy notice · Disclaimer"
+    },
+    {
+     "ok": true,
+     "text": "small phone: DT331 unchanged, About keeps the email and the links"
+    },
+    {
+     "ok": true,
+     "text": "DT331 AC2, signed in, the line stands between the links and Sign out"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 48 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "original-steps.cjs",
+   "about": "DT256 and DT257 (0.3.111, boards Stories191 and Stories192; Coach Milan 8 November 00:06 and 00:09, Go). A recipe from a screenshot whose original steps work with your foods as they are: Prepare it cooks them as written, and the first cook makes them the recipe's own (one list, no Yours or Original). Foods that differ: Prepare it waits, as before. A step's photo asks Camera or Gallery; the gallery opens the phone's photos (no camera only), Cancel closes the choice. Changed by DT385 (0.4.20, board Stories340; product model 3.10): AC17: with no steps that fit the recipe, there is no grey Prepare it; the Steps block says what is missing.",
+   "pass": true,
+   "seconds": 12,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the original works with your foods: Prepare it opens"
+    },
+    {
+     "ok": true,
+     "text": "3 steps, as the original writes them"
+    },
+    {
+     "ok": true,
+     "text": "cook mode reads the original's step 1"
+    },
+    {
+     "ok": true,
+     "text": "the first cook makes the original's steps the recipe's own"
+    },
+    {
+     "ok": true,
+     "text": "Add a photo of this step asks Camera or Gallery"
+    },
+    {
+     "ok": true,
+     "text": "Camera opens the camera; Gallery the phone's photos"
+    },
+    {
+     "ok": true,
+     "text": "44 px: 📷 Camera"
+    },
+    {
+     "ok": true,
+     "text": "44 px: 🖼 Gallery"
+    },
+    {
+     "ok": true,
+     "text": "44 px: Cancel"
+    },
+    {
+     "ok": true,
+     "text": "Cancel closes the choice"
+    },
+    {
+     "ok": true,
+     "text": "a picture from the gallery goes on step 1"
+    },
+    {
+     "ok": true,
+     "text": "one list, the original's line, no Yours or Original"
+    },
+    {
+     "ok": true,
+     "text": "foods that differ from the original's: no Prepare it, as the steps do not fit; the original stays to read: Steps Your dish has chicken breast. The original has chicken thigh. Write the steps for my dish The original, for the original foods: 1 Rinse the rice and cook it in 200 ml water for 12 minutes. 2 Fry"
+    },
+    {
+     "ok": true,
+     "text": "save check: 50 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    }
+   ]
+  },
+  {
+   "file": "steps-and-parts.cjs",
+   "about": "DT345 and B162 (0.3.188, boards Stories289 and Stories288; Coach Milan, Go 23 November 2026, 20:36), from his recipe Lazy burek: in Edit recipe, + Step here between two steps puts an empty step there with the cursor in it, saved in its place; + Add a step still adds at the end; an empty step goes on save. The recipe page shows each part once, in the order the parts first come; foods with no part last, under Other; a recipe with no parts shows no heading. Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder; under each step + Add a step stands beside + Photo, its label says after which step; each food of the page has its picture first.",
+   "pass": true,
+   "seconds": 11,
+   "checks": [
+    {
+     "ok": true,
+     "text": "B162 AC1, AC2: each part once, no part last under Other: #Filling | Grainy cream cheese | Salt | Eggs | Feta, light | Avocado oil | #Base | Puff pastry | #Other | Sesame seeds"
+    },
+    {
+     "ok": true,
+     "text": "B162: nothing stored changes"
+    },
+    {
+     "ok": true,
+     "text": "DT345: a button under each of five steps, with + Photo beside it (+ Add a step since DT348, 0.3.197): 5"
+    },
+    {
+     "ok": true,
+     "text": "DT345: 44 px or more"
+    },
+    {
+     "ok": true,
+     "text": "DT345 AC1: an empty step 4, the cursor in it: Step 4"
+    },
+    {
+     "ok": true,
+     "text": "DT345 AC1: six steps now"
+    },
+    {
+     "ok": true,
+     "text": "DT345 AC2, AC3, AC4: saved in its place, the end step at the end, the empty one gone: 7"
+    },
+    {
+     "ok": true,
+     "text": "B162 AC3: no parts, no heading"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 66 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  }
+ ],
+ "reduced": "Middle, agreed with the Go of 28 December 2026, 10:49: DT402 AC18 changes one instruction, its checks and three meals of the Evals page (coach accounts); nothing changes for users"
+}
