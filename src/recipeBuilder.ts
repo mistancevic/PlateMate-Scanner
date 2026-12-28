@@ -119,7 +119,7 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
     return { ...s, meals: [m, ...s.meals], builder: { ...b, recipeId: id, own: true } };
   }
   // DT402 (0.4.33, AC26): a part I renamed in Edit parts takes its time and its steps along; a part with no food left loses them
-  const f = s.home?.parts ? followParts(target.items, s.items, s.home.parts, s.stepParts) : null;
+  const f = s.home?.parts && !s.home.one ? followParts(target.items, s.items, s.home.parts, s.stepParts) : null;
   if (f && (f.parts !== s.home!.parts || f.stepParts !== s.stepParts)) return saveRb({ ...s, home: { ...s.home!, parts: f.parts }, stepParts: f.stepParts }, now, newId);
   const m = recipeOfPlate(typing(s, b), target, auto); if (!m) return s;
   // a herb I took out here goes from the recipe; a list the screen let go of (another food) changes nothing in it

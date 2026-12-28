@@ -535,7 +535,7 @@ export function JourneyScreen(p: AppApi) {
   const [dtNeed, setDtNeed] = useState<string | null>(null);
   const dtRemoved = useRef<{ item: Ingredient; at: number } | null>(null);
   const dtPrev = useRef<{ items: Ingredient[]; steps: string[] }>({ items: state.items, steps: state.steps ?? [] });
-  const dtOwn = useRef(false);
+  const dtOwn = useRef(false), hvAt = useRef(state.home?.at);
   const dtFollows = useRef(false);
   const dtReset = () => { setMissShut(false); setNeedShut([]); setWrote(false); setStepBusy(false); setDtPick(null); setDtUndo([]); setDtBase(null); setDtFollowed(null); setDtFresh([]); setDtNeed(null); setDtShut(false); setDtBoth(null); dtRemoved.current = null; };
   // a new plate or another recipe on it starts with no line. DT385: a food changed makes a new recipe of the one I opened (R4);
@@ -544,6 +544,8 @@ export function JourneyScreen(p: AppApi) {
   // a Remove, and the Add right after it, seen on the plate's foods whichever way they came (swipe, ✓ On plate, + Add, a hold)
   useEffect(() => {
     const prev = dtPrev.current, now = state.items; dtPrev.current = { items: now, steps: state.steps ?? [] };
+    // DT402 (0.4.33): Use these foods and its Undo have a line of their own; the foods start again from there
+    const hv = hvAt.current, at = state.home?.at; hvAt.current = at; if (hv !== at && (hv === "used" || at === "used")) { dtReset(); dtOwn.current = false; return; }
     if (dtOwn.current) { dtOwn.current = false; return; }
     if (!dtOn) { dtRemoved.current = null; return; }
     const ids = now.map((i) => i.id), was = prev.items.map((i) => i.id);
@@ -2204,7 +2206,7 @@ export function JourneyScreen(p: AppApi) {
   // reader and a keyboard reach, as in the Plan block). A plate that is a recipe of mine (put on the Plate, or
   // made into one here) says so, with Open › to the recipe's page; my changed portion of a recipe says the recipe stays as it is
   // DT402 (0.4.33): Chef Mealan is asked for a home version of a meal that is no recipe already: not one he made, nor one with nothing to ask
-  const homeAsk = () => (p.ai.on && !madeBy && !state.meals.some((m) => m.id === (p.plateRecipeId ?? state.fromRecipe) && hasSteps(m)) && worthAsking(state) ? { ate: !!eatenCard || !!state.ofMeal?.eaten } : undefined);
+  const homeAsk = () => (p.ai.on && !madeBy && !state.meals.some((m) => m.id === (p.plateRecipeId ?? state.fromRecipe) && hasSteps(m)) && worthAsking(state) ? { ate: !!eatenCard || !!state.ofMeal?.eaten || (() => { const key = state.ofMeal?.dish ?? dishKey({ title: plateTitle(), items }); return state.feedback.some((f) => f.status === "eaten" && dishKey(f.meal) === key); })() } : undefined);
   const chefMadeOf = () => (madeBy ? { kitchen: madeBy.kitchen, byChef: { kitchen: madeBy.kitchen, meal: mealWord, around: aroundSaved(madeBy.from.filter((i) => !isDrink(i.food)).map((i) => i.food.name)), at: new Date().toISOString() } } : undefined);
   const recipeRow = (() => {
     const one = items.length > 0 && items.every((i) => i.dish && i.dish.id === items[0].dish!.id) ? items[0].dish!.id : null;
@@ -2686,8 +2688,8 @@ export function JourneyScreen(p: AppApi) {
         : items.length === 0 && (plainEmpty
           ? <div className="add-more add-box" role="group" aria-label={w("plate.addFoods")}><div className="add-more-top"><b>{w("plate.addFoods")}</b></div>{boxBody()}</div>
           : <div className="from-list">{listBlock(true)}</div>)}
-        {/* DT402 (0.4.33): Chef Mealan's home version, above Foods */}
-        {rbOn && step === "in" && state.home && items.length > 0 && <HomeOffer key={state.builder?.recipeId ?? "new"} p={p} title={plateTitle()} hide={partsMode} />}
+        {/* DT402 (0.4.33): Chef Mealan's home version, above Foods; never in a recipe opened with Edit recipe */}
+        {rbOn && step === "in" && state.home && !!state.builder?.own && items.length > 0 && <HomeOffer key={state.builder?.recipeId ?? "new"} p={p} title={plateTitle()} hide={partsMode} />}
         {items.length + opts.length > 0 && (() => {
           // the plate's rows (0.2.19): in the dish's parts when it has them (IM15, IM18b), optional foods inside their part
           // DT82: the oil of a can sits with the can's row, set there; a can swapped for something else lets it stand alone

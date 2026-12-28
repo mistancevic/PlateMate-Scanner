@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { uid, type Food, type Ingredient } from "../pilot";
-import { closeUsed, iHaveIt, landOffer, leaveOffer, offerOf, pickIn, askFor, sameDish, stillThere, tableFood, timeOf, undoOffer, useOffer, type HomeFood, type HomePart } from "../homeVersion";
+import { askTap, closeUsed, iHaveIt, landOffer, leaveOffer, offerOf, pickIn, askFor, sameDish, stillThere, tableFood, timeOf, undoOffer, useOffer, type HomeFood, type HomePart } from "../homeVersion";
 import type { RawAnswer, RawFood } from "../rawFoods";
 import { REFERENCE, foodName, referenceFood } from "../reference";
 import { sameFoodName } from "../mixtip";
@@ -29,7 +29,7 @@ export const partLine = (x: Pick<HomePart, "mins" | "how" | "ready"> | undefined
 export const partTime = (x: HomePart | undefined) => (!x ? "" : x.ready ? w("homev.itsReady") : timeWords(x.mins));
 
 export function HomeOffer({ p, title, hide }: { p: AppApi; title: string; hide: boolean }) {
-  const { state, setState } = p, home = state.home!, id = state.builder?.recipeId;
+  const { state, setState } = p, asleep = state.home!.at === "ask" && !askTap.mine, home = asleep ? { ...state.home!, at: "left" as const } : state.home!, id = state.builder?.recipeId;
   const [failed, setFailed] = useState(false), [tries, setTries] = useState(0);
   const [theirs, setTheirs] = useState<{ id: string; title: string } | null>(null);
   const box = useRef<HTMLDivElement | null>(null), now = useRef({ items: state.items, title }); now.current = { items: state.items, title };
@@ -52,6 +52,7 @@ export function HomeOffer({ p, title, hide }: { p: AppApi; title: string; hide: 
   // after a tap in a long offer the new block is in view, at the top
   const settle = () => window.setTimeout(() => { const t = box.current?.getBoundingClientRect().top; if (t !== undefined && t < 70) window.scrollBy(0, t - 90); }, 60);
 
+  useEffect(() => { if (asleep) setState(leaveOffer); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [asleep]);
   // he is asked once, when Recipe builder opens from a meal, and by Make it at home or Try again
   useEffect(() => {
     if (home.at !== "ask" || failed) return;
@@ -91,7 +92,7 @@ export function HomeOffer({ p, title, hide }: { p: AppApi; title: string; hide: 
     if (home.at === "used") return !home.undo || (state.steps ?? []).some((x) => x.trim()) ? null : (
       <div className="bubble mealan chef-line hv-card hv-used" role="status">{who(() => setState((s) => ({ ...s, home: closeUsed(s.home) })))}<p>{w(home.ate ? "homev.usedAte" : "homev.used")}</p>
         <div className="hv-go"><button type="button" className="pill pill-small hv-undo" onClick={() => { log("home_version", { how: "undo" }); setState(undoOffer); settle(); }}>{w("make.undo")}</button></div></div>);
-    if (home.at === "left" || !foods.length) { const open = () => { log("home_version", { how: "open" }); if (foods.length) setState((s) => (s.home ? { ...s, home: { ...s.home, at: "offer" } } : s)); else { setFailed(false); setTries((n) => n + 1); setState((s) => (s.home ? { ...s, home: { ...s.home, at: "ask", foods: undefined } } : s)); } };
+    if (home.at === "left" || !foods.length) { const open = () => { log("home_version", { how: "open" }); if (foods.length) setState((s) => (s.home ? { ...s, home: { ...s.home, at: "offer" } } : s)); else { askTap.mine = true; setFailed(false); setTries((n) => n + 1); setState((s) => (s.home ? { ...s, home: { ...s.home, at: "ask", foods: undefined } } : s)); } };
       return (
         <div className="recipe-row rr-empty hv-left" onClick={open}><div className="rr-text"><b className="rr-name">{w("homev.homeVersion")}</b><small className="rr-gives">{w("homev.homeVersionGives")}</small></div>
           <button type="button" className="recipe-row-go"><Mark size={16} color="var(--brand)" />{w("homev.makeItAtHome")}</button></div>); }

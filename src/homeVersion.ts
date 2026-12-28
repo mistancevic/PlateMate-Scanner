@@ -20,6 +20,9 @@ export type Home = { at: "ask" | "offer" | "left" | "used"; foods?: HomeFood[]; 
 const on = (its: Ingredient[]) => its.filter((i) => i.grams > 0);
 export const hasLabel = (f: Food) => f.source === "label" || f.source === "barcode" || !!f.barcode;
 
+// a tap of mine asks him, in this visit only: the app closed while he wrote, and opened again (or the recipe open on another phone),
+// asks nothing by itself; the block Home version stands there (AC12)
+export const askTap = { mine: false };
 // is there something to ask about: a plate of mine that is no recipe already, with a food that has no label or barcode (AC8)
 export function worthAsking(s: Pick<PilotState, "items" | "fromRecipe">): boolean {
   const its = on(s.items);

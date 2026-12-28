@@ -157,7 +157,7 @@ import { bringMealsHome, emptiedAway, opensOnPlate, placeDish, placeEaten, place
 import { startNew, together, undoNew, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
-import { partsFollow } from "./homeVersion";
+import { askTap, partsFollow } from "./homeVersion";
 import { closeRb, doneRbState, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
@@ -2125,6 +2125,7 @@ export default function App() {
   };
   // Make a recipe ›, the Recipe row at the end of the Plate: a copy of my plate in Recipe builder; the plate stays
   const makeRecipe = (name: string, chef?: Pick<Meal, "kitchen" | "byChef">, home?: { ate: boolean }) => {
+    if (home) askTap.mine = true;
     setCookNow(false);
     setState((s) => openRbFromPlate(s, { now: new Date().toISOString(), newId: uid, name, chef, home }));
     setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder");
