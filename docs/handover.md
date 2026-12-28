@@ -51,7 +51,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT402, Chef Mealan writes the raw foods for home (board Stories352, drawn 28 December on 0.4.28, on the page In progress). It waits for my Go. My yes of 28 December, 07:30: he offers, and nothing changes until I say yes. He goes by the food, not by the place.
+Next: DT402, Chef Mealan writes the raw foods for home (board Stories352, drawn 28 December on 0.4.28, on the page In progress). It waits for my Go on step 1, ten meals on the Evals page. My yes of 28 December, 07:30: he offers, and nothing changes until I say yes. He goes by the food, not by the place.
 
 After DT402: DT400 (a recipe changed for one meal), a small card in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
@@ -97,7 +97,8 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 ## State, 28 December 2026, DT402 drawn, waits for the Go
 
-- DT402, board Stories352 on the page In progress. When a recipe starts from a cooked meal, Chef Mealan offers the raw foods above Foods in Recipe builder: I make it or I buy it ready for each food, Use these foods, Undo, and the row Raw foods after ✕. No change of the product model. Checks Full, with real answers on 20 test meals.
+- DT402, board Stories352 on the page In progress. When a recipe starts from a cooked meal, Chef Mealan offers the raw foods above Foods in Recipe builder: I make it or I buy it ready for each food, Use these foods, Undo, and the row Raw foods after ✕. No change of the product model. Two steps since 08:36, each with its own Go. Step 1 (0.4.29, checks Middle): a set raw foods with ten meals on Menu, Evals; Coach Milan runs it on Preview with the real AI and passes or fails each. Step 2 (checks Full): the offer in Recipe builder, only when 9 of 10 pass.
+- Claude cannot reach the AI from the workspace. The offer drawn on the board and every AI answer in the walkthroughs are written by Claude. Never promise real answers from here: they come only from Preview.
 - Found while drawing: with raw foods in, Chef Mealan's count goes from 1 to 2 servings, because raw foods weigh more. AC7 keeps the count.
 - No code yet. main is 0.4.28.
 

@@ -2,9 +2,29 @@
  "id": "DT402",
  "title": "Chef Mealan writes the raw foods for home",
  "short": "When a recipe starts from a cooked meal, Chef Mealan offers the raw foods to make it at home, and changes nothing until I say yes",
- "rel": "One release, 0.4.29. No Go yet",
+ "rel": "Two steps, each with its own Go. Step 1, 0.4.29: ten meals on the Evals page, answered by the real AI. Step 2, a later release: the offer in Recipe builder, only if I passed at least 9 of 10. No Go yet",
  "story": "When I make a recipe from a cooked meal, one I ate out, at a friend's, or saw in a picture, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
  "ac": [
+  {
+   "id": "AC14",
+   "title": "Step 1: he answers for real",
+   "text": "Given a coach account and the app on Preview, when I open Menu, Evals, raw foods and tap Run 10, then the real AI writes the raw foods for each of the ten meals, and each one says checks pass or check failed (8a to 8c)"
+  },
+  {
+   "id": "AC15",
+   "title": "Step 1: the checks",
+   "text": "Given his answer for a meal, when it comes, then the app checks that every cooked food has raw foods, raw and bought ones stay, each raw weight can be right, the energy is about that of the meal, and it took under 15 seconds (8d)"
+  },
+  {
+   "id": "AC16",
+   "title": "Step 1: I decide",
+   "text": "Given his answer, when I tap Pass or Fail, then my answer is kept, also when I close the app, and one line counts how many of ten I passed; 9 are enough for step 2 (8d, 8e)"
+  },
+  {
+   "id": "AC17",
+   "title": "Step 1: nothing for users",
+   "text": "Given step 1 is merged, when somebody makes a recipe from a meal, then everything is as in 0.4.28"
+  },
   {
    "id": "AC1",
    "title": "He offers, he does not change",
@@ -13,7 +33,7 @@
   {
    "id": "AC2",
    "title": "The food tells, not the place",
-   "text": "Given a meal from a restaurant, a friend's kitchen or a picture, when he looks at it, then he goes by each food: cooked or put together gets raw foods; raw, or bought ready, stays; a food with a barcode or a label always stays; nothing asks where I ate (2c, 5b)"
+   "text": "Given a meal from a restaurant, a friend's kitchen or a picture, when he looks at it, then he goes by each food: cooked or put together gets raw foods; raw, or bought ready, stays; a food with a barcode or a label always stays; nothing asks where I ate (2c, 5c)"
   },
   {
    "id": "AC3",
@@ -71,7 +91,7 @@
    "text": "Given Srpski or German, when he offers the raw foods, then the foods and every line are in that language, and nothing is cut"
   }
  ],
- "checks": "Full: the unit tests, the build, all walkthroughs, the German sweep and a new walkthrough for the criteria with the app closed and opened after each write, because foods I stored get replaced. And real answers from Chef Mealan on 20 test meals: from a restaurant, from home, from a picture, already raw, bought ready. I check each list and each weight. The checks cannot show your own meals: that is for your phone, on Preview.",
+ "checks": "Step 1, Middle: the unit tests, the build, a new walkthrough for AC14 to AC17 and the walkthroughs of the Evals page and Recipe builder. The AI is a stand-in there. The real answers come only from Preview, and Coach Milan judges them. Step 2, Full: all walkthroughs, the German sweep and the app closed and opened after each write. Then Coach Milan and one tester try it with their own meals.",
  "unchanged": [
   "The meal I ate, its day, its photo and its numbers.",
   "Foods, Swap, Remove, Add foods and Makes in Recipe builder: I can change every raw food after it.",
@@ -87,6 +107,8 @@
   "The app checks his weights before they show: raw meat 1.2 to 1.5 times the cooked weight, rice and pasta 0.3 to 0.5. Outside that, he is asked once more, and then the food stays as it is.",
   "The app takes the values of the raw foods from its own food table, first from my foods. Energy and protein are calculated from them.",
   "His block is the app's own (his line with the hat). I make it and I buy it ready are answers, so they are chips (D6). ✕ top right, the action at the right. The row Raw foods is the empty block of D16.",
-  "It adds one question to the AI for each recipe made from a cooked meal, about as much as Draft the steps."
+  "Coach Milan, 28 December, 08:31: this is more an answer of the AI than code, how do we test it? 08:36: yes to two steps; ten meals, nine to pass.",
+  "Claude cannot reach the AI from his computer. The weights and the text of the offer on this board are examples he wrote, not answers of Chef Mealan.",
+  "It adds one question to the AI for each recipe made from a cooked meal, about as much as Draft the steps. Step 1 costs ten questions for each Run 10."
  ]
 }

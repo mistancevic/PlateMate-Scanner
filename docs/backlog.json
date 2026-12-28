@@ -436,8 +436,8 @@
       "story": "When I make a recipe from a cooked meal, one I ate out, at a friend's, or saw in a picture, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
       "why": "Coach Milan, 27 December 2026, 20:44: at home the burger patty is made from raw meat and spices, it cannot be like in the restaurant. 20:57: prepare the ticket. Today Make a recipe copies the foods as I ate them, and I change them one by one (DT401, 5e).",
       "open": [
+        "Two steps (Coach Milan, 28 December, 08:36). Step 1, 0.4.29: ten meals on Menu, Evals, answered by the real AI on Preview; Coach Milan passes or fails each. Step 2: the offer in Recipe builder, only when 9 of 10 pass. Each step has its own Go.",
         "Drawn 28 December 2026 on 0.4.28, board Stories352. Scope agreed 07:30 (Coach Milan): Chef Mealan offers, nothing changes until I say yes. He goes by the food, not by the place.",
-        "It asks the AI, so the checks need test meals with real answers.",
         "Raw foods can raise Chef Mealan's count of servings, because they weigh more: the count has to stay."
       ],
       "step": "Waits for your Go",
