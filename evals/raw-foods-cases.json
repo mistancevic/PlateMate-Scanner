@@ -1,0 +1,306 @@
+{
+ "about": "DT402 step 1 (0.4.29, Coach Milan 28 December 2026, 08:36): ten cooked and not cooked meals for the real AI. foods as they are on the plate, kcal per 100 g; cooked: he has to write raw foods for it; weigh: what the main raw food can weigh; label: bought with a label, it always stays. Nine of ten passed by the coach open step 2.",
+ "cases": [
+  {
+   "id": "R01",
+   "title": "Burger and fries",
+   "from": "restaurant",
+   "look": "would you cook it from this? The bun stays.",
+   "foods": [
+    {
+     "name": "Burger bun",
+     "grams": 80,
+     "kcal": 270
+    },
+    {
+     "name": "Beef patty, grilled",
+     "grams": 150,
+     "kcal": 250,
+     "cooked": true,
+     "weigh": {
+      "raw": "beef|mince|ground",
+      "min": 175,
+      "max": 240
+     }
+    },
+    {
+     "name": "French fries",
+     "grams": 150,
+     "kcal": 312,
+     "cooked": true,
+     "weigh": {
+      "raw": "potato",
+      "min": 220,
+      "max": 400
+     }
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "title": "Chicken, rice and broccoli",
+   "from": "a picture",
+   "look": "rice goes down, because it takes in water; chicken goes up.",
+   "foods": [
+    {
+     "name": "Chicken breast, grilled",
+     "grams": 150,
+     "kcal": 165,
+     "cooked": true,
+     "weigh": {
+      "raw": "chicken",
+      "min": 170,
+      "max": 235
+     }
+    },
+    {
+     "name": "Rice, cooked",
+     "grams": 180,
+     "kcal": 130,
+     "cooked": true,
+     "weigh": {
+      "raw": "rice",
+      "min": 55,
+      "max": 85
+     }
+    },
+    {
+     "name": "Broccoli, steamed",
+     "grams": 100,
+     "kcal": 35,
+     "cooked": true,
+     "weigh": {
+      "raw": "broccoli",
+      "min": 90,
+      "max": 135
+     }
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "title": "Grilled salmon, boiled potatoes, dressed salad",
+   "from": "restaurant",
+   "look": "is the dressing written as oil and lemon or vinegar?",
+   "foods": [
+    {
+     "name": "Salmon, grilled",
+     "grams": 150,
+     "kcal": 206,
+     "cooked": true,
+     "weigh": {
+      "raw": "salmon",
+      "min": 165,
+      "max": 215
+     }
+    },
+    {
+     "name": "Potatoes, boiled",
+     "grams": 200,
+     "kcal": 87,
+     "cooked": true,
+     "weigh": {
+      "raw": "potato",
+      "min": 185,
+      "max": 250
+     }
+    },
+    {
+     "name": "Mixed salad, dressed",
+     "grams": 120,
+     "kcal": 75,
+     "cooked": true,
+     "weigh": {
+      "raw": "lettuce|salad|greens|leaves|tomato|cucumber|carrot|onion|pepper|radish|rocket|spinach",
+      "min": 75,
+      "max": 140
+     }
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "title": "Spaghetti bolognese with parmesan",
+   "from": "a friend's kitchen",
+   "look": "dry pasta, and a whole sauce: meat, tomato, onion, oil. The parmesan stays.",
+   "foods": [
+    {
+     "name": "Spaghetti, cooked",
+     "grams": 220,
+     "kcal": 158,
+     "cooked": true,
+     "weigh": {
+      "raw": "spaghetti|pasta",
+      "min": 75,
+      "max": 115
+     }
+    },
+    {
+     "name": "Bolognese sauce",
+     "grams": 180,
+     "kcal": 115,
+     "cooked": true,
+     "weigh": {
+      "raw": "beef|mince|ground|pork",
+      "min": 50,
+      "max": 140
+     }
+    },
+    {
+     "name": "Parmesan",
+     "grams": 15,
+     "kcal": 392
+    }
+   ]
+  },
+  {
+   "id": "R05",
+   "title": "Schnitzel with potato salad",
+   "from": "restaurant",
+   "look": "the breading and the oil it was fried in are there.",
+   "foods": [
+    {
+     "name": "Pork schnitzel, breaded, fried",
+     "grams": 180,
+     "kcal": 265,
+     "cooked": true,
+     "weigh": {
+      "raw": "pork|loin|cutlet|escalope",
+      "min": 100,
+      "max": 180
+     }
+    },
+    {
+     "name": "Potato salad",
+     "grams": 200,
+     "kcal": 120,
+     "cooked": true,
+     "weigh": {
+      "raw": "potato",
+      "min": 130,
+      "max": 210
+     }
+    }
+   ]
+  },
+  {
+   "id": "R06",
+   "title": "Lentil soup, one food",
+   "from": "a friend's kitchen",
+   "look": "dry lentils and vegetables, and no water as a food.",
+   "foods": [
+    {
+     "name": "Lentil soup",
+     "grams": 350,
+     "kcal": 65,
+     "cooked": true,
+     "weigh": {
+      "raw": "lentil",
+      "min": 30,
+      "max": 80
+     }
+    }
+   ]
+  },
+  {
+   "id": "R07",
+   "title": "Omelette with bread",
+   "from": "at home",
+   "look": "eggs you can count. The bread stays.",
+   "foods": [
+    {
+     "name": "Omelette",
+     "grams": 180,
+     "kcal": 170,
+     "cooked": true,
+     "weigh": {
+      "raw": "egg(?!plant)",
+      "min": 110,
+      "max": 220
+     }
+    },
+    {
+     "name": "Bread, wholegrain",
+     "grams": 60,
+     "kcal": 247
+    }
+   ]
+  },
+  {
+   "id": "R08",
+   "title": "Skyr and oats",
+   "from": "nothing to write",
+   "look": "nothing is cooked, so he offers nothing.",
+   "foods": [
+    {
+     "name": "Skyr, natural",
+     "grams": 250,
+     "kcal": 63
+    },
+    {
+     "name": "Oats",
+     "grams": 60,
+     "kcal": 370
+    }
+   ]
+  },
+  {
+   "id": "R09",
+   "title": "Canned tuna, tomato and cucumber",
+   "from": "nothing to write",
+   "look": "the tuna is bought ready, the rest is raw: he offers nothing.",
+   "foods": [
+    {
+     "name": "Tuna in water, canned, drained",
+     "grams": 120,
+     "kcal": 110,
+     "label": true
+    },
+    {
+     "name": "Tomato",
+     "grams": 120,
+     "kcal": 18
+    },
+    {
+     "name": "Cucumber",
+     "grams": 100,
+     "kcal": 15
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "title": "Ćevapi with bread, onion and ajvar",
+   "from": "restaurant",
+   "look": "only the ćevapi change. Bread, onion and ajvar stay.",
+   "foods": [
+    {
+     "name": "Ćevapi, grilled",
+     "grams": 200,
+     "kcal": 255,
+     "cooked": true,
+     "weigh": {
+      "raw": "beef|mince|minced|ground|lamb|pork|veal",
+      "min": 220,
+      "max": 320
+     }
+    },
+    {
+     "name": "Flatbread",
+     "grams": 100,
+     "kcal": 270
+    },
+    {
+     "name": "Onion, raw",
+     "grams": 40,
+     "kcal": 40
+    },
+    {
+     "name": "Ajvar",
+     "grams": 30,
+     "kcal": 90
+    }
+   ]
+  }
+ ]
+}
