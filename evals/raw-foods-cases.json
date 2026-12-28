@@ -6,7 +6,7 @@
    "title": "Burger and fries",
    "from": "restaurant",
    "look": "is it a fair home version to start from? Spices in the patty, yeast in the bun, enough potatoes. The bun starts on It's ready.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Burger bun",
@@ -51,7 +51,7 @@
    "title": "Chicken, rice and broccoli",
    "from": "a picture",
    "look": "is it a fair home version to start from? Rice goes down, because it takes in water; chicken goes up.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Chicken breast, grilled",
@@ -93,7 +93,7 @@
    "title": "Grilled salmon, boiled potatoes, dressed salad",
    "from": "restaurant",
    "look": "is it a fair home version to start from? Is the dressing written as oil and lemon or vinegar?",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Salmon, grilled",
@@ -135,7 +135,7 @@
    "title": "Spaghetti bolognese with parmesan",
    "from": "a friend's kitchen",
    "look": "is it a fair home version to start from? Dry pasta, and a whole sauce: meat, tomato, onion, oil, spices. The parmesan stays.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Spaghetti, cooked",
@@ -172,7 +172,7 @@
    "title": "Schnitzel with potato salad",
    "from": "restaurant",
    "look": "is it a fair home version to start from? The breading and the oil it was fried in are there.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Pork schnitzel, breaded, fried",
@@ -203,7 +203,7 @@
    "title": "Lentil soup, one food",
    "from": "a friend's kitchen",
    "look": "is it a fair home version to start from? Dry lentils and vegetables, and no water as a food.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Lentil soup",
@@ -223,7 +223,7 @@
    "title": "Omelette with bread",
    "from": "at home",
    "look": "is it a fair home version to start from? Eggs you can count. The bread has its yeast and starts on It's ready.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Omelette",
@@ -256,7 +256,7 @@
    "title": "Skyr and oats",
    "from": "nothing to write",
    "look": "nothing is cooked, so he offers nothing.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Skyr, natural",
@@ -275,7 +275,7 @@
    "title": "Canned tuna, tomato and cucumber",
    "from": "nothing to write",
    "look": "the tuna is bought ready, the rest is raw: he offers nothing.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Tuna in water, canned, drained",
@@ -300,7 +300,7 @@
    "title": "Ćevapi with bread, onion and ajvar",
    "from": "restaurant",
    "look": "is it a fair home version to start from? Spices in the meat, the onion stays. Bread and ajvar have their raw foods too and start on It's ready.",
-   "rule": 3,
+   "rule": 4,
    "foods": [
     {
      "name": "Ćevapi, grilled",

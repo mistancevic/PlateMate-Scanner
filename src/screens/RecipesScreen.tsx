@@ -157,7 +157,7 @@ export function RecipesScreen(p: AppApi) {
   const toUrl = (made: string | null, lst: List = "all") => { try { if (/^\/my-recipes\/?$/.test(location.pathname)) { const qs = made ? `?made=${encodeURIComponent(made)}` : lst !== "all" ? `?list=${lst}` : ""; history.replaceState(history.state, "", `${location.pathname}${qs}`); } } catch { /* the address stays */ } };
   const [memberList, setMemberList] = useState<SharedRecipe[] | null>(null);
   const [owner, setOwner] = useState(false), [loadingMembers, setLoadingMembers] = useState(false), [membersErr, setMembersErr] = useState("");
-  const [memberOpen, setMemberOpen] = useState<string | null>(null);
+  const [memberOpen, setMemberOpen] = useState<string | null>(null), [memberFrom, setMemberFrom] = useState<MealFrom["tab"] | null>(null);
   // the members' list, kept for a minute in the tab (DT126c: Recipes loads it on every open, and the server allows 30 calls a
   // minute from one address); a share, a take back or a take down asks again at once (force)
   const loadMembers = (force = false) => {
@@ -316,6 +316,7 @@ export function RecipesScreen(p: AppApi) {
   })();
   useEffect(() => {
     const l = p.landing; if (!l) return;
+    if (l.member) { setMemberFrom(l.from?.tab ?? null); setMemberOpen(l.id); p.clearLanding(); return; }
     if (state.meals.some((m) => m.id === l.id)) { setOpenId(l.id); if (!l.quiet) setLanded(l); setCameFrom(l.from ? { id: l.id, from: l.from } : null); }
     p.clearLanding();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -389,7 +390,7 @@ export function RecipesScreen(p: AppApi) {
     direct={cook.direct} approver={approver} client={client} publishNow={publishNow} />;
   // CO3: a member's recipe
   const member = memberOpen ? memberList?.find((r) => r.id === memberOpen) ?? null : null;
-  if (member) return <MemberPage r={member} ahead={ahead} p={p} owner={owner} close={() => setMemberOpen(null)} toCook={(n) => { setMemberOpen(null); setListState("others"); setBarState((f) => ({ ...f, madeBy: n }));
+  if (member) return <MemberPage r={member} ahead={ahead} p={p} owner={owner} backLabel={memberFrom === "builder" ? w("rbuild.title") : undefined} close={() => { setMemberOpen(null); setMemberFrom(null); if (memberFrom) p.setTab(memberFrom); }} toCook={(n) => { setMemberOpen(null); setListState("others"); setBarState((f) => ({ ...f, madeBy: n }));
       // closing the recipe steps the browser back; the cook goes into the address once that step has landed
       let done = false; const put = () => { if (done) return; done = true; window.removeEventListener("popstate", put); toUrl(n); };
       window.addEventListener("popstate", put); window.setTimeout(put, 900); }}
@@ -431,7 +432,7 @@ export function RecipesScreen(p: AppApi) {
           </section>); })() : null}
         coverToday={Boolean((() => { /* DT312 (0.3.201): a cook ends on Today, not on this page, so the line shows for the day the meal was eaten, however the page is opened */ const c = state.feedback.find((f) => f.status === "eaten" && (f.recipeId === opened.id || f.meal?.id === opened.id)); return c?.coverAsk === "used" && c.photo && recipePhotosOf(opened)[0] === c.photo && new Date(c.createdAt).toDateString() === new Date().toDateString(); })())}
         top={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot && !slotNow ? <SlotBar p={p} from={cameFrom.from} back={() => { const tab = cameFrom.from.tab; setCameFrom(null); setOpenId(null); p.setTab(tab); }} /> : null}
-        backLabel={cameFrom && cameFrom.id === opened.id ? (cameFrom.from.tab === "home" ? w("recipes.today") : cameFrom.from.tab === "journey" ? w("tab.plate") : w("recipes.plan")) : undefined}
+        backLabel={cameFrom && cameFrom.id === opened.id ? (cameFrom.from.tab === "home" ? w("recipes.today") : cameFrom.from.tab === "journey" ? w("tab.plate") : cameFrom.from.tab === "builder" ? w("rbuild.title") : w("recipes.plan")) : undefined}
         openOriginal={opened.basedOn && state.meals.some((m) => m.id === opened.basedOn!.id) ? () => { setLanded(null); setOpenId(opened.basedOn!.id); } : null}
         onMakeIt={() => { const w = slotWhen(); const sl = cameFrom?.from.slot; const m = sl ? p.planned[sl.date]?.[sl.slotId] : undefined;
           // DT149 (0.2.130): a meal of another day opens on the Plate as that meal: planning, or adding what you ate

@@ -91,6 +91,8 @@ export type Ingredient = {
   keep?: boolean;
   // DT204 (0.3.47): read from a photo of the meal, a part of the dish on it: no portion line under it
   fromPhoto?: boolean;
+  // DT402 (0.4.33): a raw food Chef Mealan wrote for a home version: no portion line and no ingredient advice about it
+  made?: true;
   // DT318 (0.3.160): what the food is was settled by an answer to one of Chef Mealan's checks: it stays when he looks again
   checked?: boolean;
   // DT318: the name the read gave this food, kept when an answer to a check changes the food
@@ -232,6 +234,9 @@ export type Meal = {
   // key and name, so the dish leads to the recipe and the recipe's line of origin leads back (src/myMeals.ts)
   // DT401 (0.4.28): at, when Make a recipe made it from a meal: what I ate before that is my history and no cook of this recipe
   fromMeal?: { key: string; title: string; at?: string };
+  // DT402 (0.4.33, src/homeVersion.ts): the home version of a meal I ate: his offer, or the parts with their time and method. For the
+  // person only: never shared, never published
+  home?: import("./homeVersion").Home;
   // DT385 (0.4.20): a recipe made from my plate (Make a recipe ›) keeps the plate's foods and amounts, so the plate's Recipe row
   // says it is in My recipes while the plate is what it was made from
   fromPlate?: string;
@@ -428,6 +433,9 @@ export type PilotState = {
   // DT385 (0.4.20, board Stories340; model 3.10): Recipe builder, a screen of its own. rb: it is open, its recipe in the Plate's
   // fields, my plate waiting in rb.plate; rbBack: what it holds while it is not open (src/recipeBuilder.ts)
   rb?: import("./recipeBuilder").Rb;
+  // DT402 (0.4.33): the home version and the part of each step of the recipe in Recipe builder (Meal.home, Meal.stepParts)
+  home?: import("./homeVersion").Home;
+  stepParts?: string[];
   stepPics?: Meal["stepPics"];
   stepPicMeta?: Meal["stepPicMeta"];
   rbBack?: import("./recipeBuilder").RbBack;

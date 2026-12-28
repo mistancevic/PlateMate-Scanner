@@ -2419,16 +2419,17 @@ input::placeholder { color: #8a93a6; font-style: italic; font-weight: 400; opaci
 
 /* DT148 (0.2.129, board Stories100 version 2): the thinking card moves; the idea to read; + Add a food under the foods; swap groups */
 .thinking-card { display: flex; flex-direction: row; gap: var(--s3); align-items: center; text-align: left; }
-.thinking-hat { position: relative; width: 56px; height: 56px; flex: none; }
-.thinking-hat img { width: 56px; height: 56px; animation: hat-stir 1.6s ease-in-out infinite; transform-origin: 50% 85%; }
-.thinking-steam { position: absolute; right: -6px; top: -4px; display: flex; gap: 3px; }
-.thinking-steam i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); opacity: 0.2; animation: steam 1.2s ease-in-out infinite; }
+/* DT402 (0.4.33, AC25): the three dots stand centred above the logo and never touch it, however it moves */
+.thinking-hat { width: 56px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.thinking-hat img { order: 2; width: 44px; height: 44px; animation: hat-stir 1.6s ease-in-out infinite; transform-origin: 50% 85%; }
+.thinking-steam { order: 1; display: flex; gap: 5px; height: 6px; padding-top: 4px; box-sizing: content-box; }
+.thinking-steam i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); opacity: 0.2; animation: steam 1.2s ease-in-out infinite; }
 .thinking-steam i:nth-child(2) { animation-delay: 0.2s; } .thinking-steam i:nth-child(3) { animation-delay: 0.4s; }
 .thinking-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .thinking-slow { color: var(--close-text); font-weight: 700; }
 .thinking-bar { position: relative; height: 6px; border-radius: 3px; background: var(--tint); overflow: hidden; margin-top: 6px; }
 .thinking-bar i { position: absolute; top: 0; bottom: 0; width: 38%; border-radius: 3px; background: var(--brand); animation: bar-run 1.4s ease-in-out infinite alternate; }
-@keyframes hat-stir { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-3px); } }
+@keyframes hat-stir { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 @keyframes steam { 0%, 100% { opacity: 0.2; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
 @keyframes bar-run { from { left: 0; } to { left: 62%; } }
 @media (prefers-reduced-motion: reduce) { .thinking-hat img, .thinking-steam i, .thinking-bar i { animation: none; } .thinking-steam i { opacity: 0.6; } }
@@ -4177,3 +4178,18 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .plan-line.meal-line.plan-block.is-empty, .recipe-row { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 14px 2px; }
 .recipe-row.rr-set { padding: 12px 14px 2px; }
 .plan-line.meal-line.plan-block.is-empty .plan-block-go, .recipe-row .recipe-row-go { align-self: flex-end; }
+/* DT402 step 2 (0.4.33, board Stories352): Chef Mealan's home version in Recipe builder */
+.hv { margin: 14px 0 16px; } .hv[hidden], .hv:empty { display: none; }
+.bubble.mealan.chef-line.hv-card { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 12px; } .hv-card > p { margin: 0; }
+.hv-who { display: flex; align-items: center; justify-content: space-between; min-height: 28px; } .hv-who .bubble-tag { margin: 0; }
+.hv-x { width: 44px; height: 44px; margin: -10px -8px -10px auto; flex: none; }
+.hv-go { display: flex; justify-content: flex-end; } .hv-go .pill, .chef-line .hv-go .pill-small { min-height: 46px; padding: 0 20px; align-self: auto; }
+.hv-food { padding: 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); }
+.hv-name { display: block; color: var(--muted); font-weight: 700; } .hv-how { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; }
+.hv-raw { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 16px; font-weight: 800; } .hv-raw span:first-child { min-width: 0; overflow-wrap: anywhere; } .hv-raw span:last-child { white-space: nowrap; }
+.hv-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .hv-pick button.choice { height: 44px; min-height: 44px; padding: 0 14px; }
+.hv .recipe-row { margin: 0; } .hv-left .recipe-row-go { gap: 6px; }
+.pt-h small.pt-home { color: var(--ink); margin-top: 2px; } .pt-home-one { display: block; margin: 0 0 8px; color: var(--ink); font-weight: 600; }
+.st-part { margin: 0 0 8px; font-size: var(--fs-body); } .st-part b { font-weight: 900; } .st-part small, .st-foods .st-part small { font-weight: 600; color: var(--muted); font-size: var(--fs-small); }
+.st-group + .st-group { margin-top: 6px; }
+.ps-draft { display: inline-flex; align-items: center; gap: 6px; } .rp-step-home small { font-weight: 600; color: var(--muted); } .eval-saved { margin: 6px 0 0; color: var(--muted); }

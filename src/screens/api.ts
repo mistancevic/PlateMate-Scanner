@@ -262,9 +262,9 @@ export interface AppApi {
   doneUseInCook: () => void;
   clearCookNow: () => void;
   // after How was it (0.2.23, IM23c): open a recipe on Recipes with one line for today
-  landing: { id: string; line: string; title?: string; quiet?: boolean; back?: "recipes"; from?: MealFrom } | null;
+  landing: { id: string; line: string; title?: string; quiet?: boolean; back?: "recipes"; from?: MealFrom; member?: true } | null;
   // R19 (0.2.47): a meal opened from Today or Plan, with the slot it is planned for
-  openMeal: (id: string, from: MealFrom) => void;
+  openMeal: (id: string, from: MealFrom, member?: boolean) => void;
   clearLanding: () => void;
   // R8 (0.2.31): the recipe named by the address, /my-recipes/<id>
   openFromPath: string | null;
@@ -278,7 +278,7 @@ export interface AppApi {
   openBuilder: (m: import("../pilot").Meal, b: import("../plateRecipe").Builder) => void;
   // DT385 (0.4.20): Make a recipe › on the Plate (a copy of my plate in Recipe builder); Done in Recipe builder; Recipe builder is
   // what the screen shows
-  makeRecipe: (name: string, chef?: Pick<Meal, "kitchen" | "byChef">) => void; doneRb: () => void; rbOn: boolean;
+  makeRecipe: (name: string, chef?: Pick<Meal, "kitchen" | "byChef">, home?: { ate: boolean }) => void; doneRb: () => void; rbOn: boolean;
   prepareFromRb: () => void; deleteFromRb: () => void; rbDelete: string | null; takeRbDelete: () => void;
   // DT363 (0.4.0): a start from Add a recipe (New recipe, Screenshot, Link); Screenshot and Link wait here for Recipes, once
   startRecipe: (st: import("../components/RecipeAddMenu").RecipeStart) => void;
@@ -416,7 +416,8 @@ export interface AppApi {
 
 export type DbProduct = { code: string; name: string; brand: string; quantity: string; kcal: number | null; protein: number | null };
 // R19 (0.2.47, board RS18): where a meal's page was opened from, and the slot it is planned for
-export type MealFrom = { tab: "home" | "plan" | "journey"; slot?: { date: string; slotId: string; name: string; time: string } };
+// builder: from Chef Mealan's offer in Recipe builder, whose recipe opens again on the way back (DT402, 0.4.33)
+export type MealFrom = { tab: "home" | "plan" | "journey" | "builder"; slot?: { date: string; slotId: string; name: string; time: string } };
 // DT247 (0.3.96): the question a second photo asks: its dish, the meal before it and how long ago
 export type DishAsk = { dish: string; prev: string; minutes: number; dessertFirst: boolean; slotId: string; meal: string };
 

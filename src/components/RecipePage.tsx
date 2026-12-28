@@ -37,6 +37,8 @@ import { coverIsDrawn, isDrawnPhoto, TEST_MODELS } from "../covers";
 import { sig } from "../photos";
 import { CHEF_NAME } from "./Mark";
 import { partsOf, byParts } from "../parts";
+import { partInfo } from "../homeVersion";
+import { partTime } from "./HomeOffer";
 import { NutritionCard } from "./NutritionCard";
 import { iconFor } from "../icons";
 import { CarryBlock } from "./CarryBlock";
@@ -445,7 +447,7 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
               {stale && <StepsHint tone="warn">{w("recipe.stepsForEarlierFoods", { diff: diffLine(stale) })}</StepsHint>}
               {stale && draft && <div className="button-row"><button className="pill pill-small pill-primary" disabled={drafting === "working"} onClick={askDraft}>{w("recipe.writeThemAgain")}</button></div>}
               {meal.stepMarks && <small className="muted">{meal.stepsKitchen || w("recipe.chefStepsFromOriginal")}</small>}
-              <ol className="rp-steps">{own.map((x, k) => [partHead(meal.stepParts, k), <li key={k}><span>{k + 1}</span>
+              <ol className="rp-steps">{own.map((x, k) => [partHead(meal.stepParts, k, meal.home), <li key={k}><span>{k + 1}</span>
                 {/* DT281 (0.3.131, board Stories208): the number at the top left; to its right the step's photo, wide, then its words */}
                 <div className="rp-step-col"><StepPicWide pics={stepPicsOf(meal, x)} k={k} onOpen={(src) => { setPicked(src); requestAnimationFrame(() => document.querySelector(".rq-thumbs")?.scrollIntoView({ block: "center" })); }} />
                 <div className="rp-step-text">{stepParts(tempsIn(x), meal.items).map((p, j) => ("text" in p ? p.text : <b key={j} className={`st-amt${p.gone ? " gone" : ""}`}>{p.label}</b>))}<Mark m={meal.stepMarks?.[k]} /></div></div></li>])}</ol>
@@ -648,9 +650,11 @@ function Mark({ m }: { m?: StepMark }) {
 }
 
 // IM17: a heading where the steps move to another part: The base, The filling
-function partHead(parts: string[] | undefined, k: number) {
+// DT402 (0.4.33): in a home version the head is the part's name with about how long: French fries · About 45 min
+function partHead(parts: string[] | undefined, k: number, home?: Meal["home"]) {
   const pt = parts?.[k];
   if (!pt || (k > 0 && parts![k - 1] === pt)) return null;
+  const at = partInfo(home, pt); if (at) return <li key={`p${k}`} className="rp-step-part rp-step-home">{pt}{partTime(at) && <small> · {partTime(at)}</small>}</li>;
   return <li key={`p${k}`} className="rp-step-part">{w("recipe.partHead", { part: partLowV(pt) })}</li>;
 }
 

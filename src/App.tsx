@@ -157,6 +157,7 @@ import { bringMealsHome, emptiedAway, opensOnPlate, placeDish, placeEaten, place
 import { startNew, together, undoNew, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
+import { partsFollow } from "./homeVersion";
 import { closeRb, doneRbState, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
 import { waitingFor, seenWaiting, markWaitingSeen } from "./coachNotes";
@@ -352,7 +353,7 @@ export default function App() {
     [cookNow, setCookNow] = useState(false),
     [goalFocus, setGoalFocus] = useState<"formula" | null>(null),
     // after How was it (0.2.23, IM23c): the recipe the meal made or changed opens on Recipes, with one line for today
-    [landing, setLanding] = useState<{ id: string; line: string; title?: string; quiet?: boolean; back?: "recipes"; from?: import("./screens/api").MealFrom } | null>(null),
+    [landing, setLanding] = useState<{ id: string; line: string; title?: string; quiet?: boolean; back?: "recipes"; from?: import("./screens/api").MealFrom; member?: true } | null>(null),
     // R8 (0.2.31): a reload or a saved link on /my-recipes/<id> opens that recipe, once Back is ready
     // R8, choice A (Milan 02:38): the Recipes tab, tapped while a recipe is open, goes to the list
     [recipesHome, setRecipesHome] = useState(0),
@@ -2110,9 +2111,9 @@ export default function App() {
     const prev = prevPlate.current; prevPlate.current = state;
     // DT385 (0.4.20, model 3.10): the Plate has no steps; Recipe builder saves its recipe by itself. A swap between the two (Recipe
     // builder opened or left) is no change of mine: nothing ends and nothing is cleared
-    setState((s) => (!!prev.rb !== !!s.rb ? s : s.rb ? saveRb(s, new Date().toISOString(), uid) : endNotes(prev, newPlateParts(prev, s))));
+    setState((s) => (!!prev.rb !== !!s.rb ? s : s.rb ? saveRb(partsFollow(prev, s), new Date().toISOString(), uid) : endNotes(prev, newPlateParts(prev, s))));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt, state.stepPics]);
+  }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt, state.stepPics, state.home, state.stepParts]);
   // DT364 B: a door opens the Plate as Recipe builder, with the Steps card open. DT379 (0.4.14, AC7): at once, with no
   // question; the plate before is kept in My recipes as a Draft and the message says so
   // DT385 (0.4.20, board Stories340; model 3.10): every door opens Recipe builder, a screen of its own in Recipes; my plate waits
@@ -2123,9 +2124,9 @@ export default function App() {
     setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder");
   };
   // Make a recipe ›, the Recipe row at the end of the Plate: a copy of my plate in Recipe builder; the plate stays
-  const makeRecipe = (name: string, chef?: Pick<Meal, "kitchen" | "byChef">) => {
+  const makeRecipe = (name: string, chef?: Pick<Meal, "kitchen" | "byChef">, home?: { ate: boolean }) => {
     setCookNow(false);
-    setState((s) => openRbFromPlate(s, { now: new Date().toISOString(), newId: uid, name, chef }));
+    setState((s) => openRbFromPlate(s, { now: new Date().toISOString(), newId: uid, name, chef, home }));
     setRbKey((k) => k + 1); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("builder");
   };
   // DT363 (0.4.0): a start from Add a recipe. New recipe opens the empty Recipe builder on the Plate; Screenshot and Link go to
@@ -2723,7 +2724,7 @@ export default function App() {
     landing, clearLanding: () => setLanding(null),
     openFromPath: backReady ? recipeFromPath : null, clearOpenFromPath: () => setRecipeFromPath(null), recipesHome,
     landOnRecipe: (id: string, line: string, title?: string, back?: "recipes") => { setLanding({ id, line, title, ...(back ? { back } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
-    openMeal: (id: string, from: import("./screens/api").MealFrom) => { setLanding({ id, line: "", quiet: true, from }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
+    openMeal: (id: string, from: import("./screens/api").MealFrom, member?: boolean) => { setLanding({ id, line: "", quiet: true, from, ...(member ? { member: true as const } : {}) }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openRecipePage: (id: string) => { const own = stateRef.current.meals.find((m) => m.id === id); if (own && opensOnPlate(own)) { openMine({ meal: own }); return; } /* DT401: a meal has no page of its own */ setLanding({ id, line: "", quiet: true }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes"); },
     openBuilder, startRecipe, recipeStart, takeRecipeStart: () => setRecipeStart(null), makeRecipe, doneRb, rbOn: tab === "builder" && !!state.rb, prepareFromRb, deleteFromRb, rbDelete, takeRbDelete: () => setRbDelete(null),
     // DT379 (0.4.14, AC8 to AC12): a recipe onto the Plate: a plate of its own at once, the plate before kept, and Put them

@@ -16,6 +16,7 @@ import { foodsChanged } from "./recipeChange";
 import { dishNameFor, newNameFor } from "./recipeDiff";
 import { recipeHasPhotos, recipePhotosOf, withRecipePhotos } from "./photos";
 import { dishKey } from "./dishKey";
+import { closeUsed, followParts } from "./homeVersion";
 import { anotherDish, contentOf, sameContent, withBefore, withContent } from "./recipeCorrect";
 
 // rb: Recipe builder is open; plate: my plate, waiting. rbBack: what Recipe builder holds while it is not open (an overlay such
@@ -43,7 +44,8 @@ export function withChefCount(s: PilotState, kind?: string): PilotState {
   const foods = s.items.some((i) => i.grams > 0);
   if (!foods) return s.makes?.by === "chef" ? { ...s, makes: undefined } : s;
   if (s.makes && s.makes.n >= 1 && s.makes.by !== "chef") return s;
-  const n = chefCount(s.items, kind);
+  // DT402 (0.4.33, AC7): the raw foods weigh more than the plate did, and it still makes as many as before
+  const n = s.home?.at === "used" && s.home.n ? s.home.n : chefCount(s.items, kind);
   return s.makes?.by === "chef" && s.makes.n === n ? s : { ...s, makes: { n, unit: s.makes?.unit || "portions", by: "chef" } };
 }
 export const isChefCount = (m: { makes?: { by?: string } } | undefined) => m?.makes?.by === "chef";
@@ -66,7 +68,12 @@ export function openRb(s0: PilotState, m: Meal, b: Builder, x: { now: string; ne
   return { ...n, ...herbs, draftId: undefined, rb: { plate: waiting, at: x.now }, rbBack: undefined };
 }
 // Make a recipe ›: the plate's name, photo, foods and amounts, the first step open. A copy: the plate is not moved or changed
-export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => string; name: string; chef?: Pick<Meal, "kitchen" | "byChef"> }): PilotState {
+// home (DT402, 0.4.33): Chef Mealan is asked for a home version, once, as Recipe builder opens
+export function openRbFromPlate(s: PilotState, x: { now: string; newId: () => string; name: string; chef?: Pick<Meal, "kitchen" | "byChef">; home?: { ate: boolean } }): PilotState {
+  const n = rbFromPlate(s, x);
+  return x.home ? { ...n, home: { at: "ask", ...(x.home.ate ? { ate: true as const } : {}) } } : n;
+}
+function rbFromPlate(s: PilotState, x: { now: string; newId: () => string; name: string; chef?: Pick<Meal, "kitchen" | "byChef"> }): PilotState {
   const items = structuredClone(s.items).filter((i) => i.grams > 0).map((i) => ({ ...i, est: undefined, locked: false, dish: undefined }));
   const photo = s.platePhoto ?? (s.photo && s.photo.who !== "idea" && !s.photo.image.startsWith("pf:") ? s.photo.image : undefined);
   // a photo of one portion already said how many the plate makes (B152, 0.3.216): that count goes with the recipe, as Save it
@@ -111,6 +118,9 @@ export function saveRb(s0: PilotState, now: string, newId: () => string): PilotS
     if (s.cooking?.length) m.cooking = [...s.cooking];
     return { ...s, meals: [m, ...s.meals], builder: { ...b, recipeId: id, own: true } };
   }
+  // DT402 (0.4.33, AC26): a part I renamed in Edit parts takes its time and its steps along; a part with no food left loses them
+  const f = s.home?.parts ? followParts(target.items, s.items, s.home.parts, s.stepParts) : null;
+  if (f && (f.parts !== s.home!.parts || f.stepParts !== s.stepParts)) return saveRb({ ...s, home: { ...s.home!, parts: f.parts }, stepParts: f.stepParts }, now, newId);
   const m = recipeOfPlate(typing(s, b), target, auto); if (!m) return s;
   // a herb I took out here goes from the recipe; a list the screen let go of (another food) changes nothing in it
   if (s.cooking && !foodsDiffer(target.items, m.items)) m.cooking = s.cooking.length ? [...s.cooking] : undefined;
@@ -191,9 +201,10 @@ const amountsAsOpened = (m: Meal, was?: Ingredient[]): Meal => {
   return { ...m, items, portion: m.makes ? Math.max(1, Math.round(total / m.makes.n)) : total };
 };
 // a step's photos changed is a change too, and a tenth of a gram (recipeSig does not hold them)
-const picsSig = (m: Meal) => JSON.stringify([m.cooking ?? [], m.items.map((i) => Math.round(i.grams * 10)), (m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
+// DT402 (0.4.33): and the parts of the foods and of the steps, and the home version
+const picsSig = (m: Meal) => JSON.stringify([m.items.map((i) => i.part ?? ""), m.stepParts?.some(Boolean) ? m.stepParts : null, m.home ?? null, m.cooking ?? [], m.items.map((i) => Math.round(i.grams * 10)), (m.stepPicMeta ?? []).map((x) => x?.step ?? null), (m.stepPics ?? []).map((x) => (x ? `${x.length}:${x.slice(-24)}` : null))]);
 // R4: Update keeps the recipe's other parts; steps written anew drop the marks that belonged to the old ones
-const stepsFollow = (was: Meal, now: Meal): Meal => (JSON.stringify(was.steps ?? []) === JSON.stringify(now.steps ?? []) ? now : { ...now, stepMarks: undefined, moves: undefined, stepParts: undefined, stepsFor: undefined });
+const stepsFollow = (was: Meal, now: Meal): Meal => (JSON.stringify(was.steps ?? []) === JSON.stringify(now.steps ?? []) ? now : { ...now, stepMarks: undefined, moves: undefined, stepsFor: undefined });
 export const kindOf = (s: PilotState) => (s.builder?.recipeId ? s.meals.find((m) => m.id === s.builder!.recipeId)?.kind : undefined);
 
 // Leaving Recipe builder (Done, another tab, Chef Mealan or the menu over it): the recipe is saved, my plate is back. What the
@@ -207,7 +218,7 @@ export function closeRb(s0: PilotState, now: string, newId: () => string): Pilot
 }
 // Done: I am done with it, so a plate or a recipe kept as a Draft by 0.4.19 is a recipe of mine now, as Save to My recipes made it
 export function doneRbState(s0: PilotState, now: string, newId: () => string): PilotState {
-  const s = closeRb(s0, now, newId), id = s.rbBack?.id;
+  const s = closeRb(s0.home ? { ...s0, home: closeUsed(s0.home) } : s0, now, newId), id = s.rbBack?.id;
   return id && s.meals.some((m) => m.id === id && m.draft) ? { ...s, meals: s.meals.map((m) => { if (m.id !== id) return m; const { draft: _d, ...rest } = m; return rest as Meal; }) } : s;
 }
 // Recipe builder open again where it was (after an overlay or a reload)

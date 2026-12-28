@@ -65,6 +65,13 @@ const tag = (r: SharedRecipe) => (r.coverKind === "photo" ? (r.name ? w("members
 // the members' list is kept for a minute in the tab (RecipesScreen.loadMembers); a change of yours forgets it
 export const MEMBERS_CACHE = "chefmealan-members-list";
 export const forgetMembers = () => { try { sessionStorage.removeItem(MEMBERS_CACHE); } catch { /* nothing kept */ } };
+// the same list outside Recipes (DT402, 0.4.33): from the minute's cache, else asked once
+export async function membersList(uid: string): Promise<SharedRecipe[]> {
+  try { const c = JSON.parse(sessionStorage.getItem(MEMBERS_CACHE) ?? "null"); if (c && c.uid === uid && Date.now() - c.at < 60_000) return c.recipes ?? []; } catch { /* no cache */ }
+  const r = await fetch("/api/members"), d = await r.json().catch(() => ({})); if (!r.ok) return [];
+  try { sessionStorage.setItem(MEMBERS_CACHE, JSON.stringify({ at: Date.now(), uid, recipes: d.recipes ?? [], owner: Boolean(d.owner) })); } catch { /* no room */ }
+  return d.recipes ?? [];
+}
 // a shared recipe as the bar reads it (DT126, DT126c)
 export const rowOfShared = (r: SharedRecipe): RecipeRow => { const w = portionOf(r, null); return { id: r.id, title: r.title, foods: r.items.map((i) => i.food.name), steps: r.steps ?? [], kitchen: r.kitchen ?? null, source: "member", cook: r.name ?? "", at: r.sharedAt ?? "", made: r.made ?? 0, kcal: w.kcal || null, pd: w.pd }; };
 // the lead line of the members' group: your portion for the meal ahead (CO2)
@@ -92,7 +99,7 @@ export function MemberTile({ r, ahead, open }: { r: SharedRecipe; ahead: Ahead |
 }
 
 // CO3: a member's recipe at your portion; nothing here can be edited
-export function MemberPage({ r, ahead, p, owner, close, takeDown, toCook }: { r: SharedRecipe; ahead: Ahead | null; p: AppApi; owner: boolean; close: () => void; takeDown: () => void; toCook?: (name: string) => void }) {
+export function MemberPage({ r, ahead, p, owner, close, takeDown, toCook, backLabel }: { backLabel?: string; r: SharedRecipe; ahead: Ahead | null; p: AppApi; owner: boolean; close: () => void; takeDown: () => void; toCook?: (name: string) => void }) {
   useBack(true, close);
   useEffect(() => { log("members", { how: "open" }); }, [r.id]);
   const x = portionOf(r, ahead && !ahead.full ? ahead.kcal : null);
@@ -108,7 +115,7 @@ export function MemberPage({ r, ahead, p, owner, close, takeDown, toCook }: { r:
   const made = () => { if (counted.current || r.mine) return; counted.current = true; void fetch(`/api/members/${encodeURIComponent(r.id)}/made`, { method: "POST" }).catch(() => {}); };
   return (
     <div className="rq">
-      <button className="link rq-back" onClick={close}><ChevronLeft size={18} /> {w("members.members")}</button>
+      <button className="link rq-back" onClick={close}><ChevronLeft size={18} /> {backLabel ?? w("members.members")}</button>
       <h2 className="rq-name rq-name-fixed">{r.title}</h2>
       <small className="muted mb-by">{byLine(r)}{r.made ? ` ${w("members.byMembers")}` : ""}</small>
       {r.source && <small className="muted mb-by">{w("members.adaptedFrom", { source: r.source })}</small>}
