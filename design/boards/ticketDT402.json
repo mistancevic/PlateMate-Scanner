@@ -2,7 +2,7 @@
  "id": "DT402",
  "title": "Chef Mealan writes the raw foods for home",
  "short": "When a recipe starts from a cooked meal, Chef Mealan offers the raw foods to make it at home, and changes nothing until I say yes",
- "rel": "Two steps, each with its own Go. Step 1, 0.4.29: ten meals on the Evals page, answered by the real AI. Step 2, a later release: the offer in Recipe builder, only if I passed at least 9 of 10. No Go yet",
+ "rel": "Two steps, each with its own Go. Step 1, 0.4.29: ten meals on the Evals page, answered by the real AI. Step 2, a later release: the offer in Recipe builder, only if I passed at least 9 of 10. Step 1: Go 28 December 2026, 08:57, built as 0.4.29, merged into main",
  "story": "When I make a recipe from a cooked meal, one I ate out, at a friend's, or saw in a picture, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
  "ac": [
   {
