@@ -43,7 +43,7 @@
   {
    "id": "AC25",
    "title": "I see that he works",
-   "text": "Given I tapped Make a recipe, when he writes, then the page opens on the app's waiting card above Foods, it moves and counts the seconds, its three dots centred above the logo and at least 6 px from it, wherever the app uses this card, and after 20 it says it takes longer; I can work on; the offer, or his line that he could not, takes its place without a tap; if I am further down, the page does not move; a food I changed or removed meanwhile is not in the offer (2b, 2c, 7b)"
+   "text": "Given I tapped Make a recipe, when he writes, then the page opens on the app's waiting card above Foods, it moves and counts the seconds, its three dots centred above the logo and at least 6 px from it, wherever the app uses this card, and after 20 it says it takes longer; the offer, or his line that he could not, takes its place without a tap; if I am further down, the page does not move; a food I changed or removed meanwhile is not in the offer (2b, 2c, 7b)"
   },
   {
    "id": "AC2",
@@ -58,7 +58,17 @@
   {
    "id": "AC3",
    "title": "I take it",
-   "text": "Given his offer, when I tap Use these foods, then each food marked I make it is replaced in its place by its raw foods, the others stay, and one line says so (2d)"
+   "text": "Given his offer, when I tap Use these foods, then each food marked I make it is replaced by its raw foods, the ready ones stay, one line says so, and every food of the offer is a part with its name (2d)"
+  },
+  {
+   "id": "AC26",
+   "title": "The parts are not lost",
+   "text": "Given I used his foods, when I look at Foods, Steps or My recipe, also after I closed the app, then the parts are there with about how long, and in Foods how; a part I rename, regroup or empty in Edit parts takes its line along or loses it; a meal of one food has no parts, its line stands under Foods (2d to 2h, 3c, 5d, 9c)"
+  },
+  {
+   "id": "AC27",
+   "title": "No advice against himself",
+   "text": "Given raw foods he wrote, when Recipe builder looks at the foods, then nothing says that one of them is an ingredient and should be taken out (2d)"
   },
   {
    "id": "AC4",
@@ -73,7 +83,7 @@
   {
    "id": "AC19",
    "title": "Everything from scratch",
-   "text": "Given a food that starts on It's ready, when I tap I make it and then Use these foods, then its raw foods are in Foods too, and the same raw food from two foods is one food (9a to 9c)"
+   "text": "Given a food that starts on It's ready, when I tap I make it and then Use these foods, then its raw foods are in its part; the same raw food in two parts stays twice, each with its own amount (9a to 9c)"
   },
   {
    "id": "AC6",
@@ -98,7 +108,7 @@
   {
    "id": "AC10",
    "title": "The steps",
-   "text": "Given the raw foods, when I tap Draft the steps, then the steps are written for the raw foods; the button carries the chef's hat (2e, 2f)"
+   "text": "Given the raw foods, when I tap Draft the steps, then the steps are written for the raw foods, part by part, each part with its name and time above its steps; I can change them as today; the button carries the chef's hat (2e, 2f)"
   },
   {
    "id": "AC11",
@@ -147,7 +157,7 @@
   "The app checks his weights before they show: raw meat 1.2 to 1.5 times the cooked weight, rice and pasta 0.3 to 0.5. Outside that, he is asked once more, and then the food stays as it is.",
   "The app takes the values of the raw foods from its own food table, first from my foods. Energy and protein are calculated from them.",
   "His block is the app's own (his line with the hat). I make it and It's ready are answers, so they are chips (D6). ✕ top right, the action at the right. The row Raw foods is the empty block of D16.",
-  "Coach Milan, 28 December, 22:54: when the app works and I wait, show that work is in progress. 23:02: the moving logo and the three dots are not aligned.",
+  "Coach Milan, 28 December, 22:54: when the app works and I wait, show that work is in progress. 23:02: the moving logo and the three dots are not aligned. 23:07: the parts, their time and their method are lost after 2c. 23:07: You can work on is unclear, taken out.",
   "Coach Milan, 28 December, 22:39 to 22:43: the method helps to decide whether to make it or not; one answer for the foods with method and time, a second one for the full steps.",
   "Coach Milan, 28 December, 11:17 and 20:47: a restaurant meal is their chef's recipe, at home it is a home version; look in Recipes first; ćevapi have many recipes. Agreed at 20:49: a home version by name, one line when I have the dish; other ways stay with Find ideas.",
   "Claude cannot reach the AI from his computer. The weights and the text of the offer on this board are examples he wrote, not answers of Chef Mealan.",

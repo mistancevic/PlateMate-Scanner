@@ -21,6 +21,8 @@ t.card(tk["title"], [
   ("A home version", "A restaurant meal is that chef's recipe, and nobody can read it from the plate. Ćevapi have many recipes, by country, region and cook. So he writes one simple home version to start from, and says so. He does not say it is the right one."),
   ("First my own recipes", "When the same dish is in Recipes, one line stands first: mine, then my coach's, then the members'. The app finds it by the name and the main food, without the AI. No match, no line."),
   ("How much work it is", "Under each food: about how long, and how, in a few words. It shows on a ready food too, so 2 hours for a bun help me to choose. It comes in the same answer as the foods. The full steps stay a second question, asked only with Draft the steps, and only for what I make."),
+  ("The parts stay", "The offer has parts: patty, fries, bun. Foods, Steps and My recipe keep them, with the time and the method. The app has parts already (Edit parts); new is that the offer fills them, that Steps show them, and the line with the time. A food that is ready is a part too, and says It's ready. A meal of one food, like a soup, has no parts: its line stands under the word Foods."),
+  ("No advice against himself", "Today Recipe builder says about a food like pepper or oil: it is an ingredient, take it out. The raw foods he wrote himself, he does not question."),
   ("While he works", "It took 7 to 11 seconds on Preview. The app's own waiting card shows it, the one from Draft the steps: his hat moves, a bar runs, the seconds count; after 20 seconds it says that it takes longer than usual. The three dots stand above the logo now and never touch it, everywhere the app uses this card. The page opens on it. Then the offer comes in the same place, without a tap. If I am further down by then, the page stays where I am."),
   ("How he knows", "By the food, not by the place. A restaurant, a friend's kitchen or a picture from the internet: he looks at each food." + table(["The food", "What he does", "Example"], [
     ["I can make it at home", "writes what goes in raw, and I choose: I make it, or It's ready", "patty, fries, cooked rice, soup, and also bun, bread, ajvar"],
@@ -42,7 +44,7 @@ t.card(tk["title"], [
   ("When he is wrong", "Each food in the offer has two answers: I make it, or It's ready. Ready can be bought, frozen, left over, or made by somebody else. He does not ask which."),
   ("The weights", "Meat and potatoes lose water in the pan, rice takes it in. He writes the raw weight for the same portion: 150 g of patty is 200 g of mince, 180 g of cooked rice is 65 g of dry rice."),
   ("The product model", "No change. It builds on R1 (the meal I ate never changes, the recipe is what I make from now on), R4 and R10 (the Chef makes the food)."),
-  ("New words", "A home version, to start from. What you ate stays as it was. You have it in Recipes. About 15 min. About 2 hours. I make it. It's ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. Writing a home version. You can work on. Taking longer than usual. Still on it (in the app today, in English only). I could not write the raw foods now. Your foods are as they were."),
+  ("New words", "A home version, to start from. What you ate stays as it was. You have it in Recipes. About 15 min. About 2 hours. I make it. It's ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. Writing a home version. Taking longer than usual. Still on it (in the app today, in English only). I could not write the raw foods now. Your foods are as they were."),
   ("What goes away", "Nothing."),
   ("Not in this ticket", "Other ways to make the dish: Find ideas on the Plate does that. A chef's or a grandmother's own recipe: it comes from a link or a screenshot, as today. DT322, where I ate it, for the read of a photo. DT400, a recipe changed for one meal. Raw foods for a recipe I made before: its foods change in Edit recipe, as today."),
 ])
@@ -64,19 +66,19 @@ y = t.row(y, 8, "I test his answers, on Preview", "", [
 y = t.band(y, "Step 2, new, flow 1: I take the raw foods", 8)
 y = t.row(y, 2, "From the burger I ate to my recipe", "", [
   ("a", "n-2a", "The burger I ate", "same", "On the Plate, its end. I tap Make a recipe."),
-  ("b", "n-2b", "Recipe builder", "new", N + "the page opens on his card: hat and bar move, seconds count. I tap nothing, I can work on."),
+  ("b", "n-2b", "Recipe builder", "new", N + "the page opens on his card. Hat and bar move, the seconds count. I tap nothing."),
   ("c", "n-2c", "His offer", "new", N + "his offer takes the place of the card. Each food says how long and how. I tap Use these foods."),
-  ("d", "n-2d", "Foods, for home", "new", N + "the raw foods are in. Undo brings the old ones back. It still makes one serving. I scroll down."),
-  ("e", "n-2e", "Steps", "new", N + "the chef's hat on Draft the steps, because he does it (D11). I tap it."),
-  ("f", "n-2f", "His steps", "same", "Written for the raw foods. I scroll down and tap Done."),
+  ("d", "n-2d", "Foods, for home", "new", N + "the raw foods, in the same parts, each with its time and method. Undo brings the old ones back. I scroll."),
+  ("e", "n-2e", "Steps", "new", N + "the foods to tap stand in their parts too, with the time. The hat on Draft the steps. I tap it."),
+  ("f", "n-2f", "His steps", "new", N + "part by part, the longest first. I can change each step. I scroll and tap Done."),
   ("g", "n-2g", "My recipe", "same", "On paper, until I cook it. I scroll down."),
-  ("h", "n-2h", "My recipe, its end", "same", "Friday's burger is still 380 g, as I ate it.")],
+  ("h", "n-2h", "My recipe, its end", "new", N + "the steps keep their parts and times. Friday's burger is still 380 g, as I ate it.")],
   ["Make a recipe", "by itself", "Use these foods", "I scroll", "Draft the steps", "Done", "I scroll"])
 y = t.band(y, "Step 2, new, flow 2: I take a part, or nothing", 8)
 ROW3 = y; y = t.row(y, 3, "One food stays: my patty is ready", "", [
   ("a", "n-3a", "His offer", "new", "I have patties in the freezer. I tap It's ready."),
   ("b", "n-3b", "His offer", "new", N + "the patty stays, and its raw foods close. I make it brings them back. I tap Use these foods."),
-  ("c", "n-3c", "Foods, for home", "new", "The patty as it was. The fries from raw potatoes and oil.")],
+  ("c", "n-3c", "Foods, for home", "new", "Three parts. The patty is ready, as it was. The fries from raw potatoes and oil.")],
   ["It's ready", "Use these foods"])
 y1 = y; GN.SX += 1400; y0 = ROW3; y = t.row(y0, 4, "I leave it", "", [
   ("a", "n-4a", "His offer", "new", "Not now. I tap ✕."),
@@ -94,7 +96,7 @@ ROW5 = y; y = t.row(y, 5, "A meal I never ate", "", [
 y1 = y; D5 = t.X(5) - t.X(0); GN.SX += D5; y = t.row(ROW5, 9, "I bake the bun too", "", [
   ("a", "n-9a", "His offer", "new", "It says about 2 hours. I have time today, so I tap I make it."),
   ("b", "n-9b", "His offer", "new", N + "its raw foods open: flour, oil and yeast. Water goes into the steps. I scroll and tap Use these foods."),
-  ("c", "n-9c", "Foods, for home", "new", "The whole burger from raw foods. The oil of the bun and the fries is one food.")],
+  ("c", "n-9c", "Foods, for home", "new", "The whole burger from raw foods, in its parts. The bun has its own oil, the fries have theirs.")],
   ["I make it", "Use these foods"])
 GN.SX -= D5; y = max(y, y1)
 y = t.band(y, "Step 2, new, cases: nothing to write, the dish is in Recipes already, and no answer", 8)
@@ -114,6 +116,9 @@ GN.SX -= D10; y1 = max(y, y1); D7 = t.X(5) - t.X(0); GN.SX += D7; y = t.row(ROW6
 GN.SX -= D7; y = max(y, y1)
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1500")) + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Two steps, two releases. Step 1 is built, 0.4.29 to 0.4.31, and 9 of 10 passed. Step 2 needs its own Go.</div>')
+# step 1 is built: its criteria stand in one row here, in full in ticketDT402.json
+DONE = ("AC14", "AC15", "AC16", "AC17", "AC18", "AC20")
+tk = {**tk, "ac": [{"id": "Step 1", "title": "Built, 0.4.29 to 0.4.31", "text": "Given ten meals on the Evals page, when the real AI answered and I judged, then 9 of 10 passed on 28 December, 22:36 (AC14 to AC18 and AC20, row 8)"}] + [a for a in tk["ac"] if a["id"] not in DONE]}
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "DT402 " + tk["title"],
   "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: step 1 Middle, step 2 Full. Step 1 is built as 0.4.29, the rule for bread as 0.4.30. Yeast and spices are in 0.4.31. 9 of 10 passed on 28 December. Step 2 waits for a Go.",
