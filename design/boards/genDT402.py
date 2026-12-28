@@ -111,8 +111,8 @@ GN.SX -= D10; y1 = max(y, y1); D7 = t.X(5) - t.X(0); GN.SX += D7; y = t.row(ROW6
   ["Make a recipe", "Try again"])
 GN.SX -= D7; y = max(y, y1)
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1500")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Two steps, two releases. Step 1 is built, 0.4.29 and 0.4.30. New: yeast and spices, AC20, needs a Go. Step 2 needs 9 of 10 and its own Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Two steps, two releases. Step 1 is built, 0.4.29 to 0.4.31. Step 2 needs 9 of 10 and its own Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "DT402 " + tk["title"],
-  "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: step 1 Middle, step 2 Full. Step 1 is built as 0.4.29, the rule for bread as 0.4.30. Yeast and spices (AC20) wait for a Go, step 2 waits for the ten answers.",
+  "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: step 1 Middle, step 2 Full. Step 1 is built as 0.4.29, the rule for bread as 0.4.30. Yeast and spices are in 0.4.31. Step 2 waits for the ten answers.",
   W, end + 20, legend("Left: the rule. Right: as it is, then the new flows. Bottom: the criteria."))
