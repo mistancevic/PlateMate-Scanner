@@ -1,0 +1,47 @@
+{
+ "id": "DT403",
+ "title": "In the blue blocks, the action stands under the words",
+ "short": "The words of a blue block get the full width, and its action stands under them, on the right",
+ "rel": "One small release, before DT402 step 2",
+ "story": "When I read a blue block like Recipe or Plan, I want its words on the full width and the action under them, on the right, so that no line breaks in the middle and I see at once what I can do.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Under the words",
+   "text": "Given a block with an action in words (Plan it, Make a recipe, Open, Answer), when I see it, then its name and its line stand on the full width, and the action stands under them, on the right (2a to 2e)"
+  },
+  {
+   "id": "AC2",
+   "title": "The same everywhere",
+   "text": "Given the same block on another page, when I see it there, then it looks the same (2a and 2c)"
+  },
+  {
+   "id": "AC3",
+   "title": "The tap stays",
+   "text": "Given a block, when I tap anywhere on it, then the same opens as today; the action itself is 44 px high for a finger and is reached by the keyboard"
+  },
+  {
+   "id": "AC4",
+   "title": "Languages",
+   "text": "Given German or Srpski on a phone of 360 px, when I see the blocks, then nothing is cut, and the line of Recipe takes two lines at most (4a to 4c, 6a, 6b)"
+  },
+  {
+   "id": "AC5",
+   "title": "The pen stays",
+   "text": "Given a block that is filled and has the pen, like Plan with a day, when I see it, then the pen stands at the top right, as today"
+  }
+ ],
+ "checks": "Light: the unit tests, the build, a new walkthrough for AC1 to AC5 in three languages at 390 and 360 px, and the walkthroughs that read these blocks. No words change, nothing stored changes.",
+ "unchanged": [
+  "All words.",
+  "What a tap opens.",
+  "The filled Plan block and the filled How was it, with the pen.",
+  "The rows of foods, and Add a photo."
+ ],
+ "details": [
+  "Coach Milan, 28 December, 23:45: why is the action in blue blocks in line with the description and not below, so nothing is broken? 23:53: 5b has the same issue. 23:55: this ticket first, then go with DT402.",
+  "Measured at 360 px: in German the line of Recipe takes 4 lines today and 2 then; in Srpski 3 and 2. In English at 390 px 2 and 1.",
+  "A block with one line gets about 34 px higher, 98 in place of 64; German Recipe stays about as high, 115 in place of 110.",
+  "The code: src/index.css only, for .plan-block.is-empty and .recipe-row. DT402 uses the same look for Home version and for You have it in Recipes."
+ ]
+}
