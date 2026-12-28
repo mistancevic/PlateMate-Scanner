@@ -61,7 +61,8 @@ const ate = { id: "fb1", status: "eaten", createdAt: "2026-11-13T18:40:00.000Z",
   await hold(p, { items: it(RAW, "r") }); await at(p, "w-1c", ".foods-row"); await p.context().close();
   // ---- 2: I take the raw foods ----
   p = await toEaten(); await mark(p.locator(".recipe-row"), TAPIN); await at(p, "n-2a", ".recipe-row", 0, 330); await clear(p); await make(p);
-  await block(p, `<div class="chef-line" style="gap:8px;padding:12px">${who("")}<span>I look at your foods, to write what you need raw at home.</span></div>`); await at(p, "n-2b", ".x-raw", 330);
+  // the wait is the app's own card (ThinkingCard, DT148): the hat steams, the bar runs, the seconds count. Recipe builder opens on it: at its top the card would be half hidden (Coach Milan, 28 December, 22:54)
+  await block(p, `<div class="card thinking-card" role="status"><div class="thinking-hat"><img src="/icon.svg" alt=""><span class="thinking-steam"><i style="opacity:.9"></i><i style="opacity:.6"></i><i style="opacity:.3"></i></span></div><div class="thinking-text"><b>Writing a home version</b><small class="muted">You can work on · 4 s</small><div class="thinking-bar"><i></i></div></div></div>`); await at(p, "n-2b", ".x-raw", 330);
   await block(p, BURGER()); await mark(p.locator(".x-raw .x-go"), TAP); await at(p, "n-2c", ".x-raw", 90, 0, 940); await clear(p);
   await hold(p, { items: it(RAW, "r") }); await block(p, `<div class="chef-line" style="gap:8px;padding:12px">${who()}<span>These foods are for home now. What you ate stays as it was.</span>${right("Undo", "")}</div>`); await at(p, "n-2d", ".x-raw");
   const draft = p.locator(".ps-draft").first(), hat = await HAT(p); const hatOn = () => draft.evaluate((e, [hat, NEW3]) => { if (!e.querySelector("svg")) e.innerHTML = hat + " " + e.textContent; e.style.cssText += ";display:inline-flex;align-items:center;gap:6px;" + NEW3; }, [hat, NEW3]);
