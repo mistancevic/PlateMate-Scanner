@@ -97,6 +97,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 ## State, 28 December 2026, 21:55 (DT402 step 1: 0.4.31 is merged into main; all ten meals are asked and judged again)
 
+- 28 December, 23:00: 9 of 10 passed on Preview (R06 failed: about 330 kcal for a soup of about 230). Step 2 is fully drawn on Stories352 and waits for its Go: rows 2 to 7, 9, 10, plus screen 8d. New since: under each food about how long and how, in the same answer (AC23); the calories of each food go to the AI (AC7); all ten meals again with an eighth check, method and time, and Saved under the words (AC24, rule 4). /api/raw-foods has to open for everyone in step 2.
 - 0.4.31 (DT402 AC20), merge 2e85b362b5, Go 28 December, 21:42, for screen 8 only. The instruction of /api/raw-foods asks for a simple, fair home version, with yeast, spices, herbs and garlic by name, and about twice the weight in raw potatoes for fries. A seventh check: yeast and spices are there (needs in the cases). Fries need at least 265 g of potatoes for 150 g.
 - Found on the way: cleanRawFoods rounded half a gram to 0 and dropped the food, so a small amount of yeast or pepper could get lost. It is kept as 1 g now.
 - All ten meals carry rule 3: older answers say not run and are not counted; they stay stored until the next run.

@@ -20,6 +20,7 @@ t.card(tk["title"], [
   ("The rule", "Chef Mealan <b>offers</b>, I decide. Nothing changes until I tap Use these foods."),
   ("A home version", "A restaurant meal is that chef's recipe, and nobody can read it from the plate. Ćevapi have many recipes, by country, region and cook. So he writes one simple home version to start from, and says so. He does not say it is the right one."),
   ("First my own recipes", "When the same dish is in Recipes, one line stands first: mine, then my coach's, then the members'. The app finds it by the name and the main food, without the AI. No match, no line."),
+  ("How much work it is", "Under each food: about how long, and how, in a few words. It shows on a ready food too, so 2 hours for a bun help me to choose. It comes in the same answer as the foods. The full steps stay a second question, asked only with Draft the steps, and only for what I make."),
   ("How he knows", "By the food, not by the place. A restaurant, a friend's kitchen or a picture from the internet: he looks at each food." + table(["The food", "What he does", "Example"], [
     ["I can make it at home", "writes what goes in raw, and I choose: I make it, or It's ready", "patty, fries, cooked rice, soup, and also bun, bread, ajvar"],
     ["Raw", "it stays, no question", "eggs, onion, potatoes"],
@@ -40,7 +41,7 @@ t.card(tk["title"], [
   ("When he is wrong", "Each food in the offer has two answers: I make it, or It's ready. Ready can be bought, frozen, left over, or made by somebody else. He does not ask which."),
   ("The weights", "Meat and potatoes lose water in the pan, rice takes it in. He writes the raw weight for the same portion: 150 g of patty is 200 g of mince, 180 g of cooked rice is 65 g of dry rice."),
   ("The product model", "No change. It builds on R1 (the meal I ate never changes, the recipe is what I make from now on), R4 and R10 (the Chef makes the food)."),
-  ("New words", "A home version, to start from. What you ate stays as it was. You have it in Recipes. I make it. It's ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. I look at your foods, to write what you need raw at home. I could not write the raw foods now. Your foods are as they were."),
+  ("New words", "A home version, to start from. What you ate stays as it was. You have it in Recipes. About 15 min. About 2 hours. I make it. It's ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. I look at your foods, to write what you need raw at home. I could not write the raw foods now. Your foods are as they were."),
   ("What goes away", "Nothing."),
   ("Not in this ticket", "Other ways to make the dish: Find ideas on the Plate does that. A chef's or a grandmother's own recipe: it comes from a link or a screenshot, as today. DT322, where I ate it, for the read of a photo. DT400, a recipe changed for one meal. Raw foods for a recipe I made before: its foods change in Edit recipe, as today."),
 ])
@@ -56,14 +57,14 @@ y = t.row(y, 8, "I test his answers, on Preview", "", [
   ("a", "n-8a", "Menu", "same", "I tap Evals."),
   ("b", "n-8b", "Evals", "new", N + "raw foods, with ten meals. I tap Run 10, and the real AI answers."),
   ("c", "n-8c", "Evals, after the run", "new", "The app has checked each answer by itself. I tap the burger."),
-  ("d", "n-8d", "One answer", "new", N + "what he wrote, now also for the bun, and the seven checks. Is it a fair home version? I tap Pass."),
+  ("d", "n-8d", "One answer", "new", N + "method and time under each food, eight checks, and Saved under my words. A fair home version? I tap Pass."),
   ("e", "n-8e", "All ten judged", "new", N + "one line counts my answers. 9 of 10 is enough for step 2.")],
   ["Evals", "Run 10", "Burger and fries", "Pass, then the next nine"])
 y = t.band(y, "Step 2, new, flow 1: I take the raw foods", 8)
 y = t.row(y, 2, "From the burger I ate to my recipe", "", [
   ("a", "n-2a", "The burger I ate", "same", "On the Plate, its end. I tap Make a recipe."),
   ("b", "n-2b", "Recipe builder", "new", N + "he says what he is doing. I can work on while he does."),
-  ("c", "n-2c", "His offer", "new", N + "raw foods for patty and fries. The bun starts on ready. Foods below did not change. I tap Use these foods."),
+  ("c", "n-2c", "His offer", "new", N + "each food says how long and how. The bun, 2 hours, starts on ready. I tap Use these foods."),
   ("d", "n-2d", "Foods, for home", "new", N + "the raw foods are in. Undo brings the old ones back. It still makes one serving. I scroll down."),
   ("e", "n-2e", "Steps", "new", N + "the chef's hat on Draft the steps, because he does it (D11). I tap it."),
   ("f", "n-2f", "His steps", "same", "Written for the raw foods. I scroll down and tap Done."),
@@ -90,7 +91,7 @@ ROW5 = y; y = t.row(y, 5, "A meal I never ate", "", [
   ("d", "n-5c", "Foods, for home", "new", "The same line, without What you ate: I did not eat it.")],
   ["I scroll", "Make a recipe", "Use these foods"])
 y1 = y; D5 = t.X(5) - t.X(0); GN.SX += D5; y = t.row(ROW5, 9, "I bake the bun too", "", [
-  ("a", "n-9a", "His offer", "new", "The bun starts on It's ready. I want to bake it. I tap I make it."),
+  ("a", "n-9a", "His offer", "new", "It says about 2 hours. I have time today, so I tap I make it."),
   ("b", "n-9b", "His offer", "new", N + "its raw foods open: flour, oil and yeast. Water goes into the steps. I scroll and tap Use these foods."),
   ("c", "n-9c", "Foods, for home", "new", "The whole burger from raw foods. The oil of the bun and the fries is one food.")],
   ["I make it", "Use these foods"])
@@ -111,8 +112,8 @@ GN.SX -= D10; y1 = max(y, y1); D7 = t.X(5) - t.X(0); GN.SX += D7; y = t.row(ROW6
   ["Make a recipe", "Try again"])
 GN.SX -= D7; y = max(y, y1)
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1500")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Two steps, two releases. Step 1 is built, 0.4.29 to 0.4.31. Step 2 needs 9 of 10 and its own Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Two steps, two releases. Step 1 is built, 0.4.29 to 0.4.31, and 9 of 10 passed. Step 2 needs its own Go.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "DT402 " + tk["title"],
-  "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: step 1 Middle, step 2 Full. Step 1 is built as 0.4.29, the rule for bread as 0.4.30. Yeast and spices are in 0.4.31. Step 2 waits for the ten answers.",
+  "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: step 1 Middle, step 2 Full. Step 1 is built as 0.4.29, the rule for bread as 0.4.30. Yeast and spices are in 0.4.31. 9 of 10 passed on 28 December. Step 2 waits for a Go.",
   W, end + 20, legend("Left: the rule. Right: as it is, then the new flows. Bottom: the criteria."))
