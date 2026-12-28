@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.32",
     "0.4.31",
     "0.4.30",
     "0.4.29",
@@ -434,11 +435,12 @@
       "id": "DT402",
       "title": "Chef Mealan writes the raw foods for home",
       "epic": "plate",
-      "state": "next",
-      "where": "To do",
+      "state": "progress",
+      "where": "In progress",
       "story": "When I make a recipe from a cooked meal, one I ate out, at a friend's, or saw in a picture, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
       "why": "Coach Milan, 27 December 2026, 20:44: at home the burger patty is made from raw meat and spices, it cannot be like in the restaurant. 20:57: prepare the ticket. Today Make a recipe copies the foods as I ate them, and I change them one by one (DT401, 5e).",
       "open": [
+        "Go on step 2, everything drawn on the board, 29 December 2026, 00:04 (Coach Milan). Checks Full.",
         "Coach Milan, 28 December 2026, 23:55: In that case after that separate ticket, go with dt402. So step 2 comes right after DT403.",
         "Coach Milan, 28 December 2026, 22:54 to 23:07: show that he works (2b, AC25), the dots above the logo, You can work on taken out, and the parts with their time and method are kept in Foods, Steps and My recipe (AC26). Drawn. No Go on step 2 yet.",
         "28 December 2026, 22:36: Coach Milan passed 9 of 10 answers of 0.4.31; R06, Lentil soup, failed: too many lentils (he gets no calories). 22:39 to 22:43: method and time under each food in the offer, in the same answer as the foods; the full steps stay a second question (Draft the steps). Drawn: AC23, AC24 (Evals: all ten again, an eighth check, Saved), calories sent for each food (AC7). No Go on step 2 yet.",
@@ -451,22 +453,24 @@
         "Drawn 28 December 2026 on 0.4.28, board Stories352. Scope agreed 07:30 (Coach Milan): Chef Mealan offers, nothing changes until I say yes. He goes by the food, not by the place.",
         "Raw foods can raise Chef Mealan's count of servings, because they weigh more: the count has to stay."
       ],
-      "step": "Next, after DT403",
+      "step": "Step 2 is being built, 0.4.33",
       "board": "Stories352"
     },
     {
       "id": "DT403",
       "title": "In the blue blocks, the action stands under the words",
       "epic": "plate",
-      "state": "progress",
+      "state": "done",
       "story": "When I read a blue block like Recipe or Plan, I want its words on the full width and the action under them, on the right, so that no line breaks in the middle and I see at once what I can do.",
       "why": "Coach Milan, 28 December 2026, 23:45, on DT402's 4b: why is the action in line with the description and not below, so nothing is broken? 23:53: 5b has the same issue. Design rule D16 puts the action beside the words.",
       "open": [
+        "Go 29 December 2026, 00:04 (Coach Milan). Built as 0.4.32 (merge 7e5ac1a88f): src/index.css only, rule D16 with its new text. Checks Light, 14 of 14 walkthroughs. New walkthrough: dt403-action-under-words.",
         "Drawn 29 December 2026 (Stories353): five blocks as they are and new, German and Srpski at 360 px, D16 with its new text. Checks Light. Coach Milan, 28 December, 23:55: this ticket first, then go with DT402."
       ],
-      "where": "In progress",
-      "step": "Waits for your Go",
-      "board": "Stories353"
+      "where": "Done",
+      "step": "Merged, 0.4.32",
+      "board": "Stories353",
+      "version": "0.4.32"
     },
     {
       "id": "DT400",

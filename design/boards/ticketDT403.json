@@ -2,7 +2,7 @@
  "id": "DT403",
  "title": "In the blue blocks, the action stands under the words",
  "short": "The words of a blue block get the full width, and its action stands under them, on the right",
- "rel": "One small release, before DT402 step 2",
+ "rel": "Go 29 December 2026, 00:04. Built as 0.4.32, merged into main",
  "story": "When I read a blue block like Recipe or Plan, I want its words on the full width and the action under them, on the right, so that no line breaks in the middle and I see at once what I can do.",
  "ac": [
   {

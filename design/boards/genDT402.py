@@ -115,11 +115,11 @@ GN.SX -= D10; y1 = max(y, y1); D7 = t.X(5) - t.X(0); GN.SX += D7; y = t.row(ROW6
   ["Make a recipe", "Try again"])
 GN.SX -= D7; y = max(y, y1)
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1500")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Two steps, two releases. Step 1 is built, 0.4.29 to 0.4.31, and 9 of 10 passed. Step 2 needs its own Go.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. Two steps, two releases. Step 1 is built, 0.4.29 to 0.4.31, and 9 of 10 passed. Step 2: Go 29 December, being built.</div>')
 # step 1 is built: its criteria stand in one row here, in full in ticketDT402.json
 DONE = ("AC14", "AC15", "AC16", "AC17", "AC18", "AC20")
 tk = {**tk, "ac": [{"id": "Step 1", "title": "Built, 0.4.29 to 0.4.31", "text": "Given ten meals on the Evals page, when the real AI answered and I judged, then 9 of 10 passed on 28 December, 22:36 (AC14 to AC18 and AC20, row 8)"}] + [a for a in tk["ac"] if a["id"] not in DONE]}
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "DT402 " + tk["title"],
-  "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: step 1 Middle, step 2 Full. Step 1 is built as 0.4.29, the rule for bread as 0.4.30. Yeast and spices are in 0.4.31. 9 of 10 passed on 28 December. Step 2 waits for a Go.",
+  "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: step 1 Middle, step 2 Full. Step 1 is built as 0.4.29, the rule for bread as 0.4.30. Yeast and spices are in 0.4.31. 9 of 10 passed on 28 December. Step 2 is being built.",
   W, end + 20, legend("Left: the rule. Right: as it is, then the new flows. Bottom: the criteria."))
