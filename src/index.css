@@ -4171,3 +4171,9 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .recipe-row .rr-title { display: block; font-size: var(--fs-small); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .recipe-row .rr-meal { font-size: var(--fs-body); font-weight: 900; color: var(--ink); }
 .recipe-row .recipe-row-go { flex: none; min-height: 44px; padding: 0; border: 0; background: none; display: inline-flex; align-items: center; font: inherit; font-size: var(--fs-body); font-weight: 900; color: var(--brand-text); white-space: nowrap; cursor: pointer; }
+
+/* DT403 (0.4.32, board Stories353; design rule D16; Coach Milan, Go 29 December 2026, 00:04): in every block with an action in words,
+   the words take the full width and the action stands under them, alone on its row, on the right. A block with the pen stays as it was */
+.plan-line.meal-line.plan-block.is-empty, .recipe-row { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 14px 2px; }
+.recipe-row.rr-set { padding: 12px 14px 2px; }
+.plan-line.meal-line.plan-block.is-empty .plan-block-go, .recipe-row .recipe-row-go { align-self: flex-end; }
