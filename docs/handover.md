@@ -97,6 +97,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 ## State, 28 December 2026, 11:00 (DT402 step 1: 0.4.30 is merged into main; three of the ten meals are asked again)
 
+- 28 December, 21:00: DT402 is a home version now, drawn on Stories352, waits for a Go on AC20: yeast and spices by name, about twice the weight in raw potatoes for fries, two checks, and all ten meals asked and judged again (raise rule on every case in evals/raw-foods-cases.json). The question for each meal: is it a fair home version to start from? His first real answers (0.4.30): R04 good; R01 no yeast, no spices, 220 g potatoes; R10 good meat, no yeast in the flatbread. Step 2 gained AC21 (one line when the dish is in Recipes, by code) and AC22 (the words A home version). Other ways to make a dish stay with Find ideas (/api/crave).
 - 0.4.30 (DT402 AC18), merge 0f17e853ef, Go 28 December, 10:49. The instruction of /api/raw-foods has a new kind, ready: bread, a bun, ajvar get raw foods too. cleanRawFoods gives start: make (I make it) or ready (It's ready). A sixth check: the usual answer is chosen.
 - R01, R07 and R10 carry rule 2: an answer of 0.4.29 for them says not run and is not counted (it stays stored until the next run). The other seven keep their marks, and Run asks only the meals without an answer.
 - Checks Middle: 1,028 unit tests, build, 12 walkthroughs. The AI is a stand-in there. More to write can take longer: the burger took 9.4 s in 0.4.29, the limit is 15.

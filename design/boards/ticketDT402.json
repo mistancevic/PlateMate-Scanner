@@ -2,7 +2,7 @@
  "id": "DT402",
  "title": "Chef Mealan writes the raw foods for home",
  "short": "When a recipe starts from a cooked meal, Chef Mealan offers the raw foods to make it at home, and changes nothing until I say yes",
- "rel": "Two steps, each with its own Go. Step 1, 0.4.29: ten meals on the Evals page, answered by the real AI. Step 2, a later release: the offer in Recipe builder, only if I passed at least 9 of 10. Step 1: Go 28 December 2026, 08:57, built as 0.4.29, merged into main. The new rule (AC18): Go 28 December, 10:49, built as 0.4.30, merged into main",
+ "rel": "Two steps, each with its own Go. Step 1, 0.4.29: ten meals on the Evals page, answered by the real AI. Step 2, a later release: the offer in Recipe builder, only if I passed at least 9 of 10. Step 1: Go 28 December 2026, 08:57, built as 0.4.29, merged into main. The new rule (AC18): Go 28 December, 10:49, built as 0.4.30, merged into main. Then a small release for yeast and spices (AC20), drawn, no Go yet",
  "story": "When I make a recipe from a cooked meal, one I ate out, at a friend's, or saw in a picture, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
  "ac": [
   {
@@ -29,6 +29,11 @@
    "id": "AC18",
    "title": "Step 1, a small release: bread is a choice too",
    "text": "Given a bun, bread or ajvar without a label, when he answers, then he writes its raw foods too and says it starts on It's ready; parmesan and canned fish stay; meals R01, R07 and R10 are changed for this, the other seven stay with their marks, and Run asks only the three (8d)"
+  },
+  {
+   "id": "AC20",
+   "title": "Step 1, a small release: a fair home version",
+   "text": "Given a dough that rises, or minced meat or a meat sauce, when he answers, then the yeast and the usual spices are in, by name; fries get about twice their weight in raw potatoes; two checks say so, and all ten meals are asked and judged again (8d)"
   },
   {
    "id": "AC1",
@@ -99,6 +104,16 @@
    "id": "AC13",
    "title": "Languages",
    "text": "Given Srpski or German, when he offers the raw foods, then the foods and every line are in that language, and nothing is cut"
+  },
+  {
+   "id": "AC21",
+   "title": "I have it already",
+   "text": "Given the same dish is in Recipes, by its name and its main food, when his offer comes, then one line stands first, mine before my coach's before the members'; Open shows it, and back brings me to the same offer; with no match there is no line (10a, 10b)"
+  },
+  {
+   "id": "AC22",
+   "title": "It is called a home version",
+   "text": "Given his offer, when it comes, then it says A home version, to start from; it never says it is the recipe of the restaurant or of a region (2c)"
   }
  ],
  "checks": "Step 1, Middle: the unit tests, the build, a new walkthrough for AC14 to AC17 and the walkthroughs of the Evals page and Recipe builder. The AI is a stand-in there. The real answers come only from Preview, and Coach Milan judges them. Step 2, Full: all walkthroughs, the German sweep and the app closed and opened after each write. Then Coach Milan and one tester try it with their own meals.",
@@ -118,6 +133,7 @@
   "The app checks his weights before they show: raw meat 1.2 to 1.5 times the cooked weight, rice and pasta 0.3 to 0.5. Outside that, he is asked once more, and then the food stays as it is.",
   "The app takes the values of the raw foods from its own food table, first from my foods. Energy and protein are calculated from them.",
   "His block is the app's own (his line with the hat). I make it and It's ready are answers, so they are chips (D6). ✕ top right, the action at the right. The row Raw foods is the empty block of D16.",
+  "Coach Milan, 28 December, 11:17 and 20:47: a restaurant meal is their chef's recipe, at home it is a home version; look in Recipes first; ćevapi have many recipes. Agreed at 20:49: a home version by name, one line when I have the dish; other ways stay with Find ideas.",
   "Coach Milan, 28 December, 08:31: this is more an answer of the AI than code, how do we test it? 08:36: yes to two steps; ten meals, nine to pass.",
   "Claude cannot reach the AI from his computer. The weights and the text of the offer on this board are examples he wrote, not answers of Chef Mealan.",
   "It adds one question to the AI for each recipe made from a cooked meal, about as much as Draft the steps. Step 1 costs ten questions for each Run 10."

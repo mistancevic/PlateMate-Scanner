@@ -438,6 +438,7 @@
       "story": "When I make a recipe from a cooked meal, one I ate out, at a friend's, or saw in a picture, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
       "why": "Coach Milan, 27 December 2026, 20:44: at home the burger patty is made from raw meat and spices, it cannot be like in the restaurant. 20:57: prepare the ticket. Today Make a recipe copies the foods as I ate them, and I change them one by one (DT401, 5e).",
       "open": [
+        "Coach Milan, 28 December 2026, 11:17: a restaurant meal is their chef's recipe, at home it is a home version; look in Recipes first; many ways to make a dish. 20:47: is it the best that fits the plan? 20:49: yes to the smaller version. Drawn: A home version, to start from (AC22); one line when the dish is in Recipes, by code (AC21, row 10); yeast, spices and more potatoes (AC20, a small release of step 1, all ten meals again). Other ways stay with Find ideas; special recipes come from a link or a screenshot. No Go yet.",
         "Go on AC18, 28 December 2026, 10:49 (Coach Milan). Built as 0.4.30 (merge 0f17e853ef): the kind ready, start make or ready, a sixth check (the usual answer is chosen), rule 2 on R01, R07, R10; an answer of 0.4.29 for them says not run; Run asks only the meals without an answer. Checks Middle. Waits for his answers.",
         "Coach Milan, 28 December 2026, 09:22: why is the burger made and the bread bought? 10:22, 10:23: a general, shorter word. Drawn: each food I can make at home is a choice, I make it or It's ready, the usual one chosen; the bun starts on It's ready. No Go yet. AC18: a small release of step 1 (instruction, checks, R01, R07, R10). AC19: everything from scratch, step 2.",
         "Go on step 1, 28 December 2026, 08:57 (Coach Milan). Built as 0.4.29 (merge c992fda591): /api/raw-foods, src/rawFoods.ts, evals/raw-foods-cases.json, the set raw foods on Menu, Evals. Checks Middle. Waits for his ten answers on Preview.",
@@ -445,7 +446,7 @@
         "Drawn 28 December 2026 on 0.4.28, board Stories352. Scope agreed 07:30 (Coach Milan): Chef Mealan offers, nothing changes until I say yes. He goes by the food, not by the place.",
         "Raw foods can raise Chef Mealan's count of servings, because they weigh more: the count has to stay."
       ],
-      "step": "Step 1 merged, 0.4.30, three meals again",
+      "step": "A home version drawn, waits for Go",
       "board": "Stories352"
     },
     {
