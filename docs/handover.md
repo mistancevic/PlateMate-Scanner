@@ -95,7 +95,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 29 December 2026, 00:20 (DT403 is drawn and waits for a Go; DT402 step 2 comes right after it)
+## State, 29 December 2026, 00:05 (DT403 is drawn and waits for a Go; DT402 step 2 comes right after it)
 
 - Coach Milan, 28 December, 23:55: "In that case after that separate ticket, go with dt402." So DT403 first (page In progress), then DT402 step 2 (page To do).
 - DT403, board Stories353: in every block with an action in words, the action stands under the words, on the right. Five blocks: Plan on the Plate and on a recipe's page, Recipe on the Plate empty and filled (Open), How was it (Answer). The pen of a filled block stays. The board holds the new text of rule D16: write it into docs/rules/design.md first, then build. The CSS is in design/boards/shotDT403.cjs (NEW). Checks Light.
