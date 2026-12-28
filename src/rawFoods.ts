@@ -2,8 +2,10 @@
 // the checks every answer must hold. The server cleans what the AI sent with cleanRawFoods; the Evals page checks it with
 // rawFoodChecks. Step 2, the offer in Recipe builder, builds on the same two.
 export type RawFood = { name: string; grams: number; calories: number; protein: number; fats: number; carbs: number; fiber: number };
-// what a food of the meal is: cooked or put together (it gets raw foods), raw, or bought ready (both stay)
-export type RawAnswer = { n: number; kind: "cooked" | "raw" | "bought"; raw: RawFood[] };
+// what a food of the meal is: one a home cook can make (it gets raw foods), raw, or bought (both stay). Since 0.4.30 he never decides
+// that a food is bought: bread, a bun and ajvar get raw foods too, and start says which answer is chosen first, make (I make it) or
+// ready (It's ready). The person changes it with one tap
+export type RawAnswer = { n: number; kind: "cooked" | "raw" | "bought"; start?: "make" | "ready"; raw: RawFood[] };
 export type AskedFood = { name: string; grams: number; label?: boolean };
 
 const num = (x: unknown, max: number) => { const v = Number(x); return Number.isFinite(v) && v >= 0 ? Math.min(max, v) : 0; };
@@ -15,21 +17,24 @@ export function cleanRawFoods(asked: AskedFood[], data: any): RawAnswer[] | null
     const d = data.foods.find((x: any) => Number(x?.n) === i + 1);
     const raw: RawFood[] = (Array.isArray(d?.raw) ? d.raw : []).slice(0, 12).map((r: any) => ({ name: String(r?.name ?? "").replace(/\s+/g, " ").trim().slice(0, 60), grams: Math.round(num(r?.grams, 5000)), calories: num(r?.calories, 900), protein: num(r?.protein, 100), fats: num(r?.fats, 100), carbs: num(r?.carbs, 100), fiber: num(r?.fiber, 100) })).filter((r: RawFood) => r.name && r.grams > 0);
     if (a.label) return { n: i + 1, kind: "bought", raw: [] };
-    if (d?.kind === "cooked" && raw.length) return { n: i + 1, kind: "cooked", raw };
+    if ((d?.kind === "cooked" || d?.kind === "ready") && raw.length) return { n: i + 1, kind: "cooked", start: d.kind === "ready" ? "ready" : "make", raw };
+    if (d?.kind === "ready") return { n: i + 1, kind: "bought", raw: [] };
     return { n: i + 1, kind: d?.kind === "bought" ? "bought" : "raw", raw: [] };
   });
 }
 
-// A meal of evals/raw-foods-cases.json: its foods with kcal per 100 g, which of them are cooked, and what the raw weight can be
-export type RawCase = { id: string; title: string; from: string; look: string; foods: { name: string; grams: number; kcal: number; label?: boolean; cooked?: boolean; weigh?: { raw: string; min: number; max: number } }[] };
+// A meal of evals/raw-foods-cases.json: its foods with kcal per 100 g, which of them one makes at home (cooked; ready: he starts on It's ready),
+// and what the raw weight can be. rule: the version of the rule the meal asks for; an answer to an older one is asked again
+export type RawCase = { id: string; title: string; from: string; look: string; rule?: number; foods: { name: string; grams: number; kcal: number; label?: boolean; cooked?: boolean; ready?: boolean; weigh?: { raw: string; min: number; max: number } }[] };
 export const ENERGY_NEAR = 0.25, SLOW_MS = 15000, NEEDED = 9;
 export function rawFoodChecks(c: RawCase, answer: RawAnswer[], ms: number): Record<string, boolean> {
   const of = (i: number) => answer.find((a) => a.n === i + 1);
   const kcal = (r: RawFood[]) => r.reduce((n, f) => n + (f.calories * f.grams) / 100, 0), was = c.foods.reduce((n, f) => n + (f.kcal * f.grams) / 100, 0);
   const now = c.foods.reduce((n, f, i) => { const a = of(i); return n + (a?.kind === "cooked" ? kcal(a.raw) : (f.kcal * f.grams) / 100); }, 0);
   return {
-    "every cooked food has raw foods": c.foods.every((f, i) => !f.cooked || (of(i)?.kind === "cooked" && of(i)!.raw.length > 0)),
-    "raw and bought foods stay": c.foods.every((f, i) => f.cooked || (!!of(i) && of(i)!.kind !== "cooked")),
+    "every food I can make has raw foods": c.foods.every((f, i) => !f.cooked || (of(i)?.kind === "cooked" && of(i)!.raw.length > 0)),
+    "raw foods and foods with a label stay": c.foods.every((f, i) => f.cooked || (!!of(i) && of(i)!.kind !== "cooked")),
+    "the usual answer is chosen": c.foods.every((f, i) => !f.cooked || of(i)?.start === (f.ready ? "ready" : "make")),
     "the raw weight can be right": c.foods.every((f, i) => { if (!f.weigh) return true; const g = (of(i)?.raw ?? []).filter((r) => new RegExp(f.weigh!.raw, "i").test(r.name)).reduce((n, r) => n + r.grams, 0); return g >= f.weigh.min && g <= f.weigh.max; }),
     "about the same energy as the meal": Math.abs(now - was) <= was * ENERGY_NEAR,
     "under 15 seconds": ms < SLOW_MS,
