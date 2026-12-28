@@ -2,7 +2,7 @@
  "id": "DT402",
  "title": "Chef Mealan writes the raw foods for home",
  "short": "When a recipe starts from a cooked meal, Chef Mealan offers the raw foods to make it at home, and changes nothing until I say yes",
- "rel": "Two steps, each with its own Go. Step 1, 0.4.29: ten meals on the Evals page, answered by the real AI. Step 2, a later release: the offer in Recipe builder, only if I passed at least 9 of 10. Step 1: Go 28 December 2026, 08:57, built as 0.4.29, merged into main. Then a small release for the new rule (AC18), drawn, no Go yet",
+ "rel": "Two steps, each with its own Go. Step 1, 0.4.29: ten meals on the Evals page, answered by the real AI. Step 2, a later release: the offer in Recipe builder, only if I passed at least 9 of 10. Step 1: Go 28 December 2026, 08:57, built as 0.4.29, merged into main. The new rule (AC18): Go 28 December, 10:49, built as 0.4.30, merged into main",
  "story": "When I make a recipe from a cooked meal, one I ate out, at a friend's, or saw in a picture, I want Chef Mealan to write the raw foods I need at home, so that I do not swap and add each food by hand.",
  "ac": [
   {
@@ -13,7 +13,7 @@
   {
    "id": "AC15",
    "title": "Step 1: the checks",
-   "text": "Given his answer for a meal, when it comes, then the app checks that every food I can make at home has raw foods, raw foods and foods with a label stay, each raw weight can be right, the energy is about that of the meal, and it took under 15 seconds (8d)"
+   "text": "Given his answer for a meal, when it comes, then the app checks that every food I can make at home has raw foods, raw foods and foods with a label stay, each raw weight can be right, the usual answer is chosen, the energy is about that of the meal, and it took under 15 seconds (8d)"
   },
   {
    "id": "AC16",
@@ -28,7 +28,7 @@
   {
    "id": "AC18",
    "title": "Step 1, a small release: bread is a choice too",
-   "text": "Given a bun, bread or ajvar without a label, when he answers, then he writes its raw foods too and says it starts on It's ready; parmesan and canned fish stay; meals R01, R07 and R10 are changed for this, the other seven stay with their marks (8d)"
+   "text": "Given a bun, bread or ajvar without a label, when he answers, then he writes its raw foods too and says it starts on It's ready; parmesan and canned fish stay; meals R01, R07 and R10 are changed for this, the other seven stay with their marks, and Run asks only the three (8d)"
   },
   {
    "id": "AC1",
