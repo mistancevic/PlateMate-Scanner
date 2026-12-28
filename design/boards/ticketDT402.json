@@ -18,7 +18,7 @@
   {
    "id": "AC3",
    "title": "I take it",
-   "text": "Given his offer, when I tap Use these foods, then each food marked From raw is replaced in its place by its raw foods, the others stay, and one line says so (2d)"
+   "text": "Given his offer, when I tap Use these foods, then each food marked I make it is replaced in its place by its raw foods, the others stay, and one line says so (2d)"
   },
   {
    "id": "AC4",
@@ -28,7 +28,7 @@
   {
    "id": "AC5",
    "title": "One food stays",
-   "text": "Given his offer, when I tap Keep as it is on a food and then Use these foods, then that food stays with its amount (3a to 3c)"
+   "text": "Given his offer, when I tap I buy it ready on a food and then Use these foods, then that food stays with its amount (3a to 3c)"
   },
   {
    "id": "AC6",
@@ -83,9 +83,10 @@
  "details": [
   "Coach Milan, 27 December, 20:44: the patty is made from raw meat and spices, it cannot be like in the restaurant. 28 December, 07:30: yes to an offer that changes nothing; and how does he know a food is prepared: from a restaurant, another kitchen, a picture?",
   "He knows it from the food's name, as the photo read writes it (Chicken breast, grilled; Rice, cooked), and from what a cook knows (French fries, patty, soup). One question to the AI for the whole list, at Make a recipe.",
+  "Coach Milan, 28 December, 08:00 and 08:01: From raw and Keep as it is were not clear. The answers say what I do: I make it, or I buy it ready.",
   "The app checks his weights before they show: raw meat 1.2 to 1.5 times the cooked weight, rice and pasta 0.3 to 0.5. Outside that, he is asked once more, and then the food stays as it is.",
   "The app takes the values of the raw foods from its own food table, first from my foods. Energy and protein are calculated from them.",
-  "His block is the app's own (his line with the hat). From raw and Keep as it is are answers, so they are chips (D6). ✕ top right, the action at the right. The row Raw foods is the empty block of D16.",
+  "His block is the app's own (his line with the hat). I make it and I buy it ready are answers, so they are chips (D6). ✕ top right, the action at the right. The row Raw foods is the empty block of D16.",
   "It adds one question to the AI for each recipe made from a cooked meal, about as much as Draft the steps."
  ]
 }

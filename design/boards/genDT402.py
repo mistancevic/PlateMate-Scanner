@@ -22,10 +22,10 @@ t.card(tk["title"], [
     ["Cooked, or put together", "writes what goes in raw", "patty, grilled chicken, cooked rice, fries, soup"],
     ["Raw", "it stays", "eggs, onion, potatoes"],
     ["Bought ready", "it stays", "bun, cheese, ketchup, all with a barcode or a label"]])),
-  ("When he is wrong", "Each food in the offer has two answers: From raw, or Keep as it is. A patty I buy frozen, I keep."),
+  ("When he is wrong", "Each food in the offer has two answers: I make it, or I buy it ready. A patty I buy frozen, I keep."),
   ("The weights", "Meat and potatoes lose water in the pan, rice takes it in. He writes the raw weight for the same portion: 150 g of patty is 200 g of mince, 180 g of cooked rice is 65 g of dry rice."),
   ("The product model", "No change. It builds on R1 (the meal I ate never changes, the recipe is what I make from now on), R4 and R10 (the Chef makes the food)."),
-  ("New words", "To make it at home, start from these foods. What you ate stays as it was. From raw. Keep as it is. You buy it ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. I look at your foods, to write what you need raw at home. I could not write the raw foods now. Your foods are as they were."),
+  ("New words", "To make it at home, start from these foods. What you ate stays as it was. I make it. I buy it ready. You buy it ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. I look at your foods, to write what you need raw at home. I could not write the raw foods now. Your foods are as they were."),
   ("What goes away", "Nothing."),
   ("Not in this ticket", "DT322, where I ate it, for the read of a photo. DT400, a recipe changed for one meal. Raw foods for a recipe I made before: its foods change in Edit recipe, as today."),
 ])
@@ -49,10 +49,10 @@ y = t.row(y, 2, "From the burger I ate to my recipe", "", [
   ["Make a recipe", "a few seconds", "Use these foods", "I scroll", "Draft the steps", "Done", "I scroll"])
 y = t.band(y, "New, flow 2: I take a part, or nothing", 8)
 y = t.row(y, 3, "One food stays: I buy the patty ready", "", [
-  ("a", "n-3a", "His offer", "new", "I buy patties frozen. I tap Keep as it is."),
-  ("b", "n-3b", "His offer", "new", N + "the patty stays, its raw foods turn grey. From raw brings them back. I tap Use these foods."),
+  ("a", "n-3a", "His offer", "new", "I buy patties frozen. I tap I buy it ready."),
+  ("b", "n-3b", "His offer", "new", N + "the patty stays, its raw foods turn grey. I make it brings them back. I tap Use these foods."),
   ("c", "n-3c", "Foods, for home", "new", "The patty as it was. The fries from raw potatoes and oil.")],
-  ["Keep as it is", "Use these foods"])
+  ["I buy it ready", "Use these foods"])
 y = t.row(y, 4, "I leave it", "", [
   ("a", "n-4a", "His offer", "new", "Not now. I tap ✕."),
   ("b", "n-4b", "Recipe builder", "new", N + "nothing changed. One row stays, so I can ask him later. I tap Write them."),

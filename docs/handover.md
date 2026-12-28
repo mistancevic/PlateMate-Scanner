@@ -97,7 +97,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 ## State, 28 December 2026, DT402 drawn, waits for the Go
 
-- DT402, board Stories352 on the page In progress. When a recipe starts from a cooked meal, Chef Mealan offers the raw foods above Foods in Recipe builder: From raw or Keep as it is for each food, Use these foods, Undo, and the row Raw foods after ✕. No change of the product model. Checks Full, with real answers on 20 test meals.
+- DT402, board Stories352 on the page In progress. When a recipe starts from a cooked meal, Chef Mealan offers the raw foods above Foods in Recipe builder: I make it or I buy it ready for each food, Use these foods, Undo, and the row Raw foods after ✕. No change of the product model. Checks Full, with real answers on 20 test meals.
 - Found while drawing: with raw foods in, Chef Mealan's count goes from 1 to 2 servings, because raw foods weigh more. AC7 keeps the count.
 - No code yet. main is 0.4.28.
 
