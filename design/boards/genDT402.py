@@ -44,7 +44,7 @@ t.card(tk["title"], [
   ("When he is wrong", "Each food in the offer has two answers: I make it, or It's ready. Ready can be bought, frozen, left over, or made by somebody else. He does not ask which."),
   ("The weights", "Meat and potatoes lose water in the pan, rice takes it in. He writes the raw weight for the same portion: 150 g of patty is 200 g of mince, 180 g of cooked rice is 65 g of dry rice."),
   ("The product model", "No change. It builds on R1 (the meal I ate never changes, the recipe is what I make from now on), R4 and R10 (the Chef makes the food)."),
-  ("New words", "A home version, to start from. What you ate stays as it was. You have it in Recipes. About 15 min. About 2 hours. I make it. It's ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. Writing a home version. Taking longer than usual. Still on it (in the app today, in English only). I could not write the raw foods now. Your foods are as they were."),
+  ("New words", "A home version, to start from. What you ate stays as it was. You have it in Recipes. About 15 min. About 2 hours. I make it. It's ready. Use these foods. These foods are for home now. Home version. The foods, the time and how. Make it at home. Writing a home version. Taking longer than usual. Still on it (in the app today, in English only). I could not write the raw foods now. Your foods are as they were."),
   ("What goes away", "Nothing."),
   ("Not in this ticket", "Other ways to make the dish: Find ideas on the Plate does that. A chef's or a grandmother's own recipe: it comes from a link or a screenshot, as today. DT322, where I ate it, for the read of a photo. DT400, a recipe changed for one meal. Raw foods for a recipe I made before: its foods change in Edit recipe, as today."),
 ])
@@ -82,9 +82,9 @@ ROW3 = y; y = t.row(y, 3, "One food stays: my patty is ready", "", [
   ["It's ready", "Use these foods"])
 y1 = y; GN.SX += 1400; y0 = ROW3; y = t.row(y0, 4, "I leave it", "", [
   ("a", "n-4a", "His offer", "new", "Not now. I tap ✕."),
-  ("b", "n-4b", "Recipe builder", "new", N + "nothing changed. One row stays, so I can ask him later. I tap Write them."),
+  ("b", "n-4b", "Recipe builder", "new", N + "nothing changed. One block stays, its action under the words. I tap Make it at home."),
   ("c", "n-2c", "His offer", "new", "The same offer again.")],
-  ["✕", "Write them"])
+  ["✕", "Make it at home"])
 GN.SX -= 1400; y = max(y, y1)
 y = t.band(y, "Step 2, new, cases: a picture from the internet, and everything from scratch", 8)
 ROW5 = y; y = t.row(y, 5, "A meal I never ate", "", [
