@@ -173,7 +173,7 @@ async function runTip(t: T): Promise<Result> {
 
 export function EvalsScreen(p: AppApi) {
   const [kept, setResults] = useState<Record<string, Result>>(load);
-  // an answer to an older rule of a raw foods meal (0.4.30: bread is a choice) is not counted and says not run; it stays stored until the next run
+  // an answer to an older rule of a raw foods meal (0.4.30: bread is a choice; 0.4.31: a fair home version, all ten) is not counted and says not run; it stays stored until the next run
   const results = useMemo(() => { const r = { ...kept }; for (const c of RAWS) if (r[c.id] && r[c.id].output?.rule !== c.rule) delete r[c.id]; return r; }, [kept]);
   const [type, setType] = useState("all");
   const [open, setOpen] = useState<string | null>(null);

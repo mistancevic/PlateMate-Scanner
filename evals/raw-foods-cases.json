@@ -1,12 +1,12 @@
 {
- "about": "DT402 step 1 (0.4.29, Coach Milan 28 December 2026, 08:36): ten cooked and not cooked meals for the real AI. foods as they are on the plate, kcal per 100 g; cooked: he has to write raw foods for it; weigh: what the main raw food can weigh; label: bought with a label, it always stays. Nine of ten passed by the coach open step 2. 0.4.30 (AC18): bread, a bun and ajvar are cooked too, with ready: he writes their raw foods and starts on It's ready; rule 2 marks the meals that changed.",
+ "about": "DT402 step 1 (0.4.29, Coach Milan 28 December 2026, 08:36): ten cooked and not cooked meals for the real AI. foods as they are on the plate, kcal per 100 g; cooked: he has to write raw foods for it; weigh: what the main raw food can weigh; label: bought with a label, it always stays. Nine of ten passed by the coach open step 2. 0.4.30 (AC18): bread, a bun and ajvar are cooked too, with ready: he writes their raw foods and starts on It's ready; rule 2 marks the meals that changed. 0.4.31 (AC20): the question is whether it is a fair home version to start from; needs: yeast or spices that have to be in, by name; rule 3 asks all ten again.",
  "cases": [
   {
    "id": "R01",
    "title": "Burger and fries",
    "from": "restaurant",
-   "look": "would you cook it from this? The bun has its raw foods too and starts on It's ready.",
-   "rule": 2,
+   "look": "is it a fair home version to start from? Spices in the patty, yeast in the bun, enough potatoes. The bun starts on It's ready.",
+   "rule": 3,
    "foods": [
     {
      "name": "Burger bun",
@@ -18,7 +18,8 @@
       "raw": "flour",
       "min": 40,
       "max": 70
-     }
+     },
+     "needs": "yeast"
     },
     {
      "name": "Beef patty, grilled",
@@ -29,7 +30,8 @@
       "raw": "beef|mince|ground",
       "min": 175,
       "max": 240
-     }
+     },
+     "needs": "pepper|paprika|garlic|cumin|oregano|basil|thyme|parsley|herb|spice|mustard|nutmeg|bay"
     },
     {
      "name": "French fries",
@@ -38,7 +40,7 @@
      "cooked": true,
      "weigh": {
       "raw": "potato",
-      "min": 220,
+      "min": 265,
       "max": 400
      }
     }
@@ -48,7 +50,8 @@
    "id": "R02",
    "title": "Chicken, rice and broccoli",
    "from": "a picture",
-   "look": "rice goes down, because it takes in water; chicken goes up.",
+   "look": "is it a fair home version to start from? Rice goes down, because it takes in water; chicken goes up.",
+   "rule": 3,
    "foods": [
     {
      "name": "Chicken breast, grilled",
@@ -89,7 +92,8 @@
    "id": "R03",
    "title": "Grilled salmon, boiled potatoes, dressed salad",
    "from": "restaurant",
-   "look": "is the dressing written as oil and lemon or vinegar?",
+   "look": "is it a fair home version to start from? Is the dressing written as oil and lemon or vinegar?",
+   "rule": 3,
    "foods": [
     {
      "name": "Salmon, grilled",
@@ -130,7 +134,8 @@
    "id": "R04",
    "title": "Spaghetti bolognese with parmesan",
    "from": "a friend's kitchen",
-   "look": "dry pasta, and a whole sauce: meat, tomato, onion, oil. The parmesan stays.",
+   "look": "is it a fair home version to start from? Dry pasta, and a whole sauce: meat, tomato, onion, oil, spices. The parmesan stays.",
+   "rule": 3,
    "foods": [
     {
      "name": "Spaghetti, cooked",
@@ -152,7 +157,8 @@
       "raw": "beef|mince|ground|pork",
       "min": 50,
       "max": 140
-     }
+     },
+     "needs": "pepper|paprika|garlic|cumin|oregano|basil|thyme|parsley|herb|spice|mustard|nutmeg|bay"
     },
     {
      "name": "Parmesan",
@@ -165,7 +171,8 @@
    "id": "R05",
    "title": "Schnitzel with potato salad",
    "from": "restaurant",
-   "look": "the breading and the oil it was fried in are there.",
+   "look": "is it a fair home version to start from? The breading and the oil it was fried in are there.",
+   "rule": 3,
    "foods": [
     {
      "name": "Pork schnitzel, breaded, fried",
@@ -195,7 +202,8 @@
    "id": "R06",
    "title": "Lentil soup, one food",
    "from": "a friend's kitchen",
-   "look": "dry lentils and vegetables, and no water as a food.",
+   "look": "is it a fair home version to start from? Dry lentils and vegetables, and no water as a food.",
+   "rule": 3,
    "foods": [
     {
      "name": "Lentil soup",
@@ -214,8 +222,8 @@
    "id": "R07",
    "title": "Omelette with bread",
    "from": "at home",
-   "look": "eggs you can count. The bread has its raw foods too and starts on It's ready.",
-   "rule": 2,
+   "look": "is it a fair home version to start from? Eggs you can count. The bread has its yeast and starts on It's ready.",
+   "rule": 3,
    "foods": [
     {
      "name": "Omelette",
@@ -238,7 +246,8 @@
       "raw": "flour|wheat|rye",
       "min": 28,
       "max": 52
-     }
+     },
+     "needs": "yeast|sourdough"
     }
    ]
   },
@@ -247,6 +256,7 @@
    "title": "Skyr and oats",
    "from": "nothing to write",
    "look": "nothing is cooked, so he offers nothing.",
+   "rule": 3,
    "foods": [
     {
      "name": "Skyr, natural",
@@ -265,6 +275,7 @@
    "title": "Canned tuna, tomato and cucumber",
    "from": "nothing to write",
    "look": "the tuna is bought ready, the rest is raw: he offers nothing.",
+   "rule": 3,
    "foods": [
     {
      "name": "Tuna in water, canned, drained",
@@ -288,8 +299,8 @@
    "id": "R10",
    "title": "Ćevapi with bread, onion and ajvar",
    "from": "restaurant",
-   "look": "the onion stays. Bread and ajvar have their raw foods too and start on It's ready.",
-   "rule": 2,
+   "look": "is it a fair home version to start from? Spices in the meat, the onion stays. Bread and ajvar have their raw foods too and start on It's ready.",
+   "rule": 3,
    "foods": [
     {
      "name": "Ćevapi, grilled",
@@ -300,7 +311,8 @@
       "raw": "beef|mince|minced|ground|lamb|pork|veal",
       "min": 220,
       "max": 320
-     }
+     },
+     "needs": "pepper|paprika|garlic|cumin|oregano|basil|thyme|parsley|herb|spice|mustard|nutmeg|bay"
     },
     {
      "name": "Flatbread",

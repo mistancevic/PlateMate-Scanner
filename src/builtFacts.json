@@ -1,5 +1,5 @@
 {
-  "version": "0.4.30",
+  "version": "0.4.31",
   "liveSince": "2026-09-30",
   "numberedSince": "2026-10-02",
   "walkthroughs": 294,
@@ -10,7 +10,7 @@
   "srLines": 6032,
   "srConfirmed": 6032,
   "deLines": 6032,
-  "unitTests": 1028,
-  "releases": 483,
+  "unitTests": 1029,
+  "releases": 484,
   "perDay": 6
 }

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { cleanRawFoods, passedLine, rawFoodChecks, type RawCase } from "./rawFoods";
 const CASES: RawCase[] = JSON.parse(readFileSync("evals/raw-foods-cases.json", "utf8")).cases, R01 = CASES[0];
 const r = (name: string, grams: number, calories: number) => ({ name, grams, calories, protein: 5, fats: 5, carbs: 5, fiber: 1 });
-const good = () => [{ n: 1, kind: "ready", raw: [r("Wheat flour", 55, 364), r("Olive oil", 3, 884), r("Dry yeast", 1, 325)] }, { n: 2, kind: "cooked", raw: [r("Beef mince, raw", 200, 215), r("Onion", 50, 40)] }, { n: 3, kind: "cooked", raw: [r("Potatoes, raw", 300, 77), r("Olive oil", 10, 884)] }];
+const good = () => [{ n: 1, kind: "ready", raw: [r("Wheat flour", 55, 364), r("Olive oil", 3, 884), r("Dry yeast", 1, 325)] }, { n: 2, kind: "cooked", raw: [r("Beef mince, raw", 200, 215), r("Onion", 50, 40), r("Black pepper", 1, 251)] }, { n: 3, kind: "cooked", raw: [r("Potatoes, raw", 300, 77), r("Olive oil", 10, 884)] }];
 const ask = (c: RawCase) => c.foods.map((f) => ({ name: f.name, grams: f.grams, label: f.label }));
 
 test("DT402 AC14: ten meals, eight with something cooked, two with nothing to write", () => {
@@ -19,7 +19,7 @@ test("DT402 AC15: a right answer passes every check", () => {
 test("DT402 AC15: each check catches its own mistake", () => {
   const bad = (change: (f: any[]) => void, ms = 4000) => { const f: any[] = good(); change(f); return Object.entries(rawFoodChecks(R01, cleanRawFoods(ask(R01), { foods: f })!, ms)).filter(([, ok]) => !ok).map(([k]) => k); };
   assert.deepEqual(bad((f) => { f[0].kind = "cooked"; }), ["the usual answer is chosen"]);
-  assert.deepEqual(bad((f) => { f[0] = { n: 1, kind: "bought", raw: [] }; }), ["every food I can make has raw foods", "the usual answer is chosen", "the raw weight can be right"]);
+  assert.deepEqual(bad((f) => { f[0] = { n: 1, kind: "bought", raw: [] }; }), ["every food I can make has raw foods", "the usual answer is chosen", "yeast and spices are there", "the raw weight can be right"]);
   const c9 = CASES[8]; assert.equal(rawFoodChecks(c9, cleanRawFoods(ask(c9), { foods: [{ n: 2, kind: "cooked", raw: [r("Tomato", 120, 18)] }] })!, 900)["raw foods and foods with a label stay"], false);
   assert.ok(bad((f) => { f.pop(); }).includes("every food I can make has raw foods"));
   assert.ok(bad((f) => { f[1].raw[0].grams = 150; }).includes("the raw weight can be right"));
@@ -29,8 +29,15 @@ test("DT402 AC15: each check catches its own mistake", () => {
 test("DT402 AC18: bread, a bun and ajvar are a choice: raw foods written, starting on It's ready; three meals carry the new rule", () => {
   const a = cleanRawFoods(ask(R01), { foods: good() })!; assert.deepEqual(a.map((x) => [x.kind, x.start]), [["cooked", "ready"], ["cooked", "make"], ["cooked", "make"]]);
   assert.deepEqual(CASES.flatMap((c) => c.foods.filter((f) => f.ready).map((f) => c.id + " " + f.name)), ["R01 Burger bun", "R07 Bread, wholegrain", "R10 Flatbread", "R10 Ajvar"]);
-  assert.deepEqual(CASES.filter((c) => c.rule === 2).map((c) => c.id), ["R01", "R07", "R10"]); assert.ok(CASES.every((c) => c.foods.every((f) => !f.ready || (f.cooked && !f.label && c.rule === 2))));
+  assert.ok(CASES.every((c) => c.foods.every((f) => !f.ready || (f.cooked && !f.label))));
   assert.deepEqual(cleanRawFoods([{ name: "Bun", grams: 80 }], { foods: [{ n: 1, kind: "ready", raw: [] }] }), [{ n: 1, kind: "bought", raw: [] }]);
+});
+test("DT402 AC20: a fair home version: yeast and spices by name, enough potatoes, half a gram is not lost, all ten asked again", () => {
+  assert.ok(CASES.every((c) => c.rule === 3)); assert.deepEqual(CASES.flatMap((c) => c.foods.filter((f) => f.needs).map((f) => c.id + " " + f.name)), ["R01 Burger bun", "R01 Beef patty, grilled", "R04 Bolognese sauce", "R07 Bread, wholegrain", "R10 Ćevapi, grilled"]);
+  // the real answer of 28 December 2026, 11:10 (0.4.30): no yeast, no spices, too few potatoes
+  const was = [{ n: 1, kind: "ready", raw: [r("Wheat flour", 53, 364), r("Butter", 5, 717), r("Sugar", 3, 400)] }, { n: 2, kind: "cooked", raw: [r("Beef mince, raw", 195, 250), r("Vegetable oil", 5, 884)] }, { n: 3, kind: "cooked", raw: [r("Potatoes, raw", 220, 77), r("Vegetable oil", 15, 884)] }];
+  const c = rawFoodChecks(R01, cleanRawFoods(ask(R01), { foods: was })!, 7276); assert.equal(c["yeast and spices are there"], false); assert.equal(c["the raw weight can be right"], false);
+  assert.deepEqual(cleanRawFoods([{ name: "Bun", grams: 80 }], { foods: [{ n: 1, kind: "ready", raw: [r("Dry yeast", 0.4, 325), r("Nothing", 0, 1)] }] })![0].raw.map((x) => [x.name, x.grams]), [["Dry yeast", 1]]);
 });
 test("DT402: what the AI sends is cleaned; a label always stays; a cooked food with no raw food stays as it is", () => {
   assert.equal(cleanRawFoods(ask(R01), null), null); assert.equal(cleanRawFoods(ask(R01), { foods: "no" }), null);
