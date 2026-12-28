@@ -95,7 +95,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 29 December 2026, 00:35 (DT403: 0.4.32 is merged into main; DT402 step 2 is being built as 0.4.33)
+## State, 29 December 2026, 00:15 (DT403: 0.4.32 is merged into main; DT402 step 2 is being built as 0.4.33)
 
 - Go for both, 29 December, 00:04 (Coach Milan): "Go 402 and 403".
 - 0.4.32 (DT403), merge 7e5ac1a88f. In every block with an action in words, the action stands under the words, on the right. src/index.css only; rule D16 in docs/rules/design.md has its new text. No words and nothing stored changed. Checks Light: 1,029 unit tests, build, 14 walkthroughs, one of them new (dt403-action-under-words).
