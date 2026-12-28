@@ -46,7 +46,7 @@ t.card(tk["title"], [
   ("The product model", "No change. It builds on R1 (the meal I ate never changes, the recipe is what I make from now on), R4 and R10 (the Chef makes the food)."),
   ("New words", "A home version, to start from. What you ate stays as it was. You have it in Recipes. About 15 min. About 2 hours. I make it. It's ready. Use these foods. These foods are for home now. Home version. The foods, the time and how. Make it at home. Writing a home version. Taking longer than usual. Still on it (in the app today, in English only). I could not write the raw foods now. Your foods are as they were."),
   ("What goes away", "Nothing."),
-  ("Not in this ticket", "Other ways to make the dish: Find ideas on the Plate does that. A chef's or a grandmother's own recipe: it comes from a link or a screenshot, as today. DT322, where I ate it, for the read of a photo. DT400, a recipe changed for one meal. Raw foods for a recipe I made before: its foods change in Edit recipe, as today."),
+  ("Not in this ticket", "Other ways to make the dish: Find ideas on the Plate does that. A chef's or a grandmother's own recipe: it comes from a link or a screenshot, as today. DT322, where I ate it, for the read of a photo. DT400, a recipe changed for one meal. DT403, the action under the words in the other blue blocks (2a, 5b). Raw foods for a recipe I made before: its foods change in Edit recipe, as today."),
 ])
 y = 30
 y = t.band(y, "As it is: 0.4.28", 8)
