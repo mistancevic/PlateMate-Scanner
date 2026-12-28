@@ -54,7 +54,7 @@ y = t.row(y, 8, "I test his answers, on Preview", "", [
   ("a", "n-8a", "Menu", "same", "I tap Evals."),
   ("b", "n-8b", "Evals", "new", N + "raw foods, with ten meals. I tap Run 10, and the real AI answers."),
   ("c", "n-8c", "Evals, after the run", "new", "The app has checked each answer by itself. I tap the burger."),
-  ("d", "n-8d", "One answer", "new", N + "what he wrote, now also for the bun, and the five checks. Would I cook it from this? I tap Pass."),
+  ("d", "n-8d", "One answer", "new", N + "what he wrote, now also for the bun, and the six checks. Would I cook it from this? I tap Pass."),
   ("e", "n-8e", "All ten judged", "new", N + "one line counts my answers. 9 of 10 is enough for step 2.")],
   ["Evals", "Run 10", "Burger and fries", "Pass, then the next nine"])
 y = t.band(y, "Step 2, new, flow 1: I take the raw foods", 8)

@@ -42,12 +42,12 @@ async function runRaw(c: RawCase): Promise<Result> {
   const t0 = performance.now();
   const res = await fetch("/api/raw-foods", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: c.title, items: c.foods.map((f) => ({ name: f.name, grams: f.grams, ...(f.label ? { label: true } : {}) })) }) });
   const data = await res.json(); const ms = Math.round(performance.now() - t0);
-  if (!res.ok) return { at: new Date().toISOString(), ms, output: { error: data.error }, checks: { answered: false } };
-  return { at: new Date().toISOString(), ms, output: { foods: data.foods }, checks: rawFoodChecks(c, data.foods ?? [], ms) };
+  if (!res.ok) return { at: new Date().toISOString(), ms, output: { error: data.error, rule: c.rule }, checks: { answered: false } };
+  return { at: new Date().toISOString(), ms, output: { foods: data.foods, rule: c.rule }, checks: rawFoodChecks(c, data.foods ?? [], ms) };
 }
 function RawOut({ c, foods }: { c: RawCase; foods: RawAnswer[] }) {
   return <ol className="eval-list">{c.foods.map((f, i) => { const a = foods.find((x) => x.n === i + 1);
-    return <li key={f.name}><b>{f.name}, {f.grams} g:</b> {a?.kind === "cooked" ? a.raw.map((r) => `${r.name} ${r.grams} g`).join("; ") : a?.kind === "bought" ? "stays, bought ready" : a ? "stays, raw" : "no answer"}</li>; })}</ol>;
+    return <li key={f.name}><b>{f.name}, {f.grams} g:</b> {a?.kind === "cooked" ? a.raw.map((r) => `${r.name} ${r.grams} g`).join("; ") + (a.start === "ready" ? ". Starts on It's ready" : "") : a?.kind === "bought" ? "stays, no question" : a ? "stays, raw" : "no answer"}</li>; })}</ol>;
 }
 
 // Numbers (7 October 2026): ten people from the dimensions; the app's numbers, the checks every answer must hold,
@@ -172,7 +172,9 @@ async function runTip(t: T): Promise<Result> {
 }
 
 export function EvalsScreen(p: AppApi) {
-  const [results, setResults] = useState<Record<string, Result>>(load);
+  const [kept, setResults] = useState<Record<string, Result>>(load);
+  // an answer to an older rule of a raw foods meal (0.4.30: bread is a choice) is not counted and says not run; it stays stored until the next run
+  const results = useMemo(() => { const r = { ...kept }; for (const c of RAWS) if (r[c.id] && r[c.id].output?.rule !== c.rule) delete r[c.id]; return r; }, [kept]);
   const [type, setType] = useState("all");
   const [open, setOpen] = useState<string | null>(null);
   const [running, setRunning] = useState<string | null>(null);
@@ -195,7 +197,9 @@ export function EvalsScreen(p: AppApi) {
     try { const r = c.kind === "numbers" ? runNumbers((c as any).n) : c.kind === "raw" ? await runRaw((c as any).rw) : c.kind === "chat" ? await runChat((c as any).cg) : c.kind === "talk" ? await runTalk((c as any).tk) : c.kind === "code" ? runCode((c as any).g) : c.kind === "tip" ? await runTip((c as any).t) : await runModel((c as any).q); const prev = load()[c.id]; put(c.id, { ...r, ...(c.kind === "raw" ? { label: undefined, reason: undefined } : { label: prev?.label, reason: prev?.reason }), coachKcal: prev?.coachKcal, coachProtein: prev?.coachProtein }); }
     catch (e: any) { p.setError(e.message); } finally { setRunning(null); }
   }
-  async function runAll() { for (const c of shown) { await run(c); } }
+  // raw foods: when some have an answer, Run asks only the others, so the marks of the cook stay (0.4.30)
+  const left = type === "raw foods" ? shown.filter((c) => !results[c.id]) : [], toRun = left.length ? left : shown;
+  async function runAll() { for (const c of toRun) { await run(c); } }
   const passChecks = (r?: Result) => r && Object.values(r.checks).every(Boolean);
 
   const ran = cases.filter((c) => results[c.id]);
@@ -225,7 +229,7 @@ export function EvalsScreen(p: AppApi) {
       </section>
       <div className="moments">{TYPES.map((t) => <button key={t} className={`choice ${type === t ? "on" : ""}`} onClick={() => setType(t)}>{t}</button>)}</div>
       <div className="button-row" style={{ margin: "8px 0 12px" }}>
-        <button className="pill pill-small pill-primary" disabled={!!running} onClick={runAll}><Play size={14} /> Run {shown.length}</button>
+        <button className="pill pill-small pill-primary" disabled={!!running} onClick={runAll}><Play size={14} /> Run {toRun.length}</button>
         <button className="pill pill-small" onClick={exportCsv}><Download size={14} /> Export</button>
         <button className="pill pill-small" onClick={() => save({})}><RotateCcw size={14} /> Clear</button>
       </div>

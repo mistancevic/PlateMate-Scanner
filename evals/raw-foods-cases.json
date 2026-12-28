@@ -1,16 +1,24 @@
 {
- "about": "DT402 step 1 (0.4.29, Coach Milan 28 December 2026, 08:36): ten cooked and not cooked meals for the real AI. foods as they are on the plate, kcal per 100 g; cooked: he has to write raw foods for it; weigh: what the main raw food can weigh; label: bought with a label, it always stays. Nine of ten passed by the coach open step 2.",
+ "about": "DT402 step 1 (0.4.29, Coach Milan 28 December 2026, 08:36): ten cooked and not cooked meals for the real AI. foods as they are on the plate, kcal per 100 g; cooked: he has to write raw foods for it; weigh: what the main raw food can weigh; label: bought with a label, it always stays. Nine of ten passed by the coach open step 2. 0.4.30 (AC18): bread, a bun and ajvar are cooked too, with ready: he writes their raw foods and starts on It's ready; rule 2 marks the meals that changed.",
  "cases": [
   {
    "id": "R01",
    "title": "Burger and fries",
    "from": "restaurant",
-   "look": "would you cook it from this? The bun stays.",
+   "look": "would you cook it from this? The bun has its raw foods too and starts on It's ready.",
+   "rule": 2,
    "foods": [
     {
      "name": "Burger bun",
      "grams": 80,
-     "kcal": 270
+     "kcal": 270,
+     "cooked": true,
+     "ready": true,
+     "weigh": {
+      "raw": "flour",
+      "min": 40,
+      "max": 70
+     }
     },
     {
      "name": "Beef patty, grilled",
@@ -206,7 +214,8 @@
    "id": "R07",
    "title": "Omelette with bread",
    "from": "at home",
-   "look": "eggs you can count. The bread stays.",
+   "look": "eggs you can count. The bread has its raw foods too and starts on It's ready.",
+   "rule": 2,
    "foods": [
     {
      "name": "Omelette",
@@ -222,7 +231,14 @@
     {
      "name": "Bread, wholegrain",
      "grams": 60,
-     "kcal": 247
+     "kcal": 247,
+     "cooked": true,
+     "ready": true,
+     "weigh": {
+      "raw": "flour|wheat|rye",
+      "min": 28,
+      "max": 52
+     }
     }
    ]
   },
@@ -272,7 +288,8 @@
    "id": "R10",
    "title": "Ćevapi with bread, onion and ajvar",
    "from": "restaurant",
-   "look": "only the ćevapi change. Bread, onion and ajvar stay.",
+   "look": "the onion stays. Bread and ajvar have their raw foods too and start on It's ready.",
+   "rule": 2,
    "foods": [
     {
      "name": "Ćevapi, grilled",
@@ -288,7 +305,14 @@
     {
      "name": "Flatbread",
      "grams": 100,
-     "kcal": 270
+     "kcal": 270,
+     "cooked": true,
+     "ready": true,
+     "weigh": {
+      "raw": "flour",
+      "min": 50,
+      "max": 85
+     }
     },
     {
      "name": "Onion, raw",
@@ -298,7 +322,14 @@
     {
      "name": "Ajvar",
      "grams": 30,
-     "kcal": 90
+     "kcal": 90,
+     "cooked": true,
+     "ready": true,
+     "weigh": {
+      "raw": "pepper|paprika",
+      "min": 25,
+      "max": 110
+     }
     }
    ]
   }
