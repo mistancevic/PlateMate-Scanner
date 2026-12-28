@@ -51,7 +51,7 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Next: DT402, Chef Mealan writes the raw foods for home, my wish of 27 December, 20:57. A small card in Brainstorm, not drawn. Ask me its question first: when I tap Make a recipe on a meal I ate, should Chef Mealan offer the raw foods, and change nothing until I say yes? Then draw it.
+Next: DT402, Chef Mealan writes the raw foods for home (board Stories352, drawn 28 December on 0.4.28, on the page In progress). It waits for my Go. My yes of 28 December, 07:30: he offers, and nothing changes until I say yes. He goes by the food, not by the place.
 
 After DT402: DT400 (a recipe changed for one meal), a small card in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
@@ -95,7 +95,13 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 28 December 2026, 00:23 (DT401 built: 0.4.28 is merged into main; next is DT402)
+## State, 28 December 2026, DT402 drawn, waits for the Go
+
+- DT402, board Stories352 on the page In progress. When a recipe starts from a cooked meal, Chef Mealan offers the raw foods above Foods in Recipe builder: From raw or Keep as it is for each food, Use these foods, Undo, and the row Raw foods after ✕. No change of the product model. Checks Full, with real answers on 20 test meals.
+- Found while drawing: with raw foods in, Chef Mealan's count goes from 1 to 2 servings, because raw foods weigh more. AC7 keeps the count.
+- No code yet. main is 0.4.28.
+
+### State, 28 December 2026, 00:23 (DT401 built: 0.4.28 is merged into main; next is DT402)
 
 - 0.4.28 (DT401), merge 733e8d42c3, Go 27 December, 21:04. Product model 3.14, written first. It closes DT390 and DT399.
 - Two kinds: a meal is foods together from the first food, a recipe is a meal with steps. Recipes shows every meal and recipe of mine, one tile each, with no day and no count. The list is calculated (mealsOfMine in src/mealsOfMine.ts); nothing is stored to get it.

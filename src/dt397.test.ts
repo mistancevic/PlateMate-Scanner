@@ -152,6 +152,6 @@ test("AC13: the recipe as it was goes to the account and to the other phone, wit
 test("AC14: a meal planned ahead follows the correction; another dish leaves it", () => {
   const plan = { "2026-12-27": { dinner: fromMeal(chili(), "mine") } } as any;
   const one = set(open(chili()), (i) => [...i, it("s", salt, 3)]), two = set(open(chili()), swap("i0", soya));
-  assert.ok(refreshPlanned(plan, one.meals)["2026-12-27"].dinner.items!.some((i) => i.food.id === "salt"));
-  assert.equal(refreshPlanned(plan, two.meals)["2026-12-27"].dinner.title, "Beef chili"); assert.ok(refreshPlanned(plan, two.meals)["2026-12-27"].dinner.items!.some((i) => i.food.id === "beef"));
+  assert.ok(refreshPlanned(plan, one.meals, "2026-12-26")["2026-12-27"].dinner.items!.some((i) => i.food.id === "salt"));
+  assert.equal(refreshPlanned(plan, two.meals, "2026-12-26")["2026-12-27"].dinner.title, "Beef chili"); assert.ok(refreshPlanned(plan, two.meals, "2026-12-26")["2026-12-27"].dinner.items!.some((i) => i.food.id === "beef"));
 });

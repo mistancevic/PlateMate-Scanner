@@ -1,0 +1,83 @@
+# DT402: Chef Mealan writes the raw foods for home. Drawn 28 December 2026 on main 0.4.28, one
+# board (Stories352). Pictures: shotDT402.cjs.
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import genNavTicket as GN
+from genNavTicket import T, table, legend, write
+GN.NH = 67
+GN.CH["now"] = ("#53627f", "As it is, 0.4.28")
+GN.CH["new"] = ("#2a72d9", "New, drawn for your approval")
+HERE = os.path.dirname(os.path.abspath(__file__))
+t = T("DT402", json.load(open(f"{HERE}/assetsDT402.json")), json.load(open(f"{HERE}/sizesDT402.json")))
+tk = json.load(open(f"{HERE}/ticketDT402.json"))
+N = "<b>New:</b> "
+W = t.X(8) - 90 + 40 + 36
+t.card(tk["title"], [
+  ("Topic", "One topic: from a cooked meal to what I need at home."),
+  ("The request", "Coach Milan, 27 December, 20:44: at home the burger patty is made from raw meat and spices, it cannot be like in the restaurant. 20:57: prepare the ticket."),
+  ("Story", tk["story"]),
+  ("What is wrong", "Make a recipe copies the foods as they were on the table: a grilled patty, fried potatoes. I cannot cook from them, so I swap and add food by food, and guess each raw weight."),
+  ("The rule", "Chef Mealan <b>offers</b>, I decide. Nothing changes until I tap Use these foods."),
+  ("How he knows", "By the food, not by the place. A restaurant, a friend's kitchen or a picture from the internet: he looks at each food." + table(["The food", "What he does", "Example"], [
+    ["Cooked, or put together", "writes what goes in raw", "patty, grilled chicken, cooked rice, fries, soup"],
+    ["Raw", "it stays", "eggs, onion, potatoes"],
+    ["Bought ready", "it stays", "bun, cheese, ketchup, all with a barcode or a label"]])),
+  ("When he is wrong", "Each food in the offer has two answers: From raw, or Keep as it is. A patty I buy frozen, I keep."),
+  ("The weights", "Meat and potatoes lose water in the pan, rice takes it in. He writes the raw weight for the same portion: 150 g of patty is 200 g of mince, 180 g of cooked rice is 65 g of dry rice."),
+  ("The product model", "No change. It builds on R1 (the meal I ate never changes, the recipe is what I make from now on), R4 and R10 (the Chef makes the food)."),
+  ("New words", "To make it at home, start from these foods. What you ate stays as it was. From raw. Keep as it is. You buy it ready. Use these foods. These foods are for home now. Raw foods. What you need to make it at home. Write them. I look at your foods, to write what you need raw at home. I could not write the raw foods now. Your foods are as they were."),
+  ("What goes away", "Nothing."),
+  ("Not in this ticket", "DT322, where I ate it, for the read of a photo. DT400, a recipe changed for one meal. Raw foods for a recipe I made before: its foods change in Edit recipe, as today."),
+])
+y = 30
+y = t.band(y, "As it is: 0.4.28", 8)
+y = t.row(y, 1, "I write the raw foods myself", "", [
+  ("a", "w-1a", "The burger I ate", "now", "On the Plate, its end. I tap Make a recipe."),
+  ("b", "w-1b", "Recipe builder", "now", "The foods as I ate them. I cannot cook from a grilled patty."),
+  ("c", "w-1c", "Recipe builder, Foods", "now", "After I swapped two foods, added four and guessed each weight. It says 2 servings now, though it is one burger.")],
+  ["Make a recipe", "I swap and add, one by one"])
+y = t.band(y, "New, flow 1: I take the raw foods", 8)
+y = t.row(y, 2, "From the burger I ate to my recipe", "", [
+  ("a", "n-2a", "The burger I ate", "same", "On the Plate, its end. I tap Make a recipe."),
+  ("b", "n-2b", "Recipe builder", "new", N + "he says what he is doing. I can work on while he does."),
+  ("c", "n-2c", "His offer", "new", N + "what to buy for the patty and the fries. The bun stays. Foods below are still as I ate them. I tap Use these foods."),
+  ("d", "n-2d", "Foods, for home", "new", N + "the raw foods are in. Undo brings the old ones back. It still makes one serving. I scroll down."),
+  ("e", "n-2e", "Steps", "new", N + "the chef's hat on Draft the steps, because he does it (D11). I tap it."),
+  ("f", "n-2f", "His steps", "same", "Written for the raw foods. I scroll down and tap Done."),
+  ("g", "n-2g", "My recipe", "same", "On paper, until I cook it. I scroll down."),
+  ("h", "n-2h", "My recipe, its end", "same", "Friday's burger is still 380 g, as I ate it.")],
+  ["Make a recipe", "a few seconds", "Use these foods", "I scroll", "Draft the steps", "Done", "I scroll"])
+y = t.band(y, "New, flow 2: I take a part, or nothing", 8)
+y = t.row(y, 3, "One food stays: I buy the patty ready", "", [
+  ("a", "n-3a", "His offer", "new", "I buy patties frozen. I tap Keep as it is."),
+  ("b", "n-3b", "His offer", "new", N + "the patty stays, its raw foods turn grey. From raw brings them back. I tap Use these foods."),
+  ("c", "n-3c", "Foods, for home", "new", "The patty as it was. The fries from raw potatoes and oil.")],
+  ["Keep as it is", "Use these foods"])
+y = t.row(y, 4, "I leave it", "", [
+  ("a", "n-4a", "His offer", "new", "Not now. I tap ✕."),
+  ("b", "n-4b", "Recipe builder", "new", N + "nothing changed. One row stays, so I can ask him later. I tap Write them."),
+  ("c", "n-2c", "His offer", "new", "The same offer again.")],
+  ["✕", "Write them"])
+y = t.band(y, "New, case: a picture from the internet", 8)
+y = t.row(y, 5, "A meal I never ate", "", [
+  ("a", "n-5a", "The Plate", "same", "I put a picture from the internet there (here a drawing). He read chicken, rice and broccoli. I scroll down."),
+  ("b", "n-5a2", "The Plate, its end", "same", "I tap Make a recipe."),
+  ("c", "n-5b", "His offer", "new", "All three were cooked, so all three get a raw weight. Rice goes down, meat goes up. I tap Use these foods."),
+  ("d", "n-5c", "Foods, for home", "new", "The same line, without What you ate: I did not eat it.")],
+  ["I scroll", "Make a recipe", "Use these foods"])
+y = t.band(y, "New, cases: nothing to write, and no answer", 8)
+y = t.row(y, 6, "Skyr and oats: nothing is cooked", "", [
+  ("a", "n-6a", "The Plate", "same", "I tap Make a recipe."),
+  ("b", "n-6b", "Recipe builder", "same", "No offer and no row. His line of 2b can show for a moment, then it goes.")],
+  ["Make a recipe"])
+y = t.row(y, 7, "No internet, or he cannot answer", "", [
+  ("a", "n-2a", "The burger I ate", "same", "I tap Make a recipe."),
+  ("b", "n-7a", "Recipe builder", "new", N + "he says so, and nothing is lost. I can work on, or tap Try again."),
+  ("c", "n-2c", "His offer", "new", "With internet again, the offer comes.")],
+  ["Make a recipe", "Try again"])
+ya = max(y, 30 + int(os.environ.get("CARD_H", "1500")) + 60)
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One Go, one release, 0.4.29.</div>')
+end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
+write(t, sys.argv[1], "DT402 " + tk["title"],
+  "One topic. Drawn on 28 December 2026 on main 0.4.28. Every picture is the real app; what does not exist yet is set in. Checks: Full. Waits for your Go.",
+  W, end + 20, legend("Left: the rule. Right: as it is, then the new flows. Bottom: the criteria."))
