@@ -97,6 +97,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 ## State, 28 December 2026, 09:10 (DT402 step 1 built: 0.4.29 is merged into main; it waits for Coach Milan's ten answers)
 
+- 28 December, 10:35: the rule for bread is drawn on Stories352 and waits for a Go (AC18, AC19). Chef Mealan never decides that a food is bought: each food one can make at home gets raw foods and two answers, I make it or It's ready, with the usual one chosen (patty: I make it; bun, bread, ajvar: It's ready). Raw foods, foods with a label, parmesan and canned fish get no question. In code: the instruction and the checks of /api/raw-foods, and meals R01, R07, R10; the other seven keep their marks.
 - 0.4.29 (DT402 step 1), merge c992fda591, Go 28 December, 08:57. Menu, Evals, raw foods (coach accounts): Run 10 asks the real AI on Preview, five checks, Pass or Fail, one line counts. A new answer clears the old Pass.
 - /api/raw-foods is for coach accounts only; step 2 has to open it for everyone. src/rawFoods.ts cleans his answer and holds the checks; the ten meals with what each raw weight can be are evals/raw-foods-cases.json.
 - Checks Middle: unit tests, build, 14 walkthroughs. The AI is a stand-in there: nobody has seen a real answer yet.
@@ -105,7 +106,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 ### State, 28 December 2026, DT402 drawn, waits for the Go
 
-- DT402, board Stories352 on the page In progress. When a recipe starts from a cooked meal, Chef Mealan offers the raw foods above Foods in Recipe builder: I make it or I buy it ready for each food, Use these foods, Undo, and the row Raw foods after ✕. No change of the product model. Two steps since 08:36, each with its own Go. Step 1 (0.4.29, checks Middle): a set raw foods with ten meals on Menu, Evals; Coach Milan runs it on Preview with the real AI and passes or fails each. Step 2 (checks Full): the offer in Recipe builder, only when 9 of 10 pass.
+- DT402, board Stories352 on the page In progress. When a recipe starts from a cooked meal, Chef Mealan offers the raw foods above Foods in Recipe builder: I make it or It's ready for each food, Use these foods, Undo, and the row Raw foods after ✕. No change of the product model. Two steps since 08:36, each with its own Go. Step 1 (0.4.29, checks Middle): a set raw foods with ten meals on Menu, Evals; Coach Milan runs it on Preview with the real AI and passes or fails each. Step 2 (checks Full): the offer in Recipe builder, only when 9 of 10 pass.
 - Claude cannot reach the AI from the workspace. The offer drawn on the board and every AI answer in the walkthroughs are written by Claude. Never promise real answers from here: they come only from Preview.
 - Found while drawing: with raw foods in, Chef Mealan's count goes from 1 to 2 servings, because raw foods weigh more. AC7 keeps the count.
 - No code yet. main is 0.4.28.
