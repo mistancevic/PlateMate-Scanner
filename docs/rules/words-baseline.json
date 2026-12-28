@@ -102,7 +102,7 @@
  "src/screens/ClientsScreen.tsx": 0,
  "src/screens/CoachScreen.tsx": 15,
  "src/screens/CostsScreen.tsx": 24,
- "src/screens/EvalsScreen.tsx": 27,
+ "src/screens/EvalsScreen.tsx": 31,
  "src/screens/ExplorerScreen.tsx": 166,
  "src/screens/ExplorerSituations.tsx": 82,
  "src/screens/FoodsScreen.tsx": 3,

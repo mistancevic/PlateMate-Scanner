@@ -8,6 +8,8 @@ import numberCasesRaw from "../../evals/number-cases.json?raw";
 import numberSnapRaw from "../../evals/number-snapshot.json?raw";
 import chatGoalRaw from "../../evals/chat-goal-cases.json?raw";
 import chatCasesRaw from "../../evals/chat-cases.json?raw";
+import rawCasesRaw from "../../evals/raw-foods-cases.json?raw";
+import { passedLine, rawFoodChecks, type RawAnswer, type RawCase } from "../rawFoods";
 import { intentOf, swapOk, wantOf } from "../chatIntent";
 import { slotsOf } from "../slots";
 import { STARTERS } from "../planned";
@@ -32,7 +34,21 @@ const TIPS: T[] = JSON.parse(tipRaw).cases;
 const food = (id: string) => LIB.find((f) => f.id === id)!;
 const KEY = "chefmealan-evals";
 const load = (): Record<string, Result> => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
-const TYPES = ["all", "numbers", "chat", "goal chat", "code", "tip", "missing", "goes-with", "better-match", "texture", "cheaper", "constraint", "adversarial"];
+const TYPES = ["all", "numbers", "chat", "goal chat", "raw foods", "code", "tip", "missing", "goes-with", "better-match", "texture", "cheaper", "constraint", "adversarial"];
+
+// Raw foods (DT402 step 1, 0.4.29): ten meals, answered by the real AI on Preview. The app checks, the cook passes or fails.
+const RAWS: RawCase[] = JSON.parse(rawCasesRaw).cases;
+async function runRaw(c: RawCase): Promise<Result> {
+  const t0 = performance.now();
+  const res = await fetch("/api/raw-foods", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: c.title, items: c.foods.map((f) => ({ name: f.name, grams: f.grams, ...(f.label ? { label: true } : {}) })) }) });
+  const data = await res.json(); const ms = Math.round(performance.now() - t0);
+  if (!res.ok) return { at: new Date().toISOString(), ms, output: { error: data.error }, checks: { answered: false } };
+  return { at: new Date().toISOString(), ms, output: { foods: data.foods }, checks: rawFoodChecks(c, data.foods ?? [], ms) };
+}
+function RawOut({ c, foods }: { c: RawCase; foods: RawAnswer[] }) {
+  return <ol className="eval-list">{c.foods.map((f, i) => { const a = foods.find((x) => x.n === i + 1);
+    return <li key={f.name}><b>{f.name}, {f.grams} g:</b> {a?.kind === "cooked" ? a.raw.map((r) => `${r.name} ${r.grams} g`).join("; ") : a?.kind === "bought" ? "stays, bought ready" : a ? "stays, raw" : "no answer"}</li>; })}</ol>;
+}
 
 // Numbers (7 October 2026): ten people from the dimensions; the app's numbers, the checks every answer must hold,
 // and the coach's label. No judge: the calculation is deterministic, so the coach's pass is the reference.
@@ -167,15 +183,16 @@ export function EvalsScreen(p: AppApi) {
     ...NUMBERS.map((n) => ({ id: n.id, kind: "numbers" as const, title: n.title, tags: ["numbers", ...Object.values(n.dimensions)], n })),
     ...TALKS.map((t) => ({ id: t.id, kind: "talk" as const, title: t.text, tags: ["chat", `sorted: ${t.expect}`], tk: t })),
     ...CHATS.map((g) => ({ id: g.id, kind: "chat" as const, title: g.text, tags: ["goal chat", goalLabel(g.goal), g.moment], cg: g })),
+    ...RAWS.map((r) => ({ id: r.id, kind: "raw" as const, title: r.title, tags: ["raw foods", r.from], rw: r })),
     ...GOLDEN.map((g) => ({ id: g.id, kind: "code" as const, title: `${g.plate.map((x) => food(x.food).name.split(",")[0]).join(" + ")}, without ${food(g.missing).name.split(",")[0]}`, tags: ["code", "swap ranking", `target ${g.target}`], g })),
     ...TIPS.map((t) => ({ id: t.id, kind: "tip" as const, title: `Pro tip: ${food(t.food).name}, ${t.goal}${t.moments.length ? ", " + t.moments.join(", ") : ""}`, tags: ["tip", t.goal, ...t.moments], t })),
     ...QUESTIONS.map((q) => ({ id: q.id, kind: "model" as const, title: q.question, tags: [q.dimensions.question, q.dimensions.identity, q.dimensions.goal, q.dimensions.situation, q.dimensions.place], q })),
   ], []);
-  const shown = cases.filter((c: any) => type === "all" || (type === "numbers" ? c.kind === "numbers" : type === "chat" ? c.kind === "talk" : type === "goal chat" ? c.kind === "chat" : type === "code" ? c.kind === "code" : type === "tip" ? c.kind === "tip" : c.kind === "model" && c.q.dimensions.question === type));
+  const shown = cases.filter((c: any) => type === "all" || (type === "numbers" ? c.kind === "numbers" : type === "chat" ? c.kind === "talk" : type === "goal chat" ? c.kind === "chat" : type === "raw foods" ? c.kind === "raw" : type === "code" ? c.kind === "code" : type === "tip" ? c.kind === "tip" : c.kind === "model" && c.q.dimensions.question === type));
 
   async function run(c: (typeof cases)[number]) {
     setRunning(c.id);
-    try { const r = c.kind === "numbers" ? runNumbers((c as any).n) : c.kind === "chat" ? await runChat((c as any).cg) : c.kind === "talk" ? await runTalk((c as any).tk) : c.kind === "code" ? runCode((c as any).g) : c.kind === "tip" ? await runTip((c as any).t) : await runModel((c as any).q); const prev = load()[c.id]; put(c.id, { ...r, label: prev?.label, reason: prev?.reason, coachKcal: prev?.coachKcal, coachProtein: prev?.coachProtein }); }
+    try { const r = c.kind === "numbers" ? runNumbers((c as any).n) : c.kind === "raw" ? await runRaw((c as any).rw) : c.kind === "chat" ? await runChat((c as any).cg) : c.kind === "talk" ? await runTalk((c as any).tk) : c.kind === "code" ? runCode((c as any).g) : c.kind === "tip" ? await runTip((c as any).t) : await runModel((c as any).q); const prev = load()[c.id]; put(c.id, { ...r, ...(c.kind === "raw" ? { label: undefined, reason: undefined } : { label: prev?.label, reason: prev?.reason }), coachKcal: prev?.coachKcal, coachProtein: prev?.coachProtein }); }
     catch (e: any) { p.setError(e.message); } finally { setRunning(null); }
   }
   async function runAll() { for (const c of shown) { await run(c); } }
@@ -212,6 +229,7 @@ export function EvalsScreen(p: AppApi) {
         <button className="pill pill-small" onClick={exportCsv}><Download size={14} /> Export</button>
         <button className="pill pill-small" onClick={() => save({})}><RotateCcw size={14} /> Clear</button>
       </div>
+      {type === "raw foods" && passedLine(RAWS.map((c) => results[c.id]?.label)) && <p className="card eval-passed">{passedLine(RAWS.map((c) => results[c.id]?.label))}</p>}
       {shown.map((c) => {
         const r = results[c.id]; const isOpen = open === c.id;
         const status = !r ? "not run" : passChecks(r) ? "checks pass" : "check failed";
@@ -223,12 +241,12 @@ export function EvalsScreen(p: AppApi) {
             </button>
             {isOpen && (
               <div className="eval-body">
-                {c.kind === "talk" ? <p className="small"><b>Look for:</b> {(c as any).tk.look}</p> : c.kind === "chat" ? <p className="small"><b>Look for:</b> {(c as any).cg.look} <span className="muted">Goal: {goalLabel((c as any).cg.goal)}. The chat reads its About your goal page.</span></p> : c.kind === "numbers" ? <p className="small"><b>Look for:</b> {(c as any).n.look}</p> : c.kind === "tip" ? <small>Expect: {(c as any).t.note}</small> : <small>Plate: {(c.kind === "code" ? (c as any).g.plate : (c as any).q.plate).map((x: any) => `${x.grams} g ${food(x.food).name}`).join(" · ")}</small>}
+                {c.kind === "raw" ? <><p className="small"><b>The meal:</b> {(c as any).rw.foods.map((f: any) => `${f.name} ${f.grams} g`).join("; ")}.</p><p className="small"><b>Look for:</b> {(c as any).rw.look}</p></> : c.kind === "talk" ? <p className="small"><b>Look for:</b> {(c as any).tk.look}</p> : c.kind === "chat" ? <p className="small"><b>Look for:</b> {(c as any).cg.look} <span className="muted">Goal: {goalLabel((c as any).cg.goal)}. The chat reads its About your goal page.</span></p> : c.kind === "numbers" ? <p className="small"><b>Look for:</b> {(c as any).n.look}</p> : c.kind === "tip" ? <small>Expect: {(c as any).t.note}</small> : <small>Plate: {(c.kind === "code" ? (c as any).g.plate : (c as any).q.plate).map((x: any) => `${x.grams} g ${food(x.food).name}`).join(" · ")}</small>}
                 <div className="button-row" style={{ margin: "8px 0" }}><button className="pill pill-small" disabled={!!running} onClick={() => run(c)}><Play size={14} /> Run</button></div>
                 {r && (
                   <>
                     <p className="label">Output{r.ms !== undefined ? `, ${r.ms} ms` : ""}</p>
-                    {c.kind === "chat" || c.kind === "talk" ? (r.output.error ? <p className="small">{r.output.error}</p> : <><p className="helper-reply">{r.output.reply}</p><ol className="eval-list">{(r.output.picks ?? []).map((x: any, k: number) => <li key={k}>{x.name}</li>)}</ol>{r.output.said?.length > 0 && <p className="small">Said: {r.output.said.join(", ")}</p>}</>) : c.kind === "numbers" ? (r.output.error ? <p className="small">{r.output.error}</p> : <NumbersOut o={r.output} />) : c.kind === "code" ? (
+                    {c.kind === "raw" ? (r.output.error ? <p className="small">{r.output.error}</p> : <RawOut c={(c as any).rw} foods={r.output.foods ?? []} />) : c.kind === "chat" || c.kind === "talk" ? (r.output.error ? <p className="small">{r.output.error}</p> : <><p className="helper-reply">{r.output.reply}</p><ol className="eval-list">{(r.output.picks ?? []).map((x: any, k: number) => <li key={k}>{x.name}</li>)}</ol>{r.output.said?.length > 0 && <p className="small">Said: {r.output.said.join(", ")}</p>}</>) : c.kind === "numbers" ? (r.output.error ? <p className="small">{r.output.error}</p> : <NumbersOut o={r.output} />) : c.kind === "code" ? (
                       <ol className="eval-list">{r.output.swaps.map((s: any, k: number) => <li key={k}>{s.food}, {s.grams ?? "–"} g{s.fits ? "" : " (doesn't reach the target)"}</li>)}</ol>
                     ) : r.output.error ? <p className="small">{r.output.error}</p> : (
                       <>

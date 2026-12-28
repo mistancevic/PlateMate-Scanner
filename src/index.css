@@ -516,6 +516,7 @@ a.pill { text-decoration: none; display: inline-flex; align-items: center; }
 .ask-plate { margin-top: 8px; }
 
 .eval-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; }
+.eval-passed { margin: 0 0 12px; padding: 12px 14px; font-weight: 800; }
 .eval-summary b { display: block; font-size: var(--fs-card); } .eval-summary small { color: var(--muted); font-size: var(--fs-caps); line-height: 1.2; display: block; }
 .eval-case { padding: 12px 14px; } .eval-ok { border-left: 4px solid var(--high); } .eval-bad { border-left: 4px solid var(--low); }
 .eval-head { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; }
