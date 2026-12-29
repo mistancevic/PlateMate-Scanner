@@ -2,7 +2,7 @@
  "id": "DT400",
  "title": "A recipe changed for one meal",
  "short": "The Plate says before I change a recipe: for this meal only, the recipe stays as it is",
- "rel": "One small release. Drawn 29 December 2026, no Go yet",
+ "rel": "Go 29 December 2026, 07:26. Built as 0.4.34, merged into main",
  "story": "When I change a recipe for one meal, I want to read before the change that the recipe stays as it is, so that I change my dinner with no worry about the recipe.",
  "ac": [
   {

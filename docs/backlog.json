@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.34",
     "0.4.33",
     "0.4.32",
     "0.4.31",
@@ -478,16 +479,17 @@
       "id": "DT400",
       "title": "A recipe changed for one meal",
       "epic": "plate",
-      "state": "progress",
-      "where": "In progress",
+      "state": "done",
+      "where": "Done",
       "story": "When I change a recipe for one meal, I want to read before the change that the recipe stays as it is, so that I change my dinner with no worry about the recipe.",
       "why": "Moved out of DT390 on 26 December 2026, 17:19 (Coach Milan: one ticket, one topic). In a slot the change stays in that meal since DT386; the Plate does not say so.",
       "open": [
+        "Go 29 December 2026, 07:26 (Coach Milan). Built as 0.4.34 (merge df26b57281): product model 3.15 (R6), src/recipeOnPlate.ts, the line plate.recipeStays; renamePlate leaves a recipe its name. Checks raised from Light to Full: 299 of 299 walkthroughs (6,570 checks). New walkthroughs: dt400-recipe-stays, dt400-on-the-account.",
         "Drawn 29 December 2026 on main 0.4.33 (Stories354), Coach Milan, 07:09: Draw. One line under the name, before a change; R6 with its new text (3.15). A changed recipe in no slot is a Meal in Recipes since DT401, so only the words are left. Checks Light. No Go yet.",
         "Drawn once as part of DT390 (row 3 of its board of 26 December, 17:00). Needs its own board. Product model: R6. Comes after DT390."
       ],
-      "step": "Waits for your Go",
-      "board": "Stories354"
+      "board": "Stories354",
+      "version": "0.4.34"
     },
     {
       "id": "DT393",
