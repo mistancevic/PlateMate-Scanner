@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.35",
     "0.4.34",
     "0.4.33",
     "0.4.32",
@@ -514,15 +515,16 @@
       "id": "DT392",
       "title": "The ✕ of Chef Mealan's message in the top right corner",
       "epic": "plate",
-      "state": "progress",
+      "state": "done",
       "story": "When Chef Mealan's line shows, I want its ✕ where a close button usually is, at the top right beside his label, so that I find it at once and his words get the full width.",
       "why": "Coach Milan, 21 December 2026, 11:20, on DT385's 8b: I would rather move it to the proper place, the top right corner, as per UX good practice; a separate ticket. Today the ✕ shares the words' row (DT379, the beside of ChefLine).",
       "open": [
+        "Go 29 December 2026, 10:04 (Coach Milan). Built as 0.4.35 (merge a59edffb15): ChefLine has onClose, ChefTop draws the first row, rule D17. Checks Light, 33 of 33 walkthroughs (27 in the QA record, 6 run after it). New walkthrough: dt392-close-top-right.",
         "Drawn 29 December 2026 on main 0.4.34 (Stories355), Coach Milan, 09:19: move on to the next ticket. Every message of his with an ✕; a new design rule D17 in place of the words and the ✕ share the first row. The ✕ of Delete this recipe? grows from 36 to 44 px. Checks Light. No Go yet."
       ],
-      "where": "In progress",
-      "step": "Waits for your Go",
-      "board": "Stories355"
+      "where": "Done",
+      "board": "Stories355",
+      "version": "0.4.35"
     },
     {
       "id": "DT398",

@@ -2,7 +2,7 @@
  "id": "DT392",
  "title": "The ✕ of Chef Mealan's message in the top right corner",
  "short": "The ✕ stands on the row of his name, at the right; his words take the full width",
- "rel": "One small release. Drawn 29 December 2026, no Go yet",
+ "rel": "Go 29 December 2026, 10:04. Built as 0.4.35, merged into main",
  "story": "When Chef Mealan's message shows, I want its ✕ where a close button usually is, at the top right beside his name, so that I find it at once and his words get the full width.",
  "ac": [
   {
