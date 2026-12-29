@@ -5783,7 +5783,7 @@
    "file": "dt385-recipe-builder.cjs",
    "about": "DT385 (0.4.20, board Stories340; Coach Milan, Go 21 December 2026, 17:08; product model 3.10): Recipe builder has its own screen. One builder, two places. The Plate crafts a meal (Foods and the Plan, no steps). Recipe builder is a screen of its own in Recipes and crafts a recipe (Foods, Steps, Makes); it saves by itself and Done leaves; my plate does not move. A recipe is made from my plate by the last row of the Plate (Recipe, Make a recipe ›); the plate stays. Rows 3 to 7 of the board, AC1 to AC19. Stored data: the app is closed and opened again after each new write (the first food, a change, a step, a photo, Make a recipe, Plan it, Delete it), and a phone stored by 0.4.19 with a plate that had steps. SHOTS=<dir> keeps pictures.",
    "pass": true,
-   "seconds": 76,
+   "seconds": 78,
    "checks": [
     {
      "ok": true,
@@ -6921,7 +6921,7 @@
    "file": "dt402-home-version.cjs",
    "about": "DT402 step 2 (0.4.33, board Stories352, rows 2 to 7, 9, 10): Chef Mealan's home version in Recipe builder. The AI is a stand-in.",
    "pass": true,
-   "seconds": 88,
+   "seconds": 94,
    "checks": [
     {
      "ok": true,
@@ -7129,11 +7129,27 @@
     },
     {
      "ok": true,
+     "text": "AC13 sr-Latn: the foods to tap are in the language: Koraci | 1 | + Dodaj korak | ＋ Slika | Dodirni namirnicu da je staviš u korak, sa količinom | Beef patty · Oko 15 min | + 200 g Mlevena junetina | + 50 g Crni luk | + 2 g Mlevena paprika | + 1 g Crni biber | French fries · Oko 45 min | + 300 g Krompir, sirov | + 10 g Maslinovo ulje | Burger bun · Gotovo je | + 80 g Burger bun | "
+    },
+    {
+     "ok": true,
+     "text": "AC13 sr-Latn: My recipe: French fries · Oko 45 min | 1 | Heat the oven to 200 °C. Cut 300 g krompir into sticks, mix with 10 g maslinovo ulje and bake for 35 minutes. | Beef patty · Oko 15 min | 2 | Mix 200 g mlevena junetina with 50 g crni luk, 2 g mlevena paprika and 1 g crni biber, and form a patty. | 3 | Fry the patty 4 minutes on each side. | Burge"
+    },
+    {
+     "ok": true,
      "text": "AC13 de 360: the offer in the language, nothing cut"
     },
     {
      "ok": true,
      "text": "AC13 de: used, the parts have their lines"
+    },
+    {
+     "ok": true,
+     "text": "AC13 de: the foods to tap are in the language: Schritte | 1 | + Schritt hinzufügen | ＋ Foto | Tippe auf ein Lebensmittel, um es mit seiner Menge in den Schritt einzufügen | Beef patty · Etwa 15 Min | + 200 g Rinderhack, roh | + 50 g Zwiebel, roh | + 2 g Mlevena paprika | + 1 g Crni biber | French fries · Etwa 45 Min | + 300 g Kartoffel, roh | + 10 g Olivenöl | Burger bun · I"
+    },
+    {
+     "ok": true,
+     "text": "AC13 de: My recipe: French fries · Etwa 45 Min | 1 | Heat the oven to 200 °C. Cut 300 g kartoffel into sticks, mix with 10 g olivenöl and bake for 35 minutes. | Beef patty · Etwa 15 Min | 2 | Mix 200 g rinderhack with 50 g zwiebel, 2 g mlevena paprika and 1 g crni biber, and form a patty. | 3 | Fry the patty 4 minutes on each side. | Burger bun · I"
     },
     {
      "ok": true,
@@ -7150,7 +7166,7 @@
    "file": "dt402-on-the-account.cjs",
    "about": "DT402 step 2 (0.4.33): the real server with a stand-in for the AI (what he is asked, a wrong answer asked again), and the home version on an account in memory with a second phone: the parts and their time get there, what I ate and the other recipes stay.",
    "pass": true,
-   "seconds": 53,
+   "seconds": 51,
    "checks": [
     {
      "ok": true,
@@ -10628,7 +10644,7 @@
    "file": "home-languages.cjs",
    "about": "DT236 v3 (0.3.93, boards Stories177 and Stories180; Coach Milan 5 November 11:36, Go): the home page in English, Srpski and Deutsch (Beta). chefmealan.com stays English; /sr and /de carry their own language, title and search line; the switch in the header shows the language that is on and opens all three; a phone in Serbian or German sees the box once; the choice is the app's too. The header fits on a phone in every language. The clips stay English (Coach Milan 11:26).",
    "pass": true,
-   "seconds": 17,
+   "seconds": 16,
    "checks": [
     {
      "ok": true,
@@ -10734,7 +10750,8 @@
      "ok": true,
      "text": "no page errors"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "home-page.cjs",
