@@ -40,7 +40,7 @@ How we work:
 - A board's name starts with its ticket id, with no step before it: the page says where the ticket stands (27 December, 11:27).
 - One ticket, one topic (26 December, 17:17). More flows and cases of the same topic are fine, different topics are not. Languages are a check in the criteria, not a drawing; a language that breaks a screen gets its own marked row.
 - Before you show me a board, check every block on it against docs/rules/design.md, also a block the app has already (26 December, 19:25).
-- Design rules I set: a call to action sits on the right; in a message box the words and the ✕ share the first row and a next step stands alone on its own row, on the right; photos wherever possible; a call to action is never shrunk into a link; what I do in one place I undo in that place; no new label without proposing it.
+- Design rules I set: a call to action sits on the right; in a message box the name and the ✕ share the first row, the ✕ at the right, the words stand under them on the full width (D17), and a next step stands alone on its own row, on the right; photos wherever possible; a call to action is never shrunk into a link; what I do in one place I undo in that place; no new label without proposing it.
 - After each change, say what changed and what did not. Run a full run at the end of a day when lighter runs were merged.
 - Git: add files by name, never git add -A, never git stash. node_modules is a tracked symlink: never commit it. Tags are local; keep docs/versions.md.
 

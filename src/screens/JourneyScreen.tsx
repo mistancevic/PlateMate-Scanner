@@ -2889,8 +2889,7 @@ export function JourneyScreen(p: AppApi) {
         {rbOn && step === "in" && (() => { const saved = !!state.builder?.recipeId && state.meals.some((m) => (m.id === state.builder!.recipeId));
           const text = <><b>{say("recipeDeleteAsk")}</b><small className="rb-del-how">{say("recipeDeleteHow")}</small></>;
           return delAsk && saved ? (
-          <ChefLine className="rb-del-ask" text={text}
-            beside={<button type="button" className="icon rb-del-x" aria-label={w("plate.close")} onClick={() => setDelAsk(false)}><X size={18} /></button>}>
+          <ChefLine className="rb-del-ask" text={text} onClose={() => setDelAsk(false)}>
             <div className="rb-del-go"><button type="button" className="pill pill-danger rb-del-it" onClick={() => p.deleteFromRb()}>{w("rbuild.deleteIt")}</button></div>
           </ChefLine>
         ) : (

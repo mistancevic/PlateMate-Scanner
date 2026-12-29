@@ -68,7 +68,7 @@ const U = "http://127.0.0.1:3214";
   ok(await page.getByRole("button", { name: "Delete recipe" }).count() === 0, "DT385 AC11: the recipe's page has no Delete recipe");
   await ask(); const card = await text(".rb-del-ask");
   ok(/Delete this recipe\?/.test(card) && /It stays in the bin for 30 days, with its photos\. To bring it back: Menu, then Bin, then Restore\./.test(card), "IM22, DT359, changed by DT385 AC13: the line asks, says the bin's 30 days and how to bring it back: " + card);
-  await page.locator(".rb-del-x").click(); await page.waitForTimeout(300);
+  await page.locator(".chef-x").click(); await page.waitForTimeout(300);
   ok(await page.locator(".rb-del-ask").count() === 0 && (await stateOf()).meals.some((m) => m.title === "Protein cheesecake"), "The ✕: nothing goes");
   await page.locator(".rb-delete").click(); await page.waitForTimeout(300);
   await page.locator(".rb-del-it").click(); await page.waitForTimeout(2200);
@@ -95,7 +95,7 @@ const U = "http://127.0.0.1:3214";
   await page.setExtraHTTPHeaders({ "X-Forwarded-For": "10.50.1.2" }); // the server answers only so many requests a minute from one place
   await readIn(cookie);
   await openRecipe("Choc chip cookie");
-  await ask(); await page.locator(".rb-del-x").click(); await page.waitForTimeout(200); await E.save(page);
+  await ask(); await page.locator(".chef-x").click(); await page.waitForTimeout(200); await E.save(page);
   await publish();
   const slug2 = (await page.evaluate(() => fetch("/api/my-recipes").then((r) => r.json()))).recipes.find((r) => r.title === "Choc chip cookie")?.slug;
   await ask(); await page.locator(".rb-del-it").click(); await page.waitForTimeout(2200);

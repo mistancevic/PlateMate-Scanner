@@ -3,7 +3,6 @@
 // first; what I decide about stands in bold right over the buttons, with nothing in between.
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { X } from "lucide-react";
 import type { Ingredient, Meal, PilotState } from "../pilot";
 import { addMissing, missingIn, recipeWith, type DishKey, type Missing } from "../dishRead";
 import { withBefore } from "../recipeCorrect";
@@ -17,7 +16,7 @@ import { w, wn, type WordKey } from "../words";
 
 export function DishLine({ text, ask, children, onClose, className = "" }: { text: string; ask?: string; children?: ReactNode; onClose: () => void; className?: string }) {
   return (
-    <ChefLine className={`plate-note rq-change dish-line ${className}`} text={text} beside={<button type="button" className="icon plate-note-x" aria-label={w("plate.close")} onClick={onClose}><X size={20} /></button>}>
+    <ChefLine className={`plate-note rq-change dish-line ${className}`} text={text} onClose={onClose}>
       {ask && <p className="rq-change-ask">{ask}</p>}
       {children && <div className="plate-note-go rq-change-go">{children}</div>}
     </ChefLine>

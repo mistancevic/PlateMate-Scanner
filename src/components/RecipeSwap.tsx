@@ -4,7 +4,6 @@
 // with their grams), and the line that says what changed for one portion, with Undo. DT83 (Milan 23 October 2026, 16:49 and
 // 20:00) is the journey invariant: tests/flows/recipe-swap.cjs.
 import { useState } from "react";
-import { X } from "lucide-react";
 import type { Food, Ingredient, Meal } from "../pilot";
 import { findReference, foodName, referenceFood } from "../reference";
 import { ChefLine } from "./ChefLine";
@@ -65,7 +64,7 @@ export function InPlaceOf({ old, food, mode, onPlace, onCancel }: { old: Ingredi
 // the line over the foods. DT397 (0.4.25, board Stories349): Chef Mealan says what the change made of the recipe: a correction in it,
 // another dish as a new recipe, or, after Keep both, a recipe of its own; for a food swapped or out also one portion's numbers
 // before and after, with the PD, and that more than a fifth apart needs a check. A correction ends with the question Keep both
-// answers. The words and the ✕ share the first row; the actions stand under them, on the right.
+// answers. His name and the ✕ share the first row (D17); the actions stand under them, on the right.
 export type RecipeLine = { kind: "in" | "own" | "dish" | "both"; before: Ingredient[]; title: string; was: string; live: boolean };
 const names = (l: Ingredient[]) => l.map((i) => lowFood(i)).join(", ");
 const lowFood = (i: Ingredient) => { const n = shortName({ name: foodName(i.food) }); return getLang() === "de" ? n : n.charAt(0).toLowerCase() + n.slice(1); };
@@ -100,8 +99,7 @@ export function ChangeLine({ line, after, serves, oneWord, followed, need, onBot
   const numbers = d && (d.out.length > 0 || whole(d.kcal[0]) !== whole(d.kcal[1]) || whole(d.protein[0]) !== whole(d.protein[1])) ? d : null, more = !!numbers || !!followed || !!need;
   const text = said.ask && !more ? `${said.what} ${said.ask}` : said.what;
   return (
-    <ChefLine className={`plate-note rq-change${numbers?.big ? " rq-change-big" : ""}`} text={text}
-      beside={<button type="button" className="icon plate-note-x" aria-label={w("plate.close")} onClick={onClose}><X size={20} /></button>}>
+    <ChefLine className={`plate-note rq-change${numbers?.big ? " rq-change-big" : ""}`} text={text} onClose={onClose}>
       {numbers && <small className="rq-change-nums">{w("recipe.deltaOne", { one: oneWord, kcalFrom: whole(numbers.kcal[0]), kcalTo: whole(numbers.kcal[1]), proteinFrom: whole(numbers.protein[0]), proteinTo: whole(numbers.protein[1]), pd: numbers.pd[0] !== null && numbers.pd[1] !== null ? lineV("recipe.deltaPd", { from: fmt(numbers.pd[0], 1), to: fmt(numbers.pd[1], 1) }) : "" })}{numbers.big ? ` ${w("recipe.moreThanAFifthApart")}` : ""}</small>}
       {followed && <small className="rq-change-nums">{followed}</small>}
       {said.ask && more && <p className={`rq-change-ask${need ? " rq-change-need" : ""}`}>{said.ask}</p>}
