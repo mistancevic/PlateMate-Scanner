@@ -95,7 +95,7 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
-## State, 29 December 2026, 07:35 (DT400 is drawn and waits for a Go)
+## State, 29 December 2026, 07:16 (DT400 is drawn and waits for a Go)
 
 - DT400, board Stories354, page In progress. One line under the name when a recipe is on the Plate: Change what you like, for this meal only. The recipe stays as it is. In a slot and in no slot; a meal with no steps gets the line the Plate has for a meal. The board holds R6 with its new text (3.15): write it into docs/product-model.md first, then build. Checks Light.
 - What a change does is right already: DT386 (in a slot) and DT401 (in no slot, a Meal in Recipes). The line today is chosen by the name of the plate (JourneyScreen, plate.fromMyRecipes); choose it by the recipe, as recipeRow does.
