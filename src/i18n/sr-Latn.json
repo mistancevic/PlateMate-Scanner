@@ -425,10 +425,6 @@
       "text": "Šta ti se jede?",
       "checked": true
     },
-    "plate.fromMyRecipes": {
-      "text": "Iz Mojih recepata. Promeni šta želiš, pa Uklopi u moj cilj ili Ostavi kako jeste.",
-      "checked": true
-    },
     "plate.byClock": {
       "text": "{meal}, {time} po satu",
       "checked": true
@@ -24203,6 +24199,10 @@
     },
     "make.takingLonger": {
       "text": "Traje duže nego obično. Još radim na tome.",
+      "checked": true
+    },
+    "plate.recipeStays": {
+      "text": "Promeni šta želiš, samo za ovaj obrok. Recept ostaje kakav jeste.",
       "checked": true
     }
   }

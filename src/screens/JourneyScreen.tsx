@@ -123,6 +123,7 @@ import { PhotoAdd, PhotoShown } from "../components/Photo";
 import { StepsEditor } from "../components/StepsEditor";
 import { HomeOffer, partLine, partTime } from "../components/HomeOffer";
 import { hasLabel, partInfo, worthAsking } from "../homeVersion";
+import { recipeOnPlate } from "../recipeOnPlate";
 import { ONE, unitWord } from "../recipeWords";
 import { canKeepBoth, keepBothRb, undoKeepBoth } from "../recipeBuilder";
 import { keptNow } from "../kept";
@@ -2097,9 +2098,10 @@ export function JourneyScreen(p: AppApi) {
             ? Head({ name: true, title: "", sub: doorLine })
           : state.photo && items.length > 0
             ? Head({ name: true, title: "", sub: state.photo.namedAs && (state.title ?? "").trim() === state.photo.namedAs ? w("plate.namedFromPhoto") : undefined })
-          // DT308: a title you typed on the empty plate is yours, not a recipe's: From My recipes only when a recipe has that name
-          : state.title && state.title !== "DaaM" && items.length > 0 && state.meals.some((m) => m.title === state.title)
-            ? Head({ name: true, title: "", sub: w("plate.fromMyRecipes") })
+          // DT400 (0.4.34, model 3.15, R6): a recipe on the Plate says before a change that it stays, in a slot and in no slot. Known by
+          // the recipe, not by its name (src/recipeOnPlate.ts)
+          : recipeOnPlate(state, p.plateRecipeId)
+            ? Head({ name: true, title: "", sub: w("plate.recipeStays") })
             : items.length > 0 ? Head({ name: true, title: "", sub: w("plate.purpose") })
             // DT308 (0.3.154, board Stories236; Coach Milan 17 November 02:15 to 02:49): no second title under Plate; the meal's title as a placeholder
             : stepHead({ n, title: "", bare: true, nameField: { ...titleField(w("plate.mealTitle")), pen: true } })) : null;
