@@ -79,3 +79,8 @@ test("DT402: the time in words, and a raw food from the app's table", () => {
   const t = (n: string, c: number) => tableFood(n, c, REFERENCE)?.id ?? null;
   assert.equal(t("Beef mince, raw", 215), "beef-mince"); assert.equal(t("Rice, cooked", 2000), null); assert.notEqual(t("Chicken breast, raw", 110), "chicken-breast");
 });
+test("DT402, data: no photo travels in home, and the foods have theirs again after Undo", () => {
+  const pic = "data:image/jpeg;base64,xx", P = { ...patty, food: { ...patty.food, photo: pic } }, mince = F("min", "Beef mince, raw", 215, 18, { photo: pic } as never), base = opened([bun, P, fries]);
+  const s0 = { ...base, foods: [P.food, mince] } as PilotState, s = landOffer(s0, offerOf(s0.items, ANSWER, { ...X, toFood: (x: any) => (x.name === "Beef mince, raw" ? mince : X.toFood(x)) }));
+  assert.ok(!JSON.stringify(s.home).includes(pic)); const u = useOffer(s, 1); assert.ok(!JSON.stringify(u.home).includes(pic)); assert.equal(u.items[0].food.photo, pic); assert.equal(undoOffer(u).items[1].food.photo, pic);
+});

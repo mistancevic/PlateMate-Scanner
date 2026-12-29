@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { calculate } from "./personal";
 import { loadOf, planFromCounts, countsOf, type Plan } from "./plan";
@@ -141,6 +141,8 @@ test("your work in the goal setup writes the Lifestyle the numbers read", async 
 
 // DT146 (0.3.38): a length picked as a range is said as that range
 import { minutesWords } from "./plan";
+// the numbers here are of 2026: an age is the year minus the year of birth, so from 1 January 2027 the people of these tests would be a year older
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T12:00:00Z") });
 test("a training length picked as a range stays a range", () => {
   assert.equal(minutesWords(55), "45 to 60 min");
   assert.equal(minutesWords(25), "15 to 30 min");

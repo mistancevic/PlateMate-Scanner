@@ -4,7 +4,7 @@
 // method in Foods, Steps and My recipe. What I ate never changes: this lives on the recipe (Meal.home) and in Recipe builder
 // (PilotState.home). Plain state in, state out, so the unit tests read it without a screen.
 import type { Food, Ingredient, Meal, PilotState } from "./pilot";
-import { cleanPart, partsOf } from "./parts";
+import { cleanPart, leanFood, partsOf } from "./parts";
 import { mainFoods, sameFood } from "./recipeCorrect";
 import type { RawAnswer } from "./rawFoods";
 
@@ -17,6 +17,10 @@ export type HomePart = { part: string; mins?: number; how?: string; ready?: true
 // no parts, its line stands under Foods
 export type Home = { at: "ask" | "offer" | "left" | "used"; foods?: HomeFood[]; parts?: HomePart[]; n?: number; undo?: { items: Ingredient[]; makes?: PilotState["makes"] }; ate?: true; one?: true };
 
+// photos never travel in home (they would be stored a second time, in the recipe on the account): the foods go in without them and get
+// them back from my foods when they stand in Foods again
+const lean = (its: Ingredient[]): Ingredient[] => structuredClone(its.map((i) => ({ ...i, food: leanFood(i.food) })));
+const dressed = (its: Ingredient[], s: PilotState): Ingredient[] => structuredClone(its).map((i) => { const f = s.items.find((x) => x.food.id === i.food.id)?.food ?? s.foods.find((x) => x.id === i.food.id); return f && (f.photo || (f as { photos?: unknown }).photos) ? { ...i, food: { ...i.food, photo: f.photo, ...((f as { photos?: unknown }).photos ? { photos: (f as { photos?: unknown }).photos } : {}) } as Food } : i; });
 const on = (its: Ingredient[]) => its.filter((i) => i.grams > 0);
 export const hasLabel = (f: Food) => f.source === "label" || f.source === "barcode" || !!f.barcode;
 
@@ -46,7 +50,7 @@ export function offerOf(items: Ingredient[], answer: RawAnswer[], x: { toFood: (
   // what one makes stands first, what is usually ready last; inside, the order of the meal
   made.sort((p, q) => Number(p.a.start === "ready") - Number(q.a.start === "ready"));
   const parts = partNames(made.map((y) => x.showName(y.i.food)));
-  return made.map((y, k) => ({ id: y.i.id, foodId: y.i.food.id, name: x.showName(y.i.food), grams: Math.round(y.i.grams), part: parts[k], pick: y.a.start === "ready" ? "ready" : "make", ...(y.a.mins ? { mins: y.a.mins } : {}), ...(y.a.how ? { how: y.a.how } : {}), raw: y.raw }));
+  return made.map((y, k) => ({ id: y.i.id, foodId: y.i.food.id, name: x.showName(y.i.food), grams: Math.round(y.i.grams), part: parts[k], pick: y.a.start === "ready" ? "ready" : "make", ...(y.a.mins ? { mins: y.a.mins } : {}), ...(y.a.how ? { how: y.a.how } : {}), raw: lean(y.raw) }));
 }
 // the foods of the offer that are still in the recipe as they were asked for (AC25)
 export const stillThere = (foods: HomeFood[] | undefined, items: Ingredient[]): HomeFood[] => (foods ?? []).filter((h) => items.some((i) => i.id === h.id && i.food.id === h.foodId && Math.round(i.grams) === h.grams));
@@ -62,14 +66,14 @@ export function useOffer(s: PilotState, count: number): PilotState {
   const foods = stillThere(s.home?.foods, s.items); if (!s.home || !foods.length) return s;
   const others = s.items.filter((i) => !foods.some((h) => h.id === i.id)), one = foods.length === 1 && on(others).length === 0;
   const inPart = (h: HomeFood, i: Ingredient): Ingredient => ({ ...structuredClone(i), ...(one ? {} : { part: h.part }) });
-  const items = [...foods.flatMap((h) => (h.pick === "make" ? h.raw.map((r) => inPart(h, r)) : s.items.filter((i) => i.id === h.id).map((i) => inPart(h, i)))), ...others];
+  const items = [...foods.flatMap((h) => (h.pick === "make" ? dressed(h.raw, s).map((r) => inPart(h, r)) : s.items.filter((i) => i.id === h.id).map((i) => inPart(h, i)))), ...others];
   const parts: HomePart[] = foods.map((h) => (h.pick === "ready" ? { part: h.part, ready: true } : { part: h.part, ...(h.mins ? { mins: h.mins } : {}), ...(h.how ? { how: h.how } : {}) }));
-  return { ...s, items, portion: null, home: { ...s.home, at: "used", parts, n: Math.max(1, count), undo: { items: structuredClone(s.items), makes: s.makes }, ...(one ? { one: true as const } : { one: undefined }) } };
+  return { ...s, items, portion: null, home: { ...s.home, at: "used", parts, n: Math.max(1, count), undo: { items: lean(s.items), makes: s.makes }, ...(one ? { one: true as const } : { one: undefined }) } };
 }
 // Undo in the line: the foods, amounts and count as they were, and the offer is back (AC4)
 export function undoOffer(s: PilotState): PilotState {
   const u = s.home?.undo; if (!u) return s;
-  return { ...s, items: structuredClone(u.items), makes: u.makes, portion: null, home: { at: "offer", foods: s.home!.foods, ...(s.home!.ate ? { ate: true as const } : {}) } };
+  return { ...s, items: dressed(u.items, s), makes: u.makes, portion: null, home: { at: "offer", foods: s.home!.foods, ...(s.home!.ate ? { ate: true as const } : {}) } };
 }
 // the line closed, or Done: Undo and the offer's foods go, the parts with their time stay
 export function closeUsed(h: Home | undefined): Home | undefined {

@@ -1,11 +1,13 @@
 // DT160 and DT161 (0.3.3): Carbs and fat, the diets and the kitchens' dishes, what goes to Chef Mealan, Your day in the Explorer
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { calculate, splitOf, fatShareOf, type Personal } from "./personal";
 import { dishFits, dishesFor, tasteOf, another, KITCHEN, DISH_HAS } from "./kitchens";
 import { eatsForReq } from "./eats";
 import { yourDay, dayList, weekNumbers } from "./explorerDay";
 import { lowCarbDays, weekDaysOf } from "./components/CarbsFatStep";
+// the numbers here are of 2026: an age is the year minus the year of birth, so from 1 January 2027 the people of these tests would be a year older
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T12:00:00Z") });
 
 const base: Personal = { dayMode: "each", week: { passive: 3, active: 1, easy: 2, hard: 1 }, sex: "male", birthYear: 1981, heightCm: 182, weightKg: 85, lifestyle: { weekdays: "work", hours: "fixed", slot: "9-5", move: "sitting", meals: 3 } } as Personal;
 const days = (p: Personal) => calculate(p, "maintain")!.weekdays!.map((d) => [d.name, d.kcal, d.protein, d.fats, d.carbs]);

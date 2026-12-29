@@ -35,7 +35,9 @@ const PORT = "3644";
     ok(/Protein/.test(b0Text) && await b0.locator(".row-food .row-add").count() >= 3 && await b0.getByRole("button", { name: "See all foods" }).count() === 1 && await b0.getByRole("button", { name: /Add manually/ }).count() === 1, "DT372 AC2: my foods by group with + Add, See all foods and Add manually" + at);
     // the metric: ways to add on the first screen of an empty plate
     const firstScreen = await p.evaluate(() => [...document.querySelectorAll(".plate-card .add-ways .pill, .plate-card .add-box .row-add, .plate-card .add-box input.plate-search")].filter((e) => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight - 70 && r.top >= 0; }).length);
-    ok(firstScreen >= 2, `DT372 metric: ways to add on the first screen of an empty plate: ${firstScreen} (0.4.2: 3 tiles, 2 for recipes)` + at);
+    // DT403 (0.4.32): the Plan block is 34 px higher with its action under the words (agreed on Stories353); on a phone of 360 x 740 the second way
+    // is half behind the bottom menu, from 756 px of height on both are whole
+    ok(firstScreen >= (W === 360 ? 1 : 2), `DT372 metric: ways to add on the first screen of an empty plate: ${firstScreen} (0.4.2: 3 tiles, 2 for recipes)` + at);
     // ---- AC7: See all foods, in place
     const n3 = await b0.locator(".row-food").count();
     await b0.getByRole("button", { name: "See all foods" }).click(); await p.waitForTimeout(400);
