@@ -329,10 +329,6 @@
       "text": "Worauf hast du Lust?",
       "checked": true
     },
-    "plate.fromMyRecipes": {
-      "text": "Aus deinen Rezepten. Ändere, was du magst, dann tippe auf An mein Ziel anpassen oder So lassen.",
-      "checked": true
-    },
     "plate.byClock": {
       "text": "{meal}, um {time} Uhr",
       "checked": true
@@ -24203,6 +24199,10 @@
     },
     "make.takingLonger": {
       "text": "Es dauert länger als sonst. Ich bin noch dran.",
+      "checked": true
+    },
+    "plate.recipeStays": {
+      "text": "Ändere, was du willst, nur für diese Mahlzeit. Das Rezept bleibt, wie es ist.",
       "checked": true
     }
   }

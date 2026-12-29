@@ -53,7 +53,7 @@
   },
   "list.and": "{rest} and {last}",
   "plate.craving": "What are you craving?",
-  "plate.fromMyRecipes": "From My recipes. Change what you like, then Fit to my target or Keep it as it is.",
+  "plate.recipeStays": "Change what you like, for this meal only. The recipe stays as it is.",
   "plate.byClock": "{meal}, {time} by the clock",
   "plate.aDish": "A dish",
   "plate.onThePlate": "On your plate",

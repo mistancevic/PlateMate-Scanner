@@ -59,7 +59,6 @@
     "screen.ago.hours": {"en":"{n} hour ago|{n} hours ago","area":"Cooking","where":"The cooking strip"},
     "screen.list.and": {"en":"{rest} and {last}","area":"Cooking","where":"The cooking strip"},
     "screen.plate.craving": {"en":"What are you craving?","area":"The Plate","where":"Craving search"},
-    "screen.plate.fromMyRecipes": {"en":"From My recipes. Change what you like, then Fit to my target or Keep it as it is.","area":"The Plate","where":"The Plate"},
     "screen.plate.byClock": {"en":"{meal}, {time} by the clock","area":"The Plate","where":"The Plate"},
     "screen.plate.aDish": {"en":"A dish","area":"The Plate","where":"The Plate"},
     "screen.plate.onThePlate": {"en":"On your plate","area":"The Plate","where":"The Plate","release":"0.3.155"},
@@ -6050,6 +6049,7 @@
     "screen.homev.noAnswer": {"en":"I could not write the raw foods now. Your foods are as they were.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
     "screen.homev.haveIt": {"en":"You have it in Recipes.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
     "screen.homev.askAria": {"en":"{food}: do you make it at home?","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
-    "screen.make.takingLonger": {"en":"Taking longer than usual. Still on it.","area":"The Plate","where":"The Plate","release":"0.4.33"}
+    "screen.make.takingLonger": {"en":"Taking longer than usual. Still on it.","area":"The Plate","where":"The Plate","release":"0.4.33"},
+    "screen.plate.recipeStays": {"en":"Change what you like, for this meal only. The recipe stays as it is.","area":"The Plate","where":"The Plate","release":"0.4.34"}
   }
 }

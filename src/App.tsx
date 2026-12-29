@@ -157,6 +157,7 @@ import { bringMealsHome, emptiedAway, opensOnPlate, placeDish, placeEaten, place
 import { startNew, together, undoNew, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
+import { hasSteps } from "./recipeMark";
 import { askTap, partsFollow } from "./homeVersion";
 import { closeRb, doneRbState, foodsWere, leftNew, openRb, openRbFromPlate, plateOffSteps, reopenRb, saveRb } from "./recipeBuilder";
 import { RecipeAddMenu, type RecipeStart } from "./components/RecipeAddMenu";
@@ -2800,7 +2801,9 @@ export default function App() {
       if (stateRef.current.rb) { const id = stateRef.current.builder?.recipeId; if (id && stateRef.current.meals.some((m) => m.id === id && m.title !== t)) screenProps.renameMeal(id, t); return; }
       // DT386 (model 3.11): in a slot a change is for that meal only, its name too; the recipe keeps its own
       if (stateRef.current.plannedAt?.open) return;
-      if (plateRecipeId && state.meals.some((m) => m.id === plateRecipeId && m.title !== t)) screenProps.renameMeal(plateRecipeId, t);
+      // DT400 (0.4.34, model 3.15): nor in no slot: a recipe changes its name only in Edit recipe (R4). Until 0.4.33 a new name on the Plate
+      // went into the recipe, while the Plate said that it stays
+      if (plateRecipeId && state.meals.some((m) => m.id === plateRecipeId && m.title !== t && !hasSteps(m))) screenProps.renameMeal(plateRecipeId, t);
       if (filling) setPlannedState((prev) => { const m = prev[filling.date]?.[filling.slotId]; if (!m || m.title === t) return prev; const next = withPlanned(prev, filling.date, filling.slotId, { ...m, title: t }); storePlanned(next); return next; });
     },
     // rename a recipe (canvas S, Recipes keeps, 11 October 2026): the recipe, and every slot that holds it
