@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { w } from "../words";
 
 // DT148 (0.2.129, board Stories100 version 2; Tester 3 saw a line of text and could not tell anything was going on): while Chef
 // Mealan works, a card that moves. His hat stirs, three dots steam, a bar runs back and forth, the seconds count; after 20
@@ -14,7 +15,7 @@ export function ThinkingCard({ title, sub, className = "", quietSlow = false }: 
       <div className="thinking-text">
         <b>{title}</b>
         <small className="muted">{sub ? `${sub} · ` : ""}{t} s</small>
-        {t >= 20 && !quietSlow && <small className="thinking-slow">Taking longer than usual. Still on it.</small>}
+        {t >= 20 && !quietSlow && <small className="thinking-slow">{w("make.takingLonger")}</small>}
         <div className="thinking-bar"><i /></div>
       </div>
     </div>

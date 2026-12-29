@@ -24132,6 +24132,78 @@
     "rbuild.purposeNoSteps": {
       "text": "Upiši korake i ovaj obrok postaje recept.",
       "checked": true
+    },
+    "homev.writing": {
+      "text": "Pišem domaću verziju",
+      "checked": true
+    },
+    "homev.start": {
+      "text": "Domaća verzija, za početak.",
+      "checked": true
+    },
+    "homev.startAte": {
+      "text": "Domaća verzija, za početak. Pojedeni obrok ostaje kako je bio.",
+      "checked": true
+    },
+    "homev.iMakeIt": {
+      "text": "Ja pravim",
+      "checked": true
+    },
+    "homev.itsReady": {
+      "text": "Gotovo je",
+      "checked": true
+    },
+    "homev.isReady": {
+      "text": "Gotovo je.",
+      "checked": true
+    },
+    "homev.use": {
+      "text": "Uzmi ove namirnice",
+      "checked": true
+    },
+    "homev.used": {
+      "text": "Ove namirnice su sada za kuću.",
+      "checked": true
+    },
+    "homev.usedAte": {
+      "text": "Ove namirnice su sada za kuću. Pojedeni obrok ostaje kako je bio.",
+      "checked": true
+    },
+    "homev.aboutMin": {
+      "text": "Oko {n} min",
+      "checked": true
+    },
+    "homev.aboutHours": {
+      "text": "Oko {n} h",
+      "checked": true
+    },
+    "homev.homeVersion": {
+      "text": "Domaća verzija",
+      "checked": true
+    },
+    "homev.homeVersionGives": {
+      "text": "Namirnice, vreme i način.",
+      "checked": true
+    },
+    "homev.makeItAtHome": {
+      "text": "Napravi kod kuće ›",
+      "checked": true
+    },
+    "homev.noAnswer": {
+      "text": "Sada ne mogu da napišem sirove namirnice. Tvoje namirnice su kako su bile.",
+      "checked": true
+    },
+    "homev.haveIt": {
+      "text": "Imaš ga u Receptima.",
+      "checked": true
+    },
+    "homev.askAria": {
+      "text": "{food}: praviš li kod kuće?",
+      "checked": true
+    },
+    "make.takingLonger": {
+      "text": "Traje duže nego obično. Još radim na tome.",
+      "checked": true
     }
   }
 }

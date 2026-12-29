@@ -37,7 +37,7 @@ const newRow = () => `r${++rowSeq}`;
 
 // DT385 (0.4.20, AC11): in Recipe builder each step has, under it, + Add a step and + Photo side by side, so the step keeps its
 // width; + Photo opens the small box Add a photo for that step (onPhoto), and a step with a photo shows it small (pics)
-export function StepsEditor({ steps, items, onChange, onPhoto, pics }: { steps: string[]; items: Ingredient[]; onChange: (steps: string[]) => void; onPhoto?: (k: number) => void; pics?: (string | null)[] }) {
+export function StepsEditor({ steps, items, onChange, onPhoto, pics, heads, groups }: { /* DT402 (0.4.33): the name and the time of a part over its first step, and the foods to tap grouped by part */ heads?: ({ part: string; line: string } | null)[]; groups?: { part: string; line: string }[]; steps: string[]; items: Ingredient[]; onChange: (steps: string[]) => void; onPhoto?: (k: number) => void; pics?: (string | null)[] }) {
   const [rows, setRows] = useState<string[]>(() => (steps.length ? steps : [""]).map(newRow));
   const values = useRef<string[]>(steps.length ? [...steps] : [""]);
   const els = useRef(new Map<string, HTMLDivElement>());
@@ -139,9 +139,13 @@ export function StepsEditor({ steps, items, onChange, onPhoto, pics }: { steps: 
   const missing = missingFoods(values.current, items).filter((i) => !namedInWords(values.current, i));
   // DT83 fix (Milan 21:56): a food taken out of the recipe and still named in a step is said, so the steps don't keep it
   const gone = [...new Set(values.current.flatMap((x) => stepParts(x, items).filter((p): p is Extract<typeof p, { gone: boolean }> => "gone" in p && p.gone).map((p) => p.name)))];
+  const chip = (i: Ingredient) => (
+              <button type="button" key={i.id} className={`st-chip${used.has(i.id) ? " used" : ""}`} onMouseDown={(e) => e.preventDefault()} onClick={() => (used.has(i.id) ? takeOut(i) : put(i))}
+                aria-label={used.has(i.id) ? w("steps.takeOutAria", { food: i.food.name }) : w("steps.putAria", { amount: amountOf(i.grams), food: i.food.name })}>{used.has(i.id) ? "✓" : "+"} {/* 0.3.134 (Coach Milan 11 November 20:53): counted foods as the step writes them */}{countOf(i) ? amountFor(i.id, i.food.name, [i]) : `${amountOf(i.grams)} ${i.food.name}`}</button>);
   return (
     <div className="st">
       {rows.map((key, k) => (<div key={key}>
+        {heads?.length === rows.length && heads[k] && <div className="st-part"><b>{heads[k]!.part}</b>{heads[k]!.line && <small> · {heads[k]!.line}</small>}</div>}
         {/* DT345 (0.3.188, board Stories289; Go 23 November 2026, 20:36): a step can go between two steps */}
         {/* DT348 (0.3.197): one button to add a step, + Add a step, the round outlined button, between steps and after the last */}
         {k > 0 && !onPhoto && <button type="button" className="pill pill-small pill-action st-step st-between" aria-label={w("steps.addBetween", { a: k, b: k + 1 })} onMouseDown={(e) => e.preventDefault()} onClick={() => addRow(k - 1)}>{w("steps.addAStep")}</button>}
@@ -165,12 +169,11 @@ export function StepsEditor({ steps, items, onChange, onPhoto, pics }: { steps: 
       {shown.length > 0 && (
         <div className="st-foods">
           <small>{w("steps.tapAFoodToPut")}</small>
-          <div className="st-chips">
-            {shown.map((i) => (
-              <button type="button" key={i.id} className={`st-chip${used.has(i.id) ? " used" : ""}`} onMouseDown={(e) => e.preventDefault()} onClick={() => (used.has(i.id) ? takeOut(i) : put(i))}
-                aria-label={used.has(i.id) ? w("steps.takeOutAria", { food: i.food.name }) : w("steps.putAria", { amount: amountOf(i.grams), food: i.food.name })}>{used.has(i.id) ? "✓" : "+"} {/* 0.3.134 (Coach Milan 11 November 20:53): counted foods as the step writes them */}{countOf(i) ? amountFor(i.id, i.food.name, [i]) : `${amountOf(i.grams)} ${i.food.name}`}</button>
-            ))}
-          </div>
+          {(groups?.length ? [...groups.map((g) => ({ ...g, its: shown.filter((i) => i.part === g.part) })), { part: "", line: "", its: shown.filter((i) => !groups.some((g) => g.part === i.part)) }] : [{ part: "", line: "", its: shown }]).filter((g) => g.its.length > 0).map((g) => (
+            <div key={g.part} className={groups?.length ? "st-group" : undefined}>
+              {g.part && <div className="st-part"><b>{g.part}</b>{g.line && <small> · {g.line}</small>}</div>}
+              <div className="st-chips">{g.its.map(chip)}</div>
+            </div>))}
         </div>
       )}
       {gone.length > 0 && <p className="st-note warn">{wn("steps.goneInStep", gone.length, { foods: gone.join(", ") })}</p>}

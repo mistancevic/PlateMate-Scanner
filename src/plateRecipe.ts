@@ -7,6 +7,7 @@ import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
 import { recipePhotosOf, withRecipePhotos } from "./photos";
 import { w } from "./words";
+import { keptHome } from "./homeVersion";
 
 // the name a plate takes when none was typed: its foods (moved here from the Plate screen, one place for both)
 export const autoTitleOf = (its: Ingredient[]) => { const n = its.map((i) => i.food.name.split(",")[0].trim()); return n.length <= 1 ? n[0] ?? w("meal.meal") : `${n.slice(0, -1).join(", ")} & ${n[n.length - 1]}`; };
@@ -33,6 +34,8 @@ export const hasPlateSteps = (s: Pick<PilotState, "steps">) => (s.steps ?? []).s
 const weightOf = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
 const clean = (items: Ingredient[]) => structuredClone(items).filter((i) => i.grams > 0).map((i) => ({ ...i, est: undefined, locked: false }));
 const stepsOf = (s: Pick<PilotState, "steps">) => (s.steps ?? []).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 30);
+// the parts of the steps that stepsOf keeps (an empty step goes with its part); none when no step has one
+const stepPartsOf = (s: Pick<PilotState, "steps" | "stepParts">): string[] | undefined => { const st = s.steps ?? [], pt = s.stepParts; if (!pt || pt.length !== st.length) return undefined; const out = st.map((x, k) => [x.trim(), pt[k] ?? ""]).filter(([x]) => x).map(([, y]) => y).slice(0, 30); return out.some(Boolean) ? out : undefined; };
 const sameFoodsAs = (m: Meal, items: Ingredient[]) => { const a = m.items.map((i) => i.food.id).sort().join("|"), b = items.filter((i) => i.grams > 0).map((i) => i.food.id).sort().join("|"); return a === b; };
 const titleOf = (s: Pick<PilotState, "title">, auto: string) => (s.title && s.title !== "DaaM" && s.title.trim() ? s.title.trim().slice(0, 60) : auto);
 
@@ -55,7 +58,9 @@ export function recipeOfPlate(s: PilotState, base: Partial<Meal> & { id: string;
   const photo = s.platePhoto ? withRecipePhotos([s.platePhoto, ...recipePhotosOf(base as Meal).filter((x) => x !== s.platePhoto)]) : {};
   // DT385 (0.4.20): the steps' photos added in Recipe builder go with the recipe
   const pics = s.stepPics !== undefined ? { stepPics: s.stepPics, stepPicMeta: s.stepPicMeta } : {};
-  return { ...base, title: titleOf(s, auto), items, steps: stepsOf(s), makes, portion: makes ? Math.max(1, Math.round(total / makes.n)) : total, ...photo, ...pics } as Meal;
+  // DT402 (0.4.33): in Recipe builder the recipe keeps the part of each step, and its home version
+  const ofRb = s.rb ? { stepParts: stepPartsOf(s) ?? (JSON.stringify(stepsOf(s)) === JSON.stringify(base.steps ?? []) && !s.stepParts ? base.stepParts : undefined), home: keptHome(s.home) } : {};
+  return { ...base, ...ofRb, title: titleOf(s, auto), items, steps: stepsOf(s), makes, portion: makes ? Math.max(1, Math.round(total / makes.n)) : total, ...photo, ...pics } as Meal;
 }
 
 // A plate with steps that is not a recipe of mine being edited keeps a draft in My recipes (R9, added in DT364): it is made
@@ -151,6 +156,7 @@ export function plateOfRecipe(s: PilotState, m: Meal, b: Builder, newId: () => s
     ...s, items, title: m.title, portion: null, steps: [...(m.steps ?? [])], makes: m.makes ? { ...m.makes } : undefined,
     platePhoto: typeof photo === "string" && photo.startsWith("data:") ? photo : undefined, builder: b, draftId: m.draft ? m.id : undefined,
     stepPics: m.stepPics ? [...m.stepPics] : undefined, stepPicMeta: m.stepPicMeta ? [...m.stepPicMeta] : undefined,
+    stepParts: m.stepParts && m.stepParts.length === (m.steps ?? []).length ? [...m.stepParts] : undefined, home: m.home ? structuredClone(m.home) : undefined,
     pick: null, fromRecipe: undefined, openRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined,
     photo: undefined, savedPlate: undefined, plannedAt: undefined, recorded: undefined, course: undefined, cooking: undefined, cookingFor: undefined, plateAt: undefined,
   };

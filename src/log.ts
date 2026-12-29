@@ -56,6 +56,7 @@ export type LogEvent =
   | "recipe_translate" // DT250 (0.3.99): data.auto, data.from, data.to, or data.failed
   | "recipe_fit"     // data.way = change | side, data.result = shown | failed | yes | ok | no
   | "parts"          // data.how = leave | change | set (0.2.19, boards IM15 to IM18)
+  | "home_version"   // DT402 (0.4.33): Chef Mealan's home version in Recipe builder: data.how = offer | none | no answer | use | leave | open | undo | have it
   | "can_oil"        // the oil of a can on the Plate (DT82): data.how = none | spoon | all
   | "swap";          // a food swapped in Edit recipe (DT83): data.way = energy | weight, data.kind = same | other, data.how = swap | after-remove
 const KEY = "chefmealan-log";

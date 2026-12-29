@@ -6032,6 +6032,24 @@
     "screen.plate.newShort": {"en":"+ New","area":"The Plate","where":"The Plate","release":"0.4.28"},
     "screen.plate.newPlate": {"en":"New plate","area":"The Plate","where":"The Plate","release":"0.4.28"},
     "screen.plate.whatYouAte": {"en":"What you ate. Changes count for this meal only.","area":"The Plate","where":"The Plate","release":"0.4.28"},
-    "screen.rbuild.purposeNoSteps": {"en":"Write the steps, and this meal is a recipe.","area":"Words used across the app","where":"Across the app","release":"0.4.28"}
+    "screen.rbuild.purposeNoSteps": {"en":"Write the steps, and this meal is a recipe.","area":"Words used across the app","where":"Across the app","release":"0.4.28"},
+    "screen.homev.writing": {"en":"Writing a home version","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.start": {"en":"A home version, to start from.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.startAte": {"en":"A home version, to start from. What you ate stays as it was.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.iMakeIt": {"en":"I make it","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.itsReady": {"en":"It's ready","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.isReady": {"en":"It's ready.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.use": {"en":"Use these foods","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.used": {"en":"These foods are for home now.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.usedAte": {"en":"These foods are for home now. What you ate stays as it was.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.aboutMin": {"en":"About {n} min","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.aboutHours": {"en":"About {n} hours","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.homeVersion": {"en":"Home version","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.homeVersionGives": {"en":"The foods, the time and how.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.makeItAtHome": {"en":"Make it at home ›","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.noAnswer": {"en":"I could not write the raw foods now. Your foods are as they were.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.haveIt": {"en":"You have it in Recipes.","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.homev.askAria": {"en":"{food}: do you make it at home?","area":"Words used across the app","where":"Across the app","release":"0.4.33"},
+    "screen.make.takingLonger": {"en":"Taking longer than usual. Still on it.","area":"The Plate","where":"The Plate","release":"0.4.33"}
   }
 }

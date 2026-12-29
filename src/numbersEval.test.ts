@@ -1,7 +1,9 @@
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { numbersOf, numberChecks, type NumberCase, type Snapshot } from "./numbersEval";
+// the numbers here are of 2026: an age is the year minus the year of birth, so from 1 January 2027 the people of these tests would be a year older
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T12:00:00Z") });
 
 // Numbers evals on every push: the ten people of evals/number-cases.json hold every check, and their numbers stay as
 // recorded. A change to the calculation that moves them is shown to the coach, then recorded with npm run eval:numbers -- --update.

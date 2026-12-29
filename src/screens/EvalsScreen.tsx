@@ -40,14 +40,14 @@ const TYPES = ["all", "numbers", "chat", "goal chat", "raw foods", "code", "tip"
 const RAWS: RawCase[] = JSON.parse(rawCasesRaw).cases;
 async function runRaw(c: RawCase): Promise<Result> {
   const t0 = performance.now();
-  const res = await fetch("/api/raw-foods", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: c.title, items: c.foods.map((f) => ({ name: f.name, grams: f.grams, ...(f.label ? { label: true } : {}) })) }) });
+  const res = await fetch("/api/raw-foods", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: c.title, items: c.foods.map((f) => ({ name: f.name, grams: f.grams, kcal: Math.round((f.kcal * f.grams) / 100), ...(f.label ? { label: true } : {}) })) }) });
   const data = await res.json(); const ms = Math.round(performance.now() - t0);
   if (!res.ok) return { at: new Date().toISOString(), ms, output: { error: data.error, rule: c.rule }, checks: { answered: false } };
   return { at: new Date().toISOString(), ms, output: { foods: data.foods, rule: c.rule }, checks: rawFoodChecks(c, data.foods ?? [], ms) };
 }
 function RawOut({ c, foods }: { c: RawCase; foods: RawAnswer[] }) {
   return <ol className="eval-list">{c.foods.map((f, i) => { const a = foods.find((x) => x.n === i + 1);
-    return <li key={f.name}><b>{f.name}, {f.grams} g:</b> {a?.kind === "cooked" ? a.raw.map((r) => `${r.name} ${r.grams} g`).join("; ") + (a.start === "ready" ? ". Starts on It's ready" : "") : a?.kind === "bought" ? "stays, no question" : a ? "stays, raw" : "no answer"}</li>; })}</ol>;
+    return <li key={f.name}><b>{f.name}, {f.grams} g:</b> {a?.kind === "cooked" ? a.raw.map((r) => `${r.name} ${r.grams} g`).join("; ") + "." : a?.kind === "bought" ? "stays, no question" : a ? "stays, raw" : "no answer"}{a?.kind === "cooked" && <> <i>{a.mins ? `About ${a.mins} min.` : "No time."} {a.how ? `${a.how}.` : "No method."}</i>{a.start === "ready" ? " Starts on It's ready" : ""}</>}</li>; })}</ol>;
 }
 
 // Numbers (7 October 2026): ten people from the dimensions; the app's numbers, the checks every answer must hold,
@@ -266,7 +266,7 @@ export function EvalsScreen(p: AppApi) {
                       <button className={`choice ${r.label === "pass" ? "on" : ""}`} onClick={() => put(c.id, { label: "pass" })}><Check size={14} /> Pass</button>
                       <button className={`choice ${r.label === "fail" ? "on" : ""}`} onClick={() => put(c.id, { label: "fail" })}><X size={14} /> Fail</button>
                     </div>
-                    <input className="search" placeholder="Why, in a few words" value={r.reason ?? ""} onChange={(e) => put(c.id, { reason: e.target.value })} />
+                    <input className="search" placeholder="Why, in a few words" value={r.reason ?? ""} onChange={(e) => put(c.id, { reason: e.target.value })} />{r.reason?.trim() ? <p className="small eval-saved">✓ Saved</p> : null}
                     {c.kind === "numbers" && (
                       <div className="field-row eval-coach">
                         <label className="field"><span>Your kcal</span><input inputMode="numeric" aria-label={`${c.id}, your kcal`} value={r.coachKcal ?? ""} placeholder={String(r.output.kcal ?? "")} onChange={(e) => put(c.id, { coachKcal: e.target.value ? Number(e.target.value) : undefined })} /></label>

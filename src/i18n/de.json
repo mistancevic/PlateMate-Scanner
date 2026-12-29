@@ -24132,6 +24132,78 @@
     "rbuild.purposeNoSteps": {
       "text": "Schreib die Schritte auf, und diese Mahlzeit ist ein Rezept.",
       "checked": true
+    },
+    "homev.writing": {
+      "text": "Ich schreibe eine Version für zu Hause",
+      "checked": true
+    },
+    "homev.start": {
+      "text": "Eine Version für zu Hause, als Anfang.",
+      "checked": true
+    },
+    "homev.startAte": {
+      "text": "Eine Version für zu Hause, als Anfang. Was du gegessen hast, bleibt, wie es war.",
+      "checked": true
+    },
+    "homev.iMakeIt": {
+      "text": "Mache ich",
+      "checked": true
+    },
+    "homev.itsReady": {
+      "text": "Ist fertig",
+      "checked": true
+    },
+    "homev.isReady": {
+      "text": "Ist fertig.",
+      "checked": true
+    },
+    "homev.use": {
+      "text": "Diese Lebensmittel nehmen",
+      "checked": true
+    },
+    "homev.used": {
+      "text": "Diese Lebensmittel sind jetzt für zu Hause.",
+      "checked": true
+    },
+    "homev.usedAte": {
+      "text": "Diese Lebensmittel sind jetzt für zu Hause. Was du gegessen hast, bleibt, wie es war.",
+      "checked": true
+    },
+    "homev.aboutMin": {
+      "text": "Etwa {n} Min",
+      "checked": true
+    },
+    "homev.aboutHours": {
+      "text": "Etwa {n} Stunden",
+      "checked": true
+    },
+    "homev.homeVersion": {
+      "text": "Version für zu Hause",
+      "checked": true
+    },
+    "homev.homeVersionGives": {
+      "text": "Die Lebensmittel, die Zeit und wie es geht.",
+      "checked": true
+    },
+    "homev.makeItAtHome": {
+      "text": "Zu Hause machen ›",
+      "checked": true
+    },
+    "homev.noAnswer": {
+      "text": "Ich konnte die rohen Lebensmittel jetzt nicht schreiben. Deine Lebensmittel sind, wie sie waren.",
+      "checked": true
+    },
+    "homev.haveIt": {
+      "text": "Du hast es unter Rezepte.",
+      "checked": true
+    },
+    "homev.askAria": {
+      "text": "{food}: Machst du es zu Hause?",
+      "checked": true
+    },
+    "make.takingLonger": {
+      "text": "Es dauert länger als sonst. Ich bin noch dran.",
+      "checked": true
     }
   }
 }
