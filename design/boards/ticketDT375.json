@@ -84,6 +84,7 @@
  "details": [
   "Coach Milan, 29 December, 10:50: Yes to this scope, with the button on the meal's page and no button on the cards. DT381, Today by job, is closed with it.",
   "Coach Milan, 29 December, 11:20: a few tickets ago the action in a block was words, and here a full size button again. So Prepare it is words here (D16, DT403). The one filled button on the page stays at the end of the Steps (D1).",
+  "Coach Milan, 11:52: less white space, now that there is no button. Under the words the block has the 2 px of the other blocks with words (DT403), not 12; 24 px above the block and 16 px to the photo. The tap on Prepare it stays 44 px high (D10).",
   "The Plan block moves above the photo on this page, because under the photo the button would stand behind the bottom menu (1b). This changes design rule D15 for a planned meal's page.",
   "The word Cooked has no green tick. The green tick means it counts as eaten.",
   "Nothing new is stored: the app already knows the cook, its step and its meal. It only did not show it.",
