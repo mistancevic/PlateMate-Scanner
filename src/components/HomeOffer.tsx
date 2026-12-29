@@ -2,7 +2,6 @@
 // when the recipe starts from a meal: the waiting card (2b), his offer (2c), the line after Use these foods with Undo (2d), the block
 // Home version when I closed the offer (4b), and his line when he could not answer (7a). What a tap does is in src/homeVersion.ts.
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
 import { uid, type Food, type Ingredient } from "../pilot";
 import { askTap, closeUsed, iHaveIt, landOffer, leaveOffer, offerOf, pickIn, askFor, sameDish, stillThere, tableFood, timeOf, undoOffer, useOffer, type HomeFood, type HomePart } from "../homeVersion";
 import type { RawAnswer, RawFood } from "../rawFoods";
@@ -18,7 +17,8 @@ import { getLang } from "../lang";
 import { log } from "../log";
 import { estimate } from "./RecipeInBlock";
 import { membersList } from "./Members";
-import { CHEF_NAME, Mark } from "./Mark";
+import { ChefTop } from "./ChefLine";
+import { Mark } from "./Mark";
 import { ThinkingCard } from "./ThinkingCard";
 import type { AppApi } from "../screens/api";
 
@@ -83,7 +83,7 @@ export function HomeOffer({ p, title, hide }: { p: AppApi; title: string; hide: 
   }, [home.at, have?.id, p.user?.uid]);
 
   if (hide) return <div ref={box} className="hv" hidden />;
-  const who = (close?: () => void) => <div className="hv-who"><span className="bubble-tag tag-chef"><Mark size={14} color="var(--brand)" />{CHEF_NAME.toUpperCase()}</span>{close && <button type="button" className="icon hv-x" aria-label={w("plate.close")} onClick={close}><X size={20} /></button>}</div>;
+  const who = (close: () => void) => <ChefTop onClose={close} />;
   const again = () => { setFailed(false); setTries((n) => n + 1); };
   const body = () => {
     if (home.at === "ask" && failed) return (

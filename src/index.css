@@ -4074,8 +4074,9 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 
 /* DT379 (0.4.14, board Stories332): Chef Mealan's message about a plate, and the check of a photo's foods on the photo screen */
 .bubble.mealan.chef-line.plate-note { margin: 0 0 12px; } .bubble.mealan.chef-line.plate-since { margin-top: 10px; }
-.plate-note-row { display: flex; align-items: flex-start; gap: 8px; } .plate-note-row p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .plate-note-row p b { font-weight: 900; }
-.plate-note-x { flex: none; width: 44px; height: 44px; margin: -10px -8px 0 0; display: grid; place-items: center; color: var(--ink); background: none; border: 0; cursor: pointer; }
+/* DT392 (0.4.35, D17): his name and the ✕ share the first row; the words under them have the full width */
+.chef-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 2px; } .chef-top .bubble-tag { margin: 0; } .chef-top + p { margin: 0; overflow-wrap: anywhere; } .chef-top + p b { font-weight: 900; } .chef-line:not(.hv-card) > .chef-top + p { font-weight: inherit; }
+.chef-x { flex: none; width: 44px; height: 44px; margin: -8px -8px -8px auto; padding: 0; display: grid; place-items: center; color: var(--ink); background: none; border: 0; cursor: pointer; }
 .plate-note-go { display: flex; justify-content: flex-end; margin-top: 10px; } .chef-line .plate-note-go .pill { align-self: auto; min-height: 44px; }
 .photo-check { margin: 4px 0 0; }
 .photo-check-row { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 8px 0 8px 4px; border-bottom: 1px solid var(--line); } .photo-check-row > b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -4181,8 +4182,7 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 /* DT402 step 2 (0.4.33, board Stories352): Chef Mealan's home version in Recipe builder */
 .hv { margin: 14px 0 16px; } .hv[hidden], .hv:empty { display: none; }
 .bubble.mealan.chef-line.hv-card { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 12px; } .hv-card > p { margin: 0; }
-.hv-who { display: flex; align-items: center; justify-content: space-between; min-height: 28px; } .hv-who .bubble-tag { margin: 0; }
-.hv-x { width: 44px; height: 44px; margin: -10px -8px -10px auto; flex: none; }
+.hv-card .chef-top { margin-bottom: 0; }
 .hv-go { display: flex; justify-content: flex-end; } .hv-go .pill, .chef-line .hv-go .pill-small { min-height: 46px; padding: 0 20px; align-self: auto; }
 .hv-food { padding: 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); }
 .hv-name { display: block; color: var(--muted); font-weight: 700; } .hv-how { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; }

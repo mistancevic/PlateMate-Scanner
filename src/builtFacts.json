@@ -1,16 +1,16 @@
 {
-  "version": "0.4.34",
+  "version": "0.4.35",
   "liveSince": "2026-09-30",
   "numberedSince": "2026-10-02",
-  "walkthroughs": 299,
+  "walkthroughs": 300,
   "evalCases": 115,
   "evalSets": 10,
   "langLines": 6050,
-  "wordsInCode": 982,
+  "wordsInCode": 981,
   "srLines": 6050,
   "srConfirmed": 6050,
   "deLines": 6050,
   "unitTests": 1043,
-  "releases": 487,
+  "releases": 488,
   "perDay": 6
 }

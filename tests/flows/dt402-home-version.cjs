@@ -40,7 +40,7 @@ const PHONE = "platemate-pilot-v1";
   // ---- closed and opened with the offer open ----
   await p.reload(); await p.waitForTimeout(1800); ok(await p.locator(".hv-offer").count() === 1 && p.asked.length === 1, "AC12: closed and opened: the same offer, he does not ask again");
   // ---- 4: I leave it ----
-  await p.locator(".hv-offer .hv-x").click(); await p.waitForTimeout(400); ok(await tx(p, ".hv-left") === "Home version | The foods, the time and how. | Make it at home ›" && (await rows(p)).length === 3 && await under(p, ".hv-left", ".recipe-row-go"), "AC6: closed: one block stays, its action under the words"); await shot(p, "4b");
+  await p.locator(".hv-offer .chef-x").click(); await p.waitForTimeout(400); ok(await tx(p, ".hv-left") === "Home version | The foods, the time and how. | Make it at home ›" && (await rows(p)).length === 3 && await under(p, ".hv-left", ".recipe-row-go"), "AC6: closed: one block stays, its action under the words"); await shot(p, "4b");
   await p.reload(); await p.waitForTimeout(1800); ok(await p.locator(".hv-left").count() === 1 && p.asked.length === 1, "AC12: left, closed and opened: the block is there, no question to him"); await p.locator(".hv-left").click(); await p.waitForTimeout(400); ok(await p.locator(".hv-offer").count() === 1 && p.asked.length === 1, "AC6: Make it at home opens the same offer again");
   // ---- 2d: use, undo, use ----
   const makes = await tx(p, ".rb-makes, .makes-line, .mk-makes").catch(() => ""), n0 = (await st(p)).makes?.n; await p.locator(".hv-use").click(); await p.waitForTimeout(700); await shot(p, "2d");

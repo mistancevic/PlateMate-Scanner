@@ -216,7 +216,7 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
     await del.click(); await sleep(400);
     const ask = (await p.locator(".rb-del-ask").innerText()).replace(/\s+/g, " ");
     ok(/Delete this recipe\?/.test(ask) && /30 days/.test(ask) && /Menu, then Bin, then Restore/.test(ask) && !/Salmon bowl/.test(ask) && await p.locator(".rb-delete").count() === 0, "DT385 AC13: Chef Mealan's line in its place: the question, the bin, how to bring it back; no title: " + ask);
-    await p.locator(".rb-del-x").click(); await sleep(300);
+    await p.locator(".chef-x").click(); await sleep(300);
     ok(await p.locator(".rb-delete").count() === 1 && (await st(p)).meals.some((m) => m.id === "r-bowl"), "DT385 AC13: the ✕ brings the button back and keeps the recipe");
     await p.locator(".rb-delete").click(); await sleep(300); await shot(p, "7b-ask");
     await p.locator(".rb-del-it").click(); await sleep(1500);

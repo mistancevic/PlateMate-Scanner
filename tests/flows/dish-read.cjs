@@ -19,15 +19,15 @@ const soup = (steps = STEPS, x = {}) => J({ id: "r1", title: "Lentil soup", make
   const done = async (p) => { await p.locator(".rb-done").click(); await wait(p, 1300); };
   const line = async (p) => ((await p.locator(".rq-change").count()) ? clean(await p.locator(".rq-change").innerText()) : "");
   const btns = async (p) => (await p.locator(".rq-change-go button").allInnerTexts()).join(", ");
-  const undo = async (p) => { await p.locator(".rq-change .rq-undo").click(); await wait(p, 900); }, shut = async (p) => { await p.locator(".rq-change .plate-note-x").click(); await wait(p, 500); };
+  const undo = async (p) => { await p.locator(".rq-change .rq-undo").click(); await wait(p, 900); }, shut = async (p) => { await p.locator(".rq-change .chef-x").click(); await wait(p, 500); };
   const add = async (p) => { await p.locator(".dish-add").click(); await wait(p, 900); }, out = async (p, n) => { await E.swipe(p, n, 120); await wait(p, 900); }, go2 = async (p) => { await p.locator(".rq-step-go").click(); await wait(p, 1200); };
   const mine = async (p, id = "r1") => (await h.st(p)).meals.find((m) => m.id === id), foods = (m) => m.items.map((i) => `${i.food.name} ${i.grams}`).join(", ");
   const OLD = "Lentils, dry 300, Carrots 200, Tomatoes 400, Olive oil 15", ALL = OLD + ", Water 1000, Salt 5, Black pepper 1";
   const asked = [], step = async (p, answer) => { await p.unroute("**/api/step").catch(() => {}); await p.route("**/api/step", async (r) => { const b = JSON.parse(r.request().postData() || "{}"); asked.push(b); const a = typeof answer === "function" ? answer(b) : answer; if (a === null) return r.abort("internetdisconnected"); await r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ step: a }) }); }); };
   const seeded = (steps, x) => (s) => { s.meals = [soup(steps, x)]; s.foods = J(F); };
-  // what I decide about stands right over the buttons, the ✕ on the words' row, the buttons on the right
-  const shape = async (p) => p.evaluate(() => { const b = (s) => document.querySelector(".rq-change " + s)?.getBoundingClientRect(), a = b(".rq-change-ask"), g = b(".rq-change-go"), x = b(".plate-note-x"), t = b("p"), c = document.querySelector(".rq-change").getBoundingClientRect(), l = [...document.querySelectorAll(".rq-change-go button")].pop().getBoundingClientRect();
-    return (!a || (g.top - a.bottom < 16 && Number(getComputedStyle(document.querySelector(".rq-change .rq-change-ask")).fontWeight) >= 600)) && Math.abs(x.top - t.top) < 20 && c.right - l.right < 26; });
+  // what I decide about stands right over the buttons, the ✕ on the row of his name (DT392), the buttons on the right
+  const shape = async (p) => p.evaluate(() => { const b = (s) => document.querySelector(".rq-change " + s)?.getBoundingClientRect(), a = b(".rq-change-ask"), g = b(".rq-change-go"), x = b(".chef-x"), t = b("p"), c = document.querySelector(".rq-change").getBoundingClientRect(), l = [...document.querySelectorAll(".rq-change-go button")].pop().getBoundingClientRect();
+    return (!a || (g.top - a.bottom < 16 && Number(getComputedStyle(document.querySelector(".rq-change .rq-change-ask")).fontWeight) >= 600)) && x.bottom - t.top < 16 && x.top < t.top - 12 && c.right - l.right < 26; });
   let t, m;
   try {
   // ---- 2: the water, the salt and the pepper ----
