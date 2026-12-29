@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import { uid, type Food, type Ingredient } from "../pilot";
 import { askTap, closeUsed, iHaveIt, landOffer, leaveOffer, offerOf, pickIn, askFor, sameDish, stillThere, tableFood, timeOf, undoOffer, useOffer, type HomeFood, type HomePart } from "../homeVersion";
 import type { RawAnswer, RawFood } from "../rawFoods";
-import { REFERENCE, foodName, referenceFood } from "../reference";
+import { REFERENCE, foodName, foodNameIn, referenceFood } from "../reference";
 import { sameFoodName } from "../mixtip";
 import { blockedByAllergy } from "../safety";
 import { safeIdeaItem } from "../craving";
@@ -37,10 +37,11 @@ export function HomeOffer({ p, title, hide }: { p: AppApi; title: string; hide: 
   const foods = stillThere(home.foods, state.items);
   const have = home.at === "offer" ? iHaveIt(state.meals, { title, items: state.items }, id) : null;
 
+  // the name is stored in the language of the app, so Foods, the chips of the steps and the steps read in one language (AC13)
   const toFood = (r: RawFood): Food | null => {
     const v = safeIdeaItem(r); if (!v) return null;
     const lib = state.foods.find((f) => [r.name, r.local].some((n) => n && sameFoodName(f.name, n))), ref = lib ? null : tableFood(r.name, r.calories, REFERENCE);
-    const food = lib ?? (ref ? { ...referenceFood(ref, null, uid), name: ref.en } : { ...estimate({ ...v, name: getLang() !== "en" && r.local ? r.local : v.name }), fiber: Number.isFinite(r.fiber) ? r.fiber : null });
+    const food = lib ?? (ref ? { ...referenceFood(ref, null, uid), name: foodNameIn(getLang(), { refId: ref.id, name: ref.en }) } : { ...estimate({ ...v, name: getLang() !== "en" && r.local ? r.local : v.name }), fiber: Number.isFinite(r.fiber) ? r.fiber : null });
     return blockedByAllergy(food, allergies) || validateFood(food).length ? null : food;
   };
   // the page stays where I am when his answer comes and I am further down (AC25): what stands after the block does not move

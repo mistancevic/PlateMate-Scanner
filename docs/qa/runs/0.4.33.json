@@ -8,7 +8,7 @@
    "file": "accessibility.cjs",
    "about": "0.3.109 (Coach Milan 7 November 21:03): an automatic accessibility check at every release, so nothing gets worse. axe-core runs the WCAG 2.2 AA rules (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) on every main screen in English, and on the most used ones in Srpski and German, then on the home page in all three. A finding names the screen, the rule and an example. The full manual pass (screen readers, large text) is parked until there is a reason for it (DT235).",
    "pass": true,
-   "seconds": 71,
+   "seconds": 65,
    "checks": [
     {
      "ok": true,
@@ -166,7 +166,8 @@
      "ok": true,
      "text": "no page errors"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "age-gate.cjs",
@@ -1443,8 +1444,8 @@
   {
    "file": "built.cjs",
    "about": "/built and the scroll fix (0.2.5+r9, canvas board B, 12 October 2026; BP1, 0.3.51, board Stories160): How Chef Mealan is built opens for anyone; the blueprint answers a tap and walks a craving; the Worth Building loops (B8: PlateMate, Chef Mealan's six cards, loop 3 with the preview step); the books with the cover, the notify box inside its frame on a phone; the product role first. Every tab and Plate step opens at the top.",
-   "pass": false,
-   "seconds": 7,
+   "pass": true,
+   "seconds": 8,
    "checks": [
     {
      "ok": true,
@@ -1455,8 +1456,8 @@
      "text": "desktop: BP1, the lead names the product role first"
     },
     {
-     "ok": false,
-     "text": "desktop: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1040 · 295 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+     "ok": true,
+     "text": "desktop: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1041 · 297 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
     },
     {
      "ok": true,
@@ -1547,8 +1548,8 @@
      "text": "phone: BP1, the lead names the product role first"
     },
     {
-     "ok": false,
-     "text": "phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1040 · 295 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+     "ok": true,
+     "text": "phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1041 · 297 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
     },
     {
      "ok": true,
@@ -1639,8 +1640,8 @@
      "text": "small phone: BP1, the lead names the product role first"
     },
     {
-     "ok": false,
-     "text": "small phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1040 · 295 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+     "ok": true,
+     "text": "small phone: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1041 · 297 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
     },
     {
      "ok": true,
@@ -1731,8 +1732,8 @@
      "text": "tablet: BP1, the lead names the product role first"
     },
     {
-     "ok": false,
-     "text": "tablet: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1040 · 295 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
+     "ok": true,
+     "text": "tablet: BP1, the five facts come from builtFacts.json: Live since 30 September 2026, version 0.4.33 today 486 releases since 2 October, about 6 a day 1041 · 297 unit tests · browser walkthroughs 115 eval cases 10 sets, human labels and a judge 3 beta testers one of them a coach; more are joining"
     },
     {
      "ok": true,
@@ -1834,7 +1835,8 @@
      "ok": true,
      "text": "save check: 40 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "busy-times.cjs",
@@ -5694,7 +5696,8 @@
      "ok": true,
      "text": "save check: 139 account writes from 12 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "dont-count.cjs",
@@ -5780,7 +5783,7 @@
    "file": "dt385-recipe-builder.cjs",
    "about": "DT385 (0.4.20, board Stories340; Coach Milan, Go 21 December 2026, 17:08; product model 3.10): Recipe builder has its own screen. One builder, two places. The Plate crafts a meal (Foods and the Plan, no steps). Recipe builder is a screen of its own in Recipes and crafts a recipe (Foods, Steps, Makes); it saves by itself and Done leaves; my plate does not move. A recipe is made from my plate by the last row of the Plate (Recipe, Make a recipe ›); the plate stays. Rows 3 to 7 of the board, AC1 to AC19. Stored data: the app is closed and opened again after each new write (the first food, a change, a step, a photo, Make a recipe, Plan it, Delete it), and a phone stored by 0.4.19 with a plate that had steps. SHOTS=<dir> keeps pictures.",
    "pass": true,
-   "seconds": 78,
+   "seconds": 76,
    "checks": [
     {
      "ok": true,
@@ -6082,7 +6085,8 @@
      "ok": true,
      "text": "save check: 277 account writes from 10 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "dt386-one-meal.cjs",
@@ -6652,7 +6656,7 @@
    "file": "dt401-recipes-hold-all.cjs",
    "about": "DT401 (0.4.28, board Stories351; Coach Milan, Go 27 December 2026, 21:04; product model 3.14): Recipes holds every meal and recipe. Two kinds: a meal is foods together from the first food, a recipe is a meal with steps. AC1 to AC15 of the board, rows 2 to 7. The app is closed and opened again after each new write. What the account holds is in src/dt401.test.ts, with two phones. SHOTS=<dir> keeps pictures.",
    "pass": true,
-   "seconds": 156,
+   "seconds": 157,
    "checks": [
     {
      "ok": true,
@@ -6910,13 +6914,14 @@
      "ok": true,
      "text": "save check: 163 account writes from 10 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "dt402-home-version.cjs",
    "about": "DT402 step 2 (0.4.33, board Stories352, rows 2 to 7, 9, 10): Chef Mealan's home version in Recipe builder. The AI is a stand-in.",
    "pass": true,
-   "seconds": 87,
+   "seconds": 88,
    "checks": [
     {
      "ok": true,
@@ -7138,13 +7143,14 @@
      "ok": true,
      "text": "save check: 125 account writes from 10 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "dt402-on-the-account.cjs",
    "about": "DT402 step 2 (0.4.33): the real server with a stand-in for the AI (what he is asked, a wrong answer asked again), and the home version on an account in memory with a second phone: the parts and their time get there, what I ate and the other recipes stay.",
    "pass": true,
-   "seconds": 51,
+   "seconds": 53,
    "checks": [
     {
      "ok": true,
@@ -7218,7 +7224,8 @@
      "ok": true,
      "text": "save check: 9 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "dt402-raw-foods-evals.cjs",
@@ -7240,7 +7247,7 @@
     },
     {
      "ok": true,
-     "text": "AC15, AC18: the meal and what he wrote, also for the bun: The meal: Burger bun 80 g; Beef patty, grilled 150 g; French fries 150 g. Look for: is it a fair home version to start from? Spices in the patty, yeast in the bun, enough potatoes. The bun starts on It's ready. Run Output, 13 ms Burger bun, 80 g: Wheat flour 55 g; Dry yeast 1 g. About 45 min. Cut, mix, bake. Starts on It's ready"
+     "text": "AC15, AC18: the meal and what he wrote, also for the bun: The meal: Burger bun 80 g; Beef patty, grilled 150 g; French fries 150 g. Look for: is it a fair home version to start from? Spices in the patty, yeast in the bun, enough potatoes. The bun starts on It's ready. Run Output, 11 ms Burger bun, 80 g: Wheat flour 55 g; Dry yeast 1 g. About 45 min. Cut, mix, bake. Starts on It's ready"
     },
     {
      "ok": true,
@@ -7318,7 +7325,8 @@
      "ok": true,
      "text": "save check: 25 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "dt403-action-under-words.cjs",
@@ -14259,7 +14267,7 @@
   {
    "file": "no-tester-names.cjs",
    "about": "B171 (0.3.215, board Stories317; Coach Milan, Go 2 December 2026, 07:45): testers are never named. AC1: the app's tabs with the walkthroughs' own test phone (Today, Plate, Recipes, Plan) show no tester's first name. AC7: the Walkthroughs page, built from every record kept in docs/qa/runs and the blind runs, reads as before with the invented names, and shows no tester's first name. The names are fingerprints only (src/testerNames.ts); this file holds none.",
-   "pass": false,
+   "pass": true,
    "seconds": 13,
    "checks": [
     {
@@ -14284,21 +14292,22 @@
     },
     {
      "ok": true,
-     "text": "the Walkthroughs page is built from the kept records: 2390107 letters"
+     "text": "the Walkthroughs page is built from the kept records: 4372335 letters"
     },
     {
      "ok": true,
      "text": "the Walkthroughs page names no tester"
     },
     {
-     "ok": false,
+     "ok": true,
      "text": "it reads as before, with the invented names and the example address"
     },
     {
      "ok": true,
      "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "oil-taken-up.cjs",
@@ -17259,8 +17268,8 @@
   {
    "file": "plate-empty.cjs",
    "about": "DT372 (0.4.6, board Stories324; slice C; Coach Milan, Go 12 December 2026, 11:08, points 5 and 6 as drawn): the empty Plate and the box Add foods. AC1 the empty state in the PD card's place, with Photo of a meal or a pack and From my past meals. AC2 one box, Add foods, with no heading over its search. AC3 the first food brings the PD card; the box stays open. AC4 on a filled plate the box is one button, + Add foods, and opens with the two ways first. AC5 my past meals, newest first, searched. AC6 some foods of a past meal, copied with their amounts; the plate is a Draft. AC7 See all foods in place. AC8 Photo of a meal or a pack opens the camera. AC9 the row Foods · 2 with Group into parts. AC10 to AC12 the grouping mode: Parts and Done, one line, one part picker per food. AC13 Done: the parts, Edit parts, no button on a part's head, a part left out keeps Put it back. AC14 Empty plate at the end, Sure? Empty it in place. AC15 Save it to My recipes last. AC16 Srpski and German at 360 px. The metric: ways to add on the first screen of an empty plate; taps to some foods of a past meal. Checks at 390 and at 360 px. Changed by DT385 (0.4.20, board Stories340; model 3.10): no save button and no Steps card on the Plate; the Recipe row is its last row. Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.",
-   "pass": false,
-   "seconds": 47,
+   "pass": true,
+   "seconds": 48,
    "checks": [
     {
      "ok": true,
@@ -17423,7 +17432,7 @@
      "text": "DT372 AC2: my foods by group with + Add, See all foods and Add manually (360 px)"
     },
     {
-     "ok": false,
+     "ok": true,
      "text": "DT372 metric: ways to add on the first screen of an empty plate: 1 (0.4.2: 3 tiles, 2 for recipes) (360 px)"
     },
     {
@@ -17566,7 +17575,8 @@
      "ok": true,
      "text": "save check: 152 account writes from 6 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "plate-end.cjs",
@@ -19570,13 +19580,14 @@
      "ok": true,
      "text": "save check: 216 account writes from 7 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "plate-saves.cjs",
    "about": "Story DT371 (0.4.5, board Stories323; Coach Milan, Go 12 December 2026, 00:06; product model 3.0, R9): the Plate saves by itself. No Save, no Eat it, nothing pinned. The tag says Draft or In Plan. The pencil opens Meal and day as a sheet; a tap on a meal is the last tap. Lunch, passed, is eaten at once at 13:45; Dinner, ahead, is planned; Lunch tapped again is a Draft again; a banana goes into Lunch at once; the time is text. The app is opened again after each write. AC1 to AC8 at 390 and 360, and the metric: taps to an eaten lunch, words about eating on the Plate. Changed by B186 (0.4.18, board Stories341): each slot in the sheet is a card that says what it holds, a cross takes the meal out, and the sheet asks nothing. Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.",
    "pass": true,
-   "seconds": 51,
+   "seconds": 52,
    "checks": [
     {
      "ok": true,
@@ -19670,7 +19681,8 @@
      "ok": true,
      "text": "AC8 de: no tag, then Mittagessen, and every meal row fit at 360 px"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "plate-speed.cjs",
@@ -21530,7 +21542,8 @@
      "ok": true,
      "text": "save check: 98 account writes from 7 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "recipe-delete.cjs",
@@ -22096,7 +22109,7 @@
    "file": "recipe-next.cjs",
    "about": "DT380 (0.4.16, board Stories334; Coach Milan 16 December 2026, Go 07:07; product model 3.5, R11): From My recipes in Add foods. One serving of a recipe of mine stands next to my foods, on the same plate. AC1 to AC11, at 390 and at 360 in Srpski and German, with the app closed and opened after a recipe is added. Run: node tests/flows/recipe-next.cjs (needs dist) Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs). Changed by DT385 (0.4.20, board Stories340; product model 3.10): a plate with steps stored by 0.4.19 opens in Recipe builder, a screen of its own.",
    "pass": true,
-   "seconds": 62,
+   "seconds": 63,
    "checks": [
     {
      "ok": true,
@@ -22238,7 +22251,8 @@
      "ok": true,
      "text": "save check: 316 account writes from 10 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
     }
-   ]
+   ],
+   "rerun": "Passed on a rerun alone."
   },
   {
    "file": "recipe-nutrition.cjs",
