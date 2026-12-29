@@ -97,7 +97,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 
 ## State, 29 December 2026, 11:00 (DT375 is drawn and waits for a Go; DT381 is closed)
 
-- DT375, Cook a planned meal, board Stories356, page In progress. On the page of a planned meal the Plan block moves above the photo and holds Prepare it, alone on its row, on the right. The cards on Today and in the Plan say Planned, Cooking now with the step, or Cooked, and have no button; Go on goes from Today's card. Checks Full, planned as 0.4.36.
+- DT375, Cook a planned meal, board Stories356, page In progress. On the page of a planned meal the Plan block moves above the photo and holds Prepare it, in blue words by D16 (his word, 11:20: not a full size button), alone on its row, on the right. The cards on Today and in the Plan say Planned, Cooking now with the step, or Cooked, and have no button; Go on goes from Today's card. Checks Full, planned as 0.4.36.
 - It changes design rule D15 for a planned meal's page (the photo comes after the Plan block). After the Go: write that into docs/rules/design.md, then build. No product model change.
 - Found in 0.4.35 while cooking a planned meal: after Cooked and before the meal's time, Today and the Plan say it as if nothing was cooked, and the recipe says On paper, not cooked yet; after Close, Back on the meal's page says Recipes, not Today; a meal cooked for Monday ends on Sunday's Today. All in the ticket (AC7 to AC10).
 - DT381, Today by job, closed with Coach Milan's Yes at 10:50: B187 did most of it. To buy goes to DT388, the shopping list. I had told him DT389; corrected in the reply. The boards of 16 December (Stories335, 336) are on the page Later and parked.

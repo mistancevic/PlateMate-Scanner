@@ -8,7 +8,7 @@
   {
    "id": "AC1",
    "title": "On the meal's page",
-   "text": "Given a planned meal with steps whose time is ahead, when I open it from Today or the Plan, then its Plan block stands under the title, above the photo, with Prepare it alone on its row, on the right, and I see it without scrolling (2b, 4b)"
+   "text": "Given a planned meal with steps whose time is ahead, when I open it from Today or the Plan, then its Plan block stands under the title, above the photo, with Prepare it in blue words, alone on its row, on the right, like Plan it and Open, and I see it without scrolling (2b, 4b)"
   },
   {
    "id": "AC2",
@@ -38,7 +38,7 @@
   {
    "id": "AC7",
    "title": "Cooked",
-   "text": "Given I tapped Cooked, when I look at the meal before its time, then its card on Today and in the Plan, and its Plan block, say Cooked, and the block has no button (3c, 3d, 4d)"
+   "text": "Given I tapped Cooked, when I look at the meal before its time, then its card on Today and in the Plan, and its Plan block, say Cooked, and the block has no Prepare it (3c, 3d, 4d)"
   },
   {
    "id": "AC8",
@@ -83,6 +83,7 @@
  ],
  "details": [
   "Coach Milan, 29 December, 10:50: Yes to this scope, with the button on the meal's page and no button on the cards. DT381, Today by job, is closed with it.",
+  "Coach Milan, 29 December, 11:20: a few tickets ago the action in a block was words, and here a full size button again. So Prepare it is words here (D16, DT403). The one filled button on the page stays at the end of the Steps (D1).",
   "The Plan block moves above the photo on this page, because under the photo the button would stand behind the bottom menu (1b). This changes design rule D15 for a planned meal's page.",
   "The word Cooked has no green tick. The green tick means it counts as eaten.",
   "Nothing new is stored: the app already knows the cook, its step and its meal. It only did not show it.",
