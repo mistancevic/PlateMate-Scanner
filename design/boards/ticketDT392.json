@@ -1,0 +1,53 @@
+{
+ "id": "DT392",
+ "title": "The ✕ of Chef Mealan's message in the top right corner",
+ "short": "The ✕ stands on the row of his name, at the right; his words take the full width",
+ "rel": "One small release. Drawn 29 December 2026, no Go yet",
+ "story": "When Chef Mealan's message shows, I want its ✕ where a close button usually is, at the top right beside his name, so that I find it at once and his words get the full width.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Top right",
+   "text": "Given a message of Chef Mealan that I can close, when I see it, then the ✕ stands on the row of his name, at the right (2a to 2d)"
+  },
+  {
+   "id": "AC2",
+   "title": "The words",
+   "text": "Given that message, when I read it, then his words take the full width, and the next step stands under them, on the right, as today (2a to 2d)"
+  },
+  {
+   "id": "AC3",
+   "title": "The same everywhere",
+   "text": "Given any of his messages with an ✕, when I see it on another page, then the ✕ has the same place and the same size, also in his home version (2e)"
+  },
+  {
+   "id": "AC4",
+   "title": "The tap",
+   "text": "Given the ✕, when I tap it, then the message closes as today; the ✕ is 44 px, also in the question Delete this recipe? (3a, 3b)"
+  },
+  {
+   "id": "AC5",
+   "title": "No ✕, no change",
+   "text": "Given a message that I cannot close, like a question of his with answers, when I see it, then it looks as today"
+  },
+  {
+   "id": "AC6",
+   "title": "Languages",
+   "text": "Given German or Srpski on a phone of 360 px, when a message shows, then nothing is cut (4a to 5b)"
+  }
+ ],
+ "checks": "Light: the unit tests, the build, a new walkthrough for AC1 to AC6 in three languages, and the walkthroughs that read these messages. No words change, nothing stored changes.",
+ "unchanged": [
+  "All words, and what each action does.",
+  "When a message comes and when it stays closed.",
+  "The question that comes after a closed message (3b).",
+  "His messages with no ✕.",
+  "The ✕ of sheets and menus: it is at the top right already."
+ ],
+ "details": [
+  "Coach Milan, 21 December, 11:20: move it to the proper place, the top right corner, as per UX good practice; a separate ticket.",
+  "The home version of DT402 was built that way already (2e), so today his messages have two looks.",
+  "The code: one component, src/components/ChefLine.tsx; the home version uses it too then.",
+  "The ✕ of Delete this recipe? is 36 px today, under the 44 px of rule D10 (1d). It becomes 44."
+ ]
+}

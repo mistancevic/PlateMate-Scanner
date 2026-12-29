@@ -512,20 +512,17 @@
     },
     {
       "id": "DT392",
-      "title": "The ✕ of Chef Mealan's line in the top right corner",
+      "title": "The ✕ of Chef Mealan's message in the top right corner",
       "epic": "plate",
-      "state": "next",
+      "state": "progress",
       "story": "When Chef Mealan's line shows, I want its ✕ where a close button usually is, at the top right beside his label, so that I find it at once and his words get the full width.",
       "why": "Coach Milan, 21 December 2026, 11:20, on DT385's 8b: I would rather move it to the proper place, the top right corner, as per UX good practice; a separate ticket. Today the ✕ shares the words' row (DT379, the beside of ChefLine).",
       "open": [
-        "Not drawn. One change in the component (src/components/ChefLine.tsx), so every Chef Mealan message moves together; DT385 and DT391 follow it once it is built."
+        "Drawn 29 December 2026 on main 0.4.34 (Stories355), Coach Milan, 09:19: move on to the next ticket. Every message of his with an ✕; a new design rule D17 in place of the words and the ✕ share the first row. The ✕ of Delete this recipe? grows from 36 to 44 px. Checks Light. No Go yet."
       ],
-      "where": "Brainstorm",
-      "ask": "Does the ✕ move to the top right corner, beside Chef Mealan's name, in every message of his?",
-      "askOpen": [
-        "Today the ✕ shares the row with his words. That is also one of your design rules, so the rule would change with it.",
-        "One change moves all his messages together."
-      ]
+      "where": "In progress",
+      "step": "Waits for your Go",
+      "board": "Stories355"
     },
     {
       "id": "DT398",
