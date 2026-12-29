@@ -53,9 +53,9 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-Next: DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
+In progress: DT375, Cook a planned meal (board Stories356, page In progress), drawn on 0.4.35, waits for my Go. DT381, Today by job, is closed (29 December, 10:50); To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
-Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 (board Stories335) and DT381, Today by job (board Stories336); both need a new look after B187, because nothing asks I ate it about a meal in a slot any more. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
+Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 (board Stories356). 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
 The chat that built DT385 and DT386 owned the boards of DT390 and DT391; you own them now. B185 and DT384 are yours too since 24 December; the chat that drew them has stopped. I may change the canvas myself: read its live version before you write to it. The canvas is Chef Mealan, open tickets (https://claude.ai/artifact/JpEEkmMCUhZH3FgCaJ4B37): the pages Brainstorm, To do, In progress, Done, Later and parked, Kanban and System, no frame higher than 8000. The old canvas, Chef Mealan, Goal and days, is closed: the archive of the boards up to DT395; only its page Testing Navigator still counts there. DT382 (board Stories337) is closed; its branch dt382 is a reference only. For B185 I said on 19 December, 21:49: a slot picked on an empty Plate is not in the plan until the first food, and the Plate should say so; it is not drawn yet.
 
@@ -94,6 +94,14 @@ Commit trailer:
 ```
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
+
+## State, 29 December 2026, 11:00 (DT375 is drawn and waits for a Go; DT381 is closed)
+
+- DT375, Cook a planned meal, board Stories356, page In progress. On the page of a planned meal the Plan block moves above the photo and holds Prepare it, alone on its row, on the right. The cards on Today and in the Plan say Planned, Cooking now with the step, or Cooked, and have no button; Go on goes from Today's card. Checks Full, planned as 0.4.36.
+- It changes design rule D15 for a planned meal's page (the photo comes after the Plan block). After the Go: write that into docs/rules/design.md, then build. No product model change.
+- Found in 0.4.35 while cooking a planned meal: after Cooked and before the meal's time, Today and the Plan say it as if nothing was cooked, and the recipe says On paper, not cooked yet; after Close, Back on the meal's page says Recipes, not Today; a meal cooked for Monday ends on Sunday's Today. All in the ticket (AC7 to AC10).
+- DT381, Today by job, closed with Coach Milan's Yes at 10:50: B187 did most of it. To buy goes to DT388, the shopping list. I had told him DT389; corrected in the reply. The boards of 16 December (Stories335, 336) are on the page Later and parked.
+- The last full run is 0.4.34; 0.4.35 was Light. DT375's checks are Full, so its run covers both.
 
 ## State, 29 December 2026, 10:34 (DT392: 0.4.35 is merged into main)
 

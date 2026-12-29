@@ -548,12 +548,13 @@
       "id": "DT381",
       "title": "Today by job: Did you eat it?, To do, Eaten",
       "epic": "plate",
-      "state": "next",
+      "state": "closed",
       "board": "Stories336",
-      "where": "Brainstorm",
+      "where": "Closed with DT375",
       "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
       "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
       "open": [
+        "Closed 29 December 2026, 10:50 (Coach Milan: Yes). B187 did most of it: a tick means eaten, one time, nothing asks, a picture on every card. The buttons on the meal's page, not on the cards, go into DT375. To buy goes to DT388. No groups on Today.",
         "0.4.19 (B187) is built: nothing asks Did you eat it? about a meal in a slot. The three versions need their new look now.",
         "20 December 2026: B187, redrawn after 15:10, settles the question Did you eat it? (the clock counts, a cross takes out). The three versions need a new look after B187.",
         "16 December 2026, 12:30 and 12:31, Coach Milan: I could not connect the steps and the transition in version 3; if there is a space for the photo in the smallest card, we need a placeholder when there is no photo. Yes to the redraw. Row 7 redrawn, one screen per tap (7a to 7e): the card Now always has the same build (picture, job, name, answers on the right), it is the first card of To do, which is marked Now, and To do lists the question too. Rows 5 to 7: every card has a picture or the placeholder; an eaten card has its tick on the right. New criterion: a picture on every card. No Go asked yet.",
@@ -564,19 +565,21 @@
     },
     {
       "id": "DT375",
-      "title": "Prepare it starts from the meal in the Plan and on Today",
+      "title": "Cook a planned meal",
       "epic": "plate",
-      "state": "next",
-      "board": "Stories335",
-      "where": "Brainstorm",
-      "story": "When a meal I planned needs cooking, I want to start Prepare it from that meal, so that I cook it from where the meal is, and eating it is one tap.",
+      "state": "progress",
+      "board": "Stories356",
+      "where": "In progress",
+      "story": "When I want to cook a meal I planned, I want to start from that meal and see that it is cooked, so that I do not search for the button or wonder if the app knows.",
       "why": "DT371's board proposed moving Prepare it off the Plate to the meal in the Plan or on Today. Neither has that start yet, so in 0.4.5 Prepare it stays on the Plate as a normal button that is not pinned. Coach Milan 12 December 2026, 08:14: yes, its new start in the Plan and on Today is a ticket of its own.",
       "open": [
+        "Drawn again 29 December 2026 on main 0.4.35 (Stories356), Coach Milan, 10:50: Yes to the scope. Prepare it in the Plan block of the meal's page, above the photo (changes design rule D15 for a planned meal's page); the cards on Today and in the Plan say Planned, Cooking now or Cooked and have no button; From the kitchen from Cooked on; Cooked for another day lands on that day in the Plan; Back leads to Today or the Plan after Close. 13 criteria, checks Full, planned as 0.4.36. No Go yet. The earlier board (Stories335) is on the page Later and parked.",
         "0.4.19 (B187): a cook started on the page a planned meal opens from Today or the Plan knows its slot, and ends into that meal at Cooked. I ate it is gone for a meal in a slot, so rows 3 and 4c of this board need a new look.",
         "20 December 2026, 11:04, Coach Milan: I think users are more into recipe building and cooking than in planning. So the jobs go: protection, recipe building, cooking and eating, planning, Fit.",
         "16 December 2026, 10:55: Coach Milan looked at the board. Its row 3 and 4c (I ate it and Go on in Today's row) wait for DT381, which rethinks I ate it on Today. No Go yet.",
         "Drawn 16 December 2026 (08:27, his word: Draw) as board Stories335, canvas Page 6. Prepare it stays on the Plate too (his Draw, after Claude's suggestion at 08:26). On Today the next meal's row gets Prepare it; every planned meal with steps gets it on its page, from Today and the Plan. The cook knows its meal and day: cooked and eaten show in that meal's place, also for a meal of another day. 12 ACs, checks Full, release 0.4.17, no product model change. Found while drawing, in 0.4.16: from the Plan a planned meal has no Prepare it at all; from Today the cook forgets its meal, the dish stands on Today twice and I ate it asks Which meal was it?. Waits for the Go."
-      ]
+      ],
+      "step": "Waits for your Go"
     },
     {
       "id": "B185",
@@ -657,6 +660,7 @@
       "story": "When I planned my days, I want the shopping list as a block of the Plan, so that each next step looks the same and I find it.",
       "why": "Cut out of DT385 on 20 December 2026, so that DT385 is one job, I build a recipe. It belongs to the job I plan. The Plan block on a recipe's page went back to DT385 the same evening (Coach Milan 20:30).",
       "open": [
+        "29 December 2026: To buy, from DT381, belongs here.",
         "Drawn already as row 5 of DT385: design/boards at commit 1da039d (genDT385.py, ticketDT385.json AC2). Open since 19 December: what the block shows once there is a list."
       ],
       "where": "Brainstorm",
