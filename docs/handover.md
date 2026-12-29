@@ -53,7 +53,7 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-Next: DT400 (a recipe changed for one meal), a small card in Brainstorm, not drawn. Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
+Next: DT400 (a recipe changed for one meal; board Stories354, page In progress, drawn on 29 December, waits for my Go). Then DT392 (the ✕ of Chef Mealan's line in the top right corner; not drawn). Then DT381, Today by job (board Stories336), and DT375 (board Stories335): both need a new look after B187. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again). DT356 after them.
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 (board Stories335) and DT381, Today by job (board Stories336); both need a new look after B187, because nothing asks I ate it about a meal in a slot any more. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -94,6 +94,12 @@ Commit trailer:
 ```
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
+
+## State, 29 December 2026, 07:35 (DT400 is drawn and waits for a Go)
+
+- DT400, board Stories354, page In progress. One line under the name when a recipe is on the Plate: Change what you like, for this meal only. The recipe stays as it is. In a slot and in no slot; a meal with no steps gets the line the Plate has for a meal. The board holds R6 with its new text (3.15): write it into docs/product-model.md first, then build. Checks Light.
+- What a change does is right already: DT386 (in a slot) and DT401 (in no slot, a Meal in Recipes). The line today is chosen by the name of the plate (JourneyScreen, plate.fromMyRecipes); choose it by the recipe, as recipeRow does.
+- Seen while drawing, not in the ticket: on a recipe changed on the Plate, Chef Mealan can say that olive oil is an ingredient and offer to take it out; and the text at the end of the Plate still names Keep it as it is.
 
 ## State, 29 December 2026, 02:43 (DT402 step 2: 0.4.33 is merged into main; it waits for my ten answers and our own meals)
 

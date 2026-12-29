@@ -478,18 +478,16 @@
       "id": "DT400",
       "title": "A recipe changed for one meal",
       "epic": "plate",
-      "state": "next",
-      "where": "Brainstorm",
+      "state": "progress",
+      "where": "In progress",
       "story": "When I change a recipe for one meal, I want to read before the change that the recipe stays as it is, so that I change my dinner with no worry about the recipe.",
       "why": "Moved out of DT390 on 26 December 2026, 17:19 (Coach Milan: one ticket, one topic). In a slot the change stays in that meal since DT386; the Plate does not say so.",
-      "ask": "Should the Plate say it under the name, before I change anything: for this meal only, the recipe stays as it is?",
-      "askOpen": [
-        "In a slot it works like that since 0.4.21. Only the words are missing.",
-        "On a plate in no slot, a changed recipe still becomes a new recipe by itself (R6). That ends here too."
-      ],
       "open": [
+        "Drawn 29 December 2026 on main 0.4.33 (Stories354), Coach Milan, 07:09: Draw. One line under the name, before a change; R6 with its new text (3.15). A changed recipe in no slot is a Meal in Recipes since DT401, so only the words are left. Checks Light. No Go yet.",
         "Drawn once as part of DT390 (row 3 of its board of 26 December, 17:00). Needs its own board. Product model: R6. Comes after DT390."
-      ]
+      ],
+      "step": "Waits for your Go",
+      "board": "Stories354"
     },
     {
       "id": "DT393",

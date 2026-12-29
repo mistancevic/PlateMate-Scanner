@@ -1,0 +1,59 @@
+{
+ "id": "DT400",
+ "title": "A recipe changed for one meal",
+ "short": "The Plate says before I change a recipe: for this meal only, the recipe stays as it is",
+ "rel": "One small release. Drawn 29 December 2026, no Go yet",
+ "story": "When I change a recipe for one meal, I want to read before the change that the recipe stays as it is, so that I change my dinner with no worry about the recipe.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Before I change",
+   "text": "Given a recipe on the Plate, when it opens, then the line under its name says: Change what you like, for this meal only. The recipe stays as it is. (2b)"
+  },
+  {
+   "id": "AC2",
+   "title": "In a slot and in no slot",
+   "text": "Given the recipe stands in a slot, or was taken out of it and is still on the Plate, when I look under its name, then the line is the same (2b, 3c)"
+  },
+  {
+   "id": "AC3",
+   "title": "After the change",
+   "text": "Given I changed a food or an amount, when I look again, then the line is still there, the last row says that the recipe stays as it is, and Open shows the recipe with its own amounts (2c to 2e)"
+  },
+  {
+   "id": "AC4",
+   "title": "A meal is not a recipe",
+   "text": "Given a meal of mine with no steps on the Plate, when it opens, then the line says What you eat now. Changes count for this meal only. (4b)"
+  },
+  {
+   "id": "AC5",
+   "title": "By the recipe, not by the name",
+   "text": "Given a recipe on the Plate, when I give the plate another name, then the line stays, because it still is that recipe"
+  },
+  {
+   "id": "AC6",
+   "title": "The same name by chance",
+   "text": "Given my own foods on the Plate, when I name them like a recipe I have, then the line is the one for a meal"
+  },
+  {
+   "id": "AC7",
+   "title": "Languages",
+   "text": "Given German or Srpski on a phone of 360 px, when the line shows, then nothing is cut and it takes two lines at most (5a, 5b)"
+  }
+ ],
+ "checks": "Light: the unit tests, the build, a new walkthrough for AC1 to AC7 in three languages, the German sweep, and the walkthroughs that read this line. Nothing stored changes.",
+ "unchanged": [
+  "What a change does, in a slot and in no slot.",
+  "Edit recipe, and the page of the recipe with its line under Change it on the Plate (2a).",
+  "The last row of the Plate (2d).",
+  "What you ate: that line says already that changes count for this meal only.",
+  "A recipe just read from a screenshot or a link: its line says where it is from.",
+  "Prepare it."
+ ],
+ "details": [
+  "Coach Milan, 26 December, 17:19: moved out of DT390, one ticket, one topic. 29 December, 07:09: Draw, with the proposed line.",
+  "The old line was written before 0.4.21. It says My recipes, and the page is called Recipes now; and it names Keep it as it is, a button that is not there.",
+  "Today the line comes when any item in Recipes has the same name, so a meal with no steps gets it too (4a).",
+  "The board of DT390 had asked if a changed recipe in no slot should stop becoming a new recipe. DT401 did that: it is a Meal in Recipes (3f). Only rule R6 still says the old thing."
+ ]
+}
