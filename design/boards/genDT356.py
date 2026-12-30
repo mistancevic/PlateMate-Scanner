@@ -15,12 +15,15 @@ t.card(tk["title"], [
   ("Topic", "One topic: food for several portions, put together on the Plate."),
   ("Story", tk["story"]),
   ("What is wrong", "1. The app says 3 and I cannot change it (1b).<br>2. Every food has a red line, because the grams for all portions are judged as one portion (1a). It is the same in a new recipe that says Makes 6 (1d).<br>3. After Make it 3 portions the Plate speaks of a screenshot and of cooking (1c)."),
-  ("The question", "<b>The food list stays first. The Recipe block under it asks how many I make. It starts with the app's number, and I change it, from 1 up.</b> One action, and its words follow my number."),
-  ("What the tap does", "<b>2 or more, Make a recipe: the food for all goes into the recipe with my number. One portion stays on the Plate and counts in my lunch.<br>1, Shrink it to one portion: the amounts go down to one portion.</b>"),
-  ("The red lines", "They judge one portion: the amount divided by my number. The same on the Plate and in Recipe builder."),
-  ("Product model 3.16: proposed text", "Row Table, Meal, on the Plate. Today: My portion, my numbers.<br><b>New: My portion, my numbers. When the plate holds food for several portions, the Plate asks how many I make and judges the amounts for one of them; the food for all goes into a recipe that makes that many, and one portion stays on the Plate.</b>"),
-  ("New words", "This is food for about 3 lunch portions. How many do you make?<br>3 portions, 1 portion.<br>360 g for 6 is 60 g each. A portion of casein protein is 20 to 40 g."),
-  ("What goes away", "Chef Mealan's card with its three buttons, for a plate like this. Make it 3 portions, and the portion it put into tomorrow by itself. Keep it as it is: I change nothing, and it stays."),
+  ("The case", "<b>I am on the Plate to calculate PD and nutrition. I do not want to make a recipe for that.</b>"),
+  ("Portions, on the Plate", "<b>Under the foods stands Portions, with − and +. From 2 up I see one portion and all of them at once: kcal, protein and grams.</b> It is where Recipe builder has Makes, and it is on every plate I put together."),
+  ("What counts", "<b>One portion.</b> The blue card, my lunch in Today and the Plan, and I ate it count one portion. The foods keep the grams for all."),
+  ("Nutrition", "The table of the recipe page opens on the Plate: 1 portion, all 6 and 100 g. A second tap closes it."),
+  ("The red lines", "They judge one portion: the amount divided by my number. The same on the Plate and in Recipe builder. At 1, a plate that is food for several portions has one line that says so, not a red line on each food."),
+  ("A recipe is my choice", "The Recipe block stays as it is. When I use it, the recipe takes my 6."),
+  ("Product model 3.16: proposed text", "Row Table, Meal, on the Plate. Today: My portion, my numbers.<br><b>New: My portion, my numbers. A plate can hold food for several portions: I say how many, I see the numbers for one and for all, and one portion counts as my meal.</b>"),
+  ("New words", "Portions. 1 portion. All 6. Nutrition.<br>This is food for about 3 lunch portions.<br>Lunch, 1 of 6 portions.<br>360 g for 6 is 60 g each. A portion of casein protein is 20 to 40 g."),
+  ("What goes away", "Chef Mealan's card with its three buttons, for a plate like this. Make it 3 portions, and the portion it put into tomorrow by itself. Shrink it to one portion moves to Portions. Keep it as it is: I change nothing, and it stays."),
 ])
 y = 30
 y = t.band(y, "As it is: 0.4.36", N)
@@ -30,20 +33,22 @@ y = t.row(y, 1, "My food for 6 portions", "", [
   ("c", "w-1c", "After Make it 3 portions", "now", "From your screenshot? There was none. Three choices about cooking stand on the Plate."),
   ("d", "w-1d", "A new recipe", "now", "Makes 6 servings, and the foods are still red.")], [])
 y = t.band(y, "New", N)
-y = t.row(y, 2, "I say 6", "", [
-  ("a", "n-2a", "The Plate, lunch", "new", "The foods first. The Recipe block asks. No food is red: each amount is fine for one of 3. Tap + three times."),
-  ("b", "n-2b", "The Plate", "new", "6 portions. Tap Make a recipe."),
-  ("c", "n-2c", "Recipe builder", "new", "All the food, Makes 6 servings, Your count. No red."),
-  ("d", "n-2d", "Recipe builder, the end", "same", "Tap Done. Steps can come later."),
-  ("e", "n-2e", "The recipe", "same", "1 serving and all 6.")], [])
-y = t.row(y, 3, "What is on my Plate and in my lunch", "", [
-  ("a", "n-3a", "The Plate", "new", "One portion of the recipe: 419 kcal."),
-  ("b", "n-3b", "The Plate, Foods", "same", "1 of 6, with − and +, as for any recipe on the Plate."),
-  ("c", "n-3c", "Today", "new", "Lunch counts one portion. Tomorrow has nothing new.")], [])
-ROW = y; y = t.row(y, 4, "Other cases", "", [
-  ("a", "n-4a", "I say 1", "new", "The foods are judged for one portion. Tap Shrink it to one portion."),
-  ("b", "n-4b", "The Plate", "same", "The amounts of one lunch, as today."),
-  ("c", "n-4c", "No slot picked", "new", "The same question, measured against a full meal of my day.")], [])
+y = t.row(y, 2, "I say 6, on the Plate", "", [
+  ("a", "n-2a", "The Plate, lunch", "new", "Portions is under the foods. Tap + five times."),
+  ("b", "n-2b", "The Plate", "new", "One portion and all 6. No food is red. Tap Nutrition."),
+  ("c", "n-2d", "Nutrition, open", "new", "1 portion, all 6, 100 g."),
+  ("d", "n-2c", "The top of the Plate", "new", "The blue card is one portion: 1 of 6."),
+  ("e", "n-2e", "Today", "new", "Lunch counts one portion, with no recipe made.")], [])
+y = t.row(y, 3, "Only if I want it: a recipe", "", [
+  ("a", "n-3a", "The Plate, further down", "same", "Tap Make a recipe."),
+  ("b", "n-3b", "Recipe builder", "new", "It takes my 6. No food is red."),
+  ("c", "n-3c", "Recipe builder, the end", "same", "Tap Done. Steps can come later."),
+  ("d", "n-3d", "The recipe", "same", "1 serving and all 6."),
+  ("e", "n-3e", "The Plate", "same", "1 of 6, as for any recipe on the Plate.")], [])
+ROW = y; y = t.row(y, 4, "At 1", "", [
+  ("a", "n-4a", "I want only one", "new", "One line in place of 4 red ones. Tap Shrink it to one portion."),
+  ("b", "n-4b", "A plate for one", "new", "The amounts of one lunch. Portions is one row."),
+  ("c", "n-4c", "No slot picked", "new", "The line speaks of full meals of my day.")], [])
 D = t.X(3) - t.X(0); GN.SX += D
 y = max(y, t.row(ROW, 5, "Over for each", "", [
   ("a", "n-5a", "Recipe builder", "new", "One line, and it shows the grams for each one.")], [])); GN.SX -= D

@@ -1,64 +1,64 @@
 {
  "id": "DT356",
  "title": "A plate for more than one portion",
- "short": "I say how many I make; the amounts are judged for one portion",
+ "short": "I say how many portions on the Plate, and see the numbers for one and for all",
  "rel": "For your Go. One release after B190, planned as 0.4.38",
- "story": "When I put together food for several portions, I want to say how many it makes, so that I get the pieces I want and the amounts are judged for one portion.",
+ "story": "When I put together food for several portions on the Plate, I want to say how many it makes and see the numbers for one and for all, so that I can calculate PD and nutrition without making a recipe.",
  "ac": [
   {
    "id": "AC1",
-   "title": "The question",
-   "text": "Given a plate that is about 2 or more portions of my meal, when I look at it, then the food list is first, and the Recipe block under it asks how many I make and starts with the app's number (2a)"
+   "title": "Portions",
+   "text": "Given a plate I put together, when I look under the foods, then Portions shows a number with − and +, from 1 to 100, and starts at 1 (2a, 4b)"
   },
   {
    "id": "AC2",
-   "title": "My number",
-   "text": "Given the question, when I tap + or −, then the number changes, from 1 to 100 (2a, 2b, 4a)"
+   "title": "One and all",
+   "text": "Given I set 6, when I look at Portions, then it shows kcal, protein and grams for 1 portion and for all 6 (2b)"
   },
   {
    "id": "AC3",
-   "title": "The red lines follow my number",
-   "text": "Given I set a number, when I look at the foods, then each amount is judged divided by it: at 3 and at 6 no food is red (2a, 2b), at 1 all four are (4a)"
+   "title": "Nutrition",
+   "text": "Given I set 6, when I tap Nutrition, then the table opens there with 1 portion, all 6 and 100 g, and a second tap closes it (2c)"
   },
   {
    "id": "AC4",
-   "title": "Make a recipe",
-   "text": "Given I set 6, when I tap Make a recipe, then Recipe builder opens with all the foods, says Makes 6 servings and Your count (2c)"
+   "title": "The blue card",
+   "text": "Given I set 6, when I look at the top of the Plate, then the card counts one portion and says 1 of 6 portions; PD is the same for one and for all (2d)"
   },
   {
    "id": "AC5",
-   "title": "One portion stays",
-   "text": "Given I did that, when I go back to the Plate, then one portion of six is on it, and lunch counts that one portion in Today and the Plan (3a to 3c)"
+   "title": "One portion counts",
+   "text": "Given I set 6 for lunch, when I open Today or the Plan, or say I ate it, then one portion counts, and no other day or slot has changed (2e)"
   },
   {
    "id": "AC6",
-   "title": "Nothing else is planned",
-   "text": "Given I did that, when I open the Plan, then no other day or slot has changed"
+   "title": "I change a food",
+   "text": "Given I set 6, when I change an amount or add a food, then 6 stays and the numbers for one and all follow"
   },
   {
    "id": "AC7",
-   "title": "One portion",
-   "text": "Given I set 1, when I tap Shrink it to one portion, then the amounts are for one portion of my meal, as today (4a, 4b)"
+   "title": "The red lines",
+   "text": "Given I set 6, when an amount is fine for one of 6, then its food has no red line (2b); when it is too much, its line says the grams for each one, on the Plate and in Recipe builder (5a)"
   },
   {
    "id": "AC8",
-   "title": "I leave it",
-   "text": "Given the question, when I change nothing and use the plate, then it stays as it is, and it can be planned, cooked and eaten as today"
+   "title": "Food for several, at 1",
+   "text": "Given Portions is 1 and the plate is about 2 or more portions of my meal, or full meals of my day when no slot is picked, when I look, then one line says for about how many it is, and no food is red for its amount (2a, 4c)"
   },
   {
    "id": "AC9",
-   "title": "No slot picked",
-   "text": "Given no day and slot are picked, when the plate is about 2 or more full meals of my day, then the block asks the same (4c)"
+   "title": "Shrink it",
+   "text": "Given that line, when I tap Shrink it to one portion, then the amounts are for one portion of my meal, as today (4a, 4b)"
   },
   {
    "id": "AC10",
-   "title": "In Recipe builder",
-   "text": "Given a recipe that makes 6, when an amount is over a normal portion for each of the 6, then its line says the grams for each one (5a); an amount that is fine for each one has no line (2c)"
+   "title": "A recipe takes my number",
+   "text": "Given I set 6, when I tap Make a recipe, then Recipe builder has all the foods and says Makes 6 servings, Your count (3a, 3b); when I delete that recipe there, my plate has all its foods and 6 again"
   },
   {
    "id": "AC11",
-   "title": "Undo",
-   "text": "Given I made the recipe, when I delete it in Recipe builder, then my plate has all its foods again"
+   "title": "A new plate",
+   "text": "Given I set 6, when I start a new plate, then the plate I leave keeps its foods and its 6 in Recipes, and the new one starts at 1"
   },
   {
    "id": "AC12",
@@ -68,23 +68,25 @@
   {
    "id": "AC13",
    "title": "Languages",
-   "text": "Given German or Srpski on a phone of 360 px, when the block asks, then nothing is cut (6a, 6b)"
+   "text": "Given German or Srpski on a phone of 360 px, when Portions shows its numbers, then nothing is cut (6a, 6b)"
   }
  ],
  "checks": "Full: it touches the Plate, the plan and what is stored. Unit tests, the build, a new walkthrough for AC1 to AC13 in three languages, every walkthrough, the German sweep, and an account in memory with two phones.",
  "unchanged": [
-  "The Recipe block on a plate for one portion: its line and Make a recipe.",
+  "The Recipe block: its line and Make a recipe.",
   "Makes with its pen in Recipe builder.",
-  "A plate for one portion: no question, and the red lines as today.",
-  "A recipe on the Plate, with 1 of 6 and its − and + (3b).",
+  "A recipe on the Plate, with 1 of 6 and its − and + (3e): no Portions row there.",
+  "A plate for one portion: the red lines and all numbers as today.",
   "Fit to my target.",
   "Chef Mealan's card for every other plate."
  ],
  "details": [
   "Coach Milan, 30 December, 07:53: he wanted 6 pieces and got 3; red lines on every food although it was food for several portions.",
-  "His 3: the app divides the plate's kcal by one lunch. 2,510 kcal is about 3 lunches of 733 kcal.",
-  "Coach Milan, 30 December, 11:47: the message over the foods took a lot of space and pushed the food list down, and − to 1 does what the second button did. So the question stands in the Recipe block (169 px) in place of his card and the block (310 px before), with one action, in words (D16).",
+  "Coach Milan, 30 December, 11:47: a message over the foods took a lot of space and pushed the food list down, and − to 1 does what the second button did.",
+  "Coach Milan, 30 December, 20:23: he was on the Plate to calculate PD and nutrition; he switched to the recipe only because the portions and the totals were there. So they stand on the Plate now, and no recipe is needed.",
+  "Portions starts at 1, not at the app's 3: nothing is divided before I say so.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
+  "Grams in By part stay DT406.",
   "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."
  ]
 }
