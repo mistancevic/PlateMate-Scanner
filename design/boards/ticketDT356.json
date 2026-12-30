@@ -2,7 +2,7 @@
  "id": "DT356",
  "title": "A plate for more than one portion",
  "short": "I say how many portions on the Plate, and see the numbers for one and for all",
- "rel": "For your Go. One release after B190, planned as 0.4.38",
+ "rel": "For your Go. Two releases: 0.4.38 the portions, 0.4.39 the table",
  "story": "When I put together food for several portions on the Plate, I want to say how many it makes and see the numbers for one and for all, so that I can calculate PD and nutrition without making a recipe.",
  "ac": [
   {
@@ -17,70 +17,70 @@
   },
   {
    "id": "AC3",
-   "title": "One table",
-   "text": "Given I set 6, when I tap the letters, then Nutrition opens in the block, the same on the Plate, in Recipe builder and on my recipe page: its first row says Portions (or Servings), 1, 6, 100 g, % day, on one line in every language; each row names its unit; fat to protein have one decimal, and the numbers line up at the decimal point (2c, 3e, 6b, 6d); a second tap closes it; at 1 there is no column 6; with no target for my day there is no column % day"
-  },
-  {
-   "id": "AC4",
-   "title": "The order of a label",
-   "text": "Given the table is open, when I read it from the top, then after the weight the rows stand in the order of a label in the EU: energy, fat, of which saturates, carbs, of which sugars, of which polyols, fibre, protein, salt (2c, 3e); when a food has no value for saturates, sugars or salt, that row is not there and one line names the food, or how many foods (5b)"
-  },
-  {
-   "id": "AC5",
-   "title": "The letters",
-   "text": "Given the table is open, when I read it, then each letter stands before its name and one line says what the letters mean and that they look at every 100 kcal; nothing more opens inside it (2c)"
-  },
-  {
-   "id": "AC6",
    "title": "One portion counts",
    "text": "Given I set 6 for lunch, when I open Today or the Plan, or say I ate it, then one portion counts, and no other day or slot has changed (2e)"
   },
   {
-   "id": "AC7",
+   "id": "AC4",
    "title": "I change a food",
    "text": "Given I set 6, when I change an amount or add a food, then 6 stays and the numbers for one and all follow"
   },
   {
-   "id": "AC8",
+   "id": "AC5",
    "title": "The red lines",
    "text": "Given I set a number, when I look at the foods, then each amount is judged divided by it (2d, 4a); when it is too much for each one, its line says so, on the Plate and in Recipe builder (5a)"
   },
   {
-   "id": "AC9",
+   "id": "AC6",
    "title": "Chef Mealan's card",
-   "text": "Given 1 portion and a plate well over a lunch, when I look under the foods, then his card with three buttons is not there (2d, 4a)"
+   "text": "Given 1 portion and a plate well over a lunch, when I look under the foods, then his card says for about how many portions it is, as today, without the three buttons (4b)"
   },
   {
-   "id": "AC10",
+   "id": "AC7",
    "title": "A recipe takes my number",
    "text": "Given I set 6, when I tap Make a recipe, then Recipe builder has all the foods, 6 servings and Your count (3a, 3b); when I delete that recipe there, my plate has all its foods and 6 again"
   },
   {
-   "id": "AC11",
+   "id": "AC8",
    "title": "Chef Mealan's count",
    "text": "Given a recipe with no count of mine, when I open Recipe builder, then the selector starts at his count, and it says Chef Mealan's count, as today"
   },
   {
-   "id": "AC12",
+   "id": "AC9",
    "title": "A new plate",
    "text": "Given I set 6, when I start a new plate, then the plate I leave keeps its foods and its 6 in Recipes, and the new one starts at 1"
   },
   {
-   "id": "AC13",
+   "id": "AC10",
    "title": "After closing the app",
    "text": "Given any of these, when I close and open the app, then my number, the plate, the recipe and the plan are the same"
   },
   {
-   "id": "AC14",
+   "id": "AC11",
    "title": "Languages",
    "text": "Given German or Srpski on a phone of 360 px, when the block shows 6 and its table is open, then nothing is cut (6a to 6d)"
+  },
+  {
+   "id": "AC12",
+   "title": "One table (0.4.39)",
+   "text": "Given I set 6, when I tap the letters, then Nutrition opens in the block, the same on the Plate, in Recipe builder and on my recipe page: its first row says Portions (or Servings), 1, 6, 100 g, % day, on one line in every language; each row names its unit; fat to protein have one decimal, and the numbers line up at the decimal point (2c, 3e, 6b, 6d); a second tap closes it; at 1 there is no column 6; with no target for my day there is no column % day"
+  },
+  {
+   "id": "AC13",
+   "title": "The order of a label (0.4.39)",
+   "text": "Given the table is open, when I read it from the top, then after the weight the rows stand in the order of a label in the EU: energy, fat, of which saturates, carbs, of which sugars, of which polyols, fibre, protein, salt (2c, 3e); when a food has no value for saturates, sugars or salt, that row is not there, as on the recipe page today (5b)"
+  },
+  {
+   "id": "AC14",
+   "title": "The letters (0.4.39)",
+   "text": "Given the table is open, when I read it, then each letter stands before its name and one line says what the letters mean and that they look at every 100 kcal; nothing more opens inside it (2c)"
   }
  ],
  "checks": "Full: it touches the Plate, Recipe builder, the recipe page, the plan and what is stored. Unit tests, the build, a new walkthrough for every criterion in three languages, every walkthrough, the German sweep, and an account in memory with two phones.",
  "unchanged": [
   "The food list, and what stands under it on the Plate.",
   "The Recipe block: its line and Make a recipe.",
-  "A recipe on the Plate, with 1 of 6 and its − and + (4b).",
+  "A recipe on the Plate, with 1 of 6 and its − and + (4c).",
   "The amounts of the foods: the selector never changes them.",
   "Fit to my target.",
   "Chef Mealan's card for every other plate.",
@@ -103,6 +103,7 @@
   "Coach Milan, 30 December, 22:21: 2c and 3e did not match 5b. The full table is the one shown everywhere now; 5b is only the case that a food has no value.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
   "Grams in By part stay DT406.",
-  "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."
+  "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures.",
+  "Coach Milan, 30 December, 22:52 and 22:59: checked if it is a real improvement. Without Chef Mealan's card the wrong line not a lunch yet would stand alone, so his sentence stays. The line about a food with no value is gone. Two releases: the first has the selector, 1 and All 6, one portion counts, the red lines and the recipe that takes my number, and the table as today; the second has the table."
  ]
 }
