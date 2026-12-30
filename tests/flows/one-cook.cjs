@@ -11,6 +11,7 @@
 // Changed by B187 (0.4.19, board Stories342): a dish cooked for a meal of the day ends its cook at Cooked, stands in that meal and counts by the clock; a dish cooked in no slot still has I ate it.
 // Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs). The steps of a new dish are written in Recipe builder, opened by the Plate's last row (rb.cjs), so AC5 and AC11 go that way; AC15, Save in My recipes from the meal's page, is a dish cooked with no steps written.
 // Changed by DT393 (0.4.27, board Stories350; product model 3.13): the tag beside Plate names the slot and its day; in no slot there is no tag.
+// Changed by DT375 (0.4.36, board Stories356): after Cooked and before the meal's time its card says Cooked, not Planned.
 const doneMeal = require("./done-meal.cjs"); // DT383: the sheet stays open after a tap; Done closes it
 const { chromium } = require("playwright");
 const CE = require("./cook-eat.cjs");
@@ -81,7 +82,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
     let card = p.locator(".today-meals .today-row").filter({ hasText: /^Lunch/ }).first(), by = await st(p);
     ok(await p.locator("nav button.on, nav button[aria-current]").filter({ hasText: "Today" }).count() >= 1 || /\/(today)?$/.test(new URL(p.url()).pathname), "DT312 AC8: Cooked › takes me to Today");
-    ok(await card.count() === 1 && /Lunch, 13:45/.test(await card.innerText()) && /Lazy Burek/.test(await card.innerText()) && /Planned|As planned|Eaten/.test(await card.innerText()) && !/I ate it|ready to eat/.test(await card.innerText()) && by.feedback.length === 1 && by.feedback[0].slot.slotId === "lunch" && !by.cook, "DT312 AC10, changed by B187: lunch was set: Today shows Lazy Burek in lunch's place, one meal, with no I ate it");
+    ok(await card.count() === 1 && /Lunch, 13:45/.test(await card.innerText()) && /Lazy Burek/.test(await card.innerText()) && /Cooked · /.test(await card.innerText()) && !/I ate it|ready to eat/.test(await card.innerText()) && by.feedback.length === 1 && by.feedback[0].slot.slotId === "lunch" && !by.cook, "DT312 AC10, changed by B187: lunch was set: Today shows Lazy Burek in lunch's place, one meal, with no I ate it (Cooked since DT375)");
     ok(await p.locator(".cook-strip, .open-cook").count() === 0, "DT312 AC10: with its meal's place on Today, the strip is not drawn there");
     ok((await box(p, card.locator(".slot-x"))).h >= 44, "B187: its cross is at least 44 px high");
     // AC17: the app is closed and opened
@@ -203,7 +204,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     p = await open("/my-recipes/m-burek"); await require("./on-plate.cjs")(p); await setMeal(p, "Lunch");
     await mainStep(p).click(); await p.waitForTimeout(1300); await buttonsOnly(p); await toEnd(p); await p.locator(".cook-to-eat").click(); await p.waitForTimeout(1500);
     const lunch = p.locator(".today-meals .today-row").filter({ hasText: /^Lunch/ });
-    ok(/Lazy Burek/.test(await lunch.innerText()) && /Planned · /.test(await lunch.innerText()) && (await st(p)).feedback.every((x) => x.status === "prepared") && !asks.test(await body(p)), "B187 AC6: at 12:10, cooked: Lunch says Planned, nothing counts yet, and nothing is asked");
+    ok(/Lazy Burek/.test(await lunch.innerText()) && /Cooked · /.test(await lunch.innerText()) && (await st(p)).feedback.every((x) => x.status === "prepared") && !asks.test(await body(p)), "B187 AC6: at 12:10, cooked: Lunch says Cooked (DT375; it was Planned), nothing counts yet, and nothing is asked");
     for (const t of ["13:46", "14:15", "18:00"]) { await p.clock.setSystemTime(new Date(`2026-11-26T${t}:00+01:00`)); await p.evaluate(() => window.dispatchEvent(new Event("focus"))); await p.waitForTimeout(600); await tab(p, "Plan"); await tab(p, "Today");
       ok(await lunch.count() === 1 && /As planned · /.test(await lunch.innerText()) && (await st(p)).feedback.length === 1 && !asks.test(await body(p)), `B187 AC5: ${t}: Lunch counts once, As planned, and nothing is asked`); }
     // the cross, in the place of Not after all
@@ -214,9 +215,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.context().close();
 
     // ---- AC18: Srpski and German: the new words, on the way from the Plate to the logged meal ----
-    const L = { "sr-Latn": { start: "Pripremi ›", cooked: "Skuvano ›", planned: "Isplanirano", clock: "Kako je planirano", how: "Kakav je bio? ›", eat: "Jedi ›", done: "Gotovo ›" },
-      de: { start: "Zubereiten ›", cooked: "Gekocht ›", planned: "Geplant", clock: "Wie geplant", how: "Wie war es? ›", eat: "Jetzt essen ›", done: "Fertig ›" } };
-    const EN = /Prepare it ›|Eat it ›|Cooked ›|Ready to eat|I ate it|How was it\?|Not yet|Not after all|Did you eat|Planned|As planned|Which meal was it|Nothing is logged/;
+    const L = { "sr-Latn": { start: "Pripremi ›", cooked: "Skuvano ›", planned: "Skuvano · ", clock: "Kako je planirano", how: "Kakav je bio? ›", eat: "Jedi ›", done: "Gotovo ›" },
+      de: { start: "Zubereiten ›", cooked: "Gekocht ›", planned: "Gekocht · ", clock: "Wie geplant", how: "Wie war es? ›", eat: "Jetzt essen ›", done: "Fertig ›" } };
+    const EN = /Prepare it ›|Eat it ›|Cooked ›|Ready to eat|I ate it|How was it\?|Not yet|Not after all|Did you eat|Planned|Cooked|As planned|Which meal was it|Nothing is logged/;
     for (const [lang, x] of Object.entries(L)) {
       p = await open("/my-recipes/m-burek"); await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.reload(); await p.waitForTimeout(1800);
       await require("./on-plate.cjs")(p); await setMeal(p, lang === "de" ? "Mittag" : "Ru");
@@ -234,7 +235,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await CE.how(p, { open: true });
       const howT = (await p.locator(".pm-form-title").innerText()).trim() + " ›";
       const pageT = await p.locator(".pm-form").innerText();
-      ok(okStart && cookedT === x.cooked && cardT.includes(x.planned) && askT.includes(x.clock) && !asked && howT === x.how, `DT312 AC18, changed by B187, ${lang}: Prepare it, Cooked, Planned, As planned and How was it? are in the language: ${[seen[0], cookedT, x.planned, x.clock, howT].join(" | ")}`);
+      ok(okStart && cookedT === x.cooked && cardT.includes(x.planned) && askT.includes(x.clock) && !asked && howT === x.how, `DT312 AC18, changed by B187, ${lang}: Prepare it, Cooked, the card after it (Cooked since DT375), As planned and How was it? are in the language: ${[seen[0], cookedT, x.planned, x.clock, howT].join(" | ")}`);
       ok(!EN.test(endT) && !EN.test(cardT) && askT.length > 20 && !EN.test(askT) && !EN.test(pageT), `DT312 AC18, ${lang}: no new English line on the cook's end, Today's card, the meal once it counts, or the meal's page: ` + askT.replace(/\s+/g, " ").slice(0, 90));
       await p.context().close();
       p = await open("/plate"); await p.evaluate((l) => { localStorage.setItem("chefmealan-lang", l); const st0 = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const sk = st0.foods.find((f) => /Skyr/.test(f.name)); localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...st0, items: [{ id: "sk1", food: sk, grams: 200, locked: false }], title: "" })); }, lang); await p.reload(); await p.waitForTimeout(1800);
