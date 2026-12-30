@@ -7,76 +7,87 @@
  "ac": [
   {
    "id": "AC1",
-   "title": "Portions",
-   "text": "Given a plate I put together, when I look at the PD block, then its top right shows − 1 portion +, from 1 to 100 (2a)"
+   "title": "The selector",
+   "text": "Given a plate I put together, or a recipe in Recipe builder, when I look at the PD block, then its top right shows − and + with the number, from 1 to 100 (2a, 3b), and there is no second place to set it"
   },
   {
    "id": "AC2",
    "title": "One and all",
-   "text": "Given I set 6, when I look at the blue card, then it shows energy, weight and protein for 1 and for all 6; PD is the same for both (2b)"
+   "text": "Given I set 6, when I look at the blue card on the Plate, in Recipe builder or on my recipe page, then it shows energy, weight and protein for 1 and for all 6; PD is the same for both (2b, 3b, 3d)"
   },
   {
    "id": "AC3",
-   "title": "The table",
-   "text": "Given I set 6, when I tap the letters, then the table that opens has one more column, the grams for all 6 (2c)"
+   "title": "One table",
+   "text": "Given I set 6, when I tap the letters, then Nutrition opens in the block with 1, all 6, and % day on the Plate or 100 g in a recipe (2c, 3e); a second tap closes it; at 1 there is no column All"
   },
   {
    "id": "AC4",
+   "title": "The letters",
+   "text": "Given the table is open, when I read it, then each letter stands before its name and one line says what the letters mean; nothing more opens inside it (2c)"
+  },
+  {
+   "id": "AC5",
    "title": "One portion counts",
    "text": "Given I set 6 for lunch, when I open Today or the Plan, or say I ate it, then one portion counts, and no other day or slot has changed (2e)"
   },
   {
-   "id": "AC5",
+   "id": "AC6",
    "title": "I change a food",
    "text": "Given I set 6, when I change an amount or add a food, then 6 stays and the numbers for one and all follow"
   },
   {
-   "id": "AC6",
+   "id": "AC7",
    "title": "The red lines",
    "text": "Given I set a number, when I look at the foods, then each amount is judged divided by it (2d, 4a); when it is too much for each one, its line says so, on the Plate and in Recipe builder (5a)"
   },
   {
-   "id": "AC7",
+   "id": "AC8",
    "title": "Over a lunch",
    "text": "Given 1 portion and a plate well over a lunch, when I look at the blue card, then it says more than one lunch (2a), and Chef Mealan's card with three buttons is not there"
   },
   {
-   "id": "AC8",
+   "id": "AC9",
    "title": "A recipe takes my number",
-   "text": "Given I set 6, when I tap Make a recipe, then Recipe builder has all the foods and says Makes 6 servings, Your count (3a, 3b); when I delete that recipe there, my plate has all its foods and 6 again"
+   "text": "Given I set 6, when I tap Make a recipe, then Recipe builder has all the foods, 6 servings and Your count (3a, 3b); when I delete that recipe there, my plate has all its foods and 6 again"
   },
   {
-   "id": "AC9",
+   "id": "AC10",
+   "title": "Chef Mealan's count",
+   "text": "Given a recipe with no count of mine, when I open Recipe builder, then the selector starts at his count, and it says Chef Mealan's count, as today"
+  },
+  {
+   "id": "AC11",
    "title": "A new plate",
    "text": "Given I set 6, when I start a new plate, then the plate I leave keeps its foods and its 6 in Recipes, and the new one starts at 1"
   },
   {
-   "id": "AC10",
+   "id": "AC12",
    "title": "After closing the app",
    "text": "Given any of these, when I close and open the app, then my number, the plate, the recipe and the plan are the same"
   },
   {
-   "id": "AC11",
+   "id": "AC13",
    "title": "Languages",
-   "text": "Given German or Srpski on a phone of 360 px, when the block shows 6 portions, then nothing is cut (6a to 6d)"
+   "text": "Given German or Srpski on a phone of 360 px, when the block shows 6 and its table is open, then nothing is cut (6a to 6d)"
   }
  ],
- "checks": "Full: it touches the Plate, the plan and what is stored. Unit tests, the build, a new walkthrough for AC1 to AC13 in three languages, every walkthrough, the German sweep, and an account in memory with two phones.",
+ "checks": "Full: it touches the Plate, Recipe builder, the recipe page, the plan and what is stored. Unit tests, the build, a new walkthrough for every criterion in three languages, every walkthrough, the German sweep, and an account in memory with two phones.",
  "unchanged": [
-  "The food list, and what stands under it.",
+  "The food list, and what stands under it on the Plate.",
   "The Recipe block: its line and Make a recipe.",
-  "Makes with its pen in Recipe builder.",
-  "A recipe on the Plate, with 1 of 6 and its − and + (3e): no second selector there.",
-  "At 1 portion: all numbers as today.",
+  "A recipe on the Plate, with 1 of 6 and its − and + (4b).",
+  "The amounts of the foods: the selector never changes them.",
   "Fit to my target.",
-  "Chef Mealan's card for every other plate."
+  "Chef Mealan's card for every other plate.",
+  "A member's recipe, a recipe from a link, and a food's own card: their numbers as today."
  ],
  "details": [
   "Coach Milan, 30 December, 07:53: he wanted 6 pieces and got 3; red lines on every food although it was food for several portions.",
   "Coach Milan, 30 December, 11:47: a message over the foods took a lot of space and pushed the food list down, and − to 1 does what the second button did.",
   "Coach Milan, 30 December, 20:23: he was on the Plate to calculate PD and nutrition; he switched to the recipe only because the portions and the totals were there. So they stand on the Plate now, and no recipe is needed.",
   "Coach Milan, 30 December, 20:48: no button for one portion, − and + are there.",
-  "Coach Milan, 30 December, 20:54: the selector at 1 and a line with 3 confuse; and the PD block has the nutrition already. So the app writes no number beside the selector, and Portions stands in the PD block. No second table.",
+  "Coach Milan, 30 December, 20:54: the selector at 1 and a line with 3 confuse; and the PD block has the nutrition already. So the app writes no number beside the selector, and Portions stands in the PD block.",
+  "Coach Milan, 30 December, 21:07: Per 100 kcal is another screen in the screen and chaotic; in Recipe builder the selector belongs on top of the PD block too; the recipe page's Nutrition is the better view, maybe at the cost of space. So: one selector, one table, closed until I open it.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
   "Grams in By part stay DT406.",
   "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."
