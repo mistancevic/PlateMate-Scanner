@@ -40,7 +40,7 @@ y = t.row(y, 3, "A photo I keep as an idea", "", [
   ("b", "w-3b", "The Plan, tomorrow", "now", "It took the place of Lentil soup."),
   ("c", "n-3c", "The Plan, tomorrow", "new", "Both dishes are lunch, as when I plan a second recipe for it.")], [])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1300")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One small release, planned as 0.4.37.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One small release, built as 0.4.37.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "B190 " + tk["title"],
   "One topic. Drawn on 30 December 2026 on main 0.4.36. Every picture is the real app; what is new is set in. Checks: Full.",

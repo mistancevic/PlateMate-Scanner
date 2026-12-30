@@ -2,7 +2,7 @@
  "id": "B190",
  "title": "No button writes over a planned meal",
  "short": "Two buttons on the Plate no longer take a meal out of my plan",
- "rel": "For your Go. One small release, planned as 0.4.37",
+ "rel": "Go 30 December 2026, 09:49. Built as 0.4.37, merged into main",
  "story": "When a button on the Plate puts something into my plan, I want every meal I planned before to stay, so that nothing I planned disappears without a word.",
  "ac": [
   {

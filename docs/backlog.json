@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.37",
     "0.4.36",
     "0.4.35",
     "0.4.34",
@@ -336,7 +337,7 @@
       "epic": "home",
       "state": "done",
       "board": "Stories348",
-      "where": "Done",
+      "where": "Later and parked",
       "story": "When Health opens an alarm, I want it to be a real loss, so that I can trust it and look at once.",
       "why": "Coach Milan, 24 December 2026, 15:22, on an open alarm Records missing, foods: 20 to 0: what is this one? 15:33: the foods are there.",
       "open": [
@@ -513,6 +514,21 @@
       "version": "0.4.27"
     },
     {
+      "id": "B190",
+      "title": "No button writes over a planned meal",
+      "epic": "trust",
+      "state": "done",
+      "where": "Done",
+      "board": "Stories357",
+      "story": "When a button on the Plate puts something into my plan, I want every meal I planned before to stay, so that nothing I planned disappears without a word.",
+      "why": "Found by Claude on 30 December 2026, 09:40, while drawing DT356, tried in 0.4.36: Make it 3 portions (makeItN in JourneyScreen) puts the next portion into tomorrow's slot and takes a planned meal out with no copy kept. Put it in my plan on a photo kept as an idea (saveIdea in App.tsx) does the same. Protection comes before every other ticket.",
+      "open": [
+        "Go 30 December 2026, 09:49 (Coach Milan). Built as 0.4.37 (merge b59ccaa5e3): holdsMeal and joinSlot in src/planned.ts, used by makeItN (JourneyScreen) and saveIdea (App). Checks Full, 304 of 304 walkthroughs, 1,049 unit tests, an account in memory with two phones.",
+        "Drawn 30 December 2026 on main 0.4.36 (Stories357). 6 criteria, checks Full with an account in memory, planned as 0.4.37. No Go yet."
+      ],
+      "version": "0.4.37"
+    },
+    {
       "id": "DT375",
       "title": "Cook a planned meal",
       "epic": "plate",
@@ -549,20 +565,6 @@
       "version": "0.4.35"
     },
     {
-      "id": "B190",
-      "title": "No button writes over a planned meal",
-      "epic": "trust",
-      "state": "progress",
-      "where": "In progress",
-      "step": "Waits for your Go",
-      "board": "Stories357",
-      "story": "When a button on the Plate puts something into my plan, I want every meal I planned before to stay, so that nothing I planned disappears without a word.",
-      "why": "Found by Claude on 30 December 2026, 09:40, while drawing DT356, tried in 0.4.36: Make it 3 portions (makeItN in JourneyScreen) puts the next portion into tomorrow's slot and takes a planned meal out with no copy kept. Put it in my plan on a photo kept as an idea (saveIdea in App.tsx) does the same. Protection comes before every other ticket.",
-      "open": [
-        "Drawn 30 December 2026 on main 0.4.36 (Stories357). 6 criteria, checks Full with an account in memory, planned as 0.4.37. No Go yet."
-      ]
-    },
-    {
       "id": "DT356",
       "title": "A plate for more than one portion",
       "epic": "plate",
@@ -575,7 +577,7 @@
       ],
       "where": "To do",
       "story": "When I put together food for several portions, I want to say how many it makes, so that I get the pieces I want and the amounts are judged for one portion.",
-      "step": "Waits for your Go, after B190",
+      "step": "Waits for your Go",
       "board": "Stories358"
     },
     {
