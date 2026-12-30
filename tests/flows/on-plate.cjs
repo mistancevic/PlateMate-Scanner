@@ -5,8 +5,14 @@
 // so the plan is as the walkthrough had it (o.keep: it stays in its slot; so does a recipe that makes several, see below). o.tick(ms): a page with a paused clock.
 const pause = (page, o, ms) => (o && o.tick ? o.tick(ms) : page.waitForTimeout(ms));
 async function onPlate(page, o = {}) {
-  const id = decodeURIComponent(page.url().split("/my-recipes/")[1] ?? "").split(/[?#]/)[0];
-  const title = await page.evaluate((id) => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === id)?.title, id);
+  // B190 (0.4.37): with a paused clock the read's answer comes in real time and the page a moment after it: wait for the recipe, up to 6 s
+  let id = "", title;
+  for (let k = 0; k < 40; k++) {
+    id = decodeURIComponent(page.url().split("/my-recipes/")[1] ?? "").split(/[?#]/)[0];
+    title = await page.evaluate((id) => JSON.parse(localStorage.getItem("platemate-pilot-v1")).meals.find((m) => m.id === id)?.title, id);
+    if (title || (/\/plate/.test(page.url()) && await page.locator(".plate-card").count())) break;
+    await page.waitForTimeout(150); if (o.tick) await o.tick(100);
+  }
   // DT401 (0.4.28, AC6): a meal of mine with no steps has no page: the tap in Recipes has put it on the Plate already, in no slot.
   // A walkthrough that needs it in a slot (o.keep) plans it there, in the last open slot of today, as a person does
   if (!title && /\/plate/.test(page.url()) && await page.locator(".plate-card").count()) {
