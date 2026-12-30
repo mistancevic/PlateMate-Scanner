@@ -24204,6 +24204,14 @@
     "plate.recipeStays": {
       "text": "Promeni šta želiš, samo za ovaj obrok. Recept ostaje kakav jeste.",
       "checked": true
+    },
+    "today.cooked": {
+      "text": "Skuvano",
+      "checked": true
+    },
+    "recipe.prepareIt": {
+      "text": "Pripremi",
+      "checked": true
     }
   }
 }

@@ -6,9 +6,13 @@ import { cookedCardsOf } from "./carry";
 import { w, dateV } from "./words";
 export type KitchenMark = { cooked: boolean; at: string | null };
 export function kitchenMark(m: Pick<Meal, "id" | "title" | "cookedAt" | "fromMeal">, cards: Feedback[]): KitchenMark {
+  // DT375 (0.4.36, AC8): cooked for a meal still ahead: its record waits for the clock, and the recipe is from the kitchen now
+  const waits = cookedCardsOf(m, cards.filter((f) => f.status === "prepared" && f.waits).map((f) => ({ ...f, status: "eaten" as const })));
   const first = cookedCardsOf(m, cards).filter((f) => !f.asPlanned || !!f.prep) /* B187: counted by the clock is not cooked */.map((f) => f.createdAt).sort()[0] ?? null;
   const at = [m.cookedAt, first].filter(Boolean).sort()[0] ?? null;
-  return { cooked: Boolean(at), at };
+  // a meal of another day is not dated yet: its record has the day it is for, not the day I cooked it
+  const now = new Date(), soon = waits.map((f) => f.createdAt).filter((d) => new Date(d).toDateString() === now.toDateString()).sort()[0] ?? null;
+  return { cooked: Boolean(at) || waits.length > 0, at: at ?? soon };
 }
 // DT243 part two: the words live in src/i18n/en.json (recipe.mark*)
 export const MARK_WORDS = { get cooked() { return w("recipe.markCooked"); }, get paper() { return w("recipe.markPaper"); } };

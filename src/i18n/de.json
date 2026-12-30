@@ -24204,6 +24204,14 @@
     "plate.recipeStays": {
       "text": "Ändere, was du willst, nur für diese Mahlzeit. Das Rezept bleibt, wie es ist.",
       "checked": true
+    },
+    "today.cooked": {
+      "text": "Gekocht",
+      "checked": true
+    },
+    "recipe.prepareIt": {
+      "text": "Zubereiten",
+      "checked": true
     }
   }
 }

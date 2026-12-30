@@ -1,4 +1,9 @@
 import { plateWhenOf, atMeal } from "../plateMode";
+import { cookSays } from "../cookSays";
+import { slotsOn } from "../slots";
+import { lifestyleOf } from "../personal";
+import { cookFrom } from "../cooking";
+import type { PlanSlot } from "../components/RecipePlan";
 import { ServedGroup, ServedOne, ServedMenu } from "../components/Served";
 import { w, wn, mealV, dateV, type Val } from "../words";
 import type { Lang } from "../lang";
@@ -314,6 +319,7 @@ export function RecipesScreen(p: AppApi) {
     const m = p.planned[sl.date]?.[sl.slotId];
     return { ...sl, held: !!m && !m.skipped && !m.settled && (m.mealId === openId || !!m.dishes?.some((d) => d.mealId === openId)) };
   })();
+  const slotOnPage = useRef<PlanSlot | null>(null);
   useEffect(() => {
     const l = p.landing; if (!l) return;
     if (l.member) { setMemberFrom(l.from?.tab ?? null); setMemberOpen(l.id); p.clearLanding(); return; }
@@ -407,7 +413,8 @@ export function RecipesScreen(p: AppApi) {
       <LangRecipePage onEaten={(f) => { setOpenId(null); p.openEaten(f.id); }} onEdit={() => p.openBuilder(opened, { door: "edit", recipeId: opened.id })}
         // DT385 (0.4.20, AC10, AC17, AC18): the Plan block over the PD card, mine or from Others; Add steps › and Add a photo open
         // Recipe builder. A copy I saved from a member or the coach is mine too (R5): the same page, planned with its id
-        planBlock={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot && !slotNow ? null : <RecipePlan p={p} meal={opened} mealId={opened.id} at={slotNow?.held ? slotNow : null} />}
+        planBlock={cameFrom && cameFrom.id === opened.id && cameFrom.from.slot && !slotNow ? null : (x) => <RecipePlan p={p} meal={opened} mealId={opened.id} at={slotNow?.held ? slotNow : null} prep={slotNow ? { ...x, now: (s) => { slotOnPage.current = s; } } : null} />}
+        planFirst={!!slotNow} /* DT375 (AC1): opened from a slot of Today or the Plan */
         todayRow={<ChangedToday meal={opened} onUndo={() => { if (getRecipeAsk()?.recipeId === opened.id) setRecipeAsk(null); setState((s) => undoToday(s, opened.id, new Date().toISOString())); }} />}
         slotChange={slotNow?.held ? { label: w("recipes.changeItOnThePlate"), hint: w("recipes.changeOnlyHint", { day: dateV(new Date(`${slotNow.date}T12:00:00`), { weekday: "long" }), meal: mealV(slotNow.name, true) }), go: () => { if (p.openInSlot(slotNow.date, slotNow.slotId)) setOpenId(null); } } : null}
         onBuilder={(o: { step?: boolean; box?: boolean }) => p.openBuilder(opened, { door: "edit", recipeId: opened.id, ...(o.step ? { step: true } : {}), ...(o.box ? { box: "photo" as const } : {}) })} onSaveNew={(x) => { const m = { ...x, before: undefined, id: uid(), title: newNameFor(opened.title, opened.items, x.items, state.meals.map((y) => y.title)), savedAt: new Date().toISOString(), basedOn: { id: opened.id, title: opened.title } } as Meal; setState((s) => ({ ...s, meals: [m, ...s.meals] })); setOpenId(m.id); }} onCardChange={(id, ch) => p.changeCard(id, ch)} onCardDelete={(id) => p.deleteCard(id, true)} aiOn={p.ai.on} translate={(id) => p.translateRecipe(id)} key={opened.id} meal={opened} saved={savedOf(opened.id)} plannedLine={batchLine(opened, p.planned)} cards={state.feedback} foods={state.foods} cook={isCoach} state={isCoach ? pubState(opened.id, Boolean(opened.publish)) : null}
@@ -440,8 +447,11 @@ export function RecipesScreen(p: AppApi) {
           setOpenId(null); p.openOnPlate(opened, cameFrom && cameFrom.id === opened.id && cameFrom.from.tab === "plan" ? { from: "plan" } : undefined); }}
         onCookIt={(m?: Meal) => { setOpenId(null); setLanded(null); 
           // B187 (0.4.19, AC6): opened from a slot of Today or the Plan, the cook is that slot's meal
-          const sl = cameFrom && cameFrom.id === opened.id ? cameFrom.from.slot : undefined, held = sl ? p.planned[sl.date]?.[sl.slotId] : undefined;
-          p.openOnPlate(m ?? opened, { cook: true, ...(sl && held && !held.skipped && (held.mealId === opened.id || held.dishes?.some((d) => d.mealId === opened.id)) ? { slot: { date: sl.date, slotId: sl.slotId, name: sl.name, time: sl.time, dayName: sl.date === ymd(new Date()) ? "today" : new Date(`${sl.date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long" }), mealId: opened.id, mode: "eat" as const } } : {}) }); }}
+          // DT375: the slot the Plan block says, also after I moved the meal in its sheet; a cook of it that is open goes on
+          const sl = slotNow ? slotOnPage.current ?? undefined : cameFrom && cameFrom.id === opened.id ? cameFrom.from.slot : undefined; cookFrom(slotNow ? cameFrom!.from.tab : "");
+          if (sl && slotNow && cookSays(p.state, sl, { title: opened.title, mealId: opened.id }, (d) => slotsOn(lifestyleOf(p.personal), p.personal.timesOn, d))?.kind === "cooking") { p.goOnCook(); return; }
+          const held = sl ? p.planned[sl.date]?.[sl.slotId] : undefined;
+          p.openOnPlate(m ?? opened, { cook: true, ...(sl && held && !held.skipped && (held.mealId === opened.id || held.dishes?.some((d) => d.mealId === opened.id)) ? { slot: { date: sl.date, slotId: sl.slotId, name: sl.name, time: sl.time ?? "", dayName: sl.date === ymd(new Date()) ? "today" : new Date(`${sl.date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long" }), mealId: opened.id, mode: "eat" as const } } : {}) }); }}
         makeAs={(() => { const sl = cameFrom?.from.slot; if (!sl || slotWhen() !== "past") return null; const d = dateV(new Date(`${sl.date}T12:00:00`), { weekday: "long" });
           return { label: w("recipes.changeItOnThePlate"), hint: w("recipes.goneByHint", { day: d, meal: mealV(sl.name, true), time: sl.time }) }; })()} onPublish={(now) => { setPublishNow(Boolean(now)); setPublishing(opened.id); }}
         onDelete={<DeleteRecipe key={`del-${opened.id}`} plan={deletePlan(opened, state, published[opened.id] ?? null)} slug={published[opened.id]?.slug ?? null} approver={approver} run={(c) => deleteRecipe(opened, c)} />}

@@ -1,4 +1,5 @@
 import { ChefLine } from "../components/ChefLine";
+import { cookSays, cookWord } from "../cookSays";
 import { useMetricsOwner } from "./MenuScreen";
 import { healthFromToday } from "../health";
 import { w, mealV, mealName, dateText, numLocale } from "../words";
@@ -122,9 +123,9 @@ export function HomeScreen(p: AppApi) {
   // R19 (0.2.47, board RS18): one rule for meals. A tap shows the meal (its page, with the slot on top); actions are buttons
   // and swipes. A planned meal without a recipe (a starter) opens the Plate, where Chef Mealan makes it.
   const recipeOf = (m: PlannedMeal | undefined) => (m?.mealId ? state.meals.find((x) => x.id === m.mealId) ?? null : null);
-  const openSlotMeal = (date: string, sl: { id: string; name: string; time: string }, m: PlannedMeal, orElse: () => void) => {
+  const openSlotMeal = (date: string, sl: { id: string; name: string; time: string }, m: PlannedMeal, orElse: () => void, cooking = false) => {
     // DT386 (0.4.21): the meal itself opens, its page or the Plate, the same as from the Plan
-    const r = recipeOf(m); if (r && isRecipeAsIs(m, r)) p.openMeal(r.id, { tab: "home", slot: { date, slotId: sl.id, name: sl.name, time: sl.time } }); else if (!p.openInSlot(date, sl.id)) orElse();
+    const r = recipeOf(m); if (r && isRecipeAsIs(m, r)) p.openMeal(r.id, { tab: "home", slot: { date, slotId: sl.id, name: sl.name, time: sl.time } }); else if (cooking) p.goOnCook(); /* DT375: a meal with no page of its own goes on with its cook */ else if (!p.openInSlot(date, sl.id)) orElse();
   };
   const swapOn = (date: string, slotId: string) => { showPlanOn(date, slotId); setTab("plan"); };
   void rowsOf;
@@ -189,16 +190,20 @@ export function HomeScreen(p: AppApi) {
       : cross(label, f.meal.title, () => p.takeOut({ date: key, slotId: f.slot?.slotId ?? "", cardId: f.id })) });
   // B183 AC7 (Coach Milan 21:42): the rows in the order of the day: a meal of the day at its meal's time, a meal eaten outside
   // them at the time it was eaten (DT373 put those at the end)
+  const saysOf = (slotId: string, d: { title: string; mealId?: string; cooked?: string }) => cookSays(state, { date: key, slotId }, d, (x) => slotsOn(lifestyleOf(p.personal), p.personal.timesOn, x));
   const slotRows = slots.map((sl) => ({ at: toMin(sl.time), node: (() => {
       const isNext = next?.id === sl.id, label = `${mealName(sl.name)}, ${sl.time}${isNext ? ` · ${w("cal.next")}` : ""}`;
       const ate = eatenIn[sl.id] ?? [];
       // a meal of today being cooked, or cooked, keeps its place; a plate eaten at the tap and cooked is that meal once
-      if (ck && ck.stage === "make" && ckSlot?.id === sl.id) {
-        const at = stepAtCook(ck), others = ate.filter((f) => f.meal.title !== ck.title);
+      // DT375 (0.4.36, AC3, AC5): a planned meal keeps its own card, and the card says Cooking now; its page has Prepare it. This
+      // card is for a cook with no planned meal behind it, or whose time has passed while I cook
+      const m0 = held[sl.id], ahead0 = m0 && !m0.skipped && !ate.length ? slotMeals(state.feedback, m0, key, sl.id).filter((c) => c.kind === "planned") : [];
+      if (ck && ck.stage === "make" && ckSlot?.id === sl.id && !ahead0.some((c) => saysOf(sl.id, c)?.kind === "cooking")) {
+        const at = stepAtCook(ck), others = ate.filter((f) => f.meal.title !== ck.title), mine = ate.find((f) => f.meal.title === ck.title);
         const cookRow = row({ k: sl.id + "-cook", label, title: ck.title, cls: "is-next is-cook next-cook", aria: `${label}: ${ck.title}`, open: () => p.goOnCook(),
           pic: ck.ui?.final || recipePic(ck.recipeId ?? ck.plateRecipeId), /* B174: the photo taken in the cook, else the recipe's */
           sub: at ? w("today.cookingStep", { k: at.k, n: at.n }) : w("today.cookingNow"),
-          act: <button type="button" className="pill pill-small pill-primary today-row-act" onClick={() => p.goOnCook()}>{w("strip.goOn")}</button> });
+          ...(mine ? { act: cross(label, ck.title, () => p.takeOut({ date: key, slotId: sl.id, cardId: mine.id })) } : {}) });
         return <Fragment key={sl.id}>{others.map((f) => eatenRow(f, label))}{cookRow}</Fragment>;
       }
       if (ate.length) return <Fragment key={sl.id}>{ate.map((f) => eatenRow(f, label))}</Fragment>;
@@ -207,11 +212,11 @@ export function HomeScreen(p: AppApi) {
         sub: <span className="skipped-mark">{w("today.skippedOnPurpose")}</span>, act: <button type="button" className="pill pill-small pill-action plan-skip on" onClick={() => p.fill(key, sl.id, { ...m, skipped: undefined })}>{w("today.undo")}</button> });
       // a meal ahead: Planned, it counts for nothing yet. Each dish of it is a card with its own cross, as in the sheet Plan it
       const ahead = slotMeals(state.feedback, m, key, sl.id).filter((c) => c.kind === "planned");
-      if (ahead.length) return <Fragment key={sl.id}>{ahead.map((c) => c.kind !== "planned" ? null : row({ k: `${sl.id}-${c.key}`, label, title: c.title, cls: `is-planned${isNext ? " is-next" : ""}`, aria: `${label}: ${c.title}`,
-        open: () => (m ? openSlotMeal(key, sl, c.k === null ? m : { ...m, dishes: undefined, items: dishItems(m, c.k), mealId: c.mealId }, () => eatFrom(sl.id)) : undefined),
+      if (ahead.length) return <Fragment key={sl.id}>{ahead.map((c) => { if (c.kind !== "planned") return null; const says = saysOf(sl.id, c), cooking = says?.kind === "cooking"; return row({ k: `${sl.id}-${c.key}`, label, title: c.title, cls: `is-planned${isNext || cooking ? " is-next" : ""}${cooking ? " is-cook next-cook" : ""}`, aria: `${label}: ${c.title}`,
+        open: () => (m ? openSlotMeal(key, sl, c.k === null ? m : { ...m, dishes: undefined, items: dishItems(m, c.k), mealId: c.mealId }, () => eatFrom(sl.id), cooking) : undefined),
         pic: (c.cooked ? state.feedback.find((f) => f.id === c.cooked)?.photo : undefined) ?? recipePic(c.mealId),
-        sub: `${w("plate.livePlanned")} · ${w("today.kcalProtein", { kcal: fmt(c.kcal, 0), protein: fmt(c.protein, 0) })}`,
-        act: cross(label, c.title, () => p.takeOut({ date: key, slotId: sl.id, k: c.k, ...(c.only ? { cardId: c.cooked } : {}) })) }))}</Fragment>;
+        sub: cooking ? cookWord(says!) : `${says ? cookWord(says) : w("plate.livePlanned")} · ${w("today.kcalProtein", { kcal: fmt(c.kcal, 0), protein: fmt(c.protein, 0) })}`,
+        act: cross(label, c.title, () => p.takeOut({ date: key, slotId: sl.id, k: c.k, ...(c.only ? { cardId: c.cooked } : {}) })) }); })}</Fragment>;
       return row({ k: sl.id, label, title: w("today.pickAMeal"), pick: true, cls: isNext ? "is-next" : undefined, aria: `${label}: ${w("today.pickAMeal")}`, open: () => swapOn(key, sl.id) });
   })() }));
   const extraRows = extras.map((f) => { const d = new Date(f.createdAt); return { at: d.getHours() * 60 + d.getMinutes(), node: eatenRow(f, `${mealName(whichOf(f))}, ${hm(f.createdAt)}`) }; });
