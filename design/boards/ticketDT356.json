@@ -23,7 +23,7 @@
   {
    "id": "AC4",
    "title": "The letters",
-   "text": "Given the table is open, when I read it, then each letter stands before its name and one line says what the letters mean; nothing more opens inside it (2c)"
+   "text": "Given the table is open, when I read it, then each letter stands before its name and one line says what the letters mean and that they look at every 100 kcal; nothing more opens inside it (2c)"
   },
   {
    "id": "AC5",
@@ -42,8 +42,8 @@
   },
   {
    "id": "AC8",
-   "title": "Over a lunch",
-   "text": "Given 1 portion and a plate well over a lunch, when I look at the blue card, then it says more than one lunch (2a), and Chef Mealan's card with three buttons is not there"
+   "title": "Chef Mealan's card",
+   "text": "Given 1 portion and a plate well over a lunch, when I look under the foods, then his card with three buttons is not there (2d, 4a)"
   },
   {
    "id": "AC9",
@@ -79,7 +79,8 @@
   "The amounts of the foods: the selector never changes them.",
   "Fit to my target.",
   "Chef Mealan's card for every other plate.",
-  "A member's recipe, a recipe from a link, and a food's own card: their numbers as today."
+  "A member's recipe, a recipe from a link, and a food's own card: their numbers as today.",
+  "The line in the blue card, for example fits your plan or not a lunch yet: what it says and where is DT407."
  ],
  "details": [
   "Coach Milan, 30 December, 07:53: he wanted 6 pieces and got 3; red lines on every food although it was food for several portions.",
@@ -91,6 +92,7 @@
   "Coach Milan, 30 December, 21:20: 1 portion was spread in two rows. Portions is the heading of the row, the columns are 1, 6 and % day. The weight has a row of its own.",
   "Coach Milan, 30 December, 21:24: the units are part of the headings, to save space. In the table and in the blue card from 2 up; at 1 the blue card is as today.",
   "Coach Milan, 30 December, 21:31 and 21:34: numbers aligned on the right, comparable by their digits; and rounding must not differ from the label. So one decimal for fat, carbs, fibre and protein in every column, whole numbers for energy and weight, all lined up at the decimal point. Rounded only on the screen, never before it is calculated.",
+  "Coach Milan, 30 December, 21:58: no new messages in the blue card here, they get a ticket of their own (DT407). And 100 kcal was nowhere to be seen in the table, so its last line names it.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
   "Grams in By part stay DT406.",
   "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."
