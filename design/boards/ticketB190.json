@@ -1,0 +1,51 @@
+{
+ "id": "B190",
+ "title": "No button writes over a planned meal",
+ "short": "Two buttons on the Plate no longer take a meal out of my plan",
+ "rel": "For your Go. One small release, planned as 0.4.37",
+ "story": "When a button on the Plate puts something into my plan, I want every meal I planned before to stay, so that nothing I planned disappears without a word.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Tomorrow is taken",
+   "text": "Given tomorrow's lunch holds a meal, when I tap Make it 3 portions for my lunch today, then tomorrow's lunch stays as it was, and the message says so (2a to 2c)"
+  },
+  {
+   "id": "AC2",
+   "title": "Tomorrow is free",
+   "text": "Given tomorrow's lunch is open, when I tap Make it 3 portions, then the next portion goes there, as today (2d, 2e)"
+  },
+  {
+   "id": "AC3",
+   "title": "A photo as an idea",
+   "text": "Given a day and slot that hold a meal, when I put the idea there, then both dishes stand in that slot (3c)"
+  },
+  {
+   "id": "AC4",
+   "title": "Skipped",
+   "text": "Given a slot I skipped on purpose, when I put the idea there, then the idea takes the slot, as today"
+  },
+  {
+   "id": "AC5",
+   "title": "After closing the app",
+   "text": "Given one of these, when I close and open the app, then the plan is the same"
+  },
+  {
+   "id": "AC6",
+   "title": "Languages",
+   "text": "Given German or Srpski, when the message shows, then it is in that language and nothing is cut at 360 px"
+  }
+ ],
+ "checks": "Full, because it touches what is stored: unit tests, the build, a new walkthrough for AC1 to AC6, every walkthrough, the German sweep, and a test with an account in memory.",
+ "unchanged": [
+  "What Make it 3 portions does on the Plate.",
+  "The sheet Plan it, Swap in the Plan, and Fill the open slots: there I choose the slot and see what it holds.",
+  "The cross and Empty."
+ ],
+ "details": [
+  "Found by Claude on 30 December 2026, 09:40, while drawing DT356. Tried in 0.4.36: tomorrow's Lentil soup was gone, and no copy was kept.",
+  "Only the plan is touched. Foods, recipes and what I ate are not.",
+  "A meal lost this way before cannot be brought back: the app kept no copy.",
+  "DT356 later takes the button away. B190 comes first, because protection comes before every other ticket."
+ ]
+}

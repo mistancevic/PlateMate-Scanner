@@ -53,7 +53,7 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-Next, from my test on 30 December: DT356 (a plate for more than one portion; I called it DT404 for an hour), DT405 (the message about the plate before stands out), DT406 (grams in By part); not drawn, the order is not confirmed yet. DT375 is merged; DT381 is closed, To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again).
+In progress: B190 (no button writes over a planned meal; board Stories357), waits for my Go; it comes first, because it protects my plan. Then DT356 (a plate for more than one portion; board Stories358, page To do, waits for my Go), DT405 (the message about the plate before stands out), DT406 (grams in By part); the order is confirmed (30 December, 09:29). DT375 is merged; DT381 is closed, To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again).
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 is done. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -94,6 +94,12 @@ Commit trailer:
 ```
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
+
+## State, 30 December 2026, 09:55 (B190 and DT356 are drawn and wait for a Go)
+
+- B190, No button writes over a planned meal, board Stories357, page In progress. Found while drawing DT356: Make it 3 portions puts the next portion into tomorrow's slot and a meal planned there is gone, with no copy (makeItN, JourneyScreen); a photo kept as an idea and put into the plan does the same (saveIdea, App.tsx). It comes first, because protection comes before every other ticket. The other places that write into the plan were read: there I choose the slot and see what it holds. Checks Full with an account in memory, planned as 0.4.37.
+- DT356, A plate for more than one portion, board Stories358, page To do, his Yes to the order at 09:29. Proposes product model 3.16 (row Table): after the Go the model is written first, then code. Checks Full, planned as 0.4.38.
+- After them DT405, DT406, B185, DT384, DT396 last. main is 0.4.36, no code changed since.
 
 ## State, 30 December 2026, 09:27 (DT375: 0.4.36 is merged into main)
 

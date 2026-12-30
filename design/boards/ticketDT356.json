@@ -1,0 +1,89 @@
+{
+ "id": "DT356",
+ "title": "A plate for more than one portion",
+ "short": "I say how many I make; the amounts are judged for one portion",
+ "rel": "For your Go. One release after B190, planned as 0.4.38",
+ "story": "When I put together food for several portions, I want to say how many it makes, so that I get the pieces I want and the amounts are judged for one portion.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The question",
+   "text": "Given a plate that is about 2 or more portions of my meal, when I look at it, then Chef Mealan's message stands over the foods, asks how many I make and starts with his number (2a)"
+  },
+  {
+   "id": "AC2",
+   "title": "My number",
+   "text": "Given the message, when I tap + or −, then the number changes, from 2 to 100 (2a, 2b)"
+  },
+  {
+   "id": "AC3",
+   "title": "No red lines while he asks",
+   "text": "Given the message is there, when I look at the foods, then no food has a red line for its amount (2a, 2b)"
+  },
+  {
+   "id": "AC4",
+   "title": "Make a recipe",
+   "text": "Given I set 6, when I tap Make a recipe, then Recipe builder opens with all the foods, says Makes 6 servings and Your count (2c)"
+  },
+  {
+   "id": "AC5",
+   "title": "One portion stays",
+   "text": "Given I did that, when I go back to the Plate, then one portion of six is on it, and lunch counts that one portion in Today and the Plan (3a to 3c)"
+  },
+  {
+   "id": "AC6",
+   "title": "Nothing else is planned",
+   "text": "Given I did that, when I open the Plan, then no other day or slot has changed"
+  },
+  {
+   "id": "AC7",
+   "title": "Shrink it",
+   "text": "Given the message, when I tap Shrink it to one portion, then the amounts are for one portion of my meal, as today"
+  },
+  {
+   "id": "AC8",
+   "title": "It is all for me",
+   "text": "Given the message, when I tap the ✕, then it goes, the foods stay, and the red lines judge them as one portion, as today (4a, 4b)"
+  },
+  {
+   "id": "AC9",
+   "title": "No slot picked",
+   "text": "Given no day and slot are picked, when the plate is about 2 or more full meals of my day, then the same message shows (4c)"
+  },
+  {
+   "id": "AC10",
+   "title": "In Recipe builder",
+   "text": "Given a recipe that makes 6, when an amount is over a normal portion for each of the 6, then its line says the grams for each one (5a); an amount that is fine for each one has no line (2c)"
+  },
+  {
+   "id": "AC11",
+   "title": "Undo",
+   "text": "Given I made the recipe, when I delete it in Recipe builder, then my plate has all its foods again"
+  },
+  {
+   "id": "AC12",
+   "title": "After closing the app",
+   "text": "Given any of these, when I close and open the app, then the plate, the recipe and the plan are the same"
+  },
+  {
+   "id": "AC13",
+   "title": "Languages",
+   "text": "Given German or Srpski on a phone of 360 px, when the message shows, then nothing is cut (6a, 6b)"
+  }
+ ],
+ "checks": "Full: it touches the Plate, the plan and what is stored. Unit tests, the build, a new walkthrough for AC1 to AC13 in three languages, every walkthrough, the German sweep, and an account in memory with two phones.",
+ "unchanged": [
+  "The Recipe block at the end of the Plate: Make a recipe with Chef Mealan's count.",
+  "Makes with its pen in Recipe builder.",
+  "A plate for one portion: no message, and the red lines as today.",
+  "A recipe on the Plate, with 1 of 6 and its − and + (3b).",
+  "Fit to my target."
+ ],
+ "details": [
+  "Coach Milan, 30 December, 07:53: he wanted 6 pieces and got 3; red lines on every food although it was food for several portions.",
+  "His 3: the app divides the plate's kcal by one lunch. 2,510 kcal is about 3 lunches of 733 kcal.",
+  "The message replaces the card Chef Mealan under the foods. Keep it as it is becomes the ✕.",
+  "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
+  "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."
+ ]
+}
