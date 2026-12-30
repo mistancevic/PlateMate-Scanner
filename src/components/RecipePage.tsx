@@ -58,11 +58,12 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
+export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, planFirst = false, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT385 (0.4.20, board Stories340; AC10, AC17, AC18): the Plate's own Plan block over the PD card; Recipe builder opened from the
   // page: Add steps › (the first step open) and Add a photo (the small box open). A recipe's page only shows and uses the recipe
-  planBlock?: ReactNode; /* DT397: Changed today, with Undo */ todayRow?: ReactNode;
+  // DT375 (0.4.36): on the page of a planned meal the block comes first, above the photo (D15), and it can start the cook
+  planFirst?: boolean; planBlock?: ReactNode | ((x: { steps: number; go: () => void }) => ReactNode); /* DT397: Changed today, with Undo */ todayRow?: ReactNode;
   // DT386 (0.4.21, AC8): opened from a slot: this meal onto the Plate, for that meal only
   slotChange?: { label: string; hint: string; go: () => void } | null;
   onBuilder?: ((o: { step?: boolean; box?: boolean }) => void) | null;
@@ -133,6 +134,8 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
   const [savedLine, setSavedLine] = useState<string | null>(null);
   // DT346.7c (0.3.210): a meal saved with its first steps is a recipe now, and the page says so once
   const [became, setBecame] = useState(false);
+  // DT375 (0.4.36): Start cooking's question about the language stands where I tapped: under the Plan block, or at the end of the Steps
+  const [askTop, setAskTop] = useState(false);
   // DT284: the cook as it is now, so a change shows at once; gone when deleted
   const cookAt = cookAtId ? cards.find((c) => c.id === cookAtId.id) ?? null : null;
   useEffect(() => { if (cookAtId) try { window.scrollTo(0, 0); } catch { /* nothing to scroll */ } }, [cookAtId?.id]);
@@ -246,6 +249,12 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
       </div>
     );
   }
+  // Prepare it, at the end of the Steps and in the Plan block (DT375): one start. DT256: the original's steps cook as written
+  const toCook = (() => {
+    const orig = meal.source?.steps ?? [], useOrig = !(meal.steps?.length) && orig.length > 0 && !diffFoods(foodNames(meal.items), originalFoods ?? null);
+    return { useOrig, n: meal.steps?.length || (useOrig ? orig.length : 0), go: () => { if (!onCookIt) return; if (!useOrig) return onCookIt(); const pt = { steps: orig, stepsFor: foodNames(meal.items) }; onPatch(pt); onCookIt({ ...meal, ...pt }); } };
+  })();
+  const planShown = typeof planBlock === "function" ? planBlock({ steps: drafted || makeAs || !onCookIt ? 0 : toCook.n, go: () => { setAskTop(true); toCook.go(); } }) : planBlock;
   return (
     <div className="rq">
       <button className="link rq-back" onClick={close}><ChevronLeft size={18} /> {backLabel ?? w("recipe.recipes")}</button>
@@ -257,6 +266,8 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
       {/* DT202 (0.3.75, board Stories174): From the kitchen, or On paper, and what it means */}
       {/* DT346 (0.3.210): Meal or Recipe, then the kitchen's mark */}
       {(() => { const k = kitchenMark(meal, cards), rec = hasSteps(meal); return <div className={`rq-mark ${k.cooked ? "cooked" : "paper"}`}><span className="rq-marks"><span className={`tile-kind ${rec ? "recipe" : "meal"}`}>{kindWord(rec)}</span><span className="tile-mark-chip">{markWord(k)}</span></span><small>{markLine(k)}</small></div>; })()}
+      {planFirst && planShown}
+      {planFirst && askTop && atStart}
       {became && <p className="insight rq-became" role="status">{w("recipe.becameRecipe", { title: meal.title })}</p>}
       {fromDish && <button type="button" className="link rq-from-meal" onClick={fromDish.open}>{fromDish.label}</button>}
       {/* DT90 (0.2.87, board Stories58): Chef Mealan's dinner says who made it, around which food, and when */}
@@ -366,7 +377,7 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
       {/* R16 (0.2.44, board RS15): PD on top, under Where it came from, as on the Plate; it follows the grams while editing */}
       {plannedLine && <small className="muted rq-planned">{plannedLine}</small>}
       {todayRow}
-      {planBlock}
+      {!planFirst && planShown}
       <NutritionCard readoutOnly rates={rates} items={items} serves={serves} one={oneWord} all={allWord} stated={null} pdRef={pdRef ?? null} fitPd={fitPd} />
       {/* IM21: one serving first, when the recipe makes more than one */}
       {/* RP2 (0.2.25): the three tiles gave way to the PD readout above the Nutrition table */}
@@ -509,14 +520,12 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
         {/* DT256 (0.3.111, board Stories191; Coach Milan 8 November 00:06, Go): the original's steps work with your foods as they
             are: Start cooking cooks them as written, and the first cook makes them the recipe's own (pictures and the cover video) */}
         {!drafted && !makeAs && onCookIt && (() => {
-          const orig = meal.source?.steps ?? [], useOrig = !(meal.steps?.length) && orig.length > 0 && !diffFoods(foodNames(meal.items), originalFoods ?? null);
-          const n = meal.steps?.length || (useOrig ? orig.length : 0);
-          const go = () => { if (!useOrig) return onCookIt(); const pt = { steps: orig, stepsFor: foodNames(meal.items) }; onPatch(pt); onCookIt({ ...meal, ...pt }); };
+          const { n, useOrig, go } = toCook;
           // DT385 (AC17): with no steps, no grey Prepare it: the empty Steps block leads to Recipe builder
           if (!n && onBuilder) return null;
           return (
           <div className="rq-start">
-            {atStart ?? <button className={`pill pill-wide${n ? " pill-primary" : ""}`} disabled={!n} onClick={go}>{w("recipe.startCooking")}</button>}
+            {(planFirst && askTop ? null : atStart) ?? <button className={`pill pill-wide${n ? " pill-primary" : ""}`} disabled={!n} onClick={() => { setAskTop(false); go(); }}>{w("recipe.startCooking")}</button>}
             <small className="muted">{n ? (useOrig ? wn("recipe.stepsReadAloudOrig", n) : wn("recipe.stepsReadAloud", n)) : w("recipe.startCookingReadsThe")}</small>
           </div>); })()}
       </section>

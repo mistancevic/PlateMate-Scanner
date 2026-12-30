@@ -4193,3 +4193,18 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .st-part { margin: 0 0 8px; font-size: var(--fs-body); } .st-part b { font-weight: 900; } .st-part small, .st-foods .st-part small { font-weight: 600; color: var(--muted); font-size: var(--fs-small); }
 .st-group + .st-group { margin-top: 6px; }
 .ps-draft { display: inline-flex; align-items: center; gap: 6px; } .rp-step-home small { font-weight: 600; color: var(--muted); } .eval-saved { margin: 6px 0 0; color: var(--muted); }
+/* DT375 (0.4.36, board Stories356; Coach Milan, Go 30 December 2026, 07:28). The Plan block of a planned meal's page: first, above
+   the photo (D15), with Prepare it in words on its own row, on the right (D16), and the space of the other blocks with words */
+.plan-line.meal-line.plan-block.has-go { flex-wrap: wrap; padding-bottom: 2px; }
+.plan-line.meal-line.plan-block.has-go .meal-line-text { flex: 1 1 0; }
+.plan-line.meal-line.plan-block .plan-block-prep { flex: 0 0 auto; margin: 0 0 0 auto; }
+.plan-line.meal-line.plan-block.has-go::after { content: ""; order: 1; flex: 0 0 100%; height: 0; margin-top: -10px; }
+.plan-line.meal-line.plan-block.has-go .plan-block-prep { order: 2; }
+.meal-line-day.plan-block-says { font-weight: 900; }
+.rq-mark + .plan-line.meal-line.plan-block.is-set { margin: 2px 0 4px; } /* with the page's own gap: 24 px above, 16 px to the photo */
+.rq-mark + .plan-block + .rq-own-photo { margin-top: 0; }
+.today-row.next-cook { margin-bottom: 0; }
+/* D18: the cross of a meal's card stands in its top right corner, 44 px, beside the time; the line of numbers has the full width */
+.today-row, .past-plate, .pcal-row.slot-card { position: relative; }
+.today-row .today-row-x, .past-plate .slot-x, .slot-card .slot-x { position: absolute; top: -1px; right: -1px; margin: 0; }
+.today-row:has(.today-row-x) :is(.today-row-label, .today-row-text > b), .past-plate:has(.slot-x) > span > :is(small:first-child, b), .slot-card:has(.slot-x) .slot-text > :is(small:first-child, b) { padding-right: 30px; }

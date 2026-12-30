@@ -1,6 +1,6 @@
 {
-  "release": "0.4.34",
-  "at": "2026-12-29T06:29:45.008Z",
+  "release": "0.4.36",
+  "at": "2026-12-30T06:35:20.229Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -59271,6 +59271,40 @@
       "release": "0.4.34",
       "order": 900000,
       "at": "2026-12-29T06:29:45.008Z"
+    },
+    {
+      "id": "screen.today.cooked",
+      "kind": "screen",
+      "key": "today.cooked",
+      "en": "Cooked",
+      "forms": "plain",
+      "slots": [],
+      "area": "Today",
+      "where": "Today",
+      "sr": "Skuvano",
+      "de": "Gekocht",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.36",
+      "order": 900000,
+      "at": "2026-12-30T06:35:20.229Z"
+    },
+    {
+      "id": "screen.recipe.prepareIt",
+      "kind": "screen",
+      "key": "recipe.prepareIt",
+      "en": "Prepare it",
+      "forms": "plain",
+      "slots": [],
+      "area": "Recipes",
+      "where": "Recipes",
+      "sr": "Pripremi",
+      "de": "Zubereiten",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.36",
+      "order": 900001,
+      "at": "2026-12-30T06:35:20.229Z"
     }
   ]
 }

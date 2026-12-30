@@ -22,6 +22,10 @@ import { recipeOfEaten } from "./PastMeal";
 import { hhmm } from "../photoAsk";
 import type { CalRow } from "../plateCal";
 import type { AppApi } from "../screens/api";
+import { cookSays, cookWord, dishesIn } from "../cookSays";
+import { slotPassed } from "../clock";
+
+export type PlanSlot = { date: string; slotId: string; name: string; time: string | null };
 
 // the next meal in the plan, from today, that holds this recipe. A recipe from Others is not in My recipes, so its meal in the plan
 // has no recipe of mine behind it: it is found by its name
@@ -39,13 +43,21 @@ export function nextSlotOf(p: Pick<AppApi, "planned" | "personal">, of: { id?: s
 
 // onPut: a member's recipe tells its cook it was taken into a day
 // at: opened from a slot of Today or the Plan (DT386), the block says that slot while the recipe stands in it
-export function RecipePlan({ p, meal, mealId, onPut, at = null }: { onPut?: () => void; at?: { date: string; slotId: string; name: string; time: string | null } | null; p: AppApi; meal: Pick<Meal, "title" | "items"> & { makes?: Meal["makes"] }; mealId?: string }) {
+// prep (DT375, 0.4.36, AC1 to AC4): the page was opened from a slot, so the block holds Prepare it, for the slot it says. now: that
+// slot, for the page's other Prepare it at the end of the Steps. steps: 0 when there is nothing to prepare
+export function RecipePlan({ p, meal, mealId, onPut, at = null, prep = null }: { prep?: { steps: number; go: () => void; now: (s: PlanSlot | null) => void } | null; onPut?: () => void; at?: { date: string; slotId: string; name: string; time: string | null } | null; p: AppApi; meal: Pick<Meal, "title" | "items"> & { makes?: Meal["makes"] }; mealId?: string }) {
   const [open, setOpen] = useState(false), [day, setDay] = useState<string | null>(null), [more, setMore] = useState(false);
+  // DT375: the sheet of a planned meal's page stays on that meal's day, also when I take the meal out in it
+  const [own] = useState(at?.date ?? null);
   const plan = planFor(p, meal.title, meal.items, mealId);
   if (!plan) return null;
   const here = at ? p.planned[at.date]?.[at.slotId] : undefined, holds = !!here && !here.skipped && (here.mealId === mealId || !!here.dishes?.some((d) => d.mealId === mealId));
   const set = (holds ? at : null) ?? nextSlotOf(p, { id: mealId, title: meal.title }), whole = aggregate(meal.items.filter((i) => i.grams > 0));
-  const date = day ?? set?.date ?? plan.today, planned = p.planned[date];
+  const dish = set && prep ? dishesIn(p.planned[set.date]?.[set.slotId]).find((d) => (mealId ? d.mealId === mealId : d.title === meal.title)) : undefined;
+  const says = set && dish ? cookSays(p.state, set, dish, (d) => slotsOn(lifestyleOf(p.personal), p.personal.timesOn, d)) : null;
+  const go = prep && prep.steps > 0 && set && says?.kind !== "cooked" && (says || !set.time || !slotPassed(set.date, set.time)) ? prep.go : null;
+  prep?.now(set);
+  const date = day ?? own ?? set?.date ?? plan.today, planned = p.planned[date];
   // my portion for that meal; on a day with nothing left for it, one serving of the recipe
   const put = (slotId: string) => { const k = plan.kcalFor(date, slotId); plan.put(date, slotId, k ? portionShare(k, whole.calories) : 1 / Math.max(1, meal.makes?.n ?? 1)); onPut?.(); };
   const slotRow = (r: CalRow) => {
@@ -61,7 +73,7 @@ export function RecipePlan({ p, meal, mealId, onPut, at = null }: { onPut?: () =
     return planItSlots(r, cards, mine, () => put(id), !!r.off);
   };
   return (<>
-    <PlanBlock set={set ? { meal: mealName(set.name), day: mealDayText(set.date, set.time) } : null} open={open} onOpen={() => setOpen(true)} />
+    <PlanBlock set={set ? { meal: mealName(set.name), day: mealDayText(set.date, set.time) } : null} says={says ? cookWord(says) : null} go={go} open={open} onOpen={() => setOpen(true)} />
     {open && (
       <MealSheet close={() => setOpen(false)}>
         <div className="meal-line-open rq-plan-sheet">

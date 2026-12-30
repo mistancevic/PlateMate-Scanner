@@ -99,6 +99,8 @@
   },
   "today.cookingStep": "Cooking now · step {k} of {n}",
   "today.cookingNow": "Cooking now",
+  "today.cooked": "Cooked",
+  "recipe.prepareIt": "Prepare it",
   "today.howWasIt": "How was it? ›",
   "cookmode.toDone": "Done ›",
   "today.cookedAtNothing": "Cooked at {time}. Nothing is logged until you say.",

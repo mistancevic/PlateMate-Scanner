@@ -13,6 +13,7 @@ import { endTravel, daysAway, sinceWords, placeName as travelPlace, kitchenName,
 import { idleOut, lastOpen, markOpen, setIdleOut } from "./idle";
 import { servingsOf } from "./pilot";
 import * as cooking from "./cooking";
+import { cookOut, dishesIn } from "./cookSays";
 import { byTheClock, clockFrom, cookedInSlot, keepCook, outWaiting, settlePlan, settleState, slotOfCook, touched } from "./clock";
 import { takeOut as takeOutIn } from "./slotState";
 import { recordOf, followed, secondDish, stillSame, dishesOf } from "./dishes";
@@ -2824,7 +2825,9 @@ export default function App() {
       const meal0 = keepCook(stateRef.current.feedback, date, slotId, given);
       const meal = meal0 && date < clockFrom() && !meal0.late ? { ...meal0, late: true as const } : meal0;
       setPlannedState((prev) => { const next = withPlanned(prev, date, slotId, meal); storePlanned(next); return next; });
-      setState((s) => outWaiting(s, date, slotId, meal));
+      // DT375 (AC6): the meal I am cooking left this slot: its cook goes on, in no slot
+      const was = planned[date]?.[slotId];
+      setState((s) => cookOut(outWaiting(s, date, slotId, meal), { date, slotId }, dishesIn(was), dishesIn(meal), slotsFor));
     },
     // B187 (AC3): the cross on Today and in the Plan
     takeOut: (x: { date: string; slotId: string; cardId?: string | null; k?: number | null }) => {
@@ -2833,6 +2836,9 @@ export default function App() {
       const r = takeOutIn(st, entry, x, ids, at);
       setState((s) => { const n = takeOutIn(s, entry, x, ids, at).state; return n.recorded && n.recorded.cardId === x.cardId ? { ...n, recorded: undefined } : n; });
       if (r.entry !== undefined) screenProps.fill(x.date, x.slotId, r.entry);
+      // DT375 (AC6): taken out after its time, while I still cook it
+      const ate = x.cardId ? st.feedback.find((f) => f.id === x.cardId) : undefined;
+      if (ate) setState((s) => cookOut(s, x, [{ title: ate.meal.title, mealId: ate.recipeId }], [], slotsFor));
       // the plate on the Plate was this meal: it keeps its foods, and no meal is set
       if (mine && !r.state.plannedAt) { setPick(null); setFilling(null); }
       log("took_out", { how: x.cardId ? (st.feedback.find((f) => f.id === x.cardId)?.asPlanned ? "as_planned" : "eaten") : "ahead" });

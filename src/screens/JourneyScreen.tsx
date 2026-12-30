@@ -110,7 +110,7 @@ import { PhotoAddBox } from "../components/RecipeAddMenu";
 import { PairedCookMode } from "../components/CookPair";
 import { stepPicOf, stepPicsOf, addStepPic, removeStepPic, firstStepPic, galleryOf, MAX_GALLERY, sig as sigOf } from "../photos";
 import { kitchenName } from "../travel";
-import { type CookUi, type Later, stripWords, takeEatAnswer, takeBackAfterCook, plateSince, plateOldOf, whenIn, whenWords, dayWord, dayIn, foodsLineIn, laterRow } from "../cooking";
+import { type CookUi, type Later, stripWords, takeEatAnswer, takeBackAfterCook, cookedFrom, plateSince, plateOldOf, whenIn, whenWords, dayWord, dayIn, foodsLineIn, laterRow } from "../cooking";
 import { ChefLine } from "../components/ChefLine";
 import { PhotoPick } from "../components/PhotoPick";
 import { CookStrip } from "../components/CookStrip";
@@ -3356,7 +3356,8 @@ export function JourneyScreen(p: AppApi) {
       <PairedCookMode notify={p.notify} title={(state.title && state.title !== "DaaM" ? state.title : autoTitle(items))} steps={madeSteps} moves={madeMoves} items={stepItems}
           count={cookMakes ? { n: cookN, makes: cookMakes, set: setForN } : null}
           ticks={new Set(madeSteps.map((_, k) => k).filter((k) => ticks.has(`s${k}`)))}
-          onTick={(k) => setTicks((tk) => { const n = new Set(tk); n.add(`s${k}`); return n; })} onClose={() => { const b = state.cook?.back; if (b && state.meals.some((m) => m.id === b)) p.openRecipePage(b); else setTab("home"); }} /* DT379 (0.4.14, AC8): Close leads back to the recipe's page, where I started */
+          onTick={(k) => setTicks((tk) => { const n = new Set(tk); n.add(`s${k}`); return n; })} onClose={() => { const b = state.cook?.back; const sl = cookSlot && p.filling?.mode === "eat" ? cookSlot : null; /* DT375 (AC10): a planned meal's page says its slot again, and Back leads to Today or the Plan */
+            if (b && state.meals.some((m) => m.id === b)) { if (sl) p.openMeal(b, { tab: cookedFrom(sl.date, ymd(new Date())), slot: sl }); else p.openRecipePage(b); } else setTab("home"); }} /* DT379 (0.4.14, AC8): Close leads back to the recipe's page, where I started */
           ask={p.ai.on ? async (question, at, history) => {
             // DT175 (0.3.17): the question goes with the recipe, this step, the amounts cooked, the kitchen and the tools
             const r = await fetch("/api/cook-ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, step: at, steps: madeSteps.map((x) => stepText(x, stepItems)), title: state.title || autoTitle(items), items: stepItems.filter((i) => i.grams > 0).map((i) => ({ name: i.food.name, grams: i.grams, protein: i.food.protein, calories: i.food.calories })), equipment: equipmentOf(p.personal), kitchens: p.personal.kitchens ?? [], history }) });
@@ -3535,7 +3536,10 @@ export function JourneyScreen(p: AppApi) {
         setWay(null); setTried(null);
         setMakeAll(null); setTicks(new Set());
         setMadeBy(null); setPlateSteps(null); setPlateDraft(""); setOwnSteps(null);
-        setTab(clock ? takeBackAfterCook() : "home");
+        // DT375 (AC9): Cooked leads to where the meal stands: Today, or the Plan on its day
+        const back = clock ? takeBackAfterCook() : "home", at = !cookLive && cookSlot && cookSlot.date > ymd(new Date()) ? cookSlot.date : null;
+        if (!back && at) showPlanOn(at);
+        setTab(back ?? (at ? "plan" : "home"));
         setAutoAte(null);
         setRecipeChoice(null); setNewRecipeName(null); eatSlot.current = null; setEndCal(null);
         p.setKind("meal"); /* DT379: the meal of my own plate comes back with it (App), so it is not cleared here */ setGood(null); setNote(""); setTitle(""); setPlate(""); setStepPhotos({}); setTouched(new Set()); setSuggest(null); setSharing(false); setShareWhy(null); resetMade(); setStep("in");

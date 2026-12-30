@@ -85,7 +85,7 @@ const ASKS = /I ate it|Did you eat it|Not yet|Not after all|Undo|I skipped it|I 
   ok(await p.locator(".cook-mode").count() === 1, "the cook opened"); await CE.toEnd(p); t = one(await p.locator(".cook-mode").innerText()); ok(!/I ate it|waits on every page/.test(t), "B187 AC6: no line about I ate it here either");
   await photo(p); await CE.cooked(p);
   s = await h.st(p); r = await rows(p); let pl = await h.plan(p);
-  ok(s.feedback.filter((q) => q.slot?.slotId === "dinner").length === 1 && s.feedback.find((q) => q.slot?.slotId === "dinner").status === "prepared" && !s.cook && r.length === 3 && /^Dinner, 20:00.* Salmon bowl Planned · 699 kcal/.test(r[2]) && / 458 of 2,200 kcal/.test(await kcal(p)), "B187 AC6: cooked at 19:00, dinner stands as planned and counts for nothing yet: " + JSON.stringify(r));
+  ok(s.feedback.filter((q) => q.slot?.slotId === "dinner").length === 1 && s.feedback.find((q) => q.slot?.slotId === "dinner").status === "prepared" && !s.cook && r.length === 3 && /^Dinner, 20:00.* Salmon bowl Cooked · 699 kcal/.test(r[2]) && / 458 of 2,200 kcal/.test(await kcal(p)), "B187 AC6: cooked at 19:00, dinner says Cooked (DT375; it was Planned) and counts for nothing yet: " + JSON.stringify(r));
   ok(!ASKS.test(await h.main(p)), "B187 AC5: nothing asks whether I ate it"); ok(await p.locator(".today-row.is-planned img").count() === 1, "B187 AC6: the cook's photo is on the planned card"); await shot(p, "cooked-ahead");
   await h.tab(p, "Plan"); ok(!/I ate it|ready to eat/.test(await h.main(p)), "B187 AC5: nor does the Plan");
   p = await reopen(p, "19:30"); await at(p, "20:05"); s = await h.st(p); r = await rows(p); f = s.feedback.filter((q) => q.slot?.slotId === "dinner");

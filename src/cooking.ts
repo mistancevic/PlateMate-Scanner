@@ -200,7 +200,12 @@ export function takeEatAnswer(): "ate" | "not" | null { try { const v = sessionS
 // B187 (0.4.19): a cook that ends by itself into its meal leads back to where I was, Today or the Plan
 const COOK_BACK = "cm-cook-back";
 export function backAfterCook(tab: string) { try { sessionStorage.setItem(COOK_BACK, tab); } catch { /* no storage: Today */ } }
-export function takeBackAfterCook(): "home" | "plan" { try { const v = sessionStorage.getItem(COOK_BACK); sessionStorage.removeItem(COOK_BACK); return v === "plan" ? "plan" : "home"; } catch { return "home"; } }
+// DT375: null when nothing said where: the cook leads to where its meal stands, Today, or the Plan on its day
+export function takeBackAfterCook(): "home" | "plan" | null { try { const v = sessionStorage.getItem(COOK_BACK); sessionStorage.removeItem(COOK_BACK); return v === "plan" ? "plan" : v ? "home" : null; } catch { return null; } }
+// DT375 (AC10): the page the cook was started or continued on was opened from Today or the Plan, and Back on it leads there again
+const COOK_FROM = "cm-cook-from";
+export function cookFrom(tab: string) { try { sessionStorage.setItem(COOK_FROM, tab); } catch { /* no storage: by the day */ } }
+export function cookedFrom(date: string, today: string): "home" | "plan" { try { const v = sessionStorage.getItem(COOK_FROM); if (v === "plan" || v === "home") return v; } catch { /* by the day */ } return date === today ? "home" : "plan"; }
 // DT312: a cooked meal that waits is asked about once, this long after the later of its mealtime and Cooked; never logged by itself
 export const EAT_ASK_MIN = 30;
 export function eatAskDue(c: Cook, mealTime: string | null, now = new Date()): boolean {

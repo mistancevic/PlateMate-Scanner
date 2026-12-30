@@ -1,4 +1,5 @@
 import { dec, numLocale, w, wn, wIn, mealV, mealName, dateV, dateText, dateIn, type Val, type WordKey } from "../words";
+import { cookSays, cookWord } from "../cookSays";
 import { travelOn, placeName as placeNameOf } from "../travel";
 import { hasSteps } from "../recipeMark";
 import { getLang, locOf } from "../lang";
@@ -139,6 +140,9 @@ export function PlanScreen(p: AppApi) {
   const ckFree = isToday && !!ck && !ck.filling && !ckPick?.startsWith("meal:") && !!ck.recipeId && !ck.planAsked;
   const ckTime = ck?.cookedAt ? new Date(ck.cookedAt).toLocaleTimeString(numLocale(), { hour: "2-digit", minute: "2-digit" }) : "";
   // B187: a meal cooked before its time shows the cook's photo
+  // DT375 (0.4.36, AC3, AC7): a meal of the Plan says it is cooking, or cooked, as its card on Today does
+  const saysOf = (slotId: string, d: { title: string; mealId?: string; cooked?: string }) => cookSays(p.state, { date: key, slotId }, d, (x) => slotsOn(lifestyleOf(p.personal), p.personal.timesOn, x));
+  const lead = (slotId: string, d: { title: string; mealId?: string; cooked?: string }, else_: string) => { const y = saysOf(slotId, d); return y ? cookWord(y) : else_; };
   const cookedPic = (id?: string) => (id ? p.state.feedback.find((f) => f.id === id)?.photo : undefined);
   // the cooked dish given this meal ends its cook into it by itself (App, cookClosed)
   const useCooked = (s: Slot) => { p.setState((st) => (st.cook ? { ...st, cook: { ...st.cook, plate: { ...st.cook.plate, pick: `meal:${s.id}` }, planAsked: true } } : st)); setOpen(null); };
@@ -212,7 +216,7 @@ export function PlanScreen(p: AppApi) {
             </div>);
           // B187: cooked for this slot on another phone, whose plan is not here: it stands as planned, with its cross
           const only = held[r.slot.id] ? [] : slotMeals(p.state.feedback, null, key, r.slot.id);
-          if (only.length) return <div key={r.slot.id} className="plan-slot-wrap plan-eaten-wrap">{only.map((c) => (c.kind === "planned" && <AheadCard key={c.key} label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={c.title} pic={p.state.feedback.find((f) => f.id === c.cooked)?.photo ?? null} kcal={c.kcal} protein={c.protein} out={() => p.takeOut({ date: key, slotId: r.slot.id, cardId: c.cooked })} />))}</div>;
+          if (only.length) return <div key={r.slot.id} className="plan-slot-wrap plan-eaten-wrap">{only.map((c) => (c.kind === "planned" && <AheadCard key={c.key} cooked label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={c.title} pic={p.state.feedback.find((f) => f.id === c.cooked)?.photo ?? null} kcal={c.kcal} protein={c.protein} out={() => p.takeOut({ date: key, slotId: r.slot.id, cardId: c.cooked })} />))}</div>;
           const m = held[r.slot.id];
           // a planned meal's mark is its protein; the size of the whole day is the head card's to say (plan-off)
           const fit = m ? fitOf(m, target, unit) : null;
@@ -225,15 +229,15 @@ export function PlanScreen(p: AppApi) {
                 ? m.dishes!.map((d, k) => { const share = m.kcal / Math.max(1, m.dishes!.reduce((n, x) => n + x.kcal, 0)), dex = exactOf({ kcal: d.kcal, protein: d.protein, items: dishItems(m, k) }), dk = { kcal: Math.round(d.kcal * share), protein: Math.round(d.protein * share) }, df = fitOf(Math.abs(share - 1) < 0.005 ? dex : dk, target, unit);
                     return <PlanRow key={`${d.title}-${k}`} className="plan-slot plan-slot-set plan-dish-row" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={d.title} photo={cookedPic(d.cooked) ?? pictureOfRecipe(d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null)}
                       ariaLabel={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: d.title })}
-                      sub={<>{SOURCE[d.source]} · {w("plan.kcalG", { kcal: fmt(dk.kcal, 0), protein: fmt(dk.protein, 0) })} · {pdText(df.pd)}{df.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : df.state === "close" ? <span className="fit-close"> · {df.text}</span> : df.state === "under" ? <span className="fit-under"> · {df.text}</span> : null}</>}
-                      onOpen={() => { const rec = d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null; if (rec && isRecipeAsIs({ ...m, own: undefined, dishes: undefined, items: dishItems(m, k) }, rec)) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else p.openInSlot(key, r.slot.id); }}
+                      sub={saysOf(r.slot.id, d)?.kind === "cooking" ? lead(r.slot.id, d, "") : <>{lead(r.slot.id, d, SOURCE[d.source])} · {w("plan.kcalG", { kcal: fmt(dk.kcal, 0), protein: fmt(dk.protein, 0) })} · {pdText(df.pd)}{df.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : df.state === "close" ? <span className="fit-close"> · {df.text}</span> : df.state === "under" ? <span className="fit-under"> · {df.text}</span> : null}</>}
+                      onOpen={() => { const rec = d.mealId ? p.state.meals.find((x) => x.id === d.mealId) : null; if (rec && isRecipeAsIs({ ...m, own: undefined, dishes: undefined, items: dishItems(m, k) }, rec)) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else if (saysOf(r.slot.id, d)?.kind === "cooking") p.goOnCook(); else p.openInSlot(key, r.slot.id); }}
                       onSwap={() => setOpen(r.slot)} onRight={() => p.fill(key, r.slot.id, withoutDish(m, k))} rightLabel={w("plan.empty")} swapName={w("plan.swapMeal", { meal: mealV(r.slot.name, true) })} rightName={`${w("plan.emptyMeal", { meal: mealV(r.slot.name, true) })}: ${d.title}`} />; })
                 : m && !m.skipped
                 ? <PlanRow className="plan-slot plan-slot-set" label={`${mealName(r.slot.name)}, ${r.slot.time}`} title={plannedName(m, p.state.meals)} photo={cookedPic(m.cooked) ?? pictureOfRecipe(m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null)}
                     ariaLabel={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: m.title })}
-                    sub={fit ? <>{SOURCE[m.source]}{amountText(m) ? ` · ${amountText(m)}` : ""} · {w("plan.kcalG", { kcal: fmt(m.kcal, 0), protein: fmt(m.protein, 0) })} · {pdText(fit.pd)}{fit.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : fit.state === "close" ? <span className="fit-close"> · {fit.text}</span> : fit.state === "under" ? <span className="fit-under"> · {fit.text}</span> : null}</> : null}
+                    sub={saysOf(r.slot.id, m)?.kind === "cooking" ? lead(r.slot.id, m, "") : fit ? <>{lead(r.slot.id, m, SOURCE[m.source])}{amountText(m) ? ` · ${amountText(m)}` : ""} · {w("plan.kcalG", { kcal: fmt(m.kcal, 0), protein: fmt(m.protein, 0) })} · {pdText(fit.pd)}{fit.state === "fits" ? <span className="fit-ok"> · {w("plan.fits")}</span> : fit.state === "close" ? <span className="fit-close"> · {fit.text}</span> : fit.state === "under" ? <span className="fit-under"> · {fit.text}</span> : null}</> : null}
                     onOpen={() => { const rec = m.mealId ? p.state.meals.find((x) => x.id === m.mealId) : null; /* DT386 (0.4.21, board Stories346): the meal itself opens, its page or the Plate; no sheet in between */
-                      if (rec && isRecipeAsIs(m, rec)) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else if (!p.openInSlot(key, r.slot.id)) setOpen(r.slot); }}
+                      if (rec && isRecipeAsIs(m, rec)) p.openMeal(rec.id, { tab: "plan", slot: { date: key, slotId: r.slot.id, name: r.slot.name, time: r.slot.time } }); else if (saysOf(r.slot.id, m)?.kind === "cooking") p.goOnCook(); else if (!p.openInSlot(key, r.slot.id)) setOpen(r.slot); }}
                     onSwap={() => setOpen(r.slot)} onRight={() => p.fill(key, r.slot.id, null)} rightLabel={w("plan.empty")} swapName={w("plan.swapMeal", { meal: mealV(r.slot.name, true) })} rightName={w("plan.emptyMeal", { meal: mealV(r.slot.name, true) })} />
                 : <button type="button" className={`menu-row plan-slot ${m ? "plan-slot-set" : ""}`} aria-label={w("plan.slotAt", { meal: mealV(r.slot.name), time: r.slot.time, title: m ? m.title : w("plan.pickAMealLow") })} onClick={() => setOpen(r.slot)}>
                     <div className="menu-row-text">
@@ -317,11 +321,11 @@ function EatenCard({ p, f, label, open, out }: { p: AppApi; f: Feedback; label: 
       <button type="button" className="icon slot-x" aria-label={w("today.takeOut", { meal: label, title: f.meal.title })} onClick={out}><X size={18} /></button>
     </div>);
 }
-function AheadCard({ label, title, pic, kcal, protein, open, out }: { label: string; title: string; pic: string | null; kcal: number; protein: number; open?: () => void; out: () => void }) {
+function AheadCard({ cooked, label, title, pic, kcal, protein, open, out }: { cooked?: boolean; label: string; title: string; pic: string | null; kcal: number; protein: number; open?: () => void; out: () => void }) {
   return (
     <div className="past-plate past-eaten plan-slot plan-slot-ahead" {...(open ? { role: "button", tabIndex: 0, onClick: (e: { target: EventTarget }) => { if ((e.target as HTMLElement).closest("button")) return; open(); } } : {})}>
       <Picture src={pic} />
-      <span><small>{label}</small><b>{title}</b><small className="plan-ahead-line">{w("plate.livePlanned")} · {w("plan.kcalProteinG", { kcal: fmt(kcal, 0), protein: fmt(protein, 0) })}</small></span>
+      <span><small>{label}</small><b>{title}</b><small className="plan-ahead-line">{w(cooked ? "today.cooked" : "plate.livePlanned")} · {w("plan.kcalProteinG", { kcal: fmt(kcal, 0), protein: fmt(protein, 0) })}</small></span>
       <button type="button" className="icon slot-x" aria-label={w("today.takeOut", { meal: label, title })} onClick={out}><X size={18} /></button>
     </div>);
 }
