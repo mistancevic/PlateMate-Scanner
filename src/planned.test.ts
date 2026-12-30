@@ -268,3 +268,14 @@ test("D5: a dish taken out again: with one left, the meal is that dish as planne
   const two = withoutDish(withDish(withDish(a, b), a), 1)!;
   assert.deepEqual(two.dishes!.map((d) => d.title), [a.title, a.title]);
 });
+
+// B190 (0.4.37, board Stories357): no button writes over a planned meal
+import { holdsMeal, joinSlot } from "./planned";
+test("B190: a slot with a meal keeps it and takes one more dish; a free or skipped slot takes the meal", () => {
+  const soup = fromMeal({ id: "x", title: "Soup", items: [], portion: 0, savedAt: "" } as never, "mine"), idea = { ...soup, title: "Idea", mealId: "y", kcal: 464 };
+  assert.deepEqual(joinSlot(soup, idea).dishes!.map((d) => d.title), ["Soup", "Idea"]);
+  assert.equal(joinSlot(joinSlot(soup, idea), idea).dishes!.length, 3);
+  for (const free of [null, undefined, { ...soup, skipped: true as const }]) { assert.equal(holdsMeal(free), false); assert.equal(joinSlot(free, idea), idea); }
+  // eaten already: its record holds it; another meal eaten in its place: the planned one is only in the plan
+  assert.equal(holdsMeal({ ...soup, settled: "ap-1" }), false); assert.equal(holdsMeal({ ...soup, settled: "other" }), true);
+});

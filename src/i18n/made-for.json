@@ -6052,6 +6052,7 @@
     "screen.make.takingLonger": {"en":"Taking longer than usual. Still on it.","area":"The Plate","where":"The Plate","release":"0.4.33"},
     "screen.plate.recipeStays": {"en":"Change what you like, for this meal only. The recipe stays as it is.","area":"The Plate","where":"The Plate","release":"0.4.34"},
     "screen.today.cooked": {"en":"Cooked","area":"Today","where":"Today","release":"0.4.36"},
-    "screen.recipe.prepareIt": {"en":"Prepare it","area":"Recipes","where":"Recipes","release":"0.4.36"}
+    "screen.recipe.prepareIt": {"en":"Prepare it","area":"Recipes","where":"Recipes","release":"0.4.36"},
+    "screen.plate.makesPortionsKept": {"en":"{name} makes {n} portions. One is on the plate. Tomorrow's {meal} has {title} already, and it stays.","area":"The Plate","where":"The Plate","release":"0.4.37"}
   }
 }

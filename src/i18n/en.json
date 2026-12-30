@@ -5120,6 +5120,7 @@
   "plate.askNoCooking": "Ask Chef Mealan for a plate without cooking",
   "plate.makesPortionsTwo": "{name} makes {n} portions. One is on the plate; the other is tomorrow's {meal} on Plan.",
   "plate.makesPortions": "{name} makes {n} portions. One is on the plate; the next is tomorrow's {meal} on Plan.",
+  "plate.makesPortionsKept": "{name} makes {n} portions. One is on the plate. Tomorrow's {meal} has {title} already, and it stays.",
   "plate.shrunk": "Shrunk to one {meal}: {kcal} kcal.",
   "plate.planningSlot": "Planning {slot}",
   "plate.addingSlot": "Adding {slot}",
