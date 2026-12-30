@@ -23,7 +23,7 @@ t.card(tk["title"], [
   ("A recipe is my choice", "The Recipe block stays as it is. When I use it, the recipe takes my 6."),
   ("Product model 3.16: proposed text", "Row Table, Meal, on the Plate. Today: My portion, my numbers.<br><b>New: My portion, my numbers. A plate can hold food for several portions: I say how many, I see the numbers for one and for all, and one portion counts as my meal.</b>"),
   ("New words", "Portions. 1 portion. All 6. Nutrition.<br>This is food for about 3 lunch portions.<br>Lunch, 1 of 6 portions.<br>360 g for 6 is 60 g each. A portion of casein protein is 20 to 40 g."),
-  ("What goes away", "Chef Mealan's card with its three buttons, for a plate like this. Make it 3 portions, and the portion it put into tomorrow by itself. Shrink it to one portion moves to Portions. Keep it as it is: I change nothing, and it stays."),
+  ("What goes away", "Chef Mealan's card with its three buttons, for a plate like this. Make it 3 portions, and the portion it put into tomorrow by itself. Shrink it to one portion: − and + do that job. I set 3, and one portion is one lunch. Keep it as it is: I change nothing, and it stays."),
 ])
 y = 30
 y = t.band(y, "As it is: 0.4.36", N)
@@ -34,7 +34,7 @@ y = t.row(y, 1, "My food for 6 portions", "", [
   ("d", "w-1d", "A new recipe", "now", "Makes 6 servings, and the foods are still red.")], [])
 y = t.band(y, "New", N)
 y = t.row(y, 2, "I say 6, on the Plate", "", [
-  ("a", "n-2a", "The Plate, lunch", "new", "Portions is under the foods. Tap + five times."),
+  ("a", "n-2a", "The Plate, lunch", "new", "Portions is under the foods. One line in place of 4 red ones. Tap + five times."),
   ("b", "n-2b", "The Plate", "new", "One portion and all 6. No food is red. Tap Nutrition."),
   ("c", "n-2d", "Nutrition, open", "new", "1 portion, all 6, 100 g."),
   ("d", "n-2c", "The top of the Plate", "new", "The blue card is one portion: 1 of 6."),
@@ -46,10 +46,9 @@ y = t.row(y, 3, "Only if I want it: a recipe", "", [
   ("d", "n-3d", "The recipe", "same", "1 serving and all 6."),
   ("e", "n-3e", "The Plate", "same", "1 of 6, as for any recipe on the Plate.")], [])
 ROW = y; y = t.row(y, 4, "At 1", "", [
-  ("a", "n-4a", "I want only one", "new", "One line in place of 4 red ones. Tap Shrink it to one portion."),
-  ("b", "n-4b", "A plate for one", "new", "The amounts of one lunch. Portions is one row."),
-  ("c", "n-4c", "No slot picked", "new", "The line speaks of full meals of my day.")], [])
-D = t.X(3) - t.X(0); GN.SX += D
+  ("a", "n-4b", "A plate for one", "new", "The amounts of one lunch. Portions is one row."),
+  ("b", "n-4c", "No slot picked", "new", "The line speaks of full meals of my day.")], [])
+D = t.X(2) - t.X(0); GN.SX += D
 y = max(y, t.row(ROW, 5, "Over for each", "", [
   ("a", "n-5a", "Recipe builder", "new", "One line, and it shows the grams for each one.")], [])); GN.SX -= D
 y = t.row(y, 6, "Languages, 360 px", "", [

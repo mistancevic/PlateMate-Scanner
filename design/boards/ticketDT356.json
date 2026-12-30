@@ -8,7 +8,7 @@
   {
    "id": "AC1",
    "title": "Portions",
-   "text": "Given a plate I put together, when I look under the foods, then Portions shows a number with − and +, from 1 to 100, and starts at 1 (2a, 4b)"
+   "text": "Given a plate I put together, when I look under the foods, then Portions shows a number with − and +, from 1 to 100, and starts at 1 (2a, 4a)"
   },
   {
    "id": "AC2",
@@ -43,30 +43,25 @@
   {
    "id": "AC8",
    "title": "Food for several, at 1",
-   "text": "Given Portions is 1 and the plate is about 2 or more portions of my meal, or full meals of my day when no slot is picked, when I look, then one line says for about how many it is, and no food is red for its amount (2a, 4c)"
+   "text": "Given Portions is 1 and the plate is about 2 or more portions of my meal, or full meals of my day when no slot is picked, when I look, then one line says for about how many it is, and no food is red for its amount (2a, 4b)"
   },
   {
    "id": "AC9",
-   "title": "Shrink it",
-   "text": "Given that line, when I tap Shrink it to one portion, then the amounts are for one portion of my meal, as today (4a, 4b)"
-  },
-  {
-   "id": "AC10",
    "title": "A recipe takes my number",
    "text": "Given I set 6, when I tap Make a recipe, then Recipe builder has all the foods and says Makes 6 servings, Your count (3a, 3b); when I delete that recipe there, my plate has all its foods and 6 again"
   },
   {
-   "id": "AC11",
+   "id": "AC10",
    "title": "A new plate",
    "text": "Given I set 6, when I start a new plate, then the plate I leave keeps its foods and its 6 in Recipes, and the new one starts at 1"
   },
   {
-   "id": "AC12",
+   "id": "AC11",
    "title": "After closing the app",
    "text": "Given any of these, when I close and open the app, then my number, the plate, the recipe and the plan are the same"
   },
   {
-   "id": "AC13",
+   "id": "AC12",
    "title": "Languages",
    "text": "Given German or Srpski on a phone of 360 px, when Portions shows its numbers, then nothing is cut (6a, 6b)"
   }
@@ -84,6 +79,7 @@
   "Coach Milan, 30 December, 07:53: he wanted 6 pieces and got 3; red lines on every food although it was food for several portions.",
   "Coach Milan, 30 December, 11:47: a message over the foods took a lot of space and pushed the food list down, and − to 1 does what the second button did.",
   "Coach Milan, 30 December, 20:23: he was on the Plate to calculate PD and nutrition; he switched to the recipe only because the portions and the totals were there. So they stand on the Plate now, and no recipe is needed.",
+  "Coach Milan, 30 December, 20:48: no button for one portion, − and + are there. So Shrink it to one portion goes. The amounts of the foods are for all portions; to change them I change the foods or use Fit to my target.",
   "Portions starts at 1, not at the app's 3: nothing is divided before I say so.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
   "Grams in By part stay DT406.",
