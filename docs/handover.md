@@ -101,7 +101,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - Checks Full: 304 of 304 walkthroughs (6720 checks), 1,049 unit tests, an account in memory with two phones, German and Srpski at 360 px. This is the last full run.
 - A meal lost this way before 0.4.37 cannot be brought back: the app kept no copy.
 - Page Done holds the last 10: the board of B189 moved to the page Later and parked.
-- Next: DT356, A plate for more than one portion, board Stories358, page In progress (moved 30 December, 11:44, his words), waits for his Go; the Go includes product model 3.16. Then DT405, DT406, B185, DT384, DT396 last.
+- Next: DT356, A plate for more than one portion, board Stories358, page In progress (moved 30 December, 11:44, his words), waits for his Go; the Go includes product model 3.16. Redrawn after his words of 11:47: the food list first, the question in the Recipe block under it, 1 to 100, one action whose words follow the number (1: Shrink it to one portion). Then DT405, DT406, B185, DT384, DT396 last.
 
 ## State, 30 December 2026, 09:55 (B190 and DT356 are drawn and wait for a Go)
 
