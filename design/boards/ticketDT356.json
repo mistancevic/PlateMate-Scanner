@@ -18,7 +18,7 @@
   {
    "id": "AC3",
    "title": "One table",
-   "text": "Given I set 6, when I tap the letters, then Nutrition opens in the block; its first row says Portions, 1, 6 and % day on the Plate, or Servings, 1, 6 and 100 g in a recipe, on one line in every language; each row names its unit, and the columns hold only whole numbers, aligned on the right digit under digit (2c, 3e, 6b, 6d); a second tap closes it; at 1 there is no second column of portions"
+   "text": "Given I set 6, when I tap the letters, then Nutrition opens in the block; its first row says Portions, 1, 6 and % day on the Plate, or Servings, 1, 6 and 100 g in a recipe, on one line in every language; each row names its unit, and the columns hold only numbers, fat to protein with one decimal, lined up at the decimal point (2c, 3e, 6b, 6d); a second tap closes it; at 1 there is no second column of portions"
   },
   {
    "id": "AC4",
@@ -90,7 +90,7 @@
   "Coach Milan, 30 December, 21:07: Per 100 kcal is another screen in the screen and chaotic; in Recipe builder the selector belongs on top of the PD block too; the recipe page's Nutrition is the better view, maybe at the cost of space. So: one selector, one table, closed until I open it.",
   "Coach Milan, 30 December, 21:20: 1 portion was spread in two rows. Portions is the heading of the row, the columns are 1, 6 and % day. The weight has a row of its own.",
   "Coach Milan, 30 December, 21:24: the units are part of the headings, to save space. In the table and in the blue card from 2 up; at 1 the blue card is as today.",
-  "Coach Milan, 30 December, 21:31: numbers aligned on the right, so that their digits can be compared. So whole numbers, as in the blue card, in digits of one width. Less than half a gram, but not nothing, says <1.",
+  "Coach Milan, 30 December, 21:31 and 21:34: numbers aligned on the right, comparable by their digits; and rounding must not differ from the label. So one decimal for fat, carbs, fibre and protein in every column, whole numbers for energy and weight, all lined up at the decimal point. Rounded only on the screen, never before it is calculated.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
   "Grams in By part stay DT406.",
   "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."
