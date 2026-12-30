@@ -2,7 +2,7 @@
  "id": "DT375",
  "title": "Cook a planned meal",
  "short": "A planned meal has Prepare it on top of its page, and its card says Cooking now or Cooked",
- "rel": "For your Go. One release, planned as 0.4.36",
+ "rel": "Go 30 December 2026, 07:28. Built as 0.4.36, merged into main",
  "story": "When I want to cook a meal I planned, I want to start from that meal and see that it is cooked, so that I do not search for the button or wonder if the app knows.",
  "ac": [
   {
