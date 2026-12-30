@@ -18,7 +18,7 @@ t.card(tk["title"], [
   ("The case", "<b>I am on the Plate to calculate PD and nutrition. I do not want to make a recipe for that.</b>"),
   ("One selector, one place", "<b>The top right of the PD block: − 1 portion +. The same on the Plate (2a) and in Recipe builder (3b).</b> Nothing stands under the foods for it any more."),
   ("One and all", "<b>From 2 up the blue card shows two columns: 1 and All 6.</b> On the recipe page too (3d)."),
-  ("One table", "<b>The recipe page's Nutrition, because it reads better. It costs no space: it is closed, and the letters open it, on the Plate (2c), in Recipe builder and on the recipe page (3e).</b> On the Plate it has no box of its own.<br>Portions is the heading of the first row, and each row names its unit, Energy, kcal and Fat, g, so the columns hold only numbers. Fat to protein have one decimal, as on a label, and everything lines up at the decimal point. The same in the blue card from 2 up. <b>It is the same on every page: 1, 6, 100 g, % day.</b>"),
+  ("One table", "<b>The recipe page's Nutrition, because it reads better. It costs no space: it is closed, and the letters open it, on the Plate (2c), in Recipe builder and on the recipe page (3e).</b> On the Plate it has no box of its own.<br>Portions is the heading of the first row, and each row names its unit, Energy, kcal and Fat, g, so the columns hold only numbers. Fat to protein have one decimal, as on a label, and everything lines up at the decimal point. The same in the blue card from 2 up. <b>It is the same on every page: 1, 6, 100 g, % day.</b> The rows stand in the order of a label in the EU: energy, fat, carbs, fibre, protein, salt (5b). The weight is no nutrient, so it stands above them."),
   ("The letters", "Each stands before its name, F Fat, and one line says what they mean and that they look at every 100 kcal. So Per 100 kcal has no screen of its own."),
   ("One number", "The selector is my number. The app writes no other number beside it. It starts at 1."),
   ("What counts", "<b>One portion.</b> My lunch in Today and the Plan, and I ate it, count one portion. The foods keep the grams for all."),
@@ -53,8 +53,9 @@ ROW = y; y = t.row(y, 4, "What stays", "", [
   ("a", "n-4a", "The foods", "same", "Judged for one portion, as today. With + they go."),
   ("b", "n-4b", "A recipe on the Plate", "same", "1 of 6, as today: no second selector.")], [])
 D = t.X(2) - t.X(0); GN.SX += D
-y = max(y, t.row(ROW, 5, "Over for each", "", [
-  ("a", "n-5a", "Recipe builder", "new", "One line, and it shows the grams for each one.")], [])); GN.SX -= D
+y = max(y, t.row(ROW, 5, "Special cases", "", [
+  ("a", "n-5a", "Recipe builder: over for each", "new", "One line, and it shows the grams for each one."),
+  ("b", "n-5b", "All foods with a full label", "new", "Saturates, sugars and salt too, as on the recipe page today. Example numbers.")], [])); GN.SX -= D
 y = t.row(y, 6, "Languages, 360 px", "", [
   ("a", "n-6a", "Deutsch", "new", "Nothing is cut."),
   ("b", "n-6b", "Deutsch, the numbers", "new", "Long words break into two lines."),
