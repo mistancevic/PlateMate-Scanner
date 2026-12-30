@@ -8,6 +8,7 @@ import { isDishAsIs } from "./onePlate";
 import { autoTitleOf } from "./plateRecipe";
 import { wholeOnPlate } from "./counted";
 import { optAt } from "./parts";
+import { allOf, forOf, ofMany, forOne, portionsOn, withPortions } from "./forMany";
 
 import { diffLine } from "./recipeDiff";
 import { w } from "./words";
@@ -18,7 +19,7 @@ const clean = (items: Ingredient[]) => structuredClone(items).map((i) => ({ ...i
 
 // what the plan holds of a meal, as one word: another recipe, other foods or another amount give another one. Its name, its cook
 // and its record do not
-export const entrySig = (m: PlannedMeal): string => `${m.mealId ?? ""}~${m.amount ?? 1}~${m.servings ?? 1}~${itemsSig(m.items)}~${(m.dishes ?? []).map((d) => `${d.mealId ?? ""}.${d.n}`).join(",")}`;
+export const entrySig = (m: PlannedMeal): string => `${m.mealId ?? ""}~${m.amount ?? 1}~${m.servings ?? 1}~${itemsSig(m.items)}~${(m.dishes ?? []).map((d) => `${d.mealId ?? ""}.${d.n}`).join(",")}${forOf(m) > 1 ? `~x${forOf(m)}` : ""}`;
 export const plateSig = (items: Ingredient[], title: string) => `${items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams * 10)}`).join("|")}~${title}`;
 // a planned recipe as its cook wrote it opens its page; changed for this meal only, the meal is not that page any more: it opens on
 // the Plate, where its Recipe row leads to the recipe
@@ -66,10 +67,11 @@ function pieceOf(of: { title?: string; items?: Ingredient[]; mealId?: string; so
   // how, and it is what 0.4.20, still open on another phone, reads to leave the meal alone
   return { title, ...nums, source: of.source, mealId: rec.id, own: Math.max(1, Math.round(of1)), note: w("plate.changedForDay", { diff: diffLine(sizedAs(rec.items, of1 / makes), items) }), ...cooked };
 }
-export function entryOfPlate(held: PlannedMeal, items: Ingredient[], title: string, meals: Meal[]): PlannedMeal {
+// n: the plate is for that many portions, and items is one of them (DT356)
+export function entryOfPlate(held: PlannedMeal, items: Ingredient[], title: string, meals: Meal[], n = 1): PlannedMeal {
   const late = held.late ? { late: held.late } : {}, name = title.trim() || held.title;
   // a note says how the meal came to be (swapped from a shopping list): it stays with it
-  if (!held.dishes?.length) { const m = pieceOf(held, items, name, meals); return { ...(held.note && !held.own ? { note: held.note } : {}), ...m, ...late }; }
+  if (!held.dishes?.length) { const m = pieceOf(held, items, name, meals); return { ...(held.note && !held.own ? { note: held.note } : {}), ...m, ...late, ...ofMany(n) }; }
   // more dishes: each stays its own, and foods next to them are one more
   const keys: (string | null)[] = []; for (const i of items) { const k = i.dish?.id ?? null; if (!keys.includes(k)) keys.push(k); }
   const parts = keys.map((k) => { const its = items.filter((i) => (i.dish?.id ?? null) === k);
@@ -82,16 +84,19 @@ export function entryOfPlate(held: PlannedMeal, items: Ingredient[], title: stri
 // ---- the meal of a slot on the Plate ----
 const named = (s: Pick<PilotState, "title">) => (s.title && s.title !== "DaaM" ? s.title.trim() : "");
 export const plateNameOf = (s: Pick<PilotState, "title" | "items">) => named(s) || autoTitleOf(s.items);
-export const plateSigOf = (s: Pick<PilotState, "title" | "items">) => plateSig(s.items, plateNameOf(s));
+// DT356: another number of portions is a change of the meal too
+export const plateSigOf = (s: Pick<PilotState, "title" | "items"> & Partial<Pick<PilotState, "plateFor" | "plateAt">>) => { const n = portionsOn(s); return `${plateSig(s.items, plateNameOf(s))}${n > 1 ? `~x${n}` : ""}`; };
 export type SlotAt = { date: string; slotId: string };
 // the plate is that meal, as the plan has it now: what the Plate and the plan compare from here on
-export const openOf = (held: PlannedMeal, s: Pick<PilotState, "title" | "items">, slot = false) => ({ held: structuredClone(held), sig: plateSigOf(s), entry: entrySig(held), title: held.title, ...(slot ? { slot: true as const } : {}) });
+export const openOf = (held: PlannedMeal, s: Parameters<typeof plateSigOf>[0], slot = false) => ({ held: structuredClone(held), sig: plateSigOf(s), entry: entrySig(held), title: held.title, ...(slot ? { slot: true as const } : {}) });
 // the meal goes onto the Plate, in one write; the plan is not touched. had: the dishes eaten there already
 export function placeSlot(s: PilotState, at: SlotAt, held: PlannedMeal, had: number, newId: () => string): PilotState {
-  const items = plateOfSlot(held, s.meals, newId), auto = autoTitleOf(items), rec = held.mealId && !held.own ? s.meals.find((m) => m.id === held.mealId) : undefined;
+  // DT356: one portion of a plate for several opens with all its foods again, and my number
+  const many = held.dishes?.length ? 1 : forOf(held), one = many > 1 ? clean(portionOf(held)) : [], all = many > 1 ? allOf(one, many) : [];
+  const items = many > 1 ? wholeOnPlate(all) ?? all : plateOfSlot(held, s.meals, newId), auto = autoTitleOf(items), rec = held.mealId && !held.own ? s.meals.find((m) => m.id === held.mealId) : undefined;
   // the foods its recipe says are optional are offered as before, in my share of it
-  const n: PilotState = { ...s, items, title: held.title === auto ? "" : held.title, portion: null, photo: undefined, fromRecipe: undefined, recipeFoods: undefined, optional: rec?.optional?.length ? optAt(rec.optional, sum(items) / (sum(rec.items) || 1), newId) : undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, savedPlate: undefined, recorded: undefined, openRecipe: undefined };
-  return { ...n, plannedAt: { date: at.date, slotId: at.slotId, was: null, had, open: openOf(held, n, true) } };
+  const n: PilotState = { ...s, items, title: held.title === auto ? "" : held.title, portion: null, photo: undefined, fromRecipe: undefined, recipeFoods: undefined, optional: rec?.optional?.length ? optAt(rec.optional, sum(items) / (sum(rec.items) || 1), newId) : undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, savedPlate: undefined, recorded: undefined, openRecipe: undefined, plateFor: undefined }, n2 = many > 1 ? withPortions(n, many, new Date().toISOString()) : n;
+  return { ...n2, plannedAt: { date: at.date, slotId: at.slotId, was: null, had, open: openOf(held, n2, true) } };
 }
 // The plan changed under the plate (portions fitted to the day, a count, an edit of its recipe, the other phone): the Plate shows
 // the meal as the plan has it. The slot is empty or holds another meal: the plate keeps its foods and is in no slot. A plate put in
@@ -101,7 +106,7 @@ export function syncSlot(s: PilotState, planned: Planned, newId: () => string): 
   if (!at || at.add || !s.items.length || s.cook?.inView || s.rb || s.aside) return s;
   const cur = planned[at.date]?.[at.slotId];
   if (!cur || cur.skipped) return { ...s, plannedAt: undefined };
-  if (!at.open) { const same = itemsSig(portionOf(cur)) === itemsSig(s.items); return { ...s, plannedAt: { ...at, open: { ...openOf(cur, s), ...(same ? {} : { sig: "" }) } } }; }
+  if (!at.open) { const same = itemsSig(portionOf(cur)) === itemsSig(forOne(s.items, portionsOn(s))); return { ...s, plannedAt: { ...at, open: { ...openOf(cur, s), ...(same ? {} : { sig: "" }) } } }; }
   if (entrySig(cur) === at.open.entry) {
     if (cur.title === at.open.title) return s;
     // its recipe got another name: the meal has it, so the plate too
@@ -109,7 +114,7 @@ export function syncSlot(s: PilotState, planned: Planned, newId: () => string): 
   }
   if (cur.title !== at.open.title && !(cur.mealId && cur.mealId === at.open.held.mealId)) return { ...s, plannedAt: undefined };
   // the same foods and amounts, counted another way (the cook's record, a note): nothing moves on the Plate
-  if (!cur.dishes?.length && itemsSig(portionOf(cur)) === itemsSig(s.items)) return { ...s, plannedAt: { ...at, open: { ...at.open, held: structuredClone(cur), entry: entrySig(cur), title: cur.title } } };
+  if (!cur.dishes?.length && itemsSig(portionOf(cur)) === itemsSig(forOne(s.items, portionsOn(s)))) return { ...s, plannedAt: { ...at, open: { ...at.open, held: structuredClone(cur), entry: entrySig(cur), title: cur.title } } };
   const n = placeSlot(s, at, cur, at.had, newId);
   return { ...n, photo: s.photo, plannedAt: { ...at, open: { ...n.plannedAt!.open!, ...(at.open.slot ? {} : { slot: undefined }) } } };
 }

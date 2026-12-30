@@ -94,7 +94,7 @@ seed.feedback = [card(1, skyrOats, "2026-12-04T07:30:00+01:00", { photo: PHOTO }
     let s = await st(p);
     ok(/\/recipe-builder/.test(p.url()) && s.builder?.door === "new" && s.items.length === 0 && !s.title && !(s.steps ?? []).length, "AC2: New recipe opens Recipe builder with no name, no foods and no steps");
     ok(/Your recipe, kept for every time\. Changes go into the recipe\./.test(await main(p)) && await p.locator(".title-input").getAttribute("placeholder") === "Name your recipe", "AC2: Recipe builder says what it is for, and Name your recipe");
-    ok(await p.locator(".readout.pd-empty").count() === 1 && await p.locator(".plan-block").count() === 0 && await p.locator(".rb-steps .rb-add-steps").count() === 1 && await p.locator(".rb-makes").count() === 0, "DT364.6c, changed by DT385: the grey PD card, no Plan block, the empty Steps block; Makes waits for the first food");
+    ok(await p.locator(".readout.pd-empty").count() === 1 && await p.locator(".plan-block").count() === 0 && await p.locator(".rb-steps .rb-add-steps").count() === 1 && await p.locator(".portions").count() === 0, "DT364.6c, changed by DT385: the grey PD card, no Plan block, the empty Steps block; Makes waits for the first food");
     ok(await p.locator(".plate-own-photo .photo-add-row").count() === 1 && /Your foods go here\./.test(await p.locator(".rb-foods").innerText()) && await p.locator("input.plate-search").getAttribute("placeholder") === "Search a food, like salmon", "DT364 AC8: Add a photo, Foods with the search");
     ok(await p.locator(".rb-save, .rb-delete").count() === 0 && await p.locator(".rb-done").count() === 1, "AC4: no Save, only Done; nothing to delete yet");
     await shot(p, "new-recipe");

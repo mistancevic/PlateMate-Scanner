@@ -33,8 +33,10 @@ export type PlannedMeal = { title: string; kcal: number; protein: number; source
   settled?: string; cooked?: string; late?: true;
   // DT386 (0.4.21, src/slotPlate.ts): a recipe changed on the Plate for this meal only: its foods are what I eat of it, and an edit
   // of the recipe leaves it alone. The number is how many of the recipe's portions it stands for
-  own?: number };
-export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number; cooked?: string; own?: number };
+  own?: number;
+  // DT356 (0.4.38, src/forMany.ts): one portion of a plate for this many; its foods are the one portion
+  for?: number };
+export type PlannedDish = { title: string; kcal: number; protein: number; source: Source; mealId?: string; n: number; cooked?: string; own?: number; for?: number };
 export type Planned = Record<string, Record<string, PlannedMeal>>; // by date (ymd), then by slot id
 
 const KEY = "chefmealan-planned";
@@ -114,8 +116,8 @@ function withoutTwice(m: PlannedMeal): PlannedMeal {
 // meal's foods are what is eaten; a meal without foods (a title with numbers) joins with its numbers alone.
 const oneDish = (m: PlannedMeal): { d: PlannedDish; items: Ingredient[] } => {
   const { dishes: _d, ...plain } = m; void _d;
-  const items = plannedPortion(plain, "dish", "")?.items.map((i) => ({ ...i, grams: Math.round(i.grams * 10) / 10 })) ?? [];
-  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), ...(m.cooked ? { cooked: m.cooked } : {}), ...(m.own ? { own: m.own } : {}), n: items.length }, items };
+  const k = m.for ? 1000 : 10, items = plannedPortion(plain, "dish", "")?.items.map((i) => ({ ...i, grams: Math.round(i.grams * k) / k })) ?? [];
+  return { d: { title: m.title, kcal: m.kcal, protein: m.protein, source: m.source, ...(m.mealId ? { mealId: m.mealId } : {}), ...(m.cooked ? { cooked: m.cooked } : {}), ...(m.own ? { own: m.own } : {}), ...(m.for ? { for: m.for } : {}), n: items.length }, items };
 };
 export const dishTitle = (ds: { title: string }[]) => ds.map((d) => d.title).join(" + ");
 export function dishItems(m: PlannedMeal, k: number): Ingredient[] {
@@ -140,7 +142,7 @@ export function withoutDish(m: PlannedMeal, k: number): PlannedMeal | null {
   const ds = m.dishes ?? []; if (!ds[k]) return m;
   const left = ds.map((d, j) => ({ d, items: dishItems(m, j) })).filter((_, j) => j !== k);
   if (!left.length) return null;
-  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(d.own ? { own: d.own } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
+  if (left.length === 1) { const { d, items } = left[0]; return { title: d.title, kcal: d.kcal, protein: d.protein, source: d.source, ...(d.mealId ? { mealId: d.mealId } : {}), ...(d.cooked ? { cooked: d.cooked } : {}), ...(d.own ? { own: d.own } : {}), ...(d.for ? { for: d.for } : {}), ...(items.length ? { items, portion: Math.round(items.reduce((n, i) => n + i.grams, 0)) } : {}) }; }
   return ofDishes(left.map((x) => x.d), left.flatMap((x) => x.items));
 }
 // put a meal in a slot, or empty it with null; a date with nothing left disappears
@@ -174,7 +176,7 @@ export function plannedPortion(m: PlannedMeal, id: string, savedAt: string): Mea
     return c ? { ...i, grams: Math.max(1, Math.round(howMany(c, grams))) * gramsOfOne(c) } : { ...i, grams };
   });
   // the portion is the foods' own weight, never rounded past it: a stored meal heavier than its foods is not read back
-  return { id, title: m.title, items, portion: items.reduce((n, i) => n + i.grams, 0), savedAt };
+  return { id, title: m.title, items, portion: items.reduce((n, i) => n + i.grams, 0), savedAt, ...(m.for ? { for: m.for } : {}) };
 }
 
 // a recipe as a planned meal: its numbers at the portion saved

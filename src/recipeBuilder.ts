@@ -8,6 +8,7 @@
 // uses (cooking.ts), so a phone that closes in between opens with both as they were.
 // Plain state in, state out, so the unit tests read it without a screen.
 import { besideOf } from "./onePlate";
+import { portionsOn } from "./forMany";
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
 import { EMPTY_PLATE, snapOf, withSnap, swapOut, type PlateSnap } from "./cooking";
@@ -78,14 +79,16 @@ function rbFromPlate(s: PilotState, x: { now: string; newId: () => string; name:
   const photo = s.platePhoto ?? (s.photo && s.photo.who !== "idea" && !s.photo.image.startsWith("pf:") ? s.photo.image : undefined);
   // a photo of one portion already said how many the plate makes (B152, 0.3.216): that count goes with the recipe, as Save it
   // kept it until 0.4.19; it is no guess from the weight, so it stays until I change it
-  const part = s.photo?.joined ? s.photo.part : undefined;
+  // DT356 (0.4.38, AC7): the number I said on the Plate goes with it before that, as Your count; at 1 the recipe starts at Chef Mealan's
+  const many = portionsOn(s), part = many > 1 ? { n: many } : s.photo?.joined ? s.photo.part : undefined;
   const m = { id: "", title: x.name, items, portion: 0, savedAt: "", steps: [], ...besideOf(s), ...(part && part.n >= 1 ? { makes: { n: part.n, unit: "portions" } } : {}), ...(photo ? { photo, photos: [photo] } : {}) } as unknown as Meal;
   // DT401 (0.4.28, AC7): the meal and its recipe are one tile. A meal of my recipes with no steps grows into the recipe, in place; a
   // meal I ate or have on the Plate gives the recipe its key, and what I ate until now stays my history (at, src/carry.ts)
   const dish = { key: dishKey({ title: x.name, items }), title: x.name, n: 0 }, from = plateSigOf(s);
   const own = s.ofMeal?.id && items.length ? s.meals.find((y) => y.id === s.ofMeal!.id && !y.from && !y.memberOf && !y.steps?.length) : undefined;
   if (own) {
-    const total = weightOf(items), of = own.makes?.n && own.makes.n > 1 ? own.makes.n : 1, grown: Meal = { ...own, title: x.name, items: structuredClone(items), portion: of > 1 ? Math.min(total, Math.max(1, Math.round(total / of))) : total, fromPlate: from, fromMeal: own.fromMeal ?? { key: dish.key, title: dish.title, at: x.now }, ...(photo && photo.startsWith("data:") && !recipePhotosOf(own).includes(photo) ? withRecipePhotos([photo, ...recipePhotosOf(own)]) : {}) };
+    const mk = many > 1 ? { n: many, unit: own.makes?.unit || "portions" } : own.makes?.by === "plate" ? undefined : own.makes;
+    const total = weightOf(items), of = mk?.n && mk.n > 1 ? mk.n : 1, grown: Meal = { ...own, makes: mk, title: x.name, items: structuredClone(items), portion: of > 1 ? Math.min(total, Math.max(1, Math.round(total / of))) : total, fromPlate: from, fromMeal: own.fromMeal ?? { key: dish.key, title: dish.title, at: x.now }, ...(photo && photo.startsWith("data:") && !recipePhotosOf(own).includes(photo) ? withRecipePhotos([photo, ...recipePhotosOf(own)]) : {}) };
     const s2 = { ...s, ofMeal: { dish: dish.key, ...(s.ofMeal!.out ? { out: s.ofMeal!.out } : {}) }, meals: s.meals.map((y) => (y.id === own.id ? grown : y)) };
     return saveRb(openRb(s2, grown, { door: "plate", recipeId: own.id, own: true, from, step: true }, x), x.now, x.newId);
   }

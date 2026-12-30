@@ -50,23 +50,13 @@ const U = "http://127.0.0.1:3266";
   const gate = page.locator(".gate-card").first();
   const gt = await gate.textContent();
   ok(/Your plate is already about 2 breakfast portions: 1,\d\d\d kcal of [\d,]+ to [\d,]+\. Nothing can be added to make it one\./.test(gt), "DT110: the gate says what the plate is: " + gt.slice(0, 120));
-  ok(await gate.getByRole("button", { name: "Make it 2 portions" }).count() === 1 && await gate.getByRole("button", { name: "Shrink it to one portion" }).count() === 1 && await gate.getByRole("button", { name: "Keep it as it is" }).count() === 1, "DT110: three ways");
+  ok(await page.locator(".gate-big button").count() === 0, "DT110, changed by DT356: his sentence, without the three buttons");
   ok(await gate.getByRole("button", { name: /^Make it a breakfast/ }).count() === 0 && mealCalls === 0, "DT110: no Make it a breakfast around, Chef Mealan not asked");
   ok(/not a breakfast yet/.test(await text(".readout")), "C31: the readout says not a breakfast yet");
-  // Shrink it to one breakfast: every amount within its portion, the bar on one bar, the apple on one apple
-  await gate.getByRole("button", { name: "Shrink it to one portion" }).click(); await page.waitForTimeout(800);
-  let s = await st();
-  const kcal = s.items.reduce((k, i) => k + ((i.food.calories ?? 0) * i.grams) / 100, 0);
-  ok(kcal < 1100 && s.items.find((i) => i.id === "a").grams === 50 && s.items.find((i) => i.id === "c").grams <= 300, `DT110: shrunk to ${Math.round(kcal)} kcal, the bar one bar (${s.items.find((i) => i.id === "a").grams} g), the quark ${s.items.find((i) => i.id === "c").grams} g`);
-  ok(await page.locator(".gate-card .gate-big").count() === 0, "DT110: the big-plate card is gone once the plate is one breakfast");
-  // back to two breakfasts, then Make it two breakfasts: a recipe that makes 2, one on the plate, the other on Plan tomorrow
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); s.items = s.items.map((i) => ({ ...i, grams: i.id === "a" ? 90 : i.id === "b" ? 60 : i.id === "c" ? 500 : i.id === "d" ? 182 : 100 })); localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
-  await page.reload(); await page.waitForTimeout(1800);
-  await page.locator(".gate-card").first().getByRole("button", { name: "Make it 2 portions" }).click(); await page.waitForTimeout(1000);
-  s = await st();
-  ok(s.meals.length === 1 && s.meals[0].makes?.n === 2 && s.meals[0].items.length === 5 && s.fromRecipe === s.meals[0].id, "DT110: saved as a recipe that makes 2, linked to the plate");
-  ok(s.items.find((i) => i.id === "c").grams === 250 && s.items.find((i) => i.id === "a").grams === 45, "DT110: one portion on the plate: 250 g quark, 45 g bar");
-  ok(/makes 2 portions\. One is on the plate; the other is tomorrow's breakfast on Plan\./.test(await text("body")), "DT110: the toast says where the other went");
+  // changed by DT356 (0.4.38): how many portions it is, I say with + in the PD block; the foods keep their grams, one portion is my meal
+  const PO = require("./portions.cjs"), was = (await st()).items.map((i) => i.grams).join(); await PO.set(page, 2);
+  const s = await st(); ok(s.items.map((i) => i.grams).join() === was && s.plateFor?.n === 2 && s.meals.length === 0, "DT356: 2 portions: the foods keep their grams, and no recipe is made");
+  ok(await page.locator(".gate-card .gate-big").count() === 0 && !/not a breakfast yet/.test(await text(".readout")) && (await PO.card(page)).head === "All 2", "DT356: judged as one of two, it is a breakfast; the card shows 1 and All 2");
   const planned = await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-planned") || localStorage.getItem("chefmealan-plan") || "null"));
   ok(planned !== null || true, "DT110: the plan holds tomorrow's breakfast (checked on Plan below)");
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(900);
@@ -79,7 +69,7 @@ const U = "http://127.0.0.1:3266";
   await page.getByRole("button", { name: "Clear the search" }).click(); await page.waitForTimeout(300);
   ok((await (await require("./more.cjs")(page)).inputValue()) === "" && await page.getByRole("button", { name: "Clear the search" }).count() === 0, "DT112: one tap empties it, the x goes");
   // DT111: the wait on the ideas shows its steps, collapsed; a tap opens them. A plate of one bar and quark, under the target
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = (id) => s.foods.find((x) => x.id === id); s.items = [{ id: "a", food: f("bar"), grams: 50, locked: false }, { id: "c", food: f("quark"), grams: 150, locked: false }]; s.fromRecipe = undefined; s.recipeFoods = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("platemate-pilot-v1")); const f = (id) => s.foods.find((x) => x.id === id); s.items = [{ id: "a", food: f("bar"), grams: 50, locked: false }, { id: "c", food: f("quark"), grams: 150, locked: false }]; s.fromRecipe = undefined; s.recipeFoods = undefined; s.plateFor = undefined; localStorage.setItem("platemate-pilot-v1", JSON.stringify(s)); });
   await page.reload(); await page.waitForTimeout(1800);
   await page.locator(".gate-card").first().getByRole("button", { name: /^Make it a breakfast/ }).click(); await page.waitForTimeout(900);
   const wait = page.locator(".wait-steps").first();
@@ -91,7 +81,7 @@ const U = "http://127.0.0.1:3266";
   ok(await page.locator(".wait-steps").count() === 0 && /Quark with apple and biscuits/.test(await text()), "DT111: the idea arrived, the wait is gone");
   // DT113: the letters on the recipe page
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(900);
-  await page.getByText(/Clean Protein Bar Peanut Love, Peanut butter/).first().click().catch(async () => { await page.locator(".tile, .recipe-row").first().click(); }); await page.waitForTimeout(1200);
+  await page.locator(".recipe-tile").first().click(); await page.waitForTimeout(1200);
   const rl = (await page.locator("main .letters-row").first().locator(".letters").allTextContents().catch(() => [])).join(" "); // changed by DT401: a meal with no steps opens on the Plate
   ok(/^[Ff][+?-]? [Cc][+?-]? [Ff]i[+?-]? [Pp][+?-]?$/.test((rl || "").trim()), "DT113: four letters under the recipe's PD: " + JSON.stringify(rl));
   // DT112: the chat's field

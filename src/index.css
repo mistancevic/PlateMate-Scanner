@@ -4208,3 +4208,19 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 .today-row, .past-plate, .pcal-row.slot-card { position: relative; }
 .today-row .today-row-x, .past-plate .slot-x, .slot-card .slot-x { position: absolute; top: -1px; right: -1px; margin: 0; }
 .today-row:has(.today-row-x) :is(.today-row-label, .today-row-text > b), .past-plate:has(.slot-x) > span > :is(small:first-child, b), .slot-card:has(.slot-x) .slot-text > :is(small:first-child, b) { padding-right: 30px; }
+/* DT356 (0.4.38, board Stories358): how many portions, at the top right of the PD block: − 1 portion +, round, 44 px. From 2 up the
+   blue card has two columns, 1 and All 6, whole numbers on the right edge, comparable by their digits */
+.plate-card .card-top:has(> .portions) { min-height: 44px; gap: 10px; }
+.portions { display: flex; align-items: center; gap: 8px; flex: none; }
+.portions button { width: 44px; height: 44px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--brand-text); font: inherit; font-size: 22px; font-weight: 900; line-height: 1; }
+.portions button:disabled { opacity: .4; }
+.portions > b { min-width: 70px; text-align: center; white-space: nowrap; font-size: var(--fs-body); font-weight: 900; color: var(--ink); }
+.portions-count { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
+.pd-cols small.rd-rows.rd-many { column-gap: 10px; }
+.rd-many > span, .rd-many > span:nth-child(3n), .rd-many > span:nth-child(3n+1) { font-size: 13px; padding: 0; }
+.rd-many > span.rd-col { font-size: 12px; font-weight: 800; text-align: right; }
+.rd-many > b { font-size: 17px; }
+.rd-many > span.rd-all { font-size: 14px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 379px) { .portions { gap: 5px; } .portions > b { min-width: 62px; } .pd-cols small.rd-rows.rd-many { column-gap: 6px; } }
+/* DT356 (AC11): in German at 360 px the numbers stood 34 px over the edge: narrower columns there, and a long name breaks */
+@media (max-width: 379px) { .nt-grid { column-gap: 4px; } .nt-in { grid-template-columns: minmax(0, 1fr) 34px 44px 50px 40px; } .nt-in.nt-noday { grid-template-columns: minmax(0, 1fr) 40px 48px 54px; } .nt-plan { grid-template-columns: minmax(0, 1fr) 68px 68px 42px; } .nt-row > span { font-size: 14px; } .nt-row > span:first-child { font-size: 13px; overflow-wrap: anywhere; hyphens: auto; } }

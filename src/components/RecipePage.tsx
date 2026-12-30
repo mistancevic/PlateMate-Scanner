@@ -378,7 +378,7 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
       {plannedLine && <small className="muted rq-planned">{plannedLine}</small>}
       {todayRow}
       {!planFirst && planShown}
-      <NutritionCard readoutOnly rates={rates} items={items} serves={serves} one={oneWord} all={allWord} stated={null} pdRef={pdRef ?? null} fitPd={fitPd} />
+      <NutritionCard readoutOnly oneAndAll={!meal.from && !meal.memberOf} rates={rates} items={items} serves={serves} one={oneWord} all={allWord} stated={null} pdRef={pdRef ?? null} fitPd={fitPd} />
       {/* IM21: one serving first, when the recipe makes more than one */}
       {/* RP2 (0.2.25): the three tiles gave way to the PD readout above the Nutrition table */}
       {/* DT394 (0.4.22, AC8): the page shows the recipe as written; how many I cook is set where I cook, in Prepare it */}

@@ -4,6 +4,7 @@ import { enqueue } from "./metrics";
 export type LogEvent =
   | "adult_confirmed" // the welcome tap: 18 or older (Release A)
   | "account_delete" // Delete my account: done, data gone, stopped, or no answer
+  | "plate_portions" // DT356 (0.4.38): how many portions the plate or the recipe is for: data.n
   | "carry"          // How did it carry you?, 30 minutes after a meal: data.how = light | fine | heavy
   | "meal_photo"     // DT127 (0.2.108): a photo of the meal read onto the Plate: data.foods, data.unsure
   | "meal_photo_lost" // DT242 (0.3.96): the answer to a plate photo was lost twice; the card with Try again showed

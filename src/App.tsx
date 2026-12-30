@@ -155,6 +155,7 @@ const loggedLine = (d: Date): string => { const now = new Date(), y = new Date(n
   return d.toDateString() === now.toDateString() ? w("app.loggedAt", { time }) : d.toDateString() === y.toDateString() ? w("app.loggedForYesterday", { time }) : w("app.loggedForDay", { day: dateText(d, { weekday: "long", day: "numeric", month: "long" }), time }); };
 import { unseenFromCoach } from "./coachNotes";
 import { bringMealsHome, emptiedAway, opensOnPlate, placeDish, placeEaten, placeOwn, slotAhead, type MineMeal } from "./mealsOfMine";
+import { forOne, portionsOn } from "./forMany";
 import { startNew, together, undoNew, canTogether, setAside as plateAside, bringBack, endNotes, isDishAsIs, nameOfFoods, type Did, type InMeal, type KeptPlate } from "./onePlate";
 import { autoTitleOf, newPlateParts, plateOfRecipe, syncDraft, type Builder } from "./plateRecipe";
 import { foodsChanged, getRecipeAsk, mealsOf, setRecipeAsk } from "./recipeChange";
@@ -394,7 +395,7 @@ export default function App() {
     // DT379 (0.4.14): what Chef Mealan saw in a photo taken with a plate there, checked on the photo screen before it joins
     [photoCheck, setPhotoCheck] = useState<{ items: Ingredient[]; land: (items: Ingredient[]) => void } | null>(null),
     // 0.3.157 (DT308.11): the plate as it was when Ate it logged it, for Undo on Today
-    [ateBack, setAteBack] = useState<{ cardId: string; plate: Pick<PilotState, "items" | "title" | "portion" | "photo" | "course" | "savedPlate"> } | null>(null),
+    [ateBack, setAteBack] = useState<{ cardId: string; plate: Pick<PilotState, "items" | "title" | "portion" | "photo" | "course" | "savedPlate" | "plateFor" | "plateAt"> } | null>(null),
     // DT285 (0.3.139): the same photo already a meal of that day asks first
     [sameAsk, setSameAsk] = useState<import("./screens/api").SameAsk | null>(null),
     // DT212 v4 and DT214 v2 (0.3.53): Start cooking on a plate with foods asks first; a food scanned while cooking asks where it goes
@@ -796,9 +797,13 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [planned, state.plannedAt, state.cook?.inView, state.rb, state.aside]);
   // DT80: when a recipe changes what it makes, the meals planned from it follow
+  // DT356 (0.4.38): once, when I leave Recipe builder: + from 3 to 8 is one change of the recipe, and a meal in the plan that followed
+  // each tap was rounded at each of them (628 kcal became 942)
+  const inBuilder = !!state.rb;
   useEffect(() => {
+    if (inBuilder) return;
     setPlannedState((prev) => { const next = refreshPlanned(prev, state.meals); if (next !== prev) storePlanned(next); return next; });
-  }, [state.meals]);
+  }, [state.meals, inBuilder]);
   // DT78: eggs, bananas and apples on the Plate are whole ones, however they arrived (a recipe, a scan, grams typed)
   // A share of a batch recipe on the Plate (one slice, or sized for a meal) keeps its share, for the numbers; the whole recipe
   // and any meal of your own land on whole ones
@@ -1308,9 +1313,11 @@ export default function App() {
   useEffect(() => {
     if (!recordNow) return;
     // B187: read against the meal as it stands at the write, so a cook that ends in the same moment keeps its photos on it
-    if (followed(recordNow, state.items, state.title)) setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === recordNow.id ? followed(f, state.items, state.title) ?? f : f)) }));
+    // DT356 (0.4.38, AC3): the meal is one portion of the plate
+    const n = portionsOn(state), one = forOne(state.items, n);
+    if (followed(recordNow, one, state.title, n)) setState((s) => ({ ...s, feedback: s.feedback.map((f) => (f.id === recordNow.id ? followed(f, one, state.title, n) ?? f : f)) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [recordNow?.id, state.items, state.title]);
+  }, [recordNow?.id, state.items, state.title, state.plateFor, state.plateAt]);
   async function api(url: string, body?: unknown) {
     const res = await fetch(url, {
       method: body === undefined ? "GET" : "POST",
@@ -1501,7 +1508,7 @@ export default function App() {
   // DT206: the plate's start, kept with it; a plate from before 0.3.48 takes its photo's time, else now
   useEffect(() => {
     if (state.items.length && !state.plateAt) setState((s) => ({ ...s, plateAt: s.photo?.at ?? new Date().toISOString() }));
-    else if (!state.items.length && state.plateAt) setState((s) => ({ ...s, plateAt: undefined }));
+    else if (!state.items.length && state.plateAt) setState((s) => ({ ...s, plateAt: undefined, plateFor: undefined }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.items.length]);
   // a trip is over the day after its last day: its place goes off, its foods wait with it
@@ -2573,12 +2580,12 @@ export default function App() {
       if (earlier) { setSameAsk({ earlier, update: () => screenProps.ateNow(meal, slot, { ...x, same: earlier }), both: () => screenProps.ateNow(meal, slot, { ...x, same: "both" }) }); return false; }
       const into = x.same && x.same !== "both" ? x.same : null;
       const n = x.portions && x.portions >= 2 ? x.portions : x.half ? 2 : 1;
-      const part = (m: Meal, k: number): Meal => ({ ...m, before: undefined, id: uid(), items: m.items.map((i) => ({ ...i, grams: Math.round((i.grams * k) / n), est: undefined })), portion: Math.round(((m.portion ?? 0) * k) / n) });
+      const part = (m: Meal, k: number): Meal => ({ ...m, before: undefined, for: undefined, id: uid(), items: m.items.map((i) => ({ ...i, grams: Math.round((i.grams * k) / n), est: undefined })), portion: Math.round(((m.portion ?? 0) * k) / n) });
       // DT305: Half or Part of it on the read: the grams you ate of the whole, as one eaten meal
       const frac = x.part && x.part > 0 && x.part < 1 ? x.part : 1;
       const cardId = uid();
-      if (x.back && !into) setAteBack({ cardId, plate: structuredClone({ items: state.items, title: state.title, portion: state.portion, photo: state.photo, course: state.course, savedPlate: state.savedPlate }) });
-      const eaten = n > 1 ? part(meal, 1) : { ...meal, items: meal.items.map((i) => ({ ...i, grams: frac < 1 ? Math.max(1, Math.round(i.grams * frac)) : i.grams, est: undefined })), portion: frac < 1 ? Math.round((meal.portion ?? 0) * frac) : meal.portion };
+      if (x.back && !into) setAteBack({ cardId, plate: structuredClone({ items: state.items, title: state.title, portion: state.portion, photo: state.photo, course: state.course, savedPlate: state.savedPlate, plateFor: state.plateFor, plateAt: state.plateAt }) });
+      const eaten = n > 1 ? part(meal, 1) : { ...meal, ...(frac < 1 ? { for: undefined } : {}), items: meal.items.map((i) => ({ ...i, grams: frac < 1 ? Math.max(1, Math.round(i.grams * frac)) : i.grams, est: undefined })), portion: frac < 1 ? Math.round((meal.portion ?? 0) * frac) : meal.portion };
       setState((s) => ({ ...s,
         feedback: [...(into ? [] : [{ id: cardId, meal: structuredClone(eaten), status: "eaten" as const, taste: "", notes: "", createdAt: now, ...(slot ? { slot } : {}), ...(s.course ? { course: s.course } : {}), ...(x.photo ? { photo: x.photo, photos: [x.photo] } : {}), dayType: dayModeOf(personal) === "each" && day.type ? day.type : undefined, moment } as Feedback]),
           ...(n > 1 ? [{ id: uid(), meal: structuredClone({ ...part(meal, n - 1), title: x.portions ? (n - 1 === 1 ? w("app.otherPortion", { title: meal.title }) : w("app.otherPortions", { title: meal.title, n: n - 1 })) : w("app.otherHalf", { title: meal.title }) }), status: "prepared" as const, taste: "", notes: "", createdAt: now, ...(x.photo ? { photo: x.photo } : {}) } as Feedback] : []),

@@ -673,10 +673,6 @@
       "text": "Eigene schreiben",
       "checked": true
     },
-    "make.shrinkItToOnePortion": {
-      "text": "Auf eine Portion verkleinern",
-      "checked": true
-    },
     "make.readingYourPlate": {
       "text": "Ich lese deinen Teller.",
       "checked": true
@@ -1855,10 +1851,6 @@
     },
     "plate.alreadyAbout": {
       "text": "Dein Teller entspricht schon etwa {n} Portionen für {meal}: {kcal} kcal bei {lo} bis {hi} pro Portion. Durch Hinzufügen wird daraus keine einzelne Portion.",
-      "checked": true
-    },
-    "plate.makeItN": {
-      "text": "{n} Portion daraus machen|{n} Portionen daraus machen",
       "checked": true
     },
     "plate.couldNotRead": {
@@ -13541,18 +13533,6 @@
       "text": "Frag Chef Mealan nach einem Teller ohne Kochen",
       "checked": true
     },
-    "plate.makesPortionsTwo": {
-      "text": "{name} ergibt {n} Portionen. Eine ist auf dem Teller; die andere ist im Plan für {meal} morgen.",
-      "checked": true
-    },
-    "plate.makesPortions": {
-      "text": "{name} ergibt {n} Portionen. Eine ist auf dem Teller; die nächste ist im Plan für {meal} morgen.",
-      "checked": true
-    },
-    "plate.shrunk": {
-      "text": "Verkleinert auf eine Mahlzeit ({meal}): {kcal} kcal.",
-      "checked": true
-    },
     "plate.planningSlot": {
       "text": "Planung: {slot}",
       "checked": true
@@ -23885,10 +23865,6 @@
       "text": "Deine Zahl",
       "checked": true
     },
-    "rbuild.changeMakes": {
-      "text": "Ändern, wie viel es ergibt",
-      "checked": true
-    },
     "rbuild.inThisRecipe": {
       "text": "In diesem Rezept",
       "checked": true
@@ -24213,8 +24189,28 @@
       "text": "Zubereiten",
       "checked": true
     },
-    "plate.makesPortionsKept": {
-      "text": "{name} ergibt {n} Portionen. Eine ist auf dem Teller. Für {meal} morgen ist schon {title} geplant, und das bleibt.",
+    "plate.allPortions": {
+      "text": "Alle {n}|Alle {n}",
+      "checked": true
+    },
+    "plate.howManyPortions": {
+      "text": "Wie viele Portionen",
+      "checked": true
+    },
+    "plate.onePortionLess": {
+      "text": "Eine Portion weniger",
+      "checked": true
+    },
+    "plate.onePortionMore": {
+      "text": "Eine Portion mehr",
+      "checked": true
+    },
+    "plate.forNOver": {
+      "text": "{grams} g für {n} sind {each} g pro Portion. Eine Portion {food}: {min} bis {max} g.",
+      "checked": true
+    },
+    "plate.forNOverMeal": {
+      "text": "{grams} g für {n} sind {each} g pro Portion. Die Portion {food} für deine Mahlzeit: {min} bis {max} g.",
       "checked": true
     }
   }

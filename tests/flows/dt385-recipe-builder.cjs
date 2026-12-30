@@ -80,12 +80,12 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
     ok(await head(p) === "Recipe builder" && (await p.locator(".rb-steps").count()) === 1 && s.meals.some((m) => m.title === "Salmon rice"), "DT385 AC2: closed and opened, Recipe builder opens again with the recipe");
     if (!(await p.locator(".row-food").filter({ hasText: "Rice, cooked" }).count())) { await p.getByRole("button", { name: /Add foods/ }).first().click(); await sleep(500); }
     await addFood(p, "Rice, cooked"); await p.locator(".add-more-top button").first().click().catch(() => {}); await sleep(400);
-    const makes = (await p.locator(".rb-makes").innerText()).replace(/\s+/g, " ");
-    ok(/Makes \d+ /.test(makes) && /Chef Mealan's count, from the foods/.test(makes) && await p.locator(".rb-makes input").count() === 0 && await p.locator(".rb-makes-pen").count() === 1, "DT385 AC14: Makes is the last line under the foods, Chef Mealan's count with a pen, no box to type in: " + makes);
+    const PO = require("./portions.cjs"), makes = await PO.says(p); // changed by DT356 (0.4.38): Makes with its pen is the selector at the top of the PD block
+    ok(/^\d+ serving/.test(makes) && /Chef Mealan's count, from the foods/.test(makes) && await p.locator(".rb-makes, .rb-makes-pen").count() === 0, "DT385 AC14, DT356 AC1: how many servings stands on top, Chef Mealan's count, and nowhere else: " + makes);
     s = await st(p); made = s.meals.find((m) => m.title === "Salmon rice");
     ok(made.items.length === 2 && made.makes?.by === "chef", "DT385 AC2: every change after the first food is in My recipes, the Chef's count with it");
-    await p.locator(".rb-makes-pen").click(); await sleep(300); await p.locator(".rb-makes input").fill("3"); await p.locator(".rb-makes input").press("Enter"); await sleep(700);
-    ok(/Makes 3 /.test(await p.locator(".rb-makes").innerText()) && /Your count/.test(await p.locator(".rb-makes").innerText()), "DT385 AC14: the pen sets my count: Your count");
+    await PO.set(p, 3);
+    ok(await PO.says(p) === "3 servings, Your count", "DT385 AC14, DT356: + sets my count: Your count");
     await p.locator(".rb-add-steps").click(); await sleep(500);
     ok(await p.locator(".rb-steps .st-field").count() === 1 && await p.evaluate(() => document.activeElement?.classList.contains("st-field")), "DT385 AC18: Add steps opens the first row to type");
     ok(await p.locator(".rb-steps .st-field").first().getAttribute("data-placeholder") === "Write the first step.", "DT385 AC14: an empty step field says Write the first step.");
@@ -245,7 +245,7 @@ const myPlate = [it("p1", salmon, 150), it("p2", rice, 200)];
       ({ ctx, p } = await open("/plate", { lang, width: 360, plate: myPlate }));
       ok(await fits(p, ".recipe-row, .recipe-row *, .step-head p"), `DT385 AC9: ${lang}, the Recipe row and the purpose line fit at 360 px`);
       await p.locator(".recipe-row-go").click(); await sleep(1200);
-      ok(await fits(p, ".rb-steps, .rb-steps *, .rb-makes, .rb-makes *, .rb-done-row, .rb-done-row *, .search-strong"), `DT385 AC9: ${lang}, Recipe builder's new rows fit at 360 px`);
+      ok(await fits(p, ".rb-steps, .rb-steps *, .portions, .portions *, .portions-count, .rb-done-row, .rb-done-row *, .search-strong"), `DT385 AC9: ${lang}, Recipe builder's new rows fit at 360 px`);
       await shot(p, `9-${lang}`);
       await ctx.close();
     }

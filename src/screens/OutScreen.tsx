@@ -1,3 +1,4 @@
+import { forOne, portionsOn } from "../forMany";
 import { carryReads } from "../carry";
 import { w, wn, wordV, dateV, mealV, mealName, type Val } from "../words";
 import type { Lang } from "../lang";
@@ -77,7 +78,9 @@ export function OutScreen(p: AppApi & { toPlate: () => void; close: () => void; 
   const tWhen = trainingWhen(training);
   const numbers = p.numbersFor(planDay);
   const rec = dayRecord(slots, p.planned[ymd(new Date())], dayLog(state.feedback, new Date()).logged, ymd(new Date()));
-  const plateT = aggregate(state.items); const platePd = density(plateT.protein, plateT.calories);
+  // DT356 (0.4.38): what I ask about is my meal, one portion of the plate
+  const plateOne = forOne(state.items, portionsOn(state));
+  const plateT = aggregate(plateOne); const platePd = density(plateT.protein, plateT.calories);
   // DT93: the meal the plate is for, by the clock: for the chips and the first question from the Plate
   const mealSlot = (() => { const m = new Date().getHours() * 60 + new Date().getMinutes(); const sl = slots.find((x) => { const [h, mi] = x.time.split(":").map(Number); return h * 60 + mi + 90 >= m; }) ?? slots[slots.length - 1]; return sl?.name ?? "meal"; })();
   const mealV1 = mealV(mealSlot, true);
@@ -156,8 +159,8 @@ export function OutScreen(p: AppApi & { toPlate: () => void; close: () => void; 
   useEffect(() => { if (p.ask && typeof p.ask === "object") { const q = p.ask.q; p.clearAsk(); void ask(q); } }, [p.ask]); // eslint-disable-line react-hooks/exhaustive-deps
   // DT93 (0.2.88): Ask Chef Mealan from the Plate: the plate goes in the first question, asked at once
   // DT105 (0.2.92): an ingredient on the plate: ask for a dish around it
-  useEffect(() => { if (p.ask === "around") { p.clearAsk(); void ask(plateQuestion(w("out.dishAroundMyPlate", { meal: mealV1 }), state.items.map((i) => `${Math.round(i.grams)} g ${i.food.name}`))); } }, [p.ask]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (p.ask === "plate") { p.clearAsk(); void ask(plateQuestion(w("out.changeMyPlateSoItMakes", { meal: mealV1 }), state.items.map((i) => `${Math.round(i.grams)} g ${i.food.name}`))); } }, [p.ask]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (p.ask === "around") { p.clearAsk(); void ask(plateQuestion(w("out.dishAroundMyPlate", { meal: mealV1 }), plateOne.map((i) => `${Math.round(i.grams)} g ${i.food.name}`))); } }, [p.ask]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (p.ask === "plate") { p.clearAsk(); void ask(plateQuestion(w("out.changeMyPlateSoItMakes", { meal: mealV1 }), plateOne.map((i) => `${Math.round(i.grams)} g ${i.food.name}`))); } }, [p.ask]); // eslint-disable-line react-hooks/exhaustive-deps
   // the mic (0.2.4): the browser's own speech recognition, when it has one; the words land in the field
   const Speech = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
   const [listening, setListening] = useState(false);
@@ -212,8 +215,8 @@ export function OutScreen(p: AppApi & { toPlate: () => void; close: () => void; 
   async function answerHere(msg: string, it: ReturnType<typeof intentOf>) {
     const you: Turn = { role: "you", text: msg };
     if (it.kind === "plate") {
-      const t = aggregate(state.items);
-      say(you, { role: "mealan", tag: "plate", text: plateAnswer(state.items.map((i) => ({ name: i.food.name, grams: i.grams })), { kcal: t.calories ?? 0, protein: t.protein ?? 0, pd: platePd !== null ? pdText(platePd) : null }, pdRef !== null ? pdVal(pdRef) : null) });
+      const t = aggregate(plateOne);
+      say(you, { role: "mealan", tag: "plate", text: plateAnswer(plateOne.map((i) => ({ name: i.food.name, grams: i.grams })), { kcal: t.calories ?? 0, protein: t.protein ?? 0, pd: platePd !== null ? pdText(platePd) : null }, pdRef !== null ? pdVal(pdRef) : null) });
       return;
     }
     if (it.kind === "day") {
@@ -303,7 +306,7 @@ export function OutScreen(p: AppApi & { toPlate: () => void; close: () => void; 
           kind: p.kind,
           // DT147 (0.2.128): the work hours, so advice on when to eat and train fits them
           work: workHoursOf(lifestyle),
-          plate: p.tab === "journey" || /\bplate\b/i.test(msg) ? state.items.map((i) => ({ name: i.food.name, grams: i.grams, calories: i.food.calories, protein: i.food.protein })) : [],
+          plate: p.tab === "journey" || /\bplate\b/i.test(msg) ? plateOne.map((i) => ({ name: i.food.name, grams: i.grams, calories: i.food.calories, protein: i.food.protein })) : [],
           today: dayRows().map((r) => ({ slot: r.name, time: r.time, meal: r.meal, kcal: r.kcal, state: r.state })),
           left: (() => { const d = p.numbersFor(new Date()); return d ? { kcal: Math.round(d.kcal - rec.kcal), protein: Math.round(d.protein - rec.protein) } : null; })(),
           goal: p.goal?.band,

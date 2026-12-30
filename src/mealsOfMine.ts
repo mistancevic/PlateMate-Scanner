@@ -19,17 +19,19 @@ import { hasSteps } from "./recipeMark";
 import { optAt } from "./parts";
 import { ownPhotosOf } from "./covers";
 import { isLooseRef } from "./photos";
+import { forOf, portionsOn, wholeOf, withPortions } from "./forMany";
 
 const data = (x: unknown): x is string => typeof x === "string" && x.startsWith("data:");
 export const isMineMeal = (m: Meal) => !m.from && !m.memberOf;
 // where the meal is, so a tap opens it as itself: on the Plate now; in a slot still to come; eaten; put aside with foods that have no
 // grams; taken out of its slot
 export type MealFrom = { is: "plate" } | { is: "slot"; date: string; slotId: string } | { is: "eaten" } | { is: "later"; id: string } | { is: "out"; ids: string[] };
-export type MineMeal = MealDish & { from: MealFrom; items: Ingredient[]; at: string; photo?: string };
+// n0: the plate it lies on is for that many portions (DT356)
+export type MineMeal = MealDish & { from: MealFrom; items: Ingredient[]; at: string; photo?: string; n0?: number };
 
 const weight = (items: Ingredient[]) => items.reduce((n, i) => n + (i.grams > 0 ? i.grams : 0), 0);
 const plateTitle = (s: Pick<PlateSnap, "title" | "items">) => (s.title && s.title !== "DaaM" ? s.title.trim() : "") || autoTitleOf(s.items ?? []);
-const plateMeal = (title: string, items: Ingredient[], at: string): Meal => ({ id: "", title, items, portion: weight(items), savedAt: at });
+const plateMeal = (title: string, items: Ingredient[], at: string, n = 1): Meal => ({ id: "", title, items, portion: n > 1 ? Math.max(1, Math.round(weight(items) / n)) : weight(items), savedAt: at, ...(n > 1 ? { makes: { n, unit: "portions", by: "plate" as const } } : {}) });
 
 // every meal of mine that is no item of my recipes yet, one for each dish. today: from which day on a slot is still to come
 export function mealsOfMine(s: PilotState, planned: Planned, today: string): MineMeal[] {
@@ -40,7 +42,7 @@ export function mealsOfMine(s: PilotState, planned: Planned, today: string): Min
   const add = (key: string, x: Omit<MineMeal, "key" | "recipe" | "hasRecipe" | "cards" | "n" | "last"> & Partial<MineMeal>) => {
     const had = out.get(key);
     if (had) { if (x.from.is === "out" && had.from.is === "out") had.from.ids.push(...x.from.ids); if (!had.photo && x.photo) had.photo = x.photo; if (x.at > had.at) had.at = x.at; if (!had.cards.length && x.cards?.length) { had.cards = x.cards; had.n = x.cards.length; had.last = x.last!; } return; }
-    const recipe = x.recipe !== undefined ? x.recipe : itemOf(key), last = x.last ?? ({ id: "", meal: plateMeal(x.title, x.items, x.at), status: "suggested", taste: "", notes: "", createdAt: x.at } as unknown as Feedback);
+    const recipe = x.recipe !== undefined ? x.recipe : itemOf(key), last = x.last ?? ({ id: "", meal: plateMeal(x.title, x.items, x.at, x.n0), status: "suggested", taste: "", notes: "", createdAt: x.at } as unknown as Feedback);
     out.set(key, { ...x, key, cards: x.cards ?? [], n: x.cards?.length ?? 0, last, recipe, hasRecipe: Boolean(recipe && hasSteps(recipe)) } as MineMeal);
   };
   // on the Plate now, unless it is a recipe of mine as it stands, or a meal of my day (that one is read below)
@@ -48,7 +50,7 @@ export function mealsOfMine(s: PilotState, planned: Planned, today: string): Min
   if (free?.items?.length && weight(free.items) > 0 && !free.plannedAt && !free.recorded) {
     const plate = withSnap(s, free);
     if (!plateStands(plate)) { const title = plateTitle(free), ph = [free.platePhoto, free.photo && free.photo.who !== "idea" ? free.photo.image : undefined].find(data);
-      add(dishKey({ title, items: free.items }), { title, items: free.items, at: free.plateAt ?? new Date().toISOString(), from: { is: "plate" }, ...(ph ? { photo: ph } : {}) }); }
+      add(dishKey({ title, items: free.items }), { title, items: free.items, at: free.plateAt ?? new Date().toISOString(), from: { is: "plate" }, n0: portionsOn(free), ...(ph ? { photo: ph } : {}) }); }
   }
   // in a slot still to come: a meal I put together (a recipe stands as itself, Chef Mealan's and the coach's meals are theirs)
   for (const date of Object.keys(planned).filter((d) => d >= today).sort()) for (const [slotId, m] of Object.entries(planned[date] ?? {})) {
@@ -59,7 +61,7 @@ export function mealsOfMine(s: PilotState, planned: Planned, today: string): Min
   // what I ate
   for (const d of dishesOf(s.feedback, s.meals)) add(d.key, { ...d, recipe: d.recipe ?? itemOf(d.key), items: d.last.meal.items, at: d.last.createdAt, from: { is: "eaten" }, photo: d.cards.find((c) => Boolean(c.photo))?.photo });
   // put aside by 0.4.27 with foods that have no grams yet (every other plate is an item of my recipes from the first opening on)
-  for (const x of s.later ?? []) if (x.kind === "plate" && x.plate?.items?.length) { const title = plateTitle(x.plate); add(dishKey({ title, items: x.plate.items }), { title, items: x.plate.items, at: x.at, from: { is: "later", id: x.id }, photo: [x.plate.platePhoto, x.plate.photo?.image].find(data) }); }
+  for (const x of s.later ?? []) if (x.kind === "plate" && x.plate?.items?.length) { const title = plateTitle(x.plate); add(dishKey({ title, items: x.plate.items }), { title, items: x.plate.items, at: x.at, from: { is: "later", id: x.id }, n0: portionsOn(x.plate), photo: [x.plate.platePhoto, x.plate.photo?.image].find(data) }); }
   // taken out of its slot: it is kept, in no slot (B186)
   for (const f of s.feedback) if (f.status === "not-used" && f.outOf && !f.gave && f.meal?.items?.length && weight(f.meal.items) > 0 && !(f.recipeId && s.meals.some((m) => m.id === f.recipeId))) add(dishKey(f.meal), { title: f.meal.title, items: f.meal.items, at: f.createdAt, from: { is: "out", ids: [f.id] }, ...(f.photo ? { photo: f.photo } : {}) });
   return [...out.values()];
@@ -76,28 +78,31 @@ export function slotAhead(m: Meal, planned: Planned, today: string): { date: str
 
 // ---- a tap on a meal opens it on the Plate ----
 // a pot of several portions, as it says or by its weight
-const isPot = (m: Meal) => servingsOf(m) > 1;
+// DT356: my plate for 6 portions, with no steps, is no pot of a recipe: it opens on the Plate as I left it, with my number
+const isPot = (m: Meal) => servingsOf(m) > 1 && m.makes?.by !== "plate";
 // a meal of my recipes with no steps opens on the Plate as I left it. One with a page of its own (shared, published, cooked, an idea,
 // from others, read from a link, or a pot that makes several, with what the plan takes of it) keeps its page
 export const opensOnPlate = (m: Meal) => isMineMeal(m) && !hasSteps(m) && !isPot(m) && !m.publish && !m.members && !m.idea && !m.cookedAt && !m.source;
 // the meal on the Plate, with its photo. of says what it is, so leaving it makes nothing new
-export function placeMeal(s: PilotState, x: { title: string; items: Ingredient[]; photo?: string | null; of?: PilotState["ofMeal"] }): PilotState {
+// n: it is for that many portions, and items are the foods for all of them (DT356)
+export function placeMeal(s: PilotState, x: { title: string; items: Ingredient[]; photo?: string | null; of?: PilotState["ofMeal"]; n?: number }): PilotState {
   const items = structuredClone(x.items).map((i) => ({ ...i, est: undefined, locked: i.dish ? i.locked : false }));
   const title = x.title === autoTitleOf(items) ? "" : x.title;
-  return { ...withSnap(s, { ...EMPTY_PLATE, items, title, ...(data(x.photo) ? { platePhoto: x.photo } : {}), ...(x.of ? { ofMeal: x.of } : {}) }) };
+  const put = withSnap(s, { ...EMPTY_PLATE, items, title, ...(data(x.photo) ? { platePhoto: x.photo } : {}), ...(x.of ? { ofMeal: x.of } : {}) });
+  return x.n && x.n > 1 ? withPortions(put, x.n, new Date().toISOString()) : put;
 }
-export const placeOwn = (s: PilotState, m: Meal): PilotState => ({ ...placeMeal(s, { title: m.title, items: m.items, photo: ownPhotosOf(m)[0], of: { id: m.id } }),
+export const placeOwn = (s: PilotState, m: Meal): PilotState => ({ ...placeMeal(s, { title: m.title, items: m.items, photo: ownPhotosOf(m)[0], of: { id: m.id }, ...(m.makes?.by === "plate" ? { n: m.makes.n } : {}) }),
   // a picture drawn by Chef Mealan stays with the tile, where it says so. Its optional foods in their parts, and the herbs and spices it was written with
   ...(m.optional?.length ? { optional: optAt(m.optional, 1, () => crypto.randomUUID()) } : {}), ...(m.cooking?.length ? { cooking: m.cooking, cookingFor: m.items.filter((i) => !i.optional).map((i) => i.food.id) } : {}) });
 export const placeDish = (s: PilotState, d: MineMeal | MealDish, newId: () => string): PilotState => {
   const from = "from" in d ? d.from : null, meal = d.last.meal;
-  return placeMeal(s, { title: d.title, items: meal.items.map((i) => ({ ...i, id: newId() })), photo: ("photo" in d ? d.photo : undefined) ?? d.cards.find((c) => c.photo)?.photo, of: { dish: d.key, ...(from?.is === "out" ? { out: [...from.ids] } : {}) } });
+  return placeMeal(s, { title: d.title, n: forOf(meal), items: wholeOf(meal).map((i) => ({ ...i, id: newId() })), photo: ("photo" in d ? d.photo : undefined) ?? d.cards.find((c) => c.photo)?.photo, of: { dish: d.key, ...(from?.is === "out" ? { out: [...from.ids] } : {}) } });
 };
 // a meal I ate, on the Plate as itself, in its slot: a change goes into that meal (DT246)
 export function placeEaten(s: PilotState, cardId: string, dayOf: (iso: string) => string): PilotState {
   const c = s.feedback.find((f) => f.id === cardId && f.status === "eaten"); if (!c) return s;
-  const n = placeMeal(s, { title: c.meal.title, items: c.meal.items, photo: c.photo, of: { eaten: true } });
-  return { ...n, title: c.meal.title, plateAt: c.createdAt, plateAsked: c.createdAt, recorded: { cardId: c.id, date: c.slot?.date ?? dayOf(c.createdAt), slot: c.slot?.name ?? null, at: c.createdAt, live: true }, ...(c.course ? { course: c.course } : {}) };
+  const n = placeMeal(s, { title: c.meal.title, items: wholeOf(c.meal), photo: c.photo, of: { eaten: true } });
+  return { ...n, title: c.meal.title, ...(forOf(c.meal) > 1 ? { plateFor: { n: forOf(c.meal), at: c.createdAt } } : {}), plateAt: c.createdAt, plateAsked: c.createdAt, recorded: { cardId: c.id, date: c.slot?.date ?? dayOf(c.createdAt), slot: c.slot?.name ?? null, at: c.createdAt, live: true }, ...(c.course ? { course: c.course } : {}) };
 }
 
 // ---- data first: what 0.4.27 kept elsewhere ----
