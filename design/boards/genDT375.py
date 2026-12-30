@@ -19,6 +19,7 @@ t.card(tk["title"], [
   ("The card of the meal", "<b>It says one thing: Planned, Cooking now or Cooked.</b> No button. A tap opens the page, and Prepare it is there."),
   ("One word", "Prepare it starts the cook and opens it again where I left off. Go on goes."),
   ("Design rule D15: proposed change", "Today: the photo sits right under the title and its line, before anything else.<br><b>New: on the page of a planned meal the Plan block comes first, then the photo. (DT375.)</b>"),
+  ("Design rule D18: proposed, new", "<b>The ✕ of a meal's card stands in its top right corner, 44 px, beside the time. The line of numbers has the full width. One card on Today, in the Plan and in the sheet Plan it.</b>"),
   ("Product model", "No change. R3: with steps the button is Prepare it. R9: a meal counts once its time has passed. R1: On paper until I cook it."),
   ("New words", "Cooked, on the card and in the block. The other words are in the app."),
   ("What goes away", "The button Go on in Today's card."),
@@ -35,7 +36,7 @@ y = t.row(y, 1, "I cook my lunch", "", [
   ("f", "w-1f", "The meal's page, after Cooked", "now", "Not cooked yet, it says.")], [])
 y = t.band(y, "New: from the meal to the cook, and back", N)
 y = t.row(y, 2, "I start, and I stop in the middle", "", [
-  ("a", "n-2a", "Today", "same", "Tap Lentil soup."),
+  ("a", "n-2a", "Today", "new", "The ✕ stands in the corner, the numbers fit on one line. Tap Lentil soup."),
   ("b", "n-2b", "The meal's page", "new", "The Plan block is on top. Tap Prepare it, in words like Plan it."),
   ("c", "n-2c", "Prepare it", "same", "Get it ready, then the steps."),
   ("d", "n-2d", "Step 2", "same", "Tap Close."),
@@ -46,7 +47,7 @@ y = t.row(y, 3, "I go on, and I finish", "", [
   ("b", "n-3b", "The end", "same", "Tap Cooked."),
   ("c", "n-3c", "Today", "new", "Cooked. It counts at 13:45, as every planned meal. Tap it."),
   ("d", "n-3d", "The meal's page", "new", "Cooked, no Prepare it in the block. The recipe is From the kitchen now."),
-  ("e", "n-3e", "Today, 13:50", "same", "The time has passed: it counts, with the green tick.")], [])
+  ("e", "n-3e", "Today, 13:50", "new", "The time has passed: it counts, with the green tick, as today. New is only the place of the ✕.")], [])
 y = t.row(y, 4, "On Sunday I cook Monday's lunch", "", [
   ("a", "n-4a", "The Plan, Monday", "same", "Tap Lentil soup."),
   ("b", "n-4b", "The meal's page", "new", "The same block, with Monday's day. Tap Prepare it."),
@@ -61,9 +62,14 @@ D = t.X(3) - t.X(0); GN.SX += D
 y = max(y, t.row(ROW, 6, "Languages, 360 px", "", [
   ("a", "n-6a", "Deutsch", "new", "Nothing is cut."),
   ("b", "n-6b", "Srpski", "new", "Nothing is cut.")], [])); GN.SX -= D
+y = t.row(y, 7, "The ✕ in the corner, on every card of a meal", "", [
+  ("a", "n-7a", "The Plan, today", "new", "The same card, the same corner."),
+  ("b", "n-7b", "The sheet Plan it", "new", "Here too."),
+  ("c", "n-7c", "Deutsch, 360 px", "new", "On a small phone the longer words still take two lines. Nothing is cut."),
+  ("d", "n-7d", "Srpski, 360 px", "new", "The same.")], [])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1300")) + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One release, planned as 0.4.36.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "DT375 " + tk["title"],
-  "One topic. Drawn on 29 December 2026 on main 0.4.35. Every picture is the real app; what is new is set in. Checks: Full.",
+  "One topic. Drawn on 29 and 30 December 2026 on main 0.4.35. Every picture is the real app; what is new is set in. Checks: Full.",
   W, end + 20, legend("Left: the rule. Right: as it is, then new. Bottom: the criteria."))
