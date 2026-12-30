@@ -18,7 +18,7 @@
   {
    "id": "AC3",
    "title": "One table",
-   "text": "Given I set 6, when I tap the letters, then Nutrition opens in the block with 1, all 6, and % day on the Plate or 100 g in a recipe (2c, 3e); a second tap closes it; at 1 there is no column All"
+   "text": "Given I set 6, when I tap the letters, then Nutrition opens in the block; its first row says Portions, 1, 6 and % day on the Plate, or Servings, 1, 6 and 100 g in a recipe, on one line in every language (2c, 3e, 6b, 6d); a second tap closes it; at 1 there is no second column of portions"
   },
   {
    "id": "AC4",
@@ -88,6 +88,7 @@
   "Coach Milan, 30 December, 20:48: no button for one portion, − and + are there.",
   "Coach Milan, 30 December, 20:54: the selector at 1 and a line with 3 confuse; and the PD block has the nutrition already. So the app writes no number beside the selector, and Portions stands in the PD block.",
   "Coach Milan, 30 December, 21:07: Per 100 kcal is another screen in the screen and chaotic; in Recipe builder the selector belongs on top of the PD block too; the recipe page's Nutrition is the better view, maybe at the cost of space. So: one selector, one table, closed until I open it.",
+  "Coach Milan, 30 December, 21:20: 1 portion was spread in two rows. Portions is the heading of the row, the columns are 1, 6 and % day. The weight has a row of its own.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
   "Grams in By part stay DT406.",
   "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."

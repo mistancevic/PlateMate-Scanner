@@ -18,14 +18,14 @@ t.card(tk["title"], [
   ("The case", "<b>I am on the Plate to calculate PD and nutrition. I do not want to make a recipe for that.</b>"),
   ("One selector, one place", "<b>The top right of the PD block: − 1 portion +. The same on the Plate (2a) and in Recipe builder (3b).</b> Nothing stands under the foods for it any more."),
   ("One and all", "<b>From 2 up the blue card shows two columns: 1 and All 6.</b> On the recipe page too (3d)."),
-  ("One table", "<b>The recipe page's Nutrition, because it reads better. It costs no space: it is closed, and the letters open it, on the Plate (2c), in Recipe builder and on the recipe page (3e).</b> On the Plate it has no box of its own.<br>The last column is what the page is for: % day on the Plate, 100 g in a recipe."),
+  ("One table", "<b>The recipe page's Nutrition, because it reads better. It costs no space: it is closed, and the letters open it, on the Plate (2c), in Recipe builder and on the recipe page (3e).</b> On the Plate it has no box of its own.<br>Portions is the heading of the first row, so the columns are only numbers: 1, 6 and the last one. The last column is what the page is for: % day on the Plate, 100 g in a recipe."),
   ("The letters", "Each stands before its name, F Fat, and one line says what they mean. So Per 100 kcal has no screen of its own."),
   ("One number", "The selector is my number. The app writes no other number beside it. It starts at 1."),
   ("What counts", "<b>One portion.</b> My lunch in Today and the Plan, and I ate it, count one portion. The foods keep the grams for all."),
   ("The red lines", "They judge one portion: the amount divided by my number, on the Plate and in Recipe builder. At 1 they are as today; when I tap + they go as soon as the amount is fine for one."),
   ("A recipe is my choice", "The Recipe block stays as it is. When I use it, the recipe takes my 6."),
   ("Product model 3.16: proposed text", "Row Table, Meal, on the Plate. Today: My portion, my numbers.<br><b>New: My portion, my numbers. A plate can hold food for several portions: I say how many, I see the numbers for one and for all, and one portion counts as my meal.</b>"),
-  ("New words", "1 portion, 6 portions. All 6. % day.<br>more than one lunch, in place of: not a lunch yet, when the plate is over a lunch.<br>A capital letter: as my day needs. With +: more. Small: less. With -: close to none.<br>360 g for 6 is 60 g each. A portion of casein protein is 20 to 40 g."),
+  ("New words", "1 portion, 6 portions. All 6. Portions, Servings. % day.<br>more than one lunch, in place of: not a lunch yet, when the plate is over a lunch.<br>A capital letter: as my day needs. With +: more. Small: less. With -: close to none.<br>360 g for 6 is 60 g each. A portion of casein protein is 20 to 40 g."),
   ("What goes away", "1. Chef Mealan's card with three buttons, for a plate like this: Make it 3 portions, Shrink it to one portion, Keep it as it is.<br>2. The table Against your planned day: its columns kcal and % plate.<br>3. Per 100 kcal, with its sentences.<br>4. Makes with its pen under the foods of Recipe builder: it is the selector now. Its line For your goal stands at the end of the table.<br>5. The second table at the end of my recipe page: it is the one that opens in the PD block, with By part."),
 ])
 y = 30
@@ -40,7 +40,7 @@ y = t.band(y, "New", N)
 y = t.row(y, 2, "I say 6, on the Plate", "", [
   ("a", "n-2a", "The Plate, lunch", "new", "− 1 portion + is in the PD block. Tap + five times."),
   ("b", "n-2b", "The Plate", "new", "1 and All 6 in the blue card. Tap the letters."),
-  ("c", "n-2c", "The numbers, open", "new", "One table, no box. 1 portion, all 6, % of my day."),
+  ("c", "n-2c", "The numbers, open", "new", "One table, no box. Portions: 1, 6, % day."),
   ("d", "n-2d", "The foods", "new", "No food is red. Nothing new under them."),
   ("e", "n-2e", "Today", "new", "Lunch counts one portion, with no recipe made.")], [])
 y = t.row(y, 3, "Only if I want it: a recipe", "", [
