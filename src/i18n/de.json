@@ -24212,6 +24212,10 @@
     "recipe.prepareIt": {
       "text": "Zubereiten",
       "checked": true
+    },
+    "plate.makesPortionsKept": {
+      "text": "{name} ergibt {n} Portionen. Eine ist auf dem Teller. Für {meal} morgen ist schon {title} geplant, und das bleibt.",
+      "checked": true
     }
   }
 }

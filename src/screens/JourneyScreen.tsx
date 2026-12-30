@@ -45,7 +45,7 @@ import { nutritionGate, dayGate, sizeOf, type GateLine, type GateWay } from "../
 import { jobOf } from "../foodjob";
 import { WaitSteps, type WaitStep } from "../components/WaitSteps";
 import { aggregate, density, uid, solveIngredient, servingLabel, recipesToAdd, joinAsDish } from "../pilot";
-import { fromMeal, plannedPortion, withDish, type PlannedMeal } from "../planned";
+import { fromMeal, holdsMeal, plannedPortion, withDish, type PlannedMeal } from "../planned";
 import { showPlanOn } from "./PlanScreen";
 import { plateEnd } from "./PlateEnd";
 import type { Meal, Food, Ingredient, PlateOpt, StepMark, Feedback } from "../pilot";
@@ -1586,7 +1586,10 @@ export function JourneyScreen(p: AppApi) {
     const one = items.map((i) => ({ ...i, grams: Math.round(i.grams / bigN) }));
     setState((s) => ({ ...s, meals: [meal, ...s.meals], items: one, title: name, portion: null, fromRecipe: meal.id, recipeFoods: whole.filter((i) => !i.optional).map((i) => i.food.id) }));
     setPmode("sized");
-    if (mealSlot) { const d = new Date(); d.setDate(d.getDate() + 1); p.fill(ymd(d), mealSlot.id, fromMeal(meal, "mine")); }
+    // B190 (0.4.37, board Stories357): a meal planned for tomorrow stays, and the message says so
+    const d = new Date(); d.setDate(d.getDate() + 1); const held = mealSlot ? p.planned[ymd(d)]?.[mealSlot.id] : null;
+    if (holdsMeal(held)) { notify(w("plate.makesPortionsKept", { name, n: bigN, meal: mealW, title: held.title })); return; }
+    if (mealSlot) p.fill(ymd(d), mealSlot.id, fromMeal(meal, "mine"));
     notify(w(bigN === 2 ? "plate.makesPortionsTwo" : "plate.makesPortions", { name, n: bigN, meal: mealW }));
   };
   // Shrink it to one: every amount scaled into the meal's range, each food within its portion; a counted food on whole pieces

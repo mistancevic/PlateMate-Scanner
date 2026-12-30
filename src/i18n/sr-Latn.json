@@ -24212,6 +24212,10 @@
     "recipe.prepareIt": {
       "text": "Pripremi",
       "checked": true
+    },
+    "plate.makesPortionsKept": {
+      "text": "{name} daje više porcija: {n}. Jedna je na tanjiru. Za sutrašnji obrok ({meal}) već je planirano: {title}. To ostaje.",
+      "checked": true
     }
   }
 }

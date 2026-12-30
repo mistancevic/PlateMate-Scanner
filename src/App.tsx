@@ -124,7 +124,7 @@ import { coachDemoOn } from "./coachDemo";
 const roleOf = (r: unknown): "coach" | undefined => (r === "coach" || r === "superadmin" ? "coach" : undefined);
 const isAdminRole = (r: unknown) => r === "superadmin";
 import { getCoachLocal, setCoachLocal, notesOf, checkinOf, type CoachLocal, type CoachNote } from "./coachNotes";
-import { getPlanned, refreshPlanned, storePlanned, withPlanned, plannedPortion, fromMeal, dishTitle, type Planned, type PlannedMeal } from "./planned";
+import { getPlanned, refreshPlanned, storePlanned, withPlanned, joinSlot, plannedPortion, fromMeal, dishTitle, type Planned, type PlannedMeal } from "./planned";
 import type { Filling } from "./screens/api";
 import { getPersonal, setPersonal as storePersonal, calculate, canCalculate, getDay, withDated, DAY_TYPES, macroSplit, dayModeOf, ownDayNumbers, dayName as dayNameOf, withTarget, lifestyleOf, dayFor, type Personal, type DayType, type Day, type NextGoal } from "./personal";
 import { MenuScreen } from "./screens/MenuScreen";
@@ -2652,7 +2652,7 @@ export default function App() {
     saveIdea: (meal: Meal, photo: string | null, slot?: { date: string; slotId: string } | null) => {
       const m: Meal = { ...meal, items: meal.items.map((i) => ({ ...i, est: undefined })), steps: meal.steps ?? [], idea: { at: new Date().toISOString(), from: "photo" }, ...(photo ? { ...withRecipePhotos([photo]), foreignPhotos: [sig(photo)] } : {}) };
       setState((s) => ({ ...s, meals: [m, ...s.meals], items: [], portion: null, title: "", photo: undefined }));
-      if (slot) setPlannedState((prev) => { const next = withPlanned(prev, slot.date, slot.slotId, fromMeal(m, "mine")); storePlanned(next); return next; });
+      if (slot) setPlannedState((prev) => { const next = withPlanned(prev, slot.date, slot.slotId, joinSlot(prev[slot.date]?.[slot.slotId], fromMeal(m, "mine"))); storePlanned(next); return next; }); // B190: next to a meal planned there
       log("meal_photo_idea", { plan: Boolean(slot) });
       setStep("in");
       setLanding({ id: m.id, line: slot ? w("app.anIdeaFromAPhoto") : w("app.anIdeaFromAPhoto2"), quiet: false }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes");

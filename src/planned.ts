@@ -130,6 +130,11 @@ export function withDish(was: PlannedMeal, add: PlannedMeal): PlannedMeal {
   const all = [...prev, oneDish(add)];
   return ofDishes(all.map((x) => x.d), all.flatMap((x) => x.items));
 }
+// B190 (0.4.37, board Stories357): does a slot hold a meal of mine that is still ahead? Then no button of the app writes over it.
+// A slot I skipped is free to take; a meal already eaten has its record in my meals, so the plan's entry is not all there is of it
+export const holdsMeal = (m: PlannedMeal | null | undefined): m is PlannedMeal => !!m && !m.skipped && (!m.settled || m.settled === "other");
+// one more meal for a slot: next to the one that stands there, as one more dish, or on its own when the slot is free
+export const joinSlot = (held: PlannedMeal | null | undefined, m: PlannedMeal): PlannedMeal => (holdsMeal(held) ? withDish(held, m) : m);
 // a dish taken out again; with one dish left the meal is that dish, as a meal planned on its own
 export function withoutDish(m: PlannedMeal, k: number): PlannedMeal | null {
   const ds = m.dishes ?? []; if (!ds[k]) return m;
