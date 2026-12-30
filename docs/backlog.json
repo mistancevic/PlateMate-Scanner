@@ -568,14 +568,14 @@
       "id": "DT356",
       "title": "A plate for more than one portion",
       "epic": "plate",
-      "state": "next",
+      "state": "progress",
       "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: he wanted 6 pieces and got 3, and could set 6 only in Recipe builder; red lines under the foods said each amount is over a portion, though it was food for several portions. | Coach Milan 27 November 2026, 16:01, on the DT312 board: we need to distinguish between the meal and the portion in the warning messages for the listed foods; on a plate I am creating, or with a recipe that came from another place, the message may be misleading. 16:08: yes, a ticket in Next. Found in main 0.3.200: the warnings (src/gates.ts, gateOn in src/screens/JourneyScreen.tsx) are off while the plate is a recipe as opened; any other plate is judged as one meal and the words say this meal with its grams (More than half of this meal's energy is fat: 58 percent, 30 g), also for a whole recipe I changed, a new dish that makes several servings (asked only at the end, It makes more than one), and a recipe from a member or a link once it is changed. The shares (fat, supplement protein, carbs) are the same for the whole and for one serving; the word meal, the grams and the size check (sizeOf, against one of my meals) are not. Proposed: the warning names what it judges, this recipe with its servings or my portion (nutrition rule N17), and a new dish can say on the Plate how many servings it makes. After DT312. Not drawn.",
       "open": [
         "Drawn 30 December 2026 on main 0.4.36 (Stories358), Coach Milan, 09:29: Yes to the order. Over the foods Chef Mealan asks how many I make; Make a recipe puts all the food into the recipe with my number and leaves one portion on the Plate; the red lines judge one portion. Proposes product model 3.16 (row Table). 13 criteria, checks Full, planned as 0.4.38. No Go yet.",
         "30 December 2026: his test came in as DT404 for an hour and is part of this ticket now; the number DT404 is not used again. Not drawn. No Go yet. The product model says the Plate is my portion and Makes belongs to a recipe (row Table), so this may change the model.",
         "20 December 2026: after DT385 the two places answer half of it: Recipe builder holds a whole recipe, the Plate a meal. Draw it after DT385."
       ],
-      "where": "To do",
+      "where": "In progress",
       "story": "When I put together food for several portions, I want to say how many it makes, so that I get the pieces I want and the amounts are judged for one portion.",
       "step": "Waits for your Go",
       "board": "Stories358"

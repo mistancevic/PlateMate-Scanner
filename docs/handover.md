@@ -53,7 +53,7 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-B190 is done. Next: DT356 (a plate for more than one portion; board Stories358, page To do, waits for my Go), DT405 (the message about the plate before stands out), DT406 (grams in By part); the order is confirmed (30 December, 09:29). DT375 is merged; DT381 is closed, To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again).
+B190 is done. Next: DT356 (a plate for more than one portion; board Stories358, page In progress, waits for my Go), DT405 (the message about the plate before stands out), DT406 (grams in By part); the order is confirmed (30 December, 09:29). DT375 is merged; DT381 is closed, To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again).
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 is done. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -101,7 +101,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - Checks Full: 304 of 304 walkthroughs (6720 checks), 1,049 unit tests, an account in memory with two phones, German and Srpski at 360 px. This is the last full run.
 - A meal lost this way before 0.4.37 cannot be brought back: the app kept no copy.
 - Page Done holds the last 10: the board of B189 moved to the page Later and parked.
-- Next: DT356, A plate for more than one portion, board Stories358, page To do, waits for his Go; the Go includes product model 3.16. Then DT405, DT406, B185, DT384, DT396 last.
+- Next: DT356, A plate for more than one portion, board Stories358, page In progress (moved 30 December, 11:44, his words), waits for his Go; the Go includes product model 3.16. Then DT405, DT406, B185, DT384, DT396 last.
 
 ## State, 30 December 2026, 09:55 (B190 and DT356 are drawn and wait for a Go)
 
