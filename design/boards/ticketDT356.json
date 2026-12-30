@@ -23,7 +23,7 @@
   {
    "id": "AC4",
    "title": "The order of a label",
-   "text": "Given the table is open, when I read it from the top, then after the weight the rows stand in the order of a label in the EU: energy, fat, of which saturates, carbs, of which sugars, of which polyols, fibre, protein, salt; saturates, sugars and salt show only when every food has them (2c, 5b)"
+   "text": "Given the table is open, when I read it from the top, then after the weight the rows stand in the order of a label in the EU: energy, fat, of which saturates, carbs, of which sugars, of which polyols, fibre, protein, salt (2c, 3e); when a food has no value for saturates, sugars or salt, that row is not there and one line names the food, or how many foods (5b)"
   },
   {
    "id": "AC5",
@@ -100,6 +100,7 @@
   "Coach Milan, 30 December, 21:58: no new messages in the blue card here, they get a ticket of their own (DT407). And 100 kcal was nowhere to be seen in the table, so its last line names it.",
   "Coach Milan, 30 December, 22:08: 3e was different from 2c, one with 100 g and one with % day. Now both columns stand on every page.",
   "Coach Milan, 30 December, 22:14: is the order the European one? Checked against Regulation (EU) 1169/2011, Annex XV. The app has that order on the recipe page (nutritionOf); the Plate takes the same rows. The weight moved above energy.",
+  "Coach Milan, 30 December, 22:21: 2c and 3e did not match 5b. The full table is the one shown everywhere now; 5b is only the case that a food has no value.",
   "The foods in the example are his: 1,186 g, 6 portions of 198 g.",
   "Grams in By part stay DT406.",
   "In the real app Recipe builder also offers the raw foods (DT402); it is left out of the pictures."
