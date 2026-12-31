@@ -7,7 +7,7 @@
 // and my plate waits in rb.plate, untouched. Leaving Recipe builder puts my plate back in one write. This is the swap the cook
 // uses (cooking.ts), so a phone that closes in between opens with both as they were.
 // Plain state in, state out, so the unit tests read it without a screen.
-import { besideOf } from "./onePlate";
+import { besideOf, itemOf } from "./onePlate";
 import { portionsOn } from "./forMany";
 import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate } from "./pilot";
@@ -85,11 +85,12 @@ function rbFromPlate(s: PilotState, x: { now: string; newId: () => string; name:
   // DT401 (0.4.28, AC7): the meal and its recipe are one tile. A meal of my recipes with no steps grows into the recipe, in place; a
   // meal I ate or have on the Plate gives the recipe its key, and what I ate until now stays my history (at, src/carry.ts)
   const dish = { key: dishKey({ title: x.name, items }), title: x.name, n: 0 }, from = plateSigOf(s);
-  const own = s.ofMeal?.id && items.length ? s.meals.find((y) => y.id === s.ofMeal!.id && !y.from && !y.memberOf && !y.steps?.length) : undefined;
+  // B191 (AC4): a meal in a slot that is in my recipes too grows there, so there is one item and not two
+  const own = !items.length ? undefined : s.ofMeal?.id ? s.meals.find((y) => y.id === s.ofMeal!.id && !y.from && !y.memberOf && !y.steps?.length) : s.plannedAt && !s.items.some((i) => i.dish) ? itemOf(s.meals, { title: x.name, items }) ?? undefined : undefined;
   if (own) {
     const mk = many > 1 ? { n: many, unit: own.makes?.unit || "portions" } : own.makes?.by === "plate" ? undefined : own.makes;
     const total = weightOf(items), of = mk?.n && mk.n > 1 ? mk.n : 1, grown: Meal = { ...own, makes: mk, title: x.name, items: structuredClone(items), portion: of > 1 ? Math.min(total, Math.max(1, Math.round(total / of))) : total, fromPlate: from, fromMeal: own.fromMeal ?? { key: dish.key, title: dish.title, at: x.now }, ...(photo && photo.startsWith("data:") && !recipePhotosOf(own).includes(photo) ? withRecipePhotos([photo, ...recipePhotosOf(own)]) : {}) };
-    const s2 = { ...s, ofMeal: { dish: dish.key, ...(s.ofMeal!.out ? { out: s.ofMeal!.out } : {}) }, meals: s.meals.map((y) => (y.id === own.id ? grown : y)) };
+    const s2 = { ...s, ...(s.ofMeal ? { ofMeal: { dish: dish.key, ...(s.ofMeal.out ? { out: s.ofMeal.out } : {}) } } : {}), meals: s.meals.map((y) => (y.id === own.id ? grown : y)) };
     return saveRb(openRb(s2, grown, { door: "plate", recipeId: own.id, own: true, from, step: true }, x), x.now, x.newId);
   }
   // the tap on Make a recipe › is the ask: the recipe is in My recipes at once

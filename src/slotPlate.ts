@@ -4,7 +4,8 @@
 // recipes, and a change counted only after Put it in today's dinner. Pure rules, so the tests and the app read the same.
 import { aggregate, servingsOf, type Ingredient, type Meal, type PilotState } from "./pilot";
 import { dishItems, dishTitle, fromMeal, itemsSig, plannedPortion, withDish, withPieces, type Planned, type PlannedMeal } from "./planned";
-import { isDishAsIs } from "./onePlate";
+import { isDishAsIs, itemOf } from "./onePlate";
+import { ownPhotosOf } from "./covers";
 import { autoTitleOf } from "./plateRecipe";
 import { wholeOnPlate } from "./counted";
 import { optAt } from "./parts";
@@ -94,8 +95,10 @@ export function placeSlot(s: PilotState, at: SlotAt, held: PlannedMeal, had: num
   // DT356: one portion of a plate for several opens with all its foods again, and my number
   const many = held.dishes?.length ? 1 : forOf(held), one = many > 1 ? clean(portionOf(held)) : [], all = many > 1 ? allOf(one, many) : [];
   const items = many > 1 ? wholeOnPlate(all) ?? all : plateOfSlot(held, s.meals, newId), auto = autoTitleOf(items), rec = held.mealId && !held.own ? s.meals.find((m) => m.id === held.mealId) : undefined;
+  // B191: the plan holds no photo; my meal's photo lies with its item in my recipes. A photo on the plate already stays
+  const own = !rec && !held.dishes?.length && !s.platePhoto ? itemOf(s.meals, { title: held.title, items }) : null, pic = own ? ownPhotosOf(own)[0] : undefined;
   // the foods its recipe says are optional are offered as before, in my share of it
-  const n: PilotState = { ...s, items, title: held.title === auto ? "" : held.title, portion: null, photo: undefined, fromRecipe: undefined, recipeFoods: undefined, optional: rec?.optional?.length ? optAt(rec.optional, sum(items) / (sum(rec.items) || 1), newId) : undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, savedPlate: undefined, recorded: undefined, openRecipe: undefined, plateFor: undefined }, n2 = many > 1 ? withPortions(n, many, new Date().toISOString()) : n;
+  const n: PilotState = { ...s, items, title: held.title === auto ? "" : held.title, portion: null, photo: undefined, fromRecipe: undefined, recipeFoods: undefined, optional: rec?.optional?.length ? optAt(rec.optional, sum(items) / (sum(rec.items) || 1), newId) : undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, savedPlate: undefined, recorded: undefined, openRecipe: undefined, plateFor: undefined, ...(pic ? { platePhoto: pic } : {}) }, n2 = many > 1 ? withPortions(n, many, new Date().toISOString()) : n;
   return { ...n2, plannedAt: { date: at.date, slotId: at.slotId, was: null, had, open: openOf(held, n2, true) } };
 }
 // The plan changed under the plate (portions fitted to the day, a count, an edit of its recipe, the other phone): the Plate shows
