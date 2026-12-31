@@ -15,13 +15,14 @@ t.card(tk["title"], [
   ("Topic", "One topic: the weight of each part in By part."),
   ("The request", "Coach Milan, 30 December, 07:53, after a test with his Creme and Berliner: the grams are the only thing missing on the card."),
   ("Story", tk["story"]),
-  ("What I propose", "<b>A column Weight, g, before kcal.</b> It is bold, because it is the number I need at the scale.<br><b>The look of the table above:</b> the headings stand on one line with their units, the columns hold only numbers. Four columns fit this way, also in Deutsch at 360 px."),
-  ("Foods with no part", "Today they are missing in By part, so the parts do not add up to one serving (2a). Now they have a last row, <b>Other</b> (2b). Foods has this word already."),
+  ("What I propose", "<b>By part becomes a list, as Foods is.</b> The part stands on the left, its weight on the right: the number I need at the scale. kcal, protein and PD stand small under the name."),
+  ("Why a list", "Coach Milan, 31 December, 13:16: columns do not work when there are ten. A list only gets longer, and it has no headings that can break (2c)."),
+  ("Foods with no part", "Today they are missing in By part, so the parts do not add up to one serving (2a). Now they stand last, as <b>Other</b> (2b). Foods has this word already."),
   ("Before cooking", "The app knows the grams from Foods. A baked Berliner weighs less than its dough. So one line says it: weigh the dough before baking. The cream is not cooked, its grams fit at any time."),
   ("Where", "Everywhere By part is today: my recipe, a recipe from my coach, a member's recipe. It is one block."),
-  ("Design rules", "No new rule. Numbers aligned right, units in the headings, as in the Nutrition table (DT356)."),
+  ("Design rules", "No new rule. The weights are aligned right, as in Foods."),
   ("The product model", "No change."),
-  ("New words", "<b>The weight is before cooking, as in Foods.</b><br>Deutsch: Das Gewicht gilt vor dem Garen, wie unter Lebensmittel.<br>Srpski: Težina je pre kuvanja, kao u delu Namirnice."),
+  ("New words", "<b>The weight is before cooking, as in Foods.</b><br>Deutsch: Das Gewicht gilt vor dem Garen, wie unter Lebensmittel.<br>Srpski: Težina je pre kuvanja, kao u delu Namirnice.<br>The small line uses words the app has: kcal, g protein, PD."),
   ("Not in this ticket", "The weight after cooking. The app does not know it."),
 ])
 y = 30
@@ -30,9 +31,10 @@ y = t.row(y, 1, "My recipe with two parts, for 6", "", [
   ("a", "s-top", "My recipe", "same", "Tap the letters. The Nutrition table opens, By part stands at its end."),
   ("b", "w-1", "By part today", "now", "kcal, protein and PD, no weight."),
   ("c", "n-1", "By part", "new", "One serving: 87 g dough, 50 g cream. (The blue line only marks what is new.)")], [])
-y = t.row(y, 2, "Three parts, and a food with no part", "", [
+y = t.row(y, 2, "More parts, and a food with no part", "", [
   ("a", "w-3", "By part today", "now", "The icing sugar is missing."),
-  ("b", "n-3", "By part", "new", "Other holds it. Together the parts are one serving, 150 g.")], [])
+  ("b", "n-3", "By part", "new", "Other holds it. Together the parts are one serving, 150 g."),
+  ("c", "n-ten", "Ten parts", "new", "The list gets longer, and nothing gets smaller.")], [])
 y = t.row(y, 3, "A recipe for one portion", "", [
   ("a", "w-one", "By part today", "now", "The numbers of the whole recipe."),
   ("b", "n-one", "By part", "new", "The same, with the weight.")], [])
@@ -40,7 +42,7 @@ y = t.row(y, 4, "A recipe from my coach", "", [
   ("a", "w-4", "By part today", "now", "The table above is the old one, as before."),
   ("b", "n-4", "By part", "new", "The same block as in my recipe.")], [])
 y = t.band(y, "Languages: a small phone, 360 px", N)
-ROW = y; y = t.row(y, 5, "Deutsch", "", [("a", "n-de", "Nach Teil", "new", "The headings stay on one line. A long name of a part takes two.")], [])
+ROW = y; y = t.row(y, 5, "Deutsch", "", [("a", "n-de", "Nach Teil", "new", "Nothing is cut, long names fit.")], [])
 D = t.X(2) - t.X(0); GN.SX += D
 y = max(y, t.row(ROW, 6, "Srpski", "", [("a", "n-sr", "Po delu", "new", "The same in Srpski.")], [])); GN.SX -= D
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1300")) + 60)

@@ -8,17 +8,17 @@
   {
    "id": "AC1",
    "title": "The weight",
-   "text": "Given a recipe with two parts or more, when I open its Nutrition table, then By part shows the weight of each part for one serving, before kcal (1c)"
+   "text": "Given a recipe with two parts or more, when I open its Nutrition table, then By part is a list: each part on the left, its weight for one serving on the right (1c)"
   },
   {
    "id": "AC2",
-   "title": "One look",
-   "text": "Given By part, when I read it, then it looks like the table above it: the headings stand on one line with their units, the columns hold only numbers, and they line up on the right (1c)"
+   "title": "The rest",
+   "text": "Given a part in the list, when I read it, then its kcal, protein and PD stand small under its name, with the same numbers as today (1c)"
   },
   {
    "id": "AC3",
    "title": "Foods with no part",
-   "text": "Given a food that is in no part, when I read By part, then a last row says Other, and the weights add up to one serving, give or take rounding (2b)"
+   "text": "Given a food that is in no part, when I read By part, then the last part is Other, and the weights add up to one serving, give or take rounding (2b)"
   },
   {
    "id": "AC4",
@@ -37,8 +37,8 @@
   },
   {
    "id": "AC7",
-   "title": "Languages",
-   "text": "Given Deutsch or Srpski at 360 px, when I read By part, then nothing is cut and the headings stay on one line; a long name of a part may take two lines (5a, 6a)"
+   "title": "Long and small",
+   "text": "Given Deutsch or Srpski at 360 px, or a recipe with ten parts, when I read By part, then nothing is cut (2c, 5a, 6a)"
   }
  ],
  "checks": "Light: unit tests, the build, a new walkthrough for AC1 to AC7, the walkthroughs that read the Nutrition table of a recipe, and the German sweep for the new line. Nothing stored changes.",
@@ -48,8 +48,9 @@
   "A recipe with no parts has no By part, as today."
  ],
  "details": [
-  "The weight is the sum of the grams in Foods, divided by the servings. No new number is stored.",
+  "The weight is the sum of the grams in Foods, divided by the servings, in whole grams. No new number is stored.",
   "In the example, one serving is 137 g: 87 g dough and 50 g cream.",
-  "Today a food with no part is missing in By part. In 2a the icing sugar, 12 kcal, is nowhere."
+  "Today a food with no part is missing in By part. In 2a the icing sugar, 12 kcal, is nowhere.",
+  "The table with columns goes: its headings broke, and more numbers would not fit (Coach Milan, 31 December, 12:45 to 13:16)."
  ]
 }

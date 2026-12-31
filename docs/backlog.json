@@ -629,7 +629,7 @@
       "story": "When I read the Nutrition card of a recipe with parts, I want the grams of each part for one serving, so that I can weigh a serving.",
       "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: that is the only thing missing on the card (his Creme and Berliner).",
       "open": [
-        "Drawn 31 December 2026 on main 0.4.40 (Stories360), at his word Draw, 12:38. A column Weight, g before kcal; units in the headings, the look of the Nutrition table above it; the foods with no part get a row Other, so the parts add up to the serving; one new line, The weight is before cooking, as in Foods. 7 criteria, checks Light with the German sweep, planned as 0.4.41. No Go yet.",
+        "Drawn 31 December 2026 on main 0.4.40 (Stories360), at his word Draw, 12:38. By part is a list, not columns (his words 12:45 to 13:16: the headings broke, not so good visually, what do we do with ten): the part and its weight for one serving, kcal, protein and PD small under the name; the foods with no part are Other, last, so the parts add up to the serving; one new line, The weight is before cooking, as in Foods. 7 criteria, checks Light with the German sweep, planned as 0.4.41. No Go yet.",
         "Components: NutritionCard (partsBox), byPart in src/nutrition.ts."
       ],
       "step": "Waits for your Go",
