@@ -1,19 +1,19 @@
 {
  "id": "DT406",
  "title": "Grams in By part",
- "short": "The weight of each part for one serving, so I can weigh it",
+ "short": "What each part brings to one serving: its PD, and its weight, kcal and protein",
  "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.41",
- "story": "When I read the Nutrition card of a recipe with parts, I want the grams of each part for one serving, so that I can weigh a serving.",
+ "story": "When I read the Nutrition table of a recipe with parts, I want to see what each part brings to one serving, its weight included, so that I know which part to make bigger or smaller, and can weigh it.",
  "ac": [
   {
    "id": "AC1",
-   "title": "The weight",
-   "text": "Given a recipe with two parts or more, when I open its Nutrition table, then By part is a list: each part on the left, its weight for one serving on the right (1c)"
+   "title": "The list",
+   "text": "Given a recipe with two parts or more, when I open its Nutrition table, then By part is a list: each part on the left, its PD on the right (1c)"
   },
   {
    "id": "AC2",
-   "title": "The rest",
-   "text": "Given a part in the list, when I read it, then its kcal, protein and PD stand small under its name, with the same numbers as today (1c)"
+   "title": "The weight",
+   "text": "Given a part in the list, when I read the small line under its name, then the weight for one serving stands first, before kcal and protein (1c)"
   },
   {
    "id": "AC3",

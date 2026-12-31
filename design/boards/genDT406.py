@@ -12,32 +12,33 @@ tk = json.load(open(f"{HERE}/ticketDT406.json"))
 N = 3
 W = t.X(N) - 90 + 40 + 36
 t.card(tk["title"], [
-  ("Topic", "One topic: the weight of each part in By part."),
+  ("Topic", "One topic: what By part says about each part."),
   ("The request", "Coach Milan, 30 December, 07:53, after a test with his Creme and Berliner: the grams are the only thing missing on the card."),
   ("Story", tk["story"]),
-  ("What I propose", "<b>By part becomes a list, as Foods is.</b> The part stands on the left, its weight on the right: the number I need at the scale. kcal, protein and PD stand small under the name."),
+  ("What I propose", "<b>By part becomes a list.</b> The part stands on the left, its PD on the right. The small line under the name starts with the weight, then kcal and protein."),
+  ("Why PD on the right", "Coach Milan, 31 December, 13:20: is weight the main thing? No. The block stands in the Nutrition table, so it answers what each part brings. The dough has PD 3.0, the cream 17.6: I see at once which part to make bigger. The weight says how much of it is in one serving."),
   ("Why a list", "Coach Milan, 31 December, 13:16: columns do not work when there are ten. A list only gets longer, and it has no headings that can break (2c)."),
   ("Foods with no part", "Today they are missing in By part, so the parts do not add up to one serving (2a). Now they stand last, as <b>Other</b> (2b). Foods has this word already."),
   ("Before cooking", "The app knows the grams from Foods. A baked Berliner weighs less than its dough. So one line says it: weigh the dough before baking. The cream is not cooked, its grams fit at any time."),
   ("Where", "Everywhere By part is today: my recipe, a recipe from my coach, a member's recipe. It is one block."),
-  ("Design rules", "No new rule. The weights are aligned right, as in Foods."),
+  ("Design rules", "No new rule. The numbers on the right line up, as in Foods."),
   ("The product model", "No change."),
   ("New words", "<b>The weight is before cooking, as in Foods.</b><br>Deutsch: Das Gewicht gilt vor dem Garen, wie unter Lebensmittel.<br>Srpski: Težina je pre kuvanja, kao u delu Namirnice.<br>The small line uses words the app has: kcal, g protein, PD."),
   ("Not in this ticket", "The weight after cooking. The app does not know it."),
 ])
 y = 30
-y = t.band(y, "New: the weight of each part", N)
+y = t.band(y, "New: what each part brings", N)
 y = t.row(y, 1, "My recipe with two parts, for 6", "", [
   ("a", "s-top", "My recipe", "same", "Tap the letters. The Nutrition table opens, By part stands at its end."),
-  ("b", "w-1", "By part today", "now", "kcal, protein and PD, no weight."),
-  ("c", "n-1", "By part", "new", "One serving: 87 g dough, 50 g cream. (The blue line only marks what is new.)")], [])
+  ("b", "w-1", "By part today", "now", "The whole block, from the PD card to Foods. By part has no weight."),
+  ("c", "n-1", "By part", "new", "PD of the recipe, the table, then what each part brings. (The blue line only marks what is new.)")], [])
 y = t.row(y, 2, "More parts, and a food with no part", "", [
   ("a", "w-3", "By part today", "now", "The icing sugar is missing."),
   ("b", "n-3", "By part", "new", "Other holds it. Together the parts are one serving, 150 g."),
   ("c", "n-ten", "Ten parts", "new", "The list gets longer, and nothing gets smaller.")], [])
 y = t.row(y, 3, "A recipe for one portion", "", [
   ("a", "w-one", "By part today", "now", "The numbers of the whole recipe."),
-  ("b", "n-one", "By part", "new", "The same, with the weight.")], [])
+  ("b", "n-one", "By part", "new", "The same, as a list, with the weight.")], [])
 y = t.row(y, 4, "A recipe from my coach", "", [
   ("a", "w-4", "By part today", "now", "The table above is the old one, as before."),
   ("b", "n-4", "By part", "new", "The same block as in my recipe.")], [])
