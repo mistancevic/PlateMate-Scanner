@@ -13,7 +13,7 @@ const PORT = "3566";
   let p = await h.open();
   const card = p.locator(".plate-card").first();
   // ---- AC1
-  ok((await card.locator(".card-top").innerText()).trim() === "On your plate" && await card.locator(".card-top button").count() === 0, "DT311 AC1: skyr, oats and a banana: the top of the card says On your plate, and holds no button");
+  ok((await card.locator(".card-top > span").innerText()).trim() === "On your plate" && await card.locator(".card-top button").count() === await card.locator(".card-top .portions button").count(), "DT311 AC1: skyr, oats and a banana: the top of the card says On your plate, and holds no delete button; changed by DT356 (0.4.38): how many portions stands there");
   ok(await p.evaluate(() => { const t = document.querySelector(".plate-card .card-top"); let e = t.nextElementSibling; while (e && !e.offsetParent) e = e.nextElementSibling; return !!e && e.matches(".readout"); }), "DT311 AC1: the result comes right under it, with no button in between");
   // ---- AC2, changed by DT372 (0.4.6, board Stories324, AC9 and AC14): the row right above the foods is the list's own row,
   // Foods · 3, with Group into parts on its right. Empty plate left it: it stands alone at the end of the card, under the foods
@@ -43,5 +43,5 @@ const PORT = "3566";
   // ---- AC4
   p = await h.open({ foods: ["Skyr"] });
   ok(await p.locator(".plate-card .foods-row .pt-open").count() === 0 && await p.locator(".plate-card .plate-empty-end .plate-empty-link").count() === 1, "DT311 AC4, changed by DT372: only skyr: no Group into parts; Empty plate stands alone at the end of the card");
-  ok((await p.locator(".plate-card .card-top").innerText()).trim() === "On your plate", "DT311 AC1: with one food the top of the card says only On your plate too");
+  ok((await p.locator(".plate-card .card-top > span").innerText()).trim() === "On your plate", "DT311 AC1: with one food the top of the card says On your plate too");
 } catch (e) { ok(false, "walkthrough error: " + (e && e.message)); } finally { await h.end(); } })();

@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.38",
     "0.4.37",
     "0.4.36",
     "0.4.35",
@@ -571,6 +572,7 @@
       "state": "progress",
       "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: he wanted 6 pieces and got 3, and could set 6 only in Recipe builder; red lines under the foods said each amount is over a portion, though it was food for several portions. | Coach Milan 27 November 2026, 16:01, on the DT312 board: we need to distinguish between the meal and the portion in the warning messages for the listed foods; on a plate I am creating, or with a recipe that came from another place, the message may be misleading. 16:08: yes, a ticket in Next. Found in main 0.3.200: the warnings (src/gates.ts, gateOn in src/screens/JourneyScreen.tsx) are off while the plate is a recipe as opened; any other plate is judged as one meal and the words say this meal with its grams (More than half of this meal's energy is fat: 58 percent, 30 g), also for a whole recipe I changed, a new dish that makes several servings (asked only at the end, It makes more than one), and a recipe from a member or a link once it is changed. The shares (fat, supplement protein, carbs) are the same for the whole and for one serving; the word meal, the grams and the size check (sizeOf, against one of my meals) are not. Proposed: the warning names what it judges, this recipe with its servings or my portion (nutrition rule N17), and a new dish can say on the Plate how many servings it makes. After DT312. Not drawn.",
       "open": [
+        "Go 30 December 2026, 23:16 (Coach Milan), both releases, with product model 3.16. Step 1 is 0.4.38 (merge dec2ccd017): plateFor and src/forMany.ts, the selector (components/Portions.tsx), 1 and All 6 in PdCard, one portion in the plan and in what I ate. Checks Full, 309 of 309 walkthroughs, 1,064 unit tests, an account in memory with two phones. Step 2, the one Nutrition table, is 0.4.39.",
         "30 December 2026, 22:59, Coach Milan: Yes to two changes after a second look. Chef Mealan's sentence about 3 lunch portions stays, without the three buttons; the line about a food with no value goes. Two releases: 0.4.38 the portions, 0.4.39 the table. No Go yet.",
         "30 December 2026, 22:21, Coach Milan: 2c and 3e do not match 5b. The full table stands in 2c, 3e, 6b and 6d; 5b is the case that a food has no value for saturates, sugars and salt, and one line says why.",
         "30 December 2026, 22:14, Coach Milan: is the order of the labels the European one? Checked: Regulation (EU) 1169/2011, Annex XV. The weight moved above energy; the Plate takes the same rows as nutritionOf, with saturates, sugars, polyols and salt when every food has them. 14 criteria.",
@@ -591,7 +593,7 @@
       ],
       "where": "In progress",
       "story": "When I put together food for several portions on the Plate, I want to say how many it makes and see the numbers for one and for all, so that I can calculate PD and nutrition without making a recipe.",
-      "step": "Waits for your Go",
+      "step": "Step 1 merged, 0.4.38. Step 2, the table, is being built",
       "board": "Stories358"
     },
     {
