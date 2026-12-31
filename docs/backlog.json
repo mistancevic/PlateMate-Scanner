@@ -602,8 +602,8 @@
       "id": "DT405",
       "title": "The message about the plate before stands out",
       "epic": "plate",
-      "state": "next",
-      "where": "Brainstorm",
+      "state": "progress",
+      "where": "In progress",
       "story": "When I start a new plate and one was there, I want the message about it to look like news, so that I see it at once and know where my plate went.",
       "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: the message on top that says a plate was there already looks different, is bigger than before, and looks like the other blocks, so it does not stand out.",
       "ask": "Should all messages of Chef Mealan that report something get the stronger look, or only the one about the plate before?",
@@ -612,8 +612,11 @@
         "It is a white card with a thin line, as most blocks are; that was so before DT392 too."
       ],
       "open": [
-        "Not drawn. No Go yet. Components: PlateNote, ChefLine."
-      ]
+        "Drawn 31 December 2026 on main 0.4.39 (Stories359); Coach Milan, 07:18: give me the overview, and make it already a drawing for our case. The overview is row 1 (four kinds of message). Proposed: dark blue, right under the name and above the photo, 137 px instead of 145; only for the message about the plate before. Proposes design rule D19. No new words, no change of the product model. 6 criteria, checks Middle, planned as 0.4.40. No Go yet.",
+        "Components: PlateNote, ChefLine."
+      ],
+      "step": "Waits for your Go",
+      "board": "Stories359"
     },
     {
       "id": "DT406",

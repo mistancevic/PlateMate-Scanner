@@ -53,7 +53,7 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-B190 is done. DT356 is done (0.4.38 and 0.4.39). Next: DT405 (the message about the plate before stands out), DT406 (grams in By part); the order is confirmed (30 December, 09:29). DT375 is merged; DT381 is closed, To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again).
+B190 is done. DT356 is done (0.4.38 and 0.4.39). Next: DT405 (the message about the plate before stands out; drawn 31 December, Stories359, page In progress, waits for his Go, planned as 0.4.40, proposes design rule D19), DT406 (grams in By part); the order is confirmed (30 December, 09:29). DT375 is merged; DT381 is closed, To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again).
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 is done. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -100,7 +100,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - 0.4.39 (DT356 step 2, the table), merge 41666fbab1, under the Go of 30 December, 23:16. One Nutrition table on the Plate, in Recipe builder and on my recipe's page, closed until the letters open it: Portions (Servings), 1, 6, 100 g, % day; the weight, then the order of a label in the EU; each row names its unit; one decimal for fat to salt; numbers in line at the decimal point; each letter before its name and one line that says what the letters mean. By part and what the recipe itself says moved into it. Against your planned day, Per 100 kcal and the second table at the end of my recipe's page are gone. A member's recipe, a coach's recipe, a recipe from a link and a food's own card keep their tables.
 - With no target there are no letters: the row says Nutrition and opens the same table, without % day. When a food has no fibre value the row says at least, with a star, as the Plate did.
 - Nothing stored changed. Checks Full: 310 of 310 walkthroughs (6,786 checks), 1,067 unit tests, German and Srpski at 360 px. This is the last full run.
-- Next: DT405 (not drawn), DT406 (By part grams; By part stands in the table's end now), DT407 in Brainstorm, B185, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last.
+- Next: DT405 (drawn, Stories359, waits for his Go), DT406 (By part grams; By part stands in the table's end now), DT407 in Brainstorm, B185, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last.
 
 ## State, 31 December 2026, 02:38 (DT356 step 1: 0.4.38 is merged into main)
 

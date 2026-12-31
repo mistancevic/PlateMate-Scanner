@@ -1,0 +1,50 @@
+{
+ "id": "DT405",
+ "title": "The message about the plate before stands out",
+ "short": "Dark blue, right under the name, so I see at once where my plate went",
+ "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.40",
+ "story": "When I start a new plate and one was there, I want the message about it to look like news, so that I see it at once and know where my plate went.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The look",
+   "text": "Given a plate was there, when I put another meal on the Plate or start a new plate, then Chef Mealan's message is dark blue with white words, and its button is white (3b, 5b)"
+  },
+  {
+   "id": "AC2",
+   "title": "The place",
+   "text": "Given that message, when the Plate opens, then it stands right under the name, above the photo, and I see all of it with its button without scrolling (3b, 5b, 6b)"
+  },
+  {
+   "id": "AC3",
+   "title": "The size",
+   "text": "Given that message, when I see it, then it is not higher than before the ✕ got its own row: 137 px at most with two lines of words (3b)"
+  },
+  {
+   "id": "AC4",
+   "title": "What it does stays",
+   "text": "Given that message, when I tap Put them together, Undo or the ✕, then the same happens as today, and the message goes (3d, 4b)"
+  },
+  {
+   "id": "AC5",
+   "title": "Only this message",
+   "text": "Given any other message of Chef Mealan, when I see it, then it looks as today (1b to 1e)"
+  },
+  {
+   "id": "AC6",
+   "title": "Languages",
+   "text": "Given English, Deutsch or Srpski at 360 px, when I see the message, then no word is cut (7a to 8b)"
+  }
+ ],
+ "checks": "Middle: unit tests, the build, a new walkthrough for AC1 to AC6, and every walkthrough that opens the Plate or reads this message. No words change and nothing stored changes.",
+ "unchanged": [
+  "The words of the message and when it comes and goes.",
+  "Put them together, Undo and the ✕.",
+  "Every other message."
+ ],
+ "details": [
+  "The message for New recipe and Edit recipe stands under the name, above the photo, already. Now all of them have one place.",
+  "Measured at 390 px: 136 px high in 0.4.33, 145 px in 0.4.39, 137 px drawn. With a photo on the meal its top is at 572 px in 0.4.39 and at 187 px drawn.",
+  "White words on this dark blue are far over the contrast the app asks for (4.5 to 1)."
+ ]
+}
