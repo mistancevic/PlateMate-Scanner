@@ -71,7 +71,7 @@ const U = "http://127.0.0.1:3233";
     await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
     await page.locator(".recipe-tile").first().click(); await page.waitForTimeout(900);
     ok(await page.locator(".rq-readout").count() === 1 && await before(page, ".rq-readout", ".rq-foods") && await page.locator(".rq-readout").evaluate((r) => { const plan = r.previousElementSibling, above = plan?.previousElementSibling, from = above?.classList.contains("rq-planned") ? above.previousElementSibling : above; return !!plan?.classList.contains("plan-block") && /Where it came from/.test(from?.textContent ?? ""); }), "the recipe page: PD under Where it came from, with only the Plan block and its line between them (DT385 AC10), before the foods");
-    const pageFit = await tableFits(page, ""); ok(pageFit === "ok", "the recipe page's Nutrition table: numbers line up, none leaves the card " + pageFit);
+    { const N = require("./nutrition.cjs"); await N.open(page); const bad = await N.lines(page); ok(bad.length === 0, "the recipe page's Nutrition table, changed by DT356 step 2 (0.4.39; the one table, opened by the letters): numbers line up, none leaves the card " + bad); await page.locator(".pd-card .letters-row").first().click(); }
     await page.context().close();
     // ---- screenshots: the first screenshot is the picture ----
     const p2 = await open(seed);
