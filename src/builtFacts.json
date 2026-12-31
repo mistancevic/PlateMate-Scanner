@@ -1,8 +1,8 @@
 {
-  "version": "0.4.39",
+  "version": "0.4.40",
   "liveSince": "2026-09-30",
   "numberedSince": "2026-10-02",
-  "walkthroughs": 310,
+  "walkthroughs": 311,
   "evalCases": 115,
   "evalSets": 10,
   "langLines": 6046,
@@ -11,6 +11,6 @@
   "srConfirmed": 6046,
   "deLines": 6046,
   "unitTests": 1067,
-  "releases": 492,
+  "releases": 493,
   "perDay": 5
 }

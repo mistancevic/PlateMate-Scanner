@@ -2180,8 +2180,6 @@ export function JourneyScreen(p: AppApi) {
   const old = stateAll.oldPlate?.say && step === "in" && !inCook && !stateAll.aside && !photoScreen && !readView ? stateAll.oldPlate : null;
   const oldLine = old ? (
     <PlateNote className="plate-was" onClose={() => setState((s) => ({ ...s, oldPlate: undefined }))} go={canUndoNew(old) ? { label: w("make.undo"), on: p.undoNewPlate } : canTogether(old) ? { label: w("plate.putTogether"), on: p.putTogether } : undefined}>{sayLine(old)}</PlateNote>) : null;
-  // New recipe, Edit recipe and Prep steps: under the name, above the photo (DT379.6b); a dish: under the meal line (DT379.8f)
-  const oldOnTop = !!old && (old.say!.did === "newRecipe" || old.say!.did === "edit");
   const sinceLine = plateIsOld && since && !mealSet && !liveRec && !livePlan && !p.recordNow && !p.filling && !inCook && !readView && !photoScreen && !old
     ? <PlateNote className="plate-since">{w("plate.sinceLine", { when: (l) => whenIn(l, since) })}</PlateNote> : null;
   // ---- 0.3.157: What do you do with it? Save it, Plan it, Ate it (DT308.4 to DT308.6, DT308.11) ----
@@ -2485,7 +2483,9 @@ export function JourneyScreen(p: AppApi) {
       <>
         {/* the name as the title: for a slot, or for a recipe opened from Recipes (0.2.3); an empty plate asks what you are craving */}
         {inHead}
-        {!rbOn && oldOnTop && oldLine}
+        {/* DT405 (0.4.40, board Stories359, rule D19): the message about the plate that was there has one place, right under the name and
+            above the photo. Before, a dish or a new plate had it under the meal line, where a photo pushed its button off the screen */}
+        {!rbOn && oldLine}
         {platePhotoRow}
         {!rbOn && !p.cookOpenAsk && <CookStrip p={p} />}
         {!rbOn && laterBlock}
@@ -2496,8 +2496,6 @@ export function JourneyScreen(p: AppApi) {
         {!rbOn && plateMealLine({ calendar: lineOpen ? plateCal({ mode: "line", day: lineDayNow, setDay: setLineDay, more: lineMore, setMore: setLineMore, now: new Date(), today: todayKey, infoOf: calInfo, onPick: setMealFromLine,
             marked: lineMarked, refLine: photoRef, timeEdit: liveOn ? undefined : setMealTime, slots: liveOn ? slotRow : undefined, looking: { on: !mealSet, tap: clearMeal } }) : null,
           lineOpen, p, pdRef, pickTaste, set: p.pick === "exploring" && !p.filling ? null : mealSet, live: liveLine !== null ? { is: liveSet ? liveIs : null, line: liveLine } : undefined, setLineOpen: (v) => { setLineOpen(v); setLineMore(false); setLineDay(null); }, shownTaste, tasteHint })}
-        {/* DT379 (0.4.14): the message about the plate that was there, under the meal line */}
-        {!rbOn && !oldOnTop && oldLine}
         {/* the photo screen (0.3.156: in PlatePhoto.tsx): the card that asks about the photo, then what Chef Mealan sees in it */}
         {photoScreen ? platePhotoCard({ p, photoTitle }) : readView ? readCard : (<>
         {/* DT308.3 (0.3.154, board Stories236): What are you craving? is gone from the page; Chef Mealan is asked through his round icon */}
