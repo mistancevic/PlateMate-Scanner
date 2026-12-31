@@ -612,7 +612,7 @@
         "It is a white card with a thin line, as most blocks are; that was so before DT392 too."
       ],
       "open": [
-        "Drawn 31 December 2026 on main 0.4.39 (Stories359); Coach Milan, 07:18: give me the overview, and make it already a drawing for our case. The overview is row 1 (four kinds of message). Proposed: a white card with a blue frame (07:55: dark blue reads like a warning; 08:00: no green, the same palette), right under the name and above the photo, 137 px instead of 145; only for the message about the plate before. Proposes design rule D19. No new words, no change of the product model. 6 criteria, checks Middle, planned as 0.4.40. No Go yet.",
+        "Drawn 31 December 2026 on main 0.4.39 (Stories359); Coach Milan, 07:18: give me the overview, and make it already a drawing for our case. The overview is row 1 (four kinds of message). Tried and not taken: dark blue (07:55, reads like a warning), green (08:00, not our palette), a blue frame (08:49, what does it help). 08:51, Redraw: the same white card, only moved right under the name, above the photo; the four kinds of message get one place each. Proposes design rule D19. No new words, no change of the product model. 6 criteria, checks Middle, planned as 0.4.40. No Go yet.",
         "Components: PlateNote, ChefLine."
       ],
       "step": "Waits for your Go",

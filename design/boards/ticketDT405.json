@@ -1,50 +1,50 @@
 {
  "id": "DT405",
  "title": "The message about the plate before stands out",
- "short": "A blue frame, right under the name, so I see at once where my plate went",
+ "short": "The same white card, right under the name, so I see at once where my plate went",
  "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.40",
  "story": "When I start a new plate and one was there, I want the message about it to look like news, so that I see it at once and know where my plate went.",
  "ac": [
   {
    "id": "AC1",
-   "title": "The look",
-   "text": "Given a plate was there, when I put another meal on the Plate or start a new plate, then Chef Mealan's message is a white card with a blue frame, 2 px; its words and its button look as today (3b, 5b)"
+   "title": "The place",
+   "text": "Given a plate was there, when I put another meal on the Plate or start a new plate, then Chef Mealan's message stands right under the name, above the photo (2b, 4b)"
   },
   {
    "id": "AC2",
-   "title": "The place",
-   "text": "Given that message, when the Plate opens, then it stands right under the name, above the photo, and I see all of it with its button without scrolling (3b, 5b, 6b)"
+   "title": "A meal with a photo",
+   "text": "Given that meal has a photo, when the Plate opens, then I see the whole message with its button without scrolling (5b)"
   },
   {
    "id": "AC3",
-   "title": "The size",
-   "text": "Given that message, when I see it, then it is not higher than before the ✕ got its own row: 137 px at most with two lines of words (3b)"
+   "title": "The card",
+   "text": "Given that message, when I see it, then the card, its words and its size are as today (1a, 2b)"
   },
   {
    "id": "AC4",
    "title": "What it does stays",
-   "text": "Given that message, when I tap Put them together, Undo or the ✕, then the same happens as today, and the message goes (3d, 4b)"
+   "text": "Given that message, when I tap Put them together, Undo or the ✕, then the same happens as today, and the message goes (2d, 3b)"
   },
   {
    "id": "AC5",
    "title": "Only this message",
-   "text": "Given any other message of Chef Mealan, when I see it, then it looks as today (1b to 1e)"
+   "text": "Given any other message, when I see it, then it stands where it does today (1b to 1e)"
   },
   {
    "id": "AC6",
    "title": "Languages",
-   "text": "Given English, Deutsch or Srpski at 360 px, when I see the message, then no word is cut (7a to 8b)"
+   "text": "Given Deutsch or Srpski at 360 px, when I see the message, then no word is cut (6a to 7b)"
   }
  ],
  "checks": "Middle: unit tests, the build, a new walkthrough for AC1 to AC6, and every walkthrough that opens the Plate or reads this message. No words change and nothing stored changes.",
  "unchanged": [
-  "The words of the message and when it comes and goes.",
+  "The look, the words and the size of the message, and when it comes and goes.",
   "Put them together, Undo and the ✕.",
   "Every other message."
  ],
  "details": [
-  "The message for New recipe and Edit recipe stands under the name, above the photo, already. Now all of them have one place.",
-  "Measured at 390 px: 136 px high in 0.4.33, 145 px in 0.4.39, 137 px drawn. With a photo on the meal its top is at 572 px in 0.4.39 and at 187 px drawn.",
-  "The frame is the blue the app has already (--brand), so there is no new colour. Dark blue and light green were tried and not taken (Coach Milan, 31 December, 07:55 and 08:00)."
+  "The message for New recipe and Edit recipe stands under the name already. Now it has one place in all cases.",
+  "Measured at 390 px, for a meal with a photo: the message starts at 572 px in 0.4.39 and at 187 px drawn. The card stays 145 px high.",
+  "Tried and not taken (Coach Milan, 31 December, 07:55 to 08:51): dark blue, light green, a blue frame."
  ]
 }
