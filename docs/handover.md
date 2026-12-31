@@ -53,7 +53,7 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-B190 is done. DT356 is done (0.4.38 and 0.4.39). DT405 (0.4.40), DT406 (0.4.41) and DT387 (0.4.42) are done. The order since 31 December, 18:16 (docs/ticket-form.md, The order of the backlog): DT408 (shopping lists and a planned trip are kept in my account; opened 1 January 2027, 00:06, his Yes, before DT398), DT398 (a newer version is there), DT407 (one system for what my numbers mean), B185, DT388, DT389, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last. DT354 fits between two tickets. Business, a list of its own: PR1, OP9, OP8, CR1a. Offered, not answered: check the 52 tickets in Later and parked and propose what to close.
+B190 is done. DT356 is done (0.4.38 and 0.4.39). DT405 (0.4.40), DT406 (0.4.41) and DT387 (0.4.42) are done. The order since 31 December, 18:16 (docs/ticket-form.md, The order of the backlog): B191 (Urgent, my photo stays with my meal, drawn, waits for his Go), then DT398 (a newer version is there), DT407 (one system for what my numbers mean), B185, DT388, DT389, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last. DT354 fits between two tickets. Business, a list of its own: PR1, OP9, OP8, CR1a. Offered, not answered: check the 52 tickets in Later and parked and propose what to close.
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 is done. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -94,6 +94,12 @@ Commit trailer:
 ```
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
+
+## State, 1 January 2027, 00:40 (B191 is drawn and waits for his Go; three groups for tickets)
+
+- New rule, his words of 00:15 and Yes of 00:18: every ticket gets a group first, Urgent, Next or Edge case (docs/ticket-form.md, The order of the backlog). DT408 is an edge case and went to Later and parked. DT398 is the first in Next.
+- B191, Urgent: his photo was gone in the recipe. Repeated in 0.4.42 (photo first, foods, planned, opened again from Recipes, Make a recipe). Board Stories362, page In progress, 9 criteria, checks Full, planned as 0.4.43. Waits for his Go. The causes in code are in docs/backlog.json.
+- Asked him to look for a second item with the same name in Recipes: it may hold the photo.
 
 ## State, 31 December 2026, 23:50 (DT387 is done: 0.4.42 is merged into main)
 

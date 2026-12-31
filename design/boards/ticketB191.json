@@ -1,0 +1,65 @@
+{
+ "id": "B191",
+ "title": "My photo stays with my meal, from the Plate to the recipe",
+ "short": "A photo I put on the Plate is never lost on its way to the recipe",
+ "rel": "Drawn 1 January 2027. Planned as 0.4.43. Waits for your Go",
+ "story": "When I start a meal with a photo, I want the photo to stay with it wherever the meal goes, so that my recipe has it and I do not upload it again.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Planned",
+   "text": "Given a plate with my photo, when I plan it into a slot, then the photo stays on the Plate, under the name (3a)"
+  },
+  {
+   "id": "AC2",
+   "title": "Opened again",
+   "text": "Given a planned meal with my photo, when I open it from Recipes, the Plan or Today, then the photo is on the Plate (3a)"
+  },
+  {
+   "id": "AC3",
+   "title": "Make a recipe",
+   "text": "Given a plate with my photo, when I tap Make a recipe, now or later, then the recipe has the photo (3b)"
+  },
+  {
+   "id": "AC4",
+   "title": "One item",
+   "text": "Given a planned meal that is in Recipes, when I make a recipe of it, then it becomes that recipe, and there is one item, not two (3c)"
+  },
+  {
+   "id": "AC5",
+   "title": "A photo joins my plate",
+   "text": "Given food on the Plate, when a photo joins it and I start another plate, then the meal in Recipes has the photo (4c)"
+  },
+  {
+   "id": "AC6",
+   "title": "The recipe had no photo",
+   "text": "Given a plate that is a recipe of mine with no photo, when I add a photo to it and leave the Plate, then the recipe has the photo"
+  },
+  {
+   "id": "AC7",
+   "title": "The name goes, the photo stays",
+   "text": "Given my photo on an empty Plate, when I delete the name or take out the last food, then the photo stays (5c)"
+  },
+  {
+   "id": "AC8",
+   "title": "Gone when I say so",
+   "text": "Given my photo, when I tap Empty plate or Remove the photo, then it goes, as today"
+  },
+  {
+   "id": "AC9",
+   "title": "What I had",
+   "text": "Given recipes and photos I have today, when the new version opens, then all are as they were. No photo is changed or deleted, and no two items are put together"
+  }
+ ],
+ "checks": "Full: unit tests, the build, every walkthrough, and a new one for AC1 to AC9 that closes and opens the app after each step, also on a test account. No words change.",
+ "unchanged": [
+  "The look of the photo, the Plate, Recipes and a recipe's page.",
+  "The photo screens and what Chef Mealan reads from a photo.",
+  "The photo of what I ate and the photos of a cook."
+ ],
+ "details": [
+  "The plan holds foods and no photo. The photo is taken from the meal's own item in Recipes, by its name and foods.",
+  "A recipe that has photos already keeps them; a new one is added behind its cover.",
+  "What the checks cannot show: whether this is the way your photo got lost. The board shows the way I could repeat."
+ ]
+}

@@ -10,9 +10,17 @@ Decided by Coach Milan on 18 November 2026, 12:41. Used from the next ticket on,
 
 ## The order of the backlog
 
-Coach Milan, 31 December 2026, 18:16. Three questions, in this order; the first that tells two tickets apart decides. No scores: with a handful of testers they would be guesses.
+First its group (Coach Milan, 1 January 2027, 00:18), before anything else is done for a ticket:
 
-1. Can someone lose data? Then it comes first.
+- **Urgent.** It happened to a real person, or it happens in normal daily use, and it loses data, stops someone or shows something wrong. Before everything else.
+- **Next.** It makes one of the jobs better. In the order below.
+- **Edge case.** It needs a rare situation, and nobody has met it. One line in Later and parked, and no drawing until someone meets it.
+
+No release of ours may delete, hide or overwrite what a person stored: that is a check in every ticket, not a group.
+
+Then the order inside Next. Coach Milan, 31 December 2026, 18:16. Three questions, in this order; the first that tells two tickets apart decides. No scores: with a handful of testers they would be guesses.
+
+1. Can someone lose data in normal use? Then it is Urgent, not Next.
 2. Which job does it help? Recipe building, then cooking and eating, then planning, then Fit (his order of 20 December 2026). What touches every job, such as an old version on the phone, stands before one job.
 3. Did it happen to a real person, and how big is it? Seen before imagined, small before big.
 
