@@ -12845,10 +12845,6 @@
       "text": "Gustina proteina",
       "checked": true
     },
-    "nutrition.pd": {
-      "text": "PD",
-      "checked": true
-    },
     "nutrition.noTargetSet": {
       "text": "cilj nije postavljen",
       "checked": true
@@ -12879,22 +12875,6 @@
     },
     "nutrition.noValueFor": {
       "text": "? : nema vrednosti za {list}. Dodaj je na namirnici i tabela se ažurira.",
-      "checked": true
-    },
-    "nutrition.byPartOne": {
-      "text": "Po delu, 1 {one}",
-      "checked": true
-    },
-    "nutrition.byPart": {
-      "text": "Po delu",
-      "checked": true
-    },
-    "nutrition.kcalHead": {
-      "text": "KCAL",
-      "checked": true
-    },
-    "nutrition.proteinHead": {
-      "text": "PROTEINI",
       "checked": true
     },
     "nutrition.recipeSays": {

@@ -1,6 +1,6 @@
 import { ThinkingCard } from "./ThinkingCard";
 import { w, wn, wnIn, wordV, type Val } from "../words";
-import { unitWord, unitV, partName, OTHER_PART, ONE } from "../recipeWords";
+import { unitWord, unitV, partName, OTHER_PART, ONE, unitHead } from "../recipeWords";
 import { useState } from "react";
 import { X } from "lucide-react";
 import type { ReadRecipe } from "../recipeIn";
@@ -10,6 +10,7 @@ import { iconFor } from "../icons";
 import { countLabel, type Count } from "../counted";
 import { OriginalSteps } from "./StepsView";
 import { countedLine } from "../frying";
+import { PartTotal } from "./PartTotal";
 import { NutritionCard } from "./NutritionCard";
 import type { Food } from "../pilot";
 
@@ -124,6 +125,8 @@ export function ReadCard({ flow, setSource, setServings, toggle, put, again, can
           <div className="pt-group" key={g.part}>
             <div className="pt-h" aria-label={w("recipein.partAria", { part: partName(g.part) })}><span><b>{partName(g.part)}</b><small>{wn("recipein.groupFoods", g.rows.length, { kcal: fmt(g.kcal, 0) })}{g.kcal > 0 ? ` · ${pdText(pd(g.kcal, g.prot))}` : ""}</small></span></div>
             {g.rows.map(({ i, k }) => row(i, k))}
+            {/* DT406 (0.4.41): the total of the group and its table, over the foods that count (what is left out is out of both) */}
+            {groups.length > 1 && <PartTotal part={partName(g.part)} items={asItems.filter((i) => (i.part || OTHER_PART) === g.part)} n={r.servings} head={unitHead(r.servingsUnit)} />}
           </div>
         )) : r.items.map((i, k) => row(i, k))}
       </div>

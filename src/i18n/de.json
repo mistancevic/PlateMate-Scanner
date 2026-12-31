@@ -12845,10 +12845,6 @@
       "text": "Proteindichte",
       "checked": true
     },
-    "nutrition.pd": {
-      "text": "PD",
-      "checked": true
-    },
     "nutrition.noTargetSet": {
       "text": "kein Ziel gesetzt",
       "checked": true
@@ -12879,22 +12875,6 @@
     },
     "nutrition.noValueFor": {
       "text": "? : kein Wert für {list}. Trag ihn beim Lebensmittel ein, dann zieht die Tabelle nach.",
-      "checked": true
-    },
-    "nutrition.byPartOne": {
-      "text": "Nach Teil, 1 {one}",
-      "checked": true
-    },
-    "nutrition.byPart": {
-      "text": "Nach Teil",
-      "checked": true
-    },
-    "nutrition.kcalHead": {
-      "text": "KCAL",
-      "checked": true
-    },
-    "nutrition.proteinHead": {
-      "text": "PROTEIN",
       "checked": true
     },
     "nutrition.recipeSays": {

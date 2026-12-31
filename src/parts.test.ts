@@ -60,7 +60,7 @@ test("0.2.20: a plate with parts, optional foods, a part left out and a card wit
 });
 
 test("IM21: the nutrition table: EU order, exact counts, polyols from a sweetener with no energy, a missing value named", async () => {
-  const { nutritionOf, byPart, polyolsOf } = await import("./nutrition");
+  const { nutritionOf, polyolsOf } = await import("./nutrition");
   const { validateFood } = await import("./pilot");
   const F2 = (name: string, calories: number, protein: number, fats: number | null, carbs: number | null, fiber: number | null) => ({ ...food(name, calories, protein), fats, carbs, fiber });
   // erythritol: no energy, all carbohydrate, as labels print it (Milan, 14:02): a real food, counted as polyols
@@ -78,7 +78,6 @@ test("IM21: the nutrition table: EU order, exact counts, polyols from a sweetene
   assert.equal(m.rows.some((r) => r.key === "fibre"), false, "fibre is voluntary: no row when a food has no value");
   assert.deepEqual(m.rows.find((r) => r.key === "fat")!.missing, ["Mystery sprinkles"]); assert.equal(m.rows.find((r) => r.key === "fat")!.serving, null);
   assert.ok(m.rows.find((r) => r.key === "energy")!.serving! > 0);
-  assert.deepEqual(byPart(items as any, 8).map((p) => [p.part, Math.round(p.kcal)]), [["Base", 72], ["Filling", 42]]);
 });
 
 test("R14: one food twice, each finds its own: flour in the dough and flour for dusting", async () => {

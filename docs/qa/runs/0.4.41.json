@@ -1,0 +1,2378 @@
+{
+ "version": "0.4.41",
+ "commit": "6ed6187",
+ "at": "2026-12-31T15:51:46.706Z",
+ "minutes": 7,
+ "flows": [
+  {
+   "file": "bar-and-yeast.cjs",
+   "about": "Bar and yeast, the read fails, the chat answers (0.2.92, canvas Page 2, boards Stories64 and Stories65, DT104 to DT108; Milan 24 October 21:55 to 22:22, testing 0.2.91 on the preview). Checked: a failed read says so with Try again (DT104); the yeast is caught by code before any read, with Take the yeast out and Ask Chef Mealan for a dish around it (DT105); foods he names in a chat answer become rows with + Add, Take it out and Scan it, through the rules (DT106); Ask Chef Mealan from the Plate always sends the plate as a new question and the chips sit under every answer (DT107); the four letters F C Fi P on the readout, the rows and the food card (DT108). Chef Mealan's answers are stand-ins (no AI). 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters.",
+   "pass": true,
+   "seconds": 17,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT105: the yeast gets its line and two buttons, by code"
+    },
+    {
+     "ok": true,
+     "text": "DT104: a failed read says so, with Try again: calls 1"
+    },
+    {
+     "ok": true,
+     "text": "DT104: Try again reads the plate again: calls 2"
+    },
+    {
+     "ok": true,
+     "text": "DT108: four letters under the readout, F C Fi P: \"F C fi? p\""
+    },
+    {
+     "ok": true,
+     "text": "DT108: letters on each row: F C fi? p | f C fi? P+"
+    },
+    {
+     "ok": true,
+     "text": "DT108: yeast reads low fat and high protein: f C fi? P+"
+    },
+    {
+     "ok": true,
+     "text": "DT129, DT108: the tap opens the numbers under the PD block, with what the letters mean: Portions | 1 | 100 g | % day"
+    },
+    {
+     "ok": true,
+     "text": "DT105: the chat asks for a dish around the plate: What dish can I make around what is on my plate, so it makes a dinner? 50 g Clean Protein Bar Peanut Love, 7 g Active dry yeast."
+    },
+    {
+     "ok": true,
+     "text": "DT106: one row per food he named, in his order, the drop first: Active dry yeast, Quark, low fat (Magerquark), Apple, dried cranberries"
+    },
+    {
+     "ok": true,
+     "text": "DT106: Take it out, + Add twice, Scan it"
+    },
+    {
+     "ok": true,
+     "text": "DT106: a row says where the food comes from, its amount and what the plate reaches"
+    },
+    {
+     "ok": true,
+     "text": "DT106: Take it out takes the yeast off the plate"
+    },
+    {
+     "ok": true,
+     "text": "DT106: + Add puts the quark on the plate at its start amount: 250 g"
+    },
+    {
+     "ok": true,
+     "text": "DT107: the chips come back under the answer"
+    },
+    {
+     "ok": true,
+     "text": "DT105: the yeast back, the line is back"
+    },
+    {
+     "ok": true,
+     "text": "DT107: the second Ask sends the plate as a new question, the old turns stay above: What dish can I make around what is on my plate, so it makes a dinner? 50 g Clean Protein Bar Peanut Love, 250 g Quark, low fat (Magerquark), 7 g Active dry yeast."
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 32 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "chip-lines.cjs",
+   "about": "B165 and B166 (0.3.192, board Stories293; Coach Milan, Go 24 November 2026, 00:13). B165: a food chip in a step flows like a word; one too long for the line goes on to the next line like text, open where it breaks, with the comma straight after it and 250 g kept with Körniger; a chip that fits moves down whole; lines of chips do not touch; the page stays 390 px wide; a tap on the food under the steps still takes the whole chip out; the publish sheet's steps do the same. B166: inside a recipe's PD card, the numbers' note, the fibre line and Per 100 kcal's lines read in the table's colours, never white on white.",
+   "pass": true,
+   "seconds": 14,
+   "checks": [
+    {
+     "ok": true,
+     "text": "B165 AC1: the page stays 390 px wide (390)"
+    },
+    {
+     "ok": true,
+     "text": "B165 AC1: the long chip goes on to the next line inside the field (2 lines)"
+    },
+    {
+     "ok": true,
+     "text": "B165 AC3: 150 g Feta Leicht and 2 eggs (L) stay whole, one line each"
+    },
+    {
+     "ok": true,
+     "text": "B165 AC6: the comma is right after 2,5% Fett, on the same line"
+    },
+    {
+     "ok": true,
+     "text": "B165 AC7: 250 g stays on the same line as Körniger"
+    },
+    {
+     "ok": true,
+     "text": "B165 AC5: space between 2 eggs (L) and 150 g Feta Leicht on the line under it (6 px)"
+    },
+    {
+     "ok": true,
+     "text": "B165: the step reads as before: Preheat your oven to 200 °C. Mix 250 g Körniger Frischkäse Tworog 2,5% Fett, 2 eggs (L) and 150 g Feta Leicht in a bowl."
+    },
+    {
+     "ok": true,
+     "text": "B165 AC2: a tap on its food takes the whole long chip out of the step"
+    },
+    {
+     "ok": true,
+     "text": "B165 AC2: put back, it lands in the step and the page stays 390 px wide"
+    },
+    {
+     "ok": true,
+     "text": "B165 AC4: in the publish sheet the long chip goes on to the next line too"
+    },
+    {
+     "ok": true,
+     "text": "B166 AC1, AC2: the 36 words and numbers under the card read in dark text"
+    },
+    {
+     "ok": true,
+     "text": "B166 AC3: the fibre line reads in dark text: * Fibre: at least 0 g. 1 food without a value: Granola Crunchy Mix."
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 124 account writes from 4 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "counted-foods.cjs",
+   "about": "Counted foods (0.2.24, canvas board CT, CT1 to CT5; Milan 17 October 2026, 16:20 to 16:34). Eggs are counted by size, not grams: the read card says 2 eggs, L · 122 g; your slice says ¼ egg; the recipe page counts them. On your own plate eggs move one at a time with − and +, and the size changes the grams. A banana is counted by size too, or weighed. Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).",
+   "pass": true,
+   "seconds": 22,
+   "checks": [
+    {
+     "ok": true,
+     "text": "CT1: the read card counts the eggs: 2 eggs, L · 122 g (🥚Eggs2 large on the recipe · counted, size L2 eggsL · 122 g)"
+    },
+    {
+     "ok": true,
+     "text": "CT3: one slice is ¼ egg, L · 15 g (EggsF+ c- fi- P · PD 8.4 · Change it if you like.¼ eggL · 15 g)"
+    },
+    {
+     "ok": true,
+     "text": "CT1: the recipe keeps 122 g and the size L"
+    },
+    {
+     "ok": true,
+     "text": "CT2: the recipe page counts the eggs (Eggs 2 eggsL · 122 g)"
+    },
+    {
+     "ok": true,
+     "text": "DT77: the recipe page says a slice holds its share: Eggs and other foods counted by the piece are whole here, for the whole recipe. One slice holds its share, ¼ egg: that is for the numbers, not for cooking."
+    },
+    {
+     "ok": true,
+     "text": "CT4: 156 g of eggs are 3 eggs, M (🥚EggsF c- fi- P · PD 8.8 · Chef Mealan can change this amount.−3 eggs+M · 156 g)"
+    },
+    {
+     "ok": true,
+     "text": "CT4: + adds one egg: 4 eggs, 208 g"
+    },
+    {
+     "ok": true,
+     "text": "CT4: size L keeps 4 eggs: 244 g"
+    },
+    {
+     "ok": true,
+     "text": "CT4: − takes one egg off: 3 L eggs, 183 g"
+    },
+    {
+     "ok": true,
+     "text": "CT5: 118 g is 1 banana, M, peeled (🍌BananaF+ c- fi- p- · PD 1.2 · Chef Mealan can change this amount.−1 banana+M · 118 g peeled)"
+    },
+    {
+     "ok": true,
+     "text": "CT5: weighed grams win, the size follows: L (🍌BananaF+ c- fi- p- · PD 1.2 · Chef Mealan can change this amount.−1 banana+L · 134 g peeled, weighed)"
+    },
+    {
+     "ok": true,
+     "text": "The stored data reads back, with the count"
+    },
+    {
+     "ok": true,
+     "text": "No page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 26 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "covers-and-members.cjs",
+   "about": "A cover drawn by Chef Mealan and Members (0.2.11, canvas board CO, CO1 to CO4b; Milan 16 October 2026, 15:23 to 16:48). The drawing itself is Google's (no AI in the walkthroughs): /api/cover answers with a fixed picture here. What is checked is the app's part: which recipes get a picture and when, the label, the photo ask on the meal card, Use as cover, the For members panel, Share, a change reaching members, Take it back, the Members tab at your portion, allergies, the order, a member's recipe, Make it, Keep in mine, and the owner's take down. Members runs on the real local server. Changed by DT385 (0.4.20, board Stories340; product model 3.10): a drawn cover's page has no Add my photo: photos are added in Recipe builder (AC11); a member's recipe has the Plan block in the place of Put it on the Plate (AC10), and my portion goes into the slot I pick.",
+   "pass": true,
+   "seconds": 42,
+   "checks": [
+    {
+     "ok": true,
+     "text": "CO1: Chef Mealan is asked for a picture of each recipe without a photo, with its foods and amounts: m-sopska, m-crepes, m-salad"
+    },
+    {
+     "ok": true,
+     "text": "CO1: the recipe whose card holds a plate photo gets no drawing"
+    },
+    {
+     "ok": true,
+     "text": "CO1: the picture is the recipe's cover, known as drawn"
+    },
+    {
+     "ok": true,
+     "text": "CO1: past the day's ten, the recipe waits for tomorrow"
+    },
+    {
+     "ok": true,
+     "text": "CO1: drawn once: nothing is asked again after a reload"
+    },
+    {
+     "ok": true,
+     "text": "CO1: the tile says Drawn by Chef Mealan"
+    },
+    {
+     "ok": true,
+     "text": "CO1: the waiting recipe's tile says Picture tomorrow"
+    },
+    {
+     "ok": true,
+     "text": "CO1: the page shows the drawn cover, labelled; my own photo is added in Recipe builder (DT385 AC11)"
+    },
+    {
+     "ok": true,
+     "text": "CO1: the line says how it was drawn"
+    },
+    {
+     "ok": true,
+     "text": "CO4: Not shared; the cover members see is the drawn picture"
+    },
+    {
+     "ok": true,
+     "text": "CO4: Show my first name is off until switched on"
+    },
+    {
+     "ok": true,
+     "text": "CO4: shared, without the name, in the Balkan kitchen"
+    },
+    {
+     "ok": true,
+     "text": "CO4b: Shared, as a member, with the picture by Chef Mealan"
+    },
+    {
+     "ok": true,
+     "text": "CO4: members get the recipe and the cover, no name, no rating"
+    },
+    {
+     "ok": true,
+     "text": "CO4b: a change to the recipe reaches members, with the same cover"
+    },
+    {
+     "ok": true,
+     "text": "CO2 and DT346: no tabs; the members' recipes, in Others: http://127.0.0.1:3404/my-recipes"
+    },
+    {
+     "ok": true,
+     "text": "CO2: the line says the meal ahead, its size and the target: Members' recipes, calculated for your day. Dinner is about 936 kcal at PD 6.4 or more, so these come first."
+    },
+    {
+     "ok": true,
+     "text": "CO2: a recipe with your declared allergy is not shown"
+    },
+    {
+     "ok": true,
+     "text": "CO2: at or above your target first: Chicken and broccoli stir-fry with rice | Salmon with lemon potatoes"
+    },
+    {
+     "ok": true,
+     "text": "CO2: Nina's stir-fry at your dinner, within 5 % of its size: Drawn by Chef MealanChicken and broccoli stir-fry with riceBalkan · shared by NinaRecipeYour dinner: 780 g · 930 kcal · PD 9.2"
+    },
+    {
+     "ok": true,
+     "text": "CO2: the salmon is marked under your target, with a member's photo"
+    },
+    {
+     "ok": true,
+     "text": "CO2: your own shared recipe is not repeated under members"
+    },
+    {
+     "ok": true,
+     "text": "CO2: in My recipes it says Shared with members"
+    },
+    {
+     "ok": true,
+     "text": "CO2: A member without a name: the salmon (the toast is held back by your allergy)"
+    },
+    {
+     "ok": true,
+     "text": "CO2: a kitchen filters the list, and the filter icon says so (DT363)"
+    },
+    {
+     "ok": true,
+     "text": "CO3: the recipe opens as the member wrote it (DT353)"
+    },
+    {
+     "ok": true,
+     "text": "CO3: the amounts in the steps are the recipe's, as its foods (DT353): 1Fry 400 g chicken breast with 400 g broccoli."
+    },
+    {
+     "ok": true,
+     "text": "CO3: Save to My recipes; the owner can take it down"
+    },
+    {
+     "ok": true,
+     "text": "CO3: Save to My recipes copies the recipe, its amounts and its drawn cover"
+    },
+    {
+     "ok": true,
+     "text": "CO3, changed by DT385: Plan it puts your portion in Dinner, not the whole 1,360 g: 774 g"
+    },
+    {
+     "ok": true,
+     "text": "CO3: made counts once for the cook, when the recipe goes into my day"
+    },
+    {
+     "ok": true,
+     "text": "the owner takes a recipe down for every member"
+    },
+    {
+     "ok": true,
+     "text": "CO4b: Take it back removes it from Members"
+    },
+    {
+     "ok": true,
+     "text": "CO1b: the meal card asks once for a photo of the plate"
+    },
+    {
+     "ok": true,
+     "text": "CO1c: with the photo: Use as cover, or Keep it just for me"
+    },
+    {
+     "ok": true,
+     "text": "CO1c: your photo is the cover; the drawn picture stays behind it"
+    },
+    {
+     "ok": true,
+     "text": "CO1c: the card asks no more"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 36 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "design-rules.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 20 October 2026, 07:06 to 07:30, boards DS1 and DS2): the design system's button rules. A: one filled, wide button per screen, the main step; every other action is outlined. B: a card's buttons share one row under everything else in the card, the card's full width. C: an answer is a chip, never a button. D: Today has no wide button; a next meal with nothing planned is a card with Pick a meal and Make it on the Plate. E: Back sits top left, above the step bar, and says where it goes. Never rewrite these lines to fit a change. Added by stories DS4 G and DS5 H (Milan 08:49 to 09:30, boards DS4 and DS5): a page's title comes first, under Back: a recipe's name before its photo. On /built a link inside a sentence is underlined, and each part has one filled button. Added by story DT305 (Coach Milan 16 November 2026, 10:04 to 10:49, boards Stories230 and Stories231; written down in docs/rules/design.md as D6 and D7): an answer to tick sits under its question in its own block; the buttons of a section sit under the whole section in one row. Guarded on the read of a photo, in photo-read.cjs. Added by story DT349 (Coach Milan 24 November 2026, 07:42; 25 November 13:16 and 14:26; written down as D14): I, every PD card is PdCard, PD and its words on the left, the title and its rows on the right, its numbers under the card. Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): rule E is checked on the Plate itself: the step pages with the bar (Prep, Make, Eat) are gone, so there is no step bar for Back to sit above. Changed by B187 (0.4.19, board Stories342): the one button on a meal of Today is its cross. Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe's page has the Plan block in the place of What do you do with it? and Put it on the Plate, no Good for, and with no steps the empty Steps block with Add steps › in the place of the grey Prepare it and Write my own (AC10, AC12, AC17, AC18).",
+   "pass": true,
+   "seconds": 30,
+   "checks": [
+    {
+     "ok": true,
+     "text": "B, DT373: the next meal's row holds one button, its cross, at its right edge"
+    },
+    {
+     "ok": true,
+     "text": "B, DT373: a meal whose time passed holds its cross, one button, at the row's right edge"
+    },
+    {
+     "ok": true,
+     "text": "C: How do you feel after it? answers are chips"
+    },
+    {
+     "ok": true,
+     "text": "A: Sarma has no steps yet: no Prepare it, and nothing is filled: "
+    },
+    {
+     "ok": true,
+     "text": "A, B: Add steps › is a button, on the right, not a link"
+    },
+    {
+     "ok": true,
+     "text": "E: the recipe page's Back, Recipes, sits top left above the photo"
+    },
+    {
+     "ok": true,
+     "text": "G: the recipe's name comes first, under Back, before the photo"
+    },
+    {
+     "ok": true,
+     "text": "I: the recipe page's PD card is PdCard"
+    },
+    {
+     "ok": true,
+     "text": "I: the recipe page: PD and its number on the left, the title and Energy, Weight, Protein on the right: [[\"\",356],[\"PD\",34]]"
+    },
+    {
+     "ok": true,
+     "text": "I: the recipe's numbers open under the card, not inside it"
+    },
+    {
+     "ok": true,
+     "text": "A: on the Plate no Add in the food list is filled: "
+    },
+    {
+     "ok": true,
+     "text": "I: the Plate's PD card is PdCard"
+    },
+    {
+     "ok": true,
+     "text": "I: the Plate: PD and its number on the left, the title and Energy, Weight, Protein on the right: [[\"Lunch\",319],[\"PD\",35]]"
+    },
+    {
+     "ok": true,
+     "text": "I: no numbers inside the Plate's card"
+    },
+    {
+     "ok": true,
+     "text": "E, DT312: the Plate has no step bar; changed by DT371: no Eat it, and nothing pinned at the bottom (Prepare it ›, for a plate to cook, stays in the flow)"
+    },
+    {
+     "ok": true,
+     "text": "E: a Back on the Plate sits top left: []"
+    },
+    {
+     "ok": true,
+     "text": "E: no Back at the bottom of the step"
+    },
+    {
+     "ok": true,
+     "text": "D: in the evening Today has no wide button"
+    },
+    {
+     "ok": true,
+     "text": "D, DT373: tomorrow is in the Plan, not on Today"
+    },
+    {
+     "ok": true,
+     "text": "D: lunch with nothing planned is a row, Pick a meal, not a wide button"
+    },
+    {
+     "ok": true,
+     "text": "D, DT373: Pick a meal opens the Plan on lunch: http://127.0.0.1:3415/plan"
+    },
+    {
+     "ok": true,
+     "text": "F: 11+ of 93 g fat, and the note: Why the +: Protein bar has no fat or carbs value, so fat and carbs are counted without it."
+    },
+    {
+     "ok": true,
+     "text": "F: its name opens it in Foods"
+    },
+    {
+     "ok": true,
+     "text": "H: a link inside a sentence is underlined"
+    },
+    {
+     "ok": true,
+     "text": "H: one filled button per part: [[\"Try it: the calculator on the home page\",true],[\"See it work\",false],[\"Read Worth Building\",false],[\"Notify me\",true],[\"Email Milan\",true],[\"Connect on LinkedIn\",false]]"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 124 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "deutsch.cjs",
+   "about": "DT238 (0.3.92, board Stories179; Coach Milan 5 November 11:36, Go): Deutsch (Beta). Settings, Language has three choices; Deutsch is kept on this phone, the page says lang=\"de\", the app's calls say de, and the screens are in German. German words are long, so the layout gets four fixes in German only: Today's buttons wrap into rows and stay on one line each, the Plate's Fit and Prepare go one under the other, a wide button takes two lines, and on a 360 px phone the goal line goes under a long title. No button's words are cut. English does not move.",
+   "pass": true,
+   "seconds": 13,
+   "checks": [
+    {
+     "ok": true,
+     "text": "in English the page says lang=en"
+    },
+    {
+     "ok": true,
+     "text": "Deutsch (Beta) is a choice"
+    },
+    {
+     "ok": true,
+     "text": "Deutsch is kept on this phone"
+    },
+    {
+     "ok": true,
+     "text": "the page says lang=de"
+    },
+    {
+     "ok": true,
+     "text": "the Language page is in German"
+    },
+    {
+     "ok": true,
+     "text": "the app's calls say de, so Chef Mealan answers in German"
+    },
+    {
+     "ok": true,
+     "text": "the bar is in German: Heute"
+    },
+    {
+     "ok": true,
+     "text": "Today's meals in German: every row fits: Frühstück, 07:30, Mittagessen, 13:45 · als Nächstes, Abendessen, 20:00"
+    },
+    {
+     "ok": true,
+     "text": "the block is Heutige Mahlzeiten; the meal keeps its capital: Frühstück, 07:30"
+    },
+    {
+     "ok": true,
+     "text": "no button is cut on Today"
+    },
+    {
+     "ok": true,
+     "text": "no button is cut on the Plate: "
+    },
+    {
+     "ok": true,
+     "text": "/foods at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/foods at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/foods at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "/plan at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/plan at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/plan at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "/today at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/today at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/today at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "/my-recipes at 360 px: the goal line is whole, the menu button on the screen"
+    },
+    {
+     "ok": true,
+     "text": "/my-recipes at 360 px: no button is cut: "
+    },
+    {
+     "ok": true,
+     "text": "/my-recipes at 360 px: nothing scrolls sideways"
+    },
+    {
+     "ok": true,
+     "text": "in English Today's rows say Breakfast, Lunch, Dinner: Breakfast|Lunch|Dinner"
+    },
+    {
+     "ok": true,
+     "text": "save check: 72 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    }
+   ]
+  },
+  {
+   "file": "dish-first.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 18 October 2026, 21:08 to 22:11, story R16 on canvas board RS15): see the dish and its PD first; nothing breaks the layout. Reading a recipe shows the dish's picture on top (the page's own photo from a link, your first screenshot from screenshots), for you only, never published; then where it came from; then the PD block, the same as on the Plate, in place of a small line. On the recipe page the PD block sits under Where it came from. The Nutrition table has one set of columns for the whole card: every number sits under its heading and none leaves the card. Never rewrite these lines to fit a change. Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs). Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe goes on the Plate from a slot of Today (recipe-in.cjs, on-plate.cjs); Put it on the Plate left the page of a recipe opened from Recipes.",
+   "pass": true,
+   "seconds": 20,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the read shows the page's photo of the dish on top"
+    },
+    {
+     "ok": true,
+     "text": "then where it came from, then the PD block for one fritter"
+    },
+    {
+     "ok": true,
+     "text": "the small PD line is gone"
+    },
+    {
+     "ok": true,
+     "text": "where it came from reads as letters"
+    },
+    {
+     "ok": true,
+     "text": "the read's Nutrition table: numbers line up, none leaves the card ok"
+    },
+    {
+     "ok": true,
+     "text": "the recipe keeps the page's photo with where it came from, for you only"
+    },
+    {
+     "ok": true,
+     "text": "the recipe page: PD under Where it came from, with only the Plan block and its line between them (DT385 AC10), before the foods"
+    },
+    {
+     "ok": true,
+     "text": "the recipe page's Nutrition table, changed by DT356 step 2 (0.4.39; the one table, opened by the letters): numbers line up, none leaves the card "
+    },
+    {
+     "ok": true,
+     "text": "from screenshots, the first screenshot is the picture"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 54 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "dish-parts.cjs",
+   "about": "Dishes in parts, and optional foods inside them (0.2.19, canvas boards IM, IM15 to IM18; Milan 17 October 2026, 11:08 to 11:26). A protein cheesecake from Instagram, read by Chef Mealan (faked here: no AI key), in three parts with an optional chocolate in the topping: the plate in parts (IM15), Leave it out and Put it back (IM16b), Change one part (IM16), + Add inside a part, the steps part by part (IM17). Then a bowl of your own put into parts on the plate, kept with its parts (IM18, IM18b). Changed by story R21 (Milan 22:27, board RS20): one slice is the recipe divided by what it makes, from the exact grams, so the kcal read one lower (284, 175, 301). Everything else is unchanged. 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs). changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it? changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): the bowl is made in the one cook, logged with I ate it › on Today (the marked meal), and saved in My recipes from How was it? › on its card (cook-eat.cjs). Changed by DT372 (0.4.6, board Stories324): Leave it out and Change left the part's head (IM16b and IM16 are checked as gone); the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs). Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).",
+   "pass": true,
+   "seconds": 36,
+   "checks": [
+    {
+     "ok": true,
+     "text": "IM15: the plate in the recipe's parts (Base,Filling,Topping)"
+    },
+    {
+     "ok": true,
+     "text": "IM15: the optional chocolate sits inside the topping, with + Add"
+    },
+    {
+     "ok": true,
+     "text": "IM15: one slice, 284 kcal (284)"
+    },
+    {
+     "ok": true,
+     "text": "DT372 AC13: no button on a part's head: no Leave it out, no Change"
+    },
+    {
+     "ok": true,
+     "text": "IM12b: the chocolate in the topping, 3 g: 301 kcal (301)"
+    },
+    {
+     "ok": true,
+     "text": "IM15: the recipe page lists the foods in their parts"
+    },
+    {
+     "ok": true,
+     "text": "IM17: Chef Mealan gets the parts and the optional chocolate in the topping"
+    },
+    {
+     "ok": true,
+     "text": "IM17: the steps part by part"
+    },
+    {
+     "ok": true,
+     "text": "IM17: the parts are kept with the steps; the optional chocolate with its part"
+    },
+    {
+     "ok": true,
+     "text": "IM18: Optional takes the sour cream out of the numbers (668)"
+    },
+    {
+     "ok": true,
+     "text": "IM18b: your bowl in its parts, the sour cream optional in Toppings (Rice,Chicken,Toppings)"
+    },
+    {
+     "ok": true,
+     "text": "IM18b: the recipe keeps its parts and the optional sour cream; the plate is clear"
+    },
+    {
+     "ok": true,
+     "text": "IM18b: next time it opens like this"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 63 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "dt356-table.cjs",
+   "about": "DT356 step 2 (0.4.39, board Stories358; Coach Milan, Go 30 December 2026, 23:16): one Nutrition table, the same on the Plate, in Recipe builder and on my recipe's page: 1, 6, 100 g, % day; the order of a label in the EU; one decimal; the letters before their names (AC12 to AC14), in English at 390 px, Deutsch and Srpski at 360 px (AC11).",
+   "pass": true,
+   "seconds": 59,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC12: the table waits for a tap"
+    },
+    {
+     "ok": true,
+     "text": "AC12: at 1 there is no column 6: Portions | 1 | 100 g | % day"
+    },
+    {
+     "ok": true,
+     "text": "AC12: Portions, 1, 6, 100 g, % day: Portions | 1 | 6 | 100 g | % day"
+    },
+    {
+     "ok": true,
+     "text": "AC13: the order of a label in the EU, the weight above it: weight,energy,fat,saturates,carbs,sugars,fibre,protein,salt"
+    },
+    {
+     "ok": true,
+     "text": "AC12: energy and weight whole, fat to protein with one decimal: {\"weight\":[\"Weight, g\",\"198\",\"1,186\",\"100\",\"\"],\"energy\":[\"Energy, kcal\",\"418\",\"2,510\",\"212\",\"19\"],\"fat\":[\"FFat, g\",\"13.8\",\"83.1\",\"7.0\",\"19\"],\"saturates\":[\"of which saturates, g\",\"7.1\",\"42.3\",\"3.6\",\"\"],\"carbs\":[\"cCarbs, g\",\"44.7\",\"268.2\",\"22.6\",\"16\"],\"sugars\":[\"of which sugars, g\",\"21.5\",\"129.2\",\"10.9\",\"\"],\"fibre\":[\"fi-Fibre, g\",\"2.0\","
+    },
+    {
+     "ok": true,
+     "text": "AC13: saturates, sugars and salt, each with its unit; % day where my day has a number"
+    },
+    {
+     "ok": true,
+     "text": "AC14: each letter before its name, one line says what they mean"
+    },
+    {
+     "ok": true,
+     "text": "AC14: nothing more opens inside it, the old table is gone"
+    },
+    {
+     "ok": true,
+     "text": "AC12: the numbers line up at the decimal point, nothing is cut "
+    },
+    {
+     "ok": true,
+     "text": "AC12: a second tap closes it, and looking changed nothing"
+    },
+    {
+     "ok": true,
+     "text": "AC12: Recipe builder has the same table: Servings | 1 | 6 | 100 g | % day"
+    },
+    {
+     "ok": true,
+     "text": "For your goal stands at the end of it"
+    },
+    {
+     "ok": true,
+     "text": "AC12: my recipe's page has the same table, once"
+    },
+    {
+     "ok": true,
+     "text": "nothing is cut there "
+    },
+    {
+     "ok": true,
+     "text": "AC10: closed and opened, the same"
+    },
+    {
+     "ok": true,
+     "text": "AC13: a food with no such value: those three rows are not there, and no line about it: weight,energy,fat,carbs,fibre,protein"
+    },
+    {
+     "ok": true,
+     "text": "AC12: with no target there is no % day and no letter: Portions | 1 | 6 | 100 g"
+    },
+    {
+     "ok": true,
+     "text": "60 portions: lined up, nothing cut "
+    },
+    {
+     "ok": true,
+     "text": "AC11: de, 360 px, the Plate: Portionen | 1 | 6 | 100 g | % Tag "
+    },
+    {
+     "ok": true,
+     "text": "AC11: de: Recipe builder "
+    },
+    {
+     "ok": true,
+     "text": "AC11: de: my recipe's page "
+    },
+    {
+     "ok": true,
+     "text": "AC11: sr-Latn, 360 px, the Plate: Porcije | 1 | 6 | 100 g | % dana "
+    },
+    {
+     "ok": true,
+     "text": "AC11: sr-Latn: Recipe builder "
+    },
+    {
+     "ok": true,
+     "text": "AC11: sr-Latn: my recipe's page "
+    },
+    {
+     "ok": true,
+     "text": "save check: 58 account writes from 5 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "dt385-recipe-builder.cjs",
+   "about": "DT385 (0.4.20, board Stories340; Coach Milan, Go 21 December 2026, 17:08; product model 3.10): Recipe builder has its own screen. One builder, two places. The Plate crafts a meal (Foods and the Plan, no steps). Recipe builder is a screen of its own in Recipes and crafts a recipe (Foods, Steps, Makes); it saves by itself and Done leaves; my plate does not move. A recipe is made from my plate by the last row of the Plate (Recipe, Make a recipe ›); the plate stays. Rows 3 to 7 of the board, AC1 to AC19. Stored data: the app is closed and opened again after each new write (the first food, a change, a step, a photo, Make a recipe, Plan it, Delete it), and a phone stored by 0.4.19 with a plate that had steps. SHOTS=<dir> keeps pictures.",
+   "pass": true,
+   "seconds": 78,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT385 AC19: the Plate says what it is for under its name"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the Plate has no steps and no recipe card"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC1: New recipe opens Recipe builder: its name in the top bar, Recipes lit"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC19: Recipe builder says what it is for under its name"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC1: no Plan block and no Fit to my target"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC15: one Foods block: Your foods go here over two empty rows, Add foods open with no ✕"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC15: the empty PD card has no link"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC16: the search has its icon and the hint Search a food, like salmon"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC18: the one empty Steps block with Add steps"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: an empty recipe is not kept; my plate waits as it was"
+    },
+    {
+     "ok": true,
+     "text": "DT385: a food in Recipe builder's Add foods says Added"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: the first food puts the recipe in My recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: closed and opened, Recipe builder opens again with the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC14, DT356 AC1: how many servings stands on top, Chef Mealan's count, and nowhere else: 1 serving, Chef Mealan's count, from the foods"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: every change after the first food is in My recipes, the Chef's count with it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC14, DT356: + sets my count: Your count"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC18: Add steps opens the first row to type"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC14: an empty step field says Write the first step."
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: + Photo beside + Add a step under the step"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: the step and my count are in the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC2: closed and opened, the step is kept"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: my plate still has Salmon and Rice; no message and no other new item in My recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC3: Done opens the recipe's page"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: Done gives the Plate back as it was"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC4: the Plate shows my plate, not the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: Add a photo opens the small box: Camera, My photos"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: with no food, Draw one is there, greyed, and the line says it needs a food first"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: greyed Draw one does nothing"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: with a food, Draw one draws from the foods"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: the photo I chose is the recipe's photo, kept by itself"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: + Photo opens the small box for that step, with no Draw one"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: the step's photo is the recipe's, on that step"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: closed and opened, the step's photo is kept"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the last row of the Plate: Recipe, Write how to make it, so you can make it again (DT401), Make a recipe ›"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: Make a recipe › opens Recipe builder, in Recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: with the plate's name and foods, and the first step open"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the recipe saves itself there"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: the plate is not moved or changed and counts where I planned it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: once made, the row says it is in Recipes (DT401), with Open ›: RECIPE My salmon plate is in Recipes. Open ›"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC5: Open › opens the recipe's page"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the Plate's own Plan block on the recipe's page; What do you do with it? and Put it on the Plate are gone"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC12: no Good for on the page"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC17: with no photo the page shows the Add a photo row"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC17: Foods with pictures, Makes as the last line, a count stored before 0.4.20 is Your count"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC17, AC18: no steps: the empty Steps block and Add steps ›, no grey Prepare it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC7, changed by DT401: with no steps the mark says Meal"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: the page holds no Delete recipe and no Add photos to the steps"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: Plan it opens the sheet"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10, R9: the sheet stays open and the slot is the Plate's card: what it holds, Planned, its cross"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10, R9: the cross takes it out again, in the same place"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: Done keeps me on the recipe's page with the Plan block filled"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the meal is in the Plan"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the Plate is not touched"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: closed and opened, the block is still filled"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC12: Good for stays stored"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC18: Add steps › on the page opens Recipe builder with the first row open"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10, R9: a slot that holds another meal shows it with its cross; nothing in it is replaced"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC6: Prep steps opens the same Recipe builder"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC11: Edit recipe on the page opens Recipe builder"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Delete recipe on Done's row, on its left"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Chef Mealan's line in its place: the question, the bin, how to bring it back; no title: CHEF MEALAN Delete this recipe? It stays in the bin for 30 days, with its photos. To bring it back: Menu, then Bin, then Restore. Delete it"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: the ✕ brings the button back and keeps the recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Delete it puts the recipe in the bin"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: Recipes shows it gone, with no other message"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: meals eaten stay in their days"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC13: closed and opened, it stays in the bin"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC8: a 0.4.19 plate with steps opens in Recipe builder"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC8: its steps and Makes are in its recipe in My recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC8: the Plate has no steps; every recipe is there with all it had"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: sr-Latn, the Recipe row and the purpose line fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: sr-Latn, Recipe builder's new rows fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: de, the Recipe row and the purpose line fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC9: de, Recipe builder's new rows fit at 360 px"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 277 account writes from 10 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "dt394-how-many.cjs",
+   "about": "DT394 (0.4.22, board Stories345; Coach Milan, Go 22 December 2026, 17:17): Prepare it knows how many I cook. It asks nothing: it opens on Get it ready for what the recipe makes, says it in one line, and a pen opens the numbers and a field for another. The count belongs to one cook; the recipe stays as written; the log on its page says cooked for 8. AC1 to AC11. The app is closed and opened after the count is changed. SHOTS=<dir> keeps pictures. Changed by DT395 (0.4.23, board Stories347): the microphone in the corner in place of the hands free card and the row below; the lit number says the step.",
+   "pass": true,
+   "seconds": 98,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC8: no Servings block; Foods has the recipe's own amounts"
+    },
+    {
+     "ok": true,
+     "text": "AC8: Makes 3 servings is the last line of Foods"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC3: it opens on Get it ready for 3, one line, nothing asked: For 3 servings The recipe makes 3"
+    },
+    {
+     "ok": true,
+     "text": "AC9: the 6 stored before is not read: 300 g lentils, 200 g carrots, 400 g tomatoes, 15 g olive oil"
+    },
+    {
+     "ok": true,
+     "text": "AC10 (DT395: the microphone in the corner): the top row: ✕ Close Steps"
+    },
+    {
+     "ok": true,
+     "text": "AC10: the name under the numbers"
+    },
+    {
+     "ok": true,
+     "text": "AC4: 1 to 5, 3 lit, and the field Other"
+    },
+    {
+     "ok": true,
+     "text": "AC4: a tap on 2 changes the amounts at once: 200 g lentils, 133 g carrots, 267 g tomatoes, 10 g olive oil"
+    },
+    {
+     "ok": true,
+     "text": "AC6: while I type nothing changes, no chip is lit"
+    },
+    {
+     "ok": true,
+     "text": "AC2, AC6: Done: everything is for 8: 800 g lentils, 533 g carrots, 1.1 kg tomatoes, 40 g olive oil"
+    },
+    {
+     "ok": true,
+     "text": "AC6: digits only"
+    },
+    {
+     "ok": true,
+     "text": "AC6: empty brings 8 back"
+    },
+    {
+     "ok": true,
+     "text": "AC6: 0 brings 8 back"
+    },
+    {
+     "ok": true,
+     "text": "AC7: 21 takes 20 and says so: 20 servings is the most at once."
+    },
+    {
+     "ok": true,
+     "text": "AC6: a tap elsewhere is Done too"
+    },
+    {
+     "ok": true,
+     "text": "AC2, AC10: step 1 says 800 g lentils; 1 is lit on top"
+    },
+    {
+     "ok": true,
+     "text": "AC9: closed and opened: the cook has 8, the recipe still has the 6 stored before"
+    },
+    {
+     "ok": true,
+     "text": "AC9: gone on: For 8 servings, 800 g lentils"
+    },
+    {
+     "ok": true,
+     "text": "AC10: the same top at the end"
+    },
+    {
+     "ok": true,
+     "text": "AC11: eaten: one serving, 305 g, cooked for 8"
+    },
+    {
+     "ok": true,
+     "text": "AC11, AC9: the recipe is as it was, its foods, its 3, and what was stored with it"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the log says cooked for 8: 🍽️ Today, 18:05 · cooked for 8 1 portion, 305 g ›"
+    },
+    {
+     "ok": true,
+     "text": "AC11: Foods for 3, Makes 3 servings, no line about the last time"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC11: Prepare it opens with 3 again"
+    },
+    {
+     "ok": true,
+     "text": "AC3: in the recipe's word: For 18 cookies The recipe makes 18"
+    },
+    {
+     "ok": true,
+     "text": "AC5: half, one, two batches: 9,18,36"
+    },
+    {
+     "ok": true,
+     "text": "AC5: 36: 540 g oats, 240 g butter, 180 g honey"
+    },
+    {
+     "ok": true,
+     "text": "AC7: 150 takes 100: For 100 cookies The recipe makes 18"
+    },
+    {
+     "ok": true,
+     "text": "AC11: the log in the recipe's word: 🍽️ Today, 18:00 · cooked for 100 cookies 1 cookie ›"
+    },
+    {
+     "ok": true,
+     "text": "AC5: an odd half is rounded up: 4,7,14"
+    },
+    {
+     "ok": true,
+     "text": "AC7: a recipe that makes 24 is cooked as it is"
+    },
+    {
+     "ok": true,
+     "text": "AC7: 24 stands in the field"
+    },
+    {
+     "ok": true,
+     "text": "AC9: a cook begun before the release at 6 goes on with 6: For 6 servings The recipe makes 3"
+    },
+    {
+     "ok": true,
+     "text": "and one serving of it is eaten"
+    },
+    {
+     "ok": true,
+     "text": "AC1: Prepare it from a planned dinner is for what the recipe makes: For 3 servings The recipe makes 3"
+    },
+    {
+     "ok": true,
+     "text": "the dinner stays 733 kcal, its record says cooked for 5"
+    },
+    {
+     "ok": true,
+     "text": "AC10: en, 360 wide: the whole name, nothing cut: {\"wide\":360,\"name\":\"Slow roasted chicken thighs with sweet potatoes, red peppers and thyme\",\"cut\":[],\"small\":[]}"
+    },
+    {
+     "ok": true,
+     "text": "AC10: en: the same on a step"
+    },
+    {
+     "ok": true,
+     "text": "AC10: sr-Latn, 360 wide: the whole name, nothing cut: {\"wide\":360,\"name\":\"Slow roasted chicken thighs with sweet potatoes, red peppers and thyme\",\"cut\":[],\"small\":[]}"
+    },
+    {
+     "ok": true,
+     "text": "AC10: sr-Latn: the same on a step"
+    },
+    {
+     "ok": true,
+     "text": "AC10: de, 360 wide: the whole name, nothing cut: {\"wide\":360,\"name\":\"Slow roasted chicken thighs with sweet potatoes, red peppers and thyme\",\"cut\":[],\"small\":[]}"
+    },
+    {
+     "ok": true,
+     "text": "AC10: de: the same on a step"
+    },
+    {
+     "ok": true,
+     "text": "save check: 182 account writes from 7 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "dt406-part-totals.cjs",
+   "about": "DT406 (0.4.41, board Stories360, AC1 to AC8; rule D16): each part of a recipe ends, in Foods, with its total: PD, and its weight on the right; under it Nutrition opens the regular Nutrition table for that part, a second tap closes it; By part is gone from the recipe's own table. My recipe, one from my coach; 390 px, and German and Srpski at 360. A member's recipe: member-page.cjs; a recipe from a link or a screenshot: recipe-groups.cjs.",
+   "pass": true,
+   "seconds": 38,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: each part ends with its total (Dough|4|Total · PD 3.0|520 g / Skyr cream|2|Total · PD 17.6|300 g)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the total stands right under the weights of its foods"
+    },
+    {
+     "ok": true,
+     "text": "AC2, D16: under it Nutrition ›, alone on its row, on the right, 44 px high, closed"
+    },
+    {
+     "ok": true,
+     "text": "AC2: the table of the cream: 50 g for 1, 300 g for 6 ({\"weight\":[\"Weight, g\",\"50\",\"300\",\"100\",\"\"],\"energy\":[\"Energy, kcal\",\"32\",\"193\",\"64\",\"1\"],\"fat\":[\"f-Fat, g\",\"0.1\",\"0.6\",\"0.2\",\"0\"],\"carbs\":[\"c-Carbs, g\",\"2.0\",\"12.0\",\"4.0\",\"1\"],\"fibre\":[\"fi-Fibre, g\",\"0.0\",\"0.0\",\"0.0\",\"0\"],\"protein\":[\"P+Protein, g\",\"5.7\",\"34.0\",\"11.3\",\"5\"]})"
+    },
+    {
+     "ok": true,
+     "text": "AC2: only this part is open, its sign says so"
+    },
+    {
+     "ok": true,
+     "text": "AC3: no second title; read out as Nutrition: Skyr cream"
+    },
+    {
+     "ok": true,
+     "text": "AC2: the dough: 87 g for 1, 520 g for 6 (Weight, g 87 520 100 , Energy, kcal 235 1,410 271 11)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: a second tap closes it"
+    },
+    {
+     "ok": true,
+     "text": "AC3: the same columns, rows, names and letters' look as the recipe's table (Servings|1|6|100 g|% day; weight,energy,fat,carbs,fibre,protein)"
+    },
+    {
+     "ok": true,
+     "text": "AC4: By part is gone from the table of the recipe"
+    },
+    {
+     "ok": true,
+     "text": "AC4: the parts add up to the recipe (137 of 137, 820 of 820)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: a food in no part stands under Other, with its total (Dough 520 g,Skyr cream 300 g,Raspberry filling 60 g,Other 18 g)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: Other has its table too"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a recipe for one: no column for all (Servings,1,100 g,% day)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: a recipe with no parts has no totals"
+    },
+    {
+     "ok": true,
+     "text": "AC6: one part alone is the recipe, so it has no total"
+    },
+    {
+     "ok": true,
+     "text": "AC7: a recipe from my coach has the same totals, and no By part"
+    },
+    {
+     "ok": true,
+     "text": "AC7: and the same table"
+    },
+    {
+     "ok": true,
+     "text": "AC2: ten parts: ten totals, all closed, nothing cut"
+    },
+    {
+     "ok": true,
+     "text": "AC8 de, 360 px: Gesamt · PD 3,0, Nährwerte›, nothing cut ()"
+    },
+    {
+     "ok": true,
+     "text": "AC8 sr-Latn, 360 px: Ukupno · PD 3,0, Nutritivne vrednosti›, nothing cut ()"
+    },
+    {
+     "ok": true,
+     "text": "no errors on the page "
+    },
+    {
+     "ok": true,
+     "text": "save check: 117 account writes from 9 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "fibre.cjs",
+   "about": "JOURNEY INVARIANT (DT342, 0.3.185, board Stories285; Coach Milan, Go 23 November 2026, 16:21): fibre, 0 where it is a fact. Olive oil from a pack with no fibre value counts as 0 (none by nature): the plate has a real fibre letter, the numbers say fibre in grams and one line names the oil; the oil's own row reads fi-, and its own values stay as on its pack. With a food that has no fibre value and is not on the list (a muesli bar), the plate counts what is known: fibre 6* g, a * line says at least 6 g and names the food, and the letter has a * (fi*, never fi-*). The muesli bar's card says to add the fibre from the pack in Review the label. No guessed number.",
+   "pass": true,
+   "seconds": 18,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: the plate has a real fibre letter, fi: fi"
+    },
+    {
+     "ok": true,
+     "text": "AC7: the oil's row reads fi-: F+ c- fi- p-"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the numbers say fibre 6 g: 5.8"
+    },
+    {
+     "ok": true,
+     "text": "AC3: one line names the oil: Olive oil counts as 0 fibre: none by nature."
+    },
+    {
+     "ok": true,
+     "text": "AC1: the oil's own values stay as on its pack, fibre empty"
+    },
+    {
+     "ok": true,
+     "text": "AC5: the letter has a *, fi*, never fi-*: fi*"
+    },
+    {
+     "ok": true,
+     "text": "AC4: the numbers say fibre 6*: 5.8*"
+    },
+    {
+     "ok": true,
+     "text": "AC4: the * line: * Fibre: at least 5.8 g. 1 food without a value: Muesli bar. Olive oil counts as 0 fibre: none by nature."
+    },
+    {
+     "ok": true,
+     "text": "AC6: the muesli bar's card says where to add it: No fibre on this food's values. If the pack gives it, add it in Review the label; until then your plate's fibre has a *: at least what the other foods have."
+    },
+    {
+     "ok": true,
+     "text": "AC6: the oil's card says it counts as 0"
+    },
+    {
+     "ok": true,
+     "text": "AC5: no food with a fibre value: fi?: fi?"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 104 account writes from 4 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "for-your-goal.cjs",
+   "about": "Story DT376 (0.4.12, board Stories330; Coach Milan, Go 14 December 2026, 09:58; product model 3.3): a recipe says what it gives me for my goal. A recipe's Makes is its cook's count, the same for everyone. Under it, on the recipe's page and on the Plate's Steps card, one calculated line: For your goal: 3 servings, about 585 g each. My day of 2,000 kcal over three meals is about 667 kcal a meal; the sarma's 1,725 kcal is 3 of them, and 1,750 g over 3 is about 585 g. Someone with 2,800 kcal a day reads 2 servings, about 875 g each, from the same recipe. No goal: no line. Nothing is stored: the recipe is the same after the app closes and opens. AC1 to AC8 at 390 and 360 px; Srpski and German at 360 px. Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder: Makes is the last line of the foods, a count with a pen (it was the field Makes [8] of the Steps card), and an amount changed there is saved in the recipe.",
+   "pass": true,
+   "seconds": 68,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1: the sarma's page says For your goal: 3 servings, about 585 g each (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC4, changed by DT385 AC17: it stands under Makes 8 servings, the last lines of Foods: Makes 8 servings | Your count | For your goal: 3 servings, about 585 g each (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the line fits (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: a small recipe says For your goal: 1 serving, about 480 g (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: Recipe builder says For your goal: 3 servings, about 585 g each (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC4: 8 servings and one of them, 216 kcal, are as before; no new field (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: with 1,000 g of mince it says For your goal: 4 servings, about 565 g each (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: after the app closes and opens the recipe has my 1,000 g of mince and still makes 8; nothing of the goal is stored (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: with 2,800 kcal a day: For your goal: 2 servings, about 875 g each; the recipe still makes 8 (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: no goal set: no line; the page is as before (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: no line in Recipe builder either (390)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the sarma's page says For your goal: 3 servings, about 585 g each (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1, AC4, changed by DT385 AC17: it stands under Makes 8 servings, the last lines of Foods: Makes 8 servings | Your count | For your goal: 3 servings, about 585 g each (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC1: the line fits (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC5: a small recipe says For your goal: 1 serving, about 480 g (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: Recipe builder says For your goal: 3 servings, about 585 g each (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC4: 8 servings and one of them, 216 kcal, are as before; no new field (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC2: with 1,000 g of mince it says For your goal: 4 servings, about 565 g each (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC7: after the app closes and opens the recipe has my 1,000 g of mince and still makes 8; nothing of the goal is stored (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC3: with 2,800 kcal a day: For your goal: 2 servings, about 875 g each; the recipe still makes 8 (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: no goal set: no line; the page is as before (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC6: no line in Recipe builder either (360)"
+    },
+    {
+     "ok": true,
+     "text": "AC8 sr-Latn: the page says Za tvoj cilj: 3 porcije, oko 585 g svaka, and it fits"
+    },
+    {
+     "ok": true,
+     "text": "AC8 sr-Latn: Recipe builder says Za tvoj cilj: 3 porcije, oko 585 g svaka, and it fits"
+    },
+    {
+     "ok": true,
+     "text": "AC8 de: the page says Für dein Ziel: 3 Portionen, je etwa 585 g, and it fits"
+    },
+    {
+     "ok": true,
+     "text": "AC8 de: Recipe builder says Für dein Ziel: 3 Portionen, je etwa 585 g, and it fits"
+    },
+    {
+     "ok": true,
+     "text": "save check: 206 account writes from 8 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "language.cjs",
+   "about": "DT203 (0.3.76, board Stories175 v2; Coach Milan 3 November 19:22 to 19:39, Go both): Settings, Language opens. English, Srpski (latinica), Deutsch coming soon (Deutsch (Beta) since 0.3.92, tests/flows/deutsch.cjs). Choosing Srpski is kept on this phone, the Settings line says what is in Serbian, and the app's own calls to the server say the language (x-chef-lang), so Chef Mealan's AI answers come in Serbian. English again takes it back. Which of his fixed lines show in Serbian is Coach Milan's tick (src/srLines.test.ts). Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the title line has no goal and no PD; Your daily reference is the menu's row under Me.",
+   "pass": true,
+   "seconds": 11,
+   "checks": [
+    {
+     "ok": true,
+     "text": "Language is a row that opens, no longer Coming soon"
+    },
+    {
+     "ok": true,
+     "text": "in English the app's calls carry no language"
+    },
+    {
+     "ok": true,
+     "text": "three choices"
+    },
+    {
+     "ok": true,
+     "text": "English, Srpski (latinica), Deutsch (Beta) (0.3.92)"
+    },
+    {
+     "ok": true,
+     "text": "English is chosen at first"
+    },
+    {
+     "ok": true,
+     "text": "each choice is at least 44 px: 75, 93, 92"
+    },
+    {
+     "ok": true,
+     "text": "Srpski is chosen, ticked"
+    },
+    {
+     "ok": true,
+     "text": "kept on this phone"
+    },
+    {
+     "ok": true,
+     "text": "the app's calls now say the language, so his AI answers come in Serbian"
+    },
+    {
+     "ok": true,
+     "text": "the Settings line says what is in Serbian so far"
+    },
+    {
+     "ok": true,
+     "text": "still Srpski after opening again"
+    },
+    {
+     "ok": true,
+     "text": "in Srpski the PD card's PD has a decimal comma (changed by DT364 A: the header has no PD): 5,6"
+    },
+    {
+     "ok": true,
+     "text": "the header and the bar say the same: Danas"
+    },
+    {
+     "ok": true,
+     "text": "a ticked line shows in Srpski: Na tvom tanjiru"
+    },
+    {
+     "ok": true,
+     "text": "English again: a decimal point"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 24 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "member-page.cjs",
+   "about": "DT353 (0.3.195, board DT353, canvas Page 6; Coach Milan, Go 25 November 2026, 17:27). A member's recipe page is for deciding: it opens on the recipe as the member wrote it (the PD card for the whole recipe, Foods, the Nutrition table, the steps with the recipe's amounts), then What do you do with it?, a note first, then Plan it (my portion for the meal picked), Put it on the Plate (my portion for the meal ahead) and Save to My recipes. Plan it stays white, with ⌄ closed and ⌃ open, on my own recipe's page too. The members' list is served by a mock: one recipe shared by Sam, an invented name. B170 (0.3.196): a shared recipe keeps each food's source, barcode and basic food (AC1, AC3, AC4, AC6, AC7 at the end). Changed by DT385 (0.4.20, board Stories340; product model 3.10): What do you do with it?, its note and Put it on the Plate left the page of a member's recipe too (AC10, mine or from Others): the Plate's own Plan block stands over the PD card, and Save to My recipes stays at the end. A slot that holds a meal takes this one as one more dish, so nothing is asked about first. AC8, my portion for the meal ahead on the Plate, went with the button.",
+   "pass": true,
+   "seconds": 45,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT353 AC1: the PD card is the whole recipe: Energy 2,194 kcal Weight 897 g Protein 93 g"
+    },
+    {
+     "ok": true,
+     "text": "B184 AC6: a member's recipe: 4.3 at 84 px, 82.0 px free, top -0.66, foot 0.34"
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC1: Foods as written, no Your dinner line, no three tiles: 250 g, 122 g, 150 g, 375 g"
+    },
+    {
+     "ok": true,
+     "text": "DT406 AC7: a member's recipe: the total of each part, no By part: Total · PD 10.2522 g | Total · PD 1.5375 g"
+    },
+    {
+     "ok": true,
+     "text": "DT406 AC7: Nutrition opens its table"
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC2: the numbers open under the card: Total 897 2,194 100"
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC3: the Nutrition table shows ALL 897 g and 100 g: ALL 897 g 100 G"
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC4: step 1 with the recipe's amounts: 1 Mix 250 g körniger frischkäse tworog, 2 eggs (L) and 150 g feta leicht."
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC5, changed by DT385 AC10: Save to My recipes at the end, with no Put it on the Plate: Save to My recipes"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the Plate's own Plan block over the PD card, on a member's recipe"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: Plan it opens the Plate's own sheet, the days and time slots"
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC6, AC7: my dinner portion, 300 g and 733 kcal, is in Wednesday's dinner: {\"kcal\":733,\"portion\":300}"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: Done keeps me on the page with the Plan block filled: PLAN Dinner Wednesday, 25 November, 20:00"
+    },
+    {
+     "ok": true,
+     "text": "DT385 AC10: the Plate is not touched"
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC9: a copy is in Mine: Lazy Burek, Skyr cup"
+    },
+    {
+     "ok": true,
+     "text": "DT353 AC10, changed by DT385: my own recipe's page has the same Plan block"
+    },
+    {
+     "ok": true,
+     "text": "B170 AC1: members get the pack's source and barcode and the eggs' basic food"
+    },
+    {
+     "ok": true,
+     "text": "B170 AC3: packs as printed in Members, 2,194 kcal: 1 Mix 250 g Körniger Frischkäse Tworog 2,5% Fett, 2 eggs (L) and 150 g Feta Leicht."
+    },
+    {
+     "ok": true,
+     "text": "B170 AC4: my copy keeps Sam's pack, 2194 kcal; my foods hold both packs: 4000000000035, 4000000000042"
+    },
+    {
+     "ok": true,
+     "text": "B170 AC4: my copy's steps name the packs as printed"
+    },
+    {
+     "ok": true,
+     "text": "B170 AC6: the Plate holds Sam's pack, 400 kcal per 100 g, and no third pack is added"
+    },
+    {
+     "ok": true,
+     "text": "B170 AC7: an old share goes once more, with the barcode and source (1 sent)"
+    },
+    {
+     "ok": true,
+     "text": "B170 AC7: opening Recipes again sends nothing"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 85 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "oil-taken-up.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 18 October 2026, 14:17 to 14:36, story R3 on canvas board RS2): oil is counted, but never more than the food takes up. A recipe that fries keeps its whole pot of oil listed, as it needs it; the numbers count what the fried food takes up, 15% of its weight, and every place that shows it says it is an estimate: the read, the plate, the recipe page. A splash of oil in a pan is counted in full, with no note. Never rewrite these lines to fit a change. Changed by story R3, the fix (Milan 15:12 and 15:15, board RS10): the recipe follows the original, so the read card and the recipe page show the pot as the amount, and the counted oil as the small line; the steps are in cook-with-the-pot.cjs. Changed by story R16 (Milan 21:08, board RS15): the read's one-portion numbers are in the PD block, not a small line. changed by DT349 (0.3.193, AC13, design rule D14): the PD card has two columns; Energy, Weight and Protein are .rd-rows, the words against the target .pd-short or .pd-line Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs). Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe goes on the Plate from a slot of Today (recipe-in.cjs, on-plate.cjs); Put it on the Plate left the page of a recipe opened from Recipes.",
+   "pass": true,
+   "seconds": 23,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the read shows the 1,380 g pot and counts 207 g of oil: 🥗Vegetable oil1 to 2 quarts (1 to 1.9 L) on the recipe · for frying Counted: 207 g, taken up in frying, an estimate1,380 g"
+    },
+    {
+     "ok": true,
+     "text": "the row keeps the recipe's pot, says for frying, and that the amount is an estimate"
+    },
+    {
+     "ok": true,
+     "text": "a line under the foods says the oil counted is an estimate, and where it comes from"
+    },
+    {
+     "ok": true,
+     "text": "one fritter is no longer 1,486 kcal: 564"
+    },
+    {
+     "ok": true,
+     "text": "the plate says the oil is an estimate, first"
+    },
+    {
+     "ok": true,
+     "text": "the recipe page shows the pot as written, and counts what is taken up: 🥗Vegetable oil1 to 2 quarts (1 to 1.9 L), for frying. Counted: 207 g, taken up in frying, an estimate. 1,380 g"
+    },
+    {
+     "ok": true,
+     "text": "a splash in a pan is counted in full, with no note: 🧈Olive oila splash on the recipe5 g"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 33 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "plate-numbers.cjs",
+   "about": "JOURNEY (0.2.109, board Stories86, DT129; Milan 26 October 13:09 to 15:06): the PD block reads at a glance, the numbers on a tap. The heading is the meal by name; beside PD the status and Energy, Weight, Protein with the plate's numbers, right aligned; under the number the four letters on one line. A tap opens Against your planned day: the plate against the meal planned in this slot (Plate, Planned, %), then what is in it (g, kcal, % plate, % day, a Total). No meal planned: no first part. 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so this walkthrough sets the meal with the pencil first (set-meal.cjs), where a meal's size matters. Changed by B186 (0.4.18, board Stories341): a slot that holds a planned meal is not picked in the sheet any more, so the plate next to a planned meal is one whose meal was set before (stored by 0.4.17); with no meal planned the pencil sets it as before.",
+   "pass": true,
+   "seconds": 8,
+   "checks": [
+    {
+     "ok": true,
+     "text": "DT129: the heading is the meal by name: LunchPD"
+    },
+    {
+     "ok": true,
+     "text": "DT129: beside PD, Energy, Weight, Protein with the plate's numbers: Energy655 kcalWeight450 gProtein69 g"
+    },
+    {
+     "ok": true,
+     "text": "DT129: nothing about the plan in the block"
+    },
+    {
+     "ok": true,
+     "text": "DT129: the four letters on one line: f- C fi- P+"
+    },
+    {
+     "ok": true,
+     "text": "DT129: the numbers wait for a tap"
+    },
+    {
+     "ok": true,
+     "text": "DT129: the tap opens the numbers under the PD block"
+    },
+    {
+     "ok": true,
+     "text": "DT129, DT356 AC12: at 1 there is no column for all: Portions | 1 | 100 g | % day // Energy, kcal 655 146 24"
+    },
+    {
+     "ok": true,
+     "text": "fat and protein with one decimal: f-Fat, g 8.0 1.8 9 // P+Protein, g 68.8 15.3 38"
+    },
+    {
+     "ok": true,
+     "text": "the numbers line up at the decimal point "
+    },
+    {
+     "ok": true,
+     "text": "DT129: a second tap closes it"
+    },
+    {
+     "ok": true,
+     "text": "DT129: no meal planned: the same table"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 52 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "plate-speed.cjs",
+   "about": "B180 (0.3.212, board Stories315; Coach Milan, Go 1 December 2026, 09:05). AC1 to AC5: on a phone full of meals (600 meals over 150 days, 33 foods), with the processor slowed 4 times as a phone, the Plate never freezes for a second or more: open it, add a food, tap the pencil of Meal and day, tap Dinner, tap another day. Frozen time is the sum of the tasks over 50 ms from the tap until the screen is still. In 0.3.211 these were 2.6 to 7.1 seconds. Changed by DT385 (0.4.20, board Stories340; product model 3.10): the Plate has no save button; its last row, Recipe, is what stands at its end once it has a food.",
+   "pass": true,
+   "seconds": 9,
+   "checks": [
+    {
+     "ok": true,
+     "text": "AC1 open the Plate: frozen 805 ms (under 1000)"
+    },
+    {
+     "ok": true,
+     "text": "AC2 add a food: frozen 338 ms (under 1000)"
+    },
+    {
+     "ok": true,
+     "text": "AC3 tap the pencil: frozen 83 ms (under 1000)"
+    },
+    {
+     "ok": true,
+     "text": "AC4 tap Dinner: frozen 129 ms (under 1000)"
+    },
+    {
+     "ok": true,
+     "text": "AC5 tap Wed 2: frozen 0 ms (under 1000)"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 527 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ],
+   "rerun": "Passed on a rerun alone."
+  },
+  {
+   "file": "recipe-centre.cjs",
+   "about": "The recipe page at the centre (0.2.25, canvas board RP, RP1 to RP5b; Milan 17 October 2026, 17:42 to 18:23). A recipe from a link: the original is the steps, numbered, headings in bold, the page's signs read as letters; a line says the original works with your foods; Chef Mealan's way on a tap, then a toggle. PD sits above the table, as on the Plate; each column says its weight. How to make it says what you make and what you eat. A changed dish: the line says what differs. Every recipe made ends on its page; a plate that is no recipe ends on Today. Today has no camera; Manual, then Scan. 0.3.157 (DT308, the meal model; Coach Milan, Go 18 November 11:14), changed by the story: no meal is guessed, so Save on Eat asks for the meal; this walkthrough taps the marked one (eat-save.cjs). changed by DT349 (0.3.193, AC9): Change it first is Put it on the Plate, in What do you do with it? changed by B168 (0.3.193): the recipe page's PD card is the whole recipe as written; one serving is in the Nutrition table Changed by DT312 (0.3.201, board DT312; Coach Milan, Go 28 November 2026, 22:19): How to make it is no page of its own: what you make, what you eat and the line about a changed dish are on the Plate. Every cook ends on Today, where I ate it › logs the meal; the changed dish is saved from How was it? › on its card. RP4's ending on the recipe's page is gone. Changed by DT364 A (0.3.218; Coach Milan 4 December 14:07, Go): the PD card's line always takes the card's whole width, under its columns, so it stands between Protein and the letters. Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs). Changed by DT385 (0.4.20, board Stories340; product model 3.10): Put it on the Plate left the page of a recipe opened from Recipes; the recipe goes on the Plate from a slot of Today (on-plate.cjs).",
+   "pass": true,
+   "seconds": 64,
+   "checks": [
+    {
+     "ok": true,
+     "text": "RP5: Today has no Scan food"
+    },
+    {
+     "ok": true,
+     "text": "RP5b, changed by DT372: the empty Plate's two ways (Photo of a meal or a pack | From my past meals)"
+    },
+    {
+     "ok": true,
+     "text": "RP1: the read card shows the steps with the foods"
+    },
+    {
+     "ok": true,
+     "text": "RP1: the Plate shows the recipe's steps to review before Make it"
+    },
+    {
+     "ok": true,
+     "text": "RP1: the original is the steps, numbered"
+    },
+    {
+     "ok": true,
+     "text": "RP1b: the page's signs read as letters; a range reads 10 to 20"
+    },
+    {
+     "ok": true,
+     "text": "RP1: the page's heading in bold"
+    },
+    {
+     "ok": true,
+     "text": "RP1: a line says the original works; Chef Mealan's way on a tap"
+    },
+    {
+     "ok": true,
+     "text": "RP2: the three tiles gave way"
+    },
+    {
+     "ok": true,
+     "text": "RP2: the readout above the table, 1 and All 12 (DT356), then its line across the card (DT364 A), then the four letters (PD1.31All 12Energy, kcal3794,548Weight, g941,131Protein, g5581.2 under your 2.5fc-fi?p-›)"
+    },
+    {
+     "ok": true,
+     "text": "RP2: the weight of one, of all 12 and 100 g (Slices | 1 | 12 | 100 g | % day // Weight, g 94 1,131 100 )"
+    },
+    {
+     "ok": true,
+     "text": "RP2: PD is no row of the table"
+    },
+    {
+     "ok": true,
+     "text": "RP1c: Chef Mealan's steps and the original, one tap apart"
+    },
+    {
+     "ok": true,
+     "text": "RP1c: the original is one tap away"
+    },
+    {
+     "ok": true,
+     "text": "RP1b: your dish differs: the line says how; the original for the original foods (Your No-bake cheesecake, changed. Still sized for your meal.Add a photoPlanPick a day and a time slot, and it counts there.Sweet, a DaaMPlan itOn your plateChill it overnight.Not cooked yetThis plateP)"
+    },
+    {
+     "ok": true,
+     "text": "RP3: You make, You eat, each with weight and energy"
+    },
+    {
+     "ok": true,
+     "text": "RP4, DT312: the changed dish is saved from its meal's page, and the cook ends on Today"
+    },
+    {
+     "ok": true,
+     "text": "RP4, DT312: a recipe made again ends on Today, its meal pointing at the recipe"
+    },
+    {
+     "ok": true,
+     "text": "RP4: a plate that is no recipe ends on Today, not kept (/today)"
+    },
+    {
+     "ok": true,
+     "text": "No page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 35 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "recipe-follows-dish.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 18 October 2026, 10:31 to 10:59, story R9 on canvas boards RS4 and RS5): what you add follows the dish. The whole dish decides, never one layer: a dish is sweet or savoury by the foods that define it, basics fit both, and a food the dish's taste rejects is not offered, with one line saying why. The food goes into the part you add it to. Chef Mealan's own offers follow the rule on any plate; on a plate of your own, what you search for and add stays yours. Never rewrite these lines to fit a change. Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs). Changed by DT385 (0.4.20, board Stories340; product model 3.10): the recipe goes on the Plate from a slot of Today (recipe-in.cjs, on-plate.cjs); Put it on the Plate left the page of a recipe opened from Recipes.",
+   "pass": true,
+   "seconds": 35,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the dessert doesn't offer chicken, though it is in your foods"
+    },
+    {
+     "ok": true,
+     "text": "one line says why: Chicken breast, cooked is in your foods, but it doesn't go with this dessert."
+    },
+    {
+     "ok": true,
+     "text": "a basic, eggs, is offered, with no line"
+    },
+    {
+     "ok": true,
+     "text": "the food goes into the part it was added to: Glaze"
+    },
+    {
+     "ok": true,
+     "text": "the quick picks hold chicken back too, while the fritters are on the plate"
+    },
+    {
+     "ok": true,
+     "text": "the savoury dish holds Nutella back, and says why"
+    },
+    {
+     "ok": true,
+     "text": "cottage cheese is offered for the tacos, once: your copy, the basic food folded into it"
+    },
+    {
+     "ok": true,
+     "text": "Chef Mealan's tip shows under your own plate"
+    },
+    {
+     "ok": true,
+     "text": "his offers for Nutella hold back chicken, salmon and tuna:  Chef MealanYour plate is 3.6 under. Add one of these from your foods to lift it:Quark, low fat (Magerquark)250 g · PD 17.99.7the plate+ AddWhey protein powder3"
+    },
+    {
+     "ok": true,
+     "text": "on your own plate your search still offers chicken: your choice"
+    },
+    {
+     "ok": true,
+     "text": "DT125: the basic foods you don't have follow, with Take it"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 87 account writes from 3 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "recipe-groups.cjs",
+   "about": "JOURNEY INVARIANT (Milan, 18 October 2026, 10:08, story R2 on canvas board RS): a read recipe shows its foods under the recipe's own groups (Dough, Filling, For shaping and frying, Glaze), each with the plate's part heading: its name, how many foods, kcal and PD; a recipe without groups is one list. On the plate, a part whose last food is taken off stays where it was, says No foods left in this part, and offers + Add a food to it; the next food put on the plate goes into it. Never rewrite these lines to fit a change. Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).",
+   "pass": true,
+   "seconds": 30,
+   "checks": [
+    {
+     "ok": true,
+     "text": "the read shows the recipe's four groups, in its order: Dough 3 foods · 2,805 kcal · PD 2.3 | Filling 2 foods · 567 kcal · PD 0.2 | For shaping and frying 1 food · 7 kcal · PD 1.6 | Glaze 2 foods · 1,455 kcal · PD 0.2"
+    },
+    {
+     "ok": true,
+     "text": "a group heading has its foods, kcal and PD, as on the plate: Dough 3 foods · 2,805 kcal · PD 2.3"
+    },
+    {
+     "ok": true,
+     "text": "each food sits under its own group"
+    },
+    {
+     "ok": true,
+     "text": "DT406 AC7: each group of a recipe from a link ends with its total: Total · PD 2.3888 g / 888 / 888 | Total · PD 0.2460 g / 460 / 460 | Total · PD 1.63 g / 3 / 3 | Total · PD 0.2450 g / 450 / 450"
+    },
+    {
+     "ok": true,
+     "text": "DT406 AC7: Nutrition opens its table, and By part is gone"
+    },
+    {
+     "ok": true,
+     "text": "the read still ends with its last step (changed by DT372: read on Recipes, Save in My recipes)"
+    },
+    {
+     "ok": true,
+     "text": "a recipe without groups is one list"
+    },
+    {
+     "ok": true,
+     "text": "the plate has the Glaze part"
+    },
+    {
+     "ok": true,
+     "text": "Glaze stays after its last food goes, and says so: Glaze No foods left in this part"
+    },
+    {
+     "ok": true,
+     "text": "it keeps its place, after the other parts"
+    },
+    {
+     "ok": true,
+     "text": "it offers + Add a food to Glaze"
+    },
+    {
+     "ok": true,
+     "text": "the tap goes to the foods to pick from (changed by DT372: the box Add foods, Search foods)"
+    },
+    {
+     "ok": true,
+     "text": "the food picked goes into Glaze"
+    },
+    {
+     "ok": true,
+     "text": "Glaze is a part with a food again"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 33 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "recipe-makes.cjs",
+   "about": "What a recipe makes (DT80, Milan 23 October 12:26 and 12:27, board DT80). A sarma recipe saved from the Plate says nothing about what it makes, so the Plate divides it by weight into portions. Edit recipe, Makes 8 sarma: the page counts one sarma, a lunch already planned turns into the sarmas that keep its kcal, Plan counts in sarmas, and the page says what the plan takes. changed by B168 (0.3.193): the recipe page's PD card is the whole recipe as written; one serving is in the Nutrition table Changed by DT366 (0.4.10, board Stories328): Edit recipe opens the Plate; Makes [ ] on its Steps card takes the number and keeps the recipe's unit, so a recipe with no unit makes servings (Coach Milan 13 December 2026: merge as drawn; naming the unit, sarmas, on the Plate is a ticket of its own). The search for a food without a label is the Plate's Swap. Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder, where Makes is Chef Mealan's count with a pen (AC14); the page says it as the last line of Foods (AC17).",
+   "pass": true,
+   "seconds": 17,
+   "checks": [
+    {
+     "ok": true,
+     "text": "before: Plan counts the Plate's portions: −2 portions+of the 4 it makes"
+    },
+    {
+     "ok": true,
+     "text": "Edit recipe opens Recipe builder, which says what it makes, with − and +: 3 servings, Chef Mealan's count, from the foods"
+    },
+    {
+     "ok": true,
+     "text": "the search: raw rice finds Rice, white, raw, a food without a label"
+    },
+    {
+     "ok": true,
+     "text": "the page: Makes 8 servings, and one serving's numbers beside all 8:  RecipesSarmaMealOn paperCalculated from labels and food tables, not cooked yet. Cook it once, and it says From the kitchen.Add a photo8 portions: 4 on Friday lunch. 4 portions left.Changed todayChang"
+    },
+    {
+     "ok": true,
+     "text": "the page says what the plan takes: 8 portions: 4 on Friday lunch. 4 portions left."
+    },
+    {
+     "ok": true,
+     "text": "after: Plan counts in the 8 it makes: −4 portions+of the 8 it makes"
+    },
+    {
+     "ok": true,
+     "text": "the lunch keeps about its kcal: 628 before, 628 after"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    },
+    {
+     "ok": true,
+     "text": "save check: 25 account writes from 1 phone state, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "recipe-nutrition.cjs",
+   "about": "Nutrition on the recipe page (0.2.21, canvas board IM, IM21 and IM21b; Milan 17 October 2026, 13:44 and 14:02). The stats say one serving; the table is worked out by code in the EU label order with exact counts (All 8, All 2), PD and a line by part; the recipe's own numbers sit under ours. A sweetener with no energy and carbohydrate (erythritol) is a real food, counted as polyols: read from a recipe, it never makes the stored data unreadable. changed by B168 (0.3.193): the recipe page's PD card is the whole recipe as written; one serving is in the Nutrition table Changed by DT372 (0.4.6, board Stories324): the tiles Recipe photo and Recipe link left the Plate; the recipe comes in from the Chef, A recipe, is read on Recipes and saved, then Put it on the Plate (recipe-in.cjs).",
+   "pass": true,
+   "seconds": 30,
+   "checks": [
+    {
+     "ok": true,
+     "text": "A sweetener with no energy and carbohydrate is a real food: the stored data reads back"
+    },
+    {
+     "ok": true,
+     "text": "RP2 (was IM21), changed by DT356 (0.4.38): the readout says 1 slice and All 8, with their weights (PD5.41All 8Energy, kcal2842,275Weight, g1501,202Protein, g151221.1 under your 6.4fc-fi*p›)"
+    },
+    {
+     "ok": true,
+     "text": "IM21, RP2: columns: 1, 8, 100 g; the weight has its row (Slices | 1 | 8 | 100 g | % day)"
+    },
+    {
+     "ok": true,
+     "text": "IM21, DT356 AC13: the EU order, with the sweetener's polyols (weight,energy,fat,carbs,polyols,fibre,protein)"
+    },
+    {
+     "ok": true,
+     "text": "IM21: 40 g erythritol, 5 g a slice (of which polyols, g 5.0 40.0 3.3 )"
+    },
+    {
+     "ok": true,
+     "text": "IM21, changed by DT406: no By part in the table; each part has its total in Foods"
+    },
+    {
+     "ok": true,
+     "text": "RP2: PD in the readout above, not in the table; no recipe numbers when it gives none; nothing missing"
+    },
+    {
+     "ok": true,
+     "text": "IM21b, RP2: exact counts: cookies, 1 and 2 (Cookies|1|2|100 g|% day)"
+    },
+    {
+     "ok": true,
+     "text": "IM21b: the recipe's own numbers (The recipe says, per cookie: 234 kcal · 6.8 g fat · 29.5 g carbohydrate · 15.5 g protein · PD 6.6. Ours agrees.)"
+    },
+    {
+     "ok": true,
+     "text": "no page errors "
+    }
+   ]
+  },
+  {
+   "file": "recipe-servings.cjs",
+   "about": "B168 and DT349 (0.3.193, board B168 and DT349, canvas Page 6; Coach Milan, Go 25 November 2026, 14:38 and 14:42; nutrition rule N17, design rule D14). The recipe page is for reading and deciding. On top, fixed, the recipe as written: the PD card is the Plate's card (PdCard) for the whole recipe, its numbers open under it, and the Nutrition table keeps one serving, all and 100 g. Servings is the one choice: chips 1 to 5, one tap each, and − and + always under them, grey until used; the line and Foods follow it, saved with the recipe. At the end, What do you do with it?: Plan it opens the Plate's day and meal block, shows my portion for the meal picked, and puts it in the plan, asking first when that meal holds something already; Put it on the Plate was Change it first. A serving is the recipe's equal share; a portion is mine. Changed by DT394 (0.4.22, board Stories345): the Servings block left the page; dt394-how-many.cjs has the count in Prepare it. Changed by DT385 (0.4.20, board Stories340; product model 3.10): the page has the Add a photo row in the place of the placeholder picture; how many it makes is the last line of Foods; the Plan block opens the Plate's own sheet in the place of What do you do with it? (AC10, AC17). My portion for the meal I pick goes in at once, and a slot that holds a meal shows it with its cross, so nothing is asked about first.",
+   "pass": true,
+   "seconds": 15,
+   "checks": [
+    {
+     "ok": true,
+     "text": "B168 AC1, changed by DT356 (0.4.38): the PD card shows 1 and All 4: PD | 1All 4Energy, kcal5492,194Weight, g224897Protein, g2393"
+    },
+    {
+     "ok": true,
+     "text": "B168 AC2, AC3: the numbers say 1, 4 and 100 g: Servings | 1 | 4 | 100 g | % day // Energy, kcal 549 2,194 245 25"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC2, DT356 AC12: the numbers open under the card, not inside it, and there is one table"
+    },
+    {
+     "ok": true,
+     "text": "DT356 AC12: a second tap closes it"
+    },
+    {
+     "ok": true,
+     "text": "B168 AC6: Makes 4 servings, Your count: Makes 4 servingsYour countFor your goal: 3 servings, about 300 g each"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC1: the Plate's card, Energy, Weight and Protein as rows"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC3: a tap on PD opens the PD scale in the card"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC4, changed by DT385 AC17: with no photo, the Add a photo row"
+    },
+    {
+     "ok": true,
+     "text": "DT394 AC8: no Servings block, Foods as written"
+    },
+    {
+     "ok": true,
+     "text": "DT394 AC8: the recipe's own amounts: 250 g, 2 eggsL · 122 g, 150 g, 375 g"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC9, changed by DT385 AC10: the Plan block; no Put it on the Plate, no Change it first"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC10: the days and the time slots show in the sheet; no day before today: [[\"Mon 23\",true],[\"Tue 24, today\",false],[\"Wed 25\",false],[\"Thu 26\",false]]"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC11, AC12: my dinner portion, 300 g and 733 kcal, is in Tuesday's dinner at the tap: ✓ Dinner, 20:00Lazy BurekPlanned · 733 kcal · 31 g protein"
+    },
+    {
+     "ok": true,
+     "text": "DT349: a planned meal is not written over: its slot shows it, with a cross to take it out"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC12: the recipe's servings and foods are as they were"
+    },
+    {
+     "ok": true,
+     "text": "B168 AC5: a recipe of one serving: the card says The whole recipe, no Servings"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC13: on the Plate, PD on the left, Energy, Weight and Protein on the right"
+    },
+    {
+     "ok": true,
+     "text": "DT349 AC13: the words against the target (High+, far above your plan) stand under both columns, the full width"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 62 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  },
+  {
+   "file": "steps-and-parts.cjs",
+   "about": "DT345 and B162 (0.3.188, boards Stories289 and Stories288; Coach Milan, Go 23 November 2026, 20:36), from his recipe Lazy burek: in Edit recipe, + Step here between two steps puts an empty step there with the cursor in it, saved in its place; + Add a step still adds at the end; an empty step goes on save. The recipe page shows each part once, in the order the parts first come; foods with no part last, under Other; a recipe with no parts shows no heading. Changed by DT385 (0.4.20, board Stories340; product model 3.10): Edit recipe opens Recipe builder; under each step + Add a step stands beside + Photo, its label says after which step; each food of the page has its picture first.",
+   "pass": true,
+   "seconds": 10,
+   "checks": [
+    {
+     "ok": true,
+     "text": "B162 AC1, AC2: each part once, no part last under Other: #Filling | Grainy cream cheese | Salt | Eggs | Feta, light | Avocado oil | #Base | Puff pastry | #Other | Sesame seeds"
+    },
+    {
+     "ok": true,
+     "text": "B162: nothing stored changes"
+    },
+    {
+     "ok": true,
+     "text": "DT345: a button under each of five steps, with + Photo beside it (+ Add a step since DT348, 0.3.197): 5"
+    },
+    {
+     "ok": true,
+     "text": "DT345: 44 px or more"
+    },
+    {
+     "ok": true,
+     "text": "DT345 AC1: an empty step 4, the cursor in it: Step 4"
+    },
+    {
+     "ok": true,
+     "text": "DT345 AC1: six steps now"
+    },
+    {
+     "ok": true,
+     "text": "DT345 AC2, AC3, AC4: saved in its place, the end step at the end, the empty one gone: 7"
+    },
+    {
+     "ok": true,
+     "text": "B162 AC3: no parts, no heading"
+    },
+    {
+     "ok": true,
+     "text": "no page errors"
+    },
+    {
+     "ok": true,
+     "text": "save check: 66 account writes from 2 phone states, nothing the account refuses, no photo as text, the account's copy under 50 KB, every stored copy readable at the next open"
+    }
+   ]
+  }
+ ],
+ "reduced": "Middle, agreed with the Go of 31 December 2026, 15:31: DT406 moves the numbers of a recipe's parts from the Nutrition table to Foods; nothing stored changes. All 156 walkthroughs that read a recipe ran on commit 6ed6187 (155 passed, plate-speed passed on its own afterwards); this record keeps the 26 closest, run again"
+}

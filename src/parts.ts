@@ -23,6 +23,18 @@ export function byParts<T extends { part?: string }>(list: T[]): T[] {
   const ps = partsOf(list);
   return ps.length ? [...ps.flatMap((p) => list.filter((i) => i.part === p)), ...list.filter((i) => !i.part)] : list;
 }
+// DT406 (0.4.41): the parts with their foods, those in no part last (""); a total stands under each only when there are two or more,
+// because the total of one alone is the recipe
+export const partGroups = <T extends { part?: string }>(list: T[]): { part: string; items: T[] }[] => {
+  const ps = partsOf(list), rest = list.filter((i) => !i.part), l = ps.map((part) => ({ part, items: list.filter((i) => i.part === part) }));
+  return ps.length && rest.length ? [...l, { part: "", items: rest }] : l;
+};
+// the total of a part: the grams the recipe counts, and PD (null with no energy)
+export function partSum(items: Pick<Ingredient, "grams" | "food">[]): { grams: number; pd: number | null } {
+  let grams = 0, kcal = 0, protein = 0;
+  for (const i of items) if (i.grams > 0) { grams += i.grams; kcal += ((i.food.calories ?? 0) * i.grams) / 100; protein += ((i.food.protein ?? 0) * i.grams) / 100; }
+  return { grams, pd: kcal > 0 ? (100 * protein) / kcal : null };
+}
 // a food kept with a recipe carries no photo: the photos live in the photo store, by food
 export const leanFood = (f: Food): Food => { const { photo: _p, photos: _ps, ...rest } = f as Food & { photos?: unknown }; return rest as Food; };
 // the recipe's optional foods at this plate's portion: the recipe's grams times the factor the plate uses
