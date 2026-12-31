@@ -61,14 +61,13 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   await openRecipe(page, "Protein cheesecake");
   const stats = await text(page, ".rq-readout");
   ok(/1\s*All 8\s*Energy, kcal\s*[\d,]+\s*Weight, g\s*[\d,]+\s*Protein, g\s*[\d,]+/.test(stats), `RP2 (was IM21), changed by DT356 (0.4.38): the readout says 1 slice and All 8, with their weights (${stats})`);
-  const head = (await page.locator('[aria-label="Nutrition"] .nt-th').first().textContent()).replace(/\s+/g, " ").trim();
-  ok(/^1 SLICE\d+ gALL 8[\d,]+ g100 G$/.test(head), `IM21, RP2: columns: 1 slice, All 8, 100 g, each with its weight (${head})`);
-  const labels = await page.locator('[aria-label="Nutrition"] .nt-row > span').allTextContents();
-  ok(JSON.stringify(labels.filter(Boolean)) === JSON.stringify(["Energy", "Fat", "Carbohydrate", "of which polyols", "Protein"]), `IM21: the EU order, with the sweetener's polyols (${labels.filter(Boolean)})`);
-  const poly = await text(page, '[aria-label="Nutrition"] .nt-sub');
-  ok(/of which polyols\s*5 g\s*40 g/.test(poly.replace(/\s+/g, " ")), `IM21: 40 g erythritol, 5 g a slice (${poly})`);
-  const nut = await text(page, '[aria-label="Nutrition"]');
-  ok(/By part, 1 slice/.test(nut) && /Base/.test(nut) && /Filling/.test(nut) && /Topping/.test(nut), "IM21: a line by part, for one slice");
+  // changed by DT356 step 2 (0.4.39): the one table, opened by the letters
+  const N = require("./nutrition.cjs"); await N.open(page); const NU = await N.read(page);
+  ok(NU.head.slice(1, 4).join("|") === "1|8|100 g" && NU.rows.weight.length >= 4, `IM21, RP2: columns: 1, 8, 100 g; the weight has its row (${NU.head.join(" | ")})`);
+  ok(NU.order.join() === "weight,energy,fat,carbs,polyols,protein" || NU.order.join() === "weight,energy,fat,carbs,polyols,fibre,protein", `IM21, DT356 AC13: the EU order, with the sweetener's polyols (${NU.order})`);
+  ok(NU.rows.polyols.slice(0, 3).join("|") === "of which polyols, g|5.0|40.0", `IM21: 40 g erythritol, 5 g a slice (${NU.rows.polyols.join(" ")})`);
+  const nut = await text(page, ".nut");
+  ok(/By part, 1 slice/.test(nut) && /Base/.test(nut) && /Filling/.test(nut) && /Topping/.test(nut), "IM21: a line by part, for one slice, moved with the table");
   ok(!/The recipe says/.test(nut) && !/no value for/.test(nut) && /PD/.test(await text(page, ".rq-readout")), "RP2: PD in the readout above, not in the table; no recipe numbers when it gives none; nothing missing");
   await page.close();
 
@@ -76,8 +75,8 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   const p2 = await open(seed);
   await readIn(p2, cookie);
   await openRecipe(p2, "Choc chip cookie");
-  const h2 = (await p2.locator('[aria-label="Nutrition"] .nt-th').first().textContent()).replace(/\s+/g, " ").trim();
-  ok(/^1 COOKIE\d+ gALL 2\d+ g100 G$/.test(h2), `IM21b, RP2: exact counts: 1 cookie, All 2, with their weights (${h2})`);
+  await N.open(p2); const h2 = (await N.read(p2)).head.join("|");
+  ok(/^Cookies\|1\|2\|100 g/.test(h2), `IM21b, RP2: exact counts: cookies, 1 and 2 (${h2})`);
   const says = await text(p2, ".nt-says");
   ok(/The recipe says, per cookie: 234 kcal · 6.8 g fat · 29.5 g carbohydrate · 15.5 g protein · PD 6.6\./.test(says), `IM21b: the recipe's own numbers (${says})`);
   await p2.close();

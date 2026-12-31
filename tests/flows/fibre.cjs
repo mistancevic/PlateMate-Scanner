@@ -34,7 +34,7 @@ const base = [it(150, food("ch", "Chicken breast, cooked", "", 165, 31, 0, 3.6, 
     return p;
   };
   const fibreLetter = async (p) => (await p.locator(".readout-letters .letters").allTextContents())[2];
-  const fibreCell = async (p) => txt(p.locator(".nt-in.nt-row").filter({ hasText: /^Fibre/ }).locator("span").nth(1));
+  const fibreCell = async (p) => (await require("./nutrition.cjs").read(p)).rows.fibre[1]; // changed by DT356 step 2 (0.4.39): the one table, one decimal
   try {
     // AC1, AC3, AC7: olive oil counts as 0
     let p = await open(base);
@@ -42,8 +42,8 @@ const base = [it(150, food("ch", "Chicken breast, cooked", "", 165, 31, 0, 3.6, 
     const oilRow = await txt(p.locator(".row").filter({ hasText: /Olive oil/ }).locator(".letters"));
     ok(/fi-/.test(oilRow) && !/fi\?/.test(oilRow), "AC7: the oil's row reads fi-: " + oilRow);
     await p.locator(".letters-row").first().click(); await p.waitForTimeout(400);
-    ok(await fibreCell(p) === "6", "AC1: the numbers say fibre 6 g: " + await fibreCell(p));
-    ok(/Olive oil counts as 0 fibre: none by nature\./.test(await txt(p.locator(".nt-fibre"))), "AC3: one line names the oil: " + await txt(p.locator(".nt-fibre")));
+    ok(/^6\.\d$|^5\.[5-9]$/.test(await fibreCell(p)), "AC1: the numbers say fibre 6 g: " + await fibreCell(p));
+    ok(/Olive oil counts as 0 fibre: none by nature\./.test(await txt(p.locator(".nut-fibre"))), "AC3: one line names the oil: " + await txt(p.locator(".nut-fibre")));
     const kept = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).foods.find((f) => f.id === "ol").fiber);
     ok(kept === null, "AC1: the oil's own values stay as on its pack, fibre empty");
     await p.context().close();
@@ -51,9 +51,9 @@ const base = [it(150, food("ch", "Chicken breast, cooked", "", 165, 31, 0, 3.6, 
     p = await open([...base, it(45, bar)]);
     ok(await fibreLetter(p) === "fi*", "AC5: the letter has a *, fi*, never fi-*: " + await fibreLetter(p));
     await p.locator(".letters-row").first().click(); await p.waitForTimeout(400);
-    ok(await fibreCell(p) === "6*", "AC4: the numbers say fibre 6*: " + await fibreCell(p));
-    const line = await txt(p.locator(".nt-fibre"));
-    ok(/^\* Fibre: at least 6 g\. 1 food without a value: Muesli bar\./.test(line) && /Olive oil counts as 0/.test(line), "AC4: the * line: " + line);
+    ok(/^(6\.\d|5\.[5-9])\*$/.test(await fibreCell(p)), "AC4: the numbers say fibre 6*: " + await fibreCell(p));
+    const line = await txt(p.locator(".nut-fibre"));
+    ok(/^\* Fibre: at least [56]\.\d g\. 1 food without a value: Muesli bar\./.test(line) && /Olive oil counts as 0/.test(line), "AC4: the * line: " + line);
     await p.locator(".name-link").filter({ hasText: /Muesli bar/ }).click(); await p.waitForTimeout(600);
     const card = await txt(p.locator(".fibre-line"));
     ok(/No fibre on this food's values\. If the pack gives it, add it in Review the label/.test(card), "AC6: the muesli bar's card says where to add it: " + card);

@@ -21,7 +21,7 @@ const start = require("./plate157.cjs"); const { look, say, level } = require(".
     ok(await card(p).locator(".pd-scale-box").count() === 1, "AC8: a tap on the number opens its scale inside the card");
     l = await look(p, card(p)); ok(level(l), "AC8: with the scale open: " + say(l));
     await card(p).locator(".pd-tap").click(); await card(p).locator(".letters-row").click(); await p.waitForTimeout(400);
-    ok(await card(p).locator(".pd-scale-box, .nt").count() === 0 && await p.locator(".plate-card .pd-card + .nt").count() === 1, "AC8: a tap on the letters opens the numbers under the card");
+    ok(await card(p).locator(".pd-scale-box, .nut").count() === 0 && await p.locator(".plate-card .pd-card + .nut").count() === 1, "AC8: a tap on the letters opens the numbers under the card");
     // ---- AC7: the phone turned and turned back ----
     await card(p).locator(".letters-row").click(); await p.waitForTimeout(300); // the numbers closed: open, their table is wider than a 320 px phone, as in 0.4.14
     await p.setViewportSize({ width: 740, height: 360 }); await p.waitForTimeout(500); l = await look(p, card(p)); ok(l.size === 84 && level(l), "AC7: the phone turned: " + say(l));

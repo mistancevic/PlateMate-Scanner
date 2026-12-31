@@ -76,9 +76,8 @@ const READ = { dish: "Grilled chicken with rice and salad", foods: [
   await put([["salmon", 200], ["rice2", 100]], "Salmon and rice");
   const quick = (await page.locator(".letters-line").first().textContent()).replace(/\s+/g, "");
   await page.locator(".letters-row").first().click(); await page.waitForTimeout(300);
-  await page.locator(".nt").getByRole("button", { name: /Per 100 kcal/ }).click(); await page.waitForTimeout(300);
-  const lines = await text(".letters-lines");
-  ok(/F fat: 4\.8 g per 100 kcal, as your day's [\d.]+\. ~ On the edge of high: 1\.\d\d times your day, the edge is 1\.5\./.test(lines) && /^F/.test(quick), "N54: the letter at an edge says so in Per 100 kcal; the quick line keeps F: " + lines.slice(0, 160));
+  // changed by DT356 step 2 (0.4.39): Per 100 kcal with its sentences is gone; the letter stands before its name in the one table
+  const NU = await require("./nutrition.cjs").read(page); ok(/^F ?Fat, g$/.test(NU.rows.fat[0]) && /^F/.test(quick), "N54: at an edge the letter keeps F, in the quick line and in the table: " + NU.rows.fat.join(" "));
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   await b.close(); server.kill();
   console.log(fails.length ? `${fails.length} FAILED` : "all ok");
