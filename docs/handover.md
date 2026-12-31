@@ -53,7 +53,7 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-B190 is done. DT356 is done (0.4.38 and 0.4.39). DT405 (0.4.40), DT406 (0.4.41) and DT387 (0.4.42) are done. The order since 31 December, 18:16 (docs/ticket-form.md, The order of the backlog): DT398 (a newer version is there), DT407 (one system for what my numbers mean), B185, DT388, DT389, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last. DT354 fits between two tickets. Business, a list of its own: PR1, OP9, OP8, CR1a. Offered, not answered: check the 52 tickets in Later and parked and propose what to close.
+B190 is done. DT356 is done (0.4.38 and 0.4.39). DT405 (0.4.40), DT406 (0.4.41) and DT387 (0.4.42) are done. The order since 31 December, 18:16 (docs/ticket-form.md, The order of the backlog): DT408 (shopping lists and a planned trip are kept in my account; opened 1 January 2027, 00:06, his Yes, before DT398), DT398 (a newer version is there), DT407 (one system for what my numbers mean), B185, DT388, DT389, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last. DT354 fits between two tickets. Business, a list of its own: PR1, OP9, OP8, CR1a. Offered, not answered: check the 52 tickets in Later and parked and propose what to close.
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 is done. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -105,8 +105,8 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - Checks Full: 313 walkthroughs (6,861 checks), 1,088 unit tests. no-tester-names failed once, because its page is built from the newest record and the one of 0.4.41 was short; it passes on the full record. run-flows: MERGE=1 now joins the record also with REDUCED (it replaced the record before).
 - What the checks cannot show: the real database (the test account is in memory; the way a slot is written was checked with the real library, not with a real account), his own plan, two real phones.
 - Seen, not built: the phone stores the plan of all past days. With many foods a day that can fill the phone's storage in a year or so; the account has it then, the phone may not. No ticket yet.
-- Still only on the phone: shopping lists and a planned trip (chefmealan-trip). No ticket yet, asked. B188: no page shows a kept meal.
-- Next, the order of 31 December, 18:16: DT398, DT407, B185, DT388, DT389, DT384, DT396.
+- Still only on the phone: shopping lists and a planned trip (chefmealan-trip): DT408, opened 1 January 2027, 00:06 (his Yes), in Brainstorm, first in the order. B188: no page shows a kept meal.
+- Next: DT408, then the order of 31 December, 18:16: DT398, DT407, B185, DT388, DT389, DT384, DT396.
 
 ## State, 31 December 2026, 16:52 (DT406 is done: 0.4.41 is merged into main)
 

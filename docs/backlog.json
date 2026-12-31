@@ -657,6 +657,25 @@
       "version": "0.4.35"
     },
     {
+      "id": "DT408",
+      "title": "Shopping lists and a planned trip are kept in my account",
+      "epic": "trust",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I sign out, change phones or use a second one, I want my shopping lists and my planned trip to be there, so that I can shop from any phone and do not set them again.",
+      "why": "Found while building DT387, 31 December 2026: Sign out deletes them without a warning, and a second phone has its own. Coach Milan, 1 January 2027, 00:06: Yes to one ticket for both, before DT398.",
+      "ask": "When I tick a food on one phone, should the other phone show it ticked, on the same list?",
+      "askOpen": [
+        "Only one list is open at a time. Two phones can each have an open list today: which one stays open the first time?",
+        "Each phone counts its lists from 1, so two different lists can both be Shopping list 1.",
+        "Two small things are only on the phone too: the places whose foods I switched on, and the foods I marked as not the same. Do they belong here?"
+      ],
+      "open": [
+        "Not drawn. No Go yet. Checks Full, with two phones on an account in memory, as DT387: it changes what is stored and the exchange with the account.",
+        "In the code: src/shopping.ts (chefmealan-shopping-lists: lists, ticked, missing, carry, shopOn), src/places.ts (chefmealan-trip, chefmealan-places-on), FoodsScreen (chefmealan-not-same). The private part of the account can hold them; the rules of the database need no change."
+      ]
+    },
+    {
       "id": "DT398",
       "title": "Chef Mealan says when a newer version is there",
       "epic": "trust",
