@@ -101,7 +101,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - The total is what the recipe counts: oil for frying counts with what the food takes up, as in the Nutrition table, not with what is in the pot.
 - Rule D16 has one more sentence: a blue word may also open what is right under it.
 - Nothing stored changed, no new words (five English lines are gone). Checks Middle: 156 walkthroughs (3,545 checks), 1,071 unit tests. The last full run is 0.4.40. plate-speed goes over its 1,000 ms when a second walkthrough runs beside it (0.4.39, 0.4.41); alone it passes, and 0.4.40 and 0.4.41 take the same time: rerun it alone.
-- Next (31 December, 20:09): DT387 is drawn (board Stories361, page In progress, 12 criteria, checks Full, planned as 0.4.42) and waits for his Go. Six rules: one plan in the account, slot by slot, the later change counts and the other meal is kept, the first time two plans are put together. Pictures: design/boards/shotDT387.cjs. Also only on the phone: shopping lists and a planned trip (chefmealan-trip); the bin is in the account.
+- Next (31 December, 20:09): DT387 is drawn (board Stories361, page In progress, 16 criteria, AC13 to AC16 added after his question of 21:02, checks Full, planned as 0.4.42) and waits for his Go. Six rules: one plan in the account, slot by slot, the later change counts and the other meal is kept, the first time two plans are put together. Pictures: design/boards/shotDT387.cjs. Also only on the phone: shopping lists and a planned trip (chefmealan-trip); the bin is in the account.
 - The order after it (31 December, 18:16): DT398, DT407, B185, DT388, DT389, DT384, DT396. All are in Brainstorm.
 
 ## State, 31 December 2026, 11:25 (DT405 is done: 0.4.40 is merged into main)

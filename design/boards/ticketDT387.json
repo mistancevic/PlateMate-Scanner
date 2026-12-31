@@ -64,9 +64,29 @@
    "id": "AC12",
    "title": "An older version",
    "text": "Given a phone that still has 0.4.41, when I use it, then it changes nothing in the account's plan. Once updated, it follows the rule of the first time"
+  },
+  {
+   "id": "AC13",
+   "title": "The account first",
+   "text": "Given I changed my plan on another phone, when I open this one, then it reads the account's plan before it counts a meal or writes to my Google Calendar"
+  },
+  {
+   "id": "AC14",
+   "title": "Only my changes count",
+   "text": "Given the app changed a planned meal by itself (its recipe changed, or its time passed), when the phones are put together, then that never wins over a change I made"
+  },
+  {
+   "id": "AC15",
+   "title": "Its time passed while I was signed out",
+   "text": "Given a planned meal and I signed out before its time, when I sign in again, then it counts As planned, as if I had stayed signed in"
+  },
+  {
+   "id": "AC16",
+   "title": "Counted without a connection",
+   "text": "Given a phone without a connection counted a meal I had replaced on the other phone, when it is online again, then the meal of my plan counts, and the other is kept and does not count"
   }
  ],
- "checks": "Full: unit tests, the build, every walkthrough, and a new one with two phones on a test account for AC1 to AC12. Each write is checked after the app was closed and opened. No words change, so no German sweep.",
+ "checks": "Full: unit tests, the build, every walkthrough, and a new one with two phones on a test account for AC1 to AC16. Each write is checked after the app was closed and opened. No words change, so no German sweep.",
  "unchanged": [
   "Every screen, button and word.",
   "What I ate, my recipes, my foods and my photos.",
@@ -74,6 +94,7 @@
  ],
  "details": [
   "Each slot is kept with the time of its last change. A slot I emptied is remembered as empty.",
+  "Each day is stored on its own, so the plan can grow for years.",
   "The phone keeps its own copy of the plan, so the Plan opens without a connection.",
   "The app reads the account when it opens and when I come back to it. It does not update while I look at the page.",
   "What the checks cannot show: your real account and your real phones. After Preview, please look at your plan on both phones."

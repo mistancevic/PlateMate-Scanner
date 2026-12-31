@@ -18,6 +18,7 @@ t.card(tk["title"], [
   ("What is wrong", "The plan is on the phone alone. <b>Sign out deletes it, and nothing warns me.</b> A second phone has a plan of its own."),
   ("The six rules", "<b>1. One plan in my account.</b> Every phone shows it. Signing out loses nothing.<br><b>2. Slot by slot.</b> Lunch planned on one phone and dinner on the other: both stay.<br><b>3. The same slot on both phones:</b> the later change counts. The other meal is not deleted, it is kept with my past meals.<br><b>4. The first time,</b> two plans are put together. Where both have a meal, the one from the phone opened first stays. The other is kept.<br><b>5. No connection:</b> it works as today and is sent later.<br><b>6. No new screen, no question.</b> Sign out warns only if something is not in the account yet."),
   ("Protection", "The phone keeps its copy. If the account does not answer, the plan on the phone stays as it is."),
+  ("Added at 21:02, after your question", "Coach Milan: is this really going to solve it, did we miss something? Four cases were missing:<br><b>1.</b> A phone with an old plan could count a meal I replaced, or write it to my Google Calendar. It reads the account first (AC13).<br><b>2.</b> A change the app makes by itself could win over mine. Only my changes count (AC14).<br><b>3.</b> A meal whose time passes while I am signed out would never count (AC15).<br><b>4.</b> A phone without a connection could count the wrong meal (AC16)."),
   ("The product model", "No change."),
   ("New words", "None."),
   ("Good to know", "No page shows a kept meal yet. That is B188."),
@@ -49,7 +50,7 @@ y = t.row(y, 6, "Sign out too early", "", [
   ("a", "e-1", "Menu", "new", "The warning of today. Now it also comes when my plan is not in the account yet.")], [])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1700")) + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One release, planned as 0.4.42.</div>')
-end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1000")))
+end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1240")))
 write(t, sys.argv[1], "DT387 " + tk["title"],
   "One topic. Drawn on 31 December 2026 on main 0.4.41. Every picture is the real app on a test account. Checks: Full.",
   W, end + 20, legend("Left: the six rules. Right: as it is, then new. Bottom: the criteria."))
