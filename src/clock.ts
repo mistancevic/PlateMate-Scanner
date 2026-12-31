@@ -2,7 +2,7 @@
 // stands in a slot counts once the slot's time has passed, and says As planned; the cross takes it out (src/slotState.ts). Nothing
 // is asked. Pure rules, so the tests and the app read the same.
 //
-// The plan lives on the phone alone, and what I ate lives in the account. So when a slot's time has passed, the meal gets its
+// What I ate lives in the account as records (the plan too since DT387, 0.4.42). So when a slot's time has passed, the meal gets its
 // record there and then, the same one I ate it wrote, and everything that reads a day reads it: Today, the Plan, the Plate, Chef
 // Mealan, the coach. The record survives a sign-out and stands on a second phone, where a number calculated from the plan would
 // be gone. Each meal of the plan is settled once (settled, on the plan's own entry), so a meal I took out or deleted never comes
@@ -17,9 +17,10 @@ import type { PlateSnap } from "./cooking";
 
 export const CLOCK_FROM = "chefmealan-clock-from";
 // the first day this phone counts by the clock: days before it stay as they were (AC10). The whole of that day counts.
-export function clockFrom(now = new Date()): string {
+// DT387: keep false only reads it: before the account's plan was read, a phone does not know from which day the clock counts (AC15)
+export function clockFrom(now = new Date(), keep = true): string {
   const today = ymd(now);
-  try { const v = localStorage.getItem(CLOCK_FROM); if (v && /^\d{4}-\d\d-\d\d$/.test(v)) return v; localStorage.setItem(CLOCK_FROM, today); } catch { /* no storage: today */ }
+  try { const v = localStorage.getItem(CLOCK_FROM); if (v && /^\d{4}-\d\d-\d\d$/.test(v)) return v; if (keep) localStorage.setItem(CLOCK_FROM, today); } catch { /* no storage: today */ }
   return today;
 }
 export const slotPassed = (date: string, time: string, now = new Date()) => liveStatus({ date, time }, ymd(now), minutesOf(now)) === "eaten";
@@ -30,13 +31,14 @@ export const waitingIn = (feedback: Feedback[], date: string, slotId: string) =>
 // the cooked records the plan's meal knows: of the meal, or of its dishes
 export const cookedLinks = (m: PlannedMeal | null | undefined): string[] => (m ? [m.cooked, ...(m.dishes ?? []).map((d) => d.cooked)].filter((x): x is string => !!x) : []);
 
+const mark = (s: string) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 type SlotAt = { name: string; time: string };
 export type ClockSettled = { add: Feedback[]; change: Feedback[]; plan: { date: string; slotId: string; was: PlannedMeal; entry: PlannedMeal | null }[]; mine: { date: string; slotId: string; cardId: string }[] };
 const eatenIn = (fb: Feedback[], date: string, slotId: string) => fb.filter((f) => f.status === "eaten" && f.slot?.date === date && f.slot.slotId === slotId);
 
 // what the clock has to do now, or null when there is nothing. slotOf: the slot as it stands on that date, null when my day has
 // no such slot (it is shown nowhere, so it counts nowhere)
-export function byTheClock(feedback: Feedback[], planned: Planned, o: { from: string; now: Date; slotOf: (date: string, slotId: string) => SlotAt | null; dayType?: string; stamp?: string }): ClockSettled | null {
+export function byTheClock(feedback: Feedback[], planned: Planned, o: { from: string; now: Date; slotOf: (date: string, slotId: string) => SlotAt | null; dayType?: string; stamp?: string; keepSettled?: boolean }): ClockSettled | null {
   const out: ClockSettled = { add: [], change: [], plan: [], mine: [] }, ids = new Set(feedback.map((f) => f.id)), done = new Set<string>();
   const today = ymd(o.now), at = o.stamp ?? o.now.toISOString();
   const eatNow = (f: Feedback, items?: Ingredient[]): Feedback => {
@@ -51,7 +53,8 @@ export function byTheClock(feedback: Feedback[], planned: Planned, o: { from: st
       if (m.settled) {
         // taken out, or deleted on its page, here or on another phone: the plan lets go of it too. A meal that never got a
         // record (another one was eaten in its place) gets one now, so its foods are not lost
-        if (ate.length) continue;
+        // DT387: keepSettled: the account's records were not read, so no record here says nothing
+        if (ate.length || o.keepSettled) continue;
         if (m.settled === "other") { let id = `ap-${date}-${slotId}-o`; while (ids.has(id)) id += "o"; ids.add(id); out.add.push(recordOfPlanned(m, null, { card: id, meal: `${id}-m` }, at)); }
         out.plan.push({ date, slotId, was: m, entry: null });
         continue;
@@ -67,7 +70,8 @@ export function byTheClock(feedback: Feedback[], planned: Planned, o: { from: st
         const rec = cooked ? feedback.find((f) => f.id === cooked) : undefined;
         if (rec && rec.status === "eaten") { last = rec.id; return; }
         if (rec && waitsFor(rec)) { done.add(rec.id); last = rec.id; out.change.push(eatNow({ ...rec, slot }, k === null ? plannedPortion(m, "x", when)?.items : dishItems(m, k))); return; }
-        const base = `ap-${date}-${slotId}${k === null ? "" : `-${k}`}`; let id = base, n = 2;
+        // DT387: the meal is in the id: the same meal counted on two phones is one record, two different ones are never one
+        const one = k === null ? m : m.dishes![k], base = `ap-${date}-${slotId}${k === null ? "" : `-${k}`}-${mark(one.mealId ?? one.title)}`; let id = base, n = 2;
         while (ids.has(id)) id = `${base}-${n++}`;
         ids.add(id); last = id;
         out.add.push({ ...recordOfPlanned(m, k, { card: id, meal: `${id}-m` }, when), status: "eaten", slot, asPlanned: true, createdAt: when, ...(date === today && o.dayType ? { dayType: o.dayType } : {}) });

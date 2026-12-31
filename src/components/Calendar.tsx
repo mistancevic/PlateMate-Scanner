@@ -97,6 +97,7 @@ export function CalendarSync({ p }: { p: AppApi }) {
   }, [c.on, from]);
   useEffect(() => {
     if (!c.on) { if (calStatus().state !== "off") setCalStatus({ state: "off" }); return; }
+    if (!p.planRead) return; // DT387 (AC13): never an old plan over the one of my other phone
     const token = heldToken();
     if (!needsSync(c.id, events) && !(token && due)) { if (["off", "tap", "error"].includes(calStatus().state)) setCalStatus({ state: "done" }); return; }
     if (!token) { setCalStatus({ state: "tap" }); return; }
@@ -107,7 +108,7 @@ export function CalendarSync({ p }: { p: AppApi }) {
     }, 1500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [c.on, c.id, sig, due, kick]);
+  }, [c.on, c.id, sig, due, kick, p.planRead]);
   return null;
 }
 
@@ -116,6 +117,7 @@ export async function updateNow(p: AppApi): Promise<boolean> {
   let token: string | null = null;
   try { token = await askToken(scopesOf(calOf(p))); } catch { token = null; }
   if (!token) { p.notify(w("calendar.notUpdated")); return false; }
+  if (!p.planRead) return true; // DT387: the token is held now, so CalendarSync brings it up to date once the plan was read
   const { events, from, to } = eventsFor(p);
   if (calOf(p).busy) void readBusy(token, from, to, timeZoneHere());
   const id = await runSync(token, calOf(p).id, events, from, to, timeZoneHere(), keepId(p));
