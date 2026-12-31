@@ -45,7 +45,7 @@ const PORT = "3618", U = `http://127.0.0.1:${PORT}`;
     const card = p.locator(".rq-readout").first(), HOW = p.locator("section.rq-howmuch"), ACT = p.locator("section.rq-actions");
     // ---- B168: the top is the recipe as written ----
     const top = await txt(card.locator(".readout-top")), rows = await txt(card.locator(".rd-rows"));
-    ok(/The whole recipe/.test(top) && /Energy\s*2,194\s*kcal/.test(rows) && /Weight\s*897\s*g/.test(rows) && /Protein\s*93\s*g/.test(rows), `B168 AC1: the PD card says The whole recipe, 2,194 kcal, 897 g, 93 g: ${top} | ${rows}`);
+    ok(!/The whole recipe/.test(top) && /1\s*All 4\s*Energy, kcal\s*549\s*2,194\s*Weight, g\s*224\s*897\s*Protein, g\s*23\s*93/.test(rows), `B168 AC1, changed by DT356 (0.4.38): the PD card shows 1 and All 4: ${top} | ${rows}`);
     await card.locator(".letters-row").click(); await p.waitForTimeout(400);
     const total = await txt(p.locator(".rq-readout + .nt .nt-total"));
     ok(/897/.test(total) && /2,194/.test(total), "B168 AC2: the numbers say Total 897 g and 2,194 kcal: " + total);
