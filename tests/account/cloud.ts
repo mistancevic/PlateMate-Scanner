@@ -16,6 +16,8 @@ export const loadMain = loadCloud;
 export const saveCloud = (_uid: string, d: unknown) => ask("saveMain", JSON.parse(JSON.stringify(d)));
 export const loadRecords = (): Promise<Remote & { cached: boolean }> => ask("records");
 export const saveRecords = (_uid: string, ups: Up[], dels: Del[]) => ask("saveRecords", JSON.parse(JSON.stringify({ ups, dels })));
+export const loadPlan = (_uid: string, since: number) => ask("plan", { since });
+export const savePlan = (_uid: string, ups: unknown, from?: string) => ask("savePlan", JSON.parse(JSON.stringify({ ups, from: from ?? null })));
 const nothing = async () => {}, noList = async (): Promise<any[]> => [];
 export const markRecordsMoved = nothing, markPhotosMoved = nothing, dropOldPhotoCopies = nothing, uploadPhoto = nothing, deletePhotoFile = nothing, saveCards = nothing, saveSharedProfile = nothing, clearInboxItem = nothing, publishCoachCode = nothing;
 export const loadCards = noList, listPhotoFiles = noList, listClients = noList, loadInbox = noList, loadSharedCards = noList;

@@ -5,7 +5,7 @@ import { notesOf, checkinOf } from "./coachNotes";
 import { initializeApp, type FirebaseApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, EmailAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, linkWithPopup, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, type User } from "firebase/auth";
 import { getLang } from "./lang";
-import { getFirestore, initializeFirestore, doc, getDoc, setDoc, deleteDoc, updateDoc, collection, query, where, getDocs, writeBatch, deleteField, type Firestore } from "firebase/firestore";
+import { getFirestore, initializeFirestore, doc, getDoc, setDoc, deleteDoc, updateDoc, collection, query, where, getDocs, getDocsFromServer, serverTimestamp, Timestamp, FieldPath, writeBatch, deleteField, type Firestore } from "firebase/firestore";
 import { splitSave, mergeLoad, coachFieldsOf } from "./privateSplit";
 import { clientIdentity, joinedNames, keepName, type Via } from "./clientName";
 import { activityOf } from "./activity";
@@ -378,6 +378,36 @@ export async function saveRecords(uid: string, ups: import("./records").Up[], de
         b.set(doc(db(), "users", uid, kind, id), kind === "cards" ? { deletedAt: when, at, shared: false, ...keep } : { data: null, at, deletedAt: when, ...keep });
       }
     }
+    await b.commit();
+  }
+}
+// DT387 (0.4.42): the plan, one document per day in the private part of the account (private/plan-2027-01-04), so only the person
+// reads it and it can grow. Each slot is written on its own: { at, app, m }, with the meal as text. `on` is the account's own time of
+// the change, so a phone reads only what changed since it last looked. Always from the account itself: without a connection this
+// throws, and the plan on the phone stays as it is. private/plan-meta holds the day the clock counts from (AC15)
+export type PlanRead = { rows: import("./planSync").SlotRow[]; from?: string; last: number };
+export async function loadPlan(uid: string, since: number): Promise<PlanRead> {
+  const snap = await getDocsFromServer(query(collection(db(), "users", uid, "private"), where("on", ">", Timestamp.fromMillis(since))));
+  const out: PlanRead = { rows: [], last: since };
+  for (const d of snap.docs) {
+    if (!d.id.startsWith("plan-")) continue;
+    const x = d.data() as any; if (x.on?.toMillis) out.last = Math.max(out.last, x.on.toMillis());
+    if (d.id === "plan-meta") { if (typeof x.from === "string") out.from = x.from; continue; }
+    for (const [slot, v] of Object.entries((x.slots ?? {}) as Record<string, any>)) {
+      let m = null; if (v.m) { try { m = JSON.parse(v.m); } catch { continue; } } // one slot that can't be read is left as it is
+      out.rows.push({ date: String(x.date), slot, at: String(v.at ?? ""), ...(v.app ? { app: String(v.app) } : {}), m });
+    }
+  }
+  return out;
+}
+export async function savePlan(uid: string, ups: import("./planSync").SlotRow[], from?: string) {
+  notPaused();
+  const days = new Map<string, typeof ups>(); for (const u of ups) days.set(u.date, [...(days.get(u.date) ?? []), u]);
+  const all = [...days];
+  if (from) await setDoc(doc(db(), "users", uid, "private", "plan-meta"), { from, on: serverTimestamp() });
+  for (let i = 0; i < all.length; i += 100) {
+    const b = writeBatch(db());
+    for (const [date, rows] of all.slice(i, i + 100)) b.set(doc(db(), "users", uid, "private", `plan-${date}`), { date, on: serverTimestamp(), slots: Object.fromEntries(rows.map((r) => [r.slot, { at: r.at, ...(r.app ? { app: r.app } : {}), m: r.m ? JSON.stringify(r.m) : null }])) }, { mergeFields: ["date", "on", ...rows.map((r) => new FieldPath("slots", r.slot))] });
     await b.commit();
   }
 }

@@ -14,7 +14,7 @@ import { idleOut, lastOpen, markOpen, setIdleOut } from "./idle";
 import { servingsOf } from "./pilot";
 import * as cooking from "./cooking";
 import { cookOut, dishesIn } from "./cookSays";
-import { byTheClock, clockFrom, cookedInSlot, keepCook, outWaiting, settlePlan, settleState, slotOfCook, touched } from "./clock";
+import { byTheClock, CLOCK_FROM, clockFrom, cookedInSlot, keepCook, outWaiting, settlePlan, settleState, slotOfCook, touched } from "./clock";
 import { takeOut as takeOutIn } from "./slotState";
 import { recordOf, followed, secondDish, stillSame, dishesOf } from "./dishes";
 import { recipeLangOf, trProblems, offerFrom, TR_V } from "./recipeLang";
@@ -107,7 +107,7 @@ import { bookOfPath } from "./bookPages";
 import { PilotGate } from "./screens/PilotGate";
 import { takeCodeFromUrl } from "./pendingCode";
 takeCodeFromUrl();  // SH73: chefmealan.com/?code=AB12CD from a coach's QR code
-import { linkInUrl, cloudEnabled, watchUser, loadCloud, saveCloud, signOutCloud, confirmClientAi, askReview, closeReview, answerReview, type NumbersReview, type ReviewFinding, clearClientAi, exportAccount, explainCloudError, stripPhotos, isEmptyState, forgetSaved, loadMain, joinCoach, leaveCoach, loadPhotos, uploadPhoto, deletePhotoFile, listPhotoFiles, downloadPhoto, markPhotosMoved, dropOldPhotoCopies, pauseAccountWrites, saveOwnNotes, saveCards, loadRecords, saveRecords, markRecordsMoved, loadCards, listClients, loadInbox, clearInboxItem, type CloudUser, type InboxItem } from "./cloud";
+import { linkInUrl, cloudEnabled, watchUser, loadCloud, saveCloud, loadPlan, savePlan, signOutCloud, confirmClientAi, askReview, closeReview, answerReview, type NumbersReview, type ReviewFinding, clearClientAi, exportAccount, explainCloudError, stripPhotos, isEmptyState, forgetSaved, loadMain, joinCoach, leaveCoach, loadPhotos, uploadPhoto, deletePhotoFile, listPhotoFiles, downloadPhoto, markPhotosMoved, dropOldPhotoCopies, pauseAccountWrites, saveOwnNotes, saveCards, loadRecords, saveRecords, markRecordsMoved, loadCards, listClients, loadInbox, clearInboxItem, type CloudUser, type InboxItem } from "./cloud";
 import { getGoal, clearGoal, saveGoal, bandOf, goalName, goalsForBand, fit as fitPd, getGoalLog, setGoalLog, type GoalEntry, type GoalSource } from "./goal";
 import { setTodayChange, dayOfLoad, ymd, isoWeek, planLine as planLineOf, type PlanDay } from "./plan";
 import { todayIndex } from "./screens/ClientWeek";
@@ -124,6 +124,7 @@ import { coachDemoOn } from "./coachDemo";
 const roleOf = (r: unknown): "coach" | undefined => (r === "coach" || r === "superadmin" ? "coach" : undefined);
 const isAdminRole = (r: unknown) => r === "superadmin";
 import { getCoachLocal, setCoachLocal, notesOf, checkinOf, type CoachLocal, type CoachNote } from "./coachNotes";
+import { changedSlots, doneStamps, getPlanKnown, getStamps, loseMeals, mergePlan, planSent, planUps, stampPlan, storePlanKnown, storeStamps, takePlan } from "./planSync";
 import { getPlanned, refreshPlanned, storePlanned, withPlanned, joinSlot, plannedPortion, fromMeal, dishTitle, type Planned, type PlannedMeal } from "./planned";
 import type { Filling } from "./screens/api";
 import { getPersonal, setPersonal as storePersonal, calculate, canCalculate, getDay, withDated, DAY_TYPES, macroSplit, dayModeOf, ownDayNumbers, dayName as dayNameOf, withTarget, lifestyleOf, dayFor, type Personal, type DayType, type Day, type NextGoal } from "./personal";
@@ -269,6 +270,13 @@ function BackKeeper({ tab, setTab, onReady }: { tab: Tab; setTab: (t: Tab) => vo
   }, [tab]);
   return null;
 }
+// DT387: every change of the plan is stored on the phone with its time, and with who made it: me, or the app by itself (a recipe
+// changed, the clock counted a meal), which never wins over a change of mine on another phone
+function keepPlan(prev: Planned, next: Planned, how: "me" | "app") {
+  storePlanned(next);
+  const keys = changedSlots(prev, next); if (keys.length) storeStamps(stampPlan(getStamps(), getPlanKnown(), keys, how, new Date().toISOString()));
+}
+const storedFrom = () => { try { return localStorage.getItem(CLOCK_FROM); } catch { return null; } };
 export default function App() {
   // DT203 (0.3.76): a new language shows at once; Chef Mealan's lines are read while drawing
   useLang();
@@ -348,7 +356,8 @@ export default function App() {
     [clockTick, setClockTick] = useState(minuteNow),
     [recordsRead, setRecordsRead] = useState(false),
     // the slots' meals (0.2.2) and the slot a plate is being made for
-    [planned, setPlannedState] = useState<Planned>(() => refreshPlanned(getPlanned(), state.meals)),
+    [planned, setPlannedState] = useState<Planned>(() => { const a = getPlanned(), b = refreshPlanned(a, state.meals); if (a !== b) keepPlan(a, b, "app"); return b; }),
+    [planRead, setPlanRead] = useState(false),
     [fillingSet, setFilling] = useState<Filling | null>(null),
     // the recipe the plate came from (a slot or Recipes, Open), so a new name on the Plate renames it at once
     [plateRecipeSet, setPlateRecipeId] = useState<string | null>(null),
@@ -570,6 +579,49 @@ export default function App() {
       r.running = false;
       if (pull) setRecordsRead(true); // B187: read, or not reachable: the clock counts from what is here
       if (r.again) { const p = r.againPull; r.again = false; r.againPull = false; void syncRecords(p); }
+    }
+  };
+  const putPlan = (f: (prev: Planned) => Planned, how: "me" | "app" = "me") => setPlannedState((prev) => { const next = f(prev); if (next !== prev) keepPlan(prev, next, how); return next; });
+  // DT387 (0.4.42, board Stories361): the plan and the account (src/planSync.ts). What changed there is read first, then what changed
+  // here goes up. The account's plan is read before its records, and written after them: a phone that reads "counted" finds the meal
+  const planRef = useRef({ running: false, again: false, againPull: false, now: planned }); planRef.current.now = planned;
+  const planLeft = () => { const k = getPlanKnown(); return !k.full || planUps(planRef.current.now, k, getStamps(), "").length > 0; };
+  const recordsIdle = async () => { for (let n = 0; n < 300 && recRef.current.running; n++) await new Promise((r) => setTimeout(r, 50)); };
+  const syncPlan = async (pull: boolean) => {
+    const r = planRef.current, uid = recRef.current.uid;
+    if (!uid || !cloudEnabled) { if (pull) setPlanRead(true); return; }
+    if (r.running) { r.again = true; r.againPull = r.againPull || pull; if (pull) void syncRecords(true); return; }
+    r.running = true; if (pull) setPlanRead(false);
+    try {
+      const k0 = getPlanKnown(), st0 = getStamps(), have = r.now;
+      // a slot the account has and this phone lost without a change (its stored plan could not be read): the whole plan again
+      const gone = Object.entries(k0.slots).some(([k, v]) => { const i = k.indexOf("/"); return v.sig !== "-" && !st0[k] && !have[k.slice(0, i)]?.[k.slice(i + 1)]; });
+      // two minutes back: a write that was on its way when this phone last looked
+      const got = await withTimeout(loadPlan(uid, k0.full && !gone && k0.since ? k0.since - 120000 : 0), 10000).catch(() => null);
+      if (recRef.current.uid !== uid) return;
+      if (pull || got?.rows.some((x) => k0.slots[`${x.date}/${x.slot}`]?.at !== x.at || k0.slots[`${x.date}/${x.slot}`]?.app !== x.app)) await syncRecords(true);
+      await recordsIdle();
+      if (!got || recRef.current.uid !== uid) return; // not reachable: the plan here stays as it is, and goes up later
+      const known = getPlanKnown(), before = getStamps(), x = mergePlan(r.now, got.rows, known, before);
+      if (x.takes.length) { const seen = r.now; r.now = takePlan(seen, x.takes); setPlannedState((prev) => { const next = takePlan(prev, x.takes); if (next !== prev) storePlanned(next); return next; }); }
+      const old = new Date(Date.now() - 14 * 86400000).toISOString(), outs = (known.outs ?? []).filter((o) => o.at > old), now = new Date().toISOString();
+      const lost = [...x.lost, ...outs.map((o) => ({ ...o, keep: false, out: true }))], waiting = lost.length ? loseMeals(stateRef.current, lost, now).waiting.map((o) => ({ ...o, at: outs.find((y) => y.date === o.date && y.slot === o.slot && y.loser.settled === o.loser.settled)?.at ?? o.at })) : [];
+      if (lost.length) setState((s) => loseMeals(s, lost, now).state);
+      // AC15: the day the clock counts from is the account's, for a phone that has none of its own yet
+      if (!known.full && got.from && !storedFrom()) try { localStorage.setItem(CLOCK_FROM, got.from); } catch { /* no storage */ }
+      storeStamps(doneStamps(getStamps(), before, x.stamps));
+      storePlanKnown({ ...x.known, full: true, since: got.last, outs: waiting });
+      const st = getStamps(), ups = planUps(r.now, getPlanKnown(), st, now), from = !known.full && !got.from ? clockFrom() : undefined;
+      if (ups.length || from) {
+        await savePlan(uid, ups, from);
+        const done = planSent(getPlanKnown(), getStamps(), st, ups); storePlanKnown(done.known); storeStamps(done.stamps);
+      }
+    } catch (e) {
+      setCloudStatus({ ok: true, text: w("app.savedRecords", { why: explainCloudError(e) }), at: new Date().toISOString() });
+    } finally {
+      r.running = false;
+      if (!r.againPull) setPlanRead(true); // read once is enough for the clock and the calendar; what waits only sends
+      if (r.again) { const p = r.againPull; r.again = false; r.againPull = false; void syncPlan(p); }
     }
   };
   const photoRef = useRef({ ok: false, ready: false, known: new Map<string, string>(), stored: new Set<string>(), busy: Promise.resolve() as Promise<unknown> });
@@ -802,7 +854,7 @@ export default function App() {
   const inBuilder = !!state.rb;
   useEffect(() => {
     if (inBuilder) return;
-    setPlannedState((prev) => { const next = refreshPlanned(prev, state.meals); if (next !== prev) storePlanned(next); return next; });
+    putPlan((prev) => refreshPlanned(prev, state.meals), "app");
   }, [state.meals, inBuilder]);
   // DT78: eggs, bananas and apples on the Plate are whole ones, however they arrived (a recipe, a scan, grams typed)
   // A share of a batch recipe on the Plate (one slice, or sized for a meal) keeps its share, for the numbers; the whole recipe
@@ -927,7 +979,7 @@ export default function App() {
         // never send this phone's copy over the account before the account was read: open on the phone's copy,
         // keep what is changed here, and try the account again in half a minute
         localMode.current = true;
-        setRecordsRead(true);
+        setRecordsRead(true); setPlanRead(true);
         setError(w("app.couldNotReach", { why }));
         setProfileReady(true);
         setTimeout(() => setLoadTry((n) => n + 1), 30000);
@@ -937,7 +989,7 @@ export default function App() {
       setProfileReady(true);
       setFilesFor(user.uid);
       recRef.current = { uid: user.uid, known: startedEmpty ? {} : loadKnown(user.uid), pulled: false, counted: false, running: false, again: false, againPull: false };
-      void syncRecords(true);
+      void syncPlan(true);
     })();
     return () => { stale = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1063,9 +1115,9 @@ export default function App() {
   }, [user?.uid, profile.role]);
   // when the app comes back to the front, pick up what another phone changed meanwhile (storage release 2)
   useEffect(() => {
-    const onShow = () => { if (document.visibilityState === "visible" && cloudLoaded.current) { void syncRecords(true); void pullFiles(); } };
-    document.addEventListener("visibilitychange", onShow);
-    return () => document.removeEventListener("visibilitychange", onShow);
+    const onShow = () => { if (document.visibilityState === "visible" && cloudLoaded.current) { void syncPlan(true); void pullFiles(); } };
+    document.addEventListener("visibilitychange", onShow); window.addEventListener("online", onShow);
+    return () => { document.removeEventListener("visibilitychange", onShow); window.removeEventListener("online", onShow); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // when the app comes back to the front, pick up a goal the coach set meanwhile
@@ -1236,7 +1288,8 @@ export default function App() {
   const [filesTick, setFilesTick] = useState(0);
   const [activityTick, setActivityTick] = useState(0);
   useEffect(() => {
-    const flush = () => { if (document.visibilityState === "hidden") { const f = pendingSave.current; pendingSave.current = null; f?.(); } };
+    // DT387: planned and locked the phone at once: the plan goes on its own, not after the rest
+    const flush = () => { if (document.visibilityState === "hidden") { const f = pendingSave.current; pendingSave.current = null; f?.(); if (cloudLoaded.current && planLeft()) void syncPlan(false); } };
     const onHide = () => { const f = pendingSave.current; pendingSave.current = null; f?.(); };
     document.addEventListener("visibilitychange", flush);
     window.addEventListener("pagehide", onHide);
@@ -1250,7 +1303,8 @@ export default function App() {
         .then(async () => {
           setCloudStatus({ ok: true, text: w("app.savedToYourAccount"), at: new Date().toISOString() });
           // foods, recipes and cards: only the records that changed (storage release 2)
-          void syncRecords(false);
+          // DT387: then the plan, so a meal the clock counted has its record in the account before the plan says so
+          void syncRecords(false).then(() => syncPlan(false));
           // photos go up as files, by the photo sync: see syncFiles
           void syncFiles();
         })
@@ -1288,13 +1342,14 @@ export default function App() {
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", vis); window.removeEventListener("focus", look); };
   }, []);
   const slotsFor = (date: string) => slotsOn(lifestyleOf(personal), personal.timesOn, date);
-  const clockReady = !cloudEnabled || (authReady && (!user || recordsRead));
+  // DT387 (AC13): and until the account's plan was read, so a meal I replaced on another phone is not counted here
+  const clockReady = !cloudEnabled || (authReady && (!user || (recordsRead && planRead)));
   useEffect(() => {
     if (!clockReady) return;
-    const x = byTheClock(state.feedback, planned, { from: clockFrom(), now: new Date(), slotOf: (date, id) => slotsFor(date).find((s) => s.id === id) ?? null, dayType: dayModeOf(personal) === "each" && day.type ? day.type : undefined });
+    const x = byTheClock(state.feedback, planned, { from: clockFrom(undefined, !cloudEnabled || !!getPlanKnown().full), keepSettled: cloudEnabled && !recRef.current.pulled, now: new Date(), slotOf: (date, id) => slotsFor(date).find((s) => s.id === id) ?? null, dayType: dayModeOf(personal) === "each" && day.type ? day.type : undefined });
     if (!x) return;
     setState((s) => settleState(s, x));
-    if (x.plan.length) setPlannedState((prev) => { const next = settlePlan(prev, x); storePlanned(next); return next; });
+    if (x.plan.length) putPlan((prev) => settlePlan(prev, x), "app");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clockReady, clockTick, state.feedback, planned, personal]);
   // a cook that waits for I ate it and has its meal (from before 0.4.19, from Saved for later, or given its meal in the Plan):
@@ -2659,7 +2714,7 @@ export default function App() {
     saveIdea: (meal: Meal, photo: string | null, slot?: { date: string; slotId: string } | null) => {
       const m: Meal = { ...meal, items: meal.items.map((i) => ({ ...i, est: undefined })), steps: meal.steps ?? [], idea: { at: new Date().toISOString(), from: "photo" }, ...(photo ? { ...withRecipePhotos([photo]), foreignPhotos: [sig(photo)] } : {}) };
       setState((s) => ({ ...s, meals: [m, ...s.meals], items: [], portion: null, title: "", photo: undefined }));
-      if (slot) setPlannedState((prev) => { const next = withPlanned(prev, slot.date, slot.slotId, joinSlot(prev[slot.date]?.[slot.slotId], fromMeal(m, "mine"))); storePlanned(next); return next; }); // B190: next to a meal planned there
+      if (slot) putPlan((prev) => withPlanned(prev, slot.date, slot.slotId, joinSlot(prev[slot.date]?.[slot.slotId], fromMeal(m, "mine")))); // B190: next to a meal planned there
       log("meal_photo_idea", { plan: Boolean(slot) });
       setStep("in");
       setLanding({ id: m.id, line: slot ? w("app.anIdeaFromAPhoto") : w("app.anIdeaFromAPhoto2"), quiet: false }); setMenuSection(null); setMenuFrom(null); setTalkOpen(false); setTab("recipes");
@@ -2729,7 +2784,7 @@ export default function App() {
     },
     peekBarcode: async (code: string) => { try { const d = await api(`/api/product/${code}`); return d?.product_name ? { code, name: d.product_name, brand: d.brand || "", quantity: "", kcal: d.calories, protein: d.protein } : null; } catch { return null; } },
     // Plan (0.2.2): the meals in the slots, by date and slot; a plate made for a slot lands in it when saved
-    planned, filling, setFilling,
+    planned, planRead: !cloudEnabled || !user || planRead, filling, setFilling,
     cover: { count: coverCount, drawing: coverDrawing, draw: (m: Meal) => { void drawCover(m); }, refresh: refreshCoverCount },
     landing, clearLanding: () => setLanding(null),
     openFromPath: backReady ? recipeFromPath : null, clearOpenFromPath: () => setRecipeFromPath(null), recipesHome,
@@ -2812,7 +2867,7 @@ export default function App() {
       // DT400 (0.4.34, model 3.15): nor in no slot: a recipe changes its name only in Edit recipe (R4). Until 0.4.33 a new name on the Plate
       // went into the recipe, while the Plate said that it stays
       if (plateRecipeId && state.meals.some((m) => m.id === plateRecipeId && m.title !== t && !hasSteps(m))) screenProps.renameMeal(plateRecipeId, t);
-      if (filling) setPlannedState((prev) => { const m = prev[filling.date]?.[filling.slotId]; if (!m || m.title === t) return prev; const next = withPlanned(prev, filling.date, filling.slotId, { ...m, title: t }); storePlanned(next); return next; });
+      if (filling) putPlan((prev) => { const m = prev[filling.date]?.[filling.slotId]; return !m || m.title === t ? prev : withPlanned(prev, filling.date, filling.slotId, { ...m, title: t }); });
     },
     // rename a recipe (canvas S, Recipes keeps, 11 October 2026): the recipe, and every slot that holds it
     renameMeal: (id: string, title: string) => {
@@ -2824,14 +2879,14 @@ export default function App() {
       for (const [date, day] of Object.entries(planned)) for (const [slot, m] of Object.entries(day)) if (its(m)) { next = withPlanned(next, date, slot, { ...m, title: t }); changed = true; }
         // 0.3.157: a dish of a meal that holds more than one takes the new name too
         else if (m.dishes?.some(its)) { const ds = m.dishes.map((d) => (its(d) ? { ...d, title: t } : d)); next = withPlanned(next, date, slot, { ...m, dishes: ds, title: dishTitle(ds) }); changed = true; }
-      if (changed) { storePlanned(next); setPlannedState(next); }
+      if (changed) putPlan(() => next, "app");
     },
     // from the latest state, so several fills in one go (Put them in the plan, 0.2.4) all land
     // B187: a meal put in a slot of a day before the clock counted is me saying it now, so it counts (late)
     fill: (date: string, slotId: string, given: PlannedMeal | null) => {
       const meal0 = keepCook(stateRef.current.feedback, date, slotId, given);
-      const meal = meal0 && date < clockFrom() && !meal0.late ? { ...meal0, late: true as const } : meal0;
-      setPlannedState((prev) => { const next = withPlanned(prev, date, slotId, meal); storePlanned(next); return next; });
+      const meal = meal0 && date < clockFrom(undefined, false) && !meal0.late ? { ...meal0, late: true as const } : meal0;
+      putPlan((prev) => withPlanned(prev, date, slotId, meal));
       // DT375 (AC6): the meal I am cooking left this slot: its cook goes on, in no slot
       const was = planned[date]?.[slotId];
       setState((s) => cookOut(outWaiting(s, date, slotId, meal), { date, slotId }, dishesIn(was), dishesIn(meal), slotsFor));
@@ -3045,6 +3100,10 @@ export default function App() {
           if (!(await wait(() => recRef.current.running))) return false;
           const r = recRef.current;
           if (r.pulled) { const c = recordChanges(stateRef.current, r.known, new Date().toISOString(), r.pulled); if (c.ups.length || c.dels.length) return false; }
+          // DT387 (AC8): the plan too
+          if (!(await wait(() => planRef.current.running))) return false;
+          await syncPlan(false);
+          if (planLeft()) return false;
           await syncFiles();
           if (!(await wait(() => filesRef.current.running))) return false;
           const fr = filesRef.current;
