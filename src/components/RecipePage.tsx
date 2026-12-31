@@ -40,6 +40,7 @@ import { partsOf, byParts } from "../parts";
 import { partInfo } from "../homeVersion";
 import { partTime } from "./HomeOffer";
 import { NutritionCard } from "./NutritionCard";
+import { unitHead } from "../recipeWords";
 import { iconFor } from "../icons";
 import { CarryBlock } from "./CarryBlock";
 import { portionsIn } from "../pilot";
@@ -58,7 +59,7 @@ const MAX_STEP_PICK = 12;
 const read = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 
-export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChange = null, mealKcal = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, planFirst = false, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
+export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChange = null, mealKcal = null, day = null, onEdit = null, fromDish = null, onSaveNew, onCardChange, onCardDelete, meal, cards, foods, cook, state, pub, approver, direct, unpublished = [], onPatch, onRename, onMakeIt, onCookIt = null, beforeSteps = null, atStart = null, planFirst = false, makeAs = null, onPublish, onDelete, close, draft, membersPanel, tryPhoto, picture, top, landing, coverToday, openOriginal, originalFoods, pdRef, fitPd, rates, backLabel, plannedLine, saved = null, plan = null, planBlock = null, onBuilder = null }: {
   plan?: import("./PlanIt").PlanApi | null;
   // DT385 (0.4.20, board Stories340; AC10, AC17, AC18): the Plate's own Plan block over the PD card; Recipe builder opened from the
   // page: Add steps › (the first step open) and Add a photo (the small box open). A recipe's page only shows and uses the recipe
@@ -107,6 +108,8 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
   pdRef?: number | null; fitPd?: (pd: number | null) => string; rates?: import("../letters").Rates | null;
   // DT376 (0.4.12): a full meal of my day, in kcal, for the line For your goal
   mealKcal?: number | null;
+  // DT356 step 2 (0.4.39): my numbers for today, for the column % day
+  day?: import("./Letters").DayNumbers | null;
   // DT346.6c: the line of origin of a recipe made from a dish of My meals; a tap opens the dish
   fromDish?: { label: string; open: () => void } | null;
 }) {
@@ -168,6 +171,8 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
   const makesN = meal.makes && meal.makes.n >= 2 ? meal.makes.n : 0;
   // how many servings the numbers are for (IM21): the recipe's own count, or the portions the plate divides it into
   const serves = meal.makes?.n ?? portionsIn(meal);
+  // DT356 step 2: a recipe of mine has one table, in the PD block; another person's keeps the two it had
+  const mineHere = !meal.from && !meal.memberOf;
   // DT243 part two: a unit the app saved (portions) shows through its count line; the cook's own unit as before
   const oneWord = meal.makes ? unitWord(meal.makes.unit, 1, ONE.s) : w("recipe.portion");
   const allWord = meal.makes ? unitWord(meal.makes.unit, 2) : w("recipe.portions");
@@ -378,7 +383,7 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
       {plannedLine && <small className="muted rq-planned">{plannedLine}</small>}
       {todayRow}
       {!planFirst && planShown}
-      <NutritionCard readoutOnly oneAndAll={!meal.from && !meal.memberOf} rates={rates} items={items} serves={serves} one={oneWord} all={allWord} stated={null} pdRef={pdRef ?? null} fitPd={fitPd} />
+      <NutritionCard readoutOnly oneAndAll={mineHere} day={day} head={unitHead(meal.makes?.unit)} rates={rates} items={items} serves={serves} one={oneWord} all={allWord} stated={mineHere ? meal.stated ?? null : null} pdRef={pdRef ?? null} fitPd={fitPd} />
       {/* IM21: one serving first, when the recipe makes more than one */}
       {/* RP2 (0.2.25): the three tiles gave way to the PD readout above the Nutrition table */}
       {/* DT394 (0.4.22, AC8): the page shows the recipe as written; how many I cook is set where I cook, in Prepare it */}
@@ -424,7 +429,7 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
           <small className="muted">{w("recipe.theRecipeSNumbersLeave")}</small>
         </section>
       )}
-      {<NutritionCard tableOnly items={items} serves={serves} one={oneWord} all={allWord} stated={meal.stated ?? null} pdRef={pdRef ?? null} fitPd={fitPd} />}
+      {!mineHere && <NutritionCard tableOnly items={items} serves={serves} one={oneWord} all={allWord} stated={meal.stated ?? null} pdRef={pdRef ?? null} fitPd={fitPd} />}
       {<CarryBlock meal={meal} cards={cards} />}
       {/* DT214 v2 (0.3.53, board Stories162): a recipe collects its cooks */}
       {ask && !ask.patch && askBlock}

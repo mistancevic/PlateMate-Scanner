@@ -36,7 +36,8 @@ import { ConfirmButton } from "../components/Confirm";
 import { fitsPlate, isIngredient, swapKind, sameFoodName, suggestParts, bindsADish, isDrink, type Mix } from "../mixtip";
 import { lettersOf, numbersOfTotals } from "../letters";
 import { mealsOf, foodsChanged, setRecipeAsk as askOnRecipe } from "../recipeChange";
-import { Letters, NumbersTable, type PlanNumbers } from "../components/Letters";
+import { Letters } from "../components/Letters";
+import { NutritionTable, NutritionToggle } from "../components/NutritionTable";
 import { ClearField } from "../components/ClearField";
 import { asMine, stemOf, type MemberFood } from "../memberFoods";
 import { sameFood } from "../swaps";
@@ -126,7 +127,7 @@ import { StepsEditor } from "../components/StepsEditor";
 import { HomeOffer, partLine, partTime } from "../components/HomeOffer";
 import { hasLabel, partInfo, worthAsking } from "../homeVersion";
 import { recipeOnPlate } from "../recipeOnPlate";
-import { ONE, unitWord } from "../recipeWords";
+import { ONE, unitHead, unitWord } from "../recipeWords";
 import { canKeepBoth, keepBothRb, undoKeepBoth } from "../recipeBuilder";
 import { keptNow } from "../kept";
 import { DishLine, addedWords, missingWords, type Added } from "../components/DishLine";
@@ -1548,15 +1549,6 @@ export function JourneyScreen(p: AppApi) {
   // 619 to 757): a plate over its meal (C31) never goes to the ideas. Code says what it is and offers three ways.
   // DT129 (0.2.109, board Stories86): the numbers behind the four letters, under the PD block; the meal planned in this slot
   const [numbersOpen, setNumbersOpen] = useState(false);
-  const planNow: PlanNumbers | null = (() => {
-    // B151 (0.3.171): a plate planned with the pencil stands in that slot itself; the meal planned there is what the slot held before
-    const mine = stateAll.plannedAt && mealSlot && stateAll.plannedAt.date === mealDate && stateAll.plannedAt.slotId === mealSlot.id ? stateAll.plannedAt : null;
-    const m = mine ? mine.was ?? undefined : mealSlot ? p.planned[mealDate]?.[mealSlot.id] : undefined;
-    if (!m || m.skipped || !(m.kcal > 0)) return null;
-    const portion = plannedPortion(m, "plan", "");
-    if (portion) { const a = aggregate(portion.items); return { word: mealWord, kcal: Math.round(a.calories ?? m.kcal), grams: Math.round(a.weight ?? 0) || null, protein: Math.round(a.protein ?? m.protein) }; }
-    return { word: mealWord, kcal: Math.round(m.kcal), grams: null, protein: Math.round(m.protein) };
-  })();
   // DT127: the meal photo, small in the line or large with the foods over it
   // DT230 (0.3.70): a photo plate opens with the photo large, its own buttons under it
   const [photoBig, setPhotoBig] = useState(true);
@@ -2450,7 +2442,7 @@ export function JourneyScreen(p: AppApi) {
       /* DT338 (0.3.179): a tap on the PD number opens the scale; a second closes it */
       scale={canScale ? { target: pdRef!, title: w("plate.pdScaleTitle", { t: pdVal(pdRef), pd: pdVal(pd) }) } : null} scaleOpen={scaleOpen} setScaleOpen={setScaleOpen}
       /* DT108, DT116: the letters; the numbers open under the card */
-      letters={p.rates ? <Letters n={numbersOfTotals(t)} rates={p.rates} who={w("letters.thePlate")} extra={extrasText(items)} open={numbersOpen} setOpen={setNumbersOpen} /> : extras(items)} />
+      letters={p.rates ? <Letters n={numbersOfTotals(t)} rates={p.rates} who={w("letters.thePlate")} open={numbersOpen} setOpen={setNumbersOpen} /> : <NutritionToggle open={numbersOpen} setOpen={setNumbersOpen} />} />
   ) : null;
   // DT305 (0.3.151, boards Stories230 and Stories231; Coach Milan 16 November, Go 11:35): the read alone. The photo and its
   // foods with Change the foods under them, always the result, what you said, Chef Mealan's word. One question in its own
@@ -2462,7 +2454,7 @@ export function JourneyScreen(p: AppApi) {
   const cancelMeal = () => { clearMeal(); setRvEat(null); setRvGrams(""); setRvKeep(false); };
   // DT307.3: + Add more opens the Plate with + Add more to your plate already open
   const addMoreFromRead = () => { setState((s) => (s.photo ? { ...s, photo: { ...s.photo, view: undefined } } : s)); setQ(""); setMoreOpen(true); window.setTimeout(() => document.querySelector(".add-more-top")?.scrollIntoView({ block: "center" }), 60); };
-  const readCard = readView ? plateRead({ rvKeep, setRvKeep, cancelMeal, addMore: addMoreFromRead, backEl: backToPhoto("rv-back-end"), checksEl: plateChecks({ items, memberFoods: p.memberFoods, region: p.region, setState, state, uid, updateItem }), endEl, unset, autoTitle, bigN, clearPlate, dayLine, dayNums, dishNow, dishOfMeal, extrasText, items, mealDate, mealSlot, mealWord, notify, numbersOpen, nutri, p, photoMeal, photoTime, pickSlot, planNow, plateMeal, plateWhen, putInSlot, readoutEl, rvEat, rvEdit, rvGrams, rvPlan, setRvEat, setRvEdit, setRvGrams, setRvPlan, setShotAt, setState, setStep, setTab, shotAt, sizeRef, slotV, state, t, updateItem }) : null;
+  const readCard = readView ? plateRead({ rvKeep, setRvKeep, cancelMeal, addMore: addMoreFromRead, backEl: backToPhoto("rv-back-end"), checksEl: plateChecks({ items, memberFoods: p.memberFoods, region: p.region, setState, state, uid, updateItem }), endEl, unset, autoTitle, bigN, clearPlate, dayLine, dayNums, dishNow, dishOfMeal, items, mealDate, mealSlot, mealWord, notify, numbersOpen, nutri, p, photoMeal, photoTime, pickSlot, plateMeal, plateWhen, putInSlot, readoutEl, rvEat, rvEdit, rvGrams, rvPlan, setRvEat, setRvEdit, setRvGrams, setRvPlan, setShotAt, setState, setStep, setTab, shotAt, sizeRef, slotV, state, t, updateItem }) : null;
   const OwnStepsBox = ownSteps === null ? null : (<div className="own-steps">
     <textarea aria-label={w("make.yourStepsOnePerLine")} placeholder={w("make.oneStepPerLine")} value={ownSteps} rows={Math.max(4, ownSteps.split("\n").length + 1)} onChange={(e) => setOwnSteps(e.target.value)} />
     <div className="button-row"><button className="pill pill-small pill-primary" disabled={!ownSteps.trim()} onClick={() => { const lines = ownSteps.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 12); setPlateSteps({ steps: lines, sig: plateSig(items), foods: foodsSig(items), its: structuredClone(items) }); setOwnSteps(null); setPlateDraft(""); }}>{w("make.keepMySteps")}</button><button className="pill pill-small" onClick={() => setOwnSteps(null)}>{w("recipe.cancel")}</button></div>
@@ -2642,8 +2634,7 @@ export function JourneyScreen(p: AppApi) {
           </div>
         )}
         {readoutEl}
-        {items.length > 0 && numbersOpen && p.rates && <NumbersTable n={numbersOfTotals(rbOn ? t : t1)} rates={p.rates} extra={extrasText(items)} weight={(rbOn ? t : t1).weight ?? null} day={dayNums} plan={planNow} />}
-        {rbOn && (numbersOpen || !p.rates) && goalLine}
+        {items.length > 0 && numbersOpen && <NutritionTable items={items} n={forN1} head={rbOn ? unitHead(makesUnit) : w("plate.portionsHead")} rates={p.rates} day={dayNums}>{goalLine}</NutritionTable>}
         {/* DT308.7 and DT310.3 (0.3.155): Fit to my target directly under the result: solid blue with Chef Mealan's hat when the
             plate misses your target, white with a blue border when it fits */}
         {!rbOn && !eatenCard && plainWays && items.length > 0 && !partsMode && <button className={`pill pill-wide fit-top${fitsTarget ? " pill-action" : " pill-primary"}`} onClick={makeAMeal}><ChefHat size={18} className="hat" /> {fit ? w("plate.fitAgain") : w("plate.fit")}</button>}

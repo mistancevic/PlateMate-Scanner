@@ -4224,3 +4224,25 @@ section.rb.rb-top { background: transparent; border: 0; box-shadow: none; paddin
 @media (max-width: 379px) { .portions { gap: 5px; } .portions > b { min-width: 62px; } .pd-cols small.rd-rows.rd-many { column-gap: 6px; } }
 /* DT356 (AC11): in German at 360 px the numbers stood 34 px over the edge: narrower columns there, and a long name breaks */
 @media (max-width: 379px) { .nt-grid { column-gap: 4px; } .nt-in { grid-template-columns: minmax(0, 1fr) 34px 44px 50px 40px; } .nt-in.nt-noday { grid-template-columns: minmax(0, 1fr) 40px 48px 54px; } .nt-plan { grid-template-columns: minmax(0, 1fr) 68px 68px 42px; } .nt-row > span { font-size: 14px; } .nt-row > span:first-child { font-size: 13px; overflow-wrap: anywhere; hyphens: auto; } }
+/* DT356 step 2 (0.4.39, board Stories358, 2c): the one Nutrition table: no box, the first row on one line, numbers in line at the
+   decimal point, the letter in front of its name */
+.nut { padding: 10px 0 6px; display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
+.nut.card { padding: 14px 13px 12px; }
+.nut-title { font-size: var(--fs-section); font-weight: 900; }
+.nut table { width: 100%; border-collapse: collapse; }
+.nut th, .nut td { padding: 9px 0; font-size: 13px; line-height: 1.25; vertical-align: middle; }
+.nut thead th { padding: 6px 0 7px; font-weight: 900; white-space: nowrap; }
+.nut tbody tr { border-top: 1px solid var(--line); }
+.nut th:first-child { text-align: left; font-weight: 700; width: 99%; }
+.nut td, .nut thead th:not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 8px; }
+.nut td.nut-one { font-weight: 900; }
+.nut-0 { visibility: hidden; font-style: normal; }
+.nut-star { font-style: normal; width: 0; display: inline-block; overflow: visible; }
+.nut tbody th:first-child { position: relative; padding-left: 28px; hyphens: manual; }
+.nut tbody tr[data-row="weight"] th, .nut tbody tr[data-row="energy"] th, .nut tbody tr[data-row="salt"] th, .nut:not(:has(.nut-l)) tbody tr:not(.nut-sub) th { padding-left: 0; }
+.nut tbody tr.nut-sub th { font-weight: 500; }
+.nut-l { position: absolute; left: 0; font-family: var(--font-mono, monospace); font-weight: 900; color: var(--brand-text); }
+.nut-unit { font-weight: 600; color: var(--muted); }
+.nut-note { color: var(--muted); font-size: var(--fs-small); }
+.nut-open { font-weight: 900; }
+@media (max-width: 379px) { .nut td, .nut thead th:not(:first-child) { padding-left: 5px; } }

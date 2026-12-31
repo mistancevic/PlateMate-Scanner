@@ -1,6 +1,6 @@
 {
-  "release": "0.4.38",
-  "at": "2026-12-30T22:33:54.778Z",
+  "release": "0.4.39",
+  "at": "2026-12-31T00:03:17.907Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -22410,42 +22410,6 @@
       "at": "2026-11-07T11:00:21.692Z"
     },
     {
-      "id": "screen.letters.planSub",
-      "kind": "screen",
-      "key": "letters.planSub",
-      "en": "{meal}, the plate and your plan",
-      "forms": "plain",
-      "slots": [
-        "meal"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Obrok ({meal}), tanjir i tvoj plan",
-      "de": "{meal}, der Teller und dein Plan",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.103",
-      "order": 900350,
-      "at": "2026-11-07T11:00:21.692Z"
-    },
-    {
-      "id": "screen.letters.energy",
-      "kind": "screen",
-      "key": "letters.energy",
-      "en": "Energy",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Energija",
-      "de": "Energie",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.103",
-      "order": 900351,
-      "at": "2026-11-07T11:00:21.692Z"
-    },
-    {
       "id": "screen.letters.weight",
       "kind": "screen",
       "key": "letters.weight",
@@ -22460,23 +22424,6 @@
       "beta": true,
       "release": "0.3.103",
       "order": 900352,
-      "at": "2026-11-07T11:00:21.692Z"
-    },
-    {
-      "id": "screen.letters.protein",
-      "kind": "screen",
-      "key": "letters.protein",
-      "en": "Protein",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Proteini",
-      "de": "Protein",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.103",
-      "order": 900353,
       "at": "2026-11-07T11:00:21.692Z"
     },
     {
@@ -22531,25 +22478,6 @@
       "at": "2026-11-07T11:00:21.692Z"
     },
     {
-      "id": "screen.letters.notePlan",
-      "kind": "screen",
-      "key": "letters.notePlan",
-      "en": "The plate and your plan: the plate against the {meal} you planned, % of the plan.",
-      "forms": "plain",
-      "slots": [
-        "meal"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Tanjir i tvoj plan: tanjir prema planiranom obroku ({meal}), % plana.",
-      "de": "Der Teller und dein Plan: der Teller im Vergleich zu deinem Plan für {meal}, % des Plans.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.103",
-      "order": 900357,
-      "at": "2026-11-07T11:00:21.692Z"
-    },
-    {
       "id": "screen.letters.notePlate",
       "kind": "screen",
       "key": "letters.notePlate",
@@ -22564,23 +22492,6 @@
       "beta": true,
       "release": "0.3.103",
       "order": 900358,
-      "at": "2026-11-07T11:00:21.692Z"
-    },
-    {
-      "id": "screen.letters.noteDay",
-      "kind": "screen",
-      "key": "letters.noteDay",
-      "en": "% day: against your planned day.",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "% dana: prema tvom planiranom danu.",
-      "de": "% Tag: im Vergleich zu deinem geplanten Tag.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.103",
-      "order": 900359,
       "at": "2026-11-07T11:00:21.692Z"
     },
     {
@@ -59344,6 +59255,57 @@
       "release": "0.4.38",
       "order": 900005,
       "at": "2026-12-30T22:31:46.854Z"
+    },
+    {
+      "id": "screen.letters.noteLetters",
+      "kind": "screen",
+      "key": "letters.noteLetters",
+      "en": "The letters look at every 100 kcal. Capital: as my day needs. With +: more. Small: less. With -: close to none.",
+      "forms": "plain",
+      "slots": [],
+      "area": "Recipes",
+      "where": "Recipes",
+      "sr": "Slova važe na svakih 100 kcal. Veliko: koliko treba mom danu. Sa +: više. Malo: manje. Sa -: skoro ništa.",
+      "de": "Die Buchstaben gelten je 100 kcal. Groß: wie mein Tag es braucht. Mit +: mehr. Klein: weniger. Mit -: fast nichts.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.39",
+      "order": 900000,
+      "at": "2026-12-31T00:01:05.404Z"
+    },
+    {
+      "id": "screen.nutrition.servingsHead",
+      "kind": "screen",
+      "key": "nutrition.servingsHead",
+      "en": "Servings",
+      "forms": "plain",
+      "slots": [],
+      "area": "Recipes",
+      "where": "Recipes",
+      "sr": "Porcije",
+      "de": "Portionen",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.39",
+      "order": 900001,
+      "at": "2026-12-31T00:01:05.404Z"
+    },
+    {
+      "id": "screen.plate.portionsHead",
+      "kind": "screen",
+      "key": "plate.portionsHead",
+      "en": "Portions",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Porcije",
+      "de": "Portionen",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.39",
+      "order": 900002,
+      "at": "2026-12-31T00:01:05.404Z"
     }
   ]
 }

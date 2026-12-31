@@ -143,7 +143,7 @@ export function FoodCard({ food, target, fit, close, review, dontHave, addPhoto,
             <div><span>{fitText}{target !== null ? w("foods.commaTarget", { target: fixed(target) }) : ""}</span><small>{share !== null ? w("foods.shareProtein", { share }) : w("foods.noProteinValue")}</small></div>
           </div>
           {/* DT108 (0.2.92): the four letters, F C Fi P, with a line each on a tap */}
-          {rates && food.calories ? <Letters n={food} rates={rates} who={food.name} table={<NumbersTable n={food} rates={rates} weight={100} day={null} plan={null} />} /> : null}
+          {rates && food.calories ? <Letters n={food} rates={rates} who={food.name} table={<NumbersTable n={food} rates={rates} weight={100} />} /> : null}
         </section>
         )}
         {/* DT342 (0.3.185): no fibre value on the pack: 0 when it has none by nature, else where to add it; never a guessed number */}

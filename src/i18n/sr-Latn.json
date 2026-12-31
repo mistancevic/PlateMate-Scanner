@@ -4221,18 +4221,6 @@
       "text": "Chef Mealan, umesto: {food}",
       "checked": true
     },
-    "letters.plate": {
-      "text": "Tanjir",
-      "checked": true
-    },
-    "letters.planned": {
-      "text": "Planirano",
-      "checked": true
-    },
-    "letters.whatIsInIt": {
-      "text": "Šta je u njemu",
-      "checked": true
-    },
     "letters.kcal": {
       "text": "kcal",
       "checked": true
@@ -4243,10 +4231,6 @@
     },
     "letters.theNumbers": {
       "text": "Brojevi",
-      "checked": true
-    },
-    "letters.againstYourPlannedDay": {
-      "text": "Prema tvom planiranom danu",
       "checked": true
     },
     "foods.dismiss": {
@@ -16441,20 +16425,8 @@
       "text": "Proteini",
       "checked": true
     },
-    "letters.planSub": {
-      "text": "Obrok ({meal}), tanjir i tvoj plan",
-      "checked": true
-    },
-    "letters.energy": {
-      "text": "Energija",
-      "checked": true
-    },
     "letters.weight": {
       "text": "Težina",
-      "checked": true
-    },
-    "letters.protein": {
-      "text": "Proteini",
       "checked": true
     },
     "letters.pctPlate": {
@@ -16469,16 +16441,8 @@
       "text": "Čitaj kolonu odozgo nadole.",
       "checked": true
     },
-    "letters.notePlan": {
-      "text": "Tanjir i tvoj plan: tanjir prema planiranom obroku ({meal}), % plana.",
-      "checked": true
-    },
     "letters.notePlate": {
       "text": "% tanjira: udeo svakog u energiji tanjira.",
-      "checked": true
-    },
-    "letters.noteDay": {
-      "text": "% dana: prema tvom planiranom danu.",
       "checked": true
     },
     "letters.per100kcal": {
@@ -24211,6 +24175,18 @@
     },
     "plate.forNOverMeal": {
       "text": "{grams} g za {n} je {each} g po porciji. Porcija za tvoj obrok, {food}: {min} do {max} g.",
+      "checked": true
+    },
+    "letters.noteLetters": {
+      "text": "Slova važe na svakih 100 kcal. Veliko: koliko treba mom danu. Sa +: više. Malo: manje. Sa -: skoro ništa.",
+      "checked": true
+    },
+    "nutrition.servingsHead": {
+      "text": "Porcije",
+      "checked": true
+    },
+    "plate.portionsHead": {
+      "text": "Porcije",
       "checked": true
     }
   }

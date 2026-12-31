@@ -1,4 +1,3 @@
-import { numbersOfTotals } from "../letters";
 // The read of a meal photo on the Plate: the photo, the foods with their amounts, the numbers, Chef Mealan's line,
 // Did you eat it? (or Is it for the plan?), Save in My recipes and Done.
 // 0.3.156: moved out of JourneyScreen.tsx as it was. It is a plain function the Plate screen calls while it draws:
@@ -7,7 +6,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { w, wn, type Val } from "../words";
 import { atMeal, mealAt, type PlateWhen } from "../plateMode";
 import { photoAdvice, holdsMore } from "../mealPhoto";
-import { NumbersTable, type PlanNumbers } from "../components/Letters";
+import { NutritionTable } from "../components/NutritionTable";
 import type { GateLine } from "../gates";
 import type { Meal, Ingredient, PilotState } from "../pilot";
 import { CHEF_NAME } from "../components/Mark";
@@ -29,7 +28,6 @@ export type PlateReadIn = {
   checksEl: React.ReactNode;
   // 0.3.157 (DT308.4 to DT308.6): with no meal set the read ends with What do you do with it?, handed in by the Plate screen
   endEl: React.ReactNode;
-  extrasText: (items: { food: any; grams: number }[]) => string | null;
   items: Ingredient[];
   mealDate: string;
   mealSlot: Slot | null | undefined;
@@ -41,7 +39,6 @@ export type PlateReadIn = {
   photoMeal: { date: string; slot: Slot } | null;
   photoTime: (iso: string) => string;
   pickSlot: Slot | null | undefined;
-  planNow: PlanNumbers | null | undefined;
   plateMeal: () => Meal;
   plateWhen: PlateWhen;
   putInSlot: (its: Ingredient[]) => void;
@@ -74,7 +71,7 @@ export type PlateReadIn = {
 };
 
 export function plateRead(given: PlateReadIn) {
-  const { checksEl, autoTitle, bigN, clearPlate, dayLine, dayNums, dishNow, dishOfMeal, endEl, unset, extrasText, items, mealDate, mealSlot, mealWord, notify, numbersOpen, nutri, p, photoMeal, photoTime, pickSlot, planNow, plateMeal, plateWhen, putInSlot, readoutEl, rvEat, rvEdit, rvGrams, rvPlan, setRvEat, setRvEdit, setRvGrams, setRvPlan, setShotAt, setState, setStep, setTab, shotAt, sizeRef, slotV, state, t, updateItem, rvKeep, setRvKeep, cancelMeal, addMore, backEl } = given;
+  const { checksEl, autoTitle, bigN, clearPlate, dayLine, dayNums, dishNow, dishOfMeal, endEl, unset, items, mealDate, mealSlot, mealWord, notify, numbersOpen, nutri, p, photoMeal, photoTime, pickSlot, plateMeal, plateWhen, putInSlot, readoutEl, rvEat, rvEdit, rvGrams, rvPlan, setRvEat, setRvEdit, setRvGrams, setRvPlan, setShotAt, setState, setStep, setTab, shotAt, sizeRef, slotV, state, t, updateItem, rvKeep, setRvKeep, cancelMeal, addMore, backEl } = given;
   const ph = state.photo!;
   const total = Math.max(1, Math.round(items.reduce((k, i) => k + i.grams, 0)));
   const planning = !!p.filling && plateWhen === "plan", past = !!p.filling && plateWhen === "past";
@@ -137,7 +134,7 @@ export function plateRead(given: PlateReadIn) {
         <div className="rv-change"><button type="button" className="pill pill-small rv-add-more" onClick={addMore}>+ {w("plate.addMoreShort")}</button><button type="button" className="pill pill-small pill-action rv-continue" onClick={() => setState((s) => (s.photo ? { ...s, photo: { ...s.photo, view: undefined } } : s))}>{w("plate.changeTheFoods")}</button></div>
       </div>
       {readoutEl}
-      {numbersOpen && p.rates && <NumbersTable n={numbersOfTotals(t)} rates={p.rates} extra={extrasText(items)} weight={t.weight ?? null} day={dayNums} plan={planNow} />}
+      {numbersOpen && <NutritionTable items={items} n={1} head={w("plate.portionsHead")} rates={p.rates} day={dayNums} />}
       {p.ai.on && <PhotoSaid photo={ph} meal={mealSlot ? mealSlot.name : null} />}
       {state.cooking?.length ? <small className="pt-cook"><b>{w("plate.forCooking")}</b> {state.cooking.join(", ")}</small> : null}
       {adv && <div className="bubble mealan chef-line rv-chef"><p><b>{CHEF_NAME}:</b> {adv.line}</p></div>}

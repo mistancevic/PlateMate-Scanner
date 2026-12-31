@@ -1505,18 +1505,6 @@
       "text": "Chef Mealan, zu diesem Teller",
       "checked": true
     },
-    "letters.plate": {
-      "text": "Teller",
-      "checked": true
-    },
-    "letters.planned": {
-      "text": "Geplant",
-      "checked": true
-    },
-    "letters.whatIsInIt": {
-      "text": "Was drin ist",
-      "checked": true
-    },
     "letters.kcal": {
       "text": "kcal",
       "checked": true
@@ -1527,10 +1515,6 @@
     },
     "letters.theNumbers": {
       "text": "Die Zahlen",
-      "checked": true
-    },
-    "letters.againstYourPlannedDay": {
-      "text": "Im Vergleich zu deinem geplanten Tag",
       "checked": true
     },
     "camera.addToPlateScan": {
@@ -16441,20 +16425,8 @@
       "text": "Protein",
       "checked": true
     },
-    "letters.planSub": {
-      "text": "{meal}, der Teller und dein Plan",
-      "checked": true
-    },
-    "letters.energy": {
-      "text": "Energie",
-      "checked": true
-    },
     "letters.weight": {
       "text": "Gewicht",
-      "checked": true
-    },
-    "letters.protein": {
-      "text": "Protein",
       "checked": true
     },
     "letters.pctPlate": {
@@ -16469,16 +16441,8 @@
       "text": "Lies eine Spalte von oben nach unten.",
       "checked": true
     },
-    "letters.notePlan": {
-      "text": "Der Teller und dein Plan: der Teller im Vergleich zu deinem Plan für {meal}, % des Plans.",
-      "checked": true
-    },
     "letters.notePlate": {
       "text": "% Teller: jeweils der Anteil an der Energie des Tellers.",
-      "checked": true
-    },
-    "letters.noteDay": {
-      "text": "% Tag: im Vergleich zu deinem geplanten Tag.",
       "checked": true
     },
     "letters.per100kcal": {
@@ -24211,6 +24175,18 @@
     },
     "plate.forNOverMeal": {
       "text": "{grams} g für {n} sind {each} g pro Portion. Die Portion {food} für deine Mahlzeit: {min} bis {max} g.",
+      "checked": true
+    },
+    "letters.noteLetters": {
+      "text": "Die Buchstaben gelten je 100 kcal. Groß: wie mein Tag es braucht. Mit +: mehr. Klein: weniger. Mit -: fast nichts.",
+      "checked": true
+    },
+    "nutrition.servingsHead": {
+      "text": "Portionen",
+      "checked": true
+    },
+    "plate.portionsHead": {
+      "text": "Portionen",
       "checked": true
     }
   }
