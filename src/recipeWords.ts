@@ -29,3 +29,6 @@ const PARTS: Record<string, WordKey> = { Other: "recipe.part.other", Main: "reci
 export const partName = (part: string): string => { const k = PARTS[part]; return k ? w(k) : part; };
 // as a value for a slot of another line, in that line's language, in small letters (The filling, The other)
 export const partLowV = (part: string): Val => (l) => { const k = PARTS[part]; const t = k ? wIn(l, k) : part; return t === null ? null : t.toLowerCase(); };
+
+// DT356 step 2 (0.4.39): what heads the first row of the table: Servings, or the recipe's own word (Sarmas)
+export const unitHead = (unit?: string): string => (!unit || UNITS[unit] ? w("nutrition.servingsHead") : unit.charAt(0).toUpperCase() + unit.slice(1));

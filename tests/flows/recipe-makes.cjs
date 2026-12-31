@@ -56,7 +56,7 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", po
   await page.goto("http://127.0.0.1:3195/my-recipes"); await page.waitForTimeout(900);
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
   const pageText = await txt(".rq");
-  ok(/Makes 8 servings\s*Your count/.test(pageText) && /1 SERVING/.test(pageText), "the page: Makes 8 servings, and one serving's numbers in the Nutrition table: " + pageText.slice(0, 200));
+  ok(/Makes 8 servings\s*Your count/.test(pageText) && /1\s*All 8/.test(pageText), "the page: Makes 8 servings, and one serving's numbers beside all 8: " + pageText.slice(0, 200));
   ok(/^8 (servings|portions): \d+ on \w+ lunch\. \d+ (servings?|portions?) left\./.test(await txt(".rq-planned")), "the page says what the plan takes: " + await txt(".rq-planned"));
   // Plan: the lunch is now in sarmas, about the same kcal
   await page.locator("nav button").filter({ hasText: "Plan" }).click(); await page.waitForTimeout(700);

@@ -47,13 +47,12 @@ const PORT = "3618", U = `http://127.0.0.1:${PORT}`;
     const top = await txt(card.locator(".readout-top")), rows = await txt(card.locator(".rd-rows"));
     ok(!/The whole recipe/.test(top) && /1\s*All 4\s*Energy, kcal\s*549\s*2,194\s*Weight, g\s*224\s*897\s*Protein, g\s*23\s*93/.test(rows), `B168 AC1, changed by DT356 (0.4.38): the PD card shows 1 and All 4: ${top} | ${rows}`);
     await card.locator(".letters-row").click(); await p.waitForTimeout(400);
-    const total = await txt(p.locator(".rq-readout + .nt .nt-total"));
-    ok(/897/.test(total) && /2,194/.test(total), "B168 AC2: the numbers say Total 897 g and 2,194 kcal: " + total);
-    ok(await card.locator(".nt").count() === 0 && await p.locator(".rq-readout + .nt").count() === 1, "DT349 AC2: the numbers open under the card, not inside it");
-    await card.locator(".letters-row").click(); await p.waitForTimeout(300);
-    const head = await txt(p.locator("section.nt-card .nt-row.nt-th"));
-    ok(/1 SERVING/.test(head) && /ALL 4/.test(head) && /100/.test(head), "B168 AC3, AC6: the Nutrition table shows 1 SERVING, ALL 4 and 100 g: " + head);
-    ok(/^Makes 4 servings\s*Your count/.test(await txt(p.locator(".rq-foods .rq-makes-line"))) && /549/.test(await txt(p.locator("section.nt-card"))), "B168 AC6: Makes 4 servings, Your count; the table says one serving is 549 kcal: " + await txt(p.locator(".rq-foods .rq-makes-line")));
+    // changed by DT356 step 2 (0.4.39): one table, opened by the letters; the one at the end of the page is gone
+    const N = require("./nutrition.cjs"), NU = await N.read(p);
+    ok(NU.head.slice(0, 4).join("|") === "Servings|1|4|100 g" && NU.rows.weight.slice(1, 3).join("|") === "224|897" && NU.rows.energy.slice(1, 3).join("|") === "549|2,194", "B168 AC2, AC3: the numbers say 1, 4 and 100 g: " + NU.head.join(" | ") + " // " + NU.rows.energy.join(" "));
+    ok(await card.locator(".nut").count() === 0 && await p.locator(".rq-readout + .nut").count() === 1 && await p.locator("section.nt-card").count() === 0, "DT349 AC2, DT356 AC12: the numbers open under the card, not inside it, and there is one table");
+    await card.locator(".letters-row").click(); await p.waitForTimeout(300); ok(await p.locator(".nut").count() === 0, "DT356 AC12: a second tap closes it");
+    ok(/^Makes 4 servings\s*Your count/.test(await txt(p.locator(".rq-foods .rq-makes-line"))), "B168 AC6: Makes 4 servings, Your count: " + await txt(p.locator(".rq-foods .rq-makes-line")));
     // ---- DT349: the Plate's card, the scale, the placeholder photo ----
     ok(await card.evaluate((x) => x.classList.contains("pd-card")) && /Energy.*Weight.*Protein/.test(rows), "DT349 AC1: the Plate's card, Energy, Weight and Protein as rows");
     await card.locator(".pd-tap").click(); await p.waitForTimeout(300);

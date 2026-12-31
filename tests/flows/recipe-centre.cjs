@@ -84,9 +84,9 @@ const U = "http://127.0.0.1:3217";
   // changed by DT113 (0.2.94): the four letters sit under the readout, so it ends with against your day
   // Changed by story DT129 (0.2.109): the letters on one line, › to open the numbers
   ok(/All 12/.test(ro) && /PD/.test(ro) && /, g\s*\S[^›]*?[Ff][+?-]?[Cc][+?-]?[Ff]i[+?-]?[Pp][+?-]?\s*›$/.test(ro.trim()), `RP2: the readout above the table, 1 and All 12 (DT356), then its line across the card (DT364 A), then the four letters (${ro})`);
-  const th = await text(".nt-card .nt-th");
-  ok(/1 SLICE\s*\d+ g/.test(th) && /ALL 12\s*1,131 g/.test(th), `RP2: each column says its weight (${th})`);
-  ok(await page.locator(".nt-card .nt-pd").count() === 0, "RP2: PD is no row of the table");
+  const N = require("./nutrition.cjs"); await N.open(page); const NU = await N.read(page); // changed by DT356 step 2 (0.4.39): the one table, opened by the letters
+  ok(NU.head.slice(1, 4).join("|") === "1|12|100 g" && NU.rows.weight[2] === "1,131", `RP2: the weight of one, of all 12 and 100 g (${NU.head.join(" | ")} // ${NU.rows.weight.join(" ")})`);
+  ok(!NU.order.includes("pd"), "RP2: PD is no row of the table"); await page.locator(".rq-readout .letters-row").click(); await page.waitForTimeout(300);
   await shot("rp2", ".rq-readout");
   // RP1c: Chef Mealan's way, then the toggle
   await page.getByRole("button", { name: "Chef Mealan's way" }).click(); await page.waitForTimeout(900);

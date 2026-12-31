@@ -90,7 +90,7 @@ const U = "http://127.0.0.1:3242";
     ok(await rc.evaluate((x) => x.classList.contains("pd-card")), "I: the recipe page's PD card is PdCard");
     await pdCardOk(rc, "the recipe page");
     if (await rc.locator(".letters-row").count()) { await rc.locator(".letters-row").click(); await page.waitForTimeout(400);
-      ok(await rc.locator(".nt").count() === 0 && await page.locator(".rq-readout + .nt").count() === 1, "I: the recipe's numbers open under the card, not inside it");
+      ok(await rc.locator(".nut").count() === 0 && await page.locator(".rq-readout + .nut").count() === 1, "I: the recipe's numbers open under the card, not inside it");
       await rc.locator(".letters-row").click(); await page.waitForTimeout(300); }
     await require("./chef.cjs").toPlate(page); await page.waitForTimeout(800);
     const f0 = await filled(page);
@@ -103,7 +103,7 @@ const U = "http://127.0.0.1:3242";
     // ---- I (D14, DT349 AC7): the Plate's PD card is the same component ----
     const pc = page.locator("main .readout.pd-card").first();
     ok(await pc.count() === 1, "I: the Plate's PD card is PdCard");
-    if (await pc.count()) { await pdCardOk(pc, "the Plate"); ok(await pc.locator(".nt").count() === 0, "I: no numbers inside the Plate's card"); }
+    if (await pc.count()) { await pdCardOk(pc, "the Plate"); ok(await pc.locator(".nut").count() === 0, "I: no numbers inside the Plate's card"); }
     // changed by DT312 (0.3.201, board DT312): the step pages with the Prep, Make, Eat bar are gone, so rule E has no step bar
     // to sit above. The Plate's main step opens the cook or Today, never a step page; where a Back still stands it is top left.
     ok(await page.locator(".step-head .phase-bar").count() === 0 && await page.getByRole("button", { name: /^Eat it ›$/ }).count() === 0 && await page.getByRole("button", { name: /^Prepare it ›$/ }).count() <= 1 && await page.locator(".prepare-it.pill-primary:not(.in-flow)").count() === 0, "E, DT312: the Plate has no step bar; changed by DT371: no Eat it, and nothing pinned at the bottom (Prepare it ›, for a plate to cook, stays in the flow)");
