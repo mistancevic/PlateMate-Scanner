@@ -18,9 +18,10 @@ t.card(tk["title"], [
   ("Story", tk["story"]),
   ("The overview: four kinds of message", "<b>1. Something is not on the screen any more.</b> My plate from before went to Recipes (1a).<br><b>2. About what I look at.</b> A food changed in the recipe, a plate from yesterday (1b, 1c).<br><b>3. A question.</b> Delete this recipe? What day? Which meal? (1d)<br><b>4. The bar at the top.</b> Something went wrong, or is done. It goes by itself (1e)."),
   ("What is wrong", "Kinds 1, 2 and 3 are the same white card. And ours stands in the fourth place, under the photo and the Plan. When the meal has a photo, I do not see its button at all (6a)."),
-  ("What I propose", "<b>Only kind 1 gets the strong look: dark blue, right under the name.</b> The other kinds stand right where I am working, so I see them. If all were dark blue, none would stand out."),
+  ("What I propose", "<b>Only kind 1 gets a blue frame, and it stands right under the name.</b> The other kinds stand right where I am working, so I see them. If all had the frame, none would stand out."),
+  ("The colour", "Coach Milan, 31 December, 07:55: dark blue reads like a warning. 08:00: no green, we stay in our palette. So: a white card with our blue as its frame."),
   ("The size", "137 px high. It was 136 before, and is 145 now."),
-  ("Design rule, new: D19", "<b>A message about something that is not on the screen any more is dark blue, with white words and a white button, and stands right under the name. Every other message of Chef Mealan is a white card.</b>"),
+  ("Design rule, new: D19", "<b>A message about something that is not on the screen any more has a blue frame, 2 px, and stands right under the name. Every other message of Chef Mealan keeps the thin grey line.</b>"),
   ("The product model", "No change."),
   ("New words", "None."),
   ("Not in this ticket", "Messages about my numbers: DT407."),
@@ -34,14 +35,14 @@ y = t.row(y, 1, "Four kinds of message", "", [
   ("d", "w-1d", "Kind 3: a question", "same", "It comes under my tap on Delete recipe."),
   ("e", "w-1e", "Kind 4: the bar at the top", "same", "It goes by itself after 4 seconds.")], [])
 y = t.band(y, "Which look: right under the name", N)
-y = t.row(y, 2, "Three looks, I propose 2c", "", [
+y = t.row(y, 2, "Three looks, 2c is the one", "", [
   ("a", "n-2a", "Light blue", "alt", "It looks like Add a photo and the Plan."),
-  ("b", "n-2b", "White, blue frame", "alt", "Better, but still a card like the others."),
-  ("c", "n-2c", "Dark blue", "new", "My proposal. Nothing else on the Plate has this colour.")], [])
+  ("b", "n-2b", "Dark blue", "alt", "It reads like a warning."),
+  ("c", "n-2c", "White, blue frame", "new", "Calm, and in our palette. No other card on the Plate has a blue frame.")], [])
 y = t.band(y, "New", N)
 y = t.row(y, 3, "I put another meal on the Plate", "", [
   ("a", "n-3a", "Recipes", "same", "Burger and fries is on the Plate. Tap Skyr and oats."),
-  ("b", "n-3b", "The Plate", "new", "The message is the first thing under the name."),
+  ("b", "n-3b", "The Plate", "new", "The message is the first thing under the name. The blue frame is its own."),
   ("c", "n-3c", "The Plate", "new", "Tap Put them together."),
   ("d", "n-3d", "The Plate", "same", "Both are on the Plate, the message is gone, as today.")], [])
 ROW = y; y = t.row(y, 4, "I close it", "", [
