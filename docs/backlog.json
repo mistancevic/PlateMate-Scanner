@@ -622,15 +622,15 @@
     },
     {
       "id": "DT406",
-      "title": "Grams in By part",
+      "title": "The total of each part, and its Nutrition table",
       "epic": "cook",
       "state": "progress",
       "where": "In progress",
-      "story": "When I read the Nutrition table of a recipe with parts, I want to see what each part brings, for one serving and for the whole recipe, its weight included, so that I know which part to make bigger or smaller, and can weigh it.",
+      "story": "When I read or cook a recipe with parts, I want the total of each part where its foods are, and its Nutrition table one tap away, so that I can weigh a part, and see which one to make bigger or smaller.",
       "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: that is the only thing missing on the card (his Creme and Berliner).",
       "open": [
-        "Drawn 31 December 2026 on main 0.4.40 (Stories360), at his word Draw, 12:38. By part is a list, not columns (his words 12:45 to 13:16: the headings broke, not so good visually, what do we do with ten): the part and its PD on the right (13:20: is weight the main thing? No, PD is), under it Weight, Energy and Protein in the columns 1 and all, as in the table above (14:57 and 14:59: the sum of a part is a nutrition question too); the foods with no part are Other, last, so the parts add up to the serving; one new line, The weight is before cooking, as in Foods. 7 criteria, checks Light with the German sweep, planned as 0.4.41. No Go yet.",
-        "Components: NutritionCard (partsBox), byPart in src/nutrition.ts."
+        "Drawn 31 December 2026 on main 0.4.40 (Stories360), redrawn until 15:06. His words: it is in conflict with the design of the regular nutrition table; move it from there, put it into parts, a link in total opens the table. So By part leaves the Nutrition table; in Foods each part ends with Total, its PD and its weight, and the link Nutrition opens the same NutritionTable for that part. The title was Grams in By part. No new words. 8 criteria, checks Middle, planned as 0.4.41. No Go yet.",
+        "Components: RecipePage (rq-foods), Members, RecipeIn, NutritionTable; partsBox in NutritionCard and byPart in src/nutrition.ts go."
       ],
       "step": "Waits for your Go",
       "board": "Stories360"

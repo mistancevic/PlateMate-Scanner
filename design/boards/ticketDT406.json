@@ -1,56 +1,61 @@
 {
  "id": "DT406",
- "title": "Grams in By part",
- "short": "What each part brings: its PD, and its weight, kcal and protein, for 1 and for the whole recipe",
+ "title": "The total of each part, and its Nutrition table",
+ "short": "Each part in Foods ends with its total; a link opens the regular Nutrition table for that part",
  "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.41",
- "story": "When I read the Nutrition table of a recipe with parts, I want to see what each part brings, for one serving and for the whole recipe, its weight included, so that I know which part to make bigger or smaller, and can weigh it.",
+ "story": "When I read or cook a recipe with parts, I want the total of each part where its foods are, and its Nutrition table one tap away, so that I can weigh a part, and see which one to make bigger or smaller.",
  "ac": [
   {
    "id": "AC1",
-   "title": "The list",
-   "text": "Given a recipe with two parts or more, when I open its Nutrition table, then By part is a list: each part on the left, its PD on the right (1c)"
+   "title": "The total",
+   "text": "Given a recipe with two parts or more, when I read Foods, then each part ends with its total: Total, its PD, and its weight on the right, under the weights of its foods (1b)"
   },
   {
    "id": "AC2",
-   "title": "1 and all",
-   "text": "Given a recipe for 6, when I read a part, then its weight, energy and protein stand under its name in two columns, for 1 serving and for all 6 (1c)"
+   "title": "The link",
+   "text": "Given that total, when I tap Nutrition under it, then the Nutrition table of that part opens right there, for 1, for all, for 100 g and % day; a second tap closes it (2a, 2b, 2c)"
   },
   {
    "id": "AC3",
-   "title": "Foods with no part",
-   "text": "Given a food that is in no part, when I read By part, then the last part is Other, and the weights of the parts add up to the weight in the table above, give or take rounding (2b)"
+   "title": "One table",
+   "text": "Given the table of a part, when I compare it with the table of the recipe, then the rows, the columns, the units and the letters are the same, and only the numbers differ (2b)"
   },
   {
    "id": "AC4",
-   "title": "One portion",
-   "text": "Given a recipe for one portion, when I read By part, then there is one column, the whole recipe (3b)"
+   "title": "By part goes",
+   "text": "Given the Nutrition table of a recipe, when I open it, then By part is not in it any more; everything it said stands in Foods (1a, 1b)"
   },
   {
    "id": "AC5",
-   "title": "Recipes from others",
-   "text": "Given a recipe from my coach or a member, when I read its Nutrition table, then By part is the same block (4b)"
+   "title": "Foods with no part",
+   "text": "Given a food that is in no part, when I read Foods, then Other has its total and its link too, and the totals add up to the recipe (3b)"
   },
   {
    "id": "AC6",
-   "title": "Before cooking",
-   "text": "Given By part, when I read it, then one line under it says that the weight is before cooking (1c)"
+   "title": "One portion, no parts",
+   "text": "Given a recipe for one portion, when I open the table of a part, then it has no column for all; and a recipe with no parts has no totals, as today (4a)"
   },
   {
    "id": "AC7",
-   "title": "Long and small",
-   "text": "Given Deutsch or Srpski at 360 px, or a recipe with ten parts, when I read By part, then nothing is cut (2c, 5a, 6a)"
+   "title": "Recipes from others",
+   "text": "Given a recipe from my coach, a member or a link, when I read its foods, then each part has the same total and link (5b)"
+  },
+  {
+   "id": "AC8",
+   "title": "Languages",
+   "text": "Given Deutsch or Srpski at 360 px, when I open the table of a part, then nothing is cut (6a, 7a)"
   }
  ],
- "checks": "Light: unit tests, the build, a new walkthrough for AC1 to AC7, the walkthroughs that read the Nutrition table of a recipe, and the German sweep for the new line. Nothing stored changes.",
+ "checks": "Middle: unit tests, the build, a new walkthrough for AC1 to AC8, and every walkthrough that reads a recipe's page, its Foods or its Nutrition table. No new words and nothing stored changes.",
  "unchanged": [
-  "kcal, protein and PD of each part.",
-  "The Nutrition table above, the PD card, Foods and Steps.",
-  "A recipe with no parts has no By part, as today."
+  "The PD card and the Nutrition table of the recipe, except for By part at its end.",
+  "The foods, their order and their grams.",
+  "What the recipe itself says stays at the end of the Nutrition table."
  ],
  "details": [
-  "All: the sum of the foods of a part. 1: that sum divided by the servings. There is no selection; both follow the count of servings in Recipe builder. No new number is stored.",
-  "In the example the dough is 520 g for 6 and 87 g for 1, the cream 300 g and 50 g.",
-  "Today a food with no part is missing in By part. In 2a the icing sugar, 12 kcal, is nowhere.",
-  "Tried and not taken (31 December, 12:45 to 14:59): all parts in one table with columns, the weight on the right, the sum in Foods."
+  "The table is the same component, NutritionTable, with only the foods of the part. The total is the sum of their grams. No number is stored.",
+  "In the example the dough is 520 g, 87 g for one serving; the cream is 300 g and 50 g.",
+  "The weight needs no line about cooking: it stands under the grams of the foods, as I weigh them.",
+  "Tried and not taken (31 December, 12:45 to 15:06): By part as columns, as a list, and with 1 and all in a table of its own."
  ]
 }
