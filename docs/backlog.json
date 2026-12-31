@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.40",
     "0.4.39",
     "0.4.38",
     "0.4.37",
@@ -379,7 +380,7 @@
         "Drawn on main 0.4.19 with DT385's Recipe builder: Chef Mealan's line after the oil is out offers Change step 2, then Add them for the water, salt and pepper the steps use. Keep both, offered in DT385's note, is open. No Go yet."
       ],
       "board": "Stories344",
-      "where": "Done",
+      "where": "Later and parked",
       "version": "0.4.26"
     },
     {
@@ -516,6 +517,27 @@
       "version": "0.4.27"
     },
     {
+      "id": "DT405",
+      "title": "The message about the plate before stands out",
+      "epic": "plate",
+      "state": "done",
+      "where": "Done",
+      "story": "When I start a new plate and one was there, I want the message about it to look like news, so that I see it at once and know where my plate went.",
+      "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: the message on top that says a plate was there already looks different, is bigger than before, and looks like the other blocks, so it does not stand out.",
+      "ask": "Should all messages of Chef Mealan that report something get the stronger look, or only the one about the plate before?",
+      "askOpen": [
+        "Measured at 390 px: 136 px high in 0.4.33, 145 px since 0.4.35 (DT392), because the name and the ✕ have a row of their own.",
+        "It is a white card with a thin line, as most blocks are; that was so before DT392 too."
+      ],
+      "open": [
+        "Go 31 December 2026, 09:26 (Coach Milan). Built as 0.4.40 (merge 3bed687afa): oldLine in JourneyScreen stands right under the head, above the photo, in every case; oldOnTop is gone. Rule D19 in docs/rules/design.md. All 311 walkthroughs, 1,067 unit tests.",
+        "Drawn 31 December 2026 on main 0.4.39 (Stories359); Coach Milan, 07:18: give me the overview, and make it already a drawing for our case. The overview is row 1 (four kinds of message). Tried and not taken: dark blue (07:55, reads like a warning), green (08:00, not our palette), a blue frame (08:49, what does it help). 08:51, Redraw: the same white card, only moved right under the name, above the photo; the four kinds of message get one place each. Proposes design rule D19. No new words, no change of the product model. 6 criteria, checks Middle, planned as 0.4.40. No Go yet.",
+        "Components: PlateNote, ChefLine."
+      ],
+      "board": "Stories359",
+      "version": "0.4.40"
+    },
+    {
       "id": "DT356",
       "title": "A plate for more than one portion",
       "epic": "plate",
@@ -597,26 +619,6 @@
       "where": "Done",
       "board": "Stories355",
       "version": "0.4.35"
-    },
-    {
-      "id": "DT405",
-      "title": "The message about the plate before stands out",
-      "epic": "plate",
-      "state": "progress",
-      "where": "In progress",
-      "story": "When I start a new plate and one was there, I want the message about it to look like news, so that I see it at once and know where my plate went.",
-      "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: the message on top that says a plate was there already looks different, is bigger than before, and looks like the other blocks, so it does not stand out.",
-      "ask": "Should all messages of Chef Mealan that report something get the stronger look, or only the one about the plate before?",
-      "askOpen": [
-        "Measured at 390 px: 136 px high in 0.4.33, 145 px since 0.4.35 (DT392), because the name and the ✕ have a row of their own.",
-        "It is a white card with a thin line, as most blocks are; that was so before DT392 too."
-      ],
-      "open": [
-        "Drawn 31 December 2026 on main 0.4.39 (Stories359); Coach Milan, 07:18: give me the overview, and make it already a drawing for our case. The overview is row 1 (four kinds of message). Tried and not taken: dark blue (07:55, reads like a warning), green (08:00, not our palette), a blue frame (08:49, what does it help). 08:51, Redraw: the same white card, only moved right under the name, above the photo; the four kinds of message get one place each. Proposes design rule D19. No new words, no change of the product model. 6 criteria, checks Middle, planned as 0.4.40. No Go yet.",
-        "Components: PlateNote, ChefLine."
-      ],
-      "step": "Waits for your Go",
-      "board": "Stories359"
     },
     {
       "id": "DT406",

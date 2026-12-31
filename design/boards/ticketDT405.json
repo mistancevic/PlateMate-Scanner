@@ -2,7 +2,7 @@
  "id": "DT405",
  "title": "The message about the plate before stands out",
  "short": "The same white card, right under the name, so I see at once where my plate went",
- "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.40",
+ "rel": "Go 31 December 2026, 09:26. Built as 0.4.40, merged into main",
  "story": "When I start a new plate and one was there, I want the message about it to look like news, so that I see it at once and know where my plate went.",
  "ac": [
   {
