@@ -1,0 +1,81 @@
+{
+ "id": "DT387",
+ "title": "The plan is kept in my account, not on one phone",
+ "short": "My plan is there after I sign out, and the same on every phone",
+ "rel": "Drawn 31 December 2026. Planned as 0.4.42. Waits for your Go",
+ "story": "When I sign out, change phones or use a second one, I want my plan to be there, so that I do not plan my week again.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Sign out and in",
+   "text": "Given a plan, when I sign out and sign in again, then every planned meal is in its slot (2a)"
+  },
+  {
+   "id": "AC2",
+   "title": "A second phone",
+   "text": "Given a plan made on one phone, when I open the app on another, then I see the same plan (2b)"
+  },
+  {
+   "id": "AC3",
+   "title": "Two slots",
+   "text": "Given lunch planned on one phone and dinner on the other, when both were online, then both phones show both meals (3c)"
+  },
+  {
+   "id": "AC4",
+   "title": "The same slot",
+   "text": "Given the same slot changed on both phones, when both were online, then the later change is in the slot, and the other meal is kept with my past meals (4c)"
+  },
+  {
+   "id": "AC5",
+   "title": "A slot I emptied",
+   "text": "Given I took a meal out of its slot on one phone, when the other phone opens, then the slot is empty there too, and the meal does not come back"
+  },
+  {
+   "id": "AC6",
+   "title": "The first time",
+   "text": "Given two phones with different plans, when both have this version, then the plans are together. Where both have a meal, the one from the phone opened first stays, and the other is kept (5c)"
+  },
+  {
+   "id": "AC7",
+   "title": "Without a connection",
+   "text": "Given no connection, when I plan, then it works as today, and my change goes to the account when I am online again"
+  },
+  {
+   "id": "AC8",
+   "title": "Sign out too early",
+   "text": "Given a change of my plan that is not in the account yet, when I tap Sign out, then the app tells me and asks, as today for other data (6a)"
+  },
+  {
+   "id": "AC9",
+   "title": "Nothing goes",
+   "text": "Given the account does not answer, or answers with nothing, when the app opens, then the plan on the phone stays as it is"
+  },
+  {
+   "id": "AC10",
+   "title": "Another person",
+   "text": "Given another account signs in on this phone, when it opens the Plan, then my plan is not there and never goes into that account"
+  },
+  {
+   "id": "AC11",
+   "title": "A meal counts once",
+   "text": "Given the same planned meal on two phones, when its time has passed, then it counts once"
+  },
+  {
+   "id": "AC12",
+   "title": "An older version",
+   "text": "Given a phone that still has 0.4.41, when I use it, then it changes nothing in the account's plan. Once updated, it follows the rule of the first time"
+  }
+ ],
+ "checks": "Full: unit tests, the build, every walkthrough, and a new one with two phones on a test account for AC1 to AC12. Each write is checked after the app was closed and opened. No words change, so no German sweep.",
+ "unchanged": [
+  "Every screen, button and word.",
+  "What I ate, my recipes, my foods and my photos.",
+  "What a coach sees. The plan itself is in the part of the account that only I can read."
+ ],
+ "details": [
+  "Each slot is kept with the time of its last change. A slot I emptied is remembered as empty.",
+  "The phone keeps its own copy of the plan, so the Plan opens without a connection.",
+  "The app reads the account when it opens and when I come back to it. It does not update while I look at the page.",
+  "What the checks cannot show: your real account and your real phones. After Preview, please look at your plan on both phones."
+ ]
+}

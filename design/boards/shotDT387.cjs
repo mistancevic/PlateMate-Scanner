@@ -1,0 +1,40 @@
+// DT387, 31 December 2026, on main 0.4.41: the plan is kept in my account. The real app on an account in memory (tests/account), two
+// phones. As it is: what the app does. New: the same screens with the plan put on the phone as the account would bring it.
+// BOARDS_SHOTS=<folder> node design/boards/shotDT387.cjs
+const fs = require("node:fs"), path = require("node:path"), ROOT = path.resolve(__dirname, "../.."); process.chdir(ROOT);
+const start = require(ROOT + "/tests/flows/plate157.cjs"), acc = require(ROOT + "/tests/account/start.cjs"), J = (x) => JSON.parse(JSON.stringify(x));
+const R = process.env.BOARDS_SHOTS || "/home/claude/boards/dt387"; fs.mkdirSync(R, { recursive: true });
+const sd = JSON.parse(fs.readFileSync("tests/flows/seed.json", "utf8")), mk = (id, name, k, p, icon) => J({ ...sd.foods[0], id, name, brand: "", notes: "", source: "reference", barcode: undefined, calories: k, protein: p, fats: 5, carbs: 5, fiber: 1, icon, photo: undefined, photos: undefined });
+const F = [mk("len", "Lentils, dry", 350, 25, "🫘"), mk("bee", "Beef patty, grilled", 250, 18, "🥩"), mk("sky", "Skyr, natural", 63, 11, "🥛"), mk("oat", "Oats", 370, 13, "🥣"), mk("sal", "Salmon", 208, 20, "🐟")];
+const it = (l) => l.map(([k, g], i) => ({ id: k + i, food: F.find((f) => f.id === k), grams: g, locked: false }));
+const rec = (id, title, l) => ({ id, title, makes: { n: 1, unit: "portions" }, items: it(l), portion: l.reduce((n, x) => n + x[1], 0), savedAt: "2026-11-10T10:00:00Z", steps: ["Cook it."] });
+const RS = [rec("r1", "Lentil soup", [["len", 200]]), rec("r2", "Burger with salad", [["bee", 330]]), rec("r3", "Skyr with oats", [["sky", 450], ["oat", 75]]), rec("r4", "Salmon with rice", [["sal", 400]])];
+const PIC = (f) => "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, f)).toString("base64"); RS[0].photo = PIC("soup.jpg"); RS[1].photo = PIC("burgerDT401.jpg");
+const M = (id) => { const r = RS.find((x) => x.id === id), k = r.items.reduce((n, i) => n + i.food.calories * i.grams / 100, 0), p = r.items.reduce((n, i) => n + i.food.protein * i.grams / 100, 0); return { title: r.title, kcal: Math.round(k), protein: Math.round(p), source: "mine", mealId: id, items: r.items, portion: r.portion, servings: 1, amount: 1, usual: 1 }; };
+const day = (n) => { const T = new Date(Date.now() + n * 864e5); return `${T.getFullYear()}-${String(T.getMonth() + 1).padStart(2, "0")}-${String(T.getDate()).padStart(2, "0")}`; }, D1 = day(1);
+const TAP = "#f0a81c", NEWO = "#2a72d9", RED = "#c0392b", PH = 844;
+(async () => { const h = await start("3716"), dist = await acc.build(), sizes = {};
+  const main = { state: { ...sd, foods: [], meals: [], feedback: [], items: [], title: "" }, recordsOnly: true, recordsMovedAt: "2026-11-01T00:00:00Z", photosMovedAt: "2026-12-01T00:00:00Z", foodsCount: F.length, role: "coach", updatedAt: "2026-12-20T10:00:00.000Z", goal: { band: "maintain", setBy: "you", setAt: "2026-10-01T08:00:00Z", source: "quick" }, personal: { dayMode: "same", sex: "male", birthYear: 1981, heightCm: 182, weightKg: 95, plan: Array(7).fill({ work: true, kind: "rest" }) }, safety: { situations: [], flags: [], allergies: [], none: true, adultAt: "2026-10-06T09:00:00Z", consentBodyAt: "2026-10-06T09:00:00Z", declaredAt: "2026-10-06T09:00:00Z", aiConfirmedAt: "2026-10-06T09:00:00Z" } };
+  const acct = () => acc.account({ main, records: { foods: F, recipes: RS, cards: [] } });
+  const phone = async (a, plan, url = "/plan", o = {}) => { const c = await acc.phone(h.b, { U: h.U, dist, acct: a, lang: o.lang, width: o.lang ? 360 : 390 }); let p = await c.newPage(); await p.setViewportSize({ width: o.lang ? 360 : 390, height: PH }); await p.goto(h.U + "/plan"); await p.waitForTimeout(4500); if (plan) { await p.evaluate((x) => localStorage.setItem("chefmealan-planned", JSON.stringify(x)), { [D1]: plan }); await p.goto(h.U + url); await p.waitForTimeout(3500); } else if (url !== "/plan") { await p.goto(h.U + url); await p.waitForTimeout(3500); } p.W = o.lang ? 360 : 390; return p; };
+  const tomorrow = async (p) => { const d = p.locator('.choice[role=tab][aria-selected="true"] + .choice[role=tab]'); if (await d.count()) { await d.first().click(); await p.waitForTimeout(700); } };
+  const shot = async (p, n) => { await p.evaluate(() => document.querySelectorAll(".toast").forEach((e) => (e.style.display = "none"))); await p.waitForTimeout(300); await p.screenshot({ path: `${R}/${n}.png` }); sizes[n] = [p.W, PH]; console.log(n, await p.evaluate(() => [...document.querySelectorAll(".plan-slot-wrap")].map((e) => e.innerText.replace(/\s+/g, " ").slice(0, 60)))); };
+  // the frame lies over the row: a row of the Plan has layers of its own that would cover an outline
+  const mark = async (p, text, css) => { const l = p.locator(".plan-slot-wrap").filter({ hasText: text }).first(); if (!(await l.count())) return console.log("no row", text); await l.evaluate((e, c) => { e.style.position = "relative"; e.querySelectorAll(".zz-mark").forEach((x) => x.remove()); const d = document.createElement("div"); d.className = "zz-mark"; d.style.cssText = "position:absolute;inset:3px;border:3px solid " + c + ";border-radius:14px;z-index:30;pointer-events:none"; e.appendChild(d); }, css); };
+  const jobs = {
+    // as it is: a planned day, Sign out, signed in again (a phone with no plan of its own, which is what signing out leaves)
+    n: async () => { const a = acct(), p = await phone(a, { breakfast: M("r3"), lunch: M("r1"), dinner: M("r4") }); await tomorrow(p); await shot(p, "n-1");
+      await p.goto(h.U + "/menu"); await p.waitForTimeout(3000); const so = p.locator("button").filter({ hasText: /^Sign out$/ }).first(); await p.evaluate(() => scrollTo(0, 9999)); await so.evaluate((e, c) => (e.style.outline = "4px solid " + c), TAP); await shot(p, "n-2"); await so.evaluate((e) => (e.style.outline = ""));
+      const was = a.answer; a.answer = async (op, x) => { if (/^save/.test(op)) throw new Error("offline"); return was(op, x); }; await so.click(); await p.waitForTimeout(6000); await p.getByText("Sign out anyway").first().scrollIntoViewIfNeeded().catch(() => console.log("no warning")); await shot(p, "e-1");
+      const q = await phone(acct()); await tomorrow(q); await mark(q, "Breakfast", RED); await mark(q, "Lunch", RED); await mark(q, "Dinner", RED); await shot(q, "n-3"); },
+    // new
+    a: async () => { const p = await phone(acct(), { breakfast: M("r3"), lunch: M("r1"), dinner: M("r4") }); await tomorrow(p); for (const t of ["Breakfast", "Lunch", "Dinner"]) await mark(p, t, NEWO); await shot(p, "a-1"); },
+    b: async () => { let p = await phone(acct(), { lunch: M("r1") }); await tomorrow(p); await mark(p, "Lunch", TAP); await shot(p, "b-1"); p = await phone(acct(), { dinner: M("r2") }); await tomorrow(p); await mark(p, "Dinner", TAP); await shot(p, "b-2");
+      p = await phone(acct(), { lunch: M("r1"), dinner: M("r2") }); await tomorrow(p); await mark(p, "Lunch", NEWO); await mark(p, "Dinner", NEWO); await shot(p, "b-3"); },
+    c: async () => { let p = await phone(acct(), { dinner: M("r4") }); await tomorrow(p); await mark(p, "Dinner", TAP); await shot(p, "c-1"); p = await phone(acct(), { dinner: M("r2") }); await tomorrow(p); await mark(p, "Dinner", TAP); await shot(p, "c-2");
+      await mark(p, "Dinner", NEWO); await shot(p, "c-3"); },
+    d: async () => { let p = await phone(acct(), { breakfast: M("r3"), dinner: M("r4") }); await tomorrow(p); await shot(p, "d-1"); p = await phone(acct(), { lunch: M("r1"), dinner: M("r2") }); await tomorrow(p); await shot(p, "d-2");
+      p = await phone(acct(), { breakfast: M("r3"), lunch: M("r1"), dinner: M("r4") }); await tomorrow(p); for (const t of ["Breakfast", "Lunch", "Dinner"]) await mark(p, t, NEWO); await shot(p, "d-3"); },
+  };
+  for (const k of process.argv[2] ? process.argv[2].split(",") : Object.keys(jobs)) await jobs[k]();
+  if (!process.argv[2]) fs.writeFileSync(path.join(__dirname, "sizesDT387.json"), JSON.stringify(sizes, null, 1)); await h.end(); process.exit(0); })().catch((e) => { console.log(e.message); process.exit(1); });
