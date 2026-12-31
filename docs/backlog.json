@@ -638,22 +638,22 @@
       "version": "0.4.35"
     },
     {
-      "id": "DT407",
-      "title": "One system for what my numbers mean",
+      "id": "DT387",
+      "title": "The plan is kept in my account, not on one phone",
       "epic": "plate",
       "state": "next",
-      "where": "Brainstorm",
-      "story": "When I look at my plate, I want to understand in one glance whether the mix is right and whether the amount is right, so that I know what to change, without a card full of messages.",
-      "why": "Coach Milan, 30 December 2026, 21:58: such messages need to be tackled as a system. PD is one thing, the numbers on the right are another thing. He does not want to clutter the blue card, so maybe the messages go elsewhere.",
-      "ask": "Should the blue card show only numbers, and all messages about them stand in one place, Chef Mealan's card?",
-      "askOpen": [
-        "The blue card has one line for two subjects today: PD (fits your plan, 0.4 under your 4.8, High) or the amount (not a lunch yet). When the amount is far off, the PD line is not shown.",
-        "Not a lunch yet also stands there when the plate is far more than a lunch, 2,510 kcal for example. That is wrong.",
-        "Messages about the same numbers stand in more places: Chef Mealan's card under the foods, the text at the end of the Plate, the red line under a food, and the letters.",
-        "The text at the end of the Plate names Keep it as it is also when no such button stands on the Plate (seen on his plate of 2,510 kcal once the three buttons go)."
-      ],
+      "story": "When I sign out, change phones or use a second one, I want my plan to be there, so that I do not plan my week again.",
+      "why": "Found while building B187, 20 December 2026: the plan is stored on the phone alone. A sign-out clears it, and a second phone has its own. The account gets only the day lines for the coach. Coach Milan, 31 December 2026, 18:16: Yes to the order with this ticket first (can someone lose data comes before everything).",
       "open": [
-        "Not drawn. No Go yet. First a list of all these messages with their place, then one rule. Pages: the Plate, Recipe builder, the recipe page."
+        "Not drawn. What I ate is in the account, also the meals the clock counts (0.4.19). Two phones with two different plans each count their own meals in slots the other has open; with one plan in the account that ends.",
+        "Checks Full, with a test against an account in memory with two phones: it changes what is stored and the exchange with the account."
+      ],
+      "where": "Brainstorm",
+      "ask": "Is it one plan for me on every phone, so that a change on one shows on the other?",
+      "askOpen": [
+        "Checked in the code on 31 December 2026 (0.4.41): the plan of meals is only in the phone's storage, and signing out clears it. What I ate is in the account.",
+        "Two phones that hold two different plans today: which one stays the first time, or do I keep both?",
+        "The same slot changed on two phones while one was offline: which one counts?"
       ]
     },
     {
@@ -675,22 +675,22 @@
       ]
     },
     {
-      "id": "DT381",
-      "title": "Today by job: Did you eat it?, To do, Eaten",
+      "id": "DT407",
+      "title": "One system for what my numbers mean",
       "epic": "plate",
-      "state": "closed",
-      "board": "Stories336",
-      "where": "Closed with DT375",
-      "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
-      "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I look at my plate, I want to understand in one glance whether the mix is right and whether the amount is right, so that I know what to change, without a card full of messages.",
+      "why": "Coach Milan, 30 December 2026, 21:58: such messages need to be tackled as a system. PD is one thing, the numbers on the right are another thing. He does not want to clutter the blue card, so maybe the messages go elsewhere.",
+      "ask": "Should the blue card show only numbers, and all messages about them stand in one place, Chef Mealan's card?",
+      "askOpen": [
+        "The blue card has one line for two subjects today: PD (fits your plan, 0.4 under your 4.8, High) or the amount (not a lunch yet). When the amount is far off, the PD line is not shown.",
+        "Not a lunch yet also stands there when the plate is far more than a lunch, 2,510 kcal for example. That is wrong.",
+        "Messages about the same numbers stand in more places: Chef Mealan's card under the foods, the text at the end of the Plate, the red line under a food, and the letters.",
+        "The text at the end of the Plate names Keep it as it is also when no such button stands on the Plate (seen on his plate of 2,510 kcal once the three buttons go)."
+      ],
       "open": [
-        "Closed 29 December 2026, 10:50 (Coach Milan: Yes). B187 did most of it: a tick means eaten, one time, nothing asks, a picture on every card. The buttons on the meal's page, not on the cards, go into DT375. To buy goes to DT388. No groups on Today.",
-        "0.4.19 (B187) is built: nothing asks Did you eat it? about a meal in a slot. The three versions need their new look now.",
-        "20 December 2026: B187, redrawn after 15:10, settles the question Did you eat it? (the clock counts, a cross takes out). The three versions need a new look after B187.",
-        "16 December 2026, 12:30 and 12:31, Coach Milan: I could not connect the steps and the transition in version 3; if there is a space for the photo in the smallest card, we need a placeholder when there is no photo. Yes to the redraw. Row 7 redrawn, one screen per tap (7a to 7e): the card Now always has the same build (picture, job, name, answers on the right), it is the first card of To do, which is marked Now, and To do lists the question too. Rows 5 to 7: every card has a picture or the placeholder; an eaten card has its tick on the right. New criterion: a picture on every card. No Go asked yet.",
-        "16 December 2026, 11:36 and 11:38, Coach Milan: in general I like the new approach; just the buttons are breaking the card design and look; where to have the action points, on Today or on the page where the recipe is. Draw it as an additional case, keep the current one, add one more: three versions to discuss. Drawn on the same board: row 5 is version 1 (the first To do card is open with its button), row 6 is version 2 (no buttons on cards; the button is on the meal's page; a cooked meal moves up into Did you eat it?), row 7 is version 3 (one card on top, Now: the question first, then the next job with its photo and one button). AC4, AC5 and AC6 are one per version. Claude's take told before the drawing: version 2. No Go asked yet.",
-        "16 December 2026, 11:22 and 11:26, Coach Milan: C takes space from the tiny card, B is better; organize Today by the job: Did you eat it?, Planned (to cook, to buy, to eat out), Eaten; the calendar view is the Plan's. Draw, I need to see it. Drawn as row 5 of the same board, the same day in four moments: Did you eat it? (B's block), To do (sorted by time, each meal with its job To cook, To eat or To plan, the first one open with its button; To buy as one row to the shopping list), Eaten (tick, one time, no button). 8 criteria. To settle: the words; To buy; a meal out (the Plan does not store it); a meal answered later keeps its time; an empty meal that has passed. The word Today in the product model changes: proposed with the final board. No Go asked yet.",
-        "Drawn 16 December 2026 as board Stories336, canvas Page 6, to talk about: three ways for Today. A: a To do list on top, the day as status below (his idea). B: one block that asks one thing at a time. C: the day itself is the checklist, a circle on the left of each meal. Claude's take: C. Four criteria hold for every way (eaten is a tick with no button, one time on the row, no Go on, one filled button). To settle: which way; the words of the answers; a past meal answered later keeps the meal's time; whether DT375 waits for it. No Go asked yet."
+        "Not drawn. No Go yet. First a list of all these messages with their place, then one rule. Pages: the Plate, Recipe builder, the recipe page."
       ]
     },
     {
@@ -710,6 +710,40 @@
       "askOpen": [
         "Your word of 19 December: a slot picked on an empty Plate is not in the plan until the first food, and the Plate should say so.",
         "Today the slot is lost when I leave before the button."
+      ]
+    },
+    {
+      "id": "DT388",
+      "title": "The shopping list as a block of the Plan",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I planned my days, I want the shopping list as a block of the Plan, so that each next step looks the same and I find it.",
+      "why": "Cut out of DT385 on 20 December 2026, so that DT385 is one job, I build a recipe. It belongs to the job I plan. The Plan block on a recipe's page went back to DT385 the same evening (Coach Milan 20:30).",
+      "open": [
+        "29 December 2026: To buy, from DT381, belongs here.",
+        "Drawn already as row 5 of DT385: design/boards at commit 1da039d (genDT385.py, ticketDT385.json AC2). Open since 19 December: what the block shows once there is a list."
+      ],
+      "where": "Brainstorm",
+      "ask": "What does the Shopping list block show once there is a list?",
+      "askOpen": [
+        "It was drawn as row 5 of DT385 and cut out on 20 December. That drawing needs a new look."
+      ]
+    },
+    {
+      "id": "DT389",
+      "title": "The Plan learns what a dish is good for from where I plan it",
+      "epic": "plate",
+      "state": "next",
+      "story": "When I plan a dish into a slot, or swap a suggestion away, I want Chef Mealan to learn from it, so that Fill the open slots suggests the right dish for the right meal without my setting it.",
+      "why": "Coach Milan, 20 December 2026, 21:29 to 21:50, on DT385: Good for is alone on a recipe and does not serve its purpose; yes to taking it out. It only steers Fill the open slots (suitsOf in src/mealFit.ts). Today Chef Mealan guesses from when I ate a dish and from its foods.",
+      "open": [
+        "Not drawn. To learn from: Plan it into a slot, and Swap on a suggested meal. What was set by hand before (goodFor on a recipe) stays and still wins."
+      ],
+      "where": "Brainstorm",
+      "ask": "Does Chef Mealan learn from where I plan a dish, and from the suggestions I swap away?",
+      "askOpen": [
+        "It takes the place of Good for, which went out of the recipe.",
+        "What was set by hand before stays and still wins."
       ]
     },
     {
@@ -749,47 +783,17 @@
       ]
     },
     {
-      "id": "DT388",
-      "title": "The shopping list as a block of the Plan",
-      "epic": "plate",
+      "id": "DT354",
+      "title": "Design rules checked while drawing and in code: spacing, button shape and height",
+      "epic": "trust",
       "state": "next",
-      "story": "When I planned my days, I want the shopping list as a block of the Plan, so that each next step looks the same and I find it.",
-      "why": "Cut out of DT385 on 20 December 2026, so that DT385 is one job, I build a recipe. It belongs to the job I plan. The Plan block on a recipe's page went back to DT385 the same evening (Coach Milan 20:30).",
-      "open": [
-        "29 December 2026: To buy, from DT381, belongs here.",
-        "Drawn already as row 5 of DT385: design/boards at commit 1da039d (genDT385.py, ticketDT385.json AC2). Open since 19 December: what the block shows once there is a list."
-      ],
+      "why": "Coach Milan 26 November 2026, 08:00, after DT348's spacing check: how do we make sure design rules are considered during drawing and especially during coding? 08:03: yes, make a ticket. Found: only D1 to D5 are guarded by design-rules.cjs; D8 to D13 are written down, not checked; spacing is no rule. So DT345's dashed + Step here (fully round, like a chip) and the 36 px + Add a step got through, drawn and built, and + Step here sat 10 px under one step and 2 px over the next. Proposed, 08:00: 1. write D15 (an item in a list has the same space above and below) and D16 (a button has 14 px corners; fully round is a chip); 2. design-rules.cjs walks the main screens and fails on a button under 44 px (D10), a fully round button (D16), uneven space (D15), in every check level; 3. each board's shot script measures the new elements against the rules and prints it on the board; 4. the ticket form's agreement gets Design rules touched. The first run lists where the app breaks them today, one bug ticket each. Not drawn; draw after DT348. 08:23 (Coach Milan): it should just map, page by page; the rule blocks only on pages cleared of such design issues, the blocker list; all other pages are not blocked, as they are not part of the approved checker. Agreed: 1. the first run maps page by page, findings marked on pictures, the map is the board; 2. one bug ticket per page, cleared as a whole through the normal flow; 3. a cleared page goes on the blocker list in design-rules.cjs and fails every check level from then on; 4. the rest is mapped, not blocked. A new or redrawn page is measured on its board before Go. 08:43: put it in Next; first the recently reported bugs and features, with the design rules applied to the parts they touch.",
       "where": "Brainstorm",
-      "ask": "What does the Shopping list block show once there is a list?",
+      "ask": "Which design rules should a check stop by itself: spacing, button shape, button height?",
       "askOpen": [
-        "It was drawn as row 5 of DT385 and cut out on 20 December. That drawing needs a new look."
+        "Only D1 to D5 are checked in code today. D8 to D13 are written down.",
+        "Spacing is no rule yet."
       ]
-    },
-    {
-      "id": "DT389",
-      "title": "The Plan learns what a dish is good for from where I plan it",
-      "epic": "plate",
-      "state": "next",
-      "story": "When I plan a dish into a slot, or swap a suggestion away, I want Chef Mealan to learn from it, so that Fill the open slots suggests the right dish for the right meal without my setting it.",
-      "why": "Coach Milan, 20 December 2026, 21:29 to 21:50, on DT385: Good for is alone on a recipe and does not serve its purpose; yes to taking it out. It only steers Fill the open slots (suitsOf in src/mealFit.ts). Today Chef Mealan guesses from when I ate a dish and from its foods.",
-      "open": [
-        "Not drawn. To learn from: Plan it into a slot, and Swap on a suggested meal. What was set by hand before (goodFor on a recipe) stays and still wins."
-      ],
-      "where": "Brainstorm",
-      "ask": "Does Chef Mealan learn from where I plan a dish, and from the suggestions I swap away?",
-      "askOpen": [
-        "It takes the place of Good for, which went out of the recipe.",
-        "What was set by hand before stays and still wins."
-      ]
-    },
-    {
-      "id": "CR1a",
-      "title": "Creator: Make a post from a cooked meal (0.4.0)",
-      "epic": "cook",
-      "state": "next",
-      "board": "Stories199",
-      "why": "Coach Milan 9 November: the first Creator phase. Drawn; waits for Go. It starts 0.4.0. Roles and pricing go to a new chat. Coach Milan 26 November 2026, 10:32: to Next; 0.4.0 comes after the current fixes.",
-      "where": "Brainstorm"
     },
     {
       "id": "PR1",
@@ -801,6 +805,46 @@
       "ask": "Who pays, for what, and what stays free?",
       "askOpen": [
         "Price, the cap, payment and VAT, and what testers get at launch."
+      ]
+    },
+    {
+      "id": "OP9",
+      "title": "The app sends mail by itself",
+      "epic": "ops",
+      "state": "next",
+      "why": "Coach Milan 22 November 2026, 13:40 to 13:47, from B155: when a person whose email is already in the system sends the form again, the answer should go to their inbox with the steps and the code, and I do nothing. The app cannot send mail today: Invite opens my own mail app.",
+      "opportunity": {
+        "from": "B155, a tester who asked for a code twice.",
+        "job": "A person who lost the mail or the code gets it again at once, without waiting for me.",
+        "kind": "Missing: the server has no mail service.",
+        "why_now": "New testers are joining; B155 is the solution in between and still needs my tap."
+      },
+      "problem": "Every mail the app wants to send goes through my own mail app and my tap. A person who asks again waits until I look.",
+      "story": "When a person whose email is already in the system asks again, I want the app to answer into their inbox by itself, so that they are not left waiting and I am not the step in between.",
+      "proposed": "A mail service the server calls. First use: the answer to a repeated request (the same code again, or how to sign in). Later, to decide: the invite mail itself. The form on the home page says the same to everyone; only the inbox gets the answer.",
+      "open": [
+        "Which service. Looked up 22 November 2026: Resend has a permanent free plan, 3,000 emails a month and at most 100 a day, no card needed; its first paid step is 20 dollars a month for 50,000. Others have free plans that move (Amazon SES has none for new accounts since July 2026). Check the prices again before choosing.",
+        "Where the service keeps the data: EU or not, and what the privacy page then has to say.",
+        "The sender address, for example hello@chefmealan.com, and who reads the replies.",
+        "The records in the domain settings of chefmealan.com so the mail is trusted (SPF, DKIM, DMARC): Coach Milan sets them. The domain is registered at Namecheap (Coach Milan, 22 November 2026). Records go in under Domain List, Manage, Advanced DNS, as long as the domain uses Namecheap's own name servers; to check on his account before the step.",
+        "Does Invite also send by itself then, or stay in my mail app so I can add my own words.",
+        "The mails in three languages: which language a mail takes when the person has no account yet.",
+        "A limit so the form cannot be used to send mail to a stranger's inbox again and again."
+      ],
+      "checks": "To agree with the board.",
+      "decision": "Open. In Next. No board yet.",
+      "steps": [
+        "Coach Milan: choose the service and make the account; add the domain chefmealan.com there.",
+        "Coach Milan: copy the three records the service shows into the domain's DNS at Namecheap; wait until the service confirms them.",
+        "Coach Milan: make a key in the service and put it into the server's settings.",
+        "Together: the sender address and where replies go; the texts of the two mails in three languages.",
+        "Claude: the board (from the form to the inbox), the code with a limit against flooding an inbox, one line on the privacy page."
+      ],
+      "where": "Brainstorm",
+      "ask": "Which mail service sends for us, and does Invite send by itself too?",
+      "askOpen": [
+        "Where the service keeps the data, and what the privacy page then says.",
+        "The sender's address, and who reads the replies."
       ]
     },
     {
@@ -846,56 +890,31 @@
       ]
     },
     {
-      "id": "OP9",
-      "title": "The app sends mail by itself",
-      "epic": "ops",
+      "id": "CR1a",
+      "title": "Creator: Make a post from a cooked meal (0.4.0)",
+      "epic": "cook",
       "state": "next",
-      "why": "Coach Milan 22 November 2026, 13:40 to 13:47, from B155: when a person whose email is already in the system sends the form again, the answer should go to their inbox with the steps and the code, and I do nothing. The app cannot send mail today: Invite opens my own mail app.",
-      "opportunity": {
-        "from": "B155, a tester who asked for a code twice.",
-        "job": "A person who lost the mail or the code gets it again at once, without waiting for me.",
-        "kind": "Missing: the server has no mail service.",
-        "why_now": "New testers are joining; B155 is the solution in between and still needs my tap."
-      },
-      "problem": "Every mail the app wants to send goes through my own mail app and my tap. A person who asks again waits until I look.",
-      "story": "When a person whose email is already in the system asks again, I want the app to answer into their inbox by itself, so that they are not left waiting and I am not the step in between.",
-      "proposed": "A mail service the server calls. First use: the answer to a repeated request (the same code again, or how to sign in). Later, to decide: the invite mail itself. The form on the home page says the same to everyone; only the inbox gets the answer.",
-      "open": [
-        "Which service. Looked up 22 November 2026: Resend has a permanent free plan, 3,000 emails a month and at most 100 a day, no card needed; its first paid step is 20 dollars a month for 50,000. Others have free plans that move (Amazon SES has none for new accounts since July 2026). Check the prices again before choosing.",
-        "Where the service keeps the data: EU or not, and what the privacy page then has to say.",
-        "The sender address, for example hello@chefmealan.com, and who reads the replies.",
-        "The records in the domain settings of chefmealan.com so the mail is trusted (SPF, DKIM, DMARC): Coach Milan sets them. The domain is registered at Namecheap (Coach Milan, 22 November 2026). Records go in under Domain List, Manage, Advanced DNS, as long as the domain uses Namecheap's own name servers; to check on his account before the step.",
-        "Does Invite also send by itself then, or stay in my mail app so I can add my own words.",
-        "The mails in three languages: which language a mail takes when the person has no account yet.",
-        "A limit so the form cannot be used to send mail to a stranger's inbox again and again."
-      ],
-      "checks": "To agree with the board.",
-      "decision": "Open. In Next. No board yet.",
-      "steps": [
-        "Coach Milan: choose the service and make the account; add the domain chefmealan.com there.",
-        "Coach Milan: copy the three records the service shows into the domain's DNS at Namecheap; wait until the service confirms them.",
-        "Coach Milan: make a key in the service and put it into the server's settings.",
-        "Together: the sender address and where replies go; the texts of the two mails in three languages.",
-        "Claude: the board (from the form to the inbox), the code with a limit against flooding an inbox, one line on the privacy page."
-      ],
-      "where": "Brainstorm",
-      "ask": "Which mail service sends for us, and does Invite send by itself too?",
-      "askOpen": [
-        "Where the service keeps the data, and what the privacy page then says.",
-        "The sender's address, and who reads the replies."
-      ]
+      "board": "Stories199",
+      "why": "Coach Milan 9 November: the first Creator phase. Drawn; waits for Go. It starts 0.4.0. Roles and pricing go to a new chat. Coach Milan 26 November 2026, 10:32: to Next; 0.4.0 comes after the current fixes.",
+      "where": "Brainstorm"
     },
     {
-      "id": "DT354",
-      "title": "Design rules checked while drawing and in code: spacing, button shape and height",
-      "epic": "trust",
-      "state": "next",
-      "why": "Coach Milan 26 November 2026, 08:00, after DT348's spacing check: how do we make sure design rules are considered during drawing and especially during coding? 08:03: yes, make a ticket. Found: only D1 to D5 are guarded by design-rules.cjs; D8 to D13 are written down, not checked; spacing is no rule. So DT345's dashed + Step here (fully round, like a chip) and the 36 px + Add a step got through, drawn and built, and + Step here sat 10 px under one step and 2 px over the next. Proposed, 08:00: 1. write D15 (an item in a list has the same space above and below) and D16 (a button has 14 px corners; fully round is a chip); 2. design-rules.cjs walks the main screens and fails on a button under 44 px (D10), a fully round button (D16), uneven space (D15), in every check level; 3. each board's shot script measures the new elements against the rules and prints it on the board; 4. the ticket form's agreement gets Design rules touched. The first run lists where the app breaks them today, one bug ticket each. Not drawn; draw after DT348. 08:23 (Coach Milan): it should just map, page by page; the rule blocks only on pages cleared of such design issues, the blocker list; all other pages are not blocked, as they are not part of the approved checker. Agreed: 1. the first run maps page by page, findings marked on pictures, the map is the board; 2. one bug ticket per page, cleared as a whole through the normal flow; 3. a cleared page goes on the blocker list in design-rules.cjs and fails every check level from then on; 4. the rest is mapped, not blocked. A new or redrawn page is measured on its board before Go. 08:43: put it in Next; first the recently reported bugs and features, with the design rules applied to the parts they touch.",
-      "where": "Brainstorm",
-      "ask": "Which design rules should a check stop by itself: spacing, button shape, button height?",
-      "askOpen": [
-        "Only D1 to D5 are checked in code today. D8 to D13 are written down.",
-        "Spacing is no rule yet."
+      "id": "DT381",
+      "title": "Today by job: Did you eat it?, To do, Eaten",
+      "epic": "plate",
+      "state": "closed",
+      "board": "Stories336",
+      "where": "Closed with DT375",
+      "story": "When I open Today, I want to see what is open and what is done, grouped by the job, so that I answer and act in one fixed place, and a tick always means done.",
+      "why": "Coach Milan, 16 December 2026, 10:55, on DT375's board: why Go on again; rethink I ate it as a call to action, rather a fixed answer than a button in the small meal card; once eaten the card shows a status like a check mark and one time. 11:09: maybe an open list like a To Do; draw it and then talk.",
+      "open": [
+        "Closed 29 December 2026, 10:50 (Coach Milan: Yes). B187 did most of it: a tick means eaten, one time, nothing asks, a picture on every card. The buttons on the meal's page, not on the cards, go into DT375. To buy goes to DT388. No groups on Today.",
+        "0.4.19 (B187) is built: nothing asks Did you eat it? about a meal in a slot. The three versions need their new look now.",
+        "20 December 2026: B187, redrawn after 15:10, settles the question Did you eat it? (the clock counts, a cross takes out). The three versions need a new look after B187.",
+        "16 December 2026, 12:30 and 12:31, Coach Milan: I could not connect the steps and the transition in version 3; if there is a space for the photo in the smallest card, we need a placeholder when there is no photo. Yes to the redraw. Row 7 redrawn, one screen per tap (7a to 7e): the card Now always has the same build (picture, job, name, answers on the right), it is the first card of To do, which is marked Now, and To do lists the question too. Rows 5 to 7: every card has a picture or the placeholder; an eaten card has its tick on the right. New criterion: a picture on every card. No Go asked yet.",
+        "16 December 2026, 11:36 and 11:38, Coach Milan: in general I like the new approach; just the buttons are breaking the card design and look; where to have the action points, on Today or on the page where the recipe is. Draw it as an additional case, keep the current one, add one more: three versions to discuss. Drawn on the same board: row 5 is version 1 (the first To do card is open with its button), row 6 is version 2 (no buttons on cards; the button is on the meal's page; a cooked meal moves up into Did you eat it?), row 7 is version 3 (one card on top, Now: the question first, then the next job with its photo and one button). AC4, AC5 and AC6 are one per version. Claude's take told before the drawing: version 2. No Go asked yet.",
+        "16 December 2026, 11:22 and 11:26, Coach Milan: C takes space from the tiny card, B is better; organize Today by the job: Did you eat it?, Planned (to cook, to buy, to eat out), Eaten; the calendar view is the Plan's. Draw, I need to see it. Drawn as row 5 of the same board, the same day in four moments: Did you eat it? (B's block), To do (sorted by time, each meal with its job To cook, To eat or To plan, the first one open with its button; To buy as one row to the shopping list), Eaten (tick, one time, no button). 8 criteria. To settle: the words; To buy; a meal out (the Plan does not store it); a meal answered later keeps its time; an empty meal that has passed. The word Today in the product model changes: proposed with the final board. No Go asked yet.",
+        "Drawn 16 December 2026 as board Stories336, canvas Page 6, to talk about: three ways for Today. A: a To do list on top, the day as status below (his idea). B: one block that asks one thing at a time. C: the day itself is the checklist, a circle on the left of each meal. Claude's take: C. Four criteria hold for every way (eaten is a tick with no button, one time on the row, no Go on, one filled button). To settle: which way; the words of the answers; a past meal answered later keeps the meal's time; whether DT375 waits for it. No Go asked yet."
       ]
     },
     {
@@ -7172,17 +7191,6 @@
       "short": "The bin: 30 days to restore a recipe, food or meal with its photos; then, or on Delete for good, it is removed",
       "version": "0.3.205",
       "rel": "Go 29 November 2026, evening; built in 0.3.205"
-    },
-    {
-      "id": "DT387",
-      "title": "The plan is kept in my account, not on one phone",
-      "epic": "plate",
-      "state": "later",
-      "story": "When I sign out, change phones or use a second one, I want my plan to be there, so that I do not plan my week again.",
-      "why": "Found while building B187, 20 December 2026: the plan is stored on the phone alone. A sign-out clears it, and a second phone has its own. The account gets only the day lines for the coach. Not asked for by Coach Milan yet.",
-      "open": [
-        "Not drawn. What I ate is in the account, also the meals the clock counts (0.4.19). Two phones with two different plans each count their own meals in slots the other has open; with one plan in the account that ends."
-      ]
     }
   ]
 }

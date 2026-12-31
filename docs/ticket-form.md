@@ -8,6 +8,16 @@ Decided by Coach Milan on 18 November 2026, 12:41. Used from the next ticket on,
 - The ticket's board on the canvas carries the weight. Its title starts with the ticket id. A board is named by its ticket id, never by its file name.
 - The data is in `docs/backlog.json`: `opportunity`, `problem`, `story`, `ac`, `unchanged`, `board`, `where`.
 
+## The order of the backlog
+
+Coach Milan, 31 December 2026, 18:16. Three questions, in this order; the first that tells two tickets apart decides. No scores: with a handful of testers they would be guesses.
+
+1. Can someone lose data? Then it comes first.
+2. Which job does it help? Recipe building, then cooking and eating, then planning, then Fit (his order of 20 December 2026). What touches every job, such as an old version on the phone, stands before one job.
+3. Did it happen to a real person, and how big is it? Seen before imagined, small before big.
+
+Business tickets (pricing, mail, the address, posts) are a list of their own at the end of Brainstorm; they do not compete with the app. A new ticket gets its place by the same three questions, and I say where and why. The order in `docs/backlog.json` is the order on the Kanban.
+
 ## The board has three parts
 
 **The vertical card, the page.** Top to bottom, in the order things happened.

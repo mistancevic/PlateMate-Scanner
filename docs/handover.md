@@ -53,7 +53,7 @@ How you talk to me:
 
 DT402 is merged (board Stories352, page Done; 0.4.33 has the offer in Recipe builder). I run the ten meals again on Menu, Evals, raw foods, on Preview, now with the time and how, and then I and one tester try our own meals. He goes by the food, not by the place.
 
-B190 is done. DT356 is done (0.4.38 and 0.4.39). DT405 (0.4.40) and DT406 (0.4.41) are done. Next: DT407 (Brainstorm, one system for the messages about my numbers); the order is confirmed (30 December, 09:29). DT375 is merged; DT381 is closed, To buy went to DT388. Then B185 (not drawn), DT384 (board Stories339, drawn on 0.4.16: check it first), and DT396 last (the Home page and all videos, recorded again).
+B190 is done. DT356 is done (0.4.38 and 0.4.39). DT405 (0.4.40) and DT406 (0.4.41) are done. The order since 31 December, 18:16 (docs/ticket-form.md, The order of the backlog): DT387 (the plan is kept in my account), DT398 (a newer version is there), DT407 (one system for what my numbers mean), B185, DT388, DT389, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last. DT354 fits between two tickets. Business, a list of its own: PR1, OP9, OP8, CR1a. Offered, not answered: check the 52 tickets in Later and parked and propose what to close.
 
 Then the jobs in this order (my words, 20 December, 11:04: I think users are more into recipe building and cooking than in planning): 2. I cook and I eat it: DT375 is done. 3. I plan: B185, DT388 (the Shopping list block, cut out of DT385), DT389 (the Plan learns what a dish is good for from where I plan it), slice E. 4. Fit to my target: DT384 (board Stories339). Later: B188 (a meal taken out is found again in From my past meals, and the cross without the bin), DT387 (the plan in my account; found in B187, not asked for by me yet), DT322, DT344, EV1, DT270, DT362.
 
@@ -101,7 +101,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - The total is what the recipe counts: oil for frying counts with what the food takes up, as in the Nutrition table, not with what is in the pot.
 - Rule D16 has one more sentence: a blue word may also open what is right under it.
 - Nothing stored changed, no new words (five English lines are gone). Checks Middle: 156 walkthroughs (3,545 checks), 1,071 unit tests. The last full run is 0.4.40. plate-speed goes over its 1,000 ms when a second walkthrough runs beside it (0.4.39, 0.4.41); alone it passes, and 0.4.40 and 0.4.41 take the same time: rerun it alone.
-- Next: DT407 in Brainstorm (one system for the messages about my numbers), B185, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last.
+- Next (31 December, 18:16): DT387, DT398, DT407, B185, DT388, DT389, DT384, DT396. All are in Brainstorm; DT387 needs his answer first.
 
 ## State, 31 December 2026, 11:25 (DT405 is done: 0.4.40 is merged into main)
 
