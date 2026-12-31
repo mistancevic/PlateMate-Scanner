@@ -36,7 +36,8 @@ import { stepParts } from "../steps";
 import { coverIsDrawn, isDrawnPhoto, TEST_MODELS } from "../covers";
 import { sig } from "../photos";
 import { CHEF_NAME } from "./Mark";
-import { partsOf, byParts } from "../parts";
+import { partsOf, byParts, partGroups } from "../parts";
+import { PartTotal } from "./PartTotal";
 import { partInfo } from "../homeVersion";
 import { partTime } from "./HomeOffer";
 import { NutritionCard } from "./NutritionCard";
@@ -173,6 +174,7 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
   const serves = meal.makes?.n ?? portionsIn(meal);
   // DT356 step 2: a recipe of mine has one table, in the PD block; another person's keeps the two it had
   const mineHere = !meal.from && !meal.memberOf;
+  const groups = partGroups(meal.items);
   // DT243 part two: a unit the app saved (portions) shows through its count line; the cook's own unit as before
   const oneWord = meal.makes ? unitWord(meal.makes.unit, 1, ONE.s) : w("recipe.portion");
   const allWord = meal.makes ? unitWord(meal.makes.unit, 2) : w("recipe.portions");
@@ -401,7 +403,7 @@ export function RecipePage({ onEaten, dishLine = null, todayRow = null, slotChan
             {/* DT346 (0.3.210; Coach Milan 17:06: Swap was off from the block): Swap is a round button beside the X */}
             {<small>{cookName(it.food.name).short}{weighLine(it.food.name) && <span className="rq-weigh"> · {weighLine(it.food.name)}</span>}{it.fry && <span className="rq-fry">{it.fry.written ? w("recipe.writtenForFrying", { written: it.fry.written }) : w("recipe.forFrying")}. {countedLine(`${fmt(it.grams, 0)} g`)}.</span>}</small>}            {
               isCounted(it) ? <CountAmount item={it} editable={false} whole onGrams={() => {}} /> : <b>{fmt(it.fry ? it.fry.pot : it.grams, 0)} g</b>}
-          </div>)];
+          </div>), groups.length > 1 && (k === arr.length - 1 || (arr[k + 1].part ?? "") !== (it.part ?? "")) ? <PartTotal key={`t${k}`} part={it.part ? partName(it.part) : w("recipe.otherPart")} items={groups.find((g) => g.part === (it.part ?? ""))!.items} n={serves} head={unitHead(meal.makes?.unit)} rates={rates} day={day} /> : null];
         })}
         {/* DT77 (Milan 23 October 09:52): the whole recipe is cooked with whole eggs, bananas and apples; a portion keeps its
             share for the numbers, and this says so once */}

@@ -9,8 +9,7 @@ import type { Ingredient, Meal } from "../pilot";
 import { fmt, pdVal } from "../ui";
 import { useState } from "react";
 import { PdCard } from "./PdCard";
-import { nutritionOf, byPart } from "../nutrition";
-import { partName } from "../recipeWords";
+import { nutritionOf } from "../nutrition";
 // a line of its own as a value in another line, in that line's language (or null, and the whole line stays English)
 const lineV = (k: WordKey, v?: Record<string, Val>): Val => (l) => wIn(l, k, v);
 
@@ -21,7 +20,6 @@ export function NutritionCard({ items, serves, one, all, stated, pdRef, fitPd, r
   if (!n) return null;
   const many = serves > 1;
   const v = (x: number | null, unit: string, d: number) => (x === null ? "?" : unit === "kcal" ? `${fmt(x, 0)} kcal` : `${fmt(x, d)} g`);
-  const parts = byPart(items, serves);
   const energy = n.rows[0].serving;
   const pdS = stated && stated.kcal > 0 ? (100 * stated.protein) / stated.kcal : null;
   const diff = stated && energy ? Math.round(((energy - stated.kcal) / stated.kcal) * 100) : null;
@@ -31,14 +29,8 @@ export function NutritionCard({ items, serves, one, all, stated, pdRef, fitPd, r
   const prot = n.rows.find((r) => r.key === "protein");
   const pd1 = n.pd === null ? null : Math.round(n.pd * 10) / 10;
   const gw = (g: number) => <span className="nt-w">{fmt(g, 0)} g</span>;
-  // By part and what the recipe itself says stand under the rows, in the one table of my recipe's page and in the others' as before
-  const partsBox = parts.length > 1 && (
-        <div className="nt-parts-box">
-          <b>{many ? w("nutrition.byPartOne", { one }) : w("nutrition.byPart")}</b>
-          <div className="nt-parts nt-th"><span /><b>{w("nutrition.kcalHead")}</b><b>{w("nutrition.proteinHead")}</b><b>{w("nutrition.pd")}</b></div>
-          {parts.map((pt) => <div className="nt-parts" key={pt.part}><span>{partName(pt.part)}</span><b>{fmt(pt.kcal, 0)}</b><b>{fmt(pt.protein, 1)} g</b><b>{pt.pd === null ? "?" : dec(Math.round(pt.pd * 10) / 10, 1)}</b></div>)}
-        </div>
-      );
+  // what the recipe itself says stands under the rows. DT406 (0.4.41): By part left this table; each part has its total and its own
+  // table in Foods (PartTotal)
   const saysLine = stated && (
         <small className="nt-says">{w("nutrition.recipeSays", { one, kcal: fmt(stated.kcal, 0), fat: stated.fats !== null ? lineV("nutrition.saysFat", { g: fmt(stated.fats, 1) }) : "", carbs: stated.carbs !== null ? lineV("nutrition.saysCarbs", { g: fmt(stated.carbs, 1) }) : "", protein: fmt(stated.protein, 1), pd: pdS !== null ? lineV("nutrition.saysPd", { pd: fmt(pdS, 1) }) : "" })}{` ${diff !== null && Math.abs(diff) > 15 ? w("nutrition.oursIsApart", { n: Math.abs(diff), way: wordV(diff > 0 ? "nutrition.higher" : "nutrition.lower") }) : w("nutrition.oursAgrees")}`}{n.rows.some((r) => r.key === "polyols") && stated.carbs !== null ? ` ${w("nutrition.polyols")}` : ""}</small>
       );
@@ -53,7 +45,7 @@ export function NutritionCard({ items, serves, one, all, stated, pdRef, fitPd, r
         kcal={both ? n.rows[0].serving : n.rows[0].all} grams={grams / k} protein={(both ? prot?.serving : prot?.all) ?? null}
         scale={pdRef !== null && pd1 !== null ? { target: pdRef, title: w("plate.pdScaleTitle", { t: pdVal(pdRef), pd: pdVal(pd1) }) } : null}
         letters={rates && tAll.calories ? <Letters n={numbersOfTotals(tAll)} rates={rates} who={w("letters.thisRecipe")} open={numbersOpen} setOpen={setNumbersOpen} /> : <NutritionToggle open={numbersOpen} setOpen={setNumbersOpen} />} />
-      {numbersOpen && <NutritionTable card items={items} n={serves} head={head ?? w("nutrition.servingsHead")} rates={rates && tAll.calories ? rates : null} day={day ?? null}>{partsBox}{saysLine}</NutritionTable>}
+      {numbersOpen && <NutritionTable card items={items} n={serves} head={head ?? w("nutrition.servingsHead")} rates={rates && tAll.calories ? rates : null} day={day ?? null}>{saysLine}</NutritionTable>}
     </>);
   }
   return (<>
@@ -85,7 +77,6 @@ export function NutritionCard({ items, serves, one, all, stated, pdRef, fitPd, r
         </div>
       ))}
       {missing.length > 0 && <small className="muted">{w("nutrition.noValueFor", { list: missing.join(", ") })}</small>}
-      {partsBox}
       {saysLine}
       <small className="muted">{w("nutrition.fromTheFoods")}{many ? ` ${w("nutrition.plateRounds")}` : ""}</small>
     </section>}

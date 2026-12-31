@@ -1,4 +1,7 @@
 import { NutritionCard } from "./NutritionCard";
+import { PartTotal } from "./PartTotal";
+import { partGroups } from "../parts";
+import { partName, unitHead } from "../recipeWords";
 import { kindWord } from "../recipeMark";
 import { RecipePlan } from "./RecipePlan";
 // Members on the Recipes tab (0.2.11, canvas board CO, CO2 to CO4b; Milan 16 October 2026, 15:37 to 16:24).
@@ -127,7 +130,9 @@ export function MemberPage({ r, ahead, p, owner, close, takeDown, toCook, backLa
       <NutritionCard readoutOnly rates={p.rates} items={whole.items} serves={1} one="" all="" stated={null} pdRef={p.pdRef ?? null} fitPd={p.fitPd} />
       <section className="card rq-foods">
         <b>{w("members.foods")}</b>
-        {whole.items.map((it, k) => [it.part && (k === 0 || whole.items[k - 1].part !== it.part) ? <div className="rq-part" key={`h${k}`}>{it.part}</div> : null, <div className="sheet-row rq-food" key={it.id}><small>{it.food.name}</small><b>{fmt(it.grams, 0)} g</b></div>])}
+        {/* DT406 (0.4.41): the parts as on a recipe's page: each once, those in no part last, each with its total and its table */}
+        {(() => { const groups = partGroups(whole.items), row = (it: (typeof whole.items)[number]) => <div className="sheet-row rq-food" key={it.id}><small>{it.food.name}</small><b>{fmt(it.grams, 0)} g</b></div>;
+          return groups.length ? groups.map((g) => { const name = g.part ? partName(g.part) : w("recipe.otherPart"); return [<div className="rq-part" key={`h${g.part}`}>{name}</div>, ...g.items.map(row), groups.length > 1 ? <PartTotal key={`t${g.part}`} part={name} items={g.items} n={1} head={unitHead(undefined)} rates={p.rates} /> : null]; }) : whole.items.map(row); })()}
       </section>
       <NutritionCard tableOnly items={whole.items} serves={1} one="" all="" stated={null} pdRef={null} />
       <section className="card rq-steps">

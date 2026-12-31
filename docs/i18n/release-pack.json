@@ -1,6 +1,6 @@
 {
-  "release": "0.4.39",
-  "at": "2026-12-31T00:03:17.907Z",
+  "release": "0.4.41",
+  "at": "2026-12-31T14:36:27.562Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -6011,23 +6011,6 @@
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
-      "id": "screen.nutrition.pd",
-      "kind": "screen",
-      "key": "nutrition.pd",
-      "en": "PD",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "PD",
-      "de": "PD",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900274,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
       "id": "screen.nutrition.noTargetSet",
       "kind": "screen",
       "key": "nutrition.noTargetSet",
@@ -6168,76 +6151,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900283,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.nutrition.byPartOne",
-      "kind": "screen",
-      "key": "nutrition.byPartOne",
-      "en": "By part, 1 {one}",
-      "forms": "plain",
-      "slots": [
-        "one"
-      ],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Po delu, 1 {one}",
-      "de": "Nach Teil, 1 {one}",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900284,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.nutrition.byPart",
-      "kind": "screen",
-      "key": "nutrition.byPart",
-      "en": "By part",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "Po delu",
-      "de": "Nach Teil",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900285,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.nutrition.kcalHead",
-      "kind": "screen",
-      "key": "nutrition.kcalHead",
-      "en": "KCAL",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "KCAL",
-      "de": "KCAL",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900286,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.nutrition.proteinHead",
-      "kind": "screen",
-      "key": "nutrition.proteinHead",
-      "en": "PROTEIN",
-      "forms": "plain",
-      "slots": [],
-      "area": "Recipes",
-      "where": "Recipes",
-      "sr": "PROTEINI",
-      "de": "PROTEIN",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900287,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {

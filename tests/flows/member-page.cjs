@@ -114,6 +114,9 @@ const PORT = "3619", U = `http://127.0.0.1:${PORT}`;
     { const { look, say, level } = require("./pd-level.cjs"), l = await look(p, card); ok(level(l) && parseFloat(l.radius) > 10, "B184 AC6: a member's recipe: " + say(l)); }
     const g = await p.locator("section.rq-foods .rq-food b").allTextContents();
     ok(JSON.stringify(g.map((x) => x.trim())) === JSON.stringify(["250 g", "122 g", "150 g", "375 g"]) && await p.locator(".mb-yours, .rp-stats").count() === 0, "DT353 AC1: Foods as written, no Your dinner line, no three tiles: " + g.join(", "));
+    // DT406 (0.4.41, AC7): each part ends with its total, with its table under it, and By part is gone
+    const sums = await p.locator("section.rq-foods .pt-sum").allTextContents(); ok(sums.length === 2 && /522 g$/.test(sums[0]) && /375 g$/.test(sums[1]) && !/By part/.test(await txt(p.locator("main"))), "DT406 AC7: a member's recipe: the total of each part, no By part: " + sums.join(" | "));
+    await p.locator(".rq-foods .pt-go").first().click(); await p.waitForTimeout(300); ok(/Weight, g522/.test((await txt(p.locator(".rq-foods .pt-total .nut"))).replace(/\s+/g, " ").replace(/, g /, ", g")), "DT406 AC7: Nutrition opens its table"); await p.locator(".rq-foods .pt-go").first().click();
     await card.locator(".letters-row").click(); await p.waitForTimeout(400);
     const total = await txt(p.locator(".rq-readout + .nt .nt-total"));
     ok(await card.locator(".nt").count() === 0 && /897/.test(total) && /2,194/.test(total), "DT353 AC2: the numbers open under the card: " + total);

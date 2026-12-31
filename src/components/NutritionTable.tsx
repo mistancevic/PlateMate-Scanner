@@ -16,15 +16,15 @@ import type { DayNumbers } from "./Letters";
 // a long German name breaks where it may, with its hyphen, never before the comma
 const soft = (t: string) => t.replace(/(Kohlen)(hydrate)|(Ballast)(stoffe)|(gesät)(tigte)|(Fett)(säuren)/g, (...m) => m.slice(1, 9).filter(Boolean).join("\u00ad"));
 const LETTER_OF: Record<string, (typeof LETTER_ORDER)[number]> = { fat: "fats", carbs: "carbs", fibre: "fiber", protein: "protein" };
-export function NutritionTable({ items, n, head, rates, day, card, children }: { card?: boolean; items: Ingredient[]; n: number; head: string; rates: Rates | null; day: DayNumbers | null; children?: ReactNode }) {
+export function NutritionTable({ items, n, head, rates, day, card, untitled, children }: { card?: boolean; /* DT406: the table of a part has no title; the link over it is its name, and the part is read out */ untitled?: string; items: Ingredient[]; n: number; head: string; rates: Rates | null; day: DayNumbers | null; children?: ReactNode }) {
   const id = useId(), rows = tableRows(items, n, day); if (!rows.length) return null;
   const many = n > 1, a = aggregate(items), ls = rates ? lettersOf(numbersOfTotals(a), rates) : null, letter = (key: string) => (ls && LETTER_OF[key] ? ls[LETTER_ORDER.indexOf(LETTER_OF[key])] : null);
   const point = dec(0.1, 1).replace(/\d/g, "") || ".";
   const cell = (x: number | null, whole: boolean, star = false) => (x === null ? <>?<i className="nut-0" aria-hidden="true">{point}0</i></> : whole ? <>{fmt(x, 0)}<i className="nut-0" aria-hidden="true">{point}0</i></> : <>{fixed(x, 1)}{star ? <i className="nut-star">*</i> : null}</>);
   const missing = [...new Set(items.filter((i) => i.grams > 0 && (["calories", "fats", "carbs", "protein"] as const).some((k) => i.food[k] === null || i.food[k] === undefined)).map((i) => i.food.name))];
   return (
-    <section className={`nut${card ? " card" : ""}`} aria-labelledby={id}>
-      <b className="nut-title" id={id}>{w("nutrition.nutrition")}</b>
+    <section className={`nut${card ? " card" : ""}`} {...(untitled === undefined ? { "aria-labelledby": id } : { "aria-label": `${w("nutrition.nutrition")}: ${untitled}` })}>
+      {untitled === undefined && <b className="nut-title" id={id}>{w("nutrition.nutrition")}</b>}
       <table>
         <thead><tr><th scope="col">{head}</th><th scope="col">1<i className="nut-0" aria-hidden="true">{point}0</i></th>{many && <th scope="col">{n % 1 === 0 ? n : fmt(n, 1)}<i className="nut-0" aria-hidden="true">{point}0</i></th>}<th scope="col">100 g</th>{day && <th scope="col">{w("letters.pctDay")}</th>}</tr></thead>
         <tbody>

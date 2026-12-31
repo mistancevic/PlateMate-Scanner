@@ -43,6 +43,12 @@ const oneList = { url: "https://example.com/bowl/", recipe: { title: "Skyr bowl"
     ok(h.length === 4 && /^Dough/.test(h[0]) && /^Filling/.test(h[1]) && /^For shaping and frying/.test(h[2]) && /^Glaze/.test(h[3]), "the read shows the recipe's four groups, in its order: " + h.join(" | "));
     ok(/^Dough 3 foods · [\d,]+ kcal · PD [\d.]+/.test(h[0]), "a group heading has its foods, kcal and PD, as on the plate: " + h[0]);
     ok((await page.locator(".in-card .pt-group").nth(3).locator(".row").count()) === 2, "each food sits under its own group");
+    // DT406 (0.4.41, AC7): each group ends with its total, and its table under it; By part is gone from the table
+    const tot = await page.locator(".in-card .pt-group").evaluateAll((l) => l.map((g) => { const x = g.querySelector(".pt-sum"), n = [...g.querySelectorAll(".row .row-num")].map((e) => parseFloat(e.textContent.replace(",", ""))).filter((v) => v); return [x?.textContent, x === null ? 0 : parseFloat(x.lastElementChild.textContent.replace(",", "")), n.reduce((a, b) => a + b, 0)]; }));
+    ok(tot.length === 4 && tot.every((x) => /^Total · PD [\d.,]+ g$/.test(String(x[0])) && x[1] > 0), "DT406 AC7: each group of a recipe from a link ends with its total: " + tot.map((x) => x.join(" / ")).join(" | "));
+    await page.locator(".in-card .pt-go").first().click(); await page.waitForTimeout(300);
+    ok(await page.locator(".in-card .pt-total .nut tbody tr").count() >= 5 && !/By part/.test(await page.locator(".in-card").innerText()), "DT406 AC7: Nutrition opens its table, and By part is gone");
+    await page.locator(".in-card .pt-go").first().click();
     ok(await page.locator(".in-card").getByRole("button", { name: "Save in My recipes" }).count() === 1, "the read still ends with its last step (changed by DT372: read on Recipes, Save in My recipes)");
     await page.locator(".in-card").getByRole("button", { name: "Cancel" }).click(); await page.waitForTimeout(400);
     await read(oneList);

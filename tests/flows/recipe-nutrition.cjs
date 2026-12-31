@@ -67,7 +67,8 @@ const cookie = { recipe: { title: "Choc chip cookie", source: "@christopherkaiyu
   ok(NU.order.join() === "weight,energy,fat,carbs,polyols,protein" || NU.order.join() === "weight,energy,fat,carbs,polyols,fibre,protein", `IM21, DT356 AC13: the EU order, with the sweetener's polyols (${NU.order})`);
   ok(NU.rows.polyols.slice(0, 3).join("|") === "of which polyols, g|5.0|40.0", `IM21: 40 g erythritol, 5 g a slice (${NU.rows.polyols.join(" ")})`);
   const nut = await text(page, ".nut");
-  ok(/By part, 1 slice/.test(nut) && /Base/.test(nut) && /Filling/.test(nut) && /Topping/.test(nut), "IM21: a line by part, for one slice, moved with the table");
+  // changed by DT406 (0.4.41): By part left the table; each part has its total in Foods, and its own table under it
+  ok(!/By part|Filling/.test(nut) && (await page.locator(".rq-foods .pt-total").count()) >= 3, "IM21, changed by DT406: no By part in the table; each part has its total in Foods");
   ok(!/The recipe says/.test(nut) && !/no value for/.test(nut) && /PD/.test(await text(page, ".rq-readout")), "RP2: PD in the readout above, not in the table; no recipe numbers when it gives none; nothing missing");
   await page.close();
 

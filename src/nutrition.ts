@@ -42,14 +42,3 @@ export function nutritionOf(list: Pick<Ingredient, "grams" | "food">[], servings
   const kcal = core.energy.miss.length ? 0 : core.energy.s, prot = core.protein.miss.length ? null : core.protein.s;
   return { rows, servings, grams, pd: kcal > 0 && prot !== null ? (100 * prot) / kcal : null, share: kcal > 0 && prot !== null ? Math.round((400 * prot) / kcal) : null };
 }
-// one serving's kcal, protein and PD for each part (IM21, By part)
-export function byPart(list: Pick<Ingredient, "grams" | "food" | "part">[], servings: number): { part: string; kcal: number; protein: number; pd: number | null }[] {
-  const out: { part: string; kcal: number; protein: number; pd: number | null }[] = [];
-  for (const i of list) {
-    if (!i.part || !(i.grams > 0)) continue;
-    let r = out.find((x) => x.part === i.part); if (!r) { r = { part: i.part, kcal: 0, protein: 0, pd: null }; out.push(r); }
-    r.kcal += ((i.food.calories ?? 0) * i.grams) / 100 / servings; r.protein += ((i.food.protein ?? 0) * i.grams) / 100 / servings;
-  }
-  for (const r of out) r.pd = r.kcal > 0 ? (100 * r.protein) / r.kcal : null;
-  return out;
-}

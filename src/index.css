@@ -1838,11 +1838,14 @@ section.past-meal .button-row.pm-actions > .pill.pill-small { min-height: 44px; 
 .nt-sub span { padding-left: 12px; color: var(--muted); font-size: var(--fs-label); }
 .nt-pd { background: var(--tint); border-radius: var(--r-control); padding: 8px 6px; border-bottom: none; margin-top: 6px; }
 .nt-pd span, .nt-pd b { color: var(--brand-text); font-weight: 900; }
-.nt-parts-box { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; column-gap: 8px; }
-.nt-parts-box > * { grid-column: 1 / -1; }
-.nt-parts-box > b { font-size: var(--fs-body); color: var(--ink); }
-.nt-parts { display: grid; grid-template-columns: 1fr 70px 76px 66px; grid-template-columns: subgrid; column-gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); color: var(--ink); }
-.nt-parts b { text-align: right; white-space: nowrap; }
+/* DT406 (0.4.41, Stories360): the total of a part in Foods, and the link that opens its Nutrition table */
+.pt-total { display: flex; flex-direction: column; }
+.pt-sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 6px; font-size: var(--fs-body); font-weight: 900; color: var(--ink); }
+.pt-sum b { font-weight: 900; } .pt-sum b + b { white-space: nowrap; }
+.pt-sum span { color: var(--muted); font-weight: 700; font-size: var(--fs-small); }
+.pt-go { all: unset; cursor: pointer; align-self: flex-end; display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 900; font-size: var(--fs-body); color: var(--brand-text); }
+.pt-go:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--r-tag); }
+.pt-total .nut { padding: 0 0 10px; }
 .nt-says { display: block; background: var(--close-soft); border-radius: var(--r-control); padding: 8px 10px; color: var(--close-text); font-weight: 700; font-size: var(--fs-label); line-height: 1.45; margin-top: 8px; }
 .nt-card > small.muted { margin-top: 8px; }
 /* Deleting a recipe (0.2.22, canvas board Parts02, IM22 to IM22c) */
