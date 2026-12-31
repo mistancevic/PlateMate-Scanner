@@ -49,7 +49,7 @@ y = t.row(y, 5, "The first time, with two different plans", "", [
 y = t.row(y, 6, "Sign out too early", "", [
   ("a", "e-1", "Menu", "new", "The warning of today. Now it also comes when my plan is not in the account yet.")], [])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1700")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One release, planned as 0.4.42.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One release, built as 0.4.42.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "1240")))
 write(t, sys.argv[1], "DT387 " + tk["title"],
   "One topic. Drawn on 31 December 2026 on main 0.4.41. Every picture is the real app on a test account. Checks: Full.",

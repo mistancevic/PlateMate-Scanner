@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.42",
     "0.4.41",
     "0.4.40",
     "0.4.39",
@@ -396,7 +397,7 @@
         "Drawn 27 December 2026 on main 0.4.27 (board Stories351). It takes in DT390 and DT399. Checks Full. No Go yet."
       ],
       "board": "Stories351",
-      "where": "Done",
+      "where": "Later and parked",
       "version": "0.4.28"
     },
     {
@@ -518,6 +519,24 @@
       "version": "0.4.27"
     },
     {
+      "id": "DT387",
+      "title": "The plan is kept in my account, not on one phone",
+      "epic": "plate",
+      "state": "done",
+      "story": "When I sign out, change phones or use a second one, I want my plan to be there, so that I do not plan my week again.",
+      "why": "Found while building B187, 20 December 2026: the plan is stored on the phone alone. A sign-out clears it, and a second phone has its own. The account gets only the day lines for the coach. Coach Milan, 31 December 2026, 18:16: Yes to the order with this ticket first (can someone lose data comes before everything).",
+      "open": [
+        "Go 31 December 2026, 21:18 (Coach Milan). Built as 0.4.42 (merge 857e8d3f71): src/planSync.ts (the rules), loadPlan and savePlan in src/cloud.ts (one document per day, private/plan-<date>), syncPlan in App.tsx; the clock and the calendar wait for the account's plan. The privacy notice names the plan. All 313 walkthroughs, 1,088 unit tests.",
+        "31 December 2026, 21:02 (Coach Milan: is this really going to solve it, did we miss something). Checked in the code; four cases added, AC13 to AC16: the clock and Google Calendar wait until the account's plan is read; a change the app makes by itself (refreshPlanned, settlePlan) never wins over mine; the day the clock counts from is the account's, not the phone's (chefmealan-clock-from starts again after Sign out); a meal a phone counted offline gives way to the plan's meal. 16 criteria.",
+        "Drawn 31 December 2026 on main 0.4.41 (Stories361); Coach Milan, 20:09, Draw, with six rules: one plan in the account; slot by slot; the same slot on both phones, the later change counts and the other meal is kept with the past meals; the first time two plans are put together, the phone opened first wins a slot; without a connection as today; no new screen and no question. No new words, no change of the product model. 12 criteria, checks Full with two phones on an account in memory, planned as 0.4.42. No Go yet.",
+        "What I ate is in the account, also the meals the clock counts (0.4.19). Two phones with two different plans each count their own meals in slots the other has open; with one plan in the account that ends.",
+        "Checks Full, with a test against an account in memory with two phones: it changes what is stored and the exchange with the account."
+      ],
+      "where": "Done",
+      "board": "Stories361",
+      "version": "0.4.42"
+    },
+    {
       "id": "DT406",
       "title": "The total of each part, and its Nutrition table",
       "epic": "cook",
@@ -636,23 +655,6 @@
       "where": "Done",
       "board": "Stories355",
       "version": "0.4.35"
-    },
-    {
-      "id": "DT387",
-      "title": "The plan is kept in my account, not on one phone",
-      "epic": "plate",
-      "state": "progress",
-      "story": "When I sign out, change phones or use a second one, I want my plan to be there, so that I do not plan my week again.",
-      "why": "Found while building B187, 20 December 2026: the plan is stored on the phone alone. A sign-out clears it, and a second phone has its own. The account gets only the day lines for the coach. Coach Milan, 31 December 2026, 18:16: Yes to the order with this ticket first (can someone lose data comes before everything).",
-      "open": [
-        "31 December 2026, 21:02 (Coach Milan: is this really going to solve it, did we miss something). Checked in the code; four cases added, AC13 to AC16: the clock and Google Calendar wait until the account's plan is read; a change the app makes by itself (refreshPlanned, settlePlan) never wins over mine; the day the clock counts from is the account's, not the phone's (chefmealan-clock-from starts again after Sign out); a meal a phone counted offline gives way to the plan's meal. 16 criteria.",
-        "Drawn 31 December 2026 on main 0.4.41 (Stories361); Coach Milan, 20:09, Draw, with six rules: one plan in the account; slot by slot; the same slot on both phones, the later change counts and the other meal is kept with the past meals; the first time two plans are put together, the phone opened first wins a slot; without a connection as today; no new screen and no question. No new words, no change of the product model. 12 criteria, checks Full with two phones on an account in memory, planned as 0.4.42. No Go yet.",
-        "What I ate is in the account, also the meals the clock counts (0.4.19). Two phones with two different plans each count their own meals in slots the other has open; with one plan in the account that ends.",
-        "Checks Full, with a test against an account in memory with two phones: it changes what is stored and the exchange with the account."
-      ],
-      "where": "In progress",
-      "step": "Waits for your Go",
-      "board": "Stories361"
     },
     {
       "id": "DT398",

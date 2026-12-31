@@ -2,7 +2,7 @@
  "id": "DT387",
  "title": "The plan is kept in my account, not on one phone",
  "short": "My plan is there after I sign out, and the same on every phone",
- "rel": "Drawn 31 December 2026. Planned as 0.4.42. Waits for your Go",
+ "rel": "Go 31 December 2026, 21:18. Built as 0.4.42, merged into main",
  "story": "When I sign out, change phones or use a second one, I want my plan to be there, so that I do not plan my week again.",
  "ac": [
   {
