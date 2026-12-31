@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.39",
     "0.4.38",
     "0.4.37",
     "0.4.36",
@@ -353,7 +354,7 @@
       "epic": "plate",
       "state": "done",
       "board": "Stories349",
-      "where": "Done",
+      "where": "Later and parked",
       "story": "When I change a recipe of mine, I want a correction to stay in it and another dish to become its own recipe, so that I have one Beef chili that is right, and the people with its link never find something else there.",
       "why": "Coach Milan, 25 December 2026, 08:12: when can a saved recipe be changed, when not, when is a new one created, especially a published one; 08:22: a missing pinch of salt is one thing, beef for soya another; once published, that's it?",
       "open": [
@@ -515,6 +516,38 @@
       "version": "0.4.27"
     },
     {
+      "id": "DT356",
+      "title": "A plate for more than one portion",
+      "epic": "plate",
+      "state": "done",
+      "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: he wanted 6 pieces and got 3, and could set 6 only in Recipe builder; red lines under the foods said each amount is over a portion, though it was food for several portions. | Coach Milan 27 November 2026, 16:01, on the DT312 board: we need to distinguish between the meal and the portion in the warning messages for the listed foods; on a plate I am creating, or with a recipe that came from another place, the message may be misleading. 16:08: yes, a ticket in Next. Found in main 0.3.200: the warnings (src/gates.ts, gateOn in src/screens/JourneyScreen.tsx) are off while the plate is a recipe as opened; any other plate is judged as one meal and the words say this meal with its grams (More than half of this meal's energy is fat: 58 percent, 30 g), also for a whole recipe I changed, a new dish that makes several servings (asked only at the end, It makes more than one), and a recipe from a member or a link once it is changed. The shares (fat, supplement protein, carbs) are the same for the whole and for one serving; the word meal, the grams and the size check (sizeOf, against one of my meals) are not. Proposed: the warning names what it judges, this recipe with its servings or my portion (nutrition rule N17), and a new dish can say on the Plate how many servings it makes. After DT312. Not drawn.",
+      "open": [
+        "Step 2 is 0.4.39 (merge 41666fbab1): components/NutritionTable.tsx and nutritionRows.ts, one table on the Plate, in Recipe builder and on my recipe's page. Checks Full, 310 of 310 walkthroughs, 1,067 unit tests. DT356 is done.",
+        "Go 30 December 2026, 23:16 (Coach Milan), both releases, with product model 3.16. Step 1 is 0.4.38 (merge dec2ccd017): plateFor and src/forMany.ts, the selector (components/Portions.tsx), 1 and All 6 in PdCard, one portion in the plan and in what I ate. Checks Full, 309 of 309 walkthroughs, 1,064 unit tests, an account in memory with two phones. Step 2, the one Nutrition table, is 0.4.39.",
+        "30 December 2026, 22:59, Coach Milan: Yes to two changes after a second look. Chef Mealan's sentence about 3 lunch portions stays, without the three buttons; the line about a food with no value goes. Two releases: 0.4.38 the portions, 0.4.39 the table. No Go yet.",
+        "30 December 2026, 22:21, Coach Milan: 2c and 3e do not match 5b. The full table stands in 2c, 3e, 6b and 6d; 5b is the case that a food has no value for saturates, sugars and salt, and one line says why.",
+        "30 December 2026, 22:14, Coach Milan: is the order of the labels the European one? Checked: Regulation (EU) 1169/2011, Annex XV. The weight moved above energy; the Plate takes the same rows as nutritionOf, with saturates, sugars, polyols and salt when every food has them. 14 criteria.",
+        "30 December 2026, 22:08, Coach Milan: 3e is different from 2c. Redrawn: one table with the same columns on every page, 1, 6, 100 g, % day; it fits at 360 px in three languages.",
+        "30 December 2026, 21:58, Coach Milan: no new message in the blue card (more than one lunch is off the board; DT407). The table's last line says that the letters look at every 100 kcal.",
+        "30 December 2026, 21:34, Coach Milan: whole numbers may differ from the label. Drawn: one decimal for fat to protein in every column, whole numbers for energy and weight, lined up at the decimal point.",
+        "30 December 2026, 21:31, Coach Milan: numbers aligned on the right, comparable by their digits. Drawn: whole numbers, no decimals in the table; less than half a gram says <1.",
+        "30 December 2026, 21:24, Coach Milan: the units are part of the row headings (Energy, kcal; Fat, g). Drawn in the table and in the blue card from 2 up.",
+        "30 December 2026, 21:20, Coach Milan: Portions is the heading of the table's first row, the columns are only 1, 6 and % day. Drawn; the weight has its own row.",
+        "30 December 2026, 21:07, Coach Milan: Per 100 kcal is a screen in the screen; the selector belongs on top of the PD block in Recipe builder too; the recipe page's Nutrition is the better view. Redrawn: one selector and one table on the Plate, in Recipe builder and on my recipe page; the table opens in the PD block, the letters stand before the names. 13 criteria.",
+        "30 December 2026, 20:54, Coach Milan: the selector at 1 and a line with 3 confuse; the PD block has the nutrition already. Redrawn: − 1 portion + at the top right of the PD block, two columns 1 and All 6 in the blue card, one more column in its table, no line with another number, nothing new under the foods. 11 criteria.",
+        "30 December 2026, 20:48, Coach Milan: no button to get to 1 portion, − and + are there. Shrink it to one portion goes away completely; the line This is food for about 3 lunch portions stays. 12 criteria.",
+        "30 December 2026, 20:23, Coach Milan: he was on the Plate to calculate PD and nutrition and switched to the recipe only because the portions and totals were there. Redrawn: Portions with − and + under the foods, the numbers for one and for all, Nutrition in place; one portion counts; a recipe is his choice and takes his number.",
+        "30 December 2026, 11:47, Coach Milan: the message takes much space, pushes the food list down, and − goes to 1, so the second button is not needed. Redrawn: the question stands in the Recipe block under the foods, 1 to 100, one action whose words follow the number; the red lines judge the amount divided by my number.",
+        "Drawn 30 December 2026 on main 0.4.36 (Stories358), Coach Milan, 09:29: Yes to the order. Over the foods Chef Mealan asks how many I make; Make a recipe puts all the food into the recipe with my number and leaves one portion on the Plate; the red lines judge one portion. Proposes product model 3.16 (row Table). 13 criteria, checks Full, planned as 0.4.38. No Go yet.",
+        "30 December 2026: his test came in as DT404 for an hour and is part of this ticket now; the number DT404 is not used again. Not drawn. No Go yet. The product model says the Plate is my portion and Makes belongs to a recipe (row Table), so this may change the model.",
+        "20 December 2026: after DT385 the two places answer half of it: Recipe builder holds a whole recipe, the Plate a meal. Draw it after DT385."
+      ],
+      "where": "Done",
+      "story": "When I put together food for several portions on the Plate, I want to say how many it makes and see the numbers for one and for all, so that I can calculate PD and nutrition without making a recipe.",
+      "board": "Stories358",
+      "version": "0.4.39"
+    },
+    {
       "id": "B190",
       "title": "No button writes over a planned meal",
       "epic": "trust",
@@ -564,37 +597,6 @@
       "where": "Done",
       "board": "Stories355",
       "version": "0.4.35"
-    },
-    {
-      "id": "DT356",
-      "title": "A plate for more than one portion",
-      "epic": "plate",
-      "state": "progress",
-      "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: he wanted 6 pieces and got 3, and could set 6 only in Recipe builder; red lines under the foods said each amount is over a portion, though it was food for several portions. | Coach Milan 27 November 2026, 16:01, on the DT312 board: we need to distinguish between the meal and the portion in the warning messages for the listed foods; on a plate I am creating, or with a recipe that came from another place, the message may be misleading. 16:08: yes, a ticket in Next. Found in main 0.3.200: the warnings (src/gates.ts, gateOn in src/screens/JourneyScreen.tsx) are off while the plate is a recipe as opened; any other plate is judged as one meal and the words say this meal with its grams (More than half of this meal's energy is fat: 58 percent, 30 g), also for a whole recipe I changed, a new dish that makes several servings (asked only at the end, It makes more than one), and a recipe from a member or a link once it is changed. The shares (fat, supplement protein, carbs) are the same for the whole and for one serving; the word meal, the grams and the size check (sizeOf, against one of my meals) are not. Proposed: the warning names what it judges, this recipe with its servings or my portion (nutrition rule N17), and a new dish can say on the Plate how many servings it makes. After DT312. Not drawn.",
-      "open": [
-        "Go 30 December 2026, 23:16 (Coach Milan), both releases, with product model 3.16. Step 1 is 0.4.38 (merge dec2ccd017): plateFor and src/forMany.ts, the selector (components/Portions.tsx), 1 and All 6 in PdCard, one portion in the plan and in what I ate. Checks Full, 309 of 309 walkthroughs, 1,064 unit tests, an account in memory with two phones. Step 2, the one Nutrition table, is 0.4.39.",
-        "30 December 2026, 22:59, Coach Milan: Yes to two changes after a second look. Chef Mealan's sentence about 3 lunch portions stays, without the three buttons; the line about a food with no value goes. Two releases: 0.4.38 the portions, 0.4.39 the table. No Go yet.",
-        "30 December 2026, 22:21, Coach Milan: 2c and 3e do not match 5b. The full table stands in 2c, 3e, 6b and 6d; 5b is the case that a food has no value for saturates, sugars and salt, and one line says why.",
-        "30 December 2026, 22:14, Coach Milan: is the order of the labels the European one? Checked: Regulation (EU) 1169/2011, Annex XV. The weight moved above energy; the Plate takes the same rows as nutritionOf, with saturates, sugars, polyols and salt when every food has them. 14 criteria.",
-        "30 December 2026, 22:08, Coach Milan: 3e is different from 2c. Redrawn: one table with the same columns on every page, 1, 6, 100 g, % day; it fits at 360 px in three languages.",
-        "30 December 2026, 21:58, Coach Milan: no new message in the blue card (more than one lunch is off the board; DT407). The table's last line says that the letters look at every 100 kcal.",
-        "30 December 2026, 21:34, Coach Milan: whole numbers may differ from the label. Drawn: one decimal for fat to protein in every column, whole numbers for energy and weight, lined up at the decimal point.",
-        "30 December 2026, 21:31, Coach Milan: numbers aligned on the right, comparable by their digits. Drawn: whole numbers, no decimals in the table; less than half a gram says <1.",
-        "30 December 2026, 21:24, Coach Milan: the units are part of the row headings (Energy, kcal; Fat, g). Drawn in the table and in the blue card from 2 up.",
-        "30 December 2026, 21:20, Coach Milan: Portions is the heading of the table's first row, the columns are only 1, 6 and % day. Drawn; the weight has its own row.",
-        "30 December 2026, 21:07, Coach Milan: Per 100 kcal is a screen in the screen; the selector belongs on top of the PD block in Recipe builder too; the recipe page's Nutrition is the better view. Redrawn: one selector and one table on the Plate, in Recipe builder and on my recipe page; the table opens in the PD block, the letters stand before the names. 13 criteria.",
-        "30 December 2026, 20:54, Coach Milan: the selector at 1 and a line with 3 confuse; the PD block has the nutrition already. Redrawn: − 1 portion + at the top right of the PD block, two columns 1 and All 6 in the blue card, one more column in its table, no line with another number, nothing new under the foods. 11 criteria.",
-        "30 December 2026, 20:48, Coach Milan: no button to get to 1 portion, − and + are there. Shrink it to one portion goes away completely; the line This is food for about 3 lunch portions stays. 12 criteria.",
-        "30 December 2026, 20:23, Coach Milan: he was on the Plate to calculate PD and nutrition and switched to the recipe only because the portions and totals were there. Redrawn: Portions with − and + under the foods, the numbers for one and for all, Nutrition in place; one portion counts; a recipe is his choice and takes his number.",
-        "30 December 2026, 11:47, Coach Milan: the message takes much space, pushes the food list down, and − goes to 1, so the second button is not needed. Redrawn: the question stands in the Recipe block under the foods, 1 to 100, one action whose words follow the number; the red lines judge the amount divided by my number.",
-        "Drawn 30 December 2026 on main 0.4.36 (Stories358), Coach Milan, 09:29: Yes to the order. Over the foods Chef Mealan asks how many I make; Make a recipe puts all the food into the recipe with my number and leaves one portion on the Plate; the red lines judge one portion. Proposes product model 3.16 (row Table). 13 criteria, checks Full, planned as 0.4.38. No Go yet.",
-        "30 December 2026: his test came in as DT404 for an hour and is part of this ticket now; the number DT404 is not used again. Not drawn. No Go yet. The product model says the Plate is my portion and Makes belongs to a recipe (row Table), so this may change the model.",
-        "20 December 2026: after DT385 the two places answer half of it: Recipe builder holds a whole recipe, the Plate a meal. Draw it after DT385."
-      ],
-      "where": "In progress",
-      "story": "When I put together food for several portions on the Plate, I want to say how many it makes and see the numbers for one and for all, so that I can calculate PD and nutrition without making a recipe.",
-      "step": "Step 1 merged, 0.4.38. Step 2, the table, is being built",
-      "board": "Stories358"
     },
     {
       "id": "DT405",
