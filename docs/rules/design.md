@@ -38,6 +38,8 @@ D17. A message of Chef Mealan that I can close is one component, ChefLine (src/c
 
 D18. The ✕ of a meal's card stands in its top right corner, 44 px, beside the time. The line of numbers has the full width under it, and a long name breaks before the ✕. One card on Today, in the Plan and in the sheet Plan it. A card with no ✕, such as an open slot, keeps its arrow. (Until 0.4.35 the ✕ stood in the middle and broke the line of numbers: DT375, Coach Milan, Go 30 December 2026, 07:28, Stories356.) Guarded: dt375-cook-a-planned-meal.cjs.
 
+D19. All messages of Chef Mealan have one look, the white card. The kind of message decides its place. 1. Something is not on the screen any more, such as my plate from before that is in Recipes now: right under the name, above the photo. 2. About what I look at, such as a food I changed: beside it. 3. A question: where I tapped. 4. Something went wrong, or is done: the bar at the top, which is no card of his and keeps its own look. (Until 0.4.39 the message about the plate before had two places, under the name or under the Plan: DT405, Coach Milan, Go 31 December 2026, 09:26, Stories359.) Guarded: dt405-plate-before.cjs.
+
 D10. A button is 44 px high or more, and says what the tap does.
 
 D11. The chef's hat marks what Chef Mealan does himself: Fit to my target, Find ideas.
