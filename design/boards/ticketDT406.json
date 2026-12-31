@@ -13,7 +13,7 @@
   {
    "id": "AC2",
    "title": "One look",
-   "text": "Given By part, when I read it, then it looks like the table above it: the units stand in the headings, the columns hold only numbers, and they line up on the right (1c)"
+   "text": "Given By part, when I read it, then it looks like the table above it: the headings stand on one line with their units, the columns hold only numbers, and they line up on the right (1c)"
   },
   {
    "id": "AC3",
@@ -38,7 +38,7 @@
   {
    "id": "AC7",
    "title": "Languages",
-   "text": "Given Deutsch or Srpski at 360 px, when I read By part, then nothing is cut (5a, 6a)"
+   "text": "Given Deutsch or Srpski at 360 px, when I read By part, then nothing is cut and the headings stay on one line; a long name of a part may take two lines (5a, 6a)"
   }
  ],
  "checks": "Light: unit tests, the build, a new walkthrough for AC1 to AC7, the walkthroughs that read the Nutrition table of a recipe, and the German sweep for the new line. Nothing stored changes.",

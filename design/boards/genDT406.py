@@ -15,7 +15,7 @@ t.card(tk["title"], [
   ("Topic", "One topic: the weight of each part in By part."),
   ("The request", "Coach Milan, 30 December, 07:53, after a test with his Creme and Berliner: the grams are the only thing missing on the card."),
   ("Story", tk["story"]),
-  ("What I propose", "<b>A column Weight, g, before kcal.</b> It is bold, because it is the number I need at the scale.<br><b>The look of the table above:</b> the units stand in the headings, the columns hold only numbers. Four columns fit this way, also in Deutsch at 360 px."),
+  ("What I propose", "<b>A column Weight, g, before kcal.</b> It is bold, because it is the number I need at the scale.<br><b>The look of the table above:</b> the headings stand on one line with their units, the columns hold only numbers. Four columns fit this way, also in Deutsch at 360 px."),
   ("Foods with no part", "Today they are missing in By part, so the parts do not add up to one serving (2a). Now they have a last row, <b>Other</b> (2b). Foods has this word already."),
   ("Before cooking", "The app knows the grams from Foods. A baked Berliner weighs less than its dough. So one line says it: weigh the dough before baking. The cream is not cooked, its grams fit at any time."),
   ("Where", "Everywhere By part is today: my recipe, a recipe from my coach, a member's recipe. It is one block."),
@@ -40,9 +40,9 @@ y = t.row(y, 4, "A recipe from my coach", "", [
   ("a", "w-4", "By part today", "now", "The table above is the old one, as before."),
   ("b", "n-4", "By part", "new", "The same block as in my recipe.")], [])
 y = t.band(y, "Languages: a small phone, 360 px", N)
-ROW = y; y = t.row(y, 5, "Deutsch", "", [("a", "n-de", "Nach Teil", "new", "Nothing is cut.")], [])
+ROW = y; y = t.row(y, 5, "Deutsch", "", [("a", "n-de", "Nach Teil", "new", "The headings stay on one line. A long name of a part takes two.")], [])
 D = t.X(2) - t.X(0); GN.SX += D
-y = max(y, t.row(ROW, 6, "Srpski", "", [("a", "n-sr", "Po delu", "new", "Nothing is cut.")], [])); GN.SX -= D
+y = max(y, t.row(ROW, 6, "Srpski", "", [("a", "n-sr", "Po delu", "new", "The same in Srpski.")], [])); GN.SX -= D
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1300")) + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One small release, planned as 0.4.41.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "620")))
