@@ -2,7 +2,7 @@
  "id": "DT356",
  "title": "A plate for more than one portion",
  "short": "I say how many portions on the Plate, and see the numbers for one and for all",
- "rel": "For your Go. Two releases: 0.4.38 the portions, 0.4.39 the table",
+ "rel": "Go 30 December 2026, 23:16. Two releases: 0.4.38 the portions, merged into main; 0.4.39 the table, being built",
  "story": "When I put together food for several portions on the Plate, I want to say how many it makes and see the numbers for one and for all, so that I can calculate PD and nutrition without making a recipe.",
  "ac": [
   {
