@@ -47,7 +47,7 @@ ROW = y; y = t.row(y, 6, "Deutsch", "", [("a", "n-de", "Lebensmittel", "new", "N
 GN.SX += D
 y = max(y, t.row(ROW, 7, "Srpski", "", [("a", "n-sr", "Namirnice", "new", "Nothing is cut.")], [])); GN.SX -= D
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1300")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One small release, planned as 0.4.41.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One small release, built as 0.4.41.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "760")))
 write(t, sys.argv[1], "DT406 " + tk["title"],
   "One topic. Drawn on 31 December 2026 on main 0.4.40. Every picture is the real app; what is new is set in. Checks: Middle.",

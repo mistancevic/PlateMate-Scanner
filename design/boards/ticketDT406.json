@@ -2,7 +2,7 @@
  "id": "DT406",
  "title": "The total of each part, and its Nutrition table",
  "short": "Each part in Foods ends with its total; a link opens the regular Nutrition table for that part",
- "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.41",
+ "rel": "Go 31 December 2026, 15:31. Built as 0.4.41, merged into main",
  "story": "When I read or cook a recipe with parts, I want the total of each part where its foods are, and its Nutrition table one tap away, so that I can weigh a part, and see which one to make bigger or smaller.",
  "ac": [
   {

@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.41",
     "0.4.40",
     "0.4.39",
     "0.4.38",
@@ -512,9 +513,25 @@
         "Words: Srpski and German for the slot tag, as on the Plan block.",
         "DT385 draws the Plate as 0.4.19 has it, Draft included; DT390 had the tag Draft of a recipe in My recipes, a different word in a different place."
       ],
-      "where": "Done",
+      "where": "Later and parked",
       "board": "Stories350",
       "version": "0.4.27"
+    },
+    {
+      "id": "DT406",
+      "title": "The total of each part, and its Nutrition table",
+      "epic": "cook",
+      "state": "done",
+      "where": "Done",
+      "story": "When I read or cook a recipe with parts, I want the total of each part where its foods are, and its Nutrition table one tap away, so that I can weigh a part, and see which one to make bigger or smaller.",
+      "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: that is the only thing missing on the card (his Creme and Berliner).",
+      "open": [
+        "Go 31 December 2026, 15:31 (Coach Milan). Built as 0.4.41 (merge 8d490870d2): src/components/PartTotal.tsx, partGroups and partSum in src/parts.ts, on a recipe's page, a member's recipe and a recipe read from a link; By part is gone from NutritionCard. One more sentence in rule D16. 156 walkthroughs, 1,071 unit tests.",
+        "Drawn 31 December 2026 on main 0.4.40 (Stories360), redrawn until 15:06. His words: it is in conflict with the design of the regular nutrition table; move it from there, put it into parts, a link in total opens the table. So By part leaves the Nutrition table; in Foods each part ends with Total, its PD and its weight, and the link Nutrition opens the same NutritionTable for that part. The title was Grams in By part. No new words. 8 criteria, checks Middle, planned as 0.4.41. No Go yet.",
+        "Components: RecipePage (rq-foods), Members, RecipeIn, NutritionTable; partsBox in NutritionCard and byPart in src/nutrition.ts go."
+      ],
+      "board": "Stories360",
+      "version": "0.4.41"
     },
     {
       "id": "DT405",
@@ -619,21 +636,6 @@
       "where": "Done",
       "board": "Stories355",
       "version": "0.4.35"
-    },
-    {
-      "id": "DT406",
-      "title": "The total of each part, and its Nutrition table",
-      "epic": "cook",
-      "state": "progress",
-      "where": "In progress",
-      "story": "When I read or cook a recipe with parts, I want the total of each part where its foods are, and its Nutrition table one tap away, so that I can weigh a part, and see which one to make bigger or smaller.",
-      "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: that is the only thing missing on the card (his Creme and Berliner).",
-      "open": [
-        "Drawn 31 December 2026 on main 0.4.40 (Stories360), redrawn until 15:06. His words: it is in conflict with the design of the regular nutrition table; move it from there, put it into parts, a link in total opens the table. So By part leaves the Nutrition table; in Foods each part ends with Total, its PD and its weight, and the link Nutrition opens the same NutritionTable for that part. The title was Grams in By part. No new words. 8 criteria, checks Middle, planned as 0.4.41. No Go yet.",
-        "Components: RecipePage (rq-foods), Members, RecipeIn, NutritionTable; partsBox in NutritionCard and byPart in src/nutrition.ts go."
-      ],
-      "step": "Waits for your Go",
-      "board": "Stories360"
     },
     {
       "id": "DT407",
