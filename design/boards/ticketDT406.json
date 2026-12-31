@@ -1,9 +1,9 @@
 {
  "id": "DT406",
  "title": "Grams in By part",
- "short": "What each part brings to one serving: its PD, and its weight, kcal and protein",
+ "short": "What each part brings: its PD, and its weight, kcal and protein, for 1 and for the whole recipe",
  "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.41",
- "story": "When I read the Nutrition table of a recipe with parts, I want to see what each part brings to one serving, its weight included, so that I know which part to make bigger or smaller, and can weigh it.",
+ "story": "When I read the Nutrition table of a recipe with parts, I want to see what each part brings, for one serving and for the whole recipe, its weight included, so that I know which part to make bigger or smaller, and can weigh it.",
  "ac": [
   {
    "id": "AC1",
@@ -12,18 +12,18 @@
   },
   {
    "id": "AC2",
-   "title": "The weight",
-   "text": "Given a part in the list, when I read the small line under its name, then the weight for one serving stands first, before kcal and protein (1c)"
+   "title": "1 and all",
+   "text": "Given a recipe for 6, when I read a part, then its weight, energy and protein stand under its name in two columns, for 1 serving and for all 6 (1c)"
   },
   {
    "id": "AC3",
    "title": "Foods with no part",
-   "text": "Given a food that is in no part, when I read By part, then the last part is Other, and the weights add up to one serving, give or take rounding (2b)"
+   "text": "Given a food that is in no part, when I read By part, then the last part is Other, and the weights of the parts add up to the weight in the table above, give or take rounding (2b)"
   },
   {
    "id": "AC4",
    "title": "One portion",
-   "text": "Given a recipe for one portion, when I read By part, then the weights are those of the whole recipe (3b)"
+   "text": "Given a recipe for one portion, when I read By part, then there is one column, the whole recipe (3b)"
   },
   {
    "id": "AC5",
@@ -48,9 +48,9 @@
   "A recipe with no parts has no By part, as today."
  ],
  "details": [
-  "The weight is the sum of the grams in Foods, divided by the servings, in whole grams. No new number is stored.",
-  "In the example, one serving is 137 g: 87 g dough and 50 g cream.",
+  "All: the sum of the foods of a part. 1: that sum divided by the servings. There is no selection; both follow the count of servings in Recipe builder. No new number is stored.",
+  "In the example the dough is 520 g for 6 and 87 g for 1, the cream 300 g and 50 g.",
   "Today a food with no part is missing in By part. In 2a the icing sugar, 12 kcal, is nowhere.",
-  "The table with columns goes: its headings broke, and more numbers would not fit (Coach Milan, 31 December, 12:45 to 13:16)."
+  "Tried and not taken (31 December, 12:45 to 14:59): all parts in one table with columns, the weight on the right, the sum in Foods."
  ]
 }
