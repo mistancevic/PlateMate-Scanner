@@ -624,18 +624,16 @@
       "id": "DT406",
       "title": "Grams in By part",
       "epic": "cook",
-      "state": "next",
-      "where": "Brainstorm",
+      "state": "progress",
+      "where": "In progress",
       "story": "When I read the Nutrition card of a recipe with parts, I want the grams of each part for one serving, so that I can weigh a serving.",
       "why": "Coach Milan, 30 December 2026, 07:53, after a test on his phone: that is the only thing missing on the card (his Creme and Berliner).",
-      "ask": "Should the grams stand in a column of their own, before kcal?",
-      "askOpen": [
-        "byPart in src/nutrition.ts already goes through the grams; only the column is missing.",
-        "At 360 px four columns must fit beside the part's name, in German too."
-      ],
       "open": [
-        "Not drawn. No Go yet. Small, checks Light."
-      ]
+        "Drawn 31 December 2026 on main 0.4.40 (Stories360), at his word Draw, 12:38. A column Weight, g before kcal; units in the headings, the look of the Nutrition table above it; the foods with no part get a row Other, so the parts add up to the serving; one new line, The weight is before cooking, as in Foods. 7 criteria, checks Light with the German sweep, planned as 0.4.41. No Go yet.",
+        "Components: NutritionCard (partsBox), byPart in src/nutrition.ts."
+      ],
+      "step": "Waits for your Go",
+      "board": "Stories360"
     },
     {
       "id": "DT407",

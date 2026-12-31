@@ -100,7 +100,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - 0.4.40 (DT405), merge 3bed687afa, under the Go of 31 December, 09:26. The message about the plate that was there stands right under the name, above the photo, in every case. Its white card, its words, its size (145 px) and its buttons are as before. With a photo it starts at 187 px instead of 572 px, so its button is on the screen.
 - New design rule D19: all messages of Chef Mealan have one look, the white card; the kind of message decides its place (docs/rules/design.md). Dark blue, light green and a blue frame were tried on the board and not taken.
 - Nothing stored changed, no new words. All 311 of 311 walkthroughs (6,807 checks), 1,067 unit tests. This is the last full run.
-- Next: DT406 (By part grams; By part stands in the table's end now), DT407 in Brainstorm, B185, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last.
+- Next: DT406 (drawn 31 December, Stories360, page In progress, waits for his Go, planned as 0.4.41; By part grams; By part stands in the table's end now), DT407 in Brainstorm, B185, DT384 (board Stories339, drawn on 0.4.16: check it first), DT396 last.
 
 ## State, 31 December 2026, 04:31 (DT356 is done: 0.4.39 is merged into main)
 

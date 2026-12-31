@@ -1,0 +1,55 @@
+{
+ "id": "DT406",
+ "title": "Grams in By part",
+ "short": "The weight of each part for one serving, so I can weigh it",
+ "rel": "Drawn 31 December 2026. Waits for your Go. Planned as 0.4.41",
+ "story": "When I read the Nutrition card of a recipe with parts, I want the grams of each part for one serving, so that I can weigh a serving.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "The weight",
+   "text": "Given a recipe with two parts or more, when I open its Nutrition table, then By part shows the weight of each part for one serving, before kcal (1c)"
+  },
+  {
+   "id": "AC2",
+   "title": "One look",
+   "text": "Given By part, when I read it, then it looks like the table above it: the units stand in the headings, the columns hold only numbers, and they line up on the right (1c)"
+  },
+  {
+   "id": "AC3",
+   "title": "Foods with no part",
+   "text": "Given a food that is in no part, when I read By part, then a last row says Other, and the weights add up to one serving, give or take rounding (2b)"
+  },
+  {
+   "id": "AC4",
+   "title": "One portion",
+   "text": "Given a recipe for one portion, when I read By part, then the weights are those of the whole recipe (3b)"
+  },
+  {
+   "id": "AC5",
+   "title": "Recipes from others",
+   "text": "Given a recipe from my coach or a member, when I read its Nutrition table, then By part is the same block (4b)"
+  },
+  {
+   "id": "AC6",
+   "title": "Before cooking",
+   "text": "Given By part, when I read it, then one line under it says that the weight is before cooking (1c)"
+  },
+  {
+   "id": "AC7",
+   "title": "Languages",
+   "text": "Given Deutsch or Srpski at 360 px, when I read By part, then nothing is cut (5a, 6a)"
+  }
+ ],
+ "checks": "Light: unit tests, the build, a new walkthrough for AC1 to AC7, the walkthroughs that read the Nutrition table of a recipe, and the German sweep for the new line. Nothing stored changes.",
+ "unchanged": [
+  "kcal, protein and PD of each part.",
+  "The Nutrition table above, the PD card, Foods and Steps.",
+  "A recipe with no parts has no By part, as today."
+ ],
+ "details": [
+  "The weight is the sum of the grams in Foods, divided by the servings. No new number is stored.",
+  "In the example, one serving is 137 g: 87 g dough and 50 g cream.",
+  "Today a food with no part is missing in By part. In 2a the icing sugar, 12 kcal, is nowhere."
+ ]
+}
