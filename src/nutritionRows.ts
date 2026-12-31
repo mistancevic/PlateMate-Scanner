@@ -13,10 +13,11 @@ export function tableRows(items: Ingredient[], n: number, day: { kcal: number; p
   const dayOf: Record<string, number | undefined> = day ? { energy: day.kcal, fat: day.fats, carbs: day.carbs, fibre: (FIBRE_PER_1000_KCAL * day.kcal) / 1000, protein: day.protein } : {};
   const rows: TableRow[] = [{ key: "weight", name: w("letters.weight"), unit: "g", sub: false, whole: true, one: t.grams / n, all: t.grams, per100: 100, day: null },
     ...t.rows.map((r): TableRow => ({ key: r.key, name: NAME[r.key] ? w(NAME[r.key]) : r.label, unit: r.unit, sub: r.sub, whole: r.unit === "kcal", one: r.serving, all: r.all, per100: r.per100, day: share(r.serving, dayOf[r.key]) }))];
-  // fibre is voluntary on a label. When some foods have no value the Plate says what the others give, at least that much
-  if (!rows.some((r) => r.key === "fibre") && a.fiberKnown !== undefined && a.fiberKnown !== null && a.fiberMissing?.length && a.fiberMissing.length < items.length) {
-    const g = a.fiberKnown, i = rows.findIndex((r) => r.key === "protein");
-    rows.splice(i, 0, { key: "fibre", name: w(NAME.fibre), unit: "g", sub: false, whole: false, one: g / n, all: g, per100: (100 * g) / t.grams, day: share(g / n, dayOf.fibre), atLeast: true });
+  // fibre is voluntary on a label. A food with none by nature (olive oil, src/fibre0.ts) counts as 0; when other foods have no value the
+  // table says what the rest give, at least that much
+  if (!rows.some((r) => r.key === "fibre")) {
+    const all = a.fiber ?? null, g = all ?? (a.fiberMissing?.length && a.fiberMissing.length < items.length ? a.fiberKnown ?? null : null);
+    if (g !== null) rows.splice(rows.findIndex((r) => r.key === "protein"), 0, { key: "fibre", name: w(NAME.fibre), unit: "g", sub: false, whole: false, one: g / n, all: g, per100: (100 * g) / t.grams, day: share(g / n, dayOf.fibre), ...(all === null ? { atLeast: true as const } : {}) });
   }
   return rows;
 }

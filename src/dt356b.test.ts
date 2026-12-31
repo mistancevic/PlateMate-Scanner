@@ -20,5 +20,7 @@ test("DT356: a food with no fibre value: at least what the others give; no food 
   const r = tableRows([f("a", 100), f("b", 100, { fiber: null })], 2, day).find((x) => x.key === "fibre")!; assert.equal(r.atLeast, true); assert.equal(r.all, 3); assert.equal(r.one, 1.5);
   assert.equal(tableRows([f("b", 100, { fiber: null })], 1, day).some((x) => x.key === "fibre"), false);
   assert.equal(tableRows([f("a", 100), f("b", 100, { protein: null })], 1, day).find((x) => x.key === "protein")!.one, null);
+  // olive oil has no value on its pack and none by nature: the row stands, whole
+  const o = tableRows([f("a", 100), f("oil", 10, { name: "Olive oil", fiber: null, calories: 884, fats: 100, carbs: 0, protein: 0 })], 1, day).find((x) => x.key === "fibre")!; assert.equal(o.atLeast, undefined); assert.equal(o.all, 3);
   assert.deepEqual(tableRows([], 1, day), []);
 });
