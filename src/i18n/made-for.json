@@ -695,7 +695,6 @@
     "screen.make.keepThem": {"en":"Keep them","area":"The Plate","where":"The Plate"},
     "screen.make.changeTheSteps": {"en":"Change the steps","area":"The Plate","where":"The Plate"},
     "screen.make.writeMyOwn": {"en":"Write my own","area":"The Plate","where":"The Plate"},
-    "screen.make.shrinkItToOnePortion": {"en":"Shrink it to one portion","area":"The Plate","where":"The Plate"},
     "screen.make.readingYourPlate": {"en":"Reading your plate.","area":"The Plate","where":"The Plate"},
     "screen.make.tryAgain": {"en":"Try again","area":"The Plate","where":"The Plate"},
     "screen.make.theDishWonTHold": {"en":"The dish won't hold","area":"The Plate","where":"The Plate"},
@@ -2009,7 +2008,6 @@
     "screen.plate.todayLow": {"en":"today","area":"The Plate","where":"The Plate"},
     "screen.plate.notYet": {"en":"not a {meal} yet","area":"The Plate","where":"The Plate"},
     "screen.plate.alreadyAbout": {"en":"Your plate is already about {n} {meal} portions: {kcal} kcal of {lo} to {hi}. Nothing can be added to make it one.","area":"The Plate","where":"The Plate"},
-    "screen.plate.makeItN": {"en":"Make it {n} portion|Make it {n} portions","area":"The Plate","where":"The Plate"},
     "screen.plate.couldNotRead": {"en":"Chef Mealan could not read your plate.","area":"The Plate","where":"The Plate"},
     "screen.plate.mealAbout": {"en":"{meal} is about {kcal} kcal","area":"The Plate","where":"The Plate"},
     "screen.plate.ofYour": {"en":" of your {kcal}","area":"The Plate","where":"The Plate"},
@@ -3333,9 +3331,6 @@
     "screen.plate.hereQuickFit": {"en":"Here is the quick fit.","area":"The Plate","where":"The Plate","release":"0.3.101"},
     "screen.plate.gOnThePlate": {"en":"{grams} g {food} on the plate.","area":"The Plate","where":"The Plate","release":"0.3.101"},
     "screen.plate.askNoCooking": {"en":"Ask Chef Mealan for a plate without cooking","area":"The Plate","where":"The Plate","release":"0.3.101"},
-    "screen.plate.makesPortionsTwo": {"en":"{name} makes {n} portions. One is on the plate; the other is tomorrow's {meal} on Plan.","area":"The Plate","where":"The Plate","release":"0.3.101"},
-    "screen.plate.makesPortions": {"en":"{name} makes {n} portions. One is on the plate; the next is tomorrow's {meal} on Plan.","area":"The Plate","where":"The Plate","release":"0.3.101"},
-    "screen.plate.shrunk": {"en":"Shrunk to one {meal}: {kcal} kcal.","area":"The Plate","where":"The Plate","release":"0.3.101"},
     "screen.plate.planningSlot": {"en":"Planning {slot}","area":"The Plate","where":"The Plate","release":"0.3.101"},
     "screen.plate.addingSlot": {"en":"Adding {slot}","area":"The Plate","where":"The Plate","release":"0.3.101"},
     "screen.plate.backToAmounts": {"en":"Back to the amounts","area":"The Plate","where":"The Plate","release":"0.3.101"},
@@ -5937,7 +5932,6 @@
     "screen.rbuild.makesN": {"en":"Makes {n} {unit}","area":"Words used across the app","where":"Across the app","release":"0.4.20"},
     "screen.rbuild.chefCount": {"en":"Chef Mealan's count, from the foods","area":"Words used across the app","where":"Across the app","release":"0.4.20"},
     "screen.rbuild.yourCount": {"en":"Your count","area":"Words used across the app","where":"Across the app","release":"0.4.20"},
-    "screen.rbuild.changeMakes": {"en":"Change how many it makes","area":"Words used across the app","where":"Across the app","release":"0.4.20"},
     "screen.rbuild.inThisRecipe": {"en":"In this recipe","area":"Words used across the app","where":"Across the app","release":"0.4.20"},
     "screen.rbuild.foodsGoHere": {"en":"Your foods go here.","area":"Words used across the app","where":"Across the app","release":"0.4.20"},
     "screen.rbuild.stepsGoHere": {"en":"Your steps go here.","area":"Words used across the app","where":"Across the app","release":"0.4.20"},
@@ -6053,6 +6047,11 @@
     "screen.plate.recipeStays": {"en":"Change what you like, for this meal only. The recipe stays as it is.","area":"The Plate","where":"The Plate","release":"0.4.34"},
     "screen.today.cooked": {"en":"Cooked","area":"Today","where":"Today","release":"0.4.36"},
     "screen.recipe.prepareIt": {"en":"Prepare it","area":"Recipes","where":"Recipes","release":"0.4.36"},
-    "screen.plate.makesPortionsKept": {"en":"{name} makes {n} portions. One is on the plate. Tomorrow's {meal} has {title} already, and it stays.","area":"The Plate","where":"The Plate","release":"0.4.37"}
+    "screen.plate.allPortions": {"en":"All {n}|All {n}","area":"The Plate","where":"The Plate","release":"0.4.38"},
+    "screen.plate.howManyPortions": {"en":"How many portions","area":"The Plate","where":"The Plate","release":"0.4.38"},
+    "screen.plate.onePortionLess": {"en":"One portion less","area":"The Plate","where":"The Plate","release":"0.4.38"},
+    "screen.plate.onePortionMore": {"en":"One portion more","area":"The Plate","where":"The Plate","release":"0.4.38"},
+    "screen.plate.forNOver": {"en":"{grams} g for {n} is {each} g each. A portion of {food} is {min} to {max} g.","area":"The Plate","where":"The Plate","release":"0.4.38"},
+    "screen.plate.forNOverMeal": {"en":"{grams} g for {n} is {each} g each. Your meal's portion of {food} is {min} to {max} g.","area":"The Plate","where":"The Plate","release":"0.4.38"}
   }
 }

@@ -137,8 +137,14 @@ function portionOfMeal(f: Food): Portion {
   return { min, max, note: "" };
 }
 // the line under a food outside its portion: 150 g is 3 bars. One bar is 50 g. / 158 g is over a portion of yeast, 3 to 10 g. A dough uses 5 to 10 g.
-export function portionLine(f: Food, grams: number, scale = 1): string | null {
+// DT356 (0.4.38, AC5): n: the amount is for that many portions, so each one gets grams / n. Over a portion for each it says so with
+// both amounts; there is no line for under, because the food for several is still being put together
+export function portionLine(f: Food, grams: number, scale = 1, n = 1): string | null {
   const p = portionOf(f, scale);
+  if (n > 1) {
+    const each = grams / n; if (each <= p.max) return null;
+    return w(p.scaled ? "plate.forNOverMeal" : "plate.forNOver", { grams: Math.round(grams), n, each: Math.round(each), food: (l) => (l === "en" ? f.name.split(",")[0].trim().toLowerCase() : foodNameIn(l, f).split(",")[0].trim()), min: Math.round(p.min), max: Math.round(p.max) });
+  }
   if (grams <= p.max && grams >= p.min) return null;
   const short = f.name.split(",")[0].trim().toLowerCase();
   if (grams > p.max && p.piece) { const n = Math.round(grams / p.piece.grams); return `${f.serving && f.serving.grams > 0 ? wn("plate.gIsServings", n, { grams: Math.round(grams), serving: p.piece.name }) : wn("plate.gIsBars", n, { grams: Math.round(grams) })} ${p.note}`.trim(); }

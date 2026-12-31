@@ -43,15 +43,15 @@ seed.meals = [{ id: "sarma", title: "Sarma", savedAt: "2026-10-01T08:00:00Z", po
   // Edit recipe: Makes 8 sarma
   await page.locator("nav button").filter({ hasText: "Recipes" }).click(); await page.waitForTimeout(700);
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);
-  const E = require("./edit-on-plate.cjs");
+  const E = require("./edit-on-plate.cjs"), PO = require("./portions.cjs"); // changed by DT356 (0.4.38): the selector took the place of Makes with its pen
   await E.edit(page);
-  ok(/\/recipe-builder/.test(page.url()) && /Makes \d+ .*Chef Mealan's count/.test(await txt(".rb-makes")) && await page.locator(".rb-makes-pen").count() === 1, "Edit recipe opens Recipe builder, which says what it makes, with a pen: " + await txt(".rb-makes"));
+  ok(/\/recipe-builder/.test(page.url()) && /^\d+ serving.*Chef Mealan's count/.test(await PO.says(page)), "Edit recipe opens Recipe builder, which says what it makes, with − and +: " + await PO.says(page));
   // Changed by story DT81 (Milan 23 October 15:51): the search finds foods without a label, words in any order
   await E.swipe(page, "Rice", -120);
   await page.locator(".sheet .rq-find input").fill("raw rice"); await page.waitForTimeout(300);
   ok(await page.locator(".sheet .rq-find-row", { hasText: "Rice, white, raw" }).count() === 1 && /a food without a label/.test(await txt(".sheet .rq-find")), "the search: raw rice finds Rice, white, raw, a food without a label");
   await page.locator(".sheet").getByRole("button", { name: "Close the search" }).click(); await page.waitForTimeout(300);
-  await page.locator(".rb-makes-pen").click(); await page.locator(".rb-makes input").fill("8"); await page.locator(".rb-makes input").press("Enter"); await page.waitForTimeout(600);
+  await PO.set(page, 8);
   await E.save(page);
   await page.goto("http://127.0.0.1:3195/my-recipes"); await page.waitForTimeout(900);
   await page.getByText("Sarma", { exact: true }).last().click(); await page.waitForTimeout(900);

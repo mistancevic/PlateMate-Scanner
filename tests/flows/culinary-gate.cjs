@@ -51,7 +51,7 @@ const U = "http://127.0.0.1:3262";
   const gate = page.locator(".gate-card").first();
   // changed by DT110 (0.2.94): a plate of 1,515 kcal for a lunch of 917 is two lunches, so the gate says so and offers Make it two
   // lunches, Shrink it to one lunch, Keep it as it is; Chef Mealan's ideas are never offered for a plate over its meal
-  ok(dishAsked === 1 && /Your plate is already about 2 lunch portions/.test(await gate.textContent()) && await gate.getByRole("button", { name: /^Make it a lunch around/ }).count() === 0 && await gate.getByRole("button", { name: "Make it 2 portions" }).count() === 1 && await gate.getByRole("button", { name: "Shrink it to one portion" }).count() === 1 && await gate.getByRole("button", { name: "Keep it as it is" }).count() === 1, "DT93, DT110: a plate of two lunches: the three ways, no ideas");
+  ok(dishAsked === 1 && /Your plate is already about 2 lunch portions/.test(await gate.textContent()) && await gate.getByRole("button", { name: /^Make it a lunch around/ }).count() === 0 && await gate.locator(".gate-big button").count() === 0, "DT93, DT110, changed by DT356: a plate of two lunches: his sentence, no button, no ideas");
   await page.locator(".grams input").nth(1).fill("25"); await page.waitForTimeout(600);
   ok(dishAsked === 1, "DT93: changing an amount does not ask Chef Mealan again");
   // Fit in place: the yeast stays at its portion, the line says so, the plate stays on Craft

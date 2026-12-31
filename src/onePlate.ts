@@ -3,13 +3,14 @@
 // in Recipes, with no second copy, and Chef Mealan's message says so (DT401, 0.4.28: two short lines, and Undo after + New). Put them together brings it back
 // with the new thing next to it. Plain state in, state out, so the unit tests read it without a screen.
 import type { Ingredient, Meal, PilotState } from "./pilot";
-import { aggregate } from "./pilot";
+import { aggregate, servingsOf } from "./pilot";
 import { EMPTY_PLATE, plateOldOf, plateSince, snapOf, swapOut, withSnap, type PlateSnap } from "./cooking";
 import { autoTitleOf, hasPlateSteps, plateChanged, syncDraft } from "./plateRecipe";
 import { recipePhotosOf, withRecipePhotos } from "./photos";
 import { dishKey } from "./dishKey";
 import { itemToOpt } from "./parts";
 import { w } from "./words";
+import { forOne, portionsOn, saidPortions } from "./forMany";
 
 // what brought the new plate: a dish (a recipe, a meal, the chat's idea, a photo's foods), New recipe, a recipe opened to
 // edit, or a meal to fill in (nothing new is on the Plate yet)
@@ -45,6 +46,8 @@ export function isDishAsIs(items: Ingredient[], of: Ingredient[]): boolean {
   return items.every((x, i) => x.food.id === of[i].food.id && Math.abs(x.grams - of[i].grams * k) <= Math.max(1, of[i].grams * k * 0.03));
 }
 const mine = (m: Meal) => !m.from && !m.memberOf;
+// as recipeBuilder.ts marks a recipe with the plate it was made from (plateSigOf there; that file reads this one)
+const foodsSigOf = (items: Ingredient[]) => items.filter((i) => i.grams > 0).map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
 
 // The item of my recipes this plate is already, with nothing to write: a recipe of mine as it stands, a meal opened from Recipes
 // and not changed, or a dish I ate and only looked at
@@ -58,13 +61,17 @@ export function plateStands(s: PilotState): { id: string; title: string; draft: 
   const found = (dish && (!named(s) || named(s) === dish.title) && isDishAsIs(items, dish.items) ? dish : undefined)
     ?? s.meals.find((m) => mine(m) && (m.title === title || m.title === auto || m.id === s.fromRecipe || m.id === s.savedPlate?.id || m.id === s.photo?.saved || m.id === s.builder?.recipeId) && sameFoods(m.items, items) && (!hasPlateSteps(s) || (m.steps?.length ?? 0) > 0))
     ?? (s.fromRecipe ? s.meals.find((m) => m.id === s.fromRecipe && mine(m) && isDishAsIs(items, m.items)) : undefined);
+  // DT356: a number of portions I said is part of the meal: an item with the same foods and another number is not this plate as it
+  // stands. The recipe I made from this very plate holds it, whatever it makes by now
+  const said = saidPortions(s);
+  if (found && said !== null && said !== servingsOf(found) && found.fromPlate !== foodsSigOf(items) && !(said === 1 && !found.makes)) return null;
   return found ? { id: found.id, title: found.title, draft: !!found.draft } : null;
 }
 const titleNow = (s: Pick<PilotState, "title" | "items">) => named(s) || autoTitleOf(s.items);
 // the meal of my recipes with no steps that this plate was opened from: what I change here goes into it (DT401)
 const ownOf = (s: PilotState) => (s.ofMeal?.id && !s.items.some((i) => i.dish) ? s.meals.find((m) => m.id === s.ofMeal!.id && mine(m) && !(m.steps?.length)) : undefined);
 // the foods and amounts of a meal I ate, or took out of its slot
-const asLastEaten = (s: PilotState) => s.feedback.some((f) => (f.status === "eaten" || f.status === "not-used") && f.meal?.items && dishKey(f.meal) === s.ofMeal!.dish && sameFoods(f.meal.items, s.items));
+const asLastEaten = (s: PilotState) => s.feedback.some((f) => (f.status === "eaten" || f.status === "not-used") && f.meal?.items && dishKey(f.meal) === s.ofMeal!.dish && (f.meal.for ?? 1) === portionsOn(s) && sameFoods(f.meal.items, forOne(s.items, portionsOn(s))));
 // what the plate holds beside its foods: optional foods in their parts, a part left out (0.4.5 and before), and the herbs and spices
 // that are not counted. They go into the meal with its foods, so it opens as I left it (DT401)
 export function besideOf(s: Pick<PilotState, "optional" | "leftOut" | "cooking">): Pick<Meal, "optional" | "cooking"> {
@@ -74,12 +81,14 @@ export function besideOf(s: Pick<PilotState, "optional" | "leftOut" | "cooking">
 }
 function intoOwn(s: PilotState, own: Meal): PilotState {
   const total = aggregate(s.items).weight; if (!(total > 0)) return s;
-  const n = own.makes && own.makes.n >= 1 ? own.makes.n : 1, had = recipePhotosOf(own), title = titleNow(s);
+  // DT356: my number goes into the meal too; a plate nobody said a number for leaves the item's own count alone
+  const said = saidPortions(s), makes = said === null ? own.makes : said > 1 ? { n: said, unit: own.makes?.unit || "portions", by: "plate" as const } : undefined;
+  const n = makes && makes.n >= 1 ? makes.n : 1, had = recipePhotosOf(own), title = titleNow(s);
   const items = structuredClone(s.items).map((i) => ({ ...i, est: undefined }));
   const pic = s.platePhoto && s.platePhoto.startsWith("data:") && !had.includes(s.platePhoto) ? withRecipePhotos([s.platePhoto, ...had]) : {};
   const beside = besideOf(s), optSig = (x: Pick<Meal, "optional" | "cooking">) => JSON.stringify([(x.optional ?? []).map((o) => [o.name, Math.round(o.grams), o.part ?? ""]), x.cooking ?? []]), partSig = (xs: Ingredient[]) => xs.map((i) => i.part ?? "").join("|");
-  if (sameFoods(own.items, items) && own.title === title && !Object.keys(pic).length && optSig(own) === optSig(beside) && partSig(own.items) === partSig(items)) return s;
-  return { ...s, meals: s.meals.map((m) => (m.id === own.id ? { ...m, title, items, optional: beside.optional, cooking: beside.cooking, portion: n > 1 ? Math.min(total, Math.max(1, Math.round(total / n))) : total, ...pic } : m)) };
+  if (sameFoods(own.items, items) && own.title === title && !Object.keys(pic).length && optSig(own) === optSig(beside) && partSig(own.items) === partSig(items) && (said === null || (own.makes?.n ?? 1) === said)) return s;
+  return { ...s, meals: s.meals.map((m) => (m.id === own.id ? { ...m, title, items, optional: beside.optional, cooking: beside.cooking, makes, portion: n > 1 ? Math.min(total, Math.max(1, Math.round(total / n))) : total, ...pic } : m)) };
 }
 
 // The meal on the Plate goes into Recipes, with no second copy: into its own item, or it is a recipe of mine as it stands; else a new
@@ -95,7 +104,7 @@ export function keepPlate(s0: PilotState, now: string, newId: () => string, apar
   if (found) return { state: s, ...found, made: false, kept: true };
   const total = aggregate(items).weight, id = newId();
   if (!(total > 0)) return { state: { ...s, later: [{ id, at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])] }, id, title, draft: false, made: false, kept: true };
-  const makes = s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
+  const many = portionsOn(s), makes = many > 1 ? { n: many, unit: "portions", by: "plate" as const } : s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
   const ph = s.photo && !s.photo.joined && s.photo.who !== "idea" ? s.photo.image : undefined;
   const photos = [s.platePhoto, ph].filter((x): x is string => !!x);
   const base = changed ? s.meals.find((m) => m.id === s.builder!.recipeId) : undefined;
@@ -177,7 +186,7 @@ export function setAside(s0: PilotState, x: { recipeId?: string | null; back?: s
 export const bringBack = (s: PilotState): PilotState => (s.aside ? { ...withSnap(s, s.aside.plate), aside: undefined } : s);
 
 // ---- what ends a line or the card ----
-const foodSig = (s: PilotState) => s.items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|");
+const foodSig = (s: PilotState) => `${s.items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|")}~${portionsOn(s)}`;
 const idSig = (s: PilotState) => s.items.map((i) => `${i.id}:${i.food.id}`).join("|");
 const mealSig = (s: PilotState) => `${s.pick ?? ""}~${s.recorded?.cardId ?? ""}~${s.plannedAt ? `${s.plannedAt.date}/${s.plannedAt.slotId}` : ""}`;
 export function endNotes(prev: PilotState, s0: PilotState): PilotState {

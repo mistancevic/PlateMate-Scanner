@@ -104,6 +104,8 @@ import { sayLine, canTogether, canUndoNew, isDishAsIs } from "../onePlate";
 import { EatenEnd, EatenTimes } from "../components/EatenEnd";
 import { dishesOf as mealDishesOf } from "../myMeals";
 import { dishKey } from "../dishKey";
+import { allOf, ofMany, forOne, portionsOn, withPortions } from "../forMany";
+import { Portions, portionsWords } from "../components/Portions";
 import { entryOfPlate, entrySig, openOf, plateSigOf, recordFollows } from "../slotPlate";
 import { chefCount, kindOf, recipeFromPlate } from "../recipeBuilder";
 import { PhotoAddBox } from "../components/RecipeAddMenu";
@@ -240,7 +242,7 @@ export function JourneyScreen(p: AppApi) {
   const [stepsEdKey, setStepsEdKey] = useState(0), stepsFromEd = useRef("");
   // DT385 (0.4.20): Recipe builder's own: the pen of Makes; the Steps block opened by Add steps (or by the door that opened it);
   // the small box Add a photo, for the recipe (-1) or for a step (its place); Delete recipe asked in Chef Mealan's line
-  const [makesPen, setMakesPen] = useState(false);
+  
   const [stepsOpen, setStepsOpen] = useState<boolean>(() => !!p.state.builder?.step);
   const [photoBox, setPhotoBox] = useState<number | null>(() => (p.state.builder?.box === "photo" ? -1 : null));
   const [delAsk, setDelAsk] = useState(false);
@@ -262,15 +264,16 @@ export function JourneyScreen(p: AppApi) {
       const moverId = o.items.find((oi) => oi.food.id === o.food.id)?.id ?? mv?.id ?? "";
       if (moverId && touched.has(moverId)) {
         // you typed this one: keep your number, show Mealan's as a suggestion
-        setSuggest({ id: moverId, grams: Math.round(o.grams) });
+        setSuggest({ id: moverId, grams: Math.round(o.grams) * forN1 });
       } else {
         setSuggest(null);
         // DT93 (0.2.88): the moved food never goes past its portion; the line under it says what Fit did
         const mvItem = o.items.find((x) => x.id === moverId);
         const lim = mvItem ? portionRange(mvItem.food, mealX) : null;
-        const want = Math.round(o.grams), got = lim ? Math.min(lim.max, Math.max(lim.min, want)) : want;
-        const before = fitBefore?.[moverId] ?? mvItem?.grams ?? 0;
-        const next = o.items.map((oi) => ({ ...oi, grams: oi.id === moverId ? got : oi.grams }));
+        // DT356: Fit solved one portion; the Plate holds the food for all, so the amounts and the words are for all
+        const want1 = Math.round(o.grams), got1 = lim ? Math.min(lim.max, Math.max(lim.min, want1)) : want1, want = want1 * forN1, got = got1 * forN1;
+        const before = fitBefore?.[moverId] ?? (mvItem?.grams ?? 0) * forN1;
+        const next = allOf(o.items.map((oi) => ({ ...oi, grams: oi.id === moverId ? got1 : oi.grams })), forN1, items);
         setState((s) => ({ ...s, items: next.map((oi) => { const cur = s.items.find((x) => x.id === oi.id); return cur ? { ...oi, locked: cur.locked } : oi; }), portion: null }));
         if (mvItem) { const nm = cookName(mvItem.food.name).short.toLowerCase();
           const tt = aggregate(next), pdNext = density(tt.protein, tt.calories);
@@ -482,11 +485,13 @@ export function JourneyScreen(p: AppApi) {
     const origin = (dishId ? state.meals.find((m) => m.id === dishId) : undefined) ?? (f.mealId ? state.meals.find((m) => m.id === f.mealId && sameFoods(m)) : undefined);
     const found = origin ?? state.meals.find((m) => m.title === title && sameFoods(m));
     const meal: Meal = found ? { ...found, title } : { id: uid(), title, items: structuredClone(its), portion: its.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() };
+    if (plateN > 1 && !found) { meal.makes = { n: plateN, unit: "portions", by: "plate" }; meal.portion = Math.max(1, Math.round(meal.portion / plateN)); }
+    const oneIts = forOne(its, plateN), a1 = aggregate(oneIts);
     if (found && found.title !== title) p.renameMeal(found.id, title);
     setState((s) => ({ ...s, meals: found ? s.meals : [structuredClone(meal), ...s.meals], items: [], portion: null, title: "" }));
     // the slot holds what is on the plate: the dish at its portions, plus any side
     const t = aggregate(its);
-    p.fill(f.date, f.slotId, { ...fromMeal(meal, "plate"), source: found ? (found.from === "coach" ? "coach" : "mine") : "plate", kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), items: structuredClone(its), portion: its.reduce((n, i) => n + i.grams, 0) });
+    p.fill(f.date, f.slotId, plateN > 1 ? { title, kcal: Math.round(a1.calories ?? 0), protein: Math.round(a1.protein ?? 0), source: "plate", items: structuredClone(oneIts), portion: oneIts.reduce((n, i) => n + i.grams, 0), ...ofMany(plateN) } : { ...fromMeal(meal, "plate"), source: found ? (found.from === "coach" ? "coach" : "mine") : "plate", kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), items: structuredClone(its), portion: its.reduce((n, i) => n + i.grams, 0) });
     p.setFilling(null); setStep("in"); setTab("plan"); notify(w(found ? "plate.isSlot" : "plate.isSlotSaved", { title, slot: slotV(f) }));
   };
   const autoTitle = autoTitleOf;
@@ -670,22 +675,30 @@ export function JourneyScreen(p: AppApi) {
   const dtWaits = () => { const it = state.items.find((i) => dtFresh.includes(i.id) && !(i.grams > 0)); if (it) { setDtNeed(it.food.name); return true; } return false; };
   const t = aggregate(items);
   const pd = density(t.protein, t.calories);
+  // DT356 (0.4.38, board Stories358; product model 3.16): a plate, or a recipe here, can be food for several portions. items and t
+  // are all of it, at the grams on the screen. plateN is my number for the Plate, and mine is what counts as my meal: one portion.
+  // forN1 is the number the foods are judged by, the recipe's own count in Recipe builder; one and t1 are one portion by it
+  const plateN = rbOn || state.photo?.view === "read" ? 1 : portionsOn(stateAll), mine = forOne(items, plateN);
+  const rbN = rbOn && items.some((i) => i.grams > 0) ? Math.max(1, state.makes && state.makes.n >= 1 ? state.makes.n : chefCount(items, kindOf(state))) : 1;
+  const forN1 = rbOn ? rbN : hasPlateSteps(state) && !items.some((i) => i.dish) && (state.makes?.n ?? 0) >= 1 ? state.makes!.n : plateN;
+  const one = forOne(items, forN1), t1 = forN1 > 1 ? aggregate(one) : t;
+  const setPlateN = (n: number) => { log("plate_portions", { n }); setState((s) => withPortions(s, n, new Date().toISOString())); };
   const n = STEPS.indexOf(step as (typeof STEPS)[number]) + 1;
   const cardItem = items.find((i) => i.id === cardId);
   const foodCard = cardItem && <FoodCard rates={p.rates} places={{ set: (x) => p.setFoodPlaces(cardItem.food.id, x), home: p.region }} food={state.foods.find((x) => x.id === cardItem.food.id) ?? cardItem.food} addPhoto={(d) => p.addFoodPhoto(cardItem.food.id, d)} toggleFavorite={() => p.toggleFavorite(cardItem.food.id)} insight={{ dayKcal: p.todayKcal, eaten: p.eatenTodayKcal, dayName: p.dayName, goalKey: p.tipGoalKey, requestTip: () => p.requestTip(cardItem.food.id), setJob: (j) => p.setFoodJob(cardItem.food.id, j) }} removePhoto={(i) => p.removeFoodPhoto(cardItem.food.id, i)} setMain={(i) => p.setMainPhoto(cardItem.food.id, i)} target={pdRef} fit={p.fitPd(density(cardItem.food.protein, cardItem.food.calories))} close={() => setCardId(null)} dontHave={() => { setHelper({ missing: cardItem.id }); setCardId(null); }} mix={mixProps(state.foods.find((x) => x.id === cardItem.food.id) ?? cardItem.food)} />;
   const helperSheet = helper && (
-    <PlateHelper tastes={tasteForReq(p.personal.tasteChips, state.preferences)} safety={p.safety} ai={p.ai} onFlag={p.flagFromModel} items={items} library={state.foods} pdRef={pdRef} cap={cap ?? null} missing={helper.missing ? items.find((i) => i.id === helper.missing) ?? null : null} prefill={helper.prefill}
+    <PlateHelper tastes={tasteForReq(p.personal.tasteChips, state.preferences)} safety={p.safety} ai={p.ai} onFlag={p.flagFromModel} items={one} library={state.foods} pdRef={pdRef} cap={cap ?? null} missing={helper.missing ? one.find((i) => i.id === helper.missing) ?? null : null} prefill={helper.prefill}
       setError={setError} close={() => setHelper(null)} record={p.recordTalk}
-      context={() => { const d = dayLog(state.feedback, new Date()), a = aggregate(items), dayK = p.todayKcal ?? state.goals.calories ?? null, dayP = state.goals.protein ?? null;
+      context={() => { const d = dayLog(state.feedback, new Date()), a = t1, dayK = p.todayKcal ?? state.goals.calories ?? null, dayP = state.goals.protein ?? null;
         return { meal: mealSlot ? mealName(mealSlot.name) : null, time: mealSlot?.time ?? null, eatenKcal: d.kcal, eatenProtein: d.protein,
           leftKcal: dayK !== null ? dayK - d.kcal - (a.calories ?? 0) : null, leftProtein: dayP !== null ? dayP - d.protein - (a.protein ?? 0) : null }; }}
-      apply={(next, note) => { setState((s) => ({ ...s, items: next, portion: null })); p.notify(note); if (step === "recipe") recalc(next); }} />
+      apply={(next0, note) => { const next = allOf(next0, forN1, items); setState((s) => ({ ...s, items: next, portion: null })); p.notify(note); if (step === "recipe") recalc(next); }} />
   );
   const adjustFor = (o: { items: typeof items }) => o.items.find((i) => !i.locked)?.id;
   // Mealan moves the food with the highest protein density; everything else keeps the amount you set.
   function askMealan() {
     log("fit_used");
-    let ready = items.map((i) => ({ ...i, food: { ...i.food, readyToEat: true } }));
+    let ready = one.map((i) => ({ ...i, food: { ...i.food, readyToEat: true } }));
     if (ready.length === 1) {
       // DT337 (0.3.176, AC8): a food above the target's range gets a base from your foods, never a protein food: the base with a
       // PD under the target closest to it first; else, as before, the food with the most protein
@@ -702,10 +715,10 @@ export function JourneyScreen(p: AppApi) {
     if (pdRef !== null && partsOf(ready).length >= 2) {
       const r = fitPart(ready, pdRef, mealX);
       if (r) {
-        const before = Object.fromEntries(ready.filter((i) => i.part === r.part && !i.locked).map((i) => [i.id, i.grams]));
+        const before = Object.fromEntries(ready.filter((i) => i.part === r.part && !i.locked).map((i) => [i.id, items.find((x) => x.id === i.id)?.grams ?? i.grams]));
         const names = ready.filter((i) => i.part === r.part && !i.locked).map((i) => cookName(i.food.name).short.split(/[,(]/)[0].trim().toLowerCase());
         const others = partsOf(ready).filter((x) => x !== r.part).map((x) => x.toLowerCase());
-        setState((s) => ({ ...s, items: r.items, portion: null }));
+        setState((s) => ({ ...s, items: allOf(r.items, forN1, items), portion: null }));
         setFit({ id: null, group: before, note: r.factor === 1 ? w("fit.keptPart", { part: r.part.toLowerCase() }) : `${wn("fit.sizedPart", others.length, { part: r.part.toLowerCase(), factor: factorWords(r.factor), names: andList(names), others: andList(others) })}${!r.reached ? ` ${w("fit.asFarAsPortions")}` : r.whole ? ` ${w("fit.roundedTo", { whole: r.whole })}` : ""}` });
         return;
       }
@@ -713,10 +726,10 @@ export function JourneyScreen(p: AppApi) {
     // DT93: Fit moves the densest free food, within its portion, even one you typed: Fit is the ask to move it
     const mover = moverOf(ready);
     if (mover) setTouched((tk) => { const n = new Set(tk); n.delete(mover.id); return n; });
-    setFitBefore(Object.fromEntries(ready.map((i) => [i.id, i.grams])));
+    setFitBefore(Object.fromEntries(ready.map((i) => [i.id, items.find((x) => x.id === i.id)?.grams ?? i.grams * forN1])));
     // DT93 (0.2.88): Fit works in place, on the Plate; nothing moves to a second step
-    if (!mover) { setState((s) => ({ ...s, items: ready, portion: null })); setFit({ id: null, note: w("make.everyFoodIsKeptSo") }); return; }
-    setState((s) => ({ ...s, items: ready, foods: s.foods.map((f) => ready.some((x) => x.food.id === f.id) ? { ...f, readyToEat: true } : f) }));
+    if (!mover) { setState((s) => ({ ...s, items: allOf(ready, forN1, items), portion: null })); setFit({ id: null, note: w("make.everyFoodIsKeptSo") }); return; }
+    setState((s) => ({ ...s, items: allOf(ready, forN1, items), foods: s.foods.map((f) => ready.some((x) => x.food.id === f.id) ? { ...f, readyToEat: true } : f) }));
     setAdjustId(mover.id); setPick(0);
     const forSolver = ready.map((i) => (i.id === mover.id ? i : { ...i, locked: true }));
     setTimeout(() => { if (!mixWith(forSolver, mover.id)) setFit({ id: mover.id, note: w("fit.noAmountReaches", { food: cookName(mover.food.name).short.toLowerCase(), target: pdVal(pdRef) }) }); }, 0);
@@ -724,8 +737,8 @@ export function JourneyScreen(p: AppApi) {
   // Tapping a dot: kept becomes free to move and Mealan recalculates; free becomes kept at its current amount.
   // The mover is the free food with the most protein. Freeing a food never changes its amount by itself.
   const moverOf = (list: typeof items) => [...list.filter((i) => !i.locked)].sort((a, b) => (density(b.food.protein, b.food.calories) ?? -1) - (density(a.food.protein, a.food.calories) ?? -1))[0];
-  function recalc(list: typeof items) {
-    const mover = moverOf(list);
+  function recalc(list0: typeof items) {
+    const list = forOne(list0, forN1), mover = moverOf(list);
     if (!mover) return;
     setAdjustId(mover.id);
     const forSolver = list.map((i) => (i.id === mover.id ? i : { ...i, locked: true }));
@@ -909,7 +922,7 @@ export function JourneyScreen(p: AppApi) {
   const onlyDrinks = items.length > 0 && items.every((i) => isDrink(i.food));
   const chefable = p.kind !== "dessert" && momentOf(p.moment).planned && !!share && share.kcal >= 150 && p.filling?.mode !== "eat" && !onlyDrinks;
   // DT93, rule 3 (C31): a plate far over its meal is not that meal yet; DT132 (0.2.113): over 1.5 portions, 1.3 to 1.5 on the edge
-  const sizeNow = sizeOf(aggregate(state.items).calories ?? 0, sizeRef);
+  const sizeNow = sizeOf(t1.calories ?? 0, sizeRef);
   const tooBig = !!share && !state.fromRecipe && sizeNow.big;
   const sizeEdge = !!share && !state.fromRecipe && sizeNow.edge;
   // MS2: a meal whose time has passed and isn't logged: one question, here, when the size matters
@@ -1050,7 +1063,7 @@ export function JourneyScreen(p: AppApi) {
   // DT363 (0.4.0, board DT364.6c as redrawn 4 December): New recipe, still with no food: everything in its place (Meal and day,
   // the grey PD card), and under it Foods with its search in place of the three ways to add; then Steps
   const newEmpty = state.builder?.door === "new" && items.length === 0;
-  const stepsOn = hasPlateSteps(state) && !items.some((i) => i.dish), perPortion = stepsOn && (state.makes?.n ?? 0) >= 1 ? state.makes!.n : 1;
+  const stepsOn = hasPlateSteps(state) && !items.some((i) => i.dish);
   const opts: PlateOpt[] = state.optional ?? [], leftOut = state.leftOut ?? [];
   // a part left out keeps its place among the parts
   // an emptied part shows only while the plate still has parts (R2, 0.2.32)
@@ -1078,7 +1091,7 @@ export function JourneyScreen(p: AppApi) {
   const swapPool = [...mineHere, ...(swapId && swapMf.id === swapId ? swapMf.foods : []), ...swapBasics].filter((f) => goesInDish(plateTasteOf, f.name));
   // C52: in a dish an egg, flour or butter is cooked into it: who goes with whom reads the other foods
   const swapInDish = items.some((i) => bindsADish(i.food)) && (partsOf(items).length >= 2 || items.length >= 3);
-  const swapCandidates = !swapId || pdRef === null ? [] : rankSwaps(items, swapId, swapPool, pdRef, cap ?? null, undefined, (f, plate) => fitsPlate(f, swapInDish ? plate.filter((x) => !bindsADish(x)) : plate), swapKind, sameFoodName);
+  const swapCandidates = !swapId || pdRef === null ? [] : rankSwaps(one, swapId, swapPool, pdRef, cap ?? null, undefined, (f, plate) => fitsPlate(f, swapInDish ? plate.filter((x) => !bindsADish(x)) : plate), swapKind, sameFoodName);
   const swapGone = swapId ? items.find((i) => i.id === swapId) : null;
   // a plate already at its target without the food: any swap keeps it there, at the same amount
   // 0.3.65 (Coach Milan 22:50, Go): a food read from a photo, or a plate that is not sized (Exploring, a meal you ate), swaps at
@@ -1089,13 +1102,13 @@ export function JourneyScreen(p: AppApi) {
     const joins = /^(ref|mf):/.test(f.id), mine = joins ? { ...f, id: uid(), reviewedAt: new Date().toISOString() } : f;
     if (joins) setState((s) => ({ ...s, foods: [mine, ...s.foods] }));
     // a plate at its target without the food keeps the amount; else the grams that bring it there
-    if (restAbove) swap(swapId!, mine, swapGone!.grams, true); else swap(swapId!, mine, fits ? grams : grams !== null ? Math.min(grams, cap ?? 300) : null, fits);
+    if (restAbove) swap(swapId!, mine, swapGone!.grams, true); else swap(swapId!, mine, fits && grams !== null ? grams * forN1 : grams !== null ? Math.min(grams, cap ?? 300) * forN1 : null, fits);
   };
   const swapRow = ({ f, grams, fits }: { f: Food; grams: number | null; fits: boolean }) => (
     <button className="row row-food row-button" key={f.id} onClick={() => swapPick(f, grams, fits)}>
       <span className="thumb thumb-sm">{f.photo ? <img src={f.photo} alt="" /> : f.id.startsWith("ref:") ? "📘" : (f.icon || iconFor(f.name))}</span>
       <div className="row-text"><b>{f.name}</b><small>{f.id.startsWith("ref:") ? `${f.places?.length ? w("plate.basicFoodSoldIn", { place: placeName(f.places[0]) }) : w("plate.basicFood")} · ` : f.id.startsWith("mf:") ? `${w("plate.notesJoins", { notes: f.notes })} · ` : `${w("plate.yours")}${f.brand && !/typical values|estimate/i.test(f.brand) ? ` · ${f.brand}` : ""} · `}{pdText(density(f.protein, f.calories))}{swapDiff(f)}</small></div>
-      <span className={`pdpill pdpill-${fits || restAbove ? "high" : "low"}`}>{restAbove ? `${Math.round(swapGone!.grams)} g` : fits && grams !== null ? `${grams} g` : w("plate.cantReach")}</span>
+      <span className={`pdpill pdpill-${fits || restAbove ? "high" : "low"}`}>{restAbove ? `${Math.round(swapGone!.grams)} g` : fits && grams !== null ? `${grams * forN1} g` : w("plate.cantReach")}</span>
     </button>
   );
   const sameKind = swapCandidates.filter((x) => (x.kind ?? 0) <= 1), otherKinds = swapCandidates.filter((x) => (x.kind ?? 0) > 1);
@@ -1390,28 +1403,28 @@ export function JourneyScreen(p: AppApi) {
   }, [fitWaits, share, mealSlot, lineOpen]);
   function makeAMeal() {
     if (p.ai.on && !mealSlot && p.kind !== "dessert" && items.length > 0) { setLineOpen(true); setFitWaits(true); notify(w("plate.whichMealFirst")); return; }
-    if (chefable && share && !madeBy && !imported && partsOf(items).length < 2) { const k = aggregate(items).calories ?? 0, [lo, hi] = mealRange(share.kcal); if (k >= lo && k <= hi) { setFills(plateSigNow); return; } }
+    if (chefable && share && !madeBy && !imported && partsOf(items).length < 2) { const k = t1.calories ?? 0, [lo, hi] = mealRange(share.kcal); if (k >= lo && k <= hi) { setFills(plateSigNow); return; } }
     // DT337 (AC7): a plate above the target's range goes to Chef Mealan's ideas whenever the AI is on, near its meal's size or not
-    if (p.ai.on && chefable && share && partsOf(items).length < 2) { const t0 = aggregate(items); if (aboveRange(density(t0.protein, t0.calories), pdRef)) { log("fit_used"); void askChef(items, []); return; } }
+    if (p.ai.on && chefable && share && partsOf(items).length < 2) { const t0 = t1; if (aboveRange(density(t0.protein, t0.calories), pdRef)) { log("fit_used"); void askChef(one, []); return; } }
     // C52 (DT150): a dish in parts is sized by its parts, by code, before any idea replaces it
     if (!chefable || !share || partsOf(items).length >= 2) return askMealan();
-    const t = aggregate(items), pd0 = density(t.protein, t.calories);
-    const mover = moverOf(items);
+    const t = t1, pd0 = density(t.protein, t.calories);
+    const mover = moverOf(one);
     let fit: { ok: boolean; kcal: number } | null = null;
     if (mover && pdRef !== null) {
-      const sol = solveIngredient(items.map((i) => (i.id === mover.id ? i : { ...i, locked: true })), mover.id, pdRef, null);
+      const sol = solveIngredient(one.map((i) => (i.id === mover.id ? i : { ...i, locked: true })), mover.id, pdRef, null);
       fit = sol.ok ? { ok: sol.grams >= minPortionOf(mover.food) && sol.grams <= (cap ?? 300), kcal: aggregate(sol.items).calories ?? 0 } : { ok: false, kcal: 0 };
     }
     if (routeOf({ pd: pd0, target: pdRef, kcal: t.calories ?? 0, need: share.kcal, fit }) === "fit") return askMealan();
     if (!p.ai.on) { notify(w("plate.ideasNeedAi")); return askMealan(); }
     log("fit_used");
-    void askChef(items, []);
+    void askChef(one, []);
   }
   // DT111 (0.2.94): the stages of the ask, shown while it runs
   const [chefStage, setChefStage] = useState<{ at: string; done: string[] }>({ at: "read", done: [] });
   const stage = (at: string, ...done: string[]) => setChefStage((c) => ({ at, done: [...new Set([...c.done, ...done])] }));
   const chefSteps = (): WaitStep[] => [
-    { key: "read", text: w("plate.stepRead", { foods: items.map((i) => cookPhrase(i.food.name, i.grams)).join(", "), kcal: fmt(t.calories, 0) }) },
+    { key: "read", text: w("plate.stepRead", { foods: one.map((i) => cookPhrase(i.food.name, i.grams)).join(", "), kcal: fmt(t1.calories, 0) }) },
     { key: "ask", text: (p.personal.kitchens ?? []).length ? w("plate.stepAskKitchens", { meals: mealsW, kitchens: (p.personal.kitchens ?? []).reduce((a, b) => (a ? w("gates.and", { a, b }) : b), "") }) : w("plate.stepAsk", { meals: mealsW }) },
     { key: "check", text: w(pdRef !== null ? "plate.stepCheckPd" : "plate.stepCheck", { what: share ? w("plate.kcalRange", { low: fmt(mealRange(share.kcal)[0], 0), high: fmt(mealRange(share.kcal)[1], 0) }) : w("plate.theMeal"), pd: pdVal(pdRef) }) },
     { key: "again", text: w("make.askingAgainForAnIdea") },
@@ -1461,7 +1474,8 @@ export function JourneyScreen(p: AppApi) {
     const from = items, baseName = o.adds.find((a) => a.base)?.name ?? o.adds[0]?.name ?? "";
     // DT90: a name you typed stays; Chef Mealan's title fills the name only while it is empty
     const typed = state.title && state.title !== "DaaM" && state.title !== autoTitle(from) ? state.title : "";
-    setState((s) => ({ ...s, items: o.items, title: typed || o.title, portion: null, cooking: o.cooking.length ? o.cooking : undefined, cookingFor: o.cooking.length ? o.items.map((i) => i.food.id) : undefined }));
+    // DT356: his idea is one portion, as my meal is; for several the Plate takes the food for all
+    setState((s) => ({ ...s, items: allOf(o.items, forN1, items), title: typed || o.title, portion: null, cooking: o.cooking.length ? o.cooking : undefined, cookingFor: o.cooking.length ? o.items.map((i) => i.food.id) : undefined }));
     setMadeBy({ kitchen: o.kitchen, base: baseName, from, tried: chef && chef.status !== "working" ? chef.tried : [], title0: typed }); setChef(null);
   }
   // DT93, rule 2: the culinary gate. Chef Mealan reads the plate once it has two foods: do they make the meal it is for?
@@ -1485,15 +1499,15 @@ export function JourneyScreen(p: AppApi) {
   const dishNow = dish && dish.sig === dishSig && dishWanted ? dish : null;
   // DT116 (0.2.98, boards G3 and Stories69): the three gates. Culinary is Chef Mealan's read (dishNow) with the code lines in
   // front; nutrition and your day are arithmetic (src/gates.ts). Each answers for itself; all three green is the sweet spot.
-  const gateOn = items.length >= 1 && !imported && !madeBy && !partsMode && (t.calories ?? 0) >= 100;
+  const gateOn = items.length >= 1 && !imported && !madeBy && !partsMode && (t1.calories ?? 0) >= 100;
   // B144 (0.3.150, board Stories225): a dish of a meal is judged with the meal's other dishes, never alone: a starter, a side,
   // a dessert or a drink with no other dish yet waits for the main
   const dishOfMeal = Boolean(state.course && state.course !== "main" && mealWord !== "snack");
-  const mealItems = dishOfMeal ? [...otherDishes.flatMap((f) => f.meal.items), ...items] : items;
+  const mealItems = dishOfMeal ? [...otherDishes.flatMap((f) => f.meal.items), ...one] : one;
   const nutri = gateOn && !(dishOfMeal && otherDishes.length === 0) ? nutritionGate({ items: mealItems, kind: p.kind === "dessert" ? "dessert" : p.pick === "snack" || mealWord === "snack" ? "snack" : "meal", beforeTraining: p.moment === "before", mealWord }) : { ok: true as const };
   // 0.3.62: Exploring (the pencil block, or an Exploring photo) eats nothing now: no eating-window check
   const exploringNow = p.pick === "exploring" || unset || state.photo?.who === "idea";
-  const dayLine = gateOn && !exploringNow ? dayGate({ items, moment: p.moment, now: new Date(), window: windowOf(lifestyleOf(p.personal)), kind: p.kind, mealWord, needsCooking }) : { ok: true as const };
+  const dayLine = gateOn && !exploringNow ? dayGate({ items: one, moment: p.moment, now: new Date(), window: windowOf(lifestyleOf(p.personal)), kind: p.kind, mealWord, needsCooking }) : { ok: true as const };
   const [gateKept, setGateKept] = useState<string>("");
   const culinaryOk = dishNow?.status === "done" ? dishNow.makesIt : null;
   // DT132: an edge passes, but the sweet spot waits for a clear pass
@@ -1532,7 +1546,6 @@ export function JourneyScreen(p: AppApi) {
   );
   // DT110 (0.2.94, board Stories67; Milan 25 October 00:25: three ideas, none of value, on a plate of 1,232 kcal for a breakfast of
   // 619 to 757): a plate over its meal (C31) never goes to the ideas. Code says what it is and offers three ways.
-  const [bigKept, setBigKept] = useState<string | null>(null);
   // DT129 (0.2.109, board Stories86): the numbers behind the four letters, under the PD block; the meal planned in this slot
   const [numbersOpen, setNumbersOpen] = useState(false);
   const planNow: PlanNumbers | null = (() => {
@@ -1573,41 +1586,11 @@ export function JourneyScreen(p: AppApi) {
   // 0.3.136 (Coach Milan 11 November 23:16): a photo from another day says its day ("28 October, 13:11"), not only the time
   const photoTime = (iso: string) => { const d = new Date(iso), hm = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     return d.toDateString() === new Date().toDateString() ? hm : `${dateText(d, { day: "numeric", month: "long" })}, ${hm}`; };
-  const bigN = tooBig && share && !imported && !madeBy && !(stepsOn && perPortion === 1) ? mealsOn((t.calories ?? 0) / perPortion, sizeRef ?? share.kcal) : 0;
-  const bigPlate = bigN > 0 && bigKept !== dishSig;
+  // DT356 (0.4.38, AC6): his sentence is for a plate at 1; once I said how many portions it is, the app names no other number beside mine
+  const bigN = tooBig && share && !imported && !madeBy && !stepsOn && forN1 === 1 ? mealsOn(t.calories ?? 0, sizeRef ?? share.kcal) : 0;
+  const bigPlate = bigN > 0;
   const mealsWord = mealsW;
   const numWord = (n: number) => ["", "one", "two", "three", "four", "five"][n] ?? String(n);
-  // Make it N breakfasts: saved as a recipe that makes N; one portion stays on the plate, the next one goes on Plan for tomorrow
-  const makeItN = () => {
-    if (!share || !bigN) return;
-    const name = (state.title && state.title !== "DaaM" ? state.title : "") || autoTitle(items);
-    const whole = structuredClone(items).map((i) => ({ ...i, locked: true }));
-    const meal: Meal = { id: uid(), title: name, items: whole, portion: Math.round((t.weight ?? 0) / bigN), savedAt: new Date().toISOString(), kind: p.kind, makes: { n: bigN, unit: "portions" } };
-    const one = items.map((i) => ({ ...i, grams: Math.round(i.grams / bigN) }));
-    setState((s) => ({ ...s, meals: [meal, ...s.meals], items: one, title: name, portion: null, fromRecipe: meal.id, recipeFoods: whole.filter((i) => !i.optional).map((i) => i.food.id) }));
-    setPmode("sized");
-    // B190 (0.4.37, board Stories357): a meal planned for tomorrow stays, and the message says so
-    const d = new Date(); d.setDate(d.getDate() + 1); const held = mealSlot ? p.planned[ymd(d)]?.[mealSlot.id] : null;
-    if (holdsMeal(held)) { notify(w("plate.makesPortionsKept", { name, n: bigN, meal: mealW, title: held.title })); return; }
-    if (mealSlot) p.fill(ymd(d), mealSlot.id, fromMeal(meal, "mine"));
-    notify(w(bigN === 2 ? "plate.makesPortionsTwo" : "plate.makesPortions", { name, n: bigN, meal: mealW }));
-  };
-  // Shrink it to one: every amount scaled into the meal's range, each food within its portion; a counted food on whole pieces
-  const shrinkToOne = () => {
-    if (!share || !(t.calories ?? 0)) return;
-    const f = share.kcal / (t.calories ?? 1);
-    const next = items.map((i) => {
-      const r = portionRange(i.food, mealX), c = countedOf(i);
-      let g = Math.max(r.min, Math.min(r.max, i.grams * f));
-      // a counted food on whole pieces, a pack's piece on whole pieces (one bar, not 52 g)
-      if (c) { const one = gramsOfOne(c); g = Math.max(one, Math.round(g / one) * one); }
-      else if (i.food.serving?.grams) { const one = i.food.serving.grams; g = Math.max(one, Math.round(g / one) * one); }
-      return { ...i, grams: Math.round(g) };
-    });
-    setState((s) => ({ ...s, items: next, portion: null }));
-    setFit(null);
-    notify(w("plate.shrunk", { meal: mealW, kcal: fmt(next.reduce((k, i) => k + ((i.food.calories ?? 0) * i.grams) / 100, 0), 0) }));
-  };
   // DT105 (0.2.92, board Stories64): an ingredient on the plate is caught by code before any read (rule C6 in the gate, C30)
   // DT127: a food read from a photo of the meal is part of the dish (oil in a dressing, butter in a sauce), so C6 lets it be
   // DT364 B: olive oil in a recipe with steps is an ingredient of it, no warning
@@ -1795,9 +1778,10 @@ export function JourneyScreen(p: AppApi) {
   // what holds now: the plate is in a meal as eaten, or in the plan
   const liveIs: LiveStatus | null = liveRec ? "eaten" : livePlan ? "planned" : null;
   const liveTitle = () => (state.title && state.title !== "DaaM" ? state.title.trim() : "") || autoTitle(items);
-  const liveMine = (): PlannedMeal => { const t = aggregate(items); return { title: liveTitle(), kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), source: "plate", items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: items.reduce((n, i) => n + i.grams, 0) }; };
+  // DT356 (AC3): one portion of the plate is the meal; for says of how many
+  const liveMine = (): PlannedMeal => { const a = aggregate(mine); return { title: liveTitle(), kcal: Math.round(a.calories ?? 0), protein: Math.round(a.protein ?? 0), source: "plate", items: structuredClone(mine).map((i) => ({ ...i, est: undefined })), portion: mine.reduce((n, i) => n + i.grams, 0), ...ofMany(plateN) }; };
   // DT386 (0.4.21, model 3.11): the meal of this slot with what I changed; its recipe, its dishes and its cook stay what they are
-  const liveEntry = (): PlannedMeal => (livePlan?.open && !livePlan.add ? entryOfPlate(livePlan.open.held, items, liveTitle(), state.meals) : liveMine());
+  const liveEntry = (): PlannedMeal => (livePlan?.open && !livePlan.add ? entryOfPlate(livePlan.open.held, mine, liveTitle(), state.meals, plateN) : liveMine());
   // out of the meal, or out of the plan with what the slot held before back in it
   // DT383 (0.4.17, AC8): a meal that holds something I added on its page goes to the bin, not away; `moves`: it goes on in the
   // slot tapped now, with all of it
@@ -1814,20 +1798,20 @@ export function JourneyScreen(p: AppApi) {
     const here = liveRec ? state.feedback.find((f) => f.id === liveRec.cardId) : undefined;
     const waits = items.length > 0 && st === "eaten" && !hasAdded(here) ? waitingOf(currentBin(), items, state.feedback) : null;
     const kept = !items.length || st !== "eaten" ? null : hasAdded(here) ? here : waits ? (takenOff.current?.id === waits.id ? takenOff.current : waits) : null;
-    const mine = !items.length ? null : (({ cooked: _c, late: _l, ...m }) => { void _c; void _l; return m as PlannedMeal; })(liveEntry());
+    const entry = !items.length ? null : (({ cooked: _c, late: _l, ...m }) => { void _c; void _l; return m as PlannedMeal; })(liveEntry());
     liveUndo(!!kept && kept === here);
-    if (!items.length || !mine) return;
+    if (!items.length || !entry) return;
     // DT371 (0.4.5, board Stories323; product model 3.0, R9; Coach Milan, Go 12 December 00:06): a plate put into a meal
     // that has passed is me reporting what I ate: it is eaten at once, at the meal's own time (13:45, not the time of the tap).
     // A meal ahead is planned and counts for nothing until I ate it. (B177's wait for Eat it › is gone with Eat it.)
     if (st === "eaten") {
       const at = sl ? atMeal(date, time ?? sl.time) : new Date().toISOString();
-      p.liveLog({ id: uid(), title: liveTitle(), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() }, sl ? { date, slotId: sl.id, name: sl.name, time: time ?? sl.time } : null, at, kept ?? undefined);
+      p.liveLog({ id: uid(), title: liveTitle(), items: structuredClone(mine), portion: mine.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString(), ...ofMany(plateN) }, sl ? { date, slotId: sl.id, name: sl.name, time: time ?? sl.time } : null, at, kept ?? undefined);
     } else if (st === "planned" && sl) {
       const was = livePlan && livePlan.date === date && livePlan.slotId === sl.id ? livePlan.was : p.planned[date]?.[sl.id] ?? null;
       const add = !!was && !was.skipped;
-      p.fill(date, sl.id, add ? withDish(was!, mine) : mine);
-      const at = { date, slotId: sl.id, ...(add ? {} : { open: openOf(mine, { title: liveTitle(), items }, !!livePlan?.open?.slot) }), was: was ? structuredClone(was) : null, ...(add ? { add: true as const } : {}), had: dishesOf(state.feedback, date, sl.id, null).length };
+      p.fill(date, sl.id, add ? withDish(was!, entry) : entry);
+      const at = { date, slotId: sl.id, ...(add ? {} : { open: openOf(entry, { ...stateAll, title: liveTitle(), items }, !!livePlan?.open?.slot) }), was: was ? structuredClone(was) : null, ...(add ? { add: true as const } : {}), had: dishesOf(state.feedback, date, sl.id, null).length };
       setState((s) => ({ ...s, plannedAt: at }));
     }
   };
@@ -1859,7 +1843,7 @@ export function JourneyScreen(p: AppApi) {
     if (twin.same) outOfPlan(date, slotId, null, twin.keep);
   };
   const livePlanAte = livePlan ? dishesOf(state.feedback, livePlan.date, livePlan.slotId, null).length : 0;
-  const liveSig = `${items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|")}~${items.length ? liveTitle() : ""}`;
+  const liveSig = `${items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|")}~${items.length ? liveTitle() : ""}${plateN > 1 ? `~x${plateN}` : ""}`;
   // DT385 (AC11): the recipe open in Recipe builder. This hook stands before the screen's first early return (Chef Mealan's ideas,
   // Fit to my target): after it, the ideas crashed the app (found by the walkthroughs fit-range and past-and-plan)
   const rbRecipe = rbOn && state.builder?.recipeId ? state.meals.find((m) => m.id === state.builder!.recipeId) ?? null : null;
@@ -1911,7 +1895,7 @@ export function JourneyScreen(p: AppApi) {
       if (!cur) setState((s) => ({ ...s, plannedAt: undefined }));
       else if (livePlan.add || !livePlan.open) p.fill(livePlan.date, livePlan.slotId, livePlan.add && livePlan.was ? withDish(livePlan.was, liveMine()) : liveMine());
       // DT386: only what I change is written. Opened and looked at, the meal in the plan is not touched
-      else { const sig = plateSigOf({ title: liveTitle(), items });
+      else { const sig = plateSigOf({ ...stateAll, title: liveTitle(), items });
         if (sig !== livePlan.open.sig && entrySig(cur) === livePlan.open.entry) {
           const next = { ...liveEntry(), ...(cur.cooked ? { cooked: cur.cooked } : {}) };
           if (entrySig(next) !== entrySig(cur) || next.title !== cur.title) p.fill(livePlan.date, livePlan.slotId, next);
@@ -1921,7 +1905,7 @@ export function JourneyScreen(p: AppApi) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveSig, liveOn, liveSet?.date, liveSet?.name, !!liveRec, !!livePlan, !!p.recordNow, livePlanAte]);
   if (step === "in" && chef) {
-    const t = aggregate(items), pd0 = density(t.protein, t.calories), kit = (p.personal.kitchens ?? []).length > 0;
+    const t = t1, pd0 = density(t.protein, t.calories), kit = (p.personal.kitchens ?? []).length > 0;
     const opts = chef.status === "done" ? chef.options : [];
     const range = { meal: MealW, low: fmt(mealRange(share?.kcal ?? 0)[0], 0), high: fmt(mealRange(share?.kcal ?? 0)[1], 0), more: fmt((share?.kcal ?? 0) - (t.calories ?? 0), 0) };
     const waysKey: WordKey = opts.length === 3 ? (kit ? "plate.ideasThreeKitchens" : "plate.ideasThree") : opts.length === 2 ? (kit ? "plate.ideasTwoKitchens" : "plate.ideasTwo") : kit ? "plate.ideasOneKitchens" : "plate.ideasOne";
@@ -1933,7 +1917,7 @@ export function JourneyScreen(p: AppApi) {
       <>
         {stepHead({ n: 2, title: w("plate.ideasTitle", { meal: mealW, foods: aroundWord(items.filter((i) => !isDrink(i.food)).map((i) => i.food.name)) }), sub: lead, back: <button className="link back back-top" onClick={() => setChef(null)}><ChevronLeft size={16} /> {w("make.backToThePlate")}</button> })}
         {chef.small && <small className="muted mm-small">{w("fit.smallIdeas")}</small>}
-        <small className="mm-stays">{w("plate.onThePlateList", { foods: items.map((i) => cookPhrase(i.food.name, i.grams)).join(", ") })} {items.length === 1 ? w("make.itStays") : w("make.theyStay")}</small>
+        <small className="mm-stays">{w("plate.onThePlateList", { foods: one.map((i) => cookPhrase(i.food.name, i.grams)).join(", ") })} {items.length === 1 ? w("make.itStays") : w("make.theyStay")}</small>
         {chef.status === "working" && <div className="mm-working"><WaitSteps steps={chefSteps()} at={chefStage.at} done={chefStage.done} /></div>}
         {opts.map((o) => (
           <section className="card mm-card" key={o.title}>
@@ -1954,7 +1938,7 @@ export function JourneyScreen(p: AppApi) {
           </section>
         ))}
         {opts.length > 0 && <small className="mm-legend"><span className="mm-add have">{w("plate.legendHave")}</span><span className="mm-add">{w("plate.legendNew")}</span> {w("plate.legendLine")}</small>}
-        {chef.status !== "working" && <div className="button-row"><button className="pill pill-small" onClick={() => askChef(items, chef.tried)}>{w("make.otherIdeas")}</button>{/* DT312: Keep it as it is closes the ideas; the Plate's main step starts the cook (it led on to the Prep page before) */}<button className="pill pill-small" onClick={() => setChef(null)}>{w("make.keepItAsItIs")}</button></div>}
+        {chef.status !== "working" && <div className="button-row"><button className="pill pill-small" onClick={() => askChef(one, chef.tried)}>{w("make.otherIdeas")}</button>{/* DT312: Keep it as it is closes the ideas; the Plate's main step starts the cook (it led on to the Prep page before) */}<button className="pill pill-small" onClick={() => setChef(null)}>{w("make.keepItAsItIs")}</button></div>}
       </>
     );
   }
@@ -2117,7 +2101,10 @@ export function JourneyScreen(p: AppApi) {
     const sl = slotAt(slotsOn(lifestyleOf(p.personal), p.personal.timesOn, date), hm);
     return sl ? { date, slotId: sl.id, name: sl.name, time: sl.time } : null;
   };
-  const plateMeal = (): Meal => ({ id: uid(), title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() });
+  // DT356: plateMeal is my meal, one portion; allMeal is the food for all of them, as Recipes keeps it
+  const plateMeal = (): Meal => ({ id: uid(), title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), items: structuredClone(mine), portion: mine.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString(), ...ofMany(plateN) });
+  const manyMakes = (): Pick<Meal, "makes"> => (plateN > 1 ? { makes: { n: plateN, unit: "portions", by: "plate" } } : {});
+  const allMeal = (): Meal => { const g = items.reduce((n, i) => n + i.grams, 0); return { id: uid(), title: plateHas, items: structuredClone(items), portion: plateN > 1 ? Math.min(g, Math.max(1, Math.round(g / plateN))) : g, savedAt: new Date().toISOString(), ...manyMakes() }; };
   const clearPlate = () => { emptyPlate(); setState((s) => ({ ...s, title: "", plateAsked: undefined })); };
   // the plate that is there, by its name or its foods
   const plateHas = state.title && state.title !== "DaaM" ? state.title : autoTitle(items);
@@ -2238,7 +2225,7 @@ export function JourneyScreen(p: AppApi) {
       full={rbRecipe && galleryOf({ ...rbRecipe, steps: state.steps ?? rbRecipe.steps, ...(state.stepPics ? { stepPics: state.stepPics, stepPicMeta: state.stepPicMeta } : {}) }).length >= MAX_GALLERY ? w("recipe.galleryFull", { max: MAX_GALLERY }) : undefined}
       onPhoto={(f) => { const k = photoBox; void readFile(f).then((raw) => resizeImageBase64(raw, 1080, 1080).catch(() => raw)).then((d) => setState((x) => (k < 0 ? { ...x, platePhoto: d } : { ...x, ...addStepPic(x as never, k, { src: d, by: "me" }) }))).catch(() => {}); }}
       draw={photoBox < 0 ? { can: items.some((i) => i.grams > 0) && !!rbRecipe, busy: !!rbRecipe && p.cover.drawing === rbRecipe.id, count: p.cover.count, go: () => { if (rbRecipe) p.cover.draw(rbRecipe); } } : undefined} />) : null;
-  const kcalNow = () => Math.round(aggregate(items).calories ?? 0);
+  const kcalNow = () => Math.round(aggregate(mine).calories ?? 0);
   const leavePlate = () => { p.setPick(null); if (p.filling) p.setFilling(null); if (p.moment !== "regular") p.setMoment("regular"); setEndCal(null); setLineOpen(false); setStep("in"); };
 
   // the line under the meals: what the tap did. What holds comes first; with nothing on the plate yet, what it will do
@@ -2254,9 +2241,9 @@ export function JourneyScreen(p: AppApi) {
     const cards = !r.id ? [] : slotMeals(state.feedback, inPlan ? livePlan!.was : here && liveRec ? null : p.planned[date]?.[r.id], date, r.id, liveRec?.cardId).map((m) => (m.kind === "eaten"
       ? { key: m.key, ...ateCard(m.card), out: () => eatenOut(date, r.id!, m.card) }
       : { key: m.key, title: m.title, pic: (m.cooked ? state.feedback.find((f) => f.id === m.cooked)?.photo : undefined) ?? picOf(m.mealId), kcal: m.kcal, protein: m.protein, out: () => (m.only ? setState((s) => outOfSlot(s, m.cooked!)) : outOfPlan(date, r.id!, m.k)) }));
-    const rec = liveRec ? state.feedback.find((f) => f.id === liveRec.cardId) : undefined, n = aggregate(items);
-    const mine = !here ? null : { out: clearMeal, kcal: n.calories ?? 0, protein: n.protein ?? 0, ...(items.length ? { title: liveTitle(), pic: rec ? ateCard(rec).pic : null, ...(rec ? { ate: hhmm(new Date(rec.createdAt)), ...(rec.asPlanned ? { byClock: true } : {}) } : livePlan ? { planned: true } : {}) } : {}) };
-    return planItSlots(r, cards, mine, () => setMealFromLine(date, r));
+    const rec = liveRec ? state.feedback.find((f) => f.id === liveRec.cardId) : undefined, n = aggregate(mine);
+    const mineCard = !here ? null : { out: clearMeal, kcal: n.calories ?? 0, protein: n.protein ?? 0, ...(items.length ? { title: liveTitle(), pic: rec ? ateCard(rec).pic : null, ...(rec ? { ate: hhmm(new Date(rec.createdAt)), ...(rec.asPlanned ? { byClock: true } : {}) } : livePlan ? { planned: true } : {}) } : {}) };
+    return planItSlots(r, cards, mineCard, () => setMealFromLine(date, r));
   };
   // B154 (0.3.172, board B154; Coach Milan, Go 21 November 23:43): logging and cooking are two facts of one meal. A plate
   // the pencil logged in a meal of today says Prepare it like every other plate, and its cook stays on that meal: Save on
@@ -2283,14 +2270,14 @@ export function JourneyScreen(p: AppApi) {
     const kept = state.photo?.saved ?? state.savedPlate?.id;
     const found = (dishId ? state.meals.find((m) => m.id === dishId) : undefined) ?? (kept ? state.meals.find((m) => m.id === kept && sameFoods(m)) : undefined) ?? state.meals.find((m) => m.title === title && sameFoods(m));
     const ph = state.photo && state.photo.who !== "idea" ? state.photo.image : null;
-    const meal: Meal = found ? { ...found, title } : { id: uid(), title, items: structuredClone(its).map((i) => ({ ...i, est: undefined })), portion: its.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString(), ...(ph ? withRecipePhotos([ph]) : {}) };
+    const meal: Meal = found ? { ...found, title } : { id: uid(), title, items: structuredClone(its).map((i) => ({ ...i, est: undefined })), portion: allMeal().portion, savedAt: new Date().toISOString(), ...manyMakes(), ...(ph ? withRecipePhotos([ph]) : {}) };
     if (found && found.title !== title) p.renameMeal(found.id, title);
     setState((s) => ({ ...s, meals: found ? s.meals : [structuredClone(meal), ...s.meals], items: [], portion: null, title: "", photo: undefined, course: undefined, savedPlate: undefined, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined }));
     const t = aggregate(its);
-    const mine: PlannedMeal = { ...fromMeal(meal, "plate"), source: found ? (found.from === "coach" ? "coach" : "mine") : "plate", kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), items: structuredClone(its).map((i) => ({ ...i, est: undefined })), portion: its.reduce((n, i) => n + i.grams, 0) };
+    const entry: PlannedMeal = plateN > 1 ? liveMine() : { ...fromMeal(meal, "plate"), source: found ? (found.from === "coach" ? "coach" : "mine") : "plate", kcal: Math.round(t.calories ?? 0), protein: Math.round(t.protein ?? 0), items: structuredClone(its).map((i) => ({ ...i, est: undefined })), portion: its.reduce((n, i) => n + i.grams, 0) };
     const was = p.planned[f.date]?.[f.slotId];
     const both = how === "add" && was && !was.skipped;
-    p.fill(f.date, f.slotId, both ? withDish(was, mine) : mine);
+    p.fill(f.date, f.slotId, both ? withDish(was, entry) : entry);
     leavePlate(); showPlanOn(f.date); setTab("plan");
     notify(both ? w(found ? "plate.isInSlotWith" : "plate.isInSlotWithSaved", { title, slot: slotV(f), other: was.title }) : w(found ? "plate.isSlot" : "plate.isSlotSaved", { title, slot: slotV(f) }));
   };
@@ -2379,12 +2366,12 @@ export function JourneyScreen(p: AppApi) {
   const sigNow = savedSig, savedId = savedNowId;
   const plateSaved = !!savedId && state.meals.some((m) => m.id === savedId);
   const saveIt = () => {
-    if (state.photo && state.photo.who !== "idea") { p.saveRead(plateMeal(), state.photo.image); return; }
+    if (state.photo && state.photo.who !== "idea") { p.saveRead(allMeal(), state.photo.image); return; }
     // B152 (0.3.216): a photo that went with the plate is the recipe's photo; a photo of one portion gives it n portions
     if (joinedPhoto) { const part = joinedPhoto.part, all = structuredClone(items).map((i) => ({ ...i, est: undefined })), total = all.reduce((n, i) => n + i.grams, 0);
-      const m: Meal = { ...plateMeal(), items: all, steps: [], ...withRecipePhotos([joinedPhoto.image]), ...(part ? { makes: { n: part.n, unit: "portions" }, portion: Math.round(total / part.n) } : {}) };
+      const m: Meal = { ...allMeal(), items: all, steps: [], ...withRecipePhotos([joinedPhoto.image]), ...(part && plateN === 1 ? { makes: { n: part.n, unit: "portions" }, portion: Math.round(total / part.n) } : {}) };
       setState((s) => ({ ...s, meals: [m, ...s.meals], savedPlate: { id: m.id, sig: sigNow } })); return; }
-    const m: Meal = { ...plateMeal(), items: structuredClone(items).map((i) => ({ ...i, est: undefined })), steps: [] };
+    const m: Meal = { ...allMeal(), items: structuredClone(items).map((i) => ({ ...i, est: undefined })), steps: [] };
     setState((s) => ({ ...s, meals: [m, ...s.meals], savedPlate: { id: m.id, sig: sigNow } }));
   };
   const savedAsName = plateSaved && !(state.title && state.title !== "DaaM" && state.title.trim()) ? state.meals.find((m) => m.id === savedId)?.title ?? null : null;
@@ -2455,8 +2442,9 @@ export function JourneyScreen(p: AppApi) {
       </div>) :
     <PdCard fit="none" pd={null} kcal={null} grams={null} protein={null} title={rbOn ? w("make.theWholeRecipe") : w("plate.thisPlate")} line="" empty={rbOn ? { label: w("plate.addAFoodToSee") } : { label: w("plate.addAFoodToSee"), go: toSearch }} />
   ) : items.length > 0 ? (
-    <PdCard fit={p.fitPd(pd)} pd={pd} kcal={t.calories ?? 0} grams={t.weight ?? 0} protein={t.protein ?? 0}
-      title={rbOn ? w("make.theWholeRecipe") : imported && pmode === "whole" && !way && (rec?.makes?.n ?? 1) >= 2 ? w("make.theWholeRecipe") : mealSlot ? mealName(mealSlot.name) : madeBy || (imported && mealNeed) ? w("plate.thisMeal", { meal: mealW }) : unset ? w("plate.thisPlate") : w("plate.asItStands")}
+    <PdCard fit={p.fitPd(pd)} pd={pd} kcal={t1.calories ?? 0} grams={t1.weight ?? 0} protein={t1.protein ?? 0}
+      all={forN1 > 1 ? { n: forN1, kcal: t.calories ?? 0, grams: t.weight ?? 0, protein: t.protein ?? 0 } : null}
+      title={rbOn && forN1 > 1 ? "" : rbOn ? w("make.theWholeRecipe") : imported && pmode === "whole" && !way && (rec?.makes?.n ?? 1) >= 2 ? w("make.theWholeRecipe") : mealSlot ? mealName(mealSlot.name) : madeBy || (imported && mealNeed) ? w("plate.thisMeal", { meal: mealW }) : unset ? w("plate.thisPlate") : w("plate.asItStands")}
       /* DT93, rule 3: a plate far over the meal says so; DT338 AC4: above On plan the words say the band */
       line={tooBig ? w("plate.notYet", { meal: mealW }) : pd !== null && pdRef !== null ? (pd >= pdRef - 0.05 ? (p.fitPd(pd) === "high" ? w("plate.highPlan") : p.fitPd(pd) === "top" ? w("plate.topPlan") : w("plate.fitsPlan")) : w("plate.underYour", { gap: fixed(pdRef - pd), target: fixed(pdRef) })) : w("plate.noTarget")}
       /* DT338 (0.3.179): a tap on the PD number opens the scale; a second closes it */
@@ -2485,19 +2473,12 @@ export function JourneyScreen(p: AppApi) {
   const makesHere = rbOn && !(state.makes && state.makes.n >= 1) && items.some((i) => i.grams > 0) ? { n: chefCount(items, kindOf(state)), unit: state.makes?.unit || "portions", by: "chef" as const } : state.makes;
   const makesN = makesHere?.n ?? 0, makesUnit = state.makes?.unit || "portions";
   const each = eachPortion(items, makesHere);
-  // DT385 (0.4.20, AC14; model 3.10, the row Table): in Recipe builder Makes is the last line under the foods: Chef Mealan's count
-  // from the foods with a pen, or Your count once I changed it. No empty box to type in; the pen opens the number
-  const makesLine = items.some((i) => i.grams > 0) && makesN >= 1 ? (
-    <div className="rb-makes" role="group" aria-label={w("plate.howManyItMakes")}>
-      <div className="ps-makes rb-makes-row">
-        <span className="rb-makes-words"><b>{w("rbuild.makesN", { n: makesN, unit: unitWord(makesUnit, makesN, ONE.s) })}</b><small className="muted">{makesHere?.by === "chef" ? w("rbuild.chefCount") : w("rbuild.yourCount")}</small></span>
-        {makesPen
-          ? <input inputMode="numeric" autoFocus aria-label={w("plate.howManyItMakes")} defaultValue={String(makesN)} onBlur={(e) => { const n = Number(e.target.value.replace(/[^\d]/g, "").slice(0, 3)) || 0; if (n >= 1 && n !== makesN) setState((x) => ({ ...x, makes: { n, unit: x.makes?.unit || "portions" } })); setMakesPen(false); }} onKeyDown={(e) => { if (/^Enter$/.test(e.key)) (e.target as HTMLInputElement).blur(); }} />
-          : <button type="button" className="icon rb-makes-pen" aria-label={w("rbuild.changeMakes")} onClick={() => setMakesPen(true)}><Pencil size={20} /></button>}
-      </div>
-      {each && <small className="muted ps-each">{w("plate.eachServing", { kcal: fmt(each.kcal, 0), protein: fmt(each.protein, 0) })}</small>}
-      {(() => { const t = aggregate(items), g = forGoal(t.calories, t.weight, p.goalMealKcal); return g ? <small className="muted ps-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small> : null; })()}
-    </div>) : null;
+  // DT356 (0.4.38, AC1): Makes with its pen under the foods is the selector at the top of the PD block now, in Recipe builder too; what
+  // it gives me for my goal stands at the end of the numbers
+  const setRbN = (n: number) => { log("plate_portions", { n }); setState((x) => ({ ...x, makes: { n, unit: x.makes?.unit || "portions" } })); };
+  const goalLine = (() => { const g = rbOn ? forGoal(t.calories, t.weight, p.goalMealKcal) : null; return g ? <small className="muted ps-goal rb-goal">{wn("recipe.forYourGoal", g.n, { grams: fmt(g.grams, 0) })}</small> : null; })();
+  // a recipe on the Plate has its own − 1 of 6 +, so it gets no second one; a number I said shows, so I can always change it
+  const canPortion = step === "in" && !inCook && items.some((i) => i.grams > 0) && (plateN > 1 || (!(imported && rec) && !items.some((i) => i.dish)));
   const makesRow = (<>
     <div className="ps-makes"><span>{w("plate.makes")}</span>
       <input inputMode="numeric" aria-label={w("plate.howManyItMakes")} placeholder="4" value={makesN ? String(makesN) : ""} onChange={(e) => { const n = Number(e.target.value.replace(/[^\d]/g, "").slice(0, 3)) || 0; setState((x) => ({ ...x, makes: { n, unit: x.makes?.unit || "portions" } })); }} />
@@ -2628,7 +2609,7 @@ export function JourneyScreen(p: AppApi) {
         {plateChecks({ items, memberFoods: p.memberFoods, region: p.region, setState, state, uid, updateItem })}
         {/* DT308 (0.3.154): the empty plate has no heading; the small plate with its line says what the page is */}
         {/* DT364 A (0.3.218): the card's title stays, empty or not, so nothing pops in */}
-        {<div className="card-top"><span>{rbOn ? w("rbuild.inThisRecipe") : w("plate.onThePlate")}</span>{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}{items.length === 0 && !!state.photo && <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />}</div>}
+        {<div className="card-top"><span>{rbOn ? w("rbuild.inThisRecipe") : w("plate.onThePlate")}{rbOn && items.some((i) => i.grams > 0) && <small className="portions-count">{makesHere?.by === "chef" ? w("rbuild.chefCount") : w("rbuild.yourCount")}</small>}</span>{rbOn && items.some((i) => i.grams > 0) ? <Portions n={forN1} words={`${forN1} ${unitWord(makesUnit, forN1, ONE.s)}`} set={setRbN} /> : canPortion ? <Portions n={plateN} words={portionsWords(plateN)} set={setPlateN} /> : null}{/* DT219 (0.3.58): Empty plate whenever the Plate has foods or a photo. DT311 (0.3.157, board Stories246): with foods it stands in the row above them; the card's top says only On your plate */}{items.length === 0 && !!state.photo && <ConfirmButton className="link plate-empty-link" label={<><Trash2 size={14} /> {w("plate.empty")}</>} confirmLabel={w("plate.emptyConfirm")} onConfirm={emptyPlate} />}</div>}
         {/* DT176 (0.3.19, board Stories124): Travel mode on: the Plate says where it serves you, and what the kitchen there allows */}
         {p.travel && <small className="travel-plate-note">{placeName(p.travel.place)}, {kitchenName(p.travel.kitchen).toLowerCase()}: {p.travel.kitchen === "hotel" ? w("make.chefMealanSuggestsWhatYou") : p.travel.kitchen === "flat" ? w("make.chefMealanCooksWithA") : w("make.chefMealanCooksAsAt")} {w("plate.searchFindsThere")}</small>}
         {imported && rec && !way && rec.makes && (
@@ -2661,7 +2642,8 @@ export function JourneyScreen(p: AppApi) {
           </div>
         )}
         {readoutEl}
-        {items.length > 0 && numbersOpen && p.rates && <NumbersTable n={numbersOfTotals(t)} rates={p.rates} extra={extrasText(items)} weight={t.weight ?? null} day={dayNums} plan={planNow} />}
+        {items.length > 0 && numbersOpen && p.rates && <NumbersTable n={numbersOfTotals(rbOn ? t : t1)} rates={p.rates} extra={extrasText(items)} weight={(rbOn ? t : t1).weight ?? null} day={dayNums} plan={planNow} />}
+        {rbOn && (numbersOpen || !p.rates) && goalLine}
         {/* DT308.7 and DT310.3 (0.3.155): Fit to my target directly under the result: solid blue with Chef Mealan's hat when the
             plate misses your target, white with a blue border when it fits */}
         {!rbOn && !eatenCard && plainWays && items.length > 0 && !partsMode && <button className={`pill pill-wide fit-top${fitsTarget ? " pill-action" : " pill-primary"}`} onClick={makeAMeal}><ChefHat size={18} className="hat" /> {fit ? w("plate.fitAgain") : w("plate.fit")}</button>}
@@ -2757,7 +2739,7 @@ export function JourneyScreen(p: AppApi) {
               </SwipeRow>
               {/* DT93 (0.2.88): the portion gate: a food outside its normal portion says so; what Fit did, with Undo */}
               {/* DT204: the parts of a dish read from a photo get no portion line; the photo's check of the whole plate stays */}
-              {!imported && !stepsOn && !i.optional && !i.fry && !i.fromPhoto && !i.made && portionLine(i.food, i.grams, mealX) && <small className="gate-line">{portionLine(i.food, i.grams, mealX)}</small>}
+              {!imported && !stepsOn && !i.optional && !i.fry && !i.fromPhoto && !i.made && portionLine(i.food, i.grams, mealX, forN1) && <small className="gate-line">{portionLine(i.food, i.grams, mealX, forN1)}</small>}
               {sizeOpen === i.id && countedOf(i) && <SizePicker item={i} onGrams={(g, c) => { setTouched((t) => new Set(t).add(i.id)); updateItem(i.id, { grams: g, count: c }); }} />}
               {oilRow(i)}
               {dtPick?.mode === "after-remove" && dtPick.newId === i.id && <InPlaceOf old={dtPick.old} food={dtPick.food} mode="after-remove" onPlace={dtPlace} onCancel={() => setDtPick(null)} />}
@@ -2828,7 +2810,6 @@ export function JourneyScreen(p: AppApi) {
                 </>}
             </div>
             {items.length > 0 && !partsMode && <small className="muted swipe-line">{w("plate.swipe")}</small>}
-            {rbOn && !partsMode && makesLine}
             {/* DT372 (0.4.6, AC4): on a filled plate the box is one button, + Add foods; open, its first rows are the two ways */}
             {items.length > 0 && !partsMode && (moreOpen ? (
               <div className="add-more" role="group" aria-label={w("plate.addFoods")}>
@@ -2911,11 +2892,6 @@ export function JourneyScreen(p: AppApi) {
             <b><ChefHat size={16} /> {CHEF_NAME}</b>
             {bigPlate && (<div className="gate-big">
               <small>{w("plate.alreadyAbout", { n: bigN, meal: mealW, kcal: fmt(t.calories, 0), lo: fmt(mealRange(share!.kcal)[0], 0), hi: fmt(mealRange(share!.kcal)[1], 0) })}</small>
-              <div className="button-row">
-                <button className="pill pill-small pill-primary" onClick={makeItN}>{wn("plate.makeItN", bigN)}</button>
-                <button className="pill pill-small" onClick={shrinkToOne}>{w("make.shrinkItToOnePortion")}</button>
-                <button className="pill pill-small" onClick={() => setBigKept(dishSig)}>{w("make.keepItAsItIs")}</button>
-              </div>
             </div>)}
             {ingredientsOn.map((i) => (
               <div key={i.id} className="gate-ingredient">
@@ -2938,7 +2914,7 @@ export function JourneyScreen(p: AppApi) {
             {dishNow && dishNow.status === "done" && !dishNow.makesIt && dishKept !== dishSig && !bigPlate && (<>
               <div className="gate-line-row gate-no"><b>{w("plate.culinaryNo")}</b><small>{dishNow.why}</small></div>
               <div className="button-row">
-                {chefable && <button className="pill pill-small pill-primary" onClick={() => void askChef(items, [])}>{dishNow.around ? w("plate.makeItAAround", { meal: mealW, food: cookName(dishNow.around).short.toLowerCase() }) : w("plate.makeItA", { meal: mealW })}</button>}
+                {chefable && <button className="pill pill-small pill-primary" onClick={() => void askChef(one, [])}>{dishNow.around ? w("plate.makeItAAround", { meal: mealW, food: cookName(dishNow.around).short.toLowerCase() }) : w("plate.makeItA", { meal: mealW })}</button>}
                 {dishNow.betterAs === "snack" && <button className="pill pill-small" onClick={() => p.setPick("snack")}>{w("make.makeItASnack")}</button>}
                 <button className="pill pill-small" onClick={() => setDishKept(dishSig)}>{w("make.keepItAsItIs")}</button>
               </div>
@@ -2948,15 +2924,15 @@ export function JourneyScreen(p: AppApi) {
             {gateOn && !bigPlate && (dishNow?.status === "done" || !nutri.ok || !dayLine.ok || anyEdge) && gateLine(w("plate.gateNutrition"), nutri)}
             {gateOn && !bigPlate && !exploringNow && (dishNow?.status === "done" || !nutri.ok || !dayLine.ok || anyEdge) && gateLine(w("plate.gateDay"), dayLine)}
             {/* DT132: the plate's size on the edge, 1.3 to 1.5 portions of its meal */}
-            {gateOn && sizeEdge && !bigPlate && share && <div className="gate-line-row gate-edge"><b>{w("plate.onEdge", { name: w("plate.gateSize") })}</b><small>{w("plate.sizeEdge", { n: fixed(sizeNow.portions), meal: mealV(mealSlot?.name ?? "meal", true), kcal: fmt(t.calories, 0), share: fmt(share.kcal, 0) })}</small>{!eatenCard && <small className="gate-hint">{w("make.toBeClearOfIt")}</small>}</div>}
+            {gateOn && sizeEdge && !bigPlate && share && <div className="gate-line-row gate-edge"><b>{w("plate.onEdge", { name: w("plate.gateSize") })}</b><small>{w("plate.sizeEdge", { n: fixed(sizeNow.portions), meal: mealV(mealSlot?.name ?? "meal", true), kcal: fmt(t1.calories, 0), share: fmt(share.kcal, 0) })}</small>{!eatenCard && <small className="gate-hint">{w("make.toBeClearOfIt")}</small>}</div>}
             {sweetSpotOf(ingredientsOn.length === 0) && <small className="gate-sweet">{w("make.daamGoodSpotADish")}</small>}
             {/* DT308.10 (0.3.157, board Stories241): with no meal set Chef Mealan says first what Fit aimed at */}
             {fit && !imported && unset && pdRef !== null && <small className="fit-note fit-aim">{w("fit.noMealAim", { pd: pdVal(pdRef) })}</small>}
             {fit && !imported && <small className="fit-note">{/^Fit /.test(fit.note) ? <><b>{w("make.fit")}</b> {fit.note.slice(4)}</> : fit.note}{fit.group && Object.entries(fit.group).some(([id, g]) => Math.round(items.find((i) => i.id === id)?.grams ?? -1) !== Math.round(g)) ? <> <button className="pill pill-small pill-action pt-inline" onClick={() => { const g = fit.group!; setState((s) => ({ ...s, items: s.items.map((i) => (g[i.id] !== undefined ? { ...i, grams: g[i.id] } : i)), portion: null })); setFit(null); }}>{w("make.undo")}</button></> : null}{fit.id && fit.before !== undefined && fit.before !== Math.round(items.find((i) => i.id === fit.id)?.grams ?? -1) ? <> <button className="pill pill-small pill-action pt-inline" onClick={() => { updateItem(fit.id!, { grams: fit.before! }); setFit(null); }}>{w("make.undo")}</button></> : null}</small>}
             {fitShort && !madeBy && (<>
-              <small>{share && (t.calories ?? 0) < share.kcal * 0.6 ? w("plate.topOutHalf", { pd: pdText(pd), kcal: fmt(t.calories, 0), meal: mealW }) : w("plate.topOut", { pd: pdText(pd) })}</small>
+              <small>{share && (t1.calories ?? 0) < share.kcal * 0.6 ? w("plate.topOutHalf", { pd: pdText(pd), kcal: fmt(t1.calories, 0), meal: mealW }) : w("plate.topOut", { pd: pdText(pd) })}</small>
               <div className="button-row">
-                {chefable && <button className="pill pill-small pill-primary" onClick={() => void askChef(items, [])}>{w("plate.addFoodsFor", { meal: mealW })}</button>}
+                {chefable && <button className="pill pill-small pill-primary" onClick={() => void askChef(one, [])}>{w("plate.addFoodsFor", { meal: mealW })}</button>}
                 {fit?.id && <button className="pill pill-small" onClick={() => setSwapId(fit.id)}>{w("make.swapAFood")}</button>}
                 <button className="pill pill-small" onClick={() => p.openOut("plate")}>{w("plate.askChef")}</button>
               </div>
@@ -2973,8 +2949,8 @@ export function JourneyScreen(p: AppApi) {
         {state.photo && state.photo.who === "idea" && state.photo.served && items.length > 0 && <ServedOnPlate p={p} items={items} title={state.title && state.title !== "DaaM" ? state.title : autoTitle(items)} done={clearPlate} />}
         {state.photo && state.photo.who === "idea" && items.length > 0 && (() => {
           // DT130 (0.2.110, board Stories78, DT130d): an idea: the same read and gates; the buttons are for cooking it, not logging it
-          const line = ideaAdvice({ items, protein: t.protein ?? 0, mealWord, big: bigN, nutrition: nutri });
-          const mealOf = (): Meal => ({ id: uid(), title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() });
+          const line = ideaAdvice({ items: one, protein: t1.protein ?? 0, mealWord, big: bigN, nutrition: nutri });
+          const mealOf = (): Meal => ({ ...allMeal(), ...(plateN > 1 ? { makes: { n: plateN, unit: "portions" } } : {}) });
           const days = Array.from({ length: 7 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() + k); return { key: ymd(d), name: k === 0 ? w("plate.today") : k === 1 ? w("plate.tomorrow") : dateText(d, { weekday: "short", day: "numeric" }), long: (k === 0 ? wordV("plate.todayLow") : k === 1 ? wordV("plate.tomorrowLow") : dateV(d, { weekday: "long" })) as Val }; });
           const day = days.find((d) => d.key === ideaPlan?.date) ?? days[1];
           const slots = slotsOn(lifestyleOf(p.personal), p.personal.timesOn, day.key);
@@ -2998,8 +2974,8 @@ export function JourneyScreen(p: AppApi) {
           );
         })()}
         {(mpSay || mpSayLite) && (() => {
-          const adv = photoAdvice({ items, protein: t.protein ?? 0, mealWord, mealKcal: sizeRef ?? null, big: bigN, nutrition: nutri, day: dayLine, culinaryOk: dishNow?.status === "done" ? Boolean(dishNow.makesIt) : null, dish: dishOfMeal ? state.course : undefined });
-          const mealOf = (): Meal => ({ id: uid(), title: state.title && state.title !== "DaaM" ? state.title : autoTitle(items), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() });
+          const adv = photoAdvice({ items: one, protein: t1.protein ?? 0, mealWord, mealKcal: sizeRef ?? null, big: bigN, nutrition: nutri, day: dayLine, culinaryOk: dishNow?.status === "done" ? Boolean(dishNow.makesIt) : null, dish: dishOfMeal ? state.course : undefined });
+          const mealOf = plateMeal;
           // DT130: a photo you ate earlier logs at its time, in the meal that time belongs to
           const slot = p.pick === "snack" ? null : pickSlot && mealSlot ? { date: mealDate, slotId: mealSlot.id, name: mealSlot.name, time: mealSlot.time } : photoMeal ? { date: photoMeal.date, slotId: photoMeal.slot.id, name: photoMeal.slot.name, time: photoMeal.slot.time } : mealSlot ? { date: mealDate, slotId: mealSlot.id, name: mealSlot.name, time: mealSlot.time } : null;
           const at = state.photo!.who === "ate" ? (slot ? mealAt(slot.date, slot.time) : state.photo!.at) : undefined;
@@ -3019,7 +2995,7 @@ export function JourneyScreen(p: AppApi) {
               <small><b>{CHEF_NAME}:</b> {adv.line}</small>
               <div className="button-row">{[b.portion, b.allOf, b.add]}<button type="button" className="pill pill-small pill-action mp-not-counted" onClick={() => p.notCounted()}>{w("dish.dontCountIt")}</button></div>
             </section>);
-          const total = Math.max(1, Math.round(items.reduce((n, i) => n + i.grams, 0)));
+          const total = Math.max(1, Math.round(mine.reduce((n, i) => n + i.grams, 0)));
           const ch = (x: NonNullable<typeof mpEat>, text: string) => { const on = mpEat === x; const tap = () => { setMpEat(x); setMpGrams(x === "all" ? String(total) : x === "half" ? String(Math.round(total / 2)) : ""); if (x === "part") window.setTimeout(() => (document.querySelector("input.mp-grams") as HTMLInputElement | null)?.focus(), 0); };
             return <div key={x} role="radio" tabIndex={0} aria-checked={on} className={`pa-opt${on ? " on" : ""}`} onClick={tap} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } }}>{text}</div>; };
           const mpDone = () => {
@@ -3044,10 +3020,10 @@ export function JourneyScreen(p: AppApi) {
         })()}
         {fillsNow && mealSlot && (() => { const at = state.photo?.who === "ate" ? mealAt(mealDate, mealSlot.time) : undefined; return (
           <section className="chef-ask fills-ask" aria-label={w("fit.fillsAria")}>
-            <ChefLine text={say("plateFills", mealSlot.name, fmt(t.calories, 0))} />
+            <ChefLine text={say("plateFills", mealSlot.name, fmt(t1.calories, 0))} />
             <div className="ca-go">{!p.recordNow && <button type="button" className="pill pill-primary" onClick={() => { setFills(null); p.ateNow(plateMeal(), { date: mealDate, slotId: mealSlot.id, name: mealSlot.name, time: mealSlot.time }, { photo: state.photo?.image ?? null, at }); }}>{w("plate.ateIt")}</button>}
               <button type="button" className={`pill${p.recordNow ? " pill-primary" : ""}`} onClick={() => { setFills(null); p.savePlate(); }}>{w("plate.newPlate")}</button></div>
-            <div className="ca-links"><button type="button" className="link" onClick={() => { setFills(null); log("fit_used"); void askChef(items, [], [], [], true); }}>{w("fit.ideasAnyway")}</button></div>
+            <div className="ca-links"><button type="button" className="link" onClick={() => { setFills(null); log("fit_used"); void askChef(one, [], [], [], true); }}>{w("fit.ideasAnyway")}</button></div>
           </section>); })()}
         {/* DT308: Fit to my target is not on an empty plate any more: it has nothing to fit yet */}
         <div className={`ways-out${(imported && !way) || (p.filling && plateWhen !== "now") ? " ways-out-col" : ""}`} style={(fillsNow && mealSlot) || (items.length === 0 && !imported && !madeBy && !p.filling) ? { display: "none" } : undefined}>
@@ -3404,7 +3380,8 @@ export function JourneyScreen(p: AppApi) {
   const suggestedName = changedFrom ? newNameFor(changedFrom.title, changedFrom.items, items, state.meals.map((m) => m.title)) : "";
   // DT211 v8 (0.3.53): how much you ate is asked on Eat now. Later today keeps the cook open and its card waits on Today;
   // Not after all closes it
-  const cookMeal = () => ({ id: uid(), title: p.state.title || autoTitle(items), items: structuredClone(items), portion: items.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString() });
+  // DT356: a plate for several, cooked: one portion of it is the meal
+  const cookMeal = () => ({ id: uid(), title: p.state.title || autoTitle(items), items: structuredClone(mine), portion: mine.reduce((n, i) => n + i.grams, 0), savedAt: new Date().toISOString(), ...ofMany(plateN) });
   const cookPhotos = [...Object.keys(stepPhotos).map(Number).sort((x, y) => x - y).map((k) => ({ k, src: stepPhotos[String(k)] })), ...(plate ? [{ k: null as number | null, src: plate }] : [])];
   const eatLater = autoAte === "not" || (autoAte === null && (ate === "later" || ate === "not"));
   // DT308.11 (0.3.157, board Stories243): Prepare it with no meal set. The meal is asked on Eat, at Save: the moment the app
@@ -3477,8 +3454,8 @@ export function JourneyScreen(p: AppApi) {
         // the portion is the sum of the very grams kept, never a hair above them: a stored meal heavier than its foods is not read back
         // DT81: a batch from scratch: you ate one of what it makes now; the rest goes on Plan
         const scratchN = !chgW && !fromRec && saveRecipe && ate === "portion" ? Math.round(Number(makesShown) || 0) : 0;
-        const eatenItems = wholeN > 1 && eatN < wholeN ? meal.items.map((i) => ({ ...i, grams: (i.grams * eatN) / wholeN })) : scratchN >= 2 && scratchN <= 100 ? meal.items.map((i) => ({ ...i, grams: i.grams / scratchN })) : null;
-        const eatenMeal: Meal = eatenItems ? { ...meal, items: eatenItems, portion: eatenItems.reduce((n, i) => n + i.grams, 0) } : meal;
+        const eatenItems = wholeN > 1 && eatN < wholeN ? meal.items.map((i) => ({ ...i, grams: (i.grams * eatN) / wholeN })) : scratchN >= 2 && scratchN <= 100 ? meal.items.map((i) => ({ ...i, grams: i.grams / scratchN })) : plateN > 1 && !(wholeN > 1) ? forOne(meal.items, plateN) : null;
+        const eatenMeal: Meal = eatenItems ? { ...meal, items: eatenItems, portion: eatenItems.reduce((n, i) => n + i.grams, 0), ...(!(wholeN > 1) && !(scratchN >= 2) ? ofMany(plateN) : {}) } : meal;
         // DT81: a recipe from scratch keeps what it made, when said: It makes 10 sarmas
         const mk = Math.round(Number(makesShown) || 0), mkTyped = newMakesUnit.trim().toLowerCase() || "portions";
         const newMakes = !chgKept && !fromRec && mk >= 2 && mk <= 100 ? { n: mk, unit: /s$/.test(mkTyped) ? mkTyped : `${mkTyped}s` } : null;
@@ -3501,7 +3478,7 @@ export function JourneyScreen(p: AppApi) {
         // DT312.14: a new dish is kept, and a changed recipe updated, from the meal's page; nothing is saved to My recipes here.
         // What the Eat page asked goes with the meal, to be asked on its page (How was it?): the recipe it would keep, with
         // every food that is in it (a drink is asked about there), the try to judge, and the batch to count.
-        const askRecipe: Meal | null = origin || changedFrom ? null : chgKept ?? { ...meal, items: structuredClone(items.filter((i) => !i.optional)), portion: items.filter((i) => !i.optional).reduce((n, i) => n + i.grams, 0), ...(keptOpt.length ? { optional: keptOpt } : {}) };
+        const askRecipe: Meal | null = origin || changedFrom ? null : chgKept ?? { ...meal, items: structuredClone(items.filter((i) => !i.optional)), portion: Math.max(1, Math.round(items.filter((i) => !i.optional).reduce((n, i) => n + i.grams, 0) / plateN)) , ...(plateN > 1 ? { makes: { n: plateN, unit: "portions" } } : { portion: items.filter((i) => !i.optional).reduce((n, i) => n + i.grams, 0) }), ...(keptOpt.length ? { optional: keptOpt } : {}) };
         const askDrinks = askRecipe && !chgKept ? items.filter((i) => !i.optional && isDrink(i.food)).map((i) => i.food.name) : [];
         const askLater: NonNullable<Feedback["ask"]> = { ...(askRecipe ? { recipe: askRecipe } : {}), ...(askRecipe && chgKept ? { changed: true } : {}), ...(askDrinks.length ? { drinks: askDrinks } : {}),
           ...(tryCtx && fromRec ? { tried: { kind: tryCtx.kind, what: tryCtx.what, recipeId: fromRec.id } } : {}), ...(wholeN > 1 && rec?.makes ? { made: { recipeId: rec.id, cooked: cookN || cookCount, n: madeN ?? (cookN || cookCount) } } : {}) };

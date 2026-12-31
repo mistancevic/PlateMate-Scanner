@@ -39,8 +39,10 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       // AC2, AC4: the Plate's Steps card
       await page(p);
       await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1300);
+      // changed by DT356 (0.4.38): Makes is the selector on top of the PD block, and this line stands at the end of the numbers
+      const PO = require("./portions.cjs"); await p.locator(".letters-row").click(); await p.waitForTimeout(400);
       ok(await line(p, ".ps-goal") === "For your goal: 3 servings, about 585 g each", "AC2: Recipe builder says " + await line(p, ".ps-goal") + at);
-      ok(/Each serving: 216 kcal/.test(await line(p, ".ps-each")) && await p.locator(".ps-makes input").count() === 0 && /^Makes 8 servings/.test(await line(p, ".rb-makes-words")), "AC4: Makes 8 servings and Each serving are as before; no new field" + at);
+      ok((await PO.card(p)).one[0] === "216" && await p.locator(".ps-makes input").count() === 0 && await PO.says(p) === "8 servings, Your count", "AC4: 8 servings and one of them, 216 kcal, are as before; no new field" + at);
       // AC2: it follows the foods: the mince from 500 g to 1,000 g
       await require("./edit-on-plate.cjs").grams(p, "Beef mince", 1000); await p.waitForTimeout(700);
       ok(await line(p, ".ps-goal") === "For your goal: 4 servings, about 565 g each", "AC2: with 1,000 g of mince it says " + await line(p, ".ps-goal") + at);
@@ -65,7 +67,7 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       const day = await p.evaluate(() => JSON.parse(localStorage.getItem("platemate-pilot-v1")).goals.calories);
       ok(day === null && await p.locator(".rq-goal").count() === 0 && /^Makes 8 servings/.test(await line(p, ".rq-makes-line b")), "AC6: no goal set: no line; the page is as before" + at);
       await p.getByRole("button", { name: "Edit recipe" }).click(); await p.waitForTimeout(1200);
-      ok(await p.locator(".ps-goal").count() === 0 && await p.locator(".ps-each").count() === 1, "AC6: no line in Recipe builder either" + at);
+      await p.locator(".letters-row").click().catch(() => {}); await p.waitForTimeout(400); ok(await p.locator(".ps-goal").count() === 0 && await p.locator(".rd-many").count() === 1, "AC6: no line in Recipe builder either" + at);
       await p.context().close();
     }
     // AC8: Srpski and German at 360 px
@@ -74,7 +76,7 @@ const small = () => recipe("small", "Mince and rice", 2, [[ref("min", "Beef minc
       await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), lang); await p.setViewportSize({ width: 360, height: 740 });
       await page(p);
       ok(await line(p, ".rq-goal") === text && await p.locator(".rq-goal").evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth), `AC8 ${lang}: the page says ${await line(p, ".rq-goal")}, and it fits`);
-      await p.locator("button").filter({ hasText: edit }).first().click(); await p.waitForTimeout(1300);
+      await p.locator("button").filter({ hasText: edit }).first().click(); await p.waitForTimeout(1300); await p.locator(".letters-row").click(); await p.waitForTimeout(400);
       ok(await line(p, ".ps-goal") === text && await p.locator(".ps-goal").evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth), `AC8 ${lang}: Recipe builder says ${await line(p, ".ps-goal")}, and it fits`);
       await p.context().close();
     }

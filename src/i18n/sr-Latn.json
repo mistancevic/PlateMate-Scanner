@@ -3005,10 +3005,6 @@
       "text": "Napiši svoje",
       "checked": true
     },
-    "make.shrinkItToOnePortion": {
-      "text": "Smanji na jednu porciju",
-      "checked": true
-    },
     "make.readingYourPlate": {
       "text": "Čitam tvoj tanjir.",
       "checked": true
@@ -8259,10 +8255,6 @@
     },
     "plate.alreadyAbout": {
       "text": "Tvoj tanjir je već oko {n} porcija za: {meal}. {kcal} kcal od {lo} do {hi}. Ništa se ne može dodati da bude jedna.",
-      "checked": true
-    },
-    "plate.makeItN": {
-      "text": "Napravi {n} porciju|Napravi {n} porcije|Napravi {n} porcija",
       "checked": true
     },
     "plate.couldNotRead": {
@@ -13539,18 +13531,6 @@
     },
     "plate.askNoCooking": {
       "text": "Pitaj Chef Mealana za tanjir bez kuvanja",
-      "checked": true
-    },
-    "plate.makesPortionsTwo": {
-      "text": "{name} daje {n} porcije. Jedna je na tanjiru; druga je sutrašnji obrok ({meal}) u Planu.",
-      "checked": true
-    },
-    "plate.makesPortions": {
-      "text": "{name} daje više porcija: {n}. Jedna je na tanjiru; sledeća je sutrašnji obrok ({meal}) u Planu.",
-      "checked": true
-    },
-    "plate.shrunk": {
-      "text": "Smanjeno na jedan obrok ({meal}): {kcal} kcal.",
       "checked": true
     },
     "plate.planningSlot": {
@@ -23885,10 +23865,6 @@
       "text": "Tvoj broj",
       "checked": true
     },
-    "rbuild.changeMakes": {
-      "text": "Promeni koliko daje",
-      "checked": true
-    },
     "rbuild.inThisRecipe": {
       "text": "U ovom receptu",
       "checked": true
@@ -24213,8 +24189,28 @@
       "text": "Pripremi",
       "checked": true
     },
-    "plate.makesPortionsKept": {
-      "text": "{name} daje više porcija: {n}. Jedna je na tanjiru. Za sutrašnji obrok ({meal}) već je planirano: {title}. To ostaje.",
+    "plate.allPortions": {
+      "text": "Svih {n}|Sve {n}|Svih {n}",
+      "checked": true
+    },
+    "plate.howManyPortions": {
+      "text": "Koliko porcija",
+      "checked": true
+    },
+    "plate.onePortionLess": {
+      "text": "Jedna porcija manje",
+      "checked": true
+    },
+    "plate.onePortionMore": {
+      "text": "Jedna porcija više",
+      "checked": true
+    },
+    "plate.forNOver": {
+      "text": "{grams} g za {n} je {each} g po porciji. Porcija, {food}: {min} do {max} g.",
+      "checked": true
+    },
+    "plate.forNOverMeal": {
+      "text": "{grams} g za {n} je {each} g po porciji. Porcija za tvoj obrok, {food}: {min} do {max} g.",
       "checked": true
     }
   }

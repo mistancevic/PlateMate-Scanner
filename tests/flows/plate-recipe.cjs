@@ -58,7 +58,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
   const main = async (p) => (await p.locator("main").innerText()).replace(/\s+/g, " ");
   const stepsCard = (p) => p.locator(".rb-steps"), RB = require("./rb.cjs");
   const plateOf = (s) => (s.rb ? s.rb.plate.items : s.items) ?? []; // my plate, which waits while Recipe builder is open
-  const setMakes = async (p, n) => { const pen = p.locator(".rb-makes-pen"); if (await pen.count()) { await pen.click(); await sleep(300); } await p.locator(".rb-makes input").fill(String(n)); await p.locator(".rb-makes input").press("Enter"); await sleep(700); };
+  const PO = require("./portions.cjs"), setMakes = PO.set; // changed by DT356 (0.4.38): Makes is the selector at the top of the PD block
   const tab = async (p, name) => { if (name === "Plate") return require("./chef.cjs").toPlate(p, 900); /* changed by DT370 */ await p.locator("nav button").filter({ hasText: name }).click(); await sleep(900); };
   try {
     // ---- AC4: a plate with foods becomes a recipe with steps ----
@@ -66,16 +66,16 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(await p.locator(".plate-steps, .ps-makes, .rb-steps").count() === 0 && await p.locator(".recipe-row .recipe-row-go").count() === 1, "AC4, changed by DT385: the Plate has no steps and no Makes; its last row makes a recipe");
     ok(await p.locator(".plate-own-photo .photo-add-row, .plate-photo-add").count() === 1, "AC2: the Plate has one row Add a photo under its name");
     await RB.make(p); const LINES = ["Brown the onion in the oil.", "Add the chicken in pieces, 6 minutes.", "Add the rice and twice its water, 15 minutes covered."];
-    ok(await RB.isOpen(p) && await p.locator(".rb-makes").count() === 1 && await p.locator(".rb-prepare").count() === 0, "AC4: Recipe builder holds Makes and the steps; Prepare it waits for a step");
+    ok(await RB.isOpen(p) && await PO.box(p).count() === 1 && await p.locator(".rb-prepare").count() === 0, "AC4: Recipe builder holds Makes and the steps; Prepare it waits for a step");
     await RB.write(p, LINES);
-    ok(await stepsCard(p).locator(".st-field").count() === 3 && /Makes/.test(await p.locator(".rb-makes").innerText()), "AC4: Makes and the three steps, in the steps editor");
+    ok(await stepsCard(p).locator(".st-field").count() === 3 && /serving/.test(await PO.says(p)), "AC4: Makes and the three steps, in the steps editor");
     ok(await p.locator(".rb-prepare").count() === 1 && /Prepare it ›/.test(await p.locator(".rb-prepare").innerText()) && await p.locator(".rb-done").count() === 1 && await p.locator(".rb-save, .plate-end-live, .plate-end").count() === 0, "AC4: Prepare it › under the steps and Done; no Save, and no end of a plate");
     // ---- AC5: Makes 4, each portion ----
     await setMakes(p, 4);
     let s = await st(p);
     const kcal = Math.round((600 * chicken.calories + 300 * rice.calories + 20 * 884) / 100), prot = Math.round((600 * chicken.protein + 300 * rice.protein) / 100);
-    const each = (await p.locator(".ps-each").innerText()).trim();
-    ok(each === `Each serving: ${Math.round(kcal / 4).toLocaleString("en-GB")} kcal · ${Math.round(prot / 4)} g protein`, `AC5: Each portion: its energy and protein: ${each}`);
+    const each = await PO.card(p);
+    ok(each.head === "All 4" && each.one[0] === Math.round(kcal / 4).toLocaleString("en-GB") && each.one[2] === String(Math.round(prot / 4)), `AC5, changed by DT356: one portion: its energy and protein: ${JSON.stringify(each)}`);
     ok(new RegExp(kcal.toLocaleString("en-GB")).test(await main(p)), "AC5: the PD card shows the whole recipe: " + kcal);
     const txt = await main(p);
     ok(!/is an ingredient, not a food/.test(txt) && !/is over a portion of/.test(txt) && await p.locator(".gate-big").count() === 0, "AC5: no ingredient warning for the oil and no portion limit");
@@ -101,7 +101,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(await tile.count() === 1 && await p.locator(".recipe-tile-draft, .tile-draft-tag").count() === 0 && (await tile.locator(".tile-kind").innerText()).trim() === "Recipe" && !/Draft/.test(await main(p)), "AC6, DT401 AC10: the old Draft with steps is a recipe; the word Draft is nowhere");
     await shot(p, "draft-card"); await tile.click(); await sleep(1200);
     ok(/m-draft/.test(p.url()) && /Brown the onion/.test(await main(p)), "AC6, DT401: a tap opens its page, with its steps");
-    await RB.edit(p); ok(await stepsCard(p).locator(".st-field").count() === 3 && /Makes 4 /.test((await p.locator(".rb-makes").innerText()).replace(/\s+/g, " ")), "AC6: Recipe builder has its steps and Makes 4"); await RB.done(p);
+    await RB.edit(p); ok(await stepsCard(p).locator(".st-field").count() === 3 && /^4 servings/.test(await PO.says(p)), "AC6: Recipe builder has its steps and Makes 4"); await RB.done(p);
     await reopen(p, "/my-recipes"); s = await st(p); const saved = s.meals.find((m) => m.id === "m-draft");
     ok(saved && !saved.draft && saved.makes?.n === 4 && saved.items.length === 3 && JSON.stringify(saved.steps) === JSON.stringify(LINES) && s.meals.length === 2 && await tile.count() === 1, "AC6, AC13: opened again, it is there once, whole");
     await ctx.close(); seed.meals = [omelette];
@@ -134,7 +134,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     ok(/\/recipe-builder/.test(p.url()) && await RB.isOpen(p) && s.items.length === 2 && !!(s.platePhoto || s.meals.find((m) => m.title === "Skyr oats")), "AC7: Prep steps opens Recipe builder with the dish's foods and its photo");
     const img = p.locator(".plate-own-photo img, .photo-shown img").first(), ph = await img.boundingBox();
     ok(ph && Math.abs(ph.width / ph.height - 4 / 3) < 0.02, "AC2: the dish's photo shows, 4:3: " + (ph && Math.round(ph.width) + "x" + Math.round(ph.height)));
-    ok(await stepsCard(p).locator(".st-field").count() === 1 && await p.locator(".rb-makes").count() === 1 && await p.locator(".rb-prepare").count() === 0, "AC7: Makes, and the first step to write; Prepare it waits for a step: " + [await stepsCard(p).locator(".st-field").count(), await p.locator(".rb-makes").count(), await p.locator(".rb-prepare").count()]);
+    ok(await stepsCard(p).locator(".st-field").count() === 1 && await PO.box(p).count() === 1 && await p.locator(".rb-prepare").count() === 0, "AC7: Makes, and the first step to write; Prepare it waits for a step: " + [await stepsCard(p).locator(".st-field").count(), await PO.box(p).count(), await p.locator(".rb-prepare").count()]);
     await shot(p, "prep-steps");
     await RB.write(p, ["Stir the oats into the skyr."]); await setMakes(p, 1);
     s = await st(p); const fromDish = s.meals.find((m) => m.title === "Skyr oats");
@@ -164,7 +164,7 @@ seed.feedback = [card(1, "2026-12-03T07:30:00+01:00", { photo: PHOTO }), card(2,
     for (const lang of ["sr-Latn", "de"]) {
       ({ ctx, p } = await open("/my-recipes", { lang, width: 360, plate: bowl }));
       await p.locator(".recipe-tile").filter({ hasText: "Chicken pot" }).click(); await sleep(1000); await p.locator("button.pill-wide:has(+ .rq-under)").first().click(); await sleep(1300);
-      const fit = await p.evaluate(() => [".rb-makes", ".ps-each", ".rb-done", ".rb-prepare", ".plate-photo-add"].map((sel) => { const e = document.querySelector(sel); if (!e) return `${sel}: missing`;
+      const fit = await p.evaluate(() => [".portions", ".rd-many", ".rb-done", ".rb-prepare", ".plate-photo-add"].map((sel) => { const e = document.querySelector(sel); if (!e) return `${sel}: missing`;
         const r = e.getBoundingClientRect(); return r.right <= innerWidth && r.left >= 0 && e.scrollWidth <= e.clientWidth + 1 ? "" : `${sel}: cut (${e.innerText.trim()})`; }).filter(Boolean));
       ok(fit.length === 0, `AC14: ${lang} at 360 px: Makes, Each portion, Done, Prepare it and Add a photo fit: ` + fit.join(" | "));
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `AC14: ${lang} at 360 px: nothing scrolls sideways`);

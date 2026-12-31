@@ -1,5 +1,7 @@
 // B190 (0.4.37, board Stories357): no button writes over a planned meal. Make it 3 portions leaves tomorrow's meal where it is and
 // says so; a photo kept as an idea stands next to the meal of its slot. AC1 to AC6, and the app closed and opened after each write.
+// Changed by DT356 (0.4.38, board Stories358): the button Make it 3 portions is gone, and with it AC1, AC2 and AC6; a number of portions writes in
+// no other day (dt356-portions.cjs). What stays here is the photo kept as an idea.
 const fs = require("node:fs"), path = require("node:path"), start = require("./plate157.cjs"), PORT = "3805";
 const sd = JSON.parse(fs.readFileSync(path.join(__dirname, "seed.json"), "utf8")), mk = (id, name, k, p, f, c) => JSON.parse(JSON.stringify({ ...sd.foods[0], id, name, brand: "", notes: "", source: "reference", barcode: undefined, calories: k, protein: p, fats: f, carbs: c, fiber: 1, photo: undefined, photos: undefined }));
 const F = [mk("ber", "Berliner", 330, 6, 13, 45), mk("sky", "Skyr, vanilla", 80, 9, 0.2, 10), mk("cas", "Casein protein", 360, 80, 2, 5), mk("cre", "Cream cheese, light", 160, 8, 11, 5), mk("len", "Lentils, dry", 350, 25, 1.5, 52), mk("car", "Carrots", 41, 1, 0.2, 9)];
@@ -10,19 +12,7 @@ const PIC = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "po
   try {
     const open = async (planned, o = {}) => { const p = await h.open({ foods: [], time: D + "T10:10:00+01:00", planned, seed: (s) => { s.foods = F; s.meals = [soup]; s.items = it(o.idea ? [["sky", 250], ["ber", 80]] : BIG, "i"); s.title = o.idea ? "Skyr with a berliner" : NAME; if (o.idea) { s.photo = { image: PIC, at: D + "T09:05:00Z", who: "idea" }; s.pick = "exploring"; } else s.pick = "meal:lunch"; } });
       if (o.lang) { await p.evaluate((l) => localStorage.setItem("chefmealan-lang", l), o.lang); await p.setViewportSize({ width: 360, height: 780 }); await p.goto(h.U + "/plate"); await wait(p, 1500); } return p; };
-    const lunch = async (p) => { if (await big(p).count()) return; await p.locator(".plan-block-go").click(); await wait(p, 700); await p.locator(".pcal-row").nth(1).click(); await wait(p, 600); await p.locator(".meal-sheet-done .pill").click(); await wait(p, 900); };
-    const big = (p) => p.locator(".gate-card button.pill-primary"), toast = async (p) => (await p.locator(".toast").innerText()).replace(/\s+/g, " ").trim(), clean = (o) => JSON.stringify(o);
     const monday = async (p) => { await p.goto(h.U + `/plan?day=${M}`); await wait(p, 1500); return (await p.locator("main").innerText()).replace(/\s+/g, " "); };
-    // AC1: tomorrow's lunch holds a meal
-    { const p = await open({ [M]: { lunch: SO } }); await lunch(p); const was = clean((await h.plan(p))[M]); ok(/Make it 3 portions/.test(await big(p).innerText()), "the plate offers Make it 3 portions");
-      await big(p).click(); await wait(p, 700); const t = await toast(p), s = await h.st(p);
-      ok(t.includes(`${NAME} makes 3 portions. One is on the plate. Tomorrow's lunch has Lentil soup already, and it stays.`), "B190 AC1: the message says tomorrow's meal stays: " + t);
-      ok(clean((await h.plan(p))[M]) === was, "B190 AC1: tomorrow in the plan is the same, to the last number"); ok(s.meals.some((m) => m.title === NAME && m.makes?.n === 3) && s.meals.some((m) => m.id === "m-le") && Math.round(s.items[0].grams) === 150, "B190 AC1: the recipe makes 3, one portion is on the Plate, Lentil soup is a recipe still");
-      const m = await monday(p); ok(/Lentil soup/.test(m) && !m.includes(NAME), "B190 AC5: closed and opened, the Plan on Monday has Lentil soup"); ok(clean((await h.plan(p))[M]) === was, "B190 AC5: and the stored plan is the same"); await p.context().close(); }
-    // AC2: tomorrow's lunch is free, or skipped
-    for (const [k, day] of [["free", {}], ["free, with a dinner planned", { dinner: SO }], ["skipped", { lunch: { ...SO, skipped: true } }]]) { const p = await open(Object.keys(day).length ? { [M]: day } : {}); await lunch(p); await big(p).click(); await wait(p, 700); const t = await toast(p), q = (await h.plan(p))[M];
-      ok(/One is on the plate; the next is tomorrow's lunch on Plan\./.test(t) && q.lunch.title === NAME && !q.lunch.skipped && (!day.dinner || clean(q.dinner) === clean(day.dinner)), `B190 AC2: tomorrow's lunch is ${k}: the next portion goes there, as before`);
-      const m = await monday(p); ok(m.includes(NAME) && (await h.plan(p))[M].lunch.title === NAME, "B190 AC5: closed and opened, it is there"); await p.context().close(); }
     // AC3, AC4: a photo kept as an idea, put in tomorrow's lunch
     const idea = async (planned) => { const p = await open(planned, { idea: 1 }); await p.getByRole("button", { name: "Put it in my plan" }).click(); await wait(p, 500); await p.locator(".mp-plan .pa-chip").filter({ hasText: "Lunch" }).click(); await wait(p, 400); await p.locator(".mp-plan .pill-primary").click(); await wait(p, 1200); return p; };
     { const p = await idea({ [M]: { lunch: SO } }), l = (await h.plan(p))[M].lunch; ok(l.dishes?.map((d) => d.title).join("|") === "Lentil soup|Skyr with a berliner" && l.dishes[0].mealId === "m-le" && l.dishes[0].kcal === 391 && l.kcal === l.dishes[0].kcal + l.dishes[1].kcal && l.items.length === 4, `B190 AC3: both dishes are lunch, their numbers added up (${l.kcal} kcal)`);
@@ -30,8 +20,5 @@ const PIC = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "po
       await p.context().close(); }
     { const p = await idea({}), l = (await h.plan(p))[M].lunch; ok(l.title === "Skyr with a berliner" && !l.dishes, "B190 AC3: a free slot takes the idea on its own"); await p.context().close(); }
     { const p = await idea({ [M]: { lunch: { ...SO, skipped: true } } }), l = (await h.plan(p))[M].lunch; ok(l.title === "Skyr with a berliner" && !l.dishes && !l.skipped, "B190 AC4: a slot I skipped is taken by the idea"); await p.context().close(); }
-    // AC6: the message at 360 px
-    for (const [lang, re] of [["de", /ergibt 3 Portionen\. Eine ist auf dem Teller\. Für .+ morgen ist schon Lentil soup geplant, und das bleibt\./], ["sr-Latn", /daje više porcija: 3\. Jedna je na tanjiru\. Za sutrašnji obrok \(.+\) već je planirano: Lentil soup\. To ostaje\./]]) { const p = await open({ [M]: { lunch: SO } }, { lang }); await lunch(p); await big(p).click(); await wait(p, 700); const t = await toast(p), e = p.locator(".toast"), b = await e.boundingBox();
-      ok(re.test(t), `B190 AC6: ${lang}: ${t}`); ok(b.x >= 0 && b.x + b.width <= 360 && await e.evaluate((x) => x.scrollWidth <= x.clientWidth + 1 && x.scrollHeight <= x.clientHeight + 1), `B190 AC6: ${lang}: nothing is cut at 360 px`); if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}-${lang}.png` }); ok(clean((await h.plan(p))[M].lunch) === clean(SO), `${lang}: tomorrow stays`); await p.context().close(); }
   } catch (e) { ok(false, "walkthrough error: " + e.stack); }
   console.log(h.fails.length ? `${h.fails.length} FAILED` : "all ok"); await h.end(); })();

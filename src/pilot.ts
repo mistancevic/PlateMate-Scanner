@@ -266,7 +266,10 @@ export type Meal = {
   stepPicSigs?: string[];
   // how many the whole recipe makes, as read or guessed (IM3). DT385 (0.4.20; model 3.10): by chef, Chef Mealan's count from the
   // foods, which follows them until I change it with the pen; a count with no mark is mine (Your count)
-  makes?: { n: number; unit: string; by?: "chef" };
+  // DT356 (0.4.38): by plate, a meal with no steps that lay on the Plate for that many portions: it opens there again, with my number
+  makes?: { n: number; unit: string; by?: "chef" | "plate" };
+  // DT356 (0.4.38): a meal of the plan, or one I ate, that is one portion of a plate for this many (src/forMany.ts)
+  for?: number;
   // DT81 (Milan 23 October 13:26 and 15:11): one recipe, a batch each time you cook it. cook: how many you will make next
   // time (10 sarmas of a recipe that makes 8: every food times 10/8). batch: the last batch, sized for cooked and counted
   // after: it made 11, so one sarma of it is a 11th of what was cooked
@@ -422,7 +425,9 @@ export type PilotState = {
   // makes: Makes [ ] portions; platePhoto: the plate's own photo (D15), the recipe's photo on Save; builder: the door that
   // opened the Plate as Recipe builder; draftId: the draft in My recipes this plate keeps (src/plateRecipe.ts)
   steps?: string[];
-  makes?: { n: number; unit: string; by?: "chef" };
+  makes?: { n: number; unit: string; by?: "chef" | "plate" };
+  // DT356 (0.4.38): how many portions my plate is for, as I said it; at is the plate it was said for (src/forMany.ts)
+  plateFor?: { n: number; at: string };
   platePhoto?: string;
   builder?: import("./plateRecipe").Builder;
   draftId?: string;

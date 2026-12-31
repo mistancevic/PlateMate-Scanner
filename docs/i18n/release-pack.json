@@ -1,6 +1,6 @@
 {
-  "release": "0.4.37",
-  "at": "2026-12-30T08:51:47.498Z",
+  "release": "0.4.38",
+  "at": "2026-12-30T22:33:54.778Z",
   "rows": [
     {
       "id": "screen.make.connectionLostHelp",
@@ -9117,68 +9117,6 @@
       "beta": true,
       "release": "0.3.101",
       "order": 900459,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plate.makesPortionsTwo",
-      "kind": "screen",
-      "key": "plate.makesPortionsTwo",
-      "en": "{name} makes {n} portions. One is on the plate; the other is tomorrow's {meal} on Plan.",
-      "forms": "plain",
-      "slots": [
-        "meal",
-        "n",
-        "name"
-      ],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "{name} daje {n} porcije. Jedna je na tanjiru; druga je sutrašnji obrok ({meal}) u Planu.",
-      "de": "{name} ergibt {n} Portionen. Eine ist auf dem Teller; die andere ist im Plan für {meal} morgen.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900460,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plate.makesPortions",
-      "kind": "screen",
-      "key": "plate.makesPortions",
-      "en": "{name} makes {n} portions. One is on the plate; the next is tomorrow's {meal} on Plan.",
-      "forms": "plain",
-      "slots": [
-        "meal",
-        "n",
-        "name"
-      ],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "{name} daje više porcija: {n}. Jedna je na tanjiru; sledeća je sutrašnji obrok ({meal}) u Planu.",
-      "de": "{name} ergibt {n} Portionen. Eine ist auf dem Teller; die nächste ist im Plan für {meal} morgen.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900461,
-      "at": "2026-11-07T08:52:54.841Z"
-    },
-    {
-      "id": "screen.plate.shrunk",
-      "kind": "screen",
-      "key": "plate.shrunk",
-      "en": "Shrunk to one {meal}: {kcal} kcal.",
-      "forms": "plain",
-      "slots": [
-        "kcal",
-        "meal"
-      ],
-      "area": "The Plate",
-      "where": "The Plate",
-      "sr": "Smanjeno na jedan obrok ({meal}): {kcal} kcal.",
-      "de": "Verkleinert auf eine Mahlzeit ({meal}): {kcal} kcal.",
-      "checked": true,
-      "beta": true,
-      "release": "0.3.101",
-      "order": 900462,
       "at": "2026-11-07T08:52:54.841Z"
     },
     {
@@ -56996,23 +56934,6 @@
       "at": "2026-12-21T16:56:01.743Z"
     },
     {
-      "id": "screen.rbuild.changeMakes",
-      "kind": "screen",
-      "key": "rbuild.changeMakes",
-      "en": "Change how many it makes",
-      "forms": "plain",
-      "slots": [],
-      "area": "Words used across the app",
-      "where": "Across the app",
-      "sr": "Promeni koliko daje",
-      "de": "Ändern, wie viel es ergibt",
-      "checked": true,
-      "beta": true,
-      "release": "0.4.20",
-      "order": 900008,
-      "at": "2026-12-21T16:56:01.743Z"
-    },
-    {
       "id": "screen.rbuild.inThisRecipe",
       "kind": "screen",
       "key": "rbuild.inThisRecipe",
@@ -59307,26 +59228,122 @@
       "at": "2026-12-30T06:35:20.229Z"
     },
     {
-      "id": "screen.plate.makesPortionsKept",
+      "id": "screen.plate.allPortions",
       "kind": "screen",
-      "key": "plate.makesPortionsKept",
-      "en": "{name} makes {n} portions. One is on the plate. Tomorrow's {meal} has {title} already, and it stays.",
-      "forms": "plain",
+      "key": "plate.allPortions",
+      "en": "All {n}|All {n}",
+      "forms": "count",
       "slots": [
-        "meal",
-        "n",
-        "name",
-        "title"
+        "n"
       ],
       "area": "The Plate",
       "where": "The Plate",
-      "sr": "{name} daje više porcija: {n}. Jedna je na tanjiru. Za sutrašnji obrok ({meal}) već je planirano: {title}. To ostaje.",
-      "de": "{name} ergibt {n} Portionen. Eine ist auf dem Teller. Für {meal} morgen ist schon {title} geplant, und das bleibt.",
+      "sr": "Svih {n}|Sve {n}|Svih {n}",
+      "de": "Alle {n}|Alle {n}",
       "checked": true,
       "beta": true,
-      "release": "0.4.37",
+      "release": "0.4.38",
       "order": 900000,
-      "at": "2026-12-30T08:51:47.498Z"
+      "at": "2026-12-30T22:31:46.854Z"
+    },
+    {
+      "id": "screen.plate.howManyPortions",
+      "kind": "screen",
+      "key": "plate.howManyPortions",
+      "en": "How many portions",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Koliko porcija",
+      "de": "Wie viele Portionen",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.38",
+      "order": 900001,
+      "at": "2026-12-30T22:31:46.854Z"
+    },
+    {
+      "id": "screen.plate.onePortionLess",
+      "kind": "screen",
+      "key": "plate.onePortionLess",
+      "en": "One portion less",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Jedna porcija manje",
+      "de": "Eine Portion weniger",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.38",
+      "order": 900002,
+      "at": "2026-12-30T22:31:46.854Z"
+    },
+    {
+      "id": "screen.plate.onePortionMore",
+      "kind": "screen",
+      "key": "plate.onePortionMore",
+      "en": "One portion more",
+      "forms": "plain",
+      "slots": [],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "Jedna porcija više",
+      "de": "Eine Portion mehr",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.38",
+      "order": 900003,
+      "at": "2026-12-30T22:31:46.854Z"
+    },
+    {
+      "id": "screen.plate.forNOver",
+      "kind": "screen",
+      "key": "plate.forNOver",
+      "en": "{grams} g for {n} is {each} g each. A portion of {food} is {min} to {max} g.",
+      "forms": "plain",
+      "slots": [
+        "each",
+        "food",
+        "grams",
+        "max",
+        "min",
+        "n"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "{grams} g za {n} je {each} g po porciji. Porcija, {food}: {min} do {max} g.",
+      "de": "{grams} g für {n} sind {each} g pro Portion. Eine Portion {food}: {min} bis {max} g.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.38",
+      "order": 900004,
+      "at": "2026-12-30T22:31:46.854Z"
+    },
+    {
+      "id": "screen.plate.forNOverMeal",
+      "kind": "screen",
+      "key": "plate.forNOverMeal",
+      "en": "{grams} g for {n} is {each} g each. Your meal's portion of {food} is {min} to {max} g.",
+      "forms": "plain",
+      "slots": [
+        "each",
+        "food",
+        "grams",
+        "max",
+        "min",
+        "n"
+      ],
+      "area": "The Plate",
+      "where": "The Plate",
+      "sr": "{grams} g za {n} je {each} g po porciji. Porcija za tvoj obrok, {food}: {min} do {max} g.",
+      "de": "{grams} g für {n} sind {each} g pro Portion. Die Portion {food} für deine Mahlzeit: {min} bis {max} g.",
+      "checked": true,
+      "beta": true,
+      "release": "0.4.38",
+      "order": 900005,
+      "at": "2026-12-30T22:31:46.854Z"
     }
   ]
 }

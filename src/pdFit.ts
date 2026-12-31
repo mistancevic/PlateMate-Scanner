@@ -10,6 +10,9 @@ export function pdSize(hero: number, wide: number, room: number): number {
 }
 /** From one row's foot to the next, so that three rows are as high as the number's digits. */
 export const pdPitch = (digits: number, rowDigits: number): number => Math.max(0, (digits - rowDigits) / 2);
+// DT356 (0.4.38): with the columns 1 and All 6 the number has less room and can get small on a narrow phone; the rows never come
+// closer than this, and the number then stands in their middle
+export const MANY_PITCH = 17;
 
 let pen: CanvasRenderingContext2D | null = null;
 // how high a digit stands above its foot, in the font the element is drawn with (the 1: flat at the top and at the foot)
@@ -34,9 +37,10 @@ export function levelPdCard(cols: HTMLElement): void {
   if (size < hero) num.style.fontSize = `${size}px`;
   const numH = digitHeight(num);
   if (!numH || !valH) return;
-  const pitch = `${pdPitch(numH, valH)}px`;
+  const fits = pdPitch(numH, valH), tight = rows.classList.contains("rd-many") && fits < MANY_PITCH, pitch = `${tight ? MANY_PITCH : fits}px`;
   rows.style.rowGap = "0px"; rows.style.lineHeight = pitch; rows.style.gridAutoRows = pitch;
   // one foot for both, on a whole pixel of the page: on half a pixel the two could be drawn one pixel apart
   const end = Math.round(middle + numH / 2 + window.scrollY) - window.scrollY;
+  if (tight) { const mid = (foot(1) - valH + foot(2)) / 2; num.style.top = `${Math.round(mid + numH / 2 - foot(0))}px`; return; }
   rows.style.top = `${end - foot(2)}px`; num.style.top = `${end - foot(0)}px`;
 }

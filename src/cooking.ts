@@ -18,7 +18,9 @@ export const PLATE_KEYS = ["items", "pick", "title", "portion", "fromRecipe", "o
   // DT401 (0.4.28): which meal of Recipes this plate is
   "ofMeal",
   // DT402 (0.4.33): the home version in Recipe builder, and which part each step is for
-  "home", "stepParts"] as const;
+  "home", "stepParts",
+  // DT356 (0.4.38): how many portions the plate is for
+  "plateFor"] as const;
 export type PlateSnap = Partial<Pick<PilotState, (typeof PLATE_KEYS)[number]>>;
 export const EMPTY_PLATE: PlateSnap = { items: [], title: "", portion: null };
 

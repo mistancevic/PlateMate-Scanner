@@ -6,6 +6,7 @@
 // them up. Fit to my target works on the dish you are on, and the other dish counts as it is.
 import type { Feedback, Ingredient } from "./pilot";
 import { touched } from "./clock";
+import { forOf, ofMany } from "./forMany";
 
 // B151 (0.3.171): live: the plate was logged by setting its meal with the pencil, and the Plate stays on it
 export type Recorded = { cardId: string; date: string; slot: string | null; at: string; live?: true;
@@ -33,10 +34,12 @@ export function recordOf(feedback: Feedback[], plate: { items: Ingredient[]; pho
 }
 const sig = (items: Ingredient[]) => items.map((i) => `${i.id}:${i.food.id}:${Math.round(i.grams)}`).join("|");
 // the record with the Plate's foods, amounts and name; null when nothing changed
-export function followed(card: Feedback, items: Ingredient[], title: string): Feedback | null {
+// n: the Plate is for that many portions and items is one of them (DT356)
+export function followed(card: Feedback, items: Ingredient[], title: string, n = 1): Feedback | null {
   const name = title && title !== "DaaM" ? title : card.meal.title;
-  if (sig(card.meal.items) === sig(items) && name === card.meal.title) return null;
-  const meal = { ...card.meal, title: name, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: items.reduce((n, i) => n + i.grams, 0) };
+  if (sig(card.meal.items) === sig(items) && name === card.meal.title && forOf(card.meal) === n) return null;
+  const { for: _f, ...had } = card.meal; void _f;
+  const meal = { ...had, ...ofMany(n), title: name, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: items.reduce((n, i) => n + i.grams, 0) };
   return { ...touched(card), meal };
 }
 
