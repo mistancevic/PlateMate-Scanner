@@ -32,9 +32,10 @@ const path = require("node:path");
   await page.getByRole("button", { name: /^Female$/ }).click();
   const inputs = page.locator(".calc-way input");
   // Release A (7 October 2026): Chef Mealan is for adults. A birth year under 18 says so; the journey goes on as an adult.
-  await inputs.nth(0).fill("2009"); await inputs.nth(0).blur(); await page.waitForTimeout(200);
+  const MINOR = new Date().getFullYear() - 17; // 17 this year, in any year
+  await inputs.nth(0).fill(String(MINOR)); await inputs.nth(0).blur(); await page.waitForTimeout(200);
   ok(/Chef Mealan is for adults/.test(await page.locator(".calc-way").textContent()) && /\bAI\b/.test(await page.locator(".adult-line").textContent()), "a birth year under 18 is told, in place, that Chef Mealan is for adults, and why");
-  ok((await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-personal") || "{}").birthYear)) !== 2009, "a birth year under 18 is not saved");
+  ok((await page.evaluate(() => JSON.parse(localStorage.getItem("chefmealan-personal") || "{}").birthYear)) !== MINOR, "a birth year under 18 is not saved");
   await inputs.nth(0).fill("1998");
   await inputs.nth(1).fill("168"); await inputs.nth(2).fill("58"); await inputs.nth(2).blur();
   await page.getByRole("button", { name: /Mostly sitting/ }).click();

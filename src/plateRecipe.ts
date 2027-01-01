@@ -168,7 +168,8 @@ export function plateOfNew(s: PilotState): PilotState {
 }
 
 // A new plate (the foods and the name gone): the recipe's parts of the plate go with it. The draft stays in My recipes.
-export function newPlateParts(prev: PilotState, s: PilotState): PilotState {
+// B191 (AC7): my photo stays when only the name went, with no food on the plate, or when I took out the last food (byHand)
+export function newPlateParts(prev: PilotState, s: PilotState, byHand = false): PilotState {
   const was = prev.items.length > 0 || (prev.title ?? "").trim().length > 0;
   const blank = s.items.length === 0 && !(s.title ?? "").trim();
   if (!was || !blank || s.aside) return s;
@@ -176,7 +177,7 @@ export function newPlateParts(prev: PilotState, s: PilotState): PilotState {
   // DT379: the message about the plate before goes with the plate it stood on; one written just now stays
   if (s.oldPlate && s.oldPlate.at === prev.oldPlate?.at) s = { ...s, oldPlate: undefined };
   if (s.steps === undefined && s.makes === undefined && s.platePhoto === undefined && s.builder === undefined && s.draftId === undefined && s.ofMeal === undefined) return s;
-  return { ...s, steps: undefined, makes: undefined, platePhoto: undefined, builder: undefined, draftId: undefined, ofMeal: undefined };
+  return { ...s, steps: undefined, makes: undefined, ...(byHand || !prev.items.length ? {} : { platePhoto: undefined }), builder: undefined, draftId: undefined, ofMeal: undefined };
 }
 
 // A draft is private: never shared, never shown to a coach or members, not counted as made or saved (AC6)

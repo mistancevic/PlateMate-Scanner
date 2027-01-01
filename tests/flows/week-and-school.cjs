@@ -105,7 +105,7 @@ const plan = [
   ok(/Study day, then team sport in the evening\. A moderate day\./.test(await t.locator(".today-what").textContent()), "Today: Study day, then team sport in the evening. A moderate day.");
   ok(t.errs.length === 0, "no page errors (apprentice)" + (t.errs.length ? ": " + t.errs.join("; ") : ""));
   // a 17-year-old: Chef Mealan is for adults, and says why
-  const k = await open(2009);
+  const k = await open(new Date().getFullYear() - 17);
   const stop = await k.locator("main").textContent();
   ok(/Chef Mealan is for adults/.test(stop) && /AI/.test(stop), "a birth year under 18 stops at Chef Mealan is for adults, and the reason is the AI");
   ok(await k.locator("nav button").count() === 0, "nothing else opens: no Today, Plate, Foods or Me");

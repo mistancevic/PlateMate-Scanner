@@ -299,6 +299,7 @@ export interface AppApi {
   openMine: (x: { meal: Meal } | { dish: import("../mealsOfMine").MineMeal }) => void;
   openEaten: (cardId: string) => void;
   mealEmptied: () => void;
+  photoStays: () => void; // B191: the last food was taken out by hand: the photo on the plate stays
   mealGone: () => void;
   fillOnPlate: (f: Filling, meal?: Meal | null, title?: string, from?: "plan") => void;
   goalLog: import("../goal").GoalEntry[];

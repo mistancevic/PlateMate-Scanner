@@ -2170,12 +2170,13 @@ export default function App() {
   const askPlate = (x: import("./screens/api").PlateAsk) => { if (!state.items.length) { x.apply("new"); return; } setPlateAsk(x); };
   // DT364 B (0.3.219, board Stories320): a new plate lets go of the recipe's parts of the plate (steps, Makes, its photo, the
   // door); a plate with steps keeps its draft in My recipes, made and followed here (src/plateRecipe.ts)
-  const prevPlate = useRef(state);
+  const prevPlate = useRef(state), lastFoodOut = useRef(false); // B191: I took out the last food myself, so my photo stays
   useEffect(() => {
     const prev = prevPlate.current; prevPlate.current = state;
     // DT385 (0.4.20, model 3.10): the Plate has no steps; Recipe builder saves its recipe by itself. A swap between the two (Recipe
     // builder opened or left) is no change of mine: nothing ends and nothing is cleared
-    setState((s) => (!!prev.rb !== !!s.rb ? s : s.rb ? saveRb(partsFollow(prev, s), new Date().toISOString(), uid) : endNotes(prev, newPlateParts(prev, s))));
+    const byHand = lastFoodOut.current; lastFoodOut.current = false;
+    setState((s) => (!!prev.rb !== !!s.rb ? s : s.rb ? saveRb(partsFollow(prev, s), new Date().toISOString(), uid) : endNotes(prev, newPlateParts(prev, s, byHand))));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.items, state.title, state.steps, state.makes, state.platePhoto, state.builder, state.photo, state.pick, state.recorded, state.plannedAt, state.stepPics, state.home, state.stepParts]);
   // DT364 B: a door opens the Plate as Recipe builder, with the Steps card open. DT379 (0.4.14, AC7): at once, with no
@@ -2705,7 +2706,7 @@ export default function App() {
     },
     carryNow,
     photoCheck: photoCheck ? { items: photoCheck.items, add: photoCheck.land } : null,
-    startNewPlate, newPlate, undoNewPlate, openMine, openEaten, mealEmptied, mealGone: () => { setState((s) => ({ ...cooking.withSnap(s, cooking.EMPTY_PLATE), oldPlate: undefined })); setTab("recipes"); }, putTogether: () => {
+    startNewPlate, newPlate, undoNewPlate, openMine, openEaten, mealEmptied, photoStays: () => { lastFoodOut.current = true; }, mealGone: () => { setState((s) => ({ ...cooking.withSnap(s, cooking.EMPTY_PLATE), oldPlate: undefined })); setTab("recipes"); }, putTogether: () => {
       const o = state.oldPlate; if (!canTogether(o)) return;
       const inSlot = !!state.plannedAt?.open; // DT386: my foods join the meal of that slot
       setState(together); if (!inSlot) { if (!filling) setPickState(o!.back.pick ?? null); setPlateRecipeId(o!.back.recipeId ?? null); } setPlateKey((k) => k + 1); setStep("in");

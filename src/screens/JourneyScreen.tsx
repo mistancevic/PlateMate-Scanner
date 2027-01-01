@@ -759,7 +759,7 @@ export function JourneyScreen(p: AppApi) {
   function emptyPlate() {
     p.setPick(null); p.setPlateTaste(null);
     setMadeBy(null); setChef(null); setWay(null);
-    setState((s) => ({ ...s, items: [], portion: null, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, photo: undefined }));
+    setState((s) => ({ ...s, items: [], portion: null, fromRecipe: undefined, recipeFoods: undefined, optional: undefined, leftOut: undefined, emptyParts: undefined, cooking: undefined, cookingFor: undefined, photo: undefined, platePhoto: undefined }));
     setPartsMode(false); setStep("in"); setPhotoBig(true);
     p.mealEmptied(); // DT401 (AC12): a meal with no date goes from Recipes too
   }
@@ -778,7 +778,7 @@ export function JourneyScreen(p: AppApi) {
     // R2 (0.2.32, board RS, R2c): the last food of a part goes, the part stays where it was, empty, with + Add a food to it
     const gone = items.find((i) => i.id === id)?.part;
     const emptied = gone && !rest.some((i) => i.part === gone) && !(state.optional ?? []).some((o) => o.part === gone) && !(state.leftOut ?? []).some((l) => l.part === gone) ? gone : null;
-    if (!rest.length && !rbOn) p.mealEmptied();
+    if (!rest.length && !rbOn) { p.mealEmptied(); p.photoStays(); } // B191: the last food goes, my photo stays
     setState((s) => ({ ...s, items: rest, portion: null, ...(emptied ? { emptyParts: [...(s.emptyParts ?? []).filter((x) => x.part !== emptied), { part: emptied, at: plateParts.indexOf(emptied) }] } : {}) }));
     if (step === "recipe") {
       if (rest.length >= 2 && moverOf(rest)) recalc(rest); else setStep("in");
@@ -2046,7 +2046,7 @@ export function JourneyScreen(p: AppApi) {
   // one, then 4:3 across the page; a tap takes or chooses one. On Save it is the recipe's photo. A plate read from a photo has
   // its own photo screens, so the row is not there
   const drawnNow = !!state.platePhoto && !!state.builder?.recipeId && state.meals.some((m) => (m.id === state.builder!.recipeId && m.coverSig === sigOf(state.platePhoto!)));
-  const platePhotoRow = step === "in" && !photoScreen && !readView && !state.photo && (!p.filling || !!eatenCard) ? (
+  const platePhotoRow = step === "in" && !photoScreen && !readView && !state.photo && (!p.filling || !!eatenCard || !!state.platePhoto) ? ( /* B191: planned, my photo stays under the name */
     <div className="plate-own-photo">
       <input ref={platePhotoIn} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
         void readFile(f).then((raw) => resizeImageBase64(raw, 1080, 1080).catch(() => raw)).then((d) => { setState((x) => ({ ...x, platePhoto: d })); if (eatenCard) p.setCardPhoto(eatenCard.id, d); }).catch(() => {}); }} />

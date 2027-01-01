@@ -6,7 +6,8 @@ import type { Ingredient, Meal, PilotState } from "./pilot";
 import { aggregate, servingsOf } from "./pilot";
 import { EMPTY_PLATE, plateOldOf, plateSince, snapOf, swapOut, withSnap, type PlateSnap } from "./cooking";
 import { autoTitleOf, hasPlateSteps, plateChanged, syncDraft } from "./plateRecipe";
-import { recipePhotosOf, withRecipePhotos } from "./photos";
+import { recipeHasPhotos, recipePhotosOf, withRecipePhotos } from "./photos";
+import { ownPhotosOf } from "./covers";
 import { dishKey } from "./dishKey";
 import { itemToOpt } from "./parts";
 import { w } from "./words";
@@ -49,6 +50,22 @@ const mine = (m: Meal) => !m.from && !m.memberOf;
 // as recipeBuilder.ts marks a recipe with the plate it was made from (plateSigOf there; that file reads this one)
 const foodsSigOf = (items: Ingredient[]) => items.filter((i) => i.grams > 0).map((i) => `${i.food.id}:${Math.round(i.grams)}`).join("|");
 
+// ---- B191 (0.4.43, board Stories362; Coach Milan, Go 1 January 2027, 00:40): my photo belongs to my meal. It goes where the meal
+// goes, and it leaves only when I remove it. The plan holds foods and no photo, so the photo lies with the meal's item in my recipes.
+const isPic = (x: unknown): x is string => typeof x === "string" && x.startsWith("data:");
+// the photo on the plate: its own, or the one it was read from (also one that joined it); never a plate I was only looking at
+export const myPhoto = (s: Pick<PilotState, "platePhoto" | "photo">): string | null => (isPic(s.platePhoto) ? s.platePhoto : s.photo && s.photo.who !== "idea" && isPic(s.photo.image) ? s.photo.image : null);
+// my meal with this name and these foods, with no steps; one that has a photo of mine first
+export function itemOf(meals: Meal[], x: Pick<Meal, "title" | "items">): Meal | null {
+  const key = dishKey(x), all = meals.filter((m) => mine(m) && !m.steps?.length && dishKey(m) === key);
+  return all.find((m) => ownPhotosOf(m).length > 0) ?? all[0] ?? null;
+}
+// photos it has on another phone, not here yet: nothing is written over them
+const loading = (m: Meal) => recipeHasPhotos(m) && !recipePhotosOf(m).length;
+const picInto = (m: Meal, ph: string): Meal => { const had = recipePhotosOf(m); return had.includes(ph) ? m : { ...m, ...withRecipePhotos(ownPhotosOf(m).length ? [...had, ph] : [ph, ...had]) }; };
+// a photo that is stored nowhere but on the plate
+const onlyHere = (s: PilotState) => { const ph = myPhoto(s); return !!ph && !s.meals.some((m) => recipePhotosOf(m).includes(ph)) && !s.feedback.some((f) => f.photo === ph || f.photos?.includes(ph)); };
+
 // The item of my recipes this plate is already, with nothing to write: a recipe of mine as it stands, a meal opened from Recipes
 // and not changed, or a dish I ate and only looked at
 export function plateStands(s: PilotState): { id: string; title: string; draft: boolean } | null {
@@ -85,7 +102,8 @@ function intoOwn(s: PilotState, own: Meal): PilotState {
   const said = saidPortions(s), makes = said === null ? own.makes : said > 1 ? { n: said, unit: own.makes?.unit || "portions", by: "plate" as const } : undefined;
   const n = makes && makes.n >= 1 ? makes.n : 1, had = recipePhotosOf(own), title = titleNow(s);
   const items = structuredClone(s.items).map((i) => ({ ...i, est: undefined }));
-  const pic = s.platePhoto && s.platePhoto.startsWith("data:") && !had.includes(s.platePhoto) ? withRecipePhotos([s.platePhoto, ...had]) : {};
+  // B191: a photo the plate was read from again goes into it too, behind the cover it has
+  const ph = myPhoto(s), pic = !ph || had.includes(ph) || loading(own) ? {} : withRecipePhotos(ph === s.platePhoto || !ownPhotosOf(own).length ? [ph, ...had] : [...had, ph]);
   const beside = besideOf(s), optSig = (x: Pick<Meal, "optional" | "cooking">) => JSON.stringify([(x.optional ?? []).map((o) => [o.name, Math.round(o.grams), o.part ?? ""]), x.cooking ?? []]), partSig = (xs: Ingredient[]) => xs.map((i) => i.part ?? "").join("|");
   if (sameFoods(own.items, items) && own.title === title && !Object.keys(pic).length && optSig(own) === optSig(beside) && partSig(own.items) === partSig(items) && (said === null || (own.makes?.n ?? 1) === said)) return s;
   return { ...s, meals: s.meals.map((m) => (m.id === own.id ? { ...m, title, items, optional: beside.optional, cooking: beside.cooking, makes, portion: n > 1 ? Math.min(total, Math.max(1, Math.round(total / n))) : total, ...pic } : m)) };
@@ -101,11 +119,15 @@ export function keepPlate(s0: PilotState, now: string, newId: () => string, apar
   const title = titleNow(s), auto = autoTitleOf(items);
   const changed = s.builder?.door === "edit" && plateChanged(s, auto);
   const found = apart ? null : plateStands(s);
-  if (found) return { state: s, ...found, made: false, kept: true };
+  // B191: it is a recipe of mine as it stands, and my photo is only on the plate: the recipe gets it. Not the recipe made from this very
+  // plate (begun before it): it had the photo, so one it has no more I took out myself. A dish I ate has no item yet: it gets one, with the photo
+  const at = found?.id ? s.meals.find((m) => m.id === found.id) : undefined, pic = found && onlyHere(s) ? myPhoto(s) : null;
+  if (found && pic && at && !loading(at)) return { state: at.fromPlate === foodsSigOf(items) && !((s.plateAt ?? "") > at.savedAt) ? s : { ...s, meals: s.meals.map((m) => (m.id === at.id ? picInto(m, pic) : m)) }, ...found, made: false, kept: true };
+  if (found && !pic) return { state: s, ...found, made: false, kept: true };
   const total = aggregate(items).weight, id = newId();
   if (!(total > 0)) return { state: { ...s, later: [{ id, at: now, kind: "plate" as const, plate: snapOf(s) }, ...(s.later ?? [])] }, id, title, draft: false, made: false, kept: true };
   const many = portionsOn(s), makes = many > 1 ? { n: many, unit: "portions", by: "plate" as const } : s.makes && s.makes.n >= 1 ? { n: Math.round(s.makes.n), unit: s.makes.unit || "portions" } : undefined;
-  const ph = s.photo && !s.photo.joined && s.photo.who !== "idea" ? s.photo.image : undefined;
+  const ph = s.photo && s.photo.who !== "idea" ? s.photo.image : undefined; // B191: one that joined the plate too
   const photos = [s.platePhoto, ph].filter((x): x is string => !!x);
   const base = changed ? s.meals.find((m) => m.id === s.builder!.recipeId) : undefined;
   const meal: Meal = { id, title, items: structuredClone(items).map((i) => ({ ...i, est: undefined })), portion: makes ? Math.min(total, Math.max(1, Math.round(total / makes.n))) : total, savedAt: now,
@@ -130,7 +152,7 @@ export function startNew(s0: PilotState, x: { did: Did; dish?: string; join?: In
   // there: no copy of it is made, so nothing is said
   if (x.meal) return { ...withSnap(photoStays(s1, x), EMPTY_PLATE), oldPlate: undefined };
   // a meal I ate and only looked at was never mine to keep here: it stands in its day, and nothing is said
-  if (x.did !== "new" && s1.ofMeal?.dish && s1.ofMeal.dish === dishKey({ title: titleNow(s1), items: s1.items }) && asLastEaten(s1)) return { ...withSnap(s1, EMPTY_PLATE), oldPlate: undefined };
+  if (x.did !== "new" && s1.ofMeal?.dish && s1.ofMeal.dish === dishKey({ title: titleNow(s1), items: s1.items }) && asLastEaten(s1) && !onlyHere(s1)) return { ...withSnap(s1, EMPTY_PLATE), oldPlate: undefined };
   const k = keepPlate(s1, x.now, x.newId);
   const { recorded: _r, plannedAt: _p, plateAsked: _a, ...back } = snapOf(k.state);
   const say: Say = { did: x.did, ...(x.dish ? { dish: x.kind === "new" ? x.dish : cutName(x.dish) } : {}), name: cutName(k.title), draft: k.draft, kept: k.kept };
@@ -144,7 +166,10 @@ function photoStays(s: PilotState, x: { now: string; newId: () => string }): Pil
   const ph = s.platePhoto ?? (s.photo && s.photo.who !== "idea" ? s.photo.image : undefined); if (!ph) return s;
   const id = s.recorded?.cardId;
   if (id) return s.feedback.some((f) => f.id === id && !f.photo && !f.photos?.length) ? { ...s, feedback: s.feedback.map((f) => (f.id === id ? { ...f, photo: ph, photos: [ph] } : f)) } : s;
-  return s.meals.some((m) => recipePhotosOf(m).includes(ph)) ? s : keepPlate(s, x.now, x.newId, true).state;
+  if (s.meals.some((m) => recipePhotosOf(m).includes(ph))) return s;
+  // B191: my item with this name and these foods gets it, so there is no second one
+  const own = itemOf(s.meals, { title: titleNow(s), items: s.items });
+  return own && isPic(ph) && !loading(own) ? { ...s, meals: s.meals.map((m) => (m.id === own.id ? picInto(m, ph) : m)) } : keepPlate(s, x.now, x.newId, true).state;
 }
 
 // after + New: Undo brings the meal back on the Plate as it was, and takes out the item this made, unless I changed it since
