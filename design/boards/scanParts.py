@@ -29,6 +29,7 @@ TICKETS = {  # id: (short name, color, board, step, planned version)
 }
 # what does not match yet between two tickets: (what, where, proposed)
 OPEN = [
+ ("Scan and building", "The answer of a scan has parts that build a plate: Fit to my target, portions, Edit parts, + Add foods.", "Out of Scan, into Recipe builder. In Scan I only correct what he read. To decide (Coach Milan, 22:30)."),
  ("Removing a photo", "DT410 has a ✕ on the photo. DT409 has Delete under the gallery.", "The ✕ on the big photo in both. Cover and step stay under the gallery, only in a recipe."),
  ("Helping him read", "DT410 has Tell Chef Mealan what to check. DT409 still draws Help Chef Mealan read it.", "Tell Chef Mealan in both."),
  ("The page of a read photo", "DT409 was drawn before we read the design rules. Its 2c is the old look.", "DT409 is checked against the rules and this list, and drawn again, before its Go."),
