@@ -23,6 +23,9 @@ class T:
         return y + 42 + 34 + NH + 14 + h
     def arrow(self, i, y, tap):
         x = self.X(i) + PW
+        if tap.startswith("~"):  # no tap: the next screen comes by itself (Coach Milan, 1 January 2027, 20:27)
+            self.B.html.append(f'<div style="position:absolute;left:{x + 8}px;top:{y + 22}px;width:{G - 26}px;border-top:4px dashed #8a97b0"></div><div style="position:absolute;left:{x + G - 24}px;top:{y + 13}px;width:0;height:0;border-left:15px solid #8a97b0;border-top:11px solid transparent;border-bottom:11px solid transparent"></div><div style="position:absolute;left:{x + 4}px;top:{y + 44}px;width:{G - 8}px;text-align:center;font-size:12.5px;font-weight:800;color:#5b6b8a;line-height:1.3">{tap[1:]}</div>')
+            return
         self.B.html.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{G}px;text-align:center;font-size:38px;font-weight:900;color:#2a72d9">→</div>')
         self.B.html.append(f'<div style="position:absolute;left:{x}px;top:{y + 44}px;width:{G}px;text-align:center;font-size:12.5px;font-weight:800;color:#2a72d9;line-height:1.3">{tap}</div>')
     def band(self, y, text, n=6):

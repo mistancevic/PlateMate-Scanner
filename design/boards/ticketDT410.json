@@ -53,7 +53,7 @@
   {
    "id": "AC10",
    "title": "At friends",
-   "text": "Given a photo of a plate, when it is read, then I see its foods and numbers, marked as estimated (3b)"
+   "text": "Given a photo of goulash with rice, when it is read, then Goulash is a part with its foods under it, each with its amount, marked as estimated, with what is usually in it; the amounts add up to the part (3b)"
   },
   {
    "id": "AC11",
@@ -73,45 +73,50 @@
   {
    "id": "AC14",
    "title": "Make a recipe, a cooked dish",
-   "text": "Given goulash I scanned, when I tap Make a recipe, then Recipe builder opens with Chef Mealan's home version, and my day does not change (4a, 4b)"
+   "text": "Given goulash I scanned, when I tap Make a recipe, then Recipe builder opens with the same part and the same foods, I see that he writes the home version, and my day does not change (4a, 4b)"
   },
   {
    "id": "AC15",
-   "title": "Use these foods",
-   "text": "Given the home version, when I tap Use these foods, then the raw foods are on the Plate, the recipe says it is from my scan and on paper until I cook it, and Undo brings the first foods back (4c)"
+   "title": "The same foods, now raw",
+   "text": "Given the home version, when it comes, then it lists the foods of the scan with their raw amounts, and a food he adds or leaves out is named (4c)"
   },
   {
    "id": "AC16",
+   "title": "Use these foods",
+   "text": "Given the home version, when I tap Use these foods, then the raw foods are on the Plate in the same parts, the recipe says it is from my scan and on paper until I cook it, and Undo brings the first foods back (4d)"
+  },
+  {
+   "id": "AC17",
    "title": "Make a recipe, packs",
    "text": "Given packs I scanned, when I tap Make a recipe, then Recipe builder opens with the packs on the Plate as foods, with no home version"
   },
   {
-   "id": "AC17",
+   "id": "AC18",
    "title": "Only looking",
    "text": "Given an answer, when I close it, then nothing is saved"
   },
   {
-   "id": "AC18",
+   "id": "AC19",
    "title": "The same dinner again",
    "text": "Given goulash I ate on 1 January, when I open Dinner on 8 January and tap it under From my past meals, then it stands there with its photo, still estimated, and 1 January stays as it was (5a to 5c)"
   },
   {
-   "id": "AC19",
+   "id": "AC20",
    "title": "No photo possible",
    "text": "Given the camera, when I can't take a photo, then I can pick one from my photos or search the food"
   },
   {
-   "id": "AC20",
+   "id": "AC21",
    "title": "Care",
    "text": "Given an allergy or a situation in my profile, when I scan, then the same rules count as in the chat today"
   },
   {
-   "id": "AC21",
+   "id": "AC22",
    "title": "Closed and opened again",
    "text": "Given goulash in Dinner from a scan or from my past meals, when I close the app and open it again, before and after 20:00, then the meal and its photo are still there"
   },
   {
-   "id": "AC22",
+   "id": "AC23",
    "title": "Three languages",
    "text": "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
   }
@@ -119,9 +124,9 @@
  "checks": "Full, because it puts meals and photos into my day. With a test against an account in memory, and a run of the model on real menus and shelves before it goes to people.",
  "unchanged": [
   "The camera and its four ways: Group, Barcode, Label, Meal.",
-  "How a pack, a label and a plate are read.",
+  "How a barcode and a label are read.",
   "What people have under Served today stays stored. It moves last, in 0.5.2 (DT411).",
-  "The home version itself (DT402). Only its door is new.",
+  "The home version's card, I make it or It's ready, and Undo (DT402). New is its door, and that it starts from the foods of the scan.",
   "The question I'm out, what do I take? stays in the chat."
  ],
  "details": [
@@ -129,7 +134,8 @@
   "New: the page with the answer, the wait on it, reading a menu outside the chat, and two things in the sheet of an open slot: From my past meals and Scan what I eat. The sheet Plan it is the one we have.",
   "Finding a food is there for dishes: first my foods by name, then the food table, else an estimate. A pack and its table are read by another tool today, Group. Scan needs both in one read: that is new, and the first thing to test on real packs.",
   "The photo screen with Anything Chef Mealan should know? stays in Recipe builder. A scan does not stop there; more is said with one more photo.",
-  "Recipe builder in 4b and 4c is the page of DT409, which comes one step before. It goes to people together with it.",
+  "Today the read gives a cooked dish as one food, Goulash, and the home version is the first to know its foods. New: the read gives the dish as a part with its foods, and the home version starts from them. Parts are there already, with Edit parts. To test on real dishes: do the foods and their amounts make sense, and is the read still quick.",
+  "Recipe builder in 4b to 4d is the page of DT409, which comes one step before. It goes to people together with it.",
   "The stored shape does not change. The plan itself holds no photo, so a scan put in a slot ahead gets its meal record at once, with the photo, the way a meal cooked before its time has one today. It counts when its time has passed. This is tested first, before the screens.",
   "Dishes and numbers in the pictures are examples. The photo of the goulash is a photo of curry."
  ]
