@@ -46,6 +46,10 @@
     "The line under the name says it. I go away, and it is gone. Plan it or Save keeps it."
    ],
    [
+    "The long press on Plate",
+    "2 January, 00:26, your words: a shortcut to Foods, and Scan just above the Plate, never on the left.<br><b>New plate:</b> I begin empty.<br><b>Scan:</b> I have it in front of me.<br><b>Foods:</b> I know what I want. The Plate opens with the search of my foods."
+   ],
+   [
     "What goes away",
     "The choice before the photo, the stop with the photo, the page of the read photo with Continue on the Plate, the long button. Barcode and Label in the long press."
    ],
@@ -140,7 +144,11 @@
    ],
    [
     "A long press",
-    "Given any page, when I hold Plate in the menu, then I see Scan and New plate (4a)"
+    "Given any page, when I hold Plate in the menu, then I see New plate, Scan, Foods, with Scan in the middle above Plate (4a)"
+   ],
+   [
+    "Foods",
+    "Given the long press, when I tap Foods, then the Plate opens with the search of my foods, and what I pick is added to the plate that is open"
    ],
    [
     "Only what is in the frame",
