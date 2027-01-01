@@ -104,7 +104,7 @@
    ],
    [
     "Only what is in the frame",
-    "Given Barcode or Label, when two products are close, then only what is in the frame is read (4b)"
+    "Given Barcode, when two products are close, then only the code in the frame is read, and the numbers are from my foods or the database; given Label, only the table in the frame (4b, 4c)"
    ],
    [
     "I type the number",
