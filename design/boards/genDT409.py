@@ -18,8 +18,8 @@ t.card(tk["title"], [
   ("Story", tk["story"]),
   ("Your model", "<b>Recipe:</b> everything I put together. Two foods are a recipe. With steps it is still a recipe.<br><b>Recipes:</b> the list of them.<br><b>Recipe builder:</b> the one tool to make one.<br><b>The Plate:</b> the block in it where the foods go.<br><b>Meal:</b> only a label, Breakfast, Lunch, Snack, Dinner. A recipe gets it in a slot of the Plan. The time belongs to the Plan."),
   ("Photos", "One button, <b>Add a photo</b>, always under the photo, for anything. Then one question: <b>Read the foods, A step, Just a photo</b>. Two times there is no question: the first photo on an empty Plate is read, and a photo under a step is for that step."),
-  ("What goes away", "Plate in the menu. + New at the top: Add a recipe does it. The jump from the Plate to Recipe builder, with Make a recipe. The tags Meal and Recipe. Help Chef Mealan read it in the middle of the page; it stays where a photo is read (2c). Photo of a meal or a pack: Add a photo does it. Plan it and Ate it at the bottom: the Plan block does it. Done: it saves by itself."),
-  ("To discuss", "<b>1.</b> I opened Recipe builder from the Plan and changed a food. I drew: it counts for that day only (4b).<br><b>2.</b> A quick photo of what I eat now takes one tap more: Recipes, Add a recipe, Photo. From Today or the Plan I start in the slot.<br><b>3.</b> Recipes fills with small things, like a plain skyr."),
+  ("What goes away", "Plate in the menu. The popup of Add a recipe: its ways to start are on the page (2b). From my past meals, while there are none. + New at the top: Add a recipe does it. The jump from the Plate to Recipe builder, with Make a recipe. The tags Meal and Recipe. Help Chef Mealan read it in the middle of the page; it stays where a photo is read (2c). Photo of a meal or a pack: Add a photo does it. Plan it and Ate it at the bottom: the Plan block does it. Done: it saves by itself."),
+  ("To discuss", "<b>1.</b> I opened Recipe builder from the Plan and changed a food. I drew: it counts for that day only (4b).<br><b>2.</b> A quick photo of what I eat now: Recipes, Add a recipe, Add a photo. From Today or the Plan I start in the slot.<br><b>3.</b> Recipes fills with small things, like a plain skyr."),
   ("New words", "On the plate. The plate is empty. Name of the recipe. Saved in Recipes. Add steps, Show steps, Hide steps. What is this photo for? Read the foods, A step, Just a photo. Put on the plate. Plan it again. Changed for Saturday, Save as a new recipe."),
   ("The product model", "It would change a lot: the words Recipe, Meal, The Plate, Saved and Recipe builder, and R1, R6, R8, R9 and R11. Nothing is changed yet. I write the new text on a board for your Go when we agree."),
 ])
@@ -31,10 +31,10 @@ y = t.row(y, 1, "Your quark and brownie today", "", [
   ("c", "a-3", "Recipes", "now", "Two kinds of tile, Meal and Recipe.")], [])
 y = t.band(y, "New: one Recipe builder, with the Plate in it", N)
 y = t.row(y, 2, "I start a recipe", "", [
-  ("a", "f-1", "Recipes, I tap Add a recipe", "new", "Five items in the menu, no Plate. Photo is a start too."),
-  ("b", "f-2", "New recipe", "new", "Name, photo, the Plate, steps, plan. This order never changes."),
-  ("c", "f-3", "Or I start with a photo", "new", "The first photo is read. Here I help him read, if he is wrong."),
-  ("d", "f-4", "The foods are on the Plate", "new", "It is a recipe, and it is saved. Nothing more to do.")], [])
+  ("a", "f-1", "Recipes, nothing saved yet", "new", "Five items in the menu, no Plate. One line, one button, no popup."),
+  ("b", "f-2", "I tap Add a recipe", "new", "It opens at once. All ways to start are here. The order of the page never changes."),
+  ("c", "f-3", "I tap Add a photo", "new", "The first photo is read. Here I help him read, if he is wrong."),
+  ("d", "f-4", "The foods are on the Plate", "new", "It is a recipe, and it is saved. Screenshot and Link are gone, Add a photo stays.")], [])
 y = t.row(y, 3, "It grows, on the same page", "", [
   ("a", "g-1", "I tap Add a photo", "new", "Any photo, taken or uploaded. One question, one tap."),
   ("b", "g-2", "A step", "new", "The cream is with step 1."),

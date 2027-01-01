@@ -100,6 +100,7 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 - His model, 15:20 and 15:23: everything is a recipe. The Plate is the recipe builder, and in it the place where the foods go. With steps it is still a recipe. Meal is a label it gets in a slot of the Plan, and the time belongs to the Plan. Recipes is the list. No Plate in the menu. No jump from one screen to another. A photo of anything can be added.
 - The board (Stories363, page Brainstorm, new title: Everything is a recipe, and the Plate is where its foods go) shows it with his quark and brownie: five items in the menu, Add a recipe with Photo, one Recipe builder that only grows, one Add a photo with one question (Read the foods, A step, Just a photo), the label Lunch.
 - The idea of the two drawings before (a recipe has no time, a meal has one, with a tag that switches) is dropped.
+- 16:24 to 16:27: why a popup on an empty screen with one button. His Yes: Add a recipe opens Recipe builder at once, all ways to start are on the empty page (2b), Recipes with nothing in it is one line and one button (2a). Redrawn. Asked: do Steps and Plan wait until the first food.
 - To discuss with him: a change from the Plan counts for that day only (drawn so); one tap more for a quick photo; small things in Recipes.
 - Nothing is built, the product model is not changed. Next, when he agrees: the new text of the model on a board for his Go, then releases with checks Full. main is 0.4.43.
 

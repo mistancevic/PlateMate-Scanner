@@ -32,8 +32,8 @@
   },
   {
    "id": "AC6",
-   "title": "The first photo",
-   "text": "Given an empty Plate, when I add a photo, then it is read at once, with no question (2c)"
+   "title": "The start",
+   "text": "Given Recipes, when I tap Add a recipe, then Recipe builder opens at once, with no popup. Add a photo, Screenshot, Link and the foods are there. The first photo is read with no question (2a to 2c)"
   },
   {
    "id": "AC7",
