@@ -43,6 +43,7 @@
     }
   },
   "versions": [
+    "0.4.43",
     "0.4.42",
     "0.4.41",
     "0.4.40",
@@ -478,7 +479,7 @@
         "Go 29 December 2026, 00:04 (Coach Milan). Built as 0.4.32 (merge 7e5ac1a88f): src/index.css only, rule D16 with its new text. Checks Light, 14 of 14 walkthroughs. New walkthrough: dt403-action-under-words.",
         "Drawn 29 December 2026 (Stories353): five blocks as they are and new, German and Srpski at 360 px, D16 with its new text. Checks Light. Coach Milan, 28 December, 23:55: this ticket first, then go with DT402."
       ],
-      "where": "Done",
+      "where": "Later and parked",
       "step": "Merged, 0.4.32",
       "board": "Stories353",
       "version": "0.4.32"
@@ -517,6 +518,21 @@
       "where": "Later and parked",
       "board": "Stories350",
       "version": "0.4.27"
+    },
+    {
+      "id": "B191",
+      "title": "My photo stays with my meal, from the Plate to the recipe",
+      "epic": "plate",
+      "state": "done",
+      "where": "Done",
+      "story": "When I start a meal with a photo, I want the photo to stay with it wherever the meal goes, so that my recipe has it and I do not upload it again.",
+      "why": "Coach Milan, 1 January 2027, 00:18: I uploaded a photo to start with the plate but later on the recipe it was gone. I uploaded manually again. Urgent: a real person, normal use, something of his was gone.",
+      "open": [
+        "Go 1 January 2027, 00:40 (Coach Milan). Built as 0.4.43 (merge 4d3ef1fca2): myPhoto, itemOf and the photo in keepPlate, intoOwn and photoStays (src/onePlate.ts), placeSlot takes the photo from my item, rbFromPlate grows a planned meal's item, newPlateParts keeps the photo when the name or the last food goes, the photo row also on a planned plate. All 315 walkthroughs, 1,094 unit tests.",
+        "Drawn 1 January 2027 on main 0.4.42 (Stories362). Repeated in the app: photo first, foods, planned, + New, opened again from Recipes: no photo on the Plate (placeSlot), none in the recipe (rbFromPlate), and a second item beside the one with the photo (photoStays, keepPlate apart). Also: platePhotoRow is hidden while the plate is planned (p.filling); keepPlate leaves out a joined photo, and a photo on a plate that is a recipe already (plateStands); newPlateParts lets the photo go when the name is deleted with no food. 9 criteria, checks Full, planned as 0.4.43. No Go yet. Not known: whether this is the way his photo got lost."
+      ],
+      "board": "Stories362",
+      "version": "0.4.43"
     },
     {
       "id": "DT387",
@@ -672,20 +688,6 @@
         "Not drawn. No Go yet. Checks Full, with two phones on an account in memory, as DT387: it changes what is stored and the exchange with the account.",
         "In the code: src/shopping.ts (chefmealan-shopping-lists: lists, ticked, missing, carry, shopOn), src/places.ts (chefmealan-trip, chefmealan-places-on), FoodsScreen (chefmealan-not-same). The private part of the account can hold them; the rules of the database need no change."
       ]
-    },
-    {
-      "id": "B191",
-      "title": "My photo stays with my meal, from the Plate to the recipe",
-      "epic": "plate",
-      "state": "progress",
-      "where": "In progress",
-      "step": "Waits for your Go",
-      "story": "When I start a meal with a photo, I want the photo to stay with it wherever the meal goes, so that my recipe has it and I do not upload it again.",
-      "why": "Coach Milan, 1 January 2027, 00:18: I uploaded a photo to start with the plate but later on the recipe it was gone. I uploaded manually again. Urgent: a real person, normal use, something of his was gone.",
-      "open": [
-        "Drawn 1 January 2027 on main 0.4.42 (Stories362). Repeated in the app: photo first, foods, planned, + New, opened again from Recipes: no photo on the Plate (placeSlot), none in the recipe (rbFromPlate), and a second item beside the one with the photo (photoStays, keepPlate apart). Also: platePhotoRow is hidden while the plate is planned (p.filling); keepPlate leaves out a joined photo, and a photo on a plate that is a recipe already (plateStands); newPlateParts lets the photo go when the name is deleted with no food. 9 criteria, checks Full, planned as 0.4.43. No Go yet. Not known: whether this is the way his photo got lost."
-      ],
-      "board": "Stories362"
     },
     {
       "id": "DT398",

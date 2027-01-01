@@ -46,7 +46,7 @@ y = t.row(y, 5, "I delete the name before the first food", "", [
   ("b", "d-2", "The name deleted", "now", "The photo is gone too."),
   ("c", "d-3", "The name deleted", "new", "The photo stays.")], [])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1700")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One release, planned as 0.4.43.</div>')
+t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">The agreement: what gets built. One release, built as 0.4.43.</div>')
 end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "900")))
 write(t, sys.argv[1], "B191 " + tk["title"],
   "One topic. Drawn on 1 January 2027 on main 0.4.42. Every picture is the real app; what is new is set in. Checks: Full.",

@@ -2,7 +2,7 @@
  "id": "B191",
  "title": "My photo stays with my meal, from the Plate to the recipe",
  "short": "A photo I put on the Plate is never lost on its way to the recipe",
- "rel": "Drawn 1 January 2027. Planned as 0.4.43. Waits for your Go",
+ "rel": "Go 1 January 2027, 00:40. Built as 0.4.43, merged into main",
  "story": "When I start a meal with a photo, I want the photo to stay with it wherever the meal goes, so that my recipe has it and I do not upload it again.",
  "ac": [
   {
