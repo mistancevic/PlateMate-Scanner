@@ -705,6 +705,21 @@
       "board": "Stories365"
     },
     {
+      "id": "DT412",
+      "title": "The product model 4.0: everything I make is a recipe",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I change what the app is made of, I want the words and the rules on one page first, so that every screen after it means the same.",
+      "why": "Coach Milan, 1 January 2027, 19:28: Yes, prepare it. Step 0 of DT411. His words: everything is a recipe, the Plate is where we put foods, meal is a label in the Plan (15:20); a restaurant scan is temporary (17:49).",
+      "open": [
+        "Drawn 1 January 2027 (Stories366). It waits for his Go on DT412. The text stands in docs/product-model-4.0-proposal.md; docs/product-model.md stays 3.16 until the Go.",
+        "With the Go: parts 1 to 7 of docs/product-model.md are replaced, the log gets a line, the Project note too, the proposal file goes. Then step 1 of DT411, the safety net, gets its board.",
+        "It takes back DT401 (two kinds), DT385 (two builders) and DT268 (Served)."
+      ],
+      "board": "Stories366"
+    },
+    {
       "id": "DT409",
       "title": "Everything is a recipe, and the Plate is where its foods go",
       "epic": "plate",
