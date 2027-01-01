@@ -749,6 +749,7 @@
       "story": "When I put food together, I want one place that stays the same while my recipe grows, so that I never ask myself whether this is a plate, a recipe or a meal.",
       "why": "Coach Milan, 1 January 2027, 12:16: For me is still a mess related to what is a plate, a recipe, and a meal. This is making a complexity. 12:31: Yes to one board of the idea. 12:53: What about photos? Photos of the food to be added to the plate vs photos of the steps and final meal. Today I crafted a plate and it was a mess. 14:03: Redraw. 15:20: I dont like that we have that jump. Everything is a recipe; the Plate is the recipe builder and the place where foods go; a meal is a label once it is in a slot; there is no photo upload to add for whatever. 15:23: no Plate as a menu item, it has to fit into Recipes. Do it.",
       "open": [
+        "1 January, 23:26, Coach Milan: do not force into Recipe what is not a recipe, like a calculated group of foods from the store. Maybe a general \"Save as...\". Open, it questions R1. No Go before it is decided.",
         "Coach Milan, 1 January 2027, 22:54: Scan, the Plate with its calculations, Recipe and Plan are four jobs, connected as a growing flow. Question to him: are the Plate and the Recipe two steps on one page that grows, or two screens? The Plate takes Fit to my target, portions, Edit parts and + Add foods.",
         "Not ready for a Go: four things do not match DT410 and DT413 (The whole picture, part 3): removing a photo, helping him read, the look of a read photo, how the camera opens. Check it against docs/rules/design.md and scanParts.py, and draw it again. Step 5, planned 0.4.48.",
         "Fourth drawing, 1 January 2027, 17:45 (Stories363), to discuss, no Go: one page that grows (the name and the Plate; the packs read in the Plate; then the gallery, Steps and Plan), one photo button at a time, the gallery of DT280 in Recipe builder, Scan in the menu (DT410). 10 criteria. No code, no product model change.",
@@ -796,6 +797,7 @@
       "story": "When I have food in front of me, I want to play with it, add a yogurt or a shake and see what PD does, so that I can decide what I eat or buy, without making or saving anything.",
       "why": "Coach Milan, 1 January 2027, 23:18: in both cases there is nothing to make, it is about the calculation. I can try to increase PD for goulash with a high protein yogurt on the side, or for groceries a protein shake. I am just playing around.",
       "open": [
+        "1 January, 23:26, Coach Milan: do not force into Recipe what is not a recipe, like a calculated group of foods from the store. Maybe a general \"Save as...\". Open, it questions R1. No Go before it is decided.",
         "Drawn 1 January 2027, 23:18 (Stories371), waits for his look. Under the answer of a scan a block The Plate, Try it: the page grows with portions, Fit to my target, + Add foods; the title stays Scan; nothing is kept. Goulash 6.3 with yogurt 7.8, packs 6.7 with a shake 9.5. 10 criteria, Full. Step 7, planned 0.4.50.",
         "It changes the product model with his Go: the word The Plate, and one sentence in R12.",
         "After his yes the block comes on all boards that show the answer (DT413, DT410, DT415, DT416, DT414)."
@@ -811,6 +813,7 @@
       "story": "When I scanned something I like, I want to go on with it, cook the dish at home or make something new from the products, without a jump to a strange screen, so that it feels like one flow.",
       "why": "Coach Milan, 1 January 2027: 20:25: what is making goulash to become that food list? Why that list was not already there. 20:27: goulash as a grouped part, and below the foods for goulash.",
       "open": [
+        "1 January, 23:26, Coach Milan: do not force into Recipe what is not a recipe, like a calculated group of foods from the store. Maybe a general \"Save as...\". Open, it questions R1. No Go before it is decided.",
         "23:18: not the next thing after a scan. First comes trying on the Plate (DT417); this ticket is for when I do want to make it. Step 8, 0.4.51.",
         "Drawn again 1 January 2027, 23:03, after his words: goulash is a finished dish, packs are ingredients. Two rows: the goulash becomes a home version and stays goulash; quark and brownie get whey, biscuits and cocoa on the Plate. The page grows out of the scan, nothing jumps. The line: was it in front of me, then a correction in Scan; do I add it, then the Plate. 10 criteria, Full. Waits for his look.",
         "Drawn (Stories369), from row 4 of the old DT410. 6 criteria, Middle.",
