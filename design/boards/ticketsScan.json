@@ -34,6 +34,14 @@
     "Auto takes both, and I remove one. If a barcode or a table could belong to both, he asks, he does not guess. If I want exactly one thing, I tap Barcode or Label: their frame is small."
    ],
    [
+    "Two jobs, two places",
+    "2 January, 00:41, your words: Add a photo was for my meal photo. The plate goes to the top, so that the photo of a meal is the right one there. Scanning foods or products is a different job.<br><b>On top, the plate:</b> the photo of my meal. When it is there, it takes the place of the empty plate.<br><b>Under it, Add foods:</b> Scan, my past meals, the search."
+   ],
+   [
+    "Plan has one place",
+    "Your words: Plan is jumping from the top to the bottom, and that is not good. Now it is always at the bottom, after the foods. On an empty plate it is not there, because there is nothing to plan yet."
+   ],
+   [
     "Back on the Plate",
     "The same Plate as always: portions, Fit to my target, + Add foods. So the yogurt next to the goulash is one tap away. If a plate was open, the scan is added to it."
    ],
@@ -59,7 +67,7 @@
    ],
    [
     "To decide",
-    "On the empty Plate stands also <b>Add a photo</b> at the top, as today. That is a second button with a camera. I left it, because it was not your question."
+    "<b>Add a photo of my meal:</b> today it is only a picture, and he does not read it. Should he read it when the plate is empty? My proposal: yes, so that the photo of a goulash is never for nothing."
    ],
    [
     "Product model",
@@ -70,6 +78,10 @@
    [
     "Scan on the Plate",
     "The button we have (Photo of a meal or a pack), with a new word and filled blue"
+   ],
+   [
+    "The plate on top, with the photo of my meal in it",
+    "The same blocks, in a new order. Today the button stands alone above Plan"
    ],
    [
     "The green line in Auto",
@@ -93,6 +105,14 @@
    [
     "One button",
     "Given the Plate, when I tap Scan, then the camera opens in Auto (2a, 2b)"
+   ],
+   [
+    "The empty plate",
+    "Given an empty plate, when I open the Plate, then on top stands the plate with Add a photo of my meal, under it Add foods with Scan, and no Plan (2a)"
+   ],
+   [
+    "Plan does not move",
+    "Given the first food on the plate, when Plan shows, then it stands under the foods, and it stays there whatever I add (2e, 3b, 3c, 4d)"
    ],
    [
     "The line",
