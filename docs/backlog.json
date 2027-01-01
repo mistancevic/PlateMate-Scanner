@@ -745,15 +745,36 @@
       "story": "When I stand in a shop, sit in a restaurant or eat at friends, I want to scan what is in front of me and see at once if it fits and how much, so that I can decide now.",
       "why": "Coach Milan, 1 January 2027, 17:20 to 17:32: a tool for quick calculations at the shop or other tables, a restaurant or as a guest; that job stays in the middle and replaces the Plate, like Scanner; that shows organic growth from my starting point. Yes to a ticket of its own.",
       "open": [
+        "His words 1 January 2027, 20:37: food in a restaurant had a range, and it is not clear how the menu got in. Drawn: row 7, from the camera on the menu to the plate on the table; ranges on all food that someone else cooked, as in Served (servedNumbers.ts). The PD range is calculated anew: 5.3 to 6.8 in place of 3.9 to 9.4. 27 criteria.",
         "His words 1 January 2027, 20:35: what happened to the automatic photo, the green ring that fills while the camera is stable. Found: it is in Barcode, Label and Group; Meal never had it since 0.2.110 (26 October; CameraView.tsx, scannerMode === meal). Noted on 16 November as a later card with Group not firing on his phone, and no ticket was opened. Drawn in 2b, 24 criteria; to try on a real phone.",
         "His words 1 January 2027, 20:27: why goulash was not a grouped part from the start, with its foods listed below; and what connects 2c and 2d. Drawn: a cooked dish is a part with its foods under it in every answer, Make a recipe keeps them and only the amounts go raw (4a to 4d, with the wait in 4b); a grey dashed connector where a screen comes by itself. 23 criteria. New for the build: the read gives a dish as a part with its foods.",
         "His words 1 January 2027, 20:13: a reading step between the camera and the answer, food may be known or new, and an option to add another photo. Drawn: 2c the wait, 2d one food I have and one new, 2e the numbers from the label after one more photo; Add a photo on every answer. 22 criteria now. New for the build: packs and their table in one read with dishes (two tools today).",
         "His words 1 January 2027, 19:54: why Put it in Dinner, the button should be universal; from Dinner on Today it is something else. Drawn: Plan it from the menu (2c, 3a to 3d, 4a), Put it in Dinner from a slot (row 6). It proposes a new line in R12 of the product model; his Go on the board changes the model first.",
-        "Redrawn 1 January 2027 after the Go on the product model 4.0 (Stories364). Waits for his Go. 24 criteria, checks Full, planned as 0.4.48. Make a recipe takes the place of Keep in Recipes, Served is out of its words, rows 4 (the goulash as a home version) and 5 (the same dinner from my past meals) are new, 1d to 1h show today.",
+        "Redrawn 1 January 2027 after the Go on the product model 4.0 (Stories364). Waits for his Go. 27 criteria, checks Full, planned as 0.4.48. Make a recipe takes the place of Keep in Recipes, Served is out of its words, rows 4 (the goulash as a home version) and 5 (the same dinner from my past meals) are new, 1d to 1h show today.",
         "New to build: the answer page, reading a menu outside the chat, From my past meals and Scan what I eat in the sheet of an open slot. There already: the camera, the read of a plate, /api/out, the home version.",
         "It builds on R2, R7, R8, R12 and part 4 of the model, and changes R12. It goes to people together with DT409."
       ],
       "board": "Stories364"
+    },
+    {
+      "id": "B192",
+      "title": "The green ring: the camera takes the photo by itself when I hold still",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I hold the camera over food, I want it to take the photo by itself, so that I do not shake it with a tap and see that it works.",
+      "why": "Coach Milan, 1 January 2027, 20:38: Green ring I didn't see for a while in any of modes. On 16 November he had said that Group did not fire.",
+      "ask": "In Group, what does the line under the round button say on your phone: Auto shot or Manual shot?",
+      "askOpen": [
+        "Manual shot: one tap on that line turns the ring off in every mode, and the app remembers it for good.",
+        "Auto shot, and the ring stays dark: a hand that moves a little is too much for it. In my test it stopped at a small tremor.",
+        "Meal never had the ring (0.2.110), and the camera opens in Meal."
+      ],
+      "open": [
+        "Tested 1 January 2027 on 0.4.43 in Chromium with a drawn picture, not on a phone: held still, the ring fills and takes the photo in Group and Label; with chefmealan-camera-auto on manual there is no ring at all; with a tremor of 9 px on a picture 1280 wide the ring never gets past a quarter. CameraView.tsx: one frame over the limit sets the second back to zero.",
+        "The walkthrough camera-auto.cjs only prints, it can't fail. It has to check.",
+        "Place: Next. It happened to a real person, and nobody is stopped, because the round button works. Proposed with step 1, 0.4.44, because Scan (DT410) needs the same ring. Not drawn yet."
+      ]
     },
     {
       "id": "DT398",

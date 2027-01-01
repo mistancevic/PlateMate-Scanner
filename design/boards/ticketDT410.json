@@ -52,76 +52,91 @@
   },
   {
    "id": "AC10",
-   "title": "In a restaurant",
-   "text": "Given a photo of a menu, when it is read, then I see the dishes that fit what is left of my day, the best first, and I tap the one I take (3a)"
+   "title": "A menu gets in",
+   "text": "Given the camera in Scan, when I hold it over a menu, then he sees that it is a menu, with no choice by me, and shows What fits today (7a to 7c)"
   },
   {
    "id": "AC11",
+   "title": "In a restaurant",
+   "text": "Given a menu that was read, when I see the dishes, then each has its energy, protein and PD as a range, the best for what is left of my day first; it says fits when the whole range fits and can fit when a part does; Show all 5 dishes shows the rest (7c)"
+  },
+  {
+   "id": "AC12",
+   "title": "The plate makes the range smaller",
+   "text": "Given a dish I tapped, when I add a photo of the plate, then the menu and the plate are read together and the range is not wider than before (7d, 7e)"
+  },
+  {
+   "id": "AC13",
+   "title": "Food someone else cooked",
+   "text": "Given a plate or a dish I did not cook, when I see its numbers, then PD, energy and protein are ranges, and fat I can't see is counted on the high side; a food with a label has no range (3b, 2e)"
+  },
+  {
+   "id": "AC14",
    "title": "At friends",
    "text": "Given a photo of goulash with rice, when it is read, then Goulash is a part with its foods under it, each with its amount, marked as estimated, with what is usually in it; the amounts add up to the part (3b)"
   },
   {
-   "id": "AC12",
+   "id": "AC15",
    "title": "My day counts",
    "text": "Given meals in my day, when I scan, then the answer uses what is left of today"
   },
   {
-   "id": "AC13",
+   "id": "AC16",
    "title": "Plan it, from the menu",
    "text": "Given a scan from the menu, when I tap Plan it, then the sheet of days and time slots opens on today, no slot is chosen for me, and the meal goes where I tap, with its photo, still estimated (3c, 3d)"
   },
   {
-   "id": "AC14",
+   "id": "AC17",
    "title": "Put it in Dinner, from Dinner",
    "text": "Given Dinner open on Today or in the Plan, when I tap Scan what I eat and scan, then the button says Put it in Dinner, and one tap puts it there; from Lunch it says Put it in Lunch (6a to 6d)"
   },
   {
-   "id": "AC15",
+   "id": "AC18",
    "title": "Make a recipe, a cooked dish",
    "text": "Given goulash I scanned, when I tap Make a recipe, then Recipe builder opens with the same part and the same foods, I see that he writes the home version, and my day does not change (4a, 4b)"
   },
   {
-   "id": "AC16",
+   "id": "AC19",
    "title": "The same foods, now raw",
    "text": "Given the home version, when it comes, then it lists the foods of the scan with their raw amounts, and a food he adds or leaves out is named (4c)"
   },
   {
-   "id": "AC17",
+   "id": "AC20",
    "title": "Use these foods",
    "text": "Given the home version, when I tap Use these foods, then the raw foods are on the Plate in the same parts, the recipe says it is from my scan and on paper until I cook it, and Undo brings the first foods back (4d)"
   },
   {
-   "id": "AC18",
+   "id": "AC21",
    "title": "Make a recipe, packs",
    "text": "Given packs I scanned, when I tap Make a recipe, then Recipe builder opens with the packs on the Plate as foods, with no home version"
   },
   {
-   "id": "AC19",
+   "id": "AC22",
    "title": "Only looking",
    "text": "Given an answer, when I close it, then nothing is saved"
   },
   {
-   "id": "AC20",
+   "id": "AC23",
    "title": "The same dinner again",
    "text": "Given goulash I ate on 1 January, when I open Dinner on 8 January and tap it under From my past meals, then it stands there with its photo, still estimated, and 1 January stays as it was (5a to 5c)"
   },
   {
-   "id": "AC21",
+   "id": "AC24",
    "title": "No photo possible",
    "text": "Given the camera, when I can't take a photo, then I can pick one from my photos or search the food"
   },
   {
-   "id": "AC22",
+   "id": "AC25",
    "title": "Care",
    "text": "Given an allergy or a situation in my profile, when I scan, then the same rules count as in the chat today"
   },
   {
-   "id": "AC23",
+   "id": "AC26",
    "title": "Closed and opened again",
    "text": "Given goulash in Dinner from a scan or from my past meals, when I close the app and open it again, before and after 20:00, then the meal and its photo are still there"
   },
   {
-   "id": "AC24",
+   "id": "AC27",
    "title": "Three languages",
    "text": "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
   }
@@ -136,7 +151,8 @@
  ],
  "details": [
   "There already: the camera, the read of a plate, the photo of a menu or a shelf in the chat, the home version, and the list of past meals in Add foods.",
-  "The automatic photo is there in Barcode, Label and Group, and was left out of Meal on 26 October 2026 (0.2.110). Scan opens in Meal, so it has to work there too. Noted on 16 November, not checked since: Group did not fire on Coach Milan's phone. So this is tried on a real phone, in a hand, before the merge.",
+  "The automatic photo is there in Barcode, Label and Group, and was left out of Meal on 26 October 2026 (0.2.110). Scan opens in Meal, so it has to work there too. Coach Milan sees no ring in any mode: that is B192, and it comes before Scan.",
+  "The ranges are there in Served (src/servedNumbers.ts) and keep working when Served goes. One thing changes: today the lowest PD takes the least protein with the most energy of the same food, which no plate can have, so goulash with rice would say 3.9 to 9.4. New: only amounts that can stand on one plate count, which gives 5.3 to 6.8. My day counts with the middle number. The width of the ranges is our own figure until we test on weighed plates.",
   "New: the page with the answer, the wait on it, reading a menu outside the chat, and two things in the sheet of an open slot: From my past meals and Scan what I eat. The sheet Plan it is the one we have.",
   "Finding a food is there for dishes: first my foods by name, then the food table, else an estimate. A pack and its table are read by another tool today, Group. Scan needs both in one read: that is new, and the first thing to test on real packs.",
   "The photo screen with Anything Chef Mealan should know? stays in Recipe builder. A scan does not stop there; more is said with one more photo.",
