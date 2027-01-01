@@ -774,7 +774,8 @@
         "Tested 1 January 2027 on 0.4.43 in Chromium with a drawn picture, not on a phone: held still, the ring fills and takes the photo in Group and Label; with chefmealan-camera-auto on manual there is no ring at all; with a tremor of 9 px on a picture 1280 wide the ring never gets past a quarter. CameraView.tsx: one frame over the limit sets the second back to zero.",
         "The walkthrough camera-auto.cjs only prints, it can't fail. It has to check.",
         "Place: Next. It happened to a real person, and nobody is stopped, because the round button works. Proposed with step 1, 0.4.44, because Scan (DT410) needs the same ring. Not drawn yet."
-      ]
+      ],
+      "cardH": 490
     },
     {
       "id": "DT398",
