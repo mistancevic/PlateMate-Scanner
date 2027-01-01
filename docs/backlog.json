@@ -691,17 +691,17 @@
     },
     {
       "id": "DT409",
-      "title": "A recipe has no time, a meal has one",
+      "title": "Everything is a recipe, and the Plate is where its foods go",
       "epic": "plate",
       "state": "next",
       "where": "Brainstorm",
-      "story": "When I put food together, I want to see at once whether it is my recipe or my meal, so that I know what my changes do and where I find it again.",
-      "why": "Coach Milan, 1 January 2027, 12:16: For me is still a mess related to what is a plate, a recipe, and a meal. This is making a complexity. 12:31: Yes to one board of the idea. 12:53: What about photos? Photos of the food to be added to the plate vs photos of the steps and final meal. Today I crafted a plate and it was a mess. 14:03: Redraw.",
+      "story": "When I put food together, I want one place that stays the same while my recipe grows, so that I never ask myself whether this is a plate, a recipe or a meal.",
+      "why": "Coach Milan, 1 January 2027, 12:16: For me is still a mess related to what is a plate, a recipe, and a meal. This is making a complexity. 12:31: Yes to one board of the idea. 12:53: What about photos? Photos of the food to be added to the plate vs photos of the steps and final meal. Today I crafted a plate and it was a mess. 14:03: Redraw. 15:20: I dont like that we have that jump. Everything is a recipe; the Plate is the recipe builder and the place where foods go; a meal is a label once it is in a slot; there is no photo upload to add for whatever. 15:23: no Plate as a menu item, it has to fit into Recipes. Do it.",
       "open": [
-        "Redrawn 1 January 2027, 14:15, with his own dish (quark and brownie) and three places for photos: a food or a pack in Foods (read), a step under its step (not read), the dish at the top (the cover, not read). Help Chef Mealan read it stays only where a photo is read. No Go yet.",
-        "An idea, drawn 1 January 2027 on main 0.4.43 (Stories363), for his look. No Go, no code, no product model change. Time decides, not steps: a recipe has no time, a meal has one, the Plate is the screen for both.",
-        "Takes back part of DT385 and DT401: Recipe builder goes as a screen of its own, and a plate in no slot is a recipe. Would change the words Recipe, The Plate, Saved, Recipe builder and R1, R6, R9 of the product model.",
-        "Weak points: one plain food in no slot is called a recipe; the Plate looks nearly the same for a recipe and a meal."
+        "Third drawing, 1 January 2027, 15:30 (Stories363), to discuss, no Go: one Recipe builder with the Plate as the block for the foods, five items in the menu, one Add a photo with the question Read the foods, A step, Just a photo, and a meal as a label in the Plan. 10 criteria. No code and no product model change.",
+        "To discuss: a change made from the Plan counts for that day only (my proposal, drawn; he said Ok, what ever); a quick photo of what I eat now takes one tap more; Recipes fills with small things.",
+        "It would change the words Recipe, Meal, The Plate, Saved, Recipe builder and R1, R6, R8, R9, R11 of the product model, and takes back part of DT385 and DT401.",
+        "Dropped the same day: a recipe has no time and a meal has one, with a tag that switches (drawn 12:40 and 14:15). He did not like the switch."
       ],
       "board": "Stories363"
     },

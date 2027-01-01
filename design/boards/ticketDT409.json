@@ -1,71 +1,70 @@
 {
  "id": "DT409",
- "title": "A recipe has no time, a meal has one",
- "short": "Two things instead of three: a recipe is what I make, a meal is what I eat. The Plate is the screen for both",
+ "title": "Everything is a recipe, and the Plate is where its foods go",
+ "short": "One thing, a recipe. One screen, Recipe builder, with the Plate in it. A meal is a recipe in a slot of my plan",
  "rel": "An idea, drawn for your look. No Go, no product model change",
- "story": "When I put food together, I want to see at once whether it is my recipe or my meal, so that I know what my changes do and where I find it again.",
+ "story": "When I put food together, I want one place that stays the same while my recipe grows, so that I never ask myself whether this is a plate, a recipe or a meal.",
  "ac": [
   {
    "id": "AC1",
-   "title": "Two words",
-   "text": "Given anything on the Plate, when I look under its name, then I read Recipe or Meal, and what a change does"
+   "title": "No Plate in the menu",
+   "text": "Given any screen, when I look at the menu, then I see Today, Plan, Recipes, Explorer, Chef (2a)"
   },
   {
    "id": "AC2",
-   "title": "Steps on the same page",
-   "text": "Given a recipe on the Plate, when I tap Add steps, then the steps open under the foods, and no other screen opens (2c)"
+   "title": "One screen",
+   "text": "Given Recipe builder, when I add foods, photos or steps, then I stay on the same page (2b to 3d)"
   },
   {
    "id": "AC3",
-   "title": "Plan it",
-   "text": "Given a recipe on the Plate, when I tap Plan it and pick a slot, then a meal stands in that slot, and the Plate stays on my recipe (3b)"
+   "title": "The Plate",
+   "text": "Given Recipe builder, when I add a food, then it is on the Plate, and its PD and numbers are there (2d)"
   },
   {
    "id": "AC4",
-   "title": "A change in a meal",
-   "text": "Given a planned meal, when I change a food, then the recipe stays as it is, and I can save the change as a new recipe (3d)"
+   "title": "Steps",
+   "text": "Given foods on the Plate, when I tap Add steps, then the steps open under the Plate. With or without steps it is a recipe (3b)"
   },
   {
    "id": "AC5",
-   "title": "One kind of tile",
-   "text": "Given Recipes, when I open it, then no tile says Meal or Recipe, and a tap opens the page with Edit (3a)"
+   "title": "A photo of anything",
+   "text": "Given Recipe builder, when I tap Add a photo, take or upload one, then I say what it is for: Read the foods, A step, Just a photo (3a)"
   },
   {
    "id": "AC6",
-   "title": "After a photo",
-   "text": "Given a photo that was read, when Chef Mealan asks, then I eat this makes a meal and I want to make this makes a recipe (2a)"
+   "title": "The first photo",
+   "text": "Given an empty Plate, when I add a photo, then it is read at once, with no question (2c)"
   },
   {
    "id": "AC7",
-   "title": "Photo of a food or a pack",
-   "text": "Given Add foods, when I take a photo there, then Chef Mealan reads it, and its foods join my plate (2a, 2b)"
+   "title": "Just a photo",
+   "text": "Given a photo that is just a photo, when I add it, then it is the cover, the one before stays small beside it, and no food or number changes (3c)"
   },
   {
    "id": "AC8",
-   "title": "Photo of a step",
-   "text": "Given an open step, when I tap + Photo under it, then the photo stays with that step, and nobody reads it (2c)"
+   "title": "In a slot",
+   "text": "Given a recipe, when I plan it, then it says Lunch, with day and time, and the page stays as it is (3d)"
   },
   {
    "id": "AC9",
-   "title": "Photo of the dish",
-   "text": "Given a recipe or a meal, when I add a photo at the top, then it takes the place of the photo that was read, it is the cover in Recipes, and no food or number changes (2d, 3a)"
+   "title": "A change for one day",
+   "text": "Given a recipe I opened from the Plan, when I change a food, then only that day changes, and I can save it as a new recipe (4b)"
   },
   {
    "id": "AC10",
    "title": "What I had",
-   "text": "Given meals and recipes I have today, when the new version opens, then all are there. A meal in Recipes with no steps is a recipe with no steps. No photo is changed or deleted"
+   "text": "Given meals, recipes and photos I have today, when the new version opens, then all are there, as recipes. Nothing is changed or deleted"
   }
  ],
  "checks": "None now: nothing is built. If you like the idea, it becomes a new product model first, then a few releases, each with checks Full, because it touches what is stored.",
  "unchanged": [
-  "Today and the Plan look the same.",
-  "The six items in the bottom menu.",
-  "The PD card, the foods, Prepare it, and the pages of recipes from others."
+  "Today, the Plan and Explorer, but for the menu.",
+  "The PD card, the foods, Fit to my target, Prepare it.",
+  "Reading a photo, and helping Chef Mealan read it (2c)."
  ],
  "details": [
-  "It takes back part of DT385 (21 December) and DT401 (27 December): there the Plate had no steps, and every plate was a meal first.",
-  "Recipe builder goes as a screen of its own. All it does moves to the Plate.",
-  "The photo of the packs is not lost when the dish takes its place: each food keeps its small picture, and the photo stays with the recipe as its second photo.",
+  "It takes back part of DT385 (21 December) and DT401 (27 December).",
+  "A photo added under a step belongs to that step, so there is no question.",
   "The steps in the pictures are my guess of how you made it. Cocoa is in a step and not in the foods."
  ]
 }

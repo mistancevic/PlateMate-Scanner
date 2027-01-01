@@ -12,39 +12,41 @@ tk = json.load(open(f"{HERE}/ticketDT409.json"))
 N = 4
 W = t.X(N) - 90 + 40 + 36
 t.card(tk["title"], [
-  ("Group", "<b>An idea.</b> In Brainstorm until you say yes to it."),
+  ("Group", "<b>An idea.</b> In Brainstorm, third drawing. To discuss."),
   ("Topic", "One topic: what is a recipe, what is a meal, what is the Plate, and where a photo goes."),
-  ("The request", "Coach Milan, 1 January, 12:16: For me is still a mess related to what is a plate, a recipe, and a meal. This is making a complexity.<br>12:53: What about photos? Photos of the food to be added to the plate vs photos of the steps and final meal. Today I crafted a plate and it was a mess."),
+  ("The request", "Coach Milan, 1 January, 15:20: I dont like that we have that jump. It seems it should be like everything is a recipe. So plate is recipe builder. It has Plate in it. Plate is where we put foods. We expand with steps, is still a recipe. It may be labeled as a meal once it is assigned to the meal we know.<br>There is no photo upload to add for whatever.<br>15:23: No Plate as a menu item. It has to fit into Recipes."),
   ("Story", tk["story"]),
-  ("What is wrong", "The same food has two screens, the Plate and Recipe builder, that look almost the same (1a, 1b). Steps decide today whether it is a meal or a recipe.<br>Every + Photo on the Plate means: help Chef Mealan read the foods. So the photos of the cream and of the dish went in to be read (1a). The cover is the packs (1c)."),
-  ("What I propose: time decides", "<b>Recipe:</b> what I make. Foods, and steps if I want them. It has no time. It lives in Recipes.<br><b>Meal:</b> what I eat at one time. It lives in Today and the Plan.<br><b>Plate:</b> not a third thing. It is the screen where I build either one."),
-  ("What I propose: the place decides what a photo is for", "<b>Food or pack:</b> in Foods, + Add foods. Chef Mealan reads it.<br><b>Step:</b> in Steps, + Photo under the step. Nobody reads it.<br><b>Dish:</b> at the top. It is the cover. Nobody reads it."),
-  ("What goes away", "Recipe builder as a screen of its own. The tags Meal and Recipe in Recipes. The row Make a recipe. On the Plate: Help Chef Mealan read it, Retake and + Photo; they stay where a photo is read (2a). The second Plan it. Continue on the Plate after the read: the two answers do its job."),
-  ("Two weak points", "<b>1.</b> A plain skyr that I put on the Plate and do not plan is a recipe in this idea. The word is big for one food.<br><b>2.</b> The Plate looks nearly the same for both. Only the line under the name, the Plan block and the Steps tell them apart."),
-  ("New words", "Photo of the dish, Add a photo. It makes (was In this recipe). Add steps, Show steps, Hide steps. The recipe, Open the recipe. You changed it, Save as a new recipe. Open the meal. What is it for you? I eat this, I want to make this."),
-  ("The product model", "It would change: the words Recipe, The Plate, Saved and Recipe builder, and R1, R6 and R9. Nothing is changed yet. If you like the idea, I write the new text on a board for your Go."),
-  ("The pictures", "Your own dish of today. The cream and the dish are small cuts from your screenshots, so they are not sharp."),
+  ("Your model", "<b>Recipe:</b> everything I put together. Two foods are a recipe. With steps it is still a recipe.<br><b>Recipes:</b> the list of them.<br><b>Recipe builder:</b> the one tool to make one.<br><b>The Plate:</b> the block in it where the foods go.<br><b>Meal:</b> only a label, Breakfast, Lunch, Snack, Dinner. A recipe gets it in a slot of the Plan. The time belongs to the Plan."),
+  ("Photos", "One button, <b>Add a photo</b>, always under the photo, for anything. Then one question: <b>Read the foods, A step, Just a photo</b>. Two times there is no question: the first photo on an empty Plate is read, and a photo under a step is for that step."),
+  ("What goes away", "Plate in the menu. + New at the top: Add a recipe does it. The jump from the Plate to Recipe builder, with Make a recipe. The tags Meal and Recipe. Help Chef Mealan read it in the middle of the page; it stays where a photo is read (2c). Photo of a meal or a pack: Add a photo does it. Plan it and Ate it at the bottom: the Plan block does it. Done: it saves by itself."),
+  ("To discuss", "<b>1.</b> I opened Recipe builder from the Plan and changed a food. I drew: it counts for that day only (4b).<br><b>2.</b> A quick photo of what I eat now takes one tap more: Recipes, Add a recipe, Photo. From Today or the Plan I start in the slot.<br><b>3.</b> Recipes fills with small things, like a plain skyr."),
+  ("New words", "On the plate. The plate is empty. Name of the recipe. Saved in Recipes. Add steps, Show steps, Hide steps. What is this photo for? Read the foods, A step, Just a photo. Put on the plate. Plan it again. Changed for Saturday, Save as a new recipe."),
+  ("The product model", "It would change a lot: the words Recipe, Meal, The Plate, Saved and Recipe builder, and R1, R6, R8, R9 and R11. Nothing is changed yet. I write the new text on a board for your Go when we agree."),
 ])
 y = 30
 y = t.band(y, "As it is", N)
 y = t.row(y, 1, "Your quark and brownie today", "", [
-  ("a", "h-1", "The Plate, your screen of 11:57", "now", "Three photos to read, two of them show the dish. Two times + Photo, two times Plan it."),
-  ("b", "a-2", "Recipe builder", "now", "The same page again. Only here a step can have a photo."),
-  ("c", "a-3", "Recipes", "now", "Two kinds of tile. The cover is the packs.")], [])
-y = t.band(y, "New: from the packs to the dish", N)
-y = t.row(y, 2, "I make it", "", [
-  ("a", "e-2", "The photo of the packs is read", "new", "Here I help him read, and only here. I tap I want to make this."),
-  ("b", "b-1", "The Plate: a recipe", "new", "No time, so it is a recipe. Steps is one row. The top waits for my photo of the dish."),
-  ("c", "b-2", "I tap Add steps", "new", "Same page. The photo of the cream is with step 1."),
-  ("d", "b-4", "I add the photo of the dish", "new", "It takes the place of the packs. Foods and numbers stay.")], [])
-y = t.row(y, 3, "I find it, I plan it, I eat it", "", [
-  ("a", "d-1", "Recipes", "new", "My dish is the cover. One kind of tile; a tap opens the page, with Edit."),
-  ("b", "b-3", "I tap Plan it, Saturday lunch", "new", "The meal is in the Plan. I am still on my recipe."),
-  ("c", "c-1", "I open the meal", "new", "It has a time, so it is a meal: my portion, no steps, and the way to its recipe."),
-  ("d", "c-2", "I add raspberries", "new", "Only Saturday changes. Save as a new recipe is there if I want to keep it.")], [])
+  ("a", "h-2", "The Plate, your screen of 11:57", "now", "The upper part. Every + Photo is for reading. The dish has no place."),
+  ("b", "a-2", "Recipe builder", "now", "I jump to another screen that looks the same."),
+  ("c", "a-3", "Recipes", "now", "Two kinds of tile, Meal and Recipe.")], [])
+y = t.band(y, "New: one Recipe builder, with the Plate in it", N)
+y = t.row(y, 2, "I start a recipe", "", [
+  ("a", "f-1", "Recipes, I tap Add a recipe", "new", "Five items in the menu, no Plate. Photo is a start too."),
+  ("b", "f-2", "New recipe", "new", "Name, photo, the Plate, steps, plan. This order never changes."),
+  ("c", "f-3", "Or I start with a photo", "new", "The first photo is read. Here I help him read, if he is wrong."),
+  ("d", "f-4", "The foods are on the Plate", "new", "It is a recipe, and it is saved. Nothing more to do.")], [])
+y = t.row(y, 3, "It grows, on the same page", "", [
+  ("a", "g-1", "I tap Add a photo", "new", "Any photo, taken or uploaded. One question, one tap."),
+  ("b", "g-2", "A step", "new", "The cream is with step 1."),
+  ("c", "g-3", "Just a photo", "new", "The dish is the cover. The packs stay small beside it."),
+  ("d", "g-4", "I plan it", "new", "Now it has a label: Lunch. The page is the same.")], [])
+y = t.row(y, 4, "In my plan, and in Recipes", "", [
+  ("a", "k-1", "The Plan, Saturday", "new", "My recipe is in the slot Lunch. Only the menu is new here."),
+  ("b", "k-2", "I open it and add raspberries", "new", "The same page again. The line under the name says what a change does."),
+  ("c", "k-3", "Recipes", "new", "One kind of tile. The label says where it is planned.")], [])
 ya = max(y, 30 + int(os.environ.get("CARD_H", "1700")) + 60)
 t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">What it would mean, if you say yes to the idea. Nothing is built.</div>')
-end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "780")))
+end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "740")))
 write(t, sys.argv[1], "DT409 " + tk["title"],
   "An idea, drawn on 1 January 2027 on main 0.4.43. Every picture is the real app; what is new is set in. No code and no product model change.",
   W, end + 20, legend("Left: the idea. Right: as it is, then new. Bottom: what it would mean."))
