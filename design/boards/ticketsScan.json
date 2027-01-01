@@ -147,7 +147,7 @@
   "card": [
    [
     "The request",
-    "Coach Milan, 1 January, 17:20: a tool for quick calculations at the shop or other tables?<br>17:23: that job to stay in the middle and replace the Plate, like Scanner.<br>20:13: I guess we have a reading step here. There is no option to add another photo.<br>20:27: goulash as a grouped part, and below the foods for goulash.<br>20:51: if I need to edit what Chef read, I want to do it on the spot. No recipe, nor plan.<br>21:32: Retake is rather Remove, on the photo. For the nutrition card and Chef Mealan's messages we have the design already.<br>21:57: Ticket grew a lot. We should separate it."
+    "Coach Milan, 1 January, 17:20: a tool for quick calculations at the shop or other tables?<br>17:23: that job to stay in the middle and replace the Plate, like Scanner.<br>20:13: I guess we have a reading step here. There is no option to add another photo.<br>20:27: goulash as a grouped part, and below the foods for goulash.<br>20:51: if I need to edit what Chef read, I want to do it on the spot. No recipe, nor plan.<br>21:32: Retake is rather Remove, on the photo. For the nutrition card and Chef Mealan's messages we have the design already.<br>22:30: scan has one function and building the plate another.<br>22:49: menu item is Scan and screen title is Does it fit? Makes no sense.<br>21:57: Ticket grew a lot. We should separate it."
    ],
    [
     "Story",
@@ -159,7 +159,15 @@
    ],
    [
     "What I propose",
-    "<b>Scan</b> stands in the middle of the menu, where the Plate was. The camera opens at once (DT413). The answer is the page I know from the Plate and Recipe builder."
+    "<b>Scan</b> stands in the middle of the menu, where the Plate was. The camera opens at once (DT413). The answer page has only what answers: what is this, and does it fit me?"
+   ],
+   [
+    "The title",
+    "Scan, as in the menu. Every word in the menu is the title of its screen. The name of the food stands big under it."
+   ],
+   [
+    "Correct, or build",
+    "In Scan I correct what he read: another amount, another food, or it is not there. What I want to make of it, I do on the Plate."
    ],
    [
     "The photos",
@@ -179,11 +187,11 @@
    ],
    [
     "What goes away",
-    "Plate in the menu, and its long press. Retake, + Photo, the chips of foods, Continue on the Plate, Ate it."
+    "Plate in the menu, and its long press. Retake, + Photo, the chips of foods, Continue on the Plate, Ate it. On the answer: Fit to my target, portions, Edit parts, + Add foods. They belong to the Plate."
    ],
    [
     "New words",
-    "Scan. Back to the camera. And what Chef Mealan says about a range."
+    "Scan. Back to the camera. All of it, in place of This plate on the PD card. And what Chef Mealan says about a range."
    ],
    [
     "Product model: proposed change, R12",
@@ -248,11 +256,15 @@
    ],
    [
     "I correct him on the spot",
-    "Given an answer, when I type an amount in a food's row, then its ~ goes, and the part, the PD and his message follow at once; I can also swap, remove and add a food (4a, 4b)"
+    "Given an answer, when I type an amount in a food's row, then its ~ goes, and the part, the PD and his message follow at once; I can also swap and remove a food; what is missing I tell him (4a, 4b)"
    ],
    [
     "I tell him",
     "Given an answer, when I write or say what is wrong, also that it is something else, and send it, then he reads the photo again with my words, and the amounts I typed stay"
+   ],
+   [
+    "Only the answer",
+    "Given an answer, when I look at the page, then there is no Fit to my target, no portions, no Edit parts and no + Add foods: they stand on the Plate in Recipe builder"
    ],
    [
     "My day counts",

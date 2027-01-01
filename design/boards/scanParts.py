@@ -10,7 +10,8 @@ PARTS = {
  "gallery": ("The row of photos", "The gallery of DT280", "In the recipe's page and, written again, in the publish sheet", "One component. Add is its last square", "DT409", ["DT409", "DT410", "DT415", "DT416"]),
  "pd":      ("PD card with its letters, and the Nutrition table", "PdCard D14, NutritionTable", "", "", None, ["DT409", "DT410", "DT413", "DT414", "DT415", "DT416"]),
  "chef":    ("What Chef Mealan says", "ChefLine, D17 and D19", "", "", None, ["DT409", "DT410", "DT413", "DT415", "DT416"]),
- "foods":   ("The foods in their parts, amount, swap, remove, + Add foods, Fit to my target", "The Plate", "", "", None, ["DT409", "DT410", "DT413", "DT415", "DT416"]),
+ "foods":   ("The foods, in their parts: amount, swap, remove", "The food rows of the Plate", "", "", None, ["DT409", "DT410", "DT413", "DT415", "DT416"]),
+ "build":   ("Fit to my target, portions, Edit parts, + Add foods", "The Plate", "On the Plate", "Only on the Plate in Recipe builder. Never in Scan", "DT409", ["DT409"]),
  "tell":    ("Tell Chef Mealan what to check", "TellChef", "Tap a food above, or write what is missing", "Write what it is, or what is missing", "DT410", ["DT409", "DT410", "DT416"]),
  "blocks":  ("The blocks Plan and Recipe", "D16", "", "", None, ["DT409", "DT410", "DT415", "DT416"]),
  "planit":  ("The sheet Plan it", "The recipe's sheet", "", "", None, ["DT409", "DT410", "DT416"]),
@@ -27,9 +28,16 @@ TICKETS = {  # id: (short name, color, board, step, planned version)
  "DT416": ("A menu in a restaurant", "#b91c5c", "Stories370", "8", "0.4.51"),
  "DT414": ("A slot: pick a meal", "#3f6212", "Stories368", "9", "0.5.0"),
 }
+# the four jobs (Coach Milan, 1 January 2027, 22:54): (job, the question it answers, what is in it, what it never has, screen)
+JOBS = [
+ ("Scan", "What is this, and does it fit me?", "The camera, the photo, PD and Nutrition, what Chef Mealan says, a correction of what he read.", "No building. Nothing is kept.", "w-7"),
+ ("The Plate", "What do I put together, and how much?", "The foods and the calculations: PD, portions, Fit to my target, parts.", "No steps, no day.", "s-9"),
+ ("Recipe", "How do I make it, so that I can make it again?", "The name, the gallery, the steps, Prepare it.", "No day.", "9:m-4"),
+ ("Plan", "When do I eat it?", "The day and the slot. In a slot it is a meal.", "No change of the recipe.", "q-8"),
+]
 # what does not match yet between two tickets: (what, where, proposed)
 OPEN = [
- ("Scan and building", "The answer of a scan has parts that build a plate: Fit to my target, portions, Edit parts, + Add foods.", "Out of Scan, into Recipe builder. In Scan I only correct what he read. To decide (Coach Milan, 22:30)."),
+ ("Fit to my target", "It stands only on the Plate of today. Recipe builder has none, and DT409 does not draw it.", "On the Plate in Recipe builder, before the Plate leaves the menu. How it works is DT384."),
  ("Removing a photo", "DT410 has a ✕ on the photo. DT409 has Delete under the gallery.", "The ✕ on the big photo in both. Cover and step stay under the gallery, only in a recipe."),
  ("Helping him read", "DT410 has Tell Chef Mealan what to check. DT409 still draws Help Chef Mealan read it.", "Tell Chef Mealan in both."),
  ("The page of a read photo", "DT409 was drawn before we read the design rules. Its 2c is the old look.", "DT409 is checked against the rules and this list, and drawn again, before its Go."),
