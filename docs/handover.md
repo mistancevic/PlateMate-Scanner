@@ -95,6 +95,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
+## State, 1 January 2027, 17:45 (DT409 drawn the fourth time, DT410 Scan opened and drawn; both to discuss, no Go)
+
+- DT409 (Stories363): one page that grows. The name and the Plate, the packs read in the Plate, then the gallery, Steps and Plan. One photo button at a time. The gallery is the one of DT280. His words: components keep their functional value, we just combine them (16:40); two add a photo functions (16:50); do we already have a component for the gallery (17:06).
+- DT410 (Stories364), Scan, in the middle of the menu, where the Plate was: decide now, in a shop, in a restaurant, at friends. His idea, 17:20 to 17:26. The tools exist, in three places; new are the answer page and reading a menu outside the chat.
+- Both are on the page Brainstorm. Nothing is built and the product model is not changed. When he agrees: the new text of the model on a board for his Go, then DT410 before DT409 or both together.
+- Positioning, 17:14: no longer a nutrition app; recipe builder, meal prep and plan, and the users are the chef. Three landing campaigns are drawn on a canvas of their own: https://claude.ai/artifact/Y5MUnT5Yb3rv2jXkc7WmXK. He looks at them and makes a page on the ticket canvas if they are right. The home page still tells the old story.
+- Asked and not answered: Steps and Plan wait for the first food (drawn so); a plain change from the Plan counts for that day.
+
 ## State, 1 January 2027, 15:30 (DT409, third drawing: everything is a recipe; to discuss, no Go)
 
 - His model, 15:20 and 15:23: everything is a recipe. The Plate is the recipe builder, and in it the place where the foods go. With steps it is still a recipe. Meal is a label it gets in a slot of the Plan, and the time belongs to the Plan. Recipes is the list. No Plate in the menu. No jump from one screen to another. A photo of anything can be added.

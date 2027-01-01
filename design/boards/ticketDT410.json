@@ -1,0 +1,78 @@
+{
+ "id": "DT410",
+ "title": "Scan, in the middle of the menu",
+ "short": "One tap to decide right now: in a shop, in a restaurant, at friends",
+ "rel": "An idea, drawn for your look. No Go, no product model change",
+ "story": "When I stand in a shop, sit in a restaurant or eat at friends, I want to scan what is in front of me and see at once if it fits and how much, so that I can decide now.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "One tap",
+   "text": "Given any screen, when I tap Scan, then the camera opens at once (2a, 2b)"
+  },
+  {
+   "id": "AC2",
+   "title": "In a shop",
+   "text": "Given a photo of one or more packs, when it is read, then I see each one, how many grams, and the numbers together (2c)"
+  },
+  {
+   "id": "AC3",
+   "title": "In a restaurant",
+   "text": "Given a photo of a menu, when it is read, then I see the dishes that fit what is left of my day, the best first, and I tap the one I take (3a)"
+  },
+  {
+   "id": "AC4",
+   "title": "At friends",
+   "text": "Given a photo of a plate, when it is read, then I see its foods and numbers, marked as estimated (3b)"
+  },
+  {
+   "id": "AC5",
+   "title": "My day counts",
+   "text": "Given meals in my day, when I scan, then the answer uses what is left of today"
+  },
+  {
+   "id": "AC6",
+   "title": "Put it in Dinner",
+   "text": "Given an answer, when I tap Put it in Dinner, then it stands in that slot of today, and I can pick another slot (3c)"
+  },
+  {
+   "id": "AC7",
+   "title": "Keep in Recipes",
+   "text": "Given an answer, when I tap Keep in Recipes, then it is a recipe there, with its photo, and my day does not change"
+  },
+  {
+   "id": "AC8",
+   "title": "Only looking",
+   "text": "Given an answer, when I close it, then nothing is saved"
+  },
+  {
+   "id": "AC9",
+   "title": "No photo possible",
+   "text": "Given the camera, when I can't take a photo, then I can pick one from my photos or search the food"
+  },
+  {
+   "id": "AC10",
+   "title": "From an open slot",
+   "text": "Given an open slot in Today or the Plan, when I choose to scan there, then the answer goes into that slot"
+  },
+  {
+   "id": "AC11",
+   "title": "Care",
+   "text": "Given an allergy or a situation in my profile, when I scan, then the same rules count as in the chat today"
+  }
+ ],
+ "checks": "None now: nothing is built. When we agree: checks Full, because it puts meals into my day. And a run of the model on real menus and shelves before it goes to people.",
+ "unchanged": [
+  "The camera and its four ways: Group, Barcode, Label, Meal.",
+  "How a pack, a label and a plate are read.",
+  "Today, the Plan, Recipes, Explorer and Chef.",
+  "The question I'm out, what do I take? stays in the chat."
+ ],
+ "details": [
+  "There already: the camera, the read of a plate, the photo of a menu or a shelf in the chat, Served, and the home version (DT402).",
+  "New: the page with the answer, and reading a menu outside the chat.",
+  "In Recipe builder Photo of a meal or a pack is the same scan; there the foods go on the Plate (DT409).",
+  "It goes out together with DT409 or before it.",
+  "Dishes and numbers in the pictures are examples."
+ ]
+}

@@ -7,48 +7,48 @@
  "ac": [
   {
    "id": "AC1",
-   "title": "No Plate in the menu",
-   "text": "Given any screen, when I look at the menu, then I see Today, Plan, Recipes, Explorer, Chef (2a)"
+   "title": "The menu",
+   "text": "Given any screen, when I look at the menu, then Scan stands where the Plate was (DT410), and Recipe builder is reached from Recipes (2a)"
   },
   {
    "id": "AC2",
-   "title": "One screen",
-   "text": "Given Recipe builder, when I add foods, photos or steps, then I stay on the same page (2b to 3d)"
+   "title": "The start",
+   "text": "Given Recipes, when I tap Add a recipe, then Recipe builder opens at once, with no popup. Screenshot and Link stand under it (2a, 2b)"
   },
   {
    "id": "AC3",
    "title": "The Plate",
-   "text": "Given Recipe builder, when I add a food, then it is on the Plate, and its PD and numbers are there (2d)"
+   "text": "Given an empty Recipe builder, when I open it, then I see the name and the Plate, and one photo button, for foods (2b)"
   },
   {
    "id": "AC4",
-   "title": "Steps",
-   "text": "Given foods on the Plate, when I tap Add steps, then the steps open under the Plate. With or without steps it is a recipe (3b)"
+   "title": "Read on the page",
+   "text": "Given a photo of foods, when it is read, then I check it in the Plate, on the same page (2c)"
   },
   {
    "id": "AC5",
-   "title": "A photo of anything",
-   "text": "Given Recipe builder, when I tap Add a photo, take or upload one, then I say what it is for: Read the foods, A step, Just a photo (3a)"
+   "title": "It grows",
+   "text": "Given the first food on the Plate, when I look under it, then Steps and Plan are there. With or without steps it is a recipe (2d, 2e)"
   },
   {
    "id": "AC6",
-   "title": "The start",
-   "text": "Given Recipes, when I tap Add a recipe, then Recipe builder opens at once, with no popup. Add a photo, Screenshot, Link and the foods are there. The first photo is read with no question (2a to 2c)"
+   "title": "The gallery",
+   "text": "Given a photo in Recipe builder, when I add more, then all stand in the gallery of today: the cover first, the number of its step on a step's photo, Add a photo as the last square (2d, 2e)"
   },
   {
    "id": "AC7",
-   "title": "Just a photo",
-   "text": "Given a photo that is just a photo, when I add it, then it is the cover, the one before stays small beside it, and no food or number changes (3c)"
+   "title": "What a photo is for",
+   "text": "Given the gallery, when I tap a photo, then I make it the cover, put it on a step or delete it, as today (3a)"
   },
   {
    "id": "AC8",
    "title": "In a slot",
-   "text": "Given a recipe, when I plan it, then it says Lunch, with day and time, and the page stays as it is (3d)"
+   "text": "Given a recipe, when I plan it, then it says Lunch, with day and time, and the page stays as it is (2e)"
   },
   {
    "id": "AC9",
    "title": "A change for one day",
-   "text": "Given a recipe I opened from the Plan, when I change a food, then only that day changes, and I can save it as a new recipe (4b)"
+   "text": "Given a recipe I opened from the Plan, when I change a food, then only that day changes, and I can save it as a new recipe (3c)"
   },
   {
    "id": "AC10",
@@ -64,7 +64,9 @@
  ],
  "details": [
   "It takes back part of DT385 (21 December) and DT401 (27 December).",
-  "A photo added under a step belongs to that step, so there is no question.",
-  "The steps in the pictures are my guess of how you made it. Cocoa is in a step and not in the foods."
+  "The gallery is the one of DT280. New is only its place, in Recipe builder, and Add a photo as its last square.",
+  "A food photo that was read is the first photo of the recipe, and the cover until another one is.",
+  "The steps in the pictures are my guess of how you made it. Cocoa is in a step and not in the foods.",
+  "It goes out together with DT410 or after it: the Plate leaves the menu, and Scan takes its place."
  ]
 }
