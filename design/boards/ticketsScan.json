@@ -390,41 +390,57 @@
   ]
  },
  "DT415": {
-  "title": "Make a recipe from a scan",
-  "short": "I ate it, and I want to cook it at home",
+  "title": "From a scan to a recipe: the page grows",
+  "short": "A finished dish I cook at home, or ingredients I build something with",
   "sub": "Drawn on 1 January 2027 on main 0.4.43. What is new is set in. No code yet. The product model does not change.",
-  "story": "When I ate something good at friends, I want to turn it into a recipe I can cook at home, so that I can eat it again.",
+  "story": "When I scanned something I like, I want to go on with it, cook the dish at home or make something new from the products, without a jump to a strange screen, so that it feels like one flow.",
   "card": [
    [
     "The request",
-    "Coach Milan, 1 January, 20:25: what is making goulash to become that food list? Why that list was not already there.<br>20:27: goulash as a grouped part, and below the foods for goulash."
+    "Coach Milan, 1 January, 20:25: what is making goulash to become that food list? Why that list was not already there.<br>20:27: goulash as a grouped part, and below the foods for goulash.<br>22:54: Scan is one job. Plate and calculations is another. Recipe is another. Plan something else. And all are interconnected as a growing flow.<br>23:00: Is it UX friendly to grow the Scan page?<br>23:03: Goulash is one scenario and product foods from a grocery store is another. Goulash is the end state, maybe with some additions, but is still goulash. A mix of brownie and quark can become a dessert. If I want to add whey protein, ground biscuit and cacao, that is another topic. How to resolve this?"
    ],
    [
     "Story",
-    "When I ate something good at friends, I want to turn it into a recipe I can cook at home, so that I can eat it again."
+    "When I scanned something I like, I want to go on with it, cook the dish at home or make something new from the products, without a jump to a strange screen, so that it feels like one flow."
    ],
    [
-    "What is wrong",
-    "From a photo I go on to the Plate, and far down is Make a recipe. Goulash is one food there, and only the home version knows what is in it."
+    "Two kinds of things I scan",
+    "<b>A finished dish:</b> goulash. It is the end. I eat it, or I cook it at home.<br><b>Ingredients:</b> quark and brownie. They are the start. I make something with them."
    ],
    [
-    "What I propose",
-    "The block Recipe stands on the answer of a scan. The recipe opens with the same part and the same foods, and only the amounts go from cooked to raw."
+    "The line",
+    "<b>Was it in front of me?</b> Then it is a correction, in Scan: there was also bread, Tell Chef Mealan.<br><b>Do I add it myself?</b> Then I build, on the Plate: whey, biscuits, cocoa. Make a recipe takes me there."
    ],
    [
-    "What is there already",
-    "The home version and its card (DT402). New is only the door to it, and that it starts from the foods of the scan."
+    "When does it become something else?",
+    "The rule is in the product model already (R4). A small food on top, and goulash stays goulash. Another main food, and it is a new recipe."
+   ],
+   [
+    "How it grows",
+    "The page does not change under my hand. Photo, name, PD card and foods stay in their place. Around them come the tools of the Plate, then Steps, then the day. The title says Recipe builder now, and it is saved."
+   ],
+   [
+    "Who decides which one it is",
+    "Nobody asks me. When he read a cooked dish, he writes a home version. When he read packs, he does not. I can close the home version with its ✕."
+   ],
+   [
+    "I go back",
+    "Back to the scan. The recipe stays in Recipes, as I left it."
    ],
    [
     "New words",
-    "From your scan, with the day. On paper until you cook it."
+    "Back to the scan. From your scan, with the day. Saved in Recipes. On paper until you cook it."
    ],
    [
     "The product model",
-    "No change. It builds on R7 and R12."
+    "No change. It builds on R1, R4, R7 and R12."
    ]
   ],
   "new": [
+   [
+    "The page grows out of the scan",
+    "The same blocks in the same order, so nothing jumps"
+   ],
    [
     "The home version starts from the foods of the scan",
     "Today it starts from one food, Goulash"
@@ -432,20 +448,36 @@
   ],
   "ac": [
    [
+    "Nothing jumps",
+    "Given the answer of a scan, when I tap Make a recipe, then the photo, the name, the PD card and the foods are in the same order and place, and the tools of the Plate, Steps and Plan are new; the title says Recipe builder (2b, 3b)"
+   ],
+   [
     "A cooked dish",
-    "Given goulash I scanned, when I tap Make a recipe, then the recipe opens with the same part and the same foods, he writes the home version with raw amounts, and my day does not change (2a to 2c)"
+    "Given goulash I scanned, when I tap Make a recipe, then he writes the home version with raw amounts, in the same parts, and my day does not change (2b, 2c)"
    ],
    [
     "Use these foods",
-    "Given the home version, when I tap Use these foods, then the raw foods are in the same parts, the recipe says it is from my scan and on paper until I cook it, and Undo brings the first foods back (2d)"
+    "Given the home version, when I tap Use these foods, then the raw foods are in the same parts, the recipe says it is on paper until I cook it, and Undo brings the first foods back (2d)"
+   ],
+   [
+    "Still goulash",
+    "Given my goulash, when I add sour cream, then it stays the same recipe with the same name (2d)"
+   ],
+   [
+    "Another dish",
+    "Given my goulash, when I swap the beef for lentils, then it is a new recipe and the goulash stays as it was, as R4 says"
    ],
    [
     "Packs",
-    "Given packs I scanned, when I tap Make a recipe, then the recipe opens with the packs as foods, with no home version"
+    "Given packs I scanned, when I tap Make a recipe, then they are on the Plate as foods, with no home version (3b)"
    ],
    [
-    "A new food",
-    "Given a new food in the scan, when I tap Make a recipe, then it is in my foods too"
+    "I add foods",
+    "Given quark and brownie on the Plate, when I add whey, biscuits and cocoa, then PD, energy and protein follow with each one, and my amounts have no ~ (3c)"
+   ],
+   [
+    "It is saved",
+    "Given I tapped Make a recipe, when I leave the page, then it is in Recipes, with its photo and its new foods; the scan itself is still not kept"
    ],
    [
     "The photo comes along",
@@ -456,14 +488,16 @@
     "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
    ]
   ],
-  "checks": "Middle: Recipes and the home version. With a run of the model on real dishes.",
+  "checks": "Full, because it writes a new recipe with its photos and foods. With a test against an account in memory, and a run of the model on real dishes.",
   "unchanged": [
    "The home version's card, I make it or It's ready, and Undo (DT402).",
    "Make a recipe from a meal in my day."
   ],
   "details": [
-   "Recipe builder in 2b to 2d gets the page of DT409, one step before. The pictures show the page of today in its new order.",
-   "Dishes and numbers are examples."
+   "The order of the blocks is one for Scan and Recipe builder: name, line, photo, row of photos, PD card, Chef Mealan, foods. Then what belongs to the page.",
+   "Recipe builder gets its page in DT409, two steps before. Fit to my target needs its place there first.",
+   "A dish or packs: the read says it already, so no question to me.",
+   "Dishes and numbers are examples. The photo of the goulash is a photo of curry."
   ]
  },
  "DT416": {

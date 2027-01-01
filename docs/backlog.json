@@ -789,13 +789,14 @@
     },
     {
       "id": "DT415",
-      "title": "Make a recipe from a scan",
+      "title": "From a scan to a recipe: the page grows",
       "epic": "plate",
       "state": "next",
       "where": "Brainstorm",
-      "story": "When I ate something good at friends, I want to turn it into a recipe I can cook at home, so that I can eat it again.",
+      "story": "When I scanned something I like, I want to go on with it, cook the dish at home or make something new from the products, without a jump to a strange screen, so that it feels like one flow.",
       "why": "Coach Milan, 1 January 2027: 20:25: what is making goulash to become that food list? Why that list was not already there. 20:27: goulash as a grouped part, and below the foods for goulash.",
       "open": [
+        "Drawn again 1 January 2027, 23:03, after his words: goulash is a finished dish, packs are ingredients. Two rows: the goulash becomes a home version and stays goulash; quark and brownie get whey, biscuits and cocoa on the Plate. The page grows out of the scan, nothing jumps. The line: was it in front of me, then a correction in Scan; do I add it, then the Plate. 10 criteria, Full. Waits for his look.",
         "Drawn (Stories369), from row 4 of the old DT410. 6 criteria, Middle.",
         "Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. 22:00: work flow by flow, but the whole picture aligned among all design tickets. Split from DT410. The shared parts come from design/boards/scanParts.py; the whole picture is the second board of DT411."
       ],

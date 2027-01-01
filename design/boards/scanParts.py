@@ -11,7 +11,7 @@ PARTS = {
  "pd":      ("PD card with its letters, and the Nutrition table", "PdCard D14, NutritionTable", "", "", None, ["DT409", "DT410", "DT413", "DT414", "DT415", "DT416"]),
  "chef":    ("What Chef Mealan says", "ChefLine, D17 and D19", "", "", None, ["DT409", "DT410", "DT413", "DT415", "DT416"]),
  "foods":   ("The foods, in their parts: amount, swap, remove", "The food rows of the Plate", "", "", None, ["DT409", "DT410", "DT413", "DT415", "DT416"]),
- "build":   ("Fit to my target, portions, Edit parts, + Add foods", "The Plate", "On the Plate", "Only on the Plate in Recipe builder. Never in Scan", "DT409", ["DT409"]),
+ "build":   ("Fit to my target, portions, Edit parts, + Add foods", "The Plate", "On the Plate", "Only on the Plate in Recipe builder. Never in Scan", "DT409", ["DT409", "DT415"]),
  "tell":    ("Tell Chef Mealan what to check", "TellChef", "Tap a food above, or write what is missing", "Write what it is, or what is missing", "DT410", ["DT409", "DT410", "DT416"]),
  "blocks":  ("The blocks Plan and Recipe", "D16", "", "", None, ["DT409", "DT410", "DT415", "DT416"]),
  "planit":  ("The sheet Plan it", "The recipe's sheet", "", "", None, ["DT409", "DT410", "DT416"]),
@@ -24,7 +24,7 @@ TICKETS = {  # id: (short name, color, board, step, planned version)
  "DT413": ("The camera", "#0f766e", "Stories367", "4", "0.4.47"),
  "DT409": ("Recipe builder", "#6d28d9", "Stories363", "5", "0.4.48"),
  "DT410": ("Scan and its answer", "#1f5fc7", "Stories364", "6", "0.4.49"),
- "DT415": ("Make a recipe from a scan", "#a16207", "Stories369", "7", "0.4.50"),
+ "DT415": ("From a scan to a recipe", "#a16207", "Stories369", "7", "0.4.50"),
  "DT416": ("A menu in a restaurant", "#b91c5c", "Stories370", "8", "0.4.51"),
  "DT414": ("A slot: pick a meal", "#3f6212", "Stories368", "9", "0.5.0"),
 }
