@@ -690,6 +690,21 @@
       ]
     },
     {
+      "id": "DT409",
+      "title": "A recipe has no time, a meal has one",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I put food together, I want to see at once whether it is my recipe or my meal, so that I know what my changes do and where I find it again.",
+      "why": "Coach Milan, 1 January 2027, 12:16: For me is still a mess related to what is a plate, a recipe, and a meal. This is making a complexity. 12:31: Yes to one board of the idea.",
+      "open": [
+        "An idea, drawn 1 January 2027 on main 0.4.43 (Stories363), for his look. No Go, no code, no product model change. Time decides, not steps: a recipe has no time, a meal has one, the Plate is the screen for both.",
+        "Takes back part of DT385 and DT401: Recipe builder goes as a screen of its own, and a plate in no slot is a recipe. Would change the words Recipe, The Plate, Saved, Recipe builder and R1, R6, R9 of the product model.",
+        "Weak points: one plain food in no slot is called a recipe; the Plate looks nearly the same for a recipe and a meal."
+      ],
+      "board": "Stories363"
+    },
+    {
       "id": "DT398",
       "title": "Chef Mealan says when a newer version is there",
       "epic": "trust",

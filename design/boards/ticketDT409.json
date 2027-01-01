@@ -1,0 +1,54 @@
+{
+ "id": "DT409",
+ "title": "A recipe has no time, a meal has one",
+ "short": "Two things instead of three: a recipe is what I make, a meal is what I eat. The Plate is the screen for both",
+ "rel": "An idea, drawn for your look. No Go, no product model change",
+ "story": "When I put food together, I want to see at once whether it is my recipe or my meal, so that I know what my changes do and where I find it again.",
+ "ac": [
+  {
+   "id": "AC1",
+   "title": "Two words",
+   "text": "Given anything on the Plate, when I look under its name, then I read Recipe or Meal, and what a change does"
+  },
+  {
+   "id": "AC2",
+   "title": "Steps on the same page",
+   "text": "Given a recipe on the Plate, when I tap Add steps, then the steps open under the foods, and no other screen opens (2b)"
+  },
+  {
+   "id": "AC3",
+   "title": "Plan it",
+   "text": "Given a recipe on the Plate, when I tap Plan it and pick a slot, then a meal stands in that slot, and the Plate stays on my recipe (2c)"
+  },
+  {
+   "id": "AC4",
+   "title": "A change in a meal",
+   "text": "Given a planned meal, when I change a food, then the recipe stays as it is, and I can save the change as a new recipe (3b)"
+  },
+  {
+   "id": "AC5",
+   "title": "One kind of tile",
+   "text": "Given Recipes, when I open it, then no tile says Meal or Recipe, and a tap opens the page with Edit (4b)"
+  },
+  {
+   "id": "AC6",
+   "title": "After a photo",
+   "text": "Given a photo that was read, when Chef Mealan asks, then I eat this makes a meal and I want to make this makes a recipe (5b)"
+  },
+  {
+   "id": "AC7",
+   "title": "What I had",
+   "text": "Given meals and recipes I have today, when the new version opens, then all are there. A meal in Recipes with no steps is a recipe with no steps"
+  }
+ ],
+ "checks": "None now: nothing is built. If you like the idea, it becomes a new product model first, then a few releases, each with checks Full, because it touches what is stored.",
+ "unchanged": [
+  "Today and the Plan look the same.",
+  "The six items in the bottom menu.",
+  "The PD card, the foods, Prepare it, and the pages of recipes from others."
+ ],
+ "details": [
+  "It takes back part of DT385 (21 December) and DT401 (27 December): there the Plate had no steps, and every plate was a meal first.",
+  "Recipe builder goes as a screen of its own. All it does moves to the Plate."
+ ]
+}

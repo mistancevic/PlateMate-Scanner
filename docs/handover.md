@@ -95,6 +95,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
+## State, 1 January 2027, 12:40 (DT409 is drawn: an idea for his look, no Go)
+
+- His words, 12:16: what is a plate, a recipe and a meal is still a mess. 12:31: Yes to one board of the idea.
+- DT409, A recipe has no time, a meal has one. Board Stories363, page Brainstorm. Time decides, not steps: a recipe is what I make and has no time, a meal is what I eat at one time, the Plate is the screen for both. Recipe builder goes as a screen of its own, Steps open on the Plate, Plan it makes a meal and the Plate stays on my recipe, Recipes has one kind of tile, after a photo: I eat this, or I want to make this.
+- Nothing is built and the product model is not changed. If he likes it: the new text of the model on a board for his Go first, then a few releases, checks Full.
+- Two weak points on the board: one plain food in no slot is called a recipe; the Plate looks nearly the same for both.
+- main is 0.4.43. If he says no to the idea, DT398 is next.
+
 ## State, 1 January 2027, 03:10 (B191 is done: 0.4.43 is merged into main)
 
 - 0.4.43 (B191), merge 4d3ef1fca2, under the Go of 1 January, 00:40. My photo belongs to my meal: it stays on a planned plate, it is there when the meal is opened again, the recipe has it, and a planned meal that becomes a recipe stays one item. A photo that joined a plate goes with it. A recipe of mine with no photo gets the one I add on the Plate; one that has photos keeps its cover. The photo goes only with Empty plate or Remove the photo.
