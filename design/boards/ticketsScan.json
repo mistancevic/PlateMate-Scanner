@@ -1,0 +1,543 @@
+{
+ "DT413": {
+  "title": "The camera: one for everything, with its options at the bottom",
+  "short": "Auto is chosen, the other options are on a row that scrolls",
+  "sub": "Drawn on 1 January 2027 on main 0.4.43. Every picture is the real app; what is new is set in. No code yet. The product model does not change.",
+  "story": "When I hold the camera over food, I want it to understand by itself what it sees, and to let me choose when I want exactly one thing, so that I get the right food without thinking about modes.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 1 January, 20:35: the circle around the button populates with a green line until it takes the photo.<br>21:03: Auto mode chip so it is there by default, and then some scroll changes the mode, like the Samsung camera.<br>21:32: If something is Auto, that covers every option.<br>21:50: I want to see that it is Auto. No one reads the list of possibilities. The long button at the bottom reads like info.<br>21:57: Settings on the bottom as a horizontal scroll. Auto is already selected, other options are on the scroll. If the whole side of the product is in the photo, then what to take for the evaluation: barcode, label, or product as a photo? Especially if two are close."
+   ],
+   [
+    "Story",
+    "When I hold the camera over food, I want it to understand by itself what it sees, and to let me choose when I want exactly one thing, so that I get the right food without thinking about modes."
+   ],
+   [
+    "What is wrong",
+    "I must choose before I know what I need. In Meal the ring does not work (B192). The top has two rows, and the long button at the bottom reads like a text."
+   ],
+   [
+    "What I propose",
+    "One row at the bottom, in the place of the long button: <b>Auto</b>, Barcode, Label, Product, Meal, Menu. The top is free for the picture."
+   ],
+   [
+    "What counts when everything is in the photo",
+    "<b>1. Barcode:</b> which product it is. First I look in my foods, then in the database.<br><b>2. The printed table:</b> the numbers. What is on the pack in my hand counts more than the database.<br><b>3. The photo:</b> name and food, when barcode and table can't be read.<br>So it is never one or the other. They work together."
+   ],
+   [
+    "Two products are close",
+    "Auto takes both, and I remove one. If a barcode or a table could belong to both, he asks, he does not guess. If I want exactly one thing, I tap Barcode or Label: their frame is small."
+   ],
+   [
+    "The ring",
+    "It works in every option, also in Meal. So B192 is solved here. The setting Auto shot goes away with the long button: a tap on the round button always takes the photo at once."
+   ],
+   [
+    "From where it opens",
+    "It is one camera in the whole app. From Scan it has all six options. From Recipe builder it has no Menu, because a menu is no food for a recipe."
+   ],
+   [
+    "What goes away",
+    "The options on top, the line of text under them, the long button. The word Group: it is Product now. A long press with Barcode and Label stays until Scan is in the menu (DT410)."
+   ],
+   [
+    "Until DT410 is there",
+    "This ticket can go out alone. The camera then leads to the pages we have today."
+   ],
+   [
+    "New words",
+    "Auto. Product. Menu."
+   ],
+   [
+    "The product model",
+    "No change. It builds on R8 and R12."
+   ]
+  ],
+  "new": [
+   [
+    "One read for everything",
+    "He sees by himself: a plate, packs, a label, a barcode or a menu. Today these are four tools on the server"
+   ],
+   [
+    "Menu, as an option",
+    "A photo of a menu is read only in the chat today"
+   ]
+  ],
+  "lost": "<b>What the app can do and the new camera can not:</b> turn the automatic photo off.",
+  "ac": [
+   [
+    "Auto",
+    "Given the camera, when it opens, then the row at the bottom shows Auto as chosen, and the next options are beside it, the last one cut off, so I see that it scrolls (2a)"
+   ],
+   [
+    "The row scrolls",
+    "Given the row, when I scroll or tap an option, then it is chosen and comes into view: Auto, Barcode, Label, Product, Meal, Menu (4a, 5a)"
+   ],
+   [
+    "It starts in Auto",
+    "Given I used Barcode, when I open the camera again, then it is in Auto"
+   ],
+   [
+    "He takes the photo",
+    "Given any option, when I hold still for a second, then the green ring fills and the photo is taken, once; a tap on the round button takes it at once; in Barcode the ring starts after the code is read, as today"
+   ],
+   [
+    "He sees what it is",
+    "Given Auto, when I hold it over a plate, packs, a label, a barcode or a menu, then the right answer comes with no choice by me"
+   ],
+   [
+    "One product, all in one photo",
+    "Given the back of a brownie with barcode and table, when it is read, then it is one product: the barcode says which, the numbers are from the table (2a to 2c)"
+   ],
+   [
+    "The table counts more",
+    "Given a product in the database with other numbers than the pack, when both are read, then the numbers of the pack count"
+   ],
+   [
+    "Two are close",
+    "Given a quark and a brownie in one photo, when it is read, then both are there as foods, and I can remove one (3a to 3c)"
+   ],
+   [
+    "He asks",
+    "Given two products and one barcode that could belong to both, when it is read, then he asks which one it is"
+   ],
+   [
+    "Only what is in the frame",
+    "Given Barcode or Label, when two products are close, then only what is in the frame is read (4b)"
+   ],
+   [
+    "I type the number",
+    "Given Barcode, when the code can't be read, then I can type it, as today (4b)"
+   ],
+   [
+    "Your photos",
+    "Given the camera, when I can't take a photo, then I can pick one, and it is read in the chosen option"
+   ],
+   [
+    "From Recipe builder",
+    "Given the camera opened from Recipe builder, when I look at the row, then Menu is not there"
+   ],
+   [
+    "Three languages",
+    "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
+   ]
+  ],
+  "checks": "Full, because the camera is used in many places. First of all, before any screen: a test of the one read on real photos, plates, packs, labels, barcodes, menus, and two packs close together. If he mixes them up too often, Auto does not go out, and the row starts with Meal as today. What the checks can't show: how steady a hand is, and bad light.",
+  "unchanged": [
+   "How a barcode and a label are read.",
+   "A barcode I have already opens my food at once.",
+   "Up to six photos in one scan.",
+   "Your photos.",
+   "The question I'm out, what do I take? in the chat."
+  ],
+  "details": [
+   "Where: src/components/CameraView.tsx. The row takes the place of .auto-switch in the dark panel, .cam-modes and .cam-say go from the top. An error still shows at the top.",
+   "The row stands above the space the phone keeps for its own swipe at the bottom.",
+   "The server has /api/plate-photo, /api/scan (group, label), the barcode look-up and /api/menu-read. Auto needs one read that names the kind first. It must copy printed numbers as exactly as Label does today. Product of today already takes several packs, and several sides of one pack, in one read.",
+   "The walkthrough camera-auto.cjs can't fail today. It gets real checks (B192).",
+   "The pack in 2a, 2c, 4b and 4c is drawn. The answer pages are those of DT410."
+  ]
+ },
+ "DT410": {
+  "title": "Scan, in the middle of the menu, and its answer",
+  "short": "One tap to decide right now: in a shop or at friends",
+  "sub": "Drawn on 1 January 2027 on main 0.4.43, from the Plate's page and the design rules. What is new is set in. No code yet. R12 of the product model changes with it.",
+  "story": "When I stand in a shop or eat at friends, I want to scan what is in front of me and see at once if it fits and how much, so that I can decide now.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 1 January, 17:20: a tool for quick calculations at the shop or other tables?<br>17:23: that job to stay in the middle and replace the Plate, like Scanner.<br>20:13: I guess we have a reading step here. There is no option to add another photo.<br>20:27: goulash as a grouped part, and below the foods for goulash.<br>20:51: if I need to edit what Chef read, I want to do it on the spot. No recipe, nor plan.<br>21:32: Retake is rather Remove, on the photo. For the nutrition card and Chef Mealan's messages we have the design already.<br>21:57: Ticket grew a lot. We should separate it."
+   ],
+   [
+    "Story",
+    "When I stand in a shop or eat at friends, I want to scan what is in front of me and see at once if it fits and how much, so that I can decide now."
+   ],
+   [
+    "What is wrong",
+    "A plate is scanned on the Plate, and it always starts a plate (1a). To change one amount I must go on to the Plate (1c, 1d)."
+   ],
+   [
+    "What I propose",
+    "<b>Scan</b> stands in the middle of the menu, where the Plate was. The camera opens at once (DT413). The answer is the page I know from the Plate and Recipe builder."
+   ],
+   [
+    "The photos",
+    "The photo has its <b>✕</b> in the corner. Under it is the row of photos with <b>Add</b>. Retake is gone: ✕, and the camera is there again."
+   ],
+   [
+    "A cooked dish is a part",
+    "Goulash is not a food. It is a part, with its foods under it from the first answer on."
+   ],
+   [
+    "Numbers with a range",
+    "What someone else cooked is never exact. Chef Mealan says the range in his message. The PD card shows the middle. From a label there is no range."
+   ],
+   [
+    "What I do with it",
+    "<b>Plan it:</b> I say which day and slot. Or I close it, and nothing is kept. Make a recipe is DT415."
+   ],
+   [
+    "What goes away",
+    "Plate in the menu, and its long press. Retake, + Photo, the chips of foods, Continue on the Plate, Ate it."
+   ],
+   [
+    "New words",
+    "Scan. Back to the camera. And what Chef Mealan says about a range."
+   ],
+   [
+    "Product model: proposed change, R12",
+    "<b>Now:</b> Put it in Dinner makes it a meal in my day, with its photo.<br><b>New:</b> Plan it makes it a meal in a slot of a day, with its photo. A scan I open from a slot already knows the slot, and its button names it. What he read is corrected in the scan. A new food goes into my foods with the meal or the recipe, never with a scan I close.<br>The rest of R12 stays. The word Estimated gets one more sentence: They come with a range. Your Go on this board changes the model too."
+   ]
+  ],
+  "new": [
+   [
+    "A dish as a part with its foods",
+    "From the first answer on. Parts are there in recipes today"
+   ]
+  ],
+  "lost": "<b>What the app can do and Scan can not:</b> Ate it. The product model (R9) says no button for eating. Plan it on today is enough.",
+  "ac": [
+   [
+    "One tap",
+    "Given any screen, when I tap Scan, then the camera opens at once (2a, 2b)"
+   ],
+   [
+    "He reads, and I see it",
+    "Given a photo I took, when Chef Mealan reads it, then I see my photo and that he is reading, with the seconds (2c)"
+   ],
+   [
+    "A food I have",
+    "Given a quark in my foods, when he reads its pack, then the answer uses the numbers of my food (2d)"
+   ],
+   [
+    "A new food",
+    "Given a brownie that is in neither list, when he reads its front, then he says that it is new and estimated, and asks for a photo of its table (2d)"
+   ],
+   [
+    "One more photo",
+    "Given an answer, when I tap Add in the row of photos, then the camera opens, all photos are read together, and they stand in that row; up to 6 photos (2e)"
+   ],
+   [
+    "I remove a photo",
+    "Given an answer, when I tap the ✕ on a photo, then that photo goes and he reads what is left; with no photo left the camera opens (2d)"
+   ],
+   [
+    "A new food is kept with the meal",
+    "Given a new food, when I tap Plan it, then it is in my foods too; when I close the scan, it is not"
+   ],
+   [
+    "Nothing read",
+    "Given a photo with no food he can read, when he has read it, then he says so, and I can take it again"
+   ],
+   [
+    "A dish is a part",
+    "Given a photo of goulash with rice, when it is read, then Goulash is a part with its foods under it, each with its amount; the amounts add up to the part (3b)"
+   ],
+   [
+    "Food someone else cooked",
+    "Given a plate I did not cook, when I see the answer, then Chef Mealan says the range of energy and PD, and fat I can't see is counted on the high side; the PD card shows the middle (3b)"
+   ],
+   [
+    "A label has no range",
+    "Given packs that all have their real numbers, when I see the answer, then Chef Mealan names no range (2e)"
+   ],
+   [
+    "Nutrition",
+    "Given an answer, when I tap the letters in the PD card, then the Nutrition table of the app opens under it (3c)"
+   ],
+   [
+    "I correct him on the spot",
+    "Given an answer, when I type an amount in a food's row, then its ~ goes, and the part, the PD and his message follow at once; I can also swap, remove and add a food (4a, 4b)"
+   ],
+   [
+    "I tell him",
+    "Given an answer, when I write or say what is wrong, also that it is something else, and send it, then he reads the photo again with my words, and the amounts I typed stay"
+   ],
+   [
+    "My day counts",
+    "Given meals in my day, when I scan, then the answer uses what is left of today"
+   ],
+   [
+    "Plan it",
+    "Given a scan from the menu, when I tap Plan it, then the sheet of days and time slots opens on today, no slot is chosen for me, and the meal goes where I tap, with its photo (3d, 3e)"
+   ],
+   [
+    "Only looking",
+    "Given an answer, when I close it, then nothing is saved"
+   ],
+   [
+    "Care",
+    "Given an allergy or a situation in my profile, when I scan, then the same rules count as in the chat today"
+   ],
+   [
+    "Closed and opened again",
+    "Given goulash in Dinner from a scan, when I close the app and open it again, before and after 20:00, then the meal and its photo are still there, also on a second phone with my account"
+   ],
+   [
+    "Three languages",
+    "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
+   ]
+  ],
+  "checks": "Full, because it puts meals and photos into my day. With a test against an account in memory. What the checks can't show: how good his reading is in a real kitchen.",
+  "unchanged": [
+   "What people have under Served today stays stored. It moves last (DT411).",
+   "The question I'm out, what do I take? stays in the chat.",
+   "The Plate's page for a recipe or a planned meal."
+  ],
+  "details": [
+   "The base is the page of the Plate and Recipe builder, by the design rules D14 to D19. The older page (src/screens/PlateRead.tsx) breaks them, and Scan does not use it.",
+   "The ranges are calculated as in Served (src/servedNumbers.ts). One thing changes: today the lowest PD takes the least protein with the most energy of the same food, which no plate can have. New: only amounts that can stand on one plate count. My day counts with the middle. The width is our own figure until we test on weighed plates.",
+   "Today the read gives a cooked dish as one food. New: a part with its foods. To test on real dishes: do the foods and amounts make sense, and is the read still quick.",
+   "The stored shape does not change. The plan itself holds no photo, so a scan put in a slot ahead gets its meal record at once, with the photo, as a meal cooked before its time has today. This is tested first, before the screens.",
+   "The block Recipe is on the pictures; its way is DT415. The row of photos comes from DT409, which is one step before.",
+   "Dishes and numbers are examples. The photo of the goulash is a photo of curry."
+  ]
+ },
+ "DT414": {
+  "title": "A slot: I pick from my past meals, search, or scan",
+  "short": "Everything I can put into a slot, in its one sheet",
+  "sub": "Drawn on 1 January 2027 on main 0.4.43. What is new is set in. No code yet. The product model does not change.",
+  "story": "When a slot of my day is open, I want to take something I ate before, find a recipe, or scan what is in front of me, so that the slot is filled in one place.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 1 January, 19:54: if it was from a dinner tap on Today, then it is something else here.<br>20:56: selection is limited to just what that list shows, not possible to select something else out of that list."
+   ],
+   [
+    "Story",
+    "When a slot of my day is open, I want to take something I ate before, find a recipe, or scan what is in front of me, so that the slot is filled in one place."
+   ],
+   [
+    "What is wrong",
+    "The sheet shows my recipes and some starters. No search, and my past meals are not there (1b)."
+   ],
+   [
+    "What I propose",
+    "The same sheet, with three things more: a search at the top, my past meals first, and a photo button under the lists."
+   ],
+   [
+    "I came from Dinner",
+    "So the answer's button says Put it in today's dinner. One tap, no second choice of the slot."
+   ],
+   [
+    "With it",
+    "B185: a slot counts from the first food. It is the same flow, so it is solved in the same step."
+   ],
+   [
+    "New words",
+    "Search recipes and meals. From my past meals. Create a new meal."
+   ],
+   [
+    "The product model",
+    "No change here. The slot that a scan knows is in the new R12, on DT410."
+   ]
+  ],
+  "new": [
+   [
+    "Put it in today's dinner, on a scan",
+    "The words are in the app. New is that a scan knows its slot"
+   ]
+  ],
+  "ac": [
+   [
+    "From my past meals",
+    "Given goulash I ate on 1 January, when I open Dinner on 8 January and tap it under From my past meals, then it stands there with its photo, and 1 January stays as it was (2a to 2c)"
+   ],
+   [
+    "The search finds everything",
+    "Given the sheet, when I type in the search, then I find all my recipes, my past meals and all starters, not only those in the list (2b)"
+   ],
+   [
+    "I scan from Dinner",
+    "Given Dinner open on Today or in the Plan, when I tap Photo of a meal or a pack and scan, then the button says Put it in today's dinner, and one tap puts it there; from Lunch it says lunch (3a to 3d)"
+   ],
+   [
+    "No past meals",
+    "Given I never ate anything in the app, when I open the sheet, then that group is not there"
+   ],
+   [
+    "Closed and opened again",
+    "Given goulash in Dinner, when I close the app and open it again, before and after 20:00, then the meal and its photo are still there, also on a second phone with my account"
+   ],
+   [
+    "Three languages",
+    "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
+   ]
+  ],
+  "checks": "Full, because it writes meals into the Plan. With a test against an account in memory.",
+  "unchanged": [
+   "My recipes, and my coach's recipes, in the sheet.",
+   "What a slot needs, in the line at the top.",
+   "Fill the open slots with Chef Mealan."
+  ],
+  "details": [
+   "Where: PickSheet in src/screens/PlanScreen.tsx. It shows at most 8 starters today; the search looks in all.",
+   "My past meals are there already in Add foods on the Plate. The same list is used.",
+   "Dishes and numbers are examples."
+  ]
+ },
+ "DT415": {
+  "title": "Make a recipe from a scan",
+  "short": "I ate it, and I want to cook it at home",
+  "sub": "Drawn on 1 January 2027 on main 0.4.43. What is new is set in. No code yet. The product model does not change.",
+  "story": "When I ate something good at friends, I want to turn it into a recipe I can cook at home, so that I can eat it again.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 1 January, 20:25: what is making goulash to become that food list? Why that list was not already there.<br>20:27: goulash as a grouped part, and below the foods for goulash."
+   ],
+   [
+    "Story",
+    "When I ate something good at friends, I want to turn it into a recipe I can cook at home, so that I can eat it again."
+   ],
+   [
+    "What is wrong",
+    "From a photo I go on to the Plate, and far down is Make a recipe. Goulash is one food there, and only the home version knows what is in it."
+   ],
+   [
+    "What I propose",
+    "The block Recipe stands on the answer of a scan. The recipe opens with the same part and the same foods, and only the amounts go from cooked to raw."
+   ],
+   [
+    "What is there already",
+    "The home version and its card (DT402). New is only the door to it, and that it starts from the foods of the scan."
+   ],
+   [
+    "New words",
+    "From your scan, with the day. On paper until you cook it."
+   ],
+   [
+    "The product model",
+    "No change. It builds on R7 and R12."
+   ]
+  ],
+  "new": [
+   [
+    "The home version starts from the foods of the scan",
+    "Today it starts from one food, Goulash"
+   ]
+  ],
+  "ac": [
+   [
+    "A cooked dish",
+    "Given goulash I scanned, when I tap Make a recipe, then the recipe opens with the same part and the same foods, he writes the home version with raw amounts, and my day does not change (2a to 2c)"
+   ],
+   [
+    "Use these foods",
+    "Given the home version, when I tap Use these foods, then the raw foods are in the same parts, the recipe says it is from my scan and on paper until I cook it, and Undo brings the first foods back (2d)"
+   ],
+   [
+    "Packs",
+    "Given packs I scanned, when I tap Make a recipe, then the recipe opens with the packs as foods, with no home version"
+   ],
+   [
+    "A new food",
+    "Given a new food in the scan, when I tap Make a recipe, then it is in my foods too"
+   ],
+   [
+    "The photo comes along",
+    "Given a scan with two photos, when I make a recipe, then both are in its row of photos, the dish first"
+   ],
+   [
+    "Three languages",
+    "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
+   ]
+  ],
+  "checks": "Middle: Recipes and the home version. With a run of the model on real dishes.",
+  "unchanged": [
+   "The home version's card, I make it or It's ready, and Undo (DT402).",
+   "Make a recipe from a meal in my day."
+  ],
+  "details": [
+   "Recipe builder in 2b to 2d gets the page of DT409, one step before. The pictures show the page of today in its new order.",
+   "Dishes and numbers are examples."
+  ]
+ },
+ "DT416": {
+  "title": "A menu in a restaurant: what fits today",
+  "short": "I scan the menu and see what fits what is left of my day",
+  "sub": "Drawn on 1 January 2027 on main 0.4.43. What is new is set in. No code yet. The product model does not change.",
+  "story": "When I sit in a restaurant, I want to scan the menu and see which dishes fit my day, so that I can order without guessing.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 1 January, 20:37: this case as a result had a range for restaurant foods, because it is hard to say from the menu that exact PD and other numbers. Also it is not clear how that menu ended up there for evaluation."
+   ],
+   [
+    "Story",
+    "When I sit in a restaurant, I want to scan the menu and see which dishes fit my day, so that I can order without guessing."
+   ],
+   [
+    "What is wrong",
+    "A menu is read only in the chat, and nobody finds it there (1a)."
+   ],
+   [
+    "What I propose",
+    "The same camera, in Auto. He sees that it is a menu and shows What fits today: each dish with a range. I tap one, and it is the answer page of Scan."
+   ],
+   [
+    "The range gets smaller",
+    "From the menu it is wide. When the plate is on the table, I add a photo of it, and it gets smaller."
+   ],
+   [
+    "New words",
+    "What fits today. And what Chef Mealan says about a menu."
+   ],
+   [
+    "The product model",
+    "No change. It builds on R12 and the word Estimated of DT410."
+   ]
+  ],
+  "new": [
+   [
+    "What fits today",
+    "A page with the dishes of a menu. Its rows are those of a slot's sheet"
+   ]
+  ],
+  "ac": [
+   [
+    "He sees that it is a menu",
+    "Given the camera in Auto, when I hold it over a menu, then What fits today opens with no choice by me; Menu on the row does the same (2a to 2c)"
+   ],
+   [
+    "The dishes",
+    "Given a menu that was read, when I see the dishes, then each has its energy, protein and PD as a range, the best for what is left of my day first (2c)"
+   ],
+   [
+    "A dish I tap",
+    "Given What fits today, when I tap Goulash with rice, then the answer page opens with its wide range, and Back brings the list (2d)"
+   ],
+   [
+    "The plate makes the range smaller",
+    "Given a dish I tapped, when I add a photo of the plate, then both are read together and the range is not wider than before (2e)"
+   ],
+   [
+    "Two pages",
+    "Given a menu with two pages, when I add a photo of the second one, then the dishes of both are in one list"
+   ],
+   [
+    "Care",
+    "Given an allergy in my profile, when I scan a menu, then the same rules count as in the chat today"
+   ],
+   [
+    "Only looking",
+    "Given What fits today, when I close it, then nothing is saved"
+   ],
+   [
+    "Three languages",
+    "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
+   ]
+  ],
+  "checks": "Middle: Scan and the chat. With a run of the model on real menus in three languages before it goes to people.",
+  "unchanged": [
+   "The question I'm out, what do I take? stays in the chat, and reads a menu there.",
+   "What people have under Served today stays stored."
+  ],
+  "details": [
+   "The server has /api/menu-read; today only Served calls it.",
+   "The width of the ranges is our own figure until we test on weighed plates.",
+   "The menu is drawn. Dishes and numbers are examples. The photo of the goulash is a photo of curry."
+  ]
+ }
+}

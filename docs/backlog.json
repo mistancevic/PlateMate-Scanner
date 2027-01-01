@@ -698,11 +698,16 @@
       "story": "When we move Chef Mealan to the new model, I want one map of the architecture, the data, the steps and the size of the app, so that nobody loses anything and we stop making tech debt.",
       "why": "Coach Milan, 1 January 2027, 19:19: Create a board as architecture and migration or transition from one model to another. It is going to be 0.5.1 at some point. This is new model and UX. Also think about files optimization.",
       "open": [
+        "1 January 2027, 22:00: a second board, The whole picture (Stories365-2): six flows, the shared parts with their owner, what does not match yet, the order. Twelve steps now: 4 DT413, 5 DT409, 6 DT410, 7 DT415, 8 DT416, 9 DT414 with Today and Plan.",
         "Drawn 1 January 2027 (Stories365), to discuss, no Go on code. Steps: 0 product model 4.0; 1 safety net 0.4.44 (count of Served in Metrics, DT398, test account with everything, size limits); 2 the app opens faster 0.4.45; 3 the parts move out 0.4.46; 4 DT409 0.4.47; 5 DT410 0.4.48; 6 Today and Plan 0.5.0 (with B185); 7 0.5.1 to people (with DT396); 8 the old things go out 0.5.2. Each step is a ticket of its own with its own board and Go.",
         "The stored shape does not change until 0.5.1 is live. To move last: Served (with note and menu photo), and a plate that has only a photo.",
         "Step 0 is done: DT412, Go 1 January 2027, 19:35. DT410 is redrawn."
       ],
-      "board": "Stories365"
+      "board": "Stories365",
+      "boardTitles": [
+        "The way to 0.5.1: one model, one editor, a light app",
+        "The whole picture: six flows, one set of parts"
+      ]
     },
     {
       "id": "DT412",
@@ -721,6 +726,20 @@
       "step": "Product model, no app version"
     },
     {
+      "id": "DT413",
+      "title": "The camera: one for everything, with its options at the bottom",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I hold the camera over food, I want it to understand by itself what it sees, and to let me choose when I want exactly one thing, so that I get the right food without thinking about modes.",
+      "why": "Coach Milan, 1 January 2027: 20:35: the circle around the button populates with a green line until it takes the photo. 21:03: Auto mode chip so it is there by default, and then some scroll changes the mode, like the Samsung camera. 21:32: If something is Auto, that covers every option. 21:50: I want to see that it is Auto. No one reads the list of possibilities. The long button at the bottom reads like info. 21:57: Settings on the bottom as a horizontal scroll. Auto is already selected, other options are on the scroll. If the whole side of the product is in the photo, then what to take for the evaluation: barcode, label, or product as a photo? Especially if two are close.",
+      "open": [
+        "Drawn 1 January 2027 (Stories367), waits for his look. Auto, Barcode, Label, Product, Meal, Menu on a row at the bottom that scrolls. Barcode says which product, the printed table gives the numbers, the photo helps when both can't be read. Two close: both are taken. 14 criteria, Full. B192 is solved in it. First test, before any screen: the one read on real photos.",
+        "Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. 22:00: work flow by flow, but the whole picture aligned among all design tickets. Split from DT410. The shared parts come from design/boards/scanParts.py; the whole picture is the second board of DT411."
+      ],
+      "board": "Stories367"
+    },
+    {
       "id": "DT409",
       "title": "Everything is a recipe, and the Plate is where its foods go",
       "epic": "plate",
@@ -729,6 +748,7 @@
       "story": "When I put food together, I want one place that stays the same while my recipe grows, so that I never ask myself whether this is a plate, a recipe or a meal.",
       "why": "Coach Milan, 1 January 2027, 12:16: For me is still a mess related to what is a plate, a recipe, and a meal. This is making a complexity. 12:31: Yes to one board of the idea. 12:53: What about photos? Photos of the food to be added to the plate vs photos of the steps and final meal. Today I crafted a plate and it was a mess. 14:03: Redraw. 15:20: I dont like that we have that jump. Everything is a recipe; the Plate is the recipe builder and the place where foods go; a meal is a label once it is in a slot; there is no photo upload to add for whatever. 15:23: no Plate as a menu item, it has to fit into Recipes. Do it.",
       "open": [
+        "Not ready for a Go: four things do not match DT410 and DT413 (The whole picture, part 3): removing a photo, helping him read, the look of a read photo, how the camera opens. Check it against docs/rules/design.md and scanParts.py, and draw it again. Step 5, planned 0.4.48.",
         "Fourth drawing, 1 January 2027, 17:45 (Stories363), to discuss, no Go: one page that grows (the name and the Plate; the packs read in the Plate; then the gallery, Steps and Plan), one photo button at a time, the gallery of DT280 in Recipe builder, Scan in the menu (DT410). 10 criteria. No code, no product model change.",
         "To discuss: a change made from the Plan counts for that day only (drawn so); Recipes fills with small things.",
         "It would change the words Recipe, Meal, The Plate, Saved, Recipe builder and R1, R6, R8, R9, R11 of the product model, and takes back part of DT385 and DT401. It goes out together with DT410 or after it.",
@@ -738,13 +758,14 @@
     },
     {
       "id": "DT410",
-      "title": "Scan, in the middle of the menu",
+      "title": "Scan, in the middle of the menu, and its answer",
       "epic": "plate",
       "state": "next",
       "where": "Brainstorm",
-      "story": "When I stand in a shop, sit in a restaurant or eat at friends, I want to scan what is in front of me and see at once if it fits and how much, so that I can decide now.",
+      "story": "When I stand in a shop or eat at friends, I want to scan what is in front of me and see at once if it fits and how much, so that I can decide now.",
       "why": "Coach Milan, 1 January 2027, 17:20 to 17:32: a tool for quick calculations at the shop or other tables, a restaurant or as a guest; that job stays in the middle and replaces the Plate, like Scanner; that shows organic growth from my starting point. Yes to a ticket of its own.",
       "open": [
+        "SPLIT, 1 January 2027, 22:00. Here stays: Scan in the menu and its answer (photo, numbers, foods on the spot, Plan it), with the new R12. The camera is DT413, a recipe from a scan DT415, a menu DT416, a slot's sheet DT414. Drawn (Stories364), 20 criteria, Full, step 6, planned 0.4.49. Waits for his look, after DT413 and DT409.",
         "NOT READY FOR A GO: IT GETS SPLIT. Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. And the camera's options go to the bottom as a horizontal scroll, Auto chosen; what counts when barcode, label and product are all in one photo, or two products are close? The split is proposed in the handover and waits for his yes.",
         "Coach Milan, 1 January 2027, 21:50: yes to the six updates. The camera shows one switch, Auto and Manual; the line with all possibilities and the long button at the bottom are gone (2b, row 9). 34 criteria. Waits for his look at the camera, then for a Go.",
         "Coach Milan, 1 January 2027, 21:44: a component that needs a change is his decision, update it or create a new one. Six updates wait for his answer, no new component: Photo with a cross, the row of small photos as one component, CameraView with no chips from Scan, PickSheet with a search, past meals and a photo button, its row with a range for a menu, TellChef's grey line.",
@@ -763,6 +784,48 @@
       "board": "Stories364"
     },
     {
+      "id": "DT415",
+      "title": "Make a recipe from a scan",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I ate something good at friends, I want to turn it into a recipe I can cook at home, so that I can eat it again.",
+      "why": "Coach Milan, 1 January 2027: 20:25: what is making goulash to become that food list? Why that list was not already there. 20:27: goulash as a grouped part, and below the foods for goulash.",
+      "open": [
+        "Drawn (Stories369), from row 4 of the old DT410. 6 criteria, Middle.",
+        "Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. 22:00: work flow by flow, but the whole picture aligned among all design tickets. Split from DT410. The shared parts come from design/boards/scanParts.py; the whole picture is the second board of DT411."
+      ],
+      "board": "Stories369"
+    },
+    {
+      "id": "DT416",
+      "title": "A menu in a restaurant: what fits today",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I sit in a restaurant, I want to scan the menu and see which dishes fit my day, so that I can order without guessing.",
+      "why": "Coach Milan, 1 January 2027: 20:37: this case as a result had a range for restaurant foods, because it is hard to say from the menu that exact PD and other numbers. Also it is not clear how that menu ended up there for evaluation.",
+      "open": [
+        "Drawn (Stories370), from row 7 of the old DT410. 8 criteria, Middle.",
+        "Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. 22:00: work flow by flow, but the whole picture aligned among all design tickets. Split from DT410. The shared parts come from design/boards/scanParts.py; the whole picture is the second board of DT411."
+      ],
+      "board": "Stories370"
+    },
+    {
+      "id": "DT414",
+      "title": "A slot: I pick from my past meals, search, or scan",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When a slot of my day is open, I want to take something I ate before, find a recipe, or scan what is in front of me, so that the slot is filled in one place.",
+      "why": "Coach Milan, 1 January 2027: 19:54: if it was from a dinner tap on Today, then it is something else here. 20:56: selection is limited to just what that list shows, not possible to select something else out of that list.",
+      "open": [
+        "Drawn (Stories368), from rows 5 and 6 of the old DT410. 6 criteria, Full. With B185 in step 9.",
+        "Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. 22:00: work flow by flow, but the whole picture aligned among all design tickets. Split from DT410. The shared parts come from design/boards/scanParts.py; the whole picture is the second board of DT411."
+      ],
+      "board": "Stories368"
+    },
+    {
       "id": "B192",
       "title": "The green ring also in Meal: the camera takes the photo by itself in every mode",
       "epic": "plate",
@@ -777,6 +840,7 @@
         "After a photo the ring waits until the picture changes, so that it does not take the same photo twice."
       ],
       "open": [
+        "The ring works in every option in DT413. So this ticket is solved there, unless he wants it before.",
         "20:47, his screenshot: Group, Auto shot, the ring at about 85 %. So the ring and a hand work on his phone, and the tremor is no longer the first suspect.",
         "Tested 1 January 2027 on 0.4.43 in Chromium: the setting stays as I set it, through a change of mode and a new opening of the camera. Each opening starts in Meal (App.tsx mealCamera), where there is no ring and no line, so it looks switched off until I tap Group. Signing out also sets it back, to Auto shot.",
         "The walkthrough camera-auto.cjs only prints, it can't fail. It has to check.",
