@@ -4,7 +4,7 @@ The latest handover lives here, in the repo, so a new chat can start from it wit
 
 ## Start of a new chat
 
-1. Read this file, docs/product-model.md, docs/product-model-4.0-proposal.md and docs/ticket-form.md. docs/backlog.json is big (670 KB): never read it whole, use the command under How the work runs.
+1. Read this file, docs/product-model.md and docs/ticket-form.md. docs/backlog.json is big (670 KB): never read it whole, use the command under How the work runs.
 2. Ask for write access to this repo (push). Without it nothing can be committed, merged or drawn into the repo. A new session often refuses the first request because its connection to GitHub is not ready (Coach Milan 29 November 22:54: it happened in three new chats, and worked a minute later). So a refusal is not reported: wait one minute and ask again, up to three times. Only a third refusal is told to him, before any other work.
 3. Work from the state below. Do not ask again what this file answers.
 
@@ -18,7 +18,7 @@ You are continuing Chef Mealan with me, Coach Milan. The repo is mistancevic/Pla
 Start in this order, with no message to me in between:
 1. Read the newest claude/chef-mealan-handover-*.md note in this Project and the Project notes claude/chef-mealan-ticket-form.md and claude/chef-mealan-product-model.md. They need no repo.
 2. Then ask for push access to the repo. A new session often refuses the first request, because its connection to GitHub is not ready yet. If it is refused, tell me nothing, wait one minute and ask again, up to three times. Only if the third try is refused, tell me, before any other work.
-3. Then read in the repo: docs/handover.md (the state, the open tickets, the canvas and the release steps), docs/ticket-form.md (how a ticket and its board are written), docs/product-model.md (what the product is made of: the words and the rules; read it before any ticket) and docs/product-model-4.0-proposal.md (the new text, it waits for my Go). Never read docs/backlog.json or docs/handover-archive.md whole: they are big. docs/handover.md has the command for the open tickets.
+3. Then read in the repo: docs/handover.md (the state, the open tickets, the canvas and the release steps), docs/ticket-form.md (how a ticket and its board are written) and docs/product-model.md (version 4.0, what the product is made of: the words and the rules; read it before any ticket). Never read docs/backlog.json or docs/handover-archive.md whole: they are big. docs/handover.md has the command for the open tickets.
 Do not ask me again what these answer.
 
 How we work:
@@ -51,18 +51,16 @@ How you talk to me:
 - Plain English, light style. No en or em dashes. Never the words floor, lamp, corridor. "Calculate", not "work out". Commands in code blocks.
 - I say when we switch chats; you do not switch on your own because a chat feels long (30 November 00:30). When we switch, you bring docs/handover.md and the Project note up to date, give me this full starter prompt, updated, never a short one, and stop there: no question, no suggestion, no next step offered, and no more work in the old chat. The work goes on in the new chat (29 November 22:46).
 
-Where we are (1 January 2027, 19:45): main is 0.4.43. We change the product to a new model, and it goes to people as 0.5.1. Read the boards in this order, all on the page Brainstorm:
-- DT411 (Stories365): the way to 0.5.1. Architecture, where the data goes, the size of the app, nine steps. I agreed with the order on 1 January, 19:28.
-- DT412 (Stories366): step 0, the product model 4.0, old text beside new. It waits for my Go. No code before it.
+Where we are (1 January 2027, 19:50): main is 0.4.43. We change the product to a new model, and it goes to people as 0.5.1. The product model 4.0 is in force since my Go on DT412, 1 January, 19:35; a screen that has not moved yet still works by 3.16. Read the boards in this order, all on the page Brainstorm:
+- DT411 (Stories365): the way to 0.5.1. Architecture, where the data goes, the size of the app, nine steps. I agreed with the order on 1 January, 19:28. Step 0 is done.
 - DT409 (Stories363): step 4, Recipe builder is one page that grows, and the Plate is the block where the foods go.
-- DT410 (Stories364): step 5, Scan in the middle of the menu. Its board is out of date: I cut Served on 1 January, 17:49.
+- DT410 (Stories364): step 5, Scan in the middle of the menu. Redrawn on 1 January after the model 4.0; I have not answered yet.
 
 The idea in my words: everything I put together is a recipe, steps only make it longer. Recipes is the list. Meal is a label in a slot of the Plan, and the time belongs to the Plan. A scan is temporary. Recipes is what I make, my days are what I eat. Components keep their functional value, we just combine them. No jump from one screen to another.
 
 Your first work in the new chat:
-1. If I have not said it yet, ask me for the Go on DT412, one question. With my Go: replace parts 1 to 7 of docs/product-model.md with the text of the proposal, add the line in the log, update the Project note claude/chef-mealan-product-model.md, take the proposal file out, close DT412.
-2. Redraw DT410: Make a recipe takes the place of Keep in Recipes, Served goes out of its words, and two screens are new: the goulash as a home version, and the same dinner taken again from my past meals.
-3. Draw step 1, the safety net (0.4.44): the number of Served on Metrics (numbers only, no names), a test account with everything people may have today, size limits in npm test, and DT398, the message when a newer version is there.
+1. If I have not said it yet, ask me if DT410 is right as it is drawn now, one question.
+2. Draw step 1, the safety net (0.4.44): the number of Served on Metrics (numbers only, no names), a test account with everything people may have today, size limits in npm test, and DT398, the message when a newer version is there.
 
 How the steps are released: one ticket, one board and one Go for each step. The stored shape does not change until 0.5.1 is live. Steps 1 to 3 may go live early, steps 4 to 7 go live together. Only Urgent comes between. DT407, DT388, DT389, DT384 and DT354 wait until 0.5.1; B185 is solved in step 6, DT396 in step 7. Business is a list of its own: PR1, OP9, OP8, CR1a. DT408 is parked.
 
@@ -107,21 +105,24 @@ Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthrop
 ## How the work runs (for a fresh workspace)
 
 - Open tickets, never the whole backlog: `python3 -c "import json;[print(t['id'],'|',t.get('where'),'|',t['title']) for t in json.load(open('docs/backlog.json'))['tickets'] if t.get('state') in ('next','progress')]"`. One ticket: the same with `if t['id']=='DT412'` and `print(json.dumps(t,indent=1))`.
+- node_modules in a fresh clone points to itself: `rm node_modules; git update-index --skip-worktree node_modules; npm ci`.
 - A walkthrough: `CHROME=/usr/bin/google-chrome node --import tsx tests/flows/<name>.cjs`. It runs the built app, so `npm run build` first. All of them: `CHROME=/usr/bin/google-chrome node scripts/run-flows.cjs > run.log 2>&1` in the background, about 106 minutes for 315. REDUCED="why" for Light and Middle.
 - The canvas files are not in the repo. In a new workspace make a folder, for example /home/claude/canvas2/project, and fetch the files of the ticket canvas into it (list_files, read_file), at least canvas.json, Kanban.dc.html and the board you change. CANVAS_DIR points to it.
 - A new board: pictures of the real app with design/boards/shot<ID>.cjs, uploaded as assets of the canvas, their addresses in assets<ID>.json; words and criteria in ticket<ID>.json; gen<ID>.py makes the board (copy genDT410.py for screens, genDT412.py for text and tables). Then: an entry in canvas.json, the ticket in docs/backlog.json, `CANVAS_DIR=... python3 design/boards/pages.py` (let it finish, no pipe to head), `KANBAN_H=5800 CANVAS_DIR=... python3 design/boards/genKanban.py`.
 - Look at a board before it goes out: `node design/boards/render.cjs <file> <width> [assets<ID>.json <folder>]`, then /tmp/board.png.
 - To the canvas: get_artifact for the live version, then publish_files with that base_version and the paths project/...; say updated, never published.
 - His own photos (packs, quark, brownie, dish, step) are assets of the ticket canvas, never in this public repo. Their addresses there: packs /_blob/83eb6d5fb5d6d79906cd62db02543358, quark /_blob/51eb1d6b1703f8d1eed802ab2ee2d901, brownie /_blob/5312fa20c8f46a8ba5951084b1dd07ba, dish /_blob/76bb1a38eb3226ed76d0d63c077260fd, step /_blob/c35e0d6f07a2ea127beb41bcbf6562fb (read_asset gets them). shotDT409.cjs and shotScan.cjs read them from the folder in DT409_PICS.
-- Next free board: Stories367. Next free ticket: DT413. When the next ticket is done, DT402's board (Stories352) moves to Later and parked.
+- Next free board: Stories367. Next free ticket: DT413. When the next ticket is done, DT400's board (Stories354) moves to Later and parked.
 
-## State, 1 January 2027, 19:45 (DT412 drawn: product model 4.0, waits for his Go; he switches to a new chat)
+## State, 1 January 2027, 19:50 (DT412 has its Go, the product model is 4.0; DT410 is redrawn)
 
-- 19:28, his Yes to the order of DT411, and: prepare it, and tell me when it is time for a new chat. DT412 is step 0: board Stories366, text in docs/product-model-4.0-proposal.md, both made by design/boards/genDT412.py. The model in force is 3.16.
-- What 4.0 changes: R1, R2, R3, R6, R7, R8, R11, and R12 is new (Scan). R4, R5, R9, R10 keep their meaning in fewer words. The words New plate, Saved, Served, My meals and the tags Meal and Recipe go. The filter in Recipes has two sources, My recipes and Others; what I ate is in my days and in From my past meals.
-- Claude's own additions, for him to see: a long press on Scan opens Barcode and Label as on the Plate today; a correction of a recipe leaves the meals planned ahead as they are, and the page offers to change them (open, for step 6).
+- 19:35, his Go on DT412. Parts 1 to 7 of docs/product-model.md are the text of 4.0, the log has its line, the Project note is the same, the proposal file is gone. DT412 stands in Done with no version of its own (the field on in docs/backlog.json; pages.py and genKanban.py read it). DT402's board went to Later and parked.
+- What 4.0 changes: R1, R2, R3, R6, R7, R8, R11, and R12 is new (Scan). R4, R5, R9, R10 keep their meaning in fewer words. Open, for step 6: a correction of a recipe leaves the meals planned ahead as they are, and the page offers to change them.
+- DT410 (Stories364) is redrawn: Make a recipe takes the place of Keep in Recipes, Served is out, row 4 is the goulash as a home version, row 5 the same dinner from my past meals, 1d to 1h show today. 16 criteria, checks Full. It waits for his word. New in it, for him to see: Scan what I eat and Create a new recipe in the sheet of an open slot, and From my past meals as its first group.
+- Found while drawing DT410: the plan holds no photo (src/planned.ts, and B191 in src/slotPlate.ts). Today a planned meal shows the photo of its item in Recipes, and in 4.0 a scan has no such item. Proposed with no change of the stored shape: the meal gets its record at once, with the photo, tied by cooked, as a meal cooked before its time has one. Test this first. Check the words then: such a meal is not Cooked.
+- The boards' pictures: shotScan.cjs draws all 20 of DT410 (the photos of packs in DT409_PICS); the rows stand in two columns, CARD_H=2100 AGREE_H=940.
 - DT411 (Stories365), measured on 0.4.43: one app file of 4,994 KB, 1,418 KB compressed; our server sends it uncompressed when run on this computer, what Google does on the way is not known. Languages 1,451 KB, barcode reader 418 KB, motion 199 KB, re2js (owner's evals) 145 KB. App.tsx 3,631 lines, JourneyScreen.tsx 3,552, index.css 4,251, server.ts 2,844. Not used, first look: 282 style names, 193 lines of text, 72 exports. Copied code 0.07%. The 900 KB on the board is an estimate.
 - Data: recipes, meals in days, past meals and photos do not change. To move last (0.5.2): Served with its note and menu photo (not eaten: a recipe; eaten: note and menu photo go to the meal), and a plate that has only a photo.
-- Files for the change: onePlate.ts, slotPlate.ts, plateRecipe.ts, recipeBuilder.ts, served.ts, myMeals.ts, JourneyScreen.tsx, App.tsx, RecipePage.tsx, RecipePhotos.tsx (the gallery), PastMealsBox.tsx, Served.tsx.
+- Files for the change: onePlate.ts, slotPlate.ts, plateRecipe.ts, recipeBuilder.ts, served.ts, myMeals.ts, JourneyScreen.tsx, App.tsx, RecipePage.tsx, RecipePhotos.tsx (the gallery), PastMealsBox.tsx, Served.tsx, and PickSheet in PlanScreen.tsx.
 - Seen, not built: in the sheet Plan it a cooked meal still says Planned; B188; a joined photo stands lower on the Plate; long food names run over the grams box.
-- Not done: DT410's board is not redrawn. No app code changed since 0.4.43. The last full run was on 0.4.43, 315 of 315.
+- No app code changed since 0.4.43. The last full run was on 0.4.43, 315 of 315.

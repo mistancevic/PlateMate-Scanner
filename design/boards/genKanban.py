@@ -52,9 +52,9 @@ def column(key, name, sub):
         rows = [t for i, t in enumerate(L) if min(n - 1, int((sum(size[:i]) + size[i] / 2) // part)) == k]
         body = "".join(card(t) for t in rows)
     elif key == "done":
-        rows = [t for t in rows if t.get("version") in V[:DONE]]
+        rows = [t for t in rows if (t.get("version") or t.get("on")) in V[:DONE]]
         for v in V[:DONE]:
-            vs = [t for t in rows if t.get("version") == v]
+            vs = sorted((t for t in rows if (t.get("version") or t.get("on")) == v), key=lambda t: bool(t.get("version")))
             body += f'<div style="font-size:12px;font-weight:900;color:#5b6b8a;letter-spacing:.04em;margin:6px 0 6px">{v} · {len(vs)}</div>' + "".join(card(t) for t in vs)
     else:
         body = "".join(card(t) for t in rows) or '<div style="font-size:13px;color:#8a97b0;padding:8px 2px">Nothing here.</div>'

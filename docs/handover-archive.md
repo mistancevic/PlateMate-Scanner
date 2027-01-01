@@ -2,6 +2,17 @@
 
 Moved out of docs/handover.md on 1 January 2027, as they were. A new chat does not read this file. Search in it by ticket id when a question about an old ticket comes up.
 
+## State, 1 January 2027, 19:45 (DT412 drawn: product model 4.0, waits for his Go; he switches to a new chat)
+
+- 19:28, his Yes to the order of DT411, and: prepare it, and tell me when it is time for a new chat. DT412 is step 0: board Stories366, text in docs/product-model-4.0-proposal.md, both made by design/boards/genDT412.py. The model in force is 3.16.
+- What 4.0 changes: R1, R2, R3, R6, R7, R8, R11, and R12 is new (Scan). R4, R5, R9, R10 keep their meaning in fewer words. The words New plate, Saved, Served, My meals and the tags Meal and Recipe go. The filter in Recipes has two sources, My recipes and Others; what I ate is in my days and in From my past meals.
+- Claude's own additions, for him to see: a long press on Scan opens Barcode and Label as on the Plate today; a correction of a recipe leaves the meals planned ahead as they are, and the page offers to change them (open, for step 6).
+- DT411 (Stories365), measured on 0.4.43: one app file of 4,994 KB, 1,418 KB compressed; our server sends it uncompressed when run on this computer, what Google does on the way is not known. Languages 1,451 KB, barcode reader 418 KB, motion 199 KB, re2js (owner's evals) 145 KB. App.tsx 3,631 lines, JourneyScreen.tsx 3,552, index.css 4,251, server.ts 2,844. Not used, first look: 282 style names, 193 lines of text, 72 exports. Copied code 0.07%. The 900 KB on the board is an estimate.
+- Data: recipes, meals in days, past meals and photos do not change. To move last (0.5.2): Served with its note and menu photo (not eaten: a recipe; eaten: note and menu photo go to the meal), and a plate that has only a photo.
+- Files for the change: onePlate.ts, slotPlate.ts, plateRecipe.ts, recipeBuilder.ts, served.ts, myMeals.ts, JourneyScreen.tsx, App.tsx, RecipePage.tsx, RecipePhotos.tsx (the gallery), PastMealsBox.tsx, Served.tsx.
+- Seen, not built: in the sheet Plan it a cooked meal still says Planned; B188; a joined photo stands lower on the Plate; long food names run over the grams box.
+- Not done: DT410's board is not redrawn. No app code changed since 0.4.43. The last full run was on 0.4.43, 315 of 315.
+
 ## State, 1 January 2027, 19:30 (DT411 drawn: the way to 0.5.1; to discuss, no Go on code)
 
 - His request, 19:19: a board for the architecture and the migration to the new model, at some point 0.5.1, with files optimization, strategy and tactics. Board Stories365, page Brainstorm, above DT409 and DT410. Generator design/boards/genDT411.py.

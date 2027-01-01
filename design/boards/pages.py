@@ -56,7 +56,7 @@ C["launch"] = {**C.get("launch", {}), "page": "page-1"}
 order = []
 for name, pid in P.items():
     L = [t for t in T if t.get("where") == name]
-    if name == "Done": L.sort(key=lambda t: V.index(t["version"]))
+    if name == "Done": L.sort(key=lambda t: (V.index(t.get("version") or t["on"]), bool(t.get("version"))))  # on: a ticket with no release, such as the product model, stands above the version main had that day
     small = [t for t in L if not parts(t)]; y = 0; line = 0
     for i, t in enumerate(small):  # the small cards, three in a row, on top
         f = f'Card{t["id"]}.dc.html'; page, h = card(t); open(f"{D}/{f}", "w").write(page); made.append(f); order.append(f)
