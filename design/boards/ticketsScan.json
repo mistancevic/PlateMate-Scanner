@@ -38,6 +38,10 @@
     "The same Plate as always: portions, Fit to my target, + Add foods. So the yogurt next to the goulash is one tap away. If a plate was open, the scan is added to it."
    ],
    [
+    "The order under the PD card",
+    "2 January, 00:24, your words: Fit to my target stands right under the PD card, because it changes those numbers. Chef Mealan's message stands right above the foods, because it is about them."
+   ],
+   [
     "Nothing is kept",
     "The line under the name says it. I go away, and it is gone. Plan it or Save keeps it."
    ],
@@ -101,6 +105,10 @@
    [
     "Back on the Plate",
     "Given the photo is read, when the answer comes, then the food is on the Plate with photo, PD and foods, and no other page comes in between (2d, 2e)"
+   ],
+   [
+    "Each thing beside what it is about",
+    "Given a scan on the Plate, when I look under the PD card, then Fit to my target comes first, then Chef Mealan's message, then the foods (2e, 3b, 4d)"
    ],
    [
     "Nothing is kept",
