@@ -758,20 +758,21 @@
     },
     {
       "id": "B192",
-      "title": "The green ring: the camera takes the photo by itself when I hold still",
+      "title": "The green ring also in Meal: the camera takes the photo by itself in every mode",
       "epic": "plate",
       "state": "next",
       "where": "Brainstorm",
       "story": "When I hold the camera over food, I want it to take the photo by itself, so that I do not shake it with a tap and see that it works.",
-      "why": "Coach Milan, 1 January 2027, 20:38: Green ring I didn't see for a while in any of modes. On 16 November he had said that Group did not fire.",
-      "ask": "In Group, what does the line under the round button say on your phone: Auto shot or Manual shot?",
+      "why": "Coach Milan, 1 January 2027, 20:38: Green ring I didn't see for a while in any of modes. On 16 November he had said that Group did not fire. 20:48, with a screenshot of the ring in Group: I overlooked that feature. But it is activating manually and deactivating automatically.",
+      "ask": "When it goes off by itself, is the camera then in Meal, or does the line in Group change to Manual shot?",
       "askOpen": [
-        "Manual shot: one tap on that line turns the ring off in every mode, and the app remembers it for good.",
-        "Auto shot, and the ring stays dark: a hand that moves a little is too much for it. In my test it stopped at a small tremor.",
-        "Meal never had the ring (0.2.110), and the camera opens in Meal."
+        "Your screenshot of 20:47: the ring works on your phone in Group.",
+        "The camera opens in Meal every time, and Meal has no ring and no line. In Group it is back. In my test the app never turned Auto shot off by itself.",
+        "After a photo the ring waits until the picture changes, so that it does not take the same photo twice."
       ],
       "open": [
-        "Tested 1 January 2027 on 0.4.43 in Chromium with a drawn picture, not on a phone: held still, the ring fills and takes the photo in Group and Label; with chefmealan-camera-auto on manual there is no ring at all; with a tremor of 9 px on a picture 1280 wide the ring never gets past a quarter. CameraView.tsx: one frame over the limit sets the second back to zero.",
+        "20:47, his screenshot: Group, Auto shot, the ring at about 85 %. So the ring and a hand work on his phone, and the tremor is no longer the first suspect.",
+        "Tested 1 January 2027 on 0.4.43 in Chromium: the setting stays as I set it, through a change of mode and a new opening of the camera. Each opening starts in Meal (App.tsx mealCamera), where there is no ring and no line, so it looks switched off until I tap Group. Signing out also sets it back, to Auto shot.",
         "The walkthrough camera-auto.cjs only prints, it can't fail. It has to check.",
         "Place: Next. It happened to a real person, and nobody is stopped, because the round button works. Proposed with step 1, 0.4.44, because Scan (DT410) needs the same ring. Not drawn yet."
       ],
