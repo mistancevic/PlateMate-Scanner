@@ -75,7 +75,7 @@ P.append(sec(4, "The app file: what the phone loads", "Today everything comes at
 
 def step(n, t, v, see, do, chk, kind="line"): return f'<div style="display:grid;grid-template-columns:64px 390px 190px 1fr 1fr 430px;gap:0;background:#fff;border:{"3px solid "+BLUE if kind=="new" else "2px solid "+LINE};border-radius:14px;font-size:16.5px;line-height:1.43"><b style="padding:14px 0 14px 18px;font-size:26px;font-weight:900;color:{BLUE};line-height:1.1">{n}</b><b style="padding:14px 12px;font-size:19px;font-weight:800;color:{DEEP};line-height:1.3">{t}</b><span style="padding:14px 12px;font-weight:700">{v}</span><span style="padding:14px 12px">{see}</span><span style="padding:14px 12px">{do}</span><span style="padding:14px 16px 14px 12px">{chk}</span></div>'
 SH = f'<div style="display:grid;grid-template-columns:64px 390px 190px 1fr 1fr 430px;font-size:15.5px;font-weight:800;color:{GREY};padding:0 2px"><span></span><span style="padding:0 12px">Step</span><span style="padding:0 12px">Version</span><span style="padding:0 12px">What you see</span><span style="padding:0 12px">What I do</span><span style="padding:0 12px">Checks</span></div>'
-P.append(sec(5, "The way: twelve steps, one flow at a time", "Each step is its own ticket with its own board and your Go. Each one is whole, and the app works after it. Blue outline: a new look.", f'''<div style="display:flex;flex-direction:column;gap:10px">{SH}
+P.append(sec(5, "The way: thirteen steps, one flow at a time", "Each step is its own ticket with its own board and your Go. Each one is whole, and the app works after it. Blue outline: a new look.", f'''<div style="display:flex;flex-direction:column;gap:10px">{SH}
 {step(0, "The product model 4.0", "no version", "The new words and rules on a board, old beside new.", "R1, R3, R6, R8, R9, R11, the words and the ways to a meal.", "Your Go. No code before it.")}
 {step(1, "Safety net", "0.4.44", "The number of Served in Metrics. A message when a newer version is there (DT398), so old and new phones do not mix for long.", "The test account with everything. Limits for size, checked in every run.", "Full")}
 {step(2, "The app opens faster", "0.4.45", "Nothing new, only faster.", "Section 4: compress, one language, on demand.", "Full, with a walkthrough without a net")}
@@ -83,11 +83,12 @@ P.append(sec(5, "The way: twelve steps, one flow at a time", "Each step is its o
 {step(4, "The camera, DT413", "0.4.47", "One camera for everything. Auto, and the other options on a row at the bottom.", "One read that knows a plate, packs, a label, a barcode and a menu. It can go out alone.", "Full, and the read on real photos first", "new")}
 {step(5, "Recipe builder, DT409", "0.4.48", "One page that grows. The Plate stays in the menu for now.", "Built from the parts. The old Recipe builder goes out in the same release.", "Full, the 75 walkthroughs of Recipes", "new")}
 {step(6, "Scan and its answer, DT410", "0.4.49", "Scan in the middle. The Plate leaves the menu.", "The answer page. The old Plate screen goes out.", "Full, with an account in memory", "new")}
-{step(7, "From a scan to a recipe, DT415", "0.4.50", "The page grows: a dish for home, or something new from packs.", "The home version starts from the foods of the scan.", "Full, and the model on real dishes", "new")}
-{step(8, "A menu in a restaurant, DT416", "0.4.51", "What fits today.", "The menu read outside the chat.", "Middle, and the model on real menus", "new")}
-{step(9, "Today and Plan, DT414", "0.5.0", "I open a slot: scan, pick a recipe, or a past meal. A change counts for that day. B185 is solved here.", "The slots use the same parts.", "Full, the 76 of the Plan and 77 of Today", "new")}
-{step(10, "0.5.0 on Preview, 0.5.1 to people", "0.5.1", "You use 0.5.0 on Preview for your real days. What you find, I fix. Then the Home page with the new story (DT396 and the campaigns), and you promote.", "Fixes, texts in three languages, How to, the videos.", "Full, and your own days", "new")}
-{step(11, "The old things go out", "0.5.2", "Nothing.", "After two quiet weeks: Served moves, the old fields, the unused styles, texts and functions go.", "Full, a backup first, the test account before and after")}</div>'''))
+{step(7, "I try something on the Plate, DT417", "0.4.50", "A yogurt on the side: what does PD do? Nothing is kept.", "A plate that lives only on this page.", "Full, the account is the same before and after", "new")}
+{step(8, "From a scan to a recipe, DT415", "0.4.51", "The page grows: a dish for home, or something new from packs.", "The home version starts from the foods of the scan.", "Full, and the model on real dishes", "new")}
+{step(9, "A menu in a restaurant, DT416", "0.4.52", "What fits today.", "The menu read outside the chat.", "Middle, and the model on real menus", "new")}
+{step(10, "Today and Plan, DT414", "0.5.0", "I open a slot: scan, pick a recipe, or a past meal. A change counts for that day. B185 is solved here.", "The slots use the same parts.", "Full, the 76 of the Plan and 77 of Today", "new")}
+{step(11, "0.5.0 on Preview, 0.5.1 to people", "0.5.1", "You use 0.5.0 on Preview for your real days. What you find, I fix. Then the Home page with the new story (DT396 and the campaigns), and you promote.", "Fixes, texts in three languages, How to, the videos.", "Full, and your own days", "new")}
+{step(12, "The old things go out", "0.5.2", "Nothing.", "After two quiet weeks: Served moves, the old fields, the unused styles, texts and functions go.", "Full, a backup first, the test account before and after")}</div>'''))
 
 P.append(sec(6, "Flow by flow", "Each job from start to end. This is the list I go through with the walkthroughs.", table(
  ["The job", "Today", "In 0.5.1", "Step"], [
@@ -96,19 +97,20 @@ P.append(sec(6, "Flow by flow", "Each job from start to end. This is the list I 
  ["I add photos", "Three buttons, all for reading", "The gallery: cover, step, or just a photo", "5"],
  ["I prepare it", "Prepare it", "No change", ""],
  ["I scan a pack in a shop", "Long press on Plate, or the Plate", "Scan", "4 and 6"],
- ["I read a menu", "In the chat", "Scan. The chat keeps its question.", "8"],
+ ["I read a menu", "In the chat", "Scan. The chat keeps its question.", "9"],
  ["I eat out or at friends", "The Plate, or Served", "Scan, Plan it", "6"],
- ["I want to cook what I ate", "Served, a home version", "Make a recipe, from the scan or from my day", "7"],
- ["I plan my days", "A slot opens the Plate", "A slot: scan, recipe, or past meal", "9"],
- ["I change one day", "A plate that looks like a recipe", "The same page, and it says: this day only", "9"],
- ["I eat it again", "From my past meals, on the Plate", "From my past meals, in the slot", "9"],
+ ["I want to cook what I ate", "Served, a home version", "Make a recipe, from the scan or from my day", "8"],
+ ["I try what a yogurt does to PD", "The Plate, and it stays", "On the Plate under a scan, nothing is kept", "7"],
+ ["I plan my days", "A slot opens the Plate", "A slot: scan, recipe, or past meal", "10"],
+ ["I change one day", "A plate that looks like a recipe", "The same page, and it says: this day only", "10"],
+ ["I eat it again", "From my past meals, on the Plate", "From my past meals, in the slot", "10"],
  ["I shop", "The shopping list of the Plan", "No change", ""],
  ["My coach sees my days", "My cards", "No change. Checked in every step.", ""],
  ], "430px 1fr 1fr 110px", num=(3,))))
 
 P.append(sec(7, "The rules on the way", "So that we do not build the next debt while we pay this one.", f'''<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
 {box("The old shape until live", "A release writes only what the live app can read.")}{box("Out in the same release", "When a flow is new, its old screen, styles and texts go out with it. Not later.")}{box("Moving is not changing", "A release that moves code changes no look. A release with a new look moves only its own parts.")}{box("Limits that only go down", "A new file has at most 500 lines. The app file, the unused styles and texts may shrink, never grow. npm test says no.")}
-{box("No walkthrough disappears", "If one goes, the merge report says which and why.")}{box("Only Urgent comes between", "DT407, DT388, DT389, DT384 and DT354 wait for 0.5.1. Then we look at them again with the new model.")}{box("Two promotes", "Steps 1 to 3 change no habit, so they can go live early, and live gets the message and the speed. Steps 5 to 10 go live together as 0.5.1: one change to learn. The camera, step 4, can go live early too.")}{box("The repo", "docs/qa has 142 MB and design/boards 100 MB. No phone loads them. I clean them up last, with your yes.")}</div>'''))
+{box("No walkthrough disappears", "If one goes, the merge report says which and why.")}{box("Only Urgent comes between", "DT407, DT388, DT389, DT384 and DT354 wait for 0.5.1. Then we look at them again with the new model.")}{box("Two promotes", "Steps 1 to 3 change no habit, so they can go live early, and live gets the message and the speed. Steps 5 to 11 go live together as 0.5.1: one change to learn. The camera, step 4, can go live early too.")}{box("The repo", "docs/qa has 142 MB and design/boards 100 MB. No phone loads them. I clean them up last, with your yes.")}</div>'''))
 
 P.append(sec(8, "Why this was not part of the work", "You asked, so here it is.", f'''<div style="display:flex;gap:14px">{box("What happened", "Every ticket had its criteria and its checks. All of them ask: does it work, and is nothing lost. None asked: how big, how fast, is the old one gone. I never measured it, and I did not tell you. That was mine to do.")}{box("What was not wrong", "We tried many ways for the Plate. A clean-up in between would have been thrown away with them. Now the model stands, so now it pays.")}{box("What can go wrong", "Step 3 is the hardest: it touches the biggest file and you see nothing. And step 6 changes a habit, because the Plate leaves the middle. So step 6 needs your real days before people get it.")}</div>'''))
 

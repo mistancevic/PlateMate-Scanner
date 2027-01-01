@@ -706,7 +706,7 @@
       "board": "Stories365",
       "boardTitles": [
         "The way to 0.5.1: one model, one editor, a light app",
-        "The whole picture: six flows, one set of parts"
+        "The whole picture: seven flows, one set of parts"
       ]
     },
     {
@@ -788,6 +788,21 @@
       "board": "Stories364"
     },
     {
+      "id": "DT417",
+      "title": "I try something on the Plate, and nothing is kept",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I have food in front of me, I want to play with it, add a yogurt or a shake and see what PD does, so that I can decide what I eat or buy, without making or saving anything.",
+      "why": "Coach Milan, 1 January 2027, 23:18: in both cases there is nothing to make, it is about the calculation. I can try to increase PD for goulash with a high protein yogurt on the side, or for groceries a protein shake. I am just playing around.",
+      "open": [
+        "Drawn 1 January 2027, 23:18 (Stories371), waits for his look. Under the answer of a scan a block The Plate, Try it: the page grows with portions, Fit to my target, + Add foods; the title stays Scan; nothing is kept. Goulash 6.3 with yogurt 7.8, packs 6.7 with a shake 9.5. 10 criteria, Full. Step 7, planned 0.4.50.",
+        "It changes the product model with his Go: the word The Plate, and one sentence in R12.",
+        "After his yes the block comes on all boards that show the answer (DT413, DT410, DT415, DT416, DT414)."
+      ],
+      "board": "Stories371"
+    },
+    {
       "id": "DT415",
       "title": "From a scan to a recipe: the page grows",
       "epic": "plate",
@@ -796,6 +811,7 @@
       "story": "When I scanned something I like, I want to go on with it, cook the dish at home or make something new from the products, without a jump to a strange screen, so that it feels like one flow.",
       "why": "Coach Milan, 1 January 2027: 20:25: what is making goulash to become that food list? Why that list was not already there. 20:27: goulash as a grouped part, and below the foods for goulash.",
       "open": [
+        "23:18: not the next thing after a scan. First comes trying on the Plate (DT417); this ticket is for when I do want to make it. Step 8, 0.4.51.",
         "Drawn again 1 January 2027, 23:03, after his words: goulash is a finished dish, packs are ingredients. Two rows: the goulash becomes a home version and stays goulash; quark and brownie get whey, biscuits and cocoa on the Plate. The page grows out of the scan, nothing jumps. The line: was it in front of me, then a correction in Scan; do I add it, then the Plate. 10 criteria, Full. Waits for his look.",
         "Drawn (Stories369), from row 4 of the old DT410. 6 criteria, Middle.",
         "Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. 22:00: work flow by flow, but the whole picture aligned among all design tickets. Split from DT410. The shared parts come from design/boards/scanParts.py; the whole picture is the second board of DT411."
@@ -825,7 +841,7 @@
       "story": "When a slot of my day is open, I want to take something I ate before, find a recipe, or scan what is in front of me, so that the slot is filled in one place.",
       "why": "Coach Milan, 1 January 2027: 19:54: if it was from a dinner tap on Today, then it is something else here. 20:56: selection is limited to just what that list shows, not possible to select something else out of that list.",
       "open": [
-        "Drawn (Stories368), from rows 5 and 6 of the old DT410. 6 criteria, Full. With B185 in step 9.",
+        "Drawn (Stories368), from rows 5 and 6 of the old DT410. 6 criteria, Full. With B185 in step 10.",
         "Coach Milan, 1 January 2027, 21:57: the ticket grew a lot, we should separate it. 22:00: work flow by flow, but the whole picture aligned among all design tickets. Split from DT410. The shared parts come from design/boards/scanParts.py; the whole picture is the second board of DT411."
       ],
       "board": "Stories368"

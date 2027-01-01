@@ -409,7 +409,7 @@
    ],
    [
     "The line",
-    "<b>Was it in front of me?</b> Then it is a correction, in Scan: there was also bread, Tell Chef Mealan.<br><b>Do I add it myself?</b> Then I build, on the Plate: whey, biscuits, cocoa. Make a recipe takes me there."
+    "<b>Was it in front of me?</b> Then it is a correction, in Scan: there was also bread, Tell Chef Mealan.<br><b>Do I just want to see what it does to PD?</b> Then I try it on the Plate, and nothing is kept (DT417).<br><b>Do I want to make it, and make it again?</b> Then it is a recipe, and this board."
    ],
    [
     "When does it become something else?",
@@ -584,6 +584,116 @@
    "The server has /api/menu-read; today only Served calls it.",
    "The width of the ranges is our own figure until we test on weighed plates.",
    "The menu is drawn. Dishes and numbers are examples. The photo of the goulash is a photo of curry."
+  ]
+ },
+ "DT417": {
+  "title": "I try something on the Plate, and nothing is kept",
+  "short": "What happens to PD if I add a yogurt?",
+  "sub": "Drawn on 1 January 2027 on main 0.4.43. Every picture is the real app; what is new is set in. No code yet. The product model changes in two places.",
+  "story": "When I have food in front of me, I want to play with it, add a yogurt or a shake and see what PD does, so that I can decide what I eat or buy, without making or saving anything.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 1 January, 22:54: Scan is one job. Plate and calculations is another. Recipe is another. Plan something else. And all are interconnected as a growing flow.<br>23:18: In both cases, there is nothing to make, it is about the calculation. I can try to increase PD for goulash by adding high protein yogurt on a side. Or for groceries some protein shake. So I am just playing around."
+   ],
+   [
+    "Story",
+    "When I have food in front of me, I want to play with it, add a yogurt or a shake and see what PD does, so that I can decide what I eat or buy, without making or saving anything."
+   ],
+   [
+    "What is wrong",
+    "Today, trying makes a plate, and it stays in my things. And my first drawing (DT415) went from the scan straight to a recipe."
+   ],
+   [
+    "What I propose",
+    "Under the answer stands a blue block: <b>The Plate</b>. Try it, and the page grows: portions, Fit to my target, + Add foods. I add, take out, change amounts, and every number follows."
+   ],
+   [
+    "It is still Scan",
+    "The title stays Scan, because I am still there. Photo, name, PD card and foods stay in their place."
+   ],
+   [
+    "Nothing is kept",
+    "The line under the name says it. I close it, and it is gone. Back to the scan brings the answer as it was."
+   ],
+   [
+    "What comes after",
+    "I can stop here. Or <b>Plan it:</b> goulash and yogurt stand in Dinner. Or <b>Make a recipe</b> (DT415), if I do want to make something."
+   ],
+   [
+    "On the side",
+    "What I add to a dish does not go into the dish. It stands as a part of its own. So goulash stays goulash."
+   ],
+   [
+    "New words",
+    "Try it. On the side. Just trying. Nothing is kept until you plan it. What do you want to try?"
+   ],
+   [
+    "Product model: proposed change",
+    "<b>The Plate, now:</b> The block in Recipe builder where the foods go, with their numbers. A place, not a screen.<br><b>New:</b> The block where foods go, with their numbers and the calculations. It is in Recipe builder, and under a scan when I try something. A place, not a screen.<br><b>R12, one sentence more:</b> Under the answer I can try something on the Plate, and that is not kept either, until I plan it or make a recipe.<br>Your Go on this board changes the model too."
+   ]
+  ],
+  "new": [
+   [
+    "The door: a block The Plate, with Try it",
+    "It is the blue block we have (D16), with a new name in it"
+   ],
+   [
+    "On the side",
+    "A part for what I add to a dish. Parts are there today"
+   ]
+  ],
+  "ac": [
+   [
+    "I try",
+    "Given the answer of a scan, when I tap Try it, then the page grows with portions, Fit to my target and + Add foods, and nothing else moves; the title stays Scan (2a, 2b)"
+   ],
+   [
+    "With a yogurt",
+    "Given goulash with PD 6.3, when I add 200 g of high protein yogurt, then it stands under On the side, PD says 7.8 and protein 65 g (2c)"
+   ],
+   [
+    "He says what changed",
+    "Given I added a food, when the numbers change, then Chef Mealan says PD and protein before and after (2c, 3b)"
+   ],
+   [
+    "Groceries",
+    "Given quark and brownie, when I add a protein shake, then it is one more food and the numbers follow (3b)"
+   ],
+   [
+    "I take it out again",
+    "Given the yogurt, when I swipe it away, then the numbers are as before"
+   ],
+   [
+    "Nothing is kept",
+    "Given I tried something, when I close it, then it is not in Recipes, not in my day and not in my foods"
+   ],
+   [
+    "Back to the scan",
+    "Given I tried something, when I tap Back to the scan, then the answer stands as he read it"
+   ],
+   [
+    "I want it",
+    "Given goulash and yogurt, when I tap Plan it and Dinner, then both stand in Dinner as one meal, with the photo"
+   ],
+   [
+    "Fit to my target",
+    "Given I am trying, when I tap Fit to my target, then it works as on the Plate today"
+   ],
+   [
+    "Three languages",
+    "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
+   ]
+  ],
+  "checks": "Full, because the Plate saves what I put on it today, and here it must not. With a test against an account in memory: after trying, the account holds exactly what it held before.",
+  "unchanged": [
+   "How + Add foods finds a food.",
+   "The Plate in a recipe and in a planned meal: there everything is saved, as today."
+  ],
+  "details": [
+   "Today everything on the Plate is written to the phone and the account at once. Trying needs a plate that lives only on this page. This is the first thing to build and to test.",
+   "If the phone turns off while I try, it is gone, as with a scan.",
+   "The PD card is green from High on, as today. Dishes and numbers are examples. The photo of the goulash is a photo of curry."
   ]
  }
 }
