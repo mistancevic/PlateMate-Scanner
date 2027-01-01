@@ -12,76 +12,106 @@
   },
   {
    "id": "AC2",
-   "title": "In a shop",
-   "text": "Given a photo of one or more packs, when it is read, then I see each one, how many grams, and the numbers together (2c)"
+   "title": "He reads, and I see it",
+   "text": "Given a photo I took, when Chef Mealan reads it, then I see my photo and that he is reading, with the seconds, and the ✕ stops it (2c)"
   },
   {
    "id": "AC3",
+   "title": "A food I have",
+   "text": "Given a quark in my foods, when he reads its pack, then the answer uses the numbers of my food and says In my foods; a basic food such as rice says From the food table (2d, 3b)"
+  },
+  {
+   "id": "AC4",
+   "title": "A new food",
+   "text": "Given a brownie that is in neither, when he reads its front, then it says New, estimated, and he asks for a photo of its table (2d)"
+  },
+  {
+   "id": "AC5",
+   "title": "Add a photo",
+   "text": "Given an answer, when I tap Add a photo, then the camera opens, all photos are read together, and the brownie says New, from its label (2e); up to 4 photos, and it works for a dish and a menu too"
+  },
+  {
+   "id": "AC6",
+   "title": "A new food is kept with the meal",
+   "text": "Given a new food, when I tap Plan it or Make a recipe, then it is in my foods too; when I close the scan, it is not"
+  },
+  {
+   "id": "AC7",
+   "title": "Nothing read",
+   "text": "Given a photo with no food he can read, when he has read it, then he says so, and I can take it again or add a photo"
+  },
+  {
+   "id": "AC8",
+   "title": "In a shop",
+   "text": "Given one or more packs, when they are read, then I see each one, how many grams, and the numbers together (2d, 2e)"
+  },
+  {
+   "id": "AC9",
    "title": "In a restaurant",
    "text": "Given a photo of a menu, when it is read, then I see the dishes that fit what is left of my day, the best first, and I tap the one I take (3a)"
   },
   {
-   "id": "AC4",
+   "id": "AC10",
    "title": "At friends",
    "text": "Given a photo of a plate, when it is read, then I see its foods and numbers, marked as estimated (3b)"
   },
   {
-   "id": "AC5",
+   "id": "AC11",
    "title": "My day counts",
    "text": "Given meals in my day, when I scan, then the answer uses what is left of today"
   },
   {
-   "id": "AC6",
+   "id": "AC12",
    "title": "Plan it, from the menu",
    "text": "Given a scan from the menu, when I tap Plan it, then the sheet of days and time slots opens on today, no slot is chosen for me, and the meal goes where I tap, with its photo, still estimated (3c, 3d)"
   },
   {
-   "id": "AC7",
+   "id": "AC13",
    "title": "Put it in Dinner, from Dinner",
    "text": "Given Dinner open on Today or in the Plan, when I tap Scan what I eat and scan, then the button says Put it in Dinner, and one tap puts it there; from Lunch it says Put it in Lunch (6a to 6d)"
   },
   {
-   "id": "AC8",
+   "id": "AC14",
    "title": "Make a recipe, a cooked dish",
    "text": "Given goulash I scanned, when I tap Make a recipe, then Recipe builder opens with Chef Mealan's home version, and my day does not change (4a, 4b)"
   },
   {
-   "id": "AC9",
+   "id": "AC15",
    "title": "Use these foods",
    "text": "Given the home version, when I tap Use these foods, then the raw foods are on the Plate, the recipe says it is from my scan and on paper until I cook it, and Undo brings the first foods back (4c)"
   },
   {
-   "id": "AC10",
+   "id": "AC16",
    "title": "Make a recipe, packs",
    "text": "Given packs I scanned, when I tap Make a recipe, then Recipe builder opens with the packs on the Plate as foods, with no home version"
   },
   {
-   "id": "AC11",
+   "id": "AC17",
    "title": "Only looking",
    "text": "Given an answer, when I close it, then nothing is saved"
   },
   {
-   "id": "AC12",
+   "id": "AC18",
    "title": "The same dinner again",
    "text": "Given goulash I ate on 1 January, when I open Dinner on 8 January and tap it under From my past meals, then it stands there with its photo, still estimated, and 1 January stays as it was (5a to 5c)"
   },
   {
-   "id": "AC13",
+   "id": "AC19",
    "title": "No photo possible",
    "text": "Given the camera, when I can't take a photo, then I can pick one from my photos or search the food"
   },
   {
-   "id": "AC14",
+   "id": "AC20",
    "title": "Care",
    "text": "Given an allergy or a situation in my profile, when I scan, then the same rules count as in the chat today"
   },
   {
-   "id": "AC15",
+   "id": "AC21",
    "title": "Closed and opened again",
    "text": "Given goulash in Dinner from a scan or from my past meals, when I close the app and open it again, before and after 20:00, then the meal and its photo are still there"
   },
   {
-   "id": "AC16",
+   "id": "AC22",
    "title": "Three languages",
    "text": "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
   }
@@ -96,7 +126,9 @@
  ],
  "details": [
   "There already: the camera, the read of a plate, the photo of a menu or a shelf in the chat, the home version, and the list of past meals in Add foods.",
-  "New: the page with the answer, reading a menu outside the chat, and two things in the sheet of an open slot: From my past meals and Scan what I eat. The sheet Plan it is the one we have.",
+  "New: the page with the answer, the wait on it, reading a menu outside the chat, and two things in the sheet of an open slot: From my past meals and Scan what I eat. The sheet Plan it is the one we have.",
+  "Finding a food is there for dishes: first my foods by name, then the food table, else an estimate. A pack and its table are read by another tool today, Group. Scan needs both in one read: that is new, and the first thing to test on real packs.",
+  "The photo screen with Anything Chef Mealan should know? stays in Recipe builder. A scan does not stop there; more is said with one more photo.",
   "Recipe builder in 4b and 4c is the page of DT409, which comes one step before. It goes to people together with it.",
   "The stored shape does not change. The plan itself holds no photo, so a scan put in a slot ahead gets its meal record at once, with the photo, the way a meal cooked before its time has one today. It counts when its time has passed. This is tested first, before the screens.",
   "Dishes and numbers in the pictures are examples. The photo of the goulash is a photo of curry."
