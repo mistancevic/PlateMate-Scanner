@@ -95,6 +95,14 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
+## State, 1 January 2027, 14:15 (DT409 is redrawn with photos, an idea, no Go)
+
+- His words, 12:53: photos of the food for the plate, of the steps and of the final meal; today he made a plate and it was a mess. His screens: the photos of the cream and the dish went into Help Chef Mealan read it. 14:03: Redraw.
+- The board (Stories363, page Brainstorm) shows his own dish, quark and brownie, from the packs to the dish. The place decides what a photo is for: in Foods it is read; under a step it stays with the step; at the top it is the dish and the cover. 10 criteria.
+- His photos are cut out of his screenshots. They are on the canvas and not in this public repo.
+- Not answered yet: is it clear at once which screen is the recipe and which is the meal.
+- Nothing is built, the product model is not changed. main is 0.4.43. If he says no, DT398 is next.
+
 ## State, 1 January 2027, 12:40 (DT409 is drawn: an idea for his look, no Go)
 
 - His words, 12:16: what is a plate, a recipe and a meal is still a mess. 12:31: Yes to one board of the idea.

@@ -13,32 +13,47 @@
   {
    "id": "AC2",
    "title": "Steps on the same page",
-   "text": "Given a recipe on the Plate, when I tap Add steps, then the steps open under the foods, and no other screen opens (2b)"
+   "text": "Given a recipe on the Plate, when I tap Add steps, then the steps open under the foods, and no other screen opens (2c)"
   },
   {
    "id": "AC3",
    "title": "Plan it",
-   "text": "Given a recipe on the Plate, when I tap Plan it and pick a slot, then a meal stands in that slot, and the Plate stays on my recipe (2c)"
+   "text": "Given a recipe on the Plate, when I tap Plan it and pick a slot, then a meal stands in that slot, and the Plate stays on my recipe (3b)"
   },
   {
    "id": "AC4",
    "title": "A change in a meal",
-   "text": "Given a planned meal, when I change a food, then the recipe stays as it is, and I can save the change as a new recipe (3b)"
+   "text": "Given a planned meal, when I change a food, then the recipe stays as it is, and I can save the change as a new recipe (3d)"
   },
   {
    "id": "AC5",
    "title": "One kind of tile",
-   "text": "Given Recipes, when I open it, then no tile says Meal or Recipe, and a tap opens the page with Edit (4b)"
+   "text": "Given Recipes, when I open it, then no tile says Meal or Recipe, and a tap opens the page with Edit (3a)"
   },
   {
    "id": "AC6",
    "title": "After a photo",
-   "text": "Given a photo that was read, when Chef Mealan asks, then I eat this makes a meal and I want to make this makes a recipe (5b)"
+   "text": "Given a photo that was read, when Chef Mealan asks, then I eat this makes a meal and I want to make this makes a recipe (2a)"
   },
   {
    "id": "AC7",
+   "title": "Photo of a food or a pack",
+   "text": "Given Add foods, when I take a photo there, then Chef Mealan reads it, and its foods join my plate (2a, 2b)"
+  },
+  {
+   "id": "AC8",
+   "title": "Photo of a step",
+   "text": "Given an open step, when I tap + Photo under it, then the photo stays with that step, and nobody reads it (2c)"
+  },
+  {
+   "id": "AC9",
+   "title": "Photo of the dish",
+   "text": "Given a recipe or a meal, when I add a photo at the top, then it takes the place of the photo that was read, it is the cover in Recipes, and no food or number changes (2d, 3a)"
+  },
+  {
+   "id": "AC10",
    "title": "What I had",
-   "text": "Given meals and recipes I have today, when the new version opens, then all are there. A meal in Recipes with no steps is a recipe with no steps"
+   "text": "Given meals and recipes I have today, when the new version opens, then all are there. A meal in Recipes with no steps is a recipe with no steps. No photo is changed or deleted"
   }
  ],
  "checks": "None now: nothing is built. If you like the idea, it becomes a new product model first, then a few releases, each with checks Full, because it touches what is stored.",
@@ -49,6 +64,8 @@
  ],
  "details": [
   "It takes back part of DT385 (21 December) and DT401 (27 December): there the Plate had no steps, and every plate was a meal first.",
-  "Recipe builder goes as a screen of its own. All it does moves to the Plate."
+  "Recipe builder goes as a screen of its own. All it does moves to the Plate.",
+  "The photo of the packs is not lost when the dish takes its place: each food keeps its small picture, and the photo stays with the recipe as its second photo.",
+  "The steps in the pictures are my guess of how you made it. Cocoa is in a step and not in the foods."
  ]
 }
