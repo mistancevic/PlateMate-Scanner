@@ -15,7 +15,7 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   const LIFE = { weekdays: "work", hours: "fixed", slot: "9-5", move: "sitting", meals: 3, wake: "early", bed: "mid", where: ["Cook at home", "Canteen at work"], diet: "Everything", alcohol: "Occasionally", travel: "sometimes" };
   await page.addInitScript(([s, life]) => { if (localStorage.getItem("seeded")) return; localStorage.setItem("platemate-pilot-v1", JSON.stringify({ ...s, preferences: "no coriander" }));
     localStorage.setItem("chefmealan-goal", JSON.stringify({ band: "maintain", setBy: "you", setAt: "2026-10-20T16:00:00Z", source: "profile" }));
-    localStorage.setItem("chefmealan-personal", JSON.stringify({ dayMode: "each", week: { passive: 3, active: 1, easy: 2, hard: 1 }, sex: "male", birthYear: 1981, heightCm: 182, weightKg: 85, lifestyle: life, tasteChips: { like: ["Creamy"], not: ["Sour"], how: [] } }));
+    localStorage.setItem("chefmealan-personal", JSON.stringify({ dayMode: "each", week: { passive: 3, active: 1, easy: 2, hard: 1 }, sex: "male", birthYear: new Date().getFullYear() - 45, heightCm: 182, weightKg: 85, lifestyle: life, tasteChips: { like: ["Creamy"], not: ["Sour"], how: [] } }));
     localStorage.setItem("chefmealan-safety", JSON.stringify({ situations: [], flags: [], allergies: [], none: true, adultAt: "2026-10-20T16:00:00Z", consentBodyAt: "2026-10-20T16:00:00Z", declaredAt: "2026-10-20T16:00:00Z", aiConfirmedAt: "2026-10-20T16:00:00Z" }));
     localStorage.setItem("seeded", "1"); }, [seed, LIFE]);
   await require("./adult.cjs")(page);
@@ -35,7 +35,7 @@ const seed = JSON.parse(fs.readFileSync(path.resolve(__dirname, "seed.json"), "u
   const heads = await page.locator(".summary .seg-head b").allTextContents();
   ok(heads.join(",") === "You,Goal and numbers,Your day,How you eat,Training week,Where you shop and cook,Health questions", "every part, by step: " + heads.join(","));
   const text = (k) => page.locator(".sum-row", { hasText: k }).first().innerText().then((t) => t.replace(/\s+/g, " ").trim());
-  ok(/Body\s*health data Male, born 1981, 182 cm, 85 kg Your resting burn, about 1,770 kcal, and your protein range\. Numbers only/.test(await text("Body")), "You: body data, health data, numbers only: " + await text("Body"));
+  ok(new RegExp(`born ${new Date().getFullYear() - 45},`).test(await text("Body")) && /Body\s*health data Male, born \d{4}, 182 cm, 85 kg Your resting burn, about 1,770 kcal, and your protein range\. Numbers only/.test(await text("Body")), "You: body data, health data, numbers only: " + await text("Body"));
   ok(/Wake-up and bedtime Before 6:00 · 22:00 to midnight Your meals at 06:30, 13:15 and 20:00\. ✓ Chef reads/.test(await text("Wake-up and bedtime")), "Your day: wake-up and bedtime with the meal times they set");
   ok(/Where you eat Cook at home · Canteen at work .* ✓ Chef reads/.test(await text("Where you eat")) && /✓ Chef reads/.test(await text("Work travel")), "Where you eat and Work travel: Chef Mealan reads them now");
   ok(/Taste, in your own words no coriander/.test(await text("Taste, in your own words")), "taste in your own words, in the summary");

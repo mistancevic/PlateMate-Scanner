@@ -12,9 +12,13 @@ export type NumberOutput = {
 };
 export type Snapshot = Record<string, { kcal: number; protein: number; fats: number; carbs: number; days: number[] }>;
 
+// 1 January 2027: the people of the cases keep their age (dimensions.age). Their birth years were written in 2026, so from the new year
+// on each was a year older and three of them got other numbers, with no change in the calculation
+export const personOf = (c: NumberCase): Personal => { const age = Number(c.dimensions.age); return age > 0 ? { ...c.personal, birthYear: new Date().getFullYear() - age } : c.personal; };
+
 export function numbersOf(c: NumberCase): NumberOutput | null {
-  const r = calculate(c.personal, c.band);
-  const m = calculate(c.personal, "maintain");
+  const who = personOf(c), r = calculate(who, c.band);
+  const m = calculate(who, "maintain");
   if (!r || !m) return null;
   const days = r.weekdays
     ? r.weekdays.map((d) => ({ name: d.name.slice(0, 3), what: d.how.find((l) => /^\+ \d+ for \d+ min/.test(l))?.replace(/ \(.*$/, "").replace(/^\+ \d+ for /, "") ?? (d.day.kind === "rest" ? "no training" : d.day.kind), kcal: d.kcal, carbs: d.carbs }))
@@ -24,7 +28,7 @@ export function numbersOf(c: NumberCase): NumberOutput | null {
 
 // What every answer must hold, whoever the person is.
 export function numberChecks(c: NumberCase, o: NumberOutput, recorded?: Snapshot[string]): Record<string, boolean> {
-  const p = c.personal;
+  const p = personOf(c);
   const trains = (p.plan ?? []).filter((d) => d.kind !== "rest" && (d.intensity === "moderate" || d.intensity === "hard")).length >= 2;
   const age = p.birthYear ? new Date().getFullYear() - p.birthYear : 0;
   const diet = String(p.lifestyle?.diet ?? "").toLowerCase();

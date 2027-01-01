@@ -39,7 +39,7 @@ const PORT = 3609;
   const target = async (page, v) => { const f = page.getByLabel(/Your target weight/); await f.fill(String(v)); await f.blur(); await page.waitForTimeout(200); return (await page.locator(".target-line").count()) ? txt(page.locator(".target-line")) : ""; };
   try {
     // AC1, AC2, AC4, AC5, AC7: 48 kg at 168 cm, a woman of 28, no coach
-    const page = await start("female", 1998, 168, 48);
+    const page = await start("female", new Date().getFullYear() - 28, 168, 48);
     const names = await page.locator(".goal-cards .goal-pick-head b").allTextContents();
     ok(names.join(",") === "Recomposition,Lose fat,Maintain,Gain healthy weight,Build muscle,Performance", "AC1: Gain healthy weight is a goal, after Maintain: " + names.join(", "));
     const hw = await txt(card(page, "Gain healthy weight"));
@@ -77,7 +77,7 @@ const PORT = 3609;
     await page.context().close();
 
     // AC3, AC6: 82 kg at 168 cm, a woman of 36; first no body fat, then 38 %
-    const p2 = await start("female", 1990, 168, 82);
+    const p2 = await start("female", new Date().getFullYear() - 36, 168, 82);
     ok(await p2.locator(".goal-pick.greyed").count() === 0, "AC3: no body fat given, nothing greyed on the heavy side");
     await card(p2, "Lose fat").click(); await p2.waitForTimeout(200);
     const down = await target(p2, 72);
@@ -97,7 +97,7 @@ const PORT = 3609;
     await p2.context().close();
 
     // AC8: the eating situation, no target weight
-    const p3 = await start("female", 1998, 168, 48, true);
+    const p3 = await start("female", new Date().getFullYear() - 28, 168, 48, true);
     await card(p3, "Gain healthy weight").click(); await p3.waitForTimeout(200);
     ok(await p3.locator(".goal-pick.on").count() === 1 && await p3.getByLabel(/Your target weight/).count() === 0, "AC8: with the eating situation, Gain healthy weight has no target weight");
     await p3.context().close();

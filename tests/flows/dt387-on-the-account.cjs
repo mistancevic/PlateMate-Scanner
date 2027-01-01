@@ -57,6 +57,7 @@ const main = { state: { ...sd, foods: [], meals: [], feedback: [], items: [], ti
     { const a = acct(); a.plan = { [YES]: { lunch: { at: `${YES}T06:00:00.000Z`, m: M("r1") } } }; a.planOn = { [YES]: 5000, meta: 5000 }; a.planFrom = DAY(-3); const one = await phone(a); let q = await go(one); await q.close();
       // this phone still has another meal there that I replaced on the other phone, not counted yet
       const kn = `${YES}/lunch`; await store(one, { "chefmealan-planned": { [YES]: { lunch: M("r4") } }, "chefmealan-plan-known": { full: true, since: 1, slots: { [kn]: { sig: "old", at: `${YES}T05:00:00.000Z` } } }, "chefmealan-plan-at": { [kn]: { app: `${YES}T05:30:00.000Z` } } }); a.rec.cards = []; await store(one, { "platemate-pilot-v1": JSON.stringify({ ...sd, feedback: [] }), "chefmealan-records-u1": null });
+      a.plan[YES].lunch = { at: `${YES}T06:00:00.000Z`, m: M("r1") }; a.planOn[YES] = 5500; // not counted yet, also when the first opening had sent that it was
       q = await go(one, "/plan", 9000); const f = (await st(q)).feedback.filter((x) => x.status === "eaten").map((x) => x.meal.title); ok(f.join() === "Lentil soup", "AC13: the account's plan is read before anything counts: " + f.join()); await q.close();
       // AC16: it did count it, without a connection
       const slot = { date: YES, slotId: "lunch", name: "Lunch", time: "13:45" }, card = { id: "ap-x", meal: { ...J(RS[3]) }, recipeId: "r4", status: "eaten", asPlanned: true, slot, taste: "", notes: "", createdAt: `${YES}T12:45:00.000Z` };
