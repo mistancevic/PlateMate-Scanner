@@ -690,6 +690,21 @@
       ]
     },
     {
+      "id": "DT411",
+      "title": "The way to 0.5.1: one model, one editor, a light app",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When we move Chef Mealan to the new model, I want one map of the architecture, the data, the steps and the size of the app, so that nobody loses anything and we stop making tech debt.",
+      "why": "Coach Milan, 1 January 2027, 19:19: Create a board as architecture and migration or transition from one model to another. It is going to be 0.5.1 at some point. This is new model and UX. Also think about files optimization.",
+      "open": [
+        "Drawn 1 January 2027 (Stories365), to discuss, no Go on code. Steps: 0 product model 4.0; 1 safety net 0.4.44 (count of Served in Metrics, DT398, test account with everything, size limits); 2 the app opens faster 0.4.45; 3 the parts move out 0.4.46; 4 DT409 0.4.47; 5 DT410 0.4.48; 6 Today and Plan 0.5.0 (with B185); 7 0.5.1 to people (with DT396); 8 the old things go out 0.5.2. Each step is a ticket of its own with its own board and Go.",
+        "The stored shape does not change until 0.5.1 is live. To move last: Served (with note and menu photo), and a plate that has only a photo.",
+        "DT410's board still says Keep in Recipes and Served; Served is cut (1 January, 17:49). To redraw before its Go."
+      ],
+      "board": "Stories365"
+    },
+    {
       "id": "DT409",
       "title": "Everything is a recipe, and the Plate is where its foods go",
       "epic": "plate",

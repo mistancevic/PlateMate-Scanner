@@ -95,6 +95,16 @@ Commit trailer:
 Co-Authored-By: <the model of this chat, Fable 5.2 or Opus 5.6> <noreply@anthropic.com>
 ```
 
+## State, 1 January 2027, 19:30 (DT411 drawn: the way to 0.5.1; to discuss, no Go on code)
+
+- His request, 19:19: a board for the architecture and the migration to the new model, at some point 0.5.1, with files optimization, strategy and tactics. Board Stories365, page Brainstorm, above DT409 and DT410. Generator design/boards/genDT411.py.
+- Steps: 0 product model 4.0 (a board with the new text, his Go first); 1 safety net 0.4.44 (count of Served in Metrics, DT398, a test account with everything, size limits in npm test); 2 the app opens faster 0.4.45 (compress, one language, pages on demand); 3 the parts move out of JourneyScreen 0.4.46; 4 DT409 0.4.47; 5 DT410 0.4.48; 6 Today and Plan 0.5.0 (with B185); 7 0.5.1 to people (with DT396); 8 the old things go out 0.5.2. Each step is its own ticket with its own board and Go. Numbers can move if an urgent ticket comes between. Proposed: steps 1 to 3 can be promoted early, 4 to 7 together.
+- Served is cut (his words, 17:49): a scan is temporary; Put it in Dinner puts it in my day; Make a recipe opens Recipe builder with the home version; eat it again from a slot, From my past meals. Recipes is what I make, my days are what I eat.
+- Data: the stored shape stays until 0.5.1 is live. To move last: Served with its note and menu photo (not eaten: a recipe; eaten: note and menu photo go to the meal), and a plate with only a photo.
+- Measured on 0.4.43: one JS file of 4,994 KB, 1,418 KB compressed; our server on this computer sends it uncompressed (what Google does on the way is not known). Languages 1,451 KB, barcode reader 418 KB. The 900 KB on the board is an estimate.
+- Open: DT410's board still says Keep in Recipes and Served; redraw it with Make a recipe and two more screens (a home version, the same dinner again) before its Go. The landing campaigns are not answered.
+- Next free board Stories366, next free ticket DT412.
+
 ## State, 1 January 2027, 17:45 (DT409 drawn the fourth time, DT410 Scan opened and drawn; both to discuss, no Go)
 
 - DT409 (Stories363): one page that grows. The name and the Plate, the packs read in the Plate, then the gallery, Steps and Plan. One photo button at a time. The gallery is the one of DT280. His words: components keep their functional value, we just combine them (16:40); two add a photo functions (16:50); do we already have a component for the gallery (17:06).
