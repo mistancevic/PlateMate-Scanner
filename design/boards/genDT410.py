@@ -1,4 +1,4 @@
-# DT410, step 5 of DT411, redrawn 1 January 2027 on main 0.4.43 after the product model 4.0. Pictures: shotScan.cjs.
+# DT410, step 5 of DT411, drawn again 1 January 2027, 21:05, from the app's own pages, on main 0.4.43 after the product model 4.0. Pictures: shotScan.cjs.
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genNavTicket as GN
@@ -10,79 +10,96 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 t = T("DT410", json.load(open(f"{HERE}/assetsDT410.json")), json.load(open(f"{HERE}/sizesDT410.json")))
 tk = json.load(open(f"{HERE}/ticketDT410.json"))
 N = 5
-W = t.X(2 * N) - 90 + 40 + 36
-L, R = GN.SX, t.X(N)  # two columns, so that the board stays under 8000: a row stands left or right
+W = t.X(3 * N) - 90 + 40 + 36
+C1, C2, C3 = GN.SX, t.X(N), t.X(2 * N)  # three columns, so that the board stays under 8000
 def at(side, *a):
-    GN.SX = side; y = t.row(*a); GN.SX = L; return y
+    GN.SX = side; y = t.row(*a); GN.SX = C1; return y
 t.card(tk["title"], [
-  ("Where it stands", "Step 5 of the way to 0.5.1 (DT411). Drawn again on 1 January 2027, after your Go on the product model 4.0."),
+  ("Where it stands", "Step 5 of the way to 0.5.1 (DT411). Drawn again on 1 January 2027, 21:05, from the app's own pages."),
   ("Topic", "One topic: deciding right now about the food in front of me."),
-  ("The request", "Coach Milan, 1 January, 17:20: a tool for quick calculations at the shop or other tables? Restaurant or as a guest at friends home?<br>17:23: that job to stay in the middle and replace the Plate, like Scanner.<br>17:26: That would show organic growth from my starting point. That was exactly the Scanner.<br>17:49: a restaurant scan is temporary. Served goes.<br>19:54: Why to put in Dinner? CTA should be universal. If it was from dinner tap on Today then it is something else.<br>20:13: I guess we have reading step here so chef maps what is going on in the picture. Food may be in the db or might be new. There is no option to add another photo.<br>20:27: Why it was not immediately goulash as a grouped part and then below listed foods for goulash.<br>20:35: My camera is stable and the circle around the button populates with a green line until it takes the photo, without me tapping on the round button.<br>20:37: This case had a range for restaurant foods, because it is hard to say from the menu that exact PD and other numbers. It is not clear how that menu ended up there."),
+  ("The request", "Coach Milan, 1 January, 17:20: a tool for quick calculations at the shop or other tables? Restaurant or as a guest at friends home?<br>17:23: that job to stay in the middle and replace the Plate, like Scanner.<br>19:54: CTA should be universal. If it was from dinner tap on Today then it is something else.<br>20:13: I guess we have reading step here. There is no option to add another photo.<br>20:27: Why it was not immediately goulash as a grouped part and then below listed foods for goulash.<br>20:35: the circle around the button populates with a green line until it takes the photo.<br>20:37: this case had a range for restaurant foods. It is not clear how that menu ended up there.<br>20:51: if I need to edit mapped values from Chef, I want to do it on the spot. I am just in scan mode and no need recipe, nor plan.<br>20:56: check all the components that you draw here are matching current ones. If there is a difference, let me know.<br>21:03: we craft Auto mode chip so it is there by default."),
   ("Story", tk["story"]),
-  ("What is wrong", "The tools are there, and hard to find. A plate is scanned on the Plate (1a). Barcode and Label need a long press (1b). A menu or a shelf is read only in the chat (1c). The dinner at friends becomes a plate first (1d, 1e). And an open slot does not show what I ate before (1h)."),
-  ("What I propose", "<b>Scan</b> stands in the middle of the menu, where the Plate was. The camera opens at once. The answer is short: does it fit, how much, what goes with it. Then I have two ways, or I close it and nothing is kept."),
-  ("What he does while he reads", "He names each food in the photo. Then the app looks for it: first in my foods, then in the food table. What is in neither is new, and its numbers are estimated. Each food in the answer says which one it is."),
-  ("A cooked dish is a part", "Goulash is not a food. It is a part, as in a recipe, with its foods under it from the first answer on. He can't see them one by one, so it says estimated, with what is usually in it. Make a recipe keeps the part and the foods, and only the amounts go from cooked to raw."),
-  ("Numbers with a range", "What someone else cooked is never exact. From a menu the range is wide, with a photo of the plate it gets smaller, from a label there is none. The app has these ranges today, in Served; they move here."),
-  ("One more photo", "Add a photo stands under the photo on every answer: the table on the back of a pack, the inside of a dish, the next page of a menu. All photos are read together."),
-  ("Two ways from an answer", "<b>Plan it:</b> I eat it. I say which day and slot.<br><b>Make a recipe:</b> I want to make it. Packs go on the Plate. For a cooked dish Chef Mealan writes a home version."),
-  ("Where I start decides the button", "<b>From Scan in the menu:</b> Plan it, the same words as on a recipe. It opens the sheet we have, and no slot is chosen for me.<br><b>From Dinner on Today or in the Plan:</b> Put it in Dinner. I said Dinner already, so it is one tap."),
-  ("The same dinner again", "It is in my past meals. I open a slot and take it from there. It does not need to be a recipe."),
-  ("What changed on this board", "Make a recipe takes the place of Keep in Recipes. Served is gone from the words. Rows 4 and 5 are new, and 1d to 1h show how it goes today. After your words of 19:54: Plan it in 2d, 2e, 3a, 3b and 4a, the sheet in 3c, and row 6, from Dinner on Today. After your words of 20:13: the reading in 2c, a known and a new food in 2d, Add a photo on every answer and what it changes in 2e. After your words of 20:27: goulash as a part with its foods in 3b, 4a and 6c, the wait in 4b, and a grey connector where a screen comes by itself. After your words of 20:35: the green ring in 2b. After your words of 20:37: the restaurant is row 7, from the camera on the menu, and food that someone else cooked has a range. The dish at friends is now goulash, so one dinner runs through rows 3, 4 and 5."),
-  ("What goes away", "Plate in the menu, and its long press with Barcode, Label and New plate. Barcode and Label are in the camera and under a long press on Scan. New plate is Add a recipe (DT409)."),
-  ("New words", "Scan. What fits today. Put it in Dinner. Together. Scan what I eat. Create a new recipe. Your photo. In my foods. From the food table. New, estimated. New, from its label. Can fit. A plate, packs or a menu. Show all 5 dishes. Estimated, with what is usually in it. The same foods, now raw: what you buy and weigh."),
+  ("What is wrong", "The tools are there, and hard to find. The camera has four chips, and I have to know which one is mine (1j). Barcode and Label need a long press (1b). A menu is read only in the chat (1c). To change one amount I must go on to the Plate (1d, 1e). And an open slot does not show what I ate before (1h)."),
+  ("What I propose", "<b>Scan</b> stands in the middle of the menu, where the Plate was. The camera opens at once, in <b>Auto</b>. Chef Mealan sees by himself if it is a plate, packs or a menu. The answer is the page we have today, with the numbers right under the foods."),
+  ("The chips", "<b>Today:</b> Group, Barcode, Label, Meal.<br><b>New:</b> Barcode, Label, Auto. Auto does what Group and Meal did, and reads a menu too. It is the default, and stands right, where the app puts the mode used most."),
+  ("If Auto is wrong", "Every answer has <b>What is it?</b> A plate, Packs, A menu. One tap, and he reads the same photo again."),
+  ("On the spot", "I tap a food, its row opens, I type the amount, and the numbers follow. No Plate, no recipe, no plan. What is missing or wrong I can also write or say, as today."),
+  ("A cooked dish is a part", "Goulash is not a food. It is a part, with its foods under it from the first answer on. Make a recipe keeps the part and the foods, and only the amounts go from cooked to raw."),
+  ("Numbers with a range", "What someone else cooked is never exact. From a menu the range is wide, with a photo of the plate it gets smaller, from a label there is none. The table is the one from Served; it moves here."),
+  ("What I do with it", "<b>Plan it:</b> I say which day and slot.<br><b>Make a recipe:</b> I want to make it.<br><b>Ate it:</b> as today.<br>Or I close it, and nothing is kept."),
+  ("Where I start decides the button", "<b>From Scan in the menu:</b> Plan it. It opens the sheet we have, and no slot is chosen for me.<br><b>From Dinner on Today or in the Plan:</b> Put it in today's dinner. I said Dinner already, so it is one tap."),
+  ("What I looked at and did not take", "<b>Five chips plus Auto:</b> six do not fit on a phone.<br><b>A swipe between modes:</b> a swipe from the edge is Back on Android, so people would leave the camera by mistake.<br><b>A menu chip:</b> Auto sees a menu by itself."),
+  ("What goes away", "Plate in the menu, with its long press. Group and Meal as chips. Continue on the Plate, because the amount is typed here. New plate is Add a recipe (DT409)."),
+  ("New words", "Scan. Auto. A plate, packs or a menu. What is it? A plate. Packs. A menu. new. What fits today. Make a recipe. Put it in today's dinner. Back to the camera. + Add foods. Search recipes and meals. From my past meals."),
   ("The product model", "It builds on R2, R7, R8, R12 and part 4 of version 4.0."),
-  ("Product model: proposed change, R12", "<b>Now:</b> Put it in Dinner makes it a meal in my day, with its photo.<br><b>New:</b> Plan it makes it a meal in a slot of a day, with its photo. A scan I open from a slot already knows the slot: its button names it, Put it in Dinner. A new food goes into my foods with the meal or the recipe, never with a scan I close.<br>The rest of R12 stays. The word Estimated gets one more sentence: They come with a range. Your Go on this board changes the model too."),
+  ("Product model: proposed change, R12", "<b>Now:</b> Put it in Dinner makes it a meal in my day, with its photo.<br><b>New:</b> Plan it makes it a meal in a slot of a day, with its photo. A scan I open from a slot already knows the slot, and its button names it. What he read is corrected in the scan. A new food goes into my foods with the meal or the recipe, never with a scan I close.<br>The rest of R12 stays. The word Estimated gets one more sentence: They come with a range. Your Go on this board changes the model too."),
 ])
 y = 30
-y = t.band(y, "As it is, 0.4.43", 2 * N)
-a = at(L, y, 1, "Three places to scan", "", [
+y = t.band(y, "As it is, 0.4.43", 3 * N)
+a = at(C1, y, 1, "Where I scan today", "", [
   ("a", "n-1", "The Plate", "now", "A photo of a meal or a pack. It always starts a plate."),
+  ("j", "n-10", "The camera", "now", "Four chips, and I have to choose. The ring is in Group, not in Meal."),
   ("b", "n-2", "A long press on Plate", "now", "Barcode and Label. Nobody sees that they are there."),
-  ("c", "n-3", "The chat with Chef", "now", "A photo of a menu or a shelf, and I'm out, what do I take?"),
+  ("c", "n-3", "The chat with Chef", "now", "The only place for a photo of a menu."),
   ("i", "n-9", "The wait after a photo", "now", "The page goes grey, with one line.")], [])
-b = at(R, y, 1, "Goulash at friends", "", [
-  ("d", "n-4", "The photo is read", "now", "To cook it at home I go on to the Plate."),
-  ("e", "n-5", "It is a plate", "now", "Make a recipe stands far down."),
+b = at(C2, y, 1, "Goulash at friends", "", [
+  ("d", "n-4", "The photo is read", "now", "This page is the base for Scan. To change an amount I go on to the Plate."),
+  ("e", "n-5", "It is a plate", "now", "Here the amount is typed. Make a recipe stands far down."),
   ("f", "n-6", "The home version", "now", "This part is good. It stays as it is.")], ["Continue on the Plate", "Make a recipe"])
-a = at(L, a, 1, "The same dinner again", "", [
+c = at(C3, y, 1, "The same dinner again", "", [
   ("g", "n-7", "Next Friday in the Plan", "now", "Dinner is open."),
-  ("h", "n-8", "Pick a meal", "now", "My past meals are not here. They are on the Plate, in Add foods.")], ["Dinner"])
-y = t.band(max(a, b), "New: one tap", 2 * N)
-a = at(L, y, 2, "In a shop", "", [
-  ("a", "s-1", "Scan is in the middle", "new", "One tap, from every page."),
-  ("b", "s-2", "The camera", "new", "The one we have. New here: I hold still, the green ring fills for a second, and he takes the photo."),
-  ("c", "s-17", "He reads", "new", "New here: the photo stays, and his card shows that he works. It is the card we have."),
-  ("d", "s-18", "One I have, one is new", "new", "The quark is in my foods. The brownie is new, so its numbers are estimated, and he says what helps."),
-  ("e", "s-3", "With the table on its back", "new", "Read again with both photos. Now the numbers are from the label.")], ["Scan", "~By itself, when I hold still. Or I tap the round button", "~By itself, when he has read it", "Add a photo, then camera and reading again"])
-a = at(L, a, 3, "At friends", "", [
-  ("a", "s-20", "I hold the camera over the plate", "new", "Scan in the menu opened it. He takes the photo when I hold still."),
-  ("b", "s-5", "What is on the plate", "new", "Goulash is a part, and its foods stand under it. Someone else cooked it, so every number is a range."),
-  ("c", "s-13", "Which day, which slot", "new", "The sheet we have. It opens on today, and I tap Dinner."),
-  ("d", "s-6", "Today", "new", "Goulash stands in Dinner. Drawn after 20:00, so it counts.")], ["~By itself, after he has read it (2c)", "Plan it", "Dinner, then Done"])
-a = at(L, a, 6, "I start from Dinner on Today", "", [
-  ("a", "s-14", "Today", "new", "Dinner is open, and I tap it."),
-  ("b", "s-15", "Dinner", "new", "New: From my past meals, and Scan what I eat."),
-  ("c", "s-16", "The answer knows the slot", "new", "I came from Dinner, so the button says Dinner. From Lunch it says Lunch."),
-  ("d", "s-6", "Today", "new", "One tap, and it stands there.")], ["Dinner", "Scan what I eat, then camera and reading (2b, 2c)", "Put it in Dinner"])
-b = at(R, y, 4, "I want to cook that goulash", "", [
-  ("a", "s-7", "The same answer", "new", "Goulash is a part, and its foods stand under it. Make a recipe takes the place of Keep in Recipes."),
-  ("b", "s-19", "He writes a home version", "new", "The same part and the same foods are on the Plate at once. Above them he works on the raw amounts."),
-  ("c", "s-8", "The same foods, now raw", "new", "Cooked beef 135 g needs about 180 g raw. This is what I buy and weigh. The card is the one we have."),
-  ("d", "s-9", "My recipe", "new", "Goulash is still a part with its foods under it. It says where it came from.")], ["Make a recipe", "~By itself, when he is ready", "Use these foods"])
-b = at(R, b, 5, "The same dinner a week later", "", [
-  ("a", "s-10", "Next Friday in the Plan", "new", "Dinner is open. Only Scan in the menu is new here."),
-  ("b", "s-11", "From my past meals", "new", "New: my past meals stand first, and Scan what I eat."),
-  ("c", "s-12", "It is my Dinner", "new", "Still estimated. 1 January stays as it was.")], ["Dinner", "Goulash with rice"])
-b = at(R, b, 7, "In a restaurant", "", [
-  ("a", "s-21", "I hold the camera over the menu", "new", "The same Scan. He sees by himself that it is a menu."),
-  ("b", "s-22", "He reads", "new", "The same card as in 2c."),
-  ("c", "s-4", "What fits today", "new", "A menu has names, no amounts. So each dish has a range. Can fit: a part of the range fits."),
-  ("d", "s-23", "The dish I tapped", "new", "I can decide now. He says what makes the range smaller."),
-  ("e", "s-24", "With the plate on the table", "new", "Now he sees the amount: 570 to 930 kcal, before it was 550 to 1,050.")], ["~By itself, when I hold still", "~By itself, when he has read it", "Goulash with rice", "Add a photo of the plate, then reading again"])
-ya = max(a, b, 30 + int(os.environ.get("CARD_H", "1700")) + 60)
-t.B.html.append(f'<div style="position:absolute;left:20px;top:{ya}px;width:{W - 76}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">What gets built. Nothing is built yet.</div>')
-end = t.agreement(ya + 70, W - 76, tk, int(os.environ.get("AGREE_H", "740")))
+  ("h", "n-8", "Pick a meal", "now", "My recipes and some starters. No search, no past meals.")], ["Dinner"])
+y = t.band(max(a, b, c), "New: one tap", 3 * N)
+a = at(C1, y, 2, "In a shop", "", [
+  ("a", "q-1", "Scan is in the middle", "new", "One tap, from every page."),
+  ("b", "q-2", "The camera, in Auto", "new", "Three chips in place of four. I hold still, the green ring fills, and he takes the photo."),
+  ("c", "q-3", "He reads", "new", "The photo stays, and his card shows that he works. It is the card we have."),
+  ("d", "q-4", "Packs. One is new", "new", "The quark is in my foods. The brownie is new, so there is a range, and he says what helps."),
+  ("e", "q-5", "With the table on its back", "new", "Both photos read together. The numbers are from the label: no range.")], ["Scan", "~By itself, when I hold still. Or I tap the round button", "~By itself, when he has read it", "+ Photo, then camera and reading again"])
+a = at(C1, a, 3, "At friends", "", [
+  ("a", "q-6", "The same camera, a plate", "new", "I choose nothing. Auto sees that it is a plate."),
+  ("b", "q-7", "What is on the plate", "new", "Goulash is a part with its foods. The numbers come right after them, each with its range."),
+  ("c", "q-8", "Which day, which slot", "new", "The sheet we have. It opens on today, and I tap Dinner."),
+  ("d", "q-9", "Today", "new", "Goulash stands in Dinner, with its photo. Drawn after 20:00, so it counts.")], ["~By itself, after he has read it (2c)", "Plan it", "Dinner, then Done"])
+a = at(C1, a, 8, "I correct him on the spot", "", [
+  ("a", "q-22", "I tap Beef", "new", "Its row opens under the foods. It is the food row we have on the Plate."),
+  ("b", "q-23", "I type 180", "new", "No ~ any more: I said it. Goulash, PD and the ranges follow at once.")], ["180 in the field"])
+b = at(C2, y, 4, "I want to cook that goulash", "", [
+  ("a", "q-10", "The same answer", "new", "Make a recipe is new on this page. Today it is only on the Plate."),
+  ("b", "s-19", "He writes a home version", "new", "The same part and the same foods at once. Above them he works on the raw amounts."),
+  ("c", "s-8", "The same foods, now raw", "new", "Cooked beef 135 g needs about 180 g raw. The card is the one we have."),
+  ("d", "s-9", "My recipe", "new", "Goulash is still a part. It says where it came from.")], ["Make a recipe", "~By itself, when he is ready", "Use these foods"])
+b = at(C2, b, 5, "The same dinner a week later", "", [
+  ("a", "q-11", "Next Friday in the Plan", "new", "Dinner is open. Only Scan in the menu is new here."),
+  ("b", "q-12", "From my past meals", "new", "The sheet we have. New: the search, my past meals first, and the photo button."),
+  ("c", "q-13", "It is my Dinner", "new", "Still estimated. 1 January stays as it was.")], ["Dinner", "Goulash with rice"])
+b = at(C2, b, 6, "I start from Dinner on Today", "", [
+  ("a", "q-14", "Today", "new", "Dinner is open, and I tap it."),
+  ("b", "q-15", "Dinner", "new", "The same sheet as in 5b. The photo button is under the lists."),
+  ("c", "q-16", "The answer knows the slot", "new", "I came from Dinner, so the button says dinner. From Lunch it says lunch."),
+  ("d", "q-9", "Today", "new", "One tap, and it stands there.")], ["Dinner", "Photo of a meal or a pack, then camera and reading (2b, 2c)", "Put it in today's dinner"])
+c = at(C3, y, 7, "In a restaurant", "", [
+  ("a", "q-17", "The same camera, the menu", "new", "I hold it over the menu. Auto sees that it is a menu."),
+  ("b", "q-18", "He reads", "new", "The same card as in 2c."),
+  ("c", "q-19", "What fits today", "new", "A menu has names, no amounts, so each dish has a range. The rows are those of a slot's sheet."),
+  ("d", "q-20", "The dish I tapped", "new", "I can decide now. The range is wide, and he says what makes it smaller."),
+  ("e", "q-21", "With the plate on the table", "new", "Now he sees the amount: 570 to 950 kcal. Before it was 460 to 1,110.")], ["~By itself, when I hold still", "~By itself, when he has read it", "Goulash with rice", "+ Photo of the plate, then reading again"])
+# the list of blocks: rule of 1 January 2027, 20:56 (docs/ticket-form.md)
+SAME = [("The camera: frame, green ring, Auto shot, Your photos", "CameraView, Group's own"), ("Chef Mealan is reading the picture", "ThinkingCard"), ("The name to edit, the photo, the foods as chips", "PlateRead"), ("Retake, + Photo, and the strip of photos", "PlateRead, the Plate"), ("His checks and questions. Tell Chef Mealan what to check", "PlateRead, TellChef"), ("PD card, letters, Nutrition table, his line", "PdCard, PlateRead"), ("The row of a food with its amount (8a)", "The Plate"), ("The sheet Plan it", "The recipe's sheet"), ("The home version and its card", "DT402"), ("My recipes and all starters in a slot's sheet", "PickSheet"), ("The rows on Today and in the Plan", "Today, Plan"), ("Ate it", "PlateRead")]
+CHG = [("Chips of the camera", "Group, Barcode, Label, Meal", "Barcode, Label, Auto"), ("The line under the chips", "One for each mode", "A plate, packs or a menu"), ("Where the numbers stand", "Under his checks and the text field", "Right under the foods"), ("Change an amount", "Continue on the Plate, then type", "Tap the food, type it here"), ("The ranges", "Only in Served", "Here, and PD has one too"), ("Plan it", "A calendar inside the page, on top and below", "The sheet, and the button only below"), ("Anything Chef Mealan should know?", "A page before he reads", "Not in a scan. I say it on the answer"), ("+ Add more", "", "+ Add foods"), ("Back to the photo", "", "Back to the camera"), ("A slot's sheet", "My recipes and starters", "Also a search, my past meals, a photo button"), ("Create a new meal on the Plate", "", "Create a new meal")]
+NEW = [("Auto", "He sees by himself: plate, packs or menu"), ("What is it?", "A plate, Packs, A menu: I correct him with one tap"), ("new", "A mark on a food that is in no list yet"), ("A dish as a part with its foods", "In the answer. Parts are there in recipes today"), ("Make a recipe", "On the answer. Today only on the Plate"), ("What fits today", "A menu as a list of dishes with ranges. Today only in the chat and in Served"), ("Put it in today's dinner", "When I came from that slot")]
+def tb(head, rows, w): return '<table style="border-collapse:collapse;width:100%;font-size:15px;line-height:1.35">' + "<tr>" + "".join(f'<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #c9d3e6;width:{x}%">{h}</th>' for h, x in zip(head, w)) + "</tr>" + "".join("<tr>" + "".join(f'<td style="padding:7px 8px;border-bottom:1px solid #e3e8f2;vertical-align:top;{"font-weight:800" if k == 0 else ""}">{x or "The same button"}</td>' for k, x in enumerate(r)) + "</tr>" for r in rows) + "</table>"
+def box(col, title, inner): return f'<div style="background:#fff;border:2px solid {col};border-radius:12px;padding:14px 16px;margin-bottom:20px"><div style="display:inline-block;background:{col};color:#fff;border-radius:999px;padding:4px 14px;font-size:16px;font-weight:900;margin-bottom:8px">{title}</div>{inner}</div>'
+t.B.html.append(f'<div data-blocks style="position:absolute;left:{C3}px;top:{c}px;width:{N * 260 + (N - 1) * 90}px"><div style="font-size:22px;font-weight:900;color:#123a7a;border-bottom:3px solid #123a7a;padding-bottom:8px;margin-bottom:16px">Every block, checked against the code of 0.4.43</div>'
+  + box("#2a72d9", "New, not in the app", tb(["Block", "What it is"], NEW, [34, 66])) + box("#b86e00", "In the app, and it changes", tb(["Block", "Today", "In Scan"], CHG, [30, 34, 36])) + box("#53627f", "As it is in the app", tb(["Block", "Where it is today"], SAME, [62, 38]))
+  + '<div style="font-size:15px;line-height:1.5;color:#3d4a63;background:#fff8d6;border-radius:8px;padding:10px 12px"><b>What the app can do and Scan can not:</b> go on to the Plate with the photo. In its place are the amount on the spot and Make a recipe.</div></div>')
+c += int(os.environ.get("BLOCKS_H", "1590"))
+t.B.html.append(f'<div style="position:absolute;left:{C3}px;top:{c}px;width:{N * 260 + (N - 1) * 90}px;background:#123a7a;color:#fff;border-radius:10px;padding:8px 14px;box-sizing:border-box;font-size:20px;font-weight:900">What gets built. Nothing is built yet.</div>')
+k = len(t.B.html)
+end = t.agreement(c + 64, N * 260 + (N - 1) * 90, tk, int(os.environ.get("AGREE_H", "2560")))
+t.B.html[k] = t.B.html[k].replace("left:20px", f"left:{C3}px", 1)
+ya = end = max(a, b, end, 30 + int(os.environ.get("CARD_H", "2200")))
+print("ends", a, b, c, ya, end)
 write(t, sys.argv[1], "DT410 " + tk["title"],
-  "Drawn on 1 January 2027 on main 0.4.43. Every picture is the real app; what is new is set in. No code yet. One line of the product model changes with it, R12.",
-  W, end + 20, legend("Grey arrow: no tap, it comes by itself. Left: the ticket. Right: as it is, then new. Bottom: what gets built."))
+  "Drawn on 1 January 2027 on main 0.4.43, from the app's own pages. What is new is set in. No code yet. One line of the product model changes with it, R12.",
+  W, end + 20, legend("Grey arrow: no tap, it comes by itself. Left: the ticket. Then as it is, then new. Right, under row 7: every block, same, changed or new, and what gets built."))
