@@ -87,11 +87,11 @@
    ],
    [
     "New words",
-    "The app does not have these yet, checked by the picture script: Plate title. Scan a meal, a pack or a label. Scan, as a button. My scan. Shelf. Keep it as it is, and find it again. In the camera: Auto, Product, Menu. Under the name: From your scan. Not kept until you plan or save it. All other words are the app's: Add a photo, Upload a photo, The read didn't work, Try again."
+    "The app does not have these yet, checked by the picture script: Plate title. Scan a meal, a pack or a label. Your photo is not read yet. Scan, as a button. My scan. Shelf. Keep it as it is, and find it again. In the camera: Auto, Product, Menu. Under the name: From your scan. Not kept until you plan or save it. All other words are the app's: Add a photo, Upload a photo, The read didn't work, Try again."
    ],
    [
     "A photo that could not be read",
-    "15:43, your words: We have a design for messaging. So it is the bar at the top, as D19 says for something that went wrong, not a line under the photo. There is no + New yet, because no food is there. New plate on the long press keeps my photo as a plate on the Shelf, because it was my one chance. The ✕ on the photo takes it away, and I am back on 2a."
+    "15:43, your words: We have a design for messaging. 15:56: If the message is gone, then how do I do the reading again? 15:57: The red message as a heads up, and the message below as CTA. 16:39: Keep it.<br><b>The bar</b> says what happened (D19, kind 4). <b>His card</b> under the photo stays, with Try again (D19, kind 2). Its button is filled here, because it is the main step of the page: new for this card.<br>There is no + New yet, because no food is there. New plate on the long press keeps my photo as a plate on the Shelf, because it was my one chance. The ✕ on the photo takes it away, and I am back on 2a."
    ],
    [
     "Product model",
@@ -160,11 +160,11 @@
    ],
    [
     "The read fails",
-    "Given a photo that could not be read, when I am back on the Plate, then the photo stands in place of the empty plate, and the bar at the top says The read didn't work, with the ✕ top right and Try again below on the right; Try again reads the same photo; the foods block is there as on 2a (5a)"
+    "Given a photo that could not be read, when I am back on the Plate, then the photo stands in place of the empty plate; the bar at the top says The read didn't work, with its ✕ and no button, and goes by itself after 4 seconds; the foods block is there as on 2a (5a)"
    ],
    [
-    "I close the bar",
-    "Given a photo that is not read yet, when I close the bar, then the photo stays; when I open the Plate again and it is still not read, then the bar is there again, so Try again is never lost"
+    "Try again stays",
+    "Given a photo that is not read yet, when the bar is gone, or I open the Plate later, then Chef Mealan's card under the photo says Your photo is not read yet, with Try again and no ✕; Try again reads the same photo; the card goes when the photo is read or taken away (5a)"
    ],
    [
     "Later",
