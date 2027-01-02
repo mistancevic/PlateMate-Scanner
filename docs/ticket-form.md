@@ -66,6 +66,16 @@ Coach Milan, 10:37: "From what we have Now leads towards what is the plan to be 
 8. **When the day matters, the board says which day it is drawn on** (20 November, B153): a yellow strip on top of every screen with the date and time, and yellow date labels under days and bars. The labels are on the board only.
 9. **Every screen carries its id** (Coach Milan 20 November 2026, 19:44: "IDs of each screen, we had it before"): the ticket id, the flow's number and a letter, in the screen's title: B151.1a, B151.1b for the current flow, B151.2a for the first new flow, and so on. The row's title carries the flow's id (B151.2). So a screen can be named in one word when something on it needs a change.
 
+## The draft: before the board (Coach Milan 2 January 2027, 02:37)
+
+His words: a temp file. You describe something that we brainstorm and create a temp drawing, so I can relate to the writing. If that matches, you add it to the design. If not, throw it away. Just like with branches and coding.
+
+- While we brainstorm a screen, the writing and its picture go on one page, **Chef Mealan, draft**. One to three pictures, only the screen in question. It is made with design/boards/draft.py.
+- The board, the Kanban and the backlog stay as they are. Changes to scripts and texts go on a branch draft/<ticket>.
+- **Keep it:** the branch goes into main, the board is redrawn with everything that follows from it. That is not a Go for code: the Go comes on the board, as always.
+- **Throw it away:** nothing of it reaches the board. One line in the handover says what was tried and why not, so it is not proposed again.
+- Always the same page and the same link: https://claude.ai/artifact/VavsGHsTFoxDZ2ygorszDY (slug e77c9f95-3260-4439-a4d5-e94be791f73b; publish_files with mode replace and the live base_version, so old pictures go). The next idea overwrites the last one.
+
 ## Checks: agreed before the code (Coach Milan 20 November 2026, 15:38)
 
 Coach Milan, 15:38: "we should discuss about walkthroughs and testing before you start working on the code part ... Not every code change requires that deep testing as it doesn't touch every file."
