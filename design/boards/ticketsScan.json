@@ -18,12 +18,12 @@
     "From the Plate and back are five screens and four taps. I choose what it is before I know it, and in Auto shot nothing tells me that the camera is working. In Meal the ring does not work at all (B192)."
    ],
    [
-    "2a, decided on 2 January, 02:49",
-    "Your words: So many places that should serve the same need might be confusing. Scan is one of the methods. A bunch of everything, and then in the middle is the CTA. Add foods is somehow separate from the foods list. Is it Meal title or Plate title?<br><b>2a:</b> one message, Your plate is empty, and the ways to fill it right under it. One block, Foods. <b>Add a photo</b> is the only filled button.<br><b>2a+:</b> a tap opens Upload a photo and Scan in its place. Cancel closes them. He reads the photo either way.<br><b>With the first food</b> come PD and Plan, and with a photo of my meal the picture on top.<br><b>Faster:</b> a long press on Plate, then Scan.<br><b>Only 2a is updated.</b> 2b to 2e and rows 3, 4 and 5 are from before."
+    "2a, decided on 2 January, 02:49 and 02:56",
+    "Your words: So many places that should serve the same need might be confusing. Scan is one of the methods. A bunch of everything, and then in the middle is the CTA. Add foods is somehow separate from the foods list. Is it Meal title or Plate title?<br><b>2a:</b> one message, Your plate is empty, and the ways to fill it right under it. One block, Foods. <b>Upload a photo</b> and <b>Scan</b> stand there from the start. Scan is the filled one, on the right. He reads the photo either way.<br><b>02:56:</b> a button Add a photo before them was one tap for nothing. It is gone.<br><b>With the first food</b> come PD and Plan, and with a photo of my meal the picture on top.<br><b>Faster:</b> a long press on Plate, then Scan.<br><b>Only 2a is updated.</b> 2b to 2e and rows 3, 4 and 5 are from before."
    ],
    [
     "What I propose",
-    "<b>Add a photo</b> on the Plate, then <b>Scan</b>. The camera opens in Auto, takes the photo by itself, and the food is on the Plate. Two taps, or a long press on Plate and Scan."
+    "<b>Scan</b> on the Plate. The camera opens in Auto, takes the photo by itself, and the food is on the Plate. One tap."
    ],
    [
     "The line and the ring",
@@ -47,11 +47,11 @@
    ],
    [
     "2a: all that differs from the app",
-    "<b>1.</b> Add a photo on top is gone, and so is Plan. They come with the first food.<br><b>2.</b> On your plate and Add foods become one title, Foods. The box in the box is gone.<br><b>3.</b> Photo of a meal or a pack becomes Add a photo, filled. A tap opens Upload a photo, Scan and Cancel.<br><b>4.</b> Meal title becomes Plate title: a meal is a label in a slot of a day.<br><b>5.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> Your plate is empty, Add a food to see its PD and numbers, From my past meals, Search a food, like salmon, and the list."
+    "<b>1.</b> Add a photo on top is gone, and so is Plan. They come with the first food.<br><b>2.</b> On your plate and Add foods become one title, Foods. The box in the box is gone.<br><b>3.</b> Photo of a meal or a pack becomes Upload a photo and Scan.<br><b>4.</b> Meal title becomes Plate title: a meal is a label in a slot of a day.<br><b>5.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> Your plate is empty, Add a food to see its PD and numbers, From my past meals, Search a food, like salmon, and the list."
    ],
    [
-    "Scan is on a long press",
-    "A long press on Plate, then Scan, right above the menu. On 2a Add a photo stands higher, because my past meals, the search and my foods stand under it."
+    "Scan is on a long press too",
+    "A long press on Plate, then Scan, right above the menu. On 2a Scan stands higher, because my past meals, the search and my foods stand under it."
    ],
    [
     "Meal photo or food photo",
@@ -97,7 +97,7 @@
   "new": [
    [
     "Scan on the Plate",
-    "Inside Add a photo, and on a long press on Plate"
+    "The button we have (Photo of a meal or a pack), with a new word, filled. Also on a long press on Plate"
    ],
    [
     "The read didn't work, Try again",
@@ -108,8 +108,8 @@
     "The box Add foods is open in the block today. Now it has no frame and no second title, and Your plate is empty stays"
    ],
    [
-    "Add a photo, one button",
-    "The button we have (Photo of a meal or a pack), with the app's word. It opens Upload a photo, Scan and Cancel, as the choice Camera or Gallery does today"
+    "Upload a photo beside Scan",
+    "Today Your photos is only inside the camera. It stays there too"
    ],
    [
     "The block for the meal photo",
@@ -139,12 +139,12 @@
   "lost": "<b>What the app can do today and this can not:</b> turn the automatic photo off, and write something before he reads. I write it after, in Tell Chef Mealan.",
   "ac": [
    [
-    "One button",
-    "Given an empty plate, when I tap Add a photo, then Upload a photo, Scan and Cancel stand in its place (2a, 2a+); Scan opens the camera in Auto (2b); Cancel brings Add a photo back"
+    "Scan",
+    "Given an empty plate, when I tap Scan, then the camera opens in Auto (2a, 2b)"
    ],
    [
     "The empty plate",
-    "Given an empty plate, when I open the Plate, then I see from top to bottom: Plate title, and one block Foods with Your plate is empty, Add a photo, From my past meals, the search and my foods; no photo block, no PD card and no Plan (2a)"
+    "Given an empty plate, when I open the Plate, then I see from top to bottom: Plate title, and one block Foods with Your plate is empty, Upload a photo and Scan beside each other, From my past meals, the search and my foods; no photo block, no PD card and no Plan (2a)"
    ],
    [
     "Add a photo is read too",
@@ -176,11 +176,11 @@
    ],
    [
     "Upload a photo",
-    "Given a photo on my phone, when I tap Add a photo, then Upload a photo, then I pick it, and he reads it as a scan, with no stop in between"
+    "Given a photo on my phone, when I tap Upload a photo, then I pick it, and he reads it as a scan, with no stop in between"
    ],
    [
-    "Add a photo is in sight",
-    "Given a phone 390 wide and 844 high, when I open an empty Plate, then Add a photo is in sight with no scroll, and a long press on Plate opens Scan right above the menu (2a, 4a)"
+    "Scan is in sight",
+    "Given a phone 390 wide and 844 high, when I open an empty Plate, then Scan is in sight, on the right, with no scroll, and a long press on Plate opens Scan right above the menu (2a, 4a)"
    ],
    [
     "Plan does not move",
@@ -289,7 +289,7 @@
    "Meal or food: /api/plate-photo says already what the food is in (vessel: plate, bowl, pot, tray, other). The one read of Auto adds packs, label, barcode and loose foods. The test on real photos counts how often this is right, too.",
    "Two scans: one row My scan with both small photos. When the plate is saved, the photo of a pack goes to its food, and a photo of a label or a barcode goes away (DT419).",
    "Upload a photo goes to the phone's photos at once. Add a photo on top opens the phone's own choice, take one or pick one, as today. Both go to the same read as Scan.",
-   "On a lower screen, or with the browser's bar, the last row can slide under the menu. The build checks 360 x 740 too. Add a photo must be in sight there with no scroll.",
+   "On a lower screen, or with the browser's bar, the last row can slide under the menu. The build checks 360 x 740 too. Scan must be in sight there with no scroll.",
    "The row takes the place of .auto-switch in the dark panel, .cam-modes and .cam-say go from the top. An error still shows at the top. The row stands above the space the phone keeps for its own swipe.",
    "The server has /api/plate-photo, /api/scan (group, label), the barcode look-up and /api/menu-read. Auto needs one read that names the kind first. It must copy printed numbers as exactly as Label does today.",
    "The walkthrough camera-auto.cjs can't fail today. It gets real checks (B192).",
