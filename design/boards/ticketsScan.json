@@ -34,16 +34,16 @@
     "Auto takes both, and I remove one. If a barcode or a table could belong to both, he asks, he does not guess. If I want exactly one thing, I tap Barcode or Label: their frame is small."
    ],
    [
-    "One photo is enough",
-    "2 January, 01:55 and 02:04, your words: enable the photo of my meal. A block for the meal photo, and inside a CTA to upload it, because there is none.<br><b>On top:</b> No meal photo yet, Upload meal photo.<br><b>When it is there and the plate has no foods,</b> Calculate PD stands under it. He reads the same photo, now or later. One photo does both jobs.<br><b>Scan</b> is the short way: it does both in one step."
+    "One photo, one process",
+    "2 January, 02:22 and 02:23, your words: Upload is not correct, because it can be scanned as well. Is that photo also part of the scanning, or how do we get the PD and the food list?<br><b>Yes, it is the same process.</b> On an empty plate every photo is read: Add a photo on top, Upload a photo, and Scan. From one photo come three things: the picture on top, the food list, and PD.<br><b>With foods on the plate,</b> Add a photo on top is only the picture. The foods and PD are there already.<br><b>If the read fails,</b> the photo stays on top, with Try again. I don't need a second photo."
    ],
    [
     "No wrong button",
-    "Upload meal photo or Scan, both end on the same page with the same photo. The only difference is one tap on Calculate PD."
+    "All three end on the same page, with the same result. So nobody has to know the difference."
    ],
    [
     "2a: all that differs from the app",
-    "<b>1.</b> Add a photo becomes the block with Upload meal photo.<br><b>2.</b> Plan is not on an empty plate. It stands at the bottom.<br><b>3.</b> The picture Your plate is empty gives its place to the empty PD card and Your foods go here, both as in Recipe builder. One empty row, not two.<br><b>4.</b> In Add foods: Photo of a meal or a pack becomes Upload photo and Scan.<br><b>5.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> On your plate, Add foods, From my past meals, Search a food, like salmon, and the list."
+    "<b>1.</b> Add a photo keeps its name and stands in a block: No meal photo yet.<br><b>2.</b> Plan is not on an empty plate. It stands at the bottom.<br><b>3.</b> The picture Your plate is empty gives its place to the empty PD card and Your foods go here, both as in Recipe builder. One empty row, not two.<br><b>4.</b> In Add foods: Photo of a meal or a pack becomes Upload a photo and Scan.<br><b>5.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> On your plate, Add foods, From my past meals, Search a food, like salmon, and the list."
    ],
    [
     "Scan is at the thumb",
@@ -79,10 +79,10 @@
    ],
    [
     "New words",
-    "The app does not have these yet, checked by the picture script: No meal photo yet. Upload meal photo. Upload photo. Scan, as a button. PD is not calculated yet. Calculate PD. My scan. Shelf. Keep it as it is, and find it again. And in the camera: Auto, Product, Menu. Under the name: From your scan. Not kept until you plan or save it."
+    "The app does not have these yet, checked by the picture script: No meal photo yet. Scan, as a button. My scan. Shelf. Keep it as it is, and find it again. In the camera: Auto, Product, Menu. Under the name: From your scan. Not kept until you plan or save it. All other words are the app's: Add a photo, Upload a photo, The read didn't work, Try again."
    ],
    [
-    "A photo with no foods, and + New",
+    "A photo that could not be read, and + New",
     "It is kept as a plate on the Shelf, because it was my one chance."
    ],
    [
@@ -96,15 +96,15 @@
     "The button we have (Photo of a meal or a pack), with a new word and filled blue"
    ],
    [
-    "PD is not calculated yet, Calculate PD",
-    "One line and one button under the photo"
+    "The read didn't work, Try again",
+    "The app's words, under the photo. Today the photo of a failed read has no place on the Plate"
    ],
    [
     "The empty PD card and Your foods go here",
     "Both are in Recipe builder today. New on the Plate"
    ],
    [
-    "Upload photo beside Scan",
+    "Upload a photo beside Scan",
     "Today Your photos is only inside the camera. It stays there too"
    ],
    [
@@ -140,19 +140,19 @@
    ],
    [
     "The empty plate",
-    "Given an empty plate, when I open the Plate, then I see from top to bottom: No meal photo yet with Upload meal photo, the empty PD card, Your foods go here, and Add foods with Upload photo, Scan, From my past meals and the search; and no Plan (2a)"
+    "Given an empty plate, when I open the Plate, then I see from top to bottom: No meal photo yet with Add a photo, the empty PD card, Your foods go here, and Add foods with Upload a photo, Scan, From my past meals and the search; and no Plan (2a)"
    ],
    [
-    "One chance",
-    "Given no foods on my plate, when I add a photo of my meal, then it stands on top, under it PD is not calculated yet and Calculate PD, and PD stays empty (5a, 5b)"
+    "Add a photo is read too",
+    "Given no foods on my plate, when I add a photo of my meal on top, then he reads it as a scan: the photo is on top, and the foods and PD are there (5a, 5b, 2e)"
    ],
    [
-    "Calculate PD",
-    "Given that photo, when I tap Calculate PD, then he reads the same photo, the foods and PD come, and the line under the photo is gone (5b, 5c)"
+    "The read fails",
+    "Given a photo that could not be read, when I look at the Plate, then the photo is on top with The read didn't work and Try again; Try again reads the same photo (5c)"
    ],
    [
     "Later",
-    "Given that photo, when I close the app and open it the next day, then the photo is there, and Calculate PD works"
+    "Given that photo, when I close the app and open it the next day, then the photo is there, and Try again works"
    ],
    [
     "Foods by hand",
@@ -160,7 +160,7 @@
    ],
    [
     "+ New keeps my photo",
-    "Given a photo of my meal and no foods, when I tap + New, then it is a plate on the Shelf, and Calculate PD works there"
+    "Given a photo that could not be read and no foods, when I tap + New, then it is a plate on the Shelf, and Try again works there"
    ],
    [
     "With foods on the plate",
@@ -171,8 +171,8 @@
     "Given a photo of my meal, when I take the last food out, then the photo stays, and nothing is deleted"
    ],
    [
-    "Upload photo in the foods",
-    "Given a photo on my phone, when I tap Upload photo under Foods, then I pick it, and he reads it as a scan, with no stop in between"
+    "Upload a photo",
+    "Given a photo on my phone, when I tap Upload a photo under Foods, then I pick it, and he reads it as a scan, with no stop in between"
    ],
    [
     "Scan is at the thumb",
@@ -279,7 +279,7 @@
    "Where: src/components/CameraView.tsx and the Plate. The line is .cam-line, today only in Barcode.",
    "<b>Not solved yet:</b> today the ring starts when the picture is steady, not when there is food. To know that there is food before the photo, the phone must see it by itself. To test first. If it can't, the line goes until the picture is steady, and a table without food is photographed too.",
    "Two scans: one row My scan with both small photos. When the plate is saved, the photo of a pack goes to its food, and a photo of a label or a barcode goes away (DT419).",
-   "Upload photo in Add foods goes to the phone's photos at once and is read. Upload meal photo opens the phone's own choice, take one or pick one, as Add a photo does today.",
+   "Upload a photo goes to the phone's photos at once. Add a photo on top opens the phone's own choice, take one or pick one, as today. Both go to the same read as Scan.",
    "On a lower screen, or with the browser's bar, the last row can slide under the menu. The build checks 360 x 740 too. If it does not fit, the empty PD card gets lower, not Scan further up.",
    "The row takes the place of .auto-switch in the dark panel, .cam-modes and .cam-say go from the top. An error still shows at the top. The row stands above the space the phone keeps for its own swipe.",
    "The server has /api/plate-photo, /api/scan (group, label), the barcode look-up and /api/menu-read. Auto needs one read that names the kind first. It must copy printed numbers as exactly as Label does today.",
