@@ -18,8 +18,8 @@
     "From the Plate and back are five screens and four taps. I choose what it is before I know it, and in Auto shot nothing tells me that the camera is working. In Meal the ring does not work at all (B192)."
    ],
    [
-    "2a, decided on 2 January, 02:49 and 02:56",
-    "Your words: So many places that should serve the same need might be confusing. Scan is one of the methods. A bunch of everything, and then in the middle is the CTA. Add foods is somehow separate from the foods list. Is it Meal title or Plate title?<br><b>2a:</b> one message, Your plate is empty, and the ways to fill it right under it. One block, Foods. <b>Upload a photo</b> and <b>Scan</b> stand there from the start. Scan is the filled one, on the right. He reads the photo either way.<br><b>02:56:</b> a button Add a photo before them was one tap for nothing. It is gone.<br><b>With the first food</b> come PD and Plan, and with a photo of my meal the picture on top.<br><b>Faster:</b> a long press on Plate, then Scan.<br><b>Only 2a is updated.</b> 2b to 2e and rows 3, 4 and 5 are from before."
+    "2a, decided on 2 January",
+    "Your words: So many places that should serve the same need might be confusing. Scan is one of the methods. A bunch of everything, and then in the middle is the CTA. Add foods is somehow separate from the foods list. Is it Meal title or Plate title?<br><b>2a:</b> one message, Your plate is empty, and the ways to fill it right under it. One block, Foods. <b>Upload a photo</b> and <b>Scan</b> stand there from the start. Scan is the filled one, on the right. He reads the photo either way.<br><b>02:56:</b> a button Add a photo before them was one tap for nothing. It is gone.<br><b>13:47, your words:</b> Keep it. You can add to the photo of a plate to look like a scanner, similar to icons we already have. So the plate stands in the corners and the line of the Scan icon, and under it: Scan a meal, a pack or a label. Scan is not only for barcodes.<br><b>With the first food</b> come Plate title, + New, PD and Plan, and with a photo of my meal the picture on top.<br><b>Faster:</b> a long press on Plate, then Scan.<br><b>Only 2a is updated.</b> 2b to 2e and rows 3, 4 and 5 are from before."
    ],
    [
     "What I propose",
@@ -47,7 +47,7 @@
    ],
    [
     "2a: all that differs from the app",
-    "<b>1.</b> Add a photo on top is gone, and so is Plan. They come with the first food.<br><b>2.</b> On your plate and Add foods become one title, Foods. The box in the box is gone.<br><b>3.</b> Photo of a meal or a pack becomes Upload a photo and Scan.<br><b>4.</b> Meal title becomes Plate title: a meal is a label in a slot of a day.<br><b>5.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> Your plate is empty, Add a food to see its PD and numbers, From my past meals, Search a food, like salmon, and the list."
+    "<b>1.</b> Add a photo on top, Plan, the title and + New are not on an empty plate. Plan, title and + New come with the first food.<br><b>2.</b> On your plate and Add foods become one title, Foods. The box in the box is gone.<br><b>3.</b> Photo of a meal or a pack becomes Upload a photo and Scan.<br><b>4.</b> Meal title becomes Plate title: a meal is a label in a slot of a day.<br><b>5.</b> Add a food to see its PD and numbers becomes Scan a meal, a pack or a label.<br><b>6.</b> The picture of the empty plate gets the corners and the line of the Scan icon.<br><b>7.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> Your plate is empty, From my past meals, Search a food, like salmon, and the list."
    ],
    [
     "Scan is on a long press too",
@@ -83,7 +83,7 @@
    ],
    [
     "New words",
-    "The app does not have these yet, checked by the picture script: Plate title. No meal photo yet. Scan, as a button. My scan. Shelf. Keep it as it is, and find it again. In the camera: Auto, Product, Menu. Under the name: From your scan. Not kept until you plan or save it. All other words are the app's: Add a photo, Upload a photo, The read didn't work, Try again."
+    "The app does not have these yet, checked by the picture script: Plate title. Scan a meal, a pack or a label. No meal photo yet. Scan, as a button. My scan. Shelf. Keep it as it is, and find it again. In the camera: Auto, Product, Menu. Under the name: From your scan. Not kept until you plan or save it. All other words are the app's: Add a photo, Upload a photo, The read didn't work, Try again."
    ],
    [
     "A photo that could not be read, and + New",
@@ -144,7 +144,11 @@
    ],
    [
     "The empty plate",
-    "Given an empty plate, when I open the Plate, then I see from top to bottom: Plate title, and one block Foods with Your plate is empty, Upload a photo and Scan beside each other, From my past meals, the search and my foods; no photo block, no PD card and no Plan (2a)"
+    "Given an empty plate, when I open the Plate, then I see from top to bottom: one block Foods with the plate as a scanner, Your plate is empty, Scan a meal, a pack or a label, Upload a photo and Scan beside each other, From my past meals, the search and my foods; no title, no + New, no photo block, no PD card and no Plan (2a)"
+   ],
+   [
+    "The first food",
+    "Given an empty plate, when the first food is on it, by a scan, a photo, a past meal or the list, then Plate title, + New, PD and Plan are there; when I take the last food off, they go again, and a title I wrote myself is kept"
    ],
    [
     "Add a photo is read too",
