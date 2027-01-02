@@ -71,6 +71,7 @@ Coach Milan, 10:37: "From what we have Now leads towards what is the plan to be 
 His words: a temp file. You describe something that we brainstorm and create a temp drawing, so I can relate to the writing. If that matches, you add it to the design. If not, throw it away. Just like with branches and coding.
 
 - While we brainstorm a screen, the writing and its picture go on one page, **Chef Mealan, draft**. One to three pictures, only the screen in question. It is made with design/boards/draft.py.
+- **The pictures come into the chat as png files** (SendUserFile, one per screen), next to the writing, so he taps them and sees them (02:40). The draft page is only for when there are more than three.
 - The board, the Kanban and the backlog stay as they are. Changes to scripts and texts go on a branch draft/<ticket>.
 - **Keep it:** the branch goes into main, the board is redrawn with everything that follows from it. That is not a Go for code: the Go comes on the board, as always.
 - **Throw it away:** nothing of it reaches the board. One line in the handover says what was tried and why not, so it is not proposed again.
