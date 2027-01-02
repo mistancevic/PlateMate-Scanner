@@ -6,8 +6,8 @@ PARTS = {
  "menu":    ("The menu at the bottom", "BottomNav", "Plate in the middle", "Scan in the middle", "DT410", ["DT409", "DT410", "DT414", "DT415", "DT416", "DT417"]),
  "camera":  ("The camera", "CameraView", "Four chips and a line on top, a long button at the bottom", "One row at the bottom that scrolls: Auto, Barcode, Label, Product, Meal, Menu. Auto is chosen. The green line moves while it looks, then the ring fills", "DT413", ["DT409", "DT410", "DT413", "DT414", "DT416"]),
  "wait":    ("Chef Mealan is reading the picture", "ThinkingCard", "", "", None, ["DT409", "DT410", "DT413", "DT414", "DT416"]),
- "photo":   ("The photo", "PhotoShown, D15", "Retake under it", "A ✕ in its corner", "DT410", ["DT409", "DT410", "DT414", "DT415", "DT416", "DT417", "DT413"]),
- "gallery": ("The row of photos", "The gallery of DT280", "In the recipe's page and, written again, in the publish sheet", "One component. Add is its last square", "DT409", ["DT409", "DT410", "DT415", "DT416", "DT417", "DT413"]),
+ "photo":   ("The photo", "PhotoShown, D15", "Retake under it", "A ✕ in its corner", "DT410", ["DT409", "DT410", "DT414", "DT415", "DT416", "DT417", "DT413", "DT419"]),
+ "gallery": ("The gallery, and the photos on top", "The gallery of DT280, CoverVideo, PhotoShown D15", "A row of small photos under the big one. The film shows the steps only", "On top: my meal, with the film, and I swipe. The gallery is a page of its own, and each photo says what it is", "DT419", ["DT409", "DT410", "DT413", "DT415", "DT416", "DT417", "DT419"]),
  "pd":      ("PD card with its letters, and the Nutrition table", "PdCard D14, NutritionTable", "", "", None, ["DT409", "DT410", "DT413", "DT414", "DT415", "DT416", "DT417"]),
  "chef":    ("What Chef Mealan says", "ChefLine, D17 and D19", "", "", None, ["DT409", "DT410", "DT413", "DT415", "DT416", "DT417"]),
  "foods":   ("The foods, in their parts: amount, swap, remove", "The food rows of the Plate", "", "", None, ["DT409", "DT410", "DT413", "DT415", "DT416", "DT417"]),
@@ -22,6 +22,7 @@ PARTS = {
 }
 TICKETS = {  # id: (short name, color, board, step, planned version)
  "DT413": ("Scan, from the Plate and back", "#0f766e", "Stories367", "4", "0.4.47"),
+ "DT419": ("My photos", "#9a3412", "Stories373", "5, together with DT409", "0.4.48"),
  "DT409": ("Recipe builder", "#6d28d9", "Stories363", "5", "0.4.48"),
  "DT410": ("Scan and its answer", "#1f5fc7", "Stories364", "6", "0.4.49"),
  "DT417": ("I try something on the Plate", "#475569", "Stories371", "7", "0.4.50"),

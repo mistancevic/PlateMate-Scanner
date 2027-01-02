@@ -706,7 +706,7 @@
       "board": "Stories365",
       "boardTitles": [
         "The way to 0.5.1: one model, one editor, a light app",
-        "The whole picture: seven flows, one set of parts"
+        "The whole picture: eight flows, one set of parts"
       ]
     },
     {
@@ -742,6 +742,20 @@
       "board": "Stories367"
     },
     {
+      "id": "DT419",
+      "title": "My photos: one gallery, and my meal on top",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I open a recipe, I want to see the meal from all sides and how it is made, so that I want to eat it, and when I add a photo, I want one place for all of them.",
+      "why": "Coach Milan, 2 January 2027, 00:49 to 01:04: the gallery should be one, in it I select what a photo is about; the top does not require everything, but several photos with a swipe make the meal attractive, and so does the stream of photos as a video.",
+      "open": [
+        "Drawn 2 January 2027 (Stories373), waits for his look. My meal on top with the film and a swipe, a step at its step and in the film, Ingredients only in the gallery. The film begins and rests on my meal. 13 criteria, Full. Together with DT409, planned 0.4.48.",
+        "It was the gallery part of DT409: one topic for each ticket."
+      ],
+      "board": "Stories373"
+    },
+    {
       "id": "DT409",
       "title": "Everything is a recipe, and the Plate is where its foods go",
       "epic": "plate",
@@ -750,7 +764,7 @@
       "story": "When I put food together, I want one place that stays the same while my recipe grows, so that I never ask myself whether this is a plate, a recipe or a meal.",
       "why": "Coach Milan, 1 January 2027, 12:16: For me is still a mess related to what is a plate, a recipe, and a meal. This is making a complexity. 12:31: Yes to one board of the idea. 12:53: What about photos? Photos of the food to be added to the plate vs photos of the steps and final meal. Today I crafted a plate and it was a mess. 14:03: Redraw. 15:20: I dont like that we have that jump. Everything is a recipe; the Plate is the recipe builder and the place where foods go; a meal is a label once it is in a slot; there is no photo upload to add for whatever. 15:23: no Plate as a menu item, it has to fit into Recipes. Do it.",
       "open": [
-        "2 January 2027, 00:49, Coach Milan: the photo gallery should be one, and in it I select what a photo is about. Proposed: one gallery for each plate, the same one when it becomes a recipe; each photo says My meal, Step 2 or Ingredients. And a plan for saved photos. Open.",
+        "2 January 2027: the gallery has its own ticket now, DT419.",
         "1 January, 23:26, Coach Milan: do not force into Recipe what is not a recipe, like a calculated group of foods from the store. Maybe a general \"Save as...\". Open, it questions R1. No Go before it is decided.",
         "Coach Milan, 1 January 2027, 22:54: Scan, the Plate with its calculations, Recipe and Plan are four jobs, connected as a growing flow. Question to him: are the Plate and the Recipe two steps on one page that grows, or two screens? The Plate takes Fit to my target, portions, Edit parts and + Add foods.",
         "Not ready for a Go: four things do not match DT410 and DT413 (The whole picture, part 3): removing a photo, helping him read, the look of a read photo, how the camera opens. Check it against docs/rules/design.md and scanParts.py, and draw it again. Step 5, planned 0.4.48.",

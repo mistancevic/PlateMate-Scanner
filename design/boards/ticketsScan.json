@@ -35,7 +35,7 @@
    ],
    [
     "Two jobs, two places",
-    "2 January, 00:41, your words: Add a photo was for my meal photo. The plate goes to the top, so that the photo of a meal is the right one there. Scanning foods or products is a different job.<br><b>On top, the plate:</b> the photo of my meal. When it is there, it takes the place of the empty plate.<br><b>Under it, Add foods:</b> Scan, my past meals, the search."
+    "2 January, 00:41, your words: Add a photo was for my meal photo. The plate goes to the top, so that the photo of a meal is the right one there. Scanning foods or products is a different job.<br><b>On top, the plate:</b> the photo of my meal. When it is there, it takes the place of the empty plate.<br><b>Under it, Add foods:</b> Scan, my past meals, the search.<br><b>The small row of photos is gone.</b> The number on the photo opens all of them (DT419)."
    ],
    [
     "Plan has one place",
@@ -763,6 +763,149 @@
    "Today everything on the Plate is written to the phone and the account at once. Trying needs a plate that lives only on this page. This is the first thing to build and to test.",
    "If the phone turns off while I try, it is gone, as with a scan.",
    "The PD card is green from High on, as today. Dishes and numbers are examples. The photo of the goulash is a photo of curry."
+  ]
+ },
+ "DT419": {
+  "title": "My photos: one gallery, and my meal on top",
+  "short": "What a photo is decides where it stands",
+  "sub": "Drawn on 2 January 2027 on main 0.4.43. Every picture is the real app; what is new is set in. No code yet.",
+  "story": "When I open a recipe, I want to see the meal from all sides and how it is made, so that I want to eat it, and when I add a photo, I want one place for all of them.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 2 January, 00:49: Photo gallery should be one. From the gallery to be selected what is it about. Steps gallery is also another gallery. How many galleries do we need?<br>00:52: Where do we display it? The main photo on top doesn't require everything.<br>00:54: The top may be also with multiple photos. With the scroll swipe it gives the perspective of the meal and makes it more attractive.<br>01:04: We have that possibility to have a stream of photos as a video, and that is attractive."
+   ],
+   [
+    "Story",
+    "When I open a recipe, I want to see the meal from all sides and how it is made, so that I want to eat it, and when I add a photo, I want one place for all of them."
+   ],
+   [
+    "What is wrong",
+    "All photos stand in one small row: the meal, the steps, the foods. And when every step has a photo, the film on top starts with a step, so I see a pot of rice before I see the meal."
+   ],
+   [
+    "What I propose",
+    "<b>One gallery.</b> Each photo says what it is, and that decides where it stands.<br><b>My meal:</b> on top, I swipe through them. The first is the cover.<br><b>A step:</b> at its step, and in the film.<br><b>Ingredients:</b> only in the gallery."
+   ],
+   [
+    "The film stays",
+    "It is in the first photo. It begins with my meal, shows the steps, and rests on my meal. A recipe without a photo on every step has no film, as today."
+   ],
+   [
+    "Nothing jumps",
+    "The page under the photo stays where it is, while the film plays and while I swipe."
+   ],
+   [
+    "What a new photo is",
+    "The place decides: from the top or the gallery it is My meal, from a step it is that step. I can change it."
+   ],
+   [
+    "Not in this gallery",
+    "The photo of a pack: it belongs to the food on the Shelf. The photo of a meal I ate: it stays in its day."
+   ],
+   [
+    "What we keep",
+    "A scan I don't keep leaves no photo. A photo of a label or a barcode goes after he has read it, the numbers stay. What I saved is never deleted by itself. 12 photos for a recipe, as today."
+   ],
+   [
+    "What goes away",
+    "The small row under the photo, and the choices in the middle of the page."
+   ],
+   [
+    "New words",
+    "Photos. My meal. A step. Ingredients. What is it?"
+   ],
+   [
+    "Product model",
+    "The word Gallery gets one sentence more: each photo is my meal, a step or ingredients. It comes with the text of DT418."
+   ]
+  ],
+  "new": [
+   [
+    "The swipe with dots",
+    "In the photo on top. The dots look like those on our home page"
+   ],
+   [
+    "The number on the photo",
+    "It opens the gallery"
+   ],
+   [
+    "Photos, a page",
+    "The photos of today's row, big, with what each one is"
+   ],
+   [
+    "What is it?",
+    "Three choices that look like the choices we have"
+   ]
+  ],
+  "ac": [
+   [
+    "The film begins with my meal",
+    "Given a recipe with a photo on every step, when I open it, then the film begins with the cover, plays the steps and rests on the cover with the play button (2a to 2c)"
+   ],
+   [
+    "I swipe",
+    "Given two or more photos of my meal, when I swipe, then the next one comes, and the dots show where I am (2d, 2e)"
+   ],
+   [
+    "Only my meal is on top",
+    "Given photos of steps and ingredients, when I swipe on top, then they never come"
+   ],
+   [
+    "Nothing jumps",
+    "Given the film or the swipe, when the photo changes, then Plan and PD stay where they are (2a to 2e)"
+   ],
+   [
+    "One photo",
+    "Given one photo of my meal and no film, when I look at it, then there are no dots and nothing to swipe (4a)"
+   ],
+   [
+    "The gallery",
+    "Given any photo on top, when I tap its number, then I see all photos, and under each one what it is (3a, 4b)"
+   ],
+   [
+    "What is it?",
+    "Given a new photo from the gallery, when it is added, then My meal is chosen, and I can choose a step or Ingredients (3b)"
+   ],
+   [
+    "It goes to its place",
+    "Given a photo, when I change what it is, then it stands in its new place at once: on top, at its step, or only in the gallery (3c)"
+   ],
+   [
+    "The cover",
+    "Given a photo of my meal, when I tap Make it the cover, then it is the first on top, in Recipes and in my day"
+   ],
+   [
+    "Nothing is lost",
+    "Given a recipe of today, when I open it, then every photo is there: its own photos are My meal, and step photos are at their steps"
+   ],
+   [
+    "From the Plate to a recipe",
+    "Given a plate with photos, when it gets steps, then all its photos are in the recipe"
+   ],
+   [
+    "A calm phone",
+    "Given a phone set to less motion, when I open a recipe, then the film does not start by itself, as today"
+   ],
+   [
+    "Three languages",
+    "Given Srpski or German, when I do all of this, then every word is in my language and nothing is cut off"
+   ]
+  ],
+  "checks": "Full, because stored photos are shown in a new way. With a test against an account in memory: the same photos before and after, none lost and none sent twice. What the checks can't show: how smooth the swipe feels on a real phone.",
+  "unchanged": [
+   "The film: 5 seconds a step, no sound, Watch with the words.",
+   "The photo at each step.",
+   "Who made it, me or Chef Mealan, and its mark.",
+   "12 photos for a recipe."
+  ],
+  "details": [
+   "Where: CoverVideo in src/components/StepPics.tsx, the row in src/components/RecipePage.tsx, galleryOf in src/photos.ts. The stored lists stay as they are.",
+   "A photo can be the cover and stand at a step today. It keeps both until I change it.",
+   "<b>To settle in the build:</b> own photos of today are all shown as My meal, also when they show ingredients. I change them by hand.",
+   "Ingredients is a new mark on a photo. An older phone ignores it and shows the photo with the others.",
+   "Plan stands at the top of a recipe here, as today. Its one place is settled with DT418.",
+   "All five photos are cut from one photo of your curry. The ingredients are drawn. Dish and numbers are examples."
   ]
  }
 }
