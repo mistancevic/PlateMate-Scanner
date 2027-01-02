@@ -18,8 +18,12 @@
     "From the Plate and back are five screens and four taps. I choose what it is before I know it, and in Auto shot nothing tells me that the camera is working. In Meal the ring does not work at all (B192)."
    ],
    [
+    "2a, new: one button, Add a photo",
+    "2 January, 02:33 to 02:35, your words: So many places that should serve the same need might be confusing. Add a photo is bigger than scan only. Scan is one of the methods.<br><b>2a:</b> one button, <b>Add a photo</b>, near my thumb. The block on top says No meal photo yet and has no button.<br><b>2a+:</b> the button opens into the two ways, in the same place: Upload a photo and Scan. Cancel closes them, as in the app.<br><b>Both ways:</b> he reads the photo.<br><b>Faster:</b> a long press on Plate, then Scan.<br><b>Only 2a is redrawn.</b> Row 4, row 5, 3b and 3c still show the 2a from before. They follow when 2a is right."
+   ],
+   [
     "What I propose",
-    "<b>Scan</b> on the Plate. The camera opens in Auto, takes the photo by itself, and the food is on the Plate. One tap."
+    "<b>Add a photo</b> on the Plate, then <b>Scan</b>. The camera opens in Auto, takes the photo by itself, and the food is on the Plate. Two taps, or a long press on Plate and Scan."
    ],
    [
     "The line and the ring",
@@ -43,7 +47,7 @@
    ],
    [
     "2a: all that differs from the app",
-    "<b>1.</b> Add a photo keeps its name and stands in a block: No meal photo yet.<br><b>2.</b> Plan is not on an empty plate. It stands at the bottom.<br><b>3.</b> The picture Your plate is empty gives its place to the empty PD card and Your foods go here, both as in Recipe builder. One empty row, not two.<br><b>4.</b> In Add foods: Photo of a meal or a pack becomes Upload a photo and Scan.<br><b>5.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> On your plate, Add foods, From my past meals, Search a food, like salmon, and the list."
+    "<b>1.</b> Add a photo on top goes. In its place stands No meal photo yet, without a button.<br><b>2.</b> Plan is not on an empty plate. It stands at the bottom.<br><b>3.</b> The picture Your plate is empty gives its place to the empty PD card and Your foods go here, both as in Recipe builder. One empty row, not two.<br><b>4.</b> In Add foods: Photo of a meal or a pack becomes Add a photo. A tap opens Upload a photo, Scan and Cancel.<br><b>5.</b> The bottom menu (DT418).<br><b>All else is as it is:</b> On your plate, Add foods, From my past meals, Search a food, like salmon, and the list."
    ],
    [
     "Scan is at the thumb",
@@ -93,7 +97,7 @@
   "new": [
    [
     "Scan on the Plate",
-    "The button we have (Photo of a meal or a pack), with a new word and filled blue"
+    "Inside Add a photo, and on a long press on Plate"
    ],
    [
     "The read didn't work, Try again",
@@ -104,12 +108,12 @@
     "Both are in Recipe builder today. New on the Plate"
    ],
    [
-    "Upload a photo beside Scan",
-    "Today Your photos is only inside the camera. It stays there too"
+    "Add a photo, one button",
+    "The button we have (Photo of a meal or a pack), with the app's word. It opens Upload a photo, Scan and Cancel, as the choice Camera or Gallery does today"
    ],
    [
     "The block for the meal photo",
-    "The row Add a photo we have, with its words and its button"
+    "The row Add a photo we have, with its words, no button"
    ],
    [
     "My scan",
@@ -136,11 +140,11 @@
   "ac": [
    [
     "One button",
-    "Given the Plate, when I tap Scan, then the camera opens in Auto (2a, 2b)"
+    "Given an empty plate, when I tap Add a photo, then Upload a photo, Scan and Cancel stand in its place (2a, 2a+); Scan opens the camera in Auto (2b); Cancel brings Add a photo back"
    ],
    [
     "The empty plate",
-    "Given an empty plate, when I open the Plate, then I see from top to bottom: No meal photo yet with Add a photo, the empty PD card, Your foods go here, and Add foods with Upload a photo, Scan, From my past meals and the search; and no Plan (2a)"
+    "Given an empty plate, when I open the Plate, then I see from top to bottom: No meal photo yet without a button, the empty PD card, Your foods go here, and Add foods with Add a photo, From my past meals and the search; and no Plan (2a)"
    ],
    [
     "Add a photo is read too",
@@ -172,7 +176,7 @@
    ],
    [
     "Upload a photo",
-    "Given a photo on my phone, when I tap Upload a photo under Foods, then I pick it, and he reads it as a scan, with no stop in between"
+    "Given a photo on my phone, when I tap Add a photo, then Upload a photo, then I pick it, and he reads it as a scan, with no stop in between"
    ],
    [
     "Scan is at the thumb",
