@@ -71,6 +71,7 @@ Coach Milan, 10:37: "From what we have Now leads towards what is the plan to be 
 His words: a temp file. You describe something that we brainstorm and create a temp drawing, so I can relate to the writing. If that matches, you add it to the design. If not, throw it away. Just like with branches and coding.
 
 - While we brainstorm a screen, the writing and its picture go on one page, **Chef Mealan, draft**. One to three pictures, only the screen in question. It is made with design/boards/draft.py.
+- **A message is never drawn by hand.** D17 and D19 in docs/rules/design.md name the component and its place: the bar at the top when something went wrong or is done, his white card for the rest (2 January 2027, 15:43).
 - **A draft is free in what it asks, not in where things stand.** Each part comes from the app with its look AND its place (a photo stands under the name, D15). A new place is a change to the design system and is asked for first (2 January 2027, 15:16).
 - **The pictures come into the chat as png files** (SendUserFile, one per screen), next to the writing, so he taps them and sees them (02:40). The draft page is only for when there are more than three.
 - The board, the Kanban and the backlog stay as they are. Changes to scripts and texts go on a branch draft/<ticket>.

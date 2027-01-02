@@ -91,7 +91,7 @@
    ],
    [
     "A photo that could not be read",
-    "There is no + New yet, because no food is there. New plate on the long press keeps my photo as a plate on the Shelf, because it was my one chance. The x takes the photo away, and I am back on 2a."
+    "15:43, your words: We have a design for messaging. So it is the bar at the top, as D19 says for something that went wrong, not a line under the photo. There is no + New yet, because no food is there. New plate on the long press keeps my photo as a plate on the Shelf, because it was my one chance. The ✕ on the photo takes it away, and I am back on 2a."
    ],
    [
     "Product model",
@@ -160,7 +160,11 @@
    ],
    [
     "The read fails",
-    "Given a photo that could not be read, when I look at the Plate, then the photo stands in place of the empty plate, with The read didn't work and Try again as the one filled button; Try again reads the same photo; the foods block is there as on 2a (5a)"
+    "Given a photo that could not be read, when I am back on the Plate, then the photo stands in place of the empty plate, and the bar at the top says The read didn't work, with the ✕ top right and Try again below on the right; Try again reads the same photo; the foods block is there as on 2a (5a)"
+   ],
+   [
+    "I close the bar",
+    "Given a photo that is not read yet, when I close the bar, then the photo stays; when I open the Plate again and it is still not read, then the bar is there again, so Try again is never lost"
    ],
    [
     "Later",
