@@ -35,7 +35,11 @@
    ],
    [
     "Two jobs, two places",
-    "2 January, 00:41, your words: Add a photo was for my meal photo. The plate goes to the top, so that the photo of a meal is the right one there. Scanning foods or products is a different job.<br><b>On top, the plate:</b> the photo of my meal. When it is there, it takes the place of the empty plate.<br><b>Under it, Add foods:</b> Scan, my past meals, the search.<br><b>The small row of photos is gone.</b> The number on the photo opens all of them (DT419)."
+    "2 January, 00:41 and 01:14, your words: the top block is for the gallery, to say that the photo of my meal is needed there. Not to add foods in the header. On your plate belongs to the foods. And it must save space.<br><b>On top: Add a photo of my meal.</b> One low row. It is a picture for the gallery, nobody reads it as foods.<br><b>On your plate: the foods.</b> Scan, my past meals, the search."
+   ],
+   [
+    "Where the photo of a scan goes",
+    "<b>He sees a dish,</b> like the goulash: the photo is also the photo of my meal, so it stands on top. I can take it away with the cross.<br><b>He sees packs, a label or a barcode:</b> that is no photo of my meal. It stands with the foods, as <b>My scan</b>, so I can check what he read. The top still asks for the photo of my meal."
    ],
    [
     "Plan has one place",
@@ -63,11 +67,7 @@
    ],
    [
     "New words",
-    "Scan, as a button. Auto. Product. Menu. From your scan. Not kept until you plan or save it."
-   ],
-   [
-    "To decide",
-    "<b>Add a photo of my meal:</b> today it is only a picture, and he does not read it. Should he read it when the plate is empty? My proposal: yes, so that the photo of a goulash is never for nothing."
+    "Scan, as a button. Auto. Product. Menu. Add a photo of my meal. My scan. He read the foods from it. From your scan. Not kept until you plan or save it."
    ],
    [
     "Product model",
@@ -80,8 +80,12 @@
     "The button we have (Photo of a meal or a pack), with a new word and filled blue"
    ],
    [
-    "The plate on top, with the photo of my meal in it",
-    "The same blocks, in a new order. Today the button stands alone above Plan"
+    "Add a photo of my meal",
+    "The row Add a photo we have, with the plate in it and clear words"
+   ],
+   [
+    "My scan",
+    "A small row above the foods, with the photo he read"
    ],
    [
     "The green line in Auto",
@@ -108,7 +112,11 @@
    ],
    [
     "The empty plate",
-    "Given an empty plate, when I open the Plate, then on top stands the plate with Add a photo of my meal, under it Add foods with Scan, and no Plan (2a)"
+    "Given an empty plate, when I open the Plate, then on top is one low row, Add a photo of my meal; under it On your plate with Scan, my past meals and the search; and no Plan (2a)"
+   ],
+   [
+    "A photo of my meal is only a picture",
+    "Given the row on top, when I add a photo there, then it stands on top, and the foods and the PD do not change"
    ],
    [
     "Plan does not move",
@@ -129,6 +137,14 @@
    [
     "Back on the Plate",
     "Given the photo is read, when the answer comes, then the food is on the Plate with photo, PD and foods, and no other page comes in between (2d, 2e)"
+   ],
+   [
+    "A dish goes on top",
+    "Given a scan of a dish, when it is read, then its photo stands on top as the photo of my meal (2e)"
+   ],
+   [
+    "A pack stays with the foods",
+    "Given a scan of packs, a label or a barcode, when it is read, then its photo stands as My scan above the foods, a tap shows it big, and the top still says Add a photo of my meal (3b, 3c, 4d)"
    ],
    [
     "Each thing beside what it is about",
@@ -202,6 +218,7 @@
   "details": [
    "Where: src/components/CameraView.tsx and the Plate. The line is .cam-line, today only in Barcode.",
    "<b>Not solved yet:</b> today the ring starts when the picture is steady, not when there is food. To know that there is food before the photo, the phone must see it by itself. To test first. If it can't, the line goes until the picture is steady, and a table without food is photographed too.",
+   "Two scans: one row My scan with both small photos. When the plate is saved, the photo of a pack goes to its food, and a photo of a label or a barcode goes away (DT419).",
    "The row takes the place of .auto-switch in the dark panel, .cam-modes and .cam-say go from the top. An error still shows at the top. The row stands above the space the phone keeps for its own swipe.",
    "The server has /api/plate-photo, /api/scan (group, label), the barcode look-up and /api/menu-read. Auto needs one read that names the kind first. It must copy printed numbers as exactly as Label does today.",
    "The walkthrough camera-auto.cjs can't fail today. It gets real checks (B192).",
