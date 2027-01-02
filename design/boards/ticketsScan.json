@@ -43,7 +43,11 @@
    ],
    [
     "One page for both",
-    "The empty PD card and Your foods go here stand in Recipe builder today, and not on the Plate. Now both pages look the same when they are empty. The box Add foods is gone here, so Scan stays above the menu."
+    "The empty PD card and Your foods go here stand in Recipe builder today, and not on the Plate. Now both pages look the same when they are empty. The box Add foods is gone here, and one placeholder row is enough, so everything fits on one screen."
+   ],
+   [
+    "Scan is at the thumb",
+    "2 January, 01:44, your words: the main button is far away and on the left side. Now it is the last one before the menu, on the right. Beside it the search, above them Past meals and Upload photo."
    ],
    [
     "Where the photo of a scan goes",
@@ -75,7 +79,7 @@
    ],
    [
     "New words",
-    "Scan, as a button. Auto. Product. Menu. Photo of my meal. Add foods first. For the gallery. Upload photo. My scan. He read the foods from it. From your scan. Not kept until you plan or save it."
+    "Scan, as a button. Auto. Product. Menu. Photo of my meal. Add foods first. For the gallery. Upload photo. Past meals. My scan. He read the foods from it. From your scan. Not kept until you plan or save it."
    ],
    [
     "Product model",
@@ -128,7 +132,7 @@
    ],
    [
     "The empty plate",
-    "Given an empty plate, when I open the Plate, then I see from top to bottom: Photo of my meal with Add foods first, the empty PD card, Your foods go here, Scan and Upload photo, my past meals, the search; and no Plan (2a)"
+    "Given an empty plate, when I open the Plate, then I see from top to bottom: Photo of my meal with Add foods first, the empty PD card, Your foods go here, Past meals and Upload photo, the search and Scan; and no Plan (2a)"
    ],
    [
     "Foods first",
@@ -147,8 +151,8 @@
     "Given a photo on my phone, when I tap Upload photo under Foods, then I pick it, and he reads it as a scan (5a, 5b)"
    ],
    [
-    "Scan is in sight",
-    "Given a phone 360 or 390 wide and 844 high, when I open an empty Plate, then Scan and Upload photo stand above the menu with no scroll"
+    "Scan is at the thumb",
+    "Given a phone 390 wide and 844 high, when I open an empty Plate, then Scan is on the right, in the last row above the menu, with no scroll (2a)"
    ],
    [
     "Plan does not move",
@@ -252,6 +256,7 @@
    "<b>Not solved yet:</b> today the ring starts when the picture is steady, not when there is food. To know that there is food before the photo, the phone must see it by itself. To test first. If it can't, the line goes until the picture is steady, and a table without food is photographed too.",
    "Two scans: one row My scan with both small photos. When the plate is saved, the photo of a pack goes to its food, and a photo of a label or a barcode goes away (DT419).",
    "Upload photo under Foods goes to the phone's photos at once. Upload photo on top opens the phone's own choice, as Add a photo does today.",
+   "On a lower screen, or with the browser's bar, the last row can slide under the menu. The build checks 360 x 740 too. If it does not fit, the empty PD card gets lower, not Scan further up.",
    "The row takes the place of .auto-switch in the dark panel, .cam-modes and .cam-say go from the top. An error still shows at the top. The row stands above the space the phone keeps for its own swipe.",
    "The server has /api/plate-photo, /api/scan (group, label), the barcode look-up and /api/menu-read. Auto needs one read that names the kind first. It must copy printed numbers as exactly as Label does today.",
    "The walkthrough camera-auto.cjs can't fail today. It gets real checks (B192).",
