@@ -19,7 +19,7 @@
    ],
    [
     "2a, decided on 2 January",
-    "Your words: So many places that should serve the same need might be confusing. Scan is one of the methods. A bunch of everything, and then in the middle is the CTA. Add foods is somehow separate from the foods list. Is it Meal title or Plate title?<br><b>2a:</b> one message, Your plate is empty, and the ways to fill it right under it. One block, Foods. <b>Upload a photo</b> and <b>Scan</b> stand there from the start. Scan is the filled one, on the right. He reads the photo either way.<br><b>02:56:</b> a button Add a photo before them was one tap for nothing. It is gone.<br><b>13:47, your words:</b> Keep it. You can add to the photo of a plate to look like a scanner, similar to icons we already have. So the plate stands in the corners and the line of the Scan icon, and under it: Scan a meal, a pack or a label. Scan is not only for barcodes.<br><b>13:49, your yes:</b> a tap on the plate opens Scan, too.<br><b>With the first food</b> come Plate title, + New, PD and Plan, and with a photo of my meal the picture on top.<br><b>Faster:</b> a long press on Plate, then Scan.<br><b>Row 5</b> is from before 2a and still has to follow."
+    "Your words: So many places that should serve the same need might be confusing. Scan is one of the methods. A bunch of everything, and then in the middle is the CTA. Add foods is somehow separate from the foods list. Is it Meal title or Plate title?<br><b>2a:</b> one message, Your plate is empty, and the ways to fill it right under it. One block, Foods. <b>Upload a photo</b> and <b>Scan</b> stand there from the start. Scan is the filled one, on the right. He reads the photo either way.<br><b>02:56:</b> a button Add a photo before them was one tap for nothing. It is gone.<br><b>13:47, your words:</b> Keep it. You can add to the photo of a plate to look like a scanner, similar to icons we already have. So the plate stands in the corners and the line of the Scan icon, and under it: Scan a meal, a pack or a label. Scan is not only for barcodes.<br><b>13:49, your yes:</b> a tap on the plate opens Scan, too.<br><b>With the first food</b> come Plate title, + New, PD and Plan, and with a photo of my meal the picture on top.<br><b>Faster:</b> a long press on Plate, then Scan."
    ],
    [
     "What I propose",
@@ -39,11 +39,11 @@
    ],
    [
     "One photo, one process",
-    "2 January, 02:22 and 02:23, your words: Upload is not correct, because it can be scanned as well. Is that photo also part of the scanning, or how do we get the PD and the food list?<br><b>Yes, it is the same process.</b> On an empty plate every photo is read: Add a photo on top, Upload a photo, and Scan. From one photo come three things: the picture on top, the food list, and PD.<br><b>With foods on the plate,</b> Add a photo on top is only the picture. The foods and PD are there already.<br><b>If the read fails,</b> the photo stays on top, with Try again. I don't need a second photo."
+    "2 January, 02:22 and 02:23, your words: Upload is not correct, because it can be scanned as well. Is that photo also part of the scanning, or how do we get the PD and the food list?<br><b>Yes, it is the same process.</b> Upload a photo and Scan are both read. From one photo come three things: the picture on top, the food list, and PD.<br><b>With foods on the plate,</b> Add a photo under the name is only the picture. The foods and PD are there already.<br><b>If the read fails,</b> the photo stays on the Plate, with Try again (5a). I don't need a second photo."
    ],
    [
     "No wrong button",
-    "All three end on the same page, with the same result. So nobody has to know the difference."
+    "Upload a photo and Scan end on the same page, with the same result. So nobody has to know the difference."
    ],
    [
     "2a: all that differs from the app",
@@ -55,7 +55,7 @@
    ],
    [
     "Meal photo or food photo",
-    "2 January, 02:30, your words: based on what will we know if the photo is a meal photo or a food photo?<br><b>1. Where I add it.</b> Add a photo on top: it is my meal. I said so.<br><b>2. What he sees,</b> with Scan and Upload a photo. Food on a plate, in a bowl, a pot or a tray: my meal, it goes on top. Packs, a label, a barcode or loose foods: a food photo, it stands with the foods as <b>My scan</b>.<br><b>3. Not sure:</b> it stands with the foods. The top stays free.<br><b>4. I can change it</b> in the gallery, with What is it? (DT419). It is one gallery for both."
+    "2 January, 02:30, your words: based on what will we know if the photo is a meal photo or a food photo?<br><b>1. Where I add it.</b> Add a photo under the name, when foods are there (3b): it is my meal. I said so.<br><b>2. What he sees,</b> with Scan and Upload a photo. Food on a plate, in a bowl, a pot or a tray: my meal, it goes on top. Packs, a label, a barcode or loose foods: a food photo, it stands with the foods as <b>My scan</b>.<br><b>3. Not sure:</b> it stands with the foods. The top stays free.<br><b>4. I can change it</b> in the gallery, with What is it? (DT419). It is one gallery for both."
    ],
    [
     "3b, 3c and 4d, decided on 2 January",
@@ -90,8 +90,8 @@
     "The app does not have these yet, checked by the picture script: Plate title. Scan a meal, a pack or a label. Scan, as a button. My scan. Shelf. Keep it as it is, and find it again. In the camera: Auto, Product, Menu. Under the name: From your scan. Not kept until you plan or save it. All other words are the app's: Add a photo, Upload a photo, The read didn't work, Try again."
    ],
    [
-    "A photo that could not be read, and + New",
-    "It is kept as a plate on the Shelf, because it was my one chance."
+    "A photo that could not be read",
+    "There is no + New yet, because no food is there. New plate on the long press keeps my photo as a plate on the Shelf, because it was my one chance. The x takes the photo away, and I am back on 2a."
    ],
    [
     "Product model",
@@ -159,12 +159,8 @@
     "Given an empty plate, when the first food is on it, by a scan, a photo, a past meal or the list, then Plate title, + New, PD and Plan are there; when I take the last food off, they go again, and a title I wrote myself is kept"
    ],
    [
-    "Add a photo is read too",
-    "Given no foods on my plate, when I add a photo of my meal on top, then he reads it as a scan: the photo is on top, and the foods and PD are there (5a, 5b, 2e)"
-   ],
-   [
     "The read fails",
-    "Given a photo that could not be read, when I look at the Plate, then the photo is on top with The read didn't work and Try again; Try again reads the same photo (5c)"
+    "Given a photo that could not be read, when I look at the Plate, then the photo stands in place of the empty plate, with The read didn't work and Try again as the one filled button; Try again reads the same photo; the foods block is there as on 2a (5a)"
    ],
    [
     "Later",
@@ -175,8 +171,8 @@
     "Given that photo, when I add foods by hand, then PD is calculated from them, and the line under the photo is gone"
    ],
    [
-    "+ New keeps my photo",
-    "Given a photo that could not be read and no foods, when I tap + New, then it is a plate on the Shelf, and Try again works there"
+    "New plate keeps my photo",
+    "Given a photo that could not be read and no foods, when I take New plate on the long press, then it is a plate on the Shelf, and Try again works there"
    ],
    [
     "With foods on the plate",
@@ -221,10 +217,6 @@
    [
     "A food photo",
     "Given Scan or Upload a photo, when he sees packs, a label, a barcode or loose foods, or is not sure, then the photo stands as My scan above the foods, a tap shows it big, and the row Add a photo stays under the name (3b, 3c, 4d)"
-   ],
-   [
-    "I said it is my meal",
-    "Given Add a photo on top, when he sees packs on it, then he reads the foods, and the photo stays on top, because I put it there"
    ],
    [
     "Each thing beside what it is about",
@@ -300,7 +292,7 @@
    "<b>Not solved yet:</b> today the ring starts when the picture is steady, not when there is food. To know that there is food before the photo, the phone must see it by itself. To test first. If it can't, the line goes until the picture is steady, and a table without food is photographed too.",
    "Meal or food: /api/plate-photo says already what the food is in (vessel: plate, bowl, pot, tray, other). The one read of Auto adds packs, label, barcode and loose foods. The test on real photos counts how often this is right, too.",
    "Two scans: one row My scan with both small photos. When the plate is saved, the photo of a pack goes to its food, and a photo of a label or a barcode goes away (DT419).",
-   "Upload a photo goes to the phone's photos at once. Add a photo on top opens the phone's own choice, take one or pick one, as today. Both go to the same read as Scan.",
+   "Upload a photo goes to the phone's photos at once, and to the same read as Scan. Add a photo under the name opens the phone's own choice, take one or pick one, as today, and is not read.",
    "On a lower screen, or with the browser's bar, the last row can slide under the menu. The build checks 360 x 740 too. Scan must be in sight there with no scroll.",
    "The row takes the place of .auto-switch in the dark panel, .cam-modes and .cam-say go from the top. An error still shows at the top. The row stands above the space the phone keeps for its own swipe.",
    "The server has /api/plate-photo, /api/scan (group, label), the barcode look-up and /api/menu-read. Auto needs one read that names the kind first. It must copy printed numbers as exactly as Label does today.",
