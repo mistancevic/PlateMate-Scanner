@@ -57,7 +57,7 @@ def write(t, out, title, sub, W, Hc, leg):
     # the board of genDT308d.board(), with its screen id check, written to `out`
     import re as _re
     tid = title.split(" ")[0]
-    imgs = sum(h.count("<img") for h in t.B.html); ids = len(set(_re.findall(_re.escape(tid) + r"\.\d+[a-z]", "".join(t.B.html))))
+    imgs = sum(h.count("<img") for h in t.B.html); ids = len(set(_re.findall(_re.escape(tid) + r"\.\d+[a-z]\+?", "".join(t.B.html))))
     if imgs and ids < imgs: raise SystemExit(f"{tid}: {imgs} screens but {ids} screen ids")
     H = Hc + 230
     page = f'''<!doctype html>
