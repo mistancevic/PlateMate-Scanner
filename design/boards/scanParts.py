@@ -21,6 +21,7 @@ PARTS = {
  "rows":    ("The rows on Today and in the Plan", "Today, Plan", "", "", None, ["DT410", "DT414", "DT416"]),
 }
 TICKETS = {  # id: (short name, color, board, step, planned version)
+ "DT418": ("The menus and the Shelf", "#334e9c", "Stories372", "4, before DT413", "0.4.47"),
  "DT413": ("Scan, from the Plate and back", "#0f766e", "Stories367", "4", "0.4.47"),
  "DT419": ("My photos", "#9a3412", "Stories373", "5, together with DT409", "0.4.48"),
  "DT409": ("Recipe builder", "#6d28d9", "Stories363", "5", "0.4.48"),

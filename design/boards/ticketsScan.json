@@ -1003,5 +1003,89 @@
    "Plan stands at the top of a recipe here, as today. Its one place is settled with DT418.",
    "All five photos are cut from one photo of your curry. The ingredients are drawn. Dish and numbers are examples."
   ]
+ },
+ "DT418": {
+  "title": "The menus and the Shelf",
+  "short": "Six places, and the jobs of each on a long press",
+  "sub": "Drawn on 2 January 2027 on main 0.4.43. Every picture is the real app; what is new is set in. No code yet.",
+  "story": "When I want to do something, I want to start it from where I am with one hold, so that I don't look for it in menus.",
+  "card": [
+   [
+    "The request",
+    "Coach Milan, 1 January, 23:51: a separate menu for the jobs; the bottom menu for the most used actions, with a sub-menu on a long press. 23:56: Today, Plan, Plate, Shelf, Recipes, Chef. 2 January, 00:32: all the jobs are covered there, and also in that separate menu."
+   ],
+   [
+    "Story",
+    "When I want to do something, I want to start it from where I am with one hold, so that I don't look for it in menus."
+   ],
+   [
+    "The long press, decided on 2 January, 16:55",
+    "Your words: Keep it. Just remove Prepare it. Not sure why it is there. Anyway main long press menu items are there. We can change that later on.<br><b>Today:</b> Explorer, My goal.<br><b>Plan:</b> Shopping list, Past meals.<br><b>Plate:</b> New plate, Scan, Foods. Scan is in the middle, right above Plate.<br><b>Shelf:</b> Foods, Plates.<br><b>Recipes:</b> New recipe, Screenshot, Link, as today.<br><b>Chef:</b> as today."
+   ],
+   [
+    "Prepare it",
+    "It has no long press. It stays on the meal and on the recipe, as today."
+   ],
+   [
+    "New words",
+    "Shelf. Plates. Shopping list. Past meals. All other words are the app's."
+   ],
+   [
+    "Not drawn yet, so no Go",
+    "1. The menu of all jobs, and where it opens. 2. The page Shelf. 3. What leaves the menu on the top right. 4. The new text of the product model: R1, R8, R12, and the words The Plate, Recipe, Recipes, Shelf, Gallery. Each comes as a draft first."
+   ]
+  ],
+  "new": [
+   [
+    "Shelf in the bottom menu",
+    "In the place between Plate and Recipes. Explorer leaves the bottom menu and is on the long press of Today"
+   ],
+   [
+    "The long press on Today, Plan and Shelf",
+    "The popup we have on Plate and Chef (HoldMenu), with other words. Plate has other buttons than today"
+   ]
+  ],
+  "ac": [
+   [
+    "The six",
+    "Given any page, when I look at the bottom menu, then it says Today, Plan, Plate, Shelf, Recipes, Chef, in this order"
+   ],
+   [
+    "Today",
+    "Given any page, when I hold Today for half a second, then I see Explorer and My goal, and each opens its page (2a)"
+   ],
+   [
+    "Plan",
+    "Given any page, when I hold Plan, then I see Shopping list and Past meals, and each opens (2a)"
+   ],
+   [
+    "Plate",
+    "Given any page, when I hold Plate, then I see New plate, Scan and Foods, with Scan right above Plate (2a, DT413)"
+   ],
+   [
+    "Shelf",
+    "Given any page, when I hold Shelf, then I see Foods and Plates, and each opens that part of the Shelf (2a)"
+   ],
+   [
+    "Recipes and Chef",
+    "Given any page, when I hold Recipes or Chef, then the popup is the one of 0.4.43 (2a)"
+   ],
+   [
+    "By accident",
+    "Given an open popup, when I tap the ✕ or beside it, then it closes and nothing else happened"
+   ],
+   [
+    "A tap is a tap",
+    "Given any item, when I tap it short, then its page opens, and no popup"
+   ]
+  ],
+  "checks": "To be agreed when the board is whole. Nothing stored changes with the long presses.",
+  "unchanged": [
+   "The popup: its look, the ✕, the arrow, half a second.",
+   "What New recipe, Screenshot, Link and the three of Chef do."
+  ],
+  "details": [
+   "Where: HoldMenu in src/components/HoldMenu.tsx, RecipeAddMenu.tsx, NAV, plateTiles and chefTiles in src/App.tsx. Today, Plan and Shelf get holdOn as Plate has it."
+  ]
  }
 }

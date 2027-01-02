@@ -742,6 +742,19 @@
       "board": "Stories367"
     },
     {
+      "id": "DT418",
+      "title": "The menus and the Shelf",
+      "epic": "plate",
+      "state": "next",
+      "where": "Brainstorm",
+      "story": "When I want to do something, I want to start it from where I am with one hold, so that I don't look for it in menus.",
+      "why": "Coach Milan, 1 January 2027, 23:51 to 2 January, 00:32: a separate menu for the jobs, the bottom menu for the most used ones, a long press for the rest. Today, Plan, Plate, Shelf, Recipes, Chef.",
+      "open": [
+        "2 January 2027, 16:55: the long presses are decided and on the board (Stories372), without Prepare it. Not drawn yet: the menu of jobs, the page Shelf, the menu on the top right, the new text of the product model. Its Go comes before DT413. 8 criteria so far."
+      ],
+      "board": "Stories372"
+    },
+    {
       "id": "DT419",
       "title": "My photos: one gallery, and my meal on top",
       "epic": "plate",
